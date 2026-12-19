@@ -1,6 +1,7 @@
-#include "sender.h"
 #include <cstring>
 #include <memory>
+
+#include "sender.h"
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
@@ -65,19 +66,6 @@ Sender_StreamEndPoint::modify_QoS (AVStreams::streamQoS &new_qos,
   return true;
 }
 
-Sender::Sender ()
-  : sender_mmdevice_ (nullptr),
-    streamctrl_ (nullptr),
-    frame_count_ (0),
-    filename_ ("input"),
-    input_file_ (nullptr),
-    protocol_ ("UDP"),
-    frame_rate_ (1),
-    mb_ (BUFSIZ),
-    protocol_object_ (nullptr)
-{
-}
-
 void
 Sender::protocol_object (TAO_AV_Protocol_Object *object)
 {
@@ -99,16 +87,16 @@ Sender::parse_args (int argc,
       switch (c)
         {
         case 'f':
-          this->filename_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.filename = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'p':
-          this->protocol_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.protocol = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'r':
-          this->frame_rate_ = ACE_OS::atoi (opts.opt_arg ());
+          this->options_.frame_rate = ACE_OS::atoi (opts.opt_arg ());
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG, "Unknown Option\n"));
@@ -175,15 +163,16 @@ Sender::init (int argc,
   }
 
   // Open file to read.
-  this->input_file_ =
-    ACE_OS::fopen (this->filename_.c_str (),
-                   "r");
+  this->input_file_.reset (ACE_OS::fopen (this->options_.filename.c_str (),
+                                          "r"));
 
-  if (this->input_file_ == nullptr)
-    ACE_ERROR_RETURN ((LM_DEBUG,
-                       "Cannot open input file %C\n",
-                       this->filename_.c_str ()),
-                      -1);
+  if (!this->input_file_)
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG,
+                         "Cannot open input file %C\n",
+                         this->options_.filename.c_str ()),
+                        -1);
+    }
   else
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -199,8 +188,6 @@ Sender::init (int argc,
                          "(%P|%t) Error binding to the naming service\n"),
                         -1);
     }
-
-
   // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
@@ -209,7 +196,7 @@ Sender::init (int argc,
                                     "IN",
                                     "USER_DEFINED",
                                     "",
-                                    this->protocol_.c_str (),
+                                    this->options_.protocol.c_str (),
                                     0);
 
   AVStreams::flowSpec flow_spec (1);
@@ -257,14 +244,14 @@ int
 Sender::pace_data ()
 {
   // The time between two consecutive frames.
-  inter_frame_time.set (1 / (double) this->frame_rate_);
+  inter_frame_time.set (1 / (double) this->options_.frame_rate);
 
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Frame Rate = %d / second\n"
-                  "Inter Frame Time = %d (msec)\n",
-                  this->frame_rate_,
+                  "Inter Frame Time = %Lu (msec)\n",
+                  this->options_.frame_rate,
                   inter_frame_time.msec ()));
     }
 
@@ -274,10 +261,13 @@ Sender::pace_data ()
       ACE_High_Res_Timer elapsed_timer;
 
       // Continue to send data till the file is read to the end.
-      while (1)
+      while (true)
         {
           // Read from the file into a message block.
-          size_t const n = ACE_OS::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_);
+          size_t const n = std::fread (this->mb_.wr_ptr (),
+                                            1,
+                                            this->mb_.size (),
+                                            this->input_file_.get ());
 
           if (n == 0)
             {
@@ -307,7 +297,7 @@ Sender::pace_data ()
               if (TAO_debug_level > 0)
                 {
                   ACE_DEBUG ((LM_DEBUG,
-                              "Elapsed Time = %d\n",
+                              "Elapsed Time = %Lu\n",
                               elapsed_time.msec ()));
                 }
 
@@ -322,7 +312,7 @@ Sender::pace_data ()
                   if (TAO_debug_level > 0)
                     {
                       ACE_DEBUG ((LM_DEBUG,
-                                  "Wait Time = %d\n",
+                                  "Wait Time = %Lu\n",
                                   wait_time.msec ()));
                     }
 
@@ -348,7 +338,7 @@ Sender::pace_data ()
             }
 
           ACE_DEBUG ((LM_DEBUG,
-                      "Sender::pace_data frame %d was sent successfully\n",
+                      "Sender::pace_data frame %B was sent successfully\n",
                       ++this->frame_count_));
 
           // Reset the message block.

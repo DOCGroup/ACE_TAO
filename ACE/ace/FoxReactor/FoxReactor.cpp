@@ -28,7 +28,7 @@ ACE_FoxReactor::ACE_FoxReactor (FXApp *a, size_t size, bool restart, ACE_Sig_Han
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   this->notify_handler_->close ();
-  this->notify_handler_->open (this, 0);
+  this->notify_handler_->open (this, nullptr, false);
 #endif /* ACE_MT_SAFE */
 }
 
@@ -36,7 +36,7 @@ ACE_FoxReactor::~ACE_FoxReactor () = default;
 
 void ACE_FoxReactor::fxapplication (FXApp *a)
 {
-   fxapp=a;
+  this->fxapp = a;
 }
 
 // This is just the <wait_for_multiple_events> from ace/Reactor.cpp
@@ -49,13 +49,14 @@ ACE_FoxReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_
   ACE_TRACE ("ACE_FoxReactor::wait_for_multiple_events");
 
   int nfound {};
+  int width {};
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
-    int width = this->wait_set_.select_width ();
     handle_set.rd_mask_ = this->wait_set_.rd_mask_;
     handle_set.wr_mask_ = this->wait_set_.wr_mask_;
     handle_set.ex_mask_ = this->wait_set_.ex_mask_;
+    width = handle_set.select_width ();
 
     nfound = FoxWaitForMultipleEvents (width,
                                       handle_set,
@@ -65,9 +66,9 @@ ACE_FoxReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_
   if (nfound > 0)
   {
 #if !defined (ACE_WIN32)
-    handle_set.rd_mask_.sync (this->wait_set_.select_width ());
-    handle_set.wr_mask_.sync (this->wait_set_.select_width ());
-    handle_set.ex_mask_.sync (this->wait_set_.select_width ());
+    handle_set.rd_mask_.sync (width);
+    handle_set.wr_mask_.sync (width);
+    handle_set.ex_mask_.sync (width);
 #endif /* ACE_WIN32 */
   }
 
@@ -82,54 +83,64 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
 {
   // Check to make sure our handle's are all usable.
   ACE_Select_Reactor_Handle_Set temp_set = wait_set;
+  ACE_Time_Value const zero (ACE_Time_Value::zero);
 
   if (ACE_OS::select (width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      &ACE_Time_Value::zero ) == -1)
-    return -1; // Bad file arguments...
+                      &zero) == -1)
+    {
+      return -1; // Bad file arguments...
+    }
 
   // Fox processing.
   this->fxapp->runOneEvent () ;
 
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
+  // Use the width of the snapshot passed to select().
+  width = wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
   return ACE_OS::select (width,
-                        wait_set.rd_mask_,
-                        wait_set.wr_mask_,
-                        wait_set.ex_mask_,
-                        &ACE_Time_Value::zero);
+                         wait_set.rd_mask_,
+                         wait_set.wr_mask_,
+                         wait_set.ex_mask_,
+                         &zero);
 }
 
-
-long ACE_FoxReactor::onFileEvents(FXObject* /* ob */, FXSelector se, void* handle){
-  FXSelector const sel=FXSELTYPE(se);
+long ACE_FoxReactor::onFileEvents (FXObject * /* ob */, FXSelector se, void *handle)
+{
+  FXSelector const sel = FXSELTYPE (se);
   ACE_Select_Reactor_Handle_Set dispatch_set;
-  bool f=false;
-  if(sel==SEL_IO_READ){
-    dispatch_set.rd_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
-  }
-  else
-  if(sel==SEL_IO_WRITE){
-    dispatch_set.wr_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
-  }
-  else
-  if(sel==SEL_IO_EXCEPT){
-    dispatch_set.ex_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
-  };
-  if(f) dispatch (1, dispatch_set);
+  bool recognized {};
+  ACE_HANDLE const ace_handle =
+    static_cast<ACE_HANDLE> (reinterpret_cast<FXival> (handle));
+
+  if (sel == SEL_IO_READ)
+    {
+      recognized = dispatch_set.rd_mask_.set_bit_checked (ace_handle) == 0;
+    }
+  else if (sel == SEL_IO_WRITE)
+    {
+      recognized = dispatch_set.wr_mask_.set_bit_checked (ace_handle) == 0;
+    }
+  else if (sel == SEL_IO_EXCEPT)
+    {
+      recognized = dispatch_set.ex_mask_.set_bit_checked (ace_handle) == 0;
+    }
+
+  if (recognized)
+    {
+      this->dispatch (1, dispatch_set);
+    }
 
   return 1;
 }
 
-long ACE_FoxReactor::onTimerEvents (FXObject * /* ob */, FXSelector /* sel */, void * /* handle */)
+long ACE_FoxReactor::onTimerEvents (FXObject * /* ob */,
+                                   FXSelector /* sel */,
+                                   void * /* handle */)
 {
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;
@@ -181,7 +192,7 @@ ACE_FoxReactor::register_handler_i (ACE_HANDLE handle,
 
   if (condition != 0)
     {
-     fxapp->addInput(handle, condition, this, 0);
+      this->fxapp->addInput (handle, condition, this, 0);
     }
   return 0;
 }
@@ -228,7 +239,7 @@ ACE_FoxReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
     }
 
   // First clean up the corresponding X11Input.
-  fxapp->removeInput ((int)handle,condition); // ACE_reinterpret_cast(int,handle));
+  this->fxapp->removeInput (handle, condition);
 
   // Now let the reactor do its work.
   return ACE_Select_Reactor::remove_handler_i (handle, mask);
@@ -246,13 +257,14 @@ ACE_FoxReactor::remove_handler_i (ACE_Handle_Set const &handles, ACE_Reactor_Mas
 void
 ACE_FoxReactor::reset_timeout ()
 {
-  ACE_Time_Value *max_wait_time =
+  ACE_Time_Value const *max_wait_time =
     this->timer_queue_->calculate_timeout (0);
 
   if (max_wait_time != nullptr)
     {
-      float const t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
-      fxapp->addTimeout (this, 0, t*1000);
+      float const t = max_wait_time->sec () +
+        max_wait_time->usec () / 1000000.0F;
+      this->fxapp->addTimeout (this, 0, t * 1000);
     }
 }
 
@@ -288,7 +300,10 @@ ACE_FoxReactor::schedule_timer (ACE_Event_Handler *event_handler,
   ACE_TRACE ("ACE_FoxReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  long const result = ACE_Select_Reactor::schedule_timer (event_handler, arg, delay, interval);
+  long const result = ACE_Select_Reactor::schedule_timer (event_handler,
+                                                          arg,
+                                                          delay,
+                                                          interval);
   if (result == -1)
     {
       return -1;

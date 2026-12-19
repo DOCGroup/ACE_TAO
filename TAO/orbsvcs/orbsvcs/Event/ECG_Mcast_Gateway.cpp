@@ -14,6 +14,7 @@
 #include "ace/Arg_Shifter.h"
 #include "tao/ORB_Core.h"
 #include "ace/OS_NS_strings.h"
+
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)
@@ -396,7 +397,7 @@ TAO_ECG_Mcast_Gateway::init_address_server ()
   else if (this->address_server_type_ == ECG_ADDRESS_SERVER_SOURCE)
     {
       PortableServer::Servant_var<TAO_ECG_Complex_Address_Server> impl =
-        TAO_ECG_Complex_Address_Server::create (1);
+        TAO_ECG_Complex_Address_Server::create (true);
       if (!impl.in ())
       {
         return nullptr;
@@ -412,7 +413,7 @@ TAO_ECG_Mcast_Gateway::init_address_server ()
   else if (this->address_server_type_ == ECG_ADDRESS_SERVER_TYPE)
     {
       PortableServer::Servant_var<TAO_ECG_Complex_Address_Server> impl =
-        TAO_ECG_Complex_Address_Server::create (0);
+        TAO_ECG_Complex_Address_Server::create (false);
       if (!impl.in ())
       {
         return nullptr;

@@ -2,25 +2,23 @@
 #include "tao/OctetSeqC.h"
 #include "tao/PI/ClientRequestInfo.h"
 #include "MessengerC.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 #include <iostream>
+#include <memory>
 
 constexpr CORBA::ULong service_ctx_id = 0xdeed;
 
 ClientInterceptor::
-ClientInterceptor (Messenger_var theMessenger,
-                   PortableInterceptor::Current_ptr thePic,
-                   PortableInterceptor::SlotId theSlot)
-  : myname_ ("Client_Authentication_Interceptor")
+ClientInterceptor (Messenger_var messenger,
+                   PortableInterceptor::Current_ptr current,
+                   PortableInterceptor::SlotId slot)
+  : myname_ ("Client_Authentication_Interceptor"),
+    messenger_ (messenger),
+    current_ (PortableInterceptor::Current::_duplicate (current)),
+    slot_ (slot)
 {
   std::cout << "Calling ClientInterceptor constructor." << std::endl;
-  this->messenger = theMessenger;
-  this->pic = thePic;
-  this->slot = theSlot;
-}
-
-ClientInterceptor::~ClientInterceptor ()
-{
 }
 
 char *
@@ -52,16 +50,16 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 
   char const user_name[] = "Ron Klein";
   std::cout << "User's Name: " << user_name << std::endl;
-  CORBA::ULong string_len = sizeof (user_name) + 1;
-  CORBA::Octet * buf = nullptr;
-  buf = new CORBA::Octet [string_len];
+  CORBA::ULong const string_len = sizeof (user_name);
+  std::unique_ptr<CORBA::Octet[]> buffer =
+    std::make_unique<CORBA::Octet[]> (string_len);
 
-  ACE_OS::strcpy (reinterpret_cast<char*> (buf), user_name);
+  std::memcpy (buffer.get (), user_name, string_len);
 
-  sc.context_data.replace (string_len, string_len, buf, 1);
+  sc.context_data.replace (string_len, string_len, buffer.get (), true);
+  buffer.release ();
 
-  // recursive call setup
-  CORBA::Any *recurse = ri->get_slot(slot);
+  CORBA::Any * const recurse = ri->get_slot (slot_);
   CORBA::Long x {};
   *recurse >>= x;
 
@@ -70,16 +68,15 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
     {
       flag <<= 1;
 
-      pic->set_slot(slot, flag);
+      current_->set_slot (slot_, flag);
 
-      // get server time
-      std::cout << "Server Time = " << messenger->get_time() << std::endl;
+      CORBA::String_var const server_time = messenger_->get_time ();
+      std::cout << "Server Time = " << server_time.in () << std::endl;
     }
-  // Add this context to the service context list.
   ri->add_request_service_context (sc, false);
 
   flag <<= 0;
-  pic->set_slot(slot,flag);
+  current_->set_slot (slot_, flag);
 }
 
 void

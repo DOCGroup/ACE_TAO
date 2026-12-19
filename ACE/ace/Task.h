@@ -59,8 +59,8 @@ namespace ACE_Task_Flags
 class ACE_Export ACE_Task_Base : public ACE_Service_Object
 {
 public:
-  ACE_Task_Base &operator= (const ACE_Task_Base &) = delete;
-  ACE_Task_Base (const ACE_Task_Base &) = delete;
+  ACE_Task_Base &operator= (ACE_Task_Base const &) = delete;
+  ACE_Task_Base (ACE_Task_Base const &) = delete;
   ACE_Task_Base (ACE_Thread_Manager * = nullptr);
   ~ACE_Task_Base () override;
   ACE_Task_Base (ACE_Task_Base &&) = delete;
@@ -174,7 +174,7 @@ public:
                         void *stack[] = nullptr,
                         size_t stack_size[] = nullptr,
                         ACE_thread_t thread_ids[] = nullptr,
-                        char const* thr_name[] = nullptr);
+                        char const *thr_name[] = nullptr);
 
   /**
    * Block until there are no more threads running in this task.
@@ -212,10 +212,10 @@ public:
   void thr_mgr (ACE_Thread_Manager *);
 
   /// True if queue is a reader, else false.
-  int is_reader () const;
+  bool is_reader () const;
 
   /// True if queue is a writer, else false.
-  int is_writer () const;
+  bool is_writer () const;
 
   /**
    * Returns the number of threads currently running within a task.
@@ -265,7 +265,7 @@ protected:
   u_long flags_ {};
 
   /// This maintains the group id of the Task.
-  int grp_id_;
+  int grp_id_ {-1};
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   /// Protect the state of a Task during concurrent operations, but
@@ -274,7 +274,7 @@ protected:
 #endif /* ACE_MT_SAFE */
 
   /// Holds the thread ID of the last thread to exit svc() in this object.
-  ACE_thread_t  last_thread_id_ {};
+  ACE_thread_t last_thread_id_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

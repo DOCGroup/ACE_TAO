@@ -18,7 +18,7 @@
 #include "tao/Basic_Types.h"
 #include "tao/GIOPC.h"
 
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Intrusive_Auto_Ptr.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -52,7 +52,8 @@ public:
   TAO_Reply_Dispatcher &operator= (TAO_Reply_Dispatcher const &) = delete;
   TAO_Reply_Dispatcher (TAO_Reply_Dispatcher &&) = delete;
   TAO_Reply_Dispatcher &operator= (TAO_Reply_Dispatcher &&) = delete;
-  TAO_Reply_Dispatcher (ACE_Allocator *allocator = nullptr);
+  explicit TAO_Reply_Dispatcher (ACE_Allocator *allocator = nullptr);
+
   virtual ~TAO_Reply_Dispatcher ();
 
   /**

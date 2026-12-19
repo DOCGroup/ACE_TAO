@@ -20,9 +20,9 @@ Notifier_Handler::close ()
 void
 Notifier_Handler::shutdown ()
 {
-  ACE_ASSERT (this->shutdowncallback != 0);
+  ACE_ASSERT (this->shutdowncallback_ != nullptr);
 
-  this->shutdowncallback->close ();
+  this->shutdowncallback_->close ();
 }
 
 int
@@ -36,7 +36,7 @@ Notifier_Handler::run ()
 }
 
 ACE_Reactor *
-Notifier_Handler::reactor()
+Notifier_Handler::reactor () const
 {
   // @@ Please see if there's a way to get to the Reactor without
   // using the TAO_ORB_Core_instance().
@@ -44,7 +44,7 @@ Notifier_Handler::reactor()
 }
 
 Event_Comm::Notifier *
-Notifier_Handler::notifier ()
+Notifier_Handler::notifier () const
 {
   return this->notifier_;
 }
@@ -62,10 +62,10 @@ Notifier_Handler::notifier (Event_Comm::Notifier *notifier)
 int
 Notifier_Handler::init (int argc,
                         ACE_TCHAR *argv[],
-                        ShutdownCallback* _shutdowncallback)
+                        ShutdownCallback *shutdown_callback)
 {
   // set the callback
- shutdowncallback = _shutdowncallback;
+ this->shutdowncallback_ = shutdown_callback;
 
  try
     {

@@ -1,5 +1,6 @@
-#include <memory>
 #if defined (ACE_WIN32)
+
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 

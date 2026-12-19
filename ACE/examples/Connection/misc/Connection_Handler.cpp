@@ -16,6 +16,7 @@
 #include "ace/Sig_Adapter.h"
 
 #include "Connection_Handler.h"
+
 #include <memory>
 
 static void
@@ -77,7 +78,7 @@ Connection_Handler::svc ()
     }
   // Schedule a timer.
   else if (this->reactor ()->schedule_timer (this,
-                                             (const void *) this,
+                                             this,
                                              ACE_Time_Value (2),
                                              ACE_Time_Value (2)) == -1)
     {
@@ -126,11 +127,13 @@ Connection_Handler::handle_close (ACE_HANDLE,
 int
 Connection_Handler::handle_input (ACE_HANDLE)
 {
-  char buf[BUFSIZ];
+  char buf[BUFSIZ + 1] {};
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) handle_input\n")));
 
-  switch (this->peer ().recv (buf, sizeof buf))
+  ssize_t const n = this->peer ().recv (buf, sizeof buf - 1);
+
+  switch (n)
     {
     case -1:
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -143,6 +146,7 @@ Connection_Handler::handle_input (ACE_HANDLE)
                          this->get_handle ()),
                         -1);
     default:
+      buf[n] = '\0';
       if (buf[0] == static_cast<char> (EOF))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -228,7 +232,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Perform connection service until we receive SIGINT.
 
-  while (ACE_Reactor::event_loop_done() == 0)
+  while (!ACE_Reactor::event_loop_done ())
     {
       ACE_Reactor::run_event_loop ();
     }

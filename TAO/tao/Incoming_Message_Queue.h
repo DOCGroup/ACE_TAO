@@ -46,7 +46,8 @@ class TAO_Export TAO_Incoming_Message_Queue
 {
 public:
   TAO_Incoming_Message_Queue () = delete;
-  TAO_Incoming_Message_Queue (TAO_ORB_Core *orb_core);
+  explicit TAO_Incoming_Message_Queue (TAO_ORB_Core *orb_core);
+
   ~TAO_Incoming_Message_Queue ();
   TAO_Incoming_Message_Queue (TAO_Incoming_Message_Queue const &) = delete;
   TAO_Incoming_Message_Queue &operator= (TAO_Incoming_Message_Queue const &) = delete;
@@ -77,14 +78,14 @@ private:
   /// The size of the queue
   CORBA::ULong size_ {};
 
-  /// Copy of our ORB Core
+  /// Non-owning pointer to the ORB Core.
   TAO_ORB_Core *orb_core_;
 };
 
 /// Constant value indicating that the correct value is unknown yet,
 /// probably parsing the header failed due to insufficient data in buffer.
 /// Equivalent to MAX_SIZE_T.
-constexpr size_t TAO_MISSING_DATA_UNDEFINED = ~static_cast<size_t> (0);
+inline constexpr size_t TAO_MISSING_DATA_UNDEFINED = ~static_cast<size_t> (0);
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

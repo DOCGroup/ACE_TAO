@@ -9,8 +9,6 @@
 #include    "CCSC.h"        // ORB-specific
 #include    <iostream>
 
-using namespace std;
-
 // This inserter may or may not be needed for your ORB.
 #if !defined (GEN_OSTREAM_OPS)
 
@@ -20,28 +18,28 @@ operator<< (std::ostream& os, CCS::Thermometer_ptr t)
 {
     // Check for nil.
     if (CORBA::is_nil (t)) {
-        os << "Cannot show state for nil reference." << endl;
+        os << "Cannot show state for nil reference." << std::endl;
         return os;
     }
 
     // Try to narrow and print what kind of device it is.
     CCS::Thermostat_var tmstat = CCS::Thermostat::_narrow (t);
     os << (CORBA::is_nil (tmstat.in ()) ? "Thermometer:" : "Thermostat:")
-       << endl;
+       << std::endl;
 
     // Show attribute values.
     CCS::ModelType_var model = t->model ();
     CCS::LocType_var location = t->location ();
-    os << "\tAsset number: " << t->asset_num() << endl;
-    os << "\tModel       : " << model.in() << endl;
+    os << "\tAsset number: " << t->asset_num () << std::endl;
+    os << "\tModel       : " << model.in() << std::endl;
 
-    os << "\tLocation    : " << location.in() << endl;
-    os << "\tTemperature : " << t->temperature() << endl;
+    os << "\tLocation    : " << location.in() << std::endl;
+    os << "\tTemperature : " << t->temperature () << std::endl;
 
     // If device is a thermostat, show nominal temperature.
     if (!CORBA::is_nil (tmstat.in ()))
     {
-        os << "\tNominal temp: " << tmstat->get_nominal() << endl;
+      os << "\tNominal temp: " << tmstat->get_nominal () << std::endl;
     }
     return os;
 }
@@ -51,11 +49,11 @@ operator<< (std::ostream& os, CCS::Thermometer_ptr t)
 static std::ostream &
 operator<< (std::ostream& os, CCS::Thermostat::BtData const& btd)
 {
-    os << "CCS::Thermostat::BtData details:" << endl;
-    os << "\trequested    : " << btd.requested << endl;
-    os << "\tmin_permitted: " << btd.min_permitted << endl;
-    os << "\tmax_permitted: " << btd.max_permitted << endl;
-    os << "\terror_msg    : " << btd.error_msg << endl;
+    os << "CCS::Thermostat::BtData details:" << std::endl;
+    os << "\trequested    : " << btd.requested << std::endl;
+    os << "\tmin_permitted: " << btd.min_permitted << std::endl;
+    os << "\tmax_permitted: " << btd.max_permitted << std::endl;
+    os << "\terror_msg    : " << btd.error_msg << std::endl;
     return os;
 }
 
@@ -65,10 +63,10 @@ operator<< (std::ostream& os, CCS::Thermostat::BtData const& btd)
 static std::ostream &
 operator<< (std::ostream& os, CCS::Controller::EChange const& ec)
 {
-    for (CORBA::ULong i = 0; i < ec.errors.length(); i++) {
-        os << "Change failed:" << endl;
+    for (CORBA::ULong i {}; i < ec.errors.length (); ++i) {
+        os << "Change failed:" << std::endl;
         os << ec.errors[i].tmstat_ref.in(); // Overloaded <<
-        os << ec.errors[i].info << endl;    // Overloaded <<
+        os << ec.errors[i].info << std::endl;    // Overloaded <<
     }
     return os;
 }
@@ -105,14 +103,16 @@ static void
 set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
 {
     if (CORBA::is_nil (tmstat))  // Don't call via nil reference
-        return;
+        {
+            return;
+        }
 
-    CCS::AssetType anum = tmstat->asset_num();
+    CCS::AssetType const anum = tmstat->asset_num ();
     try
     {
       std::cout << "Setting thermostat " << anum
                 << " to " << new_temp << " degrees." << std::endl;
-      CCS::TempType old_nominal = tmstat->set_nominal(new_temp);
+      CCS::TempType const old_nominal = tmstat->set_nominal (new_temp);
       std::cout << "Old nominal temperature was: "
                 << old_nominal << std::endl;
         std::cout << "New nominal temperature is: "
@@ -137,7 +137,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         if (argc != 2)
         {
             std::cerr << "Usage: client IOR_string" << std::endl;
-            throw 0;
+            return 1;
         }
 
         // Get controller reference from argv
@@ -146,7 +146,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         if (CORBA::is_nil (obj.in ()))
         {
             std::cerr << "Nil controller reference" << std::endl;
-            throw 0;
+            return 1;
         }
 
         // Try to narrow to CCS::Controller.
@@ -160,19 +160,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             std::cerr << "Cannot narrow controller reference: "
                       << se
                       << std::endl;
-            throw 0;
+            return 1;
         }
         if (CORBA::is_nil (ctrl.in ()))
         {
             std::cerr << "Wrong type for controller ref." << std::endl;
-            throw 0;
+            return 1;
         }
 
         // Get list of devices
         CCS::Controller::ThermometerSeq_var list = ctrl->list();
 
         // Show number of devices.
-        CORBA::ULong len = list->length();
+        CORBA::ULong const len = list->length ();
         std::cout << "Controller has " << len << " device";
         if (len != 1)
         {
@@ -183,30 +183,30 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // If there are no devices at all, we are finished.
         if (len == 0)
         {
-            return 0;
+          return 0;
         }
 
         // Show details for each device.
-        for (CORBA::ULong i = 0; i < list->length(); i++)
+        for (CORBA::ULong i {}; i < list->length (); ++i)
           std::cout << list[i].in();
         std::cout << std::endl;
 
         // Change the location of first device in the list
-        CCS::AssetType anum = list[(CORBA::ULong) 0]->asset_num();
+        CCS::AssetType const anum = list[0]->asset_num ();
         std::cout << "Changing location of device "
                   << anum << "." << std::endl;
-        list[(CORBA::ULong) 0]->location("Earth");
+        list[0]->location ("Earth");
         // Check that the location was updated
         std::cout << "New details for device "
                   << anum << " are:" << std::endl;
-        CCS::Thermometer_ptr tx = list[0u];
+        CCS::Thermometer_ptr tx = list[0];
         std::cout << tx << std::endl;
 
         // Find first thermostat in list.
         CCS::Thermostat_var tmstat;
-        for (   CORBA::ULong j = 0;
-                j < list->length () && CORBA::is_nil (tmstat.in ());
-                j++)
+        for (CORBA::ULong j {};
+             j < list->length () && CORBA::is_nil (tmstat.in ());
+             ++j)
         {
             tmstat = CCS::Thermostat::_narrow (list[j]);
         }
@@ -239,7 +239,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ctrl->find (ss);
 
         // Show the devices found in that room.
-        for (CORBA::ULong k = 0; k < ss.length(); k++)
+        for (CORBA::ULong k {}; k < ss.length (); ++k)
           std::cout << ss[k].device.in();      // Overloaded <<
         std::cout << std::endl;
 
@@ -248,14 +248,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // containing only thermostats.
         std::cout << "Increasing thermostats by 40 degrees." << std::endl;
         CCS::Controller::ThermostatSeq tss;
-        for (CORBA::ULong l = 0; l < list->length(); l++)
+        for (CORBA::ULong l {}; l < list->length (); ++l)
         {
             tmstat = CCS::Thermostat::_narrow (list[l]);
             if (CORBA::is_nil (tmstat.in ()))
-                continue;                   // Skip thermometers
-            len = tss.length();
-            tss.length(len + 1);
-            tss[len] = tmstat;
+            {
+              continue;                   // Skip thermometers
+            }
+            CORBA::ULong const thermostat_count = tss.length ();
+            tss.length (thermostat_count + 1);
+            tss[thermostat_count] = tmstat;
         }
 
         // Try to change all thermostats.

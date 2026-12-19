@@ -11,11 +11,18 @@
 class Callback : public ACE_Log_Msg_Callback
 {
 public:
+  Callback () = default;
+  Callback (Callback const &) = delete;
+  Callback (Callback &&) = delete;
+  Callback &operator= (Callback const &) = delete;
+  Callback &operator= (Callback &&) = delete;
+
   void log (ACE_Log_Record &log_record) override
     {
       cerr << "Log Message Received:" << endl;
       unsigned long const msg_severity = log_record.type ();
-      ACE_Log_Priority const prio = static_cast<ACE_Log_Priority> (msg_severity);
+      ACE_Log_Priority const prio =
+        static_cast<ACE_Log_Priority> (msg_severity);
       ACE_TCHAR const *prio_name =
         ACE_Log_Record::priority_name (prio);
       cerr << "\tType:        "

@@ -13,6 +13,7 @@
 #include "ace/Object_Manager.h"
 #include "tao/debug.h"
 #include "ace/os_include/os_typeinfo.h"
+
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -69,8 +70,10 @@ TAO_Singleton<TYPE, ACE_LOCK>::instance ()
           // instantiation.
           static ACE_LOCK *lock {};
           if (ACE_Object_Manager::get_singleton_lock (lock) != 0)
-            // Failed to acquire the lock!
-            return nullptr;
+            {
+              // Failed to acquire the lock!
+              return nullptr;
+            }
 
           ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
 
@@ -164,8 +167,10 @@ TAO_TSS_Singleton<TYPE, ACE_LOCK>::instance ()
           // instantiation.
           static ACE_LOCK *lock {};
           if (ACE_Object_Manager::get_singleton_lock (lock) != 0)
-            // Failed to acquire the lock!
-            return nullptr;
+            {
+              // Failed to acquire the lock!
+              return nullptr;
+            }
 
           ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *lock, nullptr);
 

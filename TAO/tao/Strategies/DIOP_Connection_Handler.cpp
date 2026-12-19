@@ -19,12 +19,13 @@
 
 #include "ace/os_include/netinet/os_tcp.h"
 #include "ace/os_include/os_netdb.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_DIOP_Connection_Handler::TAO_DIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_DIOP_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_DIOP_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr),
     dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2)
 {
@@ -33,7 +34,7 @@ TAO_DIOP_Connection_Handler::TAO_DIOP_Connection_Handler (ACE_Thread_Manager *t)
   // Creation_Strategy requires a constructor with that signature, we
   // don't use that implementation, but some (most?) compilers
   // instantiate it anyway.
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
 }
 
 TAO_DIOP_Connection_Handler::TAO_DIOP_Connection_Handler (TAO_ORB_Core *orb_core)
@@ -155,7 +156,7 @@ TAO_DIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IPV6,
             IPV6_UNICAST_HOPS,
-            (void *) std::addressof (hop_limit),
+            std::addressof (hop_limit),
             sizeof (hop_limit));
         }
       else
@@ -171,7 +172,7 @@ TAO_DIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IP,
             IP_TTL,
-            (void *) std::addressof (hop_limit),
+            std::addressof (hop_limit),
             sizeof (hop_limit));
         }
 
@@ -334,7 +335,7 @@ TAO_DIOP_Connection_Handler::release_os_resources ()
 int
 TAO_DIOP_Connection_Handler::add_transport_to_cache ()
 {
-  ACE_INET_Addr addr;
+  ACE_INET_Addr const addr;
 
   // This function is called by the acceptor to add this
   // transport to the transport cache.  This is really
@@ -380,17 +381,17 @@ TAO_DIOP_Connection_Handler::set_tos (int tos)
           return 0;
         }
 # else /* !IPV6_TCLASS */
-        result = this->peer ().set_option (IPPROTO_IPV6,
-                                           IPV6_TCLASS,
-                                           (int *) &tos ,
-                                           static_cast<int> (sizeof (tos)));
+        {
+          result = this->peer ().set_option (IPPROTO_IPV6,
+                                             IPV6_TCLASS, &tos, static_cast<int> (sizeof (tos)));
+        }
       else
 # endif /* IPV6_TCLASS */
 #endif /* ACE_HAS_IPV6 */
-      result = this->peer ().set_option (IPPROTO_IP,
-                                         IP_TOS,
-                                         (int *) &tos ,
-                                         static_cast<int> (sizeof (tos)));
+        {
+          result = this->peer ().set_option (IPPROTO_IP,
+                                             IP_TOS, &tos, static_cast<int> (sizeof (tos)));
+        }
 
       if (TAO_debug_level)
         {

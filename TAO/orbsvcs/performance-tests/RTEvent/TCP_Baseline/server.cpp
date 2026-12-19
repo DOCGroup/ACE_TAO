@@ -9,8 +9,8 @@
 #include "ace/TP_Reactor.h"
 #include "ace/Get_Opt.h"
 
-int use_rt   = 0;
-int nthreads = 1;
+bool use_rt {};
+int nthreads {1};
 ACE_TCHAR const * hi_endpoint = ACE_TEXT ("localhost:12345");
 ACE_TCHAR const * lo_endpoint = ACE_TEXT ("localhost:23456");
 
@@ -20,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[]);
 class Task : public ACE_Task_Base
 {
 public:
-  Task (ACE_TCHAR const *endpoint);
+  explicit Task (ACE_TCHAR const *endpoint);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -62,7 +62,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 class Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
-  Svc_Handler(ACE_Reactor * reactor = nullptr);
+  explicit Svc_Handler (ACE_Reactor *reactor = nullptr);
   Svc_Handler (Svc_Handler const &) = delete;
   Svc_Handler (Svc_Handler &&) = delete;
   Svc_Handler &operator= (Svc_Handler const &) = delete;
@@ -86,7 +86,7 @@ Svc_Handler::handle_input(ACE_HANDLE h)
   size_t const bufsize = BUFSIZ;
   char buf[bufsize];
 
-  while(1)
+  while (true)
     {
       ssize_t n = this->peer().recv(buf, bufsize);
       if (n == 0) {
@@ -186,7 +186,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'r':
-        use_rt = 1;
+        use_rt = true;
         break;
 
       case '?':

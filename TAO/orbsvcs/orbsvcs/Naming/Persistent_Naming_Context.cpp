@@ -1,10 +1,11 @@
 #include "orbsvcs/Naming/Persistent_Naming_Context.h"
-#include <cstring>
 #include "orbsvcs/Naming/Persistent_Context_Index.h"
 #include "orbsvcs/Naming/Bindings_Iterator_T.h"
 #include "ace/OS_NS_stdio.h"
 
+#include <cstring>
 #include <memory>
+#include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -23,7 +24,7 @@ TAO_Persistent_Bindings_Map::unbind (char const *id, char const *kind)
       // this assumes that the "ref" pointer comes first and that
       // the ref, id and kind are contiguously allocated (see
       // shared_bind() for details).
-      this->allocator_->free ((void *) (entry.ref_));
+      this->allocator_->free (const_cast<char *> (entry.ref_));
       return 0;
     }
 }
@@ -175,9 +176,9 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
       char * ref_ptr = ptr;
       char * id_ptr =  ptr + ref_len;
       char * kind_ptr = ptr + ref_len + id_len;
-      ACE_OS::strcpy (ref_ptr, ref.in ());
-      ACE_OS::strcpy (id_ptr, id);
-      ACE_OS::strcpy (kind_ptr, kind);
+      std::strcpy (ref_ptr, ref.in ());
+      std::strcpy (id_ptr, id);
+      std::strcpy (kind_ptr, kind);
 
       TAO_Persistent_ExtId new_name (id_ptr, kind_ptr);
       TAO_Persistent_IntId new_entry (ref_ptr, type);
@@ -193,7 +194,7 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
             {
               // Entry already existed so bind failed. Free our
               // dynamically allocated  memory.
-              this->allocator_->free ((void *) ptr);
+              this->allocator_->free (ptr);
               return result;
             }
         }
@@ -225,7 +226,7 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
               // Note, this assumes that the "ref" pointer comes
               // first, and that the id, kind, and ref are contiguously
               // allocated (see beginning of this method for details).
-              this->allocator_->free ((void *) old_entry.ref_);
+              this->allocator_->free (const_cast<char *> (old_entry.ref_));
             }
         }
 
@@ -233,7 +234,7 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
       // if necessary.
       if (result < 0)
         {
-          this->allocator_->free ((void *) ptr);
+          this->allocator_->free (ptr);
         }
 
       else
@@ -291,8 +292,10 @@ TAO_Persistent_Naming_Context::~TAO_Persistent_Naming_Context ()
       persistent_context_->destroy ();
     }
   else if (this->destroyed_ == 1)
-    // Remove the underlying data structure from persistent storage.
-    persistent_context_->destroy ();
+    {
+      // Remove the underlying data structure from persistent storage.
+      persistent_context_->destroy ();
+    }
 }
 
 void
@@ -350,12 +353,12 @@ TAO_Persistent_Naming_Context::make_new_context (PortableServer::POA_ptr poa,
                     TAO_Naming_Context (context_impl),
                     CORBA::NO_MEMORY ());
 
+  // Transfer ownership to TAO_Naming_Context after it was constructed.
+  temp.release ();
+
   // Let <implementation> know about it's <interface>.
   context_impl->interface (context);
 
-  // Release unique pointer, and start using reference counting to
-  // control our servant.
-  temp.release ();
   PortableServer::ServantBase_var s = context;
 
   // Register the new context with the POA.
@@ -466,7 +469,7 @@ TAO_Persistent_Naming_Context::list (CORBA::ULong how_many,
                              this->lock_,
                              CORBA::INTERNAL ());
 
-    for (CORBA::ULong i = 0; i < n; i++)
+    for (CORBA::ULong i {}; i < n; ++i)
       {
         hash_iter->next (hash_entry);
         hash_iter->advance ();
@@ -489,12 +492,10 @@ TAO_Persistent_Naming_Context::list (CORBA::ULong how_many,
     {
       // Create a BindingIterator for return.
       ACE_NEW_THROW_EX (bind_iter,
-                        ITER_SERVANT (this, hash_iter, this->poa_.in ()),
+                        ITER_SERVANT (this, std::move (temp), this->poa_.in ()),
                         CORBA::NO_MEMORY ());
 
-      // Release <hash_iter> from unique pointer, and start using the
-      // reference counting to control our servant.
-      temp.release ();
+      // Start using reference counting to control our servant.
       PortableServer::ServantBase_var iter = bind_iter;
 
       // Increment reference count on this Naming Context, so it doesn't get

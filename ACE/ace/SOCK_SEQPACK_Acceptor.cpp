@@ -84,8 +84,10 @@ ACE_SOCK_SEQPACK_Acceptor::shared_accept_finish (ACE_SOCK_SEQPACK_Association ne
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   if (reset_new_handle)
-    // Reset the event association inherited by the new handle.
-    ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    {
+      // Reset the event association inherited by the new handle.
+      ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    }
 #else
   ACE_UNUSED_ARG (reset_new_handle);
 #endif /* ACE_WIN32 */
@@ -126,9 +128,11 @@ ACE_SOCK_SEQPACK_Acceptor::accept (ACE_SOCK_SEQPACK_Association &new_association
         }
 
       do
-        new_association.set_handle (ACE_OS::accept (this->get_handle (),
-                                               addr,
-                                               len_ptr));
+        {
+          new_association.set_handle (ACE_OS::accept (this->get_handle (),
+                                                      addr,
+                                                      len_ptr));
+        }
       while (new_association.get_handle () == ACE_INVALID_HANDLE
              && restart != 0
              && errno == EINTR
@@ -371,9 +375,6 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
                                       num_addresses);
 
 #if defined (ACE_HAS_LKSCTP)
-
-              sockaddr_in *local_sockaddr {};
-
               // bind the primary first
               if (ACE_OS::bind (this->get_handle (),
                                 reinterpret_cast<sockaddr *> (&(local_inet_addrs[0])),
@@ -385,17 +386,18 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
               // do we need to bind multiple addresses?
               if (num_addresses > 1)
               {
+                sockaddr_in *local_sockaddr {};
                 ACE_NEW_NORETURN(local_sockaddr,
                                sockaddr_in[num_addresses - 1]);
 
                 // all of the secondary addresses need the local port set
-                for (size_t i = 1; i < num_addresses; i++)
+                for (size_t i = 1; i < num_addresses; ++i)
                 {
                   local_inet_addrs[i].sin_port = local_inet_addrs[0].sin_port;
                 }
 
                 // copy only the sockaddrs that we need to bindx
-                for (size_t i = 0; i < num_addresses - 1; i++)
+                for (size_t i = 0; i < num_addresses - 1; ++i)
                 {
                   ACE_OS::memcpy(&(local_sockaddr[i]), &(local_inet_addrs[i + 1]), sizeof(sockaddr_in));
                 }
@@ -474,7 +476,9 @@ ACE_SOCK_SEQPACK_Acceptor::open (ACE_Addr const &local_sap,
                       g,
                       flags,
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return this->shared_open (local_sap, protocol_family, backlog);
@@ -501,8 +505,8 @@ ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (ACE_Addr const &local_sap,
                   protocol) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_SEQPACK_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_SEQPACK_Acceptor")));
     }
 }
 
@@ -538,7 +542,9 @@ ACE_SOCK_SEQPACK_Acceptor::open (ACE_Addr const &local_sap,
                       protocol_family,
                       protocol,
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return this->shared_open (local_sap,
@@ -579,7 +585,9 @@ ACE_SOCK_SEQPACK_Acceptor::open (ACE_Multihomed_INET_Addr const &local_sap,
                       protocol_family,
                       protocol,
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return this->shared_open (local_sap,
@@ -604,8 +612,8 @@ ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (ACE_Addr const &local_sap,
                   protocol) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_SEQPACK_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_SEQPACK_Acceptor")));
     }
 }
 
@@ -625,8 +633,8 @@ ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (ACE_Multihomed_INET_Addr c
                   protocol) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_SEQPACK_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_SEQPACK_Acceptor")));
     }
 }
 

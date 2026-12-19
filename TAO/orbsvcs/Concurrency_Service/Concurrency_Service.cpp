@@ -15,6 +15,8 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
+#include <memory>
+
 Concurrency_Service::Concurrency_Service ()
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
@@ -41,29 +43,31 @@ Concurrency_Service::parse_args (int argc, ACE_TCHAR **argv)
   int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'd': // debug flag
-        ++TAO_debug_level;
-        break;
-      case 'o': // output the IOR to a file
-        this->ior_file_name_ = get_opts.opt_arg ();
-        break;
-      case 'p':
-        this->pid_file_name_ = get_opts.opt_arg ();
-        break;
-      case 's':
-        this->use_naming_service_ = false;
-        break;
-      default:
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT("usage:  %s")
-                           ACE_TEXT(" [-d]")
-                           ACE_TEXT(" [-o] <ior_output_file>")
-                           ACE_TEXT("\n"),
-                           argv[0]),
-                           1);
-      }
+    {
+      switch (c)
+        {
+        case 'd': // debug flag
+          ++TAO_debug_level;
+          break;
+        case 'o': // output the IOR to a file
+          this->options_.ior_file_name = get_opts.opt_arg ();
+          break;
+        case 'p':
+          this->options_.pid_file_name = get_opts.opt_arg ();
+          break;
+        case 's':
+          this->options_.use_naming_service = false;
+          break;
+        default:
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT("usage:  %s")
+                                 ACE_TEXT(" [-d]")
+                                 ACE_TEXT(" [-o] <ior_output_file>")
+                                 ACE_TEXT("\n"),
+                                 argv[0]),
+                                1);
+        }
+    }
   // Indicates successful persing of command line.
   return 0;
 }
@@ -89,16 +93,16 @@ Concurrency_Service::init (int argc,
                                          "child_poa") == -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("%p\n"),
-                         ACE_TEXT("init_child_poa")),
-                        -1);
+                             ACE_TEXT("%p\n"),
+                             ACE_TEXT("init_child_poa")),
+                            -1);
     }
 
   if (this->parse_args (command_line.get_argc (), command_line.get_TCHAR_argv ()) != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("Could not parse command line\n")),
-                       -1);
+                             ACE_TEXT("Could not parse command line\n")),
+                            -1);
     }
   CORBA::String_var str =
     this->orb_manager_.activate (this->my_concurrency_server_.GetLockSetFactory ());
@@ -106,34 +110,49 @@ Concurrency_Service::init (int argc,
               "The IOR is: <%C>\n",
               str.in ()));
 
-  if (this->ior_file_name_ != nullptr)
+  if (this->options_.ior_file_name != nullptr)
     {
-      FILE *iorf = ACE_OS::fopen (ior_file_name_, ACE_TEXT("w"));
+      std::unique_ptr<FILE, int (*) (FILE *)> iorf (
+        ACE_OS::fopen (this->options_.ior_file_name, ACE_TEXT("w")), ACE_OS::fclose);
       if (iorf == nullptr)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             ior_file_name_),
-                            -1);
+                                 ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                                 this->options_.ior_file_name), -1);
         }
 
-      ACE_OS::fprintf (iorf, "%s\n", str.in ());
-      ACE_OS::fclose (iorf);
-    }
-
-  if (this->pid_file_name_ != nullptr)
-    {
-      FILE *pidf = ACE_OS::fopen (pid_file_name_, ACE_TEXT("w"));
-      if (pidf != nullptr)
+      int const write_result = ACE_OS::fprintf (iorf.get (), "%s\n", str.in ());
+      int const close_result = ACE_OS::fclose (iorf.release ());
+      if (write_result < 0 || close_result != 0)
         {
-          ACE_OS::fprintf (pidf,
-                           "%ld\n",
-                           static_cast<long> (ACE_OS::getpid ()));
-          ACE_OS::fclose (pidf);
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot write IOR file: %s\n"),
+                                 this->options_.ior_file_name), -1);
         }
     }
 
-  if (this->use_naming_service_)
+  if (this->options_.pid_file_name != nullptr)
+    {
+      std::unique_ptr<FILE, int (*) (FILE *)> pidf (
+        ACE_OS::fopen (this->options_.pid_file_name, ACE_TEXT("w")), ACE_OS::fclose);
+      if (pidf == nullptr)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot open PID file: %s\n"),
+                                 this->options_.pid_file_name), -1);
+        }
+      int const write_result = ACE_OS::fprintf (pidf.get (), "%ld\n",
+                                                static_cast<long> (ACE_OS::getpid ()));
+      int const close_result = ACE_OS::fclose (pidf.release ());
+      if (write_result < 0 || close_result != 0)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Cannot write PID file: %s\n"),
+                                 this->options_.pid_file_name), -1);
+        }
+    }
+
+  if (this->options_.use_naming_service)
   {
     return this->init_naming_service ();
   }
@@ -146,8 +165,6 @@ Concurrency_Service::init_naming_service ()
 {
   ORBSVCS_DEBUG ((LM_DEBUG, "Concurrency_Service::init_naming_service (...)\n"));
   CORBA::ORB_var orb;
-  PortableServer::POA_var child_poa;
-
   orb = this->orb_manager_.orb ();
 
   int const result = this->naming_client_.init (orb.in ());
@@ -186,8 +203,8 @@ Concurrency_Service::run ()
   if (retval == -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                        "Concurrency_Service::run"),
-                       -1);
+                             "Concurrency_Service::run"),
+                            -1);
     }
   return 0;
 }

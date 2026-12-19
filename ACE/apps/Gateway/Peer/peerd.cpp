@@ -17,7 +17,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (ACE_OS::access (ACE_DEFAULT_SVC_CONF, F_OK) != 0)
     {
       // Use static linking.
-      ACE_Service_Object_Ptr sp = ACE_SVC_INVOKE (Peer_Factory);
+      ACE_Service_Object_Ptr const sp (ACE_SVC_INVOKE (Peer_Factory));
 
       if (sp->init (argc - 1, argv + 1) == -1)
         {
@@ -45,11 +45,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
       else // Use dynamic linking.
-
-        // Run forever, performing the configured services until we
-        // are shut down by a signal (e.g., SIGINT or SIGQUIT).
-
         {
+          // Run forever, performing the configured services until we
+          // are shut down by a signal (e.g., SIGINT or SIGQUIT).
           ACE_Reactor::instance ()->run_reactor_event_loop ();
         }
     }

@@ -4,19 +4,17 @@
 
 #include "ace/Get_Opt.h"
 
-#include <algorithm>
-#include <functional>
-
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+#include <array>
+#include <string>
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], std::basic_string<ACE_TCHAR> &ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c {};
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'k':
         ior = get_opts.opt_arg ();
@@ -37,16 +35,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-template <typename T> void dump (T *); // Forward declaration.
-
 template <typename T>
 void
 perform_invocation (Test::Hello_ptr hello,
                     CORBA::Any const & the_any)
 {
-  // Execute more than once to help verify that mutable recursive
-  // TypeCode state is managed correctly.
-  for (unsigned int n = 0; n < 2; ++n)
+  constexpr unsigned int invocation_count = 2;
+  for (unsigned int n {}; n < invocation_count; ++n)
     {
       CORBA::Any_var my_any =
         hello->get_any (the_any);
@@ -100,10 +95,10 @@ recursive_typecode_test (CORBA::ORB_ptr /* orb */, Test::Hello_ptr hello)
   comp.attRefName = "comp1";
   comp.attRefQualifier = "compQ";
 
-  Test::MyAttRef::MyAttRefValue::_compValue_seq compSeq(1);
-  compSeq.length(1);
-  compSeq[0]=attr2;
-  comp.attRefValue.compValue(compSeq);
+  Test::MyAttRef::MyAttRefValue::_compValue_seq comp_seq (1);
+  comp_seq.length (1);
+  comp_seq[0] = attr2;
+  comp.attRefValue.compValue (comp_seq);
 
   Test::MyAttRef inti;
   inti.attRefName = "intval";
@@ -143,10 +138,10 @@ nested_recursive_typecode_test (CORBA::ORB_ptr /* orb */, Test::Hello_ptr hello)
   comp.attRefName = "comp1";
   comp.attRefQualifier = "compQ";
 
-  Test::MyAttRef::MyAttRefValue::_compValue_seq compSeq(1);
-  compSeq.length(1);
-  compSeq[0]=attr2;
-  comp.attRefValue.compValue(compSeq);
+  Test::MyAttRef::MyAttRefValue::_compValue_seq comp_seq (1);
+  comp_seq.length (1);
+  comp_seq[0] = attr2;
+  comp.attRefValue.compValue (comp_seq);
 
   Test::MyAttRef inti;
   inti.attRefName = "intval";
@@ -170,28 +165,32 @@ nested_recursive_typecode_test (CORBA::ORB_ptr /* orb */, Test::Hello_ptr hello)
  * Test method invocation functor.
  */
 template <typename T>
-struct Caller : public std::function<void(T)>
+struct Caller
 {
-  Caller (CORBA::ORB_ptr o, Test::Hello_ptr h)
+  explicit Caller (CORBA::ORB_ptr const o, Test::Hello_ptr const h)
     : orb (CORBA::ORB::_duplicate (o))
     , hello (Test::Hello::_duplicate (h))
-    , success (true)
+    , success {true}
   {
   }
 
+  Caller (Caller const &) = delete;
+  Caller (Caller &&) = delete;
+  Caller &operator= (Caller const &) = delete;
+  Caller &operator= (Caller &&) = delete;
+
   /// Function call operator overload.
-  void operator() (T f)
+  void operator() (T const f)
   {
     try
       {
-        f (orb.in (),
-           hello.in ());
+        f (this->orb.in (), this->hello.in ());
       }
     catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Exception thrown:");
 
-        success = false;
+        this->success = false;
       }
   }
 
@@ -205,46 +204,38 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
-      if (parse_args (argc, argv) != 0)
+      std::basic_string<ACE_TCHAR> ior {ACE_TEXT ("file://test.ior")};
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp =
+        orb->string_to_object (ior.c_str ());
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::Hello reference <%s>\n",
-                             ior),
+                             ior.c_str ()),
                             1);
         }
 
       using test_func = void (*) (CORBA::ORB_ptr, Test::Hello_ptr);
+      std::array<test_func, 2> const tests {{
+        recursive_typecode_test,
+        nested_recursive_typecode_test
+      }};
 
-      static test_func const tests[] =
-        {
-          recursive_typecode_test,
-          nested_recursive_typecode_test
-        };
+      Caller<test_func> caller (orb.in (), hello.in ());
+      for (test_func const test : tests)
+        caller (test);
 
-      static size_t const test_count = sizeof (tests) / sizeof (test_func);
-
-      // Have some fun with the STL.  :-)
-      Caller<test_func> c =
-        std::for_each (tests,
-                       tests + test_count,
-                       Caller<test_func> (orb.in (),
-                                          hello.in ()));
-
-      if (!c.success)
+      if (!caller.success)
       {
         throw Test::Recursive_Type_In_Any_Test_Failed ();
       }

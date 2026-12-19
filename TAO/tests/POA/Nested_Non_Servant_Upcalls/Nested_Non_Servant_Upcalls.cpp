@@ -11,13 +11,14 @@
 #include "ace/Task.h"
 #include "ace/Auto_Event.h"
 #include "tao/PortableServer/ServantActivatorC.h"
+
 #include <memory>
 
 class test_i :
   public virtual POA_test
 {
 public:
-  test_i (PortableServer::POA_ptr poa);
+  explicit test_i (PortableServer::POA_ptr poa);
   ~test_i () override;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
@@ -78,13 +79,11 @@ Object_Activator::svc ()
 {
   try
     {
-      test_i *servant =
-        new test_i (this->poa_.in ());
-
-      PortableServer::ServantBase_var safe_servant (servant);
+      PortableServer::ServantBase_var safe_servant (
+        new test_i (this->poa_.in ()));
 
       PortableServer::ObjectId_var id =
-        this->poa_->activate_object (servant);
+        this->poa_->activate_object (safe_servant.in ());
 
       this->object_activated_.signal ();
 
@@ -106,7 +105,7 @@ class Servant_Activator :
   public PortableServer::ServantActivator
 {
 public:
-  Servant_Activator (PortableServer::POA_ptr poa);
+  explicit Servant_Activator (PortableServer::POA_ptr poa);
   Servant_Activator (Servant_Activator const &) = delete;
   Servant_Activator (Servant_Activator &&) = delete;
   Servant_Activator &operator= (Servant_Activator const &) = delete;
@@ -135,13 +134,11 @@ PortableServer::Servant
 Servant_Activator::incarnate (PortableServer::ObjectId const &,
                               PortableServer::POA_ptr)
 {
-  test_i *servant =
-    new test_i (this->poa_.in ());
-
-  PortableServer::ServantBase_var safe_servant (servant);
+  PortableServer::ServantBase_var safe_servant (
+    new test_i (this->poa_.in ()));
 
   this->id_ =
-    this->poa_->activate_object (servant);
+    this->poa_->activate_object (safe_servant.in ());
 
   this->poa_->deactivate_object (this->id_.in ());
 
@@ -210,10 +207,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       CORBA::PolicyList policies;
-      CORBA::ULong current_length = 0;
-
-      policies.length (current_length + 1);
-      policies[current_length++] =
+      policies.length (1);
+      policies[0] =
         root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
 
       PortableServer::POA_var child_poa =

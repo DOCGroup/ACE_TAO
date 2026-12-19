@@ -1,24 +1,30 @@
 #include "ACEXML/common/NamespaceSupport.h"
 #include "ace/OS_NS_string.h"
+#include <new>
+#include <utility>
+#include <memory>
 
-static const ACEXML_Char ACEXML_XMLNS_PREFIX_name[] = ACE_TEXT ("xmlns");
+constexpr ACEXML_Char ACEXML_XMLNS_PREFIX_name[] = ACE_TEXT ("xmlns");
 
 ACEXML_Char const *ACEXML_NamespaceSupport::XMLNS_PREFIX = ACEXML_XMLNS_PREFIX_name;
 
-static const ACEXML_Char ACEXML_DEFAULT_NS_PREFIX[] = {0};
+constexpr ACEXML_Char ACEXML_DEFAULT_NS_PREFIX[] = {0};
 
-static const ACEXML_Char ACEXML_TABOO_NS_PREFIX[] = ACE_TEXT ("xml");
+constexpr ACEXML_Char ACEXML_TABOO_NS_PREFIX[] = ACE_TEXT ("xml");
 
-static ACEXML_Char const ACEXML_XMLNS_URI_name[] = ACE_TEXT ("http://www.w3.org/XML/1998/namespace");
+constexpr ACEXML_Char ACEXML_XMLNS_URI_name[] = ACE_TEXT ("http://www.w3.org/XML/1998/namespace");
 ACEXML_Char const *ACEXML_NamespaceSupport::XMLNS = ACEXML_XMLNS_URI_name;
 
 ACEXML_Namespace_Context_Stack::ACEXML_Namespace_Context_Stack ()
-{
-}
+= default;
 
 ACEXML_Namespace_Context_Stack::~ACEXML_Namespace_Context_Stack ()
 {
-  // Clean up stuff.
+  ACEXML_NS_CONTEXT *context {};
+  while (this->stack_.pop (context) == 0)
+    {
+      delete context;
+    }
 }
 
 int
@@ -30,82 +36,79 @@ ACEXML_Namespace_Context_Stack::push (ACEXML_NS_CONTEXT *nsc)
 ACEXML_NS_CONTEXT *
 ACEXML_Namespace_Context_Stack::pop ()
 {
-  if (this->stack_.size() <= 0)
-    {
-      return nullptr;
-    }
-
-  ACEXML_NS_CONTEXT* temp {};
-  int retval = this->stack_.pop (temp);
-  if (retval != 0)
-    {
-      ACE_ERROR ((LM_ERROR, "Unable to pop Namespace context from stack\n"));
-      return nullptr;
-    }
+  ACEXML_NS_CONTEXT *temp {};
+  this->stack_.pop (temp);
   return temp;
 }
 
 int
 ACEXML_NamespaceSupport::popContext ()
 {
-  delete this->effective_context_;
-
-  if ((this->effective_context_ = this->ns_stack_.pop ()) == 0)
+  ACEXML_NS_CONTEXT * const previous = this->ns_stack_.pop ();
+  if (previous == nullptr)
     {
       return -1;
     }
+  this->effective_context_.reset (previous);
   return 0;
 }
 
 int
 ACEXML_NamespaceSupport::pushContext ()
 {
-  ACEXML_NS_CONTEXT *temp = this->effective_context_;
-  ACE_NEW_RETURN (this->effective_context_,
-                  ACEXML_NS_CONTEXT (),
-                  -1);
+  std::unique_ptr<ACEXML_NS_CONTEXT> new_context (
+    new (std::nothrow) ACEXML_NS_CONTEXT ());
+  if (new_context == nullptr)
+    {
+      return -1;
+    }
 
   // Copy the current namespace bindings into the new context.
   ACEXML_NS_CONTEXT_ENTRY *entry {};
 
-  for (ACEXML_NS_CONTEXT_ITER iter (*temp);
+  for (ACEXML_NS_CONTEXT_ITER iter (*this->effective_context_);
        iter.next (entry) != 0;
        iter.advance ())
-    this->effective_context_->bind (entry->ext_id_,
-                                    entry->int_id_);
-  this->ns_stack_.push (temp);
+    {
+      if (new_context->bind (entry->ext_id_, entry->int_id_) != 0)
+        {
+          return -1;
+        }
+    }
+
+  if (this->ns_stack_.push (this->effective_context_.get ()) != 0)
+    {
+      return -1;
+    }
+
+  this->effective_context_.release ();
+  this->effective_context_ = std::move (new_context);
   return 0;
 }
 
-ACEXML_NamespaceSupport::ACEXML_NamespaceSupport ()
-  : ns_stack_ (),
-    effective_context_ (0)
-{}
+ACEXML_NamespaceSupport::ACEXML_NamespaceSupport () = default;
 
 int
 ACEXML_NamespaceSupport::init ()
 {
-  // @@ No way to tell if the new fails.
-  ACE_NEW_RETURN (effective_context_, ACEXML_NS_CONTEXT(), -1);
+  this->effective_context_.reset (new (std::nothrow) ACEXML_NS_CONTEXT ());
+  if (this->effective_context_ == nullptr)
+    {
+      return -1;
+    }
 
   ACEXML_String const prefix (ACEXML_TABOO_NS_PREFIX, nullptr, false);
   ACEXML_String const uri (ACEXML_XMLNS_URI_name, nullptr, false);
   return this->effective_context_->bind (prefix, uri);
 }
 
-ACEXML_NamespaceSupport::~ACEXML_NamespaceSupport ()
-{
-  while (this->popContext () == 0)
-    {
-      ;
-    }
-}
+ACEXML_NamespaceSupport::~ACEXML_NamespaceSupport () = default;
 
 int
 ACEXML_NamespaceSupport::declarePrefix (ACEXML_Char const *prefix,
                                         ACEXML_Char const *uri)
 {
-  if (!prefix || !uri)
+  if (prefix == nullptr || uri == nullptr)
     {
       return -1;
     }
@@ -143,20 +146,24 @@ ACEXML_NamespaceSupport::getDeclaredPrefixes (ACEXML_STR_LIST &prefixes) const
 ACEXML_Char const *
 ACEXML_NamespaceSupport::getPrefix (ACEXML_Char const *uri) const
 {
-  if (!uri || *uri == 0)
-    return 0;
+  if (uri == nullptr || *uri == 0)
+    {
+      return nullptr;
+    }
 
   ACEXML_NS_CONTEXT_ENTRY *entry {};
 
   for (ACEXML_NS_CONTEXT_ITER iter (*this->effective_context_);
        iter.next (entry) != 0;
        iter.advance ())
-    if (entry->int_id_ == ACEXML_String (uri, nullptr, false))
-      {
-        return entry->ext_id_.c_str ();
-      }
+    {
+      if (entry->int_id_ == ACEXML_String (uri, nullptr, false))
+        {
+          return entry->ext_id_.c_str ();
+        }
+    }
 
-  return nullptr;                     // Nothing found.
+  return nullptr;               // Nothing found.
 }
 
 int
@@ -179,7 +186,7 @@ int
 ACEXML_NamespaceSupport::getPrefixes (ACEXML_Char const *uri,
                                       ACEXML_STR_LIST &prefixes) const
 {
-  if (!uri)
+  if (uri == nullptr)
     {
       return -1;
     }
@@ -189,15 +196,17 @@ ACEXML_NamespaceSupport::getPrefixes (ACEXML_Char const *uri,
   for (ACEXML_NS_CONTEXT_ITER iter (*this->effective_context_);
        iter.next (entry) != 0;
        iter.advance ())
-    if (entry->int_id_ == ACEXML_String (uri, nullptr, false) &&
-        entry->ext_id_ != ACEXML_String (ACEXML_DEFAULT_NS_PREFIX, nullptr, false))
-      {
-        prefixes.enqueue_tail (entry->ext_id_.c_str ());
-      }
-    else
-      {
-        continue;
-      }
+    {
+      if (entry->int_id_ == ACEXML_String (uri, nullptr, false) &&
+          entry->ext_id_ != ACEXML_String (ACEXML_DEFAULT_NS_PREFIX, nullptr, false))
+        {
+          prefixes.enqueue_tail (entry->ext_id_.c_str ());
+        }
+      else
+        {
+          continue;
+        }
+    }
 
   return 0;                     // Nothing found.
 }
@@ -205,8 +214,10 @@ ACEXML_NamespaceSupport::getPrefixes (ACEXML_Char const *uri,
 ACEXML_Char const *
 ACEXML_NamespaceSupport::getURI (ACEXML_Char const *prefix) const
 {
-  if (!prefix)
-    return 0;
+  if (prefix == nullptr)
+    {
+      return nullptr;
+    }
 
   ACEXML_NS_CONTEXT_ENTRY *entry {};
 
@@ -222,32 +233,23 @@ int
 ACEXML_NamespaceSupport::processName (ACEXML_Char const *qName,
                                       ACEXML_Char const *&uri,
                                       ACEXML_Char const *&name,
-                                      int is_attribute) const
+                                      bool is_attribute) const
 {
-  int qlen = static_cast<int> (ACE_OS::strlen (qName));
-  int len = -1;
-  for (int i = 0; i < qlen; ++i)
-    if (qName [i] == ':')
-      {
-        len = i;
-        break;
-      }
-
+  ACEXML_Char const * const separator = ACE_OS::strchr (qName, ACE_TEXT (':'));
   ACEXML_String prefix (ACE_TEXT (""), nullptr, false);
-  if (len == -1)
+  if (separator == nullptr)
     {
       name = qName;
+      if (is_attribute)
+        {
+          uri = ACEXML_DEFAULT_NS_PREFIX;
+          return 0;
+        }
     }
   else
     {
-      prefix.set (qName, len, 1);
-      name = qName + len + 1;
-    }
-
-  if (is_attribute && len == -1)
-    {
-      uri = ACEXML_DEFAULT_NS_PREFIX;
-      return 0;
+      prefix.set (qName, static_cast<size_t> (separator - qName), true);
+      name = separator + 1;
     }
 
   ACEXML_NS_CONTEXT_ENTRY *entry {};
@@ -271,6 +273,7 @@ ACEXML_NamespaceSupport::reset ()
     {
       ;
     }
+  this->effective_context_.reset ();
   return 0;
 }
 

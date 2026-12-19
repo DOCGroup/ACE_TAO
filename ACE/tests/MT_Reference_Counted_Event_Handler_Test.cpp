@@ -31,7 +31,9 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
+#include <vector>
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
@@ -108,7 +110,7 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT ("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
+  for (int i = sigmin; i <= sigmax; ++i)
     {
       ACE_OS::sigaddset (&signal_set, i);
     }
@@ -121,10 +123,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -285,7 +289,7 @@ public:
     State state_;
   };
 
-  Entry *entries_;
+  std::vector<Entry> entries_;
 
   ACE_SYNCH_MUTEX lock_;
 };
@@ -302,8 +306,8 @@ Sender::Sender (ACE_HANDLE handle,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Sender::Sender() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Sender::Sender() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 }
 
@@ -312,8 +316,8 @@ Sender::~Sender ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in ~Sender::Sender() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in ~Sender::Sender() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   // Close the socket that we are responsible for.
@@ -326,8 +330,8 @@ Sender::handle_input (ACE_HANDLE)
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Sender::handle_input() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Sender::handle_input() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   //
@@ -427,8 +431,8 @@ Receiver::Receiver (ACE_Thread_Manager &thread_manager,
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in Receiver::Receiver() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in Receiver::Receiver() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 }
 
@@ -437,8 +441,8 @@ Receiver::~Receiver ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Reference count in ~Receiver::Receiver() is %d\n"),
-                  this->reference_count_.load ()));
+                  ACE_TEXT ("(%t) Reference count in ~Receiver::Receiver() is %q\n"),
+                  static_cast<ACE_INT64> (this->reference_count_.load ())));
     }
 
   // Close the socket that we are responsible for.
@@ -489,7 +493,7 @@ Receiver::handle_input (ACE_HANDLE handle)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT("(%t) Receiver::handle input, ")
-                  ACE_TEXT("h = %H, result = %d %p\n"),
+                  ACE_TEXT("h = %H, result = %b %p\n"),
                   handle_, result, ACE_TEXT("ACE::recv_n")));
     }
 
@@ -511,7 +515,7 @@ Receiver::handle_input (ACE_HANDLE handle)
       if (this->thr_count () == 0 &&
           this->nested_upcalls_)
         {
-          this->nested_upcalls_level_++;
+          ++this->nested_upcalls_level_;
 
           if (debug)
             {
@@ -526,7 +530,7 @@ Receiver::handle_input (ACE_HANDLE handle)
               global_event_loop_thread_variable->svc ();
             }
 
-          this->nested_upcalls_level_--;
+          --this->nested_upcalls_level_;
           return 0;
         }
       else
@@ -671,11 +675,8 @@ Connector::connect (ACE_HANDLE &client_handle,
 }
 
 Connection_Cache::Connection_Cache ()
+  : entries_ (number_of_connections)
 {
-  // Initialize the connection cache.
-  this->entries_ =
-    new Entry[number_of_connections];
-
   for (int i = 0; i < number_of_connections; ++i)
     {
       this->entries_[i].sender_ = nullptr;
@@ -706,7 +707,8 @@ Connection_Cache::add_connection (Sender *sender)
   // expected. <sender> should not be already in the cache.
   ACE_TEST_ASSERT (this->find (sender) == -1);
 
-  int const empty_index = this->find (nullptr);
+  int const empty_index =
+    this->find (nullptr);
 
   sender->add_reference ();
   this->entries_[empty_index].sender_ = sender;
@@ -720,7 +722,8 @@ Connection_Cache::remove_connection (Sender *sender)
 
   // Make sure that the state of the connection cache is as expected.
   // remove_connection() may already have been called.
-  int const index = this->find (sender);
+  int const index =
+    this->find (sender);
 
   if (index == -1)
   {
@@ -770,7 +773,8 @@ Connection_Cache::release_connection (Sender *sender)
   // Make sure that the state of the connection cache is as expected.
   // remove_connection() may have already removed the connection from
   // the cache.
-  int const index = this->find (sender);
+  int const index =
+    this->find (sender);
 
   if (index == -1)
   {
@@ -796,8 +800,6 @@ Connection_Cache::~Connection_Cache ()
         this->remove_connection (this->entries_[i].sender_);
       }
     }
-
-  delete[] this->entries_;
 }
 
 class Invocation_Thread : public ACE_Task_Base
@@ -933,7 +935,8 @@ Invocation_Thread::svc ()
 
               // This lets the Close_Socket_Thread know that the new
               // connection has been created.
-              int const result = this->new_connection_event_.signal ();
+              int const result =
+                this->new_connection_event_.signal ();
               ACE_TEST_ASSERT (result == 0);
               ACE_UNUSED_ARG (result);
 
@@ -1061,7 +1064,9 @@ Close_Socket_Thread::svc ()
   for (; !this->reactor_.reactor_event_loop_done ();)
     {
       // Wait for the new connection to be established.
-      int const result = this->new_connection_event_.wait (std::addressof (timeout), 0);
+      int const result =
+        this->new_connection_event_.wait (std::addressof (timeout),
+                                          0);
       ACE_TEST_ASSERT (result == 0 ||
                   (result == -1 && errno == ETIME));
 
@@ -1080,8 +1085,10 @@ Close_Socket_Thread::svc ()
       // receiver is threaded, either socket can be closed.
       if (this->make_invocations_ &&
           this->run_receiver_thread_)
-        // Randomize which socket to close.
-        close_client = ACE_OS::rand_r (&seed) % 2;
+        {
+          // Randomize which socket to close.
+          close_client = ACE_OS::rand_r (&seed) % 2;
+        }
 
       // If the invocation thread is making invocations, only close
       // the client socket.
@@ -1321,7 +1328,7 @@ test<REACTOR_IMPL>::test (int ignore_nested_upcalls,
 {
   for (int i = 0;
        i < (int) (sizeof test_configs / (sizeof (int) * number_of_options));
-       i++)
+       ++i)
     {
       if ((make_invocations == -1 ||
            make_invocations == test_configs[i][0]) &&
@@ -1468,7 +1475,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("MT_Reference_Counted_Event_Handler_Test"));
 
   // Validate options.
-  int const result = parse_args (argc, argv);
+  int const result =
+    parse_args (argc, argv);
   if (result != 0)
   {
     return result;

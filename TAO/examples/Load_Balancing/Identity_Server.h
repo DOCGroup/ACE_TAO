@@ -29,8 +29,10 @@
 class Identity_Server
 {
 public:
-  Identity_Server ();
-  ~Identity_Server ();
+  Identity_Server () = default;
+
+  ~Identity_Server () = default;
+
   Identity_Server (Identity_Server const &) = delete;
   Identity_Server (Identity_Server &&) = delete;
   Identity_Server &operator= (Identity_Server const &) = delete;
@@ -63,13 +65,13 @@ private:
   /// create @c Object_Group objects to load balance our @c Identity objects.
   ACE_TCHAR const *group_factory_ior_ {};
 
-  /// Number of <Identity> objects to create for registering with
-  /// the random <Object_Group>.  The default value is 5.
-  size_t random_objects_;
+  /// Number of @c Identity objects to create for registering with
+  /// the random @c Object_Group.  The default value is 5.
+  size_t random_objects_ {5};
 
-  /// Number of <Identity> objects to create for registering with the
-  /// round robin <Object_Group>.  The default value is 5.
-  size_t rr_objects_;
+  /// Number of @c Identity objects to create for registering with the
+  /// round robin @c Object_Group.  The default value is 5.
+  size_t rr_objects_ {5};
 };
 
 #endif /* IDENTITY_SERVER_H_ */

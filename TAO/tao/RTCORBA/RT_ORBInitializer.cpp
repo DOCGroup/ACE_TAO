@@ -1,4 +1,5 @@
 #include "tao/RTCORBA/RT_ORBInitializer.h"
+#include <iterator>
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
 
@@ -31,6 +32,8 @@
 #include "ace/Service_Repository.h"
 #include "ace/Svc_Conf.h"
 #include "ace/Sched_Params.h"
+
+#include <memory>
 
 constexpr char rt_poa_factory_name[] = "TAO_RT_Object_Adapter_Factory";
 constexpr ACE_TCHAR rt_poa_factory_directive[] =
@@ -76,10 +79,10 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "(%P|%t) TAO_RT_ORBInitializer::pre_init:\n"
-                      "(%P|%t)    Unable to narrow "
-                      "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
-                      "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+                    "(%P|%t) TAO_RT_ORBInitializer::pre_init:\n"
+                    "(%P|%t)    Unable to narrow "
+                    "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
+                    "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
         }
 
       throw ::CORBA::INTERNAL ();
@@ -130,16 +133,19 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
       break;
     }
 
+  std::unique_ptr<TAO_Priority_Mapping> safe_pm (pm);
+
   // Set the Priority_Mapping_Manager
   TAO_Priority_Mapping_Manager *manager {};
 
   ACE_NEW_THROW_EX (manager,
-                    TAO_Priority_Mapping_Manager (pm),
+                    TAO_Priority_Mapping_Manager (safe_pm.get ()),
                     CORBA::NO_MEMORY (
                       CORBA::SystemException::_tao_minor_code (
                         TAO::VMCID,
                         ENOMEM),
                       CORBA::COMPLETED_NO));
+  safe_pm.release ();
 
   TAO_Priority_Mapping_Manager_var const safe_manager = manager;
 
@@ -156,23 +162,22 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
       break;
     }
 
+  std::unique_ptr<TAO_Network_Priority_Mapping> safe_npm (npm);
+
   // Set the Priority_Mapping_Manager
   TAO_Network_Priority_Mapping_Manager * network_manager {};
 
-  // @@ There is a potential memory leak here.  If the new() below
-  //    throws an exception, the memory for the network priority
-  //    mapping allocated above will be leaked.  Use an auto_ptr<> or
-  //    the appropriate memory management tool.
-
   ACE_NEW_THROW_EX (network_manager,
-                    TAO_Network_Priority_Mapping_Manager (npm),
+                    TAO_Network_Priority_Mapping_Manager (safe_npm.get ()),
                     CORBA::NO_MEMORY (
                       CORBA::SystemException::_tao_minor_code (
                         TAO::VMCID,
                         ENOMEM),
                       CORBA::COMPLETED_NO));
+  safe_npm.release ();
 
-  TAO_Network_Priority_Mapping_Manager_var const safe_network_manager = network_manager;
+  TAO_Network_Priority_Mapping_Manager_var const safe_network_manager =
+    network_manager;
 
   info->register_initial_reference ("NetworkPriorityMappingManager",
                                     network_manager);
@@ -249,7 +254,7 @@ TAO_RT_ORBInitializer::register_policy_factories (
   };
 
   CORBA::PolicyType const *end =
-    type + sizeof (type) / sizeof (type[0]);
+    type + std::size (type);
 
   for (CORBA::PolicyType const * i = type;
        i != end;

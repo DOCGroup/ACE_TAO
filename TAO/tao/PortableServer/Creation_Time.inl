@@ -1,7 +1,7 @@
 #include "tao/orbconf.h"        /* For POA_NO_TIMESTAMP definition. */
+
 #include <cstring>
 #include <memory>
-#include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -44,9 +44,9 @@ namespace TAO
       ACE_UNUSED_ARG (rhs);
       return true;
     #else
-      return ACE_OS::memcmp (std::addressof (this->time_stamp_),
-                             std::addressof (rhs.time_stamp_),
-                             Creation_Time::creation_time_length ()) == 0;
+      return std::memcmp (std::addressof (this->time_stamp_),
+                          std::addressof (rhs.time_stamp_),
+                          Creation_Time::creation_time_length ()) == 0;
     #endif /* POA_NO_TIMESTAMP */
     }
 
@@ -57,9 +57,9 @@ namespace TAO
       ACE_UNUSED_ARG (rhs);
       return false;
     #else
-      return ACE_OS::memcmp (std::addressof (this->time_stamp_),
-                             std::addressof (rhs.time_stamp_),
-                             Creation_Time::creation_time_length ()) != 0;
+      return std::memcmp (std::addressof (this->time_stamp_),
+                          std::addressof (rhs.time_stamp_),
+                          Creation_Time::creation_time_length ()) != 0;
     #endif /* POA_NO_TIMESTAMP */
     }
 
@@ -70,7 +70,7 @@ namespace TAO
       ACE_UNUSED_ARG (rhs);
       return true;
     #else
-      return ACE_OS::memcmp (this->time_stamp_,
+      return std::memcmp (this->time_stamp_,
                              rhs.creation_time (),
                              Creation_Time::creation_time_length ()) == 0;
     #endif /* POA_NO_TIMESTAMP */
@@ -83,7 +83,7 @@ namespace TAO
       ACE_UNUSED_ARG (rhs);
       return false;
     #else
-      return ACE_OS::memcmp (this->time_stamp_,
+      return std::memcmp (this->time_stamp_,
                              rhs.creation_time (),
                              Creation_Time::creation_time_length ()) != 0;
     #endif /* POA_NO_TIMESTAMP */

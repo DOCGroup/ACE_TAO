@@ -4,8 +4,9 @@
 #include "ace/Reactor.h"
 #include "ace/Service_Config.h"
 #include "ace/Task.h"
-#include "ace/Atomic_Op.h"
 
+#include <atomic>
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -38,21 +39,18 @@ public:
 private:
   int handled_ {};
 
-  static int task_count_;
+  inline static int task_count_ {};
 };
 
-int Test_Task::task_count_ = 0;
-
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> done_count = MAX_TASKS * 2;
+static std::atomic<int> done_count {MAX_TASKS * 2};
 
 static ACE_Recursive_Thread_Mutex reclock_;
 
 Test_Task::Test_Task ()
-  : handled_ (0)
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, ace_mon, reclock_);
 
-  Test_Task::task_count_++;
+  ++Test_Task::task_count_;
   ACE_DEBUG ((LM_DEBUG,
               "(%t) TT+ Test_Task::task_count_ = %d\n",
               Test_Task::task_count_));
@@ -79,7 +77,7 @@ Test_Task::close (u_long)
 {
   ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon, reclock_, -1);
 
-  Test_Task::task_count_--;
+  --Test_Task::task_count_;
   ACE_DEBUG ((LM_DEBUG,
               "(%t) close Test_Task::task_count_ = %d\n",
               Test_Task::task_count_));
@@ -89,7 +87,7 @@ Test_Task::close (u_long)
 int
 Test_Task::svc ()
 {
-  for (int i = 0; i < NUM_INVOCATIONS; i++)
+  for (int i = 0; i < NUM_INVOCATIONS; ++i)
     {
       ACE_OS::thr_yield ();
 
@@ -119,14 +117,14 @@ Test_Task::handle_input (ACE_HANDLE)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) handle_input\n"));
 
-  this->handled_++;
+  ++this->handled_;
 
   if (this->handled_ == NUM_INVOCATIONS)
     {
-      done_count--;
+      --done_count;
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) handle_input, handled_ = %d, done_count = %d\n",
-                  this->handled_, done_count.value ()));
+                  this->handled_, done_count.load ()));
     }
 
   ACE_OS::thr_yield ();
@@ -166,14 +164,14 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_Reactor * const react1 = ACE_Reactor::instance ();
-  ACE_Reactor *react2 = new ACE_Reactor ();
+  std::unique_ptr<ACE_Reactor> const react2 = std::make_unique<ACE_Reactor> ();
   Test_Task tt1[MAX_TASKS] {};
   Test_Task tt2[MAX_TASKS] {};
 
-  for (int i = 0; i < MAX_TASKS; i++)
+  for (int i = 0; i < MAX_TASKS; ++i)
     {
       tt1[i].open (react1);
-      tt2[i].open (react2);
+      tt2[i].open (react2.get ());
     }
 
   if (ACE_Thread_Manager::instance ()->spawn
@@ -183,7 +181,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   else if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (worker), static_cast<void *> (react2), THR_NEW_LWP) == -1)
+      (ACE_THR_FUNC (worker), static_cast<void *> (react2.get ()), THR_NEW_LWP) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn"), -1);
     }

@@ -1,22 +1,13 @@
 #include "RT_Test_FilterFactory.h"
-#include <cstring>
-
 #include "RT_Test_Filter.h"
 #include "tao/debug.h"
-#include "ace/OS_NS_string.h"
 
-TAO_Notify_Tests_RT_Test_FilterFactory::TAO_Notify_Tests_RT_Test_FilterFactory ()
-{
-}
-
-TAO_Notify_Tests_RT_Test_FilterFactory::~TAO_Notify_Tests_RT_Test_FilterFactory ()
-{
-}
+#include <cstring>
 
 CosNotifyFilter::FilterFactory_ptr
 TAO_Notify_Tests_RT_Test_FilterFactory::create (PortableServer::POA_ptr filter_poa)
 {
-  this->filter_poa_ = PortableServer::POA::_duplicate(filter_poa); // save the filter poa.
+  this->filter_poa_ = PortableServer::POA::_duplicate (filter_poa);
 
   PortableServer::ObjectId_var id = filter_poa->activate_object (this);
 
@@ -30,21 +21,20 @@ TAO_Notify_Tests_RT_Test_FilterFactory::create (PortableServer::POA_ptr filter_p
 void
 TAO_Notify_Tests_RT_Test_FilterFactory::destroy ()
 {
-  if (CORBA::is_nil(this->filter_poa_.in ()))
+  if (CORBA::is_nil (this->filter_poa_.in ()))
   {
     return;
   }
-  PortableServer::ServantBase_var guard(this);
+  PortableServer::ServantBase_var guard (this);
   try
     {
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         this->filter_poa_->servant_to_id (this);
       this->filter_poa_->deactivate_object (id.in ());
     }
   catch (CORBA::Exception const&)
     {
     }
-
 }
 
 CosNotifyFilter::Filter_ptr
@@ -72,10 +62,10 @@ TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (char const* constraint_gr
 
   PortableServer::ServantBase_var filter_var (filter);
 
-  PortableServer::ObjectId_var oid =
+  PortableServer::ObjectId_var const oid =
     this->filter_poa_->activate_object (filter);
 
-  CORBA::Object_var obj =
+  CORBA::Object_var const obj =
     this->filter_poa_->id_to_reference (oid.in ());
 
   return CosNotifyFilter::Filter::_narrow (obj.in ());

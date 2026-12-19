@@ -36,7 +36,6 @@ ACE_Thread_Mutex::~ACE_Thread_Mutex ()
 }
 
 ACE_Thread_Mutex::ACE_Thread_Mutex (ACE_TCHAR const *name, ACE_mutexattr_t *arg)
-  : removed_ (false)
 {
   if (ACE_OS::thread_mutex_init (&this->lock_,
                                  0,
@@ -44,8 +43,8 @@ ACE_Thread_Mutex::ACE_Thread_Mutex (ACE_TCHAR const *name, ACE_mutexattr_t *arg)
                                  arg) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Thread_Mutex::ACE_Thread_Mutex")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Thread_Mutex::ACE_Thread_Mutex")));
     }
 }
 

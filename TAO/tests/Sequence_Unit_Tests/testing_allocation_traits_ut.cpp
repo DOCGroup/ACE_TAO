@@ -9,11 +9,16 @@
 #include "tao/SystemException.h"
 
 #define CHECK_NO_THROW(statement) \
-try { statement; } catch(...) { \
-  return 1; }
+try \
+  { \
+    statement; \
+  } \
+catch (...) \
+  { \
+    return 1; \
+  }
 
 using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO::details;
-
 
 CORBA::ULong constexpr MAXIMUM = 32;
 
@@ -66,7 +71,7 @@ struct Tester
     value_type * s = unbounded::default_buffer_allocation();
     FAIL_RETURN_IF_NOT(u.expect(1), u);
     FAIL_RETURN_IF_NOT(b.expect(0), b);
-    CHECK_EQUAL(static_cast<value_type*>(nullptr), s);
+    CHECK_EQUAL(static_cast<value_type*> (nullptr), s);
     bounded::freebuf(s);
 
     s = bounded::default_buffer_allocation();
@@ -74,7 +79,7 @@ struct Tester
     FAIL_RETURN_IF_NOT(b.expect(1), b);
     // default_buffer_allocation doesn't allocate a buffer for
     // bounded sequences (see bug 3042).
-    CHECK_EQUAL(static_cast<value_type*>(nullptr), s);
+    CHECK_EQUAL(static_cast<value_type*> (nullptr), s);
     bounded::freebuf(s);
     return 0;
   }
@@ -141,10 +146,10 @@ struct Tester
     status += this->test_freebuf_bounded();
      return status;
   }
-  Tester() {}
+  Tester () = default;
 };
 
-struct Foo { int y; };
+struct Foo { int y {}; };
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {

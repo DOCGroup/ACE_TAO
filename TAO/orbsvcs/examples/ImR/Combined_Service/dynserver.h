@@ -7,6 +7,7 @@
 
 #include "tao/Object_Loader.h"
 
+#include <atomic>
 #include <memory>
 
 // Trivial test corba object
@@ -21,7 +22,7 @@ public:
   DynServer &operator= (DynServer &&) = delete;
   CORBA::Long get() override;
 private:
-  int n_ {};
+  std::atomic<CORBA::Long> n_ {CORBA::Long {}};
 };
 
 class DynServer_ORB_Runner;
@@ -30,10 +31,10 @@ class DynServer_ORB_Runner;
 class DynServer_Export DynServer_Loader : public TAO_Object_Loader
 {
 public:
-  DynServer_Loader (const DynServer_Loader &) = delete;
-  DynServer_Loader &operator = (const DynServer_Loader &) = delete;
-  DynServer_Loader() = default;
-  ~DynServer_Loader () override;
+  DynServer_Loader (DynServer_Loader const &) = delete;
+  DynServer_Loader &operator= (DynServer_Loader const &) = delete;
+  DynServer_Loader () = default;
+  ~DynServer_Loader () override = default;
   DynServer_Loader (DynServer_Loader &&) = delete;
   DynServer_Loader &operator= (DynServer_Loader &&) = delete;
 
@@ -52,7 +53,6 @@ public:
 private:
   CORBA::ORB_var orb_;
   PortableServer::POA_var root_poa_;
-  DynServer service_;
   std::unique_ptr<DynServer_ORB_Runner> runner_;
 };
 

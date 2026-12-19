@@ -41,16 +41,16 @@ Client_Task::too_big_difference_calls () const
 int
 Client_Task::svc ()
 {
-  int successful_calls = 0;
-  int timed_out_calls = 0;
+  int successful_call_count {};
+  int timed_out_call_count {};
 
   try
     {
       this->validate_connection ();
 
-      CORBA::Object_var object =
+      CORBA::Object_var const object =
         this->orb_->resolve_initial_references ("PolicyCurrent");
-      CORBA::PolicyCurrent_var policy_current =
+      CORBA::PolicyCurrent_var const policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
       TimeBase::TimeT const timeout_period = 10 * this->timeout_;
@@ -73,19 +73,12 @@ Client_Task::svc ()
 
           if (retval == 1)
             {
-              ++successful_calls;
+              ++successful_call_count;
             }
           else if (retval == 0)
-            ++timed_out_calls;
-
-#if 0
-          if (i % 50 == 0)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          "(%P|%t) - Client_Task::svc %d / %d iterations\n",
-                          i, this->iterations_));
+              ++timed_out_call_count;
             }
-#endif /* 0 */
         }
     }
   catch (CORBA::Exception const& ex)
@@ -95,8 +88,8 @@ Client_Task::svc ()
     }
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
-  this->successful_calls_ += successful_calls;
-  this->timed_out_calls_  += timed_out_calls;
+  this->successful_calls_ += successful_call_count;
+  this->timed_out_calls_  += timed_out_call_count;
 
   return 0;
 }
@@ -136,7 +129,7 @@ Client_Task::one_iteration ()
           // request, but the server cannot process it until the
           // previous sleep completes. The sleep times for multiple
           // requests accumulate, and the client always fails.
-          CORBA::ULong remainder =
+          CORBA::ULong const remainder =
             this->sleep_time_ - this->timeout_;
           ACE_Time_Value const tv (0, remainder);
           ACE_OS::sleep (tv);
@@ -151,14 +144,14 @@ Client_Task::one_iteration ()
 
           if (elapsed_milliseconds > max_milliseconds)
             {
-              CORBA::ULong difference =
+              CORBA::ULong const difference =
                 elapsed_milliseconds - max_milliseconds;
 
               // If the different is more than 10 milliseconds we are
               // *way* off, this is an error.
               if (difference > 10)
                 {
-                  this->too_big_difference_++;
+                  ++this->too_big_difference_;
                   ACE_ERROR ((LM_ERROR,
                               "(%P|%t) Elapsed time = %d, expected %d\n",
                               elapsed_milliseconds, max_milliseconds));

@@ -1,6 +1,7 @@
 #include "Counting_Supplier.h"
 #include "orbsvcs/Event_Utilities.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 EC_Counting_Supplier::EC_Counting_Supplier ()
@@ -120,7 +121,7 @@ EC_Counting_Supplier::push (RtecEventComm::EventSet const &)
   event[0].header.ttl = 1;
 
   this->consumer_proxy_->push (event);
-  this->event_count++;
+  ++this->event_count;
 }
 
 void
@@ -131,7 +132,7 @@ EC_Counting_Supplier::disconnect_push_consumer ()
 void
 EC_Counting_Supplier::disconnect_push_supplier ()
 {
-  this->disconnect_count++;
+  ++this->disconnect_count;
   this->consumer_proxy_ =
     RtecEventChannelAdmin::ProxyPushConsumer::_nil ();
 }
@@ -176,7 +177,7 @@ EC_Counting_Supplier_Task::run ()
 {
   this->event_.length (1);
 
-  int stop = 0;
+  int stop_requested = 0;
   do {
     this->supplier_->push (this->event_);
 
@@ -185,8 +186,8 @@ EC_Counting_Supplier_Task::run ()
 
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
-    this->push_count_++;
+    ++this->push_count_;
 
-    stop = this->stop_flag_;
-  } while (stop == 0);
+    stop_requested = this->stop_flag_;
+  } while (stop_requested == 0);
 }

@@ -8,11 +8,16 @@
  */
 
 #include "test_config.h"
-#include "ace/OS_Memory.h"
 #include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_sys_uio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/CDR_Stream.h"
 #include "ace/FILE_Connector.h"
+#if defined (ACE_HAS_ALLOC_HOOKS) && (defined (ACE_LACKS_READV) || defined (ACE_LACKS_WRITEV))
+# include "ace/Malloc_Allocator.h"
+#endif
+#include <cstdint>
+#include <limits>
 #include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
@@ -172,40 +177,25 @@ run_test (int write_file,
 {
   if (write_file)
     {
-      char const byte_order = ACE_CDR_BYTE_ORDER;
-      size_t n = file.send (&byte_order, 1);
-      if (n != 1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("send failed on %p\n"),
-                           filename),
-                          -1);
-
-      ACE_OutputCDR output_cdr (0,
-                                ACE_CDR_BYTE_ORDER,
-                                nullptr,
-                                nullptr,
-                                nullptr,
-                                ACE_DEFAULT_CDR_MEMCPY_TRADEOFF,
-                                ACE_CDR_GIOP_MAJOR_VERSION,
-                                ACE_CDR_GIOP_MINOR_VERSION);
-      // Marshal the <CDR_Test> object data to the output CDR stream.
+      // Start small so writing this record exercises continuation blocks.
+      ACE_OutputCDR output_cdr (8, ACE_CDR_BYTE_ORDER);
       output_cdr << cdr_test;
+      if (!output_cdr.good_bit ())
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot marshal the CDR record\n")), -1);
+        }
+      ACE_TEST_ASSERT (output_cdr.begin ()->cont () != nullptr);
 
-      // Output the data to cout.
       *ace_file_stream::instance ()->output_file () << cdr_test;
-
-      // Save the data.
-      ACE_Message_Block const *output_mb =
-        output_cdr.begin ();
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Writing file %s in %s endian format...\n"),
                   filename,
                   ACE_CDR_BYTE_ORDER ? ACE_TEXT("little") : ACE_TEXT("big")));
 
-      n = file.send (output_mb->rd_ptr (),
-                     output_mb->length ());
-      if (n != (size_t) output_mb->length ())
+      char const byte_order = ACE_CDR_BYTE_ORDER;
+      if (file.send_n (&byte_order, 1) != 1
+          || file.send_n (output_cdr.begin ()) != static_cast<ssize_t> (output_cdr.total_length ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("send failed on %p\n"),
@@ -224,19 +214,12 @@ run_test (int write_file,
                             -1);
         }
 
-      ACE_OFF_T msgsize = info.size_ - 1;
-
-      // Allocate the input buffer
-      char *buffer {};
-      ACE_NEW_RETURN (buffer,
-                      char[msgsize],
-                      -1);
-#if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-      ACE_OS::memset(buffer, 0, sizeof (buffer));
-#endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
-
-      // Make sure <buffer> is released automagically.
-      std::unique_ptr<char[]> b (buffer);
+      if (info.size_ <= 1 || static_cast<std::uintmax_t> (info.size_ - 1) >
+          static_cast<std::uintmax_t> ((std::numeric_limits<ssize_t>::max) ()))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Invalid CDR file size for %s\n"), filename), -1);
+        }
+      size_t const msgsize = static_cast<size_t> (info.size_ - 1);
 
       // Move the file pointer back to the beginning of the file.
       if (file.seek (0,
@@ -253,30 +236,24 @@ run_test (int write_file,
       if (size != 1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Read %d bytes, rather than expected ")
+                             ACE_TEXT ("Read %b bytes, rather than expected ")
                              ACE_TEXT ("1 bytes\n"),
                              size),
                             -1);
         }
 
-      // Read the cdr data from the file into the buffer.
-      size = file.recv (buffer, msgsize);
-      if (size != msgsize)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Read %d bytes, rather than expected ")
-                           ACE_TEXT ("%d bytes\n"),
-                           size,
-                           msgsize),
-                          -1);
-
-      // Create message block for the whole file.  Ensure that it is
-      // aligned to properly handle the double.
       ACE_Message_Block mb (ACE_CDR::MAX_ALIGNMENT + msgsize);
+      if (mb.data_block () == nullptr || mb.base () == nullptr)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot allocate CDR input buffer\n")), -1);
+        }
       ACE_CDR::mb_align (std::addressof (mb));
-
-      mb.copy (buffer, msgsize);
-
-      // Create CDR input stream from the message block.
+      size = file.recv_n (mb.wr_ptr (), msgsize);
+      if (size != static_cast<ssize_t> (msgsize))
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Read %b bytes, expected %B\n"), size, msgsize), -1);
+        }
+      mb.wr_ptr (msgsize);
 
       ACE_InputCDR input_cdr (std::addressof (mb));
       input_cdr.reset_byte_order ((int) byte_order);
@@ -292,15 +269,67 @@ run_test (int write_file,
       // <CDR_Test> object.
       input_cdr >> temp;
 
+      if (!input_cdr.good_bit ())
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incomplete CDR record in %s\n"), filename), -1);
+        }
       *ace_file_stream::instance ()->output_file () << temp;
 
       if (!(temp == cdr_test))
         {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Data mismatch across file\n")));
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Data mismatch across file\n")), -1);
         }
     }
 
   return 0;
+}
+
+#if defined (ACE_HAS_ALLOC_HOOKS) && (defined (ACE_LACKS_READV) || defined (ACE_LACKS_WRITEV))
+class File_Test_Allocator : public ACE_New_Allocator
+{
+public:
+  void free (void *ptr) override
+  {
+    ACE_New_Allocator::free (ptr);
+    errno = 0;
+  }
+};
+
+static void
+test_vector_io_errors ()
+{
+  char byte {};
+  iovec buffers[2] {};
+  buffers[1].iov_base = &byte;
+  buffers[1].iov_len = 1;
+  File_Test_Allocator allocator;
+  ACE_Allocator *const previous = ACE_Allocator::instance (&allocator);
+# if defined (ACE_LACKS_READV)
+  ACE_TEST_ASSERT (ACE_OS::readv (ACE_INVALID_HANDLE, buffers, 2) == -1 && errno != 0);
+# endif
+# if defined (ACE_LACKS_WRITEV)
+  ACE_TEST_ASSERT (ACE_OS::writev (ACE_INVALID_HANDLE, buffers, 2) == -1 && errno != 0);
+# endif
+  ACE_Allocator::instance (previous);
+}
+#endif
+
+static void
+test_short_readv (ACE_FILE_IO &file)
+{
+  ACE_TEST_ASSERT (file.seek (-1, SEEK_END) != -1);
+  char tail[2] {'x', 'y'};
+  iovec buffers[2] {};
+  buffers[1].iov_base = tail;
+  buffers[1].iov_len = sizeof tail;
+  ACE_TEST_ASSERT (ACE_OS::readv (file.get_handle (), buffers, 2) == 1);
+  ACE_TEST_ASSERT (tail[1] == 'y');
+#if defined (ACE_LACKS_READV)
+  ACE_TEST_ASSERT (ACE_OS::readv (file.get_handle (), buffers, -1) == -1 && errno == EINVAL);
+#endif
+#if defined (ACE_LACKS_WRITEV)
+  ACE_TEST_ASSERT (ACE_OS::writev (file.get_handle (), buffers, -1) == -1 && errno == EINVAL);
+#endif
 }
 
 static void
@@ -360,13 +389,19 @@ run_main (int argc, ACE_TCHAR *argv[])
     usage (ACE_TEXT("CDR_File_Test"));
   }
 
-  // Create a temporary filename.
-  ACE_FILE_Addr filename (ACE_sap_any_cast (ACE_FILE_Addr &));
-  if (fn != nullptr)
-  {
-    filename.set (fn);
-  }
+  ACE_FILE_Addr path (ACE_TEXT ("dir/file"));
+  ACE_TEST_ASSERT (path.set (path.get_path_name () + 4) == 0);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (path.get_path_name (), ACE_TEXT ("file")) == 0);
+  ACE_FILE_Addr const copy (path);
+  ACE_TEST_ASSERT (copy == path && copy.get_size () == 5);
+  ACE_TEST_ASSERT (path.set (nullptr) == 0);
+  ACE_TEST_ASSERT (*path.get_path_name () == 0 && path.get_size () == 1);
 
+  ACE_FILE_Addr filename (fn);
+  if (fn == nullptr)
+    {
+      filename.base_set (ACE_Addr::sap_any.get_type (), ACE_Addr::sap_any.get_size ());
+    }
 
   ACE_FILE_Connector connector;
   ACE_FILE_IO file;
@@ -386,6 +421,9 @@ run_main (int argc, ACE_TCHAR *argv[])
                         1);
     }
 
+  ACE_TEST_ASSERT (file.get_local_addr (filename) == 0);
+  ACE_TEST_ASSERT (*filename.get_path_name () != 0);
+
   CDR_Test cdr_test ('a',
                      0x00ff,
                      0xaabbccdd,
@@ -393,27 +431,30 @@ run_main (int argc, ACE_TCHAR *argv[])
                      1.54321f,
                      1.12345);
 
+  int status {};
   if (writing)
     {
-      // write the file.
-      run_test (1,
-                file,
-                filename.get_path_name (),
-                cdr_test);
+      status = run_test (1, file, filename.get_path_name (), cdr_test);
     }
-
-  if (reading)
+  if (status == 0 && reading)
     {
-      // read the file.
-      run_test (0,
-                file,
-                filename.get_path_name (),
-                cdr_test);
+      status = run_test (0, file, filename.get_path_name (), cdr_test);
+    }
+  if (status == 0 && reading)
+    {
+      test_short_readv (file);
+#if defined (ACE_HAS_ALLOC_HOOKS) && (defined (ACE_LACKS_READV) || defined (ACE_LACKS_WRITEV))
+      test_vector_io_errors ();
+#endif
+    }
+  if (file.close () == -1)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("close failed for %p\n"), filename.get_path_name ()));
+      status = -1;
     }
 
   if (fn == nullptr)
     {
-      file.close ();
       if (file.unlink () == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -424,7 +465,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_END_TEST;
-  return 0;
+  return status == 0 ? 0 : 1;
 }
 
 #else  /* ! ACE_LACKS_IOSTREAM_TOTALLY */

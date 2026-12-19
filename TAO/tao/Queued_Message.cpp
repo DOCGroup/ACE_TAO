@@ -12,8 +12,6 @@ TAO_Queued_Message::TAO_Queued_Message (TAO_ORB_Core *oc,
   : allocator_ (alloc)
   , is_heap_created_ (is_heap_allocated)
   , orb_core_ (oc)
-  , next_ (nullptr)
-  , prev_ (nullptr)
 {
 }
 

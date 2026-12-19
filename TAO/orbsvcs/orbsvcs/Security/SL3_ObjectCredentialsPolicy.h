@@ -44,7 +44,7 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      ObjectCredentialsPolicy (
+      explicit ObjectCredentialsPolicy (
         SecurityLevel3::OwnCredentialsList const & creds);
       ObjectCredentialsPolicy (ObjectCredentialsPolicy const &) = delete;
       ObjectCredentialsPolicy (ObjectCredentialsPolicy &&) = delete;
@@ -72,7 +72,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~ObjectCredentialsPolicy () override;
+      ~ObjectCredentialsPolicy () override = default;
 
     private:
       /// List of POA-specific OwnCredentials.

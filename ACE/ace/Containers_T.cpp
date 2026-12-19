@@ -30,8 +30,7 @@ ACE_Bounded_Stack<T>::dump () const
 
 template<class T>
 ACE_Bounded_Stack<T>::ACE_Bounded_Stack (size_t size)
-  : size_ (size),
-    top_ (0)
+  : size_ (size)
 {
   ACE_NEW (this->stack_,
            T[size]);
@@ -48,7 +47,7 @@ ACE_Bounded_Stack<T>::ACE_Bounded_Stack (ACE_Bounded_Stack<T> const &s)
 
   ACE_TRACE ("ACE_Bounded_Stack<T>::ACE_Bounded_Stack");
 
-  for (size_t i = 0; i < this->top_; i++)
+  for (size_t i = 0; i < this->top_; ++i)
     {
       this->stack_[i] = s.stack_[i];
     }
@@ -70,7 +69,7 @@ ACE_Bounded_Stack<T>::operator= (ACE_Bounded_Stack<T> const &s)
         }
       this->top_ = s.top_;
 
-      for (size_t i = 0; i < this->top_; i++)
+      for (size_t i = 0; i < this->top_; ++i)
         {
           this->stack_[i] = s.stack_[i];
         }
@@ -96,8 +95,7 @@ ACE_Fixed_Stack<T, ACE_SIZE>::dump () const
 
 template<class T, size_t ACE_SIZE>
 ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack ()
-  : size_ (ACE_SIZE),
-    top_ (0)
+  : size_ (ACE_SIZE)
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack");
 }
@@ -108,7 +106,7 @@ ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack (ACE_Fixed_Stack<T, ACE_SIZE> cons
     top_ (s.top_)
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack");
-  for (size_t i = 0; i < this->top_; i++)
+  for (size_t i = 0; i < this->top_; ++i)
     {
       this->stack_[i] = s.stack_[i];
     }
@@ -123,7 +121,7 @@ ACE_Fixed_Stack<T, ACE_SIZE>::operator= (ACE_Fixed_Stack<T, ACE_SIZE> const &s)
     {
       this->top_ = s.top_;
 
-      for (size_t i = 0; i < this->top_; i++)
+      for (size_t i = 0; i < this->top_; ++i)
         {
           this->stack_[i] = s.stack_[i];
         }
@@ -148,9 +146,7 @@ ACE_Unbounded_Stack<T>::dump () const
 
 template<class T>
 ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (ACE_Allocator *alloc)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (alloc)
+  : allocator_ (alloc)
 {
   //  ACE_TRACE ("ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack");
   if (this->allocator_ == nullptr)
@@ -169,7 +165,7 @@ ACE_Unbounded_Stack<T>::delete_all_nodes ()
 {
   //  ACE_TRACE ("ACE_Unbounded_Stack<T>::delete_all_nodes");
 
-  while (this->is_empty () == 0)
+  while (!this->is_empty ())
     {
       ACE_Node<T> *temp = this->head_->next_;
       this->head_->next_ = temp->next_;
@@ -207,9 +203,7 @@ ACE_Unbounded_Stack<T>::copy_all_nodes (ACE_Unbounded_Stack<T> const &s)
 
 template<class T>
 ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (ACE_Unbounded_Stack<T> const &s)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (s.allocator_)
+  : allocator_ (s.allocator_)
 {
   if (this->allocator_ == nullptr)
     {
@@ -361,7 +355,7 @@ ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Double_Linked_List_Iterator_Base)
 
 template <class T>
 ACE_Double_Linked_List_Iterator_Base<T>::ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &dll)
-  : current_ (0), dllist_ (std::addressof (dll))
+  : dllist_ (std::addressof (dll))
 {
   // Do nothing
 }
@@ -467,7 +461,7 @@ template <class T> void
 ACE_Double_Linked_List_Iterator_Base<T>::dump_i () const
 {
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("current_ = %x"), this->current_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("current_ = %@"), this->current_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 }
 
@@ -663,7 +657,7 @@ ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Double_Linked_List)
 
   template <class T>
 ACE_Double_Linked_List<T>:: ACE_Double_Linked_List (ACE_Allocator *alloc)
-  : size_ (0), allocator_ (alloc)
+  : allocator_ (alloc)
 {
   if (this->allocator_ == nullptr)
     {
@@ -715,16 +709,16 @@ ACE_Double_Linked_List<T>::~ACE_Double_Linked_List ()
   this->head_ = nullptr;
 }
 
-template <class T> int
+template <class T> bool
 ACE_Double_Linked_List<T>::is_empty () const
 {
-  return this->size () ? 0 : 1;
+  return this->size () == 0;
 }
 
-template <class T> int
+template <class T> bool
 ACE_Double_Linked_List<T>::is_full () const
 {
-  return 0;                     // We have no bound.
+  return false;                 // We have no bound.
 }
 
 template <class T> T *
@@ -783,7 +777,7 @@ ACE_Double_Linked_List<T>::get (T *&item, size_t slot)
 
   for (size_t i = 0;
        i < slot && !iter.done ();
-       i++)
+       ++i)
     {
       iter.advance ();
     }
@@ -920,10 +914,12 @@ ACE_Fixed_Set<T, ACE_SIZE>::ACE_Fixed_Set (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
   ACE_TRACE ("ACE_Fixed_Set<T>::ACE_Fixed_Set");
 
   for (size_t i = 0, j = 0; i < fs.max_size_ && j < this->cur_size_; ++i)
-    if (fs.search_structure_[i].is_free_ == 0)
-      {
-        this->search_structure_[j++] = fs.search_structure_[i];
-      }
+    {
+      if (!fs.search_structure_[i].is_free_)
+        {
+          this->search_structure_[j++] = fs.search_structure_[i];
+        }
+    }
 }
 
 template <class T, size_t ACE_SIZE> void
@@ -936,21 +932,19 @@ ACE_Fixed_Set<T, ACE_SIZE>::operator= (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
       this->cur_size_ = fs.cur_size_;
 
       for (size_t i = 0, j = 0; i < fs.max_size_ && j < this->cur_size_; ++i)
-        if (fs.search_structure_[i].is_free_ == 0)
-          {
-            this->search_structure_[j++] = fs.search_structure_[i];
-          }
+        {
+          if (!fs.search_structure_[i].is_free_)
+            {
+              this->search_structure_[j++] = fs.search_structure_[i];
+            }
+        }
     }
 }
 
 template <class T, size_t ACE_SIZE>
 ACE_Fixed_Set<T, ACE_SIZE>::ACE_Fixed_Set ()
-  : cur_size_ (0),
-    max_size_ (ACE_SIZE)
 {
   ACE_TRACE ("ACE_Fixed_Set<T, ACE_SIZE>::ACE_Fixed_Set");
-  for (size_t i = 0; i < this->max_size_; i++)
-    this->search_structure_[i].is_free_ = 1;
 }
 
 template <class T, size_t ACE_SIZE> int
@@ -959,7 +953,8 @@ ACE_Fixed_Set<T, ACE_SIZE>::find (T const &item) const
   ACE_TRACE ("ACE_Fixed_Set<T, ACE_SIZE>::find");
 
   for (size_t i = 0, j = 0; i < this->max_size_ && j < this->cur_size_; ++i)
-    if (this->search_structure_[i].is_free_ == 0)
+    {
+      if (!this->search_structure_[i].is_free_)
       {
         if (this->search_structure_[i].item_ == item)
           {
@@ -967,6 +962,7 @@ ACE_Fixed_Set<T, ACE_SIZE>::find (T const &item) const
           }
         ++j;
       }
+    }
 
   return -1;
 }
@@ -981,28 +977,28 @@ ACE_Fixed_Set<T, ACE_SIZE>::insert (T const &item)
   for (i = 0;
        i < this->max_size_  && first_free == -1;
        ++i)
-
-    // First, make sure we don't allow duplicates.
-
-    if (this->search_structure_[i].is_free_ == 0)
-      {
-        if (this->search_structure_[i].item_ == item)
-          {
-            return 1;
-          }
-      }
-    else
-      {
-        first_free = static_cast<ssize_t> (i);
-      }
+    {
+      // First, make sure we don't allow duplicates.
+      if (!this->search_structure_[i].is_free_)
+        {
+          if (this->search_structure_[i].item_ == item)
+            {
+              return 1;
+            }
+        }
+      else
+        {
+          first_free = static_cast<ssize_t> (i);
+        }
+    }
 
   // If we found a free spot let's reuse it.
 
   if (first_free > -1)
     {
       this->search_structure_[first_free].item_ = item;
-      this->search_structure_[first_free].is_free_ = 0;
-      this->cur_size_++;
+      this->search_structure_[first_free].is_free_ = false;
+      ++this->cur_size_;
       return 0;
     }
   else /* No more room! */
@@ -1020,19 +1016,21 @@ ACE_Fixed_Set<T, ACE_SIZE>::remove (T const &item)
   for (size_t i = 0, j = 0;
        i < this->max_size_ && j < this->cur_size_;
        ++i)
-    if (this->search_structure_[i].is_free_ == 0)
       {
-        if (this->search_structure_[i].item_ == item)
+        if (!this->search_structure_[i].is_free_)
           {
-            // Mark this entry as being free.
-            this->search_structure_[i].is_free_ = 1;
+            if (this->search_structure_[i].item_ == item)
+              {
+                // Mark this entry as being free.
+                this->search_structure_[i].is_free_ = true;
 
-            --this->cur_size_;
-            return 0;
-          }
-        else
-          {
-            ++j;
+                --this->cur_size_;
+                return 0;
+              }
+            else
+              {
+                ++j;
+              }
           }
       }
 
@@ -1051,9 +1049,7 @@ ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::dump_i () const
 
 template <class T, size_t ACE_SIZE>
 ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::ACE_Fixed_Set_Iterator_Base (ACE_Fixed_Set<T, ACE_SIZE> &s)
-  : s_ (s),
-    next_ (-1),
-    iterated_items_ (0)
+  : s_ (s)
 {
   ACE_TRACE ("ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::ACE_Fixed_Set_Iterator_Base");
   this->advance ();
@@ -1069,10 +1065,12 @@ ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::advance ()
       for (++this->next_;
            static_cast<size_t> (this->next_) < this->s_.max_size_;
            ++this->next_)
-      if (this->s_.search_structure_[this->next_].is_free_ == 0)
         {
-          ++this->iterated_items_;
-          return 1;
+          if (!this->s_.search_structure_[this->next_].is_free_)
+            {
+              ++this->iterated_items_;
+              return 1;
+            }
         }
     }
   else
@@ -1107,16 +1105,18 @@ ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::next_i (T *&item)
   ACE_TRACE ("ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::next_i");
 
   if (static_cast<size_t> (this->next_) < this->s_.max_size_)
-    do
-      {
-        if (this->s_.search_structure_[this->next_].is_free_ == 0)
-          {
-            item = std::addressof (this->s_.search_structure_[this->next_].item_);
-            this->advance ();
-            return 1;
-          }
-      }
-    while (this->advance () == 1);
+    {
+      do
+        {
+          if (!this->s_.search_structure_[this->next_].is_free_)
+            {
+              item = std::addressof (this->s_.search_structure_[this->next_].item_);
+              this->advance ();
+              return 1;
+            }
+        }
+      while (this->advance () == 1);
+    }
 
   return 0;
 }
@@ -1150,7 +1150,7 @@ ACE_Fixed_Set_Iterator<T, ACE_SIZE>::remove (T *&item)
 {
   ACE_TRACE ("ACE_Fixed_Set_Iterator<T, ACE_SIZE>::remove");
 
-  if (this->s_.search_structure_[this->next_].is_free_ == 0)
+  if (!this->s_.search_structure_[this->next_].is_free_)
     {
       item = std::addressof (this->s_.search_structure_[this->next_].item_);
       this->s_.remove (*item);
@@ -1166,7 +1166,7 @@ ACE_Fixed_Set_Iterator<T, ACE_SIZE>::operator* ()
 {
   T *retv {};
 
-  if (this->s_.search_structure_[this->next_].is_free_ == 0)
+  if (!this->s_.search_structure_[this->next_].is_free_)
     {
       retv = std::addressof (this->s_.search_structure_[this->next_].item_);
     }
@@ -1206,7 +1206,7 @@ ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>::operator* () const
 {
   T const *retv {};
 
-  if (this->s_.search_structure_[this->next_].is_free_ == 0)
+  if (!this->s_.search_structure_[this->next_].is_free_)
     {
       retv = std::addressof (this->s_.search_structure_[this->next_].item_);
     }
@@ -1235,16 +1235,12 @@ ACE_Bounded_Set<T>::~ACE_Bounded_Set ()
 
 template <class T>
 ACE_Bounded_Set<T>::ACE_Bounded_Set ()
-  : cur_size_ (0),
-    max_size_ (static_cast<size_t> (ACE_Bounded_Set<T>::DEFAULT_SIZE))
+  : max_size_ (static_cast<size_t> (ACE_Bounded_Set<T>::DEFAULT_SIZE))
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::ACE_Bounded_Set");
 
   ACE_NEW (this->search_structure_,
            typename ACE_Bounded_Set<T>::Search_Structure[this->max_size_]);
-
-  for (size_t i = 0; i < this->max_size_; ++i)
-    this->search_structure_[i].is_free_ = 1;
 }
 
 template <class T> size_t
@@ -1256,15 +1252,14 @@ ACE_Bounded_Set<T>::size () const
 
 template <class T>
 ACE_Bounded_Set<T>::ACE_Bounded_Set (ACE_Bounded_Set<T> const &bs)
-  : cur_size_ (bs.cur_size_),
-    max_size_ (bs.max_size_)
+  : max_size_ (bs.max_size_)
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::ACE_Bounded_Set");
 
   ACE_NEW (this->search_structure_,
            typename ACE_Bounded_Set<T>::Search_Structure[this->max_size_]);
 
-  for (size_t i = 0; i < this->cur_size_; i++)
+  for (size_t i = 0; i < this->cur_size_; ++i)
     {
       this->search_structure_[i] = bs.search_structure_[i];
     }
@@ -1287,7 +1282,7 @@ ACE_Bounded_Set<T>::operator= (ACE_Bounded_Set<T> const &bs)
 
       this->cur_size_ = bs.cur_size_;
 
-      for (size_t i = 0; i < this->cur_size_; i++)
+      for (size_t i = 0; i < this->cur_size_; ++i)
         {
           this->search_structure_[i] = bs.search_structure_[i];
         }
@@ -1296,15 +1291,11 @@ ACE_Bounded_Set<T>::operator= (ACE_Bounded_Set<T> const &bs)
 
 template <class T>
 ACE_Bounded_Set<T>::ACE_Bounded_Set (size_t size)
-  : cur_size_ (0),
-    max_size_ (size)
+  : max_size_ (size)
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::ACE_Bounded_Set");
   ACE_NEW (this->search_structure_,
            typename ACE_Bounded_Set<T>::Search_Structure[size]);
-
-  for (size_t i = 0; i < this->max_size_; i++)
-    this->search_structure_[i].is_free_ = 1;
 }
 
 template <class T> int
@@ -1312,12 +1303,14 @@ ACE_Bounded_Set<T>::find (T const &item) const
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::find");
 
-  for (size_t i = 0; i < this->cur_size_; i++)
-    if (this->search_structure_[i].item_ == item
-        && this->search_structure_[i].is_free_ == 0)
-      {
-        return 0;
-      }
+  for (size_t i = 0; i < this->cur_size_; ++i)
+    {
+      if (this->search_structure_[i].item_ == item
+          && !this->search_structure_[i].is_free_)
+        {
+          return 0;
+        }
+    }
 
   return -1;
 }
@@ -1329,30 +1322,31 @@ ACE_Bounded_Set<T>::insert (T const &item)
   int first_free = -1;   // Keep track of first free slot.
   size_t i;
 
-  for (i = 0; i < this->cur_size_; i++)
-    // First, make sure we don't allow duplicates.
-
-    if (this->search_structure_[i].item_ == item
-        && this->search_structure_[i].is_free_ == 0)
-      {
-        return 1;
-      }
-    else if (this->search_structure_[i].is_free_ && first_free == -1)
-      {
-        first_free = static_cast<int> (i);
-      }
+  for (i = 0; i < this->cur_size_; ++i)
+    {
+      // First, make sure we don't allow duplicates.
+      if (this->search_structure_[i].item_ == item
+          && !this->search_structure_[i].is_free_)
+        {
+          return 1;
+        }
+      else if (this->search_structure_[i].is_free_ && first_free == -1)
+        {
+          first_free = static_cast<int> (i);
+        }
+    }
 
   if (first_free > -1)   // If we found a free spot let's reuse it.
     {
       this->search_structure_[first_free].item_ = item;
-      this->search_structure_[first_free].is_free_ = 0;
+      this->search_structure_[first_free].is_free_ = false;
       return 0;
     }
   else if (i < this->max_size_) // Insert at the end of the active portion.
     {
       this->search_structure_[i].item_ = item;
-      this->search_structure_[i].is_free_ = 0;
-      this->cur_size_++;
+      this->search_structure_[i].is_free_ = false;
+      ++this->cur_size_;
       return 0;
     }
   else /* No more room! */
@@ -1366,29 +1360,32 @@ template <class T> int
 ACE_Bounded_Set<T>::remove (T const &item)
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::remove");
-  for (size_t i = 0; i < this->cur_size_; i++)
-    if (this->search_structure_[i].item_ == item)
-      {
-        // Mark this entry as being free.
-        this->search_structure_[i].is_free_ = 1;
+  for (size_t i = 0; i < this->cur_size_; ++i)
+    {
+      if (this->search_structure_[i].item_ == item)
+        {
+          // Mark this entry as being free.
+          this->search_structure_[i].is_free_ = true;
 
-        // If we just unbound the highest entry, then we need to
-        // figure out where the next highest active entry is.
-        if (i + 1 == this->cur_size_)
-          {
-            while (i > 0 && this->search_structure_[--i].is_free_)
-              continue;
+          // If we just unbound the highest entry, then we need to
+          // figure out where the next highest active entry is.
+          if (i + 1 == this->cur_size_)
+            {
+              while (i > 0 && this->search_structure_[--i].is_free_)
+                {
+                }
 
-            if (i == 0 && this->search_structure_[i].is_free_)
-              {
-                this->cur_size_ = 0;
-              }
-            else
-              {
-                this->cur_size_ = i + 1;
-              }
-          }
-        return 0;
+              if (i == 0 && this->search_structure_[i].is_free_)
+                {
+                  this->cur_size_ = 0;
+                }
+              else
+                {
+                  this->cur_size_ = i + 1;
+                }
+            }
+          return 0;
+        }
       }
 
   return -1;
@@ -1422,7 +1419,8 @@ ACE_Bounded_Set_Iterator<T>::advance ()
        static_cast<size_t> (this->next_) < this->s_.cur_size_
          && this->s_.search_structure_[this->next_].is_free_;
        ++this->next_)
-    continue;
+    {
+    }
 
   return static_cast<size_t> (this->next_) < this->s_.cur_size_;
 }
@@ -1527,10 +1525,7 @@ ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Ordered_MultiSet)
 
   template <class T>
 ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet (ACE_Allocator *alloc)
-  : head_ (0)
-  , tail_ (0)
-  , cur_size_ (0)
-  , allocator_ (alloc)
+  : allocator_ (alloc)
 {
   // ACE_TRACE ("ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet");
 
@@ -1542,10 +1537,7 @@ ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet (ACE_Allocator *alloc)
 
 template <class T>
 ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet (ACE_Ordered_MultiSet<T> const &us)
-  : head_ (0)
-  , tail_ (0)
-  , cur_size_ (0)
-  , allocator_ (us.allocator_)
+  : allocator_ (us.allocator_)
 {
   ACE_TRACE ("ACE_Ordered_MultiSet<T>::ACE_Ordered_MultiSet");
 
@@ -1946,10 +1938,12 @@ ACE_Array<T>::operator== (ACE_Array<T> const &s) const
 
   size_t const len = s.size ();
   for (size_t slot = 0; slot < len; ++slot)
-    if ((*this)[slot] != s[slot])
-      {
-        return false;
-      }
+    {
+      if ((*this)[slot] != s[slot])
+        {
+          return false;
+        }
+    }
 
   return true;
 }

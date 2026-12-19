@@ -1,11 +1,7 @@
 #include "SupplierAdmin_i.h"
 #include <memory>
 
-TAO_CosEC_SupplierAdmin_i::TAO_CosEC_SupplierAdmin_i ()
-  : qos_ (),
-    rtec_supplieradmin_ (RtecEventChannelAdmin::SupplierAdmin::_nil ())
-{
-}
+TAO_CosEC_SupplierAdmin_i::TAO_CosEC_SupplierAdmin_i () = default;
 
 int
 TAO_CosEC_SupplierAdmin_i::init (RtecEventChannelAdmin::SupplierQOS const &supplierqos,
@@ -20,10 +16,10 @@ TAO_CosEC_SupplierAdmin_i::init (RtecEventChannelAdmin::SupplierQOS const &suppl
 CosEventChannelAdmin::ProxyPushConsumer_ptr
 TAO_CosEC_SupplierAdmin_i::obtain_push_consumer ()
 {
-  CosEventChannelAdmin::ProxyPushConsumer_ptr proxyconsumer_nil =
+  CosEventChannelAdmin::ProxyPushConsumer_ptr const proxyconsumer_nil =
     CosEventChannelAdmin::ProxyPushConsumer::_nil ();
 
-  RtecEventChannelAdmin::ProxyPushConsumer_var rtecproxypushconsumer =
+  RtecEventChannelAdmin::ProxyPushConsumer_var const rtecproxypushconsumer =
     this->rtec_supplieradmin_->obtain_push_consumer ();
 
   TAO_CosEC_ProxyPushConsumer_i *proxypushconsumer {};
@@ -35,7 +31,7 @@ TAO_CosEC_SupplierAdmin_i::obtain_push_consumer ()
   std::unique_ptr<TAO_CosEC_ProxyPushConsumer_i>
     auto_proxyconsumer (proxypushconsumer);
 
-  CosEventChannelAdmin::ProxyPushConsumer_ptr proxy_obj =
+  CosEventChannelAdmin::ProxyPushConsumer_ptr const proxy_obj =
     auto_proxyconsumer.get ()->_this ();
 
    // give the ownership to the POA.

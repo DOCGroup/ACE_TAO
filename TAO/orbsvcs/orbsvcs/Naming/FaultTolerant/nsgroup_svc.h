@@ -23,6 +23,11 @@ class  TAO_FtNaming_Intf_Export NS_group_svc
 public:
   NS_group_svc (bool quiet = false);
 
+  NS_group_svc (NS_group_svc const &) = delete;
+  NS_group_svc (NS_group_svc &&) = delete;
+  NS_group_svc &operator= (NS_group_svc const &) = delete;
+  NS_group_svc &operator= (NS_group_svc &&) = delete;
+
   /**
    * The naming service shall provide a command line utility for creating
    * object groups.
@@ -32,7 +37,7 @@ public:
    *
    * @return 0 on success, -1 on failure, -2 on bad argument.
    */
- int group_create (ACE_TCHAR const* group, ACE_TCHAR const* policy);
+ int group_create (ACE_TCHAR const *group_name, ACE_TCHAR const *policy);
 
   /**
    *  The naming service shall provide a command line utility for binding an
@@ -43,7 +48,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_bind (ACE_TCHAR const* group, ACE_TCHAR const* path);
+  int group_bind (ACE_TCHAR const *group_name, ACE_TCHAR const *path);
 
   /**
    *  @param path     stringified name in the naming service
@@ -58,7 +63,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_list ();
+  int group_list () const;
 
   /**
    *  The naming service shall provide a command line utility to modify the load
@@ -69,7 +74,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_modify (ACE_TCHAR const* group, ACE_TCHAR const* policy);
+  int group_modify (ACE_TCHAR const *group_name, ACE_TCHAR const *policy);
 
   /**
    *  The naming service shall provide a command line utility to remove a
@@ -79,7 +84,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_remove (ACE_TCHAR const* group);
+  int group_remove (ACE_TCHAR const *group_name);
 
   /**
    *  The naming service shall provide a command line utility for adding object
@@ -91,7 +96,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int member_add (ACE_TCHAR const* group, ACE_TCHAR const *location, ACE_TCHAR const *ior);
+  int member_add (ACE_TCHAR const *group_name, ACE_TCHAR const *location, ACE_TCHAR const *ior);
 
   /**
    *  The naming service shall provide a command line utility for displaying all
@@ -101,7 +106,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int member_list (ACE_TCHAR const* group);
+  int member_list (ACE_TCHAR const *group_name);
 
   /**
    *  The naming service shall provide a command line utility for removing
@@ -112,7 +117,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int member_remove (ACE_TCHAR const* group, ACE_TCHAR const* location);
+  int member_remove (ACE_TCHAR const *group_name, ACE_TCHAR const *location);
 
   /**
    *  The naming service shall provide a command line utility to display an
@@ -123,14 +128,14 @@ public:
    *
    *  @return zero for success; nonzero for failure.
    */
-  int member_show (ACE_TCHAR const* group, ACE_TCHAR const* location);
+  int member_show (ACE_TCHAR const *group_name, ACE_TCHAR const *location);
 
   /**
    *  @param group_name group name
    *
    *  @return true if the specified object group name is found
    */
-  bool group_exist (ACE_TCHAR const* group_name);
+  bool group_exist (ACE_TCHAR const *group_name) const;
 
   /**
    *  @return 0 on success, -1 on failure.
@@ -155,7 +160,7 @@ private:
    *  @param value The resulting load balancing strategy.
    *  @return true on success, false on failure.
    */
-  bool determine_policy_string (
+  static bool determine_policy_string (
     ACE_TCHAR const *policy,
     FT_Naming::LoadBalancingStrategyValue& value);
 
@@ -164,7 +169,7 @@ private:
    */
   int display_load_policy_group (
     FT_Naming::LoadBalancingStrategyValue strategy,
-    ACE_TCHAR const *display_label);
+    ACE_TCHAR const *display_label) const;
 
 private:
   FT_Naming::NamingManager_var naming_manager_;

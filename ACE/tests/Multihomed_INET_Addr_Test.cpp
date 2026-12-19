@@ -9,11 +9,13 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Multihomed_INET_Addr.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_arpa_inet.h"
+
+#include <cstring>
+#include <iterator>
 
 int run_main (int, ACE_TCHAR *[])
 {
@@ -40,29 +42,20 @@ int run_main (int, ACE_TCHAR *[])
     "42.12.44.9"
   };
 
-  // ... and as you can see, there are 5 of them
-  size_t const num_secondaries = 5;
+  constexpr size_t num_secondaries = std::size (secondary_dotted_decimals);
 
-  // We also need the primary address and the secondary addresses
-  // in ACE_UINT32 format in host byte order
-  ACE_UINT32 primary_addr32;
-  ACE_UINT32 secondary_addr32[5];
+  // The numeric-address overload takes IPv4 addresses in host byte order.
+  in_addr primary {};
+  ACE_TEST_ASSERT (ACE_OS::inet_pton (AF_INET, primary_dotted_decimal, &primary) == 1);
+  ACE_UINT32 const primary_addr32 = ACE_NTOHL (primary.s_addr);
 
-  {
-    struct in_addr addrv4;
-    ACE_OS::memset ((void *) &addrv4, 0, sizeof addrv4);
-    ACE_OS::inet_pton (AF_INET, primary_dotted_decimal, &addrv4);
-    ACE_OS::memcpy (&primary_addr32, &addrv4, sizeof (primary_addr32));
-    primary_addr32 = ACE_NTOHL(primary_addr32);
-  }
-
-  for (i = 0; i < num_secondaries; ++i) {
-    struct in_addr addrv4;
-    ACE_OS::memset ((void *) &addrv4, 0, sizeof addrv4);
-    ACE_OS::inet_pton (AF_INET, secondary_dotted_decimals[i], &addrv4);
-    ACE_OS::memcpy (&secondary_addr32[i], &addrv4, sizeof (primary_addr32));
-    secondary_addr32[i] = ACE_NTOHL(secondary_addr32[i]);
-  }
+  ACE_UINT32 secondary_addr32[num_secondaries];
+  for (i = 0; i < num_secondaries; ++i)
+    {
+      in_addr secondary {};
+      ACE_TEST_ASSERT (ACE_OS::inet_pton (AF_INET, secondary_dotted_decimals[i], &secondary) == 1);
+      secondary_addr32[i] = ACE_NTOHL (secondary.s_addr);
+    }
 
   // Test subject
   ACE_Multihomed_INET_Addr addr;
@@ -163,7 +156,7 @@ int run_main (int, ACE_TCHAR *[])
       for (j = 0, pointer = in_out_sockaddr;
            j < num_secondaries + 1;
            ++j, ++pointer) {
-        if (ACE_OS::memcmp(pointer, stay_out[0].get_addr(), sizeof(sockaddr))) {
+        if (std::memcmp (pointer, stay_out[0].get_addr(), sizeof(sockaddr))) {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Failed get_addresses check\n")));
 
@@ -174,7 +167,7 @@ int run_main (int, ACE_TCHAR *[])
     } else {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("Failed get_num_secondary_addresses check\n")
-                    ACE_TEXT ("%d != %d\n"),
+                    ACE_TEXT ("%B != %B\n"),
                     returned_num_secondaries,
                     num_secondaries));
         status = 1;
@@ -247,7 +240,7 @@ int run_main (int, ACE_TCHAR *[])
 
       // Check that the primary address in the in_out_sockaddr array
       // matches the primary address reported by the superclass
-      if (ACE_OS::memcmp(in_out_sockaddr, addr.get_addr(), sizeof(sockaddr))) {
+      if (std::memcmp (in_out_sockaddr, addr.get_addr(), sizeof(sockaddr))) {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Failed second get_addresses check ")
                       ACE_TEXT ("(for primary address)\n")));
@@ -260,7 +253,7 @@ int run_main (int, ACE_TCHAR *[])
       for (j = 1, pointer = &in_out_sockaddr[1];
            j < i + 1;
            ++j, ++pointer) {
-        if (ACE_OS::memcmp(pointer, stay_out[j-1].get_addr(), sizeof(sockaddr))) {
+        if (std::memcmp (pointer, stay_out[j-1].get_addr(), sizeof(sockaddr))) {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Failed second get_addresses check ")
                       ACE_TEXT ("(for secondary addresses)\n")));
@@ -272,7 +265,7 @@ int run_main (int, ACE_TCHAR *[])
     } else {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Failed second get_num_secondary_addresses check\n")
-                  ACE_TEXT ("%d != %d\n"),
+                  ACE_TEXT ("%B != %B\n"),
                   returned_num_secondaries,
                   i));
       status = 1;
@@ -344,7 +337,7 @@ int run_main (int, ACE_TCHAR *[])
     } else {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("Failed third get_num_secondary_addresses check\n")
-                    ACE_TEXT ("%d != %d\n"),
+                    ACE_TEXT ("%B != %B\n"),
                     returned_num_secondaries,
                     num_secondaries));
         status = 1;
@@ -414,7 +407,7 @@ int run_main (int, ACE_TCHAR *[])
     } else {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Failed forth get_num_secondary_addresses check\n")
-                  ACE_TEXT ("%d != %d\n"),
+                  ACE_TEXT ("%B != %B\n"),
                   returned_num_secondaries,
                   i));
       status = 1;

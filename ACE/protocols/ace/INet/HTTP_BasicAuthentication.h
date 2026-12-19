@@ -38,7 +38,8 @@ namespace ACE
               BasicAuthentication(ACE_CString const& user, ACE_CString const& passwd);
 
               /// Constructor. Decodes cedentials from request (if any).
-              BasicAuthentication(Request const& request);
+              explicit BasicAuthentication(Request const& request);
+
               virtual ~BasicAuthentication();
               BasicAuthentication (BasicAuthentication &&) = delete;
               BasicAuthentication &operator= (BasicAuthentication &&) = delete;
@@ -60,11 +61,10 @@ namespace ACE
 
               static char const * SCHEME;
 
-            private:
-              // prevent copying
-              BasicAuthentication(BasicAuthentication const&);
-              BasicAuthentication& operator =(BasicAuthentication&);
+              BasicAuthentication (BasicAuthentication const &) = delete;
+              BasicAuthentication &operator= (BasicAuthentication const &) = delete;
 
+            private:
               ACE_CString user_;
               ACE_CString passwd_;
           };

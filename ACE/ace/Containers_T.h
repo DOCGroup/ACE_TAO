@@ -10,6 +10,8 @@
 
 #include /**/ "ace/config-all.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -77,7 +79,7 @@ public:
    * Initialize and allocate space for a new Bounded_Stack with the provided
    * size.
    */
-  ACE_Bounded_Stack (size_t size);
+  explicit ACE_Bounded_Stack (size_t size);
 
   /// Initialize the stack to be a copy of the stack provided.
   /**
@@ -133,13 +135,13 @@ public:
   /**
    * Performs constant time check to determine if the stack is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
   /// Returns true if the container is full.
   /**
    * Performs constant time check to determine if the stack is at capacity.
    */
-  int is_full () const;
+  bool is_full () const;
 
   /// The number of items in the stack.
   /**
@@ -154,6 +156,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   /// Size of the dynamically allocated data.
   size_t size_;
@@ -261,13 +264,13 @@ public:
   /**
    * Performs constant time check to see if stack is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
   /// Returns true if the container is full.
   /**
    * Performs constant time check to see if stack is full.
    */
-  int is_full () const;
+  bool is_full () const;
 
   /// The number of items in the stack.
   /**
@@ -282,6 +285,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   /// Size of the allocated data.
   size_t size_;
@@ -433,10 +437,14 @@ public:
   /**
    * Constant time check to see if the stack is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
-  /// Always returns 0 since the stack is unbounded.
-  int is_full () const;
+  /// Returns true if the container is full.
+  /**
+   * Always resturns 0 since the stack is unbounded.
+   */
+  bool is_full () const;
+
   /// @}
   /// @name Auxiliary methods (not strictly part of the Stack ADT)
   /// @{
@@ -475,6 +483,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   /// Delete all the nodes in the stack.
   void delete_all_nodes ();
@@ -529,6 +538,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   /// Pointer to the current node in the iteration.
   ACE_Node<T> *current_;
@@ -584,6 +594,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 protected:
   ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &);
 
@@ -629,6 +640,7 @@ protected:
   T *current_ {};
 
   ACE_Double_Linked_List<T> const *dllist_;
+  /// @}
 };
 
 /**
@@ -698,6 +710,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 };
 
 /**
@@ -768,6 +781,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 };
 
 /**
@@ -857,13 +871,14 @@ public:
   /**
    * Performs constant time check to determine if the list is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
   /// The list is unbounded, so this always returns false.
   /**
-   * Since the list is unbounded, the method simply returns 0.
+   * Since the list is unbounded, the method simply returns false.
    */
-  int is_full () const;
+  bool is_full () const;
+
   /// @}
   /// @name Classic queue operations
   /// @{
@@ -1256,6 +1271,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 protected:
   ACE_Fixed_Set_Iterator_Base (ACE_Fixed_Set<T, ACE_SIZE> &s);
 
@@ -1263,7 +1279,7 @@ protected:
   ACE_Fixed_Set<T, ACE_SIZE> &s_;
 
   /// How far we've advanced over the set.
-  ssize_t next_;
+  ssize_t next_ {-1};
 
   /// The number of non free items that the iterator had pointed at.
   size_t iterated_items_ {};
@@ -1312,6 +1328,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 };
 
 /**
@@ -1344,6 +1361,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 };
 
 /**
@@ -1417,13 +1435,14 @@ public:
   /**
    * Performs constant time check to determine if a set is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
   /// Returns true if the container is full.
   /**
    * Performs a constant time check to see if the set is full.
    */
-  int is_full () const;
+  bool is_full () const;
+
   /// @}
   /// @name Classic unordered set operations
   /// @{
@@ -1463,6 +1482,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   /// Holds the contents of the set.
   struct
@@ -1471,14 +1491,14 @@ private:
     T item_ {};
 
     /// Keeps track of whether this item is in use or not.
-    int is_free_;
+    bool is_free_ {true};
   } search_structure_[ACE_SIZE];
 
   /// Current size of the set.
   size_t cur_size_ {};
 
   /// Maximum size of the set.
-  size_t max_size_;
+  size_t max_size_ {ACE_SIZE};
 };
 
 // Forward declaration.
@@ -1524,6 +1544,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   /// Set we are iterating over.
   ACE_Bounded_Set<T> &s_;
@@ -1591,7 +1612,7 @@ public:
    * Initialize the Bounded_Set to have a maximum size equal to the size
    * parameter specified.
    */
-  ACE_Bounded_Set (size_t size);
+  explicit ACE_Bounded_Set (size_t size);
 
   /// Construct a Bounded_Set that is a copy of the provides Bounded_Set.
   /**
@@ -1620,14 +1641,15 @@ public:
    * A constant time check is performed to determine if the Bounded_Set is
    * empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
   /// Returns true if the container is full.
   /**
    * Performs a constant time check to determine if the Bounded_Set is at
    * capacity.
    */
-  int is_full () const;
+  bool is_full () const;
+
   /// @}
   /// @name Classic unordered set operations
   /// @{
@@ -1670,6 +1692,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   struct Search_Structure
   {
@@ -1677,7 +1700,7 @@ private:
     T item_ {};
 
     /// Keeps track of whether this item is in use or not.
-    int is_free_;
+    bool is_free_ {true};
   };
 
   /// Holds the contents of the set.
@@ -1742,6 +1765,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   /// Pointer to the current node in the iteration.
   ACE_DNode<T> *current_;
@@ -1822,7 +1846,7 @@ public:
   /**
    * Constant time check to determine if the set is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
   /// Size of the set.
   /**
@@ -1878,6 +1902,7 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
+  /// @}
 private:
   /**
    * Insert @a item, starting its search at the position given,

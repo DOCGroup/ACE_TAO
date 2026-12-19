@@ -5,8 +5,8 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/Reactor.h"
-#include <memory>
 
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -28,17 +28,13 @@ TAO_ECG_Reactive_ConsumerEC_Control::
     this->orb_->orb_core ()->reactor ();
 }
 
-TAO_ECG_Reactive_ConsumerEC_Control::~TAO_ECG_Reactive_ConsumerEC_Control ()
-{
-}
-
 void
 TAO_ECG_Reactive_ConsumerEC_Control::query_eventchannel ()
 {
   try
     {
       CORBA::Boolean disconnected;
-      CORBA::Boolean non_existent =
+      CORBA::Boolean const non_existent =
         gateway_->consumer_ec_non_existent (disconnected);
       if (non_existent && !disconnected)
         {
@@ -92,7 +88,7 @@ TAO_ECG_Reactive_ConsumerEC_Control::handle_timeout (
 
       this->policy_current_->set_policy_overrides (policies.in (),
                                                    CORBA::SET_OVERRIDE);
-      for (CORBA::ULong i = 0; i != policies->length (); ++i)
+      for (CORBA::ULong i {}; i != policies->length (); ++i)
         {
           policies[i]->destroy ();
         }
@@ -110,7 +106,7 @@ TAO_ECG_Reactive_ConsumerEC_Control::activate ()
   try
     {
       // Get the PolicyCurrent object
-      CORBA::Object_var tmp =
+      CORBA::Object_var const tmp =
         this->orb_->resolve_initial_references ("PolicyCurrent");
 
       this->policy_current_ =
@@ -173,7 +169,8 @@ TAO_ECG_Reactive_ConsumerEC_Control::event_channel_not_exist (
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                   "EC_Reactive_ConsumerControl(%P|%t) - "
-                  "channel %x does not exists\n"));
+                  "channel %@ does not exists\n",
+                  gateway));
       gateway->cleanup_consumer_ec ();
 
       gateway->cleanup_consumer_proxies ();

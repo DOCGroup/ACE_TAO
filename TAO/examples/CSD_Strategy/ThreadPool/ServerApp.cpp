@@ -2,23 +2,13 @@
 #include "Foo_i.h"
 #include "OrbShutdownTask.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdio.h"
 #include "tao/CSD_ThreadPool/CSD_TP_Strategy.h"
 #include "tao/Intrusive_Ref_Count_Handle_T.h"
 // To force static load the service.
 #include "tao/PI/PI.h"
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
-
-
-ServerApp::ServerApp()
-: num_clients_ (1)
-{
-}
-
-
-ServerApp::~ServerApp()
-{
-}
-
+#include <memory>
 
 int
 ServerApp::run (int argc, ACE_TCHAR *argv[])
@@ -59,8 +49,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
   PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
   // Create the child POA.
-  CORBA::PolicyList policies(0);
-  policies.length(0);
+  CORBA::PolicyList policies;
 
   PortableServer::POA_var child_poa
     = root_poa->create_POA ("ChildPoa",
@@ -76,11 +65,11 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> csd_tp_strategy =
-                                                 new TAO::CSD::TP_Strategy();
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> csd_tp_strategy (
+    new TAO::CSD::TP_Strategy ());
 
   // Tell the strategy to apply itself to the child poa.
-  if (csd_tp_strategy->apply_to(child_poa.in()) == false)
+  if (!csd_tp_strategy->apply_to (child_poa.in ()))
     {
       ACE_ERROR ((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
                  "Failed to apply custom dispatching strategy to child poa.\n"));
@@ -88,10 +77,9 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
     }
 
   // Create the servant object.
-  Foo_i* const servant = new Foo_i(this->num_clients_);
+  Foo_i *const servant = new Foo_i (this->num_clients_);
 
-  // local smart pointer variable to deal with releasing the reference
-  // to the servant object when the smart pointer object falls out of scope.
+  // The POA API takes this borrowed pointer; owner_transfer retains ownership.
   PortableServer::ServantBase_var owner_transfer (servant);
 
   // Activate the servant using the Child POA.
@@ -113,18 +101,19 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
     = orb->object_to_string (obj.in ());
 
   // Write the stringified object reference to the ior file.
-  FILE* ior_file = ACE_OS::fopen(this->ior_filename_.c_str(), "w");
+  {
+    std::unique_ptr<FILE, int (*) (FILE *)> ior_file (
+      ACE_OS::fopen (this->ior_filename_.c_str (), "w"), ACE_OS::fclose);
+    if (!ior_file)
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "(%P|%t) Cannot open output file for writing IOR: %s",
+                    this->ior_filename_.c_str ()));
+        throw TestException ();
+      }
 
-  if (ior_file == 0)
-    {
-      ACE_ERROR ((LM_ERROR,
-                 "(%P|%t) Cannot open output file for writing IOR: %s",
-                 this->ior_filename_.c_str()));
-      throw TestException ();
-    }
-
-  ACE_OS::fprintf(ior_file, "%s", ior.in ());
-  ACE_OS::fclose(ior_file);
+    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
+  }
 
   // Activate the POA Manager
   poa_manager->activate ();
@@ -151,7 +140,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
   ACE_OS::sleep (2);
 
   // Tear-down the root poa and orb.
-  root_poa->destroy(1, 1);
+  root_poa->destroy (true, true);
 
   ACE_DEBUG ((LM_DEBUG,
              "(%P|%t) ServerApp is destroying the ORB.\n"));
@@ -171,7 +160,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:n:"));
 
-  int c;
+  int c = 0;
 
   while ((c = get_opts ()) != -1)
     {
@@ -183,7 +172,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
         case 'n':
           {
-            int const tmp = ACE_OS::atoi(get_opts.opt_arg());
+            int const tmp = ACE_OS::atoi (get_opts.opt_arg ());
             if (tmp < 1)
               {
                 this->usage_statement ();
@@ -208,7 +197,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
              "Usage:  %s [options]\n\n"

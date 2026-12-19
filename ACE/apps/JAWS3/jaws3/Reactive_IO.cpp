@@ -20,7 +20,7 @@ JAWS_Reactive_IO::send ( ACE_HANDLE handle
 {
   if (mb->length () == 0)
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_OK
                                   , JAWS_Event_Result::JE_SEND_OK
                                   );
@@ -37,7 +37,7 @@ JAWS_Reactive_IO::send ( ACE_HANDLE handle
 
   if (rs == nullptr)
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_SEND_FAIL
                                   );
@@ -70,7 +70,7 @@ JAWS_Reactive_IO::recv ( ACE_HANDLE handle
 
   if (rr == nullptr)
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_RECV_FAIL
                                   );
@@ -112,7 +112,7 @@ JAWS_Reactive_IO::transmit ( ACE_HANDLE handle
 
   if (rt == nullptr)
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_TRANSMIT_FAIL
                                   );
@@ -163,7 +163,7 @@ JAWS_IO_Reactive_Handler::close (int result)
     {
       if (ACE_BIT_ENABLED (this->mask_, ACE_Event_Handler::WRITE_MASK))
         {
-          JAWS_Event_Result io_result ( 0
+          JAWS_Event_Result const io_result ( 0
                                       , JAWS_Event_Result::JE_ERROR
                                       , JAWS_Event_Result::JE_SEND_FAIL
                                       );
@@ -171,7 +171,7 @@ JAWS_IO_Reactive_Handler::close (int result)
         }
       else if (ACE_BIT_ENABLED (this->mask_, ACE_Event_Handler::READ_MASK))
         {
-          JAWS_Event_Result io_result ( 0
+          JAWS_Event_Result const io_result ( 0
                                       , JAWS_Event_Result::JE_ERROR
                                       , JAWS_Event_Result::JE_RECV_FAIL
                                       );
@@ -187,7 +187,7 @@ JAWS_IO_Reactive_Handler::handle_timeout (ACE_Time_Value const &, void const *)
 {
   if (this->was_active_)
     {
-      this->was_active_ = 0;
+      this->was_active_ = false;
 
       this->timer_id_ =
         ACE_Reactor::instance ()->schedule_timer (this, nullptr, this->tv_);
@@ -204,7 +204,7 @@ JAWS_IO_Reactive_Handler::handle_timeout (ACE_Time_Value const &, void const *)
 
   if (ACE_BIT_ENABLED (this->mask_, ACE_Event_Handler::WRITE_MASK))
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_SEND_TIMEOUT
                                   , ETIME
@@ -213,7 +213,7 @@ JAWS_IO_Reactive_Handler::handle_timeout (ACE_Time_Value const &, void const *)
     }
   else if (ACE_BIT_ENABLED (this->mask_, ACE_Event_Handler::READ_MASK))
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_RECV_TIMEOUT
                                   , ETIME
@@ -273,7 +273,7 @@ JAWS_IO_Reactive_Handler::handle_exception (ACE_HANDLE handle)
 
   if (ACE_BIT_ENABLED (this->mask_, ACE_Event_Handler::WRITE_MASK))
     {
-      JAWS_Event_Result io_result ( this->bytes_
+      JAWS_Event_Result const io_result ( this->bytes_
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_SEND_SHORT
                                   );
@@ -281,7 +281,7 @@ JAWS_IO_Reactive_Handler::handle_exception (ACE_HANDLE handle)
     }
   else if (ACE_BIT_ENABLED (this->mask_, ACE_Event_Handler::READ_MASK))
     {
-      JAWS_Event_Result io_result ( this->bytes_
+      JAWS_Event_Result const io_result ( this->bytes_
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_RECV_SHORT
                                   );
@@ -294,13 +294,16 @@ JAWS_IO_Reactive_Handler::handle_exception (ACE_HANDLE handle)
 int
 JAWS_IO_Reactive_Send::handle_output (ACE_HANDLE handle)
 {
-  this->was_active_ = 1;
+  this->was_active_ = true;
 
-  ssize_t const count = ACE::send ( handle , this->mb_->rd_ptr () , this->mb_->length () );
+  ssize_t const count = ACE::send ( handle
+                            , this->mb_->rd_ptr ()
+                            , this->mb_->length ()
+                            );
 
   if (count <= 0 && this->bytes_ == 0)
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_SEND_FAIL
                                   );
@@ -308,7 +311,7 @@ JAWS_IO_Reactive_Send::handle_output (ACE_HANDLE handle)
     }
   else if (count <= 0 && this->bytes_ > 0)
     {
-      JAWS_Event_Result io_result ( this->bytes_
+      JAWS_Event_Result const io_result ( this->bytes_
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_SEND_SHORT
                                   );
@@ -323,7 +326,7 @@ JAWS_IO_Reactive_Send::handle_output (ACE_HANDLE handle)
 
       this->bytes_ += count;
 
-      JAWS_Event_Result io_result ( this->bytes_
+      JAWS_Event_Result const io_result ( this->bytes_
                                   , JAWS_Event_Result::JE_OK
                                   , JAWS_Event_Result::JE_SEND_OK
                                   );
@@ -342,11 +345,14 @@ JAWS_IO_Reactive_Send::handle_output (ACE_HANDLE handle)
 int
 JAWS_IO_Reactive_Recv::handle_input (ACE_HANDLE handle)
 {
-  ssize_t const count = ACE::recv ( handle , this->mb_->wr_ptr () , this->mb_->space () );
+  ssize_t const count = ACE::recv ( handle
+                            , this->mb_->wr_ptr ()
+                            , this->mb_->space ()
+                            );
 
   if (count < 0)
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_RECV_FAIL
                                   );
@@ -359,7 +365,7 @@ JAWS_IO_Reactive_Recv::handle_input (ACE_HANDLE handle)
         this->mb_->wr_ptr (count);
       }
 
-      JAWS_Event_Result io_result ( count
+      JAWS_Event_Result const io_result ( count
                                   , JAWS_Event_Result::JE_OK
                                   , JAWS_Event_Result::JE_RECV_OK
                                   );
@@ -372,7 +378,7 @@ JAWS_IO_Reactive_Recv::handle_input (ACE_HANDLE handle)
 int
 JAWS_IO_Reactive_Transmit::handle_output (ACE_HANDLE handle)
 {
-  this->was_active_ = 1;
+  this->was_active_ = true;
 
   if (this->header_ && this->header_->length () > 0)
     {
@@ -397,7 +403,7 @@ JAWS_IO_Reactive_Transmit::handle_output (ACE_HANDLE handle)
     this->trailer_ = nullptr;
   }
 
-  JAWS_Event_Result io_result ( this->bytes_
+  JAWS_Event_Result const io_result ( this->bytes_
                               , JAWS_Event_Result::JE_OK
                               , JAWS_Event_Result::JE_TRANSMIT_OK
                               );
@@ -435,7 +441,7 @@ JAWS_IO_Reactive_Transmit::handle_output_source (ACE_HANDLE handle)
 
           if (this->bytes_ == 0)
             {
-              JAWS_Event_Result io_result ( 0
+              JAWS_Event_Result const io_result ( 0
                                           , JAWS_Event_Result::JE_ERROR
                                           , JAWS_Event_Result::JE_TRANSMIT_FAIL
                                           );
@@ -443,7 +449,7 @@ JAWS_IO_Reactive_Transmit::handle_output_source (ACE_HANDLE handle)
             }
           else if (this->bytes_ > 0)
             {
-              JAWS_Event_Result io_result ( this->bytes_
+              JAWS_Event_Result const io_result ( this->bytes_
                                           , JAWS_Event_Result::JE_ERROR
                                           , JAWS_Event_Result::JE_TRANSMIT_SHORT
                                           );
@@ -493,7 +499,7 @@ JAWS_IO_Reactive_Transmit::handle_output_trailer (ACE_HANDLE handle)
 
   if (result == 0 && this->trailer_ == nullptr)
     {
-      JAWS_Event_Result io_result ( this->bytes_
+      JAWS_Event_Result const io_result ( this->bytes_
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_TRANSMIT_SHORT
                                   );
@@ -511,7 +517,7 @@ JAWS_IO_Reactive_Transmit::handle_output_mb ( ACE_HANDLE handle , ACE_Message_Bl
 
   if (count <= 0 && this->bytes_ == 0)
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_TRANSMIT_FAIL
                                   );
@@ -519,7 +525,7 @@ JAWS_IO_Reactive_Transmit::handle_output_mb ( ACE_HANDLE handle , ACE_Message_Bl
     }
   else if (count <= 0 && this->bytes_ > 0)
     {
-      JAWS_Event_Result io_result ( this->bytes_
+      JAWS_Event_Result const io_result ( this->bytes_
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_TRANSMIT_SHORT
                                   );
@@ -549,7 +555,7 @@ JAWS_IO_Reactive_Transmit::close (int result)
 {
   if (result < 0)
     {
-      JAWS_Event_Result io_result ( 0
+      JAWS_Event_Result const io_result ( 0
                                   , JAWS_Event_Result::JE_ERROR
                                   , JAWS_Event_Result::JE_TRANSMIT_FAIL
                                   );
@@ -564,7 +570,7 @@ JAWS_IO_Reactive_Transmit::handle_timeout (ACE_Time_Value const &, void const *)
 {
   if (this->was_active_)
     {
-      this->was_active_ = 0;
+      this->was_active_ = false;
 
       this->timer_id_ =
         ACE_Reactor::instance ()->schedule_timer (this, nullptr, this->tv_);
@@ -579,7 +585,7 @@ JAWS_IO_Reactive_Transmit::handle_timeout (ACE_Time_Value const &, void const *)
 
   this->timer_id_ = -1;
 
-  JAWS_Event_Result io_result ( 0
+  JAWS_Event_Result const io_result ( 0
                               , JAWS_Event_Result::JE_ERROR
                               , JAWS_Event_Result::JE_TRANSMIT_TIMEOUT
                               , ETIME
@@ -613,7 +619,7 @@ JAWS_IO_Reactive_Transmit::handle_exception (ACE_HANDLE handle)
 
   // back to our regularly scheduled except mask handling.
 
-  JAWS_Event_Result io_result ( this->bytes_
+  JAWS_Event_Result const io_result ( this->bytes_
                               , JAWS_Event_Result::JE_ERROR
                               , JAWS_Event_Result::JE_TRANSMIT_SHORT
                               );

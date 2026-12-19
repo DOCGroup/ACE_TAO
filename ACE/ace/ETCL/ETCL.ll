@@ -72,12 +72,12 @@ in		{ YY_LEX_DEBUG; return ETCL_IN; }
 "]"		{ YY_LEX_DEBUG; return ETCL_RBRA; }
 TRUE		{ 
 		  lvalp->constraint = 
-		    new ETCL_Literal_Constraint ((CORBA::Boolean) 1);
+		    new ETCL_Literal_Constraint (true);
 		  YY_LEX_DEBUG; return ETCL_BOOLEAN;
 		}
 FALSE		{ 
 		  lvalp->constraint = 
-		    new ETCL_Literal_Constraint ((CORBA::Boolean) 0);
+		    new ETCL_Literal_Constraint (false);
 		  YY_LEX_DEBUG; return ETCL_BOOLEAN;
 		}
 {integer}	{ 
@@ -120,15 +120,25 @@ extract_string(char* str)
         {
           ++i;
           if (*i == 0)
-            return nullptr;
+            {
+              return nullptr;
+            }
           else if (*i == 't')
-            *t = '\t';
+            {
+              *t = '\t';
+            }
           else if (*i == 'n')
-            *t = '\n';
+            {
+              *t = '\n';
+            }
           else if (*i == '\\')
-            *t = '\\';
+            {
+              *t = '\\';
+            }
           else
-            *t = *i;
+            {
+              *t = *i;
+            }
           continue;
         }
 

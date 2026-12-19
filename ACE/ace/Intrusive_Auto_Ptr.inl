@@ -7,7 +7,7 @@ template <class X> ACE_INLINE
 ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (X *p, bool addref)
   : rep_ (p)
 {
-  if (rep_ != nullptr  && addref)
+  if (rep_ != nullptr && addref)
     {
       X::intrusive_add_ref (rep_);
     }
@@ -65,7 +65,7 @@ ACE_Intrusive_Auto_Ptr<X>::reset (X *p)
       return;
     }
 
-  X *old_rep = this->rep_;
+  X * const old_rep = this->rep_;
   this->rep_ = p;
 
   if (this->rep_ != nullptr)
@@ -91,18 +91,24 @@ ACE_Intrusive_Auto_Ptr<X>::operator = (ACE_Intrusive_Auto_Ptr<X> const &rhs)
     }
 
   // assign a zero
-  if (rhs.rep_  == nullptr)
+  if (rhs.rep_ == nullptr)
     {
-      X::intrusive_remove_ref (this->rep_);
+      if (this->rep_ != nullptr)
+        {
+          X::intrusive_remove_ref (this->rep_);
+        }
       this->rep_ = nullptr;
       return;
     }
 
   //  bind <this> to the same <ACE_Intrusive_Auto_Ptr_Rep> as <rhs>.
-  X *old_rep = this->rep_;
+  X * const old_rep = this->rep_;
   this->rep_ = rhs.rep_;
   X::intrusive_add_ref (this->rep_);
-  X::intrusive_remove_ref (old_rep);
+  if (old_rep != nullptr)
+    {
+      X::intrusive_remove_ref (old_rep);
+    }
 }
 
 /// Copy constructor from a derived class.
@@ -111,8 +117,11 @@ ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> con
 {
   // note implicit cast from U* to T* so illegal copy will generate a
   // compiler warning here
-  this->rep_ = rhs.operator-> ();
-  X::intrusive_add_ref (this->rep_);
+  this->rep_ = rhs.get ();
+  if (this->rep_ != nullptr)
+    {
+      X::intrusive_add_ref (this->rep_);
+    }
 }
 
   /// Equality operator that returns @c true if both
@@ -142,7 +151,7 @@ template<class T, class U> ACE_INLINE bool operator== (ACE_Intrusive_Auto_Ptr<T>
     return a.get() == b;
 }
 
-template<class T, class U> ACE_INLINE bool operator!=(ACE_Intrusive_Auto_Ptr<T> & a, U * b)
+template<class T, class U> ACE_INLINE bool operator!= (ACE_Intrusive_Auto_Ptr<T> const &a, U *b)
 {
     return a.get() != b;
 }

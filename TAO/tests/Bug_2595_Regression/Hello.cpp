@@ -11,7 +11,8 @@ Hello::op (::Test::Fls_out fstruct,
 {
   Test::Fls const a {5, 1.0};
   fstruct = a;
-  vstruct = new Test::Vls;
+  Test::Vls_var value = new Test::Vls;
+  vstruct = value._retn ();
 }
 
 void

@@ -1,4 +1,5 @@
 #include "ace/Parse_Node.h"
+#include <iterator>
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
 
@@ -72,8 +73,6 @@ ACE_Stream_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   for (iter = mod_list.begin (); iter != mod_list.end (); ++iter)
     {
       module = *iter;
-      ACE_ARGV args (module->parameters ());
-
       ACE_Service_Type const *mst = module->record (config);
       if (mst == nullptr)
       {
@@ -114,9 +113,9 @@ ACE_Stream_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) Did stream on %s, error = %d\n"),
-                  this->node_->name (),
-                  yyerrno));
+                     ACE_TEXT ("(%P|%t) Did stream on %s, error = %d\n"),
+                     this->node_->name (),
+                     yyerrno));
     }
 #endif /* ACE_NLOGGING */
 }
@@ -180,15 +179,12 @@ ACE_Stream_Node::~ACE_Stream_Node ()
 }
 
 ACE_Parse_Node::ACE_Parse_Node ()
-  : name_ (nullptr),
-    next_ (nullptr)
 {
   ACE_TRACE ("ACE_Parse_Node::ACE_Parse_Node");
 }
 
 ACE_Parse_Node::ACE_Parse_Node (ACE_TCHAR const *nm)
-  : name_ (ACE::strnew (nm)),
-    next_ (nullptr)
+  : name_ (ACE::strnew (nm))
 {
   ACE_TRACE ("ACE_Parse_Node::ACE_Parse_Node");
 }
@@ -269,9 +265,9 @@ ACE_Suspend_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("did suspend on %s, error = %d\n"),
-                  this->name (),
-                  yyerrno));
+                     ACE_TEXT ("did suspend on %s, error = %d\n"),
+                     this->name (),
+                     yyerrno));
     }
 #endif /* ACE_NLOGGING */
 }
@@ -290,9 +286,9 @@ ACE_Resume_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("did resume on %s, error = %d\n"),
-                  this->name (),
-                  yyerrno));
+                     ACE_TEXT ("did resume on %s, error = %d\n"),
+                     this->name (),
+                     yyerrno));
     }
 #endif /* ACE_NLOGGING */
 }
@@ -329,10 +325,10 @@ ACE_Remove_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) Remove_Node::apply")
-                  ACE_TEXT (" - did remove on %s, error = %d\n"),
-                  this->name (),
-                  yyerrno));
+                     ACE_TEXT ("ACE (%P|%t) Remove_Node::apply")
+                     ACE_TEXT (" - did remove on %s, error = %d\n"),
+                     this->name (),
+                     yyerrno));
     }
 #endif /* ACE_NLOGGING */
 }
@@ -360,10 +356,10 @@ ACE_Dynamic_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) Dynamic_Node::apply")
-                  ACE_TEXT (" - Did dynamic on %s (yyerrno=%d)\n"),
-                  this->name (),
-                  yyerrno));
+                     ACE_TEXT ("ACE (%P|%t) Dynamic_Node::apply")
+                     ACE_TEXT (" - Did dynamic on %s (yyerrno=%d)\n"),
+                     this->name (),
+                     yyerrno));
     }
 #endif /* ACE_NLOGGING */
 }
@@ -436,10 +432,10 @@ ACE_Static_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) Static_Node::apply -")
-                  ACE_TEXT (" Did static on %s (yyerrno=%d)\n"),
-                  this->name (),
-                  yyerrno));
+                     ACE_TEXT ("ACE (%P|%t) Static_Node::apply -")
+                     ACE_TEXT (" Did static on %s (yyerrno=%d)\n"),
+                     this->name (),
+                     yyerrno));
     }
 #endif /* ACE_NLOGGING */
 }
@@ -465,10 +461,7 @@ ACE_Location_Node::dump () const
 }
 
 ACE_Location_Node::ACE_Location_Node ()
-  : pathname_ (nullptr),
-    must_delete_ (0),
-    dll_ (),
-    symbol_ (nullptr)
+  : dll_ ()
 {
   ACE_TRACE ("ACE_Location_Node::ACE_Location_Node");
 }
@@ -514,8 +507,8 @@ ACE_Location_Node::open_dll (int & yyerrno)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) LN::open_dll - path=%s\n"),
-                  this->pathname ()));
+                     ACE_TEXT ("ACE (%P|%t) LN::open_dll - path=%s\n"),
+                     this->pathname ()));
     }
 #endif /* ACE_NLOGGING */
 
@@ -652,7 +645,7 @@ ACE_Function_Node::make_func_name (ACE_TCHAR const * func_name)
 
   static ACE_TCHAR const make_prefix[] = ACE_TEXT ("_make_");
   static size_t const make_prefix_len =
-    sizeof (make_prefix) / sizeof (make_prefix[0]) - 1;
+    std::size (make_prefix) - 1;
 
   if (ACE_OS::strncmp (make_prefix, func_name, make_prefix_len) == 0)
     {
@@ -790,9 +783,9 @@ ACE_Dummy_Node::apply (ACE_Service_Gestalt *, int &yyerrno)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("did operations on stream %s, error = %d\n"),
-                  this->name (),
-                  yyerrno));
+                     ACE_TEXT ("did operations on stream %s, error = %d\n"),
+                     this->name (),
+                     yyerrno));
     }
 #else
   ACE_UNUSED_ARG (yyerrno);

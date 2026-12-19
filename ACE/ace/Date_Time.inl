@@ -9,7 +9,7 @@ ACE_INLINE void
 ACE_Date_Time::update (ACE_Time_Value const &timevalue)
 {
   time_t const time = timevalue.sec ();
-  struct tm tm_time;
+  struct tm tm_time {};
   ACE_OS::localtime_r (&time, &tm_time);
   this->day_ = tm_time.tm_mday;
   this->month_ = tm_time.tm_mon + 1;    // localtime's months are 0-11
@@ -26,7 +26,7 @@ ACE_Date_Time::update ()
 {
   ACE_TRACE ("ACE_Date_Time::update");
 
-  update(ACE_OS::gettimeofday ());
+  this->update (ACE_OS::gettimeofday ());
 }
 
 ACE_INLINE

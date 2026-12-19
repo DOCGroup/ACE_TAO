@@ -118,7 +118,8 @@ public:
    */
   virtual void cleanup_hint (void **act_holder = nullptr);
 
-  // = Dynamic linking hooks.
+  /// @name Dynamic linking hooks
+  /// @{
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -130,8 +131,10 @@ public:
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int info (ACE_TCHAR **info_string, size_t length) const override;
+  /// @}
 
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
 
   /**
    * Perform termination activities on the SVC_HANDLER.  The default
@@ -152,6 +155,7 @@ public:
 
   /// Set the underlying handle associated with the @c peer_.
   void set_handle (ACE_HANDLE) override;
+  /// @}
 
   /// Returns the underlying PEER_STREAM.  Used by
   /// @c ACE_Acceptor::accept and @c ACE_Connector::connect factories.
@@ -263,6 +267,8 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS>
 class ACE_Buffered_Svc_Handler : public ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>
 {
 public:
+  using ACE_Task<SYNCH_TRAITS>::flush;
+
   /**
    * Constructor initializes the @a thr_mgr and @a mq by passing them
    * down to the ACE_Task base class.  The @a reactor is passed to
@@ -294,6 +300,8 @@ public:
   /// Flush the ACE_Message_Queue, which writes all the queued
   /// ACE_Message_Blocks to the @c PEER_STREAM.
   virtual int flush ();
+
+  int flush (u_long flag) override;
 
   /// This method is not currently implemented -- this is where the
   /// integration with the @c Reactor would occur.

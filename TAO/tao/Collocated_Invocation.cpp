@@ -7,6 +7,7 @@
 #include "tao/PortableInterceptor.h"
 #include "tao/SystemException.h"
 #include "tao/Abstract_Servant_Base.h"
+
 #include <memory>
 
 #if TAO_HAS_INTERCEPTORS == 1
@@ -51,7 +52,7 @@ namespace TAO
         if (strat == TAO_CS_THRU_POA_STRATEGY)
           {
             // Perform invocations on the servant through the servant's ORB.
-            CORBA::ORB_var servant_orb =
+            CORBA::ORB_var const servant_orb =
               this->effective_target ()->_stubobj ()->servant_orb_ptr ();
             TAO_ORB_Core * const orb_core = servant_orb->orb_core ();
 
@@ -101,7 +102,7 @@ namespace TAO
 
 #if TAO_HAS_INTERCEPTORS == 1
         if (this->reply_status_ == GIOP::LOCATION_FORWARD ||
-            this->response_expected_ == false)
+            !this->response_expected_)
           {
             if (this->reply_status_ == GIOP::LOCATION_FORWARD)
             {
@@ -126,7 +127,7 @@ namespace TAO
     catch ( ::CORBA::UserException& ex)
       {
         // Ignore CORBA exceptions for oneways
-        if (this->response_expected_ == false)
+        if (!this->response_expected_)
         {
           return TAO_INVOKE_SUCCESS;
         }
@@ -159,7 +160,7 @@ namespace TAO
     catch ( ::CORBA::SystemException& TAO_INTERCEPTOR (ex))
       {
         // Ignore CORBA exceptions for oneways
-        if (this->response_expected_ == false)
+        if (!this->response_expected_)
         {
           return TAO_INVOKE_SUCCESS;
         }
@@ -175,7 +176,9 @@ namespace TAO
           }
         else
 #endif /* TAO_HAS_INTERCEPTORS */
-          throw;
+          {
+            throw;
+          }
       }
 #if TAO_HAS_INTERCEPTORS == 1
     catch (...)

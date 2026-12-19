@@ -1,16 +1,18 @@
 #include "GIOP_Buffer.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
+
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+#include <utility>
 
 static const char *size_leadin_1_5 = "GIOP v1."; //"x msg, ";
 static size_t leadin_len_1_5 = 15;
 static const char *size_leadin_1_6 = "GIOP message v1."; //2, ";
 static size_t leadin_len_1_6 = 19;
 
-
-char const *GIOP_Buffer::size_leadin = 0;
-size_t GIOP_Buffer::leadin_len = 0;
-size_t const GIOP_Buffer::giop_header_len = 12;
+char const *GIOP_Buffer::size_leadin {};
+size_t GIOP_Buffer::leadin_len {};
 
 void
 GIOP_Buffer::init_leadin (int version)
@@ -105,17 +107,17 @@ struct ReplyHeader_1_0 { // Renamed from ReplyHeader
 // 12 = req_id + flags + RESVD + addr disp.
 
 GIOP_Buffer::GIOP_Buffer()
-  : cdr_ {},
+  : octets_ {},
+    cdr_ {},
     preamble_(),
     log_offset_(0),
-    thr_(nullptr),
+    thr_ (nullptr),
     time_(),
     expected_req_id_(0),
     expected_size_(0),
     expected_type_(0),
     buffer_size_(0),
     wr_pos_ (nullptr),
-    octets_ {},
     owner_ (nullptr),
     buffer_lost_ (false),
     sending_(false),
@@ -138,7 +140,8 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
                          size_t offset,
                          Thread *thread,
                          Invocation *owner)
-  : cdr_ {},
+  : octets_ {},
+    cdr_ {},
     preamble_(text),
     log_offset_(offset),
     thr_(thread),
@@ -148,7 +151,6 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
     expected_type_(0),
     buffer_size_(0),
     wr_pos_ (nullptr),
-    octets_ {},
     owner_ (owner),
     buffer_lost_ (false),
     sending_(false),
@@ -165,17 +167,17 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
     payload_start_ (nullptr),
     payload_size_ (0)
 {
-  const char *size_str = ACE_OS::strstr(text, size_leadin);
+  const char *size_str = std::strstr (text, size_leadin);
   if (size_str != nullptr)
     {
       size_str += leadin_len; //ACE_OS::strlen (size_leadin);
       //      size_str += 3;
-      this->expected_size_ = ACE_OS::strtol(size_str, nullptr, 10);
-      const char *id = ACE_OS::strchr(size_str, '[') + 1;
-      this->expected_req_id_ = ACE_OS::strtol(id, nullptr, 10);
+      this->expected_size_ = std::strtol (size_str, nullptr, 10);
+      const char *id = std::strchr (size_str, '[') + 1;
+      this->expected_req_id_ = std::strtol (id, nullptr, 10);
     }
-  this->sending_ = ACE_OS::strstr(text,"send") ? 0 : 1;
-  this->expected_type_ = ACE_OS::strstr(text,"Request") ? 0 : 1;
+  this->sending_ = std::strstr (text, "send") == nullptr;
+  this->expected_type_ = std::strstr (text, "Request") ? 0 : 1;
 }
 
 void
@@ -195,28 +197,22 @@ GIOP_Buffer::init_buf (const char *text, size_t offset)
 {
   // GIOP message -  HEXDUMP
   this->log_offset_ = offset;
-  const char * size_str = ACE_OS::strstr (text,"HEXDUMP ") + 8;
-  this->buffer_size_ = ACE_OS::strtol (size_str, nullptr, 10);
+  const char *size_str = std::strstr (text, "HEXDUMP ") + 8;
+  this->buffer_size_ = std::strtol (size_str, nullptr, 10);
   this->payload_size_ = this->buffer_size_ - 12;
-  size_str =  ACE_OS::strstr (text,"showing first ");
+  size_str = std::strstr (text, "showing first ");
   if (size_str != nullptr)
     {
       size_str += 14;
-      this->buffer_size_ = ACE_OS::strtol (size_str, nullptr, 10);
+      this->buffer_size_ = std::strtol (size_str, nullptr, 10);
     }
-  if (this->octets_ != 0)
-    {
-      delete [] this->octets_;
-    }
-  this->octets_ = new char [this->buffer_size_];
-  ACE_OS::memset (this->octets_, 0, this->buffer_size_);
-  this->wr_pos_ = this->octets_;
+  this->cdr_.reset ();
+  this->octets_ = std::make_unique<char[]> (this->buffer_size_);
+  std::memset (this->octets_.get (), 0, this->buffer_size_);
+  this->wr_pos_ = this->octets_.get ();
 }
 
-GIOP_Buffer::~GIOP_Buffer()
-{
-  delete [] this->octets_;
-}
+GIOP_Buffer::~GIOP_Buffer() = default;
 
 int
 GIOP_Buffer::add_octets (const char *text, size_t offset)
@@ -229,9 +225,9 @@ GIOP_Buffer::add_octets (const char *text, size_t offset)
 
   const char *c = text;
   char *err;
-  for (int count = 0;
+  for (int count {};
        count < 16 && this->cur_size() < this->buffer_size_;
-       count++)
+       ++count)
     {
       if (count == 8)
       {
@@ -260,11 +256,10 @@ GIOP_Buffer::add_octets (const char *text, size_t offset)
       char vmaj = this->octets_[4];
       char order = this->octets_[6];
 
-      delete this->cdr_;
-      this->cdr_ = new ACE_InputCDR (this->octets_,
-                                     this->cur_size(),
-                                     order, vmaj, this->ver_minor_);
-      this->cdr_->skip_bytes (this->payload_start_ - this->octets_);
+      this->cdr_ = std::make_unique<ACE_InputCDR> (this->octets_.get (),
+                                                   this->cur_size(),
+                                                   order, vmaj, this->ver_minor_);
+      this->cdr_->skip_bytes (this->payload_start_ - this->octets_.get ());
       rtn = -1;
     }
   return rtn;
@@ -407,7 +402,7 @@ GIOP_Buffer::actual_req_id ()
 size_t
 GIOP_Buffer::cur_size () const
 {
-  return this->wr_pos_ - this->octets_;
+  return this->wr_pos_ - this->octets_.get ();
 }
 
 bool
@@ -460,16 +455,15 @@ GIOP_Buffer::parse_header ()
     {
       return false;
     }
-  delete this->cdr_;
-  this->cdr_ = new ACE_InputCDR (this->octets_,
-                                 this->cur_size(),
-                                 order, vmaj, this->ver_minor_);
+  this->cdr_ = std::make_unique<ACE_InputCDR> (this->octets_.get (),
+                                               this->cur_size(),
+                                               order, vmaj, this->ver_minor_);
   this->cdr_->skip_bytes (8);
   this->payload_start_ = this->cdr_->rd_ptr();
   ACE_CDR::ULong len_ulong;
   if (!(*this->cdr_ >> len_ulong))
   {
-      return false;
+    return false;
   }
   this->msg_size_ = len_ulong;
 
@@ -622,20 +616,24 @@ GIOP_Buffer::matches (GIOP_Buffer *other) const
 void
 GIOP_Buffer::reset ()
 {
-  this->octets_ = 0;
+  this->cdr_.reset ();
+  this->octets_.reset ();
   this->wr_pos_ = nullptr;
   this->buffer_size_ = 0;
   this->payload_size_ = 0;
   this->buffer_lost_ = true;
   this->header_parsed_ = false;
+  this->oid_ = nullptr;
+  this->oid_len_ = 0;
   this->opname_ = nullptr;
+  this->payload_start_ = nullptr;
 }
 
 void
 GIOP_Buffer::transfer_from (GIOP_Buffer *other)
 {
-  delete this->octets_;
-  this->octets_ = other->octets_;
+  this->cdr_.reset ();
+  this->octets_ = std::move (other->octets_);
   this->wr_pos_ = other->wr_pos_;
   this->buffer_size_ = other->buffer_size_;
   this->payload_size_ = other->payload_size_;
@@ -646,17 +644,15 @@ GIOP_Buffer::transfer_from (GIOP_Buffer *other)
 void
 GIOP_Buffer::swap (GIOP_Buffer *other)
 {
-  char *tmp_octets = this->octets_;
   char *tmp_wr_pos = this->wr_pos_;
   size_t tmp_bsize = this->buffer_size_;
   size_t tmp_psize = this->payload_size_;
 
-  this->octets_ = other->octets_;
+  this->octets_.swap (other->octets_);
   this->wr_pos_ = other->wr_pos_;
   this->buffer_size_ = other->buffer_size_;
   this->payload_size_ = other->payload_size_;
 
-  other->octets_ = tmp_octets;
   other->wr_pos_ = tmp_wr_pos;
   other->buffer_size_ = tmp_bsize;
   other->payload_size_= tmp_psize;

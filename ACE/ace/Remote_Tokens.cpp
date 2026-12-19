@@ -139,9 +139,9 @@ ACE_Remote_Token_Proxy::request_reply (ACE_Token_Request &request,
 {
   ACE_TRACE ("ACE_Remote_Token_Proxy::request_reply");
   void *buffer {};
-  ssize_t length;
+  ssize_t const length = request.encode (buffer);
 
-  if ((length = request.encode (buffer)) == -1)
+  if (length == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,  ACE_TEXT ("%p\n"),  ACE_TEXT ("encode failed")), -1);
     }
@@ -151,8 +151,8 @@ ACE_Remote_Token_Proxy::request_reply (ACE_Token_Request &request,
   if (peer == 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                        ACE_TEXT("(%P|%t) %p\n"),
-                        ACE_TEXT("BIG PROBLEMS with get_connection")), -1);
+                            ACE_TEXT("(%P|%t) %p\n"),
+                            ACE_TEXT("BIG PROBLEMS with get_connection")), -1);
     }
 
   // Transmit request via a blocking send.
@@ -160,8 +160,8 @@ ACE_Remote_Token_Proxy::request_reply (ACE_Token_Request &request,
   if (peer->send_n (buffer, length) != length)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("send_n failed")), -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("send_n failed")), -1);
     }
   else
     {
@@ -211,7 +211,7 @@ ACE_Remote_Token_Proxy::acquire (int notify,
           if (debug_)
             {
               ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) shadow: acquire will block, owner is %s\n"),
-                          this->token_->owner_id ()));
+                             this->token_->owner_id ()));
             }
           // No error, but would block,
           break;
@@ -319,8 +319,8 @@ ACE_Remote_Token_Proxy::renew (int requeue_position,
       else if (debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) shadow: renew would block. owner %s.\n"),
-                      this->token_->owner_id ()));
+                         ACE_TEXT ("(%t) shadow: renew would block. owner %s.\n"),
+                         this->token_->owner_id ()));
         }
     }
 

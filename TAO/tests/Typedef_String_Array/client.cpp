@@ -1,13 +1,14 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
+#include <string>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
+static std::basic_string<ACE_TCHAR> ior = ACE_TEXT ("file://server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -34,7 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
@@ -42,23 +43,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp =
+        orb->string_to_object (ior.c_str ());
 
-      SimpleStrings_var const server = SimpleStrings::_narrow (tmp.in ());
+      SimpleStrings_var const server =
+        SimpleStrings::_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil SimpleStrings reference <%s>\n",
-                             ior),
+                             ior.c_str ()),
                             1);
         }
 
       ArrayOfString_var the_strings;
       server->get_strings (the_strings.out ());
 
-      for(CORBA::ULong i = 0; i < 15; i++)
+      for (CORBA::ULong i = 0; i < 15; ++i)
         {
           ACE_DEBUG ((LM_DEBUG, "%C\n", the_strings[i].in ()));
         }

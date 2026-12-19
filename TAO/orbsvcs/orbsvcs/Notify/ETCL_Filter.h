@@ -15,7 +15,6 @@
 
 #include "ace/Containers_T.h"
 #include "ace/Hash_Map_Manager.h"
-#include "ace/Atomic_Op.h"
 #include "orbsvcs/CosNotifyFilterS.h"
 #include "orbsvcs/Notify/Notify_Constraint_Interpreter.h"
 #include "orbsvcs/Notify/Topology_Object.h"
@@ -43,8 +42,7 @@ public:
   TAO_Notify_Constraint_Expr &operator= (TAO_Notify_Constraint_Expr &&) = delete;
 
   void save_persistent (
-    TAO_Notify::Topology_Saver& saver) override;
-
+    TAO_Notify::Topology_Saver &saver) override;
 
   void load_attrs(TAO_Notify::NVPList const &attrs) override;
 

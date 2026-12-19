@@ -47,7 +47,7 @@ ACE_Handle_Gobbler::consume_handles (size_t n_handles_to_keep_available)
 
 #else
 
-  while (1)
+  while (true)
     {
       ACE_HANDLE handle = ACE_OS::open (ACE_DEV_NULL, O_WRONLY);
 
@@ -64,9 +64,11 @@ ACE_Handle_Gobbler::consume_handles (size_t n_handles_to_keep_available)
               break;
             }
         }
-      if (handle >= static_cast<ACE_HANDLE>(FD_SETSIZE))
-        break;
-      this->handle_set_.set_bit (handle);
+      if (this->handle_set_.set_bit_checked (handle) == -1)
+        {
+          ACE_OS::close (handle);
+          break;
+        }
     }
 
 #endif /* ACE_WIN32 */

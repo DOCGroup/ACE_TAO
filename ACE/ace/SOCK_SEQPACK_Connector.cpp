@@ -46,7 +46,9 @@ ACE_SOCK_SEQPACK_Connector::shared_open (ACE_SOCK_SEQPACK_Association &new_assoc
                                protocol_family,
                                protocol,
                                reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return 0;
@@ -77,7 +79,9 @@ ACE_SOCK_SEQPACK_Connector::shared_open (ACE_SOCK_SEQPACK_Association &new_assoc
                                g,
                                flags,
                                reuse_addr) == -1)
+    {
       return -1;
+    }
   else
     {
       return 0;
@@ -131,7 +135,7 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_start (ACE_SOCK_SEQPACK_Association &
     {
       // The total number of addresses is the number of secondary
       // addresses plus one.
-      size_t num_addresses = local_sap.get_num_secondary_addresses() + 1;
+      size_t const num_addresses = local_sap.get_num_secondary_addresses() + 1;
 
       // Create an array of sockaddr_in to hold the underlying
       // representations of the primary and secondary
@@ -184,13 +188,13 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_start (ACE_SOCK_SEQPACK_Association &
         }
 
         // set the local port # assigned by the os to every secondary addr
-        for (size_t i = 1; i < num_addresses; i++)
+        for (size_t i = 1; i < num_addresses; ++i)
         {
           local_inet_addrs[i].sin_port = portst.sin_port;
         }
 
         // copy all of the secondary addrs into a sockaddr structure
-        for (size_t i = 0; i < num_addresses - 1; i++)
+        for (size_t i = 0; i < num_addresses - 1; ++i)
         {
           ACE_OS::memcpy(&(local_sockaddr[i]), &(local_inet_addrs[i + 1]), sizeof(sockaddr_in));
         }
@@ -278,8 +282,10 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_finish (ACE_SOCK_SEQPACK_Association 
   // EISCONN is treated specially since this routine may be used to
   // check if we are already connected.
   if (result != -1 || error == EISCONN)
-    // Start out with non-blocking disabled on the <new_association>.
-    new_association.disable (ACE_NONBLOCK);
+    {
+      // Start out with non-blocking disabled on the <new_association>.
+      new_association.disable (ACE_NONBLOCK);
+    }
   else if (!(error == EWOULDBLOCK || error == ETIMEDOUT))
     {
       new_association.close ();
@@ -316,7 +322,7 @@ ACE_SOCK_SEQPACK_Connector::connect (ACE_SOCK_SEQPACK_Association &new_associati
       return -1;
     }
 
-  int result = ACE_OS::connect (new_association.get_handle (),
+  int const result = ACE_OS::connect (new_association.get_handle (),
                                 reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
                                 remote_sap.get_size ());
 
@@ -352,7 +358,7 @@ ACE_SOCK_SEQPACK_Connector::connect (ACE_SOCK_SEQPACK_Association &new_associati
       return -1;
     }
 
-  int result = ACE_OS::connect (new_association.get_handle (),
+  int const result = ACE_OS::connect (new_association.get_handle (),
                                 reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
                                 remote_sap.get_size ());
 
@@ -438,8 +444,8 @@ ACE_SOCK_SEQPACK_Connector::ACE_SOCK_SEQPACK_Connector (ACE_SOCK_SEQPACK_Associa
       && !(errno == EWOULDBLOCK || errno == ETIME || errno == ETIMEDOUT))
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_SEQPACK_Connector::ACE_SOCK_SEQPACK_Connector")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_SEQPACK_Connector::ACE_SOCK_SEQPACK_Connector")));
     }
 }
 
@@ -467,8 +473,8 @@ ACE_SOCK_SEQPACK_Connector::ACE_SOCK_SEQPACK_Connector (ACE_SOCK_SEQPACK_Associa
       && !(errno == EWOULDBLOCK || errno == ETIME || errno == ETIMEDOUT))
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_SEQPACK_Connector::ACE_SOCK_SEQPACK_Connector")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_SEQPACK_Connector::ACE_SOCK_SEQPACK_Connector")));
     }
 }
 

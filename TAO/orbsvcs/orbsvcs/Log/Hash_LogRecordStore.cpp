@@ -1,7 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include <memory>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log/LogMgr_i.h"
 #include "orbsvcs/Log/Hash_LogRecordStore.h"
 #include "orbsvcs/Log/Hash_Iterator_i.h"
@@ -13,6 +10,10 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_sys_time.h"
+
+#include <cstdio>
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -65,9 +66,9 @@ TAO_Hash_LogRecordStore::TAO_Hash_LogRecordStore (
     log_poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
 
   char buf[32];
-  ACE_OS::snprintf (buf, sizeof (buf), "Log%d", static_cast<int> (id_));
+  std::snprintf (buf, sizeof (buf), "Log%d", static_cast<int> (id_));
 
-  PortableServer::POAManager_var poa_manager =
+  PortableServer::POAManager_var const poa_manager =
     log_poa->the_POAManager ();
 
   this->iterator_poa_ =
@@ -76,7 +77,7 @@ TAO_Hash_LogRecordStore::TAO_Hash_LogRecordStore (
 
 TAO_Hash_LogRecordStore::~TAO_Hash_LogRecordStore ()
 {
-  this->iterator_poa_->destroy (1, 0);
+  this->iterator_poa_->destroy (true, false);
 }
 
 int
@@ -124,7 +125,9 @@ TAO_Hash_LogRecordStore::log (DsLogAdmin::LogRecord const &const_rec)
 
   // Check if we are allowed to write...
   if (max_size_ !=0 && ((current_size_ + record_size) >= max_size_))
+  {
     return 1; // return code for log rec. full
+  }
 
   // Copy record...
   DsLogAdmin::LogRecord rec = const_rec;
@@ -228,7 +231,7 @@ TAO_Hash_LogRecordStore::purge_old_records ()
       LOG_RECORD_STORE_ITER iter (rec_map_.begin ());
       LOG_RECORD_STORE_ITER const iter_end (rec_map_.end ());
 
-      for (CORBA::ULongLong i = 0;
+      for (CORBA::ULongLong i {};
            iter != iter_end && i < num_records_to_purge;
            ++i)
         {
@@ -409,9 +412,9 @@ TAO_Hash_LogRecordStore::query_i (char const *constraint,
       PortableServer::ServantBase_var const safe_iter_query = iter_query;
 
       // Activate it.
-      PortableServer::ObjectId_var oid =
+      PortableServer::ObjectId_var const oid =
         this->iterator_poa_->activate_object (iter_query);
-      CORBA::Object_var obj =
+      CORBA::Object_var const obj =
         this->iterator_poa_->id_to_reference (oid.in ());
 
       // Narrow it
@@ -439,7 +442,7 @@ TAO_Hash_LogRecordStore::retrieve (DsLogAdmin::TimeT from_time,
                                    DsLogAdmin::Iterator_out iter_out)
 {
   // Decide between forward vs backward retrieval.
-  char constraint[32];
+  char constraint[64];
   ACE_TCHAR uint64_formating[32];
 
   ACE_OS::sprintf (uint64_formating,
@@ -448,13 +451,13 @@ TAO_Hash_LogRecordStore::retrieve (DsLogAdmin::TimeT from_time,
 
   if (how_many >= 0)
     {
-      ACE_OS::sprintf (constraint, "time >= %s",
-                       ACE_TEXT_ALWAYS_CHAR (uint64_formating));
+      std::snprintf (constraint, sizeof (constraint), "time >= %s",
+                     ACE_TEXT_ALWAYS_CHAR (uint64_formating));
     }
   else
     {
-      ACE_OS::sprintf (constraint, "time < %s",
-                       ACE_TEXT_ALWAYS_CHAR (uint64_formating));
+      std::snprintf (constraint, sizeof (constraint), "time < %s",
+                     ACE_TEXT_ALWAYS_CHAR (uint64_formating));
       how_many = -(how_many);
     }
 
@@ -532,7 +535,7 @@ TAO_Hash_LogRecordStore::delete_records_by_id (DsLogAdmin::RecordIdList const &i
 {
   CORBA::ULong count {};
 
-  for (CORBA::ULong i = 0; i < ids.length (); i++)
+  for (CORBA::ULong i {}; i < ids.length (); ++i)
     {
       if (this->remove_i (ids [i]) == 0)
         {
@@ -550,7 +553,8 @@ TAO_Hash_LogRecordStore::remove_old_records ()
     return 0;
   }
 
-  TimeBase::TimeT purge_time (ORBSVCS_Time::to_Absolute_TimeT ((ACE_OS::gettimeofday () - ACE_Time_Value(this->max_record_life_))));
+  TimeBase::TimeT const purge_time (
+    ORBSVCS_Time::to_Absolute_TimeT (ACE_OS::gettimeofday () - ACE_Time_Value (this->max_record_life_)));
 
   // As there is no separate timestamp index, we must iterate through
   // the entire map.  We can't be tempted to think timestamps will be

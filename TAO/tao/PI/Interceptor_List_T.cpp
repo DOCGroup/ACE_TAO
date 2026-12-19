@@ -11,11 +11,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   template <typename InterceptorType, typename DetailsType>
-  Interceptor_List<InterceptorType,DetailsType>::Interceptor_List ()
-  {
-  }
-
-  template <typename InterceptorType, typename DetailsType>
   typename Interceptor_List<InterceptorType,DetailsType>::RegisteredInterceptor&
   Interceptor_List<InterceptorType,DetailsType>::registered_interceptor (
     size_t index)
@@ -72,7 +67,7 @@ namespace TAO
 
                 // Prevent interceptors with the same name from being
                 // registered.  Anonymous interceptors are okay.
-                for (size_t i = 0; i < old_len; ++i)
+                for (size_t i {}; i < old_len; ++i)
                   {
                     CORBA::String_var existing_name =
                       this->interceptor (i)->name ();
@@ -85,9 +80,11 @@ namespace TAO
               }
           }
 
-        /// Increase the length of the Interceptor sequence by one.
         size_t const new_len = old_len + 1;
-        this->interceptors_.size (new_len);
+        if (this->interceptors_.size (new_len) != 0)
+          {
+            throw CORBA::NO_MEMORY ();
+          }
 
         // Add the interceptor
         this->interceptors_[old_len].interceptor_ =
@@ -141,7 +138,7 @@ namespace TAO
 
                 // Prevent interceptors with the same name from being
                 // registered.  Anonymous interceptors are okay.
-                for (size_t i = 0; i < old_len; ++i)
+                for (size_t i {}; i < old_len; ++i)
                   {
                     CORBA::String_var existing_name =
                       this->interceptor (i)->name ();
@@ -158,9 +155,11 @@ namespace TAO
         DetailsType details;
         details.apply_policies(policies);
 
-        /// Increase the length of the Interceptor sequence by one.
         size_t const new_len = old_len + 1;
-        this->interceptors_.size (new_len);
+        if (this->interceptors_.size (new_len) != 0)
+          {
+            throw CORBA::NO_MEMORY ();
+          }
 
         // Add the interceptor
         this->interceptors_[old_len].interceptor_ =
@@ -186,12 +185,12 @@ namespace TAO
   Interceptor_List<InterceptorType,DetailsType>::destroy_interceptors (
     void)
   {
-    size_t const len = this->interceptors_.size ();
-    size_t ilen = len;
-
     try
       {
-        for (size_t k = 0; k < len; ++k)
+        size_t const len = this->interceptors_.size ();
+        size_t ilen = len;
+
+        for (size_t k {}; k < len; ++k)
           {
             // Destroy the interceptors in reverse order in case the
             // array list is only partially destroyed and another

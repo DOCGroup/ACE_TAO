@@ -15,7 +15,7 @@ class Echo_Client_Request_Interceptor
   , public virtual ::CORBA::LocalObject
 {
 public:
-  Echo_Client_Request_Interceptor ();
+  Echo_Client_Request_Interceptor () = default;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;
@@ -26,8 +26,8 @@ public:
   static unsigned long other_count;
   static unsigned long exception_count;
 
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 

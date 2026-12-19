@@ -35,10 +35,24 @@
 #include "ace/Task.h"
 #include "ace/Trace.h"
 
+static void
+start_tracing_handler (int signum)
+{
+  ACE_UNUSED_ARG (signum);
+  ACE_Trace::start_tracing ();
+}
+
+static void
+stop_tracing_handler (int signum)
+{
+  ACE_UNUSED_ARG (signum);
+  ACE_Trace::stop_tracing ();
+}
+
 class My_Task : public ACE_Task_Base
 {
 public:
-  My_Task (size_t depth)
+  explicit My_Task (size_t depth)
     : depth_ (depth)
   {
   }
@@ -99,11 +113,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_TRACE ("int ACE_TMAIN (int argc, ACE_TCHAR *argv[])");
 
-  ACE_Sig_Action sig1 ((ACE_SignalHandler) ACE_Trace::start_tracing,
-                       SIGUSR1);
+  ACE_Sig_Action sig1 (start_tracing_handler, SIGUSR1);
   ACE_UNUSED_ARG (sig1);
-  ACE_Sig_Action sig2 ((ACE_SignalHandler) ACE_Trace::stop_tracing,
-                       SIGUSR2);
+  ACE_Sig_Action sig2 (stop_tracing_handler, SIGUSR2);
   ACE_UNUSED_ARG (sig2);
 
   My_Task task (MAX_DEPTH);
@@ -124,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #else
   int const MAX_ITERATIONS = argc > 3 ? ACE_OS::atoi (argv[3]) : 10;
 
-  for (int i = 0; i < MAX_ITERATIONS; i++)
+  for (int i = 0; i < MAX_ITERATIONS; ++i)
     task.svc ();
 #endif /* ACE_MT_SAFE */
 

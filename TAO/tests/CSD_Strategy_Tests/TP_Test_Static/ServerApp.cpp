@@ -25,7 +25,7 @@ ServerApp::run_i(int argc, ACE_TCHAR *argv[])
   // * Returns -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int const result = this->parse_args (argc, argv);
+  const int result = this->parse_args (argc, argv);
   if (result != 0)
     {
       return result;
@@ -92,7 +92,7 @@ ServerApp::run_i(int argc, ACE_TCHAR *argv[])
   ACE_DEBUG((LM_DEBUG,
              "(%P|%t) ServerApp is destroying the Root POA.\n"));
 
-  root_poa->destroy(1, 1);
+  root_poa->destroy(true, true);
 
   ACE_DEBUG((LM_DEBUG,
              "(%P|%t) ServerApp is destroying the ORB.\n"));
@@ -122,7 +122,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
         case 'n':
           {
-            int const tmp = ACE_OS::atoi (get_opts.opt_arg());
+            const int tmp = ACE_OS::atoi (get_opts.opt_arg());
             if (tmp < 1)
               {
                 ACE_ERROR((LM_ERROR,

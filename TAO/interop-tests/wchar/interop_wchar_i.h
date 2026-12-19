@@ -28,12 +28,12 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-//Class interop_WChar_Passer_i
 class interop_WChar_Passer_i : public virtual POA_interop::WChar_Passer
 {
 public:
-  interop_WChar_Passer_i (CORBA::ORB_ptr o, int verbose);
-  ~interop_WChar_Passer_i () override;
+  explicit interop_WChar_Passer_i (CORBA::ORB_ptr o, bool verbose);
+
+  ~interop_WChar_Passer_i () override = default;
   interop_WChar_Passer_i (interop_WChar_Passer_i const &) = delete;
   interop_WChar_Passer_i (interop_WChar_Passer_i &&) = delete;
   interop_WChar_Passer_i &operator= (interop_WChar_Passer_i const &) = delete;
@@ -50,8 +50,8 @@ public:
 
   CORBA::WChar *wstring_from_server (CORBA::Short key) override;
 
-  virtual CORBA::Boolean warray_to_server (const interop::warray test,
-                                           CORBA::Short key);
+  CORBA::Boolean warray_to_server (CORBA::WChar const *test,
+                                   CORBA::Short key) override;
 
   interop::warray_slice *warray_from_server (CORBA::Short key) override;
 

@@ -1,6 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/Naming/Storable_Naming_Context.h"
+#include "ace/SString.h"
 #include "orbsvcs/Naming/Storable_Naming_Context_Factory.h"
 #include "orbsvcs/Naming/Storable_Naming_Context_ReaderWriter.h"
 #include "orbsvcs/Naming/Bindings_Iterator_T.h"
@@ -10,6 +10,8 @@
 #include "tao/Storable_Factory.h"
 
 #include <memory>
+#include <utility>
+#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_time.h"
 
@@ -301,10 +303,10 @@ File_Open_Lock_and_Check::~File_Open_Lock_and_Check ()
 
   // Check if a write occurred for this context and
   // notify the context if it did.
-  if (context_->write_occurred_ == 1)
+  if (context_->write_occurred_)
     {
       // clear first to avoid potential nested upcalls
-      context_->write_occurred_ = 0;
+      context_->write_occurred_ = false;
       context_->context_written ();
     }
 }
@@ -375,7 +377,7 @@ TAO::Storable_Base *
 TAO_Storable_Naming_Context::
 File_Open_Lock_and_Check::create_stream (char const *mode)
 {
-  ACE_CString file_name = context_->context_name_;
+  std::string const &file_name = context_->context_name_;
 
   // Create the stream
   return context_->factory_->create_stream (file_name, mode);
@@ -401,8 +403,7 @@ TAO_Storable_Naming_Context::TAO_Storable_Naming_Context (
     factory_ (factory),
     hash_table_size_ (hash_table_size),
     last_changed_ (0),
-    last_check_ (0),
-    write_occurred_ (0)
+    last_check_ (0)
 {
   ACE_TRACE("TAO_Storable_Naming_Context");
 }
@@ -417,19 +418,19 @@ TAO_Storable_Naming_Context::~TAO_Storable_Naming_Context ()
   if (this->destroyed_)
     {
       // Make sure we delete the associated stream
-      ACE_CString file_name = this->context_name_;
+      std::string const &file_name = this->context_name_;
 
       // Now delete the file
       std::unique_ptr<TAO::Storable_Base>
         fl (
-          this->factory_->create_stream(file_name.c_str(), "r")
+          this->factory_->create_stream (file_name, "r")
           );
-      if (fl.get())
+      if (fl)
         {
           if (TAO_debug_level > 5)
           {
-            ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) NameService: removing file %s\n",
-                        file_name.fast_rep()));
+            ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) NameService: removing file %C\n",
+                        file_name.c_str ()));
           }
           fl->remove ();
         }
@@ -516,12 +517,12 @@ TAO_Storable_Naming_Context::make_new_context (
                     TAO_Naming_Context (context_impl),
                     CORBA::NO_MEMORY ());
 
+  // Transfer ownership to TAO_Naming_Context after it was constructed.
+  temp.release ();
+
   // Let <implementation> know about it's <interface>.
   context_impl->interface (context);
 
-  // Release unique pointer, and start using reference counting to
-  // control our servant.
-  temp.release ();
   PortableServer::ServantBase_var s = context;
 
   // Register the new context with the POA.
@@ -575,7 +576,7 @@ TAO_Storable_Naming_Context::new_context ()
         // acquire a lock on the file that holds our counter
         if (gfl_->open () != 0)
           {
-            delete gfl_.release ();
+            gfl_.reset ();
             throw CORBA::PERSIST_STORE ();
           }
         if (gfl_->flock (0, 0, 0) != 0)
@@ -1042,14 +1043,14 @@ TAO_Storable_Naming_Context::list (CORBA::ULong how_many,
 
   ENTRY_DEF *hash_entry {};
 
-  for (CORBA::ULong i = 0; i < n; i++)
+  for (CORBA::ULong i {}; i < n; ++i)
     {
       hash_iter->next (hash_entry);
       hash_iter->advance ();
 
       if (ITER_SERVANT::populate_binding (hash_entry, bl[i]) == 0)
       {
-          throw CORBA::NO_MEMORY();
+        throw CORBA::NO_MEMORY();
       }
     }
 
@@ -1070,12 +1071,10 @@ TAO_Storable_Naming_Context::list (CORBA::ULong how_many,
     {
       // Create a BindingIterator for return.
       ACE_NEW_THROW_EX (bind_iter,
-                        ITER_SERVANT (this, hash_iter, this->poa_.in ()),
+                        ITER_SERVANT (this, std::move (temp), this->poa_.in ()),
                         CORBA::NO_MEMORY ());
 
-      // Release <hash_iter> from unique pointer, and start using
-      // reference counting to control our servant.
-      temp.release ();
+      // Start using reference counting to control our servant.
       PortableServer::ServantBase_var iter = bind_iter;
 
       // Increment reference count on this Naming Context, so it doesn't get
@@ -1138,9 +1137,9 @@ TAO_Storable_Naming_Context::recreate_all (
                       &new_context);
 
   // Now does this already exist on disk?
-  ACE_CString file_name = poa_id;
+  std::string file_name = poa_id;
   std::unique_ptr<TAO::Storable_Base> fl (
-    pers_factory->create_stream (file_name.c_str (), "r"));
+    pers_factory->create_stream (file_name, "r"));
   if (fl->exists ())
   {
     // Load the map from disk
@@ -1163,18 +1162,17 @@ TAO_Storable_Naming_Context::recreate_all (
   // Create the stream for the counter used to uniquely create context names
   // Pass false for use_backup since access to this file is not wrapped
   // around a Storable_File_Guard derived class.
-  gfl_.reset(pers_factory->
-             create_stream (file_name.c_str(),
-                            "crw"));
+  gfl_.reset (pers_factory->create_stream (file_name,
+                                           "crw"));
   if (gfl_->open () != 0)
     {
-      delete gfl_.release();
+      gfl_.reset ();
       throw CORBA::PERSIST_STORE ();
     }
 
   // get the counter from disk
   TAO_NS_Persistence_Global global;
-  TAO_Storable_Naming_Context_ReaderWriter rw(*gfl_.get());
+  TAO_Storable_Naming_Context_ReaderWriter rw (*gfl_);
   rw.read_global (global);
   gcounter_ = global.counter ();
   if (redundant_)

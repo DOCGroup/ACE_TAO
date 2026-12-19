@@ -1,11 +1,11 @@
 #include "Thread_Task.h"
+#include "Guid_Utils.h"
 #include "DT_Creator.h"
 #include "Task_Stats.h"
 
 #include "tao/ORB_Core.h"
 
 #include "ace/High_Res_Timer.h"
-#include "ace/Atomic_Op.h"
 
 Thread_Task::Thread_Task ()
  : start_time_ (0),
@@ -16,10 +16,11 @@ Thread_Task::Thread_Task ()
    dt_creator_ (0),
    base_time_ (0),
    dist_ (0),
-   job_name_ (),
-   task_stats_ (0)
+   job_name_ ()
 {
 }
+
+Thread_Task::~Thread_Task () = default;
 
 int
 Thread_Task::svc ()
@@ -33,16 +34,14 @@ Thread_Task::svc ()
                       importance_));
         }
 
-      char const * name {};
+      char const *name {};
       CORBA::Policy_var implicit_sched_param = CORBA::Policy::_duplicate (sched_param_.in ());
       this->current_->begin_scheduling_segment (name,
                                                 sched_param_.in (),
                                                 implicit_sched_param.in ());
 
       RTScheduling::Current::IdType_var guid = this->current_->id ();
-      ACE_OS::memcpy (&count_,
-                      guid->get_buffer (),
-                      guid->length ());
+      count_ = rtscheduling_guid_value (guid.in ());
 
       ACE_TCHAR msg [BUFSIZ];
       ACE_OS::sprintf (msg,

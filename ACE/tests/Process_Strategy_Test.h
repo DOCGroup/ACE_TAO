@@ -40,8 +40,6 @@ public:
   int open (void *v) override;
 
 protected:
-  // = Methods invoked via "pointer to method" table entry.
-
   /// Handle the THREAD case.
   int svc () override;
 
@@ -54,14 +52,15 @@ protected:
   int inc ();
   /// @}
 
-  // = Hooks called by <Reactor> and <Strategy_Acceptor>.
-
-  /// Hook called by the <Reactor> when data arrives from the client.
+  /// @name Reactor and acceptor hooks
+  /// @{
+  /// Hook called by the @c Reactor when data arrives from the client.
   int handle_input (ACE_HANDLE p = ACE_INVALID_HANDLE) override;
 
   /// Closing down
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
+  /// @}
 };
 
 class Process_Strategy : public ACE_Process_Strategy<Counting_Service>
@@ -76,8 +75,8 @@ public:
 
   // Overwrite the process creation method to include connection
   // counting
-  virtual int activate_svc_handler (Counting_Service *svc_handler,
-                                    void *arg = nullptr);
+  int activate_svc_handler (Counting_Service *svc_handler,
+                            void *arg = nullptr) override;
 };
 
 /**

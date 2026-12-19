@@ -4,7 +4,6 @@
  * An answering machine based on a one-way ACE_Stream
  */
 
-#include "ace/OS_NS_string.h"
 #include <cstring>
 #include "ace/Stream.h"
 #include "ace/Message_Block.h"
@@ -72,7 +71,8 @@ protected:
     ACE_FILE_Addr outgoing_message =
       this->get_outgoing_message (message);
 
-    int const pmrv = message->recorder ()->play_message (outgoing_message);
+    int const pmrv =
+      message->recorder ()->play_message (outgoing_message);
     if (pmrv < 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -380,7 +380,7 @@ public:
   // Listing 13 code/ch18
   int record (RecordingDevice *recorder)
   {
-    ACE_Message_Block * mb {};
+    ACE_Message_Block *mb {};
     ACE_NEW_RETURN (mb, ACE_Message_Block (sizeof(Message)), -1);
 
     Message *message = (Message *)mb->wr_ptr ();

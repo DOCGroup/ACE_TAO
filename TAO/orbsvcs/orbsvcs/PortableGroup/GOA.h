@@ -164,8 +164,8 @@ public:
   TAO_GOA & operator= (TAO_GOA const &) = delete;
   TAO_GOA & operator= (TAO_GOA &&) = delete;
 
-    // Used to force the initialization of the code.
-    static int Initializer ();
+  /// Used to force the initialization of the code.
+  static int Initializer ();
 
 protected:
   /// Template method for creating new POA's of this type.
@@ -193,6 +193,7 @@ protected:
   void associate_group_with_ref (
         CORBA::Object_ptr group_ref,
         CORBA::Object_ptr obj_ref);
+
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

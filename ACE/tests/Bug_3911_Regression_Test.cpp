@@ -43,7 +43,7 @@ private:
         ACE_PI_Control_Block>*    c_memory_pool;
 
 protected:
-  ShmemMan(bool no_crash)
+  explicit ShmemMan(bool no_crash)
   {
     if (no_crash)
     {
@@ -132,7 +132,7 @@ public:
   };
 };
 
-ShmemMan* ShmemMan::c_instance = nullptr;
+ShmemMan* ShmemMan::c_instance {};
 
 char const * block_name = "block_1";
 

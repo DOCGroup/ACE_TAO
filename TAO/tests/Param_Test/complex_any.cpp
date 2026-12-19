@@ -7,7 +7,10 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
+#include <cstdlib>
+
 #include "complex_any.h"
 #include "tao/debug.h"
 
@@ -19,16 +22,10 @@ const int LEVEL_3_LENGTH = 3;
 size_t Test_Complex_Any::counter = 0;
 
 Test_Complex_Any::Test_Complex_Any ()
-  : opname_ (CORBA::string_dup ("test_complex_any")),
+  : opname_ ("test_complex_any"),
     out_ (new CORBA::Any),
     ret_ (new CORBA::Any)
 {
-}
-
-Test_Complex_Any::~Test_Complex_Any ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -55,7 +52,8 @@ Test_Complex_Any::dii_req_invoke (CORBA::Request *req)
   CORBA::NamedValue_ptr o2 =
     req->arguments ()->item (1);
   *o2->value () >>= tmp;
-  this->inout_ = CORBA::Any (*tmp);
+  CORBA::Any const value (*tmp);
+  this->inout_ = value;
 
   CORBA::NamedValue_ptr o3 =
     req->arguments ()->item (2);
@@ -85,9 +83,9 @@ Test_Complex_Any::reset_parameters ()
   level2_seq.length (LEVEL_2_LENGTH);
   level3_seq.length (LEVEL_3_LENGTH);
 
-  for (int j = 0; j < LEVEL_2_LENGTH; j++)
+  for (int j = 0; j < LEVEL_2_LENGTH; ++j)
     {
-      for (int i = 0; i < LEVEL_3_LENGTH; i++)
+      for (int i = 0; i < LEVEL_3_LENGTH; ++i)
         {
           Param_Test::level4 level4_struct;
 
@@ -117,7 +115,7 @@ Test_Complex_Any::reset_parameters ()
 
           level8_struct.level9_string = l9_str;
 
-          CORBA::Short l9_bool = ACE_OS::rand () % 2;
+          CORBA::Short const l9_bool = std::rand () % 2;
 
           if (TAO_debug_level > 0)
             {
@@ -180,40 +178,40 @@ Test_Complex_Any::check_validity ()
 
   if (!(this->in_ >>= level2_in_seq))
   {
-    return 0;
+    return false;
   }
 
   if (!(this->inout_ >>= level2_test_seq))
   {
-    return 0;
+    return false;
   }
 
   if (this->comp_engine (level2_in_seq, level2_test_seq) == 0)
   {
-    return 0;
+    return false;
   }
 
   if (!(this->out_.in () >>= level2_test_seq))
   {
-    return 0;
+    return false;
   }
 
   if (this->comp_engine (level2_in_seq, level2_test_seq) == 0)
   {
-    return 0;
+    return false;
   }
 
   if (!(this->ret_.in () >>= level2_test_seq))
   {
-    return 0;
+    return false;
   }
 
   if (this->comp_engine (level2_in_seq, level2_test_seq) == 0)
   {
-    return 0;
+    return false;
   }
 
-  return 1;
+  return true;
 }
 
 // Private helper function for check_validity.
@@ -225,49 +223,49 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
     {
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of level 2 sequence lengths\n"));
-      return 0;
+      return false;
     }
 
-  for (CORBA::ULong i = 0; i < level2_in_seq->length (); i++)
+  for (CORBA::ULong i = 0; i < level2_in_seq->length (); ++i)
     {
       CORBA::AnySeq const *level3_in_seq {};
       CORBA::AnySeq const *level3_test_seq {};
 
       if (!((*level2_in_seq)[i] >>= level3_in_seq))
       {
-        return 0;
+        return false;
       }
       if (!((*level2_comp_seq)[i] >>= level3_test_seq))
       {
-        return 0;
+        return false;
       }
 
       if (level3_in_seq->length() != level3_test_seq->length())
         {
           ACE_DEBUG ((LM_DEBUG,
                       "mismatch of level 3 sequence lengths\n"));
-          return 0;
+          return false;
         }
 
-      for (CORBA::ULong j = 0; j < level3_in_seq->length (); j ++)
+      for (CORBA::ULong j = 0; j < level3_in_seq->length (); ++j)
         {
           Param_Test::level4 const *level4_in_struct {};
           Param_Test::level4 const *level4_test_struct {};
 
           if (!((*level3_in_seq)[j] >>= level4_in_struct))
           {
-            return 0;
+            return false;
           }
           if (!((*level3_test_seq)[j] >>= level4_test_struct))
           {
-            return 0;
+            return false;
           }
 
           if (std::strcmp (level4_in_struct->level5_string, level4_test_struct->level5_string))
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of level 5 string values\n"));
-              return 0;
+              return false;
             }
 
           CORBA::Any const *level6_in_any;
@@ -277,20 +275,20 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
 
           if (!(level4_in_struct->level5_any >>= level6_in_any))
           {
-            return 0;
+            return false;
           }
           if (!(level4_test_struct->level5_any >>= level6_test_any))
           {
-            return 0;
+            return false;
           }
 
           if (!((*level6_in_any) >>= level7_in_any))
           {
-            return 0;
+            return false;
           }
           if (!((*level6_test_any) >>= level7_test_any))
           {
-            return 0;
+            return false;
           }
 
           Param_Test::level8 const *level8_in_struct {};
@@ -298,38 +296,38 @@ Test_Complex_Any::comp_engine (CORBA::AnySeq const *level2_in_seq,
 
           if (!((*level7_in_any) >>= level8_in_struct))
           {
-            return 0;
+            return false;
           }
           if (!((*level7_test_any) >>= level8_test_struct))
           {
-            return 0;
+            return false;
           }
 
           if (std::strcmp (level8_in_struct->level9_string, level8_test_struct->level9_string))
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of level 9 string values\n"));
-              return 0;
+              return false;
             }
 
           if (level8_in_struct->level9_boolean != level8_test_struct->level9_boolean)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of level 9 boolean values\n"));
-              return 0;
+              return false;
             }
 
           if (level8_in_struct->level9_short != level8_test_struct->level9_short)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of level 9 short values\n"));
-              return 0;
+              return false;
             }
         }
     }
 
   // If we get here, all is correct.
-  return 1;
+  return true;
 }
 
 CORBA::Boolean

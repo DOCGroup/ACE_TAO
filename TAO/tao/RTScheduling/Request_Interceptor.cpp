@@ -8,9 +8,9 @@
 #include "tao/TSS_Resources.h"
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
+
 #include <cstring>
 #include <memory>
-#include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -23,7 +23,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "Client_Interceptor::send_request\n"));
+                "Client_Interceptor::send_request\n"));
     }
 
   // Temporary current.
@@ -46,21 +46,16 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
           size_t const temp = ++TAO_RTScheduler_Current::guid_counter;
           std::memcpy (guid.get_buffer (), &temp, sizeof(size_t));
 
-          size_t id;
-          ACE_OS::memcpy (&id,
-                          guid.get_buffer (),
-                          guid.length ());
-
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          "The Guid is %d %d\n",
-                          id,
-                          TAO_RTScheduler_Current::guid_counter.load ()));
+                        "The Guid is %B %Ld\n",
+                        temp,
+                        TAO_RTScheduler_Current::guid_counter.load ()));
             }
 
           // Create new DT.
-          RTScheduling::DistributableThread_var dt =
+          RTScheduling::DistributableThread_var const dt =
             TAO_DistributableThread_Factory::create_DT ();
 
           // Add new DT to map.
@@ -78,7 +73,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
           // the new <sched_param> is the current
           // <implicit_sched_param> and there is no
           // segment name.
-          CORBA::Policy_var implicit_sched_param =
+          CORBA::Policy_var const implicit_sched_param =
             current->implicit_scheduling_parameter ();
           ACE_NEW (new_current,
                    TAO_RTScheduler_Current_i (current->orb (),
@@ -191,14 +186,14 @@ Client_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_pt
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "Received Exception %C\n",
-                      id));
+                    "Received Exception %C\n",
+                    id));
         }
 
       // If the remote host threw a THREAD_CANCELLED
       // exception, make sure to take the appropriate
       // local action.
-      if (ACE_OS::strstr (id, "CORBA::THREAD_CANCELLED") == nullptr)
+      if (std::strstr (id, "CORBA::THREAD_CANCELLED") == nullptr)
         {
           // Perform the necessary cleanup as the
           // thread was cancelled.
@@ -286,7 +281,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "Invalid Service Request\n"));
+                    "Invalid Service Request\n"));
         }
       return;
     }
@@ -294,13 +289,13 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "Request from Distributable Thread\n"));
+                "Request from Distributable Thread\n"));
     }
 
   RTScheduling::Current::IdType_var guid_var;
   CORBA::String_var name;
-  CORBA::Policy_var sched_param = nullptr;
-  CORBA::Policy_var implicit_sched_param = nullptr;
+  CORBA::Policy_var sched_param {};
+  CORBA::Policy_var implicit_sched_param {};
 
   TAO_RTScheduler_Current_i *new_current {};
   ACE_NEW_THROW_EX (new_current,
@@ -311,13 +306,12 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
                              TAO::VMCID,
                              ENOMEM),
                            CORBA::COMPLETED_NO));
-
-  std::unique_ptr<TAO_RTScheduler_Current_i> current_guard (new_current);
+  std::unique_ptr<TAO_RTScheduler_Current_i> current_owner {new_current};
 
   // Scheduler retrieves scheduling parameters
   // from request and populates the out
   // parameters.
-  RTScheduling::Scheduler_var scheduler = new_current->scheduler();
+  RTScheduling::Scheduler_var const scheduler = new_current->scheduler();
   scheduler->receive_request (ri,
                               guid_var.out (),
                               name.out (),
@@ -327,8 +321,8 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   if (guid_var.ptr () == nullptr || guid_var->length () != sizeof (size_t))
     {
       TAOLIB_ERROR ((LM_ERROR,
-                  "The scheduler MUST retrieve and return the "
-                  "GUID from the service context\n"));
+                     "The scheduler must return a GUID of %B bytes\n",
+                     sizeof (size_t)));
       return;
     }
   RTScheduling::Current::IdType guid;
@@ -341,8 +335,8 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "The Guid is %d\n",
-                  id));
+                "The Guid is %B\n",
+                id));
     }
 
   // Create new DT.
@@ -369,8 +363,9 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   // current->implementation (new_current)
   TAO_TSS_Resources *tss = TAO_TSS_Resources::instance ();
 
-  tss->rtscheduler_previous_current_impl_ = this->current_->implementation (new_current);
-  current_guard.release ();
+  tss->rtscheduler_previous_current_impl_ =
+    this->current_->implementation (current_owner.get ());
+  current_owner.release ();
 }
 
 void
@@ -397,9 +392,11 @@ Server_Interceptor::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
 
           return;
         }
-      else TAOLIB_DEBUG ((LM_DEBUG,
-                       "Thread Not Cancelled\n"));
-
+      else
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         "Thread Not Cancelled\n"));
+        }
 
       // Inform scheduler that upcall is complete.
       RTScheduling::Scheduler_var const scheduler = current->scheduler ();
@@ -417,8 +414,11 @@ Server_Interceptor::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
       // Reset the previous current pointer.
       tss->rtscheduler_previous_current_impl_ = nullptr;
     }
-  else TAOLIB_DEBUG ((LM_DEBUG,
-                   "Send Reply Current is 0\n"));
+  else
+    {
+      TAOLIB_DEBUG ((LM_DEBUG,
+                     "Send Reply Current is 0\n"));
+    }
 }
 
 void

@@ -36,10 +36,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_SizeCDR
 {
 public:
-  ACE_SizeCDR (ACE_SizeCDR const&) = delete;
-  ACE_SizeCDR& operator= (ACE_SizeCDR const&) = delete;
-  ACE_SizeCDR (ACE_SizeCDR&&) = delete;
-  ACE_SizeCDR& operator= (ACE_SizeCDR&&) = delete;
+  ACE_SizeCDR (ACE_SizeCDR const &) = delete;
+  ACE_SizeCDR &operator= (ACE_SizeCDR const &) = delete;
+  ACE_SizeCDR (ACE_SizeCDR &&) = delete;
+  ACE_SizeCDR &operator= (ACE_SizeCDR &&) = delete;
   ACE_SizeCDR (ACE_CDR::Octet major_version = ACE_CDR_GIOP_MAJOR_VERSION,
                ACE_CDR::Octet minor_version = ACE_CDR_GIOP_MINOR_VERSION);
 
@@ -152,7 +152,7 @@ private:
 
 private:
   /// Set to false when an error occurs.
-  bool good_bit_;
+  bool good_bit_ {true};
 
   /// Current size.
   size_t size_ {};

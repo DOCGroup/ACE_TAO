@@ -7,6 +7,7 @@
 #define SUPPLIER_H
 
 #include "orbsvcs/RtecEventCommS.h"
+#include "ace/SString.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -22,7 +23,7 @@
 class Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  Supplier ();
+  Supplier () = default;
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
@@ -34,9 +35,12 @@ public:
   // = The RtecEventComm::PushSupplier methods
 
   void disconnect_push_supplier () override;
+  /// @}
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
+
+  ACE_TString event_channel_name_;
 };
 
 #endif /* SUPPLIER_H */

@@ -19,7 +19,7 @@
 
 #include "ace/Synch_Traits.h"
 #include "ace/Thread_Mutex.h"
-
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -31,9 +31,9 @@ namespace TAO_LB
    * Defaults defined by the Load Balancing specification.
    */
   /// @{
-  constexpr CORBA::Float LM_DEFAULT_TOLERANCE = 1;
-  constexpr CORBA::Float LM_DEFAULT_DAMPENING = 0;
-  constexpr CORBA::Float LM_DEFAULT_PER_BALANCE_LOAD = 0;
+  inline constexpr CORBA::Float LM_DEFAULT_TOLERANCE = 1;
+  inline constexpr CORBA::Float LM_DEFAULT_DAMPENING = 0;
+  inline constexpr CORBA::Float LM_DEFAULT_PER_BALANCE_LOAD = 0;
   /// @}
 
   /**
@@ -54,9 +54,9 @@ namespace TAO_LB
    * will be selected at random.
    */
   /// Default load difference cutoff is 5%.
-  constexpr CORBA::Float LM_DEFAULT_LOAD_PERCENT_DIFF_CUTOFF = 0.05f;
+  inline constexpr CORBA::Float LM_DEFAULT_LOAD_PERCENT_DIFF_CUTOFF = 0.05f;
   /// Default difference average cutoff is 40%.
-  constexpr CORBA::Float LM_DEFAULT_DIFF_AVERAGE_CUTOFF = 0.4f;
+  inline constexpr CORBA::Float LM_DEFAULT_DIFF_AVERAGE_CUTOFF = 0.4f;
   /// @}
 }
 
@@ -72,7 +72,7 @@ class TAO_LB_LoadMinimum
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  TAO_LB_LoadMinimum (PortableServer::POA_ptr poa);
+  explicit TAO_LB_LoadMinimum (PortableServer::POA_ptr poa);
 
   /**
    * @name CosLoadBalancing::Strategy methods
@@ -113,7 +113,7 @@ public:
   TAO_LB_LoadMinimum & operator= (TAO_LB_LoadMinimum &&) = delete;
 
 protected:
-  ~TAO_LB_LoadMinimum () override;
+  ~TAO_LB_LoadMinimum () override = default;
 
   /// Retrieve the least loaded location from the given list of
   /// locations.
@@ -142,11 +142,11 @@ private:
   PortableServer::POA_var poa_;
 
   /// Table that maps location to load list.
-  TAO_LB_LoadMap * load_map_ {};
+  std::unique_ptr<TAO_LB_LoadMap> load_map_;
 
   /// Lock used to ensure atomic access to state retained by this
   /// class.
-  TAO_SYNCH_MUTEX * lock_ {};
+  std::unique_ptr<TAO_SYNCH_MUTEX> lock_;
 
   /// Cached set of properties used when initializing this strategy.
   CosLoadBalancing::Properties properties_;

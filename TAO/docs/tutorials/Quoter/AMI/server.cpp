@@ -23,7 +23,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       stock_factory_i._this ();
 
     // Put the object reference as an IOR string
-    CORBA::String_var ior = orb->object_to_string (stock_factory.in ());
+    CORBA::String_var ior (orb->object_to_string (stock_factory.in ()));
 
     // Print it out!
     cout << ior.in () << endl;

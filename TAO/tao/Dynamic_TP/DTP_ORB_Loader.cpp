@@ -14,10 +14,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DTP_ORB_Loader::~TAO_DTP_ORB_Loader () = default;
-
-TAO_DTP_ORB_Loader::TAO_DTP_ORB_Loader () = default;
-
 int
 TAO_DTP_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
 {
@@ -30,8 +26,7 @@ TAO_DTP_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
   }
   this->initialized_ = true;
 
-  int curarg = 0;
-  for (curarg = 0; curarg < argc; ++curarg)
+  for (int curarg {}; curarg < argc; ++curarg)
     {
       if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT ("-DTPORB")) == 0)
         {

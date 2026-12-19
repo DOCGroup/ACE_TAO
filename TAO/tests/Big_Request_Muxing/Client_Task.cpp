@@ -20,8 +20,6 @@ Client_Task::Client_Task (ACE_Thread_Manager *thr_mgr,
   , event_size_ (event_size)
   , orb_ (CORBA::ORB::_duplicate (orb))
   , sync_scope_ (sync_scope)
-  , tasks_running_(0)
-  , done_(false)
   , id_ (ident)
 {
 }
@@ -29,8 +27,10 @@ Client_Task::Client_Task (ACE_Thread_Manager *thr_mgr,
 bool
 Client_Task::done () const
 {
-  if (tasks_running_ == 0)
-    return done_;
+  if (this->tasks_running_.load () == 0)
+  {
+    return this->done_.load ();
+  }
 
   //else
   return false;
@@ -62,9 +62,9 @@ Client_Task::svc ()
     {
       this->validate_connection ();
 
-      CORBA::Object_var object =
+      CORBA::Object_var const object =
         this->orb_->resolve_initial_references ("PolicyCurrent");
-      CORBA::PolicyCurrent_var policy_current =
+      CORBA::PolicyCurrent_var const policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
       CORBA::Any scope_as_any;
@@ -85,7 +85,7 @@ Client_Task::svc ()
                      this->ID (), this->event_count_));
         }
       int transient_count {};
-      for (int i = 0; i != this->event_count_; ++i)
+      for (CORBA::Long i = 0; i != this->event_count_; ++i)
         {
           try
             {
@@ -98,8 +98,9 @@ Client_Task::svc ()
                 {
                   if (transient_count == TRANSIENT_LIMIT / 2)
                     {
-                      ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client_Task %s large TRANSIENTS encountered at payload %d/%d.\n",
-                                  this->ID (), i+1, this->event_count_));
+                      ACE_DEBUG ((LM_DEBUG,
+                                  "(%P|%t) Client_Task %s large TRANSIENTS encountered at payload %d/%d.\n",
+                                  this->ID (), i + 1, this->event_count_));
                     }
                   ACE_OS::sleep (TRANSIENT_HOLDOFF);
                   --i; // Re-try the same message
@@ -142,7 +143,6 @@ Client_Task::validate_connection ()
   try
     {
       int transient_count {};
-      Test::Payload payload(0);
       for (int i = 0; i != 100; ++i)
         {
           try
@@ -158,7 +158,7 @@ Client_Task::validate_connection ()
                     {
                       ACE_DEBUG ((LM_DEBUG,
                                   "(%P|%t) Client Task %s large TRANSIENTS encountered at validation %d%%.\n",
-                                  this->ID (), i+1));
+                                  this->ID (), i + 1));
                     }
                   ACE_OS::sleep (TRANSIENT_HOLDOFF);
                   --i; // Re-try the same message

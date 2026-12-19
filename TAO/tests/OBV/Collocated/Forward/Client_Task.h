@@ -30,9 +30,9 @@ public:
 
   void dump_tree (TreeController *tc);
 
-  int is_equal_tree (TreeController * tree1, TreeController * tree2);
+  bool is_equal_tree (TreeController *tree1, TreeController *tree2);
 
-  int is_equal_node (BaseNode * node1, BaseNode * node2);
+  bool is_equal_node (BaseNode *node1, BaseNode *node2);
 
 private:
   ACE_TCHAR const *input_ {};

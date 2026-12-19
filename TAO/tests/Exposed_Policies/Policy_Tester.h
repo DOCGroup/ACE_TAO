@@ -17,6 +17,7 @@
 #include "tao/ORB.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
+#include <memory>
 
 class Policy_Tester
 {
@@ -29,26 +30,26 @@ public:
   Policy_Tester &operator= (Policy_Tester &&) = delete;
 
   /// Runs the test.
-  void run ();
+  void run () const;
 
   int init (int argc,
             ACE_TCHAR *argv[]);
 
-  void shutdown ();
+  void shutdown () const;
+
 private:
   /// Helper method used internally.
   int create_objects ();
 
-  CORBA::Boolean check_reference (CORBA::Object_ptr object,
-                                   char const *msg);
+  static CORBA::Boolean check_reference (CORBA::Object_ptr object,
+                                         char const *msg);
 
-private:
   RTCORBA::RTORB_var rt_orb_ {};
   CORBA::ORB_var orb_ {};
   PortableServer::POA_var poa_ {};
   RTPortableServer::POA_var child_poa_ {};
-  RT_Properties *rt_object_properties_ {};
-  RT_Properties *rt_poa_properties_ {};
+  std::unique_ptr<RT_Properties> rt_object_properties_ {};
+  std::unique_ptr<RT_Properties> rt_poa_properties_ {};
 };
 
 #endif /* POLICY_TESTER_H_ */

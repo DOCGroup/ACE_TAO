@@ -6,27 +6,20 @@
 #include "server.h"
 #include "tao/ORB_Core.h"
 
-Quoter_Server::Quoter_Server ()
-  : num_of_objs_ (1),
-    quoter_Factory_i_ptr_ (0),
-    debug_level_ (1)
-{
-}
-
 int
 Quoter_Server::parse_args ()
 {
-  ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("d:n:"));
-  int c;
+  ACE_Get_Opt get_opts (argc_, this->argv_.get (), ACE_TEXT("d:n:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'd':  // debug flag.
-        this->debug_level_ = ACE_OS::atoi (get_opts.opt_arg ());
+        this->options_.debug_level = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'n': // number of Quoter objects we export
-        this->num_of_objs_ = ACE_OS::atoi (get_opts.opt_arg ());
+        this->options_.num_of_objects = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -35,7 +28,7 @@ Quoter_Server::parse_args ()
                            " [-d] <debug level>"
                            " [-n] <num of Quoter objects>"
                            "\n",
-                           argv_ [0]),
+                           this->argv_[0]),
                           1);
       }
 
@@ -65,17 +58,23 @@ Quoter_Server::init (int argc,
 
       // Save the remaining arguments in argc_ and argv_ for parse_args().
       this->argc_ = argc;
-      int i;
-
-      // Make a copy of argv since ORB_init will change it.
-      this->argv_ = new ACE_TCHAR *[argc];
-
-      for (i = 0; i < argc; i++)
+      ACE_TCHAR **argv_copy {};
+      ACE_NEW_RETURN (argv_copy, ACE_TCHAR *[argc], -1);
+      this->argv_.reset (argv_copy);
+      for (int i = 0; i < argc; ++i)
         {
           this->argv_[i] = argv[i];
         }
 
-      this->parse_args ();
+      if (this->parse_args () != 0)
+      {
+        return -1;
+      }
+
+      if (this->options_.num_of_objects <= 0)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "The number of Quoter objects must be positive\n"), -1);
+      }
 
       // Obtain the RootPOA.
       CORBA::Object_var obj =
@@ -91,24 +90,29 @@ Quoter_Server::init (int argc,
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      ACE_NEW_RETURN (quoter_Factory_i_ptr_,
-                      Quoter_Factory_i(this->num_of_objs_,
-                                       root_poa.in()),
-                      0);
+      Quoter_Factory_i *factory {};
+      ACE_NEW_RETURN (factory,
+                      Quoter_Factory_i (static_cast<size_t> (this->options_.num_of_objects),
+                                        root_poa.in ()),
+                      -1);
+      this->quoter_Factory_i_ptr_.reset (factory);
 
       exception_message = "While initing the quoter factory";
-      quoter_Factory_i_ptr_->init ();
+      if (this->quoter_Factory_i_ptr_->init () != 0)
+      {
+        return -1;
+      }
 
       PortableServer::ObjectId_var quoter_Factory_oid =
         PortableServer::string_to_ObjectId ("Quoter_Factory");
 
       exception_message = "While activating quoter factory";
       root_poa->activate_object_with_id (quoter_Factory_oid.in (),
-                                         quoter_Factory_i_ptr_);
+                                         this->quoter_Factory_i_ptr_.get ());
 
       // Get Object reference for first_foo_impl object.
       exception_message = "While quoter_Factor::_this";
-      Stock::Quoter_Factory_var quoter_Factory_var = quoter_Factory_i_ptr_->_this ();
+      Stock::Quoter_Factory_var quoter_Factory_var = this->quoter_Factory_i_ptr_->_this ();
 
       // Stringify the object reference and print it out.
       exception_message = "While object_to_string";
@@ -119,7 +123,7 @@ Quoter_Server::init (int argc,
       poa_manager->activate ();
 
       // Print the IOR.
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Server: IOR is: <%C>\n", quoter_Factory_ior.in ()));
       }
@@ -174,7 +178,7 @@ Quoter_Server::init_naming_service ()
       quoterFactoryContextName[0].id = CORBA::string_dup ("Quoter_Factory");
 
       exception_message = "While using factory _this";
-      Stock::Quoter_Factory_var quoter_factory_var = quoter_Factory_i_ptr_->_this ();
+      Stock::Quoter_Factory_var quoter_factory_var = this->quoter_Factory_i_ptr_->_this ();
 
       exception_message = "While binding factory";
       quoterNameContext->bind (quoterFactoryContextName,
@@ -193,7 +197,7 @@ Quoter_Server::init_naming_service ()
 int
 Quoter_Server::run ()
 {
-  if (this->debug_level_ >= 1)
+  if (this->options_.debug_level >= 1)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "\nQuoter Example: Quoter_Server is running\n"));
@@ -230,8 +234,6 @@ Quoter_Server::~Quoter_Server ()
                   "Could not unbind Quoter Server from the Name Service\n"));
       ex._tao_print_exception ("~Quoter_Server");
     }
-
-  delete [] this->argv_;
 }
 
 int

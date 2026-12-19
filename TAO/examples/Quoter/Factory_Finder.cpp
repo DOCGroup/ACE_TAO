@@ -9,12 +9,6 @@
 
 #include "Factory_Finder.h"
 
-Quoter_Factory_Finder_Server::Quoter_Factory_Finder_Server ()
-:   debug_level_ (1)
-{
-  // Nothing
-}
-
 Quoter_Factory_Finder_Server::~Quoter_Factory_Finder_Server ()
 {
   try
@@ -45,7 +39,8 @@ Quoter_Factory_Finder_Server::init (int argc,
   try
     {
       exception_message = "While ORB_Manager::init";
-      int const initvalue = this->orb_manager_.init (argc, argv);
+      int const initvalue = this->orb_manager_.init (argc,
+                                                     argv);
 
       if (initvalue == -1)
         {
@@ -53,6 +48,16 @@ Quoter_Factory_Finder_Server::init (int argc,
                              "%p\n",
                              "init"),
                             -1);
+        }
+
+      // ORB_init removes ORB options, so preserve the remaining app args.
+      this->argc_ = argc;
+      ACE_TCHAR **argv_copy {};
+      ACE_NEW_RETURN (argv_copy, ACE_TCHAR *[argc], -1);
+      this->argv_.reset (argv_copy);
+      for (int i = 0; i < argc; ++i)
+        {
+          this->argv_[i] = argv[i];
         }
 
       // Activate the POA manager
@@ -64,21 +69,21 @@ Quoter_Factory_Finder_Server::init (int argc,
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "activate_poa_manager"), -1);
       }
 
-      // Copy them, because parse_args expects them there.
-      this->argc_ = argc;
-      this->argv_ = argv;
+      if (this->parse_args () != 0)
+      {
+        return -1;
+      }
 
-      this->parse_args ();
-
-
-      ACE_NEW_RETURN (this->quoter_Factory_Finder_i_ptr_,
-                      Quoter_Factory_Finder_i(this->debug_level_),
+      Quoter_Factory_Finder_i *factory_finder {};
+      ACE_NEW_RETURN (factory_finder,
+                      Quoter_Factory_Finder_i (this->debug_level_),
                       -1);
+      this->quoter_Factory_Finder_i_ptr_.reset (factory_finder);
 
       // Activate the object.
       exception_message = "Failure while activating the Quoter Factory Finder Impl";
       CORBA::String_var str  =
-        this->orb_manager_.activate (this->quoter_Factory_Finder_i_ptr_);
+        this->orb_manager_.activate (this->quoter_Factory_Finder_i_ptr_.get ());
 
       // Print the IOR.
       if (this->debug_level_ >= 2)
@@ -175,32 +180,34 @@ Quoter_Factory_Finder_Server::run ()
 u_int
 Quoter_Factory_Finder_Server::parse_args ()
 {
-  ACE_Get_Opt get_opt (this->argc_, this->argv_, ACE_TEXT("?d:"));
-  int opt;
+  ACE_Get_Opt get_opt (this->argc_, this->argv_.get (), ACE_TEXT("?d:"));
+  int opt {};
   int exit_code {};
 
   while ((opt = get_opt ()) != EOF)
-    switch (opt)
-      {
-      case 'd':  // debug flag.
-        this->debug_level_ = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        exit_code = 1;
-        ACE_ERROR ((LM_ERROR,
-                    "%s: unknown arg, -%c\n",
-                    this->argv_[0], char(opt)));
-        ACE_FALLTHROUGH;
-      case '?':
-        ACE_DEBUG ((LM_DEBUG,
-                    "usage:  %s"
-                    " [-d] <debug level> - Set the debug level\n"
-                    " [-?]               - Prints this message\n"
-                    "\n",
-                    this->argv_[0]));
-        ACE_OS::exit (exit_code);
-        break;
-      }
+    {
+      switch (opt)
+        {
+          case 'd':  // debug flag.
+            this->debug_level_ = ACE_OS::atoi (get_opt.opt_arg ());
+            break;
+          default:
+            exit_code = 1;
+            ACE_ERROR ((LM_ERROR,
+                        "%s: unknown arg, -%c\n",
+                        this->argv_[0], char(opt)));
+            ACE_FALLTHROUGH;
+          case '?':
+            ACE_DEBUG ((LM_DEBUG,
+                        "usage:  %s"
+                        " [-d] <debug level> - Set the debug level\n"
+                        " [-?]               - Prints this message\n"
+                        "\n",
+                        this->argv_[0]));
+            ACE_OS::exit (exit_code);
+            break;
+        }
+    }
   return 0;
 }
 

@@ -19,7 +19,6 @@ class test_i : public virtual POA_ForwardRequestTest::test
 public:
   test_i (CORBA::Short num,
           CORBA::ORB_ptr orb);
-  ~test_i ();
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -33,10 +32,10 @@ public:
 
 private:
   /// The number assigned to this object.
-  CORBA::Short number_;
+  CORBA::Short const number_;
 
   /// Pseudo-reference to the ORB.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #endif  /* TEST_I_H */

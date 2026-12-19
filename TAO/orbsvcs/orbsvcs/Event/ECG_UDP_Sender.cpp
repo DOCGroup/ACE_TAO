@@ -16,10 +16,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_ECG_UDP_Sender::~TAO_ECG_UDP_Sender ()
-{
-}
-
 void
 TAO_ECG_UDP_Sender::init (RtecEventChannelAdmin::EventChannel_ptr lcl_ec,
                           RtecUDPAdmin::AddrServer_ptr addr_server,
@@ -92,7 +88,7 @@ TAO_ECG_UDP_Sender::new_connect (RtecEventChannelAdmin::ConsumerQOS const &sub)
             deactivator);
 
   // Connect as a consumer to the local EC.
-  RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
+  RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin =
     this->lcl_ec_->for_consumers ();
 
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy =
@@ -167,7 +163,7 @@ TAO_ECG_UDP_Sender::push (RtecEventComm::EventSet const &events)
   // Send each event in a separate message.
   // @@ TODO It is interesting to group events destined to the
   // same mcast group in a single message.
-  for (u_int i = 0; i < events.length (); ++i)
+  for (u_int i {}; i < events.length (); ++i)
     {
       // To avoid loops we keep a TTL field on the events and skip the
       // events with TTL <= 0
@@ -182,7 +178,7 @@ TAO_ECG_UDP_Sender::push (RtecEventComm::EventSet const &events)
       // would be wasteful; instead we create a new header and only
       // modify the header portion.
       RtecEventComm::EventHeader header = e.header;
-      header.ttl--;
+      --header.ttl;
 
       // Start building the message
       TAO_OutputCDR cdr;

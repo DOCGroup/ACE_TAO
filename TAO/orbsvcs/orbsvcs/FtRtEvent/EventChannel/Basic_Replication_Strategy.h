@@ -6,6 +6,7 @@
 #define BASIC_REPLICATION_STRATEGY_H
 #include "orbsvcs/FtRtEvent/EventChannel/Replication_Strategy.h"
 #include "ace/Synch.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -22,14 +23,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class Basic_Replication_Strategy : public Replication_Strategy
 {
 public:
-  Basic_Replication_Strategy(Basic_Replication_Strategy const&) = delete;
-  Basic_Replication_Strategy(Basic_Replication_Strategy&&) = delete;
-  Basic_Replication_Strategy& operator=(Basic_Replication_Strategy const&) = delete;
-  Basic_Replication_Strategy& operator=(Basic_Replication_Strategy&&) = delete;
+  Basic_Replication_Strategy (Basic_Replication_Strategy const &) = delete;
+  Basic_Replication_Strategy (Basic_Replication_Strategy &&) = delete;
+  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy const &) = delete;
+  Basic_Replication_Strategy & operator= (Basic_Replication_Strategy &&) = delete;
   /**
    * @param mt Specifies whether multithreaded ORB is used.
    */
-  Basic_Replication_Strategy(bool mt);
+  explicit Basic_Replication_Strategy (bool mt);
   ~Basic_Replication_Strategy () override;
 
   void check_validity() override;
@@ -45,7 +46,7 @@ public:
 
 private:
   FTRT::SequenceNumber sequence_num_ {};
-  ACE_SYNCH_RECURSIVE_MUTEX* mutex_;
+  std::unique_ptr<ACE_SYNCH_RECURSIVE_MUTEX> mutex_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

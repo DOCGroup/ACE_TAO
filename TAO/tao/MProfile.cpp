@@ -7,6 +7,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Guard_T.h"
 #include "ace/CORBA_macros.h"
+#include <new>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/MProfile.inl"
@@ -14,12 +15,24 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+// Defined out of line because constructors instantiate the
+// std::unique_ptr<CORBA::PolicyList> destructor, which needs the complete type.
+TAO_MProfile::TAO_MProfile (CORBA::ULong sz)
+{
+  this->set (sz);
+}
+
+TAO_MProfile::TAO_MProfile (TAO_MProfile const &mprofiles)
+{
+  this->set (mprofiles);
+}
+
 TAO_MProfile::~TAO_MProfile ()
 {
   if (this->policy_list_ != nullptr)
     {
       CORBA::ULong const len = this->policy_list_->length ();
-      for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i {}; i < len; ++i)
         {
           try
             {
@@ -32,8 +45,6 @@ TAO_MProfile::~TAO_MProfile ()
               // destroyed.
             }
         }
-
-      delete this->policy_list_;
     }
 
   this->cleanup ();
@@ -42,19 +53,16 @@ TAO_MProfile::~TAO_MProfile ()
 void
 TAO_MProfile::cleanup ()
 {
-  if (this->pfiles_ != nullptr)
+  for (TAO_PHandle i {}; i < this->last_; ++i)
     {
-      for (TAO_PHandle i = 0; i < this->last_; ++i)
-        if (this->pfiles_[i])
-          {
-            this->pfiles_[i]->_decr_refcnt ();
-          }
-      delete [] this->pfiles_;
-      this->pfiles_ = nullptr;
+      if (this->pfiles_[i] != nullptr)
+        {
+          this->pfiles_[i]->_decr_refcnt ();
+        }
     }
 
+  std::vector<TAO_Profile *> ().swap (this->pfiles_);
   this->current_ = 0;
-  this->size_ = 0;
   this->last_ = 0;
 }
 
@@ -67,60 +75,45 @@ TAO_MProfile::set (CORBA::ULong sz)
       return 0;
     }
 
-  // See if we already have an existing profile list or if we need to
-  // get ridof what we have.
-  if (this->size_ != 0)
+  for (TAO_Profile *&pfile : this->pfiles_)
     {
-      // Release all of our profiles.
-
-      for (TAO_PHandle h = 0;
-           h < this->size_;
-           ++h)
-        if (this->pfiles_[h])
-          {
-            this->pfiles_[h]->_decr_refcnt ();
-            this->pfiles_[h] = nullptr;
-          }
-
-      // Next see if we can reuse our profile list memory
-      if (this->size_ < sz)
+      if (pfile != nullptr)
         {
-          // we cant reuse memory since the current array is too small!
-          delete [] this->pfiles_;
-
-          ACE_NEW_RETURN (this->pfiles_,
-                          TAO_Profile *[sz],
-                          -1);
-          this->size_ = sz;
+          pfile->_decr_refcnt ();
+          pfile = nullptr;
         }
-      // else , leave this->size and this->pfiles alone!
     }
-  else
+
+  if (static_cast<size_t> (sz) > this->pfiles_.max_size ())
     {
-      // first time, initialize!
-      ACE_NEW_RETURN (this->pfiles_,
-                      TAO_Profile *[sz],
-                      -1);
-      this->size_ = sz;
+      return -1;
+    }
+
+  if (this->pfiles_.size () < sz)
+    {
+      try
+        {
+          this->pfiles_.resize (sz, nullptr);
+        }
+      catch (std::bad_alloc const&)
+        {
+          return -1;
+        }
     }
 
   this->last_ = 0;
   this->current_ = 0;
-
-  for (TAO_PHandle i = 0; i != this->size_; ++i)
-    this->pfiles_[i] = nullptr;
-
-  return this->size_;
+  return static_cast<int> (this->pfiles_.size ());
 }
 
 int
 TAO_MProfile::set (TAO_MProfile const &mprofile)
 {
-  // NOTE: We use mprofile->last_ instead of mprofile->size_ to set
-  // this->size_.  This is so we can use set () to trim a profile
-  // list!!
-
-  this->set (mprofile.last_);
+  // Copy only the used profiles, not the source's unused capacity.
+  if (this->set (mprofile.last_) < 0)
+    {
+      return -1;
+    }
 
   // set indexes ...
   this->last_ = mprofile.last_;
@@ -130,7 +123,7 @@ TAO_MProfile::set (TAO_MProfile const &mprofile)
   // this->forward_from_ = 0;
 
   // Now reference all profiles.
-  for (TAO_PHandle h = 0; h < this->last_; ++h)
+  for (TAO_PHandle h {}; h < this->last_; ++h)
     {
       this->pfiles_[h] = mprofile.pfiles_[h];
       if (this->pfiles_[h] != nullptr)
@@ -146,30 +139,24 @@ TAO_MProfile::set (TAO_MProfile const &mprofile)
 int
 TAO_MProfile::grow (CORBA::ULong sz)
 {
-  if (sz <= this->size_)
+  if (sz <= this->pfiles_.size ())
     {
       return 0;
     }
 
-  // get the additional space
-  TAO_Profile **new_pfiles = nullptr;
-  TAO_Profile **old_pfiles = nullptr;
-  ACE_NEW_RETURN (new_pfiles,
-                  TAO_Profile *[sz],
-                  -1);
-
-  old_pfiles = this->pfiles_;
-
-  // got it, now copy profiles
-  for (TAO_PHandle h = 0; h < this->size_; ++h)
+  if (static_cast<size_t> (sz) > this->pfiles_.max_size ())
     {
-      new_pfiles[h] = old_pfiles[h];
-      old_pfiles[h] = nullptr;
+      return -1;
     }
 
-  this->pfiles_ = new_pfiles;
-  this->size_ = sz;
-  delete [] old_pfiles;
+  try
+    {
+      this->pfiles_.resize (sz, nullptr);
+    }
+  catch (std::bad_alloc const&)
+    {
+      return -1;
+    }
 
   return 0;
 }
@@ -178,9 +165,9 @@ int
 TAO_MProfile::add_profile (TAO_Profile *pfile)
 {
   // skip by the used slots
-  if (last_ == size_) // full!
+  if (last_ == this->pfiles_.size ()) // full!
     {
-      if (this->grow (this->size_ + 1) < 0)
+      if (this->grow (static_cast<CORBA::ULong> (this->pfiles_.size () + 1)) < 0)
         {
           return -1;
         }
@@ -191,9 +178,9 @@ TAO_MProfile::add_profile (TAO_Profile *pfile)
   if (pfile && pfile->_incr_refcnt () == 0)
     {
       TAOLIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) Unable to increment reference ")
-                         ACE_TEXT ("count in add_profile!\n")),
-                        -1);
+                            ACE_TEXT ("(%P|%t) Unable to increment reference ")
+                            ACE_TEXT ("count in add_profile!\n")),
+                           -1);
     }
 
   return last_ - 1;
@@ -204,7 +191,8 @@ TAO_MProfile::add_profiles (TAO_MProfile *pfiles)
 {
   // this->pfiles_.size() == total number of profiles we can hold
   // this->last_ == the index of the last profile
-  CORBA::ULong const space = this->size_ - this->last_;
+  CORBA::ULong const space =
+    static_cast<CORBA::ULong> (this->pfiles_.size ()) - this->last_;
 
   if (space < pfiles->last_)
     {
@@ -216,7 +204,7 @@ TAO_MProfile::add_profiles (TAO_MProfile *pfiles)
     }
 
   // copy over profiles
-  for (TAO_PHandle h = 0; h < pfiles->last_; ++h)
+  for (TAO_PHandle h {}; h < pfiles->last_; ++h)
     {
       if (this->add_profile (pfiles->pfiles_[h]) < 0)
         {
@@ -240,9 +228,8 @@ TAO_MProfile::add_profiles (TAO_MProfile *pfiles)
 int
 TAO_MProfile::remove_profile (TAO_Profile const *pfile)
 {
-  TAO_PHandle h;
-  int found = 0;
-  for (h = 0; h < this->last_; ++h)
+  bool found {};
+  for (TAO_PHandle h {}; h < this->last_; ++h)
     {
       if (this->pfiles_[h]->is_equivalent (pfile))
         { // remove it!
@@ -256,20 +243,23 @@ TAO_MProfile::remove_profile (TAO_Profile const *pfile)
               this->pfiles_[inner] = this->pfiles_[inner + 1];
             }
           // subtract 1 from last_ to indicate we have one fewer profiles
-          this->last_--;
-          found = 1;
+          --this->last_;
+          this->pfiles_[this->last_] = nullptr;
+          found = true;
           break;
         }
     }
-  if ( found == 0)
-    return -1; // profile not found.
+  if (!found)
+    {
+      return -1; // profile not found.
+    }
   return 0;
 }
 
 int
 TAO_MProfile::remove_profiles (TAO_MProfile const *pfiles)
 {
-  for (TAO_PHandle h = 0; h < pfiles->last_; ++h)
+  for (TAO_PHandle h {}; h < pfiles->last_; ++h)
     {
       if (this->remove_profile (pfiles->pfiles_[h]) < 0)
         {
@@ -285,14 +275,18 @@ TAO_MProfile::is_equivalent (TAO_MProfile const *rhs)
   // Two profile lists are equivalent if at least one of the profiles
   // from the first list is_equivalent to at least one of the profiles
   // from the second list!!
-  for (TAO_PHandle h1 = 0; h1 < this->last_; ++h1)
-    for (TAO_PHandle h2 = 0; h2 < rhs->last_; ++h2)
-      if (this->pfiles_[h1]->is_equivalent (rhs->pfiles_[h2]))
+  for (TAO_PHandle h1 {}; h1 < this->last_; ++h1)
+    {
+      for (TAO_PHandle h2 {}; h2 < rhs->last_; ++h2)
         {
-          return 1;
+          if (this->pfiles_[h1]->is_equivalent (rhs->pfiles_[h2]))
+            {
+              return true;
+            }
         }
+    }
 
-  return 0;
+  return false;
 }
 
 CORBA::ULong
@@ -305,7 +299,7 @@ TAO_MProfile::hash (CORBA::ULong max)
       return 0;
     }
 
-  for (TAO_PHandle h = 0; h < this->last_ ; ++h)
+  for (TAO_PHandle h {}; h < this->last_ ; ++h)
     {
       hashval += pfiles_[h]->hash (max);
     }
@@ -320,10 +314,12 @@ TAO_MProfile::hash (CORBA::ULong max)
 void
 TAO_MProfile::create_policy_list ()
 {
-  ACE_NEW_THROW_EX (this->policy_list_,
+  CORBA::PolicyList *policy_list {};
+  ACE_NEW_THROW_EX (policy_list,
                     CORBA::PolicyList,
                     CORBA::NO_MEMORY (0,
                                       CORBA::COMPLETED_NO));
+  this->policy_list_.reset (policy_list);
 }
 
 void
@@ -364,16 +360,27 @@ TAO_MProfile::policy_list ()
   return ret_val;
 }
 
+void
+TAO_MProfile::policy_list (CORBA::PolicyList *policy_list)
+{
+  if (this->policy_list_.get () != policy_list)
+    {
+      this->policy_list_.reset (policy_list);
+    }
+}
+
 int
 TAO_MProfile::give_shared_profile (TAO_Profile *pfile)
 {
-  for (unsigned i = 0; i < this->last_; i++)
-    if (pfile->tag() == this->pfiles_[i]->tag() &&
-        pfile->compare_key(this->pfiles_[i]))
+  for (unsigned i {}; i < this->last_; ++i)
       {
-        this->pfiles_[i]->add_generic_endpoint (pfile->endpoint ());
-        pfile->_decr_refcnt ();
-        return i;
+        if (pfile->tag() == this->pfiles_[i]->tag() &&
+            pfile->compare_key(this->pfiles_[i]))
+          {
+            this->pfiles_[i]->add_generic_endpoint (pfile->endpoint ());
+            pfile->_decr_refcnt ();
+            return i;
+          }
       }
   return this->give_profile (pfile, 0);
 }

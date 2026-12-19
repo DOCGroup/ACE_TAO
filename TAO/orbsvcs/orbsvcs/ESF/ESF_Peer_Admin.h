@@ -53,8 +53,14 @@ template<class EVENT_CHANNEL, class PROXY, class INTERFACE, class PEER>
 class TAO_ESF_Peer_Admin : public TAO_ESF_Proxy_Admin<EVENT_CHANNEL,PROXY,INTERFACE>
 {
 public:
-  TAO_ESF_Peer_Admin (EVENT_CHANNEL *ec);
-  ~TAO_ESF_Peer_Admin () override;
+  explicit TAO_ESF_Peer_Admin (EVENT_CHANNEL *ec);
+
+  ~TAO_ESF_Peer_Admin () override = default;
+
+  TAO_ESF_Peer_Admin (TAO_ESF_Peer_Admin const &) = delete;
+  TAO_ESF_Peer_Admin (TAO_ESF_Peer_Admin &&) = delete;
+  TAO_ESF_Peer_Admin &operator= (TAO_ESF_Peer_Admin const &) = delete;
+  TAO_ESF_Peer_Admin &operator= (TAO_ESF_Peer_Admin &&) = delete;
 
   /**
    * A @c peer has connected, this is invoked when the peer's client

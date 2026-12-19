@@ -1,7 +1,7 @@
 #include "ClientInterceptor.h"
 #include "tao/OctetSeqC.h"
 #include "tao/PI/ClientRequestInfo.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 #include <iostream>
 
 constexpr CORBA::ULong service_ctx_id = 0xdeed;
@@ -11,10 +11,6 @@ ClientInterceptor ()
   : myname_ ("Client_Authentication_Interceptor")
 {
   std::cout << "Calling ClientInterceptor constructor." << std::endl;
-}
-
-ClientInterceptor::~ClientInterceptor ()
-{
 }
 
 char *
@@ -47,14 +43,9 @@ ClientInterceptor::send_request (
 
   char const user_name[] = "Ron Klein";
   std::cout << "User's Name: " << user_name << std::endl;
-  CORBA::ULong string_len = sizeof (user_name) + 1;
-  CORBA::Octet *buf = 0;
-
-  buf = new CORBA::Octet [string_len];
-
-  ACE_OS::strcpy (reinterpret_cast<char*> (buf), user_name);
-
-  sc.context_data.replace (string_len, string_len, buf, true);
+  CORBA::ULong const string_len = sizeof (user_name);
+  sc.context_data.length (string_len);
+  std::memcpy (sc.context_data.get_buffer (), user_name, string_len);
 
   // Add this context to the service context list.
   ri->add_request_service_context (sc, false);

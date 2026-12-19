@@ -7,7 +7,7 @@
 
 #  include "ace/OS_NS_errno.h"
 #  include "ace/OS_Memory.h"
-#include <memory>
+#  include <memory>
 
 ///////////////////////////////////////////////////////////////////////////
 
@@ -203,10 +203,12 @@ ACE_Streambuf::underflow ()
       // mode before reading everything.  In that case, we take this
       // opportunity to feed it back to the iostream.
       if (in_avail ())
-        // Remember that we return an int so that we can give back
-        // EOF.  The explicit cast prevents us from returning a signed
-        // char when we're not returning EOF.
-        return (u_char) *gptr ();
+        {
+          // Remember that we return an int so that we can give back
+          // EOF.  The explicit cast prevents us from returning a signed
+          // char when we're not returning EOF.
+          return (u_char) *gptr ();
+        }
     }
 
   // We really shouldn't be here unless there is a lack of data in the
@@ -501,9 +503,7 @@ ACE_Streambuf::fillbuf ()
 }
 
 ACE_Streambuf::ACE_Streambuf (u_int streambuf_size, int io_mode)
-  : eback_saved_ (0),  // to avoid Purify UMR
-    pbase_saved_ (0),  // to avoid Purify UMR
-    get_mode_ (1),
+  : get_mode_ (1),
     put_mode_ (2),
     mode_ (io_mode),
     streambuf_size_ (streambuf_size),
@@ -580,7 +580,7 @@ ACE_Streambuf::reset_get_buffer (char *newBuffer,
   // the variables below.  Initially, they all point to the beginning
   // of our read-dedicated buffer.
   //
-  if (newBuffer)
+  if (newBuffer != nullptr)
     {
       if (streambuf_size_ != _streambuf_size)
         {
@@ -633,7 +633,7 @@ ACE_Streambuf::reset_put_buffer (char *newBuffer,
   // Again to switch quickly between modes, we keep copies of
   // these three pointers.
   //
-  if (newBuffer)
+  if (newBuffer != nullptr)
     {
       if (streambuf_size_ != _streambuf_size)
         {

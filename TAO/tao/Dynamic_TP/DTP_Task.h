@@ -26,7 +26,6 @@
 #include "ace/Task.h"
 #include "ace/Synch.h"
 #include "ace/Containers_T.h"
-#include "ace/Vector_T.h"
 #include <atomic>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -63,7 +62,8 @@ public:
   TAO_DTP_Task (TAO_DTP_Task &&) = delete;
   TAO_DTP_Task &operator= (TAO_DTP_Task &&) = delete;
   TAO_DTP_Task();
-  ~TAO_DTP_Task () override;
+
+  ~TAO_DTP_Task () override = default;
 
   struct Open_Args {
     TAO_DTP_Definition task_thread_config;
@@ -173,7 +173,7 @@ private:
   size_t num_queue_requests_ {};
 
   /// The number of currently active worker threads.
-  std::atomic<unsigned long> busy_threads_ {};
+  std::atomic<size_t> busy_threads_ {};
 
   /// The queue of pending servant requests (a.k.a. the "request queue").
   TAO::CSD::TP_Queue queue_;

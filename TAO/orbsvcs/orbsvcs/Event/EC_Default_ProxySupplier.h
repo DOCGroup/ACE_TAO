@@ -33,8 +33,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Default_ProxyPushSupplier
 public:
   TAO_EC_Default_ProxyPushSupplier (TAO_EC_Event_Channel_Base* event_channel, int validate_connection);
 
-  /// Destructor...
-  virtual ~TAO_EC_Default_ProxyPushSupplier ();
+  virtual ~TAO_EC_Default_ProxyPushSupplier () = default;
 
   void activate (RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
 
@@ -46,11 +45,13 @@ public:
   void suspend_connection () override;
   void resume_connection () override;
 
-  // = The Servant methods
+  /// @name The Servant methods
+  /// @{
   PortableServer::POA_ptr _default_POA () override;
   void _add_ref () override;
   void _remove_ref () override;
 
+  /// @}
 private:
   PortableServer::ObjectId object_id () override;
 };

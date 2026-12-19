@@ -1,24 +1,14 @@
 #include "Blob.h"
+
 #include <memory>
-#include "Blob_Handler.h"
-#include "ace/OS_NS_string.h"
-
-ACE_Blob::ACE_Blob ()
-{
-}
-
-ACE_Blob::~ACE_Blob ()
-{
-  this->close ();
-}
 
 // initialize address and filename. No network i/o in open
 
 int
 ACE_Blob::open (ACE_TCHAR const *filename, ACE_TCHAR const *hostname, u_short port)
 {
-  filename_ = ACE_OS::strdup (filename);
-  inet_addr_.set (port, hostname);
+  this->filename_ = filename;
+  this->inet_addr_.set (port, hostname);
   return 0;
 }
 
@@ -28,11 +18,11 @@ int
 ACE_Blob::read (ACE_Message_Block *mb, size_t length, size_t offset)
 {
   // Create a Blob Reader
-  ACE_Blob_Reader blob_reader (mb, length, offset, filename_);
+  ACE_Blob_Reader blob_reader (mb, length, offset, this->filename_.c_str ());
   ACE_Blob_Handler *brp = std::addressof (blob_reader);
 
   // Connect to the server
-  if (connector_.connect (brp, inet_addr_) == -1)
+  if (this->connector_.connect (brp, this->inet_addr_) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob::read():Connector error"), -1);
     }
@@ -46,11 +36,11 @@ int
 ACE_Blob::write (ACE_Message_Block *mb, size_t length, size_t offset)
 {
   // Create a Blob Writer
-  ACE_Blob_Writer blob_writer (mb, length, offset, filename_);
+  ACE_Blob_Writer blob_writer (mb, length, offset, this->filename_.c_str ());
   ACE_Blob_Handler *bwp = std::addressof (blob_writer);
 
   // Connect to the server
-  if (connector_.connect (bwp, inet_addr_) == -1)
+  if (this->connector_.connect (bwp, this->inet_addr_) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob::write():Connector error"), -1);
     }
@@ -63,11 +53,7 @@ ACE_Blob::write (ACE_Message_Block *mb, size_t length, size_t offset)
 int
 ACE_Blob::close ()
 {
-  if (filename_)
-    {
-      ACE_OS::free ((void *) filename_);
-      filename_ = 0;
-    }
+  this->filename_.clear ();
   return 0;
 }
 

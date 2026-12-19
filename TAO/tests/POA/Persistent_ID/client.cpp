@@ -6,40 +6,44 @@
 
 #include "ace/Get_Opt.h"
 #include "testC.h"
-#include "ace/OS_NS_string.h"
 
-static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
-static int shutdown_server = 0;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://ior")};
+  bool shutdown_server {};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:x"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        IOR = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'k':
+          options.ior = get_opts.opt_arg ();
+          break;
 
-      case 'x':
-        shutdown_server = 1;
-        break;
+        case 'x':
+          options.shutdown_server = true;
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s ")
-                           ACE_TEXT ("-k IOR ")
-                           ACE_TEXT ("-x shutdown server ")
-                           ACE_TEXT ("\n"),
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage:  %s ")
+                             ACE_TEXT ("-k IOR ")
+                             ACE_TEXT ("-x shutdown server ")
+                             ACE_TEXT ("\n"),
+                             argv [0]),
+                            -1);
+        }
+    }
 
-  if (IOR == 0)
+  if (options.ior == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Please specify the IOR\n")), -1);
@@ -56,20 +60,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int const parse_args_result = parse_args (argc, argv);
+      Client_Options options;
+      int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
       {
         return parse_args_result;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (IOR);
+      CORBA::Object_var const object =
+        orb->string_to_object (options.ior);
 
-      test_var const test1 = test::_narrow (object.in ());
+      test_var const test1 =
+        test::_narrow (object.in ());
 
       test1->method ();
 
-      test_var const test2 = test1->create_POA ();
+      test_var const test2 =
+        test1->create_POA ();
 
       test2->method ();
 
@@ -86,13 +93,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ex._name()));
         }
 
-      test_var const test3 = test1->create_POA ();
+      test_var const test3 =
+        test1->create_POA ();
 
       test2->method ();
 
       test3->method ();
 
-      if (shutdown_server)
+      if (options.shutdown_server)
         {
           test1->shutdown ();
         }

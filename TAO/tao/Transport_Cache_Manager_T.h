@@ -10,6 +10,7 @@
 #include "ace/Event_Handler.h"
 #include "ace/Null_Mutex.h"
 #include "ace/Reactor.h"
+#include "ace/Unbounded_Set.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #define  ACE_LACKS_PRAGMA_ONCE
@@ -20,14 +21,14 @@
 #include "tao/Cache_Entries_T.h"
 #include "tao/orbconf.h"
 
+#include <memory>
+
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
 #include "ace/Monitor_Size.h"
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Handle_Set;
-template <class T> class ACE_Unbounded_Set;
-template <class T> class ACE_Unbounded_Set_Iterator;
 ACE_END_VERSIONED_NAMESPACE_DECL
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -92,7 +93,7 @@ namespace TAO
 
     using CONDITION = TAO_Condition<TAO_SYNCH_MUTEX>;
 
-    // == Public methods
+    /// Constructor; ownership of the purge strategy transfers to the cache manager.
     Transport_Cache_Manager_T (
       ACE_Reactor &reactor,
       int percent,
@@ -107,6 +108,9 @@ namespace TAO
     Transport_Cache_Manager_T &operator= (Transport_Cache_Manager_T const &) = delete;
     Transport_Cache_Manager_T (Transport_Cache_Manager_T &&) = delete;
     Transport_Cache_Manager_T &operator= (Transport_Cache_Manager_T &&) = delete;
+
+    /// @name Public methods
+    /// @{
 
     /// Add the transport to the cache and record transport activity.
     /**
@@ -172,6 +176,7 @@ namespace TAO
 
     /// Return the underlying cache map
     HASH_MAP &map ();
+    /// @}
 
   private:
     friend transport_type;
@@ -255,19 +260,14 @@ namespace TAO
      */
     bool is_entry_purgable_i (HASH_MAP_ENTRY &entry);
 
-#if !defined(ACE_LACKS_QSORT)
-    /// Used by qsort
-    static int cpscmp(const void* a, const void* b);
-#endif
-
-    using DESCRIPTOR_SET = HASH_MAP_ENTRY**;
+    using DESCRIPTOR_SET = std::unique_ptr<HASH_MAP_ENTRY*[]>;
 
     /// Sort the list of entries
-    void sort_set (DESCRIPTOR_SET& entries, int size);
+    void sort_set (DESCRIPTOR_SET& entries, size_t size);
 
     /// Fill sorted_set in with the transport_descriptor_type's in
     /// a sorted order.
-    int fill_set_i (DESCRIPTOR_SET& sorted_set);
+    size_t fill_set_i (DESCRIPTOR_SET& sorted_set);
 
     /// Non-locking version of blockable_client_transports ().
     bool blockable_client_transports_i (Connection_Handler_Set &handlers);
@@ -277,7 +277,7 @@ namespace TAO
     int percent_;
 
     /// The underlying connection purging strategy
-    purging_strategy *purging_strategy_;
+    std::unique_ptr<purging_strategy> purging_strategy_ {};
 
     /// The hash map that has the connections
     HASH_MAP cache_map_;
@@ -285,7 +285,7 @@ namespace TAO
     TAO_SYNCH_MUTEX cache_map_mutex_;
 
     /// The lock that is used by the cache map
-    ACE_Lock *cache_lock_;
+    std::unique_ptr<ACE_Lock> cache_lock_ {};
 
     /// Maximum size of the cache
     size_t cache_maximum_;

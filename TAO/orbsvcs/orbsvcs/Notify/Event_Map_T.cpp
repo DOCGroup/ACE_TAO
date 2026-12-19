@@ -6,6 +6,7 @@
 #include "orbsvcs/Notify/Event_Map_Entry_T.h"
 #include "orbsvcs/Notify/Properties.h"
 #include "orbsvcs/Notify/Factory.h"
+
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)
@@ -15,10 +16,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class PROXY, class ACE_LOCK>
-TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::TAO_Notify_Event_Map_T ()
-  :proxy_count_ (0)
-{
-}
+TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::TAO_Notify_Event_Map_T () = default;
 
 template <class PROXY, class ACE_LOCK>
 TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::~TAO_Notify_Event_Map_T () = default;
@@ -56,7 +54,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::insert (PROXY* proxy, TAO_Notify_EventT
 
   int result = -1;
 
-  if (event_type.is_special () == 1)
+  if (event_type.is_special ())
     {
       entry = std::addressof (this->broadcast_entry_);
 
@@ -86,7 +84,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::insert (PROXY* proxy, TAO_Notify_EventT
         throw CORBA::NO_MEMORY ();
       }
 
-    if (this->event_types_.insert (event_type) == -1)
+    if (this->event_types_.add (event_type) == -1)
       {
         return -1;
       }
@@ -106,7 +104,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::remove (PROXY* proxy, TAO_Notify_EventT
 {
   ENTRY* entry {};
 
-  if (event_type.is_special () == 1)
+  if (event_type.is_special ())
     {
       entry = std::addressof (this->broadcast_entry_);
 
@@ -143,7 +141,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::remove (PROXY* proxy, TAO_Notify_EventT
                   delete entry;
                 }
 
-              if (this->event_types_.remove (event_type) == -1)
+              if (this->event_types_.erase (event_type) == -1)
                 {
                   return -1;
                 }

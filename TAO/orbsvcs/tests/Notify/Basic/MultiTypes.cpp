@@ -45,9 +45,6 @@ MultiTypes::MultiTypes ()
    any_supplier_ (0),
    structured_supplier_ (0),
    sequence_supplier_ (0),
-   any_event_count_ (0),
-   struct_event_count_ (0),
-   seq_event_count_ (0),
    disconnect_on_last_event_ (0)
 {
 }
@@ -61,9 +58,8 @@ MultiTypes::on_received_event (MultiTypes_PushConsumer* consumer)
 
   if (TAO_debug_level)
   {
-    ACE_DEBUG ((LM_DEBUG, "PushConsumer received event #%d\n", any_event_count_.value ()));
+    ACE_DEBUG ((LM_DEBUG, "PushConsumer received event #%d\n", any_event_count_.load ()));
   }
-
 
   if (disconnect_on_last_event_ == 1)
   {
@@ -72,7 +68,6 @@ MultiTypes::on_received_event (MultiTypes_PushConsumer* consumer)
     {
       ACE_DEBUG ((LM_DEBUG, "PushConsumer has been disconnected.\n"));
     }
-    consumer = 0;
   }
 }
 
@@ -83,9 +78,8 @@ MultiTypes::on_received_event (MultiTypes_StructuredPushConsumer* consumer)
 
   if (TAO_debug_level)
   {
-    ACE_DEBUG ((LM_DEBUG, "StructuredPushConsumer received event #%d\n", struct_event_count_.value ()));
+    ACE_DEBUG ((LM_DEBUG, "StructuredPushConsumer received event #%d\n", struct_event_count_.load ()));
   }
-
 
   if (disconnect_on_last_event_ == 1)
   {
@@ -94,7 +88,6 @@ MultiTypes::on_received_event (MultiTypes_StructuredPushConsumer* consumer)
     {
       ACE_DEBUG ((LM_DEBUG, "StructuredPushConsumer has been disconnected.\n"));
     }
-    consumer = 0;
   }
 }
 
@@ -105,9 +98,8 @@ MultiTypes::on_received_event (MultiTypes_SequencePushConsumer* consumer)
 
   if (TAO_debug_level)
   {
-    ACE_DEBUG ((LM_DEBUG, "SequencePushConsumer received event #%d\n", seq_event_count_.value ()));
+    ACE_DEBUG ((LM_DEBUG, "SequencePushConsumer received event #%d\n", seq_event_count_.load ()));
   }
-
 
   if (disconnect_on_last_event_ == 1)
   {
@@ -117,7 +109,6 @@ MultiTypes::on_received_event (MultiTypes_SequencePushConsumer* consumer)
     {
       ACE_DEBUG ((LM_DEBUG, "SequencePushConsumer has been disconnected.\n"));
     }
-    consumer = 0;
   }
 }
 
@@ -304,9 +295,9 @@ MultiTypes::wait_for_all_consumers (int expected_count_per_consumer)
 {
   while (true)
     {
-      if (any_event_count_.value () >= expected_count_per_consumer &&
-          struct_event_count_.value () >= expected_count_per_consumer &&
-          seq_event_count_.value () >= expected_count_per_consumer)
+      if (any_event_count_.load () >= expected_count_per_consumer &&
+          struct_event_count_.load () >= expected_count_per_consumer &&
+          seq_event_count_.load () >= expected_count_per_consumer)
       {
         break;
       }

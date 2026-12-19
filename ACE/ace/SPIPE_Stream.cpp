@@ -23,10 +23,7 @@ ACE_SPIPE_Stream::dump () const
 
 // Simple-minded do nothing constructor.
 
-ACE_SPIPE_Stream::ACE_SPIPE_Stream ()
-{
-  // ACE_TRACE ("ACE_SPIPE_Stream::ACE_SPIPE_Stream");
-}
+ACE_SPIPE_Stream::ACE_SPIPE_Stream () = default;
 
 // Send N char *ptrs and int lengths.  Note that the char *'s precede
 // the ints (basically, an varargs version of writev).  The count N is
@@ -57,7 +54,7 @@ ACE_SPIPE_Stream::send (size_t n, ...) const
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; i++)
+  for (int i = 0; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len  = va_arg (argp, int);
@@ -104,7 +101,7 @@ ACE_SPIPE_Stream::recv (size_t n, ...) const
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; i++)
+  for (int i = 0; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len  = va_arg (argp, int);

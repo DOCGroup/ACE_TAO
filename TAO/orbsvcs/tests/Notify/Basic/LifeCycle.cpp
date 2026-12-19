@@ -21,10 +21,9 @@ LifeCycle::parse_args (int argc,
     ACE_Arg_Shifter arg_shifter (argc,
                                  argv);
 
-    const ACE_TCHAR *current_arg {};
-
     while (arg_shifter.is_anything_left ())
     {
+      ACE_TCHAR const *current_arg {};
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-count"))))
         {
           this->count_ = ACE_OS::atoi (current_arg);
@@ -91,7 +90,7 @@ LifeCycle::init (int argc, ACE_TCHAR *argv[])
 void
 LifeCycle::run_test()
 {
-  for (int i = 0; i < this->count_; ++i)
+  for (int i {}; i < this->count_; ++i)
     {
      this->create_ec ();
 
@@ -173,8 +172,8 @@ LifeCycle::create_consumer_admin ()
 
   if (TAO_debug_level)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "created consumer admin\n"));
+     ACE_DEBUG ((LM_DEBUG,
+                 "created consumer admin\n"));
     }
 }
 

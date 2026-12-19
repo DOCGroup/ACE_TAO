@@ -1,8 +1,8 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/Runtime_Scheduler.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -118,8 +118,8 @@ ACE_Runtime_Scheduler::set (::RtecScheduler::handle_t handle,
       || rt_info_[handle - 1].threads != static_cast<CORBA::Long> (threads))
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  "invalid data for RT_Info: %s\n",
-                  (char const*)rt_info_[handle - 1].entry_point));
+                      "invalid data for RT_Info: %s\n",
+                      (char const *)rt_info_[handle - 1].entry_point));
     }
   // TODO: throw something here.
 }
@@ -218,8 +218,10 @@ ACE_Runtime_Scheduler::entry_point_priority (char const *entry_point,
   RtecScheduler::handle_t handle = lookup (entry_point);
 
   if (handle < -1)
-    // The exception was thrown or is in already.
-    return;
+    {
+      // The exception was thrown or is in already.
+      return;
+    }
   this->priority (handle,
                   priority,
                   subpriority,
@@ -254,7 +256,7 @@ ACE_Runtime_Scheduler::add_dependency (RtecScheduler::handle_t handle,
         }
     }
   ORBSVCS_ERROR ((LM_ERROR, "unmatched dependency on %s\n",
-              (char const*)rt_info_[handle - 1]->entry_point));
+              (char const *)rt_info_[handle - 1]->entry_point));
 #endif
 }
 

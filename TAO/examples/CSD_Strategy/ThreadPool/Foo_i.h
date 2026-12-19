@@ -4,40 +4,39 @@
 #include "FooS.h"
 #include "ace/CORBA_macros.h"
 #include "tao/Environment.h"
-
+#include <atomic>
 
 class Foo_i : public virtual POA_Foo
 {
   public:
-    Foo_i(unsigned num_clients);
-    ~Foo_i() override;
     Foo_i (Foo_i const &) = delete;
     Foo_i (Foo_i &&) = delete;
     Foo_i & operator= (Foo_i const &) = delete;
     Foo_i & operator= (Foo_i &&) = delete;
+    explicit Foo_i (unsigned num_clients);
+    ~Foo_i () override = default;
 
-    void op1() override;
+    void op1 () override;
 
-    void op2(CORBA::Long value) override;
+    void op2 (CORBA::Long value) override;
 
-    CORBA::Long op3() override;
+    CORBA::Long op3 () override;
 
-    void op4(CORBA::Long value) override;
+    void op4 (CORBA::Long value) override;
 
-    void op5() override;
+    void op5 () override;
 
-    void done() override;
-
+    void done () override;
 
   private:
-    CORBA::Long value_;
-    unsigned num_clients_;
+    std::atomic<CORBA::Long> value_ {};
+    std::atomic<unsigned> num_clients_ {};
 
-    unsigned count_op1_;
-    unsigned count_op2_;
-    unsigned count_op3_;
-    unsigned count_op4_;
-    unsigned count_op5_;
+    std::atomic<unsigned> count_op1_ {};
+    std::atomic<unsigned> count_op2_ {};
+    std::atomic<unsigned> count_op3_ {};
+    std::atomic<unsigned> count_op4_ {};
+    std::atomic<unsigned> count_op5_ {};
 };
 
 #endif

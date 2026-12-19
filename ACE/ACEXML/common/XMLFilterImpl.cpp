@@ -4,30 +4,14 @@
 # include "ACEXML/common/XMLFilterImpl.inl"
 #endif /* __ACEXML_INLINE__ */
 
-ACEXML_XMLFilterImpl::ACEXML_XMLFilterImpl ()
-  :  parent_ (0),
-     // locator_ (0),
-     entityResolver_ (0),
-     dtdHandler_ (0),
-     contentHandler_ (0),
-     errorHandler_ (0)
-{
-}
+ACEXML_XMLFilterImpl::ACEXML_XMLFilterImpl () = default;
 
 ACEXML_XMLFilterImpl::ACEXML_XMLFilterImpl (ACEXML_XMLReader *parent)
-  : parent_ (parent),
-    // locator_ (0),
-    entityResolver_ (0),
-    dtdHandler_ (0),
-    contentHandler_ (0),
-    errorHandler_ (0)
+  : parent_ (parent)
 {
 }
 
-ACEXML_XMLFilterImpl::~ACEXML_XMLFilterImpl ()
-{
-  // @@ How are all the object lifecycles managed?
-}
+ACEXML_XMLFilterImpl::~ACEXML_XMLFilterImpl () = default;
 
 void
 ACEXML_XMLFilterImpl::parse (ACEXML_InputSource *input)
@@ -47,7 +31,7 @@ ACEXML_XMLFilterImpl::parse (ACEXML_Char const *systemId)
       throw ACEXML_SAXException (ACE_TEXT ("No Parent available"));
     }
 
-  this->parent_->parse (new ACEXML_InputSource (systemId));
+  this->parent_->parse (systemId);
 }
 
 int

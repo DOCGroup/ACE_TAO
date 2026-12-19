@@ -8,6 +8,8 @@
 #include "ace/os_include/arpa/os_inet.h"
 #include <cstring>
 
+#include <cstring>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Default "do nothing" constructor.
@@ -37,8 +39,6 @@ ACE_Name_Request::ACE_Name_Request (
   if (timeout == nullptr)
     {
       this->transfer_.block_forever_ = 1;
-      this->transfer_.sec_timeout_   = 0;
-      this->transfer_.usec_timeout_  = 0;
     }
   else // Do a "timed wait."
     {
@@ -190,8 +190,6 @@ ACE_Name_Request::name (ACE_WCHAR_T const *t)
   (void) std::memcpy (this->name_, t, this->name_len ());
 }
 
-// = Set/get the value
-
 ACE_WCHAR_T const *
 ACE_Name_Request::value () const
 {
@@ -206,8 +204,6 @@ ACE_Name_Request::value (ACE_WCHAR_T const *c)
 
   (void) std::memcpy (this->value_, c, this->value_len());
 }
-
-// = Set/get the type
 
 char const *
 ACE_Name_Request::type () const
@@ -236,15 +232,17 @@ ACE_Name_Request::encode (void *&buf)
 
   ACE_UINT32 const len = this->length ();
 
-  size_t const nv_data_len = (this->transfer_.name_len_ + this->transfer_.value_len_) / sizeof (ACE_WCHAR_T);
+  size_t const nv_data_len =
+    (this->transfer_.name_len_ + this->transfer_.value_len_)
+    / sizeof (ACE_WCHAR_T);
 
-  for (size_t i = 0; i < nv_data_len; i++)
+  for (size_t i = 0; i < nv_data_len; ++i)
     {
       this->transfer_.data_[i] =
         static_cast<ACE_WCHAR_T> (ACE_HTONS (this->transfer_.data_[i]));
     }
 
-  buf = (void *) &this->transfer_;
+  buf = &this->transfer_;
   this->transfer_.block_forever_ = ACE_HTONL (this->transfer_.block_forever_);
   this->transfer_.usec_timeout_  = ACE_HTONL (this->transfer_.usec_timeout_);
 #if defined (ACE_LITTLE_ENDIAN)
@@ -280,9 +278,11 @@ ACE_Name_Request::decode ()
   this->transfer_.value_len_ = ACE_NTOHL (this->transfer_.value_len_);
   this->transfer_.type_len_ = ACE_NTOHL (this->transfer_.type_len_);
 
-  size_t const nv_data_len = (this->transfer_.name_len_ + this->transfer_.value_len_) / sizeof (ACE_WCHAR_T);
+  size_t const nv_data_len =
+    (this->transfer_.name_len_ + this->transfer_.value_len_)
+    / sizeof (ACE_WCHAR_T);
 
-  for (size_t i = 0; i < nv_data_len; i++)
+  for (size_t i = 0; i < nv_data_len; ++i)
     {
       this->transfer_.data_[i] =
         static_cast<ACE_WCHAR_T> (ACE_NTOHS (this->transfer_.data_[i]));
@@ -305,7 +305,7 @@ ACE_Name_Request::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Name_Request::dump");
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("*******\nlength = %d\n"),
+              ACE_TEXT ("*******\nlength = %u\n"),
               this->length ()));
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("message-type = ")));
@@ -354,15 +354,15 @@ ACE_Name_Request::dump () const
       break;
     default:
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("<unknown type> = %d\n"),
-                  this->msg_type ()));
+                  ACE_TEXT ("<unknown type> = %q\n"),
+                  static_cast<ACE_INT64> (this->msg_type ())));
       break;
     }
 
   if (this->block_forever ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("blocking forever\n")));
+                     ACE_TEXT ("blocking forever\n")));
     }
   else
     {
@@ -370,15 +370,15 @@ ACE_Name_Request::dump () const
       ACE_Time_Value tv = this->timeout ();
 #endif /* ! ACE_NLOGGING */
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("waiting for %d secs and %d usecs\n"),
+                  ACE_TEXT ("waiting for %: secs and %q usecs\n"),
                   tv.sec (),
-                  tv.usec ()));
+                  static_cast<ACE_INT64> (tv.usec ())));
     }
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("*******\nname_len = %d\n"),
+              ACE_TEXT ("*******\nname_len = %u\n"),
               this->name_len ()));
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("*******\nvalue_len = %d\n"),
+              ACE_TEXT ("*******\nvalue_len = %u\n"),
               this->value_len ()));
 
   ACELIB_DEBUG ((LM_DEBUG,
@@ -468,7 +468,6 @@ ACE_Name_Reply::status (ACE_INT32 s)
     }
 }
 
-// = Set/get the errno of a failed reply.
 ACE_UINT32
 ACE_Name_Reply::errnum () const
 {
@@ -495,7 +494,7 @@ ACE_Name_Reply::encode (void *&buf)
   this->transfer_.length_ = ACE_HTONL (this->transfer_.length_);
   this->transfer_.type_ = ACE_HTONL (this->transfer_.type_);
   this->transfer_.errno_ = ACE_HTONL (this->transfer_.errno_);
-  buf = (void *) &this->transfer_;
+  buf = &this->transfer_;
   return len;
 }
 
@@ -520,7 +519,7 @@ ACE_Name_Reply::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Name_Reply::dump");
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("*******\nlength = %d\nerrnum = %d"),
+              ACE_TEXT ("*******\nlength = %u\nerrnum = %u"),
               this->length (),
               this->errnum ()));
   ACELIB_DEBUG ((LM_DEBUG,

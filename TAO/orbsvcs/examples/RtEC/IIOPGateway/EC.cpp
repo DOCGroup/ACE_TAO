@@ -6,9 +6,8 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Event/EC_Gateway.h"
 #include "ace/Arg_Shifter.h"
-#include <memory>
 
-static const ACE_TCHAR *ecname = 0;
+#include <memory>
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -18,9 +17,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return channel.run (argc, argv);
 }
 
-EC::EC ()
-{
-}
 
 int
 EC::run (int argc, ACE_TCHAR* argv[])
@@ -66,14 +62,14 @@ EC::run (int argc, ACE_TCHAR* argv[])
 
       // Create a local event channel and register it with the RootPOA.
       TAO_EC_Event_Channel_Attributes attributes (rootpoa.in (), rootpoa.in ());
-      attributes.consumer_reconnect = 1;
-      attributes.supplier_reconnect = 1;
+      attributes.consumer_reconnect = true;
+      attributes.supplier_reconnect = true;
 
       TAO_EC_Event_Channel ec_impl (attributes);
       ec_impl.activate ();
 
       PortableServer::ObjectId_var ecId =
-        PortableServer::string_to_ObjectId(ACE_TEXT_ALWAYS_CHAR(ecname));
+        PortableServer::string_to_ObjectId (ACE_TEXT_ALWAYS_CHAR (this->event_channel_name_.c_str ()));
 
       child_poa_->activate_object_with_id (ecId.in (), std::addressof (ec_impl));
 
@@ -91,7 +87,7 @@ EC::run (int argc, ACE_TCHAR* argv[])
       // Create a name.
       CosNaming::Name name;
       name.length (1);
-      name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(ecname));
+      name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (this->event_channel_name_.c_str ()));
       name[0].kind = CORBA::string_dup ("");
 
       // Register with the name server
@@ -118,18 +114,20 @@ EC::parse_args (int argc, ACE_TCHAR *argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *arg = arg_shifter.get_current ();
-
-      if (ACE_OS::strcmp (arg, ACE_TEXT("-e")) == 0)
+      ACE_TCHAR const *const parameter =
+        arg_shifter.get_the_parameter (ACE_TEXT ("-e"));
+      if (parameter != nullptr)
         {
+          this->event_channel_name_ = parameter;
           arg_shifter.consume_arg ();
-          ecname = arg_shifter.get_current ();
         }
-
-      arg_shifter.ignore_arg ();
+      else
+      {
+        arg_shifter.ignore_arg ();
+      }
     }
 
   // Indicates successful parsing of the command line
-  return 0;
+  return this->event_channel_name_.empty () ? -1 : 0;
 }
 

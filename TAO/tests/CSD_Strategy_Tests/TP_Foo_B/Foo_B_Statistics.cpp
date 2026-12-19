@@ -1,23 +1,16 @@
 #include "Foo_B_Statistics.h"
-#include <cstring>
 #include "Foo_B_ClientEngine.h"
 
-extern char const* ONEWAY_ARG_TEST_STR;
+#include <cstring>
+
+extern char const *ONEWAY_ARG_TEST_STR;
 extern CORBA::Boolean special_value;
 
 Foo_B_Statistics::Foo_B_Statistics(unsigned num_remote_clients,
                                    unsigned num_collcated_clients)
 : num_clients_ (num_remote_clients + num_collcated_clients),
-  num_collcated_clients_ (num_collcated_clients),
-  expected_callbacks_ (0),
-  actual_callbacks_ (0),
-  servant_error_count_ (0)
+  num_collcated_clients_ (num_collcated_clients)
 {
-  for (unsigned i = 0; i < 16; i++)
-    {
-      this->expected_op_count_[i] = 0;
-      this->actual_op_count_[i] = 0;
-    }
 }
 
 void
@@ -36,8 +29,8 @@ Foo_B_Statistics::actual(unsigned op_num, unsigned count)
 void
 Foo_B_Statistics::actual(unsigned op_num, LongVector lv)
 {
-  unsigned const sz = lv.size();
-  for (unsigned i = 0; i < sz; i++)
+  const unsigned sz = lv.size();
+  for (unsigned i = 0; i < sz; ++i)
     {
       this->actual_in_long_[op_num-1].push_back (lv[i]);
     }
@@ -46,8 +39,8 @@ Foo_B_Statistics::actual(unsigned op_num, LongVector lv)
 void
 Foo_B_Statistics::actual(unsigned op_num, StringVector sv)
 {
-  unsigned const sz = sv.size();
-  for (unsigned i = 0; i < sz; i++)
+  const unsigned sz = sv.size();
+  for (unsigned i = 0; i < sz; ++i)
     {
       this->actual_in_string_[op_num-1].push_back (sv[i]);
     }
@@ -101,7 +94,7 @@ Foo_B_Statistics::actual_vs_expected()
     }
 
   // Verify the number of operations server received.
-  for (unsigned int z = 0; z < 16; z++)
+  for (unsigned int z = 0; z < 16; ++z)
     {
       if (this->expected_op_count_[z] != this->actual_op_count_[z])
         {
@@ -118,15 +111,15 @@ Foo_B_Statistics::actual_vs_expected()
   Foo_B_Statistics stats (1, 0);
   Foo_B_ClientEngine::expected_results (stats);
 
-  for (unsigned i = 0; i < 16; i++)
+  for (unsigned i = 0; i < 16; ++i)
     {
       switch (expected_in_value_type_[i])
       {
         case FOO_B_STAT_LONG:
           {
-            unsigned actual_size
+            const unsigned actual_size
               = this->actual_in_long_[i].size ();
-            unsigned expected_size
+            const unsigned expected_size
               = this->num_clients_ * stats.expected_op_count_[i];
             if (actual_size != expected_size)
               {
@@ -139,7 +132,7 @@ Foo_B_Statistics::actual_vs_expected()
               }
             sort (this->actual_in_long_[i]);
 
-            for (unsigned j = 0; j < actual_size - 1; j++)
+            for (unsigned j = 0; j < actual_size - 1; ++j)
               {
                 if (this->actual_in_long_[i][j] != this->actual_in_long_[i][j + 1] - 1)
                   {
@@ -157,9 +150,9 @@ Foo_B_Statistics::actual_vs_expected()
 
         case FOO_B_STAT_STRING:
           {
-            unsigned actual_size
+            const unsigned actual_size
               = this->actual_in_string_[i].size ();
-            unsigned expected_size
+            const unsigned expected_size
               = this->num_clients_ * stats.expected_op_count_[i];
             if (actual_size != expected_size)
               {
@@ -174,7 +167,7 @@ Foo_B_Statistics::actual_vs_expected()
             LongVector lvec;
             char buffer[50];
 
-            for (unsigned k = 0; k < actual_size; k++)
+            for (unsigned k = 0; k < actual_size; ++k)
               {
                 unsigned client_id;
                 sscanf (this->actual_in_string_[i][k].c_str(), "%u %s", &client_id, buffer);
@@ -193,7 +186,7 @@ Foo_B_Statistics::actual_vs_expected()
 
             sort (lvec);
 
-            for (unsigned j = 0; j < actual_size - 1; j++)
+            for (unsigned j = 0; j < actual_size - 1; ++j)
               {
                 if (lvec[j] != lvec[j + 1] - 1)
                   {

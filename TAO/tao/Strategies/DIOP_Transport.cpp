@@ -16,6 +16,8 @@
 #include "tao/debug.h"
 #include "tao/Resume_Handle.h"
 #include "tao/GIOP_Message_Base.h"
+
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -49,7 +51,7 @@ TAO_DIOP_Transport::send (iovec *iov, int iovcnt,
   ACE_INET_Addr const &addr = this->connection_handler_->addr ();
 
   ssize_t bytes_to_send {};
-  for (int i = 0; i < iovcnt; i++)
+  for (int i {}; i < iovcnt; ++i)
     {
       bytes_to_send += iov[i].iov_len;
     }
@@ -77,7 +79,7 @@ TAO_DIOP_Transport::recv (char *buf,
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "TAO (%P|%t) - DIOP_Transport::recv, received %d bytes from %C:%d %d\n",
+                  "TAO (%P|%t) - DIOP_Transport::recv, received %b bytes from %C:%d %d\n",
                   n,
                   from_addr.get_host_name (),
                   from_addr.get_port_number (),
@@ -129,9 +131,9 @@ TAO_DIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   char buf [ACE_MAX_DGRAM_SIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) ACE_OS::memset (buf,
-                         '\0',
-                         sizeof buf);
+  (void) std::memset (buf,
+                      '\0',
+                      sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
   // Create a data block
@@ -151,10 +153,11 @@ TAO_DIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   // Align the message block
   ACE_CDR::mb_align (std::addressof (message_block));
 
-
   // Read the message into the  message block that we have created on
   // the stack.
-  ssize_t const n = this->recv (message_block.rd_ptr (), message_block.space (), max_wait_time);
+  ssize_t const n = this->recv (message_block.rd_ptr (),
+                          message_block.space (),
+                          max_wait_time);
 
   // If there is an error return to the reactor..
   if (n <= 0)
@@ -270,10 +273,10 @@ TAO_DIOP_Transport::send_message (TAO_OutputCDR &stream,
       if (TAO_debug_level)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - DIOP_Transport::send_message, ")
-                      ACE_TEXT ("closing transport %B after fault %p\n"),
-                      this->id (),
-                      ACE_TEXT ("send_message ()\n")));
+                    ACE_TEXT ("TAO (%P|%t) - DIOP_Transport::send_message, ")
+                    ACE_TEXT ("closing transport %B after fault %p\n"),
+                    this->id (),
+                    ACE_TEXT ("send_message ()\n")));
         }
 
       return -1;

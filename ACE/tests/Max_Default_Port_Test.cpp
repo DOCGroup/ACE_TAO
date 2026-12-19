@@ -24,6 +24,7 @@
 #include "ace/Time_Value.h"
 
 #include "Max_Default_Port_Test.h"
+
 #include <memory>
 
 // implement a retry and recuperation mechanism for VxWorks because test will otherwise fail
@@ -99,7 +100,7 @@ client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
 
-  ACE_INET_Addr server_addr (remote_addr->get_port_number (),
+  ACE_INET_Addr const server_addr (remote_addr->get_port_number (),
                              ACE_LOCALHOST,
                              AF_INET);
 
@@ -211,14 +212,15 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       if (ACE_Thread_Manager::instance ()->spawn_n
           (1,
-           ACE_THR_FUNC (client),
+           client,
            reinterpret_cast <void *> (&addr),
            THR_NEW_LWP | THR_DETACHED) == -1)
-
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) %p\n"),
-                           ACE_TEXT ("thread create failed")),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("(%P|%t) %p\n"),
+                             ACE_TEXT ("thread create failed")),
+                            1);
+        }
 
       ACE_Thread_Manager::instance ()->wait ();
 

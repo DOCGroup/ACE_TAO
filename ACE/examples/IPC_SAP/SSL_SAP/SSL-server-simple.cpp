@@ -23,23 +23,20 @@ twoway_server (ACE_SSL_SOCK_Stream &stream)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "disable"),
-                         0);
+                        0);
     }
   else if (stream.get_remote_addr (cli_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "get_remote_addr"),
-                         0);
+                        0);
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) client %s connected from %d\n",
+              "(%P|%t) client %C connected from %d\n",
               cli_addr.get_host_name (),
               cli_addr.get_port_number ()));
-
-  size_t total_bytes = 0;
-  size_t message_count = 0;
 
   char *request {};
 
@@ -112,9 +109,6 @@ twoway_server (ACE_SSL_SOCK_Stream &stream)
                       "send_n"));
         }
 
-      total_bytes += size_t (r_bytes);
-      message_count++;
-
       delete [] request;
       request = nullptr;
     }
@@ -139,18 +133,18 @@ oneway_server (ACE_SSL_SOCK_Stream &stream)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "disable"),
-                         0);
+                        0);
     }
   else if (stream.get_remote_addr (cli_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "get_remote_addr"),
-                         0);
+                        0);
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) client %s connected from %d\n",
+              "(%P|%t) client %C connected from %d\n",
               cli_addr.get_host_name (),
               cli_addr.get_port_number ()));
 
@@ -225,7 +219,7 @@ oneway_server (ACE_SSL_SOCK_Stream &stream)
         }
 
       total_bytes += size_t (r_bytes);
-      message_count++;
+      ++message_count;
 
       delete [] request;
       request = nullptr;
@@ -245,7 +239,7 @@ oneway_server (ACE_SSL_SOCK_Stream &stream)
   double messages_per_sec = double (message_count) / et.real_time;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\t\tmessages = %d\n\t\ttotal bytes = %d\n\t\tmbits/sec = %f\n\t\tusec-per-message = %f\n\t\tmessages-per-second = %0.00f\n"),
+              ACE_TEXT ("\t\tmessages = %B\n\t\ttotal bytes = %B\n\t\tmbits/sec = %f\n\t\tusec-per-message = %f\n\t\tmessages-per-second = %0.00f\n"),
               message_count,
               total_bytes,
               (((double) total_bytes * 8) / et.real_time) / (double) (1024 * 1024),
@@ -296,26 +290,29 @@ run_event_loop (u_short port)
               twoway_server_addr.get_port_number (),
               oneway_server_addr.get_port_number ()));
 
+  ACE_HANDLE const twoway_handle = twoway_acceptor.get_handle ();
+  ACE_HANDLE const oneway_handle = oneway_acceptor.get_handle ();
+
   // Keep these objects out here to prevent excessive constructor
   // calls within the loop.
   ACE_SSL_SOCK_Stream new_stream;
 
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (twoway_acceptor.get_handle ());
-  handle_set.set_bit (oneway_acceptor.get_handle ());
+  if (handle_set.set_bit_checked (twoway_handle) == -1
+      || handle_set.set_bit_checked (oneway_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
+    }
 
   // Performs the iterative server activities.
 
   for (;;)
     {
-      ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
+      ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handle_set;
 
-      int const result = ACE_OS::select (temp.select_width (),
-                                         temp,
-                                         nullptr,
-                                         nullptr,
-                                         timeout);
+      int const select_width = handle_set.select_width ();
+      int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -329,7 +326,7 @@ run_event_loop (u_short port)
         }
       else
         {
-          if (temp.is_set (twoway_acceptor.get_handle ()))
+          if (temp.is_set_checked (twoway_handle) == 1)
             {
               int r = twoway_acceptor.accept (new_stream);
               while (r == -1 && errno == EAGAIN)
@@ -352,7 +349,7 @@ run_event_loop (u_short port)
               // Run the twoway server.
               twoway_server (new_stream);
             }
-          if (temp.is_set (oneway_acceptor.get_handle ()))
+          if (temp.is_set_checked (oneway_handle) == 1)
             {
               if (oneway_acceptor.accept (new_stream) == -1)
                 {

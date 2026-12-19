@@ -1,7 +1,8 @@
 #include "ace/streams.h"
-#include <cstring>
 
 #include "test_i.h"
+
+#include <cstring>
 
 char *
 test_impl::test_op (char const *in_arg)

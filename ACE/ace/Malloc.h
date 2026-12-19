@@ -17,7 +17,7 @@
 #include "ace/Log_Category.h"
 
 #if defined (ACE_HAS_MALLOC_STATS)
-#  include "ace/Atomic_Op.h"
+#  include <atomic>
 #  if defined (ACE_HAS_THREADS)
 #    include "ace/Process_Mutex.h"
 #    define ACE_PROCESS_MUTEX ACE_Process_Mutex
@@ -28,7 +28,12 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-using ACE_INT = ACE_Atomic_Op<ACE_PROCESS_MUTEX, int>;
+/// Counter type for allocator statistics. The statistics can live in
+/// shared memory, so the counter must be lock-free (and thereby address
+/// free) to be usable from multiple processes.
+using ACE_INT = std::atomic<int>;
+static_assert (ACE_INT::is_always_lock_free,
+               "ACE_Malloc_Stats requires a lock-free std::atomic<int>");
 
 /******************************************************************
 
@@ -301,6 +306,7 @@ public:
     ACE_Name_Node (ACE_Name_Node &&) = delete;
     ACE_Name_Node &operator= (ACE_Name_Node const &) = delete;
     ACE_Name_Node &operator= (ACE_Name_Node &&) = delete;
+    ACE_Name_Node (ACE_Name_Node const &) = delete;
 
     /// Initialize a name node pointer.
     static void init_ptr (ACE_Name_Node **ptr,
@@ -324,8 +330,6 @@ public:
 
     /// Dump the state of the object.
     void dump () const;
-  private:
-    ACE_Name_Node (const ACE_Name_Node &);
   };
 
   /// Print out a bunch of size info for debugging.

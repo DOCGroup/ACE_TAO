@@ -8,6 +8,7 @@
 
 #include "ace/Event_Handler.h"
 #include "ace/Sig_Handler.h"
+
 #include <memory>
 
 class TestShutdown : public ACE_Event_Handler
@@ -63,15 +64,15 @@ DT_Test::check_supported_priorities ()
 
   if (thr_sched_policy_ == THR_SCHED_RR)
     {
-      //if (TAO_debug_level > 0)
-      ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_RR\n"));
+      ACE_DEBUG ((LM_DEBUG,
+                  "Sched policy = THR_SCHED_RR\n"));
 
       sched_policy_ = ACE_SCHED_RR;
     }
   else if (thr_sched_policy_ == THR_SCHED_FIFO)
     {
-      // if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_FIFO\n"));
+      ACE_DEBUG ((LM_DEBUG,
+                  "Sched policy = THR_SCHED_FIFO\n"));
 
       sched_policy_ = ACE_SCHED_FIFO;
     }
@@ -79,7 +80,8 @@ DT_Test::check_supported_priorities ()
     {
       if (TAO_debug_level > 0)
         {
-          ACE_DEBUG ((LM_DEBUG, "Sched policy = THR_SCHED_OTHER\n"));
+          ACE_DEBUG ((LM_DEBUG,
+                      "Sched policy = THR_SCHED_OTHER\n"));
         }
 
       sched_policy_ = ACE_SCHED_OTHER;
@@ -97,8 +99,11 @@ DT_Test::check_supported_priorities ()
                       " to run the test, aborting\n"));
           ACE_OS::exit (2);
         }
-      else ACE_DEBUG ((LM_DEBUG, "max_priority = %d, min_priority = %d\n",
-                       max_priority_, min_priority_));
+      else
+        {
+          ACE_DEBUG ((LM_DEBUG, "max_priority = %d, min_priority = %d\n",
+                      max_priority_, min_priority_));
+        }
     }
 }
 
@@ -164,7 +169,6 @@ DT_Test::run (int argc, ACE_TCHAR* argv [])
     {
       return;
     }
-
 
   //TASK_STATS::instance ()->init (this->dt_creator_->dt_count () * 100);
 

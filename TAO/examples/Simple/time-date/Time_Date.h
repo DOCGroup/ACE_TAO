@@ -19,8 +19,15 @@ class Alt_Resource_Factory_Export My_Resource_Factory
   : public TAO_Default_Resource_Factory
 {
 public:
+  My_Resource_Factory () = default;
+
   /// Return the @c ACE_Reactor that will be utilized by the ORB.
   ACE_Reactor *get_reactor () override;
+
+  My_Resource_Factory (My_Resource_Factory const &) = delete;
+  My_Resource_Factory &operator= (My_Resource_Factory const &) = delete;
+  My_Resource_Factory (My_Resource_Factory &&) = delete;
+  My_Resource_Factory &operator= (My_Resource_Factory &&) = delete;
 };
 
 ACE_FACTORY_DECLARE (Alt_Resource_Factory, My_Resource_Factory)
@@ -34,6 +41,8 @@ ACE_FACTORY_DECLARE (Alt_Resource_Factory, My_Resource_Factory)
 class ACE_Svc_Export DLL_ORB : public ACE_Task_Base
 {
 public:
+  DLL_ORB () = default;
+
   /// Initialize the @c TAO_ORB_Manager.
   int init (int argc, ACE_TCHAR *argv[]) override;
 
@@ -42,6 +51,11 @@ public:
 
   /// Concurrency hook.
   int svc () override;
+
+  DLL_ORB (DLL_ORB const &) = delete;
+  DLL_ORB &operator= (DLL_ORB const &) = delete;
+  DLL_ORB (DLL_ORB &&) = delete;
+  DLL_ORB &operator= (DLL_ORB &&) = delete;
 
 public:
   /// ORB pseudo-reference.
@@ -64,7 +78,8 @@ public:
 class ACE_Svc_Export Time_Date_Servant : public ACE_Service_Object
 {
 public:
-  Time_Date_Servant ();
+  Time_Date_Servant () = default;
+
   Time_Date_Servant (Time_Date_Servant const &) = delete;
   Time_Date_Servant &operator= (Time_Date_Servant const &) = delete;
   Time_Date_Servant (Time_Date_Servant &&) = delete;
@@ -78,7 +93,7 @@ public:
 
 private:
   /// Servant for the @c Time_Date object.
-  Time_Date_i * servant_ {};
+  Time_Date_i *servant_ {};
 
   /// File where the IOR of the server object is stored.
   ACE_TCHAR const *ior_output_file_ {};

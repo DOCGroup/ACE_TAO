@@ -17,9 +17,10 @@ class Receiver_QoS_Event_Handler : public ACE_Event_Handler
 public:
   Receiver_QoS_Event_Handler () = delete;
 
-  Receiver_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
+  Receiver_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
                               ACE_QoS_Session *qos_session);
-  ~Receiver_QoS_Event_Handler () override;
+
+  ~Receiver_QoS_Event_Handler () override = default;
   Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler const &) = delete;
   Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler &&) = delete;
   Receiver_QoS_Event_Handler &operator= (Receiver_QoS_Event_Handler const &) = delete;
@@ -36,7 +37,8 @@ public:
   int handle_qos (ACE_HANDLE fd) override;
 
 private:
-  ACE_SOCK_Dgram_Mcast_QoS dgram_mcast_qos_;
+  /// Borrowed socket; the caller keeps it alive for the handler's lifetime.
+  ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos_;
   ACE_QoS_Session *qos_session_ {};
   ACE_INET_Addr remote_addr_;
 };

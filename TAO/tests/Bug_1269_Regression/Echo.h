@@ -18,7 +18,7 @@ public:
   void echo_payload (Test::Payload const &data) override;
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 
   int abort_counter_;
 };

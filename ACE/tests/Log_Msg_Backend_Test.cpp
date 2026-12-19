@@ -13,6 +13,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Backend.h"
 #include "ace/Log_Record.h"
+
 #include <memory>
 
 class Backend : public ACE_Log_Msg_Backend
@@ -104,7 +105,7 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Old backend (%@) not 0 at start\n"),
-                  old_b));
+                  static_cast<void *> (old_b)));
       ++status;
     }
 

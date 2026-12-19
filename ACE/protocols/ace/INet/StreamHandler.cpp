@@ -3,10 +3,12 @@
 
 #include "ace/INet/INet_Log.h"
 #include "ace/INet/StreamHandler.h"
+#include "ace/Message_Block.h"
 #include "ace/OS_NS_Thread.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/Countdown_Time.h"
 #include "ace/Truncate.h"
+#include <cstring>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -94,20 +96,21 @@ namespace ACE
             INET_HEX_DUMP (11, (LM_DEBUG, buffer, bytes_in, DLINFO
                                 ACE_TEXT ("ACE_IOS_StreamHandler::handle_input_i <--")));
 
-            ACE_Message_Block *mb = 0;
-            ACE_NEW_RETURN (mb, ACE_Message_Block (bytes_in), -1);
+            ACE_Message_Block *raw_mb {};
+            ACE_NEW_RETURN (raw_mb, ACE_Message_Block (bytes_in), -1);
+            ACE_Message_Block_Unique_Ptr mb (raw_mb);
             mb->copy (buffer, bytes_in);
             ACE_Time_Value nowait (ACE_OS::gettimeofday ());
-            if (this->putq (mb, std::addressof (nowait)) == -1)
+            if (this->putq (mb.get (), std::addressof (nowait)) == -1)
               {
                 INET_ERROR (1, (LM_ERROR, DLINFO
-                            ACE_TEXT ("ACE_IOS_StreamHandler - discarding input data, "),
+                            ACE_TEXT ("ACE_IOS_StreamHandler - discarding input data, ")
                             ACE_TEXT ("enqueue failed (%d)\n"),
                             ACE_OS::last_error ()));
-                mb->release ();
                 this->connected_ = false;
                 return -1;
               }
+            mb.release ();
           }
 
         if (recv_cnt == 0 || (recv_cnt < 0 && !no_wait))
@@ -143,11 +146,12 @@ namespace ACE
       {
         INET_TRACE ("ACE_IOS_StreamHandler::handle_output_i");
 
-        ACE_Message_Block *mb = 0;
+        ACE_Message_Block *raw_mb {};
         ACE_Time_Value nowait (ACE_OS::gettimeofday ());
-        size_t bytes_out = 0;
-        if (-1 != this->getq (mb, std::addressof (nowait)))
+        if (-1 != this->getq (raw_mb, std::addressof (nowait)))
           {
+            ACE_Message_Block_Unique_Ptr mb (raw_mb);
+            size_t bytes_out = 0;
             ssize_t send_cnt =
               this->peer ().send_n (mb->rd_ptr (), mb->length (), timeout, std::addressof (bytes_out));
             if (bytes_out > 0)
@@ -157,15 +161,22 @@ namespace ACE
 
                 mb->rd_ptr (static_cast<size_t> (bytes_out));
                 if (mb->length () > 0)
-                    this->ungetq (mb);
-                else
-                    mb->release ();
+                  {
+                    if (this->ungetq (mb.get ()) == -1)
+                      {
+                        INET_ERROR (1, (LM_ERROR, DLINFO
+                                    ACE_TEXT ("ACE_IOS_StreamHandler - failed to requeue output data\n")));
+                        this->connected_ = false;
+                        return -1;
+                      }
+                    mb.release ();
+                  }
               }
             if (send_cnt <= 0)
               {
                 INET_ERROR (1, (LM_ERROR, DLINFO
-                            ACE_TEXT ("%p; ACE_IOS_StreamHandler - "),
-                            ACE_TEXT ("send failed\n")));
+                            ACE_TEXT ("ACE_IOS_StreamHandler - %p\n"),
+                            ACE_TEXT ("send failed")));
                 this->connected_ = false;
                 return this->using_reactor () ? -1 : 0;
               }
@@ -190,7 +201,7 @@ namespace ACE
           {
             ACE_thread_t tid;
             this->reactor ()->owner (&tid);
-            bool const reactor_thread = ACE_OS::thr_equal (ACE_Thread::self (), tid) ? true : false;
+            bool const reactor_thread = ACE_OS::thr_equal (ACE_Thread::self (), tid);
 
             if (this->connected_)
               {
@@ -340,9 +351,13 @@ namespace ACE
             if (this->getq (mb, std::addressof (wait)) == -1)
               {
                 if (ACE_OS::last_error () == EWOULDBLOCK)
-                  break; // timeout; queue still empty
+                  {
+                    break; // timeout; queue still empty
+                  }
                 else
-                  return -1; // message queue shut down
+                  {
+                    return -1; // message queue shut down
+                  }
               }
 
             size_t copy_len = 0;
@@ -351,10 +366,11 @@ namespace ACE
               {
                 if ((mb_remain->length () + mb->length ()) < char_size)
                   {
-                    ACE_Message_Block *mb_new = 0;
-                    ACE_NEW_NORETURN (mb,
+                    ACE_Message_Block *raw_mb_new {};
+                    ACE_NEW_NORETURN (raw_mb_new,
                                       ACE_Message_Block (mb_remain->length () + mb->length ()));
-                    if (mb_new == 0)
+                    ACE_Message_Block_Unique_Ptr mb_new (raw_mb_new);
+                    if (!mb_new)
                       {
                         mb->release ();
                         mb_remain->release ();
@@ -364,16 +380,16 @@ namespace ACE
                     mb_remain->release ();
                     mb_new->copy (mb->rd_ptr (), mb->length ());
                     mb->release ();
-                    mb_remain = mb_new;
+                    mb_remain = mb_new.release ();
                     continue; // check for next msg block
                   }
 
                 copy_len = (mb_remain->length () > char_length) ?
                                 char_length :
                                 mb_remain->length ();
-                ACE_OS::memmove (&buf[recv_char_count],
-                                  mb_remain->rd_ptr (),
-                                  copy_len);
+                std::memmove (&buf[recv_char_count],
+                              mb_remain->rd_ptr (),
+                              copy_len);
                 char_length -= copy_len;
                 recv_char_count += copy_len;
                 mb_remain->rd_ptr (copy_len);
@@ -390,13 +406,15 @@ namespace ACE
             // normalize to total nr of char_size elements available in mb [+ mb_remain]
             size_t const total_char_len = ((mb->length () + copy_len)/ char_size) * char_size;
             // what was the max we could copy?
-            size_t const max_copy_len = (total_char_len > char_length) ? char_length : total_char_len;
+            size_t const max_copy_len = (total_char_len > char_length) ?
+                                        char_length :
+                                        total_char_len;
             // subtract what we possibly already copied from mb_remain
             copy_len = max_copy_len - copy_len;
 
-            ACE_OS::memmove (&buf[recv_char_count],
-                              mb->rd_ptr (),
-                              copy_len);
+            std::memmove (&buf[recv_char_count],
+                          mb->rd_ptr (),
+                          copy_len);
             recv_char_count += copy_len;
             char_length -= copy_len;
             mb->rd_ptr (copy_len);
@@ -447,32 +465,31 @@ namespace ACE
           {
             ACE_thread_t tid;
             this->reactor ()->owner (&tid);
-            use_reactor =
-              ACE_OS::thr_equal (ACE_Thread::self (), tid) ? true : false;
+            use_reactor = ACE_OS::thr_equal (ACE_Thread::self (), tid);
           }
 
         // set notification strategy if reactive
         NotificationStrategyGuard ns_guard__(*this,
                                              use_reactor ?
-                                                std::addressof (this->notification_strategy_) : 0);
+                                                std::addressof (this->notification_strategy_) : nullptr);
 
         size_t const datasz = length * char_size;
-        ACE_Message_Block *mb = 0;
-        ACE_NEW_RETURN (mb, ACE_Message_Block (datasz), -1);
+        ACE_Message_Block *raw_mb {};
+        ACE_NEW_RETURN (raw_mb, ACE_Message_Block (datasz), -1);
+        ACE_Message_Block_Unique_Ptr mb (raw_mb);
         mb->copy (static_cast<char const *> (buf), datasz);
         ACE_Time_Value nowait (ACE_OS::gettimeofday ());
-        if (this->putq (mb, std::addressof (nowait)) == -1)
+        if (this->putq (mb.get (), std::addressof (nowait)) == -1)
           {
             INET_ERROR (1, (LM_ERROR, DLINFO
-                        ACE_TEXT ("(%d) ACE_IOS_StreamHandler - discarding output data, "),
-                        ACE_TEXT ("enqueue failed\n"),
+                        ACE_TEXT ("ACE_IOS_StreamHandler - discarding output data, ")
+                        ACE_TEXT ("enqueue failed (%d)\n"),
                         ACE_OS::last_error ()));
-            mb->release ();
             return 0;
           }
+        mb.release ();
 
         ACE_Time_Value max_wait_time = this->sync_opt_.timeout ();
-        int result = 0;
 
         if (use_reactor)
           {
@@ -487,8 +504,8 @@ namespace ACE
             while (this->connected_)
               {
                 // Run the event loop.
-                result = this->reactor ()->handle_events (this->use_timeout () ?
-                                                              std::addressof (max_wait_time) : nullptr);
+                int const result = this->reactor ()->handle_events (this->use_timeout () ?
+                                                                        std::addressof (max_wait_time) : nullptr);
 
                 if (result == -1)
                   {
@@ -530,8 +547,8 @@ namespace ACE
           {
             while (this->connected_)
               {
-                result = this->handle_output_i (this->use_timeout () ?
-                                                    std::addressof (max_wait_time) : nullptr);
+                int const result = this->handle_output_i (this->use_timeout () ?
+                                                              std::addressof (max_wait_time) : nullptr);
 
                 // If we got our message out, no need to run the event loop any
                 // further.
@@ -555,7 +572,9 @@ namespace ACE
           }
 
         if (this->connected_)
-          return ACE_Utils::truncate_cast<int> (length); // all sent
+          {
+            return ACE_Utils::truncate_cast<int> (length); // all sent
+          }
         else
           return ACE_Utils::truncate_cast<int>
               (length - (this->msg_queue ()->message_bytes () / char_size));

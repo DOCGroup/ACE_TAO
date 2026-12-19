@@ -28,7 +28,7 @@ public:
   void const *act_ {};
 
   /// Flag to check if the timer is recurring.
-  int recurring_timer_;
+  bool recurring_timer_ {};
 };
 
 /**
@@ -73,13 +73,13 @@ public:
   TYPE &get_type ();
 
   /// Set the type.
-  void set_type (TYPE &type);
+  void set_type (TYPE const &type);
 
   /// Get the asynchronous completion token.
-  void const *get_act ();
+  void const *get_act () const;
 
   /// Set the asynchronous completion token.
-  void set_act (void *act);
+  void set_act (void const *act);
 
   /// Get the timer value.
   ACE_Time_Value const &get_timer_value () const;
@@ -94,13 +94,13 @@ public:
   void set_interval (ACE_Time_Value const &interval);
 
   /// Get the previous pointer.
-  ACE_Timer_Node_T<TYPE> *get_prev ();
+  ACE_Timer_Node_T<TYPE> *get_prev () const;
 
   /// Set the previous pointer.
   void set_prev (ACE_Timer_Node_T<TYPE> *prev);
 
   /// Get the next pointer.
-  ACE_Timer_Node_T<TYPE> *get_next ();
+  ACE_Timer_Node_T<TYPE> *get_next () const;
 
   /// Set the next pointer.
   void set_next (ACE_Timer_Node_T<TYPE> *next);
@@ -118,7 +118,7 @@ public:
   /// deleting data along the criticl path.
   /// @todo We may want to have a copying version too, so that our
   /// interface will be complete..
-  void get_dispatch_info (ACE_Timer_Node_Dispatch_Info_T <TYPE> &info);
+  void get_dispatch_info (ACE_Timer_Node_Dispatch_Info_T <TYPE> &info) const;
 
   /// Dump the state of this timer node.
   void dump () const;
@@ -147,7 +147,7 @@ private:
   ACE_Timer_Node_T<TYPE> *next_ {};
 
   /// Id of this timer (used to cancel timers before they expire).
-  long timer_id_;
+  long timer_id_ {-1};
 };
 
 /**
@@ -165,6 +165,12 @@ class ACE_Timer_Queue_Iterator_T
 {
 public:
   ACE_Timer_Queue_Iterator_T () = default;
+
+  ACE_Timer_Queue_Iterator_T (ACE_Timer_Queue_Iterator_T const &) = default;
+  ACE_Timer_Queue_Iterator_T (ACE_Timer_Queue_Iterator_T &&) = default;
+  ACE_Timer_Queue_Iterator_T &operator= (ACE_Timer_Queue_Iterator_T const &) = default;
+  ACE_Timer_Queue_Iterator_T &operator= (ACE_Timer_Queue_Iterator_T &&) = default;
+
   virtual ~ACE_Timer_Queue_Iterator_T ();
 
   /// Positions the iterator at the earliest node in the Timer Queue

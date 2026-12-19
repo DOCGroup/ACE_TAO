@@ -8,6 +8,7 @@
 #define _BINARY_SEARCH_H
 
 #include "Search_Struct.h"
+#include <memory>
 
 /**
  * @class Binary_Search
@@ -48,21 +49,16 @@ public:
    * side.
    */
   Protocol_Record *insert (char const *key_name,
-                           int max_len = MAXUSERIDNAMELEN) override = 0;
-
-  /// This function is passed to qsort to perform the comparison
-  /// between login names for two friends.
-  static int name_compare (const void *, const void *);
+                                   int max_len = MAXUSERIDNAMELEN) override = 0;
 
 protected:
+  /// Borrowed iterator into sorted_record_.
   Protocol_Record **current_ptr_ {};
   int current_index_ {};
 
-  Protocol_Record *protocol_record_;
-  Protocol_Record **sorted_record_;
+  std::unique_ptr<Protocol_Record[]> protocol_record_;
+  std::unique_ptr<Protocol_Record *[]> sorted_record_;
 
-  const char *buffer_;
-  int buffer_size_;
 };
 
 #endif /* _BINARY_SEARCH_H */

@@ -8,6 +8,11 @@
 class ACE_Svc_Export RWWR_Test : public Benchmark_Performance
 {
 public:
+  RWWR_Test () = default;
+  RWWR_Test (RWWR_Test const &) = delete;
+  RWWR_Test (RWWR_Test &&) = delete;
+  RWWR_Test &operator= (RWWR_Test const &) = delete;
+  RWWR_Test &operator= (RWWR_Test &&) = delete;
   int svc () override;
 
 private:
@@ -25,8 +30,8 @@ RWWR_Test::svc ()
   while (!this->done ())
     {
       rw_lock.acquire_write ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       rw_lock.release ();
     }
 

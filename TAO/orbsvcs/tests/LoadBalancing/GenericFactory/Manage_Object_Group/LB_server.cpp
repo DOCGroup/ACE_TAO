@@ -2,8 +2,8 @@
 #include "Basic.h"
 #include "Simple.h"
 
-#include "TestC.h"
-#include "ace/OS_NS_stdio.h"
+#include <cstdio>
+#include <string>
 
 LB_server::LB_server (int argc, ACE_TCHAR **argv)
   : argc_ (argc), argv_ (argv)
@@ -15,13 +15,27 @@ LB_server::destroy ()
 {
   try
     {
-      this->lm_->delete_object (this->basic_fcid_.in ());
+      if (!CORBA::is_nil (this->lm_.in ()))
+        {
+          if (!CORBA::is_nil (this->basic_object_group_.in ()))
+          {
+            this->lm_->delete_object (this->basic_fcid_.in ());
+          }
+          if (!CORBA::is_nil (this->simple_object_group_.in ()))
+          {
+            this->lm_->delete_object (this->simple_fcid_.in ());
+          }
+        }
 
-      this->lm_->delete_object (this->simple_fcid_.in ());
+      if (!CORBA::is_nil (this->root_poa_.in ()))
+      {
+        this->root_poa_->destroy (true, true);
+      }
 
-      this->root_poa_->destroy (1, 1);
-
-      this->orb_->destroy ();
+      if (!CORBA::is_nil (this->orb_.in ()))
+      {
+        this->orb_->destroy ();
+      }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -71,7 +85,7 @@ LB_server::start_orb_and_poa ()
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              " (%P|%t) Unable to initialize the POA.\n"),
-                            1);
+                            -1);
         }
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
@@ -91,7 +105,7 @@ LB_server::start_orb_and_poa ()
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              " (%P|%t) Unable to get Load Manager Reference\n"),
-                            1);
+                            -1);
         }
     }
   catch (CORBA::Exception const &ex)
@@ -119,16 +133,13 @@ LB_server::create_basic_object_group ()
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue msv =
+      PortableGroup::MembershipStyleValue const msv =
         PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
       this->basic_object_group_ = this->lm_->create_object (repository_id,
                                                             criteria,
                                                             this->basic_fcid_.out ());
-
-      CORBA::String_var ior =
-        this->orb_->object_to_string (this->basic_object_group_.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -156,16 +167,13 @@ LB_server::create_simple_object_group ()
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue msv =
+      PortableGroup::MembershipStyleValue const msv =
         PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
       this->simple_object_group_ = this->lm_->create_object (repository_id,
                                                              criteria,
                                                              this->simple_fcid_.out ());
-
-      CORBA::String_var ior =
-        this->orb_->object_to_string (this->simple_object_group_.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -187,12 +195,12 @@ LB_server::remove_basic_member ()
 
       location[0].id = CORBA::string_dup ("MyLocation 1");
 
-      const char *loc = "MyLocation 1";
+      std::string const loc = "MyLocation 1";
 
       this->lm_->remove_member (this->basic_object_group_.in (),
                                 location);
 
-      ACE_OS::printf("Removed Basic Member at location %s\n\n", loc);
+      std::printf ("Removed Basic Member at location %s\n\n", loc.c_str ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -213,12 +221,12 @@ LB_server::remove_simple_member ()
 
       location[0].id = CORBA::string_dup ("MyLocation 1");
 
-      const char *loc = "MyLocation 1";
+      std::string const loc = "MyLocation 1";
 
       this->lm_->remove_member (this->simple_object_group_.in (),
                                 location);
 
-      ACE_OS::printf("Removed Simple Member at location %s\n\n", loc);
+      std::printf ("Removed Simple Member at location %s\n\n", loc.c_str ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -230,7 +238,7 @@ LB_server::remove_simple_member ()
 }
 
 int
-LB_server::register_basic_servant (Basic *servant, const char *loc)
+LB_server::register_basic_servant (Basic *servant, std::string const &loc)
 {
   try
     {
@@ -240,16 +248,17 @@ LB_server::register_basic_servant (Basic *servant, const char *loc)
       PortableGroup::Location location (1);
       location.length (1);
 
-      location[0].id = CORBA::string_dup (loc);
+      location[0].id = CORBA::string_dup (loc.c_str ());
 
       this->lm_->add_member (this->basic_object_group_.in (),
                              location,
                              basic.in ());
 
-      CORBA::Short number = 0;
-      number = servant->number ();
+      CORBA::Short const number = servant->number ();
 
-      ACE_OS::printf("Added Basic member %d at location %s\n", number, loc);
+      std::printf ("Added Basic member %d at location %s\n",
+                   number,
+                   loc.c_str ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -261,7 +270,7 @@ LB_server::register_basic_servant (Basic *servant, const char *loc)
 }
 
 int
-LB_server::register_simple_servant (Simple *servant, const char *loc)
+LB_server::register_simple_servant (Simple *servant, std::string const &loc)
 {
   try
     {
@@ -271,16 +280,17 @@ LB_server::register_simple_servant (Simple *servant, const char *loc)
       PortableGroup::Location location (1);
       location.length (1);
 
-      location[0].id = CORBA::string_dup (loc);
+      location[0].id = CORBA::string_dup (loc.c_str ());
 
       this->lm_->add_member (this->simple_object_group_.in (),
                              location,
                              simple.in ());
 
-      CORBA::Short number = 0;
-      number = servant->number ();
+      CORBA::Short const number = servant->number ();
 
-      ACE_OS::printf("Added Simple member %d at location %s\n", number, loc);
+      std::printf ("Added Simple member %d at location %s\n",
+                   number,
+                   loc.c_str ());
     }
   catch (CORBA::Exception const &ex)
     {

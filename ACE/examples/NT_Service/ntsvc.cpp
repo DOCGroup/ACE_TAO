@@ -41,7 +41,7 @@ Service::handle_control (DWORD control_code)
 
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("Service control stop requested\n")));
-      stop_ = 1;
+      stop_ = true;
       reactor ()->notify (this,
                           ACE_Event_Handler::EXCEPT_MASK);
     }
@@ -92,7 +92,7 @@ Service::svc ()
       reactor ()->owner (ACE_Thread::self ());
     }
 
-  this->stop_ = 0;
+  this->stop_ = false;
 
   // Schedule a timer every two seconds.
   ACE_Time_Value tv (2, 0);

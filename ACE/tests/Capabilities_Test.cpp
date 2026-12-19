@@ -27,24 +27,44 @@ load_config ()
     }
 
   int b = 0;
-  caps.getval (ACE_TEXT ("bool"), b);
+  if (caps.getval (ACE_TEXT ("bool"), b) != 0 || b != 1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect boolean capability\n")), 1);
+    }
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("bool = %d\n"),
               b));
 
   int n = 0;
-  caps.getval (ACE_TEXT ("integer"), n);
+  if (caps.getval (ACE_TEXT ("integer"), n) != 0 || n != 2)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect integer capability\n")), 1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("integer = %d\n"),
               n));
 
   ACE_TString s;
-  caps.getval (ACE_TEXT ("string"), s);
+  if (caps.getval (ACE_TEXT ("string"), s) != 0 || s != ACE_TEXT ("000030"))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect string capability\n")), 1);
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("string = %s\n"),
               s.c_str ()));
+
+  if (caps.getval (ACE_TEXT ("escape"), s) != 0 || s != ACE_TEXT ("\033value"))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect escaped capability\n")), 1);
+    }
+
+  if (caps.getent (config, ACE_TEXT ("Config")) != 0
+      || caps.getval (ACE_TEXT ("integer"), n) != 0 || n != 2)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Reloading capabilities failed\n")), 1);
+    }
   return 0;
 }
 
@@ -61,10 +81,16 @@ run_main (int, ACE_TCHAR *[])
   char const file_contents[] =
     "Config|Esta entrada reservada para la configuracion,\n"
     "   bool,\n"
+    "   bool,\n"
     "   integer#2,\n"
-    "   string=000030,\n\n";
+    "   integer#3,\n"
+    "   string=000030,\n"
+    "   string=ignored,\n"
+    "   escape=\\Evalue,\n\n";
 
-  ACE_HANDLE const fd = ACE_OS::open (config, O_RDWR | O_CREAT | O_TRUNC, ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const fd = ACE_OS::open (config,
+                                O_RDWR | O_CREAT | O_TRUNC,
+                                ACE_DEFAULT_FILE_PERMS);
 
   if (fd == ACE_INVALID_HANDLE)
     {
@@ -74,9 +100,8 @@ run_main (int, ACE_TCHAR *[])
                         -1);
     }
 
-
-  if (ACE_OS::write (fd, file_contents, sizeof(file_contents)) !=
-      static_cast<ssize_t> (sizeof(file_contents)))
+  if (ACE_OS::write (fd, file_contents, sizeof (file_contents)) !=
+      static_cast<ssize_t> (sizeof (file_contents)))
     {
       ACE_OS::unlink (config);
       ACE_OS::close (fd);

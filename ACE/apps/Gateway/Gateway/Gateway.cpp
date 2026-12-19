@@ -1,7 +1,9 @@
 #define ACE_BUILD_SVC_DLL
 
-#include "ace/OS_NS_stdio.h"
 #include <memory>
+#include <utility>
+
+#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Config.h"
@@ -28,10 +30,7 @@ protected:
 
   // Return info about this service.
   int info (ACE_TCHAR **, size_t) const override;
-  /// @}
 
-  /// @name Configuration methods
-  /// @{
   // Parse the proxy configuration file.
   int parse_connection_config_file ();
 
@@ -123,8 +122,8 @@ Gateway::init (int argc, ACE_TCHAR *argv[])
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("starting timer for %d seconds...\n"),
-                     Options::instance ()->performance_window ()));
+                      ACE_TEXT ("starting timer for %Ld seconds...\n"),
+                      Options::instance ()->performance_window ()));
         }
     }
 
@@ -172,13 +171,17 @@ Gateway::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::strcpy
     (buf, ACE_TEXT ("Gateway daemon\t   # Application-level gateway\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
   return ACE_OS::strlen (buf);
 }
@@ -190,7 +193,7 @@ Gateway::parse_connection_config_file ()
 {
   // File that contains the proxy configuration information.
   Connection_Config_File_Parser connection_file;
-  int file_empty = 1;
+  bool file_empty = true;
   int line_number {};
 
   if (connection_file.open (Options::instance ()->connection_config_file ()) == -1)
@@ -211,7 +214,7 @@ Gateway::parse_connection_config_file ()
        connection_file.read_entry (pci, line_number) != FPRT::RT_EOFILE;
        )
     {
-      file_empty = 0;
+      file_empty = false;
 
       // First time in check.
       if (previous_connection_id == 0)
@@ -286,7 +289,7 @@ Gateway::parse_consumer_config_file ()
 {
   // File that contains the consumer event forwarding information.
   Consumer_Config_File_Parser consumer_file;
-  int file_empty = 1;
+  bool file_empty = true;
   int line_number {};
 
   if (consumer_file.open (Options::instance ()->consumer_config_file ()) == -1)
@@ -302,7 +305,7 @@ Gateway::parse_consumer_config_file ()
        consumer_file.read_entry (cci_entry, line_number) != FPRT::RT_EOFILE;
        )
     {
-      file_empty = 0;
+      file_empty = false;
 
       if (Options::instance ()->enabled (Options::DEBUGGING))
         {
@@ -313,25 +316,25 @@ Gateway::parse_consumer_config_file ()
                       cci_entry.type_,
                       cci_entry.total_consumers_));
 
-          for (int i = 0; i < cci_entry.total_consumers_; i++)
-          {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) destination[%d] = %d\n"),
-                        i,
-                        cci_entry.consumers_[i]));
-          }
+          for (int i = 0; i < cci_entry.total_consumers_; ++i)
+        {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("(%t) destination[%d] = %d\n"),
+                          i, cci_entry.consumers_[i]));
+        }
         }
 
-      Consumer_Dispatch_Set *dispatch_set;
-      ACE_NEW_RETURN (dispatch_set,
+      Consumer_Dispatch_Set *dispatch_set_raw {};
+      ACE_NEW_RETURN (dispatch_set_raw,
                       Consumer_Dispatch_Set,
                       -1);
+      std::unique_ptr<Consumer_Dispatch_Set> dispatch_set (dispatch_set_raw);
 
-      Event_Key event_addr (cci_entry.connection_id_,
-                            cci_entry.type_);
+      Event_Key const event_addr (cci_entry.connection_id_,
+                                  cci_entry.type_);
 
       // Add the Consumers to the Dispatch_Set.
-      for (int i = 0; i < cci_entry.total_consumers_; i++)
+      for (int i = 0; i < cci_entry.total_consumers_; ++i)
         {
           Connection_Handler *connection_handler {};
 
@@ -346,12 +349,11 @@ Gateway::parse_consumer_config_file ()
             {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("(%t) not found: destination[%d] = %d\n"),
-                          i,
-                          cci_entry.consumers_[i]));
+                          i, cci_entry.consumers_[i]));
             }
         }
 
-      this->event_channel_.subscribe (event_addr, dispatch_set);
+      this->event_channel_.subscribe (event_addr, std::move (dispatch_set));
     }
 
   if (file_empty)

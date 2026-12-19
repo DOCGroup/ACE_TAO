@@ -63,9 +63,9 @@ private:
 
   /// Dump a ZIOP datablock after (de)compression.
   void dump_msg (char const *type, u_char const *ptr,
-                size_t len, size_t original_data_length,
-                ::Compression::CompressorId compressor_id,
-                ::Compression::CompressionLevel compression_level);
+                 size_t len, size_t original_data_length,
+                 ::Compression::CompressorId compressor_id,
+                 ::Compression::CompressionLevel compression_level);
 
   /// Get the compression low value; returns 0 when it is not set.
   CORBA::ULong compression_low_value (CORBA::Policy_ptr policy) const;
@@ -108,8 +108,7 @@ private:
                    ::Compression::Buffer const &source,
                    ::Compression::Buffer &target);
 
-  ::Compression::CompressionRatio get_ratio (CORBA::OctetSeq& uncompressed,
-                          CORBA::OctetSeq& compressed);
+  ::Compression::CompressionRatio get_ratio (CORBA::OctetSeq const &uncompressed, CORBA::OctetSeq const &compressed);
 
   bool check_min_ratio (::Compression::CompressionRatio const &this_ratio,
                         ::Compression::CompressionRatio overall_ratio,

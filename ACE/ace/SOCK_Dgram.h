@@ -101,7 +101,8 @@ public:
    * socket, allocates a buffer of this size, reads in the data, and
    * returns the number of bytes read.  The caller is responsible for
    * deleting the member in the @c iov_base field of @c io_vec using the
-   * ``delete []'' syntax.
+   * ``delete []'' syntax. An empty datagram returns zero with a null
+   * buffer and a zero length.
    */
   ssize_t recv (iovec *io_vec,
                 ACE_Addr &addr,

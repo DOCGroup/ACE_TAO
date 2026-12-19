@@ -19,14 +19,13 @@
 class Test_impl : public POA_OBV_AnyTest::Test
 {
 public:
-  /// ctor
-  Test_impl (CORBA::ORB_ptr orb);
+  explicit Test_impl (CORBA::ORB_ptr orb);
   Test_impl (Test_impl const&) = delete;
   Test_impl (Test_impl&&) = delete;
   Test_impl& operator= (Test_impl const&) = delete;
   Test_impl& operator= (Test_impl&&) = delete;
 
-  CORBA::Any * get_something (CORBA::Boolean need_vb) override;
+  CORBA::Any *get_something (CORBA::Boolean need_vb) override;
 
   OBV_AnyTest::VB *get_vb () override;
 
@@ -34,7 +33,7 @@ public:
 
 private:
   /// The ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #endif /* TAO_ANY_S_IMPL_H */

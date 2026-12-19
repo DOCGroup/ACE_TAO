@@ -6,44 +6,35 @@
 #include "ace/Guard_T.h"
 #include "tao/ORB_Constants.h"
 #include "tao/ORB_Core.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
 #include <cstring>
+#include <cstdio>
 
 #if !defined (__ACE_INLINE__)
 # include "orbsvcs/PortableGroup/UIPMC_Endpoint.inl"
+#include <memory>
 #endif /* __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIPMC_Endpoint::TAO_UIPMC_Endpoint ()
   : TAO_Endpoint (IOP::TAG_UIPMC),
-    host_ (),
-    port_ (0),
     object_addr_ (),
     preferred_path_ (),
-    next_ (0),
     preferred_if_ ()
 {
 }
 
 TAO_UIPMC_Endpoint::TAO_UIPMC_Endpoint (ACE_INET_Addr const &addr)
   : TAO_Endpoint (IOP::TAG_UIPMC),
-    host_ (),
-    port_ (0),
     object_addr_ (addr),
-    preferred_path_ (),
-    next_ (0),
-    preferred_if_()
+    preferred_path_ ()
 {
   this->object_addr (addr);
 }
 
-TAO_UIPMC_Endpoint::~TAO_UIPMC_Endpoint ()
-{
-  delete this->next_;
-}
+TAO_UIPMC_Endpoint::~TAO_UIPMC_Endpoint () = default;
 
 void
 TAO_UIPMC_Endpoint::object_addr (ACE_INET_Addr const &addr)
@@ -75,7 +66,9 @@ TAO_UIPMC_Endpoint::addr_to_string (char *buffer, size_t length)
 
 #if defined (ACE_HAS_IPV6)
   if (this->object_addr_.get_type () == AF_INET6)
-    actual_len += 2; // '[' + ']'
+    {
+      actual_len += 2; // '[' + ']'
+    }
 #endif /* ACE_HAS_IPV6 */
 
   if (length < actual_len)
@@ -85,12 +78,12 @@ TAO_UIPMC_Endpoint::addr_to_string (char *buffer, size_t length)
 
 #if defined (ACE_HAS_IPV6)
   if (this->object_addr_.get_type () == AF_INET6)
-    ACE_OS::sprintf (buffer, "[%s]:%u",
+    std::sprintf (buffer, "[%s]:%u",
                      tmp,
                      this->port_);
   else
 #endif /* ACE_HAS_IPV6 */
-  ACE_OS::sprintf (buffer, "%s:%u",
+  std::sprintf (buffer, "%s:%u",
                    tmp,
                    this->port_);
 
@@ -100,7 +93,7 @@ TAO_UIPMC_Endpoint::addr_to_string (char *buffer, size_t length)
 TAO_Endpoint *
 TAO_UIPMC_Endpoint::next ()
 {
-  return this->next_;
+  return this->next_.get ();
 }
 
 TAO_Endpoint *
@@ -159,7 +152,7 @@ TAO_UIPMC_Endpoint::hash ()
 CORBA::ULong
 TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 {
-  ACE_Vector<ACE_CString> preferred;
+  std::vector<ACE_CString> preferred;
   TAO_IIOP_Endpoint::find_preferred_interfaces(this->host_.in(),
                                                oc->orb_params ()->preferred_interfaces (),
                                                preferred);
@@ -171,7 +164,7 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
   while (i < count)
     {
 #if defined (ACE_HAS_IPV6)
-      if (ACE_OS::strstr (preferred[i].c_str(), "if=") != nullptr
+      if (std::strstr (preferred[i].c_str(), "if=") != nullptr
             && this->object_addr_.get_type () == AF_INET6)
         {
           latest->preferred_if_ = CORBA::string_dup (preferred[i].c_str() + 3);
@@ -190,38 +183,42 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
           if (TAO_debug_level > 3)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                        "TAO (%P|%t) - TAO_UIPMC_Endpoint::preferred_interfaces, adding path [%C]"
-                        " as preferred local address for [%C] \n",
-                        latest->preferred_path_.host.in(), this->host_.in ()));
+                      "TAO (%P|%t) - TAO_UIPMC_Endpoint::preferred_interfaces, adding path [%C]"
+                      " as preferred local address for [%C] \n",
+                      latest->preferred_path_.host.in(), this->host_.in ()));
             }
         }
 
       ++i;
       if (i < count)
         {
-          TAO_Endpoint *tmp_ep = latest->duplicate ();
-          latest->next_ = dynamic_cast<TAO_UIPMC_Endpoint *> (tmp_ep);
-          if (!latest->next_)
+          std::unique_ptr<TAO_Endpoint> tmp_ep (latest->duplicate ());
+          TAO_UIPMC_Endpoint * const next_ep =
+            dynamic_cast<TAO_UIPMC_Endpoint *> (tmp_ep.get ());
+          if (next_ep == nullptr)
             {
-              delete tmp_ep;
               return i;
             }
 
-          latest = latest->next_;
+          tmp_ep.release ();
+          latest->next_.reset (next_ep);
+          latest = latest->next_.get ();
         }
     }
 
   if (count > 0 &&
       !oc->orb_params ()->enforce_pref_interfaces ())
     {
-      TAO_Endpoint *tmp_ep = latest->duplicate ();
-      latest->next_ = dynamic_cast<TAO_UIPMC_Endpoint *> (tmp_ep);
-      if (!latest->next_)
+      std::unique_ptr<TAO_Endpoint> tmp_ep (latest->duplicate ());
+      TAO_UIPMC_Endpoint * const next_ep =
+        dynamic_cast<TAO_UIPMC_Endpoint *> (tmp_ep.get ());
+      if (next_ep == nullptr)
         {
-          delete tmp_ep;
           return count;
         }
 
+      tmp_ep.release ();
+      latest->next_.reset (next_ep);
       latest->next_->preferred_path_.host = static_cast<char const *> (nullptr);
       ++count;
     }

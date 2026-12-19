@@ -1,10 +1,11 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorSupplierAdmin.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 #include "orbsvcs/Notify/MonitorControl/Control_Registry.h"
 #include "orbsvcs/Notify/MonitorControl/Control.h"
+
+#include <cstring>
+#include <string>
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -42,10 +43,6 @@ private:
   CosNotifyChannelAdmin::AdminID id_;
 };
 
-TAO_MonitorSupplierAdmin::TAO_MonitorSupplierAdmin ()
-{
-}
-
 TAO_MonitorSupplierAdmin::~TAO_MonitorSupplierAdmin ()
 {
   // First, make sure we can get down to the real ec type
@@ -73,7 +70,7 @@ TAO_MonitorSupplierAdmin::register_stats_controls (TAO_MonitorEventChannel* mec,
   if (!cinstance->add (control))
     {
       delete control;
-      ORBSVCS_ERROR ((LM_ERROR, "Unable to add control: %s\n",
+      ORBSVCS_ERROR ((LM_ERROR, "Unable to add control: %C\n",
                   this->control_name_.c_str ()));
     }
 }
@@ -122,9 +119,8 @@ TAO_MonitorSupplierAdmin::obtain_notification_push_consumer (
       ctype, proxy_id);
 
   // Next, map the proxy id to the name in the ec
-  char name[64];
-  ACE_OS::sprintf(name, "%d", proxy_id);
-  ec->map_consumer_proxy (proxy_id, name);
+  std::string const proxy_name = std::to_string (proxy_id);
+  ec->map_consumer_proxy (proxy_id, proxy_name.c_str ());
 
   return proxy._retn ();
 }

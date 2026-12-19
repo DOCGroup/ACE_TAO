@@ -60,7 +60,7 @@ TAO::TypeCode::Union<StringType,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < this->ncases_; ++i)
+  for (CORBA::ULong i {}; i < this->ncases_; ++i)
     {
       case_type const & c = *this->cases_[i];
 
@@ -141,7 +141,7 @@ TAO::TypeCode::Union<StringType,
     }
 
   // Check the discriminator type.
-  CORBA::TypeCode_var tc_discriminator =
+  CORBA::TypeCode_var const tc_discriminator =
     tc->discriminator_type ();
 
   CORBA::Boolean const equal_discriminators =
@@ -153,7 +153,7 @@ TAO::TypeCode::Union<StringType,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < this->ncases_; ++i)
+  for (CORBA::ULong i {}; i < this->ncases_; ++i)
     {
       if (this->default_index_ > -1
           && static_cast<CORBA::ULong> (this->default_index_) == i)
@@ -201,7 +201,7 @@ TAO::TypeCode::Union<StringType,
       return false;
     }
 
-  CORBA::TypeCode_var tc_discriminator =
+  CORBA::TypeCode_var const tc_discriminator =
     tc->discriminator_type ();
 
   CORBA::Boolean const equiv_discriminators =
@@ -213,7 +213,7 @@ TAO::TypeCode::Union<StringType,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < this->ncases_; ++i)
+  for (CORBA::ULong i {}; i < this->ncases_; ++i)
     {
       if (this->default_index_ > -1
           && static_cast<CORBA::ULong> (this->default_index_) == i)
@@ -248,48 +248,6 @@ TAO::TypeCode::Union<StringType,
                      CaseArrayType,
                      RefCountPolicy>::get_compact_typecode_i () const
 {
-//   typedef ACE::Value_Ptr<TAO::TypeCode::Case<CORBA::String_var,
-//                                              CORBA::TypeCode_var> > elem_type;
-
-//   ACE_Array_Base<elem_type> tc_cases (this->ncases_);
-
-//   if (this->ncases_ > 0)
-//     {
-//       // Dynamically construct a new array of cases stripped of
-//       // member names.
-
-//       static char const empty_name[] = "";
-
-//       for (CORBA::ULong i = 0; i < this->ncases_; ++i)
-//         {
-//           // Member names will be stripped, i.e. not embedded within
-//           // the compact TypeCode.
-//           tc_cases[i].name = empty_name;
-//           tc_cases[i].type =
-//             this->cases_[i]->type ()->get_compact_typecode ();
-//         }
-//     }
-
-//   // Create the compact union TypeCode.
-//   TAO_TypeCodeFactory_Adapter * adapter =
-//     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
-//       TAO_ORB_Core::typecodefactory_adapter_name ());
-
-//   if (adapter == 0)
-//     {
-//       throw ::CORBA::INTERNAL ();
-//     }
-
-//   return
-//     adapter->create_union_tc (
-//       this->base_attributes_.id (),
-//       "",  /* empty name */
-//       Traits<StringType>::get_typecode (this->discriminant_type_),
-//       tc_cases,
-//       this->ncases_,
-//       this->default_index_,
-//       "",
-//       Traits<StringType>::get_typecode (this->default_case_.type));
   throw ::CORBA::NO_IMPLEMENT ();
 }
 

@@ -6,12 +6,19 @@
  *  @author MA.  Used with permission ofAddison-Wesley.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
 
-#include <ace/streams.h>
-#include <cstring>
-#include <memory>
-#include <strstream>
-#include "server.h"
 #include <algorithm>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <string>
+
+#include "ace/Get_Opt.h"
+#include "ace/Log_Msg.h"
+#include "ace/OS_NS_stdio.h"
+#include "server.h"
 #include "icp.h"
 
 // The following headers are #included automatically by ACE+TAO.
@@ -19,15 +26,51 @@
 // #include <fstream.h>
 // #include <iostream.h>
 
-const char *Controller_oid = "Controller";
-const unsigned int           DeviceLocator_impl::MAX_EQ_SIZE = 100;
+constexpr char Controller_oid[] = "Controller";
+
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("chapter_test.ior")};
+};
+
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
+{
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
+  int option {};
+  while ((option = get_opts ()) != -1)
+    {
+      if (option == 'o')
+        {
+          options.ior_output_file = get_opts.opt_arg ();
+        }
+      else
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage: %s [-o <iorfile>]\n"),
+                             argv[0]),
+                            -1);
+        }
+    }
+  return 0;
+}
+
+static void
+check_icp_status (int status)
+{
+  if (status != 0)
+    {
+      throw CORBA::INTERNAL ();
+    }
+}
+
 // Generic ostream inserter for exceptions. Inserts the exception
 // name, if available, and the repository ID otherwise.
 
 #if 0   // This inserter may or may not be needed for your ORB.
 
-static ostream &
-operator<< (ostream & os, CORBA::Exception const & e)
+static std::ostream &
+operator<< (std::ostream& os, CORBA::Exception const& e)
 {
   CORBA::Any tmp;
   tmp <<= e;
@@ -53,17 +96,16 @@ static CCS::Thermometer_ptr
 make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
 {
   // Convert asset number to OID.
-  ostrstream ostr;
-  ostr << anum << ends;
-  char * anum_str = ostr.str ();
+  std::ostringstream ostr;
+  ostr << anum;
+  std::string const anum_str = ostr.str ();
   PortableServer::ObjectId_var oid
-    = PortableServer::string_to_ObjectId (anum_str);
-  delete[] anum_str;
+    = PortableServer::string_to_ObjectId (anum_str.c_str ());
 
   // Look at the model via the network to determine
   // the repository ID.
   char buf[32] {};
-  assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
+  check_icp_status (ICP_get (anum, "model", buf, sizeof (buf)));
   char const *rep_id = std::strcmp (buf, "Sens-A-Temp") == 0
     ? "IDL:acme.com/CCS/Thermometer:1.0"
     : "IDL:acme.com/CCS/Thermostat:1.0";
@@ -74,16 +116,16 @@ make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
   return CCS::Thermometer::_narrow (obj.in ());
 }
 
-Controller_impl * Thermometer_impl::m_ctrl;     // static member
+Controller_impl *Thermometer_impl::m_ctrl {};  // static member
 
 // Helper function to read the model string from a device.
 
 CCS::ModelType
 Thermometer_impl::
-get_model ()
+get_model () const
 {
   char buf[32] {};
-  assert (ICP_get (m_anum, "model", buf, sizeof (buf)) == 0);
+  check_icp_status (ICP_get (m_anum, "model", buf, sizeof (buf)));
   return CORBA::string_dup (buf);
 }
 
@@ -91,10 +133,10 @@ get_model ()
 
 CCS::TempType
 Thermometer_impl::
-get_temp ()
+get_temp () const
 {
   short temp {};
-  assert (ICP_get (m_anum, "temperature", &temp, sizeof (temp)) == 0);
+  check_icp_status (ICP_get (m_anum, "temperature", &temp, sizeof (temp)));
   return temp;
 }
 
@@ -102,10 +144,10 @@ get_temp ()
 
 CCS::LocType
 Thermometer_impl::
-get_loc ()
+get_loc () const
 {
   char buf[32] {};
-  assert (ICP_get (m_anum, "location", buf, sizeof (buf)) == 0);
+  check_icp_status (ICP_get (m_anum, "location", buf, sizeof (buf)));
   return CORBA::string_dup (buf);
 }
 
@@ -115,7 +157,7 @@ void
 Thermometer_impl::
 set_loc (char const *loc)
 {
-  assert (ICP_set (m_anum, "location", loc) == 0);
+  check_icp_status (ICP_set (m_anum, "location", loc));
 }
 
 Thermometer_impl::
@@ -128,7 +170,9 @@ Thermometer_impl::
 ~Thermometer_impl ()
 {
   if  (m_ctrl->exists (m_anum))
-    m_ctrl->add_impl (m_anum, nullptr);    // Clear servant pointer
+    {
+      m_ctrl->add_impl (m_anum, nullptr);  // Clear servant pointer
+    }
 }
 
 // IDL model attribute.
@@ -168,9 +212,8 @@ Thermometer_impl::location ()
 void
 Thermometer_impl::remove ()
 {
+  check_icp_status (ICP_offline (m_anum));
   m_ctrl->remove_impl (m_anum);
-  assert (ICP_offline (m_anum) == 0);
-  // delete this;
 }
 
 // IDL location attribute modifier.
@@ -185,10 +228,10 @@ Thermometer_impl::location (char const *loc)
 
 CCS::TempType
 Thermostat_impl::
-get_nominal_temp ()
+get_nominal_temp () const
 {
   short temp {};
-  assert (ICP_get (m_anum, "nominal_temp", &temp, sizeof (temp)) == 0);
+  check_icp_status (ICP_get (m_anum, "nominal_temp", &temp, sizeof (temp)));
   return temp;
 }
 
@@ -203,7 +246,7 @@ set_nominal_temp (CCS::TempType new_temp)
   // We need to return the previous nominal temperature,
   // so we first read the current nominal temperature before
   // changing it.
-  assert (ICP_get (m_anum, "nominal_temp", &old_temp, sizeof (old_temp)) == 0);
+  check_icp_status (ICP_get (m_anum, "nominal_temp", &old_temp, sizeof (old_temp)));
 
   // Now set the nominal temperature to the new value.
   if  (ICP_set (m_anum, "nominal_temp", &new_temp) != 0)
@@ -211,10 +254,10 @@ set_nominal_temp (CCS::TempType new_temp)
       // If ICP_set () failed, read this thermostat's minimum and
       // maximum so we can initialize the BadTemp exception.
       CCS::Thermostat::BtData btd;
-      ICP_get (m_anum, "MIN_TEMP",
-               &btd.min_permitted, sizeof (btd.min_permitted));
-      ICP_get (m_anum, "MAX_TEMP",
-               &btd.max_permitted, sizeof (btd.max_permitted));
+      check_icp_status (ICP_get (m_anum, "MIN_TEMP",
+                                 &btd.min_permitted, sizeof (btd.min_permitted)));
+      check_icp_status (ICP_get (m_anum, "MAX_TEMP",
+                                 &btd.max_permitted, sizeof (btd.max_permitted)));
       btd.requested = new_temp;
       btd.error_msg = CORBA::string_dup (new_temp > btd.max_permitted ? "Too hot" : "Too cold");
       throw CCS::Thermostat::BadTemp (btd);
@@ -224,12 +267,6 @@ set_nominal_temp (CCS::TempType new_temp)
 
 Thermostat_impl::
 Thermostat_impl (CCS::AssetType anum) : Thermometer_impl (anum)
-{
-  // Intentionally empty.
-}
-
-Thermostat_impl::
-~Thermostat_impl ()
 {
   // Intentionally empty.
 }
@@ -273,7 +310,7 @@ remove_impl (CCS::AssetType anum)
 
 bool
 Controller_impl::
-exists (CCS::AssetType anum)
+exists (CCS::AssetType anum) const
 {
   return m_assets.find (anum) != m_assets.end ();
 }
@@ -287,18 +324,13 @@ Controller_impl (PortableServer::POA_ptr poa, char const *asset_file)
   if  (!afile)
     {
       std::cerr << "Cannot open " << m_asset_file.in () << std::endl;
-      throw 0;
+      throw CORBA::INITIALIZE ();
     }
   CCS::AssetType anum;
 
   while  (afile >> anum)
     m_assets[anum] = nullptr;
 
-  //afile.close ();
-  //if  (!afile) {
-  //    cerr << "Cannot close " << m_asset_file << endl;
-  //    throw 0;
-  //}
 }
 
 Controller_impl::
@@ -310,17 +342,16 @@ Controller_impl::
   if  (!afile)
     {
       std::cerr << "Cannot open " << m_asset_file.in () << std::endl;
-      assert (0);
+      assert (false);
     }
-  AssetMap::iterator i;
 
-  for  (i = m_assets.begin (); i != m_assets.end (); i++)
+  for (AssetMap::const_iterator i = m_assets.cbegin (); i != m_assets.cend (); ++i)
     {
       afile << i->first << std::endl;
       if  (!afile)
         {
           std::cerr << "Cannot update " << m_asset_file.in () << std::endl;
-          assert (0);
+          assert (false);
         }
       delete i->second;
     }
@@ -328,7 +359,7 @@ Controller_impl::
   if  (!afile)
     {
       std::cerr << "Cannot close " << m_asset_file.in () << std::endl;
-      assert (0);
+      assert (false);
     }
 }
 
@@ -337,16 +368,27 @@ Controller_impl::
  create_thermometer (CCS::AssetType anum, char const *loc)
 {
   if  (anum % 2 == 0)
-    throw CORBA::BAD_PARAM ();  // Thermometers have odd numbers
+    {
+      throw CORBA::BAD_PARAM ();  // Thermometers have odd numbers
+    }
   if  (exists (anum))
     {
       throw CCS::Controller::DuplicateAsset ();
     }
 
-  assert (ICP_online (anum) == 0);
-  assert (ICP_set (anum, "location", loc) == 0);
-  add_impl (anum, nullptr);
-  return make_dref (m_poa.in (), anum);
+  check_icp_status (ICP_online (anum));
+  try
+    {
+      check_icp_status (ICP_set (anum, "location", loc));
+      add_impl (anum, nullptr);
+      CCS::Thermometer_var result = make_dref (m_poa.in (), anum);
+      return result._retn ();
+    }
+  catch (...)
+    {
+      (void) ICP_offline (anum);
+      throw;
+    }
 }
 
 CCS::Thermostat_ptr
@@ -356,30 +398,46 @@ create_thermostat (CCS::AssetType anum,
                    CCS::TempType temp)
 {
   if  (anum % 2 != 0)
-    throw CORBA::BAD_PARAM ();   // Thermostats have even numbers
-  if  (exists (anum))
-    throw CCS::Controller::DuplicateAsset ();
-
-  assert (ICP_online (anum) == 0);
-  assert (ICP_set (anum, "location", loc) == 0);
-  // Set the nominal temperature.
-  if  (ICP_set (anum, "nominal_temp", &temp) != 0)
     {
-      // If ICP_set () failed, read this thermostat's minimum
-      // and maximum so we can initialize the BadTemp exception.
-      CCS::Thermostat::BtData btd;
-      ICP_get (anum, "MIN_TEMP",
-               &btd.min_permitted, sizeof (btd.min_permitted));
-      ICP_get (anum, "MAX_TEMP", &btd.max_permitted, sizeof (btd.max_permitted));
-      btd.requested = temp;
-      btd.error_msg = CORBA::string_dup (temp > btd.max_permitted ? "Too hot" : "Too cold");
-      ICP_offline (anum);
-      throw CCS::Thermostat::BadTemp (btd);
+      throw CORBA::BAD_PARAM ();   // Thermostats have even numbers
+    }
+  if  (exists (anum))
+    {
+      throw CCS::Controller::DuplicateAsset ();
     }
 
-  add_impl (anum, nullptr);
-  CORBA::Object_var obj = make_dref (m_poa.in (), anum);
-  return CCS::Thermostat::_narrow (obj.in ());
+  check_icp_status (ICP_online (anum));
+  try
+    {
+      check_icp_status (ICP_set (anum, "location", loc));
+      add_impl (anum, nullptr);
+      if  (ICP_set (anum, "nominal_temp", &temp) != 0)
+        {
+          // If ICP_set () failed, read this thermostat's minimum
+          // and maximum so we can initialize the BadTemp exception.
+          CCS::Thermostat::BtData btd;
+          check_icp_status (ICP_get (anum, "MIN_TEMP",
+                                     &btd.min_permitted, sizeof (btd.min_permitted)));
+          check_icp_status (ICP_get (anum, "MAX_TEMP",
+                                     &btd.max_permitted, sizeof (btd.max_permitted)));
+          btd.requested = temp;
+          btd.error_msg = CORBA::string_dup (temp > btd.max_permitted ? "Too hot" : "Too cold");
+          throw CCS::Thermostat::BadTemp (btd);
+        }
+
+      CORBA::Object_var const obj = make_dref (m_poa.in (), anum);
+      CCS::Thermostat_var result = CCS::Thermostat::_narrow (obj.in ());
+      if (CORBA::is_nil (result.in ()))
+        {
+          throw CORBA::INTERNAL ();
+        }
+      return result._retn ();
+    }
+  catch (...)
+    {
+      (void) ICP_offline (anum);
+      throw;
+    }
 }
 
 // IDL list operation.
@@ -397,9 +455,8 @@ Controller_impl::list ()
   // Loop over the m_assets set and create a
   // reference for each device.
   CORBA::ULong count {};
-  AssetMap::iterator i;
 
-  for  (i = m_assets.begin (); i != m_assets.end (); i++)
+  for (AssetMap::const_iterator i = m_assets.cbegin (); i != m_assets.cend (); ++i)
     listv[count++] = make_dref (m_poa.in (), i->first);
 
   return listv._retn ();
@@ -411,16 +468,18 @@ void
 Controller_impl::
 change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
-  CCS::Controller::EChange ec {};    // Just in case we need it
+  CCS::Controller::EChange ec {}; // Just in case we need it
 
   // We cannot add a delta value to a thermostat's temperature
   // directly, so for each thermostat, we read the nominal
   // temperature, add the delta value to it, and write
   // it back again.
-  for  (CORBA::ULong i = 0; i < tlist.length (); i++)
+  for (CORBA::ULong i {}; i < tlist.length (); ++i)
     {
       if  (CORBA::is_nil (tlist[i]))
-        continue;                       // Skip nil references
+        {
+          continue;                       // Skip nil references
+        }
 
       // Read nominal temp and update it.
       CCS::TempType tnom = tlist[i]->get_nominal ();
@@ -434,9 +493,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
           // If the update failed because the temperature
           // is out of range, we add the thermostat's info
           // to the errors sequence.
-          CORBA::ULong len = ec.errors.length ();
+          CORBA::ULong const len = ec.errors.length ();
           ec.errors.length (len + 1);
-          ec.errors[len].tmstat_ref = tlist[i].in ();
+          ec.errors[len].tmstat_ref = CCS::Thermostat::_duplicate (tlist[i].in ());
           ec.errors[len].info = bt.details;
         }
     }
@@ -456,18 +515,17 @@ Controller_impl::
 find (CCS::Controller::SearchSeq & slist)
 {
   // Loop over input list and lookup each device.
-  CORBA::ULong listlen = slist.length ();
-  for  (CORBA::ULong i = 0; i < listlen; i++)
+  CORBA::ULong const listlen = slist.length ();
+  for (CORBA::ULong i {}; i < listlen; ++i)
     {
-      AssetMap::iterator where;   // Iterator for asset set
-      int num_found = 0;          // Num matched per iteration
+      AssetMap::const_iterator where;  // Iterator for asset set
 
       // Assume we will not find a matching device.
       slist[i].device = CCS::Thermometer::_nil ();
 
       // Work out whether we are searching by asset,
       // model, or location.
-      CCS::Controller::SearchCriterion sc = slist[i].key._d ();
+      CCS::Controller::SearchCriterion const sc = slist[i].key._d ();
       if  (sc == CCS::Controller::ASSET)
         {
           // Search for matching asset number.
@@ -480,18 +538,17 @@ find (CCS::Controller::SearchSeq & slist)
       else
         {
           // Search for model or location string.
-          char const *search_str;
-          if  (sc == CCS::Controller::LOCATION)
-            search_str = slist[i].key.loc ();
-          else
-            search_str = slist[i].key.model_desc ();
+          int num_found {};               // Num matched per iteration
+          char const *const search_str = sc == CCS::Controller::LOCATION
+            ? slist[i].key.loc ()
+            : slist[i].key.model_desc ();
 
           // Find first matching device  (if any).
-          where = find_if (m_assets.begin (), m_assets.end (),
+          where = std::find_if (m_assets.cbegin (), m_assets.cend (),
                            StrFinder (sc, search_str));
 
           // While there are matches...
-          while  (where != m_assets.end ())
+          while (where != m_assets.cend ())
             {
               if  (num_found == 0)
                 {
@@ -508,10 +565,10 @@ find (CCS::Controller::SearchSeq & slist)
                   slist[len].key = slist[i].key;
                   slist[len].device = make_dref (m_poa.in (), where->first);
                 }
-              num_found++;
+              ++num_found;
 
               // Find next matching device with this key.
-              where = find_if (++where, m_assets.end (),
+              where = std::find_if (++where, m_assets.cend (),
                                StrFinder (sc, search_str));
             }
         }
@@ -547,7 +604,7 @@ preinvoke (PortableServer::ObjectId const& oid,
       return m_ctrl;
     }
 
-  istrstream istr (oid_string.in ());
+  std::istringstream istr (oid_string.in ());
   CCS::AssetType anum {};
   istr >> anum;
   if  (istr.fail ())
@@ -563,7 +620,7 @@ preinvoke (PortableServer::ObjectId const& oid,
 
   // Look at the object map to find out whether
   // we have a servant in memory.
-  Thermometer_impl * servant {};
+  Thermometer_impl *servant {};
   ActiveObjectMap::iterator servant_pos = m_aom.find (anum);
   if  (servant_pos  == m_aom.end ())
     {
@@ -578,7 +635,7 @@ preinvoke (PortableServer::ObjectId const& oid,
         }
       // Instantiate correct type of servant.
       char buf[32] {};
-      assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
+      check_icp_status (ICP_get (anum, "model", buf, sizeof (buf)));
       if  (std::strcmp (buf, "Sens-A-Temp") == 0)
         {
           servant = new Thermometer_impl (anum);
@@ -624,6 +681,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Initialize orb
       orb = CORBA::ORB_init (argc, argv);
 
+      Options options;
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return 1;
+        }
+
       // Get reference to Root POA.
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");
@@ -650,7 +713,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create a controller and set static m_ctrl member
       // for thermostats and thermometers.
-      Controller_impl ctrl_servant (ccs_poa.in (), "/tmp/CCS_assets");
+      char const * const asset_file = std::getenv ("CCS_ASSETS");
+      Controller_impl ctrl_servant (ccs_poa.in (),
+                                    asset_file == nullptr ? "/tmp/CCS_assets" : asset_file);
       Thermometer_impl::m_ctrl = std::addressof (ctrl_servant);
 
       // Create a reference for the controller and
@@ -661,7 +726,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Write a reference for the controller to the output file.
       CORBA::String_var str = orb->object_to_string (obj.in ());
-      cout << str.in () << std::endl << std::endl;
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot open IOR output file %s\n"),
+                             options.ior_output_file),
+                            1);
+        ACE_OS::fprintf (output_file.get (), "%s", str.in ());
+      }
 
       // Instantiate the servant locator for devices.
       PortableServer::ServantManager_var locator =
@@ -685,7 +759,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch  (...)
     {
-      assert (0);  // Uncaught exception, dump core
+      std::cerr << "Uncaught non-CORBA exception" << std::endl;
+      return 1;
     }
   return 0;
 }

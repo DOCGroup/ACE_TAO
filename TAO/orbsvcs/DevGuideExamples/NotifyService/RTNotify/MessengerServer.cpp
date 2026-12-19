@@ -1,8 +1,8 @@
 #include "orbsvcs/CosNamingC.h"
 #include "Messenger_i.h"
-#include <iostream>
-#include <fstream>
 #include "ace/Get_Opt.h"
+#include <fstream>
+#include <iostream>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("Messenger.ior");
 
@@ -10,7 +10,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -21,14 +21,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
       case '?':
       default:
-      ;
+        break;
       }
-  // Indicates successful parsing of the command line
+
   return 0;
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -38,21 +38,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         return 1;
       }
 
-      CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
-      PortableServer::POAManager_var mgr = poa->the_POAManager();
-      mgr->activate();
+      CORBA::Object_var poa_object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POAManager_var manager = poa->the_POAManager ();
+      manager->activate ();
 
-      PortableServer::Servant_var<Messenger_i> messenger_servant =
-        new Messenger_i(orb.in ());
-      PortableServer::ObjectId_var oid = poa->activate_object (messenger_servant.in());
-      CORBA::Object_var messenger_obj = poa->id_to_reference (oid.in ());
-      CORBA::String_var str = orb->object_to_string (messenger_obj.in());
+      PortableServer::Servant_var<Messenger_i> servant = new Messenger_i (orb.in ());
+      PortableServer::ObjectId_var object_id = poa->activate_object (servant.in ());
+      CORBA::Object_var messenger_object = poa->id_to_reference (object_id.in ());
+      CORBA::String_var ior = orb->object_to_string (messenger_object.in ());
 
-      std::ofstream iorFile (ACE_TEXT_ALWAYS_CHAR(ior_output_file));
-      iorFile << str.in () << std::endl;
-      iorFile.close ();
-      std::cout << "IOR written to file " << ior_output_file << std::endl;
+      std::ofstream ior_file (ACE_TEXT_ALWAYS_CHAR (ior_output_file));
+      ior_file << ior.in () << std::endl;
+      ior_file.close ();
+      std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (ior_output_file) << std::endl;
 
       orb->run ();
       orb->destroy ();

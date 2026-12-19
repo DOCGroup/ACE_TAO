@@ -20,6 +20,8 @@
 #include "ace/os_include/os_limits.h"  /* For MAXPATHLEN. */
 #include "ace/MMAP_Memory_Pool.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<ACE_MEM_POOL_1, class ACE_LOCK> class ACE_Malloc;
@@ -78,13 +80,13 @@ private:
   using ALLOCATOR = ACE_Allocator_Adapter<MALLOC>;
 
   /// Our allocator (used for obtaining system time from shared memory).
-  ALLOCATOR * shmem_;
+  std::unique_ptr<ALLOCATOR> shmem_ {};
 
   /// The name of the pool used by the allocator.
   ACE_TCHAR poolname_[MAXPATHLEN + 1];
 
   /// Pointer to delta time kept in shared memory.
-  long * delta_time_ {};
+  long *delta_time_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

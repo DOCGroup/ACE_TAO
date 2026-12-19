@@ -9,6 +9,7 @@
 #include "ace/Object_Manager.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -23,11 +24,12 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_WIN32_Wakeup_Completion : public ACE_WIN32_Asynch_Result
 {
 public:
-  ACE_WIN32_Wakeup_Completion (ACE_Handler::Proxy_Ptr &handler_proxy,
-                               void const *act = nullptr,
-                               ACE_HANDLE event = ACE_INVALID_HANDLE,
-                               int priority = 0,
-                               int signal_number = ACE_SIGRTMIN);
+  explicit ACE_WIN32_Wakeup_Completion (
+    ACE_Handler::Proxy_Ptr &handler_proxy,
+    void const *act = nullptr,
+    ACE_HANDLE event = ACE_INVALID_HANDLE,
+    int priority = 0,
+    int signal_number = ACE_SIGRTMIN);
 
   virtual ~ACE_WIN32_Wakeup_Completion ();
 
@@ -40,9 +42,7 @@ public:
 
 ACE_WIN32_Proactor::ACE_WIN32_Proactor (size_t number_of_threads,
                                         bool used_with_reactor_event_loop)
-  : completion_port_ (0),
-    // This *MUST* be 0, *NOT* ACE_INVALID_HANDLE !!!
-    number_of_threads_ (static_cast<DWORD> (number_of_threads)),
+  : number_of_threads_ (static_cast<DWORD> (number_of_threads)),
     used_with_reactor_event_loop_ (used_with_reactor_event_loop)
 {
   // Create the completion port.
@@ -53,8 +53,8 @@ ACE_WIN32_Proactor::ACE_WIN32_Proactor (size_t number_of_threads,
   if (this->completion_port_ == nullptr)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("CreateIoCompletionPort")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("CreateIoCompletionPort")));
     }
 
   this->get_asynch_pseudo_task ().start ();
@@ -394,7 +394,7 @@ ACE_WIN32_Proactor::create_asynch_write_dgram_result
                                                       event,
                                                       priority,
                                                       signal_number),
-                 nullptr);
+                  nullptr);
   return implementation;
 }
 
@@ -596,8 +596,8 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
           if (ACE::debug ())
             {
               ACELIB_DEBUG ((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("GetQueuedCompletionStatus")));
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("GetQueuedCompletionStatus")));
             }
           return -1;
         }
@@ -640,7 +640,7 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
 
       this->application_specific_code (asynch_result,
                                        static_cast<size_t> (bytes_transferred),
-                                       (void *) completion_key,
+                                       reinterpret_cast<void const *> (completion_key),
                                        result_err);
     }
   return 1;
@@ -657,7 +657,7 @@ ACE_WIN32_Proactor::application_specific_code (ACE_WIN32_Asynch_Result *asynch_r
       // Call completion hook
       asynch_result->complete (bytes_transferred,
                                error ? 0 : 1,
-                               (void *) completion_key,
+                               completion_key,
                                error);
     }
   ACE_SEH_FINALLY
@@ -680,7 +680,7 @@ ACE_WIN32_Proactor::post_completion (ACE_WIN32_Asynch_Result *result)
   //   error will be extracted later in handle_events()
 
   DWORD bytes_transferred = 0;
-  void const * completion_key {};
+  void const *completion_key {};
 
   if (result != nullptr)
     {
@@ -723,7 +723,7 @@ ACE_WIN32_Proactor::post_wakeup_completions (int how_many)
 {
   ACE_WIN32_Wakeup_Completion *wakeup_completion {};
 
-  for (ssize_t ci = 0; ci < how_many; ci++)
+  for (ssize_t ci = 0; ci < how_many; ++ci)
     {
       ACE_NEW_RETURN
         (wakeup_completion,

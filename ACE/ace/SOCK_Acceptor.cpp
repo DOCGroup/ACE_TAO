@@ -2,9 +2,10 @@
 
 #include "ace/Log_Category.h"
 #include "ace/OS_Errno.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_fcntl.h"
+
+#include <cstring>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -91,8 +92,10 @@ ACE_SOCK_Acceptor::shared_accept_finish (ACE_SOCK_Stream new_stream,
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   if (reset_new_handle)
-    // Reset the event association inherited by the new handle.
-    ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    {
+      // Reset the event association inherited by the new handle.
+      ::WSAEventSelect ((SOCKET) new_handle, 0, 0);
+    }
 #else
   ACE_UNUSED_ARG (reset_new_handle);
 #endif /* ACE_WIN32 */
@@ -243,7 +246,7 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
   if (protocol_family == PF_INET6)
     {
       sockaddr_in6 local_inet6_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet6_addr),
+      std::memset (reinterpret_cast<void *> (&local_inet6_addr),
                       0,
                       sizeof local_inet6_addr);
 
@@ -269,28 +272,30 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
       if (-1 == ACE_OS::setsockopt (this->get_handle (),
                                     IPPROTO_IPV6,
                                     IPV6_V6ONLY,
-                                    (char *)&setting,
+                                    reinterpret_cast<char const *> (&setting),
                                     sizeof (setting)))
         {
           error = 1;
         }
       else
-        // We probably don't need a bind_port written here.
-        // There are currently no supported OS's that define
-        // ACE_LACKS_WILDCARD_BIND.
-        if (ACE_OS::bind (this->get_handle (),
-                          reinterpret_cast<sockaddr *> (&local_inet6_addr),
-                          sizeof local_inet6_addr) == -1)
-          {
-            error = 1;
-          }
+        {
+          // We probably don't need a bind_port written here.
+          // There are currently no supported OS's that define
+          // ACE_LACKS_WILDCARD_BIND.
+          if (ACE_OS::bind (this->get_handle (),
+                            reinterpret_cast<sockaddr *> (&local_inet6_addr),
+                            sizeof local_inet6_addr) == -1)
+            {
+              error = 1;
+            }
+        }
     }
   else
 #endif /* ACE_HAS_IPV6 */
   if (protocol_family == PF_INET)
     {
       sockaddr_in local_inet_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet_addr),
+      std::memset (reinterpret_cast<void *> (&local_inet_addr),
                       0,
                       sizeof local_inet_addr);
 
@@ -395,8 +400,8 @@ ACE_SOCK_Acceptor::ACE_SOCK_Acceptor (ACE_Addr const &local_sap,
                   ipv6_only) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Acceptor")));
     }
 }
 
@@ -459,8 +464,8 @@ ACE_SOCK_Acceptor::ACE_SOCK_Acceptor (ACE_Addr const &local_sap,
                   ipv6_only) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Acceptor")));
     }
 }
 

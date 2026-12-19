@@ -6,6 +6,8 @@
 #ifndef ACE_EVENT_CHANNEL
 #define ACE_EVENT_CHANNEL
 
+#include <memory>
+
 #include "Connection_Handler_Connector.h"
 #include "Connection_Handler_Acceptor.h"
 #include "Consumer_Dispatch_Set.h"
@@ -48,7 +50,7 @@ public:
    * block the connecting procedure directly, need not care
    * Options::blocking_semantics().
    */
-  int initiate_connection_connection (Connection_Handler *, int sync_directly = 0);
+  int initiate_connection_connection (Connection_Handler *, bool sync_directly = false);
 
   /// Complete the initialization of the @c Connection_Handler once it's
   /// connected to its Peer.
@@ -70,7 +72,7 @@ public:
   /// Subscribe the @c Consumer_Dispatch_Set to receive events that
   /// match @c Event_Key.
   int subscribe (Event_Key const &event_addr,
-                 Consumer_Dispatch_Set *cds);
+                 std::unique_ptr<Consumer_Dispatch_Set> cds);
 
   /// Pass @a mb to the Event Channel so it can forward it to Consumers.
   virtual int put (ACE_Message_Block *mb,

@@ -36,7 +36,7 @@ using JAWS_Filecache_Proxy = JAWS_Cache_Proxy<char const *, JAWS_FILE, JAWS_File
 class JAWS_Export JAWS_Cached_FILE : private JAWS_Filecache_Proxy
 {
 public:
-  JAWS_Cached_FILE (char const *const &filename,
+  explicit JAWS_Cached_FILE (char const *const &filename,
                     JAWS_Filecache_Proxy::Cache_Manager *cm = nullptr);
   JAWS_Cached_FILE (char const *const &filename,
                     JAWS_FILE *&file,

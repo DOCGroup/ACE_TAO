@@ -48,8 +48,6 @@ ACE_Dumpable_Ptr::operator= (ACE_Dumpable const *dumper) const
 }
 
 ACE_ODB::ACE_ODB ()
-  // Let the Tuple default constructor initialize object_table_
-  : current_size_ (0)
 {
   ACE_TRACE ("ACE_ODB::ACE_ODB");
 }
@@ -70,9 +68,7 @@ ACE_ODB::instance ()
 
       if (ACE_ODB::instance_ == nullptr)
         {
-          ACE_NEW_RETURN (ACE_ODB::instance_,
-                          ACE_ODB,
-                          nullptr);
+          ACE_NEW_RETURN (ACE_ODB::instance_, ACE_ODB, nullptr);
         }
     }
 
@@ -83,11 +79,13 @@ void
 ACE_ODB::dump_objects ()
 {
   ACE_TRACE ("ACE_ODB::dump_objects");
-  for (int i = 0; i < this->current_size_; i++)
+  for (int i = 0; i < this->current_size_; ++i)
     {
       if (this->object_table_[i].this_ != nullptr)
-        // Dump the state of the object.
-        this->object_table_[i].dumper_->dump ();
+        {
+          // Dump the state of the object.
+          this->object_table_[i].dumper_->dump ();
+        }
     }
 }
 
@@ -101,7 +99,7 @@ ACE_ODB::register_object (ACE_Dumpable const *dumper)
   int i;
   int slot = 0;
 
-  for (i = 0; i < this->current_size_; i++)
+  for (i = 0; i < this->current_size_; ++i)
     {
       if (this->object_table_[i].this_ == nullptr)
         {
@@ -129,7 +127,7 @@ ACE_ODB::remove_object (void const *this_ptr)
   ACE_TRACE ("ACE_ODB::remove_object");
   int i;
 
-  for (i = 0; i < this->current_size_; i++)
+  for (i = 0; i < this->current_size_; ++i)
     {
       if (this->object_table_[i].this_ == this_ptr)
       {
@@ -144,6 +142,6 @@ ACE_ODB::remove_object (void const *this_ptr)
     }
 }
 
-ACE_ODB *ACE_ODB::instance_ = nullptr;
+ACE_ODB *ACE_ODB::instance_ {};
 
 ACE_END_VERSIONED_NAMESPACE_DECL

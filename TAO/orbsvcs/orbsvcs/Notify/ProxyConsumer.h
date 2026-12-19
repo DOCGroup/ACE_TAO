@@ -73,8 +73,11 @@ protected:
   void push_i (TAO_Notify_Event * event);
 
   /// Last time either push an event or validate connection
-  /// via _non_exist call.
-  ACE_Atomic_Op<TAO_SYNCH_MUTEX, ACE_Time_Value> last_ping_;
+  /// via _non_exist call. Guarded by last_ping_lock_.
+  ACE_Time_Value last_ping_;
+
+  /// Protects last_ping_.
+  mutable TAO_SYNCH_MUTEX last_ping_lock_;
 
 private:
   /// Is this part of a reliable channel

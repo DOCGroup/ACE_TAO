@@ -17,6 +17,7 @@
 #include "ace/Process.h"
 #include "ace/Event_Handler.h"
 #include "ace/Time_Value.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 #  include "ace/Recursive_Thread_Mutex.h"
@@ -437,8 +438,8 @@ private:
   /// table, or there's a default handler, call it.
   int notify_proc_handler (size_t n, ACE_exitcode status);
 
-  /// Vector that describes process state within the Process_Manager.
-  Process_Descriptor *process_table_;
+  /// Array that describes process state within the Process_Manager.
+  std::unique_ptr<Process_Descriptor[]> process_table_ {};
 
   /// Maximum number of processes we can manage (should be dynamically
   /// allocated).

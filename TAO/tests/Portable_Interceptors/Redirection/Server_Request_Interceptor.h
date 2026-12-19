@@ -25,7 +25,7 @@ class Server_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Server_Request_Interceptor ();
+  Server_Request_Interceptor () = default;
   Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
   Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;
   Server_Request_Interceptor &operator= (Server_Request_Interceptor const &) = delete;
@@ -54,9 +54,8 @@ public:
 
   void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  void send_other (
-      PortableInterceptor::ServerRequestInfo_ptr ri) override;
-  //@}
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  /// @}
 
 protected:
   ~Server_Request_Interceptor () override;

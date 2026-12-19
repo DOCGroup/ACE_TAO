@@ -4,10 +4,8 @@
 
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c;
@@ -33,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-dump_node (BaseNode *bn, int indent)
+dump_node (BaseNode *const bn, int const indent)
 {
   if (bn == nullptr)
     {
@@ -42,37 +40,37 @@ dump_node (BaseNode *bn, int indent)
 
   // This is ugly I know
   int i = indent;
-  for (; i != 0; i--) ACE_DEBUG ((LM_DEBUG, "  "));
+  for (; i != 0; --i) ACE_DEBUG ((LM_DEBUG, "  "));
 
   StringNode *sn = StringNode::_downcast (bn);
   if (sn != nullptr)
-  {
-    ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %C\n",
-               bn,
-               sn->name ()));
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %C\n",
+                  bn,
+                  sn->name ()));
+    }
   else
-  {
-    ACE_DEBUG ((LM_DEBUG,
-                "%x <BaseNode>\n",
-                bn));
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "%@ <BaseNode>\n",
+                  bn));
+    }
 
   dump_node (bn->left (), indent + 1);
   dump_node (bn->right (), indent + 1);
 }
 
 void
-dump_tree (TreeController *tc)
+dump_tree (TreeController *const tc)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) start tree dump <%x>\n",
+              "(%P|%t) start tree dump <%@>\n",
               tc));
 
   dump_node (tc->root (), 1);
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) end tree dump <%x>\n",
+              "(%P|%t) end tree dump <%@>\n",
               tc));
 }
 
@@ -81,10 +79,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
@@ -151,7 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_NEW_RETURN (sn.inout (),
                         OBV_StringNode,
                         1);
-        sn->name ((const char*)("RootNode"));
+        sn->name ("RootNode");
         tc->root (sn);
 
         // Create the left leaf.
@@ -160,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("LeftNode"));
+          dummy->name ("LeftNode");
           sn->left (dummy);
         }
 
@@ -170,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("RightNode"));
+          dummy->name ("RightNode");
           sn->right (dummy);
 
           // dummy->right (sn); // ;-)

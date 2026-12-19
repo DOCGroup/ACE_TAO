@@ -20,6 +20,7 @@
 #include "ace/Synch_Traits.h"
 #include "ace/Basic_Types.h"
 
+#include <atomic>
 // The ACE_ASSERT macro used to be defined here, include ace/Assert.h
 // for backwards compatibility.
 #include "ace/Assert.h"
@@ -175,7 +176,6 @@ class ACE_Log_Msg_Backend;
 class ACE_Thread_Descriptor;
 class ACE_Log_Record;
 class ACE_Log_Category_TSS;
-template<typename M, typename T> class ACE_Atomic_Op;
 class ACE_Log_Formatter;
 
 /**
@@ -523,7 +523,10 @@ public:
    *  - 'I': indent according to nesting depth (obtained from
    *         ACE_Trace::get_nesting_indent()).
    *  - 'e', 'E', 'f', 'F', 'g', 'G': print a double
+   *  - 'H': print an ACE_HANDLE
    *  - 'l': print line number where an error occurred.
+   *  - 'L': length modifier for a signed or unsigned long integer
+   *         conversion, for example %Ld or %Lu.
    *  - 'M': print the name of the priority of the message.
    *  - 'm': return the message corresponding to errno value, e.g., as
    *         done by strerror()
@@ -643,11 +646,12 @@ private:
   /// The log message, which resides in thread-specific storage.  Note
   /// that only the current log message is stored here -- it will be
   /// overwritten by the subsequent call to log().
-  ACE_TCHAR* msg_ {}; // Add one for NUL-terminator.
+  /// An extra character is allocated for the NUL terminator.
+  ACE_TCHAR* msg_ {};
 
   /// Indicates whether we should restart system calls that are
   /// interrupted.
-  bool restart_;
+  bool restart_ {true};
 
   /// The ostream where logging messages can be written.
   ACE_OSTREAM_TYPE *ostream_ {};
@@ -657,9 +661,9 @@ private:
   /// If we are reference counting, this points to a shared count that will
   /// be deleted when it reaches zero.  Since we want optional but shared
   /// ownership neither std::unique_ptr nor ACE_Strong_Bound_Ptr have the right
-  /// semantics.  *Bound_Ptr also doesn't take advantage of Atomic_Op.
-  using Atomic_ULong = ACE_Atomic_Op<ACE_MT_SYNCH::MUTEX, unsigned long>;
-  Atomic_ULong *ostream_refcount_;
+  /// semantics.
+  using Ostream_Refcount = std::atomic<unsigned long>;
+  Ostream_Refcount *ostream_refcount_ {};
 
   /// The callback object.
   ACE_Log_Msg_Callback *msg_callback_ {};
@@ -671,7 +675,7 @@ private:
   bool trace_active_ {};
 
   /// Are we allowing tracing in this thread?
-  bool tracing_enabled_;
+  bool tracing_enabled_ {true};
 
   /**
    * If we're running in the context of an ACE_Thread_Manager this
@@ -686,7 +690,7 @@ private:
    * are currently enabled.  Default is for all logging priorities to
    * be disabled.
    */
-  u_long priority_mask_;
+  u_long priority_mask_ {default_priority_mask_};
 
   /// Always timestamp?
   int timestamp_ {};
@@ -756,9 +760,11 @@ private:
 
   //friend void ACE_OS::cleanup_tss (const u_int);
 
-  // = Disallow these operations.
+  /// @name Disabled copy operations
+  /// @{
   ACE_Log_Msg &operator= (ACE_Log_Msg const &);
   ACE_Log_Msg (ACE_Log_Msg const &);
+  /// @}
 };
 
 #ifdef ACE_LACKS_VA_FUNCTIONS

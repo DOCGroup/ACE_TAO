@@ -1,5 +1,4 @@
 #include "orbsvcs/FaultTolerance/FT_ServerRequest_Interceptor.h"
-#include <cstring>
 #include "tao/IOPC.h"
 #include "tao/ORB_Constants.h"
 #include "tao/AnyTypeCode/DynamicC.h"
@@ -7,19 +6,14 @@
 #include "tao/CDR.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "orbsvcs/Log_Macros.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-  FT_ServerRequest_Interceptor::FT_ServerRequest_Interceptor ()
-    : object_group_ref_version_ (0)
-    , is_primary_ (false)
-    , iogr_ (nullptr)
-    , orb_ (nullptr)
-  {
-  }
+  FT_ServerRequest_Interceptor::FT_ServerRequest_Interceptor () = default;
 
   FT_ServerRequest_Interceptor::~FT_ServerRequest_Interceptor () = default;
 
@@ -101,7 +95,7 @@ namespace TAO
 
     CORBA::Boolean byte_order {};
 
-    if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+    if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
     {
       return;
     }
@@ -110,11 +104,10 @@ namespace TAO
 
     FT::FTGroupVersionServiceContext fgvsc;
 
-    if ((cdr >> fgvsc) == 0)
+    if (!(cdr >> fgvsc))
     {
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
     }
-
 
     if (fgvsc.object_group_ref_version >
         this->object_group_ref_version_)

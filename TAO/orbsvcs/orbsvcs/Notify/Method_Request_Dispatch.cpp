@@ -8,9 +8,9 @@
 
 #include "tao/debug.h"
 #include "tao/CDR.h"
-#include <memory>
 
-#include "ace/OS_NS_stdio.h"
+#include <memory>
+#include <string>
 
 #ifndef DEBUG_LEVEL
 # define DEBUG_LEVEL TAO_debug_level
@@ -59,9 +59,11 @@ TAO_Notify_Method_Request_Dispatch::~TAO_Notify_Method_Request_Dispatch () = def
 int TAO_Notify_Method_Request_Dispatch::execute_i ()
 {
   if (this->proxy_supplier_->has_shutdown ())
+  {
     return 0; // If we were shutdown while waiting in the queue, return with no action.
+  }
 
-  if (this->filtering_ == 1)
+  if (this->filtering_)
     {
       TAO_Notify_Admin& parent = this->proxy_supplier_->consumer_admin ();
       CORBA::Boolean const val = this->proxy_supplier_->check_filters (this->event_,
@@ -71,9 +73,9 @@ int TAO_Notify_Method_Request_Dispatch::execute_i ()
       if (TAO_debug_level > 1)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("Notify (%P|%t) Proxysupplier %x filter ")
-                      ACE_TEXT ("eval result = %d\n"),
-            std::addressof (this->proxy_supplier_) , val));
+                          ACE_TEXT ("Notify (%P|%t) Proxysupplier %@ filter ")
+                          ACE_TEXT ("eval result = %d\n"),
+                          std::addressof (this->proxy_supplier_), val));
         }
 
       // Filter failed - do nothing.
@@ -114,20 +116,20 @@ TAO_Notify_Method_Request_Dispatch::unmarshal (
 {
   bool ok = true;
   TAO_Notify_Method_Request_Dispatch_Queueable * result {};
-  ACE_CString textpath;
+  std::string textpath;
   CORBA::ULong count;
   if (cdr.read_ulong (count))
   {
-    TAO_Notify::IdVec id_path (count);
-    for (size_t nid = 0; ok && nid < count; ++nid)
+    TAO_Notify::IdVec id_path;
+    id_path.reserve (count);
+    for (size_t nid {}; ok && nid < count; ++nid)
     {
-      TAO_Notify_Object::ID id = 0;
+      TAO_Notify_Object::ID id {};
       if ( cdr.read_long (id))
       {
         id_path.push_back (id);
-        char idbuf[20];
-        ACE_OS::snprintf (idbuf, sizeof(idbuf), "/%d", static_cast<int> (id));
-        textpath += idbuf;
+        textpath += '/';
+        textpath += std::to_string (id);
       }
       else
       {
@@ -144,9 +146,9 @@ TAO_Notify_Method_Request_Dispatch::unmarshal (
         if (DEBUG_LEVEL > 6)
           {
             ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%P|%t) TAO_Notify_Method_Request_Dispatch")
-                        ACE_TEXT (" reload event for %C\n"),
-                        textpath.c_str()));
+                            ACE_TEXT ("(%P|%t) TAO_Notify_Method_Request_Dispatch")
+                            ACE_TEXT (" reload event for %C\n"),
+                            textpath.c_str()));
           }
         ACE_NEW_NORETURN (result,
           TAO_Notify_Method_Request_Dispatch_Queueable (delivery_request, proxy_supplier, true));
@@ -202,14 +204,11 @@ TAO_Notify_Method_Request_Dispatch_Queueable::TAO_Notify_Method_Request_Dispatch
         TAO_Notify::Delivery_Request_Ptr const & request,
         TAO_Notify_ProxySupplier* proxy_supplier,
         bool filtering)
-  : TAO_Notify_Method_Request_Dispatch (request, request->event ().get (), proxy_supplier, filtering)
+  : TAO_Notify_Method_Request_Dispatch (
+      TAO_Notify_Method_Request_Event (request), request->event ().get (), proxy_supplier, filtering)
   , TAO_Notify_Method_Request_Queueable (request->event ().get ())
   , event_var_( request->event () )
 
-{
-}
-
-TAO_Notify_Method_Request_Dispatch_Queueable::~TAO_Notify_Method_Request_Dispatch_Queueable ()
 {
 }
 
@@ -225,10 +224,6 @@ TAO_Notify_Method_Request_Dispatch_No_Copy::TAO_Notify_Method_Request_Dispatch_N
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Dispatch (request, request.event (), proxy_supplier, filtering)
-{
-}
-
-TAO_Notify_Method_Request_Dispatch_No_Copy:: ~TAO_Notify_Method_Request_Dispatch_No_Copy ()
 {
 }
 

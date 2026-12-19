@@ -62,7 +62,9 @@ public:
   ACE_TS_Clerk_Handler (ACE_TS_Clerk_Processor *processor = nullptr,
                         ACE_INET_Addr &addr = (ACE_INET_Addr &) ACE_Addr::sap_any);
 
-  // = Set/get the current state
+  /// @name State accessors.
+  /// @{
+
   enum State
   {
     /// Prior to initialization.
@@ -77,17 +79,20 @@ public:
     FAILED
   };
 
-  // = Set/get the current state.
   State state ();
   void state (State);
 
-  // = Set/get the current retry timeout delay.
+  /// @}
+
+  /// @name Retry timeout accessors.
+  /// @{
+
   long timeout ();
   void timeout (long);
 
-  // = Set/get the maximum retry timeout delay.
   long max_timeout ();
   void max_timeout (long);
+  /// @}
 
   /// Activate this instance of @c ACE_TS_Clerk_Handler
   /// (called by the @c ACE_TS_Clerk_Processor).
@@ -126,7 +131,6 @@ protected:
     {
       /// 5 minutes is the maximum timeout.
       MAX_RETRY_TIMEOUT = 300
-      // 5 minutes is the maximum timeout.
     };
 
 private:
@@ -188,7 +192,9 @@ public:
                            ACE_Synch_Options &);
 
 protected:
-  // = Dynamic linking hooks.
+  /// @name Dynamic linking hooks.
+  /// @{
+
   /// Called when service is linked.
   int init (int argc, ACE_TCHAR *argv[]) override;
 
@@ -197,10 +203,14 @@ protected:
 
   /// Called to determine info about the service.
   int info (ACE_TCHAR **strp, size_t length) const override;
+  /// @}
 
-  // = Scheduling hooks.
+  /// @name Scheduling hooks.
+  /// @{
+
   int suspend () override;
   int resume () override;
+  /// @}
 
 private:
   /// Parse svc.conf arguments.

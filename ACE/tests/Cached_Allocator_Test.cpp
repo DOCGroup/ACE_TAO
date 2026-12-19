@@ -5,12 +5,14 @@
  */
 
 #include "test_config.h"
-#include "ace/OS_NS_string.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/Malloc_T.h"
 #include "ace/High_Res_Timer.h"
 
 #include "ace/Synch_Traits.h"
 #include "ace/Null_Mutex.h"
+
+#include <cstring>
 
 using DYNAMIC_ALLOCATOR = ACE_Dynamic_Cached_Allocator<ACE_MT_SYNCH::NULL_MUTEX>;
 
@@ -125,8 +127,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   char *ptr4 {};
   ACE_UINT32 loops = 0;
 
-  const char *str1 = "12345678";
-  const char *str3 = "ABCDEFGH";
+  constexpr char str1[] = "12345678";
+  constexpr char str3[] = "ABCDEFGH";
+
+  static_assert (sizeof str1 == sizeof str3);
 
   if (argc < 2)
     {
@@ -139,7 +143,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   n_chunks = 2;
 
-  for (chunk_size = 1; chunk_size <= 9; ++chunk_size) // 9 is strlen(str1 or str2) + 1
+  for (chunk_size = 1; chunk_size <= sizeof str1; ++chunk_size)
     {
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT (" (%t) Creating allocator: ")
@@ -226,12 +230,12 @@ run_main (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) Writing to chunk 1:   %C\n"), str1));
-      ACE_OS::memcpy (ptr1, str1, chunk_size);
+      std::memcpy (ptr1, str1, chunk_size);
       ptr1[chunk_size - 1] = '\0';
       ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) Reading from chunk 1: %C\n"), ptr1));
 
       ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) Writing to chunk 3:   %C\n"), str3));
-      ACE_OS::memcpy (ptr3, str3, chunk_size);
+      std::memcpy (ptr3, str3, chunk_size);
       ptr3[chunk_size - 1] = '\0';
       ACE_DEBUG ((LM_INFO, ACE_TEXT (" (%t) Reading from chunk 3: %C\n"), ptr3));
 

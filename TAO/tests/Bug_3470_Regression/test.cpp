@@ -5,22 +5,24 @@
  *  <execname> -ORBInitRef MyObjectId=file://myobj.ior
  */
 
-#include "tao/ORB.h"
 #include <cstring>
+
+#include "tao/ORB.h"
 #include "tao/Object.h"
 #include "tao/ObjectIdListC.h"
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
-  int retcode = 1;
+  int retcode {1};
 
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::ORB_ObjectIdList_var listsrv = orb->list_initial_services ();
-      for (CORBA::ULong index = 0; index < listsrv->length (); ++index)
+      CORBA::ORB_ObjectIdList_var const listsrv = orb->list_initial_services ();
+      CORBA::ULong const service_count = listsrv->length ();
+      for (CORBA::ULong index {}; index < service_count; ++index)
         if (std::strcmp (listsrv[index], "MyObjectId") == 0)
         {
           retcode = 0;

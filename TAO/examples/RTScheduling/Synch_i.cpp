@@ -1,4 +1,5 @@
 #include "Synch_i.h"
+
 #include <memory>
 
 Synch_i::Synch_i ()

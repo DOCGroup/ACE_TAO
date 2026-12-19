@@ -3,6 +3,7 @@
 #include "ace/Get_Opt.h"
 #include <ace/Task.h>
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 ACE_TCHAR const *ior_input_file = ACE_TEXT ("file://serverA.ior");
@@ -23,7 +24,7 @@ class Client_Task : public ACE_Task_Base
     {
       ACE_Time_Value start = ACE_OS::gettimeofday ();
       ACE_Time_Value elapsed;
-      for (int i = 0; elapsed < ACE_Time_Value (test_duration_sec); i++)
+      for (int i = 0; elapsed < ACE_Time_Value (test_duration_sec); ++i)
       {
         try
         {
@@ -134,7 +135,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
     Client_Task task (test.in ());
-    task.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1);
+    task.activate (THR_NEW_LWP | THR_JOINABLE, 1, true);
 
     ACE_Time_Value tv(test_duration_sec);
     orb->run (std::addressof (tv));

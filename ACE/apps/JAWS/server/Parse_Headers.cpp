@@ -2,21 +2,15 @@
 
 #include "Parse_Headers.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_ctype.h"
+#include <cstring>
 #include <memory>
 
 // Implementation of class Headers
 
-Headers::Headers () : done_(0)
-{
-}
-
-Headers::~Headers ()
-{
-}
+Headers::Headers () = default;
 
 void
 Headers::recognize (char const * const header)
@@ -27,21 +21,20 @@ Headers::recognize (char const * const header)
 void
 Headers::parse_header_line (char * const header_line)
 {
-  char *ptr = header_line;
   char *buf = header_line;
   int offset = 1;
 
-  ptr = ACE_OS::strchr (header_line, '\n');
+  char *ptr = std::strchr (header_line, '\n');
 
   if (ptr > header_line && ptr[-1] == '\r')
     {
-      ptr--;
-      offset++;
+      --ptr;
+      ++offset;
     }
 
   if (ptr == header_line)
     {
-      this->done_ = 1;
+      this->done_ = true;
       return;
     }
 
@@ -54,21 +47,21 @@ Headers::parse_header_line (char * const header_line)
   ACE_DEBUG((LM_DEBUG, " (%t) Headers::parse_header_line [%s]\n",
              header ? header : "<empty>"));
 
-  if (header != nullptr && this->map_.mapped (header))
+  if (header != nullptr && value != nullptr && this->map_.mapped (header))
     {
       while (ACE_OS::ace_isspace (*value))
         {
-          value++;
+          ++value;
         }
 
       this->map_[header] = value;
 
       ACE_DEBUG((LM_DEBUG, " (%t) Headers::parse_header_line <%s>\n",
-                 value ? value : "<empty>"));
+                 value));
     }
 
   // Write back the unused portion of the input.
-  ACE_OS::memmove (header_line, ptr, std::strlen(ptr) + 1);
+  std::memmove (header_line, ptr, std::strlen (ptr) + 1);
 }
 
 int
@@ -94,8 +87,8 @@ Headers::complete_header_line (char *const header_line)
 
   if (ptr == header_line)
     {
-      ACE_OS::memmove (ptr, ptr+offset, std::strlen (ptr + offset) + 1);
-      this->done_ = 1;
+      std::memmove (ptr, ptr + offset, std::strlen (ptr + offset) + 1);
+      this->done_ = true;
       ACE_DEBUG ((LM_DEBUG, "  (%t) no more headers\n"));
       return 0;
     }
@@ -106,7 +99,7 @@ Headers::complete_header_line (char *const header_line)
         {
         case ' ':
         case '\t':
-          ACE_OS::memmove (ptr, ptr+offset, std::strlen (ptr + offset) + 1);
+          std::memmove (ptr, ptr + offset, std::strlen (ptr + offset) + 1);
           break;
 
         case '\n':
@@ -151,7 +144,7 @@ int
 Headers::end_of_line (char *&line, int &offset) const
 {
   char *old_line = line;
-  char *ptr = ACE_OS::strchr (old_line, '\n');
+  char *ptr = std::strchr (old_line, '\n');
 
   if (ptr == nullptr)
   {
@@ -164,7 +157,7 @@ Headers::end_of_line (char *&line, int &offset) const
   if (line > old_line
       && line[-1] == '\r')
     {
-      line--;
+      --line;
       offset = 2;
     }
 
@@ -173,25 +166,14 @@ Headers::end_of_line (char *&line, int &offset) const
 
 // Implementation of class Headers_Map
 
-Headers_Map::Headers_Map ()
-  : num_headers_(0)
-{
-}
+Headers_Map::Headers_Map () = default;
 
-Headers_Map::~Headers_Map ()
-{
-}
-
-Headers_Map_Item::Headers_Map_Item ()
-  : header_(0),
-    value_(0)
-{
-}
+Headers_Map_Item::Headers_Map_Item () = default;
 
 Headers_Map_Item::~Headers_Map_Item ()
 {
-  ACE_OS::free ((void *) this->header_);
-  ACE_OS::free ((void *) this->value_);
+  ACE_OS::free (const_cast<char *> (this->header_));
+  ACE_OS::free (const_cast<char *> (this->value_));
   this->header_ = this->value_ = nullptr;
 }
 
@@ -203,7 +185,7 @@ Headers_Map_Item::~Headers_Map_Item ()
 Headers_Map_Item &
 Headers_Map_Item::operator= (char * value)
 {
-  ACE_OS::free ((void *) this->value_);
+  ACE_OS::free (const_cast<char *> (this->value_));
   this->value_ = ACE_OS::strdup (value);
   return *this;
 }
@@ -211,7 +193,7 @@ Headers_Map_Item::operator= (char * value)
 Headers_Map_Item &
 Headers_Map_Item::operator= (char const * value)
 {
-  ACE_OS::free ((void *) this->value_);
+  ACE_OS::free (const_cast<char *> (this->value_));
   this->value_ = ACE_OS::strdup (value);
   return *this;
 }
@@ -219,8 +201,8 @@ Headers_Map_Item::operator= (char const * value)
 Headers_Map_Item &
 Headers_Map_Item::operator= (Headers_Map_Item const & mi)
 {
-  ACE_OS::free ((void *) this->value_);
-  ACE_OS::free ((void *) this->header_);
+  ACE_OS::free (const_cast<char *> (this->value_));
+  ACE_OS::free (const_cast<char *> (this->header_));
   this->header_ = ACE_OS::strdup (mi.header_);
   this->value_ = (mi.value_ ? ACE_OS::strdup (mi.value_) : nullptr);
   return *this;
@@ -284,7 +266,8 @@ Headers_Map::find (char const * const header) const
 
   mutable_this->garbage_.header_ = header;
 #if 0
-  Headers_Map_Item *mi_ptr = static_cast<Headers_Map_Item *> (ACE_OS::bsearch (std::addressof (this->garbage_),
+  Headers_Map_Item *mi_ptr = static_cast<Headers_Map_Item *> (
+    ACE_OS::bsearch (std::addressof (this->garbage_),
                      this->map_,
                      this->num_headers_,
                      sizeof (Headers_Map_Item),
@@ -309,7 +292,7 @@ Headers_Map::find (char const * const header) const
   Headers_Map_Item *mi_ptr = mutable_this->map_ + i;
   if (Headers_Map::compare (std::addressof (this->garbage_), mi_ptr) != 0)
   {
-    mi_ptr = 0;
+    mi_ptr = nullptr;
   }
 #endif
 
@@ -324,8 +307,8 @@ Headers_Map::place (char const *const header)
   this->garbage_.header_ = ACE_OS::strdup (header);
 
   int i = this->num_headers_++;
-  ACE_OS::free ((void *) this->map_[i].header_);
-  ACE_OS::free ((void *) this->map_[i].value_);
+  ACE_OS::free (const_cast<char *> (this->map_[i].header_));
+  ACE_OS::free (const_cast<char *> (this->map_[i].value_));
   this->map_[i].header_ = nullptr;
   this->map_[i].value_ = nullptr;
   Headers_Map_Item temp_item;
@@ -343,7 +326,7 @@ Headers_Map::place (char const *const header)
       this->map_[i - 1].header_ = nullptr;
       this->map_[i - 1].value_ = nullptr;
 
-      i--;
+      --i;
     }
 
   this->map_[i].header_ = this->garbage_.header_;
@@ -358,11 +341,11 @@ int
 Headers_Map::compare (void const *item1,
                       void const *item2)
 {
-  Headers_Map_Item *a, *b;
+  Headers_Map_Item const *a, *b;
   int result;
 
-  a = (Headers_Map_Item *) item1;
-  b = (Headers_Map_Item *) item2;
+  a = static_cast<Headers_Map_Item const *> (item1);
+  b = static_cast<Headers_Map_Item const *> (item2);
 
   if (a->header_ == nullptr || b->header_ == nullptr)
     {

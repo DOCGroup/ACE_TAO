@@ -34,6 +34,11 @@ public:
   TAO_Notify_Timer_Queue ();
   ~TAO_Notify_Timer_Queue () override;
 
+  TAO_Notify_Timer_Queue (TAO_Notify_Timer_Queue const &) = delete;
+  TAO_Notify_Timer_Queue (TAO_Notify_Timer_Queue &&) = delete;
+  TAO_Notify_Timer_Queue &operator= (TAO_Notify_Timer_Queue const &) = delete;
+  TAO_Notify_Timer_Queue &operator= (TAO_Notify_Timer_Queue &&) = delete;
+
   /// Schedule a timer
   long schedule_timer (ACE_Event_Handler *handler,
                                ACE_Time_Value const &delay_time,

@@ -208,7 +208,7 @@ ACE_TS_Server_Handler::recv_request ()
 
   // Since Time_Request messages are fixed size, read the entire
   // message in one go.
-  ssize_t const n = this->peer ().recv ((void *) std::addressof (this->time_request_), bytes_expected);
+  ssize_t const n = this->peer ().recv (std::addressof (this->time_request_), bytes_expected);
   if (n != bytes_expected)
     {
       switch (n)
@@ -219,7 +219,7 @@ ACE_TS_Server_Handler::recv_request ()
           ACE_FALLTHROUGH;
         default:
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p got %d bytes, expected %d bytes\n"),
+                      ACE_TEXT ("%p got %b bytes, expected %b bytes\n"),
                       ACE_TEXT ("recv failed"),
                       n,
                       bytes_expected));

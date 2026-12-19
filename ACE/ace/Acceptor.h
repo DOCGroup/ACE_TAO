@@ -171,9 +171,11 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  // = The following three methods define the Acceptor's strategies
-  // for creating, accepting, and activating SVC_HANDLER's,
-  // respectively.
+  /** @name Acceptor strategy bridge methods
+   * These methods define how the Acceptor creates, accepts, and activates
+   * SVC_HANDLER instances.
+   */
+  /// @{
 
   /**
    * Bridge method for creating a SVC_HANDLER.  The default is to
@@ -203,6 +205,10 @@ protected:
    * multi-processing).
    */
   virtual int activate_svc_handler (SVC_HANDLER *svc_handler);
+  /// @}
+
+  /// @name Demultiplexing hooks
+  /// @{
 
   /// @name Demultiplexing hooks
   /// @{
@@ -281,18 +287,19 @@ class ACE_Strategy_Acceptor
   : public ACE_Acceptor <SVC_HANDLER, PEER_ACCEPTOR>
 {
 public:
-  // Useful STL-style traits.
+  /// @name Strategy types
+  /// @{
   using creation_strategy_type = ACE_Creation_Strategy<SVC_HANDLER>;
   using accept_strategy_type = ACE_Accept_Strategy<SVC_HANDLER, PEER_ACCEPTOR>;
   using concurrency_strategy_type = ACE_Concurrency_Strategy<SVC_HANDLER>;
   using scheduling_strategy_type = ACE_Scheduling_Strategy<SVC_HANDLER>;
   using base_type = ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>;
 
-  // = Define some useful (old style) traits.
   using CREATION_STRATEGY = ACE_Creation_Strategy<SVC_HANDLER>;
   using ACCEPT_STRATEGY = ACE_Accept_Strategy<SVC_HANDLER, PEER_ACCEPTOR>;
   using CONCURRENCY_STRATEGY = ACE_Concurrency_Strategy<SVC_HANDLER>;
   using SCHEDULING_STRATEGY = ACE_Scheduling_Strategy<SVC_HANDLER>;
+  /// @}
 
   ACE_Strategy_Acceptor (ACE_TCHAR const service_name[] = nullptr,
                          ACE_TCHAR const service_description[] = nullptr,
@@ -409,9 +416,11 @@ protected:
   /// Default version returns address info in {buf}.
   int info (ACE_TCHAR **buf, size_t) const override;
 
-  // = The following three methods define the {Acceptor}'s strategies
-  // for creating, accepting, and activating {SVC_HANDLER}'s,
-  // respectively.
+  /** @name Strategy bridge methods
+   * These methods define how the Acceptor creates, accepts, and activates
+   * SVC_HANDLER instances.
+   */
+  /// @{
 
   /**
    * Bridge method for creating a {SVC_HANDLER}.  The strategy for
@@ -443,6 +452,10 @@ protected:
    * multi-processing).
    */
   int activate_svc_handler (SVC_HANDLER *svc_handler) override;
+  /// @}
+
+  /// @name Demultiplexing hooks
+  /// @{
 
   /// @name Demultiplexing hooks
   /// @{
@@ -455,10 +468,10 @@ protected:
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
   /// @}
 
-  // = These data members are "logically private" but are put in the
-  // protected part in case subclasses want to access them.
-
-  // = Strategy objects.
+  /** @name Strategy objects
+   * These members are logically private but protected for subclass access.
+   */
+  /// @{
 
   /// Creation strategy for an Acceptor.
   CREATION_STRATEGY *creation_strategy_ {};
@@ -487,8 +500,10 @@ protected:
   /// true if {Acceptor} created the scheduling strategy and thus should
   /// delete it, else false.
   bool delete_scheduling_strategy_ {};
+  /// @}
 
-  // = Service information objects.
+  /// @name Service information
+  /// @{
 
   /// Name of the service.
   ACE_TCHAR *service_name_ {};
@@ -499,6 +514,7 @@ protected:
   /// Address that the {Strategy_Acceptor} uses to listen for
   /// connections.
   typename PEER_ACCEPTOR::PEER_ADDR service_addr_;
+  /// @}
 };
 
 /**
@@ -569,7 +585,9 @@ public:
   /// Close down the {Oneshot_Acceptor}.
   ~ACE_Oneshot_Acceptor () override;
 
-  // = Explicit factory operation.
+  /// @name Explicit factory operation
+  /// @{
+
   /// Create a {SVC_HANDLER}, accept the connection into the
   /// {SVC_HANDLER}, and activate the {SVC_HANDLER}.
   virtual int accept (SVC_HANDLER * = nullptr,
@@ -577,6 +595,7 @@ public:
                       ACE_Synch_Options const &synch_options = ACE_Synch_Options::defaults,
                       bool restart = true,
                       bool reset_new_handle = false);
+  /// @}
 
   /// Cancel a oneshot acceptor that was started asynchronously.
   virtual int cancel ();

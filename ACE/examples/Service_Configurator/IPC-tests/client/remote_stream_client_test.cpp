@@ -11,18 +11,19 @@
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 #include "ace/Truncate.h"
+#include <string>
 
 // Name of the program.
-static ACE_TCHAR const *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // Port number to use.
-static u_short port_number = ACE_DEFAULT_SERVER_PORT;
+static u_short port_number { ACE_DEFAULT_SERVER_PORT };
 
 // Name of remote host.
-static ACE_TCHAR const *host_name = ACE_DEFAULT_SERVER_HOST;
+static ACE_TCHAR const *host_name { ACE_DEFAULT_SERVER_HOST };
 
 // Name of file to send.
-static ACE_TCHAR const *file_name = ACE_TEXT("./remote_data");
+static ACE_TCHAR const *file_name { ACE_TEXT ("./remote_data") };
 
 static void
 print_usage_and_die ()
@@ -40,7 +41,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("f:h:p:"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
+    {
+      switch (c)
       {
       case 'f':
         file_name = get_opt.opt_arg ();
@@ -55,6 +57,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         print_usage_and_die ();
         break;
       }
+    }
 }
 
 int
@@ -77,13 +80,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // First send the name of the file as a datagram.
 
+  std::string file_name_bytes (ACE_TEXT_ALWAYS_CHAR (file_name));
+  char file_name_prefix[] = "filename: ";
   iovec iov[2] {};
 
-  iov[0].iov_base = (char *) "filename: ";
+  iov[0].iov_base = file_name_prefix;
   iov[0].iov_len  = 11;
-  iov[1].iov_base = (char *) file_name;
+  iov[1].iov_base = file_name_bytes.data ();
   iov[1].iov_len  =
-    ACE_Utils::truncate_cast<u_long> (ACE_OS::strlen (file_name));
+    ACE_Utils::truncate_cast<u_long> (file_name_bytes.size ());
 
   if (dc.send (iov, 2) == -1)
     {

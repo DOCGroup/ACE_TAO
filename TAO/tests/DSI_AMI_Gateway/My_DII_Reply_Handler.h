@@ -7,13 +7,10 @@
 class My_DII_Reply_Handler : public virtual TAO_DII_Reply_Handler,
                              public virtual Messaging::ReplyHandler
 {
-  //    Used to handle replies from the server and to complete the
-  //    call back to the client.
-  //
 public:
   My_DII_Reply_Handler (TAO_AMH_DSI_Response_Handler_ptr rph,
                         CORBA::ORB_var orb);
-  ~My_DII_Reply_Handler () override;
+  ~My_DII_Reply_Handler () override = default;
   My_DII_Reply_Handler (My_DII_Reply_Handler const &) = delete;
   My_DII_Reply_Handler (My_DII_Reply_Handler &&) = delete;
   My_DII_Reply_Handler &operator= (My_DII_Reply_Handler const &) = delete;
@@ -25,6 +22,6 @@ public:
                      CORBA::ULong reply_status) override;
 
 private:
-  TAO_AMH_DSI_Response_Handler_var response_handler_;
-  CORBA::ORB_var orb_;
+  TAO_AMH_DSI_Response_Handler_var const response_handler_;
+  CORBA::ORB_var const orb_;
 };

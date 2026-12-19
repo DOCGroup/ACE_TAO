@@ -12,6 +12,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/ORB_Core_TSS_Resources.h"
 #include "tao/PortableInterceptorC.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -30,9 +31,9 @@ namespace TAO
       {
         TAO_ClientRequestInfo ri (std::addressof (invocation));
 
-        for (size_t i = 0 ; i < this->interceptor_list_.size (); ++i)
+        for (size_t i {}; i < this->interceptor_list_.size (); ++i)
           {
-            ClientRequestInterceptor_List::RegisteredInterceptor& registered =
+            ClientRequestInterceptor_List::RegisteredInterceptor const &registered =
               this->interceptor_list_.registered_interceptor (i);
 
             if (registered.details_.should_be_processed (is_remote_request))
@@ -68,7 +69,7 @@ namespace TAO
 
     // Unwind the stack.
     size_t const len = invocation.stack_size ();
-    for (size_t i = 0; i < len; ++i)
+    for (size_t i {}; i < len; ++i)
       {
         // Pop the interceptor off of the flow stack before it is
         // invoked.  This is necessary to prevent an interceptor already
@@ -76,7 +77,7 @@ namespace TAO
         // invoked in another "ending" interception point.
         --invocation.stack_size ();
 
-        ClientRequestInterceptor_List::RegisteredInterceptor& registered =
+        ClientRequestInterceptor_List::RegisteredInterceptor const &registered =
           this->interceptor_list_.registered_interceptor (
             invocation.stack_size ());
 
@@ -108,7 +109,7 @@ namespace TAO
 
         // Unwind the flow stack.
         size_t const len = invocation.stack_size ();
-        for (size_t i = 0; i < len; ++i)
+        for (size_t i {}; i < len; ++i)
           {
             // Pop the interceptor off of the flow stack before it is
             // invoked.  This is necessary to prevent an interceptor
@@ -116,7 +117,7 @@ namespace TAO
             // being invoked in another "ending" interception point.
             --invocation.stack_size ();
 
-            ClientRequestInterceptor_List::RegisteredInterceptor& registered =
+            ClientRequestInterceptor_List::RegisteredInterceptor const &registered =
               this->interceptor_list_.registered_interceptor (
                 invocation.stack_size ());
 
@@ -146,7 +147,7 @@ namespace TAO
 
         this->receive_exception (invocation);
 
-        PortableInterceptor::ReplyStatus status =
+        PortableInterceptor::ReplyStatus const status =
           this->pi_reply_status (invocation);
 
         // Only re-throw the exception if it hasn't been transformed by
@@ -178,17 +179,17 @@ namespace TAO
 
         // Unwind the stack.
         size_t const len = invocation.stack_size ();
-        for (size_t i = 0; i < len; ++i)
-        {
+        for (size_t i {}; i < len; ++i)
+          {
             // Pop the interceptor off of the flow stack before it is
             // invoked.  This is necessary to prevent an interceptor
             // already invoked in this "ending" interception point from
             // being invoked in another "ending" interception point.
             --invocation.stack_size ();
 
-          ClientRequestInterceptor_List::RegisteredInterceptor& registered =
-            this->interceptor_list_.registered_interceptor (
-              invocation.stack_size ());
+            ClientRequestInterceptor_List::RegisteredInterceptor const &registered =
+              this->interceptor_list_.registered_interceptor (
+                invocation.stack_size ());
 
             if (registered.details_.should_be_processed (is_remote_request))
               {
@@ -216,7 +217,7 @@ namespace TAO
 
         this->receive_exception (invocation);
 
-        PortableInterceptor::ReplyStatus status =
+        PortableInterceptor::ReplyStatus const status =
           this->pi_reply_status (invocation);
 
         // Only re-throw the exception if it hasn't been transformed by

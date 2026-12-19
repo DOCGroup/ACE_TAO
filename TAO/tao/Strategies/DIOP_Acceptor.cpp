@@ -10,8 +10,6 @@
 #include "tao/Codeset_Manager.h"
 #include "tao/CDR.h"
 
-#include "ace/OS_NS_string.h"
-
 #if !defined(__ACE_INLINE__)
 #include "tao/Strategies/DIOP_Acceptor.inl"
 #endif /* __ACE_INLINE__ */
@@ -20,6 +18,7 @@
 #include <cstring>
 #include <memory>
 #include <algorithm>
+#include <cstdlib>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -40,18 +39,14 @@ TAO_DIOP_Acceptor::~TAO_DIOP_Acceptor ()
   // strategies.
   this->close ();
 
-  delete [] this->addrs_;
-
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  if (this->hosts_ != nullptr)
     {
-      CORBA::string_free (this->hosts_[i]);
+      for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
+        {
+          CORBA::string_free (this->hosts_[i]);
+        }
     }
-
-  delete [] this->hosts_;
 }
-
-// TODO =
-//    2) For V1.[1,2] there are tagged components
 
 int
 TAO_DIOP_Acceptor::create_profile (TAO::ObjectKey const & object_key,
@@ -91,7 +86,7 @@ TAO_DIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   }
 
   // Create a profile for each acceptor endpoint.
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
     {
       // Skip if the host name
       if (i > 0
@@ -149,7 +144,7 @@ TAO_DIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   TAO_DIOP_Profile *diop_profile {};
 
   // First see if <mprofile> already contains a DIOP profile.
-  for (TAO_PHandle i = 0; i != mprofile.profile_count (); ++i)
+  for (TAO_PHandle i {}; i != mprofile.profile_count (); ++i)
     {
       TAO_Profile *pfile = mprofile.get_profile (i);
       if (pfile->tag () == TAO_TAG_DIOP_PROFILE)
@@ -219,7 +214,7 @@ TAO_DIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_DIOP_Endpoint const *endp =
@@ -228,10 +223,10 @@ TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
     {
-      return 0;
+      return false;
     }
 
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
     {
       // compare the port and host name.  Please do *NOT* optimize
       // this code by comparing the IP address instead.  That would
@@ -241,10 +236,12 @@ TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       //
       if (endp->port () == this->addrs_[i].get_port_number ()
           && std::strcmp (endp->host (), this->hosts_[i]) == 0)
-        return 1;  // Collocated
+      {
+        return true;  // Collocated
+      }
     }
 
-  return 0;  // Not collocated
+  return false;  // Not collocated
 }
 
 int
@@ -349,13 +346,17 @@ TAO_DIOP_Acceptor::open (TAO_ORB_Core *orb_core,
 
   this->endpoint_count_ = 1;  // Only one hostname to store
 
-  ACE_NEW_RETURN (this->addrs_,
+  ACE_INET_Addr *addrs {};
+  ACE_NEW_RETURN (addrs,
                   ACE_INET_Addr[this->endpoint_count_],
                   -1);
+  this->addrs_.reset (addrs);
 
-  ACE_NEW_RETURN (this->hosts_,
+  char **hosts {};
+  ACE_NEW_RETURN (hosts,
                   char *[this->endpoint_count_],
                   -1);
+  this->hosts_.reset (hosts);
 
   this->hosts_[0] = nullptr;
 
@@ -438,7 +439,7 @@ TAO_DIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
 
   ACE_INET_Addr a(addr);
   bool found_a_port {};
-  for (ACE_UINT32 p = requested_port; p <= last_port; p++)
+  for (ACE_UINT32 p = requested_port; p <= last_port; ++p)
     {
       ACE_NEW_RETURN (this->connection_handler_,
                       TAO_DIOP_Connection_Handler (this->orb_core_),
@@ -512,7 +513,7 @@ TAO_DIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
   // the same port.  This is how a wildcard socket bind() is supposed
   // to work.
   unsigned short const port = address.get_port_number ();
-  for (CORBA::ULong j = 0; j < this->endpoint_count_; ++j)
+  for (CORBA::ULong j {}; j < this->endpoint_count_; ++j)
     {
       this->addrs_[j].set_port_number (port, 1);
     }
@@ -521,7 +522,7 @@ TAO_DIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
 
   if (TAO_debug_level > 5)
     {
-      for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+      for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) - DIOP_Acceptor::open_i, ")
@@ -587,7 +588,7 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
                                   int *def_type)
 {
   {
-    ACE_INET_Addr tmp;
+    ACE_INET_Addr const tmp;
     addr.set (tmp);
     specified_hostname.clear();
   }
@@ -598,7 +599,9 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
   bool host_defaulted = port_separator_loc == address;
   bool ipv6_in_host {};
   if (def_type)
-    *def_type = AF_UNSPEC;
+    {
+      *def_type = AF_UNSPEC;
+    }
 
 #if defined (ACE_HAS_IPV6)
   // Check if this is a (possibly) IPv6 supporting profile containing a
@@ -633,13 +636,17 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
           host_defaulted = (cp_pos == address+1) ||
             (cp_pos == address+3 && address[1] == ':' && address[2] == ':');
           if (cp_pos[1] == ':')    // Look for a port
-            port_separator_loc = cp_pos + 1;
+            {
+              port_separator_loc = cp_pos + 1;
+            }
           else
             {
               port_separator_loc = nullptr;
             }
           if (def_type)
-            *def_type = AF_INET6;
+            {
+              *def_type = AF_INET6;
+            }
 
           std::memcpy (tmp_host, address + 1, len);
           tmp_host[len] = '\0';
@@ -663,7 +670,14 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
             tmp_host[len] = '\0';
           }
         else
-          ACE_OS::strcpy (tmp_host, address);
+        {
+          size_t const len = std::strlen (address);
+          if (len >= sizeof (tmp_host))
+            {
+              return -1;
+            }
+          std::memcpy (tmp_host, address, len + 1);
+        }
       }
 
   if (!ipv6_in_host && !host_defaulted)
@@ -675,7 +689,9 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
       this->default_address_.set (addr);
       host_defaulted = addr.is_any ();
       if (def_type)
-        *def_type = AF_INET;
+        {
+          *def_type = AF_INET;
+        }
     }
 
   if (host_defaulted)
@@ -685,7 +701,7 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
       if (port_separator_loc != nullptr)
         {
           portno =
-            static_cast<u_short> (ACE_OS::atoi (port_separator_loc +
+            static_cast<u_short> (std::atoi (port_separator_loc +
                                                 sizeof (':')));
         }
       this->default_address_.set_port_number (portno);
@@ -791,9 +807,11 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   ACE_INET_Addr *if_addrs {};
   size_t if_cnt {};
 
-  if (ACE::get_ip_interfaces (if_cnt,
-                              if_addrs) != 0
-      && errno != ENOTSUP)
+  int const interface_result = ACE::get_ip_interfaces (if_cnt, if_addrs);
+  // The instantiation for this template is in tao/DIOP_Connector.cpp.
+  std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs (if_addrs);
+
+  if (interface_result != 0 && errno != ENOTSUP)
     {
       // In the case where errno == ENOTSUP, if_cnt and if_addrs will
       // not be modified, and will each remain equal to zero.  This
@@ -811,20 +829,25 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
         }
 
       if_cnt = 1; // Force the network interface count to be one.
-      delete [] if_addrs;
-      ACE_NEW_RETURN (if_addrs,
+      safe_if_addrs.reset ();
+      ACE_INET_Addr *default_if_addrs {};
+      ACE_NEW_RETURN (default_if_addrs,
                       ACE_INET_Addr[if_cnt],
                       -1);
+      safe_if_addrs.reset (default_if_addrs);
+      if_addrs = safe_if_addrs.get ();
     }
 
   // Scan for the loopback interface since it shouldn't be included in
   // the list of cached hostnames unless it is the only interface.
   size_t lo_cnt {};  // Loopback interface count
-  for (size_t j = 0; j < if_cnt; ++j)
-    if (if_addrs[j].is_loopback ())
-      {
-        lo_cnt++;
-      }
+  for (size_t j {}; j < if_cnt; ++j)
+    {
+      if (if_addrs[j].is_loopback ())
+        {
+          ++lo_cnt;
+        }
+    }
 
 #if defined (ACE_HAS_IPV6)
   size_t ipv4_cnt {};
@@ -833,29 +856,29 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   bool ipv6_non_ll {};
   // Scan for IPv4 interfaces since these should not be included
   // when IPv6-only is selected.
-  for (size_t j = 0; j < if_cnt; ++j)
-    if (if_addrs[j].get_type () != AF_INET6 ||
-        if_addrs[j].is_ipv4_mapped_ipv6 ())
-      {
-        ++ipv4_cnt;
-        if (if_addrs[j].is_loopback ())
-          ++ipv4_lo_cnt;  // keep track of IPv4 loopback ifs
-      }
-    else if (!if_addrs[j].is_linklocal () &&
-             !if_addrs[j].is_loopback())
-      {
-        ipv6_non_ll = true; // we have at least 1 non-local IPv6 if
-      }
-    else if (!orb_core->orb_params ()->use_ipv6_link_local () &&
-             if_addrs[j].is_linklocal ())
-      {
-        ++ipv6_ll;  // count link local addrs to exclude them afterwards
-      }
+  for (size_t j {}; j < if_cnt; ++j)
+    {
+      if (if_addrs[j].get_type () != AF_INET6 ||
+          if_addrs[j].is_ipv4_mapped_ipv6 ())
+        {
+          ++ipv4_cnt;
+          if (if_addrs[j].is_loopback ())
+            {
+              ++ipv4_lo_cnt;  // keep track of IPv4 loopback ifs
+            }
+        }
+      else if (!if_addrs[j].is_linklocal () &&
+               !if_addrs[j].is_loopback())
+        {
+          ipv6_non_ll = true; // we have at least 1 non-local IPv6 if
+        }
+      else if (!orb_core->orb_params ()->use_ipv6_link_local () &&
+               if_addrs[j].is_linklocal ())
+        {
+          ++ipv6_ll;  // count link local addrs to exclude them afterwards
+        }
+    }
 #endif /* ACE_HAS_IPV6 */
-
-  // The instantiation for this template is in
-  // tao/DIOP_Connector.cpp.
-  std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs (if_addrs);
 
 #if defined (ACE_HAS_IPV6)
   bool ipv4_only = def_type == AF_INET;
@@ -876,8 +899,10 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
   // exclude it from the list.
   bool ignore_lo;
   if (ipv6_only)
-    // only exclude loopback if non-local if exists
-    ignore_lo = ipv6_non_ll;
+    {
+      // only exclude loopback if non-local if exists
+      ignore_lo = ipv6_non_ll;
+    }
   else if (ipv4_only)
     {
       ignore_lo = ipv4_cnt != ipv4_lo_cnt;
@@ -946,22 +971,26 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
       return -1;
     }
 
-  ACE_NEW_RETURN (this->addrs_,
+  ACE_INET_Addr *addrs {};
+  ACE_NEW_RETURN (addrs,
                   ACE_INET_Addr[this->endpoint_count_],
                   -1);
+  this->addrs_.reset (addrs);
 
-  ACE_NEW_RETURN (this->hosts_,
+  char **hosts {};
+  ACE_NEW_RETURN (hosts,
                   char *[this->endpoint_count_],
                   -1);
+  this->hosts_.reset (hosts);
 
-  ACE_OS::memset (this->hosts_, 0, sizeof (char*) * this->endpoint_count_);
+  std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
 
   // The number of hosts/interfaces we want to cache may not be the
   // same as the number of detected interfaces so keep a separate
   // count.
   size_t host_cnt {};
 
-  for (size_t i = 0; i < if_cnt; ++i)
+  for (size_t i {}; i < if_cnt; ++i)
     {
 #if defined (ACE_HAS_IPV6)
       // Ignore any loopback interface if there are other
@@ -1020,7 +1049,7 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
           return -1;
         }
 
-      host_cnt++;
+      ++host_cnt;
     }
 
   return 0;
@@ -1093,7 +1122,9 @@ int
 TAO_DIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    return 0;  // No options to parse.  Not a problem.
+    {
+      return 0;  // No options to parse.  Not a problem.
+    }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -1110,11 +1141,13 @@ TAO_DIOP_Acceptor::parse_options (char const *str)
 
   // Only check for endpoints after the protocol specification and
   // before the object key.
-  for (size_t i = 0; i < len; ++i)
-    if (options[i] == option_delimiter)
-      {
-        ++option_count;
-      }
+  for (size_t i {}; i < len; ++i)
+    {
+      if (options[i] == option_delimiter)
+        {
+          ++option_count;
+        }
+    }
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
@@ -1124,10 +1157,10 @@ TAO_DIOP_Acceptor::parse_options (char const *str)
   //    `option1=foo'
   //    `option2=bar'
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
 
-  for (CORBA::ULong j = 0; j < option_count;)
+  for (CORBA::ULong j {}; j < option_count;)
     {
       if (j < option_count - 1)
         {
@@ -1184,7 +1217,7 @@ TAO_DIOP_Acceptor::parse_options (char const *str)
             }
           else if (name == "portspan")
             {
-              int const range = ACE_OS::atoi (value.c_str ());
+              int const range = std::atoi (value.c_str ());
               // @@ What's the lower bound on the range?  zero, or one?
               if (range < 1 || range > ACE_MAX_DEFAULT_PORT)
                 {

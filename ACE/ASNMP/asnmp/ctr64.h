@@ -38,12 +38,10 @@ class ASNMP_Export Counter64 : public  SnmpSyntax
 public:
   Counter64 (ACE_UINT64 llw = 0);
 
-  /// constructor with values
   Counter64 (unsigned long hiparm, unsigned long loparm);
   Counter64 (Counter64 const &ctr64);
 
-  /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-  ~Counter64() override;
+  ~Counter64 () override = default;
 
   /// syntax type
   SmiUINT32 get_syntax() override;
@@ -61,13 +59,13 @@ public:
   unsigned long low() const;
 
   /// set the high part
-  void set_high( const unsigned long h);
+  void set_high (unsigned long h);
 
   /// set the low part
-  void set_low( const unsigned long l);
+  void set_low (unsigned long l);
 
   /// overloaded assignment
-  Counter64& operator=( const ACE_UINT64 rhs);
+  Counter64 &operator= (ACE_UINT64 rhs);
 
   /// overloaded assignment
   Counter64 &operator= (Counter64 const &rhs);
@@ -85,7 +83,7 @@ public:
   int valid() const override;
 
   /// otherwise, behave like an ACE_UINT64
-  operator ACE_UINT64();
+  operator ACE_UINT64() const;
 
 protected:
   char output_buffer[CTR64OUTBUF] {};

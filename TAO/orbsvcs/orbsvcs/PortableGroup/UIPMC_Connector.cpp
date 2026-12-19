@@ -13,6 +13,8 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/OS_NS_sys_socket.h"
+#include <cstring>
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -49,8 +51,8 @@ TAO_UIPMC_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
     return -1;
   }
 
-  TAO_UIPMC_Endpoint *uipmc_endpoint =
-    dynamic_cast<TAO_UIPMC_Endpoint *> (endpoint);
+  TAO_UIPMC_Endpoint const *uipmc_endpoint =
+    dynamic_cast<TAO_UIPMC_Endpoint const *> (endpoint);
 
   if (uipmc_endpoint == nullptr)
   {
@@ -161,20 +163,21 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
       if (retval == 0)
         {
 #if defined (ACE_HAS_IPV6)
-          const ACE_TCHAR* prefer_if =
-            ACE_TEXT_CHAR_TO_TCHAR (uipmc_endpoint->preferred_if());
-          if (prefer_if && ACE_OS::strlen(prefer_if))
+          char const *const preferred_if = uipmc_endpoint->preferred_if ();
+          if (preferred_if != nullptr && preferred_if[0] != '\0')
             {
-              if (svc_handler->peer ().set_nic(prefer_if, AF_INET6))
+              std::basic_string<ACE_TCHAR> const prefer_if (
+                ACE_TEXT_CHAR_TO_TCHAR (preferred_if));
+              if (svc_handler->peer ().set_nic (prefer_if.c_str (), AF_INET6))
                 {
                   if (TAO_debug_level > 0)
                     {
-                        ORBSVCS_ERROR ((LM_ERROR,
-                            "TAO (%P|%t) - UIPMC_Connector::make_connection, "
-                            "connection to <%C:%u> - failed to set requested local network interface <%s>\n",
-                             uipmc_endpoint->host (),
-                             uipmc_endpoint->port (),
-                             prefer_if));
+                      ORBSVCS_ERROR ((LM_ERROR,
+                                      ACE_TEXT ("TAO (%P|%t) - UIPMC_Connector::make_connection, ")
+                                      ACE_TEXT ("connection to <%C:%u> - failed to set requested local network interface <%s>\n"),
+                                      uipmc_endpoint->host (),
+                                      uipmc_endpoint->port (),
+                                      prefer_if.c_str ()));
                     }
                   retval = -1;
                 }
@@ -188,7 +191,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
              {
                 ORBSVCS_ERROR ((LM_ERROR,
                             "TAO (%P|%t) - UIPMC_Connector::make_connection, "
-                            "connection to <%C:%u> from interface <%s> failed (%p)\n",
+                            "connection to <%C:%u> from interface <%C> failed (%p)\n",
                              uipmc_endpoint->host (),
                              uipmc_endpoint->port (),
                              uipmc_endpoint->is_preferred_network () ? uipmc_endpoint->preferred_network () : "ANY",
@@ -326,13 +329,21 @@ int
 TAO_UIPMC_Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
-  if (!endpoint || !*endpoint)
-    return -1;  // Failure
+  if (endpoint == nullptr || *endpoint == '\0')
+    {
+      return -1;  // Failure
+    }
 
-  static char const protocol[] = "miop";
-  static size_t const len = sizeof (protocol) - 1;
+  static constexpr char protocol[] = "miop";
+  size_t const len = sizeof (protocol) - 1;
 
-  size_t const slot = ACE_OS::strchr (endpoint, ':') - endpoint;
+  char const * const separator = std::strchr (endpoint, ':');
+  if (separator == nullptr)
+  {
+    return -1;
+  }
+
+  size_t const slot = separator - endpoint;
 
   // Check for the proper prefix in the IOR.  If the proper prefix
   // isn't in the IOR then it is not an IOR we can use.

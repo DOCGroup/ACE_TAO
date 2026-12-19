@@ -89,7 +89,7 @@ Svc_Handler::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %H\n"),
-              this,
+              static_cast<void *> (this),
               this->peer ().get_handle ()));
   // Enable non-blocking I/O.
   if (this->peer ().enable (ACE_NONBLOCK) == -1)
@@ -107,7 +107,7 @@ Svc_Handler::recycle (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) recycling Svc_Handler %@ with handle %H\n"),
-              this,
+              static_cast<void *> (this),
               this->peer ().get_handle ()));
   return 0;
 }
@@ -117,13 +117,15 @@ Svc_Handler::send_data ()
 {
   // Send data to server.
 
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
-    if (this->peer ().send_n (c, 1) == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("send_n")));
-      }
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
+    {
+      if (this->peer ().send_n (c, 1) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("send_n")));
+        }
+    }
 }
 
 void
@@ -132,8 +134,15 @@ Svc_Handler::recv_data ()
   ACE_SOCK_Stream &new_stream = this->peer ();
 
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (new_stream.get_handle ());
-
+  ACE_HANDLE const handle = new_stream.get_handle ();
+  if (handle_set.set_bit_checked (handle) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      new_stream.close ();
+      return;
+    }
   char const *t = ACE_ALPHABET;
 
   // Read data from client (terminate on error).
@@ -142,10 +151,31 @@ Svc_Handler::recv_data ()
     {
       // Since we're in non-blocking mode we need to use <select> to
       // avoid busy waiting.
-      if (ACE_OS::select (handle_set.select_width (), handle_set) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("select")));
+      int const select_width = handle_set.select_width ();
+      int result;
+      do
+        {
+          handle_set.reset ();
+          if (handle_set.set_bit_checked (handle) == -1)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) %p\n"),
+                          ACE_TEXT ("set_bit_checked")));
+              new_stream.close ();
+              return;
+            }
+          result = ACE_OS::select (select_width, handle_set);
+        }
+      while (result == -1 && errno == EINTR);
+
+      if (result == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("select")));
+          new_stream.close ();
+          return;
+        }
       else
         {
           char c;
@@ -163,7 +193,7 @@ Svc_Handler::recv_data ()
                 }
               else
               {
-                t++;
+                ++t;
               }
             }
 
@@ -191,9 +221,13 @@ Svc_Handler::recv_data ()
                               ACE_TEXT ("(%P|%t) no input available, going back to reading\n")));
                 }
               else
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%P|%t) %p\n"),
-                            ACE_TEXT ("recv_n")));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%P|%t) %p\n"),
+                              ACE_TEXT ("recv_n")));
+                  new_stream.close ();
+                  return;
+                }
             }
         }
     }
@@ -218,7 +252,7 @@ Svc_Handler::idle (u_long flags)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) idling Svc_Handler %@ with handle %H\n"),
-              this,
+              static_cast<void *> (this),
               this->peer ().get_handle ()));
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::idle (flags);
 }
@@ -320,7 +354,7 @@ cached_connect (STRAT_CONNECTOR &con,
 {
   Svc_Handler *svc_handler {};
 
-  for (int i = 0; i < n_client_iterations; i++)
+  for (int i = 0; i < n_client_iterations; ++i)
     {
       // Perform a blocking connect to the server using the Strategy
       // Connector with a connection caching strategy.  Since we are
@@ -389,7 +423,7 @@ client_connections (void *arg)
 ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
   ACE_INET_Addr server_addr (remote_addr->get_port_number (),
                              ACE_DEFAULT_SERVER_HOST);
   CONNECTOR connector;
@@ -418,8 +452,8 @@ client (void *arg)
 
   if (client_manager.spawn_n
       (n_threads,
-       (ACE_THR_FUNC) client_connections,
-       (void *) &info,
+       client_connections,
+       &info,
        THR_NEW_LWP) == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -444,7 +478,7 @@ server (void *arg)
 {
 #if defined (VXWORKS)
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) server stack size is %u\n"),
+              ACE_TEXT ("(%P|%t) server stack size is %B\n"),
               ACE_OS::thr_min_stack ()));
 #endif /* VXWORKS */
 
@@ -470,7 +504,7 @@ server (void *arg)
                                      &cli_addr,
                                      options);
 #else  /* ! ACE_LACKS_FORK */
-      int result = acceptor->accept (svc_handler,
+      int const result = acceptor->accept (svc_handler,
                                      &cli_addr);
       ACE_UNUSED_ARG (options);
 #endif /* ! ACE_LACKS_FORK */
@@ -489,10 +523,12 @@ server (void *arg)
               return ACE_THR_FUNC_RETURN_NULL;
             }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("(%P|%t) %p\n"),
-                               ACE_TEXT ("accept failed, shutting down")),
-                              0);
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) %p\n"),
+                          ACE_TEXT ("accept failed, shutting down")));
+              return ACE_THR_FUNC_RETURN_NULL;
+            }
         }
       // Use this rather than get_host_name() to properly adjust to the
       // charset width in use.
@@ -529,12 +565,12 @@ spawn_processes (ACCEPTOR *acceptor,
   ACE_NEW_RETURN (children_ptr,
                   pid_t[n_servers],
                   -1);
-  std::unique_ptr<pid_t[]> children (children_ptr);
+  std::unique_ptr<pid_t[]> const children (children_ptr);
   int i;
 
   // Spawn off a number of server processes all of which will listen
   // on the same port number for clients to connect.
-  for (i = 0; i < n_servers; i++)
+  for (i = 0; i < n_servers; ++i)
     {
       pid_t const pid = ACE_OS::fork (ACE_TEXT ("child"));
       switch (pid)
@@ -564,14 +600,16 @@ spawn_processes (ACCEPTOR *acceptor,
 
   client (static_cast<void *> (server_addr));
 
-  for (i = 0; i < n_servers; i++)
-    // Shutdown the servers.
-    if (ACE_OS::kill (children[i], SIGTERM) == -1)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p for %d\n"),
-                    ACE_TEXT ("kill"), children[i]));
-      }
+  for (i = 0; i < n_servers; ++i)
+    {
+      // Shutdown the servers.
+      if (ACE_OS::kill (children[i], SIGTERM) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p for %d\n"),
+                      ACE_TEXT ("kill"), children[i]));
+        }
+    }
 
   pid_t child;
 
@@ -625,7 +663,7 @@ spawn_threads (ACCEPTOR *acceptor,
     {
       ACE_NEW_RETURN (server_name[i], ACE_TCHAR[32], -1);
       ACE_OS::sprintf (server_name[i],
-                       ACE_TEXT ("server%u"),
+                       ACE_TEXT ("server%d"),
                        i);
       stack_size[i] = 40000;
       ACE_NEW_RETURN (stack[i], char[stack_size[i]], -1);
@@ -640,8 +678,8 @@ spawn_threads (ACCEPTOR *acceptor,
   if (ACE_Thread_Manager::instance ()->spawn_n
       (
        n_servers,
-       (ACE_THR_FUNC) server,
-       (void *) acceptor,
+       server,
+       acceptor,
        THR_NEW_LWP
        , ACE_DEFAULT_THREAD_PRIORITY
        , -1
@@ -662,8 +700,8 @@ spawn_threads (ACCEPTOR *acceptor,
                 1));
 
   if (ACE_Thread_Manager::instance ()->spawn
-      ((ACE_THR_FUNC) client,
-       (void *) server_addr,
+      (client,
+       server_addr,
        THR_NEW_LWP,
        0
 #if 0
@@ -684,8 +722,8 @@ spawn_threads (ACCEPTOR *acceptor,
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                                 max_wait.msec ()));
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
+                      max_wait.msec ()));
         }
       else
         {
@@ -719,19 +757,21 @@ run_main (int argc, ACE_TCHAR *argv[])
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("c:i:s:"));
   for (int c; (c = getopt ()) != -1; )
-    //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
-      {
-      case 'c':
-        n_clients = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'i':
-        n_client_iterations = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 's':
-        n_servers = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      }
+    {
+      //FUZZ: enable check_for_lack_ACE_OS
+      switch (c)
+        {
+        case 'c':
+          n_clients = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'i':
+          n_client_iterations = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 's':
+          n_servers = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        }
+    }
 
 #ifndef ACE_LACKS_ACCEPT
   // Acceptor

@@ -9,6 +9,8 @@
 
 #include "Push_Web_ServerS.h"
 
+#include <atomic>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -36,7 +38,7 @@ class Push_Iterator_Handler
 public:
   /// Constructor that creates a content iterator corresponding to the
   /// name of the file being retrieved from the web server.
-  Push_Iterator_Handler ();
+  Push_Iterator_Handler () = default;
   Push_Iterator_Handler (Push_Iterator_Handler const&) = delete;
   Push_Iterator_Handler (Push_Iterator_Handler&&) = delete;
   Push_Iterator_Handler& operator= (Push_Iterator_Handler const&) = delete;
@@ -48,14 +50,14 @@ public:
    * incremented when file retrieval begins, and decremented when file
    * retrieval completes.
    */
-  void run (int *request_count,
+  void run (std::atomic<int>& request_count,
             char const *pathname,
             Web_Server::Iterator_Factory_ptr factory);
 
 private:
   /// Destructor  (private to ensure that Iterator_Handler is allocated
   /// on the heap).
-  ~Push_Iterator_Handler () override;
+  ~Push_Iterator_Handler () override = default;
 
   /// AMI callback that is invoked when a response from the
   /// corresponding server method is received.
@@ -68,7 +70,7 @@ private:
   void deactivate ();
 
 private:
-  /// The servant that accepts data pushed from the content server.
+  /// Non-owning reference to the POA-managed servant, kept until metadata arrives.
   Callback_i *callback_servant_ {};
 
   /// Reference to the callback object the server sends data to.

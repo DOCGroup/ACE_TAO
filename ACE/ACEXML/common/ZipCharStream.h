@@ -19,6 +19,8 @@
 #include "ACEXML/common/Encoding.h"
 #include "zzip/zzip.h"
 
+#include <memory>
+
 // Ugly wart to get aroung a macro version of read defined in zzip.h. Evil...
 #ifdef read
 #undef read
@@ -80,14 +82,10 @@ public:
    */
   void rewind () override;
 
-  /*
-   * Get the character encoding for a byte stream or URI.
-   */
+  /// Get the character encoding for a byte stream or URI.
   ACEXML_Char const *getEncoding () override;
 
-  /*
-   * Get the systemId for the underlying CharStream
-   */
+  /// Get the systemId for the underlying CharStream.
   ACEXML_Char const *getSystemId () override;
 
 protected:
@@ -119,13 +117,13 @@ private:
 
 #endif /* ACE_USES_WCHAR */
 
-  ACEXML_Char*  filename_;
-  ACEXML_Char*  encoding_;
-  ACE_OFF_T     size_ {};
-  ZZIP_FILE*    infile_ {};
-  char          buf_[80] {};
-  int           pos_ {};
-  int           limit_ {};
+  std::unique_ptr<ACEXML_Char[]> filename_ {};
+  std::unique_ptr<ACEXML_Char[]> encoding_ {};
+  ACE_OFF_T size_ {};
+  ZZIP_FILE *infile_ {};
+  char buf_[80] {};
+  int pos_ {};
+  int limit_ {};
 };
 
 #include /**/ "ace/post.h"

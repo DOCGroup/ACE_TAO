@@ -3,7 +3,9 @@
 
 #include "TestC.h"
 
-/// Implements a server thread pool using ACE_Task.
+#include <atomic>
+
+/// Provides a thread pool abstraction based on `ACE_Task`.
 class Thread_Pool : public ACE_Task<ACE_SYNCH>
 {
 public:
@@ -11,25 +13,28 @@ public:
   Thread_Pool (CORBA::ORB_ptr orb,
                ACE_Thread_Manager *thr_mgr,
                int n_threads);
-  // Constructor activates <n_threads> in the thread pool.
-  ~Thread_Pool () override;
   Thread_Pool (Thread_Pool const &) = delete;
   Thread_Pool &operator= (Thread_Pool const &) = delete;
   Thread_Pool (Thread_Pool &&) = delete;
   Thread_Pool &operator= (Thread_Pool &&) = delete;
-  // Destructor...
+
+  ~Thread_Pool () override = default;
   int shutdown ();
 
   int svc () override;
 
   virtual int put (Test::Echo_ptr echoptr);
 
-  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
-  // This allows the producer to pass messages to the <Thread_Pool>.
+  /// Enqueues a message block for the worker threads.
+  int put (ACE_Message_Block *mb,
+           ACE_Time_Value *tv = nullptr) override;
 
 private:
+  /// Close hook.
   int close (u_long) override;
-  // Close hook.
-  CORBA::ORB_var orb_;
-  ACE_Atomic_Op<TAO_SYNCH_MUTEX, int> nt_;     // number of threads
+
+  CORBA::ORB_var const orb_;
+
+  /// Number of threads in the pool.
+  std::atomic<int> nt_;
 };

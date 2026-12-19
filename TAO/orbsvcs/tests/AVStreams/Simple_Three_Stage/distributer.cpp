@@ -1,6 +1,7 @@
 #include "distributer.h"
 #include "ace/Get_Opt.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
+
 #include <memory>
 
 // An Unmanaged_Singleton is used to avoid static object destruction
@@ -40,11 +41,6 @@ Distributer_Receiver_StreamEndPoint::get_callback (char const *,
   return 0;
 }
 
-Distributer_Receiver_Callback::Distributer_Receiver_Callback ()
-  : frame_count_ (1)
-{
-}
-
 int
 Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                               TAO_AV_frame_info *,
@@ -58,7 +54,8 @@ Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
 
   // Get the protocol object corresponding to the receiver stream and
   // send the data received from sender to the receiver.
-  int const result = DISTRIBUTER::instance ()->sender_protocol_object ()->send_frame (frame);
+  int const result =
+    DISTRIBUTER::instance ()->sender_protocol_object ()->send_frame (frame);
 
   if (result < 0)
     {
@@ -84,7 +81,7 @@ Distributer_Receiver_Callback::handle_destroy ()
       DISTRIBUTER::instance ()->receiver_streamctrl ()->destroy (stop_spec);
 
       // We can close down now.
-      DISTRIBUTER::instance ()->done (1);
+      DISTRIBUTER::instance ()->done (true);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -109,20 +106,6 @@ TAO_AV_Protocol_Object *
 Distributer::sender_protocol_object ()
 {
   return this->sender_protocol_object_;
-}
-
-Distributer::Distributer ()
-  : distributer_receiver_mmdevice_ (0),
-    distributer_sender_mmdevice_ (0),
-    sender_protocol_object_ (0),
-    receiver_streamctrl_ (0),
-    protocol_ ("UDP"),
-    done_ (0)
-{
-}
-
-Distributer::~Distributer ()
-{
 }
 
 void
@@ -229,11 +212,18 @@ Distributer::init (int /*argc*/,
     this->receiver_streamctrl_;
 
   // Bind/Connect the distributer and receiver MMDevices.
-  result =
+  CORBA::Boolean const bind_result =
     this->receiver_streamctrl_->bind_devs (distributer_sender_mmdevice.in (),
                                            this->receiver_mmdevice_.in (),
                                            the_qos.inout (),
                                            flow_spec);
+
+  if (!bind_result)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Streamctrl::bind_devs failed\n"),
+                        -1);
+    }
 
   // Create the forward flow specification to describe the flow.
   TAO_Forward_FlowSpec_Entry sender_entry ("Data_Sender",
@@ -243,7 +233,7 @@ Distributer::init (int /*argc*/,
                                            this->protocol_.c_str (),
                                            0);
 
-  TAO_StreamCtrl* sender_streamctrl {};
+  TAO_StreamCtrl *sender_streamctrl {};
   // Video stream controller for the stream between sender and distributer
 
   ACE_NEW_RETURN (sender_streamctrl,
@@ -258,7 +248,7 @@ Distributer::init (int /*argc*/,
   flow_spec [0] = CORBA::string_dup (sender_entry.entry_to_string ());
 
   // Bind/Connect the sender and distributer MMDevices.
-  CORBA::Boolean res =
+  CORBA::Boolean const res =
     sender_streamctrl->bind_devs (sender_mmdevice_.in (),
                                   distributer_receiver_mmdevice.in (),
                                   the_qos.inout (),
@@ -278,14 +268,14 @@ Distributer::receiver_streamctrl ()
   return this->receiver_streamctrl_;
 }
 
-int
+bool
 Distributer::done () const
 {
   return this->done_;
 }
 
 void
-Distributer::done (int done)
+Distributer::done (bool done)
 {
   this->done_ = done;
 }
@@ -316,7 +306,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                       root_poa.in ());
 
       // Initialize the Distributer
-      int const result = DISTRIBUTER::instance ()->init (argc, argv);
+      int const result =
+        DISTRIBUTER::instance ()->init (argc,
+                                        argv);
 
       if (result != 0)
       {

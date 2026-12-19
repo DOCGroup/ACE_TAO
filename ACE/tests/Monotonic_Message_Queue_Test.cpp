@@ -27,6 +27,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_MONOTONIC_TIME_POLICY) && defined (ACE_HAS_MONOTONIC_CONDITIONS)
@@ -95,7 +96,7 @@ MyTask::create_reactor ()
   ACE_NEW_RETURN (pImpl,ACE_TP_Reactor (nullptr, this->my_tq_), -1);
 
   ACE_NEW_RETURN (my_reactor_,
-                   ACE_Reactor (pImpl ,1),
+                   ACE_Reactor (pImpl ,true),
                    -1);
 
   ACE_DEBUG ((LM_DEBUG,
@@ -274,7 +275,7 @@ timeout_test ()
   if (!test_handler.trigger_in (ACE_Time_Value (5, 0)))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                          "(%P|%t) Unable to schedule trigger.\n"),
+                         "(%P|%t) Unable to schedule trigger.\n"),
                         false);
     }
 

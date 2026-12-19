@@ -7,6 +7,12 @@ public virtual PortableInterceptor::IORInterceptor_3_0,
 public virtual ::CORBA::LocalObject
 {
  public:
+  ServerIORInterceptor () = default;
+  ServerIORInterceptor (ServerIORInterceptor const &) = delete;
+  ServerIORInterceptor (ServerIORInterceptor &&) = delete;
+  ServerIORInterceptor &operator= (ServerIORInterceptor const &) = delete;
+  ServerIORInterceptor &operator= (ServerIORInterceptor &&) = delete;
+
   char * name () override;
 
   void destroy () override;
@@ -16,7 +22,7 @@ public virtual ::CORBA::LocalObject
   void components_established (PortableInterceptor::IORInfo_ptr info) override;
 
   void adapter_manager_state_changed (
-    const char* id,
+    char const *id,
     PortableInterceptor::AdapterState state) override;
 
   void adapter_state_changed (

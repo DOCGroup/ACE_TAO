@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Transport.h"
 
 #include "orbsvcs/HTIOP/HTIOP_Connection_Handler.h"
@@ -20,6 +19,7 @@
 #include "tao/GIOP_Message_Base.h"
 #include "tao/Protocols_Hooks.h"
 #include "tao/Adapter.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -88,7 +88,6 @@ TAO::HTIOP::Transport::recv (char *buf,
         return 0;
       }
 
-
       return -1;
     }
 
@@ -123,7 +122,7 @@ TAO::HTIOP::Transport::register_handler ()
   // Set the flag in the Connection Handler and in the Wait Strategy
   // @@Maybe we should set these flags after registering with the
   // reactor. What if the  registration fails???
-  this->ws_->is_registered (1);
+  this->ws_->is_registered (true);
 
   ACE::HTBP::Session *s = this->connection_handler_->peer().session();
   if (s)
@@ -233,20 +232,15 @@ TAO::HTIOP::Transport::set_bidir_context_info (TAO_Operation_Details &opdetails)
   TAO_Acceptor_Registry &ar =
     this->orb_core ()->lane_resources ().acceptor_registry ();
 
-  // Get the first acceptor in the registry
-  TAO_AcceptorSetIterator acceptor = ar.begin ();
-
   ::HTIOP::ListenPointList listen_point_list;
 
-  for (;
-       acceptor != ar.end ();
-       acceptor++)
+  for (std::unique_ptr<TAO_Acceptor> const& acceptor : ar.acceptors ())
     {
       // Check whether it is a HTIOP acceptor
-      if ((*acceptor)->tag () == this->tag ())
+      if (acceptor->tag () == this->tag ())
         {
           if (this->get_listen_point (listen_point_list,
-                                      *acceptor) == -1)
+                                      acceptor.get ()) == -1)
             {
               ORBSVCS_ERROR ((LM_ERROR,
                           ACE_TEXT("TAO (%P|%t) - TAO::HTIOP::Transport::set_bidir_info, "),
@@ -328,9 +322,9 @@ TAO::HTIOP::Transport::get_listen_point (::HTIOP::ListenPointList &lp_list,
                             -1);
         }
 
-      for (size_t index = 0;
+      for (size_t index {};
            index != count;
-           index++)
+           ++index)
         {
           if (local_addr.is_ip_equal (endpoint_addr[index]))
             {

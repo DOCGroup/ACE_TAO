@@ -18,7 +18,11 @@ ACE_END_VERSIONED_NAMESPACE_DECL
  */
 class Obj_Module {
 public:
-  Obj_Module ( ACE_CString const &, int = 500);
+  explicit Obj_Module (ACE_CString const &, size_t = 500);
+  Obj_Module (Obj_Module const &) = delete;
+  Obj_Module (Obj_Module &&) = delete;
+  Obj_Module &operator= (Obj_Module const &) = delete;
+  Obj_Module &operator= (Obj_Module &&) = delete;
 
   /// Returns the signatures defined in this module.
   Sig_List & exports();
@@ -26,34 +30,31 @@ public:
   /// Returns the signatures used by this module but not defined within it.
   Sig_List & imports();
 
-  // Returns the name of the object module.
-  ACE_CString &name();
+  /// Returns the object module name.
+  ACE_CString const &name() const;
 
-  // Add_source invokes GNU nm on the supplied file and parses the output to
-  // build the list of imported and exported signatures.  When replacing GNU
-  // nm to use a different tool, this method must be modified.  In the future
-  // this could be a virtual to allow for specialization based on toolset.
-  void add_source (char const *, int = 0);
+  /**
+   * Invokes GNU nm on the supplied file and parses its output into imported
+   * and exported signatures.
+   */
+  void add_source (char const *, bool = false);
 
-  // Get the number of external references to this object module. At the end
-  // of processing, if the number of external references is 0, the module is
-  // not included in the final library.
-  int extref ();
+  /// Returns the number of external references to this module.
+  size_t extref () const;
 
   /// Adds an external reference to this module.
   void add_extref ();
 
-  // remove an exterenal reference. Currently, this function is not used.
-  void remove_extref();
-
 private:
-  void populate_sig_list (Sig_List &, int ,  ACE_Message_Block *);
-  int read_line (ACE_HANDLE src, ACE_Message_Block **buf);
+  /// The message block is borrowed; its chain owns any heap continuations.
+  void populate_sig_list (Sig_List &, size_t, ACE_Message_Block &);
+  /// buf is borrowed; null tells read_line to discard input.
+  int read_line (ACE_HANDLE src, ACE_Message_Block *&buf);
 
   ACE_CString name_;
   Sig_List imports_;
   Sig_List exports_;
-  int extrefs_;
+  size_t extrefs_ {};
 };
 
 #endif /* _OBJ_MODULE_H_ */

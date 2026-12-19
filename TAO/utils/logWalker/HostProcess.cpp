@@ -4,7 +4,7 @@
 #include "Thread.h"
 #include "Session.h"
 
-#include "ace/OS_NS_stdio.h"
+#include <cstdio>
 
 PeerNode::PeerNode (long h, PeerProcess *p)
   :handle_ (h),
@@ -23,18 +23,18 @@ HostProcess::~HostProcess ()
 {
   for (AddrList::ITERATOR i(this->listen_endpoints_);
        !i.done();
-       i++)
+       ++i)
     {
       delete reinterpret_cast<Endpoint *>(i.next()->item_);
     }
   for (ThreadList::ITERATOR i(this->threads_);
        !i.done();
-       i++)
+       ++i)
     {
       delete reinterpret_cast<Thread *>(i.next()->item_);
     }
 #if 0
-  for (PeerProcs::ITERATOR i = by_addr_.begin(); i != servers_.end(); i++)
+  for (PeerProcs::ITERATOR i = by_addr_.begin(); i != servers_.end(); ++i)
     {
       PeerProcs::ENTRY *entry;
       if (i.next(entry) == 0)
@@ -71,8 +71,8 @@ HostProcess::find_thread (long tid, size_t offset)
       }
     }
   char alias[20];
-  ACE_OS::snprintf (alias, 20, "Thread[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "]",
-                   this->threads_.size() + 1);
+  std::snprintf (alias, 20, "Thread[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "]",
+                 this->threads_.size() + 1);
   thr = new Thread (tid, alias, offset);
   threads_.insert_tail (thr);
   return thr;
@@ -131,13 +131,13 @@ HostProcess::find_peer (const ACE_CString &addr)
 PeerProcess *
 HostProcess::find_peer (long h)
 {
-  if (this->by_handle_.size() == 0)
+  if (this->by_handle_.is_empty ())
   {
     return nullptr;
   }
   for (PeerArray::ITERATOR i(this->by_handle_);
        !i.done();
-       i++)
+       ++i)
     {
       PeerNode *node = reinterpret_cast<PeerNode *>(i.next()->item_);
       if (node->handle_ == h)
@@ -204,7 +204,7 @@ HostProcess::add_peer(long handle, PeerProcess *peer)
   if (existing != nullptr)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "add_peer, found existing for %d\n",
+                  "add_peer, found existing for %Ld\n",
                   handle));
     }
   const Endpoint &addr = peer->is_server() ?
@@ -212,7 +212,7 @@ HostProcess::add_peer(long handle, PeerProcess *peer)
   int result = this->by_addr_.bind (addr,peer);
   if (result < 0)
     {
-      ACE_ERROR ((LM_ERROR,"add_peer, cannot bind to addr %s result = %d,  %p\n",
+      ACE_ERROR ((LM_ERROR,"add_peer, cannot bind to addr %C result = %d,  %p\n",
                   addr.addr_.c_str(), result, "by_addr_.bind"));
     }
 
@@ -223,13 +223,13 @@ HostProcess::add_peer(long handle, PeerProcess *peer)
 void
 HostProcess::remove_peer(long h)
 {
-  if (this->by_handle_.size() == 0)
+  if (this->by_handle_.is_empty ())
   {
     return;
   }
   for (PeerArray::ITERATOR i(this->by_handle_);
        !i.done();
-       i++)
+       ++i)
     {
       PeerNode *node = reinterpret_cast<PeerNode *>(i.next()->item_);
       if (node->handle_ == h)
@@ -317,12 +317,11 @@ HostProcess::split_thread_invocations (Session *session, const ACE_Time_Value& s
       t_iter.next(thr);
       char fname[100];
       thr->split_filename(fname,100);
-      ostream *strm = session->stream_for (0, this, "threads", fname);
+      Session::Output_Stream strm = session->stream_for ({}, this, "threads", fname);
       thr->dump_invocations (*strm);
       *strm << endl;
       thr->dump_incidents (*strm, start);
       *strm << endl;
-      delete strm;
     }
 }
 void
@@ -348,8 +347,9 @@ HostProcess::iterate_peers (int group,
                             ostream *strm,
                             Session *session)
 {
-  bool first = true;
-  for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); i++)
+  bool first {true};
+  Session::Output_Stream output;
+  for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); ++i)
     {
       PeerProcs::ENTRY *entry;
       if (i.next(entry) == 0)
@@ -382,12 +382,10 @@ HostProcess::iterate_peers (int group,
             {
               char fname[100];
               entry->item()->split_filename(fname,100);
-              strm = session->stream_for (0, this, "peers",fname);
-              this->dump_ident (*strm, "Invocation Detail");
-              entry->item()->dump_invocation_detail (*strm);
-              *strm << endl;
-              delete (strm);
-              strm = 0;
+              output = session->stream_for ({}, this, "peers", fname);
+              this->dump_ident (*output, "Invocation Detail");
+              entry->item()->dump_invocation_detail (*output);
+              *output << endl;
             }
           else
             {
@@ -414,7 +412,7 @@ HostProcess::dump_peer_summary (ostream &strm)
   size_t num_servers {};
   size_t num_clients {};
   strm << " total peers: " << this->by_addr_.current_size() << endl;
-  for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); i++)
+  for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); ++i)
     {
       PeerProcs::ENTRY *entry;
       if (i.next(entry) == 0)

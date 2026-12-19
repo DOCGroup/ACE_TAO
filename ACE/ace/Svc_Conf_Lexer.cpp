@@ -1,5 +1,5 @@
 #include "ace/Svc_Conf_Lexer.h"
-#include <cstring>
+#include <iterator>
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
 
@@ -18,9 +18,8 @@
 #include "ace/Synch_Traits.h"
 #include "ace/os_include/os_ctype.h"
 
-#if !defined (__GNUG__)
-# include <memory>
-#endif
+#include <cstring>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -61,13 +60,6 @@ struct ace_yy_buffer_state
 #  pragma warning (pop)
 #endif /* VC8 */
 
-  ~ace_yy_buffer_state ()
-  {
-#if defined (ACE_USES_WCHAR)
-    delete converter_;
-#endif /* ACE_USES_WCHAR */
-  }
-
   ACE_ALLOC_HOOK_DECLARE;
 
   // Input related
@@ -84,7 +76,7 @@ struct ace_yy_buffer_state
 
 #if defined (ACE_USES_WCHAR)
   // Code set conversion related
-  ACE_Encoding_Converter* converter_;
+  std::unique_ptr<ACE_Encoding_Converter> converter_;
 #endif /* ACE_USES_WCHAR */
 };
 
@@ -175,9 +167,9 @@ ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
                     input (param,
                            param->buffer->input_ + amount,
                            read_more);
-                    ACE_OS::memmove (param->buffer->input_,
-                                     param->buffer->input_ + read_more,
-                                     amount);
+                    std::memmove (param->buffer->input_,
+                                  param->buffer->input_ + read_more,
+                                  amount);
                   }
               }
             skip_bytes = param->buffer->size_;
@@ -266,7 +258,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
   if (buffer->state_ == ACE_NO_STATE)
     {
       while (buffer->index_ < buffer->size_ &&
-             isspace (buffer->input_[buffer->index_]))
+             ACE_OS::ace_isspace (buffer->input_[buffer->index_]))
         {
           // Make sure that we count all of the new lines
           if (buffer->input_[buffer->index_] == '\n')
@@ -279,10 +271,11 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
 
   size_t current;
   size_t last = buffer->size_ + (buffer->eof_ ? 1 : 0);
-  for (current = buffer->index_; current < last; current++)
+  for (current = buffer->index_; current < last; ++current)
     {
       static const char* separators = " \t\r\n:*(){}";
-      char const c = (buffer->eof_ && current == buffer->size_ ? '\n' : buffer->input_[current]);
+      char const c = (buffer->eof_ && current == buffer->size_ ?
+                                       '\n' : buffer->input_[current]);
       switch (buffer->state_)
         {
           case ACE_COMMENT:
@@ -331,7 +324,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
 #if defined (ACE_USES_WCHAR)
                 ACE_TCHAR target[ACE_YY_CONVERSION_SPACE] = ACE_TEXT ("");
                 size_t length = 0;
-                if (!convert_from_utf8 (buffer->converter_,
+                if (!convert_from_utf8 (buffer->converter_.get (),
                                         source,
                                         amount,
                                         target,
@@ -388,7 +381,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                 if (current == buffer->index_)
                   {
                     buffer->index_ = current + 1;
-                    if (isspace (c))
+                    if (ACE_OS::ace_isspace (c))
                       {
                         // This is an empty line.
                         // Let's look for something else.
@@ -414,7 +407,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                   {
                     str = str_buf;
                   }
-                ACE_OS::strncpy (str, buffer->input_ + buffer->index_, size - 1);
+                std::memcpy (str, buffer->input_ + buffer->index_, size - 1);
                 str[size - 1] = '\0';
 
                 if (std::strcmp (str, "dynamic") == 0)
@@ -480,7 +473,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
 #if defined (ACE_USES_WCHAR)
                     ACE_TCHAR target[ACE_YY_CONVERSION_SPACE] = ACE_TEXT ("");
                     size_t length = 0;
-                    if (!convert_from_utf8 (buffer->converter_,
+                    if (!convert_from_utf8 (buffer->converter_.get (),
                                             str,
                                             amount,
                                             target,
@@ -508,7 +501,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                       {
                         static const ACE_TCHAR* path_parts =
                                                 ACE_TEXT ("/\\:%.~-");
-                        for (const ACE_TCHAR* p = path_parts; *p != '\0'; p++)
+                        for (const ACE_TCHAR* p = path_parts; *p != '\0'; ++p)
                           {
                             if (ACE_OS::strchr (ace_yylval->ident_, *p) != nullptr)
                               {
@@ -547,8 +540,8 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
           buffer->size_ = current - buffer->index_;
           if (buffer->size_ != 0 && buffer->index_ != 0)
             {
-              ACE_OS::memmove (buffer->input_,
-                               buffer->input_ + buffer->index_, buffer->size_);
+              std::memmove (buffer->input_,
+                            buffer->input_ + buffer->index_, buffer->size_);
             }
           buffer->index_ = 0;
           buffer->state_ = ACE_NO_STATE;
@@ -566,16 +559,16 @@ ACE_Svc_Conf_Lexer::convert_to_utf8 (
                       ACE_Encoding_Converter_Factory::Encoding_Hint hint)
 {
   bool status = false;
-  if (param->buffer->converter_ == 0)
+  if (!param->buffer->converter_)
     {
-      param->buffer->converter_ =
+      param->buffer->converter_.reset (
         ACE_Encoding_Converter_Factory::create (
           reinterpret_cast<ACE_Byte*> (param->buffer->input_ + skip_bytes),
           param->buffer->size_ - skip_bytes,
-          hint);
+          hint));
     }
 
-  if (param->buffer->converter_ != 0)
+  if (param->buffer->converter_)
     {
       char target[ACE_YY_CONVERSION_SPACE] = "";
       if (param->buffer->converter_->to_utf8 (
@@ -584,7 +577,7 @@ ACE_Svc_Conf_Lexer::convert_to_utf8 (
             reinterpret_cast<ACE_Byte*> (target),
             ACE_YY_CONVERSION_SPACE) == ACE_Encoding_Converter::CONVERSION_OK)
         {
-          ACE_OS::strcpy (param->buffer->input_ + skip_bytes, target);
+          std::strcpy (param->buffer->input_ + skip_bytes, target);
           param->buffer->size_ = std::strlen (target) + skip_bytes;
           status = true;
         }
@@ -614,6 +607,11 @@ ACE_Svc_Conf_Lexer::convert_from_utf8 (ACE_Encoding_Converter* converter,
     }
   else
     {
+      if (source_size >= target_size)
+        {
+          return false;
+        }
+
       ACE_OS::strncpy (target, ACE_TEXT_CHAR_TO_TCHAR (source), source_size);
       target[source_size] = 0;
     }
@@ -640,12 +638,12 @@ ACE_Svc_Conf_Lexer::locate_bom (char* source,
     { 3, "\xef\xbb\xbf",     ACE_Encoding_Converter_Factory::ACE_UTF_8    },
   };
 
-  for (size_t i = 0; i < sizeof (boms) / sizeof (bom); i++)
+  for (size_t i = 0; i < std::size (boms); ++i)
     {
       if (source_size >= boms[i].length_)
         {
-          if (ACE_OS::memcmp (source,
-                              boms[i].data_, boms[i].length_) == 0)
+          if (std::memcmp (source,
+                           boms[i].data_, boms[i].length_) == 0)
             {
               bytes_used = boms[i].length_;
               return boms[i].hint_;

@@ -18,15 +18,13 @@ class CSD_PT_TestInf_Export TestAppBase
     /// Returns 0 for success, and -1 for failure.
     int run (int argc, ACE_TCHAR *argv[]);
 
-    const char* name() const;
-
+    char const *name () const;
 
   protected:
-    TestAppBase(char const* name);
+    explicit TestAppBase (char const *name);
 
-    // Returns -1 for failure, 0 for success
-    virtual int run_i(int argc, ACE_TCHAR* argv[]) = 0;
-
+    /// Returns -1 for failure, 0 for success
+    virtual int run_i (int argc, ACE_TCHAR *argv[]) = 0;
 
   private:
     ACE_CString name_;

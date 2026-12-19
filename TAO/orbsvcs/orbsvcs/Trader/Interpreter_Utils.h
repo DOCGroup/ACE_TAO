@@ -6,13 +6,12 @@
 #define TAO_INTERPRETER_UTILS_H
 
 #include /**/ "ace/pre.h"
-#include <cstring>
 
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
 #include "ace/Functor.h"
 #include "ace/ACE.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/CORBA_String.h"
@@ -76,9 +75,10 @@ class TAO_Sequence_Extracter_Base
 {
 public:
   TAO_Sequence_Extracter_Base () = delete;
+
+  /// Return the sequence element type for the sequence whose typecode
+  /// is @c code.
   static CORBA::TCKind sequence_type (CORBA::TypeCode* code);
-  // Return the sequence element type for the sequence whose typecode
-  // is <code>.
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

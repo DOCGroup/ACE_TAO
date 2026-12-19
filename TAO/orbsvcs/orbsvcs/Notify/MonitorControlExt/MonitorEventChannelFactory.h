@@ -9,8 +9,9 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Vector_T.h"
 #include "ace/Monitor_Base.h"
+
+#include <vector>
 
 #include "orbsvcs/Notify/EventChannelFactory.h"
 #include "orbsvcs/Notify/MonitorControl/Timestamp_Monitor.h"
@@ -29,7 +30,13 @@ class TAO_Notify_MC_Ext_Export TAO_MonitorEventChannelFactory
 public:
   /// Construct a named event channel factory and associate various
   /// statistic objects with it in the statistic registry
-  TAO_MonitorEventChannelFactory (char const* name);
+  explicit TAO_MonitorEventChannelFactory (char const *name);
+
+  TAO_MonitorEventChannelFactory (TAO_MonitorEventChannelFactory const&) = delete;
+  TAO_MonitorEventChannelFactory (TAO_MonitorEventChannelFactory&&) = delete;
+  TAO_MonitorEventChannelFactory& operator= (TAO_MonitorEventChannelFactory const&) = delete;
+  TAO_MonitorEventChannelFactory& operator= (TAO_MonitorEventChannelFactory&&) = delete;
+
   /// Remove the factory name from the factory names statistic
   ~TAO_MonitorEventChannelFactory () override;
 
@@ -84,7 +91,7 @@ private:
   TAO_SYNCH_RW_MUTEX mutex_;
   ACE_CString name_;
   Map map_;
-  ACE_Vector<ACE_CString> stat_names_;
+  std::vector<ACE_CString> stat_names_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

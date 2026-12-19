@@ -35,8 +35,8 @@
 class Logger_Client
 {
 public:
-  Logger_Client ();
-  ~Logger_Client ();
+  Logger_Client () = default;
+  ~Logger_Client () = default;
   Logger_Client (Logger_Client const&) = delete;
   Logger_Client (Logger_Client&&) = delete;
   Logger_Client& operator= (Logger_Client const&) = delete;
@@ -64,7 +64,7 @@ private:
   int init_loggers ();
 
   /// Shows contents of the record (for debugging purposes).
-  void show_record (Logger::Log_Record &newrec);
+  void show_record (Logger::Log_Record const &newrec) const;
 
   /// Keep a pointer to the ORB for easy access
   CORBA::ORB_var orb_;

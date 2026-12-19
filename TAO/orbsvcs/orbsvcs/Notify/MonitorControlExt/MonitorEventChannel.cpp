@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 
 #include "ace/Monitor_Point_Registry.h"
@@ -14,6 +12,9 @@
 #include "orbsvcs/Notify/ProxySupplier.h"
 #include "orbsvcs/Notify/ProxyConsumer.h"
 #include "orbsvcs/Notify/ThreadPool_Task.h"
+
+#include <cstring>
+#include <string>
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -206,7 +207,7 @@ class QueueOverflows:
   public Monitor_Base
 {
 public:
-  QueueOverflows (ACE_CString const& name)
+  explicit QueueOverflows (ACE_CString const& name)
   : Monitor_Base (
       name.c_str (),
       Monitor_Control_Types::MC_COUNTER) {
@@ -308,7 +309,7 @@ TAO_MonitorEventChannel::~TAO_MonitorEventChannel ()
   Monitor_Point_Registry* instance = Monitor_Point_Registry::instance ();
   size_t size = this->stat_names_.size ();
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       instance->remove (this->stat_names_[i].c_str ());
     }
@@ -316,7 +317,7 @@ TAO_MonitorEventChannel::~TAO_MonitorEventChannel ()
   TAO_Control_Registry* cinstance = TAO_Control_Registry::instance ();
   size = this->control_names_.size ();
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       cinstance->remove (this->control_names_[i]);
     }
@@ -404,7 +405,7 @@ TAO_MonitorEventChannel::map_supplier_proxy (CosNotifyChannelAdmin::ProxyID id, 
     {
       delete rcsc;
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to add control: %s\n",
+                  "Unable to add control: %C\n",
                   full.c_str ()));
     }
 }
@@ -451,7 +452,7 @@ TAO_MonitorEventChannel::map_consumer_proxy (CosNotifyChannelAdmin::ProxyID id, 
     {
       delete rcsc;
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to add control: %s\n",
+                  "Unable to add control: %C\n",
                   full.c_str ()));
     }
 }
@@ -546,7 +547,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, timestamp))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -566,7 +567,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, consumers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -586,7 +587,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, consumers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -606,7 +607,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, tconsumers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -627,7 +628,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, suppliers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -648,7 +649,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, suppliers))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -668,7 +669,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, conadmins))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -688,7 +689,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, conadmins))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -709,7 +710,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, supadmins))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -730,7 +731,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, supadmins))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -749,7 +750,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, events))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -779,7 +780,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, oldest))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -798,7 +799,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
       if (!this->register_statistic (stat_name, slowest))
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add statistic %s\n",
+                      "Unable to add statistic %C\n",
                       stat_name.c_str ()));
         }
 
@@ -813,8 +814,8 @@ TAO_MonitorEventChannel::add_stats (char const *name)
                         CORBA::NO_MEMORY ());
       if (!this->register_statistic (stat_name, overflows))
         {
-          delete overflows;
-          ORBSVCS_ERROR ((LM_ERROR, "Unable to add statistic: %s\n",
+          overflows->remove_ref ();
+          ORBSVCS_ERROR ((LM_ERROR, "Unable to add statistic: %C\n",
                       stat_name.c_str ()));
         }
 
@@ -836,7 +837,7 @@ TAO_MonitorEventChannel::add_stats (char const *name)
         {
           delete sd;
           ORBSVCS_ERROR ((LM_ERROR,
-                      "Unable to add control: %s\n",
+                      "Unable to add control: %C\n",
                       this->name_.c_str ()));
         }
     }
@@ -880,9 +881,8 @@ TAO_MonitorEventChannel::named_new_for_consumers (
 
       if (name == nullptr)
         {
-          char idname[64];
-          ACE_OS::sprintf (idname, "%d", id);
-          full += idname;
+          std::string const id_name = std::to_string (id);
+          full += id_name.c_str ();
         }
       else
         {
@@ -947,9 +947,8 @@ TAO_MonitorEventChannel::named_new_for_suppliers (
 
       if (name == nullptr)
         {
-          char idname[64];
-          ACE_OS::sprintf (idname, "%d", id);
-          full += idname;
+          std::string const id_name = std::to_string (id);
+          full += id_name.c_str ();
         }
       else
         {
@@ -985,7 +984,7 @@ TAO_MonitorEventChannel::get_consumers (
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       CosNotifyChannelAdmin::ConsumerAdmin_var admin =
         this->get_consumeradmin (conadmin_ids[j]);
@@ -1003,13 +1002,13 @@ TAO_MonitorEventChannel::get_consumers (
                                      this->supplier_mutex_,
                                      0);
 
-              for (CORBA::ULong i = 0; i < plen; ++i)
+              for (CORBA::ULong i {}; i < plen; ++i)
                 {
                   if (names == nullptr)
                     {
                       if (this->supplier_map_.find (proxys[i]) == 0)
                         {
-                          count++;
+                          ++count;
                         }
                     }
                   else
@@ -1018,7 +1017,7 @@ TAO_MonitorEventChannel::get_consumers (
 
                       if (this->supplier_map_.find (proxys[i], name) == 0)
                         {
-                          count++;
+                          ++count;
                           names->push_back (name);
                         }
                     }
@@ -1054,7 +1053,7 @@ TAO_MonitorEventChannel::get_suppliers (
     this->get_all_supplieradmins ();
   CORBA::ULong length = supadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       CosNotifyChannelAdmin::SupplierAdmin_var admin =
         this->get_supplieradmin (supadmin_ids[j]);
@@ -1072,13 +1071,13 @@ TAO_MonitorEventChannel::get_suppliers (
                                      this->consumer_mutex_,
                                      0);
 
-              for (CORBA::ULong i = 0; i < plen; ++i)
+              for (CORBA::ULong i {}; i < plen; ++i)
                 {
                   if (names == nullptr)
                     {
                       if (this->consumer_map_.find (proxys[i]) == 0)
                         {
-                          count++;
+                          ++count;
                         }
                     }
                   else
@@ -1087,7 +1086,7 @@ TAO_MonitorEventChannel::get_suppliers (
 
                       if (this->consumer_map_.find (proxys[i], name) == 0)
                         {
-                          count++;
+                          ++count;
                           names->push_back (name);
                         }
                     }
@@ -1142,13 +1141,13 @@ TAO_MonitorEventChannel::get_admins (
   size_t count {};
   CORBA::ULong length = admin_ids.length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       if (names == nullptr)
         {
           if (map.find (admin_ids[j]) == 0)
             {
-              count++;
+              ++count;
             }
         }
       else
@@ -1157,7 +1156,7 @@ TAO_MonitorEventChannel::get_admins (
 
           if (map.find (admin_ids[j], name) == 0)
             {
-              count++;
+              ++count;
               names->push_back (name);
             }
         }
@@ -1199,7 +1198,7 @@ TAO_MonitorEventChannel::calculate_queue_size (bool count)
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; j++)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       TAO_Notify_ThreadPool_Task* task =
         this->get_threadpool_task (conadmin_ids[j]);
@@ -1232,13 +1231,13 @@ TAO_MonitorEventChannel::determine_slowest_consumer (
   Monitor_Control_Types::NameList* names)
 {
   size_t largest {};
-  CosNotifyChannelAdmin::AdminID id = 0;
+  CosNotifyChannelAdmin::AdminID id {};
 
   CosNotifyChannelAdmin::AdminIDSeq_var conadmin_ids =
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       TAO_Notify_ThreadPool_Task* task =
         this->get_threadpool_task (conadmin_ids[j]);
@@ -1273,7 +1272,7 @@ TAO_MonitorEventChannel::determine_slowest_consumer (
                               guard,
                               this->supplier_mutex_);
 
-              for (CORBA::ULong i = 0; i < plen; ++i)
+              for (CORBA::ULong i {}; i < plen; ++i)
                 {
                   ACE_CString name;
 
@@ -1304,7 +1303,7 @@ TAO_MonitorEventChannel::get_oldest_event ()
   // buffering strategy give us the time of the oldest event.
   ACE_Time_Value tv (ACE_Time_Value::max_time);
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       TAO_Notify_ThreadPool_Task* task =
         this->get_threadpool_task (conadmin_ids[j]);
@@ -1356,7 +1355,7 @@ TAO_MonitorEventChannel::remove_list_name (Monitor_Control_Types::NameList& list
 {
   size_t const size = list.size ();
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       if (list[i] == name)
         {
@@ -1389,7 +1388,7 @@ TAO_MonitorEventChannel::destroy_consumer (
     this->get_all_consumeradmins ();
   CORBA::ULong length = conadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       CosNotifyChannelAdmin::ConsumerAdmin_var admin =
         this->get_consumeradmin (conadmin_ids[j]);
@@ -1432,7 +1431,7 @@ TAO_MonitorEventChannel::destroy_supplier (
     this->get_all_supplieradmins ();
   CORBA::ULong length = supadmin_ids->length ();
 
-  for (CORBA::ULong j = 0; j < length; ++j)
+  for (CORBA::ULong j {}; j < length; ++j)
     {
       CosNotifyChannelAdmin::SupplierAdmin_var admin =
         this->get_supplieradmin (supadmin_ids[j]);

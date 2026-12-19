@@ -759,8 +759,6 @@ run_main (int, ACE_TCHAR *[])
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Invariant failure at line %l\n")));
   }
 
-// ======== End Stress Test ===================
-
   ACE_END_TEST;
   return 0;
 }
@@ -779,11 +777,6 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_Test
     key_array_ (key_array),
     item_array_ (item_array),
     order_index_ (order_index)
-{
-}
-
-template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
-ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::~ACE_RB_Tree_Test ()
 {
 }
 
@@ -964,7 +957,7 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::test_partial_iteration
                       i,
                       ACE_TEXT ("failure")));
         }
-      part_rev_iter_++;
+      ++part_rev_iter_;
     }
 
   part_fwd_iter_ = ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> (key_array_ [5], stable_tree_);
@@ -980,7 +973,7 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::test_partial_iteration
                       k,
                       ACE_TEXT ("failure")));
         }
-      part_fwd_iter_++;
+      ++part_fwd_iter_;
     }
 }
 
@@ -1071,10 +1064,10 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::test_post_deletion_ite
         }
 
       // Advance each iterator via postfix increment.
-      stable_fwd_iter_++;
-      stable_rev_iter_++;
-      deprecated_fwd_iter_++;
-      deprecated_rev_iter_++;
+      ++stable_fwd_iter_;
+      ++stable_rev_iter_;
+      ++deprecated_fwd_iter_;
+      ++deprecated_rev_iter_;
     }
 
   // Make sure each item in each tree has been visited a second time.

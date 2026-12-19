@@ -2,9 +2,9 @@
 
 #include "SimpleAddressServer.h"
 #include "ace/INET_Addr.h"
+
 #include <cstring>
 #include <memory>
-#include "ace/OS_NS_string.h"
 
 SimpleAddressServer::SimpleAddressServer (ACE_INET_Addr const &address)
 {
@@ -12,9 +12,9 @@ SimpleAddressServer::SimpleAddressServer (ACE_INET_Addr const &address)
   if (address.get_type () == PF_INET6)
     {
       RtecUDPAdmin::UDP_Addr_v6 v6;
-      sockaddr_in6 *in6 =
-        reinterpret_cast<sockaddr_in6 *>(address.get_addr());
-      std::memcpy (v6.ipaddr,std::addressof (in6->sin6_addr),16);
+      sockaddr_in6 const *in6 =
+        reinterpret_cast<sockaddr_in6 const *> (address.get_addr ());
+      std::memcpy (v6.ipaddr, std::addressof (in6->sin6_addr), sizeof (v6.ipaddr));
       v6.port = address.get_port_number ();
       this->address_.v6_addr (v6);
       return;
@@ -30,11 +30,11 @@ void
 SimpleAddressServer::get_addr (RtecEventComm::EventHeader const &,
                                RtecUDPAdmin::UDP_Addr & address)
 {
-  if (this->address_._d() == RtecUDPAdmin::Rtec_inet6)
+  if (this->address_._d () == RtecUDPAdmin::Rtec_inet6)
     {
-      throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+      throw CORBA::DATA_CONVERSION (0, CORBA::COMPLETED_YES);
     }
-  address = this->address_.v4_addr();
+  address = this->address_.v4_addr ();
 }
 
 void

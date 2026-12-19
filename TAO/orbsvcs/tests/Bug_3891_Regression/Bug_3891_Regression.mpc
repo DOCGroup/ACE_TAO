@@ -1,2 +1,2 @@
-project: taoserver, avoids_corba_e_micro, imr_client {
+project: taoserver, avoids_corba_e_micro, imr_client, utils {
 }

@@ -28,7 +28,8 @@ public:
   TAO_RTScheduler_Loader &operator= (TAO_RTScheduler_Loader const &) = delete;
   TAO_RTScheduler_Loader (TAO_RTScheduler_Loader &&) = delete;
   TAO_RTScheduler_Loader &operator= (TAO_RTScheduler_Loader &&) = delete;
-  TAO_RTScheduler_Loader ();
+  TAO_RTScheduler_Loader () = default;
+
   ~TAO_RTScheduler_Loader () override;
 
   /// Initialize the RTScheduler loader hooks.

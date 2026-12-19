@@ -9,11 +9,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get a reference to the RootPOA
-      CORBA::Object_var poa_object =
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       // Narrow down to the correct reference
-      PortableServer::POA_var poa =
+      PortableServer::POA_var const poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
       // Set a POA Manager
@@ -29,15 +29,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       corbaname::Status_var const status = status_i._this ();
 
       // Get a reference to Naming Context
-      CORBA::Object_var naming_context_object =
+      CORBA::Object_var const naming_context_object =
         orb->resolve_initial_references ("NameService");
 
       // Narrow down the reference
-      CosNaming::NamingContext_var naming_context =
+      CosNaming::NamingContext_var const naming_context =
         CosNaming::NamingContext::_narrow (naming_context_object.in ());
 
       // Bind Status to the Naming Context
-      CosNaming::Name name (1);
+      CosNaming::Name name {};
       name.length (1);
       name[0].id = CORBA::string_dup ("STATUS");
 
@@ -50,9 +50,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::Exception const &ex)
     {
-      ex._tao_print_exception ("CORBA exception raised in server!");
+      ex._tao_print_exception (ACE_TEXT ("CORBA exception raised in server!"));
+      return 1;
     }
 
   return 0;

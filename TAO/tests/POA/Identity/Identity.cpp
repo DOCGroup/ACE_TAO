@@ -9,12 +9,14 @@
 #include "testS.h"
 #include "tao/ORB_Core.h"
 #include "tao/Server_Strategy_Factory.h"
+#include "tao/PortableServer/PortableServer_WFunctions.h"
+
 #include <memory>
 
 class test_i : public POA_test
 {
 public:
-  test_i (PortableServer::POA_ptr poa)
+  explicit test_i (PortableServer::POA_ptr poa)
     : poa_ (PortableServer::POA::_duplicate (poa))
     {
     }
@@ -51,8 +53,7 @@ create_poas (PortableServer::POA_ptr root_poa,
   policies[2] = root_poa->create_id_assignment_policy (PortableServer::SYSTEM_ID);
 
   // Creation of the firstPOA
-  ACE_CString name = "firstPOA";
-  first_poa = root_poa->create_POA (name.c_str (),
+  first_poa = root_poa->create_POA ("firstPOA",
                                     PortableServer::POAManager::_nil (),
                                     policies);
 
@@ -61,8 +62,7 @@ create_poas (PortableServer::POA_ptr root_poa,
   policies[1] = root_poa->create_id_uniqueness_policy (PortableServer::UNIQUE_ID);
 
   // Creation of the secondPOA
-  name = "secondPOA";
-  second_poa = root_poa->create_POA (name.c_str (),
+  second_poa = root_poa->create_POA ("secondPOA",
                                      PortableServer::POAManager::_nil (),
                                      policies);
 
@@ -71,8 +71,7 @@ create_poas (PortableServer::POA_ptr root_poa,
   policies[2] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
   // Creation of the thirdPOA
-  name = "thirdPOA";
-  third_poa = root_poa->create_POA (name.c_str (),
+  third_poa = root_poa->create_POA ("thirdPOA",
                                     PortableServer::POAManager::_nil (),
                                     policies);
 
@@ -81,13 +80,12 @@ create_poas (PortableServer::POA_ptr root_poa,
   policies[1] = root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
   // Creation of the forthPOA
-  name = "forthPOA";
-  forth_poa = root_poa->create_POA (name.c_str (),
+  forth_poa = root_poa->create_POA ("forthPOA",
                                     PortableServer::POAManager::_nil (),
                                     policies);
 
   // Creation of the new POAs over, so destroy the policies
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < policies.length ();
        ++i)
     {
@@ -102,7 +100,7 @@ test_poas (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr second_poa,
            PortableServer::POA_ptr third_poa,
            PortableServer::POA_ptr forth_poa,
-           int perform_deactivation_test)
+           bool perform_deactivation_test)
 {
   {
     test_i servant (root_poa);
@@ -127,7 +125,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       root_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       root_poa->id_to_servant (id.in ());
 
     if (servant_from_reference.in () != servant_from_id.in ()
@@ -213,7 +211,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       first_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       first_poa->id_to_servant (id.in ());
 
     if (servant_from_reference .in () != servant_from_id.in ()
@@ -283,7 +281,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       second_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       second_poa->id_to_servant (id.in ());
 
     if (servant_from_reference.in () != servant_from_id.in ()
@@ -376,7 +374,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       third_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       third_poa->id_to_servant (id.in ());
 
     if (servant_from_reference.in () != servant_from_id.in ()
@@ -451,7 +449,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       forth_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
+    PortableServer::ServantBase_var const servant_from_id =
       forth_poa->id_to_servant (id.in ());
 
     if (servant_from_reference.in () != servant_from_id.in ()
@@ -483,10 +481,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      PortableServer::ObjectId_var const empty_id =
+        PortableServer::string_to_ObjectId ("");
+      CORBA::String_var const empty_string =
+        PortableServer::ObjectId_to_string (empty_id.in ());
+      CORBA::WChar const empty_wide[] = {0};
+      PortableServer::ObjectId_var const empty_wide_id =
+        PortableServer::wstring_to_ObjectId (empty_wide);
+      CORBA::WString_var const empty_wide_string =
+        PortableServer::ObjectId_to_wstring (empty_wide_id.in ());
+      if (empty_id->length () != 0 || empty_string[0] != '\0'
+          || empty_wide_id->length () != 0 || empty_wide_string[0] != 0)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Empty ObjectId conversion failed\n"), 1);
+        }
+
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
-      CORBA::Object_var obj =
+      CORBA::Object_var const obj =
         orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
@@ -494,7 +507,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters =
         TAO_ORB_Core_instance ()->server_factory ()->active_object_map_creation_parameters ();
 
-      int perform_deactivation_test = creation_parameters.allow_reactivation_of_system_ids_;
+      bool const perform_deactivation_test = creation_parameters.allow_reactivation_of_system_ids_;
 
       PortableServer::POA_var first_poa;
       PortableServer::POA_var second_poa;
@@ -516,17 +529,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  forth_poa.in (),
                  perform_deactivation_test);
 
-      first_poa->destroy (1,
-                          1);
+      first_poa->destroy (true,
+                          true);
 
-      second_poa->destroy (1,
-                           1);
+      second_poa->destroy (true,
+                           true);
 
-      third_poa->destroy (1,
-                          1);
+      third_poa->destroy (true,
+                          true);
 
-      forth_poa->destroy (1,
-                          1);
+      forth_poa->destroy (true,
+                          true);
 
       create_poas (root_poa.in (),
                    PortableServer::PERSISTENT,

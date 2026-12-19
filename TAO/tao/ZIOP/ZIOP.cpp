@@ -1,6 +1,7 @@
 #include "tao/ZIOP/ZIOP_ORBInitializer.h"
 #include "tao/ZIOP/ZIOP_Policy_Validator.h"
 #include "tao/ZIOP/ZIOP.h"
+
 #include <memory>
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
@@ -42,7 +43,7 @@ TAO_ZIOP_Loader::init (int, ACE_TCHAR* [])
 
           this->initialized_ = true;
         }
-      catch (::CORBA::Exception const& ex)
+      catch (::CORBA::Exception const &ex)
         {
           if (TAO_debug_level > 0)
             {
@@ -117,10 +118,11 @@ TAO_ZIOP_Loader::ziop_compressorid_name (::Compression::CompressorId st)
 }
 
 void
-TAO_ZIOP_Loader::dump_msg (char const *type,  u_char const *ptr,
-                                size_t len, size_t original_data_length,
-                                ::Compression::CompressorId  compressor_id,
-                                ::Compression::CompressionLevel compression_level)
+TAO_ZIOP_Loader::dump_msg (char const *type,
+                            u_char const *ptr,
+                            size_t len, size_t original_data_length,
+                            ::Compression::CompressorId compressor_id,
+                            ::Compression::CompressionLevel compression_level)
 {
   if (TAO_debug_level < 10)
     {
@@ -219,14 +221,15 @@ TAO_ZIOP_Loader::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
 
           if (decompress (compressor.in (), data.data, myout))
             {
-              size_t const new_data_length = static_cast<size_t> (data.original_length + TAO_GIOP_MESSAGE_HEADER_LEN);
+              size_t const new_data_length = static_cast<size_t> (
+                data.original_length + TAO_GIOP_MESSAGE_HEADER_LEN);
 
               ACE_Message_Block mb (new_data_length);
               qd.msg_block ()->rd_ptr (initial_rd_ptr);
               mb.copy (qd.msg_block ()->base () + begin,
                             TAO_GIOP_MESSAGE_HEADER_LEN);
 
-              if (mb.copy ((char*)myout.get_buffer (false),
+              if (mb.copy (reinterpret_cast<char const *> (myout.get_buffer (false)),
                            static_cast<size_t> (data.original_length)) != 0)
                 {
                   TAOLIB_ERROR_RETURN((LM_ERROR,
@@ -256,8 +259,11 @@ TAO_ZIOP_Loader::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
         }
       catch (const ::Compression::UnknownCompressorId &)
         {
-          TAOLIB_DEBUG ((LM_DEBUG, "ZIOP (%P|%t) client used ZIOP with an unregistered (at the server) compressor (ID %d: %C)\n",
-                      static_cast <int> (data.compressor), TAO_ZIOP_Loader::ziop_compressorid_name (data.compressor)));
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         "ZIOP (%P|%t) client used ZIOP with an unregistered "
+                         "(at the server) compressor (ID %d: %C)\n",
+                         static_cast <int> (data.compressor),
+                         TAO_ZIOP_Loader::ziop_compressorid_name (data.compressor)));
           return false;
         }
     }
@@ -347,13 +353,13 @@ TAO_ZIOP_Loader::compress (Compression::Compressor_ptr compressor,
 }
 
 ::Compression::CompressionRatio
-TAO_ZIOP_Loader::get_ratio (CORBA::OctetSeq& uncompressed, CORBA::OctetSeq& compressed)
+TAO_ZIOP_Loader::get_ratio (CORBA::OctetSeq const &uncompressed, CORBA::OctetSeq const &compressed)
 {
   // All ratios are computed via (ratio = Compressed_size / Uncompressed_size)
   // and so are valid between ("Smaller Size" 0.0 < ratio < 1.0 "Full size").
 
-  return static_cast< ::Compression::CompressionRatio> (compressed.length ()) /
-         static_cast< ::Compression::CompressionRatio> (uncompressed.length ());
+  return static_cast<::Compression::CompressionRatio> (compressed.length ()) /
+         static_cast<::Compression::CompressionRatio> (uncompressed.length ());
 }
 
 bool
@@ -502,7 +508,7 @@ TAO_ZIOP_Loader::complete_compression (Compression::Compressor_ptr compressor,
                                        CORBA::ULong original_data_length,
                                        Compression::CompressorId compressor_id)
 {
-   static const CORBA::ULong
+   static constexpr CORBA::ULong
       Compression_Overhead = sizeof (compressor_id)
                            + sizeof (original_data_length)
                            + sizeof (CORBA::ULong); // Compressed data Sequence length
@@ -535,10 +541,10 @@ TAO_ZIOP_Loader::complete_compression (Compression::Compressor_ptr compressor,
               TAOLIB_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("ZIOP (%P|%t) ")
                           ACE_TEXT ("TAO_ZIOP_Loader::complete_compression, ")
-                          ACE_TEXT ("compressed length (%u >= %u) ")
+                          ACE_TEXT ("compressed length (%B >= %B) ")
                           ACE_TEXT ("uncompressed length, (did not compress).\n"),
-                          static_cast <unsigned int> (output.length () + Compression_Overhead),
-                          static_cast <unsigned int> (original_data_length)));
+                          static_cast<size_t> (output.length () + Compression_Overhead),
+                          static_cast<size_t> (original_data_length)));
             }
           return false;
         }
@@ -578,8 +584,8 @@ TAO_ZIOP_Loader::complete_compression (Compression::Compressor_ptr compressor,
                     ACE_TEXT ("ZIOP (%P|%t) ")
                     ACE_TEXT ("TAO_ZIOP_Loader::complete_compression, ")
                     ACE_TEXT ("COMPRESSION_LOW_VALUE_POLICY applied, ")
-                    ACE_TEXT ("message length %u < %u (did not compress).\n"),
-                    static_cast <unsigned int> (original_data_length),
+                    ACE_TEXT ("message length %B < %u (did not compress).\n"),
+                    original_data_length,
                     static_cast <unsigned int> (low_value)));
         return false;
       }
@@ -595,13 +601,13 @@ TAO_ZIOP_Loader::compress_data (TAO_OutputCDR &cdr,
                ::Compression::CompressorId compressor_id,
                ::Compression::CompressionLevel compression_level)
 {
-  bool compressed = true;
+  bool compressed {true};
 
   cdr.consolidate ();
 
   ACE_Message_Block* current = const_cast <ACE_Message_Block*> (cdr.current ());
 
-  char* const initial_rd_ptr = current->rd_ptr();
+  char * const initial_rd_ptr = current->rd_ptr();
 
   // Set the read pointer to the point where the data starts
   current->rd_ptr (TAO_GIOP_MESSAGE_HEADER_LEN);
@@ -635,7 +641,7 @@ TAO_ZIOP_Loader::marshal_data (TAO_OutputCDR &cdr, TAO_Stub &stub)
 {
 #if defined (TAO_HAS_ZIOP) && TAO_HAS_ZIOP != 0
   Compression::CompressorId compressor_id = Compression::COMPRESSORID_NONE;
-  Compression::CompressionLevel compression_level = 0;
+  Compression::CompressionLevel compression_level {};
 
   CORBA::Policy_var compression_enabling_policy =
     stub.get_cached_policy (TAO_CACHED_COMPRESSION_ENABLING_POLICY);
@@ -761,12 +767,12 @@ TAO_ZIOP_Loader::marshal_data (TAO_OutputCDR &cdr, TAO_ORB_Core &orb_core, TAO_S
     *serverCompressors->compressor_ids ();
 
   // Check the whole server list (in priority order)
-  for (CORBA::ULong server = 0u; server < serverList.length (); ++server)
+  for (CORBA::ULong server {}; server < serverList.length (); ++server)
     {
       ::Compression::CompressorIdLevel_var serverEntry (serverList[server]);
 
       // ...for the first matching client compressor that is available
-      for (CORBA::ULong client = 0u; client < clientList.length (); ++client)
+      for (CORBA::ULong client {}; client < clientList.length (); ++client)
         {
           ::Compression::CompressorIdLevel_var clientEntry (clientList[client]);
           if (serverEntry->compressor_id == clientEntry->compressor_id)

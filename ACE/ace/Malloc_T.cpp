@@ -20,8 +20,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class T, class ACE_LOCK>
 ACE_Cached_Allocator<T, ACE_LOCK>::ACE_Cached_Allocator (size_t n_chunks)
-  : pool_ (nullptr),
-    free_list_ (ACE_PURE_FREE_LIST)
+  : free_list_ (ACE_PURE_FREE_LIST)
 {
   // To maintain alignment requirements, make sure that each element
   // inserted into the free list is aligned properly for the platform.
@@ -46,7 +45,7 @@ ACE_Cached_Allocator<T, ACE_LOCK>::ACE_Cached_Allocator (size_t n_chunks)
 
   for (size_t c = 0;
        c < n_chunks;
-       c++)
+       ++c)
     {
       void* placement = this->pool_ + c * chunk_size;
       this->free_list_.add (new (placement) ACE_Cached_Mem_Pool_Node<T>);
@@ -94,7 +93,7 @@ ACE_Cached_Allocator<T, ACE_LOCK>::calloc (size_t nbytes,
   void *ptr = allocated == nullptr ? nullptr : allocated->addr();
   if (ptr != nullptr)
     {
-      ACE_OS::memset (ptr, initial_value, sizeof (T));
+      std::memset (ptr, initial_value, sizeof (T));
     }
   return ptr;
 }
@@ -119,8 +118,7 @@ ACE_Cached_Allocator<T, ACE_LOCK>::free (void * ptr)
 template <class ACE_LOCK>
 ACE_Dynamic_Cached_Allocator<ACE_LOCK>::ACE_Dynamic_Cached_Allocator
   (size_t n_chunks, size_t chunk_size)
-    : pool_ (nullptr),
-      free_list_ (ACE_PURE_FREE_LIST),
+    : free_list_ (ACE_PURE_FREE_LIST),
       chunk_size_ (chunk_size)
 {
   ACE_ASSERT (chunk_size > 0);
@@ -129,7 +127,7 @@ ACE_Dynamic_Cached_Allocator<ACE_LOCK>::ACE_Dynamic_Cached_Allocator
 
   for (size_t c = 0;
        c < n_chunks;
-       c++)
+       ++c)
     {
       void *placement = this->pool_ + c * chunk_size;
 
@@ -174,7 +172,7 @@ ACE_Dynamic_Cached_Allocator<ACE_LOCK>::calloc (size_t nbytes,
   void *ptr = allocated == nullptr ? nullptr : allocated->addr();
   if (ptr != nullptr)
     {
-      ACE_OS::memset (ptr, initial_value, chunk_size_);
+      std::memset (ptr, initial_value, chunk_size_);
     }
   return ptr;
 }
@@ -422,7 +420,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::print_stats () const
        currp = currp->next_block_)
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) ptr = %@, MALLOC_HEADER units = %d, byte units = %d\n"),
+                  ACE_TEXT ("(%P|%t) ptr = %@, MALLOC_HEADER units = %B, byte units = %B\n"),
                   currp,
                   currp->size_,
                   currp->size_ * sizeof (MALLOC_HEADER)));
@@ -522,9 +520,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::open ()
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB>
 ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *pool_name)
-  : cb_ptr_ (0),
-    memory_pool_ (pool_name),
-    bad_flag_ (0)
+  : memory_pool_ (pool_name)
 {
   ACE_TRACE ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T");
   this->lock_ = ACE_Malloc_Lock_Adapter_T<ACE_LOCK> ()(pool_name);
@@ -537,8 +533,8 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
       if (this->bad_flag_ == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
         }
     }
 }
@@ -547,9 +543,7 @@ template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB>
 ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *pool_name,
                                                               ACE_TCHAR const *lock_name,
                                                               ACE_MEM_POOL_OPTIONS const *options)
-  : cb_ptr_ (0),
-    memory_pool_ (pool_name, options),
-    bad_flag_ (0)
+  : memory_pool_ (pool_name, options)
 {
   ACE_TRACE ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T");
   // Use pool_name for lock_name if lock_name not passed.
@@ -563,8 +557,8 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
       if (this->bad_flag_ == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
         }
     }
 }
@@ -573,11 +567,8 @@ template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB>
 ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *pool_name,
                                                               ACE_MEM_POOL_OPTIONS const *options,
                                                               ACE_LOCK *lock)
-  : cb_ptr_ (0),
-    memory_pool_ (pool_name, options),
-    lock_ (lock),
-    delete_lock_ (false),
-    bad_flag_ (0)
+  : memory_pool_ (pool_name, options),
+    lock_ (lock)
 {
   ACE_TRACE ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T");
 
@@ -592,8 +583,8 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
   if (this->bad_flag_ == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
     }
 }
 
@@ -677,7 +668,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_malloc (size_t nbytes)
 
   // Search the freelist to locate a block of the appropriate size.
 
-  while (1)
+  while (true)
 
     // *Warning* Do not use "continue" within this while-loop.
 
@@ -688,8 +679,10 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_malloc (size_t nbytes)
             {
               ACE_MALLOC_STATS (++this->cb_ptr_->malloc_stats_.ninuse_);
               if (currp->size_ == nunits)
-                // Exact size, just update the pointers.
-                prevp->next_block_ = currp->next_block_;
+                {
+                  // Exact size, just update the pointers.
+                  prevp->next_block_ = currp->next_block_;
+                }
               else
                 {
                   // Remaining chunk is larger than requested block, so
@@ -789,7 +782,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::calloc (size_t nbytes,
 
   if (ptr != nullptr)
     {
-      ACE_OS::memset (ptr, initial_value, nbytes);
+      std::memset (ptr, initial_value, nbytes);
     }
 
   return ptr;
@@ -835,8 +828,10 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_free (void *ap)
           if (currp >= static_cast<MALLOC_HEADER *> (currp->next_block_)
               && (blockp > currp
                   || blockp < static_cast<MALLOC_HEADER *> (currp->next_block_)))
-            // Freed block at the start or the end of the memory pool.
-            break;
+            {
+              // Freed block at the start or the end of the memory pool.
+              break;
+            }
         }
 
       // Join to upper neighbor.
@@ -890,9 +885,11 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_find (char const *name)
       for (NAME_NODE *node = this->cb_ptr_->name_head_;
            node != nullptr;
            node = node->next_)
-        if (std::strcmp (node->name (), name) == 0)
         {
-          return node;
+          if (std::strcmp (node->name (), name) == 0)
+          {
+            return node;
+          }
         }
     }
   ACE_SEH_EXCEPT (this->memory_pool_.seh_selector (GetExceptionInformation ()))
@@ -941,11 +938,13 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::trybind (char const *name,
   NAME_NODE *node = static_cast<NAME_NODE *> (this->shared_find (name));
 
   if (node == nullptr)
-    // Didn't find it, so insert it.
-    return this->shared_bind (name, pointer);
+    {
+      // Didn't find it, so insert it.
+      return this->shared_bind (name, pointer);
+    }
 
   // Found it, so return a copy of the current entry.
-  pointer = (char *) node->pointer_;
+  pointer = node->pointer_;
   return 1;
 }
 
@@ -958,9 +957,11 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::bind (char const *name,
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
 
   if (duplicates == 0 && this->shared_find (name) != nullptr)
-    // If we're not allowing duplicates, then if the name is already
-    // present, return 1.
-    return 1;
+    {
+      // If we're not allowing duplicates, then if the name is already
+      // present, return 1.
+      return 1;
+    }
 
   // If we get this far, either we're allowing duplicates or we didn't
   // find the name yet.
@@ -982,18 +983,9 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::find (char const *name,
       return -1;
     }
 
-  pointer = (char *) node->pointer_;
+  pointer = node->pointer_;
   return 0;
 }
-
-// Returns a count of the number of available chunks that can hold
-// <size> byte allocations.  Function can be used to determine if you
-// have reached a water mark. This implies a fixed amount of allocated
-// memory.
-//
-// @param size - the chunk size of that you would like a count of
-// @return function returns the number of chunks of the given size
-//          that would fit in the currently allocated memory
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB> ssize_t
 ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::avail_chunks (size_t size) const
@@ -1012,14 +1004,15 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::avail_chunks (size_t size) const
   MALLOC_HEADER *currp = this->cb_ptr_->freep_;
 
   // Calculate how many will fit in this block.
-  do {
-    size_t avail_size = currp->size_ == 0 ? 0 : currp->size_ - 1;
-    if (avail_size * sizeof (MALLOC_HEADER) >= size)
-      {
-        count += avail_size * sizeof (MALLOC_HEADER) / size;
-      }
-    currp = currp->next_block_;
-  }
+  do
+    {
+      size_t avail_size = currp->size_ == 0 ? 0 : currp->size_ - 1;
+      if (avail_size * sizeof (MALLOC_HEADER) >= size)
+        {
+          count += avail_size * sizeof (MALLOC_HEADER) / size;
+        }
+      currp = currp->next_block_;
+    }
   while (currp != this->cb_ptr_->freep_);
 
   return count;
@@ -1053,7 +1046,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::unbind (char const *name, void *
     {
       if (std::strcmp (curr->name (), name) == 0)
         {
-          pointer = (char *) curr->pointer_;
+          pointer = curr->pointer_;
 
           if (prev == nullptr)
             {
@@ -1141,7 +1134,7 @@ ACE_Malloc_LIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_LIFO_It
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB>
 ACE_Malloc_LIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::~ACE_Malloc_LIFO_Iterator_T ()
 {
-  ACE_OS::free ((void *) this->name_);
+  ACE_OS::free (const_cast<char *> (this->name_));
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB> int
@@ -1152,7 +1145,7 @@ ACE_Malloc_LIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::next (void *&next_
 
   if (this->curr_ != nullptr)
     {
-      next_entry = (char *) this->curr_->pointer_;
+      next_entry = this->curr_->pointer_;
       name = this->curr_->name ();
       return 1;
     }
@@ -1244,7 +1237,7 @@ ACE_Malloc_FIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_FIFO_It
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB>
 ACE_Malloc_FIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::~ACE_Malloc_FIFO_Iterator_T ()
 {
-  ACE_OS::free ((void *) this->name_);
+  ACE_OS::free (const_cast<char *> (this->name_));
 }
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB> int
@@ -1255,7 +1248,7 @@ ACE_Malloc_FIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::next (void *&next_
 
   if (this->curr_ != nullptr)
     {
-      next_entry = (char *) this->curr_->pointer_;
+      next_entry = this->curr_->pointer_;
       name = this->curr_->name ();
       return 1;
     }

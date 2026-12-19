@@ -33,7 +33,7 @@ TAO_Service_Type_Exporter::remove_all_types ()
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Service_Type_Exporter::removing all"
               " types from the Repository.\n"));
 
-  for (int i = NUM_TYPES - 1; i >= 0; i--)
+  for (int i = NUM_TYPES - 1; i >= 0; --i)
     {
       try
         {
@@ -82,18 +82,18 @@ TAO_Service_Type_Exporter::add_all_types_to_all ()
 
   ACE_DEBUG ((LM_DEBUG, "Exporting service types with each of the linked"
               " traders.\n"));
-  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; i--)
+  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; --i)
     {
       CosTradingRepos::ServiceTypeRepository_ptr str {};
       try
         {
           ACE_DEBUG ((LM_DEBUG, "Getting link information for %C\n",
-                      static_cast<char const*> (link_name_seq[i])));
+                      static_cast<char const *> (link_name_seq[i])));
           CosTrading::Link::LinkInfo_var link_info =
             link_if->describe_link (link_name_seq[i]);
 
           ACE_DEBUG ((LM_DEBUG, "Adding service types to %C\n",
-                      static_cast<char const*> (link_name_seq[i])));
+                      static_cast<char const *> (link_name_seq[i])));
 
           CosTrading::TypeRepository_var remote_repos =
             link_info->target->type_repos ();
@@ -115,7 +115,7 @@ void
 TAO_Service_Type_Exporter::
 add_all_types_to (CosTradingRepos::ServiceTypeRepository_ptr repos)
 {
-  for (int i = 0; i < NUM_TYPES; i++)
+  for (int i = 0; i < NUM_TYPES; ++i)
     {
       try
         {
@@ -181,7 +181,7 @@ TAO_Service_Type_Exporter::list_all_types ()
       ACE_DEBUG ((LM_DEBUG, "*** TAO_Service_Type_Exporter::"
                   "listing all types in the Repository.\n"));
 
-      sst.all_ (1);
+      sst.all_ (true);
       CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq_var type_names =
         this->repos_->list_types (sst);
 
@@ -219,7 +219,7 @@ TAO_Service_Type_Exporter::describe_all_types ()
       ACE_DEBUG ((LM_DEBUG, "*** TAO_Service_Type_Exporter::"
                   "describing all types in the Repository.\n"));
 
-      for (int i = 0; i < NUM_TYPES; i++)
+      for (int i = 0; i < NUM_TYPES; ++i)
         {
           CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct =
             this->repos_->describe_type (TT_Info::INTERFACE_NAMES[i]);
@@ -246,7 +246,7 @@ TAO_Service_Type_Exporter::fully_describe_all_types ()
       ACE_DEBUG ((LM_DEBUG, "*** TAO_Service_Type_Exporter::"
                   "fully describing all types in the Repository.\n"));
 
-      for (int i = 0; i < NUM_TYPES; i++)
+      for (int i = 0; i < NUM_TYPES; ++i)
         {
           CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct =
             this->repos_->fully_describe_type (TT_Info::INTERFACE_NAMES[i]);
@@ -281,13 +281,13 @@ dump_typestruct (char const *type_name, CosTradingRepos::ServiceTypeRepository::
   ACE_DEBUG ((LM_DEBUG, "Interface Name: %C\n", type_struct.if_name.in ()));
 
   int i = 0;
-  for (i = type_struct.super_types.length () - 1; i >= 0; i--)
+  for (i = type_struct.super_types.length () - 1; i >= 0; --i)
     {
       ACE_DEBUG ((LM_DEBUG, "Super Type: %C\n",
-                  (const char *) type_struct.super_types[i]));
+                  type_struct.super_types[i].in ()));
     }
 
-  for (i = type_struct.props.length () - 1; i >= 0; i--)
+  for (i = type_struct.props.length () - 1; i >= 0; --i)
     {
       ACE_DEBUG ((LM_DEBUG, "Property: %-20C  Mode: %-24C\n",
                   type_struct.props[i].name.in (),

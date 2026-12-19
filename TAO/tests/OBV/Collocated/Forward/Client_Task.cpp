@@ -78,7 +78,7 @@ Client_Task::svc ()
         ACE_NEW_RETURN (sn.inout (),
                         OBV_StringNode,
                         1);
-        sn->name ((const char*)("RootNode"));
+        sn->name ("RootNode");
         tc->root (sn);
 
         // Create the left leaf.
@@ -87,7 +87,7 @@ Client_Task::svc ()
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("LeftNode"));
+          dummy->name ("LeftNode");
           sn->left (dummy);
         }
 
@@ -97,7 +97,7 @@ Client_Task::svc ()
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("RightNode"));
+          dummy->name ("RightNode");
           sn->right (dummy);
 
           // dummy->right (sn); // ;-)
@@ -117,7 +117,7 @@ Client_Task::svc ()
         ACE_NEW_RETURN (sn.inout (),
                         OBV_StringNode,
                         1);
-        sn->name ((const char*)("RootNode"));
+        sn->name ("RootNode");
         tc_copy->root (sn);
 
         // Create the left leaf.
@@ -126,7 +126,7 @@ Client_Task::svc ()
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("LeftNode"));
+          dummy->name ("LeftNode");
           sn->left (dummy);
         }
 
@@ -136,7 +136,7 @@ Client_Task::svc ()
           ACE_NEW_RETURN (dummy.inout (),
                           OBV_StringNode,
                           1);
-          dummy->name ((const char*)("RightNode"));
+          dummy->name ("RightNode");
           sn->right (dummy);
 
           // dummy->right (sn); // ;-)
@@ -180,38 +180,41 @@ Client_Task::svc ()
   return result;
 }
 
-int
+bool
 Client_Task::is_equal_tree (TreeController *tree1, TreeController *tree2)
 {
   return is_equal_node (tree1->root (), tree2->root ());
 }
 
-
-int
+bool
 Client_Task::is_equal_node (BaseNode *node1, BaseNode *node2)
 {
-  int ret_val = 0;
-  if (!(node1 || node2))
-    return 1;
-  if (node1 && node2)
+  if (node1 == nullptr && node2 == nullptr)
+  {
+    return true;
+  }
+  if (node1 != nullptr && node2 != nullptr)
     {
+      bool ret_val {};
       StringNode * const sn1 = StringNode::_downcast (node1);
       StringNode * const sn2 = StringNode::_downcast (node2);
       if (sn1 && sn2)
-        if (!std::strcmp (sn1->name (), sn2->name ()))
         {
-          ret_val = 1;
+          if (!std::strcmp (sn1->name (), sn2->name ()))
+          {
+            ret_val = true;
+          }
         }
       if (!(sn1 || sn2))
       {
-        ret_val = 1;
+        ret_val = true;
       }
-      return (ret_val &&
-              is_equal_node (node1->left (), node2->left ()) &&
-              is_equal_node (node1->right (), node2->right ()));
+      return ret_val
+        && is_equal_node (node1->left (), node2->left ())
+        && is_equal_node (node1->right (), node2->right ());
     }
 
-  return 0;
+  return false;
 }
 
 void
@@ -224,21 +227,21 @@ Client_Task::dump_node (BaseNode *bn, int indent)
 
   // This is ugly I know
   int i = indent;
-  for (; i != 0; i--) ACE_DEBUG ((LM_DEBUG, "  "));
+  for (; i != 0; --i) ACE_DEBUG ((LM_DEBUG, "  "));
 
   StringNode * const sn = StringNode::_downcast (bn);
   if (sn != nullptr)
-  {
-    ACE_DEBUG ((LM_DEBUG, "%x <StringNode> %s\n",
-               bn,
-               sn->name ()));
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, "%@ <StringNode> %s\n",
+                  bn,
+                  sn->name ()));
+    }
   else
-  {
-    ACE_DEBUG ((LM_DEBUG,
-                "%x <BaseNode>\n",
-                bn));
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "%@ <BaseNode>\n",
+                  bn));
+    }
 
   dump_node (bn->left (), indent + 1);
   dump_node (bn->right (), indent + 1);
@@ -248,12 +251,12 @@ void
 Client_Task::dump_tree (TreeController *tc)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) start tree dump <%x>\n",
+              "(%P|%t) start tree dump <%@>\n",
               tc));
 
   dump_node (tc->root (), 1);
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) end tree dump <%x>\n",
+              "(%P|%t) end tree dump <%@>\n",
               tc));
 }

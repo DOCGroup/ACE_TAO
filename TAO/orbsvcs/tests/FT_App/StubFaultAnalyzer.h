@@ -2,6 +2,8 @@
 #define STUBFAULTANALYZER_H
 #include /**/ <ace/pre.h>
 #include <ace/ACE.h>
+#include <string>
+#include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
@@ -12,7 +14,6 @@
 #include <orbsvcs/FT_NotifierC.h>
 #include <orbsvcs/FT_FaultDetectorFactoryC.h>
 
-#include "ace/Vector_T.h"
 #include "ace/SString.h"
 
 //////////////////////
@@ -27,14 +28,8 @@
 class  StubFaultAnalyzer
 {
 public:
-  /**
-   * Default constructor.
-   */
-  StubFaultAnalyzer ();
-  /**
-   * destructor.
-   */
-  ~StubFaultAnalyzer ();
+  StubFaultAnalyzer () = default;
+  ~StubFaultAnalyzer () = default;
   StubFaultAnalyzer (StubFaultAnalyzer const &) = delete;
   StubFaultAnalyzer &operator= (StubFaultAnalyzer const &) = delete;
   StubFaultAnalyzer (StubFaultAnalyzer &&) = delete;
@@ -72,10 +67,10 @@ public:
   /// @{
 private:
   int readIORFile(ACE_TCHAR const *fileName, CORBA::String_var & ior);
+  /// @}
 
-  ///////////////
-  // Data Members
-private:
+  /// @name Data members
+  /// @{
   /**
    * The orb
    */
@@ -99,29 +94,28 @@ private:
   /**
    * A file to write to to signal "ready".
    */
-  const ACE_TCHAR * readyFile_;
+  std::basic_string<ACE_TCHAR> readyFile_;
 
   /**
    * The detector's IOR (-d option).
    */
-  const ACE_TCHAR * detector_ior_;
+  std::basic_string<ACE_TCHAR> detector_ior_;
 
   ::FT::FaultDetectorFactory_var factory_;
 
   /**
    * The notifier's IOR (-n option)
    */
-  const ACE_TCHAR * notifier_ior_;
+  std::basic_string<ACE_TCHAR> notifier_ior_;
 
   ::FT::FaultNotifier_var notifier_;
 
   /**
    * Replica IOR strings from the -r options.
    */
-  ACE_Vector < const char * > replicaIORs;
+  std::vector<std::string> replicaIORs;
 
-  ACE_Vector < FT::PullMonitorable_var > replicas_;
-
+  std::vector<FT::PullMonitorable_var> replicas_;
 
   StubFaultConsumer faultConsumer_;
   StubBatchConsumer batchConsumer_;

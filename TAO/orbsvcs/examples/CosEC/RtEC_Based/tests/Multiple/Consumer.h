@@ -24,8 +24,7 @@
 class Consumer : public POA_CosEventComm::PushConsumer, public Multiple
 {
 public:
-  // = Initializatiopn and termination methods.
-  Consumer ();
+  Consumer () = default;
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
@@ -64,7 +63,7 @@ private:
   CosEventChannelAdmin::ConsumerAdmin_var consumer_admin_ {};
 
   /// The number of Events to receive before switching off.
-  int event_count_;
+  int event_count_ {1};
 };
 
 #endif /* COSECCONSUMER_H_ */

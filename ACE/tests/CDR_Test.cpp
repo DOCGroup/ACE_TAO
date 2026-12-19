@@ -5,7 +5,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include <memory>
 #include "ace/CDR_Stream.h"
@@ -13,9 +12,9 @@
 #include "ace/SString.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdlib.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_wchar.h"
 
+#include <cstring>
 
 static int n = 4096;
 static int nloops = 100;
@@ -198,7 +197,7 @@ short_stream ()
                       1);
   }
 
-  for (i = 0; i < len; i++)
+  for (i = 0; i < len; ++i)
     {
       unsigned long const in_chunk =
         static_cast<unsigned long> (* (in_mb->rd_ptr () + i));
@@ -251,7 +250,7 @@ short_stream ()
   is >> twstr;
   // @todo Lose the std::unique_ptr.  We should be using a
   //       std::string, or the like.
-  std::unique_ptr<ACE_CDR::WChar[]> safe_wstr (wstr1);
+  std::unique_ptr<ACE_CDR::WChar[]> const safe_wstr (wstr1);
   is >> std_str1;
   is >> std_stringview1;
 #if !defined(ACE_LACKS_STD_WSTRING)
@@ -383,7 +382,8 @@ short_stream ()
                       1);
   }
 
-  for (i = 0 ; i < 3; i++)
+  for (i = 0 ; i < 3; ++i)
+  {
     if (s_array1[i] != s_array[i])
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -391,8 +391,10 @@ short_stream ()
                          ACE_TEXT ("short array transfer error")),
                         1);
     }
+  }
 
-  for (i = 0 ; i < 3; i++)
+  for (i = 0 ; i < 3; ++i)
+  {
     if (l_array1[i] != l_array[i])
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -400,8 +402,10 @@ short_stream ()
                          ACE_TEXT ("long array transfer error")),
                         1);
     }
+  }
 
-  for (i = 0 ; i < 3; i++)
+  for (i = 0 ; i < 3; ++i)
+  {
     if (!ACE::is_equal (f_array1[i], f_array[i]))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -409,8 +413,10 @@ short_stream ()
                          ACE_TEXT ("float array transfer error")),
                         1);
     }
+  }
 
-  for (i = 0 ; i < 3; i++)
+  for (i = 0 ; i < 3; ++i)
+  {
     if (!ACE::is_equal (d_array1[i], d_array[i]))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -418,6 +424,7 @@ short_stream ()
                          ACE_TEXT ("double array transfer error")),
                         1);
     }
+  }
 
   return 0;
 }
@@ -588,7 +595,7 @@ CDR_Test_Types::test_get (ACE_InputCDR &cdr) const
                            i),
                           1);
       }
-      std::unique_ptr<ACE_CDR::Char[]> auto_xstr (xstr);
+      std::unique_ptr<ACE_CDR::Char[]> const auto_xstr (xstr);
       if (std::strcmp (auto_xstr.get (), this->str) != 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -606,7 +613,7 @@ CDR_Test_Types::test_get (ACE_InputCDR &cdr) const
                            1);
       }
       // zero length
-      std::unique_ptr<ACE_CDR::WChar[]> auto_xwstr (wstr1);
+      std::unique_ptr<ACE_CDR::WChar[]> const auto_xwstr (wstr1);
        if (ACE_OS::wslen(auto_xwstr.get () ))
        {
          ACE_ERROR_RETURN ((LM_ERROR,
@@ -690,135 +697,135 @@ CDR_Test_Types::test_put_placeholder (ACE_OutputCDR &cdr)
   pos = cdr.write_short_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (short placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (short placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->reps, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(short) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(short) failed\n")),
+                     1);
   }
 
   // UShort
   pos = cdr.write_short_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (short placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (short placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repus, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(ushort) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(ushort) failed\n")),
+                     1);
   }
 
   // Boolean
   pos = cdr.write_boolean_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (boolean placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (boolean placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repb, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(boolean) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(boolean) failed\n")),
+                     1);
   }
 
   // Char
   pos = cdr.write_char_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (char placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (char placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repc, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(char) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(char) failed\n")),
+                     1);
   }
 
   // LongLong
   pos = cdr.write_longlong_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (longlong placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (longlong placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repll, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(longlong) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(longlong) failed\n")),
+                     1);
   }
 
   // ULongLong
   pos = cdr.write_longlong_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (longlong placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (longlong placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repull, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(ulonglong) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(ulonglong) failed\n")),
+                     1);
   }
 
   // Octet
   pos = cdr.write_octet_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (octet placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (octet placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repo, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(octet) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(octet) failed\n")),
+                     1);
   }
 
   // Float
   pos = cdr.write_float_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (float placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (float placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repf, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(float) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(float) failed\n")),
+                     1);
   }
 
   // Double
   pos = cdr.write_double_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (double placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (double placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repd, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(double) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(double) failed\n")),
+                     1);
   }
 
   return 0;
@@ -955,7 +962,6 @@ CDR_Test_Types::test_get_placeholder (ACE_InputCDR &cdr) const
                        ACE_TEXT ("test_get (char) failed\n")),
                       1);
   }
-
 
   if (cdr.read_longlong (xll) == 0)
   {
@@ -1143,7 +1149,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       switch (opt)
         {
           case 'd':
-            debug++;
+            ++debug;
             break;
           case 'n':
             n = ACE_OS::atoi (get_opt.opt_arg ());

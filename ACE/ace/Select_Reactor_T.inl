@@ -1,6 +1,7 @@
 #include "ace/Reactor.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -24,10 +25,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_handler (ACE_Handle_Set c
   ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
-    if (this->resume_i (h) == -1)
-      {
-        return -1;
-      }
+    {
+      if (this->resume_i (h) == -1)
+        {
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -51,10 +54,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_handler (ACE_Handle_Set 
   ACE_MT (ACE_GUARD_RETURN (ACE_SELECT_REACTOR_TOKEN, ace_mon, this->token_, -1));
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
-    if (this->suspend_i (h) == -1)
-      {
-        return -1;
-      }
+    {
+      if (this->suspend_i (h) == -1)
+        {
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -178,7 +183,6 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::cancel_wakeup (ACE_HANDLE handle
   ACE_TRACE ("ACE_Select_Reactor_T::cancel_wakeup");
   return this->mask_ops (handle, mask, ACE_Reactor::CLR_MASK);
 }
-
 template <class ACE_SELECT_REACTOR_TOKEN> ACE_INLINE ACE_Lock &
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::lock ()
 {
@@ -191,7 +195,8 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wakeup_all_threads ()
 {
   // Send a notification, but don't block if there's no one to receive
   // it.
-  this->notify (nullptr, ACE_Event_Handler::NULL_MASK, const_cast<ACE_Time_Value *> (std::addressof (ACE_Time_Value::zero)));
+  this->notify (nullptr,
+                ACE_Event_Handler::NULL_MASK, const_cast<ACE_Time_Value *> (std::addressof (ACE_Time_Value::zero)));
 }
 
 template <class ACE_SELECT_REACTOR_TOKEN> ACE_INLINE int

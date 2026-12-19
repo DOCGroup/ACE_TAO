@@ -18,9 +18,10 @@
 
 #include "ace/ARGV.h"
 #include "ace/OS_NS_sys_time.h"
-#include "ace/Vector_T.h"
 #include "ace/Task.h"
+
 #include <memory>
+#include <vector>
 
 /// We want to give shutdown a little more time to work, so that we
 /// can guarantee to the tao_imr utility that it has shutdown. The tao_imr
@@ -62,12 +63,7 @@ ImR_Locator_i::ImR_Locator_i ()
   , lock_ ()
   , shutdown_handler_ (this)
 {
-  // Visual C++ 6.0 is not smart enough to do a direct assignment
-  // while allocating the INS_Locator.  So, we have to do it in
-  // two steps.
-  INS_Locator* locator;
-  ACE_NEW (locator, INS_Locator (*this));
-  ins_locator_ = locator;
+  ACE_NEW (this->ins_locator_, INS_Locator (*this));
 }
 
 ImR_Locator_i::~ImR_Locator_i () = default;
@@ -112,27 +108,27 @@ ImR_Locator_i::init_with_orb (CORBA::ORB_ptr orb)
     {
     case Options::REPO_REGISTRY:
       {
-        repository_.reset(new Registry_Backing_Store(*this->opts_, orb));
+        repository_ = Repository_Ptr (new Registry_Backing_Store (*this->opts_, orb));
         break;
       }
     case Options::REPO_HEAP_FILE:
       {
-        repository_.reset(new Heap_Backing_Store(*this->opts_, orb));
+        repository_ = Repository_Ptr (new Heap_Backing_Store (*this->opts_, orb));
         break;
       }
     case Options::REPO_XML_FILE:
       {
-        repository_.reset(new XML_Backing_Store(*this->opts_, orb));
+        repository_ = Repository_Ptr (new XML_Backing_Store (*this->opts_, orb));
         break;
       }
     case Options::REPO_SHARED_FILES:
       {
-        repository_.reset(new Shared_Backing_Store(*this->opts_, orb, this));
+        repository_ = Repository_Ptr (new Shared_Backing_Store (*this->opts_, orb, this));
         break;
       }
     case Options::REPO_NONE:
       {
-        repository_.reset(new No_Backing_Store(*this->opts_, orb));
+        repository_ = Repository_Ptr (new No_Backing_Store (*this->opts_, orb));
         break;
       }
     default:
@@ -161,12 +157,9 @@ ImR_Locator_i::init_with_orb (CORBA::ORB_ptr orb)
       return result;
     }
 
-  Locator_Repository::SIMap::ENTRY* entry {};
-  Locator_Repository::SIMap::ITERATOR it (this->repository_->servers ());
-
-  for (;it.next (entry) != 0; it.advance ())
+  for (Locator_Repository::SIMap::ENTRY const &entry : this->repository_->servers ())
     {
-      UpdateableServerInfo info (this->repository_, entry->int_id_);
+      UpdateableServerInfo info (this->repository_, entry.int_id_);
       bool const is_alive = this->server_is_alive (info);
       Server_Info *active = info.edit()->active_info ();
       if (this->debug_ > 0)
@@ -240,27 +233,21 @@ ImR_Locator_i::run ()
 {
   if (debug_ > 0)
     {
-      // This debug message was split into two calls to
-      // work around yet another bug in Visual Studio 2005.
-      // When this was a single debug message, the value for
-      // debug () came out garbled and the read-only string
-      // caused an ACCESS VIOLATION -- Chad Elliott 10/4/2006
       ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Implementation Repository: Running\n")
-                      ACE_TEXT ("\tPing Interval : %dms\n")
-                      ACE_TEXT ("\tPing Timeout : %dms\n")
-                      ACE_TEXT ("\tStartup Timeout : %ds\n")
+                      ACE_TEXT ("\tPing Interval : %Lums\n")
+                      ACE_TEXT ("\tPing Timeout : %Lums\n")
+                      ACE_TEXT ("\tStartup Timeout : %qs\n")
                       ACE_TEXT ("\tPersistence : %s\n")
-                      ACE_TEXT ("\tMulticast : %C\n"),
-                      this->opts_->ping_interval ().msec (),
-                      this->opts_->ping_timeout ().msec (),
-                      this->opts_->startup_timeout ().sec (),
-                      this->repository_->repo_mode (),
-                      (this->repository_->multicast () != 0 ?
-                       "Enabled" : "Disabled")));
-      ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("\tMulticast : %C\n")
                       ACE_TEXT ("\tDebug : %d\n")
                       ACE_TEXT ("\tReadOnly : %C\n\n"),
+                      this->opts_->ping_interval ().msec (),
+                      this->opts_->ping_timeout ().msec (),
+                      static_cast<ACE_INT64> (this->opts_->startup_timeout ().sec ()),
+                      this->repository_->repo_mode (),
+                      (this->repository_->multicast () != 0 ?
+                       "Enabled" : "Disabled"),
                       debug (),
                       (this->opts_->readonly () ? "True" : "False")));
     }
@@ -288,28 +275,27 @@ ImR_Locator_i::shutdown
     }
   if (activators != 0 && this->repository_->activators ().current_size () > 0)
     {
-      ACE_Vector<ImplementationRepository::Activator_var> acts;
-      Locator_Repository::AIMap::ENTRY* entry {};
-      Locator_Repository::AIMap::ITERATOR it (this->repository_->activators ());
-      for (;it.next (entry) != 0; it.advance ())
+      std::vector<ImplementationRepository::Activator_var> acts;
+      acts.reserve (this->repository_->activators ().current_size ());
+      for (Locator_Repository::AIMap::ENTRY const &entry : this->repository_->activators ())
         {
-          Activator_Info_Ptr info = entry->int_id_;
-          ACE_ASSERT (! info.null ());
+          Activator_Info_Ptr info = entry.int_id_;
+          ACE_ASSERT (!info.null ());
           this->connect_activator (*info);
-          if (! CORBA::is_nil (info->activator.in ()))
-          {
-            acts.push_back (info->activator);
-          }
+          if (!CORBA::is_nil (info->activator.in ()))
+            {
+              acts.push_back (info->activator);
+            }
         }
 
       int shutdown_errs {};
 
-      for (size_t i = 0; i < acts.size (); ++i)
+      for (ImplementationRepository::Activator_var &act : acts)
         {
           try
             {
-              acts[i]->shutdown ();
-              acts[i] = ImplementationRepository::Activator::_nil ();
+              act->shutdown ();
+              act = ImplementationRepository::Activator::_nil ();
             }
           catch (CORBA::Exception const& ex)
             {
@@ -369,7 +355,7 @@ ImR_Locator_i::fini ()
         ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) ImR: Shutting down...\n")));
       }
 
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
 
       this->orb_->destroy ();
 
@@ -810,12 +796,12 @@ ImR_Locator_i::add_or_update_server
                       options.start_limit
                       ));
 
-      for (CORBA::ULong i = 0; i < options.environment.length (); ++i)
-      {
-        ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("Environment variable <%C>=<%C>\n"),
-                        options.environment[i].name.in (),
-                        options.environment[i].value.in ()));
-      }
+      for (CORBA::ULong i {}; i < options.environment.length (); ++i)
+    {
+          ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("Environment variable <%C>=<%C>\n"),
+                          options.environment[i].name.in (),
+                          options.environment[i].value.in ()));
+    }
     }
 
   _tao_rh->add_or_update_server ();
@@ -847,7 +833,7 @@ ImR_Locator_i::link_servers
       return;
     }
 
-  for (CORBA::ULong i = 0; i < peers.length(); i++)
+  for (CORBA::ULong i {}; i < peers.length(); ++i)
     {
       ACE_CString peer(peers[i]);
       Server_Info_Ptr si = this->repository_->get_active_server (peer);
@@ -1065,15 +1051,16 @@ ImR_Locator_i::force_remove_server
       return;
     }
 
-  ImR_ResponseHandler *aam_rh =
-    new ImR_Loc_ResponseHandler (ImR_Loc_ResponseHandler::LOC_FORCE_REMOVE_SERVER,
-                                 _tao_rh);
-  if (aam->force_remove_rh (aam_rh))
+  std::unique_ptr<ImR_ResponseHandler> aam_rh =
+    std::make_unique<ImR_Loc_ResponseHandler> (
+      ImR_Loc_ResponseHandler::LOC_FORCE_REMOVE_SERVER,
+      _tao_rh);
+  if (aam->force_remove_rh (aam_rh.get ()))
     {
-      delete aam_rh;
       _tao_rh->force_remove_server ();
       return;
     }
+  aam_rh.release ();
 
   bool active = (signum > 0) ?
     this->kill_server_i (si, signum, ex) :
@@ -1453,12 +1440,12 @@ ImR_Locator_i::find
  char const *id)
 {
   Server_Info_Ptr si = this->repository_->get_active_server (id);
-  ImplementationRepository::ServerInformation_var imr_info;
+  ImplementationRepository::ServerInformation imr_info {};
   try
     {
       if (! si.null ())
         {
-          imr_info = si->createImRServerInfo ();
+          si->setImRInfo (imr_info);
 
           if (debug_ > 1)
           {
@@ -1467,10 +1454,7 @@ ImR_Locator_i::find
         }
       else
         {
-          ACE_NEW_THROW_EX (imr_info,
-                            ImplementationRepository::ServerInformation,
-                            CORBA::NO_MEMORY ());
-          imr_info->startup.activation= ImplementationRepository::NORMAL;
+          imr_info.startup.activation = ImplementationRepository::NORMAL;
           if (debug_ > 1)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
@@ -1485,7 +1469,7 @@ ImR_Locator_i::find
       _tao_rh->find_excep (&h);
       return;
     }
-  _tao_rh->find (imr_info.in());
+  _tao_rh->find (imr_info);
 }
 
 void
@@ -1573,20 +1557,12 @@ ImR_Locator_i::connect_activator (Activator_Info& info)
 void
 ImR_Locator_i::auto_start_servers ()
 {
-  if (this->repository_->servers ().current_size () == 0)
-  {
-    return;
-  }
-
-  Locator_Repository::SIMap::ENTRY* server_entry;
-  Locator_Repository::SIMap::ITERATOR server_iter (this->repository_->servers ());
-
   // For each of the entries in the Locator_Repository, get the startup
   // information and activate the servers, if they are not already
   // running.
-  for (;server_iter.next (server_entry) != 0; server_iter.advance ())
+  for (Locator_Repository::SIMap::ENTRY const &entry : this->repository_->servers ())
     {
-      UpdateableServerInfo info(this->repository_, server_entry->int_id_);
+      UpdateableServerInfo info (this->repository_, entry.int_id_);
       ACE_ASSERT (! info.null ());
 
       try
@@ -1604,7 +1580,7 @@ ImR_Locator_i::auto_start_servers ()
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("(%P|%t) ImR: AUTO_START Could not activate <%C>\n"),
-                              server_entry->ext_id_.c_str ()));
+                              entry.ext_id_.c_str ()));
               ex._tao_print_exception ("AUTO_START");
             }
           // Ignore exceptions
@@ -1718,12 +1694,12 @@ ImR_Locator_i::remove_aam_i (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
 
-  for (AAM_Set::ITERATOR i = set.begin(); i != set.end(); ++i)
+  for (AsyncAccessManager_ptr const &aam : set)
     {
-      if ((*i)->has_server (name))
+      if (aam->has_server (name))
         {
           ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
-          set.remove (*i);
+          set.remove (aam);
           return;
         }
     }
@@ -1749,11 +1725,11 @@ AsyncAccessManager *
 ImR_Locator_i::find_aam (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
-  for (AAM_Set::ITERATOR i = set.begin(); i != set.end(); ++i)
+  for (AsyncAccessManager_ptr const &aam : set)
     {
-      if ((*i)->has_server (name))
+      if (aam->has_server (name))
         {
-          return (*i)->_add_ref();
+          return aam->_add_ref ();
         }
     }
   return nullptr;
@@ -1763,11 +1739,11 @@ AsyncAccessManager *
 ImR_Locator_i::find_not_running_aam (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
-  for (AAM_Set::ITERATOR i = set.begin(); i != set.end(); ++i)
+  for (AsyncAccessManager_ptr const &aam : set)
     {
-      if ((*i)->has_server (name) && (!(*i)->is_running ()))
+      if (aam->has_server (name) && !aam->is_running ())
         {
-          return (*i)->_add_ref();
+          return aam->_add_ref ();
         }
     }
   return nullptr;
@@ -1785,8 +1761,6 @@ ImR_Locator_i::create_aam (UpdateableServerInfo &info, bool running)
   this->aam_active_.insert_tail (aam);
   return aam._retn ();
 }
-
-//-------------------------------------------------------------------------
 
 SyncListener::SyncListener (char const *server,
                             CORBA::ORB_ptr orb,
@@ -1831,8 +1805,6 @@ SyncListener::status_changed (LiveStatus status)
   this->got_it_ = (status != LS_TRANSIENT);
   return true;
 }
-
-//---------------------------------------------------------------------------
 
 ImR_SyncResponseHandler::ImR_SyncResponseHandler (char const *objkey, CORBA::ORB_ptr orb)
   :excep_ (nullptr),

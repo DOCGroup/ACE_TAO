@@ -2,13 +2,13 @@
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
-static int iterations = 1000;
+static int iterations {1000};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -64,13 +64,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                1048576,
                                ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 8, 1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 8, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }
       ACE_Thread_Manager::instance ()->wait ();
 
-      CORBA::Long count =
+      CORBA::Long const count =
         sender->get_event_count ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P) - Receiver got %d messages\n",

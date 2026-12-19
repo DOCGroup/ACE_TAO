@@ -6,7 +6,6 @@
 // other things.
 
 #include "ace/High_Res_Timer.h"
-#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/High_Res_Timer.inl"
@@ -20,6 +19,9 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Truncate.h"
+
+#include <cstdlib>
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -101,20 +103,20 @@ ACE_High_Res_Timer::get_cpuinfo ()
           char arg[128];
 
           // CPU type?
-          if (::sscanf (buf, "cpu : %s\n", arg) == 1)
+          if (::sscanf (buf, "cpu : %127s\n", arg) == 1)
             {
               // If this is an Alpha chip, then the BogoMips rating is
               // usable...
-              if (ACE_OS::strncmp (arg,
-                                   "Alpha",
-                                   5) == 0)
+              if (std::strncmp (arg,
+                                "Alpha",
+                                5) == 0)
                 {
                   supported = true;
                 }
             }
           // Pentium CPU model?
           else if (!supported
-                   && ::sscanf (buf, "model name : Pentium %s\n", arg) == 1)
+                   && ::sscanf (buf, "model name : Pentium %127s\n", arg) == 1)
             {
               // But if we don't have the right kind of Intel chip,
               // just quit.
@@ -212,8 +214,10 @@ ACE_High_Res_Timer::global_scale_factor ()
 
 #         if !defined (ACE_WIN32)
           if (ACE_High_Res_Timer::global_scale_factor_ <= 1u)
-            // Failed to retrieve CPU speed from system, so calculate it.
-            ACE_High_Res_Timer::calibrate ();
+            {
+              // Failed to retrieve CPU speed from system, so calculate it.
+              ACE_High_Res_Timer::calibrate ();
+            }
 
           // We have set the global scale factor so set out status
           // to 1, this way we only set the global_scale_factor_ once.
@@ -344,8 +348,11 @@ ACE_High_Res_Timer::elapsed_time (struct timespec &elapsed_time) const
   // Then it converts that to nanoseconds by dividing by the scale
   // factor to convert to usec, and multiplying by 1000.)  The cast
   // avoids a MSVC 4.1 compiler warning about narrowing.
-  ACE_hrtime_t const elapsed = ACE_High_Res_Timer::elapsed_hrtime (this->end_, this->start_);
-  u_long const nseconds = static_cast<u_long> (elapsed % global_scale_factor () * 1000u / global_scale_factor ());
+  ACE_hrtime_t const elapsed =
+    ACE_High_Res_Timer::elapsed_hrtime (this->end_, this->start_);
+  u_long const nseconds = static_cast<u_long> (elapsed %
+                                         global_scale_factor () * 1000u /
+                                         global_scale_factor ());
 
   // Get just the microseconds (dropping any left over nanoseconds).
   ACE_UINT32 const useconds = (ACE_UINT32) (elapsed / global_scale_factor ());
@@ -408,8 +415,10 @@ ACE_High_Res_Timer::print_ave (ACE_TCHAR const *str,
   this->elapsed_time (total_nanoseconds);
 
   // Separate to seconds and nanoseconds.
-  u_long const total_secs = static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
-  ACE_UINT32 const extra_nsecs = static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  u_long const total_secs =
+    static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  ACE_UINT32 const extra_nsecs =
+    static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
 
   ACE_TCHAR buf[100];
   if (count > 1)
@@ -450,8 +459,10 @@ ACE_High_Res_Timer::print_total (ACE_TCHAR const *str,
   this->elapsed_time (total_nanoseconds);
 
   // Separate to seconds and nanoseconds.
-  u_long const total_secs = static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
-  ACE_UINT32 const extra_nsecs = static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  u_long const total_secs =
+    static_cast<u_long> (total_nanoseconds / (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
+  ACE_UINT32 const extra_nsecs =
+    static_cast<ACE_UINT32> (total_nanoseconds % (ACE_UINT32) ACE_ONE_SECOND_IN_NSECS);
 
   ACE_TCHAR buf[100];
   if (count > 1)
@@ -489,7 +500,7 @@ ACE_High_Res_Timer::get_env_global_scale_factor (ACE_TCHAR const *env)
       char const *env_value = ACE_OS::getenv (ACE_TEXT_ALWAYS_CHAR (env));
       if (env_value != nullptr)
         {
-          int const value = ACE_OS::atoi (env_value);
+          int const value = std::atoi (env_value);
           if (value > 0)
             {
               ACE_High_Res_Timer::global_scale_factor (value);

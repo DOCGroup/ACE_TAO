@@ -7,6 +7,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Truncate.h"
 #include "ace/Lib_Find.h"
+#include <iterator>
 
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 #include "ace/Based_Pointer_T.h"
@@ -53,6 +54,12 @@ int
 ACE_MMAP_Memory_Pool::sync (size_t len, int flags)
 {
   ACE_TRACE ("ACE_MMAP_Memory_Pool::sync");
+
+  // ACE_Malloc_T forwards its -1 sync-all sentinel through size_t.
+  if (len == static_cast<size_t> (-1))
+    {
+      return this->sync (flags);
+    }
 
   return this->mmap_.sync (len, flags);
 }
@@ -113,14 +120,6 @@ ACE_MMAP_Memory_Pool::protect (void *addr, size_t len, int prot)
 ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
   ACE_TCHAR const *backing_store_name,
   OPTIONS const *options)
-  : base_addr_ (nullptr),
-    use_fixed_addr_(0),
-    flags_ (MAP_SHARED),
-    write_each_page_ (false),
-    minimum_bytes_ (0),
-    sa_ (0),
-    file_mode_ (ACE_DEFAULT_FILE_PERMS),
-    install_signal_handler_ (true)
 {
   ACE_TRACE ("ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool");
 
@@ -190,23 +189,23 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
 
       // If requested an unique filename, use mktemp to get a random file.
       if (options && options->unique_)
-#  if defined (ACE_DISABLE_MKTEMP)
         {
+#  if defined (ACE_DISABLE_MKTEMP)
           ACELIB_ERROR ((LM_ERROR,
                          ACE_TEXT ("mktemp disabled; ")
                          ACE_TEXT ("can't generate unique name")));
           this->backing_store_name_[0] = 0;
-        }
 #  else
           ACE_OS::mktemp(this->backing_store_name_);
 #  endif /* ACE_DISABLE_MKTEMP */
+        }
 #endif /* ACE_DEFAULT_BACKING_STORE */
     }
   else
     {
       ACE_OS::strsncpy (this->backing_store_name_,
                         backing_store_name,
-                        (sizeof this->backing_store_name_ / sizeof (ACE_TCHAR)));
+                        std::size (this->backing_store_name_));
     }
 
 #if !defined (ACE_WIN32)
@@ -215,7 +214,7 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
       if (this->signal_handler_.register_handler (SIGSEGV, this) == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT("%p\n"), this->backing_store_name_));
+                         ACE_TEXT("%p\n"), this->backing_store_name_));
         }
     }
 #endif /* ACE_WIN32 */
@@ -237,12 +236,16 @@ ACE_MMAP_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
   size_t seek_len;
 
   if (this->write_each_page_)
-    // Write to the end of every block to ensure that we have enough
-    // space in the backing store.
-    seek_len = this->round_up (1); // round_up(1) is one page.
+    {
+      // Write to the end of every block to ensure that we have enough
+      // space in the backing store.
+      seek_len = this->round_up (1); // round_up(1) is one page.
+    }
   else
-    // We're willing to risk it all in the name of efficiency...
-    seek_len = rounded_bytes;
+    {
+      // We're willing to risk it all in the name of efficiency...
+      seek_len = rounded_bytes;
+    }
 
   // The following loop will execute multiple times (if
   // this->write_each_page == 1) or just once (if
@@ -264,9 +267,9 @@ ACE_MMAP_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
                             1) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) %p\n"),
-                             this->backing_store_name_),
-                            -1);
+                                ACE_TEXT ("(%P|%t) %p\n"),
+                                this->backing_store_name_),
+                               -1);
         }
     }
 
@@ -365,7 +368,7 @@ ACE_MMAP_Memory_Pool::acquire (size_t nbytes,
   // rounded_bytes = %B, map_size = %B\n", nbytes, rounded_bytes,
   // map_size));
 
-  return (void *) (static_cast<char *> (this->mmap_.addr ()) + (this->mmap_.size () - rounded_bytes));
+  return static_cast<char *> (this->mmap_.addr ()) + (this->mmap_.size () - rounded_bytes);
 }
 
 // Ask system for initial chunk of shared memory.
@@ -415,9 +418,9 @@ ACE_MMAP_Memory_Pool::init_acquire (size_t nbytes,
                            this->sa_) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("MMAP_Memory_Pool::init_acquire, EEXIST")),
-                            0);
+                                ACE_TEXT ("%p\n"),
+                                ACE_TEXT ("MMAP_Memory_Pool::init_acquire, EEXIST")),
+                               0);
         }
       // After the first time, reset the flag so that subsequent calls
       // will use MAP_FIXED
@@ -436,9 +439,9 @@ ACE_MMAP_Memory_Pool::init_acquire (size_t nbytes,
   else
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("MMAP_Memory_Pool::init_acquire")),
-                        0);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("MMAP_Memory_Pool::init_acquire")),
+                           0);
     }
 }
 
@@ -533,7 +536,7 @@ ACE_MMAP_Memory_Pool::handle_signal (int signum, siginfo_t *siginfo, ucontext_t 
   if (siginfo != nullptr)
     {
       // ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%P|%t) si_signo = %d, si_code = %d, addr = %@\n"), siginfo->si_signo, siginfo->si_code, siginfo->si_addr));
-      if (this->remap ((void *) siginfo->si_addr) == -1)
+      if (this->remap (siginfo->si_addr) == -1)
       {
         return -1;
       }

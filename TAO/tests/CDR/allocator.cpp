@@ -17,7 +17,11 @@
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
 
-#define DEFAULT_BUFFER_SIZE 512
+#include <memory>
+#include <new>
+#include <vector>
+
+constexpr int default_buffer_size = 512;
 
 /**
  * @class Application_Simulator
@@ -32,10 +36,9 @@ class Application_Simulator
 public:
   /// Constructor, limits the amount of fragmentation and memory this
   /// class takes.
-  Application_Simulator (int max_fragments,
-                    int max_fragment_size);
-  /// Destructor, releases any memory left behind.
-  ~Application_Simulator ();
+  Application_Simulator (int const max_fragments,
+                         int const max_fragment_size);
+
   Application_Simulator (Application_Simulator const&) = delete;
   Application_Simulator (Application_Simulator&&) = delete;
   Application_Simulator& operator= (Application_Simulator const&) = delete;
@@ -46,17 +49,17 @@ public:
    * releases some memory too, the amount of memory allocated and the
    * number of allocations is random.
    */
-  void upcall (unsigned int* seed);
+  void upcall (unsigned int *const seed);
 
 private:
   /// The allocated buffers.
-  char** buffers_;
+  std::vector<std::unique_ptr<char[]>> buffers_;
 
-  /// The size of the <buffers_> array.
-  int max_fragments_;
+  /// The size of the @c buffers_ array.
+  int const max_fragments_;
 
   /// The maximum size of any element of @c buffers_.
-  int max_fragment_size_;
+  int const max_fragment_size_;
 };
 
 int
@@ -64,28 +67,27 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
-      int tss = 0;
-      int iterations = 500;
-      int repeat = 100;
-      int max_fragments = 2048;
-      int max_fragment_size = 1024;
-      int max_arguments = 16;
-      int max_argument_size = 1024;
-      int quiet = 0;
-      unsigned int seed = static_cast<unsigned int> (ACE_OS::time(0));
+      bool tss {};
+      int iterations {500};
+      int repeat {100};
+      int max_fragments {2048};
+      int max_fragment_size {1024};
+      int max_arguments {16};
+      int max_argument_size {1024};
+      bool quiet {};
+      unsigned int seed {static_cast<unsigned int> (ACE_OS::time (nullptr))};
 
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("tn:f:m:s:a:b:r:q"));
-      int opt;
+      int opt {};
 
       while ((opt = get_opt ()) != EOF)
         {
           switch (opt)
             {
             case 't':
-              tss = 1;
+              tss = true;
               break;
             case 'n':
               iterations = ACE_OS::atoi (get_opt.opt_arg ());
@@ -109,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               max_argument_size = ACE_OS::atoi (get_opt.opt_arg ());
               break;
             case 'q':
-              quiet = 1;
+              quiet = true;
               break;
             case '?':
             default:
@@ -144,11 +146,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Application_Simulator simulator (max_fragments,
                                       max_fragment_size);
-      char* argument_buffer;
-      ACE_NEW_RETURN (argument_buffer, char[max_argument_size], 1);
+      std::unique_ptr<char[]> argument_buffer (
+        new (std::nothrow) char[max_argument_size]);
+      if (!argument_buffer)
+      {
+        return 1;
+      }
 
-      int* argument_sizes;
-      ACE_NEW_RETURN (argument_sizes, int[max_arguments], 1);
+      std::unique_ptr<int[]> argument_sizes (new (std::nothrow) int[max_arguments]);
+      if (!argument_sizes)
+      {
+        return 1;
+      }
 
       int const n = ACE_OS::rand_r (&seed) % max_arguments + 1;
       for (int k = 0; k < n; ++k)
@@ -164,7 +173,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             {
               cdr_encoding.start_incr ();
 
-              char buffer[DEFAULT_BUFFER_SIZE];
+              char buffer[default_buffer_size];
               ACE_OutputCDR cdr (buffer, sizeof (buffer),
                                 TAO_ENCAP_BYTE_ORDER,
                                 buffer_allocator,
@@ -172,7 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               for (int k = 0; k < n; ++k)
                 {
-                  cdr.write_char_array (argument_buffer,
+                  cdr.write_char_array (argument_buffer.get (),
                                         argument_sizes[k]);
                 }
 
@@ -184,7 +193,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_hrtime_t usecs = tv.sec ();
           usecs *= static_cast<ACE_UINT32> (ACE_ONE_SECOND_IN_USECS);
           usecs += tv.usec ();
-          double const average = static_cast<double> (ACE_HRTIME_CONVERSION(usecs)) / repeat;
+          double const average =
+            static_cast<double> (ACE_HRTIME_CONVERSION(usecs)) / repeat;
 
           if (!quiet)
             {
@@ -202,55 +212,38 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Application_Simulator::Application_Simulator (int max_fragments,
-                                    int max_fragment_size)
-  :  max_fragments_ (max_fragments),
-     max_fragment_size_ (max_fragment_size)
+Application_Simulator::Application_Simulator (int const max_fragments,
+                                              int const max_fragment_size)
+  : buffers_ (max_fragments),
+    max_fragments_ (max_fragments),
+    max_fragment_size_ (max_fragment_size)
 {
-  ACE_NEW (buffers_, char*[this->max_fragments_]);
-  for (char** i = this->buffers_;
-       i != this->buffers_ + this->max_fragments_;
-       ++i)
-    *i = 0;
-}
-
-Application_Simulator::~Application_Simulator ()
-{
-  for (char** i = this->buffers_;
-       i != this->buffers_ + this->max_fragments_;
-       ++i)
-    {
-      if (*i != 0)
-        {
-          delete[] *i;
-          *i = 0;
-        }
-    }
-  delete[] this->buffers_;
-  this->buffers_ = 0;
 }
 
 void
-Application_Simulator::upcall (unsigned int* seed)
+Application_Simulator::upcall (unsigned int *const seed)
 {
-  for (char** i = this->buffers_;
-       i != this->buffers_ + this->max_fragments_;
-       ++i)
+  for (int i = 0; i < this->max_fragments_; ++i)
     {
-      if (*i != 0)
+      std::unique_ptr<char[]> &buffer = this->buffers_[i];
+      if (buffer)
         {
           if (ACE_OS::rand_r (seed) % 10000 < 5000)
-            {
-              delete[] *i;
-              *i = 0;
-            }
+          {
+            buffer.reset ();
+          }
         }
       else
         {
           if (ACE_OS::rand_r (seed) % 10000 < 5000)
             {
-              int const size = ACE_OS::rand_r (seed) % this->max_fragment_size_ + 1;
-              ACE_NEW (*i, char[size]);
+              int const size = ACE_OS::rand_r (seed) %
+                this->max_fragment_size_ + 1;
+              buffer.reset (new (std::nothrow) char[size]);
+              if (!buffer)
+              {
+                return;
+              }
             }
         }
     }

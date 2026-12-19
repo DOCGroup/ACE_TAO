@@ -1,5 +1,4 @@
 #include "tao/TypeCodeFactory/TypeCodeFactory_i.h"
-#include <cstring>
 
 #include "tao/AnyTypeCode/Marshal.h"
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
@@ -33,17 +32,19 @@
 #include "ace/Value_Ptr.h"
 #include "ace/OS_NS_ctype.h"
 
-TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+#include <cstring>
+#include <string>
+#include <vector>
 
-TAO_TypeCodeFactory_i::~TAO_TypeCodeFactory_i () = default;
+TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TCF
 {
   namespace Struct
   {
     using field_array_type =
-      ACE_Array_Base<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                                  CORBA::TypeCode_var> >;
+      std::vector<TAO::TypeCode::Struct_Field<CORBA::String_var,
+                                               CORBA::TypeCode_var>>;
 
     using typecode_type = TAO::TypeCode::Struct<CORBA::String_var,
                                                 CORBA::TypeCode_var,
@@ -60,7 +61,7 @@ namespace TCF
     // Use an ACE::Value_Ptr to provide exception safety and proper
     // copying semantics.
     using elem_type = ACE::Value_Ptr<TAO::TypeCode::Case_Dynamic>;
-    using case_array_type = ACE_Array_Base<elem_type>;
+    using case_array_type = std::vector<elem_type>;
 
     using typecode_type = TAO::TypeCode::Union<CORBA::String_var,
                                                CORBA::TypeCode_var,
@@ -75,8 +76,8 @@ namespace TCF
   namespace Value
   {
     using field_array_type =
-      ACE_Array_Base<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                                 CORBA::TypeCode_var> >;
+      std::vector<TAO::TypeCode::Value_Field<CORBA::String_var,
+                                              CORBA::TypeCode_var>>;
 
     using typecode_type = TAO::TypeCode::Value<CORBA::String_var,
                                                CORBA::TypeCode_var,
@@ -88,9 +89,6 @@ namespace TCF
                                                                     field_array_type>;
   }  // End namespace Value
 }
-
-
-TAO_TypeCodeFactory_i::TAO_TypeCodeFactory_i () = default;
 
 TAO_TypeCodeFactory_i *
 TAO_TypeCodeFactory_i::_narrow (CORBA::Object_ptr _tao_objref)
@@ -122,7 +120,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
     CORBA::TypeCode_ptr discriminator_type,
     CORBA::UnionMemberSeq const &members)
 {
-  CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
+  CORBA::TypeCode_ptr tc {};
 
   if (name == nullptr || !this->valid_name (name))
     {
@@ -143,70 +141,32 @@ TAO_TypeCodeFactory_i::create_union_tc (
     }
 
   CORBA::ULong const len = members.length ();
-  CORBA::ULong dups {};
   CORBA::ULong raw_default_index = ACE_UINT32_MAX;
   CORBA::Long default_index = -1;
   CORBA::Octet value = ACE_OCTET_MAX;
   ACE_Hash_Map_Manager<ACE_CString, int, ACE_Null_Mutex> map;
 
-  // No getting around iterating over the members twice. We have
-  // to do it once *before* the overall length is written to the
-  // CDR stream, to know by how much, if any, the number of members
-  // differs from the number of labels.
-  //
-  // @@ Now that the TypeCode implementation has been rewritten, do we
-  // still need to iterate over the members twice?
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       CORBA::UnionMember const & member = members[i];
       char const * const member_name = member.name;
 
-      int trybind_status {};
-
-      if (i > 0)
+      // Consecutive labels can name the same member when their types agree.
+      if (i > 0 && std::strcmp (member_name, members[i - 1].name) == 0)
         {
-          // Is this a duplicate case label? If so, we have to adjust
-          // the 'length' we encode - a member gets encoded only once.
-          if (std::strcmp (member_name, members[i - 1].name) == 0)
+          if (!member.type.in ()->equivalent (members[i - 1].type.in ()))
             {
-              CORBA::Boolean const equiv =
-                member.type.in ()->equivalent (members[i - 1].type.in ());
-
-              // If adjacent names are the same and their types are
-              // equivalent, then they are duplicate case labels. If
-              // the types are not equivalent, then they are separate
-              // members with the same name, which is not allowed.
-              if (equiv)
-                {
-                  ++dups;
-                }
-              else
-                {
-                  throw ::CORBA::BAD_PARAM (
-                    CORBA::OMGVMCID | 17,
-                    CORBA::COMPLETED_NO);
-                }
-            }
-          else
-            {
-              // Only if we do not have a duplicate case label do we
-              // check for a duplicate member name.
-              ACE_CString const ext_id (member_name);
-              int int_id {};
-              trybind_status = map.trybind (ext_id, int_id);
+              throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 17, CORBA::COMPLETED_NO);
             }
         }
       else
         {
           ACE_CString const ext_id (member_name);
           int int_id {};
-          trybind_status = map.trybind (ext_id, int_id);
-        }
-
-      // Duplicate member name?
-      if (trybind_status != 0)
-        {
-          throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 17, CORBA::COMPLETED_NO);
+          if (map.trybind (ext_id, int_id) != 0)
+            {
+              throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 17, CORBA::COMPLETED_NO);
+            }
         }
 
       CORBA::TypeCode_ptr const tc_holder = member.type.in ();
@@ -223,14 +183,12 @@ TAO_TypeCodeFactory_i::create_union_tc (
         }
 
       // Reset the default index, if we have a default case label.
-      if ((member.label >>= CORBA::Any::to_octet (value)) == 1)
+      if (member.label >>= CORBA::Any::to_octet (value))
         {
           if (value == 0)
             {
               raw_default_index = i;
-              // Only the multiple labels that come before the
-              // default label affect its adjusted value.
-              default_index = static_cast<CORBA::Long> (i - dups);
+              default_index = static_cast<CORBA::Long> (i);
             }
         }
       else
@@ -263,29 +221,17 @@ TAO_TypeCodeFactory_i::create_union_tc (
 
   using namespace TCF::Union;
 
-  case_array_type cases (len - dups);
+  case_array_type cases (len);
 
   CORBA::TCKind const kind =
     discriminator_type->kind ();
 
-  CORBA::ULong ci {};  // Case array index.
-
   bool is_recursive {};
   CORBA::TypeCode_var recursive_tc;
 
-  for (CORBA::ULong index = 0; index < len; ++index)
+  for (CORBA::ULong index {}; index < len; ++index)
     {
       CORBA::UnionMember const & member = members[index];
-
-      if (index > 0)
-        {
-          // Is this a duplicate case label? If so, skip it - a member
-          // goes into the TypeCode only once.
-          if (std::strcmp (member.name, members[index - 1].name) == 0)
-            {
-              continue;
-            }
-        }
 
       // Check if recursive.
       bool const recursion_detected =
@@ -301,7 +247,8 @@ TAO_TypeCodeFactory_i::create_union_tc (
           is_recursive = true;
         }
 
-      elem_type & element = cases[ci];
+      elem_type & element = cases[index];
+      // ACE::Value_Ptr below adopts this pointer.
       TAO::TypeCode::Case_Dynamic *the_case {};
 
       if (index == raw_default_index)
@@ -330,7 +277,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               {
                 TAO::Any_Impl * const impl = member.label.impl ();
                 TAO_InputCDR for_reading (
-                  static_cast<ACE_Message_Block *> (nullptr));
+                  static_cast<ACE_Message_Block const *> (nullptr));
 
                 if (impl->encoded ())
                   {
@@ -355,7 +302,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
                     for_reading = tmp;
                   }
 
-                CORBA::ULong label;
+                CORBA::ULong label {};
                 for_reading.read_ulong (label);
 
                 using case_type = TAO::TypeCode::Case_T<CORBA::ULong,
@@ -369,7 +316,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_ulong:
               {
-                CORBA::ULong label;
+                CORBA::ULong label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -390,7 +337,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_long:
               {
-                CORBA::Long label;
+                CORBA::Long label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -411,7 +358,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_ushort:
               {
-                CORBA::UShort label;
+                CORBA::UShort label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -432,7 +379,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_short:
               {
-                CORBA::Short label;
+                CORBA::Short label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -453,7 +400,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_char:
               {
-                CORBA::Char label;
+                CORBA::Char label {};
                 if (!(member.label >>= CORBA::Any::to_char (label)))
                   {
                     // Should never throw since label kind was
@@ -474,7 +421,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_boolean:
               {
-                CORBA::Boolean label;
+                CORBA::Boolean label {};
                 if (!(member.label >>= CORBA::Any::to_boolean (label)))
                   {
                     // Should never throw since label kind was
@@ -495,7 +442,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_longlong:
               {
-                CORBA::LongLong label;
+                CORBA::LongLong label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -516,7 +463,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_ulonglong:
               {
-                CORBA::ULongLong label;
+                CORBA::ULongLong label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -542,8 +489,6 @@ TAO_TypeCodeFactory_i::create_union_tc (
             }
         }
 
-      ++ci;
-
       elem_type case_value (the_case);
       element.swap (case_value);  // Exception-safe
 
@@ -551,7 +496,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
       element->type (member.type.in ());
     }
 
-  CORBA::TypeCode_var duped_disc_type (
+  CORBA::TypeCode_var const duped_disc_type (
     CORBA::TypeCode::_duplicate (discriminator_type));
 
   if (is_recursive)
@@ -591,7 +536,7 @@ TAO_TypeCodeFactory_i::create_enum_tc (
     char const *name,
     CORBA::EnumMemberSeq const &members)
 {
-  CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
+  CORBA::TypeCode_ptr tc {};
 
   if (name == nullptr || !this->valid_name (name))
     {
@@ -607,12 +552,13 @@ TAO_TypeCodeFactory_i::create_enum_tc (
 
   ACE_Hash_Map_Manager<ACE_CString, int, ACE_Null_Mutex> map;
 
-  ACE_Array_Base<CORBA::String_var> enumerators (len);
+  std::vector<CORBA::String_var> enumerators (len);
 
-  for (CORBA::ULong index = 0; index < len; ++index)
+  for (CORBA::ULong index {}; index < len; ++index)
     {
       ACE_CString const ext_id (members[index]);
       int int_id {};
+
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {
@@ -624,7 +570,7 @@ TAO_TypeCodeFactory_i::create_enum_tc (
 
   using typecode_type = TAO::TypeCode::Enum<
     CORBA::String_var,
-    ACE_Array_Base<CORBA::String_var>,
+    std::vector<CORBA::String_var>,
     TAO::True_RefCount_Policy>;
 
   ACE_NEW_THROW_EX (tc,
@@ -753,7 +699,7 @@ TAO_TypeCodeFactory_i::create_native_tc (char const *id, char const *name)
 CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_i::create_recursive_tc (char const *id)
 {
-  CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
+  CORBA::TypeCode_ptr tc {};
 
   if (id == nullptr || !this->valid_id (id))
     {
@@ -839,16 +785,10 @@ TAO_TypeCodeFactory_i::compute_default_label (
     CORBA::ULongLong ulonglong_val;
     CORBA::ULong enum_val;
     // TODO - handle (u)longlong types
-  } dv, u;
+  } dv {}, u {};
 
-  dv.char_val = 0;
-  dv.bool_val = 0;
   dv.short_val = ACE_INT16_MIN;
-  dv.ushort_val = 0;
   dv.long_val = ACE_INT32_MIN;
-  dv.ulong_val = 0;
-  dv.ulonglong_val = 0;
-  dv.enum_val = 0;
 
   CORBA::ULong const len = members.length ();
   bool success {};
@@ -859,7 +799,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
     {
       success = true;
 
-      for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i {}; i < len; ++i)
         {
           // This is the one we're trying to find a legal value for.
           if (i == skip_slot)
@@ -875,7 +815,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
 
               if (u.char_val == dv.char_val)
                 {
-                  dv.char_val++;
+                  ++dv.char_val;
                   success = false;
                 }
               break;
@@ -893,7 +833,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
 
               if (u.short_val == dv.short_val)
                 {
-                  dv.short_val++;
+                  ++dv.short_val;
                   success = false;
                 }
               break;
@@ -902,7 +842,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
 
               if (u.ushort_val == dv.ushort_val)
                 {
-                  dv.ushort_val++;
+                  ++dv.ushort_val;
                   success = false;
                 }
               break;
@@ -911,7 +851,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
 
               if (u.long_val == dv.long_val)
                 {
-                  dv.long_val++;
+                  ++dv.long_val;
                   success = false;
                 }
               break;
@@ -920,7 +860,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
 
               if (u.ulong_val == dv.ulong_val)
                 {
-                  dv.ulong_val++;
+                  ++dv.ulong_val;
                   success = false;
                 }
               break;
@@ -929,18 +869,18 @@ TAO_TypeCodeFactory_i::compute_default_label (
 
               if (u.ulonglong_val == dv.ulonglong_val)
                 {
-                  dv.ulonglong_val++;
+                  ++dv.ulonglong_val;
                   success = false;
                 }
               break;
             case CORBA::tk_enum:
             {
-              TAO::Any_Impl *impl = members[i].label.impl ();
+              TAO::Any_Impl * const impl = members[i].label.impl ();
               TAO_InputCDR for_reading (static_cast<ACE_Message_Block *> (nullptr));
 
               if (impl->encoded ())
                 {
-                  TAO::Unknown_IDL_Type *unk =
+                  TAO::Unknown_IDL_Type * const unk =
                     dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
                   if (!unk)
@@ -965,7 +905,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
 
               if (u.enum_val == dv.enum_val)
                 {
-                  dv.enum_val++;
+                  ++dv.enum_val;
                   success = false;
                 }
               break;
@@ -1075,9 +1015,8 @@ CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_i::create_tc_common (
     char const *id,
     char const *name,
-    CORBA::TCKind kind
+    CORBA::TCKind kind)
 
-  )
 {
   if (name == nullptr || !this->valid_name (name))
     {
@@ -1105,9 +1044,8 @@ TAO_TypeCodeFactory_i::create_tc_common (
 CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_i::string_wstring_tc_common (
     CORBA::ULong bound,
-    CORBA::TCKind kind
+    CORBA::TCKind kind)
 
-  )
 {
   CORBA::TypeCode_ptr tc {};
   ACE_NEW_THROW_EX (tc,
@@ -1124,7 +1062,7 @@ TAO_TypeCodeFactory_i::sequence_array_tc_common (
     CORBA::TypeCode_ptr element_type,
     CORBA::TCKind kind)
 {
-  CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
+  CORBA::TypeCode_ptr tc {};
 
   CORBA::Boolean const valid_element =
     this->valid_content_type (element_type);
@@ -1151,11 +1089,10 @@ TAO_TypeCodeFactory_i::struct_except_tc_common (
     char const *id,
     char const *name,
     CORBA::StructMemberSeq const & members,
-    CORBA::TCKind kind
+    CORBA::TCKind kind)
 
-  )
 {
-  CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
+  CORBA::TypeCode_ptr tc {};
 
   if (name == nullptr || !this->valid_name (name))
     {
@@ -1179,7 +1116,7 @@ TAO_TypeCodeFactory_i::struct_except_tc_common (
 
   CORBA::TypeCode_var recursive_tc;
 
-  for (CORBA::ULong index = 0; index < len; ++index)
+  for (CORBA::ULong index {}; index < len; ++index)
     {
       // Valid member type?
       CORBA::TypeCode_ptr const member_tc = members[index].type.in ();
@@ -1203,6 +1140,7 @@ TAO_TypeCodeFactory_i::struct_except_tc_common (
 
       ACE_CString const ext_id (member_name);
       int int_id {};
+
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {
@@ -1263,7 +1201,7 @@ TAO_TypeCodeFactory_i::alias_value_box_tc_common (
     CORBA::TypeCode_ptr underlying_type,
     CORBA::TCKind kind)
 {
-  CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
+  CORBA::TypeCode_ptr tc {};
 
   if (name == nullptr || !this->valid_name (name))
     {
@@ -1303,11 +1241,10 @@ TAO_TypeCodeFactory_i::value_event_tc_common (
     CORBA::ValueModifier type_modifier,
     CORBA::TypeCode_ptr concrete_base,
     CORBA::ValueMemberSeq const &members,
-    CORBA::TCKind kind
+    CORBA::TCKind kind)
 
-  )
 {
-  CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
+  CORBA::TypeCode_ptr tc {};
 
   if (name == nullptr || !this->valid_name (name))
     {
@@ -1330,7 +1267,7 @@ TAO_TypeCodeFactory_i::value_event_tc_common (
   bool is_recursive {};
   CORBA::TypeCode_var recursive_tc;
 
-  for (CORBA::ULong index = 0; index < len; ++index)
+  for (CORBA::ULong index {}; index < len; ++index)
     {
       // Valid member type?
       CORBA::TypeCode_ptr const member_tc = members[index].type.in ();
@@ -1354,6 +1291,7 @@ TAO_TypeCodeFactory_i::value_event_tc_common (
 
       ACE_CString const ext_id (member_name);
       int int_id {};
+
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {
@@ -1382,7 +1320,7 @@ TAO_TypeCodeFactory_i::value_event_tc_common (
       field.visibility = members[index].access;
     }
 
-  CORBA::TypeCode_var tmp (
+  CORBA::TypeCode_var const tmp (
     CORBA::TypeCode::_duplicate (CORBA::is_nil (concrete_base)
                                  ? CORBA::_tc_null
                                  : concrete_base));
@@ -1453,28 +1391,19 @@ TAO_TypeCodeFactory_i::valid_name (char const *name)
 CORBA::Boolean
 TAO_TypeCodeFactory_i::valid_id (char const *id)
 {
-  ACE_CString safety (id,
-                      0,
-                      false);
+  std::string const safety (id);
 
-  ACE_CString::size_type const pos = safety.find (':');
+  std::string::size_type const pos = safety.find (':');
 
-  if (pos == ACE_CString::npos)
+  if (pos == std::string::npos)
     {
-      return 0;
+      return false;
     }
 
-  ACE_CString format (safety.substr (0, pos));
-
-  if (format == "IDL"
-      || format == "RMI"
-      || format == "DCE"
-      || format == "LOCAL")
-    {
-      return true;
-    }
-
-  return false;
+  return safety.compare (0, pos, "IDL") == 0
+      || safety.compare (0, pos, "RMI") == 0
+      || safety.compare (0, pos, "DCE") == 0
+      || safety.compare (0, pos, "LOCAL") == 0;
 }
 
 CORBA::Boolean
@@ -1518,7 +1447,7 @@ TAO_TypeCodeFactory_i::unique_label_values (
     CORBA::ULong enum_val;
     CORBA::ULongLong ulonglong_val;
     CORBA::LongLong longlong_val;
-  } s = {0, 0, 0, 0, 0, 0, 0, 0, 0 };
+  } s {};
 
   // Two cases - one for signed and one for unsigned discriminator types.
   if (disc_kind == CORBA::tk_long
@@ -1526,7 +1455,7 @@ TAO_TypeCodeFactory_i::unique_label_values (
     {
       ACE_Bounded_Set<CORBA::Long> checker (length);
 
-      for (CORBA::ULong i = 0; i < length; ++i)
+      for (CORBA::ULong i {}; i < length; ++i)
         {
           if (i == default_index_slot)
             {
@@ -1562,7 +1491,7 @@ TAO_TypeCodeFactory_i::unique_label_values (
     {
       ACE_Bounded_Set<CORBA::ULong> checker (length);
 
-      for (CORBA::ULong i = 0; i < length; ++i)
+      for (CORBA::ULong i {}; i < length; ++i)
         {
           if (i == default_index_slot)
             {
@@ -1609,7 +1538,7 @@ TAO_TypeCodeFactory_i::unique_label_values (
               break;
             case CORBA::tk_enum:
             {
-              TAO::Any_Impl *impl = members[i].label.impl ();
+              TAO::Any_Impl * const impl = members[i].label.impl ();
               TAO_InputCDR for_reading (static_cast<ACE_Message_Block *> (nullptr));
 
               if (impl->encoded ())
@@ -1685,7 +1614,7 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
     return false;
   }
 
-  CORBA::TypeCode_var unaliased_member =
+  CORBA::TypeCode_var const unaliased_member =
     TAO::unaliased_typecode (member);
 
   CORBA::TCKind const unaliased_member_kind =
@@ -1704,9 +1633,9 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
         CORBA::ULong const nfields =
           unaliased_member->member_count ();
 
-        for (CORBA::ULong i = 0; i < nfields; ++i)
+        for (CORBA::ULong i {}; i < nfields; ++i)
           {
-            CORBA::TypeCode_var member_tc =
+            CORBA::TypeCode_var const member_tc =
               unaliased_member->member_type (i);
 
             CORBA::TCKind const member_tc_kind =
@@ -1801,7 +1730,7 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
     case CORBA::tk_sequence:
     case CORBA::tk_array:
       {
-        CORBA::TypeCode_var content_tc =
+        CORBA::TypeCode_var const content_tc =
           unaliased_member->content_type ();
 
         CORBA::TCKind const content_tc_kind =
@@ -1872,7 +1801,7 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
 CORBA::TypeCode_ptr
 TAO_TypeCodeFactory_i::make_recursive_tc (CORBA::TCKind kind, char const * id)
 {
-  CORBA::TypeCode_ptr tc = CORBA::TypeCode_ptr ();
+  CORBA::TypeCode_ptr tc {};
 
   switch (kind)
     {

@@ -1,7 +1,9 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 #include "Gate.h"
-#include <cstring>
 #include "ace/Truncate.h"
+
+#include <cstring>
+#include <string>
 
 using namespace CORBA;
 using namespace CosNotifyComm;
@@ -16,13 +18,12 @@ Gate::~Gate ()
     stop_ = true;
   }
 
-  thread_mgr_.wait ();
+  this->thread_mgr_.wait ();
 }
 
 Gate::
 Gate (ACE_INET_Addr const& group, EventChannel_ptr ch)
-    : socket_ (group, false),
-      stop_ (false)
+  : socket_ (group, false)
 {
   init (ch->default_consumer_admin (),
         ch->default_supplier_admin ());
@@ -32,8 +33,7 @@ Gate::
 Gate (ACE_INET_Addr const& group,
       ConsumerAdmin_ptr consumer_admin,
       SupplierAdmin_ptr supplier_admin)
-    : socket_ (group, false),
-      stop_ (false)
+  : socket_ (group, false)
 {
   init (consumer_admin, supplier_admin);
 }
@@ -48,17 +48,12 @@ init (ConsumerAdmin_ptr consumer_admin,
   ACE_Utils::UUID_GENERATOR::instance ()->init ();
   ACE_Utils::UUID_GENERATOR::instance ()->generate_UUID (uuid);
 
-  id_ = string_alloc (ACE_Utils::truncate_cast<CORBA::ULong> (
-                        uuid.to_string ()->length () + 2));
-  ACE_OS::strcpy (id_.inout (), "_");
-  ACE_OS::strcpy (id_.inout () + 1, uuid.to_string ()->rep ());
-
-  // ACE_DEBUG ((LM_DEBUG, "ID: %s\n", id_.in ()));
-
+  std::string id {"_"};
+  id += uuid.to_string ()->c_str ();
+  this->id_ = string_dup (id.c_str ());
 
   // Obtain proxy consumer.
-  //
-  ProxyConsumer_var pc (
+  ProxyConsumer_var const pc (
     supplier_admin->obtain_notification_push_consumer (
       STRUCTURED_EVENT, consumer_id_));
 
@@ -70,7 +65,7 @@ init (ConsumerAdmin_ptr consumer_admin,
   // Register as consumer.
   StructuredPushConsumer_var ref (_this ()); // Activate on default POA.
 
-  ProxySupplier_var ps (
+  ProxySupplier_var const ps (
     consumer_admin->obtain_notification_push_supplier (
       STRUCTURED_EVENT, supplier_id_));
 
@@ -85,7 +80,7 @@ init (ConsumerAdmin_ptr consumer_admin,
 ACE_THR_FUNC_RETURN Gate::
 tracker_thunk (void* arg)
 {
-  Gate* const a = reinterpret_cast<Gate*> (arg);
+  Gate *const a = static_cast<Gate*> (arg);
   a->tracker ();
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -96,7 +91,7 @@ tracker ()
   // Time period after which a manual cancellation request is
   // checked for.
   //
-  ACE_Time_Value const timeout (0, 500);
+  ACE_Time_Value const timeout {0, 500};
 
   while (true)
   {
@@ -104,14 +99,14 @@ tracker ()
 
     while (true)
     {
-      n = socket_.size (timeout);
+      n = this->socket_.size (timeout);
 
       // Check for cancellation request.
       //
       {
         ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
 
-        if (stop_)
+        if (this->stop_)
         {
           return;
         }
@@ -130,16 +125,16 @@ tracker ()
       }
     }
 
-    CORBA::ULong seqn = ACE_Utils::truncate_cast<CORBA::ULong> (n);
+    CORBA::ULong const seqn {ACE_Utils::truncate_cast<CORBA::ULong> (n)};
     OctetSeq seq (seqn);
     seq.length (seqn);
 
-    char* const buffer = reinterpret_cast<char*> (seq.get_buffer ());
+    char *const buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
     if (socket_.recv (buffer, n) != n)
     {
       ACE_ERROR ((LM_ERROR,
-                  "recv() reported different size than size()\n"));
+                  ACE_TEXT ("recv() reported different size than size()\n")));
       continue;
     }
 
@@ -151,8 +146,7 @@ tracker ()
 
     // Add TTL header to prevent infinite message looping.
     //
-    ULong i (0);
-
+    ULong i {};
     for (; i < e.header.variable_header.length (); ++i)
     {
       if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
@@ -177,7 +171,7 @@ tracker ()
 void Gate::
 push_structured_event (StructuredEvent const& e)
 {
-  for (ULong i (0); i < e.header.variable_header.length (); ++i)
+  for (ULong i {}; i < e.header.variable_header.length (); ++i)
   {
     if (std::strcmp (e.header.variable_header[i].name.in (), id_.in ()) == 0)
     {
@@ -194,23 +188,16 @@ push_structured_event (StructuredEvent const& e)
     }
   }
 
-  /*
-  cerr << "OUT: "
-       << e.header.fixed_header.event_type.domain_name << "::"
-       << e.header.fixed_header.event_type.type_name << " "
-       << e.header.fixed_header.event_name << endl;
-  */
-
   TAO_OutputCDR cdr;
 
   cdr << e;
 
-  CORBA::ULong size (ACE_Utils::truncate_cast<CORBA::ULong> (cdr.total_length ()));
+  CORBA::ULong const size {ACE_Utils::truncate_cast<CORBA::ULong> (cdr.total_length ())};
 
   OctetSeq seq (size);
   seq.length (size);
 
-  char* const buffer = reinterpret_cast<char*> (seq.get_buffer ());
+  char *const buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
   {
     char *buf = buffer;

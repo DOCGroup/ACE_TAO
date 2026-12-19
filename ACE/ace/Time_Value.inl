@@ -1,4 +1,6 @@
 #include "ace/Truncate.h"
+
+#include <limits>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -43,9 +45,9 @@ ACE_Time_Value::operator timeval const * () const
   // Recall that on some Windows we substitute another type for timeval in tv_
   this->ext_tv_.tv_sec = ACE_Utils::truncate_cast<long> (this->tv_.tv_sec);
   this->ext_tv_.tv_usec = ACE_Utils::truncate_cast<long> (this->tv_.tv_usec);
-  return (const timeval *) std::addressof (this->ext_tv_);
+  return std::addressof (this->ext_tv_);
 #else
-  return (const timeval *) std::addressof (this->tv_);
+  return std::addressof (this->tv_);
 #endif /* ACE_HAS_TIME_T_LONG_MISMATCH */
 }
 
@@ -70,21 +72,23 @@ ACE_INLINE void
 ACE_Time_Value::set (double d)
 {
   // ACE_OS_TRACE ("ACE_Time_Value::set");
-  if (d < ACE_Numeric_Limits<time_t>::min())
+  if (d < static_cast<double> ((std::numeric_limits<time_t>::min) ()))
     {
-      this->tv_.tv_sec = ACE_Numeric_Limits<time_t>::min();
+      this->tv_.tv_sec = (std::numeric_limits<time_t>::min) ();
       this->tv_.tv_usec = -ACE_ONE_SECOND_IN_USECS + 1;
     }
-  else if (d > ACE_Numeric_Limits<time_t>::max())
+  else if (d > static_cast<double> ((std::numeric_limits<time_t>::max) ()))
     {
-      this->tv_.tv_sec = ACE_Numeric_Limits<time_t>::max();
+      this->tv_.tv_sec = (std::numeric_limits<time_t>::max) ();
       this->tv_.tv_usec = ACE_ONE_SECOND_IN_USECS - 1;
     }
   else
     {
-      time_t l = static_cast<time_t> (d);
+      time_t const l = static_cast<time_t> (d);
       this->tv_.tv_sec = l;
-      this->tv_.tv_usec = static_cast<suseconds_t> ((d - static_cast<double> (l)) * ACE_ONE_SECOND_IN_USECS + (d < 0 ? -0.5 : 0.5));
+      this->tv_.tv_usec = static_cast<suseconds_t> ((d - static_cast<double> (l)) *
+                                                   ACE_ONE_SECOND_IN_USECS +
+                                                   (d < 0 ? -0.5 : 0.5));
     }
 }
 
@@ -98,14 +102,6 @@ ACE_Time_Value::set (timespec_t const &tv)
 
   this->set (tv.tv_sec,
              tv.tv_nsec / 1000); // Convert nanoseconds into microseconds.
-}
-
-ACE_INLINE
-ACE_Time_Value::ACE_Time_Value ()
-  // : tv_ ()
-{
-  // ACE_OS_TRACE ("ACE_Time_Value::ACE_Time_Value");
-  this->set (0, 0);
 }
 
 ACE_INLINE
@@ -244,16 +240,16 @@ operator > (ACE_Time_Value const &tv1,
   // ACE_OS_TRACE ("operator >");
   if (tv1.sec () > tv2.sec ())
     {
-      return 1;
+      return true;
     }
   else if (tv1.sec () == tv2.sec ()
            && tv1.usec () > tv2.usec ())
     {
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 
@@ -265,16 +261,16 @@ operator >= (ACE_Time_Value const &tv1,
   // ACE_OS_TRACE ("operator >=");
   if (tv1.sec () > tv2.sec ())
     {
-      return 1;
+      return true;
     }
   else if (tv1.sec () == tv2.sec ()
            && tv1.usec () >= tv2.usec ())
     {
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 

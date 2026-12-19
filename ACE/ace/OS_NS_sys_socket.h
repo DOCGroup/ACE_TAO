@@ -232,6 +232,8 @@ namespace ACE_OS
                   const struct sockaddr *addr,
                   int addrlen);
 
+  /// Send the buffers as one datagram. On synchronous success, return 0 and
+  /// store the total payload size in @a number_of_bytes_sent.
   ACE_NAMESPACE_INLINE_FUNCTION
   ssize_t sendto (ACE_HANDLE handle,
                   const iovec *buffers,

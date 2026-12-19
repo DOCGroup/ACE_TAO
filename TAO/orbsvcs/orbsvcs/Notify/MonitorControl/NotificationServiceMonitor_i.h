@@ -31,7 +31,12 @@ class TAO_Notify_MC_Export NotificationServiceMonitor_i
 public:
   /// Construct a monitor service.  If the orb parameter is provided,
   /// it is possible that shutdown() will be called on it.
-  NotificationServiceMonitor_i (CORBA::ORB_ptr orb = nullptr);
+  explicit NotificationServiceMonitor_i (CORBA::ORB_ptr orb = nullptr);
+
+  NotificationServiceMonitor_i (NotificationServiceMonitor_i const&) = delete;
+  NotificationServiceMonitor_i (NotificationServiceMonitor_i&&) = delete;
+  NotificationServiceMonitor_i& operator= (NotificationServiceMonitor_i const&) = delete;
+  NotificationServiceMonitor_i& operator= (NotificationServiceMonitor_i&&) = delete;
 
   /// Get a list of statistic names
   Monitor::NameList* get_statistic_names () override;

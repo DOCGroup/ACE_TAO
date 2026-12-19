@@ -9,29 +9,31 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c = 0;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'k':
+          ior = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try {
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
@@ -47,7 +49,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     CORBA::Object_var obj = orb->string_to_object (ior);
     Messenger_var tst = Messenger::_narrow (obj.in ());
-    ACE_ASSERT (! CORBA::is_nil(tst.in()));
+    ACE_ASSERT (!CORBA::is_nil (tst.in ()));
 
     Message_var msg = new MessageImpl ("Son", "Mom", "Dinner's Ready.", "Hurry home.");
 

@@ -1,5 +1,5 @@
 #include "ace/OS_main.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
@@ -45,7 +45,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   /* Set up the address information to become a server */
-  ACE_OS::memset ((void *) &saddr, 0, sizeof saddr);
+  std::memset (&saddr, 0, sizeof saddr);
   saddr.sin_family = AF_INET;
   saddr.sin_port = port_num;
   saddr.sin_addr.s_addr = INADDR_ANY;
@@ -106,10 +106,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       /* Read data from client (terminate on error) */
 
       while ((r_bytes = ACE_OS::recv (n_handle, buf, sizeof buf)) > 0)
-        if (ACE_OS::write (ACE_STDOUT, buf, r_bytes) != r_bytes)
-          {
-            ACE_OS::perror (ACE_TEXT("write")), ACE_OS::exit (1);
-          }
+        {
+          if (ACE_OS::write (ACE_STDOUT, buf, r_bytes) != r_bytes)
+            {
+              ACE_OS::perror (ACE_TEXT("write")), ACE_OS::exit (1);
+            }
+        }
 
       if (ACE_OS::send (n_handle, "", 1) != 1)
       {

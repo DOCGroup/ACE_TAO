@@ -7,6 +7,7 @@
 #include "ace/Reactor.h"
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
+
 #include <memory>
 
 // Number of times to allow signal to execute until we quit.
@@ -28,7 +29,7 @@ public:
     // @@ Note that this code is not portable to all OS platforms
     // since it uses print statements within signal handler context.
     ACE_DEBUG ((LM_DEBUG,
-                "Executed ACE signal handler for signal %S, count = %d\n",
+                "Executed ACE signal handler for signal %S, count = %B\n",
                 sig,
                 signal_count));
     --signal_count;
@@ -91,8 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Set up a non-ACE signal handler.  When this goes off, the Reactor
   // should return from its <run_event_loop> method.
-  ACE_Sig_Action sig ((ACE_SignalHandler) my_signal_function,
-                      SIGQUIT);
+  ACE_Sig_Action const sig (&my_signal_function, SIGQUIT);
   ACE_UNUSED_ARG (sig);
 
   ACE_DEBUG ((LM_DEBUG,

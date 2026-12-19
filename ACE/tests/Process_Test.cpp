@@ -68,7 +68,7 @@ check_temp_file (ACE_TString const &tmpfilename)
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Could not open dir %C\n"),
                          proc_self_fd),
-                         -1);
+                        -1);
     }
 
   while ((dir = entr.read ()))
@@ -169,8 +169,8 @@ run_parent (bool inherit_files)
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("Parent spawned child process with pid = %d.\n"),
-                child.getpid ()));
+                  ACE_TEXT ("Parent spawned child process with pid = %d.\n"),
+                  child.getpid ()));
     }
 
   ACE_exitcode child_status;
@@ -208,6 +208,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("ch:f:"));
 
   while ((c = getopt ()) != -1)
+    {
       switch ((char) c)
         {
         case 'c':
@@ -226,6 +227,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                             -1);
           break;
         }
+    }
 
   if (ischild)
     {

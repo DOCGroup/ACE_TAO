@@ -23,7 +23,8 @@ class Policy
     public virtual ::CORBA::LocalObject
 {
 public:
-  Policy (CORBA::ULong val);
+  explicit Policy (CORBA::ULong val);
+
   Policy (Policy const &) = delete;
   Policy (Policy &&) = delete;
   Policy &operator= (Policy const &) = delete;
@@ -43,7 +44,7 @@ protected:
    * Protected destructor to enforce proper memory management through
    * the reference counting mechanism.
    */
-  ~Policy () override;
+  ~Policy () override = default;
 
 private:
   /// Pseudo-reference to the ORB.

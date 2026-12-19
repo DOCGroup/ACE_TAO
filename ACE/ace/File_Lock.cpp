@@ -26,15 +26,14 @@ ACE_File_Lock::dump () const
 
 ACE_File_Lock::ACE_File_Lock (ACE_HANDLE h,
                               bool unlink_in_destructor)
-  : removed_ (false),
-    unlink_in_destructor_ (unlink_in_destructor)
+  : unlink_in_destructor_ (unlink_in_destructor)
 {
 // ACE_TRACE ("ACE_File_Lock::ACE_File_Lock");
   if (ACE_OS::flock_init (&this->lock_) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_File_Lock::ACE_File_Lock")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_File_Lock::ACE_File_Lock")));
     }
   this->set_handle (h);
 }
@@ -50,9 +49,9 @@ ACE_File_Lock::ACE_File_Lock (ACE_TCHAR const *name,
   if (this->open (name, flags, perms) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p %s\n"),
-                  ACE_TEXT ("ACE_File_Lock::ACE_File_Lock"),
-                  name));
+                     ACE_TEXT ("%p %s\n"),
+                     ACE_TEXT ("ACE_File_Lock::ACE_File_Lock"),
+                     name));
     }
 }
 

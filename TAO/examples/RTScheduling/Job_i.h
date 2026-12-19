@@ -13,6 +13,8 @@
 #include "ace/SString.h"
 #include "ace/Arg_Shifter.h"
 
+#include <memory>
+
 class DT_Creator;
 
 /**
@@ -23,16 +25,18 @@ class DT_Creator;
 class RTSCHEDTESTLIB_Export Job_i : public POA_Job
 {
  public:
-  Job_i (DT_Creator* dt_creator);
+  explicit Job_i (DT_Creator* dt_creator);
 
   ~Job_i () override;
 
   /// Init the state of this object.
   int init (ACE_Arg_Shifter& arg_shifter);
 
-  /// = Accessors
+  /// @name Accessors
+  /// @{
   ACE_CString const & name ();
   ACE_CString const & poa ();
+  /// @}
 
   /// Implements the Job::work operation.
   void work (CORBA::ULong work,
@@ -56,7 +60,7 @@ class RTSCHEDTESTLIB_Export Job_i : public POA_Job
 
   DT_Creator* dt_creator_;
 
-  Task_Stats *task_stats_;
+  std::unique_ptr<Task_Stats> task_stats_ {};
 
   size_t guid_;
 };

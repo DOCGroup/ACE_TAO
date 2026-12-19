@@ -20,9 +20,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::ACE_Arg_Shifter_T (int &argc,
     total_size_ (argc),
     temp_ (const_cast<CHAR_TYPE **> (temp)),
     argv_ (const_cast<CHAR_TYPE **> (argv)),
-    current_index_ (0),
-    back_ (argc - 1),
-    front_ (0)
+    back_ (argc - 1)
 {
   this->init ();
 }
@@ -35,9 +33,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::ACE_Arg_Shifter_T (int &argc,
     total_size_ (argc),
     temp_ (temp),
     argv_ (argv),
-    current_index_ (0),
-    back_ (argc - 1),
-    front_ (0)
+    back_ (argc - 1)
 {
   this->init ();
 }
@@ -48,6 +44,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::init ()
 {
   // If not provided with one, allocate a temporary array.
   if (this->temp_ == nullptr)
+    {
 #if defined (ACE_HAS_ALLOC_HOOKS)
       this->temp_ = reinterpret_cast<CHAR_TYPE **>
         (ACE_Allocator::instance ()->malloc (sizeof (CHAR_TYPE*) * this->total_size_));
@@ -55,11 +52,14 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::init ()
       ACE_NEW (this->temp_,
                CHAR_TYPE *[this->total_size_]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
+      this->owns_temp_ = this->temp_ != nullptr;
+    }
+
   if (this->temp_ != nullptr)
     {
       // Fill the temporary array.
       this->argc_ = 0;
-      for (int i = 0; i < this->total_size_; i++)
+      for (int i {}; i < this->total_size_; ++i)
         {
           this->temp_[i] = this->argv_[i];
           this->argv_[i] = nullptr;
@@ -77,12 +77,14 @@ template <typename CHAR_TYPE>
 ACE_Arg_Shifter_T<CHAR_TYPE>::~ACE_Arg_Shifter_T ()
 {
   // Delete the temporary vector.
+  if (this->owns_temp_)
+    {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  if (this->temp_)
-    ACE_Allocator::instance ()->free (this->temp_);
+      ACE_Allocator::instance ()->free (this->temp_);
 #else
-  delete [] temp_;
+      delete [] this->temp_;
 #endif /* ACE_HAS_ALLOC_HOOKS */
+    }
 }
 
 template <typename CHAR_TYPE>
@@ -164,7 +166,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::consume_arg (int number)
   // Stick knowns at the end of the vector (consumed).
   if (this->is_anything_left() >= number)
     {
-      for (int i = 0, j = this->back_ - (number - 1);
+      for (int i {}, j {this->back_ - (number - 1)};
            i < number;
            ++i, ++j, ++this->current_index_)
         {
@@ -187,9 +189,9 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::ignore_arg (int number)
   // Keep unknowns at the head of the vector.
   if (this->is_anything_left () >= number)
     {
-      for (int i = 0;
+      for (int i {};
            i < number;
-           i++, this->current_index_++, this->front_++)
+           ++i, ++this->current_index_, ++this->front_)
         {
           this->argv_[this->front_] = this->temp_[this->current_index_];
         }
@@ -209,7 +211,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::is_anything_left () const
 }
 
 template <typename CHAR_TYPE>
-int
+bool
 ACE_Arg_Shifter_T<CHAR_TYPE>::is_option_next () const
 {
   return this->is_anything_left () &&
@@ -217,7 +219,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::is_option_next () const
 }
 
 template <typename CHAR_TYPE>
-int
+bool
 ACE_Arg_Shifter_T<CHAR_TYPE>::is_parameter_next () const
 {
   return this->is_anything_left ()

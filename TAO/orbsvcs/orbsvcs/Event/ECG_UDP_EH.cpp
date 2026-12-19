@@ -15,10 +15,6 @@ TAO_ECG_UDP_EH::TAO_ECG_UDP_EH (TAO_ECG_Dgram_Handler *recv)
   ACE_ASSERT (this->receiver_);
 }
 
-TAO_ECG_UDP_EH::~TAO_ECG_UDP_EH ()
-{
-}
-
 int
 TAO_ECG_UDP_EH::open (ACE_INET_Addr const &ipaddr, int reuse_addr)
 {
@@ -31,9 +27,9 @@ TAO_ECG_UDP_EH::open (ACE_INET_Addr const &ipaddr, int reuse_addr)
   if (this->dgram_.open (ipaddr, PF_INET, 0, reuse_addr) == -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "Unable to open udp handler: "
-                         "error opening receiving dgram.\n"),
-                         -1);
+                             "Unable to open udp handler: "
+                             "error opening receiving dgram.\n"),
+                             -1);
     }
 
   if (!this->reactor ()
@@ -68,15 +64,15 @@ TAO_ECG_UDP_EH::shutdown ()
   if (result != 0)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to deregister handler from reactor "
-                  "on shutdown.\n"));
+                      "Unable to deregister handler from reactor "
+                      "on shutdown.\n"));
     }
 
   result = this->dgram_.close ();
   if (result != 0)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to close receiving dgram on shutdown.\n"));
+                      "Unable to close receiving dgram on shutdown.\n"));
     }
 
   this->receiver_ = nullptr;

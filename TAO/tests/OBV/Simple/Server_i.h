@@ -15,8 +15,10 @@
 class Checkpoint_i : public POA_Checkpoint
 {
 public:
-  Checkpoint_i ();
-  ~Checkpoint_i () override;
+  Checkpoint_i () = default;
+
+  ~Checkpoint_i () override = default;
+
   Checkpoint_i (Checkpoint_i const&) = delete;
   Checkpoint_i (Checkpoint_i&&) = delete;
   Checkpoint_i& operator= (Checkpoint_i const&) = delete;

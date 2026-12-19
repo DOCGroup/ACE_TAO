@@ -44,8 +44,8 @@ public:
              FtRtecEventChannelAdmin::ConsumerAdminState>;
 
   using StateWorker = ProxySupplierStateWorker;
-  TAO_FTEC_ConsumerAdmin (TAO_EC_Event_Channel_Base* event_channel);
-  ~TAO_FTEC_ConsumerAdmin () override;
+  explicit TAO_FTEC_ConsumerAdmin (TAO_EC_Event_Channel_Base* event_channel);
+  ~TAO_FTEC_ConsumerAdmin () override = default;
   TAO_FTEC_ConsumerAdmin(TAO_FTEC_ConsumerAdmin const&) = delete;
   TAO_FTEC_ConsumerAdmin(TAO_FTEC_ConsumerAdmin&&) = delete;
   TAO_FTEC_ConsumerAdmin& operator=(TAO_FTEC_ConsumerAdmin const&) = delete;

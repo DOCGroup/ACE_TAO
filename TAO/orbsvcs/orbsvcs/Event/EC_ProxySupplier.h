@@ -16,6 +16,7 @@
 #include "orbsvcs/RtecEventChannelAdminS.h"
 
 #include "orbsvcs/Event/EC_Filter.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -123,7 +124,8 @@ public:
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
 
-  // = The TAO_EC_Filter methods, only push() is implemented...
+  /// @name The TAO_EC_Filter methods, only push() is implemented
+  /// @{
   int filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
   int filter_nocopy (RtecEventComm::EventSet &event, TAO_EC_QOS_Info &qos_info) override;
   void push (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info) override;
@@ -134,6 +136,7 @@ public:
   int add_dependencies (RtecEventComm::EventHeader const &header,
                         TAO_EC_QOS_Info const &qos_info) override;
 
+  /// @}
 protected:
   /// Set the consumer, used by some implementations to change the
   /// policies used when invoking operations on the consumer.
@@ -173,7 +176,7 @@ protected:
   PortableServer::POA_var default_POA_;
 
   /// The filter object
-  TAO_EC_Filter* child_;
+  std::unique_ptr<TAO_EC_Filter> child_;
 
   /// Validate the connection to consumer on connect
   int consumer_validate_connection_;

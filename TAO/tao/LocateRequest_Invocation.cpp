@@ -1,4 +1,5 @@
 #include "tao/LocateRequest_Invocation.h"
+
 #include <memory>
 #include "tao/Profile_Transport_Resolver.h"
 #include "tao/operation_details.h"
@@ -36,7 +37,8 @@ namespace TAO
     First_Request_Guard &operator= (First_Request_Guard const &) = delete;
     First_Request_Guard (First_Request_Guard &&) = delete;
     First_Request_Guard &operator= (First_Request_Guard &&) = delete;
-    First_Request_Guard (TAO_Transport &transport);
+    explicit First_Request_Guard (TAO_Transport &transport);
+
     ~First_Request_Guard ();
 
   private:
@@ -139,6 +141,11 @@ namespace TAO
     }
 
     s = this->wait_for_reply (max_wait_time, *rd.get (), dispatch_guard);
+
+    if (s != TAO_INVOKE_SUCCESS)
+      {
+        return s;
+      }
 
     s = this->check_reply (*rd.get ());
 

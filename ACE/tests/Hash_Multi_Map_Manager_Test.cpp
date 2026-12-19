@@ -33,7 +33,7 @@ run_test ()
   size_t i;
 
   // Check the <bind> operation.
-  for (i = 0; warm_colors[i] != nullptr; i++)
+  for (i = 0; warm_colors[i] != nullptr; ++i)
     {
       if (colors.bind (color_sorts[0],
                        warm_colors[i]) == -1)
@@ -47,7 +47,7 @@ run_test ()
     }
 
   HASH_STRING_ENTRY *entry {};
-  for (i = 0; cold_colors[i] != nullptr; i++)
+  for (i = 0; cold_colors[i] != nullptr; ++i)
     {
       if (colors.bind (color_sorts[1],
                        cold_colors[i],
@@ -63,7 +63,7 @@ run_test ()
 
   HASH_STRING_VALUE_SET value_set;
   entry = nullptr;
-  for (i = 0; neutral_colors[i] != nullptr; i++)
+  for (i = 0; neutral_colors[i] != nullptr; ++i)
   {
     value_set.insert (neutral_colors[i]);
   }
@@ -181,7 +181,7 @@ run_test ()
   }
 
   value_set.reset ();
-  for (i = 0; neutral_colors[i] != nullptr; i++)
+  for (i = 0; neutral_colors[i] != nullptr; ++i)
   {
     value_set.insert (neutral_colors[i]);
   }
@@ -201,7 +201,8 @@ run_test ()
   }
 
   // Check the <find> operation.
-  for (i = 0; color_sorts[i] != nullptr; i++)
+  for (i = 0; color_sorts[i] != nullptr; ++i)
+  {
     if (colors.find (color_sorts[i]) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -215,9 +216,11 @@ run_test ()
                          color_sorts[i]),
                         -1);
     }
+  }
 
   entry = nullptr;
-  for (i = 0; color_sorts[i] != nullptr; i++)
+  for (i = 0; color_sorts[i] != nullptr; ++i)
+  {
     if (colors.find (color_sorts[i],
                      entry) == 0)
     {
@@ -232,9 +235,11 @@ run_test ()
                          color_sorts[i]),
                         -1);
     }
+  }
 
   value_set.reset ();
-  for (i = 0; color_sorts[i] != nullptr; i++)
+  for (i = 0; color_sorts[i] != nullptr; ++i)
+  {
     if (colors.find (color_sorts[i],
                      value_set) == 0)
     {
@@ -249,8 +254,10 @@ run_test ()
                          color_sorts[i]),
                         -1);
     }
+  }
 
-  for (i = 0; warm_colors[i] != nullptr; i++)
+  for (i = 0; warm_colors[i] != nullptr; ++i)
+  {
     if (colors.find (color_sorts[0],
                      warm_colors[i]) == 0)
     {
@@ -267,6 +274,7 @@ run_test ()
                          warm_colors[i]),
                         -1);
     }
+  }
 
   // Check the iterator.
   i = 0;
@@ -276,14 +284,14 @@ run_test ()
        hash_iter.advance ())
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("iterating (%d): %s:\n"),
+                  ACE_TEXT ("iterating (%B): %s:\n"),
                   i,
                   entry->key ()));
-      i++;
+      ++i;
 
       for (HASH_STRING_VALUE_SET_ITERATOR iter (entry->item ());
            iter != entry->item ().end ();
-           iter++)
+           ++iter)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("%s \n"),
@@ -299,7 +307,7 @@ run_test ()
                        color_sorts[1]),
                       -1);
   }
-  for (i = 0; warm_colors[i] != nullptr; i++)
+  for (i = 0; warm_colors[i] != nullptr; ++i)
     {
       if (colors.bind (color_sorts[0],
                        warm_colors[i]) == -1)
@@ -320,7 +328,7 @@ run_test ()
                        color_sorts[1]),
                       -1);
   }
-  for (i = 0; warm_colors[i] != nullptr; i++)
+  for (i = 0; warm_colors[i] != nullptr; ++i)
     {
       if (colors.bind (color_sorts[0],
                        warm_colors[i]) == -1)
@@ -333,7 +341,7 @@ run_test ()
       }
     }
 
-  for (i = 0; warm_colors[i] != nullptr; i++)
+  for (i = 0; warm_colors[i] != nullptr; ++i)
     {
       if (colors.unbind (color_sorts[0],
                          warm_colors[i]) == -1)
@@ -354,14 +362,14 @@ run_test ()
        hash_iter.advance ())
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("reverse iterating (%d): %s\n"),
+                  ACE_TEXT ("reverse iterating (%B): %s\n"),
                   i,
                   entry->key ()));
-      i++;
+      ++i;
 
       for (HASH_STRING_VALUE_SET_ITERATOR iter (entry->item ());
            iter != entry->item ().end ();
-           iter++)
+           ++iter)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("%s \n"),
@@ -387,14 +395,14 @@ run_test ()
        hash_iter.advance ())
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("const iterating (%d): %s\n"),
+                  ACE_TEXT ("const iterating (%B): %s\n"),
                   i,
                   entry->key ()));
-      i++;
+      ++i;
 
       for (HASH_STRING_VALUE_SET_ITERATOR iter (entry->item ());
            iter != entry->item ().end ();
-           iter++)
+           ++iter)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("%s \n"),

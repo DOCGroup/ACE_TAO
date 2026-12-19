@@ -74,8 +74,8 @@ public:
   /// @{
   ACE_SOCK_SEQPACK_Association ();
 
-  /// Constructor (sets the underlying ACE_HANDLE with <h>).
-  ACE_SOCK_SEQPACK_Association (ACE_HANDLE h);
+  /// Constructor (sets the underlying ACE_HANDLE with @a h).
+  explicit ACE_SOCK_SEQPACK_Association (ACE_HANDLE h);
 
   ~ACE_SOCK_SEQPACK_Association ();
   /// @}
@@ -147,7 +147,8 @@ public:
                    size_t *bytes_transferred = nullptr) const;
   /// @}
 
-  // = Send/receive ``urgent'' data (see TCP specs...).
+  /// @name Urgent data transfer
+  /// @{
   ssize_t send_urg (void const *ptr,
                     size_t len = sizeof (char),
                     ACE_Time_Value const *timeout = nullptr) const;
@@ -155,6 +156,7 @@ public:
   ssize_t recv_urg (void *ptr,
                     size_t len = sizeof (char),
                     ACE_Time_Value const *timeout = nullptr) const;
+  /// @}
 
   /// @name Endpoint shutdown
   /// @{

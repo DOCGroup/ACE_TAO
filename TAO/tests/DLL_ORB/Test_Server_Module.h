@@ -30,6 +30,8 @@
 class Test_Server_Module_Export Test_Server_Module : public ACE_Task_Base
 {
 public:
+  Test_Server_Module () = default;
+
   /// Initializes object when dynamic linking occurs.
   int init (int argc, ACE_TCHAR *argv[]) override;
 
@@ -40,6 +42,10 @@ public:
   int svc () override;
 
   ~Test_Server_Module () override;
+  Test_Server_Module (Test_Server_Module const &) = delete;
+  Test_Server_Module (Test_Server_Module &&) = delete;
+  Test_Server_Module &operator= (Test_Server_Module const &) = delete;
+  Test_Server_Module &operator= (Test_Server_Module &&) = delete;
 
 private:
   /// Reference to the ORB.

@@ -1,15 +1,20 @@
-#include "ace/Get_Opt.h"
 #include "Test_i.h"
+#include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/Shutdown_Utilities.h"
+
 #include <memory>
 
-ACE_TCHAR const * ior_output_file {};
+struct Server_Options
+{
+  // Borrowed from argv for the duration of main.
+  ACE_TCHAR const *ior_output_file {};
+};
 
 class Service_Shutdown_Functor : public Shutdown_Functor
 {
 public:
-  Service_Shutdown_Functor (CORBA::ORB_ptr orb)
+  explicit Service_Shutdown_Functor (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
@@ -29,17 +34,18 @@ private:
   CORBA::ORB_var orb_ {};
 };
 
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -50,7 +56,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-  // Indicates successful parsing of the command line
+  }
   return 0;
 }
 
@@ -59,13 +65,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       Service_Shutdown_Functor killer (orb.in ());
       Service_Shutdown kill_contractor (killer);
 
-      CORBA::Object_var poa_object =
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
@@ -75,49 +81,50 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           1);
       }
 
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      Server_Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       Test_i server_impl (orb.in ());
 
-      PortableServer::ObjectId_var tmp =
+      PortableServer::ObjectId_var const object_id =
         root_poa->activate_object (std::addressof (server_impl));
 
+      CORBA::Object_var const server = server_impl._this ();
 
-      CORBA::Object_var server = server_impl._this();
-
-      CORBA::String_var ior =
+      CORBA::String_var const ior =
         orb->object_to_string (server.in ());
 
-      // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != nullptr)
+      if (options.ior_output_file != nullptr)
         {
-          FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
-          if (output_file == nullptr)
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+            ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
+          if (!output_file)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               "SERVER (%P): Cannot open output file "
-                               "for writing IOR: %s",
-                               ior_output_file),
+                               ACE_TEXT ("SERVER (%P): Cannot open output file "
+                                         "for writing IOR: %s"),
+                               options.ior_output_file),
                               1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          }
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 
           ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as file://%s\n",
-                      ior_output_file));
+                      ACE_TEXT ("SERVER (%P): Activated as file://%s\n"),
+                      options.ior_output_file));
         }
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "SERVER (%P): Activated as <%s>\n",
+                      ACE_TEXT ("SERVER (%P): Activated as <%C>\n"),
                       ior.in ()));
         }
 

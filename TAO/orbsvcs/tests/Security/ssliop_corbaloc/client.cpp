@@ -10,10 +10,11 @@
  */
 
 #include "client.h"
-#include <cstring>
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include <orbsvcs/SecurityLevel2C.h>
+#include <cstring>
+#include <utility>
 
 #if defined (_MSC_VER)
 # pragma warning (disable : 4250)
@@ -23,10 +24,9 @@ class My_Test_Object :
   public virtual POA_Test_Object
 {
 public:
-  My_Test_Object (CORBA::Short id = 0);
-  ~My_Test_Object () override = default;
+  explicit My_Test_Object (CORBA::Short id = 0);
 
-  // = Interface implementation accessor methods.
+  ~My_Test_Object () override = default;
 
   /// Sets id.
   void id (CORBA::Short id) override;
@@ -55,11 +55,13 @@ My_Test_Object::id (CORBA::Short id)
   id_ = id;
 }
 
-CosNaming_Client::CosNaming_Client ()
-  : argc_ (0),
-    argv_ (0),
-    test_ (0)
+static Test_Object_var
+create_test_object (CORBA::Short id)
 {
+  // The POA needs a heap-allocated servant; retain its initial reference until _this () activates it.
+  My_Test_Object *const servant = new My_Test_Object (id);
+  PortableServer::ServantBase_var owner (servant);
+  return Test_Object_var (servant->_this ());
 }
 
 // Parses the command line arguments and returns an error status.
@@ -67,98 +69,134 @@ int
 CosNaming_Client::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("p:dstieym:c:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'd':  // debug flag
-        TAO_debug_level++;
-        break;
-      case 's':
-        if (this->test_ == 0)
-          ACE_NEW_RETURN (this->test_,
-                          Simple_Test,
-                          -1);
-        break;
-      case 'm':
-        if (this->test_ == 0)
-          {
-            int size = ACE_OS::atoi (get_opts.opt_arg ());
-            if (size <= 0)
+  {
+      switch (c)
+        {
+        case 'd':  // debug flag
+          ++TAO_debug_level;
+          break;
+        case 's':
+          if (!this->test_)
             {
-              size = 10;
+              this->test_.reset (new (std::nothrow) Simple_Test);
+              if (!this->test_)
+              {
+                return -1;
+              }
+            }
+          break;
+        case 'm':
+          if (!this->test_)
+            {
+              int size = ACE_OS::atoi (get_opts.opt_arg ());
+              if (size <= 0)
+              {
+                size = 10;
+              }
+
+              this->test_.reset (new (std::nothrow) MT_Test (this->orbmgr_.orb (), size));
+              if (!this->test_)
+              {
+                return -1;
+              }
             }
 
-            ACE_NEW_RETURN (this->test_,
-                            MT_Test (this->orbmgr_.orb (), size),
+          break;
+        case 't':
+          if (!this->test_)
+            {
+              this->test_.reset (new (std::nothrow) Tree_Test);
+              if (!this->test_)
+              {
+                return -1;
+              }
+            }
+          break;
+        case 'i':
+          if (!this->test_)
+            {
+              this->test_.reset (new (std::nothrow) Iterator_Test);
+              if (!this->test_)
+              {
+                return -1;
+              }
+            }
+          break;
+        case 'e':
+          if (!this->test_)
+            {
+              this->test_.reset (new (std::nothrow) Exceptions_Test);
+              if (!this->test_)
+              {
+                return -1;
+              }
+            }
+          break;
+        case 'y':
+          if (!this->test_)
+            {
+              this->test_.reset (new (std::nothrow) Destroy_Test);
+              if (!this->test_)
+              {
+                return -1;
+              }
+            }
+          break;
+        case 'p':
+          if (!this->test_)
+            {
+              FILE *ior_output_file = ACE_OS::fopen (get_opts.opt_arg (), ACE_TEXT ("w"));
+
+              if (ior_output_file == nullptr)
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR,
+                                     ACE_TEXT ("Unable to open %s for writing: %p\n"),
+                                     get_opts.opt_arg (), ACE_TEXT ("fopen")), -1);
+                }
+
+              this->test_.reset (new (std::nothrow) Persistent_Test_Begin (
+                this->orbmgr_.orb (), ior_output_file));
+              if (!this->test_)
+                {
+                  ACE_OS::fclose (ior_output_file);
+                  return -1;
+                }
+            }
+          break;
+        case 'c':
+          if (!this->test_)
+            {
+              this->test_.reset (new (std::nothrow) Persistent_Test_End (
+                this->orbmgr_.orb (), get_opts.opt_arg ()));
+              if (!this->test_)
+              {
+                return -1;
+              }
+            }
+          break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Argument %c \n usage:  %s"
+                             " [-d]"
+                             " [-s or -e or -t or -i or -y or -p or -c<ior> or -m<size>]"
+                             "\n",
+                             c,
+                             this->argv_ [0]),
                             -1);
-          }
+        }
+  }
 
-        break;
-      case 't':
-        if (this->test_ == 0)
-          ACE_NEW_RETURN (this->test_,
-                          Tree_Test,
-                          -1);
-        break;
-      case 'i':
-        if (this->test_ == 0)
-          ACE_NEW_RETURN (this->test_,
-                          Iterator_Test,
-                          -1);
-        break;
-      case 'e':
-        if (this->test_ == 0)
-          ACE_NEW_RETURN (this->test_,
-                          Exceptions_Test,
-                          -1);
-        break;
-      case 'y':
-        if (this->test_ == 0)
-          ACE_NEW_RETURN (this->test_,
-                          Destroy_Test,
-                          -1);
-        break;
-      case 'p':
-        if (this->test_ == 0)
-          {
-            FILE * ior_output_file =
-              ACE_OS::fopen (get_opts.opt_arg (), "w");
-
-            if (ior_output_file == nullptr)
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Unable to open %s for writing: %p\n",
-                                 get_opts.opt_arg ()), -1);
-
-            ACE_NEW_RETURN (this->test_,
-                            Persistent_Test_Begin (this->orbmgr_.orb (),
-                                                   ior_output_file),
-                            -1);
-          }
-        break;
-      case 'c':
-        if (this->test_ == 0)
-          ACE_NEW_RETURN (this->test_,
-                          Persistent_Test_End (this->orbmgr_.orb (),
-                                               get_opts.opt_arg ()),
-                          -1);
-        break;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Argument %c \n usage:  %s"
-                           " [-d]"
-                           " [-s or -e or -t or -i or -y or -p or -c<ior> or -m<size>]"
-                           "\n",
-                           c,
-                           this->argv_ [0]),
-                          -1);
+  if (!this->test_)
+    {
+      this->test_.reset (new (std::nothrow) Simple_Test);
+      if (!this->test_)
+      {
+        return -1;
       }
-
-  if (this->test_ == 0)
-    ACE_NEW_RETURN (this->test_,
-                    Simple_Test,
-                    -1);
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -170,18 +208,13 @@ int
 CosNaming_Client::run ()
 {
   this->activate();
-  int const rv = test_->execute (naming_client_);
+  int const rv = this->test_->execute (this->naming_client_);
   {
     CORBA::ORB_var orb = this->orbmgr_.orb();
     orb->shutdown();
   }
   this->wait();
   return rv;
-}
-
-CosNaming_Client::~CosNaming_Client ()
-{
-  delete test_;
 }
 
 int
@@ -233,9 +266,8 @@ CosNaming_Client::init (int argc, ACE_TCHAR **argv)
 
 MT_Test::MT_Test (CORBA::ORB_ptr orb,
                   int size)
-   :size_ (size),
-    orb_ (orb),
-    name_service_ior_ (0)
+  : size_ (size)
+  , orb_ (orb)
 {
 }
 
@@ -249,7 +281,7 @@ MT_Test::svc ()
   try
     {
       CORBA::Object_var name_service_obj =
-        orb_->string_to_object (name_service_ior_);
+        this->orb_->string_to_object (this->name_service_ior_.in ());
 
       name_service =
         CosNaming::NamingContext::_narrow (name_service_obj.in ());
@@ -261,7 +293,7 @@ MT_Test::svc ()
       return -1;
     }
 
-  if (name_service.in () == 0)
+  if (CORBA::is_nil (name_service.in ()))
   {
     return -1;
   }
@@ -350,16 +382,9 @@ MT_Test::execute (TAO_Naming_Client &root_context)
 
   // Create data which will be used by all threads.
 
-  // Dummy object instantiation.
-  My_Test_Object *test_obj_impl =
-    new My_Test_Object (CosNaming_Client::OBJ1_ID);
-
   try
     {
-      test_ref_ =
-        test_obj_impl->_this ();
-
-      test_obj_impl->_remove_ref ();
+      this->test_ref_ = create_test_object (CosNaming_Client::OBJ1_ID);
 
       // Get the IOR for the Naming Service.  Each thread can use it
       // in <string_to_object> to create its own stub for the Naming
@@ -370,8 +395,8 @@ MT_Test::execute (TAO_Naming_Client &root_context)
       CosNaming::NamingContext_var context =
         root_context.get_context ();
 
-      name_service_ior_ =
-        orb_->object_to_string (context.in ());
+      this->name_service_ior_ =
+        this->orb_->object_to_string (context.in ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -403,12 +428,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
   try
     {
       // Dummy object instantiation.
-      My_Test_Object *test_obj_impl = new My_Test_Object (CosNaming_Client::OBJ1_ID);
-      Test_Object_var test_obj_ref =
-        test_obj_impl->_this ();
-
-      // Give ownership of this object to POA.
-      test_obj_impl->_remove_ref ();
+      Test_Object_var test_obj_ref = create_test_object (CosNaming_Client::OBJ1_ID);
 
       // Bind an object to the Naming Context.
       CosNaming::Name test_name;
@@ -468,10 +488,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       level2_context = root_context->new_context ();
 
       // Instantiate a dummy object and bind it under the new context.
-      My_Test_Object *impl1 =
-        new My_Test_Object (CosNaming_Client::OBJ1_ID);
-      Test_Object_var obj1 = impl1->_this ();
-      impl1->_remove_ref ();
+      Test_Object_var obj1 = create_test_object (CosNaming_Client::OBJ1_ID);
 
       CosNaming::Name obj_name;
       obj_name.length (1);
@@ -479,7 +496,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
       level2_context->bind (obj_name, obj1.in ());
 
       // Bind the context we just created under level1.
-      CosNaming::Name level2 (level1);
+      CosNaming::Name level2 (std::move (level1));
       level2.length (2);
       level2[1].id = CORBA::string_dup ("level2_context");
       root_context->bind_context (level2,
@@ -539,11 +556,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
 
-      My_Test_Object *impl2 =
-        new My_Test_Object (CosNaming_Client::OBJ2_ID);
-      Test_Object_var obj2 = impl2->_this ();
-
-      impl2->_remove_ref ();
+      Test_Object_var obj2 = create_test_object (CosNaming_Client::OBJ2_ID);
 
       root_context->rebind (test_name,
                             obj2.in ());
@@ -591,9 +604,7 @@ Exceptions_Test::execute (TAO_Naming_Client &root_context)
       level2_context = level1_context->bind_new_context (context_name);
 
       // Bind a dummy object foo under each context.
-      My_Test_Object *impl = new My_Test_Object;
-      Test_Object_var obj = impl->_this ();
-      impl->_remove_ref ();
+      Test_Object_var obj = create_test_object (0);
 
       CosNaming::Name object_name;
       object_name.length (1);
@@ -654,9 +665,7 @@ Exceptions_Test::already_bound_test (TAO_Naming_Client &root_context)
       CosNaming::Name test_name;
       test_name.length (1);
       test_name[0].id = CORBA::string_dup ("foo");
-      My_Test_Object *impl = new My_Test_Object;
-      Test_Object_var obj = impl->_this ();
-      impl->_remove_ref ();
+      Test_Object_var obj = create_test_object (0);
 
       root_context->bind (test_name,
                           obj.in ());
@@ -684,9 +693,7 @@ Exceptions_Test::already_bound_test2 (TAO_Naming_Client &root_context)
       test_name.length (2);
       test_name[0].id = CORBA::string_dup ("level1_context");
       test_name[1].id = CORBA::string_dup ("foo");
-      My_Test_Object *impl = new My_Test_Object;
-      Test_Object_var obj = impl->_this ();
-      impl->_remove_ref ();
+      Test_Object_var obj = create_test_object (0);
 
       root_context->bind (test_name,
                           obj.in ());
@@ -824,9 +831,7 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
   try
     {
       // Instantiate four dummy objects.
-      My_Test_Object *impl = new My_Test_Object;
-      Test_Object_var obj = impl->_this ();
-      impl->_remove_ref ();
+      Test_Object_var obj = create_test_object (0);
 
       // Bind objects to the naming context.
       CosNaming::Name name1;
@@ -865,7 +870,7 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "First binding: %s\n",
+                  "First binding: %C\n",
                   bindings_list[0u].binding_name[0u].id.in ()));
 
       // Invoke operations on the iterator.
@@ -878,7 +883,7 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "Second binding: %s\n",
+                  "Second binding: %C\n",
                   binding->binding_name[0].id.in ()));
 
       iter->next_n (2, bindings_list.out ());
@@ -891,8 +896,8 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "Third binding: %s\n"
-                  "Fourth binding: %s\n",
+                  "Third binding: %C\n"
+                  "Fourth binding: %C\n",
                   bindings_list[0u].binding_name[0].id.in (),
                   bindings_list[1u].binding_name[0].id.in ()));
 
@@ -928,9 +933,7 @@ Destroy_Test::execute (TAO_Naming_Client &root_context)
       my_context = root_context->new_context ();
 
       // Bind a dummy object foo under my_context.
-      My_Test_Object *impl = new My_Test_Object;
-      Test_Object_var obj = impl->_this ();
-      impl->_remove_ref ();
+      Test_Object_var obj = create_test_object (0);
 
       CosNaming::Name object_name;
       object_name.length (1);
@@ -990,11 +993,7 @@ Destroy_Test::not_exist_test (CosNaming::NamingContext_var &ref)
 Persistent_Test_Begin::Persistent_Test_Begin (CORBA::ORB_ptr orb,
                                               FILE * ior_output_file)
   : orb_ (orb),
-    file_ (ior_output_file)
-{
-}
-
-Persistent_Test_Begin::~Persistent_Test_Begin ()
+    file_ (ior_output_file, ACE_OS::fclose)
 {
 }
 
@@ -1021,10 +1020,8 @@ Persistent_Test_Begin::execute (TAO_Naming_Client &root_context)
       CORBA::String_var ior =
         orb_->object_to_string (level1_context.in ());
 
-      ACE_OS::fprintf (this->file_,
-                       "%s",
-                       ior.in ());
-      ACE_OS::fclose (this->file_);
+      File_Ptr output_file (std::move (this->file_));
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Persistent Naming test (part 1) OK.\n"));
     }
@@ -1040,12 +1037,8 @@ Persistent_Test_Begin::execute (TAO_Naming_Client &root_context)
 
 Persistent_Test_End::Persistent_Test_End (CORBA::ORB_ptr orb,
                                           ACE_TCHAR const *ior)
-  : orb_ (orb),
-    ior_ (ior)
-{
-}
-
-Persistent_Test_End::~Persistent_Test_End ()
+  : orb_ (orb)
+  , ior_ (ior)
 {
 }
 
@@ -1062,7 +1055,7 @@ Persistent_Test_End::execute (TAO_Naming_Client &root_context)
       // Convert stringified ior we got from <Persistent_Test_Begin>
       // for <level1> Naming Context to Naming Context reference.
       CORBA::Object_var obj =
-        orb_->string_to_object (ior_);
+        this->orb_->string_to_object (this->ior_.c_str ());
 
       CosNaming::NamingContext_var level1_context =
         CosNaming::NamingContext::_narrow (obj.in ());

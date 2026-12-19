@@ -51,7 +51,7 @@ namespace TAO
  * representation is "TA\x00".  If necessary, we can request more ORB
  * types later.
  */
-CORBA::ULong const TAO_ORB_TYPE = 0x54414f00U;
+inline constexpr CORBA::ULong TAO_ORB_TYPE = 0x54414f00U;
 
 /**
  * @class TAO_Acceptor
@@ -65,7 +65,7 @@ CORBA::ULong const TAO_ORB_TYPE = 0x54414f00U;
 class TAO_Export TAO_Acceptor
 {
 public:
-  TAO_Acceptor (CORBA::ULong tag);
+  explicit TAO_Acceptor (CORBA::ULong tag);
 
   virtual ~TAO_Acceptor ();
 
@@ -108,8 +108,8 @@ public:
                               TAO_MProfile &mprofile,
                               CORBA::Short priority) = 0;
 
-  /// Return 1 if the @a endpoint has the same address as the acceptor.
-  virtual int is_collocated (TAO_Endpoint const *endpoint) = 0;
+  /// Return true if the @a endpoint has the same address as the acceptor.
+  virtual bool is_collocated (TAO_Endpoint const *endpoint) = 0;
 
   /**
    * Returns the number of endpoints this acceptor is listening on.  This
@@ -159,7 +159,7 @@ class TAO_Strategy_Acceptor:
   public ACE_Strategy_Acceptor<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>
 {
 public:
-  TAO_Strategy_Acceptor (TAO_Acceptor* acceptor)
+  explicit TAO_Strategy_Acceptor (TAO_Acceptor* acceptor)
    : acceptor_ (acceptor)
   {
   }

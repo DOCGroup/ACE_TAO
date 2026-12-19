@@ -62,13 +62,13 @@ Broadcaster_i::remove (Receiver_ptr receiver)
   // wants to be removed.
   for (RECEIVER_SET_ITERATOR iter = this->receiver_set_.begin ();
        iter != this->receiver_set_.end ();
-       iter++)
+       ++iter)
     {
       // The <_is_equivalent> function checks if the _var and _ptr objects
       // are the same.  NOTE: this call might not behave well on other
       // ORBs since <_is_equivalent> isn't guaranteed to differentiate
       // object references.
-      if ((*iter).receiver_.in ()->_is_equivalent (receiver) == 1)
+      if ((*iter).receiver_.in ()->_is_equivalent (receiver))
         {
           receiver_data_to_remove = *iter;
           break;
@@ -102,13 +102,13 @@ Broadcaster_i::say (Receiver_ptr receiver,
 
       for (RECEIVER_SET_ITERATOR iter = this->receiver_set_.begin ();
            iter != this->receiver_set_.end ();
-           iter++)
+           ++iter)
         {
            // The <_is_equivalent> function checks if the _var and
            // _ptr objects are the same.  NOTE: this call might not
            // behave well on other ORBs since <_is_equivalent> isn't
            // guaranteed to differentiate object references.
-          if ((*iter).receiver_.in ()->_is_equivalent (receiver) == 1)
+          if ((*iter).receiver_.in ()->_is_equivalent (receiver))
           {
             sender_nickname = (*iter).nickname_;
           }
@@ -132,7 +132,7 @@ Broadcaster_i::broadcast (char const *text)
 
   for (RECEIVER_SET_ITERATOR iter = this->receiver_set_.begin ();
        iter != this->receiver_set_.end ();
-       iter++)
+       ++iter)
     {
       try
         {

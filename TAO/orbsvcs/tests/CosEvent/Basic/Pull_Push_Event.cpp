@@ -12,14 +12,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object =
+      CORBA::Object_var const object =
         orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
+      PortableServer::POA_var const poa =
         PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         poa->the_POAManager ();
       poa_manager->activate ();
 
@@ -29,18 +29,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_CEC_EventChannel ec_impl (attributes);
       ec_impl.activate ();
 
-      CosEventChannelAdmin::EventChannel_var event_channel =
+      CosEventChannelAdmin::EventChannel_var const event_channel =
         ec_impl._this ();
 
       // Obtain the consumer admin..
-      CosEventChannelAdmin::ConsumerAdmin_var consumer_admin =
+      CosEventChannelAdmin::ConsumerAdmin_var const consumer_admin =
         event_channel->for_consumers ();
 
       // Obtain the supplier admin..
-      CosEventChannelAdmin::SupplierAdmin_var supplier_admin =
+      CosEventChannelAdmin::SupplierAdmin_var const supplier_admin =
         event_channel->for_suppliers ();
 
-      const int milliseconds = 50;
+      constexpr int milliseconds {50};
 
       CEC_Counting_Supplier supplier_00;
 
@@ -104,7 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       task_01.stop ();
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Events pulled (so far) by Consumer/01 = %d\n",
+                  "Events pulled (so far) by Consumer/01 = %u\n",
                   consumer_task_01.pull_count ()));
 
       tv = ACE_Time_Value (5, 0);

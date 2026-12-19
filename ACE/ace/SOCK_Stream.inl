@@ -4,10 +4,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-ACE_SOCK_Stream::ACE_SOCK_Stream ()
-{
-  // ACE_TRACE ("ACE_SOCK_Stream::ACE_SOCK_Stream");
-}
+ACE_SOCK_Stream::ACE_SOCK_Stream () = default;
 
 ACE_INLINE
 ACE_SOCK_Stream::ACE_SOCK_Stream (ACE_HANDLE h)
@@ -17,10 +14,7 @@ ACE_SOCK_Stream::ACE_SOCK_Stream (ACE_HANDLE h)
 }
 
 ACE_INLINE
-ACE_SOCK_Stream::~ACE_SOCK_Stream ()
-{
-  // ACE_TRACE ("ACE_SOCK_Stream::~ACE_SOCK_Stream");
-}
+ACE_SOCK_Stream::~ACE_SOCK_Stream () = default;
 
 ACE_INLINE int
 ACE_SOCK_Stream::close_reader ()

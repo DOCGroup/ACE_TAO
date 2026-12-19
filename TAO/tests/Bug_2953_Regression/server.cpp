@@ -1,3 +1,6 @@
+#include <cstdio>
+#include <memory>
+
 #include "tao/ORB.h"
 #include "tao/Object.h"
 #include "tao/SystemException.h"
@@ -16,9 +19,9 @@
 class Test_i : public virtual POA_Test::Hello
 {
 public:
-  Test_i (CORBA::ORB_ptr orb, Client_Task *t)
+  Test_i (CORBA::ORB_ptr orb, Client_Task *task)
     : orb_ (CORBA::ORB::_duplicate (orb))
-    , task_ (t)
+    , task_ (task)
   {
   }
   ~Test_i () override = default;
@@ -42,20 +45,20 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  Client_Task* task_;
+  Client_Task * const task_;
 };
 
-ACE_TCHAR const *ior_a_file = ACE_TEXT ("iorA.ior");
-ACE_TCHAR const *ior_b_file = ACE_TEXT ("iorB.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc,
+            ACE_TCHAR *argv[],
+            ACE_TCHAR const *&ior_a_file,
+            ACE_TCHAR const *&ior_b_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'a':
         ior_a_file = get_opts.optarg;
@@ -82,55 +85,51 @@ parse_args (int argc, ACE_TCHAR *argv[])
 RTCORBA::ThreadpoolId
 createThreadpool (CORBA::ORB_ptr orb, RTCORBA::RTORB_ptr rtorb, CORBA::ULong nthreads)
 {
-  CORBA::Object_var obj = orb->resolve_initial_references("RTCurrent");
-  RTCORBA::Current_var rtcurrent = RTCORBA::Current::_narrow(obj.in());
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RTCurrent");
+  RTCORBA::Current_var const rtcurrent = RTCORBA::Current::_narrow (obj.in ());
 
-  CORBA::ULong const stacksize = 0; // default
-  CORBA::ULong const minThreads = 1;
-  CORBA::ULong const dynamicThreads = nthreads - minThreads;
+  CORBA::ULong const stack_size {};
+  CORBA::ULong const min_threads {1};
+  CORBA::ULong const dynamic_threads = nthreads - min_threads;
 
-  TAO_Protocols_Hooks * const tph = orb->orb_core ()->get_protocols_hooks ();
+  TAO_Protocols_Hooks * const tph =
+    orb->orb_core ()->get_protocols_hooks ();
 
-  RTCORBA::Priority dfltThreadPrio;
+  RTCORBA::Priority default_thread_priority {};
 
-  if (!(tph->get_thread_implicit_CORBA_priority (dfltThreadPrio) == 0))
+  if (tph->get_thread_implicit_CORBA_priority (default_thread_priority) != 0)
   {
     throw CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
   }
 
-  CORBA::Boolean const doBuffering = false;
-  CORBA::ULong maxBufRequests = 0;
-  CORBA::ULong maxReqBufSize = 0;
+  CORBA::Boolean const do_buffering = false;
+  CORBA::ULong const max_buffered_requests {};
+  CORBA::ULong const max_request_buffer_size {};
 
-  RTCORBA::ThreadpoolId poolId;
+  RTCORBA::ThreadpoolId pool_id {};
   try
-  {
-    poolId = rtorb->create_threadpool(stacksize,
-                                      minThreads,
-                                      dynamicThreads,
-                                      dfltThreadPrio,
-                                      doBuffering,
-                                      maxBufRequests,
-                                      maxReqBufSize);
-  }
-  catch (CORBA::SystemException const &x)
-  {
-    x._tao_print_exception ("creating thread pool");
-    throw;
-  }
-  return poolId;
+    {
+      pool_id = rtorb->create_threadpool (stack_size,
+                                          min_threads,
+                                          dynamic_threads,
+                                          default_thread_priority,
+                                          do_buffering,
+                                          max_buffered_requests,
+                                          max_request_buffer_size);
+    }
+  catch (CORBA::SystemException const &ex)
+    {
+      ex._tao_print_exception ("creating thread pool");
+      throw;
+    }
+  return pool_id;
 }
 
-void destroyThreadpool(RTCORBA::RTORB_ptr rtorb, RTCORBA::ThreadpoolId id)
+RTCORBA::RTORB_var getRTORB (CORBA::ORB_ptr orb, char const *id)
 {
-  rtorb->destroy_threadpool(id);
-}
-
-RTCORBA::RTORB_ptr getRTORB(CORBA::ORB_ptr orb, char const *id)
-{
-  CORBA::Object_var obj = orb->resolve_initial_references("RTORB");
-  RTCORBA::RTORB_ptr rtorb = RTCORBA::RTORB::_narrow(obj.in());
-  if (CORBA::is_nil(rtorb))
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RTORB");
+  RTCORBA::RTORB_var rtorb = RTCORBA::RTORB::_narrow (obj.in ());
+  if (CORBA::is_nil (rtorb.in ()))
     {
       ACE_ERROR ((LM_ERROR,
                   "Failed getting RTORB for orb <%C>\n",
@@ -139,11 +138,11 @@ RTCORBA::RTORB_ptr getRTORB(CORBA::ORB_ptr orb, char const *id)
   return rtorb;
 }
 
-PortableServer::POA_ptr getRootPoa(CORBA::ORB_ptr orb, char const *id)
+PortableServer::POA_var getRootPoa (CORBA::ORB_ptr orb, char const *id)
 {
-  CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
-  PortableServer::POA_ptr poa = PortableServer::POA::_narrow(obj.in());
-  if (CORBA::is_nil(poa))
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+  PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());
+  if (CORBA::is_nil (poa.in ()))
     {
       ACE_ERROR ((LM_ERROR,
                   "Failed getting RootPOA for orb <%C>\n",
@@ -152,14 +151,14 @@ PortableServer::POA_ptr getRootPoa(CORBA::ORB_ptr orb, char const *id)
   return poa;
 }
 
-char*
+CORBA::String_var
 addServant (
   CORBA::ORB_ptr orb,
   RTCORBA::RTORB_ptr rtorb,
   PortableServer::POA_ptr poa,
   PortableServer::ServantBase *servant,
   RTCORBA::ThreadpoolId &id,
-  short nthreads)
+  CORBA::ULong nthreads)
 {
   id = createThreadpool (orb, rtorb, nthreads);
   ACE_DEBUG ((LM_DEBUG,
@@ -179,11 +178,12 @@ addServant (
   policies[i++] = poa->create_thread_policy (PortableServer::ORB_CTRL_MODEL);
   policies[i++] = rtorb->create_threadpool_policy (id);
 
-  PortableServer::ObjectId_var dummy = poa->activate_object(servant);
-  CORBA::Object_var ref = poa->servant_to_reference(servant);
+  PortableServer::ObjectId_var const object_id = poa->activate_object (servant);
+  ACE_UNUSED_ARG (object_id);
+  CORBA::Object_var const ref = poa->servant_to_reference (servant);
   CORBA::String_var str = orb->object_to_string (ref.in ());
 
-  return str._retn();
+  return str;
 }
 
 void
@@ -193,7 +193,7 @@ removeServant (
   PortableServer::ServantBase *servant,
   RTCORBA::ThreadpoolId id)
 {
-  PortableServer::ObjectId_var oid = poa->servant_to_id(servant);
+  PortableServer::ObjectId_var const oid = poa->servant_to_id (servant);
   poa->deactivate_object (oid.in ());
   rtorb->destroy_threadpool (id);
   ACE_DEBUG ((LM_DEBUG,
@@ -216,7 +216,8 @@ void shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
 
 int write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
 {
-  FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+    ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
   if (output_file == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -224,8 +225,7 @@ int write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
                           ior_output_file),
                           1);
     }
-  ACE_OS::fprintf (output_file, "%s", ior);
-  ACE_OS::fclose (output_file);
+  ACE_OS::fprintf (output_file.get (), "%s", ior);
 
   return 0;
 }
@@ -233,103 +233,100 @@ int write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior_a_file = ACE_TEXT ("iorA.ior");
+  ACE_TCHAR const *ior_b_file = ACE_TEXT ("iorB.ior");
   try
-  {
-    char const *orbidA = "orbidA";
-    char const *orbidB = "orbidB";
-
-    PortableServer::ServantBase *implA = nullptr;
-    PortableServer::ServantBase *implB = nullptr;
-    RTCORBA::ThreadpoolId tpidA = 0;
-    RTCORBA::ThreadpoolId tpidB = 0;
-
-    // server - write our iors to two files
-    CORBA::ORB_var orbA = CORBA::ORB_init (argc, argv, orbidA);
-    CORBA::ORB_var orbB = CORBA::ORB_init (argc, argv, orbidB);
-    RTCORBA::RTORB_var rtorbA = getRTORB (orbA.in (), orbidA);
-    RTCORBA::RTORB_var rtorbB = getRTORB (orbB.in (), orbidB);
-
-    PortableServer::POA_var rootPoaA = getRootPoa(orbA.in (), orbidA);
-    PortableServer::POA_var rootPoaB = getRootPoa(orbB.in (), orbidB);
-
-    PortableServer::POAManager_var managerA = rootPoaA->the_POAManager();
-    managerA->activate();
-    PortableServer::POAManager_var managerB = rootPoaB->the_POAManager();
-    managerB->activate();
-
-    Client_Task client_taskA (orbA.in ());
-    Client_Task client_taskB (orbB.in ());
-
-    implA = new Test_i(orbA.in (), &client_taskA);
-    PortableServer::ServantBase_var safeA (implA);
-    implB = new Test_i(orbB.in (), &client_taskB);
-    PortableServer::ServantBase_var safeB (implB);
-
-    CORBA::String_var iorA = addServant(orbA.in (), rtorbA.in (), rootPoaA.in (), implA, tpidA, 3);
-    CORBA::String_var iorB = addServant(orbB.in (), rtorbB.in (), rootPoaB.in (), implB, tpidB, 3);
-
-    if (parse_args (argc, argv) != 0)
     {
-      return 1;
-    }
+      char const * const orbid_a = "orbidA";
+      char const * const orbid_b = "orbidB";
 
-    if (write_iorfile(ior_a_file, iorA.in ()) == 1)
-    {
-      return 1;
-    }
+      RTCORBA::ThreadpoolId tpid_a {};
+      RTCORBA::ThreadpoolId tpid_b {};
 
-    if (write_iorfile(ior_b_file, iorB.in ()) == 1)
-    {
-      return 1;
-    }
+      // server - write our iors to two files
+      CORBA::ORB_var orb_a = CORBA::ORB_init (argc, argv, orbid_a);
+      CORBA::ORB_var orb_b = CORBA::ORB_init (argc, argv, orbid_b);
+      RTCORBA::RTORB_var rtorb_a = getRTORB (orb_a.in (), orbid_a);
+      RTCORBA::RTORB_var rtorb_b = getRTORB (orb_b.in (), orbid_b);
 
-    // colocated calls work fine
-    CORBA::Object_var objA = orbA->string_to_object(iorA.in ());
-    Test::Hello_var helloA(Test::Hello::_narrow(objA.in ()));
-    CORBA::String_var resA = helloA->get_string();
+      PortableServer::POA_var root_poa_a = getRootPoa (orb_a.in (), orbid_a);
+      PortableServer::POA_var root_poa_b = getRootPoa (orb_b.in (), orbid_b);
 
-    CORBA::Object_var objB = orbB->string_to_object(iorB.in ());
-    Test::Hello_var helloB(Test::Hello::_narrow(objB.in ()));
-    CORBA::String_var resB = helloB->get_string();
+      PortableServer::POAManager_var const manager_a = root_poa_a->the_POAManager ();
+      manager_a->activate ();
+      PortableServer::POAManager_var const manager_b = root_poa_b->the_POAManager ();
+      manager_b->activate ();
 
-    ACE_DEBUG ((LM_DEBUG, "server got resA: %C and resB: %C\n", resA.in (), resB.in ()));
+      Client_Task client_task_a (orb_a.in ());
+      Client_Task client_task_b (orb_b.in ());
 
-    if (client_taskA.activate (THR_NEW_LWP | THR_JOINABLE, 1) == -1)
+      // The servant variables own the objects; these pointers are borrowed for POA operations.
+      Test_i * const impl_a = new Test_i (orb_a.in (), &client_task_a);
+      PortableServer::ServantBase_var const safe_a (impl_a);
+      Test_i * const impl_b = new Test_i (orb_b.in (), &client_task_b);
+      PortableServer::ServantBase_var const safe_b (impl_b);
+
+      CORBA::String_var const ior_a = addServant (orb_a.in (), rtorb_a.in (), root_poa_a.in (),
+                                                  impl_a, tpid_a, 3);
+      CORBA::String_var const ior_b = addServant (orb_b.in (), rtorb_b.in (), root_poa_b.in (),
+                                                  impl_b, tpid_b, 3);
+
+      if (parse_args (argc, argv, ior_a_file, ior_b_file) != 0)
+      {
+        return 1;
+      }
+
+      if (write_iorfile (ior_a_file, ior_a.in ()) != 0)
+      {
+        return 1;
+      }
+
+      if (write_iorfile (ior_b_file, ior_b.in ()) != 0)
+      {
+        return 1;
+      }
+
+      // colocated calls work fine
+      CORBA::Object_var obj_a = orb_a->string_to_object (ior_a.in ());
+      Test::Hello_var hello_a (Test::Hello::_narrow (obj_a.in ()));
+      CORBA::String_var const result_a = hello_a->get_string ();
+
+      CORBA::Object_var obj_b = orb_b->string_to_object (ior_b.in ());
+      Test::Hello_var hello_b (Test::Hello::_narrow (obj_b.in ()));
+      CORBA::String_var const result_b = hello_b->get_string ();
+
+      ACE_DEBUG ((LM_DEBUG,
+                  "server got resA: %C and resB: %C\n",
+                  result_a.in (), result_b.in ()));
+
+      if (client_task_a.activate (THR_NEW_LWP | THR_JOINABLE, 1) == -1)
       {
         ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
       }
-    if (client_taskB.activate (THR_NEW_LWP | THR_JOINABLE, 1) == -1)
+      if (client_task_b.activate (THR_NEW_LWP | THR_JOINABLE, 1) == -1)
       {
         ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
       }
-    client_taskA.thr_mgr ()->wait ();
-    client_taskB.thr_mgr ()->wait ();
+      client_task_a.thr_mgr ()->wait ();
+      client_task_b.thr_mgr ()->wait ();
 
-    if (implA != nullptr)
-      {
-        removeServant (rtorbA.in (), rootPoaA.in (), implA, tpidA);
-      }
+      removeServant (rtorb_a.in (), root_poa_a.in (), impl_a, tpid_a);
+      shutdownORB (orb_a.in (), orbid_a);
 
-    shutdownORB (orbA.in (), orbidA);
+      removeServant (rtorb_b.in (), root_poa_b.in (), impl_b, tpid_b);
+      shutdownORB (orb_b.in (), orbid_b);
 
-    if (implB != nullptr)
-      {
-        removeServant (rtorbB.in (), rootPoaB.in (), implB, tpidB);
-      }
-
-    shutdownORB (orbB.in (), orbidB);
-
-    objB = CORBA::Object::_nil ();
-    helloB = Test::Hello::_nil ();
-    orbB = CORBA::ORB::_nil ();
-    rtorbB = RTCORBA::RTORB::_nil ();
-    rootPoaB = PortableServer::POA::_nil ();
-    objA = CORBA::Object::_nil ();
-    helloA = Test::Hello::_nil ();
-    orbA = CORBA::ORB::_nil ();
-    rtorbA = RTCORBA::RTORB::_nil ();
-    rootPoaA = PortableServer::POA::_nil ();
-  }
+      obj_b = CORBA::Object::_nil ();
+      hello_b = Test::Hello::_nil ();
+      orb_b = CORBA::ORB::_nil ();
+      rtorb_b = RTCORBA::RTORB::_nil ();
+      root_poa_b = PortableServer::POA::_nil ();
+      obj_a = CORBA::Object::_nil ();
+      hello_a = Test::Hello::_nil ();
+      orb_a = CORBA::ORB::_nil ();
+      rtorb_a = RTCORBA::RTORB::_nil ();
+      root_poa_a = PortableServer::POA::_nil ();
+    }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught unexpected exception:");

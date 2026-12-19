@@ -14,12 +14,12 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
 int
 Client_Task::svc ()
 {
-  CORBA::Boolean exception = false;
+  bool exception {};
   try
     {
-      CORBA::Object_var tmp =
+      CORBA::Object_var const tmp =
         this->corb_->string_to_object (input_);
-      Test::Hello_var hello =
+      Test::Hello_var const hello =
         Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
@@ -42,7 +42,7 @@ Client_Task::svc ()
         {
           exception = true;
           ACE_DEBUG ((LM_DEBUG, "OK: Client_Task Expected exception received\n"));
-          corb_->destroy ();
+          this->corb_->destroy ();
           return 0;
         }
     }

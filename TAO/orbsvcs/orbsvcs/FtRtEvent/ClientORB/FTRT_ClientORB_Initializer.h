@@ -35,8 +35,8 @@ public:
   FTRT_ClientORB_Initializer &operator= (FTRT_ClientORB_Initializer const &) = delete;
   FTRT_ClientORB_Initializer (FTRT_ClientORB_Initializer &&) = delete;
   FTRT_ClientORB_Initializer &operator= (FTRT_ClientORB_Initializer &&) = delete;
-  /// Priority mapping types
-  FTRT_ClientORB_Initializer (int transaction_depth);
+  /// Creates an initializer with the configured transaction depth.
+  explicit FTRT_ClientORB_Initializer (int transaction_depth);
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 

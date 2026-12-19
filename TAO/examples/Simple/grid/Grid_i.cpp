@@ -1,5 +1,9 @@
 #include "Grid_i.h"
+
 #include <cstring>
+#include <new>
+#include <utility>
+#include <memory>
 
 // Some Windows compilers don't have min in std namespaces
 // moreover on Windows 'min' is a macro, so we have to avoid using it literally.
@@ -9,23 +13,10 @@ Grid_i::ushort_min (CORBA::UShort a, CORBA::UShort b)
   return a > b ? b : a;
 }
 
-Grid_i::Grid_i ()
-  : width_ (0),
-    height_ (0),
-    array_ (0)
-{
-  //no-op
-}
-
 Grid_i::Grid_i (CORBA::Short x,
                 CORBA::Short y)
   : width_ (x),
-    height_ (y),
-    array_ (0)
-{
-}
-
-Grid_i::~Grid_i ()
+    height_ (y)
 {
 }
 
@@ -42,12 +33,12 @@ Grid_i::set (CORBA::Short x,
   {
     throw Grid::RANGE_ERROR ();
   }
-  else
-    {
-      if (this->array_.get () == 0)
-        this->array_.reset (allocate_array (this->width_, this->height_));
-      *(this->array_.get () + this->width_ * y + x) = value;
-    }
+
+  if (!this->array_)
+  {
+    this->array_ = allocate_array (this->width_, this->height_);
+  }
+  this->array_[this->width_ * y + x] = value;
 }
 
 //  Get a value from  the grid.
@@ -62,12 +53,12 @@ Grid_i::get (CORBA::Short x,
   {
     throw Grid::RANGE_ERROR ();
   }
-  else
-    {
-      if (this->array_.get () == 0)
-        this->array_.reset (allocate_array (this->width_, this->height_));
-      return *(this->array_.get () + this->width_ * y + x);
-    }
+
+  if (!this->array_)
+  {
+    this->array_ = allocate_array (this->width_, this->height_);
+  }
+  return this->array_[this->width_ * y + x];
 }
 
 // Access methods.
@@ -88,14 +79,14 @@ Grid_i::width (CORBA::Short x)
 {
   if (x > 0 && x != this->width_)
     {
-      GridArray array (allocate_array (x, this->height_));
-      for (CORBA::Short ctr = 0; ctr < this->height_; ++ctr)
+      GridArray array = allocate_array (x, this->height_);
+      for (CORBA::Short ctr {}; ctr < this->height_; ++ctr)
         {
-          std::memcpy (array.get () + x * ctr, this->array_.get () + this->width_ * ctr,
-                          Grid_i::ushort_min (this->width_, x) * sizeof (CORBA::Long));
+          std::memcpy (array.get () + x * ctr,
+                       this->array_.get () + this->width_ * ctr,
+                       Grid_i::ushort_min (this->width_, x) * sizeof (CORBA::Long));
         }
       this->array_ = std::move (array);
-      array.release ();
       this->width_ = x;
     }
 }
@@ -105,14 +96,14 @@ Grid_i::height (CORBA::Short y)
 {
   if (y > 0 && y != this->height_)
     {
-      GridArray array (allocate_array (this->width_, y));
-      for (CORBA::Short ctr = 0; ctr < Grid_i::ushort_min (this->height_, y); ++ctr)
+      GridArray array = allocate_array (this->width_, y);
+      for (CORBA::Short ctr {}; ctr < Grid_i::ushort_min (this->height_, y); ++ctr)
         {
-          std::memcpy (array.get () + this->width_ * ctr, this->array_.get () + this->width_ * ctr,
-                          this->width_ * sizeof (CORBA::Long));
+          std::memcpy (array.get () + this->width_ * ctr,
+                       this->array_.get () + this->width_ * ctr,
+                       this->width_ * sizeof (CORBA::Long));
         }
       this->array_ = std::move (array);
-      array.release ();
       this->height_ = y;
     }
 }
@@ -121,25 +112,26 @@ Grid_i::height (CORBA::Short y)
 void
 Grid_i::destroy ()
 {
-  // Delete the array.
-  std::unique_ptr<CORBA::Long[]> tmp (this->array_.release ());
-  this->width_ = 0;
-  this->height_ = 0;
+  this->array_.reset ();
+  this->width_ = {};
+  this->height_ = {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Grid has been destroyed\n")));
 }
 
-// Allocates a new array; even if NO_MEMORY is thrown there should be no memory leak
-CORBA::Long *
+// Allocates a value-initialized array, translating allocation failure to NO_MEMORY.
+Grid_i::GridArray
 Grid_i::allocate_array (CORBA::Short x, CORBA::Short y)
 {
-  CORBA::Long *array = 0;
-  ACE_NEW_THROW_EX (array,
-                    CORBA::Long[x * y],
-                    CORBA::NO_MEMORY ());
-
-  return array;
+  try
+    {
+      return std::make_unique<CORBA::Long[]> (x * y);
+    }
+  catch (std::bad_alloc const &)
+    {
+      throw CORBA::NO_MEMORY ();
+    }
 }
 
 // Set the ORB pointer.
@@ -158,14 +150,6 @@ Grid_Factory_i::shutdown ()
 
   // Instruct the ORB to shutdown.
   this->orb_->shutdown ();
-}
-
-Grid_Factory_i::Grid_Factory_i ()
-{
-}
-
-Grid_Factory_i::~Grid_Factory_i ()
-{
 }
 
 // Make a <Grid>.

@@ -21,6 +21,8 @@
 
 #include /**/ "tao/TAO_Export.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Forward declarations.
@@ -46,10 +48,13 @@ namespace CORBA
 class TAO_Export TAO_Policy_Validator
 {
 public:
+  TAO_Policy_Validator (TAO_Policy_Validator const &) = delete;
+  TAO_Policy_Validator &operator= (TAO_Policy_Validator const &) = delete;
   TAO_Policy_Validator () = delete;
   TAO_Policy_Validator (TAO_Policy_Validator &&) = delete;
   TAO_Policy_Validator &operator= (TAO_Policy_Validator &&) = delete;
-  TAO_Policy_Validator (TAO_ORB_Core &orb_core);
+  explicit TAO_Policy_Validator (TAO_ORB_Core &orb_core);
+
   virtual ~TAO_Policy_Validator ();
 
   /**
@@ -73,7 +78,8 @@ public:
   CORBA::Boolean legal_policy (CORBA::PolicyType type);
 
   /**
-   * Adds a validator to the "chain of validators". The <code>
+   * Adds a validator to the "chain of validators". Ownership of the validator
+   * is transferred to this chain. The <code>
    * TAO_POA_Policy_Validator </code> implements something that looks
    * like a chain of responsability in which different member of the
    * chain have the responsability of validating a given set of
@@ -94,13 +100,8 @@ protected:
   virtual CORBA::Boolean legal_policy_impl (CORBA::PolicyType type) = 0;
 
   TAO_ORB_Core &orb_core_;
-
 private:
-  void operator= (TAO_Policy_Validator const &);
-  TAO_Policy_Validator (TAO_Policy_Validator const &);
-
-private:
-  TAO_Policy_Validator *next_;
+  std::unique_ptr<TAO_Policy_Validator> next_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

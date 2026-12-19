@@ -4,29 +4,25 @@
  */
 
 #include "ClientTask.h"
-#include <cstring>
-#include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
+#include <cstddef>
+#include <cstring>
 
-ClientTask::ClientTask(CORBA::ORB_ptr orb,
+ClientTask::ClientTask (CORBA::ORB_ptr orb,
                        Foo_ptr foo,
                        Callback_ptr callback,
-                       bool         collocated)
-: orb_ (CORBA::ORB::_duplicate (orb)),
-  foo_(Foo::_duplicate(foo)),
-  callback_(Callback::_duplicate(callback)),
-  collocated_ (collocated)
-{
-}
-
-ClientTask::~ClientTask()
+                       bool collocated)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    foo_ (Foo::_duplicate (foo)),
+    callback_ (Callback::_duplicate (callback)),
+    collocated_ (collocated)
 {
 }
 
 int
-ClientTask::open(void*)
+ClientTask::open (void *)
 {
-  if (this->activate(THR_NEW_LWP | THR_JOINABLE, 1) != 0)
+  if (this->activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
     {
       // Assumes that when activate returns non-zero return code that
       // no threads were activated.
@@ -49,14 +45,14 @@ ClientTask::svc()
   {
     // Make sure the connection is established before making
     // remote invocations.
-    if (this->validate_connection () == false)
+    if (!this->validate_connection ())
       {
         ACE_ERROR((LM_ERROR, "(%P|%t)ClientTask::svc  " \
                             "client connect failed.\n"));
         return -1;
       }
 
-    for (CORBA::Long i = 1; i <= 100; i++)
+    for (CORBA::Long i = 1; i <= 100; ++i)
     {
       // Simple Two-way calls.
       this->foo_->op1();
@@ -69,7 +65,7 @@ ClientTask::svc()
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",
                  value));
 
-      for (CORBA::ULong j = 1; j <= 5; j++)
+      for (CORBA::ULong j = 1; j <= 5; ++j)
         {
           this->foo_->op4(495 + (i * 5) + j);
         }
@@ -80,7 +76,7 @@ ClientTask::svc()
         this->foo_->op5();
         ACE_DEBUG((LM_DEBUG, "(%P|%t) ===> No exception raised from op5().  :-(\n"));
       }
-      catch (FooException const& )
+      catch (FooException const &)
       {
         ACE_DEBUG((LM_DEBUG,
                    "(%P|%t) ===> Caught FooException - as expected.\n"));
@@ -88,13 +84,13 @@ ClientTask::svc()
 
       // Two-Way calls with inout parameters.
       CORBA::String_var message = CORBA::string_dup( "Hello! " );
-      CORBA::Boolean result
+      CORBA::Boolean const result
         = this->foo_->op6( "TAO User", message.inout());
 
       if (result)
         {
           ACE_DEBUG((LM_DEBUG,
-                     "(%P|%t) ===> Message from op6() == %s\n",
+                     "(%P|%t) ===> Message from op6() == %C\n",
                      message.in ()));
         }
       else
@@ -117,7 +113,7 @@ ClientTask::svc()
 
       Fixed_Array fixed_array {};
 
-      for (CORBA::ULong m = 0; m < 20; m ++)
+      for (CORBA::ULong m = 0; m < 20; ++m)
         {
           fixed_array[m] = i + m;
         }
@@ -130,18 +126,18 @@ ClientTask::svc()
       var_array[2] = CORBA::string_dup( "STRING 3" );
       this->foo_->test_var_array_arg (var_array);
 
-      Bounded_Var_Size_var bd_var_size_string = new Bounded_Var_Size();
-      char*  buffer1 = CORBA::string_dup ("BOUNDED VAR SIZE CHAR");
-      bd_var_size_string->replace (ACE_OS::strlen (buffer1) + 1,
-                                   buffer1,
-                                   true);
+      Bounded_Var_Size_var bd_var_size_string (new Bounded_Var_Size ());
+      char const buffer1[] = "BOUNDED VAR SIZE CHAR";
+      bd_var_size_string->length (sizeof (buffer1));
+      std::memcpy (bd_var_size_string->get_buffer (), buffer1, sizeof (buffer1));
       this->foo_->test_bounded_var_size_arg (bd_var_size_string.in ());
 
-      char* buffer2 = CORBA::string_dup ("UNBOUNDED VAR SIZE CHAR");
-      Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size(100);
-      ub_var_size_string->replace (ub_var_size_string->maximum (),
-                                   std::strlen (buffer2) + 1,
-                                   buffer2,
+      CORBA::String_var buffer2 = CORBA::string_dup ("UNBOUNDED VAR SIZE CHAR");
+      Unbounded_Var_Size_var ub_var_size_string (new Unbounded_Var_Size (100));
+      size_t const buffer2_length = std::strlen (buffer2.in ()) + 1;
+      ub_var_size_string->replace (buffer2_length,
+                                   buffer2_length,
+                                   buffer2._retn (),
                                    true);
       this->foo_->test_unbounded_var_size_arg (ub_var_size_string.in ());
 
@@ -153,7 +149,7 @@ ClientTask::svc()
 
       this->foo_->test_fixed_size_arg_two_way (t);
 
-      CORBA::Boolean special_value = 1;
+      CORBA::Boolean const special_value = true;
       this->foo_->test_special_basic_arg (special_value);
 
       this->foo_->test_objref_arg (this->callback_.in ());
@@ -167,7 +163,7 @@ ClientTask::svc()
     ACE_DEBUG((LM_DEBUG,
                "(%P|%t) ClientTask::svc - Back from foo->done()\n"));
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
      ex._tao_print_exception ("Caught exception in ClientTask::svc:");
   }
@@ -180,7 +176,7 @@ ClientTask::svc()
   if (! collocated_)
     {
       ACE_OS::sleep (2);
-      this->orb_->shutdown(0);
+      this->orb_->shutdown (false);
     }
 
   ACE_DEBUG((LM_DEBUG,
@@ -198,7 +194,7 @@ ClientTask::close(u_long)
 }
 
 bool
-ClientTask::validate_connection ()
+ClientTask::validate_connection () const
 {
   for (CORBA::ULong j = 0; j != 1000; ++j)
     {
@@ -212,7 +208,7 @@ ClientTask::validate_connection ()
 #endif /* TAO_HAS_MESSAGING == 1 */
           return true;
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
         }
     }

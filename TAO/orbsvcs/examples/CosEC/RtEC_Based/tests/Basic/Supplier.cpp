@@ -1,7 +1,7 @@
 #include "Supplier.h"
 
 void
-Supplier::open (CosEventChannelAdmin::EventChannel_ptr event_channel)
+Supplier::open (CosEventChannelAdmin::EventChannel_ptr const event_channel)
 {
   this->supplier_admin_ =
     event_channel->for_suppliers ();
@@ -58,10 +58,10 @@ Supplier::disconnect_push_supplier ()
 {
   // Deactivate this object.
 
-  PortableServer::POA_var poa =
+  PortableServer::POA_var const poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
+  PortableServer::ObjectId_var const id =
     poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());

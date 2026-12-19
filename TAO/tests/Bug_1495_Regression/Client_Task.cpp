@@ -26,7 +26,7 @@ Client_Task::svc ()
     {
       // The test was designed so that we have to wait here.
       ACE_stat st {};
-      int timeout = 10;
+      int timeout {10};
       while (--timeout)
         {
           if (ACE_OS::stat (this->input_, &st) == 0 &&
@@ -38,12 +38,12 @@ Client_Task::svc ()
           ACE_OS::sleep (1);
         }
 
-      ACE_TString const infile = ACE_TString (ACE_TEXT("file://")) + this->input_;
+      ACE_TString const infile = ACE_TString (ACE_TEXT ("file://")) + this->input_;
 
-      CORBA::Object_var object =
+      CORBA::Object_var const object =
         this->corb_->string_to_object (infile.c_str ());
 
-      Bug1495_Regression::Bug1495_var server =
+      Bug1495_Regression::Bug1495_var const server =
         Bug1495_Regression::Bug1495::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
@@ -67,7 +67,7 @@ Client_Task::svc ()
 
           ACE_DEBUG ((LM_INFO,
                       ACE_TEXT ("Remote thread ID was ")
-                      ACE_INT64_FORMAT_SPECIFIER
+                      ACE_TEXT ("%q")
                       ACE_TEXT ("\n"),
                       remote_thread_id));
 
@@ -79,9 +79,9 @@ Client_Task::svc ()
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("ERROR:  Failed Bug_1495_Regression test. ")
                           ACE_TEXT ("Expected thread id was ")
-                          ACE_INT64_FORMAT_SPECIFIER
+                          ACE_TEXT ("%q")
                           ACE_TEXT (", received ")
-                          ACE_INT64_FORMAT_SPECIFIER
+                          ACE_TEXT ("%q")
                           ACE_TEXT (".\n"),
                           mythread_id,
                           remote_thread_id));
@@ -91,9 +91,9 @@ Client_Task::svc ()
               ACE_DEBUG ((LM_INFO,
                           ACE_TEXT ("Passed Bug_1495_Regression test.\n")
                           ACE_TEXT ("Local thread id was ")
-                          ACE_INT64_FORMAT_SPECIFIER
+                          ACE_TEXT ("%q")
                           ACE_TEXT (", received ")
-                          ACE_INT64_FORMAT_SPECIFIER
+                          ACE_TEXT ("%q")
                           ACE_TEXT (".\n"),
                           mythread_id,
                           remote_thread_id));

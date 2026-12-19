@@ -57,8 +57,8 @@ public:
   // the user should be able to set any values she wants.
 
   /// Can consumers or suppliers invoke connect_push_* multiple times?
-  int consumer_reconnect;
-  int supplier_reconnect;
+  bool consumer_reconnect;
+  bool supplier_reconnect;
 
   /**
    * If not zero the event channel will send disconnect callbacks when
@@ -69,7 +69,7 @@ public:
    * It is a matter of debate what the spec requires for the regular
    * event service.
    */
-  int disconnect_callbacks;
+  bool disconnect_callbacks;
 
 private:
   /// Only the EC can read the private fields.
@@ -117,7 +117,7 @@ public:
    */
   TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const &attributes,
                         TAO_CEC_Factory *factory = nullptr,
-                        int own_factory = 0);
+                        bool own_factory = false);
 
   ~TAO_CEC_EventChannel () override;
 
@@ -214,14 +214,14 @@ public:
   // at construction time.
 
   /// Can the consumers reconnect to the EC?
-  int consumer_reconnect () const;
+  bool consumer_reconnect () const;
 
   /// Can the suppliers reconnect to the EC?
-  int supplier_reconnect () const;
+  bool supplier_reconnect () const;
 
   /// Should we send callback disconnect messages when a proxy is
   /// disconnected by the client
-  int disconnect_callbacks () const;
+  bool disconnect_callbacks () const;
 
   /// @}
   /// @name The CosEventChannelAdmin::EventChannel methods
@@ -258,7 +258,7 @@ private:
   TAO_CEC_Factory *factory_;
 
   /// Flag that indicates if we own the factory.
-  int own_factory_;
+  bool own_factory_;
 
   /// The dispatching "module"
   TAO_CEC_Dispatching *dispatching_ {};
@@ -273,11 +273,11 @@ private:
   TAO_CEC_SupplierAdmin *supplier_admin_ {};
 
   /// Consumer/Supplier reconnection flags
-  int consumer_reconnect_;
-  int supplier_reconnect_;
+  bool consumer_reconnect_;
+  bool supplier_reconnect_;
 
-  /// If not zero we send callbacks when a proxy is disconnected
-  int disconnect_callbacks_;
+  /// If enabled, we send callbacks when a proxy is disconnected.
+  bool disconnect_callbacks_;
 
   /// Strategies to disconnect misbehaving or destroyed consumers and
   /// suppliers

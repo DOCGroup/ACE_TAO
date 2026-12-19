@@ -3,17 +3,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 
-
-ClientApp::ClientApp()
-{
-}
-
-
-ClientApp::~ClientApp()
-{
-}
-
-
 int
 ClientApp::run (int argc, ACE_TCHAR *argv[])
 {
@@ -47,17 +36,17 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException();
     }
 
-  for (CORBA::Long i = 1; i <= 100; i++)
+  for (CORBA::Long i = 1; i <= 100; ++i)
     {
       foo->op1 ();
       foo->op2 (i);
-      CORBA::Long value = foo->op3();
+      CORBA::Long const value = foo->op3 ();
 
       ACE_DEBUG ((LM_DEBUG,
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",
                  value));
 
-      for (CORBA::Long j = 1; j <= 5; j++)
+      for (CORBA::Long j = 1; j <= 5; ++j)
         {
           foo->op4 (495 + (i * 5) + j);
         }
@@ -91,7 +80,7 @@ ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:"));
 
-  int c;
+  int c = 0;
 
   while ((c = get_opts ()) != -1)
     {
@@ -115,7 +104,7 @@ ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ClientApp::usage_statement()
+ClientApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
              "Usage:  %s [options]\n\n"

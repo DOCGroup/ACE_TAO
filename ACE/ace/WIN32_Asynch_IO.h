@@ -69,7 +69,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was
@@ -127,7 +127,7 @@ protected:
   size_t bytes_transferred_;
 
   /// Success indicator.
-  int success_;
+  bool success_;
 
   /// ACT associated with handle.
   void const *completion_key_;
@@ -220,7 +220,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was
@@ -395,7 +395,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was
@@ -559,7 +559,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was
@@ -771,7 +771,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was
@@ -987,7 +987,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was
@@ -1153,7 +1153,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * Returns the ACT associated with the handle when it was
@@ -1218,7 +1218,7 @@ class ACE_Export ACE_WIN32_Asynch_Connect :
   public ACE_Event_Handler
 {
 public:
-  ACE_WIN32_Asynch_Connect (ACE_WIN32_Proactor * win32_proactor);
+  explicit ACE_WIN32_Asynch_Connect (ACE_WIN32_Proactor * win32_proactor);
 
   virtual ~ACE_WIN32_Asynch_Connect ();
 
@@ -1311,8 +1311,7 @@ private:
   /// false - Accept is deregisted in ACE_Asynch_Pseudo_Task
   bool flg_open_ ;
 
-  typedef ACE_Map_Manager<ACE_HANDLE, ACE_WIN32_Asynch_Connect_Result *, ACE_SYNCH_NULL_MUTEX>
-          MAP_MANAGER;
+  using MAP_MANAGER = ACE_Map_Manager<ACE_HANDLE, ACE_WIN32_Asynch_Connect_Result *, ACE_SYNCH_NULL_MUTEX>;
 
   /// Map of Result pointers that correspond to all the accepts
   /// pending.
@@ -1374,7 +1373,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was
@@ -1570,7 +1569,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was
@@ -1757,7 +1756,7 @@ public:
   void const *act () const;
 
   /// Did the operation succeed?
-  int success () const;
+  bool success () const;
 
   /**
    * This returns the ACT associated with the handle when it was

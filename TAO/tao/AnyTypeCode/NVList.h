@@ -9,8 +9,6 @@
 
 #include /**/ "ace/pre.h"
 
-#include "ace/Unbounded_Queue.h"
-
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -21,7 +19,9 @@
 
 #include "ace/Unbounded_Queue.h"
 #include "ace/Thread_Mutex.h"
+
 #include <atomic>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -95,6 +95,7 @@ namespace CORBA
 
     /// @name Reference counting
     /// @{
+
     ULong _incr_refcount ();
     ULong _decr_refcount ();
     /// @}
@@ -126,7 +127,8 @@ namespace CORBA
     /// parameter mode flags
     Flags flags_ {};
 
-    /// optional IDL name of the parameter
+    /// Optional IDL name; this object owns the string and frees it on
+    /// destruction.
     char *name_ {};
   };
 
@@ -198,6 +200,8 @@ namespace CORBA
     ULong _decr_refcount ();
     /// @}
 
+    /// @}
+
     /// @name TAO extensions
     /// @{
 
@@ -260,7 +264,7 @@ namespace CORBA
     void evaluate ();
 
   private:
-    /// Internal list of parameters stored as NamedValues
+    /// Owns NamedValue objects; the ACE queue owns only its internal nodes.
     ACE_Unbounded_Queue<NamedValue_ptr> values_;
 
     /// Maximum length of list
@@ -277,7 +281,7 @@ namespace CORBA
      * store the CDR buffer and perform lazy evaluation to compute the
      * Anys.
      */
-    TAO_InputCDR *incoming_ {};
+    std::unique_ptr<TAO_InputCDR> incoming_ {};
 
     /// The flags used to check which parameters are actually extracted
     /// from the @c incoming_ buffer

@@ -39,10 +39,9 @@ void loadunloadcycle()
     result
   ));
 
-  DllORB * const p_orb = ACE_Dynamic_Service<DllORB>::instance("testDllOrb");
+  DllORB* const p_orb = ACE_Dynamic_Service<DllORB>::instance ("testDllOrb");
 
-  CORBA::ORB_var v_orb;
-  v_orb = p_orb->orb();
+  CORBA::ORB_var v_orb = p_orb->orb ();
     ACE_DEBUG((
     LM_DEBUG,
     ACE_TEXT ("(%P|%t) loadunloadcycle - v_orb OK\n")
@@ -69,7 +68,7 @@ void loadunloadcycle()
     result
   ));
 
-  TAO_CosNotify_Service * const p_notifyService =
+  TAO_CosNotify_Service* const p_notifyService =
     ACE_Dynamic_Service<TAO_CosNotify_Service>::instance ("testNotifyService");
 
   p_notifyService->init_service (v_orb.in ());

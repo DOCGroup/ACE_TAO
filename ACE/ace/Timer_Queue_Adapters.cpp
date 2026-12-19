@@ -19,6 +19,7 @@
 #include "ace/Signal.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_time.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -89,9 +90,9 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::schedule (TYPE eh,
   if (tid == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("schedule_timer")),
-                        -1);
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("schedule_timer")),
+                          -1);
     }
 
   if (this->schedule_ualarm () == -1)
@@ -112,15 +113,15 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::ACE_Async_Timer_Queue_Adapter (ACE_Sig_
   // signals when SIGALRM is running.  Also, we always restart system
   // calls that are interrupted by the signals.
 
-  ACE_Sig_Action sa ((ACE_SignalHandler) nullptr,
+  ACE_Sig_Action sa (nullptr,
                      this->mask_,
                      SA_RESTART);
 
   if (this->sig_handler_.register_handler (SIGALRM, this, std::addressof (sa)) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("register_handler")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("register_handler")));
     }
 }
 
@@ -145,7 +146,7 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::handle_signal (int signum, siginfo_t *,
 
         // @@ This code should also become smarter to avoid
         // unnecessary calls to ualarm().
-        if (this->timer_queue_.is_empty () == 0)
+        if (!this->timer_queue_.is_empty ())
           {
             return this->schedule_ualarm ();
           }
@@ -168,29 +169,32 @@ template<class TQ, class TYPE>
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Manager *tm, TQ *timer_queue)
   : ACE_Task_Base (tm),
     timer_queue_ (timer_queue),
-    delete_timer_queue_(false),
+    owned_timer_queue_ (),
     condition_ (mutex_, cond_attr_),
     active_ (true), // Assume that we start in active mode.
     thr_id_ (ACE_OS::NULL_thread)
 {
-  if (timer_queue_ == 0)
+  if (this->timer_queue_ == nullptr)
     {
-      ACE_NEW (this->timer_queue_,
-               TQ);
-      this->delete_timer_queue_ = true;
+      TQ *timer_queue {};
+      ACE_NEW (timer_queue, TQ);
+      this->owned_timer_queue_.reset (timer_queue);
+      this->timer_queue_ = this->owned_timer_queue_.get ();
     }
 }
 
 template<class TQ, class TYPE>
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::~ACE_Thread_Timer_Queue_Adapter ()
 {
-  if (this->delete_timer_queue_)
+  this->deactivate ();
+  this->wait ();
+
+  if (this->owned_timer_queue_)
     {
-      delete this->timer_queue_;
+      this->owned_timer_queue_.reset ();
       this->timer_queue_ = nullptr;
-      this->delete_timer_queue_ = false;
     }
-  else if (this->timer_queue_)
+  else if (this->timer_queue_ != nullptr)
     {
       this->timer_queue_->close ();
       this->timer_queue_ = nullptr;
@@ -368,11 +372,13 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::dispatch_commands ()
   // loop through the enqueued commands
   ACE_Command_Base *cmd {};
   while (command_queue_.dequeue_head (cmd) == 0)
-    if (cmd)
-      {
-        cmd->execute ();
-        delete cmd;
-      }
+    {
+      std::unique_ptr<ACE_Command_Base> command (cmd);
+      if (command)
+        {
+          command->execute ();
+        }
+    }
 
   return 0;
 }

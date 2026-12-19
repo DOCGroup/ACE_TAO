@@ -9,7 +9,7 @@ class Service
   : public virtual POA_Test::Service
 {
 public:
-  Service (CORBA::ORB_ptr orb);
+  explicit Service (CORBA::ORB_ptr orb);
   Service (Service const &) = delete;
   Service &operator= (Service const &) = delete;
   Service (Service &&) = delete;
@@ -24,7 +24,7 @@ public:
 
 private:
   /// Use an ORB reference to shutdown the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #include /**/ "ace/post.h"

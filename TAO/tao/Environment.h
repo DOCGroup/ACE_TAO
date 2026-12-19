@@ -27,6 +27,7 @@
 #include "tao/orbconf.h"
 #include "tao/Pseudo_VarOut_T.h"
 #include "tao/default_environment.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -137,7 +138,7 @@ namespace CORBA
     Environment (TAO_ORB_Core *orb_core);
 
     /// Pointer to the exception object contained in the environment.
-    CORBA::Exception *exception_ {};
+    std::unique_ptr<CORBA::Exception> exception_;
 
     /// The previous environment on the "default environment stack".
     Environment *previous_ {};

@@ -9,6 +9,7 @@
 
 #if !defined (__ACE_INLINE__)
 # include "tao/AnyTypeCode/Any_Special_Impl_T.inl"
+#include <memory>
 #endif /* ! __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -77,7 +78,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::extract (CORBA::Any const & any,
   try
     {
       CORBA::TypeCode_ptr any_type = any._tao_get_typecode ();
-      CORBA::TypeCode_var unaliased_any_type =
+      CORBA::TypeCode_var const unaliased_any_type =
         TAO::unaliased_typecode (any_type);
 
       CORBA::TCKind const any_kind =
@@ -111,7 +112,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::extract (CORBA::Any const & any,
               return false;
             }
 
-          _tao_elem = (T *) narrow_impl->value_;
+          _tao_elem = static_cast<T const *> (narrow_impl->value_);
           return true;
         }
 
@@ -123,7 +124,7 @@ TAO::Any_Special_Impl_T<T, from_T, to_T>::extract (CORBA::Any const & any,
                                                 bound),
                       false);
 
-      std::unique_ptr<TAO::Any_Special_Impl_T<T, from_T, to_T> > replacement_safety (replacement);
+      std::unique_ptr<TAO::Any_Special_Impl_T<T, from_T, to_T>> replacement_safety (replacement);
 
       // We know this will work since the unencoded case is covered above.
       TAO::Unknown_IDL_Type * const unk =

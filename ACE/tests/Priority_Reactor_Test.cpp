@@ -92,7 +92,7 @@ Read_Handler::open (void *)
   const int max_priority = 15;
 
   this->priority (ACE_Event_Handler::LO_PRIORITY + started_ % max_priority);
-  started_++;
+  ++started_;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) created svc_handler for handle %H ")
@@ -125,7 +125,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("Read_Handler::handle_input")));
         }
-      waiting_--;
+      --waiting_;
 
       if (waiting_ == 0)
         {
@@ -195,7 +195,7 @@ client (void *arg)
   options.timeout (msec);
 
   // Try up to <max_retries> to connect to the server.
-  for (int i = 0; i < max_retries; i++)
+  for (int i = 0; i < max_retries; ++i)
     {
       if (connector.connect (writer,
                              *connection_addr,
@@ -240,36 +240,38 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("dc:l:m:t:"));
 
   for (int c; (c = getopt ()) != -1; )
-    switch (c)
-      {
-  //FUZZ: enable check_for_lack_ACE_OS
-      case 'd':
-        opt_priority_reactor = 0;
-        break;
-      case 'c':
-        opt_nchildren = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'l':
-        opt_nloops = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'm':
-        max_retries = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 't':
-        opt_max_duration = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Usage: Priority_Reactor_Test ")
-                           ACE_TEXT ("   [-d] (disable priority reactor)\n")
-                           ACE_TEXT ("   [-c nchildren] (number of threads/processes)\n")
-                           ACE_TEXT ("   [-l loops] (number of loops per child)\n")
-                           ACE_TEXT ("   [-m maxretries] (attempts to connect)\n")
-                           ACE_TEXT ("   [-t max_time] (limits test duration)\n")),
-                          -1);
-        ACE_NOTREACHED (break);
-      }
+    {
+      switch (c)
+        {
+        //FUZZ: enable check_for_lack_ACE_OS
+        case 'd':
+          opt_priority_reactor = 0;
+          break;
+        case 'c':
+          opt_nchildren = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'l':
+          opt_nloops = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'm':
+          max_retries = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 't':
+          opt_max_duration = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Usage: Priority_Reactor_Test ")
+                             ACE_TEXT ("   [-d] (disable priority reactor)\n")
+                             ACE_TEXT ("   [-c nchildren] (number of threads/processes)\n")
+                             ACE_TEXT ("   [-l loops] (number of loops per child)\n")
+                             ACE_TEXT ("   [-m maxretries] (attempts to connect)\n")
+                             ACE_TEXT ("   [-t max_time] (limits test duration)\n")),
+                            -1);
+          ACE_NOTREACHED (break);
+        }
+    }
 
   // Manage Reactor memory automagically.
   // Note:  If opt_priority_reactor is false, the default ACE_Reactor is used
@@ -284,7 +286,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       std::unique_ptr<ACE_Select_Reactor> auto_impl (impl_ptr);
 
       ACE_Reactor *reactor_ptr;
-      ACE_NEW_RETURN (reactor_ptr, ACE_Reactor (impl_ptr, 1), -1);
+      ACE_NEW_RETURN (reactor_ptr, ACE_Reactor (impl_ptr, true), -1);
       auto_impl.release ();   // ACE_Reactor dtor will take it from here
       std::unique_ptr<ACE_Reactor> auto_reactor (reactor_ptr);
       reactor = std::move (auto_reactor);
@@ -323,8 +325,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   for (i = 0; i < opt_nchildren; ++i)
     {
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
-           (void *) &connection_addr,
+          (client,
+           &connection_addr,
            THR_NEW_LWP | THR_DETACHED) == -1)
         {
           ACE_ERROR ((LM_ERROR,

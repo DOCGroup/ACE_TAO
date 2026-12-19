@@ -1,6 +1,6 @@
 #include "Client_Task.h"
-#include <cstring>
 #include "testC.h"
+#include <cstring>
 
 Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
@@ -20,7 +20,7 @@ Client_Task::svc ()
   try
     {
       // Get an object reference from the argument string.
-      CORBA::Object_var tmp =
+      CORBA::Object_var const tmp =
         this->corb_->string_to_object (input_);
 
       // Try to narrow the object reference to a test reference.
@@ -28,54 +28,55 @@ Client_Task::svc ()
       if (CORBA::is_nil (test.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                               "Nil Test::Hello reference <%s>\n",
-                               input_),
-                               1);
-         }
+                             "Nil Test::Hello reference <%s>\n",
+                             this->input_),
+                            1);
+        }
 
-      CORBA::String_var ior =
+      CORBA::String_var const ior =
         this->corb_->object_to_string (test.in ());
 
       ACE_DEBUG ((LM_DEBUG, "\nConnecting to: %C\n\n", ior.in ()));
       try
         {
-           CORBA::String_var const the_string = test->get_string ();
+          CORBA::String_var const the_string = test->get_string ();
           if (std::strcmp (the_string.in (), "Hello there!") != 0)
-             {
-               ACE_ERROR ((LM_ERROR, "(%P|%t) - Error, incorrect string returned <%C>\n",
-               the_string.in ()));
-             }
-           else
-             {
-               ACE_DEBUG ((LM_DEBUG, "(%P|%t) - OK , correct string returned <%C>\n",
-                 the_string.in ()));
-               }
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "(%P|%t) - Error, incorrect string returned <%C>\n",
+                          the_string.in ()));
+            }
+          else
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "(%P|%t) - OK, correct string returned <%C>\n",
+                          the_string.in ()));
+            }
         }
-      catch (const CORBA::INTERNAL&)
-         {
-           if (this->except_)
-             {
-               ACE_DEBUG ((LM_DEBUG,
-                   "OK: Client_Task Expected excep with "
-                   "direct collocation received\n"));
-                  status = 0;
-             }
-           else
-             {
-               ACE_ERROR ((LM_ERROR,
-                    "ERROR: Client_Task Unxpected exception with"
-                    "thru_poa collocation received\n"));
-                   status = 1;
-             }
-           corb_->destroy ();
-           return 1;
-         }
+      catch (CORBA::INTERNAL const &)
+        {
+          if (this->except_)
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "OK: Client_Task expected exception with "
+                          "direct collocation received\n"));
+            }
+          else
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "ERROR: Client_Task unexpected exception with "
+                          "thru_poa collocation received\n"));
+              status = 1;
+            }
+          this->corb_->destroy ();
+          return status;
+        }
     }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       status = 1;
     }
-  corb_->destroy ();
+  this->corb_->destroy ();
   return status;
 }

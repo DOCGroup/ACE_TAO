@@ -9,28 +9,22 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-Load_Balancing_Service::Load_Balancing_Service ()
-  : ior_output_file_ (0)
-{
-}
-
 int
 Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("do:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o': // outputs object ior to the specified file.
-        this->ior_output_file_ =
-          ACE_OS::fopen (get_opts.opt_arg (), "w");
+        this->ior_output_file_.reset (ACE_OS::fopen (get_opts.opt_arg (), "w"));
 
-        if (this->ior_output_file_ == 0)
+        if (!this->ior_output_file_)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Unable to open %s for writing: %p\n",
@@ -55,37 +49,42 @@ Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
 int
 Load_Balancing_Service::init (int argc, ACE_TCHAR *argv[])
 {
-  int result;
   CORBA::String_var ior;
 
   try
     {
-      result = this->orb_manager_.init (argc,
-                                        argv);
-      if (result == -1)
-        return result;
+      int const init_result = this->orb_manager_.init (argc,
+                                                       argv);
+      if (init_result == -1)
+      {
+        return init_result;
+      }
 
       // Check the non-ORB arguments.
-      result = this->parse_args (argc, argv);
-      if (result < 0)
-        return result;
+      int const parse_result = this->parse_args (argc, argv);
+      if (parse_result < 0)
+      {
+        return parse_result;
+      }
 
       // Create, ref. count, and activate the servant.
-      Object_Group_Factory_i * factory_servant {};
+      Object_Group_Factory_i *factory_servant {};
       ACE_NEW_RETURN (factory_servant,
                       Object_Group_Factory_i (),
                       -1);
       PortableServer::ServantBase_var s = factory_servant;
-      ior = orb_manager_.activate (factory_servant);
+      ior = this->orb_manager_.activate (factory_servant);
 
       if (ior.in () == nullptr)
       {
         return -1;
       }
-      else if (TAO_debug_level > 1)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Load_Balancer: Object Group Factory ior is %C\n",
-                    ior.in ()));
+      if (TAO_debug_level > 1)
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Load_Balancer: Object Group Factory ior is %C\n",
+                      ior.in ()));
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -93,12 +92,10 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  if (this->ior_output_file_ != 0)
+  if (this->ior_output_file_)
     {
-      ACE_OS::fprintf (this->ior_output_file_,
-                       "%s",
-                       ior.in ());
-      ACE_OS::fclose (this->ior_output_file_);
+      std::fprintf (this->ior_output_file_.get (), "%s", ior.in ());
+      this->ior_output_file_.reset ();
     }
   return 0;
 }
@@ -109,15 +106,7 @@ Load_Balancing_Service::run ()
   ACE_DEBUG ((LM_DEBUG,
               "Load_Balancer: Initialized\n"));
 
-  int result;
-
-  result = this->orb_manager_.run ();
-
-  return result;
-}
-
-Load_Balancing_Service::~Load_Balancing_Service ()
-{
+  return this->orb_manager_.run ();
 }
 
 int
@@ -145,6 +134,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     return 1;
   }
-  else
-    return 0;
+  return 0;
 }

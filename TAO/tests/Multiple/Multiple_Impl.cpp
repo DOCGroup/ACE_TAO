@@ -5,12 +5,8 @@
 //     Bottom_Impl Implementation
 //
 
-Bottom_Impl::Bottom_Impl (CORBA::ORB_ptr orb)
-{
-  this->orb_ = CORBA::ORB::_duplicate (orb);
-}
-
-Bottom_Impl::~Bottom_Impl ()
+Bottom_Impl::Bottom_Impl (CORBA::ORB_ptr const orb)
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -47,16 +43,9 @@ Bottom_Impl::shutdown ()
 ///////////////////////////////////////////////////////////
 //     Delegated_Bottom_Impl Implementation
 //
-Delegated_Bottom_Impl::Delegated_Bottom_Impl (Multiple::Bottom_ptr delegate,
-                                              CORBA::ORB_ptr orb)
+Delegated_Bottom_Impl::Delegated_Bottom_Impl (Multiple::Bottom_ptr const delegate)
   : delegate_ (delegate)
 {
-  this->orb_ = CORBA::ORB::_duplicate (orb);
-}
-
-Delegated_Bottom_Impl::~Delegated_Bottom_Impl ()
-{
-  // No-Op.
 }
 
 char *

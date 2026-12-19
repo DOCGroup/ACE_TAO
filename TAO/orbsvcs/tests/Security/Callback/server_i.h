@@ -17,8 +17,9 @@ class server_i
   : public virtual POA_server
 {
 public:
-  server_i (CORBA::ORB_ptr orb);
-  ~server_i () override;
+  explicit server_i (CORBA::ORB_ptr orb);
+  ~server_i () override = default;
+
   server_i (server_i const &) = delete;
   server_i (server_i &&) = delete;
   server_i &operator= (server_i const &) = delete;

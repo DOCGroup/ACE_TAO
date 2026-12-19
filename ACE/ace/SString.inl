@@ -2,9 +2,12 @@
 #ifndef ACE_ACE_H
 #  include "ace/ACE.h"
 #endif /* !ACE_ACE_H */
-#include <cstring>
 
 #include "ace/OS_NS_stdlib.h"
+
+#include <memory>
+
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -119,7 +122,7 @@ ACE_SString::operator < (ACE_SString const &s) const
 
   return (this->rep_ && s.rep_)
     ? std::strcmp (this->rep_, s.rep_) < 0
-    : ((s.rep_) ? true : false);
+    : s.rep_ != nullptr;
 }
 
 // Greater than comparison operator.
@@ -131,7 +134,7 @@ ACE_SString::operator > (ACE_SString const &s) const
 
   return (this->rep_ && s.rep_)
     ? std::strcmp (this->rep_, s.rep_) > 0
-    : ((this->rep_) ? true : false );
+    : this->rep_ != nullptr;
 }
 
 // Comparison operator.
@@ -154,7 +157,7 @@ ACE_INLINE ACE_SString::size_type
 ACE_SString::find (char const *s, size_type pos) const
 {
   char *substr = this->rep_ + pos;
-  char *pointer = ACE_OS::strstr (substr, s);
+  char *pointer = std::strstr (substr, s);
   if (pointer == nullptr)
     {
       return ACE_SString::npos;
@@ -169,7 +172,7 @@ ACE_INLINE ACE_SString::size_type
 ACE_SString::find (char c, size_type pos) const
 {
   char *substr = this->rep_ + pos;
-  char *pointer = ACE_OS::strchr (substr, c);
+  char *pointer = std::strchr (substr, c);
   if (pointer == nullptr)
     {
       return ACE_SString::npos;

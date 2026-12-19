@@ -3,7 +3,7 @@
 
 #include "tao/RTScheduling/rtscheduler_export.h"
 #include "tao/RTScheduling/RTScheduler.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "tao/RTScheduling/Current.h"
 #include "tao/LocalObject.h"
 
@@ -52,7 +52,7 @@ public:
   Server_Interceptor &operator= (Server_Interceptor const &) = delete;
   Server_Interceptor (Server_Interceptor &&) = delete;
   Server_Interceptor &operator= (Server_Interceptor &&) = delete;
-  Server_Interceptor (TAO_RTScheduler_Current_ptr current);
+  explicit Server_Interceptor (TAO_RTScheduler_Current_ptr current);
 
   void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 

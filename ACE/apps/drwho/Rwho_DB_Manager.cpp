@@ -5,6 +5,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_fcntl.h"
+
 #include <memory>
 
 // Change to the RWHO directory to speed up and simplify later
@@ -14,9 +15,7 @@
 // function needs to be changed if this assumption does not hold!)
 
 RWho_DB_Manager::RWho_DB_Manager ()
-  : number_of_users (0),
-    current_user (0),
-    WHOD_HEADER_SIZE (sizeof host_data - sizeof host_data.wd_we),
+  : WHOD_HEADER_SIZE (sizeof host_data - sizeof host_data.wd_we),
     rwho_dir_name (RWHODIR)
 {
   if (ACE_OS::getcwd (this->original_pathname, MAXPATHLEN + 1) == nullptr)
@@ -72,9 +71,11 @@ RWho_DB_Manager::~RWho_DB_Manager ()
 int
 RWho_DB_Manager::get_next_host ()
 {
-  time_t current_time;
-
-  ACE_OS::time (&current_time);
+  time_t const current_time = ACE_OS::time ();
+  if (current_time == static_cast<time_t> (-1))
+    {
+      return -1;
+    }
 
   // Go through each file in the directory looking for valid entries.
 
@@ -82,7 +83,8 @@ RWho_DB_Manager::get_next_host ()
        dir_ptr != nullptr;
        dir_ptr = this->rwho_dir.read ())
     {
-      ACE_HANDLE const user_file = ACE_OS::open (dir_ptr->d_name, O_RDONLY);
+      ACE_HANDLE const user_file =
+        ACE_OS::open (dir_ptr->d_name, O_RDONLY);
 
       if (user_file < 0)
       {
@@ -91,7 +93,7 @@ RWho_DB_Manager::get_next_host ()
 
       int const host_data_length =
         ACE_OS::read (user_file,
-                      (char *) std::addressof (this->host_data),
+                      std::addressof (this->host_data),
                       sizeof this->host_data);
 
       if (host_data_length > WHOD_HEADER_SIZE
@@ -130,7 +132,7 @@ RWho_DB_Manager::get_next_user (Protocol_Record &protocol_record)
   Drwho_Node *current_node = protocol_record.get_drwho_list ();
   current_node->set_host_name (this->host_data.wd_hostname);
   current_node->set_idle_time (this->host_data.wd_we[current_user].we_idle);
-  this->current_user++;
+  ++this->current_user;
 
   return 1;
 }

@@ -17,7 +17,7 @@
 void
 sleep_with_reactor (CORBA::ORB_ptr orb, int seconds)
 {
-  const auto deadline = std::chrono::steady_clock::now ()
+  std::chrono::steady_clock::time_point const deadline = std::chrono::steady_clock::now ()
     + std::chrono::seconds (seconds);
   while (std::chrono::steady_clock::now () < deadline)
     {
@@ -64,7 +64,7 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:l:t:x:n:d"));
-  int c;
+  int c {};
   while ((c = get_opts ()) != -1)
     switch (c)
       {

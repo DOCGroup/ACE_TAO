@@ -63,8 +63,7 @@ AdminProperties_Task::svc ()
 
  ACE_DEBUG ((LM_DEBUG, "\n1 supplier sending %d events...\n", event_count));
 
-
- for (int i = 0 ; i < event_count; ++i)
+ for (int i {}; i < event_count; ++i)
    {
      event.filterable_data[0].value <<= (CORBA::Long)i;
 
@@ -97,18 +96,16 @@ return 0;
 
 AdminProperties_StructuredPushConsumer::AdminProperties_StructuredPushConsumer (AdminProperties* client)
   : client_ (client)
-  , events_received_ (0)
 {
   client_->consumer_start(this);
 }
 
 void
-AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/
-                                                               )
+AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/)
 {
   ++events_received_;
 
-  if (events_received_ >= client_->max_queue_length_)
+  if (events_received_.load () >= client_->max_queue_length_)
   {
     client_->consumer_done(this);
   }
@@ -117,7 +114,7 @@ AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::
 
   if (TAO_debug_level)
   {
-    ACE_DEBUG ((LM_DEBUG, "\nConsumer %x received event %d\n", this, events_received_.value ()));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer %@ received event %d\n", this, events_received_.load ()));
   }
 }
 
@@ -125,7 +122,7 @@ AdminProperties::AdminProperties ()
   : max_queue_length_ (10),
     max_consumers_ (3),
     max_suppliers_ (3),
-    reject_new_events_ (0),
+    reject_new_events_ (false),
     consumers_ (4),
     suppliers_ (4),
     event_count_ (30),
@@ -142,10 +139,9 @@ AdminProperties::parse_args(int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR *current_arg {};
-
   while (arg_shifter.is_anything_left ())
     {
+      ACE_TCHAR const *current_arg {};
       if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-max_queue_length"))))
         {
           this->max_queue_length_ = ACE_OS::atoi (current_arg);
@@ -167,7 +163,7 @@ AdminProperties::parse_args(int argc, ACE_TCHAR *argv[])
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-reject_new_events")) == 0)
         {
-          this->reject_new_events_ = 1;
+          this->reject_new_events_ = true;
           arg_shifter.consume_arg ();
         }
       else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-consumers"))))
@@ -300,7 +296,7 @@ AdminProperties::test_max_queue_length (bool reject)
   this->ORB_run();
 
   // consumer is destroyed by consumer->disconnect()
-  CORBA::Long received_count = consumer->events_received_.value ();
+  CORBA::Long received_count = consumer->events_received_.load ();
 
   // disconnect the participants.
   consumer->disconnect ();
@@ -367,13 +363,11 @@ AdminProperties::create_suppliers ()
   // @@ CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
   // @@   CosNotifyChannelAdmin::OR_OP;
 
-  int index = 0;
-
   try
     {
       TAO_Notify_Tests_StructuredPushSupplier *supplier;
 
-      for (index = 0; index < this->suppliers_; ++index)
+      for (int index {}; index < this->suppliers_; ++index)
         {
           ACE_NEW (supplier,
                    TAO_Notify_Tests_StructuredPushSupplier ());
@@ -381,7 +375,7 @@ AdminProperties::create_suppliers ()
 
           supplier->connect (this->supplier_admin_.in ());
 
-          this->suppliers_connected_count_++;
+          ++this->suppliers_connected_count_;
         }
     }
   catch (CORBA::IMP_LIMIT const &)
@@ -405,20 +399,18 @@ AdminProperties::create_consumers ()
   // @@ CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
   // @@   CosNotifyChannelAdmin::OR_OP;
 
-  int index = 0;
-
   try
     {
       TAO_Notify_Tests_StructuredPushConsumer *consumer;
 
-      for (index = 0; index < this->consumers_; ++index)
+      for (int index {}; index < this->consumers_; ++index)
         {
           ACE_NEW (consumer, TAO_Notify_Tests_StructuredPushConsumer ());
           consumer->init (root_poa_.in ());
 
           consumer->connect (this->consumer_admin_.in ());
 
-          this->consumers_connected_count_++;
+          ++this->consumers_connected_count_;
         }
     }
   catch (CORBA::IMP_LIMIT const &)

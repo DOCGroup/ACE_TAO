@@ -4,19 +4,14 @@
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 {
-  CORBA::Object_var obj = orb->resolve_initial_references("RTCurrent");
-  rt_current_ = RTCORBA::Current::_narrow(obj.in());
-}
-
-// Implementation skeleton destructor
-Messenger_i::~Messenger_i()
-{
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RTCurrent");
+  rt_current_ = RTCORBA::Current::_narrow (obj.in ());
 }
 
 CORBA::Boolean
 Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
-  CORBA::Short priority = rt_current_->the_priority();
+  CORBA::Short const priority = rt_current_->the_priority ();
 
   ACE_hthread_t current;
   ACE_Thread::self (current);

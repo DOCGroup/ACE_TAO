@@ -17,8 +17,8 @@ Server_Timer::Server_Timer (Test::Echo_ptr echo, ACE_Reactor *reactor)
 void
 Server_Timer::activate ()
 {
-  ACE_Time_Value tv (0, 20000);
-  this->reactor()->schedule_timer (this, nullptr, tv, tv);
+  ACE_Time_Value const tv (0, 20000);
+  this->reactor ()->schedule_timer (this, nullptr, tv, tv);
 }
 
 int
@@ -31,12 +31,12 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
 
   try
     {
-      if(CORBA::is_nil (this->echo_.in ()))
+      if (CORBA::is_nil (this->echo_.in ()))
       {
         return -1;
       }
 
-      Test::Echo_var echo =
+      Test::Echo_var const echo =
         Test::Echo::_duplicate (this->echo_.in ());
 
       echo->echo_payload (pload);

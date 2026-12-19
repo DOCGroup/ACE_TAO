@@ -61,9 +61,7 @@ namespace TAO
       PortableServer::ObjectId const &system_id,
       PortableServer::Servant &servant)
     {
-      TAO_Servant_Location location = TAO_Servant_Location::Not_Found;
-
-      location = this->poa_->servant_present (system_id, servant);
+      TAO_Servant_Location location = this->poa_->servant_present (system_id, servant);
 
       if (location == TAO_Servant_Location::Not_Found)
         {
@@ -120,7 +118,8 @@ namespace TAO
       // the POA policy and is considered to be in error. The POA
       // will raise an OBJ_ADAPTER system exception for the
       // request.
-      bool const may_activate = this->poa_->is_servant_activation_allowed (servant, wait_occurred_restart_call);
+      bool const may_activate =
+        this->poa_->is_servant_activation_allowed (servant, wait_occurred_restart_call);
 
       if (!may_activate)
         {
@@ -155,7 +154,7 @@ namespace TAO
         }
       else
         {
-          CORBA::Boolean cleanup_in_progress {};
+          CORBA::Boolean const cleanup_in_progress {};
           this->etherealize_servant (poa_current_impl.object_id (),
                                      servant,
                                      cleanup_in_progress);
@@ -197,7 +196,7 @@ namespace TAO
     RequestProcessingStrategyServantActivator::incarnate_servant (
       PortableServer::ObjectId const& object_id)
     {
-      PortableServer::Servant servant = nullptr;
+      PortableServer::Servant servant {};
 
       // ATTENTION: Trick locking here, see class header for details
       Non_Servant_Upcall const non_servant_upcall (*this->poa_);

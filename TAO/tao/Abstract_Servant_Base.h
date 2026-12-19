@@ -109,7 +109,7 @@ public:
   /// TAO_Skeleton which can be used to make upcalls
   virtual int _find (char const *opname,
                      TAO_Skeleton &skelfunc,
-                     const size_t length = 0) = 0;
+                     size_t length = 0) = 0;
 
   /// Find an operation in the operation table and return a
   /// TAO_Collocated_Skeleton which can be used to make upcalls onto
@@ -117,7 +117,7 @@ public:
   virtual int _find (char const *opname,
                      TAO_Collocated_Skeleton &skelfunc,
                      TAO::Collocation_Strategy s,
-                     const size_t length = 0) = 0;
+                     size_t length = 0) = 0;
 
   virtual void _collocated_dispatch (::CORBA::Object_ptr obj,
                                      ::CORBA::Object_out forward_obj,

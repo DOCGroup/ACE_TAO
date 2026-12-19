@@ -11,6 +11,9 @@
 
 #include /**/ "ace/config-all.h"
 
+#include <memory>
+#include <type_traits>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -103,8 +106,8 @@ template <class X, class ACE_LOCK>
 class ACE_Strong_Bound_Ptr
 {
 public:
-  /// Constructor that initializes an ACE_Strong_Bound_Ptr to point to the
-  /// object \<p\> immediately.
+  /// Take ownership of @a p. If creating the reference counter throws,
+  /// delete @a p before propagating the exception.
   explicit ACE_Strong_Bound_Ptr (X *p = nullptr);
 
   /// Copy constructor binds @c this and @a r to the same object.
@@ -115,15 +118,32 @@ public:
 
   /// Copy constructor binds @c this and @a r to the same object if
   /// Y* can be implicitly converted to X*.
-  template <class Y>
+  template <class Y, std::enable_if_t<std::is_convertible_v<Y *, X *>, int> = 0>
   ACE_Strong_Bound_Ptr (ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r)
       : counter_ (r.counter_),
-        ptr_ (dynamic_cast<X*>(r.ptr_))
+        ptr_ (r.ptr_)
   {
-    // This ctor is temporarily defined here to increase our chances
-    // of being accepted by broken compilers.
-    //
     COUNTER::attach_strong (this->counter_);
+  }
+
+  /// Cast with static_cast while sharing the source's reference count.
+  template <class Y>
+  static ACE_Strong_Bound_Ptr static_pointer_cast (
+    ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r)
+  {
+    return ACE_Strong_Bound_Ptr (r, static_cast<X *> (r.ptr_));
+  }
+
+  template <class Y>
+  static ACE_Strong_Bound_Ptr dynamic_pointer_cast (
+    ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r)
+  {
+    X * const p = dynamic_cast<X *> (r.ptr_);
+    if (p != nullptr)
+      {
+        return ACE_Strong_Bound_Ptr (r, p);
+      }
+    return ACE_Strong_Bound_Ptr ();
   }
 
   ~ACE_Strong_Bound_Ptr ();
@@ -136,18 +156,12 @@ public:
 
   /// Assignment operator that binds @c this and @a r to the same object
   /// if Y* can be implicitly converted to X*.
-  template <class Y>
-  ACE_Weak_Bound_Ptr<X, ACE_LOCK>&
+  template <class Y, std::enable_if_t<std::is_convertible_v<Y *, X *>, int> = 0>
+  ACE_Strong_Bound_Ptr<X, ACE_LOCK>&
   operator= (ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r)
   {
-    // This operator is temporarily defined here to increase our chances
-    // of being accepted by broken compilers.
-    //
-
-    // This will work if &r == this, by first increasing the ref count
-
     COUNTER *new_counter = r.counter_;
-    X* new_ptr = dynamic_cast<X*> (r.ptr_);
+    X* new_ptr = r.ptr_;
     COUNTER::attach_strong (new_counter);
     if (COUNTER::detach_strong (this->counter_) == 0)
       {
@@ -200,8 +214,9 @@ public:
   /// Get the pointer value.
   X *get () const;
 
-  /// Resets the ACE_Strong_Bound_Ptr to refer to a different
-  /// underlying object.
+  /// Replace the managed object with @a p. Passing the current non-null
+  /// pointer has no effect. If creating the new reference counter throws,
+  /// delete the incoming object and retain the current one.
   void reset (X *p = nullptr);
 
   /// Allows us to check for NULL on all ACE_Strong_Bound_Ptr
@@ -219,6 +234,13 @@ private:
 
   /// The ACE_Bound_Ptr_Counter type.
   using COUNTER = ACE_Bound_Ptr_Counter<ACE_LOCK>;
+
+  template <class Y>
+  ACE_Strong_Bound_Ptr (ACE_Strong_Bound_Ptr<Y, ACE_LOCK> const &r, X *p)
+    : counter_ (r.counter_), ptr_ (p)
+  {
+    COUNTER::attach_strong (this->counter_);
+  }
 
   /// The reference counter.
   COUNTER *counter_;

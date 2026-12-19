@@ -3,20 +3,17 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
 ACE_INLINE
-Incoming_Message_Stack::Incoming_Message_Stack()
-: top_(nullptr)
-{
-}
+Incoming_Message_Stack::Incoming_Message_Stack () = default;
 
 ACE_INLINE
 Incoming_Message_Stack::~Incoming_Message_Stack ()
 {
   // Delete all the nodes left behind
-  TAO_Queued_Data * del = nullptr;
+  TAO_Queued_Data *data {};
 
-  while (this->pop (del) != -1)
+  while (this->pop (data) != -1)
     {
-      TAO_Queued_Data::release (del);
+      TAO_Queued_Data::release (data);
     }
 }
 

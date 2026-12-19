@@ -1,19 +1,16 @@
 #include "Kokyu.h"
 #include "ace/Task.h"
-#include "ace/SString.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_strings.h"
 #include <memory>
 
-ACE_CString sched_policy_str = "fifo";
-
-int parse_args (int argc, ACE_TCHAR *argv[]);
+int parse_args (int argc, ACE_TCHAR *argv[], int &sched_policy);
 
 class MyCommand : public Kokyu::Dispatch_Command
 {
 public:
-  MyCommand(int i)
-    :Kokyu::Dispatch_Command(1),id_(i)
+  explicit MyCommand (int i)
+    : Kokyu::Dispatch_Command (true), id_ (i)
   {
   }
   MyCommand (MyCommand const &) = delete;
@@ -21,31 +18,33 @@ public:
   MyCommand &operator= (MyCommand const &) = delete;
   MyCommand &operator= (MyCommand &&) = delete;
   int execute () override;
+  int executions () const { return this->executions_; }
 
 private:
-  int id_;
+  int const id_;
+  int executions_ {};
 };
 
 int MyCommand::execute ()
 {
+  ++this->executions_;
   ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
   int prio {};
 
   if (ACE_Thread::getprio (thr_handle, prio) == -1)
-  {
-    if (errno == ENOTSUP)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                 ACE_TEXT ("getprior not supported on this platform\n")
-               ));
-      return 0;
+      if (errno == ENOTSUP)
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%t) | command %d executed (priority unavailable)\n"), id_));
+          return 0;
+        }
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("getprio failed")),
+                        -1);
     }
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("getprio failed")),
-                      -1);
-  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t|prio=%d) | command %d executed\n"),
@@ -53,38 +52,93 @@ int MyCommand::execute ()
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR** argv)
+namespace
+{
+  class Shutdown_Test_Allocator : public ACE_New_Allocator
+  {
+  public:
+    void *malloc (size_t bytes) override
+    {
+      if (this->exhausted_)
+        {
+          return nullptr;
+        }
+      return ACE_New_Allocator::malloc (bytes);
+    }
+
+    bool exhausted_ {};
+  };
+
+  class Pending_Command : public Kokyu::Dispatch_Command
+  {
+  public:
+    explicit Pending_Command (bool &destroyed) : destroyed_ (destroyed) {}
+    ~Pending_Command () override { this->destroyed_ = true; }
+    int execute () override { return 0; }
+
+  private:
+    bool &destroyed_;
+  };
+
+  bool test_shutdown_allocation_failure (bool start_worker)
+  {
+    bool destroyed {};
+    Shutdown_Test_Allocator allocator;
+    Kokyu::Dispatcher_Attributes attrs;
+    attrs.sched_policy (ACE_SCHED_OTHER);
+    attrs.config_info_set_.size (1);
+    attrs.config_info_set_[0].allocator_ = &allocator;
+    std::unique_ptr<Kokyu::Dispatcher> dispatcher (Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
+    if (!dispatcher)
+      {
+        return false;
+      }
+
+    if (start_worker && dispatcher->activate () == -1)
+      {
+        return false;
+      }
+
+    if (!start_worker)
+      {
+        std::unique_ptr<Pending_Command> pending = std::make_unique<Pending_Command> (destroyed);
+        if (dispatcher->dispatch (pending.get (), Kokyu::QoSDescriptor {}) == -1)
+          {
+            return false;
+          }
+        pending.release ();
+      }
+
+    allocator.exhausted_ = true;
+    return dispatcher->shutdown () == -1 && (start_worker || destroyed);
+  }
+}
+
+int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
   Kokyu::ConfigInfoSet config_info (3);
 
-  int  hi_prio, me_prio, lo_prio;
-  int sched_policy=ACE_SCHED_FIFO;
+  int sched_policy {ACE_SCHED_FIFO};
 
   Kokyu::Dispatcher_Attributes attrs;
 
-  if (parse_args (argc, argv) == -1)
-    return 0;
+  if (parse_args (argc, argv, sched_policy) == -1)
+    {
+      return 1;
+    }
 
-  if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "fifo") == 0)
+  if (!test_shutdown_allocation_failure (false) || !test_shutdown_allocation_failure (true))
     {
-      sched_policy = ACE_SCHED_FIFO;
-    }
-  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "other") == 0)
-    {
-      sched_policy = ACE_SCHED_OTHER;
-    }
-  else if (ACE_OS::strcasecmp (sched_policy_str.c_str (), "rr") == 0)
-    {
-      sched_policy = ACE_SCHED_RR;
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Shutdown did not report queue allocation failure\n")), 1);
     }
 
   attrs.sched_policy (sched_policy);
 
-  hi_prio = ACE_Sched_Params::priority_max (sched_policy);
-  me_prio = ACE_Sched_Params::previous_priority (sched_policy,
-                                                 hi_prio);
-  lo_prio = ACE_Sched_Params::previous_priority (sched_policy,
-                                                 me_prio);
+  int const hi_prio = ACE_Sched_Params::priority_max (sched_policy);
+  int const me_prio = ACE_Sched_Params::previous_priority (sched_policy,
+                                                           hi_prio);
+  int const lo_prio = ACE_Sched_Params::previous_priority (sched_policy,
+                                                           me_prio);
 
   config_info[0].preemption_priority_ = 1;
   config_info[0].thread_priority_ = hi_prio;
@@ -100,26 +154,28 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
 
   attrs.config_info_set_ = config_info;
 
-  ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n" ));
-  std::unique_ptr<Kokyu::Dispatcher>
-    disp (Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
+  ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n"));
+  std::unique_ptr<Kokyu::Dispatcher> disp (
+    Kokyu::Dispatcher_Factory::create_dispatcher (attrs));
+  if (!disp)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Unable to create dispatcher\n"), 1);
+    }
 
-  ACE_ASSERT (disp.get() != 0);
+  MyCommand cmd1 {1}, cmd2 {2}, cmd3 {3};
 
-  MyCommand cmd1(1), cmd2(2), cmd3(3);
-
-  Kokyu::QoSDescriptor qos1, qos2, qos3;
+  Kokyu::QoSDescriptor qos1 {}, qos2 {}, qos3 {};
 
   qos1.preemption_priority_ = 2;
-  ACE_DEBUG ((LM_DEBUG, "Priority of command1 is %d\n",
+  ACE_DEBUG ((LM_DEBUG, "Priority of command1 is %Ld\n",
               qos1.preemption_priority_));
 
   qos2.preemption_priority_ = 3;
-  ACE_DEBUG ((LM_DEBUG, "Priority of command2 is %d\n",
+  ACE_DEBUG ((LM_DEBUG, "Priority of command2 is %Ld\n",
               qos2.preemption_priority_));
 
   qos3.preemption_priority_ = 1;
-  ACE_DEBUG ((LM_DEBUG, "Priority of command3 is %d\n",
+  ACE_DEBUG ((LM_DEBUG, "Priority of command3 is %Ld\n",
               qos3.preemption_priority_));
 
   if (disp->dispatch (&cmd1, qos1) == -1 ||
@@ -137,33 +193,53 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
                          ACE_TEXT ("to run FIFO class. Try \"-p other\"\n")), -1);
     }
 
-  disp->shutdown ();
+  if (disp->shutdown () == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Error shutting down dispatcher\n"), -1);
+    }
+
+  if (cmd1.executions () != 1 || cmd2.executions () != 1 || cmd3.executions () != 1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Expected each queued command to execute once\n")), 1);
+    }
 
   ACE_DEBUG ((LM_DEBUG, "after shutdown\n"));
   return 0;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+int parse_args (int argc, ACE_TCHAR *argv[], int &sched_policy)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:"));
-  int c;
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'p':
-        sched_policy_str = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
-        break;
+  for (int c = get_opts (); c != -1; c = get_opts ())
+    {
+      switch (c)
+        {
+        case 'p':
+          if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("fifo")) == 0)
+            {
+              sched_policy = ACE_SCHED_FIFO;
+            }
+          else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("rr")) == 0)
+            {
+              sched_policy = ACE_SCHED_RR;
+            }
+          else if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("other")) == 0)
+            {
+              sched_policy = ACE_SCHED_OTHER;
+            }
+          else
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unknown scheduling policy: %s\n"), get_opts.opt_arg ()), -1);
+            }
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s %s"
-                           "\n",
-                           argv [0],
-                           "-p <fifo|rr|other>"),
-                          -1);
-      }
-  // Indicates successful parsing of the command line
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage: %s -p <fifo|rr|other>\n"), argv[0]),
+                            -1);
+        }
+    }
   return 0;
 }

@@ -1,17 +1,13 @@
 #include "Database_i.h"
-#include <cstring>
-#include <memory>
 
 #include "tao/DynamicInterface/Server_Request.h"
 
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/AnyTypeCode/TypeCode.h"
-#include "ace/Null_Mutex.h"
 
-DatabaseImpl::Simpler_Database_Malloc::Simpler_Database_Malloc ()
-  //  : DATABASE_MALLOC ()
-{
-}
+#include <cstring>
+#include <memory>
+#include <string>
 
 DatabaseImpl::Simpler_Database_Malloc::~Simpler_Database_Malloc ()
 {
@@ -32,10 +28,6 @@ DatabaseImpl::Entry::Entry (CORBA::ORB_ptr orb,
     PortableServer::Current::_narrow (obj.in ());
 }
 
-DatabaseImpl::Entry::~Entry ()
-{
-}
-
 void
 DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
 {
@@ -49,7 +41,8 @@ DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
     PortableServer::ObjectId_to_string (oid.in ());
 
   // Get the operation name for this request
-  char const * const operation = request->operation ();
+  char const * const operation =
+    request->operation ();
 
   if (std::strcmp (operation, "_is_a") == 0)
     {
@@ -82,15 +75,13 @@ DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
   char const *value {};
   *ap >>= value;
 
-  char const * const object_id = CORBA::_tc_Object->id ();
+  char const * const object_id =
+    CORBA::_tc_Object->id ();
 
-  CORBA::Boolean result;
-  if (std::strcmp (value, "IDL:Database/Employee:1.0") == 0
-      || std::strcmp (value, "IDL:Database/Entry:1.0") == 0
-      || std::strcmp (value, object_id) == 0)
-    result = 1;
-  else
-    result = 0;
+  CORBA::Boolean const result =
+    std::strcmp (value, "IDL:Database/Employee:1.0") == 0
+    || std::strcmp (value, "IDL:Database/Entry:1.0") == 0
+    || std::strcmp (value, object_id) == 0;
 
   CORBA::Any result_any;
   CORBA::Any::from_boolean from_boolean (result);
@@ -103,7 +94,7 @@ CORBA::RepositoryId
 DatabaseImpl::Entry::_primary_interface (PortableServer::ObjectId const & /*oid*/,
                                          PortableServer::POA_ptr)
 {
-  return 0;
+  return {};
 }
 
 PortableServer::POA_ptr
@@ -120,10 +111,6 @@ DatabaseImpl::Agent::Agent (CORBA::ORB_ptr orb,
                      poa)
 {
   this->poa_->set_servant (std::addressof (this->common_servant_));
-}
-
-DatabaseImpl::Agent::~Agent ()
-{
 }
 
 Database::Entry_ptr
@@ -161,11 +148,13 @@ DatabaseImpl::Agent::create_entry (char const *key,
   ACE_NEW_THROW_EX (new_employee,
                     Employee (name, id),
                     CORBA::NO_MEMORY ());
+  std::unique_ptr<Employee> employee (new_employee);
 
-  // @@ Should check the return value here and throw an exception if
-  // it fails.
-  DATABASE::instance ()->bind (key,
-                               new_employee);
+  if (DATABASE::instance ()->bind (key, new_employee) != 0)
+  {
+    throw Database::Duplicate_Key (key);
+  }
+  employee.release ();
 
   ACE_DEBUG ((LM_DEBUG,
               "New employee created with name = %C and id = %d\n",
@@ -202,7 +191,8 @@ DatabaseImpl::Agent::find_entry (char const *key,
   Database::Entry_var entry;
   if (DATABASE::instance ()->find (key, temp) == 0)
     {
-      Employee * const employee = reinterpret_cast<Employee *> (temp);
+      // The map owns this object; this pointer is only a temporary borrowed view.
+      Employee * const employee = static_cast<Employee *> (temp);
       ACE_DEBUG ((LM_DEBUG,
                   "Employee with key = %C found: name = %C and id = %d\n",
                   key,
@@ -246,8 +236,7 @@ DatabaseImpl::Agent::destroy_entry (char const *key,
   void *temp {};
   if (DATABASE::instance ()->unbind (key, temp) == 0)
     {
-      Employee *employee =
-        reinterpret_cast<Employee *> (temp);
+      std::unique_ptr<Employee> employee (static_cast<Employee *> (temp));
       ACE_DEBUG ((LM_DEBUG,
                   "Employee with key = %C will be removed from the database: "
                   "name = %C and id = %d\n",
@@ -255,7 +244,6 @@ DatabaseImpl::Agent::destroy_entry (char const *key,
                   employee->name (),
                   employee->id ()));
 
-      delete employee;
     }
   else
     {
@@ -282,24 +270,10 @@ DatabaseImpl::Agent::_default_POA ()
 char *
 DatabaseImpl::entry_type_to_repository_id (char const *entry_type)
 {
-  static const char *prefix = "IDL:Database/";
-  static int prefix_length = ACE_OS::strlen (prefix);
-  static const char *suffix = ":1.0";
-  static int suffix_length = ACE_OS::strlen (prefix);
-
-  int len =
-    prefix_length +
-    ACE_OS::strlen (entry_type) +
-    suffix_length +
-    1;
-
-  char *result = CORBA::string_alloc (len);
-  ACE_OS::sprintf (result,
-                   "%s%s%s",
-                   prefix,
-                   entry_type,
-                   suffix);
-  return result;
+  static constexpr char prefix[] = "IDL:Database/";
+  static constexpr char suffix[] = ":1.0";
+  std::string const repository_id = std::string (prefix) + entry_type + suffix;
+  return CORBA::string_dup (repository_id.c_str ());
 }
 
 DatabaseImpl::Employee::Employee (char const *name, CORBA::Long id)
@@ -323,25 +297,20 @@ DatabaseImpl::Employee::name () const
 void
 DatabaseImpl::Employee::name (char const *name)
 {
+  char * const new_name = static_cast<char *> (DATABASE::instance ()->malloc (std::strlen (name) + 1));
+  if (new_name == nullptr)
+  {
+    throw CORBA::NO_MEMORY ();
+  }
+  std::strcpy (new_name, name);
   DATABASE::instance ()->free (this->name_);
-
-  this->name_ =
-    (char *) DATABASE::instance ()->malloc (std::strlen (name) + 1);
-
-  ACE_OS::strcpy (this->name_,
-                  name);
+  this->name_ = new_name;
 }
 
 CORBA::Long
 DatabaseImpl::Employee::id () const
 {
   return this->id_;
-}
-
-void
-DatabaseImpl::Employee::id (CORBA::Long id)
-{
-  this->id_ = id;
 }
 
 void *

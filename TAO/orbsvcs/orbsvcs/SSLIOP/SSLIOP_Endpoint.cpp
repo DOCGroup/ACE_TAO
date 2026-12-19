@@ -1,14 +1,14 @@
 #include "orbsvcs/SSLIOP/SSLIOP_Endpoint.h"
-#include <cstring>
-#include <memory>
 
 #include "tao/IIOP_Endpoint.h"
 
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 
 #include "tao/debug.h"
+
+#include <cstring>
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "orbsvcs/SSLIOP/SSLIOP_Endpoint.inl"
@@ -21,14 +21,12 @@ TAO_SSLIOP_Endpoint::TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
   : TAO_Endpoint (IOP::TAG_INTERNET_IOP),
     object_addr_ (),
     iiop_endpoint_ (iiop_endp),
-    destroy_iiop_endpoint_ (false),
     qop_ (::Security::SecQOPIntegrityAndConfidentiality),
 #if !defined (VXWORKS) && !defined (__QNX__)
     // Some compilers don't like the initialization
     trust_ (),
 #endif /* !VXWORKS && !__QNX__ */
-    credentials_ (),
-    credentials_set_ (0)
+    credentials_ ()
 {
   if (ssl_component != nullptr)
     {
@@ -78,8 +76,8 @@ TAO_SSLIOP_Endpoint::TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
   // Invalidate the Addr until the first attempt to use it is made.
   this->object_addr_.set_type (-1);
 
-  this->trust_.trust_in_target = 1;
-  this->trust_.trust_in_client = 1;
+  this->trust_.trust_in_target = true;
+  this->trust_.trust_in_client = true;
 }
 
 TAO_SSLIOP_Endpoint &
@@ -108,23 +106,7 @@ TAO_SSLIOP_Endpoint::~TAO_SSLIOP_Endpoint ()
 int
 TAO_SSLIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  size_t actual_len =
-    std::strlen (this->iiop_endpoint_->host ()) // chars in host name
-    + sizeof (':')                                 // delimiter
-    + std::strlen ("65536")                        // max port
-    + sizeof ('\0');
-
-  if (length < actual_len)
-  {
-    return -1;
-  }
-
-  ACE_OS::sprintf (buffer,
-                   "%s:%d",
-                   this->iiop_endpoint_->host (),
-                   this->ssl_component_.port);
-
-  return 0;
+  return format_host_port (buffer, length, this->iiop_endpoint_->host (), this->ssl_component_.port);
 }
 
 TAO_Endpoint *
@@ -226,7 +208,6 @@ TAO_SSLIOP_Endpoint::hash ()
       return this->hash_val_;
     }
 
-
     // Note that we are not using the underlying IIOP endpoint's hash
     // value in order to avoid the influence of the IIOP port number,
     // since it is ignored anyway. When it features a
@@ -303,16 +284,10 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
   this->qop_ = q;
   this->trust_ = t;
   this->credentials_ = TAO::SSLIOP::OwnCredentials::_duplicate (c);
-  this->credentials_set_ = 1;
+  this->credentials_set_ = true;
 
   // reset the hash value to force a recomputation.
   this->hash_val_ = 0;
-}
-
-
-
-TAO_SSLIOP_Synthetic_Endpoint::~TAO_SSLIOP_Synthetic_Endpoint ()
-{
 }
 
 TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL const *ssl)
@@ -321,7 +296,7 @@ TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL cons
 }
 
 TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp)
-  : TAO_SSLIOP_Endpoint ((const ::SSLIOP::SSL *)0, iiop_endp)
+  : TAO_SSLIOP_Endpoint (nullptr, iiop_endp)
 {
    this->ssl_component_.port = iiop_endp->port ();
 }
@@ -336,7 +311,7 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
 
   if (endpoint == nullptr)
   {
-    return 0;
+    return false;
   }
 
   if ((this->ssl_component ().port != 0
@@ -344,7 +319,7 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
        && this->ssl_component ().port != endpoint->ssl_component ().port)
        || this->qop () < endpoint->qop ())
   {
-    return 0;
+    return false;
   }
 
   // Comparing the underlying iiop endpoints is wrong, as their port
@@ -353,15 +328,15 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint
   // comments in the hash() method
   if (this->iiop_endpoint() == nullptr || endpoint->iiop_endpoint() == nullptr)
   {
-    return 0;
+    return false;
   }
 
   if ((std::strcmp (this->iiop_endpoint()->host (), endpoint->iiop_endpoint()->host ()) != 0))
   {
-    return 0;
+    return false;
   }
 
-  return 1;
+  return true;
 }
 
 TAO_Endpoint *

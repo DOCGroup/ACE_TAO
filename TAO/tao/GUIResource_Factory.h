@@ -41,7 +41,7 @@ namespace TAO
   class TAO_Export GUIResource_Factory
   {
   public:
-    GUIResource_Factory ();
+    GUIResource_Factory () = default;
 
     virtual ~GUIResource_Factory ();
 

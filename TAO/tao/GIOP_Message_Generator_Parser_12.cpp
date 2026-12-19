@@ -1,4 +1,5 @@
 #include "tao/GIOP_Message_Generator_Parser_12.h"
+
 #include <memory>
 #include "tao/GIOPC.h"
 #include "tao/GIOP_Utils.h"
@@ -54,22 +55,30 @@ TAO_GIOP_Message_Generator_Parser_12::write_request_header (
   else if (response_flags == CORBA::Octet (Messaging::SYNC_NONE)
            || response_flags == CORBA::Octet (Messaging::SYNC_WITH_TRANSPORT)
            || response_flags == CORBA::Octet (TAO::SYNC_DELAYED_BUFFERING))
-    // No response required.
-    msg << ACE_OutputCDR::from_octet (0);
+    {
+      // No response required.
+      msg << ACE_OutputCDR::from_octet (0);
+    }
 
   else if (response_flags == CORBA::Octet (Messaging::SYNC_WITH_SERVER))
-    // Return before dispatching to the servant
-    msg << ACE_OutputCDR::from_octet (1);
+    {
+      // Return before dispatching to the servant
+      msg << ACE_OutputCDR::from_octet (1);
+    }
 
   else if (response_flags == CORBA::Octet (Messaging::SYNC_WITH_TARGET))
-    // Return after dispatching servant.
-    msg << ACE_OutputCDR::from_octet (3);
+    {
+      // Return after dispatching servant.
+      msg << ACE_OutputCDR::from_octet (3);
+    }
   else
-    // Until more flags are defined by the OMG.
-    return false;
+    {
+      // Until more flags are defined by the OMG.
+      return false;
+    }
 
   // The reserved field
-  CORBA::Octet reserved[3] = {0, 0, 0};
+  CORBA::Octet reserved[3] {};
 
   msg.write_octet_array (reserved, 3);
 
@@ -255,7 +264,7 @@ TAO_GIOP_Message_Generator_Parser_12::parse_request_header (
 
   request.request_id (req_id);
 
-  CORBA::Octet response_flags = CORBA::Octet();
+  CORBA::Octet response_flags {};
   hdr_status = hdr_status && input.read_octet (response_flags);
 
   request.response_expected ((response_flags > 0));
@@ -284,7 +293,7 @@ TAO_GIOP_Message_Generator_Parser_12::parse_request_header (
       // here!
       request.operation (input.rd_ptr (),
                          length - 1,
-                         0 /* TAO_ServerRequest does NOT own string */);
+                         false /* TAO_ServerRequest does NOT own string */);
       hdr_status = input.skip_bytes (length);
     }
 

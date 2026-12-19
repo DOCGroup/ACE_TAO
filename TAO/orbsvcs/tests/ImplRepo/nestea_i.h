@@ -8,13 +8,7 @@
 #define NESTEA_I_H
 
 #include "NesteaS.h"
-
-// Forward declarations.
-class Nestea_i;
-
-// Typedefs.
-typedef Nestea_i *Nestea_i_ptr;
-typedef Nestea_i_ptr Nestea_i_ref;
+#include "ace/SString.h"
 
 /**
  * @class Nestea_i:
@@ -28,8 +22,10 @@ typedef Nestea_i_ptr Nestea_i_ref;
 class Nestea_i: public POA_Nestea_Bookshelf
 {
 public:
-  Nestea_i (CORBA::ORB_ptr orb, ACE_TCHAR const *filename = ACE_TEXT("nestea.dat"));
-  ~Nestea_i () override;
+  explicit Nestea_i (CORBA::ORB_ptr orb, ACE_TCHAR const *filename = ACE_TEXT ("nestea.dat"));
+
+  ~Nestea_i () override = default;
+
   Nestea_i (Nestea_i const &) = delete;
   Nestea_i &operator= (Nestea_i const &) = delete;
   Nestea_i (Nestea_i &&) = delete;
@@ -56,7 +52,7 @@ private:
   int load_data ();
 
   /// The name of the file to store the data in.
-  ACE_TCHAR *data_filename_;
+  ACE_TString data_filename_ {};
 
   /// Number of cans in the bookshelf.
   ACE_UINT32 cans_ {};

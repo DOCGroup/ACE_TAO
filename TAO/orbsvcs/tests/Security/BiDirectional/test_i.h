@@ -19,8 +19,8 @@
 class Callback_i : public POA_Callback
 {
 public:
-  /// ctor
-  Callback_i (CORBA::ORB_ptr orb);
+  explicit Callback_i (CORBA::ORB_ptr orb);
+
   Callback_i (Callback_i const &) = delete;
   Callback_i (Callback_i &&) = delete;
   Callback_i &operator= (Callback_i const &) = delete;
@@ -53,12 +53,14 @@ public:
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
+  /// @name Simple_Server operations
+  /// @{
   CORBA::Long test_method (CORBA::Boolean do_callback) override;
 
   void callback_object (Callback_ptr callback) override;
 
   void shutdown () override;
+  /// @}
 
   int call_client ();
 
@@ -67,7 +69,7 @@ private:
   CORBA::ORB_var orb_;
 
   /// Flag to indicate, whether we are ready for a remote call.
-  int flag_;
+  bool flag_ {};
 
   /// Callback Object
   Callback_var callback_ {};

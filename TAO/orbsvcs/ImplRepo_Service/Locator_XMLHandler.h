@@ -11,6 +11,8 @@
 #include "Server_Info.h"
 #include "Activator_Info.h"
 
+#include <memory>
+#include <utility>
 #include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -27,34 +29,28 @@ public:
   using NameValue = std::pair<ACE_CString, ACE_CString>;
   using NameValues = std::vector<NameValue>;
   // XML ELEMENT names
-  static ACE_TCHAR const *ROOT_TAG;
-  static ACE_TCHAR const *SERVER_INFO_TAG;
-  static ACE_TCHAR const *ENVIRONMENT_TAG;
-  static ACE_TCHAR const *ACTIVATOR_INFO_TAG;
+  static constexpr ACE_TCHAR ROOT_TAG[] = ACE_TEXT ("ImplementationRepository");
+  static constexpr ACE_TCHAR SERVER_INFO_TAG[] = ACE_TEXT ("Servers");
+  static constexpr ACE_TCHAR ENVIRONMENT_TAG[] = ACE_TEXT ("EnvironmentVariables");
+  static constexpr ACE_TCHAR ACTIVATOR_INFO_TAG[] = ACE_TEXT ("Activators");
 
-  static ACE_TCHAR const *SERVER_TAG;
-  static ACE_TCHAR const *POANAME_TAG;
-  static ACE_TCHAR const *JACORB_TAG;
-  static ACE_TCHAR const *ACTNAME_TAG;
-  static ACE_TCHAR const *CMDLINE_TAG;
-  static ACE_TCHAR const *DIR_TAG;
-  static ACE_TCHAR const *MODE_TAG;
-  static ACE_TCHAR const *LIMIT_TAG;
-  static ACE_TCHAR const *PARTIOR_TAG;
-  static ACE_TCHAR const *IOR_TAG;
-  static ACE_TCHAR const *STARTED_TAG;
-  static ACE_TCHAR const *PEER_TAG;
-  static ACE_TCHAR const *PID_TAG;
-  static ACE_TCHAR const *KEYNAME_TAG;
-  static ACE_TCHAR const *ALTKEY_TAG;
+  static constexpr ACE_TCHAR SERVER_TAG[] = ACE_TEXT ("server_id");
+  static constexpr ACE_TCHAR POANAME_TAG[] = ACE_TEXT ("poa_name");
+  static constexpr ACE_TCHAR JACORB_TAG[] = ACE_TEXT ("is_jacorb");
+  static constexpr ACE_TCHAR ACTNAME_TAG[] = ACE_TEXT ("activator");
+  static constexpr ACE_TCHAR CMDLINE_TAG[] = ACE_TEXT ("command_line");
+  static constexpr ACE_TCHAR DIR_TAG[] = ACE_TEXT ("working_dir");
+  static constexpr ACE_TCHAR MODE_TAG[] = ACE_TEXT ("activation_mode");
+  static constexpr ACE_TCHAR LIMIT_TAG[] = ACE_TEXT ("start_limit");
+  static constexpr ACE_TCHAR PARTIOR_TAG[] = ACE_TEXT ("partial_ior");
+  static constexpr ACE_TCHAR IOR_TAG[] = ACE_TEXT ("ior");
+  static constexpr ACE_TCHAR STARTED_TAG[] = ACE_TEXT ("started");
+  static constexpr ACE_TCHAR PEER_TAG[] = ACE_TEXT ("peer");
+  static constexpr ACE_TCHAR PID_TAG[] = ACE_TEXT ("pid");
+  static constexpr ACE_TCHAR KEYNAME_TAG[] = ACE_TEXT ("key_name");
+  static constexpr ACE_TCHAR ALTKEY_TAG[] = ACE_TEXT ("altkey");
 
-  struct EnvVar {
-    ACE_TString name;
-    ACE_TString value;
-    bool operator==(const EnvVar&) const;
-    bool operator!=(const EnvVar&) const;
-  };
-
+  using EnvVar = std::pair<ACE_TString, ACE_TString>;
   using EnvList = std::vector<EnvVar>;
   using PeerList = std::vector<ACE_CString>;
 
@@ -75,7 +71,7 @@ public:
  private:
   /// the repository
   XML_Backing_Store& repo_;
-  Server_Info *si_;
+  std::unique_ptr<Server_Info> si_;
   bool server_started_;
   NameValues extra_params_;
   EnvList env_vars_;

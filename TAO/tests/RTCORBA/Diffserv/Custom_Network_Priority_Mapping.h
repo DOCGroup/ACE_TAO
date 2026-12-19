@@ -26,7 +26,7 @@
 class Custom_Network_Priority_Mapping : public TAO_Network_Priority_Mapping
 {
 public:
-  Custom_Network_Priority_Mapping ();
+  Custom_Network_Priority_Mapping () = default;
   Custom_Network_Priority_Mapping (Custom_Network_Priority_Mapping const &) = delete;
   Custom_Network_Priority_Mapping (Custom_Network_Priority_Mapping &&) = delete;
   Custom_Network_Priority_Mapping &operator= (Custom_Network_Priority_Mapping const &) = delete;
@@ -40,9 +40,8 @@ public:
 
   void corba_priority (RTCORBA::Priority corba_priority);
 
- private:
-  RTCORBA::Priority corba_priority_;
+private:
+  RTCORBA::Priority corba_priority_ {RTCORBA::minPriority};
 };
-
 #include /**/ "ace/post.h"
 #endif /* CUSTOM_NETWORK_PRIORITY_MAPPING_H */

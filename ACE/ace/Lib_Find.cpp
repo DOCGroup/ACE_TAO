@@ -1,13 +1,15 @@
 #include "ace/Lib_Find.h"
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_fcntl.h"
+
+#include <cstring>
+#include <iterator>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
@@ -20,7 +22,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int
-ACE::ldfind (ACE_TCHAR const* filename,
+ACE::ldfind (ACE_TCHAR const * filename,
              ACE_TCHAR pathname[],
              size_t maxpathnamelen)
 {
@@ -32,21 +34,23 @@ ACE::ldfind (ACE_TCHAR const* filename,
                                          expanded_filename,
                                          sizeof expanded_filename
                                          / sizeof (ACE_TCHAR)))
-    filename = expanded_filename;
+    {
+      filename = expanded_filename;
+    }
 #endif /* ACE_WIN32 */
 
   ACE_TCHAR tempcopy[MAXPATHLEN + 1];
   ACE_TCHAR searchpathname[MAXPATHLEN + 1];
 #if defined (ACE_LD_DECORATOR_STR) && !defined (ACE_DISABLE_DEBUG_DLL_CHECK)
   ACE_TCHAR decorator[] = ACE_LD_DECORATOR_STR;
-  ACE_TCHAR searchfilename[MAXPATHLEN + sizeof(decorator) / sizeof (ACE_TCHAR)];
+  ACE_TCHAR searchfilename[MAXPATHLEN + std::size (decorator)];
 #else
   ACE_TCHAR searchfilename[MAXPATHLEN + 1];
 #endif /* ACE_LD_DECORATOR_STR && !ACE_DISABLE_DEBUG_DLL_CHECK */
 
   // Create a copy of filename to work with.
   if (ACE_OS::strlen (filename) + 1
-      > (sizeof tempcopy / sizeof (ACE_TCHAR)))
+      > std::size (tempcopy))
     {
       errno = ENOMEM;
       return -1;
@@ -115,7 +119,7 @@ ACE::ldfind (ACE_TCHAR const* filename,
   if (ACE_OS::strlen (searchfilename)
       + ACE_OS::strlen (ACE_DLL_PREFIX)
       + (has_suffix ? 0 : ACE_OS::strlen (dll_suffix))
-      >= (sizeof searchfilename / sizeof (ACE_TCHAR)))
+      >= std::size (searchfilename))
     {
       errno = ENOMEM;
       return -1;
@@ -128,7 +132,7 @@ ACE::ldfind (ACE_TCHAR const* filename,
       ACE_OS::strcpy (searchfilename + len_searchfilename, decorator);
     }
 
-  for (int tag = 1; tag >= 0; tag --)
+  for (int tag = 1; tag >= 0; --tag)
     {
       if (tag == 0)
         {
@@ -325,9 +329,9 @@ ACE::ldfind (ACE_TCHAR const* filename,
                 }
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
-              ACE_Allocator::instance()->free ((void *) ld_path);
+              ACE_Allocator::instance()->free (ld_path);
 #else
-              ACE_OS::free ((void *) ld_path);
+              ACE_OS::free (ld_path);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 #if defined (ACE_LD_DECORATOR_STR) && !defined (ACE_DISABLE_DEBUG_DLL_CHECK)
               if (result == 0 || tag == 0)
@@ -353,12 +357,12 @@ ACE::ldopen (ACE_TCHAR const *filename,
   ACE_TCHAR buf[MAXPATHLEN + 1];
   if (ACE::ldfind (filename,
                    buf,
-                   sizeof (buf) /sizeof (ACE_TCHAR)) == -1)
+                   std::size (buf)) == -1)
     {
       return nullptr;
     }
-  else
-    return ACE_OS::fopen (buf, type);
+
+  return ACE_OS::fopen (buf, type);
 }
 
 ACE_TCHAR *
@@ -367,7 +371,7 @@ ACE::ldname (ACE_TCHAR const *entry_point)
   ACE_TRACE ("ACE::ldname");
 
 #if defined(ACE_NEEDS_DL_UNDERSCORE)
-  size_t size =
+  size_t const size =
     1 // leading '_'
     + ACE_OS::strlen (entry_point)
     + 1;
@@ -382,7 +386,7 @@ ACE::ldname (ACE_TCHAR const *entry_point)
 
   return new_name;
 #else /* ACE_NEEDS_DL_UNDERSCORE */
-  size_t size =
+  size_t const size =
     ACE_OS::strlen (entry_point)
     + 1;
 
@@ -485,9 +489,9 @@ ACE::open_temp_file (ACE_TCHAR const *name, int mode, int perm)
       ACE_OS::close (handle);
       return ACE_INVALID_HANDLE;
     }
-  else
-    // Return the handle.
-    return handle;
+
+  // Return the handle.
+  return handle;
 }
 
 size_t
@@ -497,12 +501,14 @@ ACE::strrepl (char *s, char search, char replace)
 
   size_t replaced = 0;
 
-  for (size_t i = 0; s[i] != '\0'; i++)
-    if (s[i] == search)
-      {
-        s[i] = replace;
-        ++replaced;
-      }
+  for (size_t i = 0; s[i] != '\0'; ++i)
+    {
+      if (s[i] == search)
+        {
+          s[i] = replace;
+          ++replaced;
+        }
+    }
 
   return replaced;
 }
@@ -524,7 +530,7 @@ ACE::strsplit_r (char *str,
 
   if (next_start != nullptr)
     {
-      char *tok_loc = ACE_OS::strstr (next_start, token);
+      char *tok_loc = std::strstr (next_start, token);
 
       if (tok_loc != nullptr)
         {
@@ -538,7 +544,7 @@ ACE::strsplit_r (char *str,
       else
         {
           result = next_start;
-          next_start = (char *) nullptr;
+          next_start = nullptr;
         }
     }
 
@@ -588,12 +594,14 @@ ACE::strrepl (wchar_t *s, wchar_t search, wchar_t replace)
 
   size_t replaced = 0;
 
-  for (size_t i = 0; s[i] != '\0'; i++)
-    if (s[i] == search)
-      {
-        s[i] = replace;
-        ++replaced;
-      }
+  for (size_t i = 0; s[i] != '\0'; ++i)
+    {
+      if (s[i] == search)
+        {
+          s[i] = replace;
+          ++replaced;
+        }
+    }
 
   return replaced;
 }

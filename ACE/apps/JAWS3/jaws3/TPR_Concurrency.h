@@ -1,9 +1,8 @@
 #ifndef JAWS_TPR_CONCURRENCY_H
 #define JAWS_TPR_CONCURRENCY_H
 
-#include "ace/Atomic_Op.h"
-
 #include "jaws3/Concurrency.h"
+#include <atomic>
 
 class JAWS_Export JAWS_TPR_Concurrency : public JAWS_Concurrency_Impl
 {
@@ -20,10 +19,10 @@ public:
   }
 
 private:
-  ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> getting_;
+  std::atomic<int> getting_ {0};
   int min_number_of_threads_;
-  int shutdown_task_;
-  int error_;
+  bool shutdown_task_;
+  bool error_;
 };
 
 #endif /* JAWS_TPR_CONCURRENCY_H */

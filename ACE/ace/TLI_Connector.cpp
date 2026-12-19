@@ -71,8 +71,8 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
         }
       else
         {
-          int one = 1;
 #if !defined (ACE_HAS_FORE_ATM_XTI)
+          int one = 1;
           // Reusing the address causes problems with FORE's API. The
           // issue may be that t_optmgmt isn't fully supported by
           // FORE. t_errno is TBADOPT after the t_optmgmt call so
@@ -135,11 +135,11 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
 
   if (udata != 0)
     {
-      ACE_OS::memcpy ((void *) &callptr->udata, (void *) udata, sizeof *udata);
+      ACE_OS::memcpy (&callptr->udata, udata, sizeof *udata);
     }
   if (opt != 0)
     {
-      ACE_OS::memcpy ((void *) &callptr->opt, (void *) opt, sizeof *opt);
+      ACE_OS::memcpy (&callptr->opt, opt, sizeof *opt);
     }
 
   // Connect to remote endpoint.
@@ -259,7 +259,7 @@ ACE_TLI_Connector::complete (ACE_TLI_Stream &new_stream,
                                  &name,
                                  REMOTENAME) == -1)
 #else /* ACE_HAS_XTI */
-          if (0)
+          if (false)
 #endif /* ACE_HAS_XTI */
             {
               new_stream.close ();

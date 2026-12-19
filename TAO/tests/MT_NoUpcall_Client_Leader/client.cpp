@@ -3,7 +3,6 @@
 #include "chatter.h"
 #include "police.h"
 
-#include "ace/SString.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
@@ -67,9 +66,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Creating the monitorable servant and activating it
     //
-    Test_Idl_SharedIntf_i* intf_i = new Test_Idl_SharedIntf_i (orb_.in());
-
-    PortableServer::ServantBase_var base_var = intf_i;
+    PortableServer::ServantBase_var base_var = new Test_Idl_SharedIntf_i (orb_.in());
     PortableServer::ObjectId_var intfId_var =
       poa->activate_object (base_var.in());
 
@@ -102,8 +99,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     Worker worker (orb_.in ());
     if (worker.activate (THR_NEW_LWP | THR_JOINABLE, nr_threads) != 0)
       {
-        ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) %p\n",
-        "Cannot activate client threads"), -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) %p\n",
+          ACE_TEXT ("Cannot activate client threads")), -1);
       }
 
     ACE_DEBUG((LM_INFO,"(%P|%t) Await server initialization\n"));
@@ -121,7 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (worker2.activate (THR_NEW_LWP | THR_JOINABLE, 2) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) %p\n",
-          "Cannot activate chatty client threads"), -1);
+          ACE_TEXT ("Cannot activate chatty client threads")), -1);
         }
 
       do {
@@ -135,10 +132,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         CORBA::Object_var rawObject = orb_->string_to_object( serverior);
 
-        Test_Idl::SharedIntf_var intf_var =
+        Test_Idl::SharedIntf_var peer_intf =
         Test_Idl::SharedIntf::_narrow(rawObject.in());
 
-        if (CORBA::is_nil (intf_var.in ()))
+        if (CORBA::is_nil (peer_intf.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Nil reference <%s>\n", serverior), -1);
         }
@@ -146,7 +143,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // make call on server
         ACE_DEBUG((LM_INFO,"(%P|%t) farewell START for %s\n", serverior));
 
-        intf_var->farewell();
+        peer_intf->farewell();
 
         ACE_DEBUG((LM_INFO,"(%P|%t) farewell COMPLETE for %s\n", serverior));
       }
@@ -158,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       worker.thr_mgr()->wait ();
 
-      root_poa->destroy(1,1);
+      root_poa->destroy(true,true);
 
       orb_->destroy();
 

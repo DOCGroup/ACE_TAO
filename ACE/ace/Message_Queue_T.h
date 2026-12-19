@@ -63,8 +63,8 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Message_Queue : public ACE_Message_Queue_Base
 {
 public:
-  void operator= (const ACE_Message_Queue<ACE_SYNCH_USE> &) = delete;
-  ACE_Message_Queue (const ACE_Message_Queue<ACE_SYNCH_USE> &) = delete;
+  ACE_Message_Queue &operator= (ACE_Message_Queue const &) = delete;
+  ACE_Message_Queue (ACE_Message_Queue const &) = delete;
   friend class ACE_Message_Queue_Iterator<ACE_SYNCH_USE, TIME_POLICY>;
   friend class ACE_Message_Queue_Reverse_Iterator<ACE_SYNCH_USE, TIME_POLICY>;
 
@@ -786,9 +786,9 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Dynamic_Message_Queue : public ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
-
-  void operator= (const ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> &) = delete;
-  ACE_Dynamic_Message_Queue (const ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> &) = delete;
+  ACE_Dynamic_Message_Queue &operator= (ACE_Dynamic_Message_Queue const &) = delete;
+  ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Queue const &) = delete;
+  /// Takes ownership of the dynamically allocated message_strategy.
   ACE_Dynamic_Message_Queue (ACE_Dynamic_Message_Strategy & message_strategy,
                              size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                              size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
@@ -946,7 +946,7 @@ public:
   static ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *
     create_deadline_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                    size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
-                                   ACE_Notification_Strategy * = nullptr,
+                                   ACE_Notification_Strategy *ns = nullptr,
                                    u_long static_bit_field_mask = 0x3FFUL,
                                    u_long static_bit_field_shift = 10,
                                    u_long dynamic_priority_max = 0x3FFFFFUL,
@@ -963,7 +963,7 @@ public:
   static ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY> *
     create_laxity_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                  size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
-                                 ACE_Notification_Strategy * = nullptr,
+                                 ACE_Notification_Strategy *ns = nullptr,
                                  u_long static_bit_field_mask = 0x3FFUL,
                                  u_long static_bit_field_shift = 10,
                                  u_long dynamic_priority_max = 0x3FFFFFUL,
@@ -1051,8 +1051,8 @@ public:
   ACE_Message_Queue_Ex (size_t high_water_mark = ACE_Message_Queue_Base::DEFAULT_HWM,
                         size_t low_water_mark = ACE_Message_Queue_Base::DEFAULT_LWM,
                         ACE_Notification_Strategy * ns = nullptr);
-  virtual int open (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
-                    size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
+  virtual int open (size_t high_water_mark = ACE_Message_Queue_Base::DEFAULT_HWM,
+                    size_t low_water_mark = ACE_Message_Queue_Base::DEFAULT_LWM,
                     ACE_Notification_Strategy * = nullptr);
   /// @}
 

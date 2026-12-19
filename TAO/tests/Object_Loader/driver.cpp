@@ -37,15 +37,16 @@ ACE_TMAIN(int, ACE_TCHAR *[])
                                     1);
                 }
 
-              CORBA::Long count =
+              CORBA::Long const count =
                 test->instance_count ();
 
-              if (count != norbs*i + j + 1)
+              CORBA::Long const expected_count = norbs * i + j + 1;
+              if (count != expected_count)
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               "Incorrect number of objects "
                               "(%d != %d)\n",
-                              count, norbs * i + j + 1));
+                              count, expected_count));
                 }
               test->destroy ();
             }

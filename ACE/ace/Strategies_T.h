@@ -8,6 +8,8 @@
 
 #include /**/ "ace/pre.h"
 
+#include <memory>
+
 #include "ace/Hash_Map_Manager_T.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -633,13 +635,16 @@ public:
 
   ACE_Schedule_All_Reactive_Strategy (SVC_HANDLER * = nullptr);
 
-  // = Scheduling methods
+  /// @name Scheduling methods
+  /// @{
 
   /// Suspend hook.
   int suspend () override;
 
   /// Resume hook.
   int resume () override;
+
+  /// @}
 
   /// Dump the state of the object.
   void dump () const override;
@@ -668,13 +673,16 @@ public:
 
   ACE_Schedule_All_Threaded_Strategy (SVC_HANDLER * = nullptr);
 
-  // = Scheduling methods
+  /// @name Scheduling methods
+  /// @{
 
   /// Suspend hook.
   int suspend () override;
 
   /// Resume hook.
   int resume () override;
+
+  /// @}
 
   /// Dump the state of the object.
   void dump () const override;
@@ -899,6 +907,31 @@ public:
   /// @}
 
 protected:
+  /// Owns internally created strategies; externally supplied strategies
+  /// are borrowed.
+  struct strategy_deleter
+  {
+    bool owned {};
+
+    template <class STRATEGY>
+    void operator() (STRATEGY *strategy) const
+    {
+      if (this->owned)
+        {
+          delete strategy;
+        }
+    }
+  };
+
+  using creation_strategy_ptr =
+    std::unique_ptr<CREATION_STRATEGY, strategy_deleter>;
+  using concurrency_strategy_ptr =
+    std::unique_ptr<CONCURRENCY_STRATEGY, strategy_deleter>;
+  using recycling_strategy_ptr =
+    std::unique_ptr<RECYCLING_STRATEGY, strategy_deleter>;
+  using mutex_ptr = std::unique_ptr<MUTEX, strategy_deleter>;
+  using reverse_mutex_ptr = std::unique_ptr<REVERSE_MUTEX>;
+
   /// Creates a new connection.
   virtual int new_connection (SVC_HANDLER *&sh,
                               ACE_PEER_CONNECTOR_ADDR const &remote_addr,
@@ -968,37 +1001,25 @@ protected:
   /// Table that maintains the cache of connected SVC_HANDLERs.
   CONNECTION_MAP connection_map_;
 
-  /// Mutual exclusion for this object.
-  MUTEX *lock_;
+  /// @name Owned strategy objects
+  /// @{
 
-  /// Mutual exclusion for this object.
-  bool delete_lock_;
+  /// Mutex ownership follows its conditional deleter.
+  mutex_ptr lock_;
 
-  /// Reverse lock.
-  REVERSE_MUTEX *reverse_lock_;
+  /// Reverse lock owned by this strategy.
+  reverse_mutex_ptr reverse_lock_;
 
-  // = Strategy objects.
+  /// Creation strategy for an @c Connector; ownership follows its deleter.
+  creation_strategy_ptr creation_strategy_;
 
-  /// Creation strategy for an <Connector>.
-  CREATION_STRATEGY *creation_strategy_;
+  /// Concurrency strategy for an @c Connector; ownership follows its deleter.
+  concurrency_strategy_ptr concurrency_strategy_;
 
-  /// true if <Connector> created the creation strategy and thus should
-  /// delete it, else false.
-  bool delete_creation_strategy_;
+  /// Recycling strategy for an @c Connector; ownership follows its deleter.
+  recycling_strategy_ptr recycling_strategy_;
 
-  /// Concurrency strategy for an <Connector>.
-  CONCURRENCY_STRATEGY *concurrency_strategy_;
-
-  /// true if <Connector> created the concurrency strategy and thus should
-  /// delete it, else false.
-  bool delete_concurrency_strategy_;
-
-  /// Recycling strategy for an <Connector>.
-  RECYCLING_STRATEGY *recycling_strategy_;
-
-  /// true if <Connector> created the recycling strategy and thus should
-  /// delete it, else false.
-  bool delete_recycling_strategy_;
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

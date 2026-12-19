@@ -10,14 +10,8 @@
 //               Test_Fixed_Struct
 
 Test_Fixed_Struct::Test_Fixed_Struct ()
-  : opname_ (CORBA::string_dup ("test_fixed_struct"))
+  : opname_ ("test_fixed_struct")
 {
-}
-
-Test_Fixed_Struct::~Test_Fixed_Struct ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -60,26 +54,18 @@ Test_Fixed_Struct::init_parameters (Param_Test_ptr /*objref*/
   //ACE_UNUSED_ARG (objref);
 
   this->in_ = gen->gen_fixed_struct ();
-  ACE_OS::memset (&this->inout_,
-                  0,
-                  sizeof (Param_Test::Fixed_Struct));
+  this->inout_ = {};
   return 0;
 }
 
 int
 Test_Fixed_Struct::reset_parameters ()
 {
-  ACE_OS::memset (&this->inout_,
-                  0,
-                  sizeof (Param_Test::Fixed_Struct));
+  this->inout_ = {};
 
-  ACE_OS::memset (&this->out_,
-                  0,
-                  sizeof (Param_Test::Fixed_Struct));
+  this->out_ = {};
 
-  ACE_OS::memset (&this->ret_,
-                  0,
-                  sizeof (Param_Test::Fixed_Struct));
+  this->ret_ = {};
 
   return 0;
 }
@@ -126,10 +112,10 @@ Test_Fixed_Struct::check_validity ()
       ACE::is_equal (this->in_.f, this->ret_.f) &&
       this->in_.b == this->ret_.b &&
       ACE::is_equal (this->in_.d, this->ret_.d))
-    return 1;
+    return true;
   else
   {
-    return 0;
+    return false;
   }
 }
 

@@ -8,6 +8,10 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_stdlib.h"
+#include <algorithm>
+#include <cstddef>
+#include <cstring>
+#include <memory>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
@@ -91,6 +95,7 @@ ACE_OS::opendir_emulation (ACE_TCHAR const *filename)
     }
 
   ACE_NEW_RETURN (dir, ACE_DIR, nullptr);
+  std::unique_ptr<ACE_DIR> dir_owner (dir);
   ACE_NEW_RETURN (dir->directory_name_,
                   ACE_TCHAR[lastchar + ACE_OS::strlen (extra) + 1],
                   nullptr);
@@ -102,7 +107,7 @@ ACE_OS::opendir_emulation (ACE_TCHAR const *filename)
   dir->current_handle_ = INVALID_HANDLE_VALUE;
   dir->started_reading_ = 0;
   dir->dirent_ = nullptr;
-  return dir;
+  return dir_owner.release ();
 #else /* WIN32 */
   ACE_UNUSED_ARG (filename);
   ACE_NOTSUP_RETURN (nullptr);
@@ -149,6 +154,12 @@ ACE_OS::readdir_emulation (ACE_DIR *d)
           d->dirent_->d_name = (ACE_TCHAR*)
             ACE_OS::malloc ((ACE_OS::strlen (d->fdata_.cFileName) + 1)
                             * sizeof (ACE_TCHAR));
+          if (d->dirent_->d_name == nullptr)
+            {
+              ACE_OS::free (d->dirent_);
+              d->dirent_ = nullptr;
+              return nullptr;
+            }
           ACE_OS::strcpy (d->dirent_->d_name, d->fdata_.cFileName);
           d->dirent_->d_reclen = sizeof (ACE_DIRENT);
         }
@@ -167,30 +178,44 @@ ACE_OS::readdir_emulation (ACE_DIR *d)
 #endif /* ACE_LACKS_READDIR */
 
 #if !defined (ACE_HAS_SCANDIR)
+namespace
+{
+  struct Dirent_Less
+  {
+    ACE_SCANDIR_COMPARATOR compare;
+
+    bool operator() (ACE_DIRENT const *left, ACE_DIRENT const *right) const
+    {
+      return this->compare (&left, &right) < 0;
+    }
+  };
+}
+
 int
 ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
                            ACE_DIRENT **namelist[],
                            ACE_SCANDIR_SELECTOR selector,
                            ACE_SCANDIR_COMPARATOR comparator)
 {
-  ACE_DIR * const dirp = ACE_OS::opendir (dirname);
+  if (namelist == nullptr)
+    {
+      errno = EINVAL;
+      return -1;
+    }
 
-  if (dirp == 0)
+  ACE_DIR *const dirp = ACE_OS::opendir (dirname);
+
+  if (dirp == nullptr)
     {
       return -1;
     }
-  // A sanity check here.  "namelist" had better not be zero.
-  else if (namelist == 0)
-    return -1;
-
   ACE_DIRENT **vector {};
-  ACE_DIRENT *dp {};
   int arena_size = 0;
   int nfiles = 0;
-  int fail = 0;
+  bool failed {};
 
-  for (dp = ACE_OS::readdir (dirp);
-       dp != 0;
+  for (ACE_DIRENT *dp = ACE_OS::readdir (dirp);
+       dp != nullptr;
        dp = ACE_OS::readdir (dirp))
     {
       if (selector && (*selector)(dp) == 0)
@@ -213,57 +238,60 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
             }
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
-          newv = static_cast<ACE_DIRENT **> (ACE_Allocator::instance()->malloc (new_arena_size * sizeof (ACE_DIRENT *)));
+          newv = static_cast<ACE_DIRENT **> (
+            ACE_Allocator::instance ()->malloc (
+              new_arena_size * sizeof (ACE_DIRENT *)));
           if (newv && vector)
             {
-              ACE_OS::memcpy (newv, vector, arena_size * sizeof (ACE_DIRENT *));
+              std::copy_n (vector, arena_size, newv);
+              ACE_Allocator::instance ()->free (vector);
             }
 #else
-          newv = static_cast<ACE_DIRENT **> (ACE_OS::realloc (vector,
-                                              new_arena_size * sizeof (ACE_DIRENT *)));
+          newv = static_cast<ACE_DIRENT **> (
+            ACE_OS::realloc (vector, new_arena_size * sizeof (ACE_DIRENT *)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
           arena_size = new_arena_size;
 
-          if (newv == 0)
+          if (newv == nullptr)
             {
-              fail = 1;
+              failed = true;
               break;
             }
           vector = newv;
         }
 
+      size_t const name_size = (ACE_OS::strlen (dp->d_name) + 1) * sizeof (dp->d_name[0]);
 #if defined (ACE_LACKS_STRUCT_DIR)
+      size_t const dsize = sizeof (ACE_DIRENT);
+#else
+      size_t const copy_size = offsetof (ACE_DIRENT, d_name) + name_size;
+      size_t const dsize = (std::max) (sizeof (ACE_DIRENT), copy_size);
+#endif
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance()->malloc (sizeof (ACE_DIRENT)));
+      ACE_DIRENT *const newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance ()->malloc (dsize));
 #else
-      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (sizeof (ACE_DIRENT)));
-#endif /* ACE_HAS_ALLOC_HOOKS */
-#else
-      size_t const dsize = sizeof (ACE_DIRENT) + ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR));
-#if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance()->malloc (dsize));
-#else
-      ACE_DIRENT * const newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (dsize));
-#endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* ACE_LACKS_STRUCT_DIR */
+      ACE_DIRENT *const newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (dsize));
+#endif
 
-      if (newdp == 0)
+      if (newdp == nullptr)
         {
-          fail = 1;
+          failed = true;
           break;
         }
 
 #if defined (ACE_LACKS_STRUCT_DIR)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      newdp->d_name = static_cast<ACE_TCHAR *> (ACE_Allocator::instance()->malloc ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR)));
+      newdp->d_name = static_cast<ACE_TCHAR *> (
+        ACE_Allocator::instance ()->malloc (name_size));
 #else
-      newdp->d_name = static_cast<ACE_TCHAR *> (ACE_OS::malloc ((ACE_OS::strlen (dp->d_name) + 1) * sizeof (ACE_TCHAR)));
+      newdp->d_name = static_cast<ACE_TCHAR *> (
+        ACE_OS::malloc (name_size));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-      if (newdp->d_name == 0)
+      if (newdp->d_name == nullptr)
         {
-          fail = 1;
+          failed = true;
 #if defined (ACE_HAS_ALLOC_HOOKS)
           ACE_Allocator::instance()->free (newdp);
 #else
@@ -276,14 +304,14 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
       newdp->d_ino = dp->d_ino;
       newdp->d_off = dp->d_off;
       newdp->d_reclen = dp->d_reclen;
-      ACE_OS::strcpy (newdp->d_name, dp->d_name);
-      vector[nfiles++] = newdp;
+      std::memcpy (newdp->d_name, dp->d_name, name_size);
 #else
-      vector[nfiles++] = static_cast<ACE_DIRENT *> (ACE_OS::memcpy (newdp, dp, dsize));
+      std::memcpy (newdp, dp, copy_size);
 #endif /* ACE_LACKS_STRUCT_DIR */
+      vector[nfiles++] = newdp;
     }
 
-  if (fail)
+  if (failed)
     {
       ACE_OS::closedir (dirp);
       while (vector && nfiles-- > 0)
@@ -313,11 +341,10 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
 
   *namelist = vector;
 
-  if (comparator)
-    ACE_OS::qsort (*namelist,
-                   nfiles,
-                   sizeof (ACE_DIRENT *),
-                   (ACE_COMPARE_FUNC) comparator);
+  if (comparator && nfiles > 1)
+    {
+      std::sort (vector, vector + nfiles, Dirent_Less {comparator});
+    }
 
   return nfiles;
 }

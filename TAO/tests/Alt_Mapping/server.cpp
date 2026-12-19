@@ -9,12 +9,12 @@
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 // Parses the command line arguments and returns an error status.
-static FILE *ior_output_file = 0;
-static ACE_TCHAR const *ior_output_filename = ACE_TEXT("test.ior");
+ACE_TCHAR const* ior_output_filename = ACE_TEXT("test.ior");
 
-static int
+int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("do:"));
@@ -24,7 +24,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o':
         ior_output_filename = get_opts.opt_arg ();
@@ -46,7 +46,6 @@ int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   PortableServer::POA_var oa_ptr;
-  Alt_Mapping_i *svnt {};
 
   try
     {
@@ -80,9 +79,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // adapter
 
       // Create the implementation object
+      Alt_Mapping_i *svnt {};
       ACE_NEW_RETURN (svnt,
                       Alt_Mapping_i (orb_ptr.in ()),
                      -1);
+      PortableServer::ServantBase_var servant_owner (svnt);
 
       // Register with GoodPOA with a specific name
       PortableServer::ObjectId_var id =
@@ -102,25 +103,26 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%P|%t) The IOR is <%s>\n",
+                      "(%P|%t) The IOR is <%C>\n",
                       str.in ()));
         }
 
-      ior_output_file = ACE_OS::fopen (ior_output_filename, "w");
-
-      if (ior_output_file == nullptr)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             ior_output_filename),
-                            -1);
+          std::unique_ptr<FILE, int (*) (FILE *)> ior_output_file (
+            ACE_OS::fopen (ior_output_filename, "w"), ACE_OS::fclose);
+
+          if (!ior_output_file)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to open %s for writing: %p\n",
+                                 ior_output_filename),
+                                -1);
+            }
+
+          ACE_OS::fprintf (ior_output_file.get (),
+                           "%s",
+                           str.in ());
         }
-
-      ACE_OS::fprintf (ior_output_file,
-                       "%s",
-                       str.in ());
-      ACE_OS::fclose (ior_output_file);
-
 
       // Make the POAs controlled by this manager active
       poa_manager->activate ();
@@ -139,9 +141,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       userex._tao_print_exception ("User Exception");
       return -1;
     }
-
-  /// Free resources.
-  delete svnt;
 
   return 0;
 }

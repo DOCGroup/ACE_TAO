@@ -1,10 +1,11 @@
-#include "MessengerC.h"
 #include <iostream>
+
+#include "MessengerC.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const * ior = ACE_TEXT("file://Messenger.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://Messenger.ior");
 
-int
+static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
@@ -23,7 +24,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   return 0;
@@ -31,41 +32,38 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  try {
-    // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
-
-    if (parse_args (argc, argv) != 0)
+  try
     {
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      if (parse_args (argc, argv) != 0)
+      {
+        return 1;
+      }
+
+      CORBA::Object_var const object = orb->string_to_object (ior);
+      if (CORBA::is_nil (object.in ()))
+        {
+          std::cerr << "Nil Messenger reference" << std::endl;
+          return 1;
+        }
+
+      Messenger_var const messenger = Messenger::_narrow (object.in ());
+      if (CORBA::is_nil (messenger.in ()))
+        {
+          std::cerr << "Argument is not a Messenger reference" << std::endl;
+          return 1;
+        }
+
+      CORBA::String_var message = CORBA::string_dup ("Implementing security policy now!");
+      messenger->send_message ("Chief of Security", "New Directive", message.inout ());
+      std::cout << "Message was sent" << std::endl;
+      orb->destroy ();
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "Caught a CORBA exception: " << ex << std::endl;
       return 1;
     }
-
-    // Destringify ior
-    CORBA::Object_var obj = orb->string_to_object( ior );
-    if (CORBA::is_nil(obj.in())) {
-      std::cerr << "Nil Messenger reference" << std::endl;
-      return 1;
-    }
-
-    // Narrow
-    Messenger_var const messenger = Messenger::_narrow( obj.in() );
-    if (CORBA::is_nil(messenger.in())) {
-      std::cerr << "Argument is not a Messenger reference" << std::endl;
-      return 1;
-    }
-
-    CORBA::String_var message = CORBA::string_dup(
-      "Implementing security policy now!" );
-    messenger->send_message( "Chief of Security",
-                             "New Directive",
-                             message.inout() );
-    std::cout << "message was sent" << std::endl;
-  }
-
-  catch (CORBA::Exception const & ex) {
-    std::cerr << "Caught CORBA excepti.o.n: " << ex << std::endl;
-    return 1;
-  }
 
   return 0;
 }

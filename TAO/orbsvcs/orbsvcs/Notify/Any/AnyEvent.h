@@ -16,7 +16,6 @@
 
 #include "orbsvcs/Notify/Event.h"
 #include "orbsvcs/Notify/EventType.h"
-
 #include "orbsvcs/CosNotificationC.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -30,8 +29,8 @@ class TAO_Notify_Serv_Export TAO_Notify_AnyEvent_No_Copy : public TAO_Notify_Eve
 {
   friend class TAO_Notify_Builder;
 public:
-  TAO_Notify_AnyEvent_No_Copy (CORBA::Any const &event);
-  ~TAO_Notify_AnyEvent_No_Copy () override;
+  explicit TAO_Notify_AnyEvent_No_Copy (CORBA::Any const &event);
+  ~TAO_Notify_AnyEvent_No_Copy () override = default;
   TAO_Notify_AnyEvent_No_Copy (TAO_Notify_AnyEvent_No_Copy const &) = delete;
   TAO_Notify_AnyEvent_No_Copy (TAO_Notify_AnyEvent_No_Copy &&) = delete;
   TAO_Notify_AnyEvent_No_Copy &operator= (TAO_Notify_AnyEvent_No_Copy const &) = delete;
@@ -72,9 +71,7 @@ protected:
   /// returns a copy of this event allocated from the heap
   TAO_Notify_Event * copy () const override;
 
-protected:
-  // This must be a pointer rather than a reference, because the derived
-  // class needs to redirect it to a new copy
+  /// Borrowed Any; the copying derived type redirects this pointer to its copy.
   CORBA::Any const *event_;
 
   /// Our event type.
@@ -89,8 +86,10 @@ protected:
 class TAO_Notify_Serv_Export TAO_Notify_AnyEvent : public TAO_Notify_AnyEvent_No_Copy
 {
 public:
-  TAO_Notify_AnyEvent (CORBA::Any const &event);
-  ~TAO_Notify_AnyEvent () override;
+  explicit TAO_Notify_AnyEvent (CORBA::Any const &event);
+
+  ~TAO_Notify_AnyEvent () override = default;
+
   TAO_Notify_AnyEvent (TAO_Notify_AnyEvent const &) = delete;
   TAO_Notify_AnyEvent (TAO_Notify_AnyEvent &&) = delete;
   TAO_Notify_AnyEvent &operator= (TAO_Notify_AnyEvent const &) = delete;

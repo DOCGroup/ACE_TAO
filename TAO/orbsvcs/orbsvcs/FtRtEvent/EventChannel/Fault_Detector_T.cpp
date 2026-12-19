@@ -1,21 +1,10 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "ace/INET_Addr.h"
 #include "ace/os_include/os_netdb.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-template <class ACCEPTOR, class CONNECTOR, class DETECTION_HANDLER>
-Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::Fault_Detector_T()
-{
-}
-
-template <class ACCEPTOR, class CONNECTOR, class DETECTION_HANDLER>
-Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::~Fault_Detector_T()
-{
-}
-
 
 template <class ACCEPTOR, class CONNECTOR, class DETECTION_HANDLER>
 int
@@ -32,7 +21,7 @@ Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::init_acceptor()
       ORBSVCS_ERROR_RETURN((LM_ERROR, "Connot get local addr\n"), -1);
     }
 
-  ORBSVCS_DEBUG((LM_DEBUG, "listening at %s:%d\n", listen_addr.get_host_name(),
+  ORBSVCS_DEBUG((LM_DEBUG, "listening at %C:%d\n", listen_addr.get_host_name(),
                                                listen_addr.get_port_number()));
   ACE_TCHAR tcharbuf [MAXHOSTNAMELEN];
   listen_addr.addr_to_string(tcharbuf, MAXHOSTNAMELEN, 0);
@@ -57,7 +46,7 @@ Fault_Detector_T<ACCEPTOR, CONNECTOR, DETECTION_HANDLER>::connect(FTRT::Location
     ACE_NEW_RETURN(handler, DETECTION_HANDLER(listener_), 0) ;
 
     handler->reactor(std::addressof (reactor_task_.reactor_));
-    ORBSVCS_DEBUG((LM_DEBUG, "connecting to %s\n", location[0].id.in()));
+    ORBSVCS_DEBUG((LM_DEBUG, "connecting to %C\n", location[0].id.in()));
 
     int result = connector_.connect(handler->peer(), prev_addr);
 

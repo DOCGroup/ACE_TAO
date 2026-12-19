@@ -7,11 +7,12 @@
 #include "ace/Task.h"
 
 #include <string>
+#include <memory>
 
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task (std::string const& args)
+  explicit Server_Task (std::string const &args)
     : args_ (args)
   {}
   ~Server_Task () override { this->force_shutdown (); }
@@ -50,7 +51,7 @@ public:
     return 0;
   }
 
-  bool ready ()
+  bool ready () const
   {
     if (server_)
     {

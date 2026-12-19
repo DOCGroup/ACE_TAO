@@ -18,30 +18,31 @@ class Roundtrip
   : public virtual PortableServer::DynamicImplementation
 {
 public:
-  Roundtrip (CORBA::ORB_ptr orb);
   Roundtrip (Roundtrip const &) = delete;
   Roundtrip (Roundtrip &&) = delete;
   Roundtrip &operator= (Roundtrip const &) = delete;
   Roundtrip &operator= (Roundtrip &&) = delete;
+  explicit Roundtrip (CORBA::ORB_ptr orb);
 
-  // = The DSI methods
-
+  /// @name DSI methods
+  /// @{
   /// Turns around and calls invoke, but using AMH style handler
   void _dispatch (TAO_ServerRequest &request,
                   TAO::Portable_Server::Servant_Upcall *context) override;
 
   void invoke (CORBA::ServerRequest_ptr request) override;
 
-  virtual void invoke (CORBA::ServerRequest_ptr request,
-                       TAO_AMH_DSI_Response_Handler_ptr rh);
+  void invoke (CORBA::ServerRequest_ptr request,
+               TAO_AMH_DSI_Response_Handler_ptr rh);
   CORBA::RepositoryId _primary_interface (
       PortableServer::ObjectId const &oid,
       PortableServer::POA_ptr poa) override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #if defined(_MSC_VER)

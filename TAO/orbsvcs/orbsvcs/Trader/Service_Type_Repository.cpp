@@ -1,20 +1,17 @@
 #include "orbsvcs/Trader/Service_Type_Repository.h"
 #include "ace/Lock_Adapter_T.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Service_Type_Repository::TAO_Service_Type_Repository (ACE_Lock* lock)
   : lock_ (lock)
 {
-  this->incarnation_.low = 0;
-  this->incarnation_.high = 0;
-
   // If a lock wasn't provided, let's assume the user doesn't want any
   // kind of lock at all.
   if (this->lock_ == nullptr)
   {
-    ACE_NEW (this->lock_,
-             ACE_Lock_Adapter<ACE_Null_Mutex>);
+    this->lock_ = std::make_unique<ACE_Lock_Adapter<ACE_Null_Mutex>> ();
   }
 }
 
@@ -25,15 +22,12 @@ TAO_Service_Type_Repository::~TAO_Service_Type_Repository ()
     ACE_WRITE_GUARD (ACE_Lock, ace_mon, *this->lock_);
 
     for (Service_Type_Map_Iterator service_map_iterator (this->type_map_);
-         service_map_iterator.done () == 0;
-         service_map_iterator++)
+         ! service_map_iterator.done ();
+         ++service_map_iterator)
       {
-        Type_Info* type_info = (*service_map_iterator).int_id_;
-        delete type_info;
+        std::unique_ptr<Type_Info> type_info ((*service_map_iterator).int_id_);
       }
   }
-
-  delete this->lock_;
 }
 
 CosTradingRepos::ServiceTypeRepository::IncarnationNumber
@@ -68,7 +62,7 @@ add_type (char const *name,
   ACE_WRITE_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_, CORBA::INTERNAL ());
 
   // Make sure Type name is valid.
-  if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  if (! TAO_Trader_Base::is_valid_identifier_name (name))
   {
     throw CosTrading::IllegalServiceType (name);
   }
@@ -121,12 +115,12 @@ add_type (char const *name,
     this->incarnation_;
 
   // Increment incarnation number.
-  this->incarnation_.low++;
+  ++this->incarnation_.low;
 
   // If we wrapped around in lows...
   if (this->incarnation_.low == 0)
   {
-    this->incarnation_.high++;
+    ++this->incarnation_.high;
   }
 
   return return_value;
@@ -135,7 +129,7 @@ add_type (char const *name,
 void
 TAO_Service_Type_Repository::remove_type (char const *name)
 {
-  if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  if (! TAO_Trader_Base::is_valid_identifier_name (name))
   {
     throw CosTrading::IllegalServiceType (name);
   }
@@ -159,7 +153,7 @@ TAO_Service_Type_Repository::remove_type (char const *name)
 
   // Remove the type from the map.
   this->type_map_.unbind (type_entry);
-  delete type_info;
+  std::unique_ptr<Type_Info> type_info_owner (type_info);
 }
 
 CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq *
@@ -187,8 +181,8 @@ list_types (CosTradingRepos::ServiceTypeRepository::SpecifiedServiceTypes const 
   }
 
   for (Service_Type_Map_Iterator itr (this->type_map_);
-       itr.done () == 0;
-       itr++)
+       ! itr.done ();
+       ++itr)
     {
       Type_Info* type_info = (*itr).int_id_;
       char const *type_name = (*itr).ext_id_.in ();
@@ -209,7 +203,7 @@ CosTradingRepos::ServiceTypeRepository::TypeStruct *
 TAO_Service_Type_Repository::
 describe_type (char const *name)
 {
-  if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  if (! TAO_Trader_Base::is_valid_identifier_name (name))
     {
       throw CosTrading::IllegalServiceType (name);
     }
@@ -255,7 +249,7 @@ CosTradingRepos::ServiceTypeRepository::TypeStruct *
 TAO_Service_Type_Repository::
 fully_describe_type (char const *name)
 {
-  if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  if (! TAO_Trader_Base::is_valid_identifier_name (name))
   {
     throw CosTrading::IllegalServiceType (name);
   }
@@ -298,7 +292,7 @@ void
 TAO_Service_Type_Repository::
 mask_type (char const *name)
 {
-  if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  if (! TAO_Trader_Base::is_valid_identifier_name (name))
   {
     throw CosTrading::IllegalServiceType (name);
   }
@@ -318,20 +312,20 @@ mask_type (char const *name)
   CORBA::Boolean &mask =
     type_entry->int_id_->type_struct_.masked;
 
-  if (mask == 1)
+  if (mask)
     {
       throw CosTradingRepos::ServiceTypeRepository::AlreadyMasked (name);
     }
   else
     {
-      mask = 1;
+      mask = true;
     }
 }
 
 void
 TAO_Service_Type_Repository::unmask_type (char const *name)
 {
-  if (TAO_Trader_Base::is_valid_identifier_name (name) == 0)
+  if (! TAO_Trader_Base::is_valid_identifier_name (name))
   {
     throw CosTrading::IllegalServiceType (name);
   }
@@ -340,7 +334,7 @@ TAO_Service_Type_Repository::unmask_type (char const *name)
 
   // Make sure the type exists.
   CORBA::String_var type_name (name);
-  Service_Type_Map::ENTRY* type_entry {};
+      Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) != -1)
   {
@@ -350,13 +344,13 @@ TAO_Service_Type_Repository::unmask_type (char const *name)
   // Make sure the type is masked.
   CORBA::Boolean &mask = type_entry->int_id_->type_struct_.masked;
 
-  if (mask == 0)
+  if (!mask)
     {
       throw CosTradingRepos::ServiceTypeRepository::NotMasked (name);
     }
   else
     {
-      mask = 0;
+      mask = false;
     }
 }
 
@@ -374,17 +368,10 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
   CORBA::ULong num_props {};
   CORBA::ULong const num_types = static_cast<CORBA::ULong> (service_type_queue.size ());
 
-  TAO_String_Queue::ITERATOR iterator (service_type_queue);
-
-  for (;
-       iterator.done () == 0;
-       iterator.advance ())
+  for (std::string const& next_type_name : service_type_queue)
     {
-      char** next_type_name = nullptr;
       Service_Type_Map::ENTRY* type_entry {};
-
-      iterator.next (next_type_name);
-      CORBA::String_var hash_key (const_cast<const char *> (*next_type_name));
+      CORBA::String_var hash_key (next_type_name.c_str ());
       this->type_map_.find (hash_key,
                             type_entry);
 
@@ -404,18 +391,13 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
 
   for (i = type_struct.props.length () - 1;
        i >= 0;
-       i--)
+       --i)
     props[prop_index++] = type_struct.props[i];
 
-  for (iterator.first ();
-       iterator.done () == 0;
-       iterator.advance ())
+  for (std::string const& next_type_name : service_type_queue)
     {
-      char** next_type_name = nullptr;
       Service_Type_Map::ENTRY* type_entry {};
-
-      iterator.next (next_type_name);
-      CORBA::String_var hash_key (const_cast<const char *> (*next_type_name));
+      CORBA::String_var hash_key (next_type_name.c_str ());
       this->type_map_.find (hash_key,
                             type_entry);
 
@@ -427,7 +409,7 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
 
           for (i = tstruct.props.length () - 1;
                i >= 0;
-               i--)
+               --i)
             props[prop_index++] = tstruct.props[i];
 
           super_types[type_index++] = hash_key.in ();
@@ -443,7 +425,7 @@ collect_inheritance_hierarchy (CosTradingRepos::ServiceTypeRepository::TypeStruc
   // Recurse for each super_type
   for (int i = type_struct.super_types.length () - 1;
        i >= 0;
-       i--)
+       --i)
     {
       Service_Type_Map::ENTRY* next_type_entry {};
       CORBA::String_var next_type_name (type_struct.super_types[i]);
@@ -455,7 +437,7 @@ collect_inheritance_hierarchy (CosTradingRepos::ServiceTypeRepository::TypeStruc
 
           char const *type_name =
             type_struct.super_types[i];
-          target.enqueue_tail (const_cast<char *> (type_name));
+          target.emplace_back (type_name);
 
           this->collect_inheritance_hierarchy (next_type_struct,
                                                target);
@@ -468,23 +450,20 @@ TAO_Service_Type_Repository::
 validate_properties (Prop_Map &prop_map,
                      CosTradingRepos::ServiceTypeRepository::PropStructSeq const &props)
 {
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < props.length ();
-       i++)
+       ++i)
     {
       char const *n = props[i].name;
-      if (TAO_Trader_Base::is_valid_property_name (n) == 0)
+      if (! TAO_Trader_Base::is_valid_property_name (n))
         {
           throw CosTrading::IllegalPropertyName (n);
         }
       else
         {
           CORBA::String_var prop_name (n);
-          CosTradingRepos::ServiceTypeRepository::PropStruct *prop_val =
-            const_cast<CosTradingRepos::ServiceTypeRepository::PropStruct *> (&props[i]);
-
           if (prop_map.bind (prop_name,
-                             prop_val) == 1)
+                             props[i]) == 1)
           {
             throw CosTrading::DuplicatePropertyName (n);
           }
@@ -497,14 +476,14 @@ TAO_Service_Type_Repository::
 validate_supertypes (Service_Type_Map &super_map,
                      CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq const &super_types)
 {
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < super_types.length ();
-       i++)
+       ++i)
     {
       char const *type =
         super_types[i];
 
-      if (TAO_Trader_Base::is_valid_identifier_name (type) == 0)
+      if (! TAO_Trader_Base::is_valid_identifier_name (type))
         {
           throw CosTrading::IllegalServiceType (type);
         }
@@ -538,9 +517,9 @@ validate_inheritance (Prop_Map &prop_map,
 {
   CORBA::ULong const num_super_types = super_types.length ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < num_super_types;
-       i++)
+       ++i)
     {
       Service_Type_Map::ENTRY* super_type_entry {};
       CORBA::String_var super_type (super_types[i]);
@@ -563,22 +542,22 @@ validate_inheritance (Prop_Map &prop_map,
 
       CORBA::ULong const num_props = super_props.length ();
 
-      for (CORBA::ULong j = 0;
+      for (CORBA::ULong j {};
            j < num_props;
-           j++)
+           ++j)
         {
           Prop_Map::ENTRY* existing_prop {};
           CORBA::String_var prop_name (super_props[j].name);
 
           if (prop_map.bind (prop_name,
-                             &super_props[j],
+                             super_props[j],
                              existing_prop) == 1)
             {
               // If already there, check that it is compatible with
               // properties of other types. Value Types have to be the
               // same.
               CosTradingRepos::ServiceTypeRepository::PropStruct const &property_in_map =
-                *existing_prop->int_id_;
+                existing_prop->int_id_;
 
               CORBA::TypeCode_ptr prop_type = property_in_map.value_type.in ();
               int compare {};
@@ -623,12 +602,12 @@ update_type_map (char const *name,
   // subtype.  we can use the super_types_map we have constructed.
 
   for (Service_Type_Map_Iterator super_map_iterator (super_map);
-       super_map_iterator.done () == 0;
-       super_map_iterator++)
+       ! super_map_iterator.done ();
+       ++super_map_iterator)
     {
       Type_Info *super_type_info =
         (*super_map_iterator).int_id_;
-      super_type_info->has_subtypes_ = 0;
+      super_type_info->has_subtypes_ = false;
     }
 
   // All parameters are valid, create an entry for this service type
@@ -636,29 +615,27 @@ update_type_map (char const *name,
   Type_Info* type {};
   ACE_NEW (type,
            Type_Info);
+  std::unique_ptr<Type_Info> type_owner (type);
 
   type->type_struct_.props = props;
   type->type_struct_.if_name = if_name;
   type->type_struct_.super_types = super_types;
   type->type_struct_.incarnation = this->incarnation_;
-  type->type_struct_.masked = 0;
-  type->has_subtypes_ = 0;
+  type->type_struct_.masked = false;
+  type->has_subtypes_ = false;
 
-  // Move the prop struct sequences and super type names from the in
-  // params to the internal storage.
-  /*
-  CORBA::ULong pslength = props.length ();
-  CosTradingRepos::ServiceTypeRepository::PropStructSeq* pstructs =
-    const_cast<CosTradingRepos::ServiceTypeRepository::PropStructSeq*> (&props);
-  CosTradingRepos::ServiceTypeRepository::PropStruct* psbuf =
-    pstructs->get_buffer (1);
-  type->type_struct_.props.replace (pslength,
-                                    pslength,
-                                    psbuf,
-                                    1);
-  */
   CORBA::String_var type_name (name);
-  this->type_map_.bind (type_name, type);
+  int const bind_result = this->type_map_.bind (type_name, type_owner.get ());
+  if (bind_result == -1)
+    {
+      throw CORBA::NO_MEMORY ();
+    }
+  else if (bind_result != 0)
+    {
+      throw CORBA::INTERNAL ();
+    }
+
+  type_owner.release ();
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

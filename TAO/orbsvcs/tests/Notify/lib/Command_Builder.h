@@ -21,6 +21,9 @@
 #include "ace/Hash_Map_Manager.h"
 #include "tao/ORB.h"
 
+#include <memory>
+#include <vector>
+
 class TAO_Notify_Tests_Command_Factory;
 class TAO_Notify_Tests_Command;
 
@@ -39,9 +42,11 @@ public:
   TAO_Notify_Tests_Command_Builder (TAO_Notify_Tests_Command_Builder &&) = delete;
   TAO_Notify_Tests_Command_Builder &operator=(TAO_Notify_Tests_Command_Builder &&) = delete;
 
-  /// = Service_Object virtual method overloads.
+  /// @name Service_Object virtual method overloads
+  /// @{
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
+  /// @}
 
   /// Register the factory against the name of the factory.
   void _register (ACE_CString command_factory_name, TAO_Notify_Tests_Command_Factory* command_factory);
@@ -50,11 +55,14 @@ public:
   void execute ();
 
 protected:
-  /// The starting command. each command executes the next one when done.
+  /// Non-owning pointer to the first command in the builder-owned chain.
   TAO_Notify_Tests_Command* start_command_ {};
 
-  /// Last command initialized.
+  /// Non-owning pointer to the last command in the builder-owned chain.
   TAO_Notify_Tests_Command* last_command_ {};
+
+  /// Own the commands linked through start_command_ and last_command_.
+  std::vector<std::unique_ptr<TAO_Notify_Tests_Command>> commands_;
 
   /// The factory map.
   ACE_Hash_Map_Manager <ACE_CString, TAO_Notify_Tests_Command_Factory*, TAO_SYNCH_MUTEX> factory_map_;

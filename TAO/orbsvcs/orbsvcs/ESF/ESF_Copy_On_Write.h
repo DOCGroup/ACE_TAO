@@ -33,6 +33,11 @@ public:
   /// The actual collection
   COLLECTION collection;
 
+  TAO_ESF_Copy_On_Write_Collection (TAO_ESF_Copy_On_Write_Collection const &) = delete;
+  TAO_ESF_Copy_On_Write_Collection (TAO_ESF_Copy_On_Write_Collection &&) = delete;
+  TAO_ESF_Copy_On_Write_Collection &operator= (TAO_ESF_Copy_On_Write_Collection const &) = delete;
+  TAO_ESF_Copy_On_Write_Collection &operator= (TAO_ESF_Copy_On_Write_Collection &&) = delete;
+
 private:
   /// The reference count
   CORBA::ULong refcount_;
@@ -55,6 +60,11 @@ public:
   TAO_ESF_Copy_On_Write_Read_Guard (ACE_LOCK &mutex,
                                     Collection *&collection);
   ~TAO_ESF_Copy_On_Write_Read_Guard ();
+
+  TAO_ESF_Copy_On_Write_Read_Guard (TAO_ESF_Copy_On_Write_Read_Guard const &) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard (TAO_ESF_Copy_On_Write_Read_Guard &&) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard &operator= (TAO_ESF_Copy_On_Write_Read_Guard const &) = delete;
+  TAO_ESF_Copy_On_Write_Read_Guard &operator= (TAO_ESF_Copy_On_Write_Read_Guard &&) = delete;
 
   Collection *collection;
 
@@ -79,7 +89,7 @@ public:
   TAO_ESF_Copy_On_Write_Write_Guard (ACE_SYNCH_MUTEX_T &mutex,
                                      ACE_SYNCH_CONDITION_T &cond,
                                      int &pending_writes,
-                                     int &writing_flag,
+                                     bool &writing_flag,
                                      Collection*& collection);
   ~TAO_ESF_Copy_On_Write_Write_Guard ();
   TAO_ESF_Copy_On_Write_Write_Guard (TAO_ESF_Copy_On_Write_Write_Guard const &) = delete;
@@ -93,7 +103,7 @@ private:
   ACE_SYNCH_MUTEX_T &mutex;
   ACE_SYNCH_CONDITION_T &cond;
   int &pending_writes;
-  int &writing_flag;
+  bool &writing_flag;
   Collection *&collection;
 };
 
@@ -119,13 +129,15 @@ public:
   TAO_ESF_Copy_On_Write &operator= (TAO_ESF_Copy_On_Write const &) = delete;
   TAO_ESF_Copy_On_Write &operator= (TAO_ESF_Copy_On_Write &&) = delete;
 
-  // = The TAO_ESF_Proxy methods
+  /// @name The TAO_ESF_Proxy methods
+  /// @{
   void for_each (TAO_ESF_Worker<PROXY> *worker) override;
   void connected (PROXY *proxy) override;
   void reconnected (PROXY *proxy) override;
   void disconnected (PROXY *proxy) override;
   void shutdown () override;
 
+  /// @}
 private:
   using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
 
@@ -140,7 +152,7 @@ private:
    * threads can use the collection simulatenously, but only one
    * change it.
    */
-  int writing_;
+  bool writing_ {};
 
   /// A condition variable to wait to synchronize multiple writers.
   ACE_SYNCH_CONDITION_T cond_;

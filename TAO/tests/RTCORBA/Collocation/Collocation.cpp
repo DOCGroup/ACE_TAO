@@ -6,6 +6,7 @@
 #include "testS.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
+
 #include <memory>
 
 RTCORBA::Priority default_thread_priority;
@@ -412,8 +413,8 @@ Server::Server (CORBA::ORB_ptr orb)
     stacksize_ (0),
     static_threads_ (1),
     dynamic_threads_ (0),
-    allow_request_buffering_ (0),
-    allow_borrowing_ (0),
+    allow_request_buffering_ (false),
+    allow_borrowing_ (false),
     max_buffered_requests_ (0),
     max_request_buffer_size_ (0)
 {
@@ -717,14 +718,14 @@ Server::start_testing ()
   Tests::ITERATOR iterator (this->tests_);
   while (!iterator.done ())
     {
-      Test_Object_And_Servant *test = 0;
-      iterator.next (test);
+      Test_Object_And_Servant *test_object_and_servant {};
+      iterator.next (test_object_and_servant);
 
-      setup_test_parameters (test,
+      setup_test_parameters (test_object_and_servant,
                              this->current_.in (),
                              this->orb_.in ());
 
-      test->object_->start ();
+      test_object_and_servant->object_->start ();
 
       iterator.advance ();
     }
@@ -846,15 +847,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.

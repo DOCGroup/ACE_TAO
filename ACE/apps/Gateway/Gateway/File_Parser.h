@@ -6,7 +6,10 @@
 #ifndef _FILE_PARSER
 #define _FILE_PARSER
 
+#include <memory>
+
 #include "ace/Basic_Types.h"
+#include "ace/OS_NS_stdio.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -40,8 +43,25 @@ public:
 template <class ENTRY>
 class File_Parser
 {
+  struct File_Deleter
+  {
+    void operator() (FILE *file) const
+    {
+      if (file != nullptr)
+        {
+          ACE_OS::fclose (file);
+        }
+    }
+  };
+
 public:
-  virtual ~File_Parser ();
+  File_Parser () = default;
+
+  virtual ~File_Parser () = default;
+  File_Parser (File_Parser const &) = delete;
+  File_Parser (File_Parser &&) = delete;
+  File_Parser &operator= (File_Parser const &) = delete;
+  File_Parser &operator= (File_Parser &&) = delete;
 
   // Open or close the configured input file.
   int open (ACE_TCHAR const filename[]);
@@ -77,8 +97,8 @@ protected:
   /// character.
   int skipline ();
 
-  /// Pointer to the file we're reading.
-  FILE *infile_;
+  /// Owns the file being read and closes it if the parser exits early.
+  std::unique_ptr<FILE, File_Deleter> infile_;
 };
 
 #include "File_Parser.cpp"

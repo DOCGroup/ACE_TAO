@@ -49,8 +49,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Filter
 public:
   TAO_EC_Filter ();
 
-  /// destructor...
-  virtual ~TAO_EC_Filter ();
+  virtual ~TAO_EC_Filter () = default;
 
   /// Obtain the parent of this filter.
   TAO_EC_Filter* parent () const;
@@ -136,7 +135,6 @@ public:
    * Obtain the QOS information for this filter, the default
    * implementation returns an invalid QOS.  Only the filters that
    * support scheduling information implement this method.
-   * @return Returns 0 on success and -1 on failure
    */
   virtual void get_qos_info (TAO_EC_QOS_Info& qos_info);
 
@@ -163,21 +161,22 @@ class TAO_RTEvent_Serv_Export TAO_EC_Null_Filter : public TAO_EC_Filter
 public:
   TAO_EC_Null_Filter ();
 
-  // = The TAO_EC_Filter methods, please check the documentation in
-  // TAO_EC_Filter.
-  virtual int filter (RtecEventComm::EventSet const& event,
-                      TAO_EC_QOS_Info& qos_info) override;
-  virtual int filter_nocopy (RtecEventComm::EventSet& event,
-                             TAO_EC_QOS_Info& qos_info) override;
-  virtual void push (RtecEventComm::EventSet const& event,
+  /// @name The TAO_EC_Filter methods
+  /// @{
+  int filter (RtecEventComm::EventSet const &event,
+              TAO_EC_QOS_Info& qos_info) override;
+  int filter_nocopy (RtecEventComm::EventSet& event,
                      TAO_EC_QOS_Info& qos_info) override;
-  virtual void push_nocopy (RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info) override;
-  virtual void clear () override;
-  virtual CORBA::ULong max_event_size () const override;
-  virtual int can_match (RtecEventComm::EventHeader const& header) const override;
-  virtual int add_dependencies (RtecEventComm::EventHeader const& header,
-                                TAO_EC_QOS_Info const &qos_info) override;
+  void push (RtecEventComm::EventSet const &event,
+             TAO_EC_QOS_Info& qos_info) override;
+  void push_nocopy (RtecEventComm::EventSet& event,
+                    TAO_EC_QOS_Info& qos_info) override;
+  void clear () override;
+  CORBA::ULong max_event_size () const override;
+  int can_match (RtecEventComm::EventHeader const &header) const override;
+  int add_dependencies (RtecEventComm::EventHeader const &header,
+                        TAO_EC_QOS_Info const &qos_info) override;
+  /// @}
 };
 
 // @@ Add more types of filters like:

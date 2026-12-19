@@ -1,14 +1,12 @@
 #include "AsyncAccessManager.h"
-#include <cstring>
 #include "ImR_Locator_i.h"
 #include "Locator_Repository.h"
 #include "UpdateableServerInfo.h"
+#include "utils.h"
 #include "orbsvcs/Log_Macros.h"
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
-static ACE_CString unique_prefix = "\001\002\003\004";
+#include <cstdlib>
+#include <cstring>
 
 AsyncAccessManager::AsyncAccessManager (UpdateableServerInfo &info,
                                         ImR_Locator_i &locator)
@@ -77,11 +75,11 @@ AsyncAccessManager::has_server (char const *s) const
 }
 
 void
-AsyncAccessManager::report (char const* operation) const
+AsyncAccessManager::report (char const *operation) const
 {
   const Server_Info* si = info_.operator->();
   ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) AsyncAccessManager(%@:%@)::%C - Server <%C> pid <%d> lastpid <%d> status <%C> running <%d> waiters <%d>\n"),
+                  ACE_TEXT ("(%P|%t) AsyncAccessManager(%@:%@)::%C - Server <%C> pid <%d> lastpid <%d> status <%C> running <%d> waiters <%B>\n"),
                   this, si, operation, info_->ping_id (), info_->pid, this->prev_pid_, status_name (this->status_), this->is_running(), this->rh_list_.size()));
 }
 
@@ -207,7 +205,7 @@ AsyncAccessManager::final_state (bool active)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) AsyncAccessManager(%@)::final_state - ")
-                      ACE_TEXT ("server <%C> active <%d> status <%C> waiters <%d>\n"),
+                      ACE_TEXT ("server <%C> active <%d> status <%C> waiters <%B>\n"),
                       this, info_->ping_id (), active, status_name (this->status_), this->rh_list_.size()));
     }
   bool const success = this->status_ == ImplementationRepository::AAM_SERVER_READY;
@@ -317,7 +315,7 @@ AsyncAccessManager::notify_waiters ()
       this->report ("notify_waiters");
     }
 
-  for (size_t i = 0; i < this->rh_list_.size(); i++)
+  for (size_t i {}; i < this->rh_list_.size(); ++i)
     {
       // Sending the IOR through to the response handler could trigger
       // an exception which we should catch here and log. This way when
@@ -554,14 +552,14 @@ AsyncAccessManager::notify_child_death (int pid)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) AsyncAccessManager(%@), notify_child_death, server <%C> pid <%d> status <%C> ")
-                      ACE_TEXT ("this info_.pid <%d> prev_pid <%d> waiter count <%d>\n"),
+                      ACE_TEXT ("this info_.pid <%d> prev_pid <%d> waiter count <%B>\n"),
                       this, info_->ping_id (), pid, status_name (status_),
                       this->info_->pid, this->prev_pid_, this->rh_list_.size()));
     }
   if (this->info_->pid == pid || this->prev_pid_ == pid)
     {
       if ((this->status_ == ImplementationRepository::AAM_WAIT_FOR_DEATH) &&
-          this->rh_list_.size() > 0)
+          !this->rh_list_.empty ())
         {
           // When we have successfully made another start request we just let the
           // waiters wait on the result of the new start request
@@ -790,7 +788,7 @@ AsyncAccessManager::send_start_request ()
       // so that we ignore an asynchronous child death which can happens after
       // we already restarted the server
       this->info_.edit()->pid = 0;
-      servername = unique_prefix + startup->key_name_;
+      servername = ImR_Utils::unique_prefix + startup->key_name_;
     }
 
   ainfo->activator->sendc_start_server (cb.in(),
@@ -870,9 +868,9 @@ ActivatorReceiver::start_server_excep (Messaging::ExceptionHolder *holder)
                           ACE_TEXT ("(%P|%t) ActivatorReceiver(%@)::start_server_excep, reason <%C>\n"),
                           this, ca.reason.in ()));
         }
-      if (ACE_OS::strstr (ca.reason.in(),"pid:") == ca.reason.in())
+      if (std::strstr (ca.reason.in (), "pid:") == ca.reason.in ())
         {
-          int const pid = ACE_OS::atoi (ca.reason.in()+4);
+          int const pid = std::atoi (ca.reason.in () + 4);
           this->aam_->activator_replied_start_running (true, pid);
         }
       else
@@ -911,10 +909,6 @@ void
 ActivatorReceiver::kill_server_excep (Messaging::ExceptionHolder * )
 {
 }
-
-
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
 
 AccessLiveListener::AccessLiveListener (char const *server,
                                         AsyncAccessManager *aam,

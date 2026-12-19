@@ -14,6 +14,8 @@
 # include "ace/OS_NS_wchar.h"
 #endif /* ACE_HAS_WCHAR */
 
+#include <cstring>
+
 #if defined (ACE_LACKS_MKTEMP) \
     || defined (ACE_LACKS_MKSTEMP) \
     || defined (ACE_LACKS_REALPATH)
@@ -26,7 +28,7 @@
 # include "ace/OS_NS_ctype.h"
 # include "ace/OS_NS_sys_time.h"
 # include "ace/OS_NS_Thread.h"
-# include "ace/Numeric_Limits.h"
+# include <limits>
 #endif  /* ACE_LACKS_MKSTEMP */
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -107,14 +109,15 @@ ACE_OS::getenvstrings ()
 ACE_TCHAR *
 ACE_OS::strenvdup (ACE_TCHAR const *str)
 {
-  ACE_TCHAR const * start = nullptr;
-  if ((start = ACE_OS::strchr (str, ACE_TEXT ('$'))) != nullptr)
+  ACE_TCHAR const * const start = ACE_OS::strchr (str, ACE_TEXT ('$'));
+  if (start != nullptr)
     {
-      ACE_TCHAR buf[ACE_DEFAULT_ARGV_BUFSIZ];
-      size_t var_len = ACE_OS::strcspn (&start[1],
+      size_t const var_len = ACE_OS::strcspn (start + 1,
         ACE_TEXT ("$~!#%^&*()-+=\\|/?,.;:'\"`[]{} \t\n\r"));
-      ACE_OS::strncpy (buf, &start[1], var_len);
-      buf[var_len++] = ACE_TEXT ('\0');
+      size_t const var_name_len = var_len + 1;
+      ACE_TCHAR *buf {};
+      ACE_NEW_RETURN (buf, ACE_TCHAR[var_name_len], nullptr);
+      ACE_OS::strsncpy (buf, start + 1, var_name_len);
 #  if defined (ACE_WIN32)
       // Always use the ACE_TCHAR for Windows.
       ACE_TCHAR *temp = ACE_OS::getenv (buf);
@@ -122,12 +125,34 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
       // Use char * for environment on non-Windows.
       char *temp = ACE_OS::getenv (ACE_TEXT_ALWAYS_CHAR (buf));
 #  endif /* ACE_WIN32 */
+      delete [] buf;
       size_t buf_len = ACE_OS::strlen (str) + 1;
       if (temp != nullptr)
-        buf_len += ACE_OS::strlen (temp) - var_len;
+      {
+        size_t const replacement_len = ACE_OS::strlen (temp);
+        if (replacement_len >= var_name_len)
+          {
+            size_t const extra_len = replacement_len - var_name_len;
+            if (extra_len > static_cast<size_t> (-1) - buf_len)
+              {
+                errno = ENOMEM;
+                return nullptr;
+              }
+            buf_len += extra_len;
+          }
+        else
+          {
+            buf_len -= var_name_len - replacement_len;
+          }
+      }
+      if (buf_len > static_cast<size_t> (-1) / sizeof (ACE_TCHAR))
+        {
+          errno = ENOMEM;
+          return nullptr;
+        }
       ACE_TCHAR *buf_p =
 #if defined (ACE_HAS_ALLOC_HOOKS)
-        static_cast<ACE_TCHAR *> (ACE_Allocator::instance()->malloc (buf_len * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (ACE_Allocator::instance ()->malloc (buf_len * sizeof (ACE_TCHAR)));
 #else
         static_cast<ACE_TCHAR *> (ACE_OS::malloc (buf_len * sizeof (ACE_TCHAR)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -139,7 +164,7 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
         }
       ACE_TCHAR * p = buf_p;
       size_t const len = static_cast<size_t> (start - str);
-      ACE_OS::strncpy (p, str, len);
+      std::memcpy (p, str, len * sizeof (ACE_TCHAR));
       p += len;
       if (temp != nullptr)
         {
@@ -151,11 +176,11 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
         }
       else
         {
-          ACE_OS::strncpy (p, start, var_len);
-          p += var_len;
+          std::memcpy (p, start, var_name_len * sizeof (ACE_TCHAR));
+          p += var_name_len;
           *p = ACE_TEXT ('\0');
         }
-      ACE_OS::strcpy (p, &start[var_len]);
+      ACE_OS::strcpy (p, start + var_name_len);
       return buf_p;
     }
   else
@@ -237,7 +262,7 @@ ACE_OS::itow_emulation (int value, wchar_t *string, int radix)
   if (value < 0 && radix == 10)
     {
       string[0] = '-';
-      b++;
+      ++b;
     }
 
   // Convert to base <radix>, but in reverse order
@@ -314,13 +339,17 @@ ACE_OS::mktemp (ACE_TCHAR *s)
 {
   ACE_OS_TRACE ("ACE_OS::mktemp");
   if (s == nullptr)
-    // check for null template string failed!
-    return nullptr;
+    {
+      // check for null template string failed!
+      return nullptr;
+    }
 
   ACE_TCHAR *xxxxxx = ACE_OS::strstr (s, ACE_TEXT ("XXXXXX"));
   if (xxxxxx == nullptr)
-    // the template string doesn't contain "XXXXXX"!
-    return s;
+    {
+      // the template string doesn't contain "XXXXXX"!
+      return s;
+    }
 
   // Find an unused filename for this process.  It is assumed
   // that the user will open the file immediately after
@@ -345,8 +374,10 @@ ACE_OS::mktemp (ACE_TCHAR *s)
         }
     }
   if (!found)
-    // maximum of 26 unique files per template, per process
-    xxxxxx[0] = ACE_TEXT ('\0');
+    {
+      // maximum of 26 unique files per template, per process
+      xxxxxx[0] = ACE_TEXT ('\0');
+    }
   return s;
 }
 #endif /* ACE_LACKS_MKTEMP && !ACE_DISABLE_MKTEMP */
@@ -470,7 +501,9 @@ ACE_OS::realpath (char const *file_name,
       if (start == dest) // Are we done?
         {
           if (dest - rpath > 1)
-            --dest; // Remove trailing separator if not at root
+            {
+              --dest; // Remove trailing separator if not at root
+            }
           break;
         }
       else if (dest - start == 1 && *start == '.')
@@ -481,8 +514,10 @@ ACE_OS::realpath (char const *file_name,
         {
           dest -= 3; // Remove "../"
           if (dest > rpath) // Remove the last path component if not at root
-            while (*--dest != '/')
-              ;
+            {
+              while (*--dest != '/')
+                ;
+            }
         }
 #  if !defined (ACE_LACKS_SYMLINKS)
       else
@@ -518,25 +553,27 @@ ACE_OS::realpath (char const *file_name,
 
               char link_buf[PATH_MAX];
 
-              ssize_t const link_len = ACE_OS::readlink (rpath, link_buf, PATH_MAX);
-              int tail_len = ACE_OS::strlen (file_name) + 1;
+              ssize_t const link_len = ACE_OS::readlink (rpath, link_buf, sizeof (link_buf));
+              size_t const tail_len = std::strlen (file_name) + 1;
 
-              // Check if there is room to expand link?
-              if (link_len + tail_len > PATH_MAX)
+              if (link_len < 0 || tail_len > sizeof (expand_buf) - static_cast<size_t> (link_len))
                 {
-                  errno = ENAMETOOLONG;
+                  int const error = link_len < 0 ? errno : ENAMETOOLONG;
                   if (resolved_name == nullptr)
+                    {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-                    ACE_Allocator::instance()->free (rpath);
+                      ACE_Allocator::instance()->free (rpath);
 #else
-                    ACE_OS::free (rpath);
+                      ACE_OS::free (rpath);
 #endif /* ACE_HAS_ALLOC_HOOKS */
+                    }
+                  errno = error;
                   return nullptr;
                 }
 
               // Move tail and prefix it with expanded link
-              ACE_OS::memmove (expand_buf + link_len, file_name, tail_len);
-              ACE_OS::memcpy (expand_buf, link_buf, link_len);
+              std::memmove (expand_buf + link_len, file_name, tail_len);
+              std::memcpy (expand_buf, link_buf, static_cast<size_t> (link_len));
 
               if (*link_buf == '/') // Absolute link?
                 {
@@ -578,11 +615,15 @@ ACE_OS::strtol_emulation (char const *nptr, char **endptr, int base)
   do {
     c = *s++;
   } while (ACE_OS::ace_isspace(c));
-  if (c == '-') {
-    neg = 1;
-    c = *s++;
-  } else if (c == '+')
-    c = *s++;
+  if (c == '-')
+    {
+      neg = 1;
+      c = *s++;
+    }
+  else if (c == '+')
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
     c == '0' && (*s == 'x' || *s == 'X'))
     {
@@ -636,19 +677,26 @@ ACE_OS::strtol_emulation (char const *nptr, char **endptr, int base)
       {
         any = -1;
       }
-    else {
-      any = 1;
-      acc *= base;
-      acc += c;
-    }
+    else
+      {
+        any = 1;
+        acc *= base;
+        acc += c;
+      }
   }
-  if (any < 0) {
-    acc = neg ? LONG_MIN : LONG_MAX;
-    errno = ERANGE;
-  } else if (neg)
-    acc = -acc;
+  if (any < 0)
+    {
+      acc = neg ? LONG_MIN : LONG_MAX;
+      errno = ERANGE;
+    }
+  else if (neg)
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
-    *endptr = any ? (char *)s - 1 : (char *)nptr;
+    {
+      *endptr = any ? (char *)s - 1 : (char *)nptr;
+    }
   return (acc);
 }
 #endif /* ACE_LACKS_STRTOL */
@@ -673,11 +721,15 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
   do {
     c = *s++;
   } while (ACE_OS::ace_isspace(c));
-  if (c == L'-') {
-    neg = 1;
-    c = *s++;
-  } else if (c == L'+')
-    c = *s++;
+  if (c == L'-')
+    {
+      neg = 1;
+      c = *s++;
+    }
+  else if (c == L'+')
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
     c == '0' && (*s == L'x' || *s == L'X'))
     {
@@ -717,19 +769,26 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
       {
         any = -1;
       }
-    else {
-      any = 1;
-      acc *= base;
-      acc += c;
-    }
+    else
+      {
+        any = 1;
+        acc *= base;
+        acc += c;
+      }
   }
-  if (any < 0) {
-    acc = neg ? LONG_MIN : LONG_MAX;
-    errno = ERANGE;
-  } else if (neg)
-    acc = -acc;
+  if (any < 0)
+    {
+      acc = neg ? LONG_MIN : LONG_MAX;
+      errno = ERANGE;
+    }
+  else if (neg)
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
-    *endptr = any ? (wchar_t *)s - 1 : (wchar_t *)nptr;
+    {
+      *endptr = any ? (wchar_t *)s - 1 : (wchar_t *)nptr;
+    }
   return (acc);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSTOL */
@@ -814,7 +873,9 @@ ACE_OS::strtoul_emulation (char const *nptr,
       acc = -acc;
     }
   if (endptr != 0)
-    *endptr = any ? (char *) s - 1 : (char *) nptr;
+    {
+      *endptr = any ? (char *) s - 1 : (char *) nptr;
+    }
   return (acc);
 }
 #endif /* ACE_LACKS_STRTOUL */
@@ -899,7 +960,9 @@ ACE_OS::wcstoul_emulation (const wchar_t *nptr,
       acc = -acc;
     }
   if (endptr != 0)
-    *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
+    {
+      *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
+    }
   return (acc);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSTOUL */
@@ -924,11 +987,15 @@ ACE_OS::strtoll_emulation (char const *nptr,
   do {
     c = *s++;
   } while (ACE_OS::ace_isspace(c));
-  if (c == '-') {
-    neg = 1;
-    c = *s++;
-  } else if (c == '+')
-    c = *s++;
+  if (c == '-')
+    {
+      neg = 1;
+      c = *s++;
+    }
+  else if (c == '+')
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
     c == '0' && (*s == 'x' || *s == 'X'))
     {
@@ -968,19 +1035,26 @@ ACE_OS::strtoll_emulation (char const *nptr,
       {
         any = -1;
       }
-    else {
-      any = 1;
-      acc *= base;
-      acc += c;
-    }
+    else
+      {
+        any = 1;
+        acc *= base;
+        acc += c;
+      }
   }
-  if (any < 0) {
-    acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
-    errno = ERANGE;
-  } else if (neg)
-    acc = -acc;
+  if (any < 0)
+    {
+      acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
+      errno = ERANGE;
+    }
+  else if (neg)
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
-    *endptr = any ? (char *)s - 1 : (char *)nptr;
+    {
+      *endptr = any ? (char *)s - 1 : (char *)nptr;
+    }
   return (acc);
 }
 #endif /* ACE_LACKS_STRTOLL */
@@ -1005,11 +1079,15 @@ ACE_OS::wcstoll_emulation (const wchar_t *nptr,
   do {
     c = *s++;
   } while (ACE_OS::ace_isspace(c));
-  if (c == L'-') {
-    neg = 1;
-    c = *s++;
-  } else if (c == L'+')
-    c = *s++;
+  if (c == L'-')
+    {
+      neg = 1;
+      c = *s++;
+    }
+  else if (c == L'+')
+    {
+      c = *s++;
+    }
   if ((base == 0 || base == 16) &&
     c == L'0' && (*s == L'x' || *s == L'X'))
     {
@@ -1049,19 +1127,26 @@ ACE_OS::wcstoll_emulation (const wchar_t *nptr,
       {
         any = -1;
       }
-    else {
-      any = 1;
-      acc *= base;
-      acc += c;
-    }
+    else
+      {
+        any = 1;
+        acc *= base;
+        acc += c;
+      }
   }
-  if (any < 0) {
-    acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
-    errno = ERANGE;
-  } else if (neg)
-    acc = -acc;
+  if (any < 0)
+    {
+      acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
+      errno = ERANGE;
+    }
+  else if (neg)
+    {
+      acc = -acc;
+    }
   if (endptr != 0)
-    *endptr = any ? (wchar_t *)s - 1 : (wchar_t *)nptr;
+    {
+      *endptr = any ? (wchar_t *)s - 1 : (wchar_t *)nptr;
+    }
   return (acc);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSTOLL */
@@ -1147,7 +1232,9 @@ ACE_OS::strtoull_emulation (char const *nptr,
       acc = -acc;
     }
   if (endptr != 0)
-    *endptr = any ? (char *) s - 1 : (char *) nptr;
+    {
+      *endptr = any ? (char *) s - 1 : (char *) nptr;
+    }
   return (acc);
 }
 #endif /* ACE_LACKS_STRTOULL */
@@ -1233,7 +1320,9 @@ ACE_OS::wcstoull_emulation (const wchar_t *nptr,
       acc = -acc;
     }
   if (endptr != 0)
-    *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
+    {
+      *endptr = any ? (wchar_t *) s - 1 : (wchar_t *) nptr;
+    }
   return (acc);
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSTOULL */
@@ -1287,13 +1376,8 @@ ACE_OS::mkstemp_emulation (ACE_TCHAR * s)
   // greatly slowing down this mkstemp() implementation.  It is more
   // practical to limit the search space to UTF-8 / ASCII characters
   // (i.e. 127 characters).
-  //
-  // Note that we can't make this constant static since the compiler
-  // may not inline the return value of ACE_Numeric_Limits::max(),
-  // meaning multiple threads could potentially initialize this value
-  // in parallel.
-  float const MAX_VAL =
-    static_cast<float> (ACE_Numeric_Limits<char>::max ());
+  constexpr float MAX_VAL =
+    static_cast<float> ((std::numeric_limits<char>::max) ());
 
   // Use high-order bits rather than low-order ones (e.g. rand() %
   // MAX_VAL).  See Numerical Recipes in C: The Art of Scientific
@@ -1375,19 +1459,23 @@ ACE_OS::getprogname_emulation ()
 void
 ACE_OS::setprogname_emulation (char const* progname)
 {
-  char const *p = ACE_OS::strrchr (progname, '/');
+  char const *p = std::strrchr (progname, '/');
   if (p != nullptr)
+    {
 #  if defined (ACE_INTEGRITY)
     __progname = const_cast<char*> (p + 1);
 #  else
     __progname = p + 1;
 #  endif
+    }
   else
+    {
 #  if defined (ACE_INTEGRITY)
     __progname = const_cast<char*> (progname);
 # else
     __progname = progname;
 # endif
+    }
 }
 #endif /* !ACE_HAS_SETPROGNAME */
 

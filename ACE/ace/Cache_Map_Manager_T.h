@@ -18,6 +18,8 @@
 #include "ace/Global_Macros.h"
 #include "ace/Pair_T.h"
 
+#include <utility>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Forward declaration.
@@ -54,12 +56,8 @@ template <class KEY, class VALUE, class CMAP_TYPE, class ITERATOR_IMPL, class RE
 class ACE_Cache_Map_Manager
 {
 public:
-  void operator= (
-    const ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMPL, CACHING_STRATEGY,
-      ATTRIBUTES> &) = delete;
-  ACE_Cache_Map_Manager (
-    const ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMPL, CACHING_STRATEGY,
-      ATTRIBUTES> &) = delete;
+  ACE_Cache_Map_Manager &operator= (ACE_Cache_Map_Manager const &) = delete;
+  ACE_Cache_Map_Manager (ACE_Cache_Map_Manager const &) = delete;
   /// @name Traits
   /// @{
   using key_type = KEY;
@@ -249,6 +247,8 @@ public:
   /// The actual value mapped to the key in the cache. The @c attributes
   /// are used by the strategy and is transparent to the cache user.
   using value_type = ACE_Reference_Pair<KEY, VALUE>;
+  /// @}
+
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
   /// @}
 
@@ -263,7 +263,10 @@ public:
   ACE_Cache_Map_Iterator <KEY, VALUE, IMPLEMENTATION,
                           CACHING_STRATEGY, ATTRIBUTES> &operator=
       (ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION,
-                                    CACHING_STRATEGY, ATTRIBUTES> const &rhs);
+                              CACHING_STRATEGY, ATTRIBUTES> const &rhs);
+
+  /// @name Iteration methods
+  /// @{
 
   /// @name Iteration methods
   /// @{
@@ -327,6 +330,8 @@ public:
   /// The actual value mapped to the key in the cache. The @c attributes
   /// are used by the strategy and is transparent to the cache user.
   using value_type = ACE_Reference_Pair<KEY, VALUE>;
+  /// @}
+
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
   /// @}
 
@@ -341,7 +346,10 @@ public:
   ACE_Cache_Map_Reverse_Iterator <KEY, VALUE, REVERSE_IMPLEMENTATION,
                                   CACHING_STRATEGY, ATTRIBUTES> &operator=
      (ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION,
-                                           CACHING_STRATEGY, ATTRIBUTES> const &rhs);
+                                     CACHING_STRATEGY, ATTRIBUTES> const &rhs);
+
+  /// @name Iteration methods
+  /// @{
 
   /// @name Iteration methods
   /// @{

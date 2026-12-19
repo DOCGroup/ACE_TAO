@@ -32,10 +32,8 @@ class TAO_Creation_Strategy : public ACE_Creation_Strategy<SVC_HANDLER>
 {
 public:
   TAO_Creation_Strategy () = delete;
-  /**
-   * Constructor.
-   */
-  TAO_Creation_Strategy (TAO_ORB_Core *orb_core);
+
+  explicit TAO_Creation_Strategy (TAO_ORB_Core *orb_core);
 
   /// Create a SVC_HANDLER  and set the ORB_Core pointer on it.
   int make_svc_handler (SVC_HANDLER *&sh) override;
@@ -57,7 +55,8 @@ class TAO_Concurrency_Strategy : public ACE_Concurrency_Strategy<SVC_HANDLER>
 {
 public:
   TAO_Concurrency_Strategy () = delete;
-  TAO_Concurrency_Strategy (TAO_ORB_Core *orb_core);
+
+  explicit TAO_Concurrency_Strategy (TAO_ORB_Core *orb_core);
 
   /**
    * Activates the Svc_Handler, and then if specified by the
@@ -76,7 +75,8 @@ class TAO_Accept_Strategy : public ACE_Accept_Strategy<SVC_HANDLER, ACE_PEER_ACC
 {
 public:
   TAO_Accept_Strategy () = delete;
-  TAO_Accept_Strategy (TAO_ORB_Core *orb_core);
+
+  explicit TAO_Accept_Strategy (TAO_ORB_Core *orb_core);
 
   /// Initialize @c peer_acceptor_ with @a local_addr.  If the
   /// process runs out of handles, purge some "old" connections.

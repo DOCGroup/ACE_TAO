@@ -90,7 +90,7 @@
 
 #include <INTEGRITY.h>
 
-typedef void (*__sighandler_t) (int);
+using __sighandler_t = void (*) (int);
 
 #ifdef ppc
 # define ACE_HAS_POWERPC_TIMER

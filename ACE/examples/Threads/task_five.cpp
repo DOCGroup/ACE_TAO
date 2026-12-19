@@ -11,6 +11,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 static constexpr int DEFAULT_TASKS = 100;
 static constexpr int DEFAULT_ITERATIONS = 10;
@@ -28,7 +29,7 @@ static size_t default_stack_size =
 class Test_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  Test_Task (ACE_Thread_Manager * = ACE_Thread_Manager::instance ());
+  explicit Test_Task (ACE_Thread_Manager * = ACE_Thread_Manager::instance ());
   ~Test_Task () override = default;
   Test_Task (Test_Task const &) = delete;
   Test_Task (Test_Task &&) = delete;
@@ -69,8 +70,10 @@ int
 Test_Task::svc ()
 {
   while (thr_mgr_->testcancel (ACE_OS::thr_self ()) == 0)
-    // Sleep for 350 msecs.
-    ACE_OS::sleep (ACE_Time_Value (0, 350000));
+    {
+      // Sleep for 350 msecs.
+      ACE_OS::sleep (ACE_Time_Value (0, 350000));
+    }
 
   return 0;
 }
@@ -102,10 +105,7 @@ work (ACE_Thread_Manager *thr_mgr,
   ACE_UNUSED_ARG (stack_size);
 
   int i;
-  Test_Task *task_array;
-
-  ACE_NEW (task_array,
-           Test_Task[n_tasks]);
+  std::unique_ptr<Test_Task[]> const task_array = std::make_unique<Test_Task[]> (n_tasks);
 
   ACE_DEBUG ((LM_DEBUG,
               "Opening Tasks, loop count = %d, error count = %d\n",
@@ -114,7 +114,7 @@ work (ACE_Thread_Manager *thr_mgr,
 
   for (i = 0;
        i < n_tasks;
-       i++)
+       ++i)
     {
       task_array[i].open ();
     }
@@ -126,7 +126,7 @@ work (ACE_Thread_Manager *thr_mgr,
               loop_count,
               error_count));
 
-  for (i = 0; i < n_tasks; i++)
+  for (i = 0; i < n_tasks; ++i)
     {
       task_array[i].shutdown ();
     }
@@ -138,15 +138,17 @@ work (ACE_Thread_Manager *thr_mgr,
 
   for (i = 0;
 
-       i < n_tasks; i++)
-    if (-1 == task_array[i].synch ())
-      {
-        ACE_ERROR ((LM_ERROR,
-                    "Error in synch! loop count = %d, error count = %d\n",
-                    loop_count,
-                    error_count));
-        error_count++;
-      }
+       i < n_tasks; ++i)
+    {
+      if (-1 == task_array[i].synch ())
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "Error in synch! loop count = %d, error count = %d\n",
+                      loop_count,
+                      error_count));
+          ++error_count;
+        }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "thr_mgr->wait ();! loop count = %d, error count = %d\n",
@@ -156,8 +158,7 @@ work (ACE_Thread_Manager *thr_mgr,
   // Wait for all the threads to finish.
   thr_mgr->wait ();
 
-  delete [] task_array;
-  loop_count++;
+  ++loop_count;
 }
 
 int
@@ -167,7 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int const n_tasks = argc > 2 ? ACE_OS::atoi (argv[2]) : DEFAULT_TASKS;
   u_int const iterations = argc > 3 ? ACE_OS::atoi (argv[3]) : DEFAULT_ITERATIONS;
 
-  for (u_int i = 0; i < iterations; i++)
+  for (u_int i = 0; i < iterations; ++i)
     {
       work (ACE_Thread_Manager::instance (),
             n_tasks,

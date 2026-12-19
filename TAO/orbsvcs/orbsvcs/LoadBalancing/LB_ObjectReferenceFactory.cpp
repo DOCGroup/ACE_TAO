@@ -1,11 +1,11 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/LoadBalancing/LB_ObjectReferenceFactory.h"
 #include "tao/debug.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_string.h"
 
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -28,22 +28,14 @@ TAO_LB_ObjectReferenceFactory::TAO_LB_ObjectReferenceFactory (
     table_ (TAO_LB_ORF_GROUP_TABLE_SIZE),
     fcids_ (),
     orb_ (CORBA::ORB::_duplicate (orb)),
-    lm_ (CosLoadBalancing::LoadManager::_duplicate (lm))
+    lm_ (CosLoadBalancing::LoadManager::_duplicate (lm)),
+    registered_members_ (repository_ids.length (), false)
 {
   // Claim ownership of the old ObjectReferenceFactory.
   CORBA::add_ref (old_orf);
 
   this->location_.length (1);
   this->location_[0].id = CORBA::string_dup (location);
-
-  CORBA::ULong const len = repository_ids.length ();
-  ACE_NEW (this->registered_members_,
-           CORBA::Boolean[len]);
-
-  ACE_ASSERT (this->registered_members_ != nullptr);
-  ACE_OS::memset (this->registered_members_,
-                  0,
-                  len * sizeof (CORBA::Boolean));
 }
 
 ::CORBA::ValueBase *
@@ -60,8 +52,8 @@ TAO_LB_ObjectReferenceFactory::~TAO_LB_ObjectReferenceFactory ()
   // "_var" object, meaning that will be done automatically.
   if (!CORBA::is_nil (this->lm_.in ()))
     {
-      const CORBA::ULong len = this->fcids_.size ();
-      for (CORBA::ULong i = 0; i < len; ++i)
+      fcid_list::size_type const len = this->fcids_.size ();
+      for (fcid_list::size_type i {}; i < len; ++i)
         {
           try
             {
@@ -77,8 +69,6 @@ TAO_LB_ObjectReferenceFactory::~TAO_LB_ObjectReferenceFactory ()
 
   // @todo De-register LoadAlert objects.
   // @todo De-register object group members.
-
-  delete [] this->registered_members_;
 }
 
 CORBA::Object_ptr
@@ -198,9 +188,12 @@ TAO_LB_ObjectReferenceFactory::find_object_group (
                                       criteria,
                                       fcid.out ());
 
-          CORBA::ULong const len = this->fcids_.size ();
-          this->fcids_.size (len + 1); // Incremental growth.  Yuck!
-          this->fcids_[len] = fcid;
+          fcid_list::size_type const next_fcid_index = this->fcids_.size ();
+          if (this->fcids_.size (next_fcid_index + 1) == -1)
+            {
+              throw CORBA::NO_MEMORY ();
+            }
+          this->fcids_[next_fcid_index] = fcid;
         }
       else
         {
@@ -213,9 +206,9 @@ TAO_LB_ObjectReferenceFactory::find_object_group (
           if (TAO_debug_level > 0)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          "TAO_LB_ObjectReferenceFactory::"
-                          "find_object_group - "
-                          "Couldn't bind object group reference.\n"));
+                              "TAO_LB_ObjectReferenceFactory::"
+                              "find_object_group - "
+                              "Couldn't bind object group reference.\n"));
             }
 
           throw CORBA::INTERNAL ();
@@ -224,7 +217,7 @@ TAO_LB_ObjectReferenceFactory::find_object_group (
       object_group = group._retn ();
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean

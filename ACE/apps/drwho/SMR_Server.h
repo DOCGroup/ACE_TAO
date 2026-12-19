@@ -11,8 +11,8 @@
 class SMR_Server : public SM_Server
 {
 public:
-  SMR_Server (short port_number);
-  ~SMR_Server () override;
+  explicit SMR_Server (short port_number);
+  ~SMR_Server () override = default;
 };
 
 #endif /* _SMR_SERVER_H */

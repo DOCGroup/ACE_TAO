@@ -6,6 +6,7 @@
 
 #include "test_config.h"
 #include "ace/Notification_Queue.h"
+
 #include <memory>
 
 #define TEST_LIST \
@@ -147,7 +148,8 @@ void purge_empty_queue(char const * test_name)
 
   Event_Handler eh1(1);
 
-  int const result = queue.purge_pending_notifications(std::addressof (eh1), ACE_Event_Handler::READ_MASK);
+  int const result = queue.purge_pending_notifications(std::addressof (eh1),
+                                                 ACE_Event_Handler::READ_MASK);
   TEST_ASSERT(result == 0, "purge of empty queue should return 0");
 }
 
@@ -158,12 +160,12 @@ void purge_with_no_matches(char const * test_name)
   Event_Handler eh1(1);
   Event_Handler eh2(2);
 
-  int result = queue.push_new_notification(
+  queue.push_new_notification(
       ACE_Notification_Buffer(std::addressof (eh1),
                               ACE_Event_Handler::READ_MASK));
 
-  result = queue.purge_pending_notifications(std::addressof (eh2),
-                                             ACE_Event_Handler::READ_MASK);
+  int result = queue.purge_pending_notifications(std::addressof (eh2),
+                                                  ACE_Event_Handler::READ_MASK);
   TEST_ASSERT(result == 0, "purge of eh2 should return 0");
 
   result = queue.purge_pending_notifications(std::addressof (eh1),
@@ -178,28 +180,28 @@ void purge_with_single_match(char const * test_name)
   Event_Handler eh1(1);
   Event_Handler eh2(2);
 
-  int result = queue.push_new_notification(
+  queue.push_new_notification(
       ACE_Notification_Buffer(std::addressof (eh1),
                               ACE_Event_Handler::READ_MASK |
                               ACE_Event_Handler::WRITE_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh1,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh1),
                               ACE_Event_Handler::WRITE_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh2,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh2),
                               ACE_Event_Handler::READ_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh2,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh2),
                               ACE_Event_Handler::WRITE_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh2,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh2),
                               ACE_Event_Handler::WRITE_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh2,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh2),
                               ACE_Event_Handler::WRITE_MASK));
 
-  result = queue.purge_pending_notifications(std::addressof (eh2),
-                                             ACE_Event_Handler::READ_MASK);
+  int result = queue.purge_pending_notifications(std::addressof (eh2),
+                                                  ACE_Event_Handler::READ_MASK);
   TEST_EQUAL(result, 1, "purge of eh2/READ should return 1");
 
   result = queue.purge_pending_notifications(std::addressof (eh1),
@@ -214,28 +216,28 @@ void purge_with_multiple_matches(char const * test_name)
   Event_Handler eh1(1);
   Event_Handler eh2(2);
 
-  int result = queue.push_new_notification(
+  queue.push_new_notification(
       ACE_Notification_Buffer(std::addressof (eh1),
                               ACE_Event_Handler::READ_MASK |
                               ACE_Event_Handler::WRITE_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh1,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh1),
                               ACE_Event_Handler::WRITE_MASK));
-  result = queue.push_new_notification(
+  queue.push_new_notification(
       ACE_Notification_Buffer(std::addressof (eh2),
                               ACE_Event_Handler::READ_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh2,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh2),
                               ACE_Event_Handler::WRITE_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh2,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh2),
                               ACE_Event_Handler::WRITE_MASK));
-  result = queue.push_new_notification(
-      ACE_Notification_Buffer(&eh2,
+  queue.push_new_notification(
+      ACE_Notification_Buffer(std::addressof (eh2),
                               ACE_Event_Handler::WRITE_MASK));
 
-  result = queue.purge_pending_notifications(std::addressof (eh2),
-                                             ACE_Event_Handler::WRITE_MASK);
+  int result = queue.purge_pending_notifications(std::addressof (eh2),
+                                                  ACE_Event_Handler::WRITE_MASK);
   TEST_EQUAL(result, 3, "purge of eh2/WRITE should return 3");
 
   result = queue.purge_pending_notifications(std::addressof (eh1),
@@ -277,7 +279,10 @@ void test_equal(int x, int y, char const * x_msg, char const * y_msg,
                 char const * error_message,
                 char const * test_name, char const * filename, int lineno)
 {
-  if (x == y) return;
+  if (x == y)
+  {
+    return;
+  }
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT("%C in (%C %C:%d) %C (%d) != %C (%d)\n"),
               error_message,
@@ -289,7 +294,10 @@ void test_equal(void * x, void * y, char const * x_msg, char const * y_msg,
                 char const * error_message,
                 char const * test_name, char const * filename, int lineno)
 {
-  if (x == y) return;
+  if (x == y)
+  {
+    return;
+  }
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT("%C in (%C %C:%d) %C (%@) != %C (%@)\n"),
               error_message,

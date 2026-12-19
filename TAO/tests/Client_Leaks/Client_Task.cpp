@@ -1,10 +1,9 @@
 #include "Client_Task.h"
 
 Client_Task::Client_Task (Test::Process_Factory_ptr process_factory,
-                          int iterations)
+                          int const iterations)
   : process_factory_ (Test::Process_Factory::_duplicate (process_factory))
   , iterations_ (iterations)
-  , successful_calls_ (0)
 {
 }
 
@@ -19,7 +18,7 @@ Client_Task::svc ()
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Starting client task\n"));
 
-  int successful_calls = 0;
+  int successful_call_count {};
 
   try
     {
@@ -31,7 +30,7 @@ Client_Task::svc ()
 
           if (retval != 0)
           {
-            successful_calls++;
+            ++successful_call_count;
           }
 
           if (i % 10 == 0)
@@ -50,7 +49,7 @@ Client_Task::svc ()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client task finished\n"));
 
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
-  this->successful_calls_ += successful_calls;
+  this->successful_calls_ += successful_call_count;
 
   return 0;
 }

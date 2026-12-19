@@ -42,9 +42,9 @@ pid_t timerTask (int initialDelay,
     return 0;
   }
 
-  while (1)
+  while (true)
     {
-      (*task) ();
+      task ();
       ACE_OS::sleep (interval);
     }
 

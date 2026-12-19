@@ -21,13 +21,19 @@
 #include "ace/Process_Semaphore.h"
 #include "ace/Process_Mutex.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class ACE_Export ACE_Reactive_MEM_IO : public ACE_MEM_SAP
 {
 public:
-  ACE_Reactive_MEM_IO ();
-  ~ACE_Reactive_MEM_IO () override;
+  ACE_Reactive_MEM_IO () = default;
+  ~ACE_Reactive_MEM_IO () override = default;
+  ACE_Reactive_MEM_IO (ACE_Reactive_MEM_IO const &) = delete;
+  ACE_Reactive_MEM_IO (ACE_Reactive_MEM_IO &&) = delete;
+  ACE_Reactive_MEM_IO &operator= (ACE_Reactive_MEM_IO const &) = delete;
+  ACE_Reactive_MEM_IO &operator= (ACE_Reactive_MEM_IO &&) = delete;
 
   /**
    * Initialize the MEM_SAP object.
@@ -63,17 +69,17 @@ class ACE_Export ACE_MT_MEM_IO : public ACE_MEM_SAP
 {
 public:
   /// Structure for a simple queue
-  typedef struct
+  struct MQ_Struct
   {
     ACE_MEM_SAP_Node::ACE_MEM_SAP_NODE_PTR head_;
     ACE_MEM_SAP_Node::ACE_MEM_SAP_NODE_PTR tail_;
-  } MQ_Struct;
+  };
 
   class Simple_Queue
   {
   public:
-    Simple_Queue ();
-    Simple_Queue (MQ_Struct *mq);
+    Simple_Queue () = default;
+    explicit Simple_Queue (MQ_Struct *mq);
 
     int init (MQ_Struct *mq, ACE_MEM_SAP::MALLOC_TYPE *malloc);
 
@@ -81,19 +87,20 @@ public:
 
     ACE_MEM_SAP_Node *read ();
   private:
+    /// Queue and allocator are owned by the shared-memory delivery strategy.
     MQ_Struct *mq_ {};
     ACE_MEM_SAP::MALLOC_TYPE *malloc_ {};
   };
 
-  typedef struct
+  struct Channel
   {
-    ACE_SYNCH_PROCESS_SEMAPHORE *sema_;
-    ACE_SYNCH_PROCESS_MUTEX *lock_;
+    std::unique_ptr<ACE_SYNCH_PROCESS_SEMAPHORE> sema_ {};
+    std::unique_ptr<ACE_SYNCH_PROCESS_MUTEX> lock_ {};
     Simple_Queue queue_;
-  } Channel;
+  };
 
-  ACE_MT_MEM_IO ();
-  ~ACE_MT_MEM_IO () override;
+  ACE_MT_MEM_IO () = default;
+  ~ACE_MT_MEM_IO () override = default;
   ACE_MT_MEM_IO (ACE_MT_MEM_IO const &) = delete;
   ACE_MT_MEM_IO (ACE_MT_MEM_IO &&) = delete;
   ACE_MT_MEM_IO &operator= (ACE_MT_MEM_IO const &) = delete;
@@ -160,8 +167,12 @@ private:
 class ACE_Export ACE_MEM_IO : public ACE_SOCK
 {
 public:
-  ACE_MEM_IO ();
-  ~ACE_MEM_IO ();
+  ACE_MEM_IO () = default;
+  ~ACE_MEM_IO () = default;
+  ACE_MEM_IO (ACE_MEM_IO const &) = delete;
+  ACE_MEM_IO (ACE_MEM_IO &&) = delete;
+  ACE_MEM_IO &operator= (ACE_MEM_IO const &) = delete;
+  ACE_MEM_IO &operator= (ACE_MEM_IO &&) = delete;
 
   using Signal_Strategy = enum
   {
@@ -271,7 +282,7 @@ private:
   ssize_t fetch_recv_buf (int flag, ACE_Time_Value const *timeout);
 
   /// Actual deliverying mechanism.
-  ACE_MEM_SAP *deliver_strategy_;
+  std::unique_ptr<ACE_MEM_SAP> deliver_strategy_ {};
 
   /// Buffer currently leased from the delivery strategy; release it through that strategy.
   ACE_MEM_SAP_Node *recv_buffer_ {};

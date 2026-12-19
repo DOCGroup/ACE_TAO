@@ -27,7 +27,8 @@ class XML_Saver : public Topology_Saver
 public:
   /// Construct an XML_Saver.
   /// Initialization is deferred to "open()"
-  XML_Saver (bool timestamp = true);
+  explicit XML_Saver (bool timestamp = true);
+
   ~XML_Saver () override;
   XML_Saver (XML_Saver const &) = delete;
   XML_Saver (XML_Saver &&) = delete;
@@ -40,14 +41,14 @@ public:
   /// \return true if successful
   bool open (ACE_TString const &file_name, size_t backup_count);
 
-  //////////////////////////////////
-  // Override Topology_Saver methods
-  // see Topology_Saver.h for doc
+  /// @name Topology_Saver operations
+  /// @{
   bool begin_object (CORBA::Long id, ACE_CString const &type, NVPList const &attrs, bool changed) override;
 
   void end_object (CORBA::Long id, ACE_CString const &type) override;
 
   void close () override;
+  /// @}
 
 private:
   void backup_file_name (ACE_TCHAR * file_path, size_t nfile);
@@ -59,7 +60,7 @@ private:
 
   /// the name of the output file
   ACE_TString base_name_;
-  size_t backup_count_;
+  size_t backup_count_ {1};
 
   /// true to enable timestamping
   bool timestamp_;

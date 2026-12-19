@@ -8,24 +8,28 @@
 class ServerApp
 {
   public:
-    ServerApp();
-    ~ServerApp();
     ServerApp (ServerApp const &) = delete;
     ServerApp (ServerApp &&) = delete;
     ServerApp & operator= (ServerApp const &) = delete;
     ServerApp & operator= (ServerApp &&) = delete;
+    ServerApp () = default;
+    ~ServerApp () = default;
 
-    int run(int argc, ACE_TCHAR* argv[]);
-
+    int run (int argc, ACE_TCHAR *argv[]);
 
   private:
     int parse_args (int argc, ACE_TCHAR *argv[]);
-    void usage_statement();
+    void usage_statement () const;
+
+    struct Options
+    {
+      ACE_TString ior_filename {ACE_TEXT ("foo")};
+      unsigned num_servants {1};
+      unsigned num_clients {1};
+    };
 
     ACE_TString exe_name_;
-    ACE_TString ior_filename_;
-    unsigned    num_servants_;
-    unsigned    num_clients_;
+    Options options_;
 };
 
 #endif

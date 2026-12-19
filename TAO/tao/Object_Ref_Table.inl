@@ -3,7 +3,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE
 TAO_Object_Ref_Table::TAO_Object_Ref_Table ()
   : table_ (TAO_DEFAULT_OBJECT_REF_TABLE_SIZE)
-  , lock_ ()
 {
 }
 

@@ -151,7 +151,7 @@ public:
                    int n) const;
 
 private:
-  ACE_HANDLE handles_[2];
+  ACE_HANDLE handles_[2] {ACE_INVALID_HANDLE, ACE_INVALID_HANDLE};
   int close_handle (int which);
 };
 

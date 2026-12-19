@@ -4,6 +4,10 @@
 
 #include "client.h"
 
+#include <memory>
+#include <new>
+#include <vector>
+
 Quoter_Task::Quoter_Task (int argc, ACE_TCHAR **argv)
   : argc_ (argc), argv_ (argv)
 {
@@ -23,58 +27,48 @@ Quoter_Task::svc ()
     }
 }
 
-Quoter_Client::Quoter_Client ()
-  : quoter_factory_key_ (0),
-    quoter_key_ (ACE_OS::strdup ("key0")),
-    shutdown_ (0),
-    quoter_var_ (Stock::Quoter::_nil ()),
-    useLifeCycleService_(0),  // use the Generic Factory
-    debug_level_ (1)
-{
-  // Nothing
-}
-
 // Parses the command line arguments and returns an error status.
 
 int
 Quoter_Client::parse_args ()
 {
-  ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("n:d:lx"));
+  ACE_Get_Opt get_opts (argc_, this->argv_.get (), ACE_TEXT("n:d:lx"));
   int opt;
   int exit_code {};
 
   while ((opt = get_opts ()) != -1)
-    switch (opt)
     {
-      case 'n':  // multiple threads
-        // ignore it, it was handled already
-        break;
-      case 'd':  // debug flag.
-        this->debug_level_ = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-      case 'l':
-        this->useLifeCycleService_ = 1;
-        break;
-      case 'x':
-        this->shutdown_ = 1;
-        break;
-      default:
-        exit_code = 1;
-        ACE_ERROR ((LM_ERROR,
-                    "%s: unknown arg, -%c\n",
-                    this->argv_[0], char(opt)));
-        ACE_FALLTHROUGH;
-      case '?':
-        ACE_DEBUG ((LM_DEBUG,
-                    "usage:  %s"
-                    " [-m]"
-                    " [-d] <debug level> - Set the debug level\n"
-                    " [-l]               - use the lifecycle service instead of the generic factory"
-                    " [-x]"
-                    "\n",
-                    this->argv_ [0]));
-        ACE_OS::exit (exit_code);
-  }
+      switch (opt)
+      {
+        case 'n':  // multiple threads
+          // ignore it, it was handled already
+          break;
+        case 'd':  // debug flag.
+          this->options_.debug_level = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+        case 'l':
+          this->options_.use_lifecycle_service = true;
+          break;
+        case 'x':
+          break;
+        default:
+          exit_code = 1;
+          ACE_ERROR ((LM_ERROR,
+                      "%s: unknown arg, -%c\n",
+                      this->argv_[0], static_cast<char> (opt)));
+          ACE_FALLTHROUGH;
+        case '?':
+          ACE_DEBUG ((LM_DEBUG,
+                      "usage:  %s"
+                      " [-m]"
+                      " [-d] <debug level> - Set the debug level\n"
+                      " [-l]               - use the lifecycle service instead of the generic factory"
+                      " [-x]"
+                      "\n",
+                      this->argv_ [0]));
+          ACE_OS::exit (exit_code);
+    }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -83,7 +77,7 @@ Quoter_Client::parse_args ()
 int
 Quoter_Client::run ()
 {
-  if (this->debug_level_ >= 1)
+  if (this->options_.debug_level >= 1)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "\nQuoter Example: Quoter_Client is running\n"));
@@ -95,7 +89,7 @@ Quoter_Client::run ()
       exception_message = "While using get_quote ()";
       CORBA::Long q = this->quoter_var_->get_quote ("ACE Hardware");
 
-      if (this->debug_level_ >= 1)
+      if (this->options_.debug_level >= 1)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: ACE Hardware = %i\n", q));
       }
@@ -127,7 +121,7 @@ Quoter_Client::run ()
                             -1);
         }
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Copied object.\n"));
       }
@@ -135,7 +129,7 @@ Quoter_Client::run ()
       exception_message = "While using get_quote () on copied object";
       q = copied_quoter_var->get_quote ("ACE Hardware");
 
-      if (this->debug_level_ >= 1)
+      if (this->options_.debug_level >= 1)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Copied object: ACE Hardware = %i\n", q));
       }
@@ -148,16 +142,6 @@ Quoter_Client::run ()
     }
 
   return 0;
-}
-
-Quoter_Client::~Quoter_Client ()
-{
-  // Free resources
-  // Close the ior files
-  if (this->quoter_factory_key_ != 0)
-    ACE_OS::free (this->quoter_factory_key_);
-  if (this->quoter_key_ != 0)
-    ACE_OS::free (this->quoter_key_);
 }
 
 int
@@ -182,7 +166,7 @@ Quoter_Client::init_naming_service ()
       CosNaming::NamingContext_var naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Have a proper reference to the Naming Service.\n"));
       }
@@ -192,7 +176,7 @@ Quoter_Client::init_naming_service ()
       quoterFactoryFinderName[0].id = CORBA::string_dup ("IDL_Quoter");
       quoterFactoryFinderName[1].id = CORBA::string_dup ("Quoter_Factory_Finder");
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Trying to resolve the Quoter Factory Finder!\n"));
       }
@@ -201,7 +185,7 @@ Quoter_Client::init_naming_service ()
       CORBA::Object_var factory_obj =
         naming_context->resolve (quoterFactoryFinderName);
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Resolved the Quoter Factory Finder!\n"));
       }
@@ -217,7 +201,7 @@ Quoter_Client::init_naming_service ()
                             -1);
         }
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Have a proper reference to the Quoter Factory Finder.\n"));
       }
@@ -225,7 +209,7 @@ Quoter_Client::init_naming_service ()
       // The name of the Quoter Generic Factory
       CosLifeCycle::Key factoryName (2);  // max = 2
 
-      if (this->useLifeCycleService_ == 1)
+      if (this->options_.use_lifecycle_service)
       {
         // use the LifeCycle Service
         factoryName.length(1);
@@ -239,36 +223,35 @@ Quoter_Client::init_naming_service ()
         factoryName[1].id = CORBA::string_dup ("Quoter_Generic_Factory");
       }
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Trying to get a reference of a factory.\n"));
       }
 
       // Find an appropriate factory over there.
       exception_message = "While finding factories";
-      CosLifeCycle::Factories *factories_ptr =
+      CosLifeCycle::Factories_var factories =
           factory_Finder_var_->find_factories (factoryName);
 
-      if (factories_ptr == 0)
+      if (factories.ptr () == nullptr)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Did not get a Generic Quoter Factory.\n"),
                             -1);
         }
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Got a proper reference of a factory.\n"));
       }
 
-
       // Get the first object reference to a factory.
       CORBA::Object_var quoter_FactoryObj_var;
 
-      if (factories_ptr->length () >= 1)
+      if (factories->length () >= 1)
         {
           // everything is ok, at least one factory is there
-          CosLifeCycle::Factory_ptr factory = (*factories_ptr)[0];
+          CosLifeCycle::Factory_ptr factory = (*factories)[0];
           quoter_FactoryObj_var = factory;
         }
       else
@@ -290,7 +273,7 @@ Quoter_Client::init_naming_service ()
                             -1);
         }
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Have a proper reference to the Quoter Factory.\n"));
       }
@@ -315,21 +298,21 @@ int
 Quoter_Client::init (int argc, ACE_TCHAR **argv)
 {
   this->argc_ = argc;
-  int i;
-
   // Make a copy of argv since ORB_init will change it.
-  this->argv_ = new ACE_TCHAR *[argc];
+  ACE_TCHAR **argv_copy {};
+  ACE_NEW_RETURN (argv_copy, ACE_TCHAR *[argc], -1);
+  this->argv_.reset (argv_copy);
 
-  for (i = 0; i < argc; i++)
-    {
+  for (int i = 0; i < argc; ++i)
+        {
       this->argv_[i] = argv[i];
-    }
+        }
 
   try
     {
       // Retrieve the ORB.
       this->orb_ = CORBA::ORB_init (this->argc_,
-                                    this->argv_,
+                                    this->argv_.get (),
                                     "internet");
 
       // Parse command line and verify parameters.
@@ -344,7 +327,7 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
         return naming_result;
       }
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Factory received OK\n"));
       }
@@ -368,7 +351,7 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
 
       this->quoter_var_ = Stock::Quoter::_narrow (quoterObject_var.in());
 
-      if (this->debug_level_ >= 2)
+      if (this->options_.debug_level >= 2)
       {
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Quoter Created\n"));
       }
@@ -394,31 +377,46 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  ACE_Thread_Manager thr_mgr;
-
-  int i;
   int threads = 1;
 
-  for (i = 0; i < argc; i++)
-    if (ACE_OS::strcmp (argv[i], ACE_TEXT("-n")) == 0)
-      threads = ACE_OS::atoi (argv[i + 1]);
+  for (int i = 0; i < argc; ++i)
+        {
+      if (argv[i] != nullptr && ACE_OS::strcmp (argv[i], ACE_TEXT("-n")) == 0)
+        {
+          if (i + 1 >= argc)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Missing thread count after -n\n"), -1);
+          }
+          threads = ACE_OS::atoi (argv[i + 1]);
+        }
+        }
 
-  Quoter_Task **clients = new Quoter_Task*[threads];
+  if (threads <= 0)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR, "Thread count must be positive\n"), -1);
+  }
 
-  for (i = 0; i < threads; i++)
-    clients[i] = new Quoter_Task (argc, argv);
+  std::vector<std::unique_ptr<Quoter_Task>> clients;
+  try
+    {
+      clients.reserve (threads);
+      for (int i = 0; i < threads; ++i)
+    {
+          clients.emplace_back (std::make_unique<Quoter_Task> (argc, argv));
+    }
+    }
+  catch (std::bad_alloc const&)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Unable to allocate Quoter client tasks\n"), -1);
+    }
 
-
-  for (i = 0; i < threads; i++)
-    clients[i]->activate (THR_BOUND | THR_SCHED_FIFO, 1, 0,
-                          ACE_DEFAULT_THREAD_PRIORITY);
+  for (std::unique_ptr<Quoter_Task> const& client : clients)
+    {
+      client->activate (THR_BOUND | THR_SCHED_FIFO, 1, 0,
+                        ACE_DEFAULT_THREAD_PRIORITY);
+    }
 
   int const result = ACE_Thread_Manager::instance ()->wait ();
-
-  for (i = 0; i < threads; i++)
-    delete clients[i];
-
-  delete [] clients;
 
   return result;
 }

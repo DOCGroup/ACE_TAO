@@ -25,21 +25,21 @@
 
 #include "test_config.h"
 #include "ace/Get_Opt.h"
-#include "ace/Vector_T.h"
 #include "ace/SOCK_Dgram_Mcast.h"
 #include "ace/ACE.h"
 #include "ace/Reactor.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Task.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/SString.h"
 #include "ace/Signal.h"
 #include <algorithm>
+#include <cstring>
 #include <memory>
+#include <vector>
 
 #if defined (ACE_HAS_IP_MULTICAST) && defined (ACE_HAS_THREADS)
 
@@ -269,7 +269,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
           break;
         case 'n':
           {
-            int const n = ACE_OS::atoi (getopt.opt_arg ());
+            const int n = ACE_OS::atoi (getopt.opt_arg ());
             // I'm assuming 0 means unlimited, so just use whatever the
             // user provides.
             if (IP_MAX_MEMBERSHIPS == 0)
@@ -373,6 +373,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
         default:
           if (ACE_OS::strcmp (argv[getopt.opt_ind () - 1], ACE_TEXT ("-?")) != 0
               && getopt.opt_opt () != 'h')
+          {
             // Don't allow unknown options.
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT (" Found an unknown option (%c) ")
@@ -380,6 +381,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
                         getopt.opt_opt ()));
                         // getopt.last_option ())); //readd with "%s" when
                         // last_option() is available.
+          }
           help = 1;
           retval = -1;
           break;
@@ -389,6 +391,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
   if (retval == -1)
     {
       if (help)
+      {
         // print usage here
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("usage: %s [options]\n")
@@ -420,6 +423,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("  -h/?         --help                 ")
                     ACE_TEXT ("show this message\n"),
                     argv[0]));
+      }
 
       return -1;
     }
@@ -461,7 +465,7 @@ MCT_Config::dump () const
   // Note that this call to get_host_addr is the non-reentrant
   // version, but it's okay for us.
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\tgroups_start_ = %s:%d\n"),
+              ACE_TEXT ("\tgroups_start_ = %C:%d\n"),
               this->group_start_.get_host_addr (),
               this->group_start_.get_port_number ()));
 
@@ -502,14 +506,14 @@ private:
   ACE_SOCK_Dgram_Mcast mcast_;
 
   // List of groups we've joined
-  ACE_Vector<ACE_CString*> address_vec_;
+  std::vector<ACE_CString> address_vec_;
 
   // Flag used to set the 'finished' flag when the last event handler
   // gets removed from the reactor.
-  static ACE_Atomic_Op<ACE_SYNCH_MUTEX, long> active_handlers_;
+  static std::atomic<long> active_handlers_;
 };
 
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, long> MCT_Event_Handler::active_handlers_ = 0;
+std::atomic<long> MCT_Event_Handler::active_handlers_ {0};
 
 MCT_Event_Handler::MCT_Event_Handler (ACE_SOCK_Dgram_Mcast::options options)
   : mcast_ (options)
@@ -521,12 +525,6 @@ MCT_Event_Handler::MCT_Event_Handler (ACE_SOCK_Dgram_Mcast::options options)
 
 MCT_Event_Handler::~MCT_Event_Handler ()
 {
-  size_t size = this->address_vec_.size ();
-  for (size_t i = 0; i < size; ++i)
-    {
-      delete this->address_vec_[i];
-      this->address_vec_[i] = 0;
-    }
   mcast_.close ();
 }
 
@@ -539,11 +537,9 @@ MCT_Event_Handler::mcast ()
 int
 MCT_Event_Handler::find (char const *buf)
 {
-  size_t const size = this->address_vec_.size ();
-  size_t i = 0;
-  for (i = 0; i < size; ++i)
+  for (ACE_CString const &address : this->address_vec_)
     {
-      if (ACE_OS::strcasecmp (buf, this->address_vec_[i]->c_str ()) == 0)
+      if (ACE_OS::strcasecmp (buf, address.c_str ()) == 0)
       {
         return 0;
       }
@@ -552,10 +548,10 @@ MCT_Event_Handler::find (char const *buf)
   // Not found, so output message we received along with a list of groups
   // we've joined for debugging.
   ACE_CString local;
-  for (i = 0; i < size; ++i)
+  for (ACE_CString const &address : this->address_vec_)
     {
       local += "\t";
-      local += this->address_vec_[i]->c_str ();
+      local += address.c_str ();
       local += "\n";
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C not in:\n%C"),
@@ -584,9 +580,7 @@ MCT_Event_Handler::join (ACE_INET_Addr const &mcast_addr,
   }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Joined %C\n"), buf));
 
-  ACE_CString *str = nullptr;
-  ACE_NEW_RETURN (str, ACE_CString (buf), -1);
-  this->address_vec_.push_back (str);
+  this->address_vec_.emplace_back (buf);
   return 0;
 }
 
@@ -597,15 +591,14 @@ MCT_Event_Handler::leave (ACE_INET_Addr const &mcast_addr,
   if (this->mcast_.leave (mcast_addr, net_if) == 0)
     {
       char buf[MAX_STRING_SIZE];
-      size_t size = this->address_vec_.size ();
-      for (size_t i = 0; i < size; ++i)
+      for (ACE_CString &address : this->address_vec_)
         {
           ACE_OS::snprintf (buf, MAX_STRING_SIZE, "%s/%d",
                            mcast_addr.get_host_addr (),
                            mcast_addr.get_port_number ());
-          if (ACE_OS::strcasecmp (buf, this->address_vec_[i]->c_str ()) == 0)
+          if (ACE_OS::strcasecmp (buf, address.c_str ()) == 0)
             {
-              this->address_vec_[i]->set ("");
+              address.set ("");
               break;
             }
         }
@@ -630,7 +623,7 @@ MCT_Event_Handler::handle_input (ACE_HANDLE /*handle*/)
     }
 
   // Zero length buffer means we are done.
-  if (ACE_OS::strlen (buf) == 0)
+  if (buf[0] == '\0')
   {
     return -1;
   }
@@ -677,7 +670,7 @@ MCT_Event_Handler::get_handle () const
 int
 MCT_Event_Handler::loopback (bool on_off)
 {
-  char const loopback_on = on_off ? 1 : 0;
+  const char loopback_on = on_off ? 1 : 0;
   return this->mcast_.set_option (IP_MULTICAST_LOOP, loopback_on);
 }
 
@@ -1027,7 +1020,7 @@ run_main (int argc, ACE_TCHAR *argv[])
           if (errno == ETIME)
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
+                        ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
                         max_wait.msec ()));
           }
           else

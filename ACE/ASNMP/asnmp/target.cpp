@@ -21,8 +21,8 @@
   =====================================================================*/
 
 #include "asnmp/target.h"
+#include <cstdio>
 #include <memory>
-#include "ace/OS_NS_stdio.h"
 
 u_long SnmpTarget::default_timeout_ = DEF_TIMEOUT;
 int SnmpTarget::default_retries_ = DEF_RETRIES;
@@ -32,12 +32,9 @@ snmp_version SnmpTarget::default_version_ = version1;
 OctetStr UdpTarget::default_rd_community_(READ_COMM_STR);
 OctetStr UdpTarget::default_wr_community_(WRITE_COMM_STR);
 
-//----------------------------------------------------------------------
-//--------[ Abstract SnmpTarget Member Functions ]----------------------
-//----------------------------------------------------------------------
-SnmpTarget::SnmpTarget():
-  validity_(0), timeout_(default_timeout_), retries_(default_retries_),
-  max_pdu_size_ (default_max_pdu_size_), version_ (default_version_)
+SnmpTarget::SnmpTarget ()
+  : timeout_ (default_timeout_), retries_ (default_retries_),
+    max_pdu_size_ (default_max_pdu_size_), version_ (default_version_)
 {
 }
 
@@ -50,47 +47,46 @@ int SnmpTarget::valid () const
 /// Allow destruction of derived classes.
 SnmpTarget::~SnmpTarget() = default;
 
-// set the timeout
-void SnmpTarget::set_timeout( const u_long t)
+/// Set the timeout.
+void SnmpTarget::set_timeout (u_long t)
 {
   timeout_ = t;
 }
 
 /// Set the class-wide default timeout.
-void SnmpTarget::set_default_timeout( const u_long t)
+void SnmpTarget::set_default_timeout (u_long t)
 {
   default_timeout_ = t;
 }
 
 /// Set the retry value.
-void SnmpTarget::set_retry( const int r)
+void SnmpTarget::set_retry (int r)
 {
   retries_ = r;
 }
 
 /// Set the class-wide default retry count.
-void SnmpTarget::set_default_retry( const int r)
+void SnmpTarget::set_default_retry (int r)
 {
   default_retries_ = r;
 }
 
-void SnmpTarget:: set_max_pdu_size(const u_long max_pdu_sz)
+void SnmpTarget::set_max_pdu_size (u_long max_pdu_sz)
 {
   max_pdu_size_ = max_pdu_sz;
 }
 
-
-void SnmpTarget::set_default_max_pdu_size(const u_long max_pdu_sz)
+void SnmpTarget::set_default_max_pdu_size (u_long max_pdu_sz)
 {
   default_max_pdu_size_ = max_pdu_sz;
 }
 
-void SnmpTarget::set_version( const snmp_version v)
+void SnmpTarget::set_version (snmp_version v)
 {
   version_ = v;
 }
 
-void SnmpTarget::set_default_version( const snmp_version v)
+void SnmpTarget::set_default_version (snmp_version v)
 {
   default_version_ = v;
 }
@@ -147,12 +143,12 @@ bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs)
 {
   if (lhs.timeout_ != rhs.timeout_)
   {
-     return false;
+    return false;
   }
 
   if (lhs.retries_ != rhs.retries_)
   {
-     return false;
+    return false;
   }
 
   if (lhs.max_pdu_size_ != rhs.max_pdu_size_)
@@ -168,37 +164,27 @@ bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs)
   return true;
 }
 
-
-//----------------------------------------------------------------------
-//--------[ IpTarget Member Functions ]----------------------------------
-//----------------------------------------------------------------------
-
-
-//---------[ UdpTarget::UdpTarget() ]----------------------------------
-
 UdpTarget::UdpTarget ()
+  : read_community_ (default_rd_community_),
+    write_community_ (default_wr_community_)
 {
-  validity_ = 0;
-  read_community_ = default_rd_community_; // assign by init fails
-  write_community_ = default_wr_community_;
 }
 
-UdpTarget::UdpTarget(UdpAddress const& udp) : udp_address_(udp)
+UdpTarget::UdpTarget (UdpAddress const &udp)
+  : read_community_ (default_rd_community_),
+    write_community_ (default_wr_community_),
+    udp_address_ (udp)
 {
-  if (udp_address_.valid())
-    validity_ = 1;
-  read_community_ = default_rd_community_;
-  write_community_ = default_wr_community_;
+  validity_ = udp_address_.valid () != 0;
 }
 
 // - copy constructor can be synthesised by compiler
 
 UdpTarget::~UdpTarget() = default;
 
-//-----------[ UdpTarget::clone() ]--------------------------------
 SnmpTarget *UdpTarget::clone () const
 {
-  return (SnmpTarget *) new UdpTarget(*this);
+  return new UdpTarget (*this);
 }
 
 void UdpTarget::set_default_read_community (OctetStr const &rd_community)
@@ -238,17 +224,13 @@ void UdpTarget::set_write_community (OctetStr const &write_community_oct)
 void UdpTarget::get_address (UdpAddress &address) const
 {
   address = udp_address_;
-  return;
 }
 
 // Set the address.
 int UdpTarget::set_address (UdpAddress &udp_address)
 {
   udp_address_ = udp_address;
-  if ( udp_address_.valid())
-    validity_ = 1;
-  else
-    validity_ = 0;
+  validity_ = udp_address_.valid () != 0;
 
   return validity_;
 }
@@ -258,11 +240,11 @@ UdpTarget &UdpTarget::operator= (UdpTarget const &lhs)
 {
   if (this == std::addressof (lhs))
   {
-     return *this;
+    return *this;
   }
 
   // assign base part
-  *((SnmpTarget *) this) = *((SnmpTarget *)&lhs);
+  SnmpTarget::operator= (lhs);
 
   udp_address_ = lhs.udp_address_;
   read_community_ = lhs.read_community_;
@@ -274,11 +256,11 @@ UdpTarget &UdpTarget::operator= (UdpTarget const &lhs)
 
 char const *UdpTarget::to_string ()
 {
-  ACE_OS::sprintf(output_buffer_,"UdpTarget: [ valid: %d addr: %s rd: %s wr: %s \
-                  ver: %d, timeout: %d, retries: %d max_pdu_size: %d]",
-                  valid(), udp_address_.to_string(), read_community_.to_string(),
-                  write_community_.to_string(), version_, (int) timeout_,
-                  retries_, max_pdu_size_);
+  std::sprintf (output_buffer_,
+                "UdpTarget: [ valid: %d addr: %s rd: %s wr: %s ver: %d, timeout: %lu, "
+                "retries: %d max_pdu_size: %u]",
+                valid (), udp_address_.to_string (), read_community_.to_string (),
+                write_community_.to_string (), version_, timeout_, retries_, max_pdu_size_);
 
   return output_buffer_;
 }
@@ -288,10 +270,14 @@ bool operator== (UdpTarget const &lhs, UdpTarget const &rhs)
 {
   // need to compare all the members of a UdpTarget
   if ( lhs.read_community_ != rhs.read_community_)
+  {
     return false;  // !=
+  }
 
   if ( lhs.write_community_ != rhs.write_community_)
+  {
     return false;  // !=
+  }
 
   if ( lhs.udp_address_ != rhs.udp_address_)
   {

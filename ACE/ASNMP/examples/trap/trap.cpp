@@ -36,100 +36,111 @@
 class trapapp
 {
 public:
+  trapapp (trapapp const &) = delete;
   trapapp (trapapp &&) = delete;
   trapapp &operator= (trapapp const &) = delete;
   trapapp &operator= (trapapp &&) = delete;
-  trapapp(int argc, char **argv); // process command line args
-  int valid() const;             // verify transaction can proceed
-  int run();                     //  issue transaction
+  trapapp (int argc, char **argv); // process command line args
+  bool valid () const;            // verify transaction can proceed
+  int run ();                     // issue transaction
   static void usage ();           // operator help message
 
 private:
-  trapapp(trapapp const&);
-
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
   Oid oid_;
   OctetStr community_;
   Snmp snmp_;
   UdpTarget target_;
-  int valid_;
+  bool valid_ {};
 };
 
 // main entry point
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Argv_Type_Converter atc (argc, argv);
-  trapapp get (atc.get_argc (), atc.get_ASCII_argv ());
-  if (get.valid())
-     return get.run();
-  else
-    trapapp::usage ();
-  return 1;
+  trapapp app (atc.get_argc (), atc.get_ASCII_argv ());
+  if (!app.valid ())
+    {
+      trapapp::usage ();
+      return 1;
+    }
+  return app.run ();
 }
 
-int trapapp::valid() const
+bool trapapp::valid () const
 {
- return valid_;
+  return this->valid_;
 }
-trapapp::trapapp(int argc, char *argv[]): valid_(0)
+trapapp::trapapp (int argc, char **argv)
 {
-   Oid def_ent_oid("1.3.6.1.2.1.1.1.2.0.1");      // def enterprise oid
-   Oid ent, trap; // user specified values
+   Oid const def_ent_oid ("1.3.6.1.2.1.1.1.2.0.1"); // default enterprise OID
+   Oid ent {}, trap {}; // user-specified values
 
-   if ( argc < 2)  // hostname mandatory
-     return;
+   if (argc < 2) // hostname mandatory
+     {
+       return;
+     }
 
-   address_ = argv[argc - 1];
-   if ( !address_.valid()) {
-      cout << "ERROR: Invalid IPv4 address or DNS hostname: " \
-     << argv[argc] << "\n";
-      return;
-   }
+   address_ = UdpAddress (argv[argc - 1]);
+   if (!address_.valid ())
+     {
+       cout << "ERROR: Invalid IPv4 address or DNS hostname: "
+            << argv[argc - 1] << "\n";
+       return;
+     }
 
    ACE_Argv_Type_Converter to_tchar (argc, argv);
    ACE_Get_Opt get_opt (argc,
                         to_tchar.get_TCHAR_argv (),
                         ACE_TEXT ("c:e:t:"));
-   for (int c; (c = get_opt ()) != -1; )
-     switch (c)
+   for (int option = get_opt (); option != -1; option = get_opt ())
+     {
+       switch (option)
        {
        case 'c': // community string
-         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
+         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
          target_.set_read_community (community_);
          break;
 
        case 'e': // trap oid to send
-         ent = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
+         ent = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
          break;
 
        case 't': // trap oid
-         trap = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
-         break;;
+         trap = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
+         break;
 
        default:
          break;
        }
+     }
 
    if (ent.valid ())
-      pdu_.set_notify_enterprise (ent); // set up the enterprise of the trap
+     {
+       pdu_.set_notify_enterprise (ent); // set up the enterprise of the trap
+     }
    else
      {
        pdu_.set_notify_enterprise (def_ent_oid);
      }
 
-  if (trap.valid ())
-     pdu_.set_notify_id (trap); // set the id of the trap
-  else
-     pdu_.set_notify_id (coldStart); // set the id of the trap
+   if (trap.valid ())
+     {
+       pdu_.set_notify_id (trap); // set the id of the trap
+     }
+   else
+     {
+       pdu_.set_notify_id (coldStart); // set the id of the trap
+     }
 
-  Oid detail_oid("1.3.6.1.4.1.11.2.16.2");
-  OctetStr detail_value("SNMP++ Trap Send Test");
-  Vb vb (detail_oid, detail_value);
-  pdu_ += vb;
+   Oid const detail_oid ("1.3.6.1.4.1.11.2.16.2");
+   OctetStr const detail_value ("SNMP++ Trap Send Test");
+   Vb vb (detail_oid, detail_value);
+   pdu_ += vb;
 
-  pdu_.get_notify_id (oid_); // store for later use
-  valid_ = 1;
+   pdu_.get_notify_id (oid_); // store for later use
+   this->valid_ = true;
 }
 
 void trapapp::usage ()
@@ -137,10 +148,8 @@ void trapapp::usage ()
   cout << "Usage:\n";
   cout << "trap [options] dotted-quad | DNSName[:port]\n";
   cout << "      -c Community_name, default is 'public'\n";
-  cout << "      -r N  retries default is N = 1 retry\n";
-  cout << "      -t N  timeout in seconds default is 1 second" << endl;
   cout << "      -e oid  enterprise oid default is 1.3.6.1.2.1.1.1.2.0.1\n";
-  cout << "      -O oid  trap id default is coldStart 1.3.6.1.6.3.1.1.5.1\n";
+  cout << "      -t oid  trap id default is coldStart 1.3.6.1.6.3.1.1.5.1" << endl;
 }
 
 int trapapp::run ()
@@ -157,12 +166,12 @@ int trapapp::run ()
    }
    target_.set_address (address_); // make a target using the address
 
-   //-------[ issue the request, blocked mode ]-----------------------------
-   cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
-       " TRAP GENERATOR SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
-   target_.get_address(address_); // target updates port used
+   // Issue the request in blocked mode.
+   cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version () + 1)
+        << " TRAP GENERATOR SAMPLE PROGRAM \nOID: " << oid_.to_string () << "\n";
+   target_.get_address (address_); // target updates port used
    int rc {};
-   char const * const name = address_.resolve_hostname(rc);
+   char const * const name = address_.resolve_hostname (rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -176,7 +185,7 @@ int trapapp::run ()
      cout << "Trap was written to network...\n";
    }
    else {
-    char const * const ptr = snmp_.error_string();
+    char const * const ptr = snmp_.error_string ();
     cout << "ASNMP:ERROR: trap command failed reason: " << ptr << endl;
   }
 

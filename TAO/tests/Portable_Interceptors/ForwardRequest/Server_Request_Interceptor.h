@@ -53,7 +53,7 @@ class Server_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Server_Request_Interceptor ();
+  Server_Request_Interceptor () = default;
   Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
   Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;
   Server_Request_Interceptor & operator = (Server_Request_Interceptor const &) = delete;
@@ -86,19 +86,18 @@ public:
 
   void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  void send_other (
-      PortableInterceptor::ServerRequestInfo_ptr ri) override;
-  //@}
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
+  /// @}
 
 protected:
-  ~Server_Request_Interceptor () override;
+  ~Server_Request_Interceptor () override = default;
 
 private:
   /// The number of requests intercepted by this interceptor.
   CORBA::ULong request_count_ {};
 
   /// References to the two objects used in this test.
-  CORBA::Object_ptr obj_[2];
+  CORBA::Object_var obj_[2];
 };
 
 #if defined(_MSC_VER)

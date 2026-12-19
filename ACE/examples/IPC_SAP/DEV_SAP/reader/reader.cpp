@@ -28,11 +28,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Try to read default parameters
   if (read_dev.control (ACE_TTY_IO::GETPARAMS, &myparams) == -1)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT("GETPARAMS is not supported\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("GETPARAMS is not supported\n")));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT("GETPARAMS is supported\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("GETPARAMS is supported\n")));
     }
 
   myparams.baudrate = 19200;
@@ -50,24 +50,25 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Read till character 'q'.
   for (char readback = 'x'; readback != 'q'; )
     {
-      ssize_t const bytes_read = read_dev.recv ((void *) &readback, 1);
+      ssize_t const bytes_read =
+        read_dev.recv (&readback, 1);
 
       if (bytes_read == 1)
       {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("read: %c\n"),
-                      readback));
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("read: %c\n"),
+                    readback));
       }
       else if (bytes_read == 0)
       {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("timeout!\n")));
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("timeout!\n")));
       }
       else if (bytes_read == -1)
       {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p  recv\n"),
-                             argv[1]), 1);
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("%p  recv\n"),
+                           argv[1]), 1);
       }
     }
 

@@ -11,8 +11,8 @@
 #define _CM_CLIENT_H
 
 #include "Comm_Manager.h"
-#include "ace/Time_Value.h"
 #include "ace/Handle_Set.h"
+#include "ace/Time_Value.h"
 
 /**
  * @class CM_Client
@@ -23,7 +23,7 @@
 class CM_Client : public Comm_Manager
 {
 public:
-  CM_Client ();
+  CM_Client () = default;
   ~CM_Client () override;
 
   int mux (char *packet, int &packet_length) override = 0;
@@ -33,7 +33,7 @@ public:
   int send () override;
 
 private:
-  ACE_Handle_Set read_fd_;
+  ACE_Handle_Set read_handles_ {};
   ACE_Time_Value time_out_ {};
   ACE_Time_Value *top_ {};
 };

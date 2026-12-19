@@ -44,7 +44,7 @@ class TAO_PortableGroup_Export TAO_UIPMC_Profile : public TAO_Profile
 {
 public:
   /// The object key delimiter that UIPMC uses or expects.
-  static const char object_key_delimiter_;
+  static constexpr char object_key_delimiter_ = '/';
   char object_key_delimiter () const override;
 
   /// Return the char string prefix.
@@ -52,12 +52,17 @@ public:
 
   /// Profile constructor, default. Used when the profile contents
   /// are not yet known or when it is being decoded from an IOR.
-  TAO_UIPMC_Profile (TAO_ORB_Core *orb_core);
+  explicit TAO_UIPMC_Profile (TAO_ORB_Core *orb_core);
 
   /// Profile constructor, same as above except the object_key has
   /// already been marshaled.
   TAO_UIPMC_Profile (ACE_INET_Addr const &addr,
                      TAO_ORB_Core *orb_core);
+
+  TAO_UIPMC_Profile (TAO_UIPMC_Profile const &) = delete;
+  TAO_UIPMC_Profile (TAO_UIPMC_Profile &&) = delete;
+  TAO_UIPMC_Profile &operator= (TAO_UIPMC_Profile const &) = delete;
+  TAO_UIPMC_Profile &operator= (TAO_UIPMC_Profile &&) = delete;
 
   /// Destructor is to be called only through _decr_refcnt.
   ~TAO_UIPMC_Profile () override = default;
@@ -122,7 +127,7 @@ private:
   IOP::TaggedProfile tagged_profile_;
 
   /// Group component version.
-  GIOP::Version component_version_;
+  GIOP::Version component_version_ {1, 0};
 
   /// Group Domain ID.
   ACE_CString group_domain_id_;

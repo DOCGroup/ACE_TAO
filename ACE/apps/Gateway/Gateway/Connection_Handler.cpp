@@ -1,6 +1,5 @@
 #define ACE_BUILD_SVC_DLL
 
-#include "ace/OS_NS_string.h"
 #include "Event_Channel.h"
 #include "Concrete_Connection_Handlers.h"
 
@@ -45,13 +44,10 @@ Connection_Handler::total_bytes (size_t bytes)
 Connection_Handler::Connection_Handler (Connection_Config_Info const &pci)
   : local_addr_ (pci.local_port_),
     connection_id_ (pci.connection_id_),
-    total_bytes_ (0),
-    state_ (Connection_Handler::IDLE),
-    timeout_ (1),
     max_timeout_ (pci.max_retry_timeout_),
     event_channel_ (pci.event_channel_)
 {
-  if (ACE_OS::strlen (pci.host_) > 0)
+  if (pci.host_[0] != '\0')
     {
       this->remote_addr_.set (pci.remote_port_, pci.host_);
     }
@@ -133,7 +129,7 @@ Connection_Handler::handle_timeout (ACE_Time_Value const &,
                                     void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) attempting to reconnect Connection_Handler %d with timeout = %d\n",
+              "(%t) attempting to reconnect Connection_Handler %d with timeout = %Ld\n",
               this->connection_id (),
               this->timeout_));
 
@@ -149,7 +145,7 @@ int
 Connection_Handler::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) shutting down %s Connection_Handler %d on handle %H\n",
+              "(%t) shutting down %C Connection_Handler %d on handle %H\n",
               this->connection_role () == 'C' ? "Consumer" : "Supplier",
               this->connection_id (),
               this->get_handle ()));
@@ -180,7 +176,7 @@ Connection_Handler::state () const
 int
 Connection_Handler::open (void *)
 {
-  ACE_DEBUG ((LM_DEBUG, "(%t) %s Connection_Handler's handle = %H\n",
+  ACE_DEBUG ((LM_DEBUG, "(%t) %C Connection_Handler's handle = %H\n",
               this->connection_role () == 'C' ? "Consumer" : "Supplier",
               this->peer ().get_handle ()));
 
@@ -215,7 +211,7 @@ Connection_Handler::remote_addr () const
 }
 
 void
-Connection_Handler::remote_addr (ACE_INET_Addr &ra)
+Connection_Handler::remote_addr (ACE_INET_Addr const &ra)
 {
   this->remote_addr_ = ra;
 }
@@ -227,7 +223,7 @@ Connection_Handler::local_addr () const
 }
 
 void
-Connection_Handler::local_addr (ACE_INET_Addr &la)
+Connection_Handler::local_addr (ACE_INET_Addr const &la)
 {
   this->local_addr_ = la;
 }

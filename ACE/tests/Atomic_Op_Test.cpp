@@ -28,7 +28,7 @@ template <typename T>
 class Exchange_Tester : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-  Exchange_Tester (unsigned int thr_count);
+  explicit Exchange_Tester (unsigned int thr_count);
   int result () const;
 
 private:
@@ -154,10 +154,10 @@ int test (ACE_TCHAR const * type, int iterations)
   diff = ACE_OS::gettimeofday ();
   for (i = 0; i < iterations; ++i)
     {
-      foo--;
-      foo--;
-      foo--;
-      foo--;
+      --foo;
+      --foo;
+      --foo;
+      --foo;
     }
   diff = ACE_OS::gettimeofday () - diff;
   diff.to_usec (usec);
@@ -173,10 +173,10 @@ int test (ACE_TCHAR const * type, int iterations)
   diff = ACE_OS::gettimeofday ();
   for (i = 0; i < iterations; ++i)
     {
-      foo++;
-      foo++;
-      foo++;
-      foo++;
+      ++foo;
+      ++foo;
+      ++foo;
+      ++foo;
     }
   diff = ACE_OS::gettimeofday () - diff;
   diff.to_usec (usec);
@@ -275,10 +275,22 @@ int test (ACE_TCHAR const * type, int iterations)
   diff = ACE_OS::gettimeofday ();
   for (i = 0; i < iterations; ++i)
     {
-      if (foo != true) ++retval;
-      if (foo == false) ++retval;
-      if (foo != true) ++retval;
-      if (foo == false) ++retval;
+      if (foo != true)
+      {
+        ++retval;
+      }
+      if (foo == false)
+      {
+        ++retval;
+      }
+      if (foo != true)
+      {
+        ++retval;
+      }
+      if (foo == false)
+      {
+        ++retval;
+      }
     }
   diff = ACE_OS::gettimeofday () - diff;
   diff.to_usec (usec);

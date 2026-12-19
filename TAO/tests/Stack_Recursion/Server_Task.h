@@ -15,7 +15,7 @@ class Server_Task : public ACE_Task_Base
 {
 public:
   Server_Task (CORBA::ORB_ptr orb,
-               Sender const *ptr,
+               Sender const *sender,
                ACE_Thread_Manager *thr_mgr);
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
@@ -30,7 +30,7 @@ private:
   CORBA::ORB_var orb_;
 
   /// The sender pointer
-  Sender const *sender_;
+  Sender const *const sender_;
 };
 
 #include /**/ "ace/post.h"

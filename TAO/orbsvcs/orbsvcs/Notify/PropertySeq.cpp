@@ -15,7 +15,7 @@ TAO_Notify_PropertySeq::init (CosNotification::PropertySeq const& prop_seq)
 {
   ACE_CString name;
 
-  for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
+  for (CORBA::ULong i {}; i < prop_seq.length (); ++i)
     {
       name = prop_seq[i].name.in ();
 
@@ -37,7 +37,7 @@ TAO_Notify_PropertySeq::populate (CosNotification::PropertySeq_var& prop_seq) co
   int index = prop_seq->length ();
   prop_seq->length (static_cast<CORBA::ULong> (index + this->property_map_.current_size ()));
 
-  for (PROPERTY_MAP::ENTRY *entry = nullptr;
+  for (PROPERTY_MAP::ENTRY *entry {};
        iterator.next (entry) != 0;
        iterator.advance (), ++index)
     {

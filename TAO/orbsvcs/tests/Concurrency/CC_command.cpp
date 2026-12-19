@@ -5,7 +5,6 @@
  */
 
 #include "CC_command.h"
-#include <cstring>
 #include "CC_test_utils.h"
 #include "CC_naming_service.h"
 #include "ace/ACE.h"
@@ -15,6 +14,10 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
+
+#include <utility>
+#include <memory>
 
 CC_Command::~CC_Command() = default;
 
@@ -46,7 +49,7 @@ CC_Command::GetLockSet (char const* lock_set_name)
       else
         {
           // No lock set name was given. Use the global lock set.
-          if(cc_lockset_.in()==nullptr)
+          if(cc_lockset_.in() == nullptr)
             {
               throw CORBA::UNKNOWN ();
             }
@@ -64,24 +67,14 @@ CC_Command::GetLockSet (char const* lock_set_name)
   return ccls_ret;
 }
 
-CORBA::Exception *CC_Command::excep_ = 0;
+CORBA::Exception *CC_Command::excep_ {};
 
-CosConcurrencyControl::LockSet_var CC_Command::cc_lockset_(nullptr);
+CosConcurrencyControl::LockSet_var CC_Command::cc_lockset_ (nullptr);
 
 CC_Start_Cmd::CC_Start_Cmd (char const* config_file_name)
-  : cfg_name_ (ACE_OS::strdup (config_file_name))
+  : cfg_name_ (config_file_name)
 {
   //  printf("CC_Start_Cmd::CC_Start_Cmd: config: %s\n", config_file_name);
-}
-
-CC_Start_Cmd::~CC_Start_Cmd()
-{
-  // cfg_name_ is allocated in the lexer with strdup
-  if (cfg_name_)
-    {
-      ACE_OS::free(cfg_name_);
-      cfg_name_ = 0;
-    }
 }
 
 int CC_Start_Cmd::execute()
@@ -94,37 +87,27 @@ int CC_Start_Cmd::execute()
       return 0; // CC_FAIL
     }
 
-  ACE_OS::printf ("Executing start command (script file: %s)\n", cfg_name_);
+  ACE_OS::printf ("Executing start command (script file: %s)\n", cfg_name_.c_str ());
 
   ACE_Process new_process;
   ACE_Process_Options options;
-  ACE_TString const cfg_name(ACE_TEXT_CHAR_TO_TCHAR(cfg_name_));
+  ACE_TString const cfg_name (ACE_TEXT_CHAR_TO_TCHAR (cfg_name_.c_str ()));
   ACE_TCHAR const *const argv[] = {ACE_TEXT("./CC_client"), ACE_TEXT("-c"), cfg_name.c_str(), nullptr};
   options.command_line(argv);
 
   if(new_process.spawn(options) == -1)
     {
       ACE_ERROR_RETURN((LM_ERROR, "Creation of process failed: ./CC_client -c %C\n",
-                        cfg_name_), 0);
+                        cfg_name_.c_str ()), 0);
     }
   return 1; // CC_SUCCESS
 }
 
 CC_CreateLockSet_Cmd::CC_CreateLockSet_Cmd (char const* lock_set_name)
-  : name_ (ACE_OS::strdup (lock_set_name))
+  : name_ (lock_set_name)
 {
   //  printf("CC_CreateLockSet_Cmd::CC_CreateLockSet_Cmd: lock set: %s\n",
   //         lock_set_name);
-}
-
-CC_CreateLockSet_Cmd::~CC_CreateLockSet_Cmd()
-{
-  // name_ is allocated in the lexer with strdup
-  if(name_)
-    {
-      ACE_OS::free(name_);
-      name_ = 0;
-    }
 }
 
 int CC_CreateLockSet_Cmd::execute()
@@ -137,13 +120,13 @@ int CC_CreateLockSet_Cmd::execute()
       return 0; // CC_FAIL
     }
 
-  ACE_OS::printf("Executing create command (lock set: %s)\n", name_);
+  ACE_OS::printf ("Executing create command (lock set: %s)\n", name_.c_str ());
 
   try
     {
       CosConcurrencyControl::LockSet_ptr lock_set =
         CC_TestUtils::create_lock_set();
-      if(ACE_OS::strcmp(name_,"")!=0)// Do not bind an empty name
+      if (!name_.empty ()) // Do not bind an empty name
         {
           CC_naming_service::Instance()->bind_name (name_,
                                                    lock_set);
@@ -163,16 +146,11 @@ int CC_CreateLockSet_Cmd::execute()
 }
 
 CC_Lock_Cmd::CC_Lock_Cmd (char const* lock_set_name, CosConcurrencyControl::lock_mode mode)
-  : name_ (ACE_OS::strdup (lock_set_name)),
+  : name_ (lock_set_name),
     mode_(mode)
 {
   //  printf("CC_Lock_Cmd::CC_Lock_Cmd: lock set: %s, mode: %s\n",
   //         lock_set_name, CC_TestUtils::get_lock_mode_name(mode));
-}
-
-CC_Lock_Cmd::~CC_Lock_Cmd()
-{
-  ACE_OS::free (this->name_);
 }
 
 int CC_Lock_Cmd::execute()
@@ -186,12 +164,12 @@ int CC_Lock_Cmd::execute()
     }
 
   ACE_OS::printf("Executing lock command (lock set: %s, mode: %s)\n",
-                 name_, CC_TestUtils::get_lock_mode_name(mode_));
+                 name_.c_str (), CC_TestUtils::get_lock_mode_name(mode_));
 
   try
     {
       CosConcurrencyControl::LockSet_var ccls =
-        GetLockSet(name_);
+        GetLockSet (name_.c_str ());
       ccls->lock (mode_);
     }
   catch (CORBA::Exception const & ex)
@@ -203,16 +181,11 @@ int CC_Lock_Cmd::execute()
 }
 
 CC_UnLock_Cmd::CC_UnLock_Cmd (char const* lock_set_name, CosConcurrencyControl::lock_mode mode)
-  : name_ (ACE_OS::strdup (lock_set_name)),
+  : name_ (lock_set_name),
     mode_ (mode)
 {
   //  printf("CC_UnLock_Cmd::CC_UnLock_Cmd: lock set: %s, mode: %s\n",
   //         lock_set_name, CC_TestUtils::get_lock_mode_name(mode));
-}
-
-CC_UnLock_Cmd::~CC_UnLock_Cmd()
-{
-  ACE_OS::free (this->name_);
 }
 
 int CC_UnLock_Cmd::execute()
@@ -226,11 +199,11 @@ int CC_UnLock_Cmd::execute()
     }
 
   ACE_OS::printf("Executing unlock command (lock set: %s, mode: %s)\n",
-                 name_, CC_TestUtils::get_lock_mode_name(mode_));
+                 name_.c_str (), CC_TestUtils::get_lock_mode_name(mode_));
 
   try
     {
-      CosConcurrencyControl::LockSet_var ccls = GetLockSet(name_);
+      CosConcurrencyControl::LockSet_var ccls = GetLockSet (name_.c_str ());
 
       ccls->unlock (mode_);
     }
@@ -243,16 +216,11 @@ int CC_UnLock_Cmd::execute()
 }
 
 CC_TryLock_Cmd::CC_TryLock_Cmd (char const* lock_set_name, CosConcurrencyControl::lock_mode mode)
-  : name_ (ACE_OS::strdup (lock_set_name)),
+  : name_ (lock_set_name),
     mode_ (mode)
 {
   //  printf("CC_TryLock_Cmd::CC_TryLock_Cmd: lock set: %s, mode %s\n",
   //         lock_set_name, CC_TestUtils::get_lock_mode_name(mode));
-}
-
-CC_TryLock_Cmd::~CC_TryLock_Cmd()
-{
-  ACE_OS::free (this->name_);
 }
 
 int CC_TryLock_Cmd::execute()
@@ -266,13 +234,13 @@ int CC_TryLock_Cmd::execute()
     }
 
   ACE_OS::printf("Executing try_lock command (lock set: %s, mode: %s)\n",
-                 name_, CC_TestUtils::get_lock_mode_name(mode_));
+                 name_.c_str (), CC_TestUtils::get_lock_mode_name(mode_));
 
   CORBA::Boolean lock_not_held;
 
   try
     {
-      CosConcurrencyControl::LockSet_var ccls = GetLockSet(name_);
+      CosConcurrencyControl::LockSet_var ccls = GetLockSet (name_.c_str ());
 
       lock_not_held = ccls->try_lock (mode_);
 
@@ -302,7 +270,7 @@ CC_ChangeMode_Cmd::
     CC_ChangeMode_Cmd (char const* lock_set_name,
                        CosConcurrencyControl::lock_mode held_mode,
                        CosConcurrencyControl::lock_mode new_mode)
-  : name_(ACE_OS::strdup (lock_set_name)),
+  : name_ (lock_set_name),
     held_mode_ (held_mode),
     new_mode_ (new_mode)
 {
@@ -310,11 +278,6 @@ CC_ChangeMode_Cmd::
   //         lock_set_name,
   //         CC_TestUtils::get_lock_mode_name(held_mode),
   //         CC_TestUtils::get_lock_mode_name(new_mode));
-}
-
-CC_ChangeMode_Cmd::~CC_ChangeMode_Cmd()
-{
-  ACE_OS::strdup (this->name_);
 }
 
 int CC_ChangeMode_Cmd::execute()
@@ -328,12 +291,12 @@ int CC_ChangeMode_Cmd::execute()
     }
 
   ACE_OS::printf("Executing change_mode command (lock set: %s, held_mode: %s, new_mode: %s)\n",
-                 name_, CC_TestUtils::get_lock_mode_name(held_mode_),
+                 name_.c_str (), CC_TestUtils::get_lock_mode_name(held_mode_),
                  CC_TestUtils::get_lock_mode_name(new_mode_));
 
   try
     {
-      CosConcurrencyControl::LockSet_var ccls = GetLockSet(name_);
+      CosConcurrencyControl::LockSet_var ccls = GetLockSet (name_.c_str ());
 
       ccls->change_mode (held_mode_, new_mode_);
     }
@@ -346,10 +309,6 @@ int CC_ChangeMode_Cmd::execute()
 
 CC_Sleep_Cmd::CC_Sleep_Cmd(int seconds)
   : time_ (seconds)
-{
-}
-
-CC_Sleep_Cmd::~CC_Sleep_Cmd()
 {
 }
 
@@ -374,10 +333,6 @@ CC_Repeat_Cmd::CC_Repeat_Cmd(int times)
 {
 }
 
-CC_Repeat_Cmd::~CC_Repeat_Cmd()
-{
-}
-
 int CC_Repeat_Cmd::execute()
 {
   if(excep_)
@@ -394,13 +349,8 @@ int CC_Repeat_Cmd::execute()
 }
 
 CC_Wait_Cmd::CC_Wait_Cmd (char const* prompt)
-  : prompt_ (ACE_OS::strdup (prompt))
+  : prompt_ (prompt)
 {
-}
-
-CC_Wait_Cmd::~CC_Wait_Cmd()
-{
-  ACE_OS::free (this->prompt_);
 }
 
 int CC_Wait_Cmd::execute()
@@ -415,34 +365,31 @@ int CC_Wait_Cmd::execute()
 
   ACE_OS::printf ("Executing wait command\n");
 
-  ACE_OS::printf ("%s", prompt_);
+  ACE_OS::printf ("%s", prompt_.c_str ());
   (void) ACE_OS::fgetc (stdin);
 
   return 1; // CC_SUCCESS
 }
 
 CC_Excep_Cmd::CC_Excep_Cmd (char const* excep)
-  : ex_ (ACE_OS::strdup (excep))
+  : ex_ (excep)
 {
   //  printf("CC_Excep_Cmd::CC_Excep_Cmd: excep: %s\n", excep);
-}
-
-CC_Excep_Cmd::~CC_Excep_Cmd()
-{
-  ACE_OS::free (this->ex_);
 }
 
 int
 CC_Excep_Cmd::execute()
 {
-  ACE_OS::printf ("Executing excep command (expected: %s)\n", ex_);
+  ACE_OS::printf ("Executing excep command (expected: %s)\n", ex_.c_str ());
   // First we check to see if an exception has occurred. If not we fail
   // because we expected to see one
-  if(excep_==nullptr)
+  if(excep_ == nullptr)
+  {
     return 0; // CC_FAIL
+  }
 
   // If there is an exception check that it's the expected one
-  if(std::strcmp(excep_->_rep_id (), ex_)==0)
+  if (std::strcmp (excep_->_rep_id (), ex_.c_str ()) == 0)
     {
       delete excep_;
       excep_ = nullptr;
@@ -457,14 +404,6 @@ CC_Excep_Cmd::execute()
     }
 }
 
-CC_Dummy_Cmd::CC_Dummy_Cmd()
-{
-}
-
-CC_Dummy_Cmd::~CC_Dummy_Cmd()
-{
-}
-
 int
 CC_Dummy_Cmd::execute()
 {
@@ -472,34 +411,20 @@ CC_Dummy_Cmd::execute()
 }
 
 CC_Print_Cmd::CC_Print_Cmd (char const* message)
-  : msg_ (ACE_OS::strdup (message))
+  : msg_ (message)
 {
-}
-
-CC_Print_Cmd::~CC_Print_Cmd()
-{
-  ACE_OS::free(msg_);
 }
 
 int
 CC_Print_Cmd::execute()
 {
-  ACE_OS::printf ("%s\n", msg_);
+  ACE_OS::printf ("%s\n", msg_.c_str ());
   return 1; // CC_SUCCESS
 }
 
 CC_Lookup_Cmd::CC_Lookup_Cmd (char const* lock_set_name)
-  : name_ (ACE_OS::strdup (lock_set_name))
+  : name_ (lock_set_name)
 {
-}
-
-CC_Lookup_Cmd::~CC_Lookup_Cmd()
-{
-  if(name_)
-    {
-      ACE_OS::free(name_);
-      name_ = 0;
-    }
 }
 
 int
@@ -513,7 +438,7 @@ CC_Lookup_Cmd::execute()
       return 0; // CC_FAIL
     }
 
-  ACE_OS::printf ("Executing lookup command (lock set: %s)\n", name_);
+  ACE_OS::printf ("Executing lookup command (lock set: %s)\n", name_.c_str ());
 
   // Do the lookup if we haven't done it before
   if(cc_lockset_.in() == nullptr)
@@ -537,74 +462,31 @@ CC_Lookup_Cmd::execute()
   return 1; // CC_SUCCESS
 }
 
-CC_CommandElem::CC_CommandElem(CC_Command *cmd, CC_CommandElem *next)
-  : next_ (next), cmd_ (cmd)
-{
-}
-
-CC_CommandElem::~CC_CommandElem()
-{
-}
-
-CC_Command *CC_CommandElem::GetCommand()
-{
-  return cmd_;
-}
-
-CC_CommandElem *
-CC_CommandElem::GetNext()
-{
-  return next_;
-}
-
-void
-CC_CommandElem::SetNext(CC_CommandElem *next)
-{
-  next_ = next;
-}
-
 CC_CommandList::CC_CommandList()
-  : head_ (0), last_ (0), times_ (1)
+  : times_ (1)
 {
   ACE_OS::printf("CC_CommandList::CC_CommandList\n");
-}
-
-CC_CommandList::~CC_CommandList()
-{
 }
 
 int
 CC_CommandList::add(CC_Command *cmd)
 {
-  if(head_==0)
-    {
-      head_ = new CC_CommandElem(cmd, 0);
-      last_ = head_;
-    }
-  else
-    {
-      CC_CommandElem *tmp = new CC_CommandElem(cmd, 0);
-      last_->SetNext(tmp);
-      last_ = tmp;
-    }
+  std::unique_ptr<CC_Command> command_owner (cmd);
+  this->commands_.push_back (std::move (command_owner));
   return 0;
 }
 
 int
 CC_CommandList::execute()
 {
-  CC_CommandElem *current = head_;
-
-  for(int i=0; i<times_; i++)
+  for (int i {}; i < this->times_; ++i)
     {
-      current = head_;
-      while(current!=0)
+      for (std::unique_ptr<CC_Command> const &command : this->commands_)
         {
-          if(current->GetCommand()->execute()==0) // == CC_FAIL
+          if (command->execute () == 0)
             {
               return 0;
             }
-          current = current->GetNext();
         }
     }
   return 1;

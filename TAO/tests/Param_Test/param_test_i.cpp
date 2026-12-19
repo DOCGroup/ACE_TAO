@@ -5,8 +5,9 @@
 
 #include "param_test_i.h"
 
+#include <string>
+
 #include "tao/debug.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_string.h"
 
@@ -23,9 +24,9 @@ Coffee_i::~Coffee_i () = default;
 Coffee::Desc *
 Coffee_i::description ()
 {
-  Coffee::Desc *desc = new Coffee::Desc;
+  Coffee::Desc_var desc (new Coffee::Desc);
   desc->name = CORBA::string_dup (this->name_.in ());
-  return desc;
+  return desc._retn ();
 }
 
 // set attribute
@@ -83,13 +84,14 @@ Param_Test_i::test_unbounded_string (char const *s1,
                                      char *&s2,
                                      CORBA::String_out s3)
 {
-  char *retstr = CORBA::string_dup (s1);
+  CORBA::String_var retstr (CORBA::string_dup (s1));
   s3 = CORBA::string_dup (s1);
-  char *tmp = CORBA::string_alloc (2*ACE_OS::strlen (s2));
-  ACE_OS::sprintf (tmp, "%s%s", s2, s2);
+  std::string doubled (s2);
+  doubled += s2;
+  CORBA::String_var tmp (CORBA::string_dup (doubled.c_str ()));
   CORBA::string_free (s2);
-  s2 = tmp;
-  return retstr;
+  s2 = tmp._retn ();
+  return retstr._retn ();
 }
 
 // test bounded strings. For return and out types, we return duplicates of
@@ -100,13 +102,14 @@ Param_Test_i::test_bounded_string (char const *s1,
                                    char *&s2,
                                    CORBA::String_out s3)
 {
-  char *retstr = CORBA::string_dup (s1);
+  CORBA::String_var retstr (CORBA::string_dup (s1));
   s3 = CORBA::string_dup (s1);
-  char *tmp = CORBA::string_alloc (2*ACE_OS::strlen (s2));
-  ACE_OS::sprintf (tmp, "%s%s", s2, s2);
+  std::string doubled (s2);
+  doubled += s2;
+  CORBA::String_var tmp (CORBA::string_dup (doubled.c_str ()));
   CORBA::string_free (s2);
-  s2 = tmp;
-  return retstr;
+  s2 = tmp._retn ();
+  return retstr._retn ();
 }
 
 // test unbounded strings. For return and out types, we return duplicates of
@@ -117,19 +120,21 @@ Param_Test_i::test_unbounded_wstring (CORBA::WChar const *ws1,
                                       CORBA::WChar *&ws2,
                                       CORBA::WString_out ws3)
 {
-  CORBA::WChar *retwstr = CORBA::wstring_dup (ws1);
+  CORBA::WString_var retwstr (CORBA::wstring_dup (ws1));
   ws3 = CORBA::wstring_dup (ws1);
-  CORBA::ULong len = ACE_OS::wslen (ws2);
-  CORBA::WChar *tmp = CORBA::wstring_alloc (2*len);
-  for (CORBA::ULong i = 0; i < 2; i++)
-    for (CORBA::ULong j = 0; j < len; j++)
-      {
-        tmp[j + i*len] = ws2[j];
-      }
+  CORBA::ULong const len = ACE_OS::wslen (ws2);
+  CORBA::WString_var tmp (CORBA::wstring_alloc (2*len));
+  for (CORBA::ULong i = 0; i < 2; ++i)
+    {
+      for (CORBA::ULong j = 0; j < len; ++j)
+        {
+          tmp[j + i*len] = ws2[j];
+        }
+    }
   tmp[2*len] = 0;
   CORBA::wstring_free (ws2);
-  ws2 = tmp;
-  return retwstr;
+  ws2 = tmp._retn ();
+  return retwstr._retn ();
 }
 
 // test bounded strings. For return and out types, we return duplicates of
@@ -140,19 +145,21 @@ Param_Test_i::test_bounded_wstring (CORBA::WChar const *ws1,
                                     CORBA::WChar *&ws2,
                                     CORBA::WString_out ws3)
 {
-  CORBA::WChar *retwstr = CORBA::wstring_dup (ws1);
+  CORBA::WString_var retwstr (CORBA::wstring_dup (ws1));
   ws3 = CORBA::wstring_dup (ws1);
-  CORBA::ULong len = ACE_OS::wslen (ws2);
-  CORBA::WChar *tmp = CORBA::wstring_alloc (2*len);
-  for (CORBA::ULong i = 0; i < 2; i++)
-    for (CORBA::ULong j = 0; j < len; j++)
-      {
-        tmp[j + i*len] = ws2[j];
-      }
+  CORBA::ULong const len = ACE_OS::wslen (ws2);
+  CORBA::WString_var tmp (CORBA::wstring_alloc (2*len));
+  for (CORBA::ULong i = 0; i < 2; ++i)
+    {
+      for (CORBA::ULong j = 0; j < len; ++j)
+        {
+          tmp[j + i*len] = ws2[j];
+        }
+    }
   tmp[2*len] = 0;
   CORBA::wstring_free (ws2);
-  ws2 = tmp;
-  return retwstr;
+  ws2 = tmp._retn ();
+  return retwstr._retn ();
 }
 
 // test for fixed structures. Just copy the in parameter into all the others
@@ -246,10 +253,10 @@ Param_Test_i::test_strseq (CORBA::StringSeq const &s1,
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*SERVER SIDE=*=*=*=*=*=*=\n"));
-      for (CORBA::ULong i=0; (i < s2.length ()); i++)
+      for (CORBA::ULong i=0; (i < s2.length ()); ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Element #%d\n"
+                      "Element #%u\n"
                       "in : %C\n",
                       i,
                       (s2[i]? (char const *)s2[i]:"<nul>")));
@@ -377,11 +384,11 @@ Param_Test_i::test_unbounded_struct_sequence (const Param_Test::PathSpec & s1,
 
   rPathSpec[0u].name.id = CORBA::string_dup("staff");
   rPathSpec[0u].name.kind = CORBA::string_dup("staff");
-  rPathSpec[0u].process = 1;
+  rPathSpec[0u].process = true;
 
   rPathSpec[1u].name.id = CORBA::string_dup("john");
   rPathSpec[1u].name.kind = CORBA::string_dup("john");
-  rPathSpec[1u].process = 1;
+  rPathSpec[1u].process = true;
 
   s2 = s1;
   *out = s1;
@@ -440,8 +447,8 @@ Param_Test_i::test_coffe_mix (const Param_Test::Coffee_Mix & s1,
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s1.maximum (),
               s1.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
@@ -451,11 +458,11 @@ Param_Test_i::test_coffe_mix (const Param_Test::Coffee_Mix & s1,
       if (CORBA::is_nil (c))
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Element #%d is nil\n", i));
+                      "Element #%u is nil\n", i));
           continue;
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "Element #%d\n"
+                  "Element #%u\n"
                   "\ttype = <%s>\n",
                   i,
                   c->_interface_repository_id ()));
@@ -480,8 +487,8 @@ Param_Test_i::test_bounded_coffe_mix (const Param_Test::Bounded_Coffee_Mix & s1,
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s1.maximum (),
               s1.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
@@ -491,11 +498,11 @@ Param_Test_i::test_bounded_coffe_mix (const Param_Test::Bounded_Coffee_Mix & s1,
       if (CORBA::is_nil (c))
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Element #%d is nil\n", i));
+                      "Element #%u is nil\n", i));
           continue;
         }
       ACE_DEBUG ((LM_DEBUG,
-                  "Element #%d\n"
+                  "Element #%u\n"
                   "\ttype = <%s>\n",
                   i,
                   c->_interface_repository_id ()));
@@ -744,13 +751,13 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Fixed_Array:"));
-          for (CORBA::ULong i = 0; i < Param_Test::DIM1; i++)
+          for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", array[i]));
           }
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
-      for (CORBA::ULong i = 0; i < Param_Test::DIM1; i++)
+      for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
       {
         array[i] = i * i;
       }
@@ -762,14 +769,14 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Unbounded Short_Seq:"));
-          for (size_t i = 0; i < ub_short_sequence->length (); i++)
+          for (size_t i = 0; i < ub_short_sequence->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", (*ub_short_sequence)[i]));
           }
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
       CORBA::ShortSeq newseq (*ub_short_sequence);
-      for (size_t i = 0; i < ub_short_sequence->length (); i++)
+      for (size_t i = 0; i < ub_short_sequence->length (); ++i)
       {
         newseq[i] = (CORBA::Short) (i * i);
       }
@@ -781,14 +788,14 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Bounded_Short_Seq:"));
-          for (size_t i = 0; i < bd_short_sequence->length (); i++)
+          for (size_t i = 0; i < bd_short_sequence->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", (*bd_short_sequence)[i]));
           }
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
       Param_Test::Bounded_Short_Seq newseq (*bd_short_sequence);
-      for (size_t i = 0; i < bd_short_sequence->length (); i++)
+      for (size_t i = 0; i < bd_short_sequence->length (); ++i)
       {
         newseq[i] = (CORBA::Short) (i * i);
       }

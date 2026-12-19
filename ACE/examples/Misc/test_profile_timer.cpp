@@ -14,7 +14,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   timer.start ();
 
-  for (int i = 0; i < iterations; i++)
+  for (int i = 0; i < iterations; ++i)
   {
     ACE_OS::getpid ();
   }
@@ -30,6 +30,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               et.real_time, et.user_time, et.system_time));
 
   ACE_DEBUG ((LM_DEBUG, "time per call = %f usecs\n",
-              (et.real_time / double (iterations)) * 1000000));
+              (et.real_time / static_cast<double> (iterations)) * 1000000));
   return 0;
 }

@@ -17,6 +17,7 @@
 #include "ACEXML/common/XML_Types.h"
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
+#include <memory>
 
 using ACEXML_ENTITY_ENTRY = ACE_Hash_Map_Entry<ACEXML_String, ACEXML_String>;
 
@@ -71,8 +72,8 @@ public:
 
   /// Resolve an entity reference and return the tuple of @c systemId and
   /// @c publicId
-  int resolve_entity (ACEXML_Char const* ref, ACEXML_Char*& systemId,
-                      ACEXML_Char*& publicId);
+  int resolve_entity (ACEXML_Char const *ref, ACEXML_Char const *&systemId,
+                      ACEXML_Char const *&publicId);
 
   /// Number of items in the Entity Manager
   size_t size() const;
@@ -81,8 +82,7 @@ public:
   int reset ();
 
 private:
-  ACEXML_ENTITIES_MANAGER* entities_;
-  // bool init_;
+  std::unique_ptr<ACEXML_ENTITIES_MANAGER> entities_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

@@ -21,6 +21,7 @@
 #include "orbsvcs/RtecSchedulerC.h"
 #include "orbsvcs/Event/sched_event_export.h"
 #include "ace/SString.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -56,28 +57,30 @@ public:
                        RtecScheduler::handle_t body_info,
                        RtecScheduler::handle_t parent_info,
                        RtecScheduler::Info_Type_t info_type);
-  virtual ~TAO_EC_Sched_Filter () override;
 
-  // = The TAO_EC_Filter methods, please check the documentation in
-  // TAO_EC_Filter.
-  virtual ChildrenIterator begin () const override;
-  virtual ChildrenIterator end () const override;
-  virtual int size () const override;
-  virtual int filter (const RtecEventComm::EventSet& event,
-                      TAO_EC_QOS_Info& qos_info) override;
-  virtual int filter_nocopy (RtecEventComm::EventSet& event,
-                             TAO_EC_QOS_Info& qos_info) override;
-  virtual void push (const RtecEventComm::EventSet& event,
+  ~TAO_EC_Sched_Filter () override;
+
+  /// @name The TAO_EC_Filter methods
+  /// @{
+  ChildrenIterator begin () const override;
+  ChildrenIterator end () const override;
+  int size () const override;
+  int filter (RtecEventComm::EventSet const &event,
+              TAO_EC_QOS_Info& qos_info) override;
+  int filter_nocopy (RtecEventComm::EventSet& event,
                      TAO_EC_QOS_Info& qos_info) override;
-  virtual void push_nocopy (RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info) override;
-  virtual void clear () override;
-  virtual CORBA::ULong max_event_size () const override;
-  virtual int can_match (const RtecEventComm::EventHeader& header) const override;
-  virtual int add_dependencies (const RtecEventComm::EventHeader& header,
-                                const TAO_EC_QOS_Info &qos_info) override;
-  virtual void get_qos_info (TAO_EC_QOS_Info& qos_info) override;
+  void push (RtecEventComm::EventSet const &event,
+             TAO_EC_QOS_Info& qos_info) override;
+  void push_nocopy (RtecEventComm::EventSet& event,
+                    TAO_EC_QOS_Info& qos_info) override;
+  void clear () override;
+  CORBA::ULong max_event_size () const override;
+  int can_match (RtecEventComm::EventHeader const &header) const override;
+  int add_dependencies (RtecEventComm::EventHeader const &header,
+                        TAO_EC_QOS_Info const &qos_info) override;
+  void get_qos_info (TAO_EC_QOS_Info& qos_info) override;
 
+  /// @}
 private:
   /// Initialize our RT_Info handle and dependencies
   void init_rt_info ();
@@ -90,7 +93,7 @@ private:
   RtecScheduler::handle_t rt_info_;
 
   /// Has the Scheduler been updated?
-  int rt_info_computed_;
+  bool rt_info_computed_ {};
 
   /// Our operation name
   ACE_CString name_;
@@ -99,7 +102,7 @@ private:
   RtecScheduler::Scheduler_var scheduler_;
 
   /// The implementation
-  TAO_EC_Filter* body_;
+  std::unique_ptr<TAO_EC_Filter> body_;
 
   /// The RT_Info handle for the body
   RtecScheduler::handle_t body_info_;

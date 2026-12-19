@@ -5,31 +5,22 @@
  */
 
 #include "da_testsC.h"
-#include <cstring>
 #include "test_dynunion.h"
 #include "data.h"
 #include "analyzer.h"
 #include "tao/DynamicAny/DynamicAny.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
-Test_DynUnion::Test_DynUnion (CORBA::ORB_var orb, int debug)
+Test_DynUnion::Test_DynUnion (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
-    test_name_ (CORBA::string_dup ("test_dynunion")),
-    error_count_ (0),
     debug_ (debug)
 {
-}
-
-Test_DynUnion::~Test_DynUnion ()
-{
-  CORBA::string_free (this->test_name_);
-  this->test_name_ = 0;
 }
 
 char const*
 Test_DynUnion::test_name () const
 {
-  return this->test_name_;
+  return "test_dynunion";
 }
 
 int
@@ -87,7 +78,7 @@ Test_DynUnion::run_test ()
       multi_label._d (2);
 
       if (multi_label._d () != 2
-          || std::strcmp (multi_label.value (), data.m_string1) != 0)
+          || std::strcmp (multi_label.value (), data.m_string1.in ()) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "ERROR: valid discriminator for the same union member was rejected\n"));
@@ -107,7 +98,7 @@ Test_DynUnion::run_test ()
         }
 
       if (multi_label._d () != 2
-          || std::strcmp (multi_label.value (), data.m_string1) != 0)
+          || std::strcmp (multi_label.value (), data.m_string1.in ()) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "ERROR: invalid discriminator modified the union\n"));
@@ -366,7 +357,7 @@ Test_DynUnion::run_test ()
 
           s_out3 = ftc2->get_typecode ();
         }
-      catch (CORBA::TypeCode::BadKind const &)
+      catch (CORBA::TypeCode::BadKind const & )
         {
           // Failed to create
         }

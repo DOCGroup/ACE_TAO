@@ -8,6 +8,11 @@
 class ACE_Svc_Export Recursive_Lock_Test : public Benchmark_Performance
 {
 public:
+  Recursive_Lock_Test () = default;
+  Recursive_Lock_Test (Recursive_Lock_Test const &) = delete;
+  Recursive_Lock_Test (Recursive_Lock_Test &&) = delete;
+  Recursive_Lock_Test &operator= (Recursive_Lock_Test const &) = delete;
+  Recursive_Lock_Test &operator= (Recursive_Lock_Test &&) = delete;
   int svc () override;
 
 private:
@@ -25,8 +30,8 @@ Recursive_Lock_Test::svc ()
   while (!this->done ())
     {
       this->mutex.acquire ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       this->mutex.release ();
     }
   /* NOTREACHED */

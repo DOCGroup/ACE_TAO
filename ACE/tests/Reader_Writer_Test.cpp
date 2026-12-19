@@ -12,7 +12,7 @@
 #include "ace/Thread.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Get_Opt.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Guard_T.h"
 #include "ace/RW_Thread_Mutex.h"
@@ -49,8 +49,8 @@ static ACE_thread_t shared_data;
 static ACE_RW_Thread_Mutex rw_mutex;
 
 // Count of the number of readers and writers.
-static ACE_Atomic_Op<ACE_Thread_Mutex, long> current_readers;
-static ACE_Atomic_Op<ACE_Thread_Mutex, long> current_writers;
+static std::atomic<long> current_readers;
+static std::atomic<long> current_writers;
 
 // Explain usage and exit.
 static void
@@ -69,21 +69,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 'r':
-      n_readers = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'w':
-      n_writers = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'n':
-      n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 'r':
+          n_readers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'w':
+          n_writers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'n':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 // Iterate <n_iterations> each time checking that nobody modifies the data
@@ -98,7 +100,7 @@ reader (void *)
   int const usecs = 1000 + ACE_OS::rand() % 2000;
   ACE_Time_Value pause(0, usecs);
 
-  for (size_t iterations = 1; iterations <= n_iterations; iterations++)
+  for (size_t iterations = 1; iterations <= n_iterations; ++iterations)
     {
       ACE_OS::sleep (pause);
       ACE_READ_GUARD_RETURN (ACE_RW_Thread_Mutex, g, rw_mutex, ACE_THR_FUNC_RETURN_NULL);
@@ -112,7 +114,7 @@ reader (void *)
 
       ACE_thread_t data = shared_data;
 
-      for (size_t loop = 1; loop <= n_loops; loop++)
+      for (size_t loop = 1; loop <= n_loops; ++loop)
         {
           ACE_Thread::yield ();
 
@@ -139,7 +141,7 @@ reader (void *)
           shared_data = self;
           data = self;
 
-          for (size_t loop = 1; loop <= n_loops; loop++)
+          for (size_t loop = 1; loop <= n_loops; ++loop)
             {
               if (ACE_OS::thr_equal (shared_data, data) == 0)
                 {
@@ -184,7 +186,7 @@ reader (void *)
       //ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) done with reading guarded data\n")));
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) reader finished %d iterations at %T\n"),
+                  ACE_TEXT ("(%t) reader finished %B iterations at %T\n"),
                   iterations));
     }
   return ACE_THR_FUNC_RETURN_NULL;
@@ -202,7 +204,7 @@ writer (void *)
   int const usecs = 1000 + ACE_OS::rand() % 2000;
   ACE_Time_Value pause(0, usecs);
 
-  for (size_t iterations = 1; iterations <= n_iterations; iterations++)
+  for (size_t iterations = 1; iterations <= n_iterations; ++iterations)
     {
       ACE_OS::sleep (pause);
 
@@ -226,7 +228,7 @@ writer (void *)
 
       shared_data = self;
 
-      for (size_t loop = 1; loop <= n_loops; loop++)
+      for (size_t loop = 1; loop <= n_loops; ++loop)
         {
           ACE_Thread::yield ();
 
@@ -240,7 +242,7 @@ writer (void *)
 
       --current_writers;
 
-      ACE_DEBUG((LM_DEBUG, ACE_TEXT (" (%t) write %d done at %T\n"), iterations));
+      ACE_DEBUG((LM_DEBUG, ACE_TEXT (" (%t) write %B done at %T\n"), iterations));
     }
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -263,7 +265,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
               ACE_TEXT (" (%t) main thread starting\n")));
 
   if (ACE_Thread_Manager::instance ()->spawn_n (n_readers,
-                                               ACE_THR_FUNC (reader),
+                                               reader,
                                                nullptr,
                                                THR_NEW_LWP) == -1)
     {
@@ -272,7 +274,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
                          ACE_TEXT ("spawn_n")), 1);
     }
   else if (ACE_Thread_Manager::instance ()->spawn_n (n_writers,
-                                                    ACE_THR_FUNC (writer),
+                                                    writer,
                                                     nullptr,
                                                     THR_NEW_LWP) == -1)
     {

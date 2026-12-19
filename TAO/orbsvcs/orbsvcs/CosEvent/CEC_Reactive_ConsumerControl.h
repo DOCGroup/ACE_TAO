@@ -46,7 +46,7 @@ class TAO_CEC_TypedEventChannel;
 class TAO_Event_Serv_Export TAO_CEC_ConsumerControl_Adapter : public ACE_Event_Handler
 {
 public:
-  TAO_CEC_ConsumerControl_Adapter (TAO_CEC_Reactive_ConsumerControl *adaptee);
+  explicit TAO_CEC_ConsumerControl_Adapter (TAO_CEC_Reactive_ConsumerControl *adaptee);
 
   TAO_CEC_ConsumerControl_Adapter (TAO_CEC_ConsumerControl_Adapter const &) = delete;
   TAO_CEC_ConsumerControl_Adapter (TAO_CEC_ConsumerControl_Adapter &&) = delete;
@@ -167,7 +167,7 @@ class TAO_CEC_Ping_Push_Consumer
   : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
 public:
-  TAO_CEC_Ping_Push_Consumer (TAO_CEC_ConsumerControl *control);
+  explicit TAO_CEC_Ping_Push_Consumer (TAO_CEC_ConsumerControl *control);
 
   TAO_CEC_Ping_Push_Consumer (TAO_CEC_Ping_Push_Consumer const &) = delete;
   TAO_CEC_Ping_Push_Consumer (TAO_CEC_Ping_Push_Consumer &&) = delete;
@@ -184,7 +184,7 @@ class TAO_CEC_Ping_Pull_Consumer
   : public TAO_ESF_Worker<TAO_CEC_ProxyPullSupplier>
 {
 public:
-  TAO_CEC_Ping_Pull_Consumer (TAO_CEC_ConsumerControl *control);
+  explicit TAO_CEC_Ping_Pull_Consumer (TAO_CEC_ConsumerControl *control);
 
   TAO_CEC_Ping_Pull_Consumer (TAO_CEC_Ping_Pull_Consumer const &) = delete;
   TAO_CEC_Ping_Pull_Consumer (TAO_CEC_Ping_Pull_Consumer &&) = delete;

@@ -6,6 +6,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Object_Manager.h"
 #include "ace/OS_NS_sys_time.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -124,11 +125,12 @@ ACE_POSIX_CB_Proactor::handle_events_i (u_long milli_seconds)
       int const lerror = errno;
       if (lerror != ETIME &&   // timeout
           lerror != EINTR )    // interrupted system call
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT("%N:%l:(%P | %t)::%p\n"),
-                    ACE_TEXT("ACE_POSIX_CB_Proactor::handle_events:")
-                    ACE_TEXT("semaphore acquire failed")
-                  ));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                         ACE_TEXT ("%N:%l:(%P | %t)::%p\n"),
+                         ACE_TEXT ("ACE_POSIX_CB_Proactor::handle_events:")
+                         ACE_TEXT ("semaphore acquire failed")));
+        }
     }
 
   size_t index = 0;          // start index to scan aiocb list
@@ -140,7 +142,7 @@ ACE_POSIX_CB_Proactor::handle_events_i (u_long milli_seconds)
   int ret_aio = 0;
   int ret_que = 0;
 
-  for (;; ret_aio++)
+  for (;; ++ret_aio)
     {
       ACE_POSIX_Asynch_Result * asynch_result =
           this->find_completed_aio (error_status,
@@ -150,7 +152,7 @@ ACE_POSIX_CB_Proactor::handle_events_i (u_long milli_seconds)
 
       if (asynch_result == nullptr)
       {
-          break;
+        break;
       }
 
       // Call the application code.

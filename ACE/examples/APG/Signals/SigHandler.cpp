@@ -2,13 +2,14 @@
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
+
 #include <memory>
 
 // Listing 1 code/ch11
 class MySignalHandler : public ACE_Event_Handler
 {
 public:
-  MySignalHandler (int signum) : signum_(signum)
+  explicit MySignalHandler (int signum) : signum_ (signum)
   { }
   ~MySignalHandler() override = default;
   MySignalHandler (MySignalHandler const &) = delete;

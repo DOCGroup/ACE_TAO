@@ -627,7 +627,9 @@ YY_DECL
 #endif
 
     if ( ! yy_start )
+    {
       yy_start = 1; /* first start state */
+    }
 
     if ( ! yyin )
     {
@@ -868,7 +870,7 @@ YY_RULE_SETUP
 //#line 84 "ETCL/ETCL.ll"
 {
       yylval.constraint =
-        new ETCL_Literal_Constraint ((ACE_CDR::Boolean) 1);
+        new ETCL_Literal_Constraint (true);
       YY_LEX_DEBUG; return ETCL_BOOLEAN;
     }
   YY_BREAK
@@ -877,7 +879,7 @@ YY_RULE_SETUP
 //#line 89 "ETCL/ETCL.ll"
 {
       yylval.constraint =
-        new ETCL_Literal_Constraint ((ACE_CDR::Boolean) 0);
+        new ETCL_Literal_Constraint (false);
       YY_LEX_DEBUG; return ETCL_BOOLEAN;
     }
   YY_BREAK
@@ -1572,7 +1574,6 @@ YY_BUFFER_STATE b;
   }
   }
 
-
 #ifndef YY_NO_SCAN_BUFFER
 #ifdef YY_USE_PROTOS
 YY_BUFFER_STATE yy_scan_buffer( char *base, yy_size_t size )
@@ -1845,13 +1846,21 @@ extract_string(char* str)
               return nullptr;
             }
           else if (*i == 't')
-            *t = '\t';
+            {
+              *t = '\t';
+            }
           else if (*i == 'n')
-            *t = '\n';
+            {
+              *t = '\n';
+            }
           else if (*i == '\\')
-            *t = '\\';
+            {
+              *t = '\\';
+            }
           else
-            *t = *i;
+            {
+              *t = *i;
+            }
           continue;
         }
 

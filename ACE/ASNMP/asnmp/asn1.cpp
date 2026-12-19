@@ -43,8 +43,8 @@
 
 #include "asnmp/asn1.h"
 #include "asnmp/snmp.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Global_Macros.h"
+
 #include <cstring>
 
 /*
@@ -91,7 +91,9 @@ u_char * asn1::parse_int(u_char *data,
   }
   *datalength -= (int)asn_length + (bufp - data);
   if (*bufp & 0x80)
-    value = -1; /* integer is negative */
+    {
+      value = -1; /* integer is negative */
+    }
   while(asn_length--)
     {
       value = (value << 8) | *bufp++;
@@ -195,7 +197,7 @@ u_char * asn1::build_int( u_char *data,
   /* mask is 0xFF800000 on a big-endian machine */
   while((((integer & mask) == 0) || ((integer & mask) == mask))
         && intsize > 1){
-    intsize--;
+    --intsize;
     integer <<= 8;
   }
   data = asn1::build_header(data, datalength, type, intsize);
@@ -252,7 +254,7 @@ u_char * asn1::build_unsigned_int( u_char *data,
   if ((u_char)((integer & mask) >> (8 * (sizeof(long) - 1))) & 0x80){
     /* if MSB is set */
     add_null_byte = 1;
-    intsize++;
+    ++intsize;
   }
   /*
    * Truncate "unnecessary" bytes off of the most significant end of this 2's complement integer.
@@ -262,7 +264,7 @@ u_char * asn1::build_unsigned_int( u_char *data,
   mask = u_long (0x1FF) << ((8 * (sizeof(u_long) - 1)) - 1);
   /* mask is 0xFF800000 on a big-endian machine */
   while((((integer & mask) == 0) || ((integer & mask) == mask)) && intsize > 1){
-    intsize--;
+    --intsize;
     integer <<= 8;
   }
   data = asn1::build_header(data, datalength, type, intsize);
@@ -277,7 +279,7 @@ u_char * asn1::build_unsigned_int( u_char *data,
   *datalength -= intsize;
   if (add_null_byte == 1){
     *data++ = '\0';
-    intsize--;
+    --intsize;
   }
   mask = u_long (0xFF) << (8 * (sizeof(u_long) - 1));
   /* mask is 0xFF000000 on a big-endian machine */
@@ -330,7 +332,7 @@ u_char * asn1::parse_string( u_char     *data,
     return nullptr;
   }
   // fixed
-  std::memcpy(string, bufp,  static_cast<int> (asn_length));
+  std::memcpy (string, bufp, static_cast<int> (asn_length));
   *strlength = (int)asn_length;
   *datalength -= (int)asn_length + (bufp - data);
   return bufp + asn_length;
@@ -369,7 +371,7 @@ u_char * asn1::build_string( u_char *data,
     return nullptr;
   }
   // fixed
-  std::memcpy(data,string, strlength);
+  std::memcpy (data, string, strlength);
   *datalength -= strlength;
   return data + strlength;
 }
@@ -496,7 +498,7 @@ u_char * asn1::parse_length( u_char *data,
       return nullptr;
     }
     // fixed
-    std::memcpy(length, data + 1, (int)lengthbyte);
+    std::memcpy (length, data + 1, lengthbyte);
     *length = ACE_NTOHL(*length);
     *length >>= (8 * ((sizeof *length) - lengthbyte));
     return data + lengthbyte + 1;
@@ -594,9 +596,9 @@ u_char *asn1::parse_objid( u_char *data,
   while (length > 0 && (*objidlength)-- > 0){
     subidentifier = 0;
     do {        /* shift and add in low order 7 bits */
-      subidentifier = (subidentifier << 7) + (*(u_char *)bufp & ~ASN_BIT8);
-      length--;
-    } while (*(u_char *)bufp++ & ASN_BIT8);     /* last byte has high bit clear */
+      subidentifier = (subidentifier << 7) + (*bufp & ~ASN_BIT8);
+      --length;
+    } while (*bufp++ & ASN_BIT8);     /* last byte has high bit clear */
     if (subidentifier > (u_long)MAX_SUBID){
       ASNERROR("subidentifier too long");
       return nullptr;
@@ -701,7 +703,7 @@ u_char *asn1::build_objid( u_char *data,
     return nullptr;
   }
   // fixed
-  std::memcpy(data, buf,  asnlength);
+  std::memcpy (data, buf, asnlength);
   *datalength -= asnlength;
   return data + asnlength;
 }
@@ -810,7 +812,7 @@ u_char *asn1::parse_bitstring( u_char *data,
     return nullptr;
   }
   // fixed
-  std::memcpy(string,bufp,  static_cast<int> (asn_length));
+  std::memcpy (string, bufp, static_cast<int> (asn_length));
   *strlength = (int)asn_length;
   *datalength -= (int)asn_length + (bufp - data);
   return bufp + asn_length;
@@ -851,7 +853,7 @@ u_char *asn1::build_bitstring( u_char *data,
     return nullptr;
   }
   // fixed
-  std::memcpy(data,string, strlength);
+  std::memcpy (data, string, strlength);
   *datalength -= strlength;
   return data + strlength;
 }
@@ -953,7 +955,7 @@ u_char * asn1::build_unsigned_int64( u_char *data,
   if ((u_char)((high & mask) >> (8 * (sizeof(long) - 1))) & 0x80){
     /* if MSB is set */
     add_null_byte = 1;
-    intsize++;
+    ++intsize;
   }
   /*
    * Truncate "unnecessary" bytes off of the most significant end of this 2's
@@ -965,7 +967,7 @@ u_char * asn1::build_unsigned_int64( u_char *data,
   /* mask2 is 0xFF800000 on a big-endian machine */
   while((((high & mask2) == 0) || ((high & mask2) == mask2))
         && intsize > 1){
-    intsize--;
+    --intsize;
     high = (high << 8)
       | ((low & mask) >> (8 * (sizeof(long) - 1)));
     low <<= 8;
@@ -982,7 +984,7 @@ u_char * asn1::build_unsigned_int64( u_char *data,
   *datalength -= intsize;
   if (add_null_byte == 1){
     *data++ = '\0';
-    intsize--;
+    --intsize;
   }
   while(intsize--){
     *data++ = (u_char)((high & mask) >> (8 * (sizeof(long) - 1)));
@@ -1000,7 +1002,7 @@ struct snmp_pdu * cmu_snmp::pdu_create( int command)
   struct snmp_pdu *pdu;
 
   ACE_NEW_RETURN(pdu, snmp_pdu, nullptr);
-  ACE_OS::memset((char *)pdu, 0,sizeof(struct snmp_pdu));
+  std::memset (pdu, 0, sizeof (struct snmp_pdu));
   pdu->command = command;
   pdu->errstat = 0;
   pdu->errindex = 0;
@@ -1014,7 +1016,7 @@ struct snmp_pdu * cmu_snmp::pdu_create( int command)
 void cmu_snmp::free_pdu( struct snmp_pdu *pdu)
 {
   ACE_TRACE("cmu_snmp::free_pdu");
-  struct variable_list *vp, *ovp;
+  struct variable_list *vp;
 
   vp = pdu->variables;
   while(vp){
@@ -1028,7 +1030,7 @@ void cmu_snmp::free_pdu( struct snmp_pdu *pdu)
     {
       delete [] vp->val.string;
     }
-    ovp = vp;
+    struct variable_list *ovp = vp;
     // go to the next one
     vp = vp->next_variable;
     // release up vb itself
@@ -1079,7 +1081,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
   ACE_NEW(vars->name, oid[(name_length)]);
 
   // fixed
-  std::memcpy(vars->name,name, name_length * sizeof(oid));
+  std::memcpy (vars->name, name, name_length * sizeof (oid));
   vars->name_length = name_length;
 
   // hook in the SMI value
@@ -1106,7 +1108,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         ACE_NEW(vars->val.string,
                 u_char[(unsigned)smival->value.string.len]);
         vars->val_len = (int) smival->value.string.len;
-        std::memcpy( vars->val.string, smival->value.string.ptr, static_cast<unsigned> (smival->value.string.len));
+        std::memcpy (vars->val.string, smival->value.string.ptr, static_cast<unsigned> (smival->value.string.len));
       }
       break;
 
@@ -1116,7 +1118,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         vars->type = (u_char) smival->syntax;
         vars->val_len = (int) smival->value.oid.len * sizeof(oid);
         ACE_NEW(vars->val.objid, oid[(unsigned)vars->val_len]);
-        std::memcpy(vars->val.objid, smival->value.oid.ptr, static_cast<unsigned> (vars->val_len));
+        std::memcpy (vars->val.objid, smival->value.oid.ptr, static_cast<unsigned> (vars->val_len));
       }
       break;
 
@@ -1130,7 +1132,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         ACE_NEW(vars->val.integer, long);
         vars->val_len = sizeof(long);
         templong = (long) smival->value.uNumber;
-        std::memcpy( vars->val.integer, &templong, sizeof(long));
+        std::memcpy (vars->val.integer, &templong, sizeof (long));
       }
       break;
 
@@ -1141,7 +1143,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         ACE_NEW(vars->val.integer, long);
         vars->val_len = sizeof(long);
         templong = (long) smival->value.sNumber;
-        std::memcpy( vars->val.integer, &templong, sizeof(long));
+        std::memcpy (vars->val.integer, &templong, sizeof (long));
       }
       break;
 
@@ -1151,7 +1153,7 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
         vars->type = ( u_char) smival->syntax;
         ACE_NEW(vars->val.counter64, counter64);
         vars->val_len = sizeof(struct counter64);
-        std::memcpy (vars->val.counter64, &(smival->value.hNumber), sizeof (SmiCNTR64));
+        std::memcpy (vars->val.counter64, &smival->value.hNumber, sizeof (SmiCNTR64));
       }
       break;
     } // end switch
@@ -1202,7 +1204,7 @@ u_char *cmu_snmp::auth_build( u_char *data,
     return nullptr;
   }
 
-  return (u_char *)data;
+  return data;
 }
 
 // build a variable binding
@@ -1240,8 +1242,7 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
   // based on the type...
   switch(var_val_type) {
   case ASN_INTEGER:
-    data = asn1::build_int( data, listlength, var_val_type, reinterpret_cast<long *> (var_val),
-                         var_val_len);
+    data = asn1::build_int( data, listlength, var_val_type, reinterpret_cast<long *> (var_val), var_val_len);
     break;
 
   case SMI_GAUGE:
@@ -1259,7 +1260,7 @@ u_char * cmu_snmp::build_var_op(u_char *data, oid * var_name,
     data = asn1::build_unsigned_int64(data,
                                     listlength,
                                     var_val_type,
-                                    (struct counter64 *)var_val,
+                                    reinterpret_cast<counter64 *> (var_val),
                                     var_val_len);
     break;
 
@@ -1324,7 +1325,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
   for(vp = pdu->variables; vp; vp = vp->next_variable) {
     cp = cmu_snmp::build_var_op( cp, vp->name,
                            &vp->name_length, vp->type,
-                           vp->val_len, (u_char *)vp->val.string,
+                           vp->val_len, vp->val.string,
                            &length);
     if (cp == nullptr)
     {
@@ -1343,7 +1344,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
   {
     return -1;
   }
-  std::memcpy( cp, packet,totallength);
+  std::memcpy (cp, packet, totallength);
   totallength += cp - buf;
 
   length = *out_length;
@@ -1385,7 +1386,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
     cp = asn1::build_objid( packet,
                          &length,
                  (u_char)(ASN_UNIVERSAL | ASN_PRIMITIVE | ASN_OBJECT_ID),
-                         (oid *)pdu->enterprise,
+                         pdu->enterprise,
                          pdu->enterprise_length);
     if (cp == nullptr)
     {
@@ -1448,7 +1449,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
     return -1;
   }
   // fixed
-  std::memcpy(cp, buf, totallength);
+  std::memcpy (cp, buf, totallength);
   totallength += cp - packet;
 
   length = SNMP_MSG_LENGTH;
@@ -1465,7 +1466,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
     return -1;
   }
   // fixed
-  std::memcpy(cp, packet, totallength);
+  std::memcpy (cp, packet, totallength);
   totallength += cp - buf;
 
   length = *out_length;
@@ -1485,7 +1486,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
     return -1;
   }
   // fixed
-  std::memcpy(cp, buf, totallength);
+  std::memcpy (cp, buf, totallength);
   totallength += cp - packet;
   *out_length = totallength;
 
@@ -1526,7 +1527,7 @@ u_char *cmu_snmp::auth_parse(u_char *data,
     return nullptr;
   }
 
-  return (u_char *)data;
+  return data;
 }
 
 /* u_char *data,  // IN - pointer to the start of object
@@ -1597,7 +1598,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
   int       len, four;
   u_char community[256];
   int community_length = 256;
-  struct variable_list *vp = 0;
+  struct variable_list *vp {};
   oid       objid[MAX_NAME_LEN], *op;
 
   // authenticates message and returns length if valid
@@ -1612,7 +1613,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
   }
 
   // copy the returned community name
-  std::memcpy( community_name, community, community_length);
+  std::memcpy (community_name, community, community_length);
   community_len = (long) community_length;
 
   if( version != SNMP_VERSION_1 && version != SNMP_VERSION_2C ) {
@@ -1680,7 +1681,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
                    oid[pdu->enterprise_length*sizeof(oid)],-1);
 
     // fixed
-    std::memcpy(pdu->enterprise,objid, pdu->enterprise_length * sizeof(oid));
+    std::memcpy (pdu->enterprise, objid, pdu->enterprise_length * sizeof (oid));
 
     // get source address
     four = 4;
@@ -1756,7 +1757,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     ACE_NEW_RETURN(op, oid[(unsigned)vp->name_length * sizeof(oid)], -1);
 
     // fixed
-    std::memcpy(op, objid, vp->name_length * sizeof(oid));
+    std::memcpy (op, objid, vp->name_length * sizeof (oid));
     vp->name = op;
 
     len = SNMP_MSG_LENGTH;
@@ -1768,13 +1769,13 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     case SMI_UINTEGER:
       ACE_NEW_RETURN(vp->val.integer,long, -1);
       vp->val_len = sizeof(long);
-      asn1::parse_int(var_val, &len, &vp->type, (long *)vp->val.integer, sizeof(vp->val.integer));
+      asn1::parse_int(var_val, &len, &vp->type, vp->val.integer, sizeof(vp->val.integer));
       break;
     case SMI_COUNTER64:
       ACE_NEW_RETURN(vp->val.counter64, counter64, -1);
       vp->val_len = sizeof(struct counter64);
       asn1::parse_unsigned_int64(var_val, &len, &vp->type,
-                               (struct counter64 *)vp->val.counter64,
+                               vp->val.counter64,
                                sizeof(*vp->val.counter64));
       break;
 
@@ -1795,7 +1796,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
       ACE_NEW_RETURN(vp->val.objid, oid[(unsigned)vp->val_len*sizeof(oid)], -1);
 
       // fixed
-      std::memcpy(vp->val.objid, objid, vp->val_len * sizeof(oid));
+      std::memcpy (vp->val.objid, objid, vp->val_len * sizeof (oid));
       break;
 
     case SNMP_NOSUCHOBJECT:

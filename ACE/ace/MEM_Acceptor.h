@@ -75,7 +75,7 @@ public:
 
   /// Perform operations that must occur after @c ACE_OS::accept is
   /// called.
-  int shared_accept_finish (ACE_MEM_Stream new_stream,
+  int shared_accept_finish (ACE_MEM_Stream const &new_stream,
                             int in_blocking_mode,
                             bool reset_new_handle) const;
 
@@ -83,8 +83,8 @@ public:
    * Accessor/mutator of mmap filename prefix.  By default, the
    * @c mmap_prefix_ is not set and the mmap filename is
    * ${(TMP|TEMP)}//ACE_MEM_Acceptor_(port-number)_(&stream),
-   * otherwise, it is <mmap_prefix_>_(port-number)_(&stream),
-   * <mmap_prefix_> should include _absolute_ path so the connector
+   * otherwise, it is @c mmap_prefix__(port-number)_(&stream),
+   * @c mmap_prefix_ should include _absolute_ path so the connector
    * within the same host can located the mmap file.  Example:
    * /tmp/mmapfile.
    */

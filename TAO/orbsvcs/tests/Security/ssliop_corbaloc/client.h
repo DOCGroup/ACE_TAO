@@ -4,12 +4,22 @@
  *  @author   Marina Spivak <marina@cs.wustl.edu>
  */
 
+#ifndef TAO_TESTS_SECURITY_SSLIOP_CORBALOC_CLIENT_H
+#define TAO_TESTS_SECURITY_SSLIOP_CORBALOC_CLIENT_H
+#include /**/ "ace/pre.h"
 
 #include "test_objectS.h"
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "tao/Utils/ORB_Manager.h"
 #include "ace/Task.h"
+#include "ace/SString.h"
+#include <memory>
+#include <new>
+
+#if !defined (ACE_LACKS_PRAGMA_ONCE)
+# pragma once
+#endif /* ACE_LACKS_PRAGMA_ONCE */
 
 /**
  * @class Naming_Test
@@ -27,7 +37,13 @@ class Naming_Test
 public:
   /// Execute the test code. @c root_context is the context to assume
   /// as the root for all tests operations.
-  virtual ~Naming_Test () {}
+  Naming_Test () = default;
+  virtual ~Naming_Test () = default;
+  Naming_Test (Naming_Test const &) = delete;
+  Naming_Test (Naming_Test &&) = delete;
+  Naming_Test &operator= (Naming_Test const &) = delete;
+  Naming_Test &operator= (Naming_Test &&) = delete;
+
   virtual int execute (TAO_Naming_Client &root_context) = 0;
 };
 
@@ -74,7 +90,7 @@ public:
 
 private:
   /// Number of threads to spawn.  By default is set to 10.
-  int size_;
+  int const size_;
 
   /// A pointer to our ORB.
   CORBA::ORB_var orb_;
@@ -86,10 +102,7 @@ private:
    * Naming Service.  If all threads try to use the same stub, bad things
    * happen...
    */
-  char* name_service_ior_;
-
-  // This can be replaced with CORBA::String_var when <string_to_object>
-  // is fixed - this will clean up the memory properly.
+  CORBA::String_var name_service_ior_;
 
   /// Holds name used for registering the object with Naming Service.
   CosNaming::Name test_name_;
@@ -223,7 +236,8 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          FILE * ior_output_file);
-  ~Persistent_Test_Begin () override;
+
+  ~Persistent_Test_Begin () override = default;
 
   /// Execute the persistent test (part 1) code.
   int execute (TAO_Naming_Client &root_context) override;
@@ -233,7 +247,8 @@ private:
   CORBA::ORB_var orb_;
 
   /// File where we output the ior for use by part 2 of persistent test.
-  FILE *file_;
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr file_;
 };
 
 /**
@@ -254,8 +269,9 @@ public:
   /// Constructor.  Takes in an orb pointer and the ior received from
   /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
-                       ACE_TCHAR const * ior);
-  ~Persistent_Test_End () override;
+                       ACE_TCHAR const *ior);
+
+  ~Persistent_Test_End () override = default;
 
   /// Execute the persistent test (part 2).
   int execute (TAO_Naming_Client &root_context) override;
@@ -266,7 +282,7 @@ private:
 
   /// IOR of @c level1_context recorded during the run of part 1 of
   /// persistent test.
-  const ACE_TCHAR* ior_;
+  ACE_TString ior_;
 };
 
 /**
@@ -284,8 +300,9 @@ private:
 class CosNaming_Client : public ACE_Task_Base
 {
 public:
-  CosNaming_Client ();
-  ~CosNaming_Client ();
+  CosNaming_Client () = default;
+
+  ~CosNaming_Client () = default;
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client (CosNaming_Client &&) = delete;
   CosNaming_Client &operator= (CosNaming_Client const &) = delete;
@@ -318,7 +335,7 @@ private:
 
   /// The specific Naming Service test a client will
   /// execute.
-  Naming_Test *test_;
+  std::unique_ptr<Naming_Test> test_;
 
   /// Our ORB manager helper class.
   TAO_ORB_Manager orbmgr_;
@@ -326,3 +343,5 @@ private:
   /// Our naming client helper class.
   TAO_Naming_Client naming_client_;
 };
+#include /**/ "ace/post.h"
+#endif /* TAO_TESTS_SECURITY_SSLIOP_CORBALOC_CLIENT_H */

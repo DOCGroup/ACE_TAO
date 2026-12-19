@@ -22,7 +22,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb {CORBA::ORB_init (argc, argv)};
 
       static CORBA::TypeCode_ptr const tcs[] =
       {
@@ -84,14 +84,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::TypeCode::_tc_BadKind
       };
 
-      static int n = sizeof (tcs) / sizeof (tcs[0]);
-
-      for (CORBA::TypeCode_ptr const *i = tcs;
-           i != tcs + n;
-           ++i)
+      for (CORBA::TypeCode_ptr const tc : tcs)
         {
-          CORBA::TypeCode_ptr tc = *i;
-
           CORBA::TCKind const k = tc->kind ();
 
           switch (k)
@@ -103,11 +97,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             case CORBA::tk_alias:
             case CORBA::tk_except:
               {
-                char const * const id = tc->id ();
+                char const *const id = tc->id ();
 
-                char const * const name = tc->name ();
+                char const *const name = tc->name ();
 
-                CORBA::ULong length {};
+                CORBA::ULong const length {};
 
                 if (TAO_debug_level > 0)
                   {
@@ -117,8 +111,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 " KIND = %d%$"
                                 " LENGTH = %d"
                                 "%}%}\n",
-                                (id?id:"empty ID"),
-                                (name?name:"empty name"),
+                                (id ? id : "empty ID"),
+                                (name ? name : "empty name"),
                                 k,
                                 length));
                   }

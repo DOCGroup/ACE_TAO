@@ -1,6 +1,6 @@
 #include "test_i.h"
 
-int Simple_Server_count=0;
+static CORBA::Long Simple_Server_count {};
 
 Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
@@ -10,14 +10,14 @@ Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb)
 void
 Simple_Server_i::sendCharSeq (Char_Seq const &)
 {
-  Simple_Server_count++;
+  ++Simple_Server_count;
   //ACE_DEBUG ((LM_DEBUG, "."));
 }
 
 void
 Simple_Server_i::sendOctetSeq (Octet_Seq const &)
 {
-  Simple_Server_count++;
+  ++Simple_Server_count;
   //ACE_DEBUG ((LM_DEBUG, "."));
 }
 

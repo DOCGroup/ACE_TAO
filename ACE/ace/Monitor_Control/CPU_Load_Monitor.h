@@ -40,7 +40,7 @@ namespace ACE
 #endif
     {
     public:
-      CPU_Load_Monitor (char const* name);
+      explicit CPU_Load_Monitor (char const* name);
 
       /// Implementation of the pure virtual method.
       void update () override;
@@ -55,13 +55,9 @@ namespace ACE
       /// Common code to the constructor and to clear_i().
       void init ();
 
-    private:
 #if defined (ACE_LINUX)
-      void access_proc_stat (unsigned long *which_idle);
+      void access_proc_stat (unsigned long &which_idle);
 #endif
-
-    private:
-      static const char* default_name_;
 
       /// Linux implementation
 #if defined (ACE_LINUX)
@@ -71,10 +67,6 @@ namespace ACE
       unsigned long idle_ {};
       unsigned long prev_idle_ {};
       double prev_total_ {};
-#endif
-#if defined (ACE_LINUX)
-      FILE *file_ptr_;
-      char buf_[1024];
 #endif
     };
   }

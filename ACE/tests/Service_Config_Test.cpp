@@ -21,7 +21,9 @@
 #include "ace/Reactor.h"
 #include "ace/Thread_Manager.h"
 #include "ace/ARGV.h"
+
 #include <memory>
+#include <iterator>
 
 static const u_int VARIETIES = 3;
 
@@ -99,7 +101,7 @@ Test_Singleton::Test_Singleton (u_short variety)
   if (variety_ != current_++)
     {
       ACE_DEBUG ((LM_ERROR,
-                  ACE_TEXT ("ERROR: instance %u created out of order!\n"),
+                  ACE_TEXT ("ERROR: instance %d created out of order!\n"),
                  variety_));
       ++error;
     }
@@ -115,7 +117,7 @@ Test_Singleton::~Test_Singleton ()
   if (variety_ != --current_)
     {
       ACE_OS::fprintf (stderr,
-                       ACE_TEXT ("ERROR: instance %u destroyed out of order!\n"),
+                       ACE_TEXT ("ERROR: instance %d destroyed out of order!\n"),
                        variety_);
       /* ACE_DEBUG ((LM_ERROR, ACE_TEXT ("ERROR: instance %u destroyed out of order!\n"),
                  variety_)); */
@@ -158,7 +160,7 @@ testFailedServiceInit (int, ACE_TCHAR *[])
       ACE_Service_Type_Impl const *svc_impl = svcp->type ();
       ACE_TCHAR msg[1024];
       ACE_TCHAR *msgp = msg;
-      if (svc_impl->info (&msgp, sizeof (msg) / sizeof (ACE_TCHAR)) > 0)
+      if (svc_impl->info (&msgp, std::size (msg)) > 0)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Refuses_Svc said: %s\n"), msg));
       }
@@ -385,7 +387,9 @@ testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])
   // these skew the scoreboard results.
   u_long const mask = ACE_LOG_MSG->priority_mask (ACE_Log_Msg::PROCESS);
   ACE_LOG_MSG->priority_mask (mask & ~LM_ERROR, ACE_Log_Msg::PROCESS);
-  ACE_DEBUG ((LM_DEBUG, "Was %x, now %x\n", mask, mask & ~LM_ERROR));
+  ACE_DEBUG ((LM_DEBUG, "Was %Lu, now %Lu\n",
+              mask,
+              mask & ~LM_ERROR));
   int const error_count = ACE_Service_Config::process_directive (load_logger);
   ACE_LOG_MSG->priority_mask (mask);
   if (error_count != 0)
@@ -401,7 +405,8 @@ testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])
   ACE_Reactor *r2 = ACE_Reactor::instance ();
   if (r1 != r2)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Reactor before %@, after %@\n"), r1, r2));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Reactor before %@, after %@\n"),
+                static_cast<void *> (r1), static_cast<void *> (r2)));
   }
 }
 
@@ -513,7 +518,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   repository.insert (std::addressof (s1));
@@ -521,7 +526,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   repository.insert (std::addressof (s2));
@@ -529,7 +534,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   if (repository.remove (ACE_TEXT ("1"), &result) != 0)
@@ -542,7 +547,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   if (repository.array ()[1] != nullptr)
@@ -557,7 +562,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   repository.remove (ACE_TEXT ("0"), &result);
@@ -573,7 +578,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
   repository.close ();
@@ -581,7 +586,7 @@ testrepository (int, ACE_TCHAR *[])
     {
       ++error;
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Repository was wrong size %d\n"),
+                  ACE_TEXT ("Repository was wrong size %B\n"),
                   repository.current_size ()));
     }
 }
@@ -770,7 +775,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 #endif
   // Test with a large amount of threads to determine whether
   // TSS works correctly with non ACE threads
-  for (unsigned int i = 0 ; i < n_threads; i++)
+  for (unsigned int i = 0 ; i < n_threads; ++i)
     {
       testNonACEThread();
     }

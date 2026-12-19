@@ -19,6 +19,8 @@ public:
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
 
+  ~test_i () override = default;
+
   /// Initialize the server.
   void initialize (CORBA::ULong total_iterations) override;
 
@@ -43,10 +45,10 @@ private:
   PortableServer::POA_var poa_;
 
   /// Value for low priority.
-  RTCORBA::Priority low_priority_;
+  RTCORBA::Priority const low_priority_;
 
   /// Value for high priority.
-  RTCORBA::Priority high_priority_;
+  RTCORBA::Priority const high_priority_;
 
   /// RTCORBA Current.
   RTCORBA::Current_var rt_current_;
@@ -55,7 +57,7 @@ private:
   int work_iterations_in_one_sec_ {};
 
   /// Prime number used for burning CPU.
-  CORBA::ULong prime_number_;
+  CORBA::ULong prime_number_ {9619};
 
   /// Current iteration.
   CORBA::ULong current_iteration_ {};

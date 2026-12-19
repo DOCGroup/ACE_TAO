@@ -1,8 +1,10 @@
 #include "orbsvcs/Notify/Name_Value_Pair.h"
-#include <cstring>
 #include "orbsvcs/Notify/Property_T.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_ctype.h"
+
+#include <cstdlib>
+#include <cstring>
+#include <string>
 
 namespace
 {
@@ -19,7 +21,7 @@ namespace
     }
 
     ACE_UINT64 t {};
-    for (size_t i = 0; i < len; ++i)
+    for (size_t i {}; i < len; ++i)
     {
       if (ACE_OS::ace_isdigit(s[i]) == 0)
       {
@@ -36,25 +38,18 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  NVP::NVP()
-  {
-  }
-
   NVP::NVP(TAO_Notify_Property_Short const& p)
     : name(p.name())
   {
-    char buf[64];
-    ACE_OS::sprintf (buf, "%d", p.value ());
-    value = buf;
+    std::string const string_value = std::to_string (p.value ());
+    value = string_value.c_str ();
   }
 
   NVP::NVP(TAO_Notify_Property_Long const& p)
     : name(p.name())
   {
-    char buf[64];
-    long temp = static_cast<long> (p.value ());
-    ACE_OS::sprintf (buf, "%ld", temp);
-    value = buf;
+    std::string const string_value = std::to_string (static_cast<long> (p.value ()));
+    value = string_value.c_str ();
   }
 
   NVP::NVP(TAO_Notify_Property_Time const& p)
@@ -72,21 +67,19 @@ namespace TAO_Notify
     value = p.value() ? "true" : "false";
   }
 
-  NVP::NVP(char const * n, CORBA::Long v)
+  NVP::NVP(char const *n, CORBA::Long v)
     : name(n)
   {
-    char buf[64];
-    long temp = v;
-    ACE_OS::sprintf (buf, "%ld", temp);
-    value = buf;
+    std::string const string_value = std::to_string (static_cast<long> (v));
+    value = string_value.c_str ();
   }
 
-  NVP::NVP(char const * n, char const * v)
+  NVP::NVP(char const *n, char const *v)
     : name(n), value(v)
   {
   }
 
-  NVP::NVP(char const * n, ACE_CString const & v)
+  NVP::NVP(char const *n, ACE_CString const & v)
     : name(n), value(v)
   {
   }
@@ -103,7 +96,7 @@ namespace TAO_Notify
 
   bool NVPList::find (char const *name, ACE_CString& val) const
   {
-    for (size_t i = 0; i < list_.size(); ++i)
+    for (size_t i {}; i < list_.size(); ++i)
     {
       if (list_[i].name == name)
       {
@@ -116,7 +109,7 @@ namespace TAO_Notify
 
   bool NVPList::find (char const *name, char const *& val) const
   {
-    for (size_t i = 0; i < list_.size(); ++i)
+    for (size_t i {}; i < list_.size(); ++i)
     {
       if (list_[i].name == name)
       {
@@ -132,7 +125,7 @@ namespace TAO_Notify
     char const *v;
     if (find(p.name(), v))
     {
-      p.assign (static_cast<CORBA::Short> (ACE_OS::atoi(v)));
+      p.assign (static_cast<CORBA::Short> (std::atoi (v)));
     }
   }
 
@@ -141,7 +134,7 @@ namespace TAO_Notify
     char const *v;
     if (find(p.name(), v))
     {
-      p.assign (static_cast<CORBA::Long> (ACE_OS::atoi(v)));
+      p.assign (static_cast<CORBA::Long> (std::atoi (v)));
     }
   }
 
@@ -161,11 +154,11 @@ namespace TAO_Notify
     {
       if (v == "true")
       {
-        p = 1;
+        p = true;
       }
       else
       {
-        p = nullptr;
+        p = false;
       }
     }
   }
@@ -175,7 +168,7 @@ namespace TAO_Notify
     char const *val;
     if (find(n, val))
     {
-      v = static_cast<CORBA::Long> (ACE_OS::atoi(val));
+      v = static_cast<CORBA::Long> (std::atoi (val));
       return true;
     }
     return false;
@@ -188,7 +181,7 @@ namespace TAO_Notify
 
   void NVPList::push_back(NVP const& v)
   {
-    for (size_t i = 0; i < list_.size(); ++i)
+    for (size_t i {}; i < list_.size(); ++i)
     {
       if (list_[i].name == v.name)
       {

@@ -20,7 +20,7 @@ public:
   void pass_callback (Test::TestCallback_ptr test) override;
   /// @}
 
-  bool got_callback ();
+  bool got_callback () const;
   void make_callback ();
   void shutdown_client ();
 

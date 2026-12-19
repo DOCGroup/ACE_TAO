@@ -34,15 +34,13 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/Dynamic_Service.h"
 
+#include <string>
+
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/Event/EC_Default_Factory.inl"
 #endif /* __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_EC_Default_Factory::~TAO_EC_Default_Factory ()
-{
-}
 
 int
 TAO_EC_Default_Factory::init_svcs ()
@@ -95,7 +93,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECDispatching"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECDispatching"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -109,18 +107,18 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
             {
               ACE_TCHAR const *s = arg_shifter.get_current ();
               // need to parse the flags...ugh
-              ACE_TCHAR* opt = ACE_OS::strdup (s);
+              std::basic_string<ACE_TCHAR> opt (s);
 
               ACE_TCHAR* aux {};
-              ACE_TCHAR* flags = ACE_OS::strtok_r (opt, ACE_TEXT (":"), &aux);
+              ACE_TCHAR* flags = ACE_OS::strtok_r (opt.data (), ACE_TEXT (":"), &aux);
 
               TAO_EC_Thread_Flags tf(ACE_TEXT_ALWAYS_CHAR (flags)); // parse and set up
               this->dispatching_threads_flags_ = tf.flags ();
 
-              ACE_TCHAR* arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux);
-              if (arg)
+              ACE_TCHAR* priority_arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux);
+              if (priority_arg)
                 {
-                  long const prio = ACE_OS::strtol (arg, nullptr, 0);
+                  long const prio = ACE_OS::strtol (priority_arg, nullptr, 0);
 
                   this->dispatching_threads_priority_ = prio;
                 }
@@ -129,7 +127,6 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
                   // Should we set the default priority?
                   this->dispatching_threads_priority_ = tf.default_priority ();
                 }
-              ACE_OS::free (opt);
               arg_shifter.consume_arg ();
             }
         }
@@ -167,7 +164,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECFiltering"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECFiltering"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -192,7 +189,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECSupplierFilter"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECSupplierFilter"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -211,7 +208,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECTimeout"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECTimeout"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -238,7 +235,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECObserver"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECObserver"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -261,7 +258,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECScheduling"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECScheduling"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -274,45 +271,45 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
           if (arg_shifter.is_parameter_next ())
             {
               ACE_TCHAR const *current_arg = arg_shifter.get_current ();
-              ACE_TCHAR *opt = ACE_OS::strdup (current_arg);
+              std::basic_string<ACE_TCHAR> opt (current_arg);
               int collection_type {};
               int synch_type {};
               int iteration_type {};
 
               ACE_TCHAR* aux {};
-              for (ACE_TCHAR* arg = ACE_OS::strtok_r (opt, ACE_TEXT(":"), &aux);
-                   arg != nullptr;
-                   arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux))
+              for (ACE_TCHAR* option_arg = ACE_OS::strtok_r (opt.data (), ACE_TEXT(":"), &aux);
+                   option_arg != nullptr;
+                   option_arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux))
                 {
-                  if (ACE_OS::strcasecmp (arg, ACE_TEXT("mt")) == 0)
+                  if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("mt")) == 0)
                   {
                     synch_type = 0;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("st")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("st")) == 0)
                   {
                     synch_type = 1;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("list")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("list")) == 0)
                   {
                     collection_type = 0;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("rb_tree")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("rb_tree")) == 0)
                   {
                     collection_type = 1;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("immediate")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("immediate")) == 0)
                   {
                     iteration_type = 0;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("copy_on_read")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("copy_on_read")) == 0)
                   {
                     iteration_type = 1;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("copy_on_write")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("copy_on_write")) == 0)
                   {
                     iteration_type = 2;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("delayed")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("delayed")) == 0)
                   {
                     iteration_type = 3;
                   }
@@ -323,7 +320,6 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
                                 "Unknown consumer collection modifier <%s>.\n", arg));
                   }
                 }
-              ACE_OS::free (opt);
               this->consumer_collection_ =
                  (synch_type << 8) |(collection_type << 4) | iteration_type;
               arg_shifter.consume_arg ();
@@ -337,45 +333,45 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
           if (arg_shifter.is_parameter_next ())
             {
               ACE_TCHAR const *current_arg = arg_shifter.get_current();
-              ACE_TCHAR* opt = ACE_OS::strdup(current_arg);
+              std::basic_string<ACE_TCHAR> opt (current_arg);
               int collection_type {};
               int synch_type {};
               int iteration_type {};
 
               ACE_TCHAR* aux {};
-              for (ACE_TCHAR* arg = ACE_OS::strtok_r (opt, ACE_TEXT(":"), &aux);
-                   arg != nullptr;
-                   arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux))
+              for (ACE_TCHAR* option_arg = ACE_OS::strtok_r (opt.data (), ACE_TEXT(":"), &aux);
+                   option_arg != nullptr;
+                   option_arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux))
                 {
-                  if (ACE_OS::strcasecmp (arg, ACE_TEXT("mt")) == 0)
+                  if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("mt")) == 0)
                   {
                     synch_type = 0;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("st")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("st")) == 0)
                   {
                     synch_type = 1;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("list")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("list")) == 0)
                   {
                     collection_type = 0;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("rb_tree")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("rb_tree")) == 0)
                   {
                     collection_type = 1;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("immediate")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("immediate")) == 0)
                   {
                     iteration_type = 0;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("copy_on_read")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("copy_on_read")) == 0)
                   {
                     iteration_type = 1;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("copy_on_write")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("copy_on_write")) == 0)
                   {
                     iteration_type = 2;
                   }
-                  else if (ACE_OS::strcasecmp (arg, ACE_TEXT("delayed")) == 0)
+                  else if (ACE_OS::strcasecmp (option_arg, ACE_TEXT("delayed")) == 0)
                   {
                     iteration_type = 3;
                   }
@@ -386,7 +382,6 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
                                 "Unknown supplier collection modifier <%s>.\n", arg));
                   }
                 }
-              ACE_OS::free(opt);
               this->supplier_collection_ =
                 (synch_type << 8) | (collection_type << 4) | iteration_type;
               arg_shifter.consume_arg ();
@@ -762,7 +757,7 @@ TAO_EC_Default_Factory::create_timeout_generator (TAO_EC_Event_Channel_Base *)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Reactor *reactor = orb->orb_core ()->reactor ();
@@ -1151,7 +1146,7 @@ TAO_EC_Default_Factory::create_consumer_control (TAO_EC_Event_Channel_Base* ec)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->consumer_control_period_);
@@ -1177,7 +1172,7 @@ TAO_EC_Default_Factory::create_supplier_control (TAO_EC_Event_Channel_Base* ec)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->supplier_control_period_);

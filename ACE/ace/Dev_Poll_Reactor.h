@@ -1009,7 +1009,7 @@ protected:
    * All interactions with the `/dev/poll' or `/dev/epoll' device are
    * done through this file descriptor.
    */
-  ACE_HANDLE poll_fd_;
+  ACE_HANDLE poll_fd_ {ACE_INVALID_HANDLE};
 
 #if defined (ACE_HAS_EVENT_POLL)
   /// Event structure to be filled by epoll_wait. epoll_wait() only gets
@@ -1022,7 +1022,6 @@ protected:
 #else
   /// The pollfd array that `/dev/poll' will feed its results to.
   struct pollfd *dp_fds_ {};
-
 
   /// Pointer to the next pollfd array element that contains the next
   /// event to be dispatched.
@@ -1102,7 +1101,7 @@ protected:
   {
   public:
     /// Constructor that will grab the token for us
-    Token_Guard (ACE_Dev_Poll_Reactor_Token &token);
+    explicit Token_Guard (ACE_Dev_Poll_Reactor_Token &token);
 
     /// Destructor. This will release the token if it hasn't been
     /// released till this point
@@ -1163,7 +1162,7 @@ public:
    * independently of this guard, for example, on a notify handler since
    * the reference count is incremented when the notify is queued.
    */
-  ACE_Dev_Poll_Handler_Guard (ACE_Event_Handler *eh, bool do_incr = true);
+  explicit ACE_Dev_Poll_Handler_Guard (ACE_Event_Handler *eh, bool do_incr = true);
 
   /**
    * The destructor decrements the reference count on the event

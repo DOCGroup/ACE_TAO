@@ -69,7 +69,8 @@ public:
    *    the specified @a argv vector is consumed. The vector must not
    *    be modified while this object exists. If this argument is 0
    *    (the default) the object will allocate and free the temporary
-   *    vector transparently.
+   *    vector transparently. A caller-provided vector is borrowed and is
+   *    not freed by this object.
    */
   ACE_Arg_Shifter_T (int &argc,
                      CHAR_TYPE const **argv,
@@ -81,6 +82,8 @@ public:
                      CHAR_TYPE **argv,
                      CHAR_TYPE **temp = nullptr);
   ~ACE_Arg_Shifter_T ();
+  ACE_Arg_Shifter_T (ACE_Arg_Shifter_T &&) = delete;
+  ACE_Arg_Shifter_T &operator= (ACE_Arg_Shifter_T &&) = delete;
 
   /// Get the current head of the vector.
   CHAR_TYPE const *get_current () const;
@@ -171,11 +174,11 @@ public:
 
   /// Returns true if there's a next item in the vector and it begins with
   /// '-'.
-  int is_option_next () const;
+  bool is_option_next () const;
 
   /// Returns true if there's a next item in the vector and it doesn't
   /// begin with '-'.
-  int is_parameter_next () const;
+  bool is_parameter_next () const;
 
   /// Returns the number of irrelevant args seen.
   int num_ignored_args () const;
@@ -192,6 +195,9 @@ private:
 
   /// The temporary array over which we traverse.
   CHAR_TYPE **temp_;
+
+  /// Whether this object allocated temp_.
+  bool owns_temp_ {};
 
   /// The array in which the arguments are reordered.
   CHAR_TYPE **argv_;

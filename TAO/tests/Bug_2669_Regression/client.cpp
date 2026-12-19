@@ -1,9 +1,8 @@
-
-#include "ace/Get_Opt.h"
 #include <cstring>
 #include <memory>
-#include "ace/Task.h"
-#include "ace/OS_NS_string.h"
+
+#include "ace/Get_Opt.h"
+#include "ace/Log_Msg.h"
 
 #include "ChildS.h"
 
@@ -11,7 +10,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT(""));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -54,20 +53,18 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result {};
-
-
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object_var =
+      CORBA::Object_var const object_var =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var poa_var =
+      PortableServer::POA_var const poa_var =
         PortableServer::POA::_narrow (object_var.in ());
 
-      PortableServer::POAManager_var poa_manager_var =
+      PortableServer::POAManager_var const poa_manager_var =
         poa_var->the_POAManager ();
 
       poa_manager_var->activate ();
@@ -86,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object = poa_var->id_to_reference (id.in ());
 
-      ChildModule::AMI_ChildInterfaceHandler_var the_child_handler_var =
+      ChildModule::AMI_ChildInterfaceHandler_var const the_child_handler_var =
         ChildModule::AMI_ChildInterfaceHandler::_narrow (object.in ());
 
       char const * const expectedid = "IDL:child.pragma.prefix/ChildModule/AMI_ChildInterfaceHandler:1.0";

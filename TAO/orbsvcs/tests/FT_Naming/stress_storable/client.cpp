@@ -5,8 +5,8 @@
 #include "orbsvcs/FT_NamingManagerC.h"
 #include "orbsvcs/Naming/FaultTolerant/nsgroup_svc.h"
 #include "ace/Task.h"
-#include <memory>
 
+#include <memory>
 
 ACE_TCHAR const *group_names[] =
   {ACE_TEXT("C++ Group"), ACE_TEXT("FORTRAN Group"), ACE_TEXT("Groovy Group"), ACE_TEXT("Basic Group"),
@@ -34,7 +34,7 @@ public:
 
   int svc () override
   {
-    for (int g = 0, i = 0; i < 100; i++)
+    for (int g = 0, i = 0; i < 100; ++i)
       {
         try {
           group_svc.member_list (group_names[g]);
@@ -66,23 +66,25 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
-      case 'n':
-        hammers = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s ")
-                           ACE_TEXT ("-k <ior> ")
-                           ACE_TEXT ("\n"),
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'k':
+          ior = get_opts.opt_arg ();
+          break;
+        case 'n':
+          hammers = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage:  %s ")
+                             ACE_TEXT ("-k <ior> ")
+                             ACE_TEXT ("\n"),
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -141,7 +143,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Test::Basic_var basic;
 
       // Iterate enough so we get a few wrap-arounds
-      for (int i = 0; i < 15; i++)
+      for (int i = 0; i < 15; ++i)
       {
         if (i == 3) {
           hammer.activate (THR_NEW_LWP | THR_JOINABLE, hammers);

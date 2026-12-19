@@ -17,20 +17,20 @@
 class  Messenger_i : public virtual POA_Messenger
 {
 public:
-  Messenger_i (unsigned int seconds_to_wait = 0,
-               CORBA::Boolean throw_exception = 0);
-  ~Messenger_i () override;
+  explicit Messenger_i (unsigned int seconds_to_wait = 0,
+                        CORBA::Boolean throw_exception = false);
+
+  ~Messenger_i () override = default;
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-CORBA::Boolean send_message (
+  CORBA::Boolean send_message (
     char const *user_name,
     char const *subject,
     char *&message,
-    CORBA::Long_out time_sent
-  ) override;
+    CORBA::Long_out time_sent) override;
 
 private:
   // Specify an amount of time to wait inside

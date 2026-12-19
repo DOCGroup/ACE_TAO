@@ -8,13 +8,10 @@
 #include "orbsvcs/CosConcurrencyControlC.h"
 #include "tao/debug.h"
 #include "orbsvcs/Concurrency/Concurrency_Utils.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_Concurrency_Server::TAO_Concurrency_Server ()
-{
-}
 
 // Constructor which takes an ORB and POA.
 TAO_Concurrency_Server::TAO_Concurrency_Server (CORBA::ORB_ptr orb,
@@ -55,7 +52,7 @@ TAO_Concurrency_Server::init (CORBA::ORB_ptr orb,
         orb->object_to_string (obj.in ());
 
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "listening as object <%s>\n",
+                  "listening as object <%C>\n",
                   str.in ()));
     }
   catch (CORBA::Exception const & ex)
@@ -94,10 +91,6 @@ CC_LockSetFactory *
 TAO_Concurrency_Server::GetLockSetFactory ()
 {
   return std::addressof (this->lock_set_factory_);
-}
-
-TAO_Concurrency_Server::~TAO_Concurrency_Server ()
-{
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

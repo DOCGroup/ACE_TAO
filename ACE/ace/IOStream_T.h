@@ -25,7 +25,10 @@
 
 #  if defined (ACE_LACKS_IOSTREAM_FX)
 #   include "ace/os_include/os_ctype.h"
+#   include "ace/OS_NS_ctype.h"
 #  endif /**/
+
+#  include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -111,9 +114,10 @@ public:
    * on STREAM.
    */
   ACE_IOStream (u_int streambuf_size = ACE_STREAMBUF_SIZE);
-  /// We have to get rid of the <streambuf_> ourselves since we gave it
-  /// to the <iostream> base class;
-  ~ACE_IOStream () override;
+
+  /// The streambuf is owned here; the iostream base class only borrows it.
+  ~ACE_IOStream () override = default;
+
   ACE_IOStream (ACE_IOStream const &) = delete;
   ACE_IOStream (ACE_IOStream &&) = delete;
   ACE_IOStream &operator= (ACE_IOStream const &) = delete;
@@ -158,7 +162,7 @@ public:
           if (!noskip && flags () & skipws)
             {
               int ch;
-              while (isspace (ch = rdbuf ()->sbumpc ()))
+              while (ACE_OS::ace_isspace (ch = rdbuf ()->sbumpc ()))
                 continue;
               if (ch != EOF)
                 {
@@ -200,7 +204,13 @@ public:
         }
       return good ();
     }
-  virtual void osfx () {  if (flags () & unitbuf) flush (); }
+  virtual void osfx ()
+    {
+      if (flags () & unitbuf)
+        {
+          flush ();
+        }
+    }
 #  else
 #    if defined (__GNUC__)
   virtual int ipfx0 () { return iostream::ipfx0 (); }  // Optimized ipfx(0)
@@ -222,7 +232,7 @@ public:
 protected:
   /// This is where all of the action takes place.  The streambuf_ is
   /// the interface to the underlying STREAM.
-  ACE_Streambuf_T<STREAM> *streambuf_;
+  std::unique_ptr<ACE_Streambuf_T<STREAM>> streambuf_;
 
 public:
   /// Direct I/O bypasses streambuf_ and can put the buffered stream out of sync.
@@ -277,6 +287,8 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 #endif /* __ACE_INLINE__ */
 
 #include "ace/IOStream_T.cpp"
+
+#endif /* !ACE_LACKS_ACE_IOSTREAM */
 
 #include /**/ "ace/post.h"
 #endif /* ACE_IOSTREAM_T_H */

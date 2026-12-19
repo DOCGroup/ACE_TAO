@@ -85,8 +85,8 @@ namespace TAO
       /// code to determine whether the arguments are in the operation_details_
       /// object or should be demarshalled from the incoming_ stream in the request_
       /// object.
-      bool clone (TAO_Operation_Details const *& from,
-                  TAO_Operation_Details const *& to,
+      bool clone (TAO_Operation_Details *& from,
+                  TAO_Operation_Details *& to,
                   TAO_InputCDR* & cdr);
 
       /// Clone the TAO_Tagged_Profile object.
@@ -94,6 +94,8 @@ namespace TAO
 
       /// Clone the TAO_Service_Context object.
       void clone (TAO_Service_Context& from, TAO_Service_Context& to);
+
+      static void destroy_clone (TAO_ServerRequest *request) noexcept;
 
       /// Create a TAO_OutputCDR stream initialized with a heap allocated
       /// buffer.
@@ -103,7 +105,7 @@ namespace TAO
       /// is already cloned.
       bool is_clone_ {};
 
-      /// Pointer to the underlying TAO_ServerRequest object.
+      /// Borrowed until clone(); then owns the cloned TAO_ServerRequest.
       TAO_ServerRequest* request_ {};
     };
   }

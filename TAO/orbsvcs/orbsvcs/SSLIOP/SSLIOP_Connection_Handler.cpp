@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <iterator>
 #include "orbsvcs/SSLIOP/SSLIOP_Connection_Handler.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Endpoint.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Util.h"
@@ -15,6 +16,7 @@
 #include "ace/os_include/netinet/os_tcp.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/SSL/SSL_Context.h"
+
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -25,7 +27,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::SSLIOP::Connection_Handler::Connection_Handler (
     ACE_Thread_Manager *t)
-  : SVC_HANDLER (t, nullptr , nullptr),
+  : SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr),
     current_ ()
 {
@@ -124,7 +126,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
 #if !defined (ACE_LACKS_TCP_NODELAY)
   if (this->peer ().set_option (ACE_IPPROTO_TCP,
                                 TCP_NODELAY,
-                                (void *) std::addressof (protocol_properties.no_delay_),
+                                std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
   {
     return -1;
@@ -137,7 +139,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
       if (this->peer ().
           set_option (SOL_SOCKET,
                       SO_KEEPALIVE,
-                      (void *) std::addressof (protocol_properties.keep_alive_),
+                      std::addressof (protocol_properties.keep_alive_),
                       sizeof (protocol_properties.keep_alive_)) == -1
           && errno != ENOTSUP)
         {
@@ -199,10 +201,8 @@ TAO::SSLIOP::Connection_Handler::open (void *)
           ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
           ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
-          (void) remote_addr.addr_to_string (remote_as_string,
-                                             sizeof (remote_as_string) / sizeof (ACE_TCHAR));
-          (void) local_addr.addr_to_string (local_as_string,
-                                            sizeof (local_as_string) / sizeof (ACE_TCHAR));
+          (void) remote_addr.addr_to_string (remote_as_string, std::size (remote_as_string));
+          (void) local_addr.addr_to_string (local_as_string, std::size (local_as_string));
           ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT("TAO(%P|%t) - TAO::SSLIOP::Connection_Handler::open, ")
                       ACE_TEXT("Holy Cow! The remote addr and ")
@@ -218,8 +218,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
       ACE_TCHAR client[MAXHOSTNAMELEN + 16];
 
       // Verify that we can resolve the peer hostname.
-      if (remote_addr.addr_to_string (client,
-                                      sizeof (client) / sizeof (ACE_TCHAR)) == -1)
+      if (remote_addr.addr_to_string (client, std::size (client)) == -1)
       {
         ACE_OS::strcpy (client, ACE_TEXT("*unable to obtain*"));
       }
@@ -231,8 +230,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
                   this->peer ().get_handle ()));
 
       // Verify that we can resolve our hostname.
-      if (local_addr.addr_to_string (client,
-                                      sizeof (client) / sizeof (ACE_TCHAR)) == -1)
+      if (local_addr.addr_to_string (client, std::size (client)) == -1)
       {
         ACE_OS::strcpy (client, ACE_TEXT("*unable to obtain*"));
       }
@@ -390,7 +388,7 @@ TAO::SSLIOP::Connection_Handler::process_listen_point_list (
   // Get the size of the list
   CORBA::ULong const len = listen_list.length ();
 
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       IIOP::ListenPoint listen_point = listen_list[i];
       ACE_INET_Addr addr (listen_point.port,
@@ -430,7 +428,7 @@ TAO::SSLIOP::Connection_Handler::process_listen_point_list (
       TAO_Base_Transport_Property prop (std::addressof (endpoint));
 
       // Mark the connection as bidirectional
-      prop.set_bidir_flag (1);
+      prop.set_bidir_flag (true);
 
       // The property for this handler has changed. Recache the
       // handler with this property

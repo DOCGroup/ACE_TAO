@@ -12,8 +12,8 @@
 class TAO_TTest_Export TT_Info
 {
 public:
-  static void dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boolean print_dynamic = 1);
-  // Dump the contents of this property sequence.
+  static void dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boolean print_dynamic = true);
+  /// Dump the contents of this property sequence.
 
   enum INTERFACES
   {
@@ -31,7 +31,7 @@ public:
     public POA_TAO_Trader_Test::Remote_Output
   {
   public:
-    Remote_Output () {}
+    Remote_Output () = default;
 
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
@@ -42,7 +42,7 @@ public:
     public POA_TAO_Trader_Test::Printer
   {
   public:
-    Printer () {}
+    Printer () = default;
 
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
@@ -53,7 +53,7 @@ public:
     public POA_TAO_Trader_Test::Plotter
   {
   public:
-    Plotter () {}
+    Plotter () = default;
 
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
@@ -64,7 +64,7 @@ public:
     public POA_TAO_Trader_Test::File_System
   {
   public:
-    File_System () {}
+    File_System () = default;
 
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
@@ -75,7 +75,7 @@ public:
     public POA_TAO_Trader_Test::PostScript_Printer
   {
   public:
-    PostScript_Printer () {}
+    PostScript_Printer () = default;
 
     /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
@@ -176,7 +176,7 @@ public:
   ///@name Query information
   ///@{
 
-  static const int NUM_QUERIES;
+  static constexpr int NUM_QUERIES = 9;
   static char const *QUERIES[][4];
   ///@}
 };
@@ -189,20 +189,18 @@ class TAO_TTest_Export TT_Parse_Args
 
   ~TT_Parse_Args ();
 
-  int federated () const;
-  // True if the test should test the federated features of the trading
-  // service.
+  /// Whether the test should exercise federated trading features.
+  bool federated () const;
 
-  int quiet () const;
-  // True if the tests should supress all but the most essential output.
+  /// Whether to limit output to essential test information.
+  bool quiet () const;
 
   /// Explicit IOR supplied by the user, or null if none was supplied.
   char* ior () const;
-  // Not null if the test user supplied an explicit ior.
 
   private:
-  int federated_, quiet_;
-  char* ior_;
+  bool federated_, quiet_;
+  ACE_Read_Buffer_Unique_Ptr ior_ {};
 };
 
 #endif /* TAO_TRADER_TEST_UTILS_H */

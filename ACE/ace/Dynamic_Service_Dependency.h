@@ -44,7 +44,7 @@ class ACE_Export ACE_Dynamic_Service_Dependency
 public:
   ACE_Dynamic_Service_Dependency  (ACE_Service_Gestalt const *cfg,
                                    ACE_TCHAR const *principal);
-  ACE_Dynamic_Service_Dependency  (ACE_TCHAR const *principal);
+  explicit ACE_Dynamic_Service_Dependency  (ACE_TCHAR const *principal);
   ~ACE_Dynamic_Service_Dependency ();
 
 private:

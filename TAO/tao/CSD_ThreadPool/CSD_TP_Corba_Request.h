@@ -17,7 +17,6 @@
 #include "tao/CSD_Framework/CSD_FW_Server_Request_Wrapper.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/PortableServer/Servant_Base.h"
-#include "ace/SString.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -40,14 +39,14 @@ namespace TAO
     {
     public:
       TP_Corba_Request () = delete;
-      ~TP_Corba_Request() override;
+      ~TP_Corba_Request() override = default;
       TP_Corba_Request (TP_Corba_Request const &) = delete;
       TP_Corba_Request &operator= (TP_Corba_Request const &) = delete;
       TP_Corba_Request (TP_Corba_Request &&) = delete;
       TP_Corba_Request &operator= (TP_Corba_Request &&) = delete;
 
     protected:
-      TP_Corba_Request(PortableServer::ObjectId const& object_id,
+      TP_Corba_Request(PortableServer::ObjectId const &object_id,
                        PortableServer::POA_ptr         poa,
                        char const *                    operation,
                        PortableServer::Servant         servant,
@@ -69,9 +68,6 @@ namespace TAO
 
       /// The POA.
       PortableServer::POA_var poa_;
-
-      /// The name of the IDL operation.
-      ACE_CString operation_;
 
       /// The TAO_ServerRequest object wrapper.
       FW_Server_Request_Wrapper server_request_;

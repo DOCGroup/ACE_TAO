@@ -12,7 +12,7 @@ class Echo_Handler
   : public POA_Test::AMI_EchoHandler
 {
 public:
-  Echo_Handler();
+  Echo_Handler () = default;
   Echo_Handler (Echo_Handler const &) = delete;
   Echo_Handler (Echo_Handler &&) = delete;
   Echo_Handler &operator= (Echo_Handler const &) = delete;

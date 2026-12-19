@@ -27,13 +27,11 @@
 #include "ace/Task.h"
 #include "ace/WIN32_Proactor.h"
 #include "ace/POSIX_Proactor.h"
+#include <atomic>
 #include <memory>
-#include "ace/Atomic_Op.h"
-#include "ace/Thread_Mutex.h"
 
 // Keep track of how many completions are still expected.
-static ACE_Atomic_Op <ACE_SYNCH_MUTEX, size_t> Completions_To_Go;
-
+static std::atomic<size_t> Completions_To_Go {0};
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
 // This only works on Win32 platforms and on Unix platforms supporting
@@ -87,7 +85,7 @@ public:
 
       // Print the completion details.
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) Completion sequence number %d, success : %d, error : %d, signal_number : %d, %u more to go\n",
+                  "(%t) Completion sequence number %B, success : %d, error : %d, signal_number : %d, %B more to go\n",
                   this->sequence_number_,
                   this->success_,
                   this->error_,
@@ -224,20 +222,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Create a few MyResult objects and post them to Proactor.
   size_t const NrCompletions (10);
   My_Result *result_objects [NrCompletions];
-  int signal_number = ACE_SIGRTMAX;
-  size_t ri = 0;
 
   Completions_To_Go = NrCompletions;
 
   // Creation.
-  for (ri = 0; ri < NrCompletions; ri++)
+  for (size_t ri = 0; ri < NrCompletions; ++ri)
     {
       // Use RTMIN and RTMAX proactor alternatively, to post
       // completions.
-      if (ri % 2)
-        signal_number = ACE_SIGRTMIN;
-      else
-        signal_number = ACE_SIGRTMAX;
+      int const signal_number = ri % 2 ? ACE_SIGRTMIN : ACE_SIGRTMAX;
       // Create the result.
       ACE_NEW_RETURN (result_objects [ri],
                       My_Result (handler,
@@ -249,7 +242,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_OS::sleep(5);
   // Post all the result objects.
   ACE_Proactor *proactor;
-  for (ri = 0; ri < NrCompletions; ri++)
+  for (size_t ri = 0; ri < NrCompletions; ++ri)
     {
       // Use RTMIN and RTMAX Proactor alternatively, to post
       // completions.
@@ -273,11 +266,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager::instance ()->wait ();
 
   int status = 0;
-  size_t const to_go = Completions_To_Go.value ();
+  size_t const to_go = Completions_To_Go.load ();
   if (size_t (0) != to_go)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Fail! Expected all completions to finish but %u to go\n",
+                  "Fail! Expected all completions to finish but %B to go\n",
                   to_go));
       status = 1;
     }

@@ -8,6 +8,8 @@
 #ifndef TAO_ORBSVCS_LOGGER_I_H
 #define TAO_ORBSVCS_LOGGER_I_H
 
+#include <string>
+
 #include "LoggerS.h"
 #include "ace/Hash_Map_Manager.h"
 #include "ace/SString.h"
@@ -21,15 +23,15 @@
 class Logger_i : public virtual POA_Logger
 {
 public:
-  Logger_i (const char* name);
-  ~Logger_i () override;
+  explicit Logger_i (char const *name);
+  ~Logger_i () override = default;
   Logger_i (Logger_i const&) = delete;
   Logger_i (Logger_i&&) = delete;
   Logger_i& operator= (Logger_i const&) = delete;
   Logger_i& operator= (Logger_i&&) = delete;
 
-  /// Writes the <log_rec> to the standard output.
-  void log (const Logger::Log_Record &log_rec) override;
+  /// Writes the @a log_rec to the standard output.
+  void log (Logger::Log_Record const &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
@@ -49,23 +51,23 @@ public:
    void verbosity (Logger::Verbosity_Level level) override;
 
 private:
-  /// Converts the IDL defined <Log_Priority> enum type to the
-  /// <ACE_Log_Priority> enum type.
-  ACE_Log_Priority priority_conversion (Logger::Log_Priority priority);
+  /// Converts the IDL defined @c Log_Priority enum type to the
+  /// @c ACE_Log_Priority enum type.
+  static ACE_Log_Priority priority_conversion (Logger::Log_Priority priority);
 
   /**
    * Converts the IDL defined @c Verbosity_Level enum type to a u_long,
    * which is used by the @c ACE_Log_Record to distinguish the
    * level of verbosity.
    */
-  u_long verbosity_conversion (Logger::Verbosity_Level verbosity_level);
+  static u_long verbosity_conversion (Logger::Verbosity_Level verbosity_level);
 
   /// Logger identification.
-  char *name_;
+  std::string name_;
 
   /// Keeps track of what our current verbosity level is.  This can be
   /// reset by the client to a new value at any point.
-  Logger::Verbosity_Level verbosity_level_;
+  Logger::Verbosity_Level verbosity_level_ {Logger::VERBOSE};
 };
 
 /**
@@ -76,8 +78,8 @@ private:
 class Logger_Factory_i : public virtual POA_Logger_Factory
 {
 public:
-  Logger_Factory_i ();
-  ~Logger_Factory_i () override;
+  Logger_Factory_i () = default;
+  ~Logger_Factory_i () override = default;
   Logger_Factory_i (Logger_Factory_i const&) = delete;
   Logger_Factory_i (Logger_Factory_i&&) = delete;
   Logger_Factory_i& operator= (Logger_Factory_i const&) = delete;

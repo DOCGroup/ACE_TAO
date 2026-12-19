@@ -37,7 +37,7 @@ class IORInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  IORInterceptor ();
+  IORInterceptor () = default;
   IORInterceptor (IORInterceptor const &) = delete;
   IORInterceptor (IORInterceptor &&) = delete;
   IORInterceptor &operator= (IORInterceptor const &) = delete;
@@ -60,7 +60,7 @@ public:
   /// Add the tagged components to the IOR.
   void establish_components (
       PortableInterceptor::IORInfo_ptr info) override;
-  //@}
+  /// @}
 
 protected:
   /**

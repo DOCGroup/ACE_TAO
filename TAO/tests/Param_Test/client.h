@@ -11,6 +11,7 @@
 #include "tao/Codeset/Codeset.h"
 #include "param_testC.h"
 #include "results.h"
+#include <memory>
 
 /**
  * @class Param_Test_Client
@@ -29,10 +30,12 @@ class Param_Test_Client
 public:
   using TEST_OBJECT = T;
 
+  /// Takes ownership of the test object.
   Param_Test_Client (CORBA::ORB_ptr orb,
                      Param_Test_ptr objref,
-                     T *);
-  ~Param_Test_Client ();
+                     T *test_object);
+
+  ~Param_Test_Client () = default;
   Param_Test_Client (Param_Test_Client const &) = delete;
   Param_Test_Client (Param_Test_Client &&) = delete;
   Param_Test_Client &operator= (Param_Test_Client const &) = delete;
@@ -52,7 +55,7 @@ private:
   Param_Test_ptr param_test_;
 
   /// object doing the actual work
-  TEST_OBJECT *test_object_;
+  std::unique_ptr<TEST_OBJECT> test_object_;
 
   /// results
   Results results_;

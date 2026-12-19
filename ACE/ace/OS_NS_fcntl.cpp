@@ -89,7 +89,7 @@ ACE_OS::open (char const *filename,
       flags |= FILE_FLAG_POSIX_SEMANTICS;
     }
 
-  ACE_MT (ACE_thread_mutex_t *ace_os_monitor_lock = nullptr;)
+  ACE_MT (ACE_thread_mutex_t *ace_os_monitor_lock {};)
 
   if (ACE_BIT_ENABLED (mode, _O_APPEND))
     {
@@ -246,7 +246,7 @@ ACE_OS::open (const wchar_t *filename,
       flags |= FILE_FLAG_POSIX_SEMANTICS;
     }
 
-  ACE_MT (ACE_thread_mutex_t *ace_os_monitor_lock = nullptr;)
+  ACE_MT (ACE_thread_mutex_t *ace_os_monitor_lock {};)
 
   if (ACE_BIT_ENABLED (mode, _O_APPEND))
     {

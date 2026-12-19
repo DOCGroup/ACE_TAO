@@ -9,16 +9,18 @@ class Process
   : public virtual POA_Test::Process
 {
 public:
-  Process (CORBA::ORB_ptr orb);
+  explicit Process (CORBA::ORB_ptr orb);
   Process (Process const &) = delete;
   Process (Process &&) = delete;
   Process &operator= (Process const &) = delete;
   Process &operator= (Process &&) = delete;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   CORBA::Long get_process_id () override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

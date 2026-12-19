@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
 #include "any.h"
 #include "tao/debug.h"
@@ -14,16 +15,10 @@
 size_t Test_Any::counter = 0;
 
 Test_Any::Test_Any ()
-  : opname_ (CORBA::string_dup ("test_any")),
+  : opname_ ("test_any"),
     out_ (new CORBA::Any),
     ret_ (new CORBA::Any)
 {
-}
-
-Test_Any::~Test_Any ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -50,7 +45,8 @@ Test_Any::dii_req_invoke (CORBA::Request *req)
   CORBA::NamedValue_ptr o2 =
     req->arguments ()->item (1);
   *o2->value () >>= tmp;
-  this->inout_ = CORBA::Any (*tmp);
+  CORBA::Any const value (*tmp);
+  this->inout_ = value;
 
   CORBA::NamedValue_ptr o3 =
     req->arguments ()->item (2);
@@ -161,7 +157,7 @@ Test_Any::reset_parameters ()
           }
 
         Param_Test::Fixed_Array array;
-        for (size_t i = 0; i < Param_Test::DIM1; i++)
+        for (size_t i = 0; i < Param_Test::DIM1; ++i)
           array[i] = i;
         if (TAO_debug_level > 0)
         {
@@ -181,7 +177,7 @@ Test_Any::reset_parameters ()
           }
         CORBA::ShortSeq seq;
         seq.length (gen->gen_short () % 16);
-        for (size_t i = 0; i < seq.length (); i++)
+        for (size_t i = 0; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_    <<= seq;
         this->inout_ <<= seq;
@@ -197,7 +193,7 @@ Test_Any::reset_parameters ()
           }
         Param_Test::Bounded_Short_Seq seq;
         seq.length (gen->gen_short () % seq.maximum ());
-        for (size_t i = 0; i < seq.length (); i++)
+        for (size_t i = 0; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_    <<= seq;
         this->inout_ <<= seq;
@@ -313,11 +309,11 @@ Test_Any::check_validity ()
       if ((short_in == short_inout) &&
           (short_in == short_out) &&
           (short_in == short_ret))
-        return 1;
+        return true;
       else
         {
           ACE_DEBUG ((LM_DEBUG, "mismatch of short values\n"));
-          return 0;
+          return false;
         }
     }
   else if ((this->in_ >>= str_in) &&
@@ -328,11 +324,11 @@ Test_Any::check_validity ()
       if (!std::strcmp (str_in, str_inout) &&
           !std::strcmp (str_in, str_out) &&
           !std::strcmp (str_in, str_ret))
-        return 1;
+        return true;
       else
         {
           ACE_DEBUG ((LM_DEBUG, "mismatch of string values\n"));
-          return 0;
+          return false;
         }
     }
   else if ((this->in_ >>= obj_in) &&
@@ -341,14 +337,14 @@ Test_Any::check_validity ()
            (this->ret_.in () >>= obj_ret))
     {
       // all the >>= operators returned true so we are OK.
-      return 1;
+      return true;
     }
   else if ((this->in_ >>= array_in) &&
            (this->inout_ >>= array_inout) &&
            (this->out_.in () >>= array_out) &&
            (this->ret_.in () >>= array_ret))
     {
-      for (CORBA::ULong i = 0; i < Param_Test::DIM1; i ++)
+      for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
         {
           CORBA::Long const ii = i;
           CORBA::Long const square = i * i;
@@ -357,44 +353,44 @@ Test_Any::check_validity ()
               array_inout[i] != square ||
               array_ret[i] != square)
           {
-            return 0;
+            return false;
           }
         }
-      return 1;
+      return true;
     }
   else if ((this->in_ >>= bdss_in) &&
            (this->inout_ >>= bdss_inout) &&
            (this->out_.in () >>= bdss_out) &&
            (this->ret_.in () >>= bdss_ret))
     {
-      for (size_t i = 0; i < bdss_in->length (); i ++)
+      for (size_t i = 0; i < bdss_in->length (); ++i)
         {
           ssize_t const square = i * i;
           if ((*bdss_in)[i] != (*bdss_out)[i] ||
               (*bdss_inout)[i] != square ||
               (*bdss_inout)[i] != (*bdss_ret)[i])
           {
-            return 0;
+            return false;
           }
         }
-      return 1;
+      return true;
     }
   else if ((this->in_ >>= ubss_in) &&
            (this->inout_ >>= ubss_inout) &&
            (this->out_.in () >>= ubss_out) &&
            (this->ret_.in () >>= ubss_ret))
     {
-      for (size_t i = 0; i < ubss_in->length (); i ++)
+      for (size_t i = 0; i < ubss_in->length (); ++i)
         {
           ssize_t const square = i * i;
           if ((*ubss_in)[i] != (*ubss_out)[i] ||
               (*ubss_inout)[i] != square ||
               (*ubss_inout)[i] != (*ubss_ret)[i])
           {
-            return 0;
+            return false;
           }
         }
-      return 1;
+      return true;
     }
   else if ((this->in_ >>= fs_in) &&
            (this->inout_ >>= fs_inout) &&
@@ -402,7 +398,7 @@ Test_Any::check_validity ()
            (this->ret_.in () >>= fs_ret))
     {
       // @@ Added test for data validity here.
-      return 1;
+      return true;
     }
   else if ((this->in_ >>= bu_in) &&
            (this->inout_ >>= bu_inout) &&
@@ -416,7 +412,7 @@ Test_Any::check_validity ()
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Test_Any - not all unions contain a long\n"));
-          return 0;
+          return false;
         }
 
       if (bu_in->the_long () != bu_inout->the_long ()
@@ -433,9 +429,9 @@ Test_Any::check_validity ()
                       bu_inout->the_long (),
                       bu_out->the_long (),
                       bu_ret->the_long () ));
-          return 0;
+          return false;
         }
-      return 1;
+      return true;
     }
   else if ((this->in_ >>= su_in) &&
            (this->inout_ >>= su_inout) &&
@@ -449,7 +445,7 @@ Test_Any::check_validity ()
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Test_Any - not all unions contain a long\n"));
-          return 0;
+          return false;
         }
 
       if (su_in->the_long () != su_inout->the_long ()
@@ -466,13 +462,13 @@ Test_Any::check_validity ()
                       su_inout->the_long (),
                       su_out->the_long (),
                       su_ret->the_long () ));
-          return 0;
+          return false;
         }
-      return 1;
+      return true;
     }
   else
   {
-    return 0;
+    return false;
   }
 }
 

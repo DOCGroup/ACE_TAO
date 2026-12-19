@@ -1,8 +1,8 @@
 #include "client_interceptor.h"
-#include "tao/OctetSeqC.h"
+#include "tests/Portable_Interceptors/context_match.h"
 
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+
 #include <cstring>
 
 const IOP::ServiceId service_id = 0xdeadbeef;
@@ -52,7 +52,7 @@ Echo_Client_Request_Interceptor::send_request (
 
   CORBA::Object_var const target = ri->target ();
 
-  CORBA::String_var ior =
+  CORBA::String_var const ior =
     this->orb_->object_to_string (target.in ());
 
 #if 0
@@ -70,29 +70,24 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext sc;
   sc.context_id = ::service_id;
 
-  CORBA::ULong string_len = std::strlen (request_msg) + 1;
+  CORBA::ULong const string_len = std::strlen (request_msg) + 1;
   CORBA::Octet *buf = CORBA::OctetSeq::allocbuf (string_len);
-  ACE_OS::strcpy (reinterpret_cast<char *> (buf), request_msg);
+  std::strcpy (reinterpret_cast<char *> (buf), request_msg);
 
-  sc.context_data.replace (string_len, string_len, buf, 1);
+  sc.context_data.replace (string_len, string_len, buf, true);
 
   // Add this context to the service context list.
-  ri->add_request_service_context (sc, 0);
+  ri->add_request_service_context (sc, false);
 
   // Check that the request service context can be retrieved.
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
-
-  if (ACE_OS::strcmp (buf2, request_msg) != 0)
+  if (!context_matches (sc2->context_data, request_msg))
     {
         ACE_ERROR ((LM_ERROR,
-                    "ERROR: Expected request service context to be: %C.\n"
-                    "  Got: %C\n",
-                    request_msg,
-                    buf2));
+                    "ERROR: Expected request service context to be: %C.\n",
+                    request_msg));
     }
 
 }
@@ -113,7 +108,7 @@ Echo_Client_Request_Interceptor::receive_reply (
 
   CORBA::Object_var const target = ri->target ();
 
-  CORBA::String_var ior =
+  CORBA::String_var const ior =
     this->orb_->object_to_string (target.in ());
 
 #if 0
@@ -130,15 +125,7 @@ Echo_Client_Request_Interceptor::receive_reply (
   IOP::ServiceContext_var sc =
     ri->get_reply_service_context (::service_id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
-#if 0
-  ACE_DEBUG ((LM_DEBUG,
-              "  Received reply service context: %C\n",
-              buf));
-#endif /*if 0*/
-
-  if (ACE_OS::strcmp (buf, reply_msg) != 0)
+  if (!context_matches (sc->context_data, reply_msg))
     {
         ACE_ERROR ((LM_ERROR,
                     "ERROR: Expected reply service context to be: %C\n",
@@ -149,16 +136,11 @@ Echo_Client_Request_Interceptor::receive_reply (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
-
-  if (ACE_OS::strcmp (buf2, request_msg) != 0)
+  if (!context_matches (sc2->context_data, request_msg))
     {
         ACE_ERROR ((LM_ERROR,
-                    "ERROR: Expected request service context to be: %C.\n"
-                    "  Got: %C\n",
-                    request_msg,
-                    buf2));
+                    "ERROR: Expected request service context to be: %C.\n",
+                    request_msg));
     }
 }
 
@@ -187,7 +169,7 @@ Echo_Client_Request_Interceptor::receive_exception (
 
   CORBA::Object_var const target = ri->target ();
 
-  CORBA::String_var ior =
+  CORBA::String_var const ior =
     this->orb_->object_to_string (target.in ());
 
 #if 0
@@ -204,16 +186,7 @@ Echo_Client_Request_Interceptor::receive_exception (
   IOP::ServiceContext_var sc =
     ri->get_reply_service_context (::service_id);
 
-  const char *buf =
-    reinterpret_cast<const char *> (sc->context_data.get_buffer ());
-
-#if 0
-  ACE_DEBUG ((LM_DEBUG,
-              "  Received reply service context: %C\n",
-              buf));
-#endif /*if 0*/
-
-  if (ACE_OS::strcmp (buf, reply_msg) != 0)
+  if (!context_matches (sc->context_data, reply_msg))
     {
         ACE_ERROR ((LM_ERROR,
                     "ERROR: Expected reply service context to be: %C\n",
@@ -224,16 +197,11 @@ Echo_Client_Request_Interceptor::receive_exception (
   IOP::ServiceContext_var sc2 =
     ri->get_request_service_context (::service_id);
 
-  const char *buf2 =
-    reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
-
-  if (ACE_OS::strcmp (buf2, request_msg) != 0)
+  if (!context_matches (sc2->context_data, request_msg))
     {
         ACE_ERROR ((LM_ERROR,
-                    "ERROR: Expected request service context to be: %C.\n"
-                    "  Got: %C\n",
-                    request_msg,
-                    buf2));
+                    "ERROR: Expected request service context to be: %C.\n",
+                    request_msg));
     }
 }
 

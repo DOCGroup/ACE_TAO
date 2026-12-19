@@ -16,6 +16,7 @@
 #include "ACEXML/common/CharStream.h"
 #include "ACEXML/common/URL_Addr.h"
 #include "ACEXML/common/Mem_Map_Stream.h"
+#include <memory>
 
 /**
  * @class ACEXML_HttpCharStream
@@ -78,11 +79,8 @@ public:
    */
   ACEXML_Char const *getEncoding () override;
 
-  /*
-   * Get the systemId for the underlying CharStream
-   */
-  ACEXML_Char const* getSystemId () override;
-
+  /// Get the systemId for the underlying CharStream
+  ACEXML_Char const *getSystemId () override;
 
 private:
 #if defined (ACE_USES_WCHAR)
@@ -111,19 +109,19 @@ private:
    */
   int get_url (size_t& len);
 
-  ACEXML_Char *url_;
+  std::unique_ptr<ACEXML_Char[]> url_ {};
 
-  ACEXML_URL_Addr* url_addr_;
+  std::unique_ptr<ACEXML_URL_Addr> url_addr_ {};
 
-  ACEXML_Mem_Map_Stream* stream_;
+  std::unique_ptr<ACEXML_Mem_Map_Stream> stream_ {};
 
-  Connector* connector_;
+  std::unique_ptr<Connector> connector_ {};
 
   ACE_OFF_T size_ {};
 
   ACE_OFF_T data_offset_ {};
 
-  ACEXML_Char* encoding_;
+  std::unique_ptr<ACEXML_Char[]> encoding_ {};
 };
 
 #include /**/ "ace/post.h"

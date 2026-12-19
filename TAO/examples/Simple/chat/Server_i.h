@@ -21,7 +21,9 @@ class Server_i
 {
 public:
   Server_i ();
-  ~Server_i ();
+
+  ~Server_i () = default;
+
   Server_i (Server_i const &) = delete;
   Server_i &operator= (Server_i const &) = delete;
   Server_i (Server_i &&) = delete;
@@ -43,7 +45,7 @@ private:
   int write_IOR (char const *ior);
 
   /// The file name to save the ior to.
-  ACE_TCHAR const *ior_file_name_;
+  ACE_TCHAR const *ior_file_name_ { ACE_TEXT ("chat.ior") };
 
   /// The tao orb manager object.
   TAO_ORB_Manager orb_manager_;

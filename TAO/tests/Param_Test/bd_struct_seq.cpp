@@ -12,19 +12,11 @@ CORBA::ULong const MAX_STRUCTSEQ_LEN = 1;
 //               Test_Bounded_Struct_Sequence
 
 Test_Bounded_Struct_Sequence::Test_Bounded_Struct_Sequence ()
-  : opname_ (CORBA::string_dup ("test_bounded_struct_sequence")),
+  : opname_ ("test_bounded_struct_sequence"),
     inout_ (new Param_Test::Bounded_StructSeq),
     out_ (new Param_Test::Bounded_StructSeq),
     ret_ (new Param_Test::Bounded_StructSeq)
 {
-}
-
-Test_Bounded_Struct_Sequence::~Test_Bounded_Struct_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -67,7 +59,7 @@ Test_Bounded_Struct_Sequence::init_parameters (Param_Test_ptr /* objref */
   // set the length of the sequence
   this->in_.length (MAX_STRUCTSEQ_LEN);
   // now set each individual element
-  for (CORBA::ULong i = 0; i < this->in_.length (); i++)
+  for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
     {
       // generate some arbitrary struct to be filled into the ith location in
       // the sequence
@@ -121,10 +113,10 @@ Test_Bounded_Struct_Sequence::check_validity ()
   if (this->compare (this->in_, this->inout_.in ()) &&
       this->compare (this->in_, this->out_.in ()) &&
       this->compare (this->in_, this->ret_.in ()))
-    return 1;
+    return true;
   else
   {
-    return 0;
+    return false;
   }
 }
 
@@ -161,14 +153,14 @@ Test_Bounded_Struct_Sequence::compare (const Param_Test::Bounded_StructSeq &s1,
 {
   if (s1.maximum () != s2.maximum ())
   {
-      return 0;
+    return false;
   }
   if (s1.length () != s2.length ())
   {
-    return 0;
+    return false;
   }
 
-  for (CORBA::ULong i=0; i < s1.length (); i++)
+  for (CORBA::ULong i=0; i < s1.length (); ++i)
     {
       const Param_Test::Fixed_Struct& vs1 = s1[i];
       const Param_Test::Fixed_Struct& vs2 = s2[i];
@@ -181,23 +173,23 @@ Test_Bounded_Struct_Sequence::compare (const Param_Test::Bounded_StructSeq &s1,
           || vs1.b != vs2.b
           || !ACE::is_equal (vs1.d, vs2.d))
       {
-        return 0;
+        return false;
       }
     }
 
-  return 1; // success
+  return true; // success
 }
 
 void
 Test_Bounded_Struct_Sequence::print_sequence (const Param_Test::Bounded_StructSeq &s)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); i++)
+  for (CORBA::ULong i=0; i < s.length (); ++i)
     {
       const Param_Test::Fixed_Struct& vs = s[i];
 

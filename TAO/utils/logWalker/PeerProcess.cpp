@@ -1,12 +1,12 @@
 #include "PeerProcess.h"
 #include "PeerObject.h"
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/ACE.h"
 #include "Invocation.h"
 #include "HostProcess.h"
 #include "Thread.h"
 #include "Session.h"
+
+#include <cstdio>
 
 Endpoint::Endpoint ()
   : addr_ (),
@@ -115,17 +115,15 @@ Transport::close (size_t offset, const ACE_CString &time)
   this->close_time_ = time;
 }
 
-char *
+std::string
 PeerProcess::nextIdent (bool is_server)
 {
   static int count {};
-  char *ident = new char[15];
-  ACE_OS::sprintf (ident,"%s_%d", (is_server ? "server" : "client"), count++);
-  return ident;
+  return std::string (is_server ? "server_" : "client_") + std::to_string (count++);
 }
 
 PeerProcess::PeerProcess (size_t offset, const ACE_CString &time, bool is_server)
-  : ident_ (0),
+  : ident_ (PeerProcess::nextIdent (is_server)),
     origin_ (nullptr),
     owner_ (nullptr),
     remote_ (nullptr),
@@ -140,18 +138,16 @@ PeerProcess::PeerProcess (size_t offset, const ACE_CString &time, bool is_server
     object_by_index_ (),
     first_time_ (time)
 {
-  this->ident_ = PeerProcess::nextIdent(is_server);
 }
 
 PeerProcess::~PeerProcess ()
 {
-  delete [] ident_;
   while (this->invocations_.size())
     {
       Invocation *head = this->invocations_.delete_head();
       delete head;
     }
-  for (PeerObjectTable::ITERATOR i = objects_.begin(); i != objects_.end(); i++)
+  for (PeerObjectTable::ITERATOR i = objects_.begin(); i != objects_.end(); ++i)
     {
       PeerObjectTable::ENTRY *entry;
       if (i.next(entry) == 0)
@@ -268,13 +264,13 @@ PeerProcess::id () const
       }
     }
 
-  return this->ident_;
+  return this->ident_.c_str ();
 }
 
 void
 PeerProcess::split_filename (char *buffer, size_t len) const
 {
-  ACE_OS::snprintf (buffer, len, "%s.txt", this->ident_);
+  std::snprintf (buffer, len, "%s.txt", this->ident_.c_str ());
 }
 
 PeerObject *
@@ -287,7 +283,7 @@ PeerProcess::object_for (const char *oid, size_t len)
     {
       long index = static_cast<long>(objects_.current_size());
       char alias[20];
-      ACE_OS::sprintf (alias, "obj_%ld", index);
+      std::sprintf (alias, "obj_%ld", index);
       po = new PeerObject(index, alias, this);
       objects_.bind(key, po);
       object_by_index_.bind (index, po);

@@ -6,6 +6,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Adapter.h"
+
 #include <memory>
 
 static void
@@ -20,7 +21,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (ACE_Service_Config::open (argc,
                                 argv,
                                 ACE_DEFAULT_LOGGER_KEY,
-                                0) == -1)
+                                false) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -56,6 +57,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // We use this version of the event loop so that reconfigurations
   // are triggered properly.
   ACE_Reactor::run_event_loop ();
+
+  ACE_Reactor::instance ()->remove_handler (sig_set);
 
   return 0;
 }

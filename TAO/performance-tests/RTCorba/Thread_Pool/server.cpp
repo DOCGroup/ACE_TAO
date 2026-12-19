@@ -8,6 +8,7 @@
 #include "testS.h"
 #include "tests/RTCORBA/common_args.cpp"
 #include "tests/RTCORBA/check_supported_priorities.cpp"
+
 #include <memory>
 
 class test_i :
@@ -45,11 +46,11 @@ test_i::method (CORBA::ULong work,
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "test_i::method: %hd units of work\n",
+                  "test_i::method: %u units of work\n",
                   work));
     }
 
-  for (; work != 0; work--)
+  for (; work != 0; ++work)
     {
       ACE::is_prime (prime_number,
                      2,
@@ -89,74 +90,76 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'b':
-        bands_file = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'b':
+          bands_file = get_opts.opt_arg ();
+          break;
 
-      case 'f':
-        pool_priority = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'f':
+          pool_priority = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case 'l':
-        lanes_file = get_opts.opt_arg ();
-        break;
+        case 'l':
+          lanes_file = get_opts.opt_arg ();
+          break;
 
-      case 'n':
-        number_of_lanes = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'n':
+          number_of_lanes = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
+        case 'o':
+          ior_output_file = get_opts.opt_arg ();
+          break;
 
-      case 's':
-        static_threads = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 's':
+          static_threads = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case 'c':
-      case 'e':
-      case 'g':
-      case 'i':
-      case 'j':
-      case 'k':
-      case 'm':
-      case 'p':
-      case 'q':
-      case 'r':
-      case 't':
-      case 'u':
-      case 'v':
-      case 'w':
-      case 'x':
-      case 'y':
-      case 'z':
+        case 'c':
+        case 'e':
+        case 'g':
+        case 'i':
+        case 'j':
+        case 'k':
+        case 'm':
+        case 'p':
+        case 'q':
+        case 'r':
+        case 't':
+        case 'u':
+        case 'v':
+        case 'w':
+        case 'x':
+        case 'y':
+        case 'z':
           // client options: ignored.
-        break;
+          break;
 
-      case 'h':
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s\n"
-                           "\t-b <bands file> (defaults to %s)\n"
-                           "\t-f <pool priority> (defaults to %d)\n"
-                           "\t-h <help: shows options menu>\n"
-                           "\t-l <lanes file> (defaults to %s)\n"
-                           "\t-n <number of lanes> (defaults to %d)\n"
-                           "\t-o <ior file> (defaults to %s)\n"
-                           "\t-s <static threads> (defaults to %d)\n"
-                           "\n",
-                           argv [0],
-                           bands_file,
-                           default_thread_priority,
-                           lanes_file,
-                           number_of_lanes,
-                           ior_output_file,
-                           static_threads),
-                          -1);
-      }
+        case 'h':
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s\n"
+                             "\t-b <bands file> (defaults to %s)\n"
+                             "\t-f <pool priority> (defaults to %d)\n"
+                             "\t-h <help: shows options menu>\n"
+                             "\t-l <lanes file> (defaults to %s)\n"
+                             "\t-n <number of lanes> (defaults to %d)\n"
+                             "\t-o <ior file> (defaults to %s)\n"
+                             "\t-s <static threads> (defaults to %d)\n"
+                             "\n",
+                             argv [0],
+                             bands_file,
+                             default_thread_priority,
+                             lanes_file,
+                             number_of_lanes,
+                             ior_output_file,
+                             static_threads),
+                            -1);
+        }
+    }
 
   return 0;
 }
@@ -239,13 +242,13 @@ Task::svc ()
 
       int result = 0;
       CORBA::ULong stacksize = 0;
-      CORBA::Boolean allow_request_buffering = 0;
+      CORBA::Boolean allow_request_buffering = false;
       CORBA::ULong max_buffered_requests = 0;
       CORBA::ULong max_request_buffer_size = 0;
 
       CORBA::PolicyList policies;
 
-      CORBA::Boolean allow_borrowing = 0;
+      CORBA::Boolean allow_borrowing = false;
       if (number_of_lanes != 0)
         {
           get_auto_priority_lanes_and_bands (number_of_lanes,

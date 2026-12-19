@@ -8,56 +8,58 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_errno.h"
+#include "ace/SString.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-int niterations = 5;
-int register_interceptor = 1;
+struct Options
+{
+  ACE_TString ior { ACE_TEXT ("file://test.ior") };
+  int niterations { 5 };
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("ef:n:"));
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:n:r:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'e':
-        break;
-      case 'f':
-        ior = get_opts.opt_arg ();
-        break;
-      case 'n':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-v -r <register_interceptor> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'f':
+          options.ior = get_opts.opt_arg ();
+          break;
+        case 'n':
+          options.niterations = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+        case 'r':
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage: %s -f <IOR> -n <iterations>\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   return 0;
 }
 
 void
-run_test (Test_Interceptors::Secure_Vault_ptr server)
+run_test (Test_Interceptors::Secure_Vault_ptr server, int niterations)
 {
-  int i = 0;
   char const user[] = "root";
   Marker marker {};
   ACE_Throughput_Stats throughput {};
 
   ACE_DEBUG ((LM_DEBUG, "High res. timer calibration...."));
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
+  ACE_High_Res_Timer::global_scale_factor_type const gsf =
     ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
-  marker.accumulate_into (throughput, 1);
+  marker.accumulate_into (throughput, Benchmark_Method::ready);
   ACE_hrtime_t throughput_base = ACE_OS::gethrtime ();
-  for (i = 0; i < niterations ; ++i)
+  for (int i {}; i < niterations; ++i)
     {
       // Record current time.
       ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
@@ -70,7 +72,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       // Record statistics.
       marker.sample (now - throughput_base,
                      now - latency_base,
-                     1);
+                     Benchmark_Method::ready);
 
       if (TAO_debug_level > 0 && i % 100 == 0)
       {
@@ -78,14 +80,14 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       }
     }
 
-  marker.dump_stats (ACE_TEXT ("Ready method  "), gsf, 1);
+  marker.dump_stats (ACE_TEXT ("Ready method  "), gsf, Benchmark_Method::ready);
 
   try
     {
-      marker.accumulate_into (throughput, 2);
+      marker.accumulate_into (throughput, Benchmark_Method::authenticate);
       throughput_base = ACE_OS::gethrtime ();
 
-      for (i = 0; i < niterations ; ++i)
+      for (int i {}; i < niterations; ++i)
         {
           // Record current time.
           ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
@@ -98,14 +100,15 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
           // Record statistics.
           marker.sample (now - throughput_base,
                          now - latency_base,
-                         2);
+                         Benchmark_Method::authenticate);
 
           if (TAO_debug_level > 0 && i % 100 == 0)
           {
             ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
           }
         }
-      marker.dump_stats (ACE_TEXT ("Authenticate method  "), gsf, 2);
+      marker.dump_stats (ACE_TEXT ("Authenticate method  "), gsf,
+                         Benchmark_Method::authenticate);
     }
   catch (Test_Interceptors::Invalid const &)
     {
@@ -117,10 +120,10 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
   record.amount = 1000;
   CORBA::Long const id = 1;
 
-  marker.accumulate_into (throughput, 3);
+  marker.accumulate_into (throughput, Benchmark_Method::update_records);
   throughput_base = ACE_OS::gethrtime ();
 
-  for (i = 0; i < niterations ; ++i)
+  for (int i {}; i < niterations; ++i)
     {
       // Record current time.
       ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
@@ -134,7 +137,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       // Record statistics.
       marker.sample (now - throughput_base,
                      now - latency_base,
-                     3);
+                     Benchmark_Method::update_records);
 
       if (TAO_debug_level > 0 && i % 100 == 0)
       {
@@ -142,7 +145,8 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       }
     }
 
-  marker.dump_stats (ACE_TEXT ("update records  method  "), gsf, 3);
+  marker.dump_stats (ACE_TEXT ("update records  method  "), gsf,
+                     Benchmark_Method::update_records);
 }
 
 int
@@ -170,8 +174,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
     }
 
-  int interceptor_type;
-  get_interceptor_type (argc, argv, interceptor_type);
+  Interceptor_Type const interceptor_type = get_interceptor_type (argc, argv);
 
   try
     {
@@ -180,30 +183,31 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer (interceptor_type),
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var initializer =
-        temp_initializer;
+      // The var takes ownership of the allocated initializer.
+      PortableInterceptor::ORBInitializer_var const initializer (temp_initializer);
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object =
+        orb->string_to_object (options.ior.c_str ());
 
-      Test_Interceptors::Secure_Vault_var server =
+      Test_Interceptors::Secure_Vault_var const server =
         Test_Interceptors::Secure_Vault::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.ior.c_str ()),
                             1);
         }
 
@@ -212,7 +216,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // This test is useful for  benchmarking the differences when
       // the same method is intercepted by different interceptors
       // wanting to achieve different functionality.
-      run_test (server.in ());
+      run_test (server.in (), options.niterations);
 
       server->shutdown ();
     }

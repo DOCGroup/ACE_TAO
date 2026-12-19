@@ -57,8 +57,8 @@ namespace TAO
       ACE_SYNCH_NULL_MUTEX>;
 
   public:
-    PG_Property_Set(const PG_Property_Set & rhs) = delete;
-    PG_Property_Set & operator = (const PG_Property_Set & rhs) = delete;
+    PG_Property_Set (PG_Property_Set const &) = delete;
+    PG_Property_Set &operator= (PG_Property_Set const &) = delete;
     /**
      * constructor: empty set with no defaults.
      */
@@ -68,7 +68,7 @@ namespace TAO
      * constructor
      * @param property_set the properties to be decoded
      */
-    PG_Property_Set (PortableGroup::Properties const & property_set);
+    explicit PG_Property_Set (PortableGroup::Properties const & property_set);
 
     /**
      * constructor with defaults
@@ -83,17 +83,15 @@ namespace TAO
      * (note this is not a copy constructor)
      * @param defaults a propert set decoder that supplies default values.
      */
-    PG_Property_Set (PG_Property_Set_var const & defaults);
+    explicit PG_Property_Set (PG_Property_Set_var const & defaults);
+
     ~PG_Property_Set ();
     PG_Property_Set (PG_Property_Set &&) = delete;
     PG_Property_Set &operator= (PG_Property_Set &&) = delete;
 
     /**
-     * general purpose find. returns a pointer to an Any
-     *  if templated methods were available:
-     *    template <typename TYPE >
-     *    int find (const ACE_CString & key, TYPE & value) const;
-     *    instead, see global function below
+     * Find a property and return a pointer to its Any value.
+     * Use TAO::find to extract a value of a specific type.
      * @param key the (simple) name of the property
      * @param pValue an out parameter to receive a pointer to the Any containing the value
      * @returns boolean true if found
@@ -139,12 +137,10 @@ namespace TAO
      */
     void merge_properties (ValueMap & merged_values) const;
 
-    ////////////////////
-    // Forbidden methods
+    /// @}
 
-    ///////////////
-    // Data Members
-  private:
+    /// @name Data members
+    /// @{
     /**
      * Protect internal state.
      */
@@ -156,6 +152,7 @@ namespace TAO
      * these can be chained indefinitely.
      */
     PG_Property_Set_var defaults_ {};
+    /// @}
   };
 
 #ifdef PG_PS_UNIT_TEST

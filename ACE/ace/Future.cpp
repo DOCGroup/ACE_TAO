@@ -76,7 +76,7 @@ ACE_Future_Rep<T>::create ()
  }
 
 template <class T> ACE_Future_Rep<T> *
-ACE_Future_Rep<T>::attach (ACE_Future_Rep<T>*& rep)
+ACE_Future_Rep<T>::attach (ACE_Future_Rep<T> *rep)
 {
   ACE_ASSERT (rep != nullptr);
   // Use value_ready_mutex_ for both condition and ref count management
@@ -197,11 +197,13 @@ ACE_Future_Rep<T>::get (T &value,
       // producer writes to it.
 
       while (this->value_ == nullptr)
-        // Perform a timed wait.
-        if (this->value_ready_.wait (tv) == -1)
-          {
-            return -1;
-          }
+        {
+          // Perform a timed wait.
+          if (this->value_ready_.wait (tv) == -1)
+            {
+              return -1;
+            }
+        }
 
       // Destructor releases the lock.
     }
@@ -259,11 +261,15 @@ ACE_Future_Rep<T>::operator T ()
       // Wait ``forever.''
 
       while (this->value_ == nullptr)
-        if (this->value_ready_.wait () == -1)
-          // What to do in this case since we've got to indicate
-          // failure somehow?  Exceptions would be nice, but they're
-          // not portable...
-          return 0;
+        {
+          if (this->value_ready_.wait () == -1)
+            {
+              // What to do in this case since we've got to indicate
+              // failure somehow?  Exceptions would be nice, but they're
+              // not portable...
+              return 0;
+            }
+        }
 
       // Destructor releases the mutex
     }
@@ -279,7 +285,7 @@ ACE_Future<T>::ACE_Future ()
 
 template <class T>
 ACE_Future<T>::ACE_Future (ACE_Future<T> const &r)
-  : future_rep_ (FUTURE_REP::attach (((ACE_Future<T> &) r).future_rep_))
+  : future_rep_ (FUTURE_REP::attach (r.future_rep_))
 {
 }
 
@@ -383,10 +389,10 @@ ACE_Future<T>::operator = (ACE_Future<T> const &rhs)
   //
   //  bind <this> to the same <ACE_Future_Rep> as <r>.
 
-  // This will work if &r == this, by first increasing the ref count
-  ACE_Future<T> &r = (ACE_Future<T> &) rhs;
+  // Attach the shared representation before releasing the current one so
+  // self-assignment remains safe.
   FUTURE_REP::assign (this->future_rep_,
-                      FUTURE_REP::attach (r.future_rep_));
+                      FUTURE_REP::attach (rhs.future_rep_));
 }
 
 template <class T> void
@@ -407,7 +413,7 @@ ACE_Future<T>::dump () const
 }
 
 template <class T> ACE_Future_Rep<T> *
-ACE_Future<T>::get_rep ()
+ACE_Future<T>::get_rep () const
 {
   return this->future_rep_;
 }

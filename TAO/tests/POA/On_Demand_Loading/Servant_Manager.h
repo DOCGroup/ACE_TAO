@@ -39,9 +39,8 @@ public:
   using SERVANT_FACTORY = PortableServer::Servant (*) (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
   /// Initialization.
-  ServantManager_i (CORBA::ORB_ptr orb);
-  /// Destruction.
-   ~ServantManager_i ();
+  explicit ServantManager_i (CORBA::ORB_ptr orb);
+  ~ServantManager_i ();
    ServantManager_i (ServantManager_i const &) = delete;
    ServantManager_i &operator= (ServantManager_i const &) = delete;
    ServantManager_i (ServantManager_i &&) = delete;
@@ -78,17 +77,12 @@ public:
    * symbol that we will used to dynamically obtain the servant
    * pointer.
    */
-  void parse_string (ACE_TCHAR const *s);
+  bool parse_string (ACE_TCHAR const *s,
+                     ACE_TString &dllname,
+                     ACE_TString &create_symbol) const;
 
   /// A reference to the ORB.
   CORBA::ORB_var orb_;
-
-  /// The name of the dll containing the servant.
-  ACE_TString dllname_;
-
-  /// The symbol which on getting invoked will give us the servant
-  /// pointer.
-  ACE_TString create_symbol_;
 
   using SERVANT_MAP = ACE_Hash_Map_Manager_Ex<PortableServer::ObjectId,
                                               ACE_DLL *,
@@ -97,9 +91,8 @@ public:
                                               ACE_Null_Mutex>;
 
   /**
-   * This is the hash map object. The hash map is used to provide
-   * an quick access to the dll object associated with every servant
-   * using the unique ObjectId as key.
+   * The map owns each ACE_DLL pointer associated with an active servant.
+   * The DLL must remain loaded until its servant has been destroyed.
    */
   SERVANT_MAP servant_map_;
 };

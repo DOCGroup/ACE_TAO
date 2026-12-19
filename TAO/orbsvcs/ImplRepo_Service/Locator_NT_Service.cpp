@@ -17,9 +17,9 @@
 #include "tao/corba.h"
 #include "ace/Reactor.h"
 
-ACE_TCHAR const* IMR_LOCATOR_SERVICE_NAME = ACE_TEXT("TAOImR");
-ACE_TCHAR const* IMR_LOCATOR_DISPLAY_NAME = ACE_TEXT("TAO Implementation Repository");
-ACE_TCHAR const* IMR_LOCATOR_DESCRIPTION = ACE_TEXT("Implementation Repository Locator service for TAO");
+ACE_TCHAR const *IMR_LOCATOR_SERVICE_NAME = ACE_TEXT("TAOImR");
+ACE_TCHAR const *IMR_LOCATOR_DISPLAY_NAME = ACE_TEXT("TAO Implementation Repository");
+ACE_TCHAR const *IMR_LOCATOR_DESCRIPTION = ACE_TEXT("Implementation Repository Locator service for TAO");
 
 /**
  * Handles the SERVICE_CONTROL_SHUTDOWN and SERVICE_CONTROL_STOP commands
@@ -34,7 +34,7 @@ Locator_NT_Service::handle_control (DWORD control_code)
     {
       report_status (SERVICE_STOP_PENDING);
       TAO_ORB_Core_instance ()->reactor ()->end_reactor_event_loop ();
-      TAO_ORB_Core_instance ()->orb ()->shutdown (1);
+      TAO_ORB_Core_instance ()->orb ()->shutdown (true);
     }
   else
     {

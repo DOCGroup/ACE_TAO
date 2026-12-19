@@ -35,7 +35,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   using ServerRequestInterceptor_List =
-    Interceptor_List< ::PortableInterceptor::ServerRequestInterceptor,
+    Interceptor_List<::PortableInterceptor::ServerRequestInterceptor,
                       ServerRequestDetails>;
 }
 
@@ -155,6 +155,8 @@ namespace TAO
 
     void destroy_interceptors () override;
 
+    /// Returns a request-owned PICurrent implementation that is released
+    /// through deallocate_pi_current().
     TAO::PICurrent_Impl *allocate_pi_current () override;
 
     /// Releases the PICurrent implementation returned by allocate_pi_current().

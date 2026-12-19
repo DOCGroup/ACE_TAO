@@ -16,8 +16,12 @@
 #include "ace/TkReactor/ACE_TkReactor_export.h"
 #include "ace/Select_Reactor.h"
 #include /**/ <tk.h>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
+
+class ACE_TkReactor;
+class ACE_TkReactor_Input_Callback;
 
 /**
  * @class ACE_TkReactorID
@@ -28,14 +32,23 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_TkReactor_Export ACE_TkReactorID
 {
 public:
+  ACE_TkReactorID () = default;
+  ~ACE_TkReactorID ();
+
+  ACE_TkReactorID (ACE_TkReactorID const &) = delete;
+  ACE_TkReactorID (ACE_TkReactorID &&) = delete;
+  ACE_TkReactorID &operator = (ACE_TkReactorID const &) = delete;
+  ACE_TkReactorID &operator = (ACE_TkReactorID &&) = delete;
+
   /// Underlying handle.
   ACE_HANDLE handle_ {};
 
-  /// Pointer to next node in the linked list.
+  /// Non-owning link to the next node; ACE_TkReactor deletes list nodes.
   ACE_TkReactorID *next_ {};
-};
 
-class ACE_TkReactor;
+  /// Owns the Tcl callback record registered for this handle.
+  std::unique_ptr<ACE_TkReactor_Input_Callback> callback_;
+};
 
 class ACE_TkReactor_Export ACE_TkReactor_Input_Callback
 {
@@ -59,8 +72,11 @@ public:
   ~ACE_TkReactor () override;
   ACE_TkReactor (ACE_TkReactor &&) = delete;
   ACE_TkReactor &operator = (ACE_TkReactor &&) = delete;
+  ACE_TkReactor (ACE_TkReactor const &) = delete;
+  ACE_TkReactor &operator = (ACE_TkReactor const &) = delete;
 
-  // = Timer operations.
+  /// @name Timer operations
+  /// @{
   long schedule_timer (ACE_Event_Handler *event_handler,
                        void const *arg,
                        ACE_Time_Value const &delay,
@@ -72,9 +88,12 @@ public:
   int cancel_timer (long timer_id,
                     void const **arg = nullptr,
                     int dont_call_handle_close = 1) override;
+  /// @}
 
 protected:
-  // = Register timers/handles with Tk.
+  /// @name Timer and handle registration
+  /// @{
+
   /// Register a single @a handler.
   int register_handler_i (ACE_HANDLE handle,
                           ACE_Event_Handler *handler,
@@ -102,8 +121,9 @@ protected:
 
   ///Wait for Tk events to occur.
   virtual int TkWaitForMultipleEvents (int,
-                                       ACE_Select_Reactor_Handle_Set &,
-                                       ACE_Time_Value *);
+                                      ACE_Select_Reactor_Handle_Set &,
+                                      ACE_Time_Value *);
+  /// @}
 
   /// Head of the manually managed linked list.
   ACE_TkReactorID *ids_ {};
@@ -114,13 +134,11 @@ private:
   /// the Reactor's Timer_Queue.
   void reset_timeout ();
 
-  // = Integrate with the X callback function mechanism.
+  /// @name Tk callbacks
+  /// @{
   static void TimerCallbackProc (ClientData cd);
   static void InputCallbackProc (ClientData cd, int mask);
-
-  /// Deny access since member-wise won't work...
-  ACE_TkReactor (const ACE_TkReactor &);
-  ACE_TkReactor &operator = (const ACE_TkReactor &);
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

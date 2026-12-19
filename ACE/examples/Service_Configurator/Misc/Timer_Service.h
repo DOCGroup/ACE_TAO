@@ -7,7 +7,7 @@
 #include "ace/Service_Config.h"
 #include "ace/Reactor.h"
 #include "ace/Service_Object.h"
-
+#include <string>
 
 /// Demonstrates a timer service that can be configured statically.
 class ACE_Svc_Export Timer_Service_1 : public ACE_Service_Object
@@ -20,32 +20,31 @@ public:
   Timer_Service_1 &operator= (Timer_Service_1 const &) = delete;
   Timer_Service_1 &operator= (Timer_Service_1 &&) = delete;
 
+  /// Initialization hook.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialization hook.
 
+  /// Timeout hook.
   int handle_timeout (ACE_Time_Value const &,
                       void const *) override;
-  // Timeout hook.
 
+  /// Close hook.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
-  // Close hook.
 
 protected:
-  ACE_TCHAR name_[BUFSIZ];
-  // Keep track of which service this is!
+  /// Identifies this service instance.
+  std::basic_string<ACE_TCHAR> name_ { ACE_TEXT ("Timer_Service_1") };
 
 private:
-  enum
-  {
-    TIMEOUT = 4, // Wait 4 seconds between timeouts
-    MAX_TIMEOUTS = 10 // Don't timeout for more than 10 times.
-  };
+  /// Seconds between timeouts.
+  static constexpr int TIMEOUT { 4 };
+  /// Maximum number of timeouts.
+  static constexpr int MAX_TIMEOUTS { 10 };
 
-  int max_timeouts_;
-  // Maximum number of timeouts before shutting down the test.
+  /// Maximum number of timeouts before shutting down the test.
+  int max_timeouts_ { MAX_TIMEOUTS };
 
+  /// Current number of timeouts.
   int cur_timeouts_ {};
-  // Current number of timeouts.
 };
 
 class ACE_Svc_Export Timer_Service_2 : public Timer_Service_1

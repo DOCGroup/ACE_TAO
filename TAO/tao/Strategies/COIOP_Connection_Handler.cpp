@@ -20,7 +20,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_COIOP_Connection_Handler::TAO_COIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_COIOP_SVC_HANDLER (t, nullptr , 0),
+  : TAO_COIOP_SVC_HANDLER (t, nullptr, 0),
     TAO_Connection_Handler (nullptr)
 {
   // This constructor should *never* get called, it is just here to
@@ -28,7 +28,7 @@ TAO_COIOP_Connection_Handler::TAO_COIOP_Connection_Handler (ACE_Thread_Manager *
   // Creation_Strategy requires a constructor with that signature, we
   // don't use that implementation, but some (most?) compilers
   // instantiate it anyway.
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
 }
 
 TAO_COIOP_Connection_Handler::TAO_COIOP_Connection_Handler (TAO_ORB_Core *orb_core)

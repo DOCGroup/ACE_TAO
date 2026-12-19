@@ -37,7 +37,7 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
       throw CORBA::INTERNAL ();
     }
 
-  CORBA::ULong max_fragment_payload = this->mtu () -
+  CORBA::ULong const max_fragment_payload = this->mtu () -
     TAO_ECG_CDR_Message_Sender::ECG_HEADER_SIZE;
   // ACE_ASSERT (max_fragment_payload != 0);
 
@@ -49,7 +49,7 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
   iovec iov[TAO_WRITEV_MAX];
 
   CORBA::ULong total_length;
-  CORBA::ULong fragment_count =
+  CORBA::ULong const fragment_count =
     this->compute_fragment_count (cdr.begin (),
                                   cdr.end (),
                                   TAO_WRITEV_MAX,
@@ -80,7 +80,7 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
           // This fragment is full, we have to send it...
 
           // First adjust the last iov entry:
-          CORBA::ULong last_mb_length =
+          CORBA::ULong const last_mb_length =
             max_fragment_payload - (fragment_size - l);
           iov[iovcnt - 1].iov_len = last_mb_length;
 
@@ -212,14 +212,14 @@ TAO_ECG_CDR_Message_Sender::send_fragment (ACE_INET_Addr const &addr,
          crc = ACE::crc32 (iov, iovcnt);
          crc = ACE_HTONL (crc);
        }
-     for (int cnt=0; cnt<4; ++cnt)
+     for (int cnt {}; cnt<4; ++cnt)
        {
          padding[cnt] = crc_parts[cnt];
        }
    }
    else
    {
-     for (int cnt=0; cnt<4; ++cnt)
+     for (int cnt {}; cnt<4; ++cnt)
      {
        padding[cnt] = 0;
      }
@@ -230,15 +230,17 @@ TAO_ECG_CDR_Message_Sender::send_fragment (ACE_INET_Addr const &addr,
   iov[0].iov_base = cdr.begin ()->rd_ptr ();
   iov[0].iov_len  = cdr.begin ()->length ();
 
-  ssize_t const n = this->dgram ().send (iov, iovcnt, addr);
+  ssize_t const n = this->dgram ().send (iov,
+                                   iovcnt,
+                                   addr);
   size_t expected_n = 0;
-  for (int i = 0; i < iovcnt; ++i)
+  for (int i {}; i < iovcnt; ++i)
     {
       expected_n += iov[i].iov_len;
     }
   if (n > 0 && size_t(n) != expected_n)
     {
-      ORBSVCS_ERROR ((LM_ERROR, ("Sent only %d out of %d bytes "
+      ORBSVCS_ERROR ((LM_ERROR, ("Sent only %b out of %B bytes "
                               "for mcast fragment.\n"),
                   n,
                   expected_n));

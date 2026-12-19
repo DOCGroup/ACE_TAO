@@ -1,11 +1,12 @@
 #include "ace/Message_Block.h"
-#include <cstring>
 #include "HTTP_Request.h"
 #include "HTTP_Helpers.h"
 #include "HTTP_Config.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_pwd.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
+#include <string>
 
 char const *const
 HTTP_Request::static_header_strings_[HTTP_Request::NUM_HEADER_STRINGS] =
@@ -38,22 +39,13 @@ HTTP_Request::static_method_strings_[HTTP_Request::NUM_METHOD_STRINGS] =
 // null-terminated, and buflen does NOT include the \0.
 
 HTTP_Request::HTTP_Request ()
-  : got_request_line_ (0),
-    method_ (0),
-    uri_ (0),
-    version_ (0),
-    path_ (0),
-    cgi_ (0),
-    cgi_env_ (0),
-    cgi_args_ (0),
-    query_string_ (0),
-    path_info_ (0),
-    header_strings_ (HTTP_Request::static_header_strings_),
-    method_strings_ (HTTP_Request::static_method_strings_)
+  : header_strings_ (HTTP_Request::static_header_strings_),
+    method_strings_ (HTTP_Request::static_method_strings_),
+    status_ (HTTP_Status_Code::STATUS_OK)
 {
   for (size_t i = 0;
        i < HTTP_Request::NUM_HEADER_STRINGS;
-       i++)
+       ++i)
     {
       this->headers_.recognize (this->header_strings_[i]);
     }
@@ -67,8 +59,6 @@ HTTP_Request::~HTTP_Request ()
   ACE_OS::free (this->path_);
   ACE_OS::free (this->query_string_);
   ACE_OS::free (this->path_info_);
-
-  delete [] this->cgi_env_;
 }
 
 int
@@ -95,11 +85,13 @@ HTTP_Request::parse_request (ACE_Message_Block &mb)
             }
         }
       else if (result > 0)
-        do
-          {
-            this->headers_.parse_header_line (mb.rd_ptr ());
-          }
-        while (this->headers_.complete_header_line (mb.rd_ptr ()) > 0);
+        {
+          do
+            {
+              this->headers_.parse_header_line (mb.rd_ptr ());
+            }
+          while (this->headers_.complete_header_line (mb.rd_ptr ()) > 0);
+        }
     }
 
   mb.wr_ptr (std::strlen (mb.rd_ptr ()) - mb.length ());
@@ -118,17 +110,15 @@ HTTP_Request::parse_request (ACE_Message_Block &mb)
 void
 HTTP_Request::parse_request_line (char *const request_line)
 {
-  char *ptr = request_line;
+  this->status_ = HTTP_Status_Code::STATUS_OK;
+
+  char *ptr = std::strchr (request_line, '\n');
   char *buf = request_line;
   int offset = 1;
 
-  this->status_ = HTTP_Status_Code::STATUS_OK;
-
-  ptr = ACE_OS::strchr (request_line, '\n');
-
   if (ptr > request_line && ptr[-1] == '\r')
     {
-      ptr--, offset++;
+      --ptr, ++offset;
     }
 
   if (ptr == request_line)
@@ -143,7 +133,7 @@ HTTP_Request::parse_request_line (char *const request_line)
   char *lasts {}; // for strtok_r
 
   // Get the request type.
-  this->got_request_line_ = 1;
+  this->got_request_line_ = true;
 
   if (this->method (ACE_OS::strtok_r (buf, " \t", &lasts))
       && this->uri (ACE_OS::strtok_r (nullptr, " \t", &lasts)))
@@ -167,7 +157,7 @@ HTTP_Request::parse_request_line (char *const request_line)
               (this->uri () ? this->uri () : "="),
               (this->version () ? this->version () : "HTTP/0.9")));
 
-  ACE_OS::memmove (buf, ptr, std::strlen (ptr)+1);
+  std::memmove (buf, ptr, std::strlen (ptr) + 1);
 }
 
 int
@@ -226,10 +216,10 @@ HTTP_Request::cgi () const
   return this->cgi_;
 }
 
-char const **
+char const *const *
 HTTP_Request::cgi_env () const
 {
-  return (const char **)this->cgi_env_;
+  return this->cgi_env_.empty () ? nullptr : this->cgi_env_.data ();
 }
 
 char const *
@@ -271,25 +261,22 @@ HTTP_Request::headers () const
 char const *
 HTTP_Request::header_strings (int index) const
 {
-  const char *hs = 0;
-
   if (0 <= index && index < NUM_HEADER_STRINGS)
   {
-    hs = this->header_strings_[index];
+    return this->header_strings_[index];
   }
 
-  return hs;
+  return nullptr;
 }
 
 char const *
 HTTP_Request::header_values (int index) const
 {
-  char const *hs = 0;
   char const *hv {};
 
   if (0 <= index && index < NUM_HEADER_STRINGS)
     {
-      hs = this->header_strings_[index];
+      char const *hs = this->header_strings_[index];
       hv = this->headers_[hs].value ();
     }
 
@@ -426,12 +413,13 @@ HTTP_Request::type (char const *type_string)
 
   for (size_t i = 0;
        i < HTTP_Request::NUM_METHOD_STRINGS;
-       i++)
-
-    if (std::strcmp (type_string, this->method_strings_[i]) == 0)
+       ++i)
       {
-        this->type_ = i;
-        break;
+        if (std::strcmp (type_string, this->method_strings_[i]) == 0)
+          {
+            this->type_ = i;
+            break;
+          }
       }
 
   if (this->type_ == HTTP_Request::NO_TYPE)
@@ -445,8 +433,8 @@ HTTP_Request::type (char const *type_string)
 int
 HTTP_Request::cgi (char *uri_string)
 {
-  this->cgi_ = 0;
-  this->cgi_env_ = 0;
+  this->cgi_ = false;
+  this->cgi_env_.clear ();
   this->cgi_args_ = nullptr;
 
   ACE_DEBUG ((LM_DEBUG, " (%t) HTTP_Request::cgi (%s)\n", uri_string));
@@ -505,54 +493,58 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
   char *cgi_path_next = ACE_OS::strtok_r (cgi_path, ":", &lasts);
 
   if (cgi_path_next)
-    do
-      {
-        int len = std::strlen (cgi_path_next);
+    {
+      do
+        {
+          int len = std::strlen (cgi_path_next);
 
-        // match path to cgi path
-        int in_cgi_path = 0;
+          // match path to cgi path
+          bool in_cgi_path = false;
 
           if (*cgi_path_next == '/')
             {
               // cgi path next points to an ``absolute'' path
-            extra_path_info = uri_string;
-            in_cgi_path =
-              (ACE_OS::strncmp (extra_path_info, cgi_path_next, len) == 0);
-          }
-        else
-          {
-            // cgi path next points to a ``relative'' path
-            extra_path_info = ACE_OS::strstr (uri_string, cgi_path_next);
-            in_cgi_path = (extra_path_info != nullptr);
-          }
+              extra_path_info = uri_string;
+              in_cgi_path =
+                (std::strncmp (extra_path_info, cgi_path_next, len) == 0);
+            }
+          else
+            {
+              // cgi path next points to a ``relative'' path
+              extra_path_info = std::strstr (uri_string, cgi_path_next);
+              in_cgi_path = (extra_path_info != nullptr);
+            }
 
           if (in_cgi_path)
           {
-            if (extra_path_info[len] == '/')
-              {
-                this->cgi_ = 1;
-                extra_path_info += len;
+              if (extra_path_info[len] == '/')
+                {
+                  this->cgi_ = true;
+                  extra_path_info += len;
 
                   // move past the executable name
-                do
-                  extra_path_info++;
-                while (*extra_path_info != '/'
-                       && *extra_path_info != '?'
-                       && *extra_path_info != '\0');
+                  do
+                    {
+                      ++extra_path_info;
+                    }
+                  while (*extra_path_info != '/'
+                         && *extra_path_info != '?'
+                         && *extra_path_info != '\0');
 
-                if (*extra_path_info == '\0')
-                  {
-                    extra_path_info = 0;
-                  }
+                  if (*extra_path_info == '\0')
+                    {
+                      extra_path_info = nullptr;
+                    }
 
-                break;
-              }
+                  break;
+                }
           }
-        extra_path_info = nullptr;
+          extra_path_info = nullptr;
 
-        cgi_path_next = ACE_OS::strtok_r (nullptr, ":", &lasts);
-      }
-    while (cgi_path_next);
+          cgi_path_next = ACE_OS::strtok_r (nullptr, ":", &lasts);
+        }
+      while (cgi_path_next);
+    }
 
   ACE_OS::free (cgi_path);
 
@@ -562,7 +554,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
 int
 HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
 {
-  extra_path_info = ACE_OS::strstr (uri_string, ".cgi");
+  extra_path_info = std::strstr (uri_string, ".cgi");
 
   ACE_DEBUG ((LM_DEBUG, " (%t) HTTP_Request::cgi_in_extension (%s)\n",
               uri_string));
@@ -581,10 +573,10 @@ HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
         case '?':
           break;
         default:
-          extra_path_info = ACE_OS::strstr (extra_path_info, ".cgi");
+          extra_path_info = std::strstr (extra_path_info, ".cgi");
           continue;
         }
-      this->cgi_ = 1;
+      this->cgi_ = true;
       break;
     }
 
@@ -598,7 +590,7 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
 
   if (extra_path_info)
     {
-      cgi_question = ACE_OS::strchr (extra_path_info, '?');
+      cgi_question = std::strchr (extra_path_info, '?');
     }
 
   if (extra_path_info == cgi_question)
@@ -621,39 +613,44 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
           char *ptr = cgi_question;
           int count = 0;
           do
-            if (*ptr == '+')
-              {
-                *ptr = ' ';
-              }
-            else if (*ptr == '&' || *ptr == '=')
-              {
-                count++;
-              }
+            {
+              if (*ptr == '+')
+                {
+                  *ptr = ' ';
+                }
+              else if (*ptr == '&' || *ptr == '=')
+                {
+                  ++count;
+                }
+            }
           while (*++ptr);
 
-          count++;
+          ++count;
 
-          if (ACE_OS::strchr (cgi_question, '='))
+          if (std::strchr (cgi_question, '='))
             {
-              ACE_NEW (this->cgi_env_, char *[count+1]);
+              this->cgi_env_.reserve (count + 1);
 
               int i {};
               ptr = cgi_question;
               do
                 {
-                  this->cgi_env_ [i++] = ptr;
+                  this->cgi_env_.push_back (ptr);
+                  ++i;
 
                   while (*ptr++)
+                    {
                       if (*ptr == '&' || *ptr == '=')
                         {
                           *ptr = '\0';
                         }
+                    }
 
                   HTTP_Helper::HTTP_decode_string (this->cgi_env_[i - 1]);
                 }
               while (i < count);
 
-              this->cgi_env_[count] = 0;
+              this->cgi_env_.push_back (nullptr);
             }
           else
             {
@@ -668,8 +665,7 @@ char const *
 HTTP_Request::path (char const *uri_string)
 {
   char const *file_name = uri_string;
-  char buf[MAXPATHLEN + 1];
-  buf[0] = '\0';
+  std::string path;
 
   if (file_name == nullptr)
     {
@@ -678,45 +674,81 @@ HTTP_Request::path (char const *uri_string)
 
   if (*file_name == '/')
     {
-      file_name++;
+      ++file_name;
       if (*file_name == '~')
         {
-          char *ptr = buf;
+          char const *const username = ++file_name;
 
-          while (*++file_name && *file_name != '/')
-            *ptr++ = *file_name;
+          while (*file_name != '\0' && *file_name != '/')
+            {
+              ++file_name;
+            }
 
-          *ptr = '\0';
-
-          if (ptr == buf)
-            ACE_OS::strcpy (buf, ACE_OS::getenv ("HOME"));
+          if (username == file_name)
+            {
+              char const *const home = ACE_OS::getenv ("HOME");
+              if (home == nullptr)
+                {
+                  return nullptr;
+                }
+              path = home;
+            }
           else
             {
+              std::string const username_string (username,
+                                                 static_cast<size_t> (file_name - username));
 #if !defined (ACE_WIN32) && !defined (VXWORKS)
               char pw_buf[BUFSIZ];
               struct passwd pw_struct;
               struct passwd *pw_struct_ptr {};
-              if (ACE_OS::getpwnam_r (buf, &pw_struct, pw_buf,
-                                      sizeof (pw_buf), &pw_struct_ptr) == 0)
-                return 0;
-              ACE_OS::strcpy (buf, pw_struct.pw_dir);
+              if (ACE_OS::getpwnam_r (username_string.c_str (),
+                                      &pw_struct,
+                                      pw_buf,
+                                      sizeof pw_buf,
+                                      &pw_struct_ptr) != 0
+                  || pw_struct_ptr == nullptr)
+              {
+                return nullptr;
+              }
+              path = pw_struct.pw_dir;
+#else
+              path = username_string;
 #endif /* NOT ACE_WIN32 AND NOT VXWORKS */
             }
 
-          ACE_OS::strcat (buf, "/");
-          ACE_OS::strcat (buf, HTTP_Config::instance ()->user_dir ());
-          ACE_OS::strcat (buf, file_name);
+          char const *const user_dir = HTTP_Config::instance ()->user_dir ();
+          if (user_dir == nullptr)
+            {
+              return nullptr;
+            }
+          path += '/';
+          path += user_dir;
+          path += file_name;
         }
       else
         {
           // With a starting '/' but no '~'
-          ACE_OS::strcat (buf, HTTP_Config::instance ()->document_root ());
-          ACE_OS::strcat (buf, file_name - 1);
+          char const *const document_root =
+            HTTP_Config::instance ()->document_root ();
+          if (document_root == nullptr)
+            {
+              return nullptr;
+            }
+          path = document_root;
+          path += file_name - 1;
         }
     }
 
-  if (*buf != '\0')
-    this->path_ = ACE_OS::strdup (buf);
+  if (!path.empty ())
+    {
+      char *const new_path = ACE_OS::strdup (path.c_str ());
+      if (new_path == nullptr)
+        {
+          return nullptr;
+        }
+      ACE_OS::free (this->path_);
+      this->path_ = new_path;
+    }
 
   return this->path_;
 }

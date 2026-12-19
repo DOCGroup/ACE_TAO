@@ -7,19 +7,17 @@
  *  @author  Irfan Pyarali
  */
 #include "testS.h"
+#include "tao/PortableServer/ServantLocatorC.h"
 #include <cstring>
 #include <memory>
-#include "tao/PortableServer/ServantLocatorC.h"
-#include "tao/CDR.h"
 
-int postCount = 0;
-int errorCount = 0;
+static int errorCount {};
 
 class test_i :
   public virtual POA_test
 {
 public:
-  test_i (PortableServer::POA_ptr poa);
+  explicit test_i (PortableServer::POA_ptr poa);
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -61,7 +59,7 @@ class Servant_Locator :
   public PortableServer::ServantLocator
 {
 public:
-  Servant_Locator (PortableServer::POA_ptr poa);
+  explicit Servant_Locator (PortableServer::POA_ptr poa);
   Servant_Locator (Servant_Locator const &) = delete;
   Servant_Locator (Servant_Locator &&) = delete;
   Servant_Locator &operator= (Servant_Locator const &) = delete;
@@ -123,7 +121,6 @@ Servant_Locator::postinvoke (PortableServer::ObjectId const &oid,
                              PortableServer::ServantLocator::Cookie,
                              PortableServer::Servant)
 {
-  ++postCount;
   CORBA::String_var name =
     PortableServer::ObjectId_to_string (oid);
 
@@ -143,16 +140,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var obj =
+      CORBA::Object_var const obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       poa_manager->activate ();
@@ -172,7 +169,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[current_length++] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      PortableServer::POA_var child_poa =
+      PortableServer::POA_var const child_poa =
         root_poa->create_POA ("child",
                               poa_manager.in (),
                               policies);
@@ -180,14 +177,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Servant_Locator servant_locator (child_poa.in ());
       child_poa->set_servant_manager (&servant_locator);
 
-      PortableServer::ObjectId_var objectID =
+      PortableServer::ObjectId_var const objectID =
         PortableServer::string_to_ObjectId ("object");
 
-      CORBA::Object_var objectREF =
+      CORBA::Object_var const objectREF =
         child_poa->create_reference_with_id (objectID.in (),
                                              "IDL:test:1.0");
 
-      test_var const testObject = test::_narrow (objectREF.in ());
+      test_var const testObject =
+        test::_narrow (objectREF.in ());
 
       testObject->normal();
 
@@ -201,7 +199,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "exceptional() yielded exception\n"));
           caught = true;
         }
-      if (!caught) ++errorCount;
+      if (!caught)
+      {
+        ++errorCount;
+      }
 
       caught = false;
       try
@@ -213,7 +214,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "notexisting() yielded exception\n"));
           caught = true;
         }
-      if (!caught) ++errorCount;
+      if (!caught)
+      {
+        ++errorCount;
+      }
 
       orb->destroy ();
     }

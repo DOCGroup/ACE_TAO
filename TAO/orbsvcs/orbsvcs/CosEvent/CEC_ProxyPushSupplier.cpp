@@ -33,13 +33,8 @@ using TAO_CEC_Unlock = ACE_Reverse_Lock<ACE_Lock>;
 TAO_CEC_ProxyPushSupplier::
 TAO_CEC_ProxyPushSupplier (TAO_CEC_EventChannel* ec, ACE_Time_Value const &timeout)
   : event_channel_ (ec),
-    timeout_ (timeout),
-    refcount_ (1)
+    timeout_ (timeout)
 {
-#if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
-  typed_event_channel_ = nullptr;
-#endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
   this->lock_ =
     this->event_channel_->create_supplier_lock ();
 
@@ -54,11 +49,8 @@ TAO_CEC_ProxyPushSupplier::
 TAO_CEC_ProxyPushSupplier (TAO_CEC_TypedEventChannel* ec,
                            ACE_Time_Value const &timeout)
   : timeout_ (timeout),
-    typed_event_channel_ (ec),
-    refcount_ (1)
+    typed_event_channel_ (ec)
 {
-  event_channel_ = 0;
-
   this->lock_ = this->typed_event_channel_->create_supplier_lock ();
 
   this->default_POA_ = this->typed_event_channel_->typed_supplier_poa ();
@@ -107,9 +99,9 @@ TAO_CEC_ProxyPushSupplier::deactivate ()
 {
   try
     {
-      PortableServer::POA_var poa =
+      PortableServer::POA_var const poa =
         this->_default_POA ();
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
     }
@@ -200,9 +192,9 @@ using Destroy_Guard = TAO_ESF_Proxy_RefCount_Guard<TAO_CEC_EventChannel, TAO_CEC
 void
 TAO_CEC_ProxyPushSupplier::push (CORBA::Any const &event)
 {
-  Destroy_Guard auto_destroy (this->refcount_,
-                              this->event_channel_,
-                              this);
+  Destroy_Guard const auto_destroy (this->refcount_,
+                                    this->event_channel_,
+                                    this);
 
   {
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
@@ -212,7 +204,7 @@ TAO_CEC_ProxyPushSupplier::push (CORBA::Any const &event)
       return;
     }
 
-    TAO_ESF_RefCount_Guard<CORBA::ULong> cnt_mon (this->refcount_);
+    TAO_ESF_RefCount_Guard<CORBA::ULong> const cnt_mon (this->refcount_);
 
     {
       TAO_CEC_Unlock reverse_lock (*this->lock_);
@@ -265,7 +257,7 @@ TAO_CEC_ProxyPushSupplier::push_nocopy (CORBA::Any &event)
       return;
     }
 
-    TAO_ESF_RefCount_Guard<CORBA::ULong> cnt_mon (this->refcount_);
+    TAO_ESF_RefCount_Guard<CORBA::ULong> const cnt_mon (this->refcount_);
 
     {
       TAO_CEC_Unlock reverse_lock (*this->lock_);
@@ -348,11 +340,11 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
         // declared and obtained before the Guard to avoid deadlock during the
         // _is_a (during _narrow) and get_typed_consumer invocations.
         // They are eventually assigned onto this object inside the Guard.
-        CosTypedEventComm::TypedPushConsumer_var local_typed_consumer =
+        CosTypedEventComm::TypedPushConsumer_var const local_typed_consumer =
           CosTypedEventComm::TypedPushConsumer::_narrow (push_consumer);
 
         // Obtain the typed object interface from the consumer
-        CORBA::Object_var local_typed_consumer_obj =
+        CORBA::Object_var const local_typed_consumer_obj =
           CORBA::Object::_duplicate (local_typed_consumer->get_typed_consumer () );
 
         {
@@ -363,7 +355,7 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
 
           if (this->is_connected_i ())
             {
-              if (this->typed_event_channel_->consumer_reconnect () == 0)
+              if (!this->typed_event_channel_->consumer_reconnect ())
               {
                 throw CosEventChannelAdmin::AlreadyConnected ();
               }
@@ -415,7 +407,7 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
 
     if (this->is_connected_i ())
       {
-        if (this->event_channel_->consumer_reconnect () == 0)
+        if (!this->event_channel_->consumer_reconnect ())
         {
           throw CosEventChannelAdmin::AlreadyConnected ();
         }
@@ -609,7 +601,9 @@ TAO_CEC_ProxyPushSupplier::push_to_consumer (CORBA::Any const &event)
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
+    {
       return; // ACE_THROW (CosEventComm::Disconnected ());????
+    }
 
     consumer =
       CosEventComm::PushConsumer::_duplicate (this->consumer_.in ());
@@ -645,7 +639,9 @@ TAO_CEC_ProxyPushSupplier::reactive_push_to_consumer (CORBA::Any const &event)
   {
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
     if (!this->is_connected_i ())
+    {
       return; // TAO_THROW (CosEventComm::Disconnected ());????
+    }
 
     consumer =
       CosEventComm::PushConsumer::_duplicate (this->consumer_.in ());
@@ -702,7 +698,9 @@ TAO_CEC_ProxyPushSupplier::invoke_to_consumer (TAO_CEC_TypedEvent const &typed_e
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
+    {
       return; // ACE_THROW (CosEventComm::Disconnected ());????
+    }
 
     typed_consumer_obj =
       CORBA::Object::_duplicate (this->typed_consumer_obj_.in ());

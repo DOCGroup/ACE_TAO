@@ -11,7 +11,7 @@ using ActiveTimer = ACE_Thread_Timer_Queue_Adapter<ACE_Timer_Heap>;
 class CB : public ACE_Event_Handler
 {
 public:
-  CB (int id) : id_(id) { }
+  explicit CB (int const id) : id_ (id) {}
   CB (CB const &) = delete;
   CB (CB &&) = delete;
   CB &operator= (CB const &) = delete;
@@ -42,32 +42,26 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("the main thread %t has started\n")));
 
-  // Create an "active" timer and start its thread.
-  ActiveTimer atimer;
-  atimer.activate ();
-
   CB cb1 (1);
   CB cb2 (2);
-  int arg1 = 1;
-  int arg2 = 2;
+  int const arg1 {1};
+  int const arg2 {2};
+  ActiveTimer atimer;
 
-  // Schedule timers to go off 3 & 4 seconds from now
-  // and then with an interval of 1.1 seconds.
+  // Schedule both timers before starting the dispatch thread.
   ACE_Time_Value const curr_tv = ACE_OS::gettimeofday ();
-  ACE_Time_Value interval = ACE_Time_Value (1, 100000);
+  ACE_Time_Value const interval (1, 100000);
+  if (atimer.schedule (&cb1, &arg1, curr_tv + ACE_Time_Value (3), interval) == -1
+      || atimer.schedule (&cb2, &arg2, curr_tv + ACE_Time_Value (4), interval) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot schedule timer\n")), 1);
+    }
+  if (atimer.activate () == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot start timer thread\n")), 1);
+    }
 
-  atimer.schedule (&cb1,
-                   &arg1,
-                   curr_tv + ACE_Time_Value (3L),
-                   interval);
-  atimer.schedule (&cb2,
-                   &arg2,
-                   curr_tv + ACE_Time_Value (4L),
-                   interval);
-
-  ACE_Thread_Manager::instance ()->wait ();  // Wait forever.
-
-  return 0;
+  return atimer.wait () == -1 ? 1 : 0;
 }
 // Listing 3
 

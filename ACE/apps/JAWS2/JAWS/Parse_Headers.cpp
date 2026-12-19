@@ -1,6 +1,6 @@
 #include "JAWS/Parse_Headers.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include <memory>
 
 #define ACCESSOR(T,C,x) \
@@ -15,7 +15,7 @@ JAWS_Parse_Headers::parse_headers (JAWS_Header_Info *info,
     {
       if (mb.rd_ptr () == mb.wr_ptr ())
       {
-          break;
+        break;
       }
 
       char *p = mb.rd_ptr ();
@@ -88,11 +88,11 @@ JAWS_Parse_Headers::skipset (char const *set, char *start, char *end)
   char *p = start;
   while (p < end)
     {
-      if (ACE_OS::strchr (set, *p) != nullptr)
+      if (std::strchr (set, *p) != nullptr)
       {
         break;
       }
-      p++;
+      ++p;
     }
   return p;
 }
@@ -103,11 +103,11 @@ JAWS_Parse_Headers::skipcset (char const *set, char *start, char *end)
   char *p = start;
   while (p < end)
     {
-      if (ACE_OS::strchr (set, *p) == nullptr)
+      if (std::strchr (set, *p) == nullptr)
       {
         break;
       }
-      p++;
+      ++p;
     }
   return p;
 }
@@ -208,7 +208,7 @@ JAWS_Parse_Headers::parse_header_value (JAWS_Header_Info *info,
       if (*q == '\n')
         {
           info->end_of_line (1);
-          q++;
+          ++q;
         }
       mb.rd_ptr (q);
 
@@ -242,7 +242,7 @@ JAWS_Parse_Headers::parse_header_value (JAWS_Header_Info *info,
               break;
             }
           info->append_last_header_value (*q);
-          q++;
+          ++q;
         }
 
       // Need more input
@@ -286,11 +286,10 @@ JAWS_Header_Info::JAWS_Header_Info ()
 JAWS_Header_Info::~JAWS_Header_Info ()
 {
   JAWS_Header_Table_Iterator iter (this->table_);
-  JAWS_Header_Data *data_ptr;
 
   for (iter.first (); !iter.done (); iter.advance ())
     {
-      data_ptr = iter.next ();
+      JAWS_Header_Data *data_ptr = iter.next ();
       if (data_ptr)
       {
         delete data_ptr;
@@ -311,8 +310,8 @@ JAWS_Header_Info::dump ()
       if (data != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%s -- %s\n",
-                      data->header_name (), data->header_value ()));
+                    "%s -- %s\n",
+                    data->header_name (), data->header_value ()));
         }
       else
       {
@@ -344,7 +343,7 @@ JAWS_Header_Info::append_last_header_value (char c)
   if (this->last_header_length_ < MAX_HEADER_LENGTH-1)
     {
       this->header_buf_[this->last_header_length_] = c;
-      this->last_header_length_++;
+      ++this->last_header_length_;
       this->header_buf_[this->last_header_length_] = '\0';
     }
 
@@ -377,8 +376,8 @@ JAWS_Header_Info::append_last_header_value (char const *begin, char const *end)
       }
 
       this->header_buf_[this->last_header_length_] = *begin;
-      this->last_header_length_++;
-      begin++;
+      ++this->last_header_length_;
+      ++begin;
     }
 
   this->header_buf_[this->last_header_length_] = '\0';
@@ -394,7 +393,7 @@ JAWS_Header_Info::reduce_last_header_value ()
 
   if (this->last_header_length_ > 0)
     {
-      this->last_header_length_--;
+      --this->last_header_length_;
       this->header_buf_[this->last_header_length_] = '\0';
     }
 }

@@ -5,7 +5,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 template<typename T>
 ACE_INLINE
 TAO_Seq_Var_Base_T<T>::TAO_Seq_Var_Base_T ()
-  : ptr_ (nullptr)
 {}
 
 template<typename T>
@@ -156,9 +155,7 @@ TAO_FixedSeq_Var_T<T>::operator[] (CORBA::ULong index) const
 
 template<typename T>
 ACE_INLINE
-TAO_VarSeq_Var_T<T>::TAO_VarSeq_Var_T ()
-{
-}
+TAO_VarSeq_Var_T<T>::TAO_VarSeq_Var_T () = default;
 
 template<typename T>
 ACE_INLINE

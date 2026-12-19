@@ -34,7 +34,7 @@ TAO_GIOP_Message_State::parse_message_header_i (ACE_Message_Block &incoming)
                   ));
     }
 
-  char * const buf = incoming.rd_ptr ();
+  char const * const buf = incoming.rd_ptr ();
 
   if (this->parse_magic_bytes (buf) == -1        // Parse magic bytes first
       || this->get_version_info (buf) == -1      // Get version information
@@ -69,9 +69,9 @@ TAO_GIOP_Message_State::parse_message_header_i (ACE_Message_Block &incoming)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - ")
-                          ACE_TEXT ("TAO_GIOP_Message_State::parse_magic_bytes, ")
-                          ACE_TEXT ("Message of size zero recd.\n")));
+                             ACE_TEXT ("TAO (%P|%t) - ")
+                             ACE_TEXT ("TAO_GIOP_Message_State::parse_magic_bytes, ")
+                             ACE_TEXT ("Message of size zero recd.\n")));
             }
           return -1;
         }
@@ -81,7 +81,7 @@ TAO_GIOP_Message_State::parse_message_header_i (ACE_Message_Block &incoming)
 }
 
 int
-TAO_GIOP_Message_State::parse_magic_bytes (char *buf)
+TAO_GIOP_Message_State::parse_magic_bytes (char const *buf)
 {
   if (!((buf [0] == 0x5A || buf [0] == 0x47)     // 'Z' or 'G' (depending on compression)
         && buf [1] == 0x49   // 'I'
@@ -91,15 +91,15 @@ TAO_GIOP_Message_State::parse_magic_bytes (char *buf)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - ")
-                      ACE_TEXT ("TAO_GIOP_Message_State::parse_magic_bytes, ")
-                      ACE_TEXT ("bad %cIOP header: ")
-                      ACE_TEXT ("magic word [%02x,%02x,%02x,%02x]\n"),
-                      buf[0],
-                      buf[0],
-                      buf[1],
-                      buf[2],
-                      buf[3]));
+                         ACE_TEXT ("TAO (%P|%t) - ")
+                         ACE_TEXT ("TAO_GIOP_Message_State::parse_magic_bytes, ")
+                         ACE_TEXT ("bad %cIOP header: ")
+                         ACE_TEXT ("magic word [%02x,%02x,%02x,%02x]\n"),
+                         buf[0],
+                         buf[0],
+                         buf[1],
+                         buf[2],
+                         buf[3]));
         }
       return -1;
     }
@@ -107,7 +107,7 @@ TAO_GIOP_Message_State::parse_magic_bytes (char *buf)
 }
 
 int
-TAO_GIOP_Message_State::get_version_info (char *buf)
+TAO_GIOP_Message_State::get_version_info (char const *buf)
 {
   if (TAO_debug_level > 8)
     {
@@ -142,7 +142,7 @@ TAO_GIOP_Message_State::get_version_info (char *buf)
 }
 
 int
-TAO_GIOP_Message_State::get_byte_order_info (char *buf)
+TAO_GIOP_Message_State::get_byte_order_info (char const *buf)
 {
   if (TAO_debug_level > 8)
     {
@@ -172,7 +172,7 @@ TAO_GIOP_Message_State::get_byte_order_info (char *buf)
     {
       // Read the byte ORDER
       this->byte_order_ =
-        static_cast<CORBA::Octet> (buf[TAO_GIOP_MESSAGE_FLAGS_OFFSET]& 0x01);
+        static_cast<CORBA::Octet> (buf[TAO_GIOP_MESSAGE_FLAGS_OFFSET] & 0x01);
 
       // Read the fragment bit
       this->more_fragments_ =
@@ -185,7 +185,7 @@ TAO_GIOP_Message_State::get_byte_order_info (char *buf)
 }
 
 void
-TAO_GIOP_Message_State::get_payload_size (char *rd_ptr)
+TAO_GIOP_Message_State::get_payload_size (char const *rd_ptr)
 {
   // Move the read pointer
   rd_ptr += TAO_GIOP_MESSAGE_SIZE_OFFSET;

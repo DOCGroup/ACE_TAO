@@ -1,7 +1,9 @@
 #include "ace/Log_Msg.h"
 #include "ace/Log_Category.h"
-#include "ace/Atomic_Op.h"
 #include "ace/OS_NS_Thread.h"
+#include "ace/Guard_T.h"
+
+#include <atomic>
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -20,7 +22,6 @@ ACE_Log_Category_tss_destroy(void * p)
 
 ACE_Log_Category::ACE_Log_Category(char const * name)
   : name_(name)
-  , id_(0)
 /// Default per-process priority mask
 /// By default, all priorities are enabled.
   , priority_mask_(LM_SHUTDOWN
@@ -67,7 +68,6 @@ ACE_Log_Category::~ACE_Log_Category()
 ACE_Log_Category_TSS::ACE_Log_Category_TSS(ACE_Log_Category* category, ACE_Log_Msg* logger)
   : category_(category)
   , logger_(logger)
-  , priority_mask_(0)
 {
 }
 
@@ -84,12 +84,14 @@ ACE_Log_Category::per_thr_obj()
     // make sure we only create the key once!
     if (this->id_ == 0)
       {
-        static ACE_Atomic_Op<ACE_Thread_Mutex, unsigned int> log_category_id_assigner(1);
+        static std::atomic<unsigned int> log_category_id_assigner {1};
         id_ = log_category_id_assigner++; // for atomic integers, post increment is more efficient
 
         if (ACE_OS::thr_keycreate (&this->key_,
                                    &ACE_Log_Category_tss_destroy) != 0)
+        {
           return nullptr; // Major problems, this should *never* happen!
+        }
       }
   }
 

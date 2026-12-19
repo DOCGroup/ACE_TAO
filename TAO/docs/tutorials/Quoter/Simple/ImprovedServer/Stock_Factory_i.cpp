@@ -16,7 +16,7 @@ Quoter_Stock_Factory_i::get_stock (char const *symbol)
       this->stock_factory_poa_->id_to_reference (oid.in ());
     return Quoter::Stock::_narrow (tmp.in ());
   }
-  catch (PortableServer::POA::ObjectNotActive &) {
+  catch (PortableServer::POA::ObjectNotActive const &) {
     throw Quoter::Invalid_Stock_Symbol ();
   }
 }

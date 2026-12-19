@@ -20,9 +20,9 @@
 #include "tao/Objref_VarOut_T.h"
 #include "tao/ORBInitializer_Registry_Adapter.h"
 
-#include "ace/Array_Base.h"
 #include "ace/Service_Config.h"
 #include "ace/Recursive_Thread_Mutex.h"
+#include "ace/Array_Base.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -42,7 +42,7 @@ namespace TAO
     ORBInitializer_Registry &operator= (ORBInitializer_Registry const &) = delete;
     ORBInitializer_Registry (ORBInitializer_Registry &&) = delete;
     ORBInitializer_Registry &operator= (ORBInitializer_Registry &&) = delete;
-    ORBInitializer_Registry ();
+    ORBInitializer_Registry () = default;
 
     /// Added to provide registration for the several static service
     /// objects, brought in with this ORBInitializer_Registry

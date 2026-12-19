@@ -84,7 +84,7 @@ myallocator (void const *base_addr = nullptr)
 {
   static std::unique_ptr<MALLOC> static_allocator;
 
-  if (static_allocator.get () == nullptr)
+  if (!static_allocator)
     {
       ACE_MMAP_Memory_Pool_Options options (base_addr);
 
@@ -263,7 +263,7 @@ child ()
   // new name called "bar" in <ACE_Malloc>.  This isn't a good design
   // -- it's just to test that synchronization is working across
   // processes via <ACE_Malloc>.
-  for (ACE_Time_Value timeout (0, 1000 * 10);
+  for (ACE_Time_Value const timeout (0, 1000 * 10);
        myallocator ()->find ("bar",
                              bar) == -1;
        )
@@ -354,7 +354,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P) PARENT allocator at = %@, ")
                   ACE_TEXT ("data allocated at %@\n"),
-                  myalloc,
+                  static_cast<void *> (myalloc),
                   data));
       myalloc->dump ();
       int result = myalloc->bind ("foo", data);
@@ -398,7 +398,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P) CHILD allocator at = %@, ")
                   ACE_TEXT ("data allocated at %@\n"),
-                  myalloc,
+                  static_cast<void *> (myalloc),
                   data));
       myalloc->dump ();
       child ();

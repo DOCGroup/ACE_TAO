@@ -15,7 +15,7 @@ class test_i :
   public virtual POA_test
 {
 public:
-  test_i (test_i *other);
+  explicit test_i (test_i *other);
   ~test_i () override;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;

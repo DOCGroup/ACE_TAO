@@ -11,8 +11,13 @@
 #include "tao/Codeset_Manager.h"
 #include "tao/SystemException.h"
 #include "tao/ZIOP_Adapter.h"
+#include "ace/Message_Block.h"
 #include <algorithm>
+#include <cstdio>
+#include <cstring>
 #include <memory>
+#include <string>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -28,18 +33,18 @@ TAO_GIOP_Message_Base::TAO_GIOP_Message_Base (TAO_ORB_Core *orb_core,
                  orb_core->output_cdr_dblock_allocator (),
                  orb_core->output_cdr_msgblock_allocator (),
                  orb_core->orb_params ()->cdr_memcpy_tradeoff (),
-                 fragmentation_strategy_,
+                 fragmentation_strategy_.get (),
                  TAO_DEF_GIOP_MAJOR,
                  TAO_DEF_GIOP_MINOR)
 {
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
   int const nibbles = 2 * sizeof (size_t);
   char hex_string[nibbles + 1];
-  ACE_OS::sprintf (hex_string,
+  std::sprintf (hex_string,
                    "%8.8X",
                    transport->id ());
   hex_string[nibbles] = '\0';
-  ACE_CString monitor_name ("OutputCDR_");
+  std::string monitor_name ("OutputCDR_");
   monitor_name += hex_string;
   this->out_stream_.register_monitor (monitor_name.c_str ());
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
@@ -50,7 +55,6 @@ TAO_GIOP_Message_Base::~TAO_GIOP_Message_Base ()
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
   this->out_stream_.unregister_monitor ();
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
-  delete fragmentation_strategy_;
 }
 
 void
@@ -99,7 +103,7 @@ TAO_GIOP_Message_Base::generate_request_header (
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing request header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing request header\n")));
         }
 
       return -1;
@@ -128,7 +132,7 @@ TAO_GIOP_Message_Base::generate_locate_request_header (
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
         }
 
       return -1;
@@ -141,9 +145,8 @@ TAO_GIOP_Message_Base::generate_locate_request_header (
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing locate request header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing locate request header\n")));
         }
-
 
       return -1;
     }
@@ -166,7 +169,7 @@ TAO_GIOP_Message_Base::generate_reply_header (
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
         }
 
       return -1;
@@ -184,8 +187,8 @@ TAO_GIOP_Message_Base::generate_reply_header (
           if (TAO_debug_level > 4)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) Error in writing reply ")
-                          ACE_TEXT ("header\n")));
+                             ACE_TEXT ("(%P|%t) Error in writing reply ")
+                             ACE_TEXT ("header\n")));
             }
 
           return -1;
@@ -232,7 +235,7 @@ TAO_GIOP_Message_Base::generate_fragment_header (TAO_OutputCDR & cdr,
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
         }
 
       return -1;
@@ -247,20 +250,19 @@ TAO_GIOP_Message_Base::dump_consolidated_msg (TAO_OutputCDR &stream)
   // Check whether the output cdr stream is build up of multiple
   // messageblocks. If so, consolidate them to one block that can be
   // dumped
-  ACE_Message_Block* consolidated_block = nullptr;
+  ACE_Message_Block_Unique_Ptr consolidated_block;
   char *buf = const_cast <char*> (stream.buffer ());
   size_t const total_len = stream.total_length ();
   if (stream.begin()->cont () != nullptr)
     {
-      ACE_NEW_RETURN (consolidated_block, ACE_Message_Block, 0);
-      ACE_CDR::consolidate (consolidated_block, stream.begin ());
-      buf = (char *) (consolidated_block->rd_ptr ());
+      ACE_Message_Block *block {};
+      ACE_NEW_RETURN (block, ACE_Message_Block, 0);
+      consolidated_block.reset (block);
+      ACE_CDR::consolidate (consolidated_block.get (), stream.begin ());
+      buf = consolidated_block->rd_ptr ();
     }
 
   this->dump_msg ("send", reinterpret_cast <u_char *> (buf), total_len);
-
-  delete consolidated_block;
-  consolidated_block = nullptr;
 
   return 0;
 }
@@ -316,7 +318,7 @@ TAO_GIOP_Message_Base::format_message (TAO_OutputCDR &stream, TAO_Stub *stub, TA
 
   char *buf = const_cast <char*> (stream.buffer ());
 
-  CORBA::ULong bodylen = static_cast <CORBA::ULong>
+  CORBA::ULong const bodylen = static_cast <CORBA::ULong>
                            (total_len - TAO_GIOP_MESSAGE_HEADER_LEN);
 
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
@@ -435,9 +437,9 @@ TAO_GIOP_Message_Base::extract_next_message (ACE_Message_Block &incoming,
       return -1;
     }
 
-  size_t copying_len = state.message_size ();
+  size_t const message_len = state.message_size ();
 
-  qd = this->make_queued_data (copying_len);
+  qd = this->make_queued_data (message_len);
 
   if (qd == nullptr)
     {
@@ -450,6 +452,7 @@ TAO_GIOP_Message_Base::extract_next_message (ACE_Message_Block &incoming,
       return -1;
     }
 
+  size_t copying_len = message_len;
   if (copying_len > incoming.length ())
     {
       qd->missing_data (copying_len - incoming.length ());
@@ -644,7 +647,7 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
                         TAO_ENCAP_BYTE_ORDER,
                         this->orb_core_->input_cdr_msgblock_allocator (),
                         this->orb_core_->orb_params ()->cdr_memcpy_tradeoff (),
-                        this->fragmentation_strategy_,
+                        this->fragmentation_strategy_.get (),
                         qd->giop_version ().major_version (),
                         qd->giop_version ().minor_version ());
 
@@ -699,7 +702,7 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
   if (TAO_debug_level > 9)
     {
       char buf[48];
-      ACE_OS::sprintf (buf, "Transport[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "] recv",
+      std::sprintf (buf, "Transport[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "] recv",
                        transport->id ());
       //due to alignment data block has an offset which needs to be corrected
       this->dump_msg (buf,
@@ -766,8 +769,8 @@ TAO_GIOP_Message_Base::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) ERROR: Unable to decompress ")
-                      ACE_TEXT ("data (Server is not ZIOP enabled).\n")));
+                         ACE_TEXT ("TAO (%P|%t) ERROR: Unable to decompress ")
+                         ACE_TEXT ("data (Server is not ZIOP enabled).\n")));
         }
 
       return false;
@@ -826,7 +829,7 @@ TAO_GIOP_Message_Base::process_reply_message (
   if (TAO_debug_level > 9)
     {
       char buf[48];
-      ACE_OS::sprintf (buf, "Transport[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "] recv",
+      std::sprintf (buf, "Transport[" ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "] recv",
                        params.transport_->id ());
       this->dump_msg (buf,
                       reinterpret_cast <u_char *> (db->base () + rd_pos - TAO_GIOP_MESSAGE_HEADER_LEN),
@@ -884,9 +887,9 @@ TAO_GIOP_Message_Base::process_reply_message (
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - GIOP_Message_Base[%d]::process_reply_message, ")
-                      ACE_TEXT ("dispatch reply failed\n"),
-                      params.transport_->id ()));
+                         ACE_TEXT ("TAO (%P|%t) - GIOP_Message_Base[%d]::process_reply_message, ")
+                         ACE_TEXT ("dispatch reply failed\n"),
+                         params.transport_->id ()));
         }
     }
   return retval;
@@ -920,8 +923,8 @@ TAO_GIOP_Message_Base::generate_exception_reply (
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t|%N|%l) cannot marshal exception, ")
-                    ACE_TEXT ("generate_exception_reply ()\n")));
+                         ACE_TEXT ("(%P|%t|%N|%l) cannot marshal exception, ")
+                         ACE_TEXT ("generate_exception_reply ()\n")));
         }
       return -1;
     }
@@ -956,7 +959,7 @@ TAO_GIOP_Message_Base::write_protocol_header (GIOP::MsgType type,
   header[7] = static_cast <CORBA::Octet> (type);  // Message type
 
   static ACE_CDR::ULong const header_size =
-    sizeof (header) / sizeof (header[0]);
+    std::size (header);
 
   // Fragmentation should not occur at this point since there are only
   // 12 bytes in the stream, and fragmentation may only occur when
@@ -1046,8 +1049,8 @@ TAO_GIOP_Message_Base::process_request (
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_ERROR ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) ERROR: Unable to marshal ")
-                              ACE_TEXT ("forward reference.\n")));
+                                 ACE_TEXT ("TAO (%P|%t) ERROR: Unable to marshal ")
+                                 ACE_TEXT ("forward reference.\n")));
                 }
 
               return -1;
@@ -1128,7 +1131,7 @@ TAO_GIOP_Message_Base::process_request (
       // we have native exceptions but no support for them in the ORB
       // we should still be able to catch it.  If we don't have native
       // exceptions it couldn't have been raised in the first place!
-      int result {};
+      int const result {};
 
       if (response_required)
         {
@@ -1182,9 +1185,6 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
 
   TAO_GIOP_Locate_Status_Msg status_info;
 
-  // Defaulting.
-  status_info.status = GIOP::UNKNOWN_OBJECT;
-
   CORBA::Boolean const response_required = true;
 
   try
@@ -1199,7 +1199,7 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
       TAO::ObjectKey tmp_key (locate_request.object_key ().length (),
                               locate_request.object_key ().length (),
                               locate_request.object_key ().get_buffer (),
-                              0);
+                              false);
 
       // Set it to an error state
       parse_error = 1;
@@ -1238,8 +1238,8 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
-                          ACE_TEXT ("called: forwarding\n")));
+                             ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
+                             ACE_TEXT ("called: forwarding\n")));
             }
         }
       else if (server_request.reply_status () == GIOP::NO_EXCEPTION)
@@ -1249,8 +1249,8 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
-                          ACE_TEXT ("found\n")));
+                             ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
+                             ACE_TEXT ("found\n")));
             }
         }
       else
@@ -1270,8 +1270,8 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
-                      ACE_TEXT ("CORBA exception raised\n")));
+                         ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
+                         ACE_TEXT ("CORBA exception raised\n")));
         }
     }
   catch (...)
@@ -1281,8 +1281,8 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) TAO_GIOP_Message_Base::process_locate_request - ")
-                      ACE_TEXT ("C++ exception raised\n")));
+                         ACE_TEXT ("TAO (%P|%t) TAO_GIOP_Message_Base::process_locate_request - ")
+                         ACE_TEXT ("C++ exception raised\n")));
         }
     }
 
@@ -1383,8 +1383,8 @@ TAO_GIOP_Message_Base::send_error (TAO_Transport *transport)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%N|%l|%P|%t) error sending error to transport %B\n"),
-                      transport->id ()));
+                         ACE_TEXT ("TAO (%N|%l|%P|%t) error sending error to transport %B\n"),
+                         transport->id ()));
         }
     }
 
@@ -1487,8 +1487,8 @@ TAO_GIOP_Message_Base::
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-             ACE_TEXT ("(%P|%t) error closing connection %B, errno = %d\n"),
-             transport->id (), ACE_ERRNO_GET));
+                         ACE_TEXT ("(%P|%t) error closing connection %B, errno = %d\n"),
+                         transport->id (), ACE_ERRNO_GET));
         }
     }
 
@@ -1550,7 +1550,11 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
         return;
       }
 
-    static char const digits[] = "0123456789ABCD";
+    if (ptr == nullptr || len < TAO_GIOP_MESSAGE_HEADER_LEN)
+      {
+        return;
+      }
+
     static char const *names[] =
     {
       "Request",
@@ -1566,7 +1570,7 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
     // Message name.
     char const *message_name = "UNKNOWN MESSAGE";
     u_long const slot = ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET];
-    if (slot < sizeof (names) / sizeof (names[0]))
+    if (slot < std::size (names))
     {
       message_name = names[slot];
     }
@@ -1580,8 +1584,8 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
 
     // request/reply id.
     CORBA::ULong tmp {};
-    CORBA::ULong *id = std::addressof(tmp);
-    char *tmp_id = nullptr;
+    size_t id_offset = TAO_GIOP_MESSAGE_HEADER_LEN;
+    bool has_id {};
 
     if (ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::Request ||
         ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::Reply ||
@@ -1590,57 +1594,44 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
         if (major == 1 && minor < 2)
           {
             // @@ Only works if ServiceContextList is empty....
-            tmp_id = (char * ) (ptr + TAO_GIOP_MESSAGE_HEADER_LEN  + 4);
+            id_offset += 4;
           }
-        else
-          {
-            tmp_id = (char * ) (ptr + TAO_GIOP_MESSAGE_HEADER_LEN);
-          }
-#if !defined (ACE_DISABLE_SWAP_ON_READ)
-        if (byte_order == TAO_ENCAP_BYTE_ORDER)
-          {
-            id = reinterpret_cast <ACE_CDR::ULong*> (tmp_id);
-          }
-        else
-          {
-            ACE_CDR::swap_4 (tmp_id, reinterpret_cast <char*> (id));
-          }
-#else
-        id = reinterpret_cast <ACE_CDR::ULong*> (tmp_id);
-#endif /* ACE_DISABLE_SWAP_ON_READ */
-
+        has_id = true;
       }
     else if (ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::CancelRequest ||
              ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::LocateRequest ||
              ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::LocateReply)
       {
-        tmp_id = (char * ) (ptr + TAO_GIOP_MESSAGE_HEADER_LEN);
+        has_id = true;
+      }
+
+    if (has_id && len >= id_offset + sizeof (tmp))
+      {
+        char const * const tmp_id = reinterpret_cast<char const *> (ptr + id_offset);
 #if !defined (ACE_DISABLE_SWAP_ON_READ)
-        if (byte_order == TAO_ENCAP_BYTE_ORDER)
+        if (byte_order != TAO_ENCAP_BYTE_ORDER)
           {
-            id = reinterpret_cast <ACE_CDR::ULong*> (tmp_id);
+            ACE_CDR::swap_4 (tmp_id, reinterpret_cast<char *> (std::addressof (tmp)));
           }
         else
-          {
-            ACE_CDR::swap_4 (tmp_id, reinterpret_cast <char*> (id));
-          }
-#else
-        id = reinterpret_cast <ACE_CDR::ULong*> (tmp_id);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
+          {
+            std::memcpy (std::addressof (tmp), tmp_id, sizeof (tmp));
+          }
       }
 
     // Print.
     TAOLIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT("TAO (%P|%t) - GIOP_Message_Base::dump_msg, ")
-                ACE_TEXT("%C GIOP message v%c.%c, %d data bytes, %s endian, ")
+                ACE_TEXT("%C GIOP message v%d.%d, %B data bytes, %s endian, ")
                 ACE_TEXT("Type %C[%u]\n"),
                 label,
-                digits[ptr[TAO_GIOP_VERSION_MAJOR_OFFSET]],
-                digits[ptr[TAO_GIOP_VERSION_MINOR_OFFSET]],
+                major,
+                minor,
                 len - TAO_GIOP_MESSAGE_HEADER_LEN ,
                 (byte_order == TAO_ENCAP_BYTE_ORDER) ? ACE_TEXT("my") : ACE_TEXT("other"),
                 message_name,
-                *id));
+                tmp));
     TAOLIB_HEX_DUMP ((LM_DEBUG,
                    reinterpret_cast<char const *> (ptr),
                    len,
@@ -1747,7 +1738,7 @@ TAO_GIOP_Message_Base::parse_request_id (TAO_Queued_Data const *qd,
   // we pass it on to the higher layers of the ORB. So we dont to any
   // copies at all here. The same is also done in the higher layers.
 
-  ACE_Message_Block::Message_Flags flg = 0;
+  ACE_Message_Block::Message_Flags flg {};
   ACE_Data_Block *db {};
 
   // Get the flag in the message block
@@ -2050,7 +2041,7 @@ TAO_GIOP_Message_Base::discard_fragmented_message (TAO_Queued_Data const *cancel
 TAO_GIOP_Fragmentation_Strategy *
 TAO_GIOP_Message_Base::fragmentation_strategy ()
 {
-  return this->fragmentation_strategy_;
+  return this->fragmentation_strategy_.get ();
 }
 
 void

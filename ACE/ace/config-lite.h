@@ -33,7 +33,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 // For use by <ACE_OS::exit>.
 extern "C"
 {
-  typedef void (*ACE_EXIT_HOOK) ();
+  using ACE_EXIT_HOOK = void (*) ();
 }
 
 // Signature for registering a cleanup function that is used by the
@@ -41,7 +41,7 @@ extern "C"
 # if defined (ACE_HAS_SIG_C_FUNC)
 extern "C" {
 # endif /* ACE_HAS_SIG_C_FUNC */
-typedef void (*ACE_CLEANUP_FUNC)(void *object, void *param) /* noexcept */;
+using ACE_CLEANUP_FUNC = void (*)(void *object, void *param) /* noexcept */;
 # if defined (ACE_HAS_SIG_C_FUNC)
 }
 # endif /* ACE_HAS_SIG_C_FUNC */
@@ -52,25 +52,25 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 /// Prototype of Win32 structured exception handler functions.
 /// They are used to get the exception handling expression or serve
 /// as exception handlers.
-typedef int (*ACE_SEH_EXCEPT_HANDLER)(void *);
+using ACE_SEH_EXCEPT_HANDLER = int (*)(void *);
 # endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
 
 class ACE_OS_Thread_Descriptor;
 class ACE_OS_Log_Msg_Attributes;
-typedef void (*ACE_INIT_LOG_MSG_HOOK) (ACE_OS_Log_Msg_Attributes &attr
+using ACE_INIT_LOG_MSG_HOOK = void (*) (ACE_OS_Log_Msg_Attributes &attr
 # if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
-                                       , ACE_SEH_EXCEPT_HANDLER selector
-                                       , ACE_SEH_EXCEPT_HANDLER handler
+                                        , ACE_SEH_EXCEPT_HANDLER selector
+                                        , ACE_SEH_EXCEPT_HANDLER handler
 # endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
-                                       );
-typedef void (*ACE_INHERIT_LOG_MSG_HOOK) (ACE_OS_Thread_Descriptor*,
-                                          ACE_OS_Log_Msg_Attributes &);
+                                        );
+using ACE_INHERIT_LOG_MSG_HOOK = void (*) (ACE_OS_Thread_Descriptor*,
+                                           ACE_OS_Log_Msg_Attributes &);
 
-typedef void (*ACE_CLOSE_LOG_MSG_HOOK) ();
+using ACE_CLOSE_LOG_MSG_HOOK = void (*) ();
 
-typedef void (*ACE_SYNC_LOG_MSG_HOOK) (ACE_TCHAR const *prog_name);
+using ACE_SYNC_LOG_MSG_HOOK = void (*) (ACE_TCHAR const *prog_name);
 
-typedef ACE_OS_Thread_Descriptor *(*ACE_THR_DESC_LOG_MSG_HOOK) ();
+using ACE_THR_DESC_LOG_MSG_HOOK = ACE_OS_Thread_Descriptor *(*) ();
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

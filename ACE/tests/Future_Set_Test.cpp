@@ -22,12 +22,12 @@
 #include "ace/Method_Request.h"
 #include "ace/Activation_Queue.h"
 #include <memory>
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Null_Mutex.h"
 
 #if defined (ACE_HAS_THREADS)
 
-using ATOMIC_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
+using ATOMIC_INT = std::atomic<int>;
 
 // A counter for the tasks..
 static ATOMIC_INT task_count (0);
@@ -225,7 +225,7 @@ Prime_Scheduler::Prime_Scheduler (ACE_TCHAR const *newname,
 {
   ACE_NEW (this->name_,
            ACE_TCHAR[ACE_OS::strlen (newname) + 1]);
-  ACE_OS::strcpy ((ACE_TCHAR *) this->name_,
+  ACE_OS::strcpy (this->name_,
                   newname);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Prime_Scheduler %s created\n"),
@@ -245,7 +245,7 @@ Prime_Scheduler::~Prime_Scheduler ()
 int
 Prime_Scheduler::open (void *)
 {
-  task_count++;
+  ++task_count;
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Prime_Scheduler %s open\n"),
               this->name_));
@@ -261,7 +261,7 @@ Prime_Scheduler::shutdown ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Prime_Scheduler %s shutdown\n"),
               this->name_));
-  task_count--;
+  --task_count;
   return 0;
 }
 
@@ -274,7 +274,7 @@ Prime_Scheduler::svc ()
     {
       // Dequeue the next method request (we use an unique pointer in
       // case an exception is thrown in the <call>).
-      std::unique_ptr<ACE_Method_Request> mo (this->activation_queue_.dequeue ());
+      std::unique_ptr<ACE_Method_Request> const mo (this->activation_queue_.dequeue ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) calling method request\n")));
@@ -318,8 +318,10 @@ ACE_Future<ACE_TCHAR const *>
 Prime_Scheduler::name ()
 {
   if (this->scheduler_)
-    // Delegate to the Prime_Scheduler.
-    return this->scheduler_->name ();
+    {
+      // Delegate to the Prime_Scheduler.
+      return this->scheduler_->name ();
+    }
   else
     {
       ACE_Future<ACE_TCHAR const *> new_future;
@@ -413,7 +415,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) initializing future sets with non-blocking call\n")));
 
-  for (int i = 0; i < n_loops; i++)
+  for (int i = 0; i < n_loops; ++i)
     {
       // Spawn off the methods, which run in a separate thread as
       // active object invocations.
@@ -521,16 +523,16 @@ run_main (int, ACE_TCHAR *[])
                   (u_int) resultd));
     }
 
-  ACE_TCHAR const *name = nullptr;
+  ACE_TCHAR const *result_name {};
   count = 0;
   while (fsetname.next_readable (fname))
     {
-      fname.get (name);
+      fname.get (result_name);
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) result(%u) name %s\n"),
                   count,
-                  name));
+                  result_name));
     }
 
   if (fseta.is_empty ())
@@ -565,7 +567,7 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) task_count %d\n"),
-              task_count.value () ));
+              task_count.load () ));
 
   // Close things down.
   andres->end ();
@@ -576,7 +578,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_Thread_Manager::instance ()->wait ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) task_count %d\n"),
-              task_count.value () ));
+              task_count.load () ));
 
   delete andres;
   delete peter;

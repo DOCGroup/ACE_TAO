@@ -28,6 +28,7 @@
 #include "ace/SOCK_SEQPACK_Acceptor.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Handle_Set.h"
+
 #include <memory>
 
 #define TTCPPORT 5001
@@ -54,8 +55,6 @@ Server (void *arg)
 
   ACE_Time_Value tv (def_timeout);
 
-  int select_width;
-
   int result;
 
   //
@@ -72,10 +71,17 @@ Server (void *arg)
   //
   // Set up select to wait for I/O events.
   //
+  ACE_HANDLE const acceptor_handle = AcceptorSocket->get_handle ();
   handle_set.reset ();
-  handle_set.set_bit (AcceptorSocket->get_handle ());
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      return nullptr;
+    }
 
-  select_width = handle_set.select_width ();
+  int const select_width = handle_set.select_width ();
 
   result = ACE_OS::select(select_width,
                           handle_set,
@@ -93,7 +99,7 @@ Server (void *arg)
   if (0 == result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("(%P|%t) select timed out, shutting down\n")),
+                         ACE_TEXT ("(%P|%t) select timed out, shutting down\n")),
                         0);
     }
 
@@ -141,11 +147,13 @@ Server (void *arg)
     // Negative test: make sure that we cannot send on a closed association.
     //
     if (-1 != Stream.send_n (&byte, 1))
-      //FUZZ: disable check_for_lack_ACE_OS
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) Negative test fail: Association")
-                  ACE_TEXT(".send_n succeeded after abort()\n")));
-      //FUZZ: enable check_for_lack_ACE_OS
+      {
+        //FUZZ: disable check_for_lack_ACE_OS
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("(%P|%t) Negative test fail: Association")
+                    ACE_TEXT (".send_n succeeded after abort()\n")));
+        //FUZZ: enable check_for_lack_ACE_OS
+      }
 
   }
 
@@ -197,7 +205,6 @@ Client(void *arg)
                 ACE_TEXT ("(%P|%t) %p\n"),
                 ACE_TEXT ("Association.disable (ACE_NONBLOCK)")));
   }
-
 
   if (-1 == Stream.recv_n (&b, 1, std::addressof (tv), &bytes))
   {

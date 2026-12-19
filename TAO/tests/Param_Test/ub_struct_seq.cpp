@@ -5,25 +5,18 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
 #include "ub_struct_seq.h"
 
 //               Test_Struct_Sequence
 
 Test_Struct_Sequence::Test_Struct_Sequence ()
-  : opname_ (CORBA::string_dup ("test_struct_sequence")),
+  : opname_ ("test_struct_sequence"),
     inout_ (new Param_Test::StructSeq),
     out_ (new Param_Test::StructSeq),
     ret_ (new Param_Test::StructSeq)
 {
-}
-
-Test_Struct_Sequence::~Test_Struct_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -70,7 +63,7 @@ Test_Struct_Sequence::init_parameters (Param_Test_ptr)
   this->in_.length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i = 0; i < this->in_.length (); i++)
+  for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
     {
       // generate some arbitrary struct to be filled into the ith location in
       // the sequence
@@ -115,10 +108,10 @@ Test_Struct_Sequence::check_validity ()
   if (this->compare (this->in_, this->inout_.in ()) &&
       this->compare (this->in_, this->out_.in ()) &&
       this->compare (this->in_, this->ret_.in ()))
-    return 1;
+    return true;
   else
   {
-    return 0;
+    return false;
   }
 }
 
@@ -155,14 +148,14 @@ Test_Struct_Sequence::compare (const Param_Test::StructSeq &s1,
 {
   if (s1.maximum () != s2.maximum ())
   {
-      return 0;
+    return false;
   }
   if (s1.length () != s2.length ())
   {
-    return 0;
+    return false;
   }
 
-  for (CORBA::ULong i=0; i < s1.length (); i++)
+  for (CORBA::ULong i=0; i < s1.length (); ++i)
     {
       const Param_Test::Fixed_Struct& vs1 = s1[i];
       const Param_Test::Fixed_Struct& vs2 = s2[i];
@@ -175,23 +168,23 @@ Test_Struct_Sequence::compare (const Param_Test::StructSeq &s1,
           || vs1.b != vs2.b
           || !ACE::is_equal (vs1.d, vs2.d))
       {
-        return 0;
+        return false;
       }
     }
 
-  return 1; // success
+  return true; // success
 }
 
 void
 Test_Struct_Sequence::print_sequence (const Param_Test::StructSeq &s)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); i++)
+  for (CORBA::ULong i=0; i < s.length (); ++i)
     {
       const Param_Test::Fixed_Struct& vs = s[i];
 
@@ -212,19 +205,11 @@ Test_Struct_Sequence::print_sequence (const Param_Test::StructSeq &s)
 //               Test_Unbounded_Struct_Sequence
 
 Test_Unbounded_Struct_Sequence::Test_Unbounded_Struct_Sequence ()
-  : opname_ (CORBA::string_dup ("test_unbounded_struct_sequence")),
+  : opname_ ("test_unbounded_struct_sequence"),
     inout_ (new Param_Test::PathSpec),
     out_ (new Param_Test::PathSpec),
     ret_ (new Param_Test::PathSpec)
 {
-}
-
-Test_Unbounded_Struct_Sequence::~Test_Unbounded_Struct_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -272,7 +257,7 @@ Test_Unbounded_Struct_Sequence::init_parameters (Param_Test_ptr)
   this->inout_->length (len);
   // now set each individual element
 
-  for (CORBA::ULong i = 0; i < this->in_.length (); i++)
+  for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
     {
       // generate some arbitrary string to be filled into the ith location in
       // the sequence
@@ -308,10 +293,10 @@ Test_Unbounded_Struct_Sequence::check_validity ()
   if (this->compare (this->in_, this->inout_.in ()) &&
       this->compare (this->in_, this->out_.in ()) &&
       this->compare (this->in_, this->ret_.in ()))
-    return 1;
+    return true;
   else
   {
-    return 0;
+    return false;
   }
 }
 
@@ -348,14 +333,14 @@ Test_Unbounded_Struct_Sequence::compare (const Param_Test::PathSpec &s1,
 {
   if (s1.maximum () != s2.maximum ())
   {
-      return 0;
+    return false;
   }
   if (s1.length () != s2.length ())
   {
-    return 0;
+    return false;
   }
 
-  for (CORBA::ULong i=0; i < s1.length (); i++)
+  for (CORBA::ULong i=0; i < s1.length (); ++i)
     {
       const Param_Test::Step& vs1 = s1[i];
       const Param_Test::Step& vs2 = s2[i];
@@ -364,22 +349,22 @@ Test_Unbounded_Struct_Sequence::compare (const Param_Test::PathSpec &s1,
           || std::strcmp (vs1.name.kind.in (), vs2.name.kind.in ())
           || vs1.process != vs2.process)
       {
-        return 0;
+        return false;
       }
     }
-  return 1; // success
+  return true; // success
 }
 
 void
 Test_Unbounded_Struct_Sequence::print_sequence (const Param_Test::PathSpec &s)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); i++)
+  for (CORBA::ULong i=0; i < s.length (); ++i)
     {
       const Param_Test::Step& vs = s[i];
 

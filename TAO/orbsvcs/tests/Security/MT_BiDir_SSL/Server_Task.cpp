@@ -5,7 +5,7 @@
 #include "tao/Transport_Cache_Manager.h"
 #include "ace/Manual_Event.h"
 
-Server_Task::Server_Task (Sender_i *sender,
+Server_Task::Server_Task (Sender_i &sender,
                           ACE_Manual_Event &event,
                           int no_iterations,
                           CORBA::ORB_ptr orb,
@@ -41,7 +41,7 @@ Server_Task::svc ()
             ACE_DEBUG ((LM_DEBUG, "(%P|%t) Sending message ....\n"));
           }
 
-          this->sender_->send_message ();
+          this->sender_.send_message ();
 
           // Sanity check for connections..
           if (connection_no <
@@ -56,7 +56,6 @@ Server_Task::svc ()
                           "(%P|%t) ERROR: We will crash now...\n"));
               ACE_OS::abort ();
             }
-
         }
     }
   catch (CORBA::Exception const &ex)

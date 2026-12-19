@@ -31,8 +31,8 @@ int high_priority_period {};
 int high_priority_workload {};
 int low_priority_period {};
 int low_priority_workload {};
-int disable_low_priority = 0;
-int use_rt_corba = 0;
+bool disable_low_priority {};
+bool use_rt_corba {};
 
 class Roundtrip_Peer : public Peer_Base
 {
@@ -91,11 +91,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'z':
-        disable_low_priority = 1;
+        disable_low_priority = true;
         break;
 
       case 'r':
-        use_rt_corba = 1;
+        use_rt_corba = true;
         break;
 
       case '?':

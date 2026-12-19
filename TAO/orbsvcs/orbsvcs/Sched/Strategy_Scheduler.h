@@ -29,8 +29,9 @@ public:
   ACE_Strategy_Scheduler (ACE_Strategy_Scheduler &&) = delete;
   ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler const &) = delete;
   ACE_Strategy_Scheduler &operator= (ACE_Strategy_Scheduler &&) = delete;
-  ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
-  ~ACE_Strategy_Scheduler () override;
+  explicit ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
+
+  ~ACE_Strategy_Scheduler () override = default;
 
   /// Assigns priorities to the sorted dispatch schedule,
   ///   according to the strategy's priority comparison operator.
@@ -88,15 +89,16 @@ public:
 class TAO_RTSched_Export ACE_Scheduler_Strategy
 {
 public:
-  ACE_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
-  virtual ~ACE_Scheduler_Strategy ();
+  explicit ACE_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-    /**
-     * = Compares two dispatch entries in strategy specific high to low
-     *   priority ordering: returns -1 if the first Dispatch_Entry is greater
-     *   in the order, 0 if they are equivalent, or 1 if the second
-     *   Dispatch_Entry is greater in the order.
-     */
+  virtual ~ACE_Scheduler_Strategy () = default;
+
+  /**
+   * Compares two dispatch entries in strategy specific high to low
+   *   priority ordering: returns -1 if the first Dispatch_Entry is greater
+   *   in the order, 0 if they are equivalent, or 1 if the second
+   *   Dispatch_Entry is greater in the order.
+   */
   virtual int priority_comp (Dispatch_Entry const &first_entry,
                              Dispatch_Entry const &second_entry) = 0;
 
@@ -168,10 +170,11 @@ public:
   ACE_MUF_Scheduler_Strategy (ACE_MUF_Scheduler_Strategy &&) = delete;
   ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy const &) = delete;
   ACE_MUF_Scheduler_Strategy &operator= (ACE_MUF_Scheduler_Strategy &&) = delete;
-  ACE_MUF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
-  ~ACE_MUF_Scheduler_Strategy () override;
+  explicit ACE_MUF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-    /// = Returns an instance of the strategy.
+  ~ACE_MUF_Scheduler_Strategy () override = default;
+
+  /// Returns an instance of the strategy.
   static ACE_MUF_Scheduler_Strategy *instance ();
 
   /**
@@ -213,10 +216,7 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-    // = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
-
-    /// Instance of the strategy.
+  /// Instance of the strategy.
   static ACE_MUF_Scheduler_Strategy *instance_;
 };
 
@@ -235,10 +235,11 @@ public:
   ACE_RMS_Scheduler_Strategy (ACE_RMS_Scheduler_Strategy &&) = delete;
   ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy const &) = delete;
   ACE_RMS_Scheduler_Strategy &operator= (ACE_RMS_Scheduler_Strategy &&) = delete;
-  ACE_RMS_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
-  ~ACE_RMS_Scheduler_Strategy () override;
+  explicit ACE_RMS_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
 
-    /// Returns an instance of the strategy.
+  ~ACE_RMS_Scheduler_Strategy () override = default;
+
+  /// Returns an instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance ();
 
   /**
@@ -272,10 +273,7 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-    /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
-
-    /// = Instance of the strategy.
+  /// Instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance_;
 };
 
@@ -294,8 +292,9 @@ public:
   ACE_MLF_Scheduler_Strategy (ACE_MLF_Scheduler_Strategy &&) = delete;
   ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy const &) = delete;
   ACE_MLF_Scheduler_Strategy &operator= (ACE_MLF_Scheduler_Strategy &&) = delete;
-  ACE_MLF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
-  ~ACE_MLF_Scheduler_Strategy () override;
+  explicit ACE_MLF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
+
+  ~ACE_MLF_Scheduler_Strategy () override = default;
 
   /// Returns an instance of the strategy.
   static ACE_MLF_Scheduler_Strategy *instance ();
@@ -332,10 +331,7 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-    /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
-
-    /// = Instance of the strategy
+  /// Instance of the strategy
   static ACE_MLF_Scheduler_Strategy *instance_;
 };
 
@@ -350,8 +346,10 @@ private:
 class TAO_RTSched_Export ACE_EDF_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
-  ACE_EDF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
-  ~ACE_EDF_Scheduler_Strategy () override;
+  explicit ACE_EDF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
+
+  ~ACE_EDF_Scheduler_Strategy () override = default;
+
   ACE_EDF_Scheduler_Strategy (ACE_EDF_Scheduler_Strategy const &) = delete;
   ACE_EDF_Scheduler_Strategy (ACE_EDF_Scheduler_Strategy &&) = delete;
   ACE_EDF_Scheduler_Strategy &operator= (ACE_EDF_Scheduler_Strategy const &) = delete;
@@ -395,10 +393,7 @@ protected:
      Dispatch_Entry const &second_entry) override;
 
 private:
-    /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
-
-    /// = Instance of the strategy.
+  /// Instance of the strategy.
   static ACE_EDF_Scheduler_Strategy *instance_;
 };
 
@@ -413,8 +408,10 @@ private:
 class TAO_RTSched_Export ACE_Criticality_Scheduler_Strategy : public ACE_Scheduler_Strategy
 {
 public:
-  ACE_Criticality_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
-  ~ACE_Criticality_Scheduler_Strategy () override;
+  explicit ACE_Criticality_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
+
+  ~ACE_Criticality_Scheduler_Strategy () override = default;
+
   ACE_Criticality_Scheduler_Strategy (ACE_Criticality_Scheduler_Strategy const &) = delete;
   ACE_Criticality_Scheduler_Strategy (ACE_Criticality_Scheduler_Strategy &&) = delete;
   ACE_Criticality_Scheduler_Strategy &operator= (ACE_Criticality_Scheduler_Strategy const &) = delete;
@@ -456,10 +453,7 @@ protected:
      Dispatch_Entry const &second_entry) override;
 
 private:
-    /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
-
-    /// = Instance of the strategy.
+  /// Instance of the strategy.
   static ACE_Criticality_Scheduler_Strategy *instance_;
 };
 

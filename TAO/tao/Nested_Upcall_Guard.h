@@ -34,10 +34,10 @@ namespace TAO
   {
   public:
     Nested_Upcall_Guard () = delete;
-    Nested_Upcall_Guard (Nested_Upcall_Guard const&) = delete;
-    Nested_Upcall_Guard &operator= (Nested_Upcall_Guard const&) = delete;
-    Nested_Upcall_Guard (Nested_Upcall_Guard&&) = delete;
-    Nested_Upcall_Guard &operator= (Nested_Upcall_Guard&&) = delete;
+    Nested_Upcall_Guard (Nested_Upcall_Guard const &) = delete;
+    Nested_Upcall_Guard &operator= (Nested_Upcall_Guard const &) = delete;
+    Nested_Upcall_Guard (Nested_Upcall_Guard &&) = delete;
+    Nested_Upcall_Guard &operator= (Nested_Upcall_Guard &&) = delete;
     // Maybe we should instead just take in a ptr to
     // TAO_ORB_Core_TSS_Resources?  Or at least ORB_Core*?
     explicit Nested_Upcall_Guard (TAO_Transport *t, bool enable = true)
@@ -49,15 +49,16 @@ namespace TAO
           return;
         }
 
-      TAO_ORB_Core_TSS_Resources * const tss = t_->orb_core ()->get_tss_resources ();
+      TAO_ORB_Core_TSS_Resources * const tss =
+        t_->orb_core ()->get_tss_resources ();
 
       tss->upcalls_temporarily_suspended_on_this_thread_ = true;
 
       if (TAO_debug_level > 6)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - Wait_On_LF_No_Upcall[%d]::wait, "
-                      "disabling upcalls\n", t->id ()));
+                         "TAO (%P|%t) - Wait_On_LF_No_Upcall[%B]::wait, "
+                         "disabling upcalls\n", t->id ()));
         }
     }
     ~Nested_Upcall_Guard ()
@@ -67,20 +68,21 @@ namespace TAO
           return;
         }
 
-      TAO_ORB_Core_TSS_Resources * const tss = this->t_->orb_core ()->get_tss_resources ();
+      TAO_ORB_Core_TSS_Resources * const tss =
+        this->t_->orb_core ()->get_tss_resources ();
 
       tss->upcalls_temporarily_suspended_on_this_thread_ = false;
 
       if (TAO_debug_level > 6)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - Wait_On_LF_No_Upcall[%d]::wait, "
+                      "TAO (%P|%t) - Wait_On_LF_No_Upcall[%B]::wait, "
                       "re-enabling upcalls\n", this->t_->id ()));
         }
     }
 
   private:
-    /// Pointer to the transport that we plan to use.
+    /// Non-owning pointer to the transport.
     TAO_Transport *t_;
 
     /// A flag to support conditional waiting in the LF_Connect_Strategy

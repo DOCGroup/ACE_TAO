@@ -48,7 +48,7 @@ int Consumer::open (void*)
   {
     ACE_ERROR_RETURN((LM_ERROR,
                       ACE_TEXT("Consumer::open Error spanwing thread %p\n"),
-                      "err="),
+                      ACE_TEXT ("err=")),
                      -1);
   }
   return 0;
@@ -56,7 +56,7 @@ int Consumer::open (void*)
 
 int Consumer::svc ()
 {
-  User_Defined_Msg* pMsg {};
+  User_Defined_Msg* pMsg{};
   while(this->getq (pMsg)!=-1)
   {
     ACE_TEST_ASSERT (pMsg!=nullptr);
@@ -89,20 +89,20 @@ ACE_THR_FUNC_RETURN producer (void *arg)
   }
   for (int i=0;i!=NUMBER_OF_MSGS;++i)
   {
-    User_Defined_Msg* pMsg {};
+    User_Defined_Msg* pMsg{};
     ACE_NEW_NORETURN(pMsg, User_Defined_Msg(i));
     if (pMsg==nullptr)
     {
       ACE_ERROR((LM_ERROR,
                  ACE_TEXT("producer Error allocating data %p\n"),
-                 "err="));
+                 ACE_TEXT ("err=")));
       return (ACE_THR_FUNC_RETURN)-1;
     }
     if(c->putq (pMsg)==-1)
     {
       ACE_ERROR((LM_ERROR,
                  ACE_TEXT("producer Error putq data %p\n"),
-                 "err="));
+                 ACE_TEXT ("err=")));
       return (ACE_THR_FUNC_RETURN)-1;
     }
   }
@@ -122,18 +122,18 @@ run_main (int, ACE_TCHAR *[])
   if(c.open (nullptr)==-1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        ACE_TEXT ("main Error opening consumer\n")),-1);
+                         ACE_TEXT ("main Error opening consumer\n")),
+                        -1);
     }
 
-
   int const result=ACE_Thread_Manager::instance()->spawn_n (PRODUCER_THREADS_NO,
-                                                            ACE_THR_FUNC(producer),
-                                                            static_cast<void*> (&c));
+                                                      producer,
+                                                      &c);
   if (result==-1)
   {
     ACE_ERROR_RETURN((LM_ERROR,
                       ACE_TEXT ("main Error spawning threads %p\n"),
-                      "err="),-1);
+                      ACE_TEXT ("err=")),-1);
   }
 
   // wait all threads
@@ -142,7 +142,7 @@ run_main (int, ACE_TCHAR *[])
   {
     ACE_ERROR((LM_ERROR,
                ACE_TEXT("main Error Thread_Manager->wait %p\n"),
-               "err="));
+               ACE_TEXT ("err=")));
     return -1;
   }
 #else

@@ -5,9 +5,9 @@
 #include "orbsvcs/PortableGroup/PG_Property_Utils.h"
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
-#include "ace/OS_NS_stdio.h"
-
 #include "tao/ORB_Constants.h"
+
+#include <cstdio>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -18,7 +18,6 @@ TAO_PG_GenericFactory::TAO_PG_GenericFactory (
     object_group_manager_ (object_group_manager),
     property_manager_ (property_manager),
     factory_map_ (TAO_PG_MAX_OBJECT_GROUPS),
-    next_fcid_ (0),
     lock_ ()
 {
   this->object_group_manager_.generic_factory (this);
@@ -31,12 +30,11 @@ TAO_PG_GenericFactory::~TAO_PG_GenericFactory ()
        i != end;
        ++i)
     {
-      TAO_PG_Factory_Set & factory_set = (*i).int_id_;
-
       try
         {
+          TAO_PG_Factory_Set &factory_set = (*i).int_id_;
           this->delete_object_i (factory_set,
-                                 1 /* Ignore exceptions */);
+                                 true /* Ignore exceptions */);
         }
       catch (CORBA::Exception const &)
         {
@@ -89,7 +87,7 @@ TAO_PG_GenericFactory::create_object (
     // search through the range of FactoryCreationIds only once.
     while (this->factory_map_.find (this->next_fcid_) == 0)
       {
-        this->next_fcid_++;
+        ++this->next_fcid_;
 
         // If this is true, then no FactoryCreationIds are available.
         // This is highly unlikely since TAO implements a
@@ -156,7 +154,7 @@ TAO_PG_GenericFactory::create_object (
   catch (CORBA::Exception const &)
     {
       this->delete_object_i (factory_set,
-                             1 /* Ignore exceptions */);
+                             true /* Ignore exceptions */);
 
       this->object_group_manager_.destroy_object_group (oid.in ());
 
@@ -171,7 +169,7 @@ TAO_PG_GenericFactory::create_object (
 
     // Object group was successfully created.  Increment the next
     // FactoryCreationId in preparation for the next object group.
-    this->next_fcid_++;
+    ++this->next_fcid_;
   }
 
   return object_group._retn ();
@@ -197,7 +195,7 @@ TAO_PG_GenericFactory::delete_object (PortableGroup::GenericFactory::FactoryCrea
           TAO_PG_Factory_Set & factory_set = entry->int_id_;
 
           this->delete_object_i (factory_set,
-                                 0  /* Do not ignore exceptions */);
+                                 false  /* Do not ignore exceptions */);
 
           if (this->factory_map_.unbind (fcid) != 0)
           {
@@ -206,7 +204,9 @@ TAO_PG_GenericFactory::delete_object (PortableGroup::GenericFactory::FactoryCrea
         }
     }
   else
+  {
     throw PortableGroup::ObjectNotFound ();  // @@
+  }
                                                    //    CORBA::BAD_PARAM
                                                    //    instead?
 
@@ -221,12 +221,12 @@ TAO_PG_GenericFactory::delete_object (PortableGroup::GenericFactory::FactoryCrea
 }
 
 void
-TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::Boolean ignore_exceptions)
+TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::Boolean const ignore_exceptions)
 {
   size_t const len = factory_set.size ();
 
   size_t ilen = len;
-  for (size_t i = 0; i != len; ++i)
+  for (size_t i {}; i != len; ++i)
     {
       // Destroy the object group member in reverse order in case the
       // array list is only partially destroyed and another call to
@@ -235,7 +235,7 @@ TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::
 
       TAO_PG_Factory_Node &factory_node = factory_set[ilen];
 
-      PortableGroup::GenericFactory_ptr factory =
+      PortableGroup::GenericFactory_ptr const factory =
         factory_node.factory_info.the_factory.in ();
       PortableGroup::GenericFactory::FactoryCreationId const &member_fcid =
         factory_node.factory_creation_id.in ();
@@ -263,7 +263,7 @@ TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::
       // some object group members may not have been destroyed yet.
       // Note that this size reduction is fast since no memory is
       // actually deallocated.
-      factory_set.size (ilen);
+      factory_set.resize (ilen);
     }
 }
 
@@ -290,10 +290,10 @@ TAO_PG_GenericFactory::delete_member (CORBA::ULong group_id, PortableGroup::Loca
       //
       // @todo This is linear search.  Change to use a container with
       //       better search times.
-      for (size_t i = 0; i < len; ++i)
+      for (size_t i {}; i < len; ++i)
         {
           TAO_PG_Factory_Node &node = factory_set[i];
-          PortableGroup::FactoryInfo & info = node.factory_info;
+          PortableGroup::FactoryInfo const &info = node.factory_info;
 
           if (info.the_location == location)
             {
@@ -320,13 +320,13 @@ TAO_PG_GenericFactory::delete_member (CORBA::ULong group_id, PortableGroup::Loca
                   // one.
                   size_t const new_len = len - 1;
                   node = factory_set[new_len]; // Memberwise copy
-                  factory_set.size (new_len);
+                  factory_set.resize (new_len);
                 }
               else
                 {
                   // A copy isn't necessary if the last member was
                   // deleted.
-                  factory_set.size (0);
+                  factory_set.clear ();
                 }
 
               return;
@@ -352,10 +352,10 @@ TAO_PG_GenericFactory::populate_object_group (
   PortableGroup::InitialNumberMembersValue initial_number_members,
   TAO_PG_Factory_Set & factory_set)
 {
-  CORBA::ULong factory_infos_count = factory_infos.length ();
-  factory_set.size (factory_infos_count);
+  CORBA::ULong const factory_infos_count = factory_infos.length ();
+  factory_set.resize (factory_infos_count);
 
-  for (CORBA::ULong j = 0; j < factory_infos_count; ++j)
+  for (CORBA::ULong j {}; j < factory_infos_count; ++j)
     {
       TAO_PG_Factory_Node &factory_node = factory_set[j];
 
@@ -363,7 +363,7 @@ TAO_PG_GenericFactory::populate_object_group (
 
       if (j < static_cast<CORBA::ULong> (initial_number_members))
         {
-          PortableGroup::GenericFactory_ptr factory =
+          PortableGroup::GenericFactory_ptr const factory =
             factory_info.the_factory.in ();
 
           if (CORBA::is_nil (factory))
@@ -376,7 +376,7 @@ TAO_PG_GenericFactory::populate_object_group (
 
           // Do not allow the PortableGroup::MemberAlreadyPresent
           // exception to be propagated to this scope.
-          CORBA::Boolean const propagate_member_already_present = 0;
+          CORBA::Boolean const propagate_member_already_present = false;
 
           factory_node.factory_creation_id =
             this->create_member (object_group,
@@ -391,7 +391,7 @@ TAO_PG_GenericFactory::populate_object_group (
 
 void
 TAO_PG_GenericFactory::get_ObjectId (
-  CORBA::ULong fcid,
+  CORBA::ULong const fcid,
   PortableServer::ObjectId_out oid)
 {
   // Since the POA used by the LoadManager uses the NON_RETAIN
@@ -417,7 +417,7 @@ TAO_PG_GenericFactory::get_ObjectId (
   constexpr size_t MAX_OID_LEN = 14;
 
   char oid_str[MAX_OID_LEN] {};
-  ACE_OS::sprintf (oid_str,
+  std::sprintf (oid_str,
                    "%ul",
                    fcid);
 
@@ -468,7 +468,7 @@ TAO_PG_GenericFactory::process_criteria (
     }
 
   // Factories
-  PortableGroup::FactoryInfos const* factory_infos_tmp {};
+  PortableGroup::FactoryInfos const *factory_infos_tmp {};
   name[0].id = CORBA::string_dup ("org.omg.PortableGroup.Factories");
   if (TAO_PG::get_property_value (name, props.in (), value1)
       && !(value1 >>= factory_infos_tmp))
@@ -568,8 +568,6 @@ TAO_PG_GenericFactory::check_minimum_number_members (
     return;
   }
 
-  TAO_PG_Factory_Set & factory_set = entry->int_id_;
-
   PortableGroup::Properties_var props =
     this->property_manager_.get_properties (object_group);
 
@@ -586,6 +584,7 @@ TAO_PG_GenericFactory::check_minimum_number_members (
 
   if (TAO_PG::get_property_value (name, props.in (), value))
     {
+      TAO_PG_Factory_Set & factory_set = entry->int_id_;
       if (!(value >>= minimum_number_members))
         {
           // This only occurs if extraction of the actual value from
@@ -608,10 +607,9 @@ TAO_PG_GenericFactory::check_minimum_number_members (
 
       size_t const len = factory_set.size ();
 
-      static PortableGroup::GenericFactory::FactoryCreationId const *
-        nil_fcid = nullptr;
+      static PortableGroup::GenericFactory::FactoryCreationId const * const nil_fcid {};
 
-      for (size_t i = 0; i < len; ++i)
+      for (size_t i {}; i < len; ++i)
         {
           TAO_PG_Factory_Node &node = factory_set[i];
 
@@ -627,7 +625,7 @@ TAO_PG_GenericFactory::check_minimum_number_members (
 
           try
             {
-              CORBA::Boolean const propagate_member_already_present = 1;
+              CORBA::Boolean const propagate_member_already_present = true;
 
               node.factory_creation_id =
                 this->create_member (object_group,
@@ -680,7 +678,7 @@ TAO_PG_GenericFactory::create_member (
       // It is possible that an object of the wrong type was
       // created if the type_id parameter does not match the
       // type of object the GenericFactory creates.
-      CORBA::Boolean right_type_id =
+      CORBA::Boolean const right_type_id =
         member->_is_a (type_id);
 
       // @todo Strategize this -- e.g. strict type checking.

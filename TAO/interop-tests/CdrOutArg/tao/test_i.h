@@ -16,7 +16,7 @@
 class CDR_Out_Arg_i : public POA_Interop::CDR_Out_Arg
 {
 public:
-  CDR_Out_Arg_i (CORBA::ORB_ptr orb);
+  explicit CDR_Out_Arg_i (CORBA::ORB_ptr orb);
   CDR_Out_Arg_i (CDR_Out_Arg_i const &) = delete;
   CDR_Out_Arg_i (CDR_Out_Arg_i &&) = delete;
   CDR_Out_Arg_i &operator= (CDR_Out_Arg_i const &) = delete;

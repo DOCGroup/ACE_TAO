@@ -13,6 +13,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "Parse_Headers.h"
+#include <vector>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Message_Block;
@@ -28,6 +29,10 @@ class HTTP_Request
 public:
   /// Default construction.
   HTTP_Request ();
+  HTTP_Request (HTTP_Request const &) = delete;
+  HTTP_Request (HTTP_Request &&) = delete;
+  HTTP_Request &operator= (HTTP_Request const &) = delete;
+  HTTP_Request &operator= (HTTP_Request &&) = delete;
 
   ~HTTP_Request ();
 
@@ -63,7 +68,7 @@ public:
   char const *cgi_args () const;
 
   /// The environment variables passed to the CGI request
-  char const **cgi_env () const;
+  char const *const *cgi_env () const;
 
   /// The cgi request query string
   char const *query_string () const;
@@ -153,7 +158,7 @@ private:
   int got_request_line () const;
 
 private:
-  int got_request_line_;
+  bool got_request_line_ {};
   Headers headers_;
 
   char *method_ {};
@@ -161,8 +166,10 @@ private:
   char *version_ {};
   char *path_ {};
 
-  int cgi_;
-  char **cgi_env_;
+  bool cgi_ {};
+  /// Environment strings borrow storage from uri_; the vector owns only the
+  /// pointer table passed to the CGI environment builder.
+  std::vector<char *> cgi_env_;
   char *cgi_args_ {};
 
   char *query_string_ {};
@@ -176,10 +183,9 @@ private:
 
   char *data_ {};
   int datalen_ {};
-  int content_length_;
-  char *filename_;
+  int content_length_ {-1};
   int status_;
-  int type_;
+  int type_ {NO_TYPE};
 };
 
 #endif /* HTTP_REQUEST_H */

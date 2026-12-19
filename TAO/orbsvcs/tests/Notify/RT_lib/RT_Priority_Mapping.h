@@ -24,8 +24,14 @@
 class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_Priority_Mapping : public TAO_Notify_Tests_Priority_Mapping
 {
 public:
-  /// The destructor
-  ~TAO_Notify_Tests_RT_Priority_Mapping () override;
+  TAO_Notify_Tests_RT_Priority_Mapping () = default;
+
+  ~TAO_Notify_Tests_RT_Priority_Mapping () override = default;
+
+  TAO_Notify_Tests_RT_Priority_Mapping (TAO_Notify_Tests_RT_Priority_Mapping const&) = delete;
+  TAO_Notify_Tests_RT_Priority_Mapping (TAO_Notify_Tests_RT_Priority_Mapping&&) = delete;
+  TAO_Notify_Tests_RT_Priority_Mapping& operator= (TAO_Notify_Tests_RT_Priority_Mapping const&) = delete;
+  TAO_Notify_Tests_RT_Priority_Mapping& operator= (TAO_Notify_Tests_RT_Priority_Mapping&&) = delete;
 
   /// Init the Mapping manager.
   void init (CORBA::ORB_ptr orb);
@@ -35,7 +41,8 @@ public:
 
 protected:
   /// The Priority Mapping helper.
-  RTCORBA::PriorityMapping *priority_mapping_ {};
+  /// Borrowed from PriorityMappingManager, which owns the mapping.
+  RTCORBA::PriorityMapping* priority_mapping_ {};
 };
 
 #include /**/ "ace/post.h"

@@ -5,9 +5,7 @@
 #include "ace/OS_NS_unistd.h"
 
 ACE_INLINE
-Handle_Broadcast::~Handle_Broadcast ()
-{
-}
+Handle_Broadcast::~Handle_Broadcast () = default;
 
 ACE_INLINE
 Handle_Broadcast::Handle_Broadcast () = default;
@@ -43,13 +41,17 @@ Handle_Broadcast::info (ACE_TCHAR **strp, size_t length) const
   ACE_OS::sprintf (buf, ACE_TEXT("%d/"), sa.get_port_number ());
   ACE_OS::strcat (buf, ACE_TEXT("udp # tests broadcasting\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (buf));
@@ -118,7 +120,7 @@ Handle_Broadcast::handle_input (ACE_HANDLE)
   ACE_OS::puts (ACE_TEXT ("----------------------------------------"));
   ACE_OS::write (ACE_STDOUT, buf, n);
 
-  if (buf[n - 1] != '\n')
+  if (n > 0 && buf[n - 1] != '\n')
     {
       putchar ('\n');
     }

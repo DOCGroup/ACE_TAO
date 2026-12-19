@@ -21,7 +21,7 @@
 class Supplier : public POA_CosEventComm::PushSupplier
 {
 public:
-  Supplier ();
+  Supplier () = default;
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
@@ -31,8 +31,6 @@ public:
   int run (int argc, ACE_TCHAR* argv[]);
 
   void disconnect_push_supplier () override;
-
-private:
 };
 
 #endif /* SUPPLIER_H */

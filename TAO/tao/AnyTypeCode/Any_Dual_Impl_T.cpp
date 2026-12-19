@@ -97,7 +97,7 @@ TAO::Any_Dual_Impl_T<T>::extract (CORBA::Any const & any,
       CORBA::TypeCode_ptr any_tc = any._tao_get_typecode ();
       CORBA::Boolean const _tao_equiv = any_tc->equivalent (tc);
 
-      if (_tao_equiv == false)
+      if (!_tao_equiv)
         {
           return false;
         }
@@ -163,7 +163,7 @@ TAO::Any_Dual_Impl_T<T>::replace (TAO_InputCDR &cdr,
                                            empty_value),
                   false);
 
-  std::unique_ptr<TAO::Any_Dual_Impl_T<T> > replacement_safety (replacement);
+  std::unique_ptr<TAO::Any_Dual_Impl_T<T>> replacement_safety (replacement);
 
   CORBA::Boolean const good_decode = replacement->demarshal_value (cdr);
 

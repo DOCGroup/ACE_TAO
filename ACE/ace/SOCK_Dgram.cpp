@@ -1,14 +1,19 @@
 #include "ace/SOCK_Dgram.h"
-#include <cstring>
 
 #include "ace/Log_Category.h"
 #include "ace/INET_Addr.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
+#include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/os_include/net/os_if.h"
 #include "ace/Truncate.h"
+
+#include <algorithm>
+#include <cstring>
+#include <limits>
+#include <memory>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -51,13 +56,11 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
 {
   ACE_TRACE ("ACE_SOCK_Dgram::recv");
 #if defined (FIONREAD)
-  if( ACE::handle_read_ready (this->get_handle (), timeout) != 1 )
+  if (ACE::handle_read_ready (this->get_handle (), timeout) != 1)
     {
       return -1;
     }
 
-  sockaddr *saddr = (sockaddr *) addr.get_addr ();
-  int addr_len = addr.get_size ();
   int inlen;
 
   if (ACE_OS::ioctl (this->get_handle (),
@@ -78,30 +81,31 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
                       -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-      ssize_t const rcv_len = ACE_OS::recvfrom (this->get_handle (),
-                                                (char *) io_vec->iov_base,
-                                                inlen,
-                                                flags,
-                                                (sockaddr *) saddr,
-                                                &addr_len);
-      if (rcv_len < 0)
+      ssize_t const rcv_len = this->recv (io_vec->iov_base, inlen, addr, flags);
+      if (rcv_len <= 0)
         {
 #if defined (ACE_HAS_ALLOC_HOOKS)
           ACE_Allocator::instance()->free(io_vec->iov_base);
 #else
           delete [] static_cast<char *> (io_vec->iov_base);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-          io_vec->iov_base = nullptr;
+          *io_vec = {};
         }
       else
         {
           io_vec->iov_len = ACE_Utils::truncate_cast<u_long> (rcv_len);
-          addr.set_size (addr_len);
         }
       return rcv_len;
     }
-  else
-    return 0;
+
+  // A readable datagram socket may have a zero-length packet at its head.
+  char unused {};
+  ssize_t const received = this->recv (&unused, 0, addr, flags);
+  if (received >= 0)
+    {
+      *io_vec = {};
+    }
+  return received;
 #else
   ACE_UNUSED_ARG (flags);
   ACE_UNUSED_ARG (addr);
@@ -128,7 +132,7 @@ ACE_SOCK_Dgram::shared_open (ACE_Addr const &local,
       -1 == ACE_OS::setsockopt (this->get_handle (),
                                 IPPROTO_IPV6,
                                 IPV6_V6ONLY,
-                                (char *)&setting,
+                                reinterpret_cast<char const *> (&setting),
                                 sizeof (setting)))
     {
       this->close();
@@ -247,8 +251,8 @@ ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
                   ipv6_only) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Dgram")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Dgram")));
     }
 }
 
@@ -272,15 +276,13 @@ ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
                   ipv6_only) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Dgram")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Dgram")));
     }
 }
 
-#if defined (ACE_HAS_MSG)
-// Send an iovec of size N to ADDR as a datagram (connectionless
-// version).
-
+/// Send an iovec of size N to ADDR as a datagram (connectionless
+/// version).
 ssize_t
 ACE_SOCK_Dgram::send (const iovec iov[],
                       int n,
@@ -288,34 +290,13 @@ ACE_SOCK_Dgram::send (const iovec iov[],
                       int flags) const
 {
   ACE_TRACE ("ACE_SOCK_Dgram::send");
-  msghdr send_msg;
 
-  send_msg.msg_iov = (iovec *) iov;
-  send_msg.msg_iovlen = n;
-#if defined (ACE_HAS_SOCKADDR_MSG_NAME)
-  send_msg.msg_name = (struct sockaddr *) addr.get_addr ();
-#else
-  send_msg.msg_name = (char *) addr.get_addr ();
-#endif /* ACE_HAS_SOCKADDR_MSG_NAME */
-  send_msg.msg_namelen = addr.get_size ();
-
-#if defined (ACE_HAS_4_4BSD_SENDMSG_RECVMSG)
-  send_msg.msg_control = nullptr;
-  send_msg.msg_controllen = 0;
-  send_msg.msg_flags = 0;
-#elif !defined ACE_LACKS_SENDMSG
-  send_msg.msg_accrights    = 0;
-  send_msg.msg_accrightslen = 0;
-#endif /* ACE_HAS_4_4BSD_SENDMSG_RECVMSG */
-
-#ifdef ACE_WIN32
-  send_msg.msg_control = 0;
-  send_msg.msg_controllen = 0;
-#endif
-
-  return ACE_OS::sendmsg (this->get_handle (), &send_msg, flags);
+  size_t sent {};
+  ssize_t const status = this->send (iov, n, sent, flags, addr, nullptr, nullptr);
+  return status == -1 ? -1 : static_cast<ssize_t> (sent);
 }
 
+#if defined (ACE_HAS_MSG)
 // Recv an iovec of size N to ADDR as a datagram (connectionless
 // version).
 ssize_t
@@ -411,63 +392,15 @@ ACE_SOCK_Dgram::recv (iovec iov[],
 
 #else /* ACE_HAS_MSG */
 
-/// Send an iovec of size N to ADDR as a datagram (connectionless
-/// version).
-ssize_t
-ACE_SOCK_Dgram::send (const iovec iov[],
-                      int n,
-                      ACE_Addr const &addr,
-                      int flags) const
+#if defined (ACE_HAS_ALLOC_HOOKS)
+namespace
 {
-  ACE_TRACE ("ACE_SOCK_Dgram::send");
-
-  size_t length = 0;
-  int i;
-
-  // Determine the total length of all the buffers in <iov>.
-  for (i = 0; i < n; i++)
-#if ! (defined(ACE_LACKS_IOVEC) || defined(ACE_LINUX))
-    // The iov_len is unsigned on Linux and when using the ACE iovec struct. If we go
-    // ahead and try the if, it will emit a warning.
-    if (iov[i].iov_len < 0)
-      return -1;
-    else
-#endif
-      length += iov[i].iov_len;
-
-  char *buf {};
-
-#if defined (ACE_HAS_ALLOCA)
-  buf = alloca (length);
-#else
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (buf, (buf *)
-                        ACE_Allocator::instance ()->malloc (length), -1);
-# else
-  ACE_NEW_RETURN (buf,
-                  char[length],
-                  -1);
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-
-  char *ptr = buf;
-
-  for (i = 0; i < n; i++)
-    {
-      ACE_OS::memcpy (ptr, iov[i].iov_base, iov[i].iov_len);
-      ptr += iov[i].iov_len;
-    }
-
-  ssize_t result = ACE_SOCK_Dgram::send (buf, length, addr, flags);
-#if !defined (ACE_HAS_ALLOCA)
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_Allocator::instance ()->free (buf);
-# else
-  delete [] buf;
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-  return result;
+  void free_receive_buffer (char *buffer)
+  {
+    ACE_Allocator::instance ()->free (buffer);
+  }
 }
+#endif
 
 // Recv an iovec of size N to ADDR as a datagram (connectionless
 // version).
@@ -481,63 +414,67 @@ ACE_SOCK_Dgram::recv (iovec iov[],
 {
   ACE_TRACE ("ACE_SOCK_Dgram::recv");
 
-  ssize_t length = 0;
-  int i;
-
   ACE_UNUSED_ARG (to_addr);
 
-  for (i = 0; i < n; i++)
-#if ! (defined(ACE_LACKS_IOVEC) || defined(ACE_LINUX))
-    // The iov_len is unsigned on Linux and when using the ACE iovec struct. If we go
-    // ahead and try the if, it will emit a warning.
-    if (iov[i].iov_len < 0)
-      return -1;
-    else
-#endif
-      length += iov[i].iov_len;
-
-  char *buf {};
-
-#if defined (ACE_HAS_ALLOCA)
-  buf = alloca (length);
-#else
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_ALLOCATOR_RETURN (buf, (buf *)
-                        ACE_Allocator::instance ()->malloc (length), -1);
-# else
-  ACE_NEW_RETURN (buf,
-                  char[length],
-                  -1);
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-
-  length = ACE_SOCK_Dgram::recv (buf, length, addr, flags);
-
-  if (length != -1)
+  if (n < 0 || (n > 0 && iov == nullptr))
     {
-      char *ptr = buf;
-      int copyn = length;
-
-      for (i = 0; i < n && copyn > 0; i++)
-        {
-          std::memcpy (iov[i].iov_base, ptr,
-                      // iov_len is int on some platforms, size_t on others
-                      copyn > (int) iov[i].iov_len
-                        ? static_cast<size_t> (iov[i].iov_len)
-                        : (size_t) copyn);
-          ptr += iov[i].iov_len;
-          copyn -= iov[i].iov_len;
-        }
+      errno = EINVAL;
+      return -1;
     }
 
-#if !defined (ACE_HAS_ALLOCA)
-# ifdef ACE_HAS_ALLOC_HOOKS
-  ACE_Allocator::instance ()->free (buf);
-# else
-  delete [] buf;
-# endif /* ACE_HAS_ALLOC_HOOKS */
-#endif /* !defined (ACE_HAS_ALLOCA) */
-  return length;
+  size_t capacity {};
+  for (int i {}; i < n; ++i)
+    {
+      size_t const part = iov[i].iov_len;
+      if (part > static_cast<size_t> ((std::numeric_limits<ssize_t>::max) ()) - capacity)
+        {
+          errno = EMSGSIZE;
+          return -1;
+        }
+      if (part != 0 && iov[i].iov_base == nullptr)
+        {
+          errno = EFAULT;
+          return -1;
+        }
+      capacity += part;
+    }
+
+  if (capacity == 0)
+    {
+      char unused {};
+      return this->recv (&unused, 0, addr, flags);
+    }
+
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  std::unique_ptr<char, decltype (&free_receive_buffer)> const buffer (
+    static_cast<char *> (ACE_Allocator::instance ()->malloc (capacity)), &free_receive_buffer);
+#else
+  std::unique_ptr<char[]> const buffer (new (std::nothrow) char[capacity]);
+#endif
+  if (!buffer)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
+
+  ssize_t const received = this->recv (buffer.get (), capacity, addr, flags);
+  if (received > 0)
+    {
+      // MSG_TRUNC can report more bytes than fit in the receive buffer.
+      size_t remaining = (std::min) (static_cast<size_t> (received), capacity);
+      char const *next = buffer.get ();
+      for (int i {}; i < n && remaining != 0; ++i)
+        {
+          size_t const count = (std::min) (static_cast<size_t> (iov[i].iov_len), remaining);
+          if (count != 0)
+            {
+              std::memcpy (iov[i].iov_base, next, count);
+              next += count;
+              remaining -= count;
+            }
+        }
+    }
+  return received;
 }
 
 #endif /* ACE_HAS_MSG */
@@ -591,24 +528,34 @@ ACE_SOCK_Dgram::set_nic (ACE_TCHAR const *net_if,
       ACE_INET_Addr addr;
       addr.set (static_cast<u_short> (0), ACE_IPV6_ANY);
       ipv6_mreq send_mreq;
-      if (this->make_multicast_ifaddr6 (&send_mreq,
-                                        addr,
-                                        net_if) == -1)
+      int const ipv6_lookup = this->make_multicast_ifaddr6 (&send_mreq,
+                                                              addr,
+                                                              net_if);
+      if (ipv6_lookup == -1 && addr_family == AF_INET6)
         {
           return -1;
         }
 
       // Only let this attempt to set unknown interface when INET6 is
       // specifically requested. Otherwise we will just try INET.
-      if (send_mreq.ipv6mr_interface != 0 || addr_family == AF_INET6)
+      if (ipv6_lookup == 0 &&
+          (send_mreq.ipv6mr_interface != 0 || addr_family == AF_INET6))
         {
           if (this->ACE_SOCK::set_option
                               (IPPROTO_IPV6, IPV6_MULTICAST_IF,
                                &(send_mreq.ipv6mr_interface),
                                sizeof send_mreq.ipv6mr_interface) == -1)
-            return -1;
+            {
+              if (addr_family == AF_INET6)
+                {
+                  return -1;
+                }
+            }
+          else
+            {
+              ipv6_mif_set = send_mreq.ipv6mr_interface != 0;
+            }
         }
-      ipv6_mif_set = send_mreq.ipv6mr_interface != 0;
     }
 
 #   if defined (ACE_WIN32)
@@ -734,9 +681,23 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
 #else
       ifreq if_address;
       ACE_OS::strsncpy (if_address.ifr_name, ACE_TEXT_ALWAYS_CHAR (net_if), (sizeof if_address.ifr_name));
-      if (ACE_OS::ioctl (this->get_handle (),
-                         SIOCGIFADDR,
-                         &if_address) == -1)
+      int lookup_result = ACE_OS::ioctl (this->get_handle (),
+                                         SIOCGIFADDR,
+                                         &if_address);
+#if defined (ACE_HAS_IPV6)
+      if (lookup_result == -1)
+        {
+          // Some platforms cannot obtain an IPv4 interface address from an
+          // IPv6 socket, even when it accepts IPv4 multicast traffic.
+          ACE_HANDLE const lookup_socket = ACE_OS::socket (AF_INET, SOCK_DGRAM, 0);
+          if (lookup_socket != ACE_INVALID_HANDLE)
+            {
+              lookup_result = ACE_OS::ioctl (lookup_socket, SIOCGIFADDR, &if_address);
+              ACE_OS::closesocket (lookup_socket);
+            }
+        }
+#endif /* ACE_HAS_IPV6 */
+      if (lookup_result == -1)
         {
           // The net_if name failed to be found. It seems that older linux
           // kernals only support the actual interface name (eg. "eth0"),
@@ -746,7 +707,9 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
           // that instead, similar to the above for windows.
           ACE_INET_Addr interface_addr;
           if (interface_addr.set (mcast_addr.get_port_number (), net_if) == -1)
+          {
             return -1;  // Still doesn't work, unknown device specified.
+          }
           lmreq.imr_interface.s_addr =
             ACE_HTONL (interface_addr.get_ip_address ());
         }
@@ -767,7 +730,9 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
 
   // Set return info, if requested.
   if (ret_mreq)
+  {
     *ret_mreq = lmreq;
+  }
 
   return 0;
 }
@@ -783,7 +748,7 @@ ACE_SOCK_Dgram::make_multicast_ifaddr6 (ipv6_mreq *ret_mreq,
   ACE_TRACE ("ACE_SOCK_Dgram::make_multicast_ifaddr6");
   ipv6_mreq  lmreq;       // Scratch copy.
 
-  ACE_OS::memset (&lmreq, 0, sizeof (lmreq));
+  std::memset (&lmreq, 0, sizeof (lmreq));
 
 #if defined (ACE_WIN32) || !defined (ACE_LACKS_IF_NAMETOINDEX)
   if (net_if != nullptr)
@@ -860,7 +825,9 @@ ACE_SOCK_Dgram::make_multicast_ifaddr6 (ipv6_mreq *ret_mreq,
 
   // Set return info, if requested.
   if (ret_mreq)
-    *ret_mreq = lmreq;
+    {
+      *ret_mreq = lmreq;
+    }
 
   return 0;
 }

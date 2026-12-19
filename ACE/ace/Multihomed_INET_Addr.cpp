@@ -12,14 +12,12 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ALLOC_HOOK_DEFINE(ACE_Multihomed_INET_Addr)
 
 ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr ()
-  : secondaries_ (0)
 {
   ACE_TRACE ("ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr");
 }
 
 ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr (char const address[])
- : ACE_INET_Addr (address),
-   secondaries_ (0)
+ : ACE_INET_Addr (address)
 {
 }
 
@@ -39,11 +37,12 @@ ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr(u_short port_number,
     this->secondaries_.size(size); // size the array
 
     size_t next_empty_slot = 0;
-    for (size_t i = 0; i < size; ++i) {
+    for (size_t i = 0; i < size; ++i)
+    {
       int const ret = this->secondaries_[next_empty_slot].set(port_number,
-                                                              secondary_host_names[i],
-                                                              encode,
-                                                              address_family);
+                                                       secondary_host_names[i],
+                                                       encode,
+                                                       address_family);
       if (ret)
       {
         ACELIB_DEBUG ((LM_DEBUG,
@@ -78,11 +77,12 @@ ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr(u_short port_number,
     this->secondaries_.size(size); // size the array
 
     size_t next_empty_slot = 0;
-    for (size_t i = 0; i < size; ++i) {
+    for (size_t i = 0; i < size; ++i)
+    {
       int const ret = this->secondaries_[next_empty_slot].set(port_number,
-                                                              secondary_host_names[i],
-                                                              encode,
-                                                              address_family);
+                                                       secondary_host_names[i],
+                                                       encode,
+                                                       address_family);
       if (ret)
       {
         ACELIB_DEBUG ((LM_DEBUG,
@@ -179,8 +179,12 @@ ACE_Multihomed_INET_Addr::set (u_short port_number,
 {
   this->secondaries_.size(size);
 
-  for (size_t i = 0; i < size; ++i) {
-    int const ret = this->secondaries_[i].set(port_number, secondary_host_names[i], encode, address_family);
+  for (size_t i = 0; i < size; ++i)
+  {
+    int const ret = this->secondaries_[i].set(port_number,
+                                       secondary_host_names[i],
+                                       encode,
+                                       address_family);
     if (ret)
     {
       return ret;
@@ -200,8 +204,11 @@ ACE_Multihomed_INET_Addr::set (u_short port_number,
 {
   this->secondaries_.size(size);
 
-  for (size_t i = 0; i < size; ++i) {
-    int const ret = this->secondaries_[i].set(port_number, secondary_ip_addrs[i], encode);
+  for (size_t i = 0; i < size; ++i)
+  {
+    int const ret = this->secondaries_[i].set(port_number,
+                                       secondary_ip_addrs[i],
+                                       encode);
 
     if (ret)
     {
@@ -228,11 +235,14 @@ int
 ACE_Multihomed_INET_Addr::get_secondary_addresses(ACE_INET_Addr *secondary_addrs,
                                                   size_t size) const
 {
-  size_t const top = size < this->secondaries_.size() ? size : this->secondaries_.size();
+  size_t const top =
+    size < this->secondaries_.size() ?
+    size : this->secondaries_.size();
 
   for (size_t i = 0; i < top; ++i)
     {
-      int const ret = secondary_addrs[i].set (this->secondaries_[i]);
+      int const ret =
+        secondary_addrs[i].set (this->secondaries_[i]);
 
       if (ret)
       {

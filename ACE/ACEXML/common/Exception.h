@@ -43,8 +43,8 @@ public:
   /// Dynamically create a copy of this exception.
   virtual ACEXML_Exception *duplicate () const = 0;
 
-  /// Check whether this is an exception of type specified by <name>.
-  virtual int is_a (ACEXML_Char const *name);
+  /// Check whether this is an exception of type specified by @a name.
+  virtual bool is_a (ACEXML_Char const *name);
 
   /// Print out exception using ACE_DEBUG.
   virtual void print () const = 0;

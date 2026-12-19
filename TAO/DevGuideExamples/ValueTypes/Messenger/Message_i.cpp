@@ -6,14 +6,6 @@
 
 #include <iostream>
 
-MessageImpl::MessageImpl()
-{
-}
-
-MessageImpl::~MessageImpl()
-{
-}
-
 MessageImpl::MessageImpl
 (Message::AddrList &address,
  char const *user,
@@ -55,35 +47,39 @@ Message::AddrList *MessageImpl::getAddresses ()
   return new AddrList (addrs_ ());
 }
 
-void MessageImpl::addAddress(char const* s) {
+void MessageImpl::addAddress (char const *address)
+{
   AddrList &al = addrs_ ();
-  CORBA::ULong idx = al.length();
+  CORBA::ULong const idx = al.length ();
   al.length (idx + 1);
-  al[idx] = s;
+  al[idx] = address;
 }
 
 char *MessageImpl::user ()
 {
   return CORBA::string_dup (user_ ());
 }
-void MessageImpl::user(char const* s) {
-  user_(s);
+void MessageImpl::user (char const *value)
+{
+  user_ (value);
 }
 
 char *MessageImpl::subject ()
 {
   return CORBA::string_dup (subject_ ());
 }
-void MessageImpl::subject(char const* s) {
-  subject_(s);
+void MessageImpl::subject (char const *value)
+{
+  subject_ (value);
 }
 
 char *MessageImpl::text ()
 {
   return CORBA::string_dup (text_ ());
 }
-void MessageImpl::text(char const* s) {
-  text_(s);
+void MessageImpl::text (char const *value)
+{
+  text_ (value);
 }
 
 void MessageImpl::print ()

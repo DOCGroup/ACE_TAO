@@ -15,6 +15,7 @@
 #include "ace/OS_Memory.h"
 #include <cstring>
 #include <memory>
+#include <utility>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/AnyTypeCode/Any.inl"
@@ -31,6 +32,11 @@ CORBA::Any::Any (CORBA::Any const &rhs)
     {
       this->impl_->_add_ref ();
     }
+}
+
+CORBA::Any::Any (CORBA::Any &&rhs) noexcept
+  : impl_ (std::exchange (rhs.impl_, nullptr))
+{
 }
 
 CORBA::Any::~Any ()
@@ -59,6 +65,20 @@ CORBA::Any::operator= (CORBA::Any const &rhs)
         }
     }
 
+  return *this;
+}
+
+CORBA::Any &
+CORBA::Any::operator= (CORBA::Any &&rhs) noexcept
+{
+  if (this != std::addressof (rhs))
+    {
+      if (this->impl_)
+        {
+          this->impl_->_remove_ref ();
+        }
+      this->impl_ = std::exchange (rhs.impl_, nullptr);
+    }
   return *this;
 }
 
@@ -125,14 +145,7 @@ CORBA::Any::_tao_byte_order () const
 void
 CORBA::Any::type (CORBA::TypeCode_ptr tc)
 {
-  CORBA::Boolean equiv = false;
-
-  if (this->impl_)
-    {
-      equiv = this->impl_->_tao_get_typecode ()->equivalent (tc);
-    }
-
-  if (equiv)
+  if (this->impl_ && this->impl_->_tao_get_typecode ()->equivalent (tc))
     {
       this->impl_->type (tc);
     }
@@ -206,6 +219,11 @@ CORBA::Any_var::Any_var (CORBA::Any_var const &r)
     }
 }
 
+CORBA::Any_var::Any_var (CORBA::Any_var &&r) noexcept
+  : ptr_ (r._retn ())
+{
+}
+
 CORBA::Any_var &
 CORBA::Any_var::operator= (CORBA::Any *p)
 {
@@ -221,16 +239,30 @@ CORBA::Any_var::operator= (CORBA::Any *p)
 CORBA::Any_var &
 CORBA::Any_var::operator= (CORBA::Any_var const &r)
 {
-  delete this->ptr_;
-  this->ptr_ = nullptr;
-
-  if (r.ptr_)
+  if (this != std::addressof (r))
     {
-      ACE_NEW_RETURN (this->ptr_,
-                      CORBA::Any (*r.ptr_),
-                      *this);
+      CORBA::Any *copy {};
+      if (r.ptr_)
+        {
+          ACE_NEW_RETURN (copy,
+                          CORBA::Any (*r.ptr_),
+                          *this);
+        }
+
+      delete this->ptr_;
+      this->ptr_ = copy;
     }
 
+  return *this;
+}
+
+CORBA::Any_var &
+CORBA::Any_var::operator= (CORBA::Any_var &&r) noexcept
+{
+  if (this != std::addressof (r))
+    {
+      *this = r._retn ();
+    }
   return *this;
 }
 

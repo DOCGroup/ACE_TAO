@@ -12,6 +12,7 @@
 
 #include <ndds/ndds_cpp.h>
 #include <ndds/clock/clock_highResolution.h>
+#include <iterator>
 
 static
 u_int
@@ -128,7 +129,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   // value because the OS has a finite resolution anyway.
   static u_int const TIMER_RESOLUTION = 10000;
 
-  for (u_int i = 0; i < sizeof intervals / sizeof (u_int); ++i)
+  for (u_int i = 0; i < std::size (intervals); ++i)
     {
       for (u_int j = 0; j < iterations; ++j)
         {

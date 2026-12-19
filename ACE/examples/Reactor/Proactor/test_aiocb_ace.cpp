@@ -25,7 +25,7 @@
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 #include "ace/os_include/os_aio.h"
-#include "ace/OS_NS_string.h"
+
 #include <cstring>
 
 class Test_Aio
@@ -124,7 +124,7 @@ Test_Aio::do_aio ()
   this->aiocb_write_->aio_sigevent.sigev_notify = SIGEV_NONE;
   //this->this->aiocb_.aio_sigevent.sigev_signo = SIGRTMAX;
   this->aiocb_write_->aio_sigevent.sigev_value.sival_ptr =
-    (void *) this->aiocb_write_;
+    this->aiocb_write_;
 
   // Fire off the aio write.
   if (aio_write (this->aiocb_write_) != 0)
@@ -146,7 +146,7 @@ Test_Aio::do_aio ()
   this->aiocb_read_->aio_sigevent.sigev_notify = SIGEV_NONE;
   //this->this->aiocb_.aio_sigevent.sigev_signo = SIGRTMAX;
   this->aiocb_read_->aio_sigevent.sigev_value.sival_ptr =
-    (void *) this->aiocb_read_;
+    this->aiocb_read_;
 
   // Fire off the aio write. If it doesnt get queued, carry on to get
   // the completion for the first one.
@@ -165,12 +165,11 @@ Test_Aio::do_aio ()
 
   // Do suspend till all the aiocbs in the list are done.
   int to_finish = 2;
-  int return_val = 0;
   while (to_finish > 0)
     {
-      return_val = aio_suspend (list_aiocb,
-                                to_finish,
-                                0);
+      int const return_val = aio_suspend (list_aiocb,
+                                          to_finish,
+                                          0);
       ACE_DEBUG ((LM_DEBUG,
                   "Result of <aio_suspend> : %d\n",
                   return_val));

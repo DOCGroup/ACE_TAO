@@ -6,6 +6,7 @@
 #include "ace/Process.h"
 #include "ace/Unbounded_Queue.h"
 #include "ace/MMAP_Memory_Pool.h"
+#include <memory>
 
 #define BACKING_STORE "queue.dat"
 #define QUEUE_NAME "queue.db"
@@ -88,7 +89,7 @@ QUEUE *squeue (ALLOCATOR *shmem_allocator)
   return static_cast<QUEUE *> (queue);
 }
 
-static ALLOCATOR * g_shmem_allocator {};
+static ALLOCATOR *g_shmem_allocator {};
 
 // Listing 4 code/ch17
 int processRecord (ALLOCATOR *shmem_allocator)
@@ -98,7 +99,6 @@ int processRecord (ALLOCATOR *shmem_allocator)
   QUEUE *queue = squeue (shmem_allocator);
   if (queue == nullptr)
     {
-      delete shmem_allocator;
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("Could not obtain queue")),
                         -1);
@@ -110,7 +110,8 @@ int processRecord (ALLOCATOR *shmem_allocator)
     }
 
   Record record;
-  if (queue->dequeue_head (record, shmem_allocator) == -1)
+  int const result = queue->dequeue_head (record, shmem_allocator);
+  if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("dequeue_head\n")),
@@ -184,6 +185,12 @@ int sendRecord (int recordId,  ALLOCATOR *shmem_allocator)
               recordId));
 
   QUEUE *queue = squeue (shmem_allocator);
+  if (queue == nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Could not obtain queue")),
+                        -1);
+    }
   char buf[128];
   ACE_OS::sprintf (buf, "%s:%d", "Record", recordId);
   Record const newRecord (recordId, recordId+1, buf);
@@ -202,7 +209,7 @@ int sendRecord (int recordId,  ALLOCATOR *shmem_allocator)
 int handle_parent (ACE_TCHAR *cmdLine)
 {
   ALLOCATOR *shmem_allocator {};
-  ACE_MMAP_Memory_Pool_Options options
+  ACE_MMAP_Memory_Pool_Options const options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
 
@@ -212,6 +219,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
                              BACKING_STORE,
                              &options),
                   -1);
+  std::unique_ptr<ALLOCATOR> const allocator_owner {shmem_allocator};
 
   ACE_Process processa, processb;
   ACE_Process_Options poptions;
@@ -226,7 +234,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
   // Make sure the child does map a partial pool in memory.
   ACE_OS::sleep (2);
 
-  for (int i = 0; i < 100; i++)
+  for (int i = 0; i < 100; ++i)
     {
       sendRecord (i, shmem_allocator);
     }
@@ -243,7 +251,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
 int handle_child ()
 {
   ALLOCATOR *shmem_allocator {};
-  ACE_MMAP_Memory_Pool_Options options
+  ACE_MMAP_Memory_Pool_Options const options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
   ACE_NEW_RETURN (shmem_allocator,
@@ -251,15 +259,21 @@ int handle_child ()
                              BACKING_STORE,
                              &options),
                   -1);
-  g_shmem_allocator = shmem_allocator;
+  std::unique_ptr<ALLOCATOR> const allocator_owner {shmem_allocator};
+  g_shmem_allocator = allocator_owner.get ();
 
 #if defined (WIN32)
-  while (processWin32Record (shmem_allocator) != -1)
-    ;
+  while (processWin32Record (allocator_owner.get ()) != -1)
+    {
+      ;
+    }
 #else
-  while (processRecord (shmem_allocator) != -1)
-    ;
+  while (processRecord (allocator_owner.get ()) != -1)
+    {
+      ;
+    }
 #endif
+  g_shmem_allocator = nullptr;
   return 0;
 }
 // Listing 3
@@ -268,13 +282,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc == 1)
     {
-      handle_parent(argv[0]);
+      return handle_parent (argv[0]);
     }
   else
     {
-      handle_child();
+      return handle_child ();
     }
-
-  return 0;
 }
 

@@ -12,15 +12,14 @@ namespace TAO
     {
     }
 
-    Current_ORBInitializer_Base::~Current_ORBInitializer_Base () = default;
-
     void
     Current_ORBInitializer_Base::pre_init (
       PortableInterceptor::ORBInitInfo_ptr info)
     {
       // Narrow to a TAO_ORBInitInfo object to get access to the
       // allocate_tss_slot_id() TAO extension.
-      TAO_ORBInitInfo_var const tao_info = TAO_ORBInitInfo::_narrow (info);
+      TAO_ORBInitInfo_var const tao_info =
+        TAO_ORBInitInfo::_narrow (info);
 
       if (CORBA::is_nil (tao_info.in ()))
         {
@@ -39,8 +38,8 @@ namespace TAO
       size_t const tss_slot = tao_info->allocate_tss_slot_id (nullptr);
 
       // Create the Current
-      Current_var current (this->make_current_instance (tao_info->orb_core (),
-                                                        tss_slot));
+      Current_var const current (this->make_current_instance (tao_info->orb_core (),
+                                                             tss_slot));
 
       info->register_initial_reference (ACE_TEXT_ALWAYS_CHAR (this->id_.fast_rep ()),
                                         current.in ());

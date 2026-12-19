@@ -7,12 +7,6 @@ ACE_Env_Value<T>::operator T () const
 }
 
 template <class T> ACE_INLINE
-ACE_Env_Value<T>::ACE_Env_Value ()
-  : varname_ (0)
-{
-}
-
-template <class T> ACE_INLINE
 ACE_Env_Value<T>::ACE_Env_Value (ACE_TCHAR const *varname,
                                  T const &defval)
   : varname_ (varname),

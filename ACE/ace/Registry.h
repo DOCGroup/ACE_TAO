@@ -178,7 +178,7 @@ public:
     Naming_Context ();
 
     /// Constructor: key_ will be set to @a key
-    Naming_Context (HKEY const &key);
+    explicit Naming_Context (HKEY const &key);
 
     /// Destructor will call @c Naming_Context::close.
     ~Naming_Context ();
@@ -259,7 +259,7 @@ public:
                           Naming_Context &naming_context,
                           u_long persistence = REG_OPTION_NON_VOLATILE,
                           u_long security_access = KEY_ALL_ACCESS,
-                          LPSECURITY_ATTRIBUTES security_attributes = 0);
+                          LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Insert @c naming_context with @a name relative to @c this context
     /// This will fail if @a name already exists
@@ -267,7 +267,7 @@ public:
                           Naming_Context &naming_context,
                           u_long persistence = REG_OPTION_NON_VOLATILE,
                           u_long security_access = KEY_ALL_ACCESS,
-                          LPSECURITY_ATTRIBUTES security_attributes = 0);
+                          LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /**
      * Insert or update @c naming_context with @a name relative to @c this context
@@ -278,7 +278,7 @@ public:
                       /* const */ Naming_Context &naming_context,
                       u_long persistence = REG_OPTION_NON_VOLATILE,
                       u_long security_access = KEY_ALL_ACCESS,
-                      LPSECURITY_ATTRIBUTES security_attributes = 0);
+                      LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Insert or update @c naming_context with @a name relative to @c this context
     /// This will not fail if @a name already exists
@@ -286,7 +286,7 @@ public:
                       /* const */ Naming_Context &naming_context,
                       u_long persistence = REG_OPTION_NON_VOLATILE,
                       u_long security_access = KEY_ALL_ACCESS,
-                      LPSECURITY_ATTRIBUTES security_attributes = 0);
+                      LPSECURITY_ATTRIBUTES security_attributes = {});
 
     /// Rename @c naming_context to @a name
     /// (Name version)
@@ -538,7 +538,7 @@ public:
 
 private:
   /// Check if @a machine_name is the local host
-  static int is_local_host (ACE_TCHAR const *machine_name);
+  static bool is_local_host (ACE_TCHAR const *machine_name);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

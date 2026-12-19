@@ -12,7 +12,7 @@
 class JAWS_Export JAWS_Datagram_Impl
 {
 public:
-  virtual ~JAWS_Datagram_Impl () {}
+  virtual ~JAWS_Datagram_Impl () = default;
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.
@@ -75,7 +75,7 @@ public:
 class JAWS_Export JAWS_Datagram
 {
 public:
-  JAWS_Datagram (JAWS_Datagram_Impl *impl = nullptr);
+  explicit JAWS_Datagram (JAWS_Datagram_Impl *impl = nullptr);
 
   static JAWS_Datagram * instance ()
   {
@@ -85,43 +85,37 @@ public:
   void accept ( ACE_Addr const &local_sap
               , ACE_SOCK_Dgram &new_dgram
               , JAWS_Event_Completer *completer
-              , void *act = nullptr
-              );
+              , void *act = nullptr);
 
   void connect ( ACE_Addr const &remote_sap
                , ACE_SOCK_Dgram &new_dgram
                , JAWS_Event_Completer *completer
-               , void *act = nullptr
-               );
+               , void *act = nullptr);
 
   void connect ( ACE_Addr const &remote_sap
                , ACE_SOCK_Dgram &new_dgram
                , ACE_Addr const &local_sap
                , JAWS_Event_Completer *completer
-               , void *act = nullptr
-               );
+               , void *act = nullptr);
 
   void accept ( ACE_Addr const &local_sap
               , ACE_SOCK_Dgram &new_dgram
               , JAWS_Event_Completer *completer
               , ACE_Time_Value const &timeout
-              , void *act = nullptr
-              );
+              , void *act = nullptr);
 
   void connect ( ACE_Addr const &remote_sap
                , ACE_SOCK_Dgram &new_dgram
                , JAWS_Event_Completer *completer
                , ACE_Time_Value const &timeout
-               , void *act = nullptr
-               );
+               , void *act = nullptr);
 
   void connect ( ACE_Addr const &remote_sap
                , ACE_SOCK_Dgram &new_dgram
                , ACE_Addr const &local_sap
                , JAWS_Event_Completer *completer
                , ACE_Time_Value const &timeout
-               , void *act = nullptr
-               );
+               , void *act = nullptr);
 
 private:
   JAWS_Datagram_Impl *impl_;

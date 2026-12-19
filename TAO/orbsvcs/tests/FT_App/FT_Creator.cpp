@@ -8,18 +8,18 @@
  */
 
 #include "FT_Creator.h"
-#include <cstring>
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 #include <orbsvcs/PortableGroup/PG_Properties_Encoder.h>
 
 #include <ace/Get_Opt.h>
 #include <ace/OS_NS_stdio.h>
+#include <cstring>
 
 FTAPP::FT_Creator::FT_Creator ()
   : creator_ ()
   , orb_ (CORBA::ORB::_nil ())
-  , registry_ior_(nullptr)
+  , registry_ior_ (nullptr)
   , replication_manager_ (::FT::ReplicationManager::_nil ())
   , have_replication_manager_ (0)
   , write_iors_ (0)
@@ -46,12 +46,12 @@ FTAPP::FT_Creator::parse_args (int argc, ACE_TCHAR *argv[])
     {
       case 'r':
       {
-        this->create_roles_.push_back (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        this->create_roles_.emplace_back (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
       case 'u':
       {
-        this->unregister_roles_.push_back (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
+        this->unregister_roles_.emplace_back (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
       }
       case 'f':
@@ -100,7 +100,7 @@ FTAPP::FT_Creator::parse_args (int argc, ACE_TCHAR *argv[])
     }
   }
 
-  if ( this->create_roles_.size() == 0 && this->unregister_roles_.size() == 0)
+  if (this->create_roles_.empty () && this->unregister_roles_.empty ())
   {
     //FUZZ: disable check_for_lack_ACE_OS
     ACE_OS::fprintf (stderr, "Creator: neither create (-t) nor kill (-u) specified.  Nothing to do.\n");
@@ -130,7 +130,7 @@ int FTAPP::FT_Creator::init (CORBA::ORB_ptr orb)
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // if a factory IOR was specified on command line
-  if ( this->registry_ior_ != nullptr)
+  if (this->registry_ior_ != nullptr)
   {
     CORBA::Object_var registry_obj
       = this->orb_->string_to_object (this->registry_ior_);

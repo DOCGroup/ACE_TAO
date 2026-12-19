@@ -9,6 +9,8 @@
 #include "ace/Message_Block.h"
 #include "ace/SString.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -43,7 +45,7 @@ public:
                         ACE_Addr const *peer_addr);
 
   /// Takes statistics of incoming RTP traffic and creates a receiver report block.
-  RR_Block *getRRBlock();
+  std::unique_ptr<RR_Block> getRRBlock();
 
   /// Returns the delay since last sender report.
   ACE_UINT32 dlsr ();
@@ -103,7 +105,7 @@ private:
 
   /// Used for jitter calculations.
   /// Flag to indicate the first data packet received.
-  char first_data_packet_;
+  bool first_data_packet_ {true};
 
   /// The first timestamp received.
   ACE_UINT32 init_time_stamp_ {};
@@ -112,7 +114,7 @@ private:
   ACE_Time_Value init_local_time_ {};
 
   /// The address that the first RTP packet was received from.
-  ACE_Addr *peer_address_ {};
+  std::unique_ptr<ACE_Addr> peer_address_;
 
   /// The most significant word of the last sender report NTP timestamp.
   ACE_UINT32 ntp_ts_msw_ {};
@@ -128,7 +130,7 @@ private:
   ACE_UINT32 last_sr_time_ {};
 
   /// Flag to indicate whether or not the source is active.
-  int active_;
+  bool active_ {};
 
   /// This is a counter to indicate the number of reporting intervals that have
   /// passed since data has been received.  After 32, declare the source inactive.
@@ -136,7 +138,7 @@ private:
 
   /// This flag indicates that data has been received since the last report was
   /// sent.
-  char data_since_last_report_;
+  bool data_since_last_report_ {};
 
   /// The RTP payload type.
   int payload_type_ {};
@@ -191,7 +193,7 @@ private:
   ACE_CString cname_;
 
   /// Flag to indicate whether or not this channel is active.
-  char active_;
+  bool active_ {};
 
   /// The sequence number of the last RTP packet sent.
   unsigned int seq_num_ {};

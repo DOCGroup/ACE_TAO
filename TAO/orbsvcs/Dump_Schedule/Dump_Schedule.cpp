@@ -1,6 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Sched_Params.h"
-#include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_main.h"
 
@@ -9,7 +8,7 @@
 
 /// Dumps the results of one scheduling run as C++ source code.
 int
-ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -17,27 +16,25 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       ACE_Argv_Type_Converter command_line (argc, argv);
 
       // Initialize ORB.
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv, "internet");
 
-      CORBA::Object_var naming_obj =
+      CORBA::Object_var const naming_obj =
         orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to find the Naming Service\n"),
-                            1);
+                                 " (%P|%t) Unable to find the Naming Service\n"),
+                                1);
         }
 
-      CosNaming::NamingContext_var naming_context =
+      CosNaming::NamingContext_var const naming_context =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-      char const *name = "ScheduleService";
-      if (command_line.get_argc() > 1)
-        {
-          name = command_line.get_ASCII_argv()[1];
-        }
+      char const * const name = command_line.get_argc () > 1
+        ? command_line.get_ASCII_argv ()[1]
+        : "ScheduleService";
       ACE_Scheduler_Factory::use_config (naming_context.in (), name);
 
       RtecScheduler::RT_Info_Set_var infos {};
@@ -61,6 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Dump_Schedule");
+      return 1;
     }
 
   return 0;

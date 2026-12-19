@@ -2,23 +2,26 @@
 #include "ace/Get_Opt.h"
 #include <iostream>
 
-int call_shutdown = 0;
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  bool call_shutdown {};
+};
 
-int parse_args (int argc, ACE_TCHAR* argv[])
+static int parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:x"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
   {
     switch (c)
     {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 'x':
-        call_shutdown = 1;
+        options.call_shutdown = true;
         break;
       case '?':
       default:
@@ -33,31 +36,34 @@ int parse_args (int argc, ACE_TCHAR* argv[])
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Parse arguments.
-    if (parse_args (argc, argv) != 0)
+    Options options;
+    if (parse_args (argc, argv, options) != 0)
     {
       return 1;
     }
 
     // Read and destringify the Messenger object's IOR.
-    CORBA::Object_var obj = orb->string_to_object(ior);
-    if( CORBA::is_nil( obj.in() ) ) {
-      std::cerr << "Could not get Messenger IOR." << std::endl;
-      return 1;
-    }
+    CORBA::Object_var const obj = orb->string_to_object (options.ior);
+    if (CORBA::is_nil (obj.in ()))
+      {
+        std::cerr << "Could not get Messenger IOR." << std::endl;
+        return 1;
+      }
 
     // Narrow the IOR to a Messenger object reference.
-    Messenger_var const messenger = Messenger::_narrow( obj.in() );
-    if( CORBA::is_nil( messenger.in() ) ) {
-      std::cerr << "IOR was not a Messenger object reference." << std::endl;
-      return 1;
-    }
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
+    if (CORBA::is_nil (messenger.in ()))
+      {
+        std::cerr << "IOR was not a Messenger object reference." << std::endl;
+        return 1;
+      }
 
     // Send a message the the Messenger object.
     CORBA::String_var message = CORBA::string_dup ("Hello!");
@@ -67,7 +73,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     std::cout << "Reply: " << message.in () << std::endl;
 
     // Shutdown server?
-    if (call_shutdown == 1)
+    if (options.call_shutdown)
     {
       messenger->shutdown ();
       orb->perform_work ();

@@ -2,6 +2,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
 #include <cstring>
+#include <new>
 
 Thread_Task::Thread_Task (CORBA::ORB_ptr orb)
  : orb_ (CORBA::ORB::_duplicate (orb))
@@ -13,13 +14,19 @@ Thread_Task::activate_task (int thr_count)
 {
   try
     {
-      ACE_NEW_RETURN (shutdown_lock_,
-                      TAO_SYNCH_MUTEX,
-                      -1);
+      this->shutdown_lock_.reset (new (std::nothrow) TAO_SYNCH_MUTEX);
+      if (!this->shutdown_lock_)
+        {
+          errno = ENOMEM;
+          return -1;
+        }
 
-      ACE_NEW_RETURN (lock_,
-                      TAO_SYNCH_MUTEX,
-                      -1);
+      this->lock_.reset (new (std::nothrow) TAO_SYNCH_MUTEX);
+      if (!this->lock_)
+        {
+          errno = ENOMEM;
+          return -1;
+        }
 
       active_thread_count_ = thr_count;
 
@@ -27,7 +34,7 @@ Thread_Task::activate_task (int thr_count)
 
       this->current_ = RTScheduling::Current::_narrow (current_obj.in ());
 
-      char const * name {};
+      char const * const name {};
       CORBA::Policy_ptr const sched_param {};
       CORBA::Policy_ptr const implicit_sched_param {};
 
@@ -85,13 +92,12 @@ Thread_Task::activate_task (int thr_count)
     }
   return 0;
 }
-
 int
 Thread_Task::svc ()
 {
   try
     {
-      char const * name {};
+      char const * const name {};
       CORBA::Policy_ptr const sched_param {};
       CORBA::Policy_ptr const implicit_sched_param {};
 
@@ -100,11 +106,11 @@ Thread_Task::svc ()
                                                 implicit_sched_param);
 
       size_t count {};
-      RTScheduling::Current::IdType_var id = this->current_->id ();
+      RTScheduling::Current::IdType_var const id = this->current_->id ();
       std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "Starting Distributable Thread %d with 3 nested scheduling segments....\n",
+                  "Starting Distributable Thread %B with 3 nested scheduling segments....\n",
                   count));
 
       //Start - Nested Scheduling Segment
@@ -121,12 +127,12 @@ Thread_Task::svc ()
         this->current_->current_scheduling_segment_names ();
 
       {
-        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *lock_, -1);
+        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *this->lock_, -1);
         ACE_DEBUG ((LM_DEBUG,
-                    "Segment Names for DT %d :\n",
+                    "Segment Names for DT %B :\n",
                     count));
 
-        for (unsigned int i = 0; i < segment_name_list->length (); i ++)
+        for (CORBA::ULong i = 0; i < segment_name_list->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "%C\n",
@@ -143,19 +149,19 @@ Thread_Task::svc ()
       //End - Nested Scheduling Segment
 
       ACE_DEBUG ((LM_DEBUG,
-                  "DT %d terminated ...\n",
+                  "DT %B terminated ...\n",
                   count));
 
       {
-        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *shutdown_lock_,-1);
-        --active_thread_count_;
-        if (active_thread_count_ == 0)
+        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, *this->shutdown_lock_, -1);
+        --this->active_thread_count_;
+        if (this->active_thread_count_ == 0)
           {
             // Without this sleep, we will occasionally get BAD_INV_ORDER
             // exceptions on fast dual processor machines.
             ACE_OS::sleep (1);
 
-            orb_->shutdown (false);
+            this->orb_->shutdown (false);
           }
       }
     }
@@ -166,10 +172,4 @@ Thread_Task::svc ()
     }
 
   return 0;
-}
-
-Thread_Task::~Thread_Task ()
-{
-  delete shutdown_lock_;
-  delete lock_;
 }

@@ -9,8 +9,8 @@ class ServerInterceptor
 : public PortableInterceptor::ServerRequestInterceptor
 {
  public:
-  ServerInterceptor (IOP::CodecFactory_var);
-  ~ServerInterceptor () override;
+  explicit ServerInterceptor (IOP::CodecFactory_var);
+  ~ServerInterceptor () override = default;
   ServerInterceptor (ServerInterceptor const &) = delete;
   ServerInterceptor (ServerInterceptor &&) = delete;
   ServerInterceptor &operator= (ServerInterceptor const &) = delete;

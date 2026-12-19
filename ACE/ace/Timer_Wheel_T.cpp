@@ -45,13 +45,6 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
   (FUNCTOR *upcall_functor, FreeList *freelist, TIME_POLICY const &time_policy)
   : Base_Timer_Queue (upcall_functor, freelist, time_policy)
-, spokes_(0)
-, spoke_count_(0) // calculated in open_i
-, spoke_bits_(0)
-, res_bits_ (0)
-, earliest_spoke_ (0)
-, iterator_(0)
-, timer_count_(0)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::ACE_Timer_Wheel_T");
   this->open_i (0,
@@ -78,14 +71,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
    FUNCTOR *upcall_functor,
    FreeList *freelist,
    TIME_POLICY const &time_policy)
-: Base_Timer_Queue (upcall_functor, freelist, time_policy)
-, spokes_ (0)
-, spoke_count_ (0) // calculated in open_i
-, spoke_bits_ (0)
-, res_bits_ (0)
-, earliest_spoke_ (0)
-, iterator_ (0)
-, timer_count_ (0)
+  : Base_Timer_Queue (upcall_functor, freelist, time_policy)
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::ACE_Timer_Wheel_T");
   this->open_i (prealloc, spoke_count, resolution);
@@ -156,7 +142,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::open_i
 
   this->wheel_time_.msec (1 << (this->res_bits_));
 
-  ACE_NEW (this->spokes_, ACE_Timer_Node_T<TYPE>* [this->spoke_count_]);
+  ACE_Timer_Node_T<TYPE> **spoke_array {};
+  ACE_NEW (spoke_array, ACE_Timer_Node_T<TYPE> *[this->spoke_count_]);
+  this->spokes_.reset (spoke_array);
 
   // Create the root nodes. These will be treated specially
   for (u_int i = 0; i < this->spoke_count_; ++i)
@@ -184,8 +172,6 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Wheel_T ()
     ACE_Timer_Node_T<TYPE> *root = this->spokes_[i];
     this->free_node (root);
   }
-
-  delete[] this->spokes_;
 }
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> int
@@ -219,7 +205,7 @@ ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_spoke_node
   (u_int spoke, long timer_id) const
 {
-  ACE_Timer_Node_T<TYPE>* const root = this->spokes_[spoke];
+  ACE_Timer_Node_T<TYPE> *const root = this->spokes_[spoke];
   for (ACE_Timer_Node_T<TYPE> *n = root->get_next ();
        n != root;
        n = n->get_next ())
@@ -319,13 +305,15 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
   int const cnt_bits = sizeof (long) * 8 - this->spoke_bits_;
   long max_cnt = ((long)1 << cnt_bits) - 1;
   if (spoke == this->spoke_count_)
-    --max_cnt; // Because -1 is used as a special invalid timer_id.
+    {
+      --max_cnt; // Because -1 is used as a special invalid timer_id.
+    }
 
   ACE_Timer_Node_T<TYPE> *root = this->spokes_[spoke];
 
   if (root == root->get_next ())
     {
-      root->set_act(nullptr);
+      root->set_act (nullptr);
     }
 
   // This field is used as a counter instead of a timer_id.
@@ -359,7 +347,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
       // root node's timer_id - it stays at max until the spoke clears out and
       // starts over.
       long const id = (cnt << this->spoke_bits_) | spoke;
-      if (0 == this->find_spoke_node (spoke, id))
+      if (this->find_spoke_node (spoke, id) == nullptr)
         {
           return id;
         }
@@ -443,8 +431,8 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
       this->earliest_spoke_ = spoke;
     }
 
-  ACE_Timer_Node_T<TYPE>* const root = this->spokes_[spoke];
-  ACE_Timer_Node_T<TYPE>* const last = root->get_prev ();
+  ACE_Timer_Node_T<TYPE> *const root = this->spokes_[spoke];
+  ACE_Timer_Node_T<TYPE> *const last = root->get_prev ();
 
   ++timer_count_;
 
@@ -625,7 +613,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
                                             skip_close,
                                             cookie);
       if (act != nullptr)
-        *act = n->get_act ();
+        {
+          *act = n->get_act ();
+        }
 
       this->cancel_i (n);
 
@@ -708,7 +698,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
   ACELIB_DEBUG ((LM_DEBUG,
-    ACE_TEXT ("\nspoke_count_ = %d"), this->spoke_count_));
+    ACE_TEXT ("\nspoke_count_ = %u"), this->spoke_count_));
   ACELIB_DEBUG ((LM_DEBUG,
     ACE_TEXT ("\nresolution_ = %d"), 1 << this->res_bits_));
   ACELIB_DEBUG ((LM_DEBUG,
@@ -783,8 +773,8 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Node_T<TYPE>*
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::get_first_i () const
 {
-  ACE_Timer_Node_T<TYPE>* const root = this->spokes_[this->earliest_spoke_];
-  ACE_Timer_Node_T<TYPE>* const first = root->get_next ();
+  ACE_Timer_Node_T<TYPE> *const root = this->spokes_[this->earliest_spoke_];
+  ACE_Timer_Node_T<TYPE> *const first = root->get_next ();
   if (first != root)
     {
       return first;

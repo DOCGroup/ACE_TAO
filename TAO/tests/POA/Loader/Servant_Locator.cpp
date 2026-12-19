@@ -8,7 +8,6 @@
  */
 
 #include "Servant_Locator.h"
-#include "ace/OS_NS_string.h"
 
 // Initialization.The dllname is used by the Loactor to load it into
 // memory. The factory function is the point of entry into the dll and
@@ -59,7 +58,7 @@ ServantLocator::preinvoke (PortableServer::ObjectId const &oid,
                            char const * /* operation */,
                            PortableServer::ServantLocator::Cookie &cookie)
 {
-  PortableServer::Servant servant =
+  PortableServer::Servant const servant =
     (*servant_supplier_) (oid,
                           poa,
                           this->orb_.in ());
@@ -89,7 +88,7 @@ ServantLocator::postinvoke (PortableServer::ObjectId const &oid,
                             PortableServer::Servant servant)
 {
   // Check the passed servant with the cookie.
-  PortableServer::Servant my_servant =
+  PortableServer::Servant const my_servant =
     reinterpret_cast<PortableServer::Servant> (cookie);
 
   ACE_ASSERT (servant == my_servant);

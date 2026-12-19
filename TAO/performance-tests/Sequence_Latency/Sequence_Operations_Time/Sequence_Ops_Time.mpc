@@ -11,8 +11,6 @@ project(*Test): taoexe {
 
   Source_Files {
     test.cpp
-  }
-  Source_Files {
     sequenceC.cpp
   }
   IDL_Files {

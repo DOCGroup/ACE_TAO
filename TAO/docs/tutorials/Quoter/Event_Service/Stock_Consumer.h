@@ -6,7 +6,7 @@
 
 class Stock_Consumer : public POA_CosEventComm::PushConsumer {
 public:
-  Stock_Consumer ();
+  Stock_Consumer () = default;
   Stock_Consumer (Stock_Consumer const &) = delete;
   Stock_Consumer (Stock_Consumer &&) = delete;
   Stock_Consumer &operator= (Stock_Consumer const &) = delete;
@@ -14,11 +14,9 @@ public:
 
   /// Connects to the event channel using consumer_admin.
   void connect (CosEventChannelAdmin::EventChannel_ptr event_channel);
-  // Connect to the event channel, using <consumer_admin>
 
   /// Disconnects from the event channel.
   void disconnect ();
-  // Disconnect from the event channel.
 
   void push (CORBA::Any const &data) override;
   void disconnect_push_consumer () override;

@@ -47,8 +47,7 @@ public:
   /// clone the TAO_Tagged_Profile data member in TAO_ServerRequest.
   friend class TAO::CSD::FW_Server_Request_Wrapper;
 
-  /// Ctor
-  TAO_Tagged_Profile (TAO_ORB_Core *orb_core);
+  explicit TAO_Tagged_Profile (TAO_ORB_Core *orb_core);
 
   /// Unmarshal the GIOP 1.2 target address field.
   CORBA::Boolean unmarshall_target_address (TAO_InputCDR &cdr);
@@ -93,8 +92,8 @@ private:
   /// Unmarshalls the GIOP::IORAddressingInfo
   CORBA::Boolean unmarshall_ref_addr_i (TAO_InputCDR &cdr);
 
-private:
   /// Our ORB Core
+  /// Borrowed ORB core pointer, also copied directly by the CSD wrapper.
   TAO_ORB_Core *orb_core_ {};
 
   /// Keep track of which kind of target profile that was extracted.
@@ -137,7 +136,10 @@ private:
 
   /// The type_id in the IOP::IOR in case we receive the
   /// GIOP::IORAddressingInfo information.
-  char const* type_id_ {};
+  /// This aliases the input CDR buffer; the CSD clone duplicates and owns its copy.
+  char const *type_id_ {};
+
+private:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

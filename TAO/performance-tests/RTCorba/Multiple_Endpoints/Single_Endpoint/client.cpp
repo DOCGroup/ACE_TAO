@@ -15,7 +15,7 @@
 class Client : public ACE_Task_Base
 {
 public:
-  Client ();
+  Client () = default;
 
   /// Sets the test attributes.
   void set (Test_ptr server,
@@ -31,7 +31,6 @@ public:
   /// Outputs the accumulated statistics.
   void dump_stats (const ACE_TCHAR* msg, ACE_High_Res_Timer::global_scale_factor_type gsf);
 
-  // = The ACE_Task_Base methods....
   int svc () override;
 
 private:
@@ -78,7 +77,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         if (nthreads < MAX_THREADS)
           {
             priorities[nthreads] = ACE_OS::atoi (get_opts.opt_arg ());
-            nthreads++;
+            ++nthreads;
           }
         break;
       case 'n':
@@ -227,9 +226,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Client::Client ()
-{
-}
 
 void
 Client::set (Test_ptr server,

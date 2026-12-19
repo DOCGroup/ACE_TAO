@@ -5,25 +5,18 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
 #include "objref_struct.h"
 
 //               Test_Objref_Struct
 
 Test_Objref_Struct::Test_Objref_Struct ()
-  : opname_ (CORBA::string_dup ("test_objref_struct")),
+  : opname_ ("test_objref_struct"),
     inout_ (new Param_Test::Objref_Struct),
     out_ (new Param_Test::Objref_Struct),
     ret_ (new Param_Test::Objref_Struct)
 {
-}
-
-Test_Objref_Struct::~Test_Objref_Struct ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -135,9 +128,8 @@ Test_Objref_Struct::check_validity ()
       || this->in_.x != this->out_->x
       || this->in_.x != this->ret_->x)
   {
-    return 0;
+    return false;
   }
-
 
   try
     {
@@ -146,7 +138,7 @@ Test_Objref_Struct::check_validity ()
           || CORBA::is_nil (this->ret_->y.in ())
           || CORBA::is_nil (this->inout_->y.in ()))
         {
-          return 0;
+          return false;
         }
 
       Coffee::Desc_var s_in = this->in_.y->description ();
@@ -161,16 +153,16 @@ Test_Objref_Struct::check_validity ()
           || std::strcmp (s_in->name, s_inout->name) != 0
           || std::strcmp (s_in->name, s_ret->name) != 0 )
         {
-          return 0;
+          return false;
         }
 
-      return 1;
+      return true;
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Objref_Struct::check_validity\n");
     }
-  return 0;
+  return false;
 }
 
 CORBA::Boolean

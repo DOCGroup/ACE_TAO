@@ -7,8 +7,6 @@ Client_Request_Interceptor::Client_Request_Interceptor (
   char const *orb_id,
   char const *forward_str)
   : orb_id_ (CORBA::string_dup (orb_id)),
-    orb_ (),
-    request_count_ (0),
     forward_str_ (CORBA::string_dup (forward_str))
 {
 }
@@ -30,7 +28,7 @@ Client_Request_Interceptor::send_request (
 {
   ++this->request_count_;
 
-  CORBA::Boolean response_expected =
+  CORBA::Boolean const response_expected =
     ri->response_expected ();
 
   if (!response_expected)
@@ -53,11 +51,9 @@ Client_Request_Interceptor::send_request (
                                         this->orb_id_.in ());
         }
 
-      CORBA::Object_var forward =
-        this->orb_->string_to_object (this->forward_str_.in ());
+      CORBA::Object_var const forward (this->orb_->string_to_object (this->forward_str_.in ()));
 
-      CORBA::String_var forward_str =
-        this->orb_->object_to_string (forward.in ());
+      CORBA::String_var const forward_str (this->orb_->object_to_string (forward.in ()));
 
       ACE_DEBUG ((LM_DEBUG,
                   "CLIENT (%P|%t) Request %d will be forwarded "
@@ -92,7 +88,7 @@ void
 Client_Request_Interceptor::receive_other (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::Boolean response_expected =
+  CORBA::Boolean const response_expected =
     ri->response_expected ();
 
   // Oneway
@@ -101,7 +97,7 @@ Client_Request_Interceptor::receive_other (
     return;
   }
 
-  PortableInterceptor::ReplyStatus reply_status =
+  PortableInterceptor::ReplyStatus const reply_status =
     ri->reply_status ();
 
   if (reply_status == PortableInterceptor::TRANSPORT_RETRY)
@@ -116,7 +112,7 @@ Client_Request_Interceptor::receive_other (
   // This will throw an exception if a location forward has not
   // occurred.  If an exception is thrown then something is wrong with
   // the PortableInterceptor::ForwardRequest support.
-  CORBA::Object_var forward = ri->forward_reference ();
+  CORBA::Object_var const forward (ri->forward_reference ());
 
   if (CORBA::is_nil (forward.in ()))
   {

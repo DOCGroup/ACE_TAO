@@ -9,37 +9,40 @@
 
 // Data Section
 
-static const ACE_TCHAR* ior = ACE_TEXT("file://supplier.ior");
-static unsigned int expected = 2;
-static Notify_Structured_Push_Consumer* consumer_1 = 0;
+constexpr unsigned int expected_events { 2 };
 
 class Consumer_Client : public Notify_Test_Client
 {
 public:
   int parse_args (int argc, ACE_TCHAR* argv[]) override;
-};
 
+  ACE_TCHAR const* ior () const
+  {
+    return this->ior_;
+  }
+
+private:
+  ACE_TCHAR const* ior_ { ACE_TEXT ("file://supplier.ior") };
+};
 
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
         case 'k':
-          ior = get_opts.optarg;
+          this->ior_ = get_opts.optarg;
           break;
 
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
-            "usage:  %s "
-            "-k <ior> "
-            "\n",
-            argv [0]),
-            -1);
+                             ACE_TEXT ("usage: %s -k <ior>\n"),
+                             argv [0]),
+                            -1);
       }
   // Indicates successful parsing of the command line
   return 0;
@@ -60,13 +63,14 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
   // startup the consumer
-  ACE_NEW_THROW_EX (consumer_1,
+  Notify_Structured_Push_Consumer* consumer {};
+  ACE_NEW_THROW_EX (consumer,
                     Notify_Structured_Push_Consumer ("consumer1",
-                                                     expected,
+                                                     expected_events,
                                                      *client),
                     CORBA::NO_MEMORY ());
-  consumer_1->init (client->root_poa ());
-  consumer_1->_connect (admin);
+  consumer->init (client->root_poa ());
+  consumer->_connect (admin);
 }
 
 // Main Section
@@ -85,11 +89,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       }
 
       CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", 1);
+        client.create_event_channel ("MyEventChannel", true);
 
       CORBA::ORB_ptr orb = client.orb ();
       CORBA::Object_var object =
-        orb->string_to_object (ior);
+        orb->string_to_object (client.ior ());
 
       sig_var sig = sig::_narrow (object.in ());
 

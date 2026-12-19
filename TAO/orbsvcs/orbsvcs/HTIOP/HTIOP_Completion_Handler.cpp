@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Completion_Handler.h"
 
 #include "orbsvcs/HTIOP/HTIOP_Transport.h"
@@ -43,12 +42,7 @@ TAO::HTIOP::Completion_Handler::Completion_Handler (TAO_ORB_Core *orb_core,
 {
 }
 
-
-TAO::HTIOP::Completion_Handler::~Completion_Handler ()
-{
-  delete this->creation_strategy_;
-  delete this->concurrency_strategy_;
-}
+TAO::HTIOP::Completion_Handler::~Completion_Handler () = default;
 
 int
 TAO::HTIOP::Completion_Handler::open (void*)
@@ -56,12 +50,17 @@ TAO::HTIOP::Completion_Handler::open (void*)
   this->orb_core_->reactor()->register_handler(this,
                                                ACE_Event_Handler::READ_MASK);
 
-  ACE_NEW_RETURN (creation_strategy_,
+  CREATION_STRATEGY2 *creation_strategy {};
+  ACE_NEW_RETURN (creation_strategy,
                   TAO::HTIOP::CREATION_STRATEGY2 (this->orb_core_),
                   -1);
-  ACE_NEW_RETURN (concurrency_strategy_,
+  this->creation_strategy_.reset (creation_strategy);
+
+  CONCURRENCY_STRATEGY2 *concurrency_strategy {};
+  ACE_NEW_RETURN (concurrency_strategy,
                   TAO::HTIOP::CONCURRENCY_STRATEGY2 (this->orb_core_),
                   -1);
+  this->concurrency_strategy_.reset (concurrency_strategy);
   return 0;
 }
 
@@ -86,10 +85,10 @@ TAO::HTIOP::Completion_Handler::handle_input (ACE_HANDLE h)
   if (this->channel_->pre_recv() != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "TAO::HTIOP::Completion_Handler: pre_recv not done, "
-                         "channel state = %d\n",
-                         this->channel_->state()),
-                        0);
+                             "TAO::HTIOP::Completion_Handler: pre_recv not done, "
+                             "channel state = %d\n",
+                             this->channel_->state()),
+                            0);
     }
 
   this->reactor()->remove_handler (this,
@@ -113,8 +112,8 @@ TAO::HTIOP::Completion_Handler::handle_input (ACE_HANDLE h)
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO::HTIOP::Completion_Handler %p\n"),
-                          ACE_TEXT ("make_svc_handler")));
+                              ACE_TEXT ("TAO::HTIOP::Completion_Handler %p\n"),
+                              ACE_TEXT ("make_svc_handler")));
             }
           return -1;
         }

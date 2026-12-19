@@ -33,11 +33,16 @@ class ACE_QoS_Export ACE_RAPI_Session : public ACE_QoS_Session
 public:
   ~ACE_RAPI_Session () override;
 
+  ACE_RAPI_Session (ACE_RAPI_Session const &) = delete;
+  ACE_RAPI_Session &operator= (ACE_RAPI_Session const &) = delete;
+  ACE_RAPI_Session (ACE_RAPI_Session &&) = delete;
+  ACE_RAPI_Session &operator= (ACE_RAPI_Session &&) = delete;
+
   /// Error handling for RSVP callback
   static int rsvp_error;
 
   /// Open a RAPI QoS session [dest IP, dest port, Protocol ID].
-  int open (ACE_INET_Addr dest_addr,
+  int open (ACE_INET_Addr const &dest_addr,
             ACE_Protocol_ID protocol_id) override;
 
   /// Close the RAPI QoS Session.
@@ -72,13 +77,13 @@ public:
   ACE_End_Point_Type flags () const override;
 
   /// Set methods for the flags_.
-  void flags (const ACE_End_Point_Type flags) override;
+  void flags (ACE_End_Point_Type flags) override;
 
   /// Get the RAPI session id.
   int session_id () const override;
 
   /// Set the RAPI session id.
-  void session_id (const int session_id) override;
+  void session_id (int session_id) override;
 
   /// Get the RAPI file descriptor for RSVP events.
   ACE_HANDLE rsvp_events_handle () override;
@@ -86,8 +91,8 @@ public:
   /// Set the last RAPI event.
   void rsvp_event_type (RSVP_Event_Type event_type) override;
 
-  /// Get the last RAPI event.
-  RSVP_Event_Type rsvp_event_type () override;
+  /// Get the last QoS event.
+  RSVP_Event_Type rsvp_event_type () const override;
 
   /// Get the destination address for this RAPI session.
   ACE_INET_Addr dest_addr () const override;
@@ -99,24 +104,22 @@ public:
   u_short source_port () const override;
 
   /// Set the source port for this session.
-  void source_port (const u_short &source_port) override;
+  void source_port (u_short source_port) override;
 
-  //Set the source host
+  /// Returns the borrowed source address, or nullptr if none is set.
   ACE_INET_Addr *source_addr () const override;
 
-  /// Set the source port for this session.
+  /// Takes ownership of source_addr.
   void source_addr (ACE_INET_Addr *source_addr) override;
 
   /// RAPI version. Returned value = 100 * major-version + minor-version.
-  int version () override;
+  int version () const override;
 
   /// The factory is a friend so it can create this object through
   /// the only private constructor.
   friend class ACE_QoS_Session_Factory;
 
 private:
-  /// Default constuctor. Constructor is defined private so that only
-  /// the friend factory can instantiate this class.
   ACE_RAPI_Session ();
 
   /// Construct a simplified RAPI Sender TSpec object
@@ -153,12 +156,17 @@ class ACE_QoS_Export ACE_GQoS_Session : public ACE_QoS_Session
 public:
   ~ACE_GQoS_Session () override;
 
+  ACE_GQoS_Session (ACE_GQoS_Session const &) = delete;
+  ACE_GQoS_Session &operator= (ACE_GQoS_Session const &) = delete;
+  ACE_GQoS_Session (ACE_GQoS_Session &&) = delete;
+  ACE_GQoS_Session &operator= (ACE_GQoS_Session &&) = delete;
+
   /// This is a session ID generator. It does a lot more than expected
   /// from an int!.
   static int GQoS_session_id;
 
   /// Open a GQoS session [dest IP, dest port, Protocol ID].
-  int open (ACE_INET_Addr dest_addr,
+  int open (ACE_INET_Addr const &dest_addr,
             ACE_Protocol_ID protocol_id) override;
 
   /// Close the GQoS Session.
@@ -188,7 +196,7 @@ public:
 
   /// Get/Set methods for the flags_.
   ACE_End_Point_Type flags () const override;
-  void flags (const ACE_End_Point_Type flags) override;
+  void flags (ACE_End_Point_Type flags) override;
 
   /// Get the destination address for this GQoS session.
   ACE_INET_Addr dest_addr () const override;
@@ -200,19 +208,19 @@ public:
   u_short source_port () const override;
 
   /// Set the source port for this session.
-  void source_port (const u_short &source_port) override;
+  void source_port (u_short source_port) override;
 
-  //Set the source host
+  /// Returns the borrowed source address, or nullptr if none is set.
   ACE_INET_Addr *source_addr () const override;
 
-  /// Set the source port for this session.
+  /// Takes ownership of source_addr.
   void source_addr (ACE_INET_Addr *source_addr) override;
 
   /// Get the GQoS session id.
   int session_id () const override;
 
   /// Set the GQoS session id.
-  void session_id (const int session_id) override;
+  void session_id (int session_id) override;
 
   /// Get the file descriptor of the underlying socket.
   ACE_HANDLE rsvp_events_handle () override;
@@ -221,18 +229,16 @@ public:
   void rsvp_event_type (RSVP_Event_Type event_type) override;
 
   /// Get the last QoS event.
-  RSVP_Event_Type rsvp_event_type () override;
+  RSVP_Event_Type rsvp_event_type () const override;
 
   /// GQoS version.
-  int version () override;
+  int version () const override;
 
   /// The factory is a friend so it can create this object through
   /// the only private constructor.
   friend class ACE_QoS_Session_Factory;
 
 private:
-  /// Default constructor. Constructor is defined private so that only
-  /// the friend factory can instantiate this class.
   ACE_GQoS_Session ();
 };
 

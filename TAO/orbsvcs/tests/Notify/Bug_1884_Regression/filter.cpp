@@ -3,8 +3,7 @@
 
 #include <iostream>
 
-
-const char *ior = "file://ecf.ior";
+constexpr char ior[] = "file://ecf.ior";
 
 CosNotifyChannelAdmin::EventChannel_var
 get_event_channel (CORBA::ORB_ptr orb)
@@ -13,7 +12,6 @@ get_event_channel (CORBA::ORB_ptr orb)
   CosNotifyChannelAdmin::ChannelID id {};
   CosNotification::QoSProperties init_qos (0);
   CosNotification::AdminProperties init_admin (0);
-
 
   std::cout << "Get CosNotifyChannelAdmin::EventChannelFactory"  << std::endl;
   std::cout << "IorEventChannelFactory=" << ior << std::endl;
@@ -86,13 +84,14 @@ get_event_channel (CORBA::ORB_ptr orb)
 
 void match_structure_test (CosNotifyFilter::Filter_var const& filter,
                            CosNotification::StructuredEvent const& event,
-                           bool & expected_result)
+                           bool const expected_result)
 {
-  bool bResult = false;
-  try{
-    bResult = filter->match_structured(event);
+  bool result {};
+  try
+    {
+      result = filter->match_structured (event);
   }
-  catch(CosNotifyFilter::UnsupportedFilterableData&)
+  catch (CosNotifyFilter::UnsupportedFilterableData const&)
   {
     std::cerr << "UnsupportedFilterableData!" << std::endl;
   }
@@ -103,9 +102,9 @@ void match_structure_test (CosNotifyFilter::Filter_var const& filter,
     exit(1);
   }
 
-  std::cout << "The result is:" << (bResult?"Match":"Unmatch") << std::endl;
+  std::cout << "The result is:" << (result ? "Match" : "Unmatch") << std::endl;
 
-  if (bResult != expected_result)
+  if (result != expected_result)
   {
     // The result should be unmatched as it's filtered with event type.
     std::cerr << "filter test failed." << std::endl;

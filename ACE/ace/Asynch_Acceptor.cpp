@@ -18,20 +18,10 @@
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Stream.h"
 #include "ace/Sock_Connect.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-
-template <class HANDLER>
-ACE_Asynch_Acceptor<HANDLER>::ACE_Asynch_Acceptor ()
-  : addr_family_ (0),
-    listen_handle_ (ACE_INVALID_HANDLE),
-    pass_addresses_ (false),
-    validate_new_connection_ (false),
-    reissue_accept_ (1),
-    bytes_to_read_ (0)
-{
-}
 
 template <class HANDLER>
 ACE_Asynch_Acceptor<HANDLER>::~ACE_Asynch_Acceptor ()
@@ -69,9 +59,9 @@ ACE_Asynch_Acceptor<HANDLER>::open (ACE_INET_Addr const &address,
   if (this->listen_handle_ == ACE_INVALID_HANDLE)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE_OS::socket")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("ACE_OS::socket")),
+                           -1);
     }
   // Initialize the ACE_Asynch_Accept
   if (this->asynch_accept_.open (*this,
@@ -157,7 +147,7 @@ ACE_Asynch_Acceptor<HANDLER>::open (ACE_INET_Addr const &address,
       number_of_initial_accepts = backlog;
     }
 
-  for (int i = 0; i < number_of_initial_accepts; i++)
+  for (int i = 0; i < number_of_initial_accepts; ++i)
     {
       // Initiate accepts.
       if (this->accept (bytes_to_read) == -1)
@@ -190,9 +180,9 @@ ACE_Asynch_Acceptor<HANDLER>::set_handle (ACE_HANDLE listen_handle)
                                  this->proactor ()) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE_Asynch_Accept::open")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("ACE_Asynch_Accept::open")),
+                           -1);
     }
   return 0;
 }
@@ -224,6 +214,7 @@ ACE_Asynch_Acceptor<HANDLER>::accept (size_t bytes_to_read, void const *act)
   ACE_NEW_RETURN (message_block,
                   ACE_Message_Block (space_needed),
                   -1);
+  ACE_Message_Block_Unique_Ptr message_block_owner {message_block};
 
   // Initiate asynchronous accepts
   if (this->asynch_accept_.accept (*message_block,
@@ -234,10 +225,11 @@ ACE_Asynch_Acceptor<HANDLER>::accept (size_t bytes_to_read, void const *act)
                                    ACE_SIGRTMIN,
                                    this->addr_family_) == -1)
     {
-      // Cleanup on error
-      message_block->release ();
       return -1;
     }
+
+  // Ownership is transferred to the asynchronous accept operation.
+  message_block_owner.release ();
   return 0;
 }
 
@@ -277,10 +269,12 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
   ACE_INET_Addr remote_address;
   if (!error &&
       (this->validate_new_connection_ || this->pass_addresses_))
-    // Parse the addresses.
-    this->parse_address (result,
-                         remote_address,
-                         local_address);
+    {
+      // Parse the addresses.
+      this->parse_address (result,
+                           remote_address,
+                           local_address);
+    }
 
   // Validate remote address
   if (!error &&
@@ -353,7 +347,9 @@ ACE_Asynch_Acceptor<HANDLER>::handle_accept (ACE_Asynch_Accept::Result const &re
       && result.error () != ECANCELED
 #endif
       )
-    this->accept (this->bytes_to_read_, result.act ());
+    {
+      this->accept (this->bytes_to_read_, result.act ());
+    }
 }
 
 template <class HANDLER> int
@@ -488,14 +484,14 @@ ACE_Asynch_Acceptor<HANDLER>::validate_new_connection (bool new_value)
   this->validate_new_connection_ = new_value;
 }
 
-template <class HANDLER> int
+template <class HANDLER> bool
 ACE_Asynch_Acceptor<HANDLER>::reissue_accept () const
 {
   return this->reissue_accept_;
 }
 
 template <class HANDLER> void
-ACE_Asynch_Acceptor<HANDLER>::reissue_accept (int new_value)
+ACE_Asynch_Acceptor<HANDLER>::reissue_accept (bool new_value)
 {
   this->reissue_accept_ = new_value;
 }
@@ -512,7 +508,7 @@ ACE_Asynch_Acceptor<HANDLER>::bytes_to_read (size_t new_value)
   this->bytes_to_read_ = new_value;
 }
 
-template <class HANDLER> int
+template <class HANDLER> bool
 ACE_Asynch_Acceptor<HANDLER>::should_reissue_accept ()
 {
   return this->reissue_accept_;

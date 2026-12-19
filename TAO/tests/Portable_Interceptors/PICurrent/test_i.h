@@ -28,7 +28,8 @@ public:
   test_i (PortableInterceptor::Current_ptr current,
           PortableInterceptor::SlotId id,
           CORBA::ORB_ptr orb);
-  ~test_i () override;
+
+  ~test_i () override = default;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -53,7 +54,7 @@ private:
   PortableInterceptor::Current_var current_;
 
   /// SlotId in the PICurrent object assigned to this test.
-  PortableInterceptor::SlotId slot_id_;
+  PortableInterceptor::SlotId const slot_id_;
 
   /// Pseudo-reference to the ORB.
   CORBA::ORB_var orb_;

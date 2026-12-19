@@ -15,6 +15,8 @@
 
 #include "tao/Transport_Selection_Guard.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Time_Value;
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -31,14 +33,17 @@ namespace CORBA
 {
   class Object;
   class PolicyList;
-
-  class Object;
   using Object_ptr = Object *;
 }
 
 namespace TAO
 {
   class Synch_Twoway_Invocation;
+
+  struct Policy_List_Deleter
+  {
+    void operator() (CORBA::PolicyList *policies) const;
+  };
 
   /**
    * @class Profile_Transport_Resolver
@@ -55,6 +60,8 @@ namespace TAO
   class TAO_Export Profile_Transport_Resolver
   {
   public:
+    Profile_Transport_Resolver (Profile_Transport_Resolver const &) = delete;
+    Profile_Transport_Resolver &operator= (Profile_Transport_Resolver const &) = delete;
     Profile_Transport_Resolver () = delete;
     Profile_Transport_Resolver (Profile_Transport_Resolver &&) = delete;
     Profile_Transport_Resolver &operator= (Profile_Transport_Resolver &&) = delete;
@@ -149,9 +156,6 @@ namespace TAO
     /// ORB.
     bool get_connection_timeout (ACE_Time_Value &max_wait_time);
 
-    void operator= (Profile_Transport_Resolver const &);
-    Profile_Transport_Resolver (Profile_Transport_Resolver const &);
-
   private:
     bool try_connect_i (TAO_Transport_Descriptor_Interface *desc,
                         ACE_Time_Value *val,
@@ -190,7 +194,7 @@ namespace TAO
      * Policy_ForwardC.h, and that is what we precisely want to
      * avoid.
      */
-    CORBA::PolicyList *inconsistent_policies_;
+    std::unique_ptr<CORBA::PolicyList, Policy_List_Deleter> inconsistent_policies_ {};
 
     /// Has the transport been idle?
     mutable bool is_released_;

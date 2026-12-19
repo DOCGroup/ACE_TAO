@@ -3,12 +3,7 @@
 #include "ACEXML/common/ZipCharStream.h"
 #include "ace/ACE.h"
 
-
-ACEXML_ZipCharStream::ACEXML_ZipCharStream ()
-  : filename_ (0), encoding_ (0), size_ (0), infile_ (0), pos_ (0),
-    limit_ (0)
-{
-}
+ACEXML_ZipCharStream::ACEXML_ZipCharStream () = default;
 
 ACEXML_ZipCharStream::~ACEXML_ZipCharStream ()
 {
@@ -18,11 +13,7 @@ ACEXML_ZipCharStream::~ACEXML_ZipCharStream ()
 int
 ACEXML_ZipCharStream::open (ACEXML_Char const *name)
 {
-  delete[] this->filename_;
-  this->filename_ = 0;
-
-  delete[] this->encoding_;
-  this->encoding_ = 0;
+  this->close ();
 
   this->infile_ = zzip_fopen (name, ACE_TEXT ("r"));
   if (this->infile_ == nullptr)
@@ -30,7 +21,7 @@ ACEXML_ZipCharStream::open (ACEXML_Char const *name)
       return -1;
     }
 
-  this->filename_ = ACE::strnew (ACE::basename (name));
+  this->filename_.reset (ACE::strnew (ACE::basename (name)));
   return this->determine_encoding();
 }
 
@@ -49,18 +40,14 @@ ACEXML_ZipCharStream::determine_encoding ()
     {
       return -1;
     }
-  ACEXML_Char const* temp = ACEXML_Encoding::get_encoding (input);
-  if (!temp)
+  ACEXML_Char const *temp = ACEXML_Encoding::get_encoding (input);
+  if (temp == nullptr)
     {
       return -1;
     }
   else
     {
-      if (this->encoding_)
-        delete [] this->encoding_;
-      this->encoding_ = ACE::strnew (temp);
-  //     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("File's encoding is %s\n"),
-//                   this->encoding_));
+      this->encoding_.reset (ACE::strnew (temp));
     }
 
   // Move over the byte-order-mark if present.
@@ -120,10 +107,8 @@ ACEXML_ZipCharStream::close ()
       zzip_close (this->infile_);
       this->infile_ = nullptr;
     }
-  delete[] this->filename_;
-  this->filename_ = 0;
-  delete[] this->encoding_;
-  this->encoding_ = 0;
+  this->filename_.reset ();
+  this->encoding_.reset ();
   this->size_ = 0;
   this->pos_ = 0;
   this->limit_ = 0;
@@ -228,25 +213,25 @@ ACEXML_ZipCharStream::peek ()
 ACEXML_Char const *
 ACEXML_ZipCharStream::getEncoding ()
 {
-  return this->encoding_;
+  return this->encoding_.get ();
 }
 
 ACEXML_Char const *
 ACEXML_ZipCharStream::getSystemId ()
 {
-  return this->filename_;
+  return this->filename_.get ();
 }
 
 #if defined (ACE_USES_WCHAR)
 int
 ACEXML_ZipCharStream::get_i (ACEXML_Char &ch)
 {
-  if (ACE_OS::strcmp (this->encoding_, ACE_TEXT ("UTF-8")) == 0)
+  if (ACE_OS::strcmp (this->encoding_.get (), ACE_TEXT ("UTF-8")) == 0)
     {
       return this->getchar_i (ch);
     }
 
-  int BE = (ACE_OS::strcmp (this->encoding_,
+  int BE = (ACE_OS::strcmp (this->encoding_.get (),
                             ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
   ACEXML_Char input[2];
   int i = 0;
@@ -265,14 +250,14 @@ int
 ACEXML_ZipCharStream::peek_i ()
 {
   // If we are reading a UTF-8 encoded file, just use the plain unget.
-  if (ACE_OS::strcmp (this->encoding_, ACE_TEXT ("UTF-8")) == 0)
+  if (ACE_OS::strcmp (this->encoding_.get (), ACE_TEXT ("UTF-8")) == 0)
     {
       return this->peekchar_i();
     }
 
   // Peek into the stream. This reads two characters off the stream, keeps
   // it in peek_.
-  int BE = (ACE_OS::strcmp (this->encoding_,
+  int BE = (ACE_OS::strcmp (this->encoding_.get (),
                             ACE_TEXT ("UTF-16BE")) == 0) ? 1 : 0;
 
   ACEXML_Char input[2];

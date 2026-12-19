@@ -14,7 +14,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CEC_EventChannel::
-TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const &attr, TAO_CEC_Factory* factory, int own_factory)
+TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const &attr, TAO_CEC_Factory* factory, bool own_factory)
   : supplier_poa_ (PortableServer::POA::_duplicate (attr.supplier_poa)),
     consumer_poa_ (PortableServer::POA::_duplicate (attr.consumer_poa)),
     factory_ (factory),
@@ -27,7 +27,7 @@ TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const &attr, TAO_CEC_Facto
     {
       this->factory_ =
         ACE_Dynamic_Service<TAO_CEC_Factory>::instance ("CEC_Factory");
-      this->own_factory_ = 0;
+      this->own_factory_ = false;
       ACE_ASSERT (this->factory_ != nullptr);
     }
 
@@ -86,15 +86,15 @@ TAO_CEC_EventChannel::shutdown ()
   this->supplier_control_->shutdown ();
   this->consumer_control_->shutdown ();
 
-  PortableServer::POA_var consumer_poa =
+  PortableServer::POA_var const consumer_poa =
     this->consumer_admin_->_default_POA ();
-  PortableServer::ObjectId_var consumer_id =
+  PortableServer::ObjectId_var const consumer_id =
     consumer_poa->servant_to_id (this->consumer_admin_);
   consumer_poa->deactivate_object (consumer_id.in ());
 
-  PortableServer::POA_var supplier_poa =
+  PortableServer::POA_var const supplier_poa =
     this->supplier_admin_->_default_POA ();
-  PortableServer::ObjectId_var supplier_id =
+  PortableServer::ObjectId_var const supplier_id =
     supplier_poa->servant_to_id (this->supplier_admin_);
   supplier_poa->deactivate_object (supplier_id.in ());
 

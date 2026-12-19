@@ -9,8 +9,8 @@ class Foo_Bar
   : public virtual POA_Test::Foo
 {
 public:
-  Foo_Bar (CORBA::ORB_ptr orb);
-  /// Dtor
+  explicit Foo_Bar (CORBA::ORB_ptr orb);
+
   ~Foo_Bar () override;
   Foo_Bar (Foo_Bar const &) = delete;
   Foo_Bar (Foo_Bar &&) = delete;

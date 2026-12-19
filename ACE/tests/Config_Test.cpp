@@ -15,6 +15,9 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
+#include <utility>
+#include <iterator>
 
 static int
 test (ACE_Configuration *config,
@@ -136,10 +139,12 @@ test (ACE_Configuration *config,
 
   // compare em
   for (size_t j = 0; j < data_len; ++j)
+  {
     if (the_data[j] != data[j])
     {
       return -11;
     }
+  }
 
   delete [] the_data;
 
@@ -190,7 +195,7 @@ test (ACE_Configuration *config,
           }
           found[2] = 1;
         }
-      index++;
+      ++index;
     }
 
   // Make sure we got three values.
@@ -267,7 +272,7 @@ test (ACE_Configuration *config,
           }
           found[2] = 1;
         }
-      index++;
+      ++index;
     }
 
   if (index != 3 || !found[0] || !found[1] || !found[2])
@@ -300,7 +305,7 @@ test (ACE_Configuration *config,
 static int
 test (ACE_Configuration *config)
 {
-  ACE_Configuration_Section_Key const& root = config->root_section ();
+  ACE_Configuration_Section_Key const & root = config->root_section ();
 
   {
     // Scope this so the testsection key is closed before trying to
@@ -406,6 +411,51 @@ test_subkey_path (ACE_Configuration* config)
 }
 
 static int
+test_ini_whitespace ()
+{
+  ACE_Configuration_Heap config;
+  if (config.open () != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to open configuration\n")), -1);
+    }
+
+  ACE_TString filename;
+#if defined (TEST_DIR)
+  filename = TEST_DIR;
+  filename += ACE_DIRECTORY_SEPARATOR_STR;
+#endif
+  filename += ACE_TEXT ("Config_Test_Whitespace.ini");
+  ACE_Ini_ImpExp importer (config);
+  if (importer.import_config (filename.c_str ()) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed to import whitespace test\n")), -1);
+    }
+
+  ACE_Configuration_Section_Key section;
+  if (config.open_section (config.root_section (), ACE_TEXT ("Whitespace"),
+                           false, section) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Missing whitespace test section\n")), -1);
+    }
+
+  ACE_TCHAR const *const names[] = { ACE_TEXT ("Empty"), ACE_TEXT ("Spaces"),
+                                     ACE_TEXT ("One"), ACE_TEXT ("Trimmed") };
+  ACE_TCHAR const *const expected[] = { ACE_TEXT (""), ACE_TEXT (""),
+                                        ACE_TEXT ("x"), ACE_TEXT ("value") };
+  for (size_t i = 0; i < std::size (names); ++i)
+    {
+      ACE_TString value;
+      if (config.get_string_value (section, names[i], value) != 0 ||
+          value != expected[i])
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unexpected value for %s\n"),
+                             names[i]), -1);
+        }
+    }
+  return 0;
+}
+
+static int
 run_tests ()
 {
   int status;
@@ -421,23 +471,24 @@ run_tests ()
     }
     ACE_Ini_ImpExp import (cf);
     // This one should work...
-    ACE_TCHAR import_file_name [MAXPATHLEN];
+    ACE_TString import_file_name;
 #if defined (TEST_DIR)
-    ACE_OS::strcpy (import_file_name, TEST_DIR);
-    ACE_OS::strcat (import_file_name, ACE_DIRECTORY_SEPARATOR_STR);
-    ACE_OS::strcat (import_file_name, ACE_TEXT ("Config_Test_Import_1.ini"));
+    import_file_name = TEST_DIR;
+    import_file_name += ACE_DIRECTORY_SEPARATOR_STR;
+    import_file_name += ACE_TEXT ("Config_Test_Import_1.ini");
 #else
-    ACE_OS::strcpy (import_file_name, ACE_TEXT ("Config_Test_Import_1.ini"));
+    import_file_name = ACE_TEXT ("Config_Test_Import_1.ini");
 #endif
 
-    status = import.import_config (import_file_name);
+    status = import.import_config (import_file_name.c_str ());
     if (status != 0) {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p: %s\n"),
                   ACE_TEXT ("Config_Test_Import_1.ini failed"),
-                  import_file_name));
+                  import_file_name.c_str ()));
     }
     else {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s imported\n"), import_file_name));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s imported\n"),
+                  import_file_name.c_str ()));
 
       // Imported clean; verify content.  See ini file for expected content.
       // Verify the expected sections are there, but no others. Verify the
@@ -451,9 +502,11 @@ run_tests ()
            (status = cf.enumerate_sections (root, index, sect_name)) == 0;
            ++index) {
         if (index > 1)   // There are only two sections.
+        {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Enumerated %d sections; expected 2\n"),
                       index + 1));
+        }
         else {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Enumerated to section %s\n"),
@@ -522,9 +575,11 @@ run_tests ()
               }
               if (val_status == 1) {
                 if (val_index != 1)     // Should have only seen 1
+                {
                   ACE_ERROR ((LM_ERROR,
                               ACE_TEXT ("Expected 1 value; saw %d\n"),
                               index));
+                }
               }
               else
               {
@@ -597,9 +652,11 @@ run_tests ()
               }
               if (val_status == 1) {
                 if (val_index != 1)     // Should have only seen 1
+                {
                   ACE_ERROR ((LM_ERROR,
                               ACE_TEXT ("Expected 1 value; saw %d\n"),
                               index));
+                }
               }
               else
               {
@@ -654,7 +711,7 @@ run_tests ()
 
   // test resolving of forward slashes
   HKEY const root_fs = ACE_Configuration_Win32Registry::resolve_key (HKEY_CURRENT_USER,
-                                                  ACE_TEXT ("Software/ACETEST/test"), 0);
+                                                  ACE_TEXT ("Software/ACETEST/test"), false);
   if (!root_fs)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -701,7 +758,7 @@ run_tests ()
                         -1);
     }
   {
-    int const result = test_subkey_path (std::addressof(heap_config));
+    int const result = test_subkey_path (std::addressof (heap_config));
     if (result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -712,7 +769,7 @@ run_tests ()
   }
 
   {
-    int const result = test (std::addressof(heap_config));
+    int const result = test (std::addressof (heap_config));
     if (result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -764,7 +821,7 @@ run_tests ()
     }
 
   {
-    int const result = test (std::addressof(pers_config));
+    int const result = test (std::addressof (pers_config));
     if (result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -881,7 +938,7 @@ build_config_object (ACE_Configuration& cfg)
 
   u_char data[80];
 
-  for (int i = 0; i < 80; i++)
+  for (int i = 0; i < 80; ++i)
   {
     data[i] = i + 128;
   }
@@ -899,9 +956,11 @@ build_config_object (ACE_Configuration& cfg)
   if (cfg.set_string_value (LoggerSection,
                             nullptr,//string.c_str (),//0, //ACE_TEXT ("x"),
                             ACE_TString (ACE_TEXT ("some string"))))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("could not set value with null name\n")),
                       -16);
+  }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("here\n")));
 
@@ -910,10 +969,12 @@ build_config_object (ACE_Configuration& cfg)
   if (cfg.get_string_value (LoggerSection,
                             name.c_str (), //0, //ACE_TEXT ("x"),
                             string))
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("error using ACE_TString::c_str() == %d, len == %d\n"),
+                       ACE_TEXT ("error using ACE_TString::c_str() == %s, len == %B\n"),
                        name.c_str(), name.length ()),
                       -17);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("the value for the unnamed var=(%s)\n"),
@@ -967,6 +1028,56 @@ Config_Test::testEquality ()
                         -1);
     }
 
+  ACE_Configuration_Section_Key binarySection;
+  if (heap1.open_section (heap1.root_section (),
+                          ACE_TEXT ("binary"),
+                          false,
+                          binarySection))
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Cannot open binary section\n")),
+                      -1);
+  }
+
+  u_char binaryData[80];
+  for (size_t i = 0; i < sizeof binaryData; ++i)
+    {
+      binaryData[i] = static_cast<u_char> (i + 128);
+    }
+  ++binaryData[0];
+  if (heap1.set_binary_value (binarySection,
+                              ACE_TEXT ("data"),
+                              binaryData,
+                              sizeof binaryData))
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Cannot change binary value\n")),
+                      -1);
+  }
+  if (heap1 == heap2)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Different binary values compared equal\n")),
+                      -1);
+  }
+
+  --binaryData[0];
+  if (heap1.set_binary_value (binarySection,
+                              ACE_TEXT ("data"),
+                              binaryData,
+                              sizeof binaryData))
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Cannot restore binary value\n")),
+                      -1);
+  }
+  if (heap1 != heap2)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Restored binary values did not compare equal\n")),
+                      -1);
+  }
+
   // add a section and value to heap1
   ACE_Configuration_Section_Key root1 = heap1.root_section ();
   ACE_Configuration_Section_Key NewSection;
@@ -986,6 +1097,21 @@ Config_Test::testEquality ()
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Error adding value to heap1\n")),
                       -2);
+  }
+
+  ACE_Configuration_Section_Key moveSource {heap1.root_section ()};
+  ACE_Configuration_Section_Key movedRoot {std::move (moveSource)};
+  ACE_Configuration_Section_Key assignedRoot;
+  assignedRoot = std::move (movedRoot);
+  ACE_Configuration_Section_Key movedSection;
+  if (heap1.open_section (assignedRoot,
+                          ACE_TEXT ("NewSection"),
+                          false,
+                          movedSection))
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Move operations lost the section key\n")),
+                      -1);
   }
 
   // test equality
@@ -1164,8 +1290,8 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
   int         sectionIndex = 0;
   ACE_TString sectionName;
 
-  ACE_Configuration_Section_Key const& fromFileRoot  = fromFile.root_section ();
-  ACE_Configuration_Section_Key const& originalRoot = original.root_section ();
+  ACE_Configuration_Section_Key const & fromFileRoot  = fromFile.root_section ();
+  ACE_Configuration_Section_Key const & originalRoot = original.root_section ();
   ACE_Configuration_Section_Key originalSection;
   ACE_Configuration_Section_Key fromFileSection;
 
@@ -1180,15 +1306,19 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                                  sectionName.c_str (),
                                  false,
                                  originalSection) != 0)
+      {
         // If the original object does not contain the section then we
         // are not equal.
         rc = false;
+      }
       else if (fromFile.open_section (fromFileRoot,
                                       sectionName.c_str (),
                                       false,
                                       fromFileSection) != 0)
+      {
         // if there is some error opening the section in the fromFile
         rc = false;
+      }
       else
         {
           // Well the sections match
@@ -1208,9 +1338,11 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
               if (original.find_value (originalSection,
                                        valueName.c_str (),
                                        originalType) != 0)
+              {
                 // We're not equal if the same value cannot be found
                 // in the original object.
                 rc = false;
+              }
               else
                 {
                   ACE_TString fromFileString, originalString;
@@ -1218,8 +1350,10 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                   if (fromFile.get_string_value (fromFileSection,
                                                  valueName.c_str (),
                                                  fromFileString) != 0)
+                  {
                     // we're not equal if we cannot get this string
                     rc = false;
+                  }
                   else if (originalType != ACE_Configuration::STRING)  // If the original type is not a string
                     {
                       // convert original data to a string.
@@ -1232,8 +1366,10 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                           if (original.get_integer_value (originalSection,
                                                            valueName.c_str (),
                                                            intValue) != 0)
+                          {
                             // we're not equal if we cannot get rhs int
                             rc = false;
+                          }
 
                           ACE_OS::snprintf (int_value, 32, ACE_TEXT ("%08x"),
                                             intValue);
@@ -1248,13 +1384,15 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                                                          valueName.c_str (),
                                                          binary_data,
                                                          binary_length))
+                          {
                             // we're not equal if we cannot get this string
                             rc = false;
+                          }
                           else
                             {
                               ACE_TCHAR bin_value[3];
 
-                              unsigned char* ptr = static_cast<unsigned char *> (binary_data);
+                              unsigned char *ptr = static_cast<unsigned char *> (binary_data);
                               while (binary_length)
                                 {
                                   if (ptr != binary_data)
@@ -1293,12 +1431,14 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                   rc &= fromFileString == originalString;
 
                   if (rc)
+                  {
                     // before we move on remove this value from the original.
                     original.remove_value (originalSection,
                                            valueName.c_str ());
+                  }
                 }// end else if values match.
 
-              valueIndex++;
+              ++valueIndex;
             }// end value while loop
 
           // at this point the original should have no values.  look
@@ -1310,7 +1450,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                                               valueName,
                                               originalType)))
           {
-            valueIndex++;
+            ++valueIndex;
           }
 
           // having a value indicates a mismatch
@@ -1318,10 +1458,12 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
         }// end else if sections match.
 
       if (rc)
+      {
         // before we move on remove the section from the original.
         original.remove_section (originalRoot,
                                  sectionName.c_str (),
                                  false); // do not remove subsections.
+      }
 
       ++sectionIndex;
     }// end section while loop
@@ -1686,7 +1828,7 @@ Config_Test::testRegFormat ()
 void
 Config_Test::get_section_string (ACE_Configuration&             config,
                                  ACE_Configuration_Section_Key& SectionKey,
-                                 ACE_TCHAR const*               pszName,
+                                 ACE_TCHAR const *               pszName,
                                  ACE_TCHAR*                     pszVariable,
                                  int                            nMaxLength)
 {
@@ -1696,9 +1838,9 @@ Config_Test::get_section_string (ACE_Configuration&             config,
                                pszName,
                                StringValue) == 0)
     {
-      ACE_OS::strncpy (pszVariable,
-                       StringValue.c_str (),
-                       nMaxLength);
+      ACE_OS::strsncpy (pszVariable,
+                        StringValue.c_str (),
+                        nMaxLength);
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
                   pszName,
@@ -1711,7 +1853,7 @@ Config_Test::get_section_string (ACE_Configuration&             config,
 void
 Config_Test::get_section_integer (ACE_Configuration&             config,
                                   ACE_Configuration_Section_Key& SectionKey,
-                                  ACE_TCHAR const*               pszName,
+                                  ACE_TCHAR const *               pszName,
                                   int*                           nVariable,
                                   int                            nMinValue,
                                   int                            nMaxValue)
@@ -1725,9 +1867,9 @@ Config_Test::get_section_integer (ACE_Configuration&             config,
                                pszName,
                                StringValue) == 0)
     {
-      ACE_OS::strncpy (pszString,
-                       StringValue.c_str (),
-                       30);
+      ACE_OS::strsncpy (pszString,
+                        StringValue.c_str (),
+                        std::size (pszString));
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
                   pszName,
@@ -1746,7 +1888,7 @@ Config_Test::get_section_integer (ACE_Configuration&             config,
 void
 Config_Test::get_section_boolean (ACE_Configuration&             config,
                                   ACE_Configuration_Section_Key& SectionKey,
-                                  ACE_TCHAR const*               pszName,
+                                  ACE_TCHAR const *               pszName,
                                   int*                           pVariable)
 {
   ACE_TString StringValue;
@@ -1757,17 +1899,19 @@ Config_Test::get_section_boolean (ACE_Configuration&             config,
                                pszName,
                                StringValue) == 0)
     {
-      ACE_OS::strncpy (pszString,
-                       StringValue.c_str (),
-                       10);
+      ACE_OS::strsncpy (pszString,
+                        StringValue.c_str (),
+                        std::size (pszString));
       for (ACE_TCHAR* pSrc = pszString;
            *pSrc != ACE_TEXT ('\0');
-           pSrc++)
+           ++pSrc)
+      {
         // Convert to uppercase
         if (ACE_OS::ace_islower (*pSrc))
         {
           *pSrc = ACE_OS::ace_tolower (*pSrc);
         }
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%s = %s\n"),
@@ -1813,6 +1957,11 @@ run_main (int, ACE_TCHAR *[])
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Failed in run_tests\n")));
   }
+
+  if (test_ini_whitespace () != 0)
+    {
+      ++errors;
+    }
 
   ACE_END_TEST;
   return errors == 0 ? 0 : 1;

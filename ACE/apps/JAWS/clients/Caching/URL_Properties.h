@@ -7,6 +7,7 @@
 #define ACE_URL_PROPERTIES_H
 
 #include "ace/SString.h"
+#include "ace/svc_export.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -55,16 +56,19 @@ class ACE_Svc_Export ACE_URL_Property
 {
 public:
   /// Create a new property.
-  ACE_URL_Property (char const *name = nullptr,
-                    char const *value=nullptr);
+  explicit ACE_URL_Property (char const *name = nullptr,
+                             char const *value = nullptr);
 
   /// Create a new property using wchar strings.  This is mostly used
   /// to support DBCS or UNICODE.
   ACE_URL_Property (ACE_UINT16 const *name,
                     ACE_UINT16 const *value);
-  ACE_URL_Property (ACE_URL_Property const &p);
-  ~ACE_URL_Property ();
-  ACE_URL_Property &operator= (ACE_URL_Property const &rhs);
+
+  ACE_URL_Property (ACE_URL_Property const &) = default;
+
+  ~ACE_URL_Property () = default;
+
+  ACE_URL_Property &operator= (ACE_URL_Property const &) = default;
 
   /// Equals operator.
   bool operator== (ACE_URL_Property const &rhs) const;
@@ -114,10 +118,10 @@ public:
 
 protected:
   /// Property name pointer.
-  ACE_WString name_;
+  ACE_NS_WString name_;
 
   /// Property value.
-  ACE_WString value_;
+  ACE_NS_WString value_;
 } ;
 
 /// Sequence of URL properties.
@@ -137,12 +141,13 @@ class ACE_Svc_Export ACE_URL_Offer
 {
 public:
   /// Create an offer.
-  ACE_URL_Offer (const size_t size = 1, char const *url = nullptr);
+  explicit ACE_URL_Offer (size_t size = 1, char const *url = nullptr);
 
-  /// Copy ctor.
-  ACE_URL_Offer (ACE_URL_Offer const &o);
-  ~ACE_URL_Offer ();
-  ACE_URL_Offer &operator= (ACE_URL_Offer const &rhs);
+  ACE_URL_Offer (ACE_URL_Offer const &) = default;
+
+  ~ACE_URL_Offer () = default;
+
+  ACE_URL_Offer &operator= (ACE_URL_Offer const &) = default;
 
   /// Equality operator.
   bool operator== (ACE_URL_Offer const &rhs) const;
@@ -187,7 +192,7 @@ public:
 
 protected:
   /// URL of this offer.
-  ACE_WString url_;
+  ACE_NS_WString url_;
 
   /// Properties associate with this offer.
   ACE_URL_Property_Seq prop_;
@@ -195,7 +200,6 @@ protected:
 
 /// Sequence of URL offers.
 using ACE_URL_Offer_Seq = ACE_Array<ACE_URL_Offer>;
-// type of URL offer collections.
 
 #if defined (__ACE_INLINE__)
 #include "URL_Properties.inl"

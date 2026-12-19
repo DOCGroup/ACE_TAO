@@ -23,11 +23,11 @@
 #include "ace/Method_Request.h"
 #include "ace/Activation_Queue.h"
 #include <memory>
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #if defined (ACE_HAS_THREADS)
 
-using ATOMIC_INT = ACE_Atomic_Op<ACE_Thread_Mutex, int>;
+using ATOMIC_INT = std::atomic<int>;
 
 // A counter for the tasks..
 static ATOMIC_INT task_count (0);
@@ -254,7 +254,7 @@ Prime_Scheduler::~Prime_Scheduler ()
 int
 Prime_Scheduler::open (void *)
 {
-  task_count++;
+  ++task_count;
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Prime_Scheduler %s open\n"),
               this->name_));
@@ -270,7 +270,7 @@ Prime_Scheduler::shutdown ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Prime_Scheduler %s shutdown\n"),
               this->name_));
-  task_count--;
+  --task_count;
   return 0;
 }
 
@@ -283,7 +283,7 @@ Prime_Scheduler::svc ()
     {
       // Dequeue the next method request (we use an unique pointer in
       // case an exception is thrown in the <call>).
-      std::unique_ptr<ACE_Method_Request> mo (this->activation_queue_.dequeue ());
+      std::unique_ptr<ACE_Method_Request> const mo (this->activation_queue_.dequeue ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) calling method request\n")));
@@ -327,8 +327,10 @@ ACE_Future<ACE_TCHAR const *>
 Prime_Scheduler::name ()
 {
   if (this->scheduler_)
-    // Delegate to the Prime_Scheduler.
-    return this->scheduler_->name ();
+    {
+      // Delegate to the Prime_Scheduler.
+      return this->scheduler_->name ();
+    }
   else
     {
       ACE_Future<ACE_TCHAR const *> new_future;
@@ -401,7 +403,7 @@ run_main (int, ACE_TCHAR *[])
   result = matias->open ();
   ACE_TEST_ASSERT (result != -1);
 
-  for (int i = 0; i < n_loops; i++)
+  for (int i = 0; i < n_loops; ++i)
     {
       {
         ACE_Future<u_long> fresulta;
@@ -477,10 +479,10 @@ run_main (int, ACE_TCHAR *[])
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) task_count %d future_count %d ")
                   ACE_TEXT ("capsule_count %d method_request_count %d\n"),
-                  task_count.value (),
-                  future_count.value (),
-                  capsule_count.value (),
-                  method_request_count.value ()));
+                  task_count.load (),
+                  future_count.load (),
+                  capsule_count.load (),
+                  method_request_count.load ()));
     }
 
   // Close things down.
@@ -494,10 +496,10 @@ run_main (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) task_count %d future_count %d ")
               ACE_TEXT ("capsule_count %d method_request_count %d\n"),
-              task_count.value (),
-              future_count.value (),
-              capsule_count.value (),
-              method_request_count.value ()));
+              task_count.load (),
+              future_count.load (),
+              capsule_count.load (),
+              method_request_count.load ()));
   {
     // Check if set then get works, older versions of <ACE_Future>
     // will lock forever (or until the timer expires), will use a

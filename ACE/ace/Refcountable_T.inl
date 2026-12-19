@@ -25,7 +25,7 @@ template <class ACE_LOCK>
 ACE_INLINE long
 ACE_Refcountable_T<ACE_LOCK>::refcount () const
 {
-  return this->refcount_.value ();
+  return this->refcount_.load ();
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

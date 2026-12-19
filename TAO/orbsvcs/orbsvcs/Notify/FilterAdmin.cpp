@@ -12,10 +12,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Implementation skeleton constructor
-TAO_Notify_FilterAdmin::TAO_Notify_FilterAdmin ()
-{
-}
+TAO_Notify_FilterAdmin::TAO_Notify_FilterAdmin () = default;
 
 TAO_Notify_FilterAdmin::~TAO_Notify_FilterAdmin () = default;
 
@@ -162,7 +159,7 @@ TAO_Notify_FilterAdmin::load_child (ACE_CString const &type, CORBA::Long id, TAO
 {
   if (type == "filter")
   {
-   TAO_Notify_Object::ID mapid = 0;
+   TAO_Notify_Object::ID mapid {};
    attrs.load("MapId", mapid);
 
    TAO_Notify_FilterFactory* factory = ec_->default_filter_factory_servant ();

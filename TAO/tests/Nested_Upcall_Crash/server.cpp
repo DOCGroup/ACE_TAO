@@ -6,19 +6,56 @@
 #include "ace/Get_Opt.h"
 #include "ace/Reactor.h"
 #include "ace/OS_NS_time.h"
+#include "ace/OS_NS_stdio.h"
 #include <memory>
+#include <string>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
-unsigned int seed {};
-int payload_size = 4;
+struct Options
+{
+  std::basic_string<ACE_TCHAR> ior_output_file {ACE_TEXT ("test.ior")};
+  unsigned int seed {};
+  int payload_size {4};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[]);
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
+{
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:b:"));
+  int option {};
+
+  while ((option = get_opts ()) != -1)
+    switch (option)
+      {
+      case 'o':
+        options.ior_output_file = get_opts.opt_arg ();
+        break;
+
+      case 's':
+        options.seed = static_cast<unsigned int> (ACE_OS::atoi (get_opts.opt_arg ()));
+        break;
+
+      case 'b':
+        options.payload_size = ACE_OS::atoi (get_opts.opt_arg ());
+        break;
+
+      case '?':
+      default:
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           "usage:  %s "
+                           "-o <iorfile> "
+                           "-s <seed> "
+                           "-b <payload_size> "
+                           "\n",
+                           argv [0]),
+                          -1);
+      }
+  return 0;
+}
 
 class Sleeper : public ACE_Event_Handler
 {
 public:
-  Sleeper(CORBA::ORB_ptr orb);
+  explicit Sleeper (CORBA::ORB_ptr orb);
   Sleeper (Sleeper const &) = delete;
   Sleeper (Sleeper &&) = delete;
   Sleeper &operator= (Sleeper const &) = delete;
@@ -33,15 +70,14 @@ private:
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options;
+  options.seed = static_cast<unsigned int> (ACE_OS::gethrtime ());
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
-
-      CORBA::Object_var poa_object =
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
-
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
@@ -51,13 +87,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
-
-      CORBA::Object_var object =
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
+      CORBA::Object_var const object =
         orb->resolve_initial_references ("PolicyCurrent");
-
-      CORBA::PolicyCurrent_var policy_current =
+      CORBA::PolicyCurrent_var const policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
@@ -65,6 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR, "ERROR: Nil policy current\n"));
           return 1;
         }
+
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_WITH_SERVER;
       CORBA::PolicyList policies (1);
@@ -75,58 +109,44 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
       policies[0]->destroy ();
 
-      seed = (unsigned int) ACE_OS::gethrtime ();
-
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      ACE_DEBUG ((LM_DEBUG, "SEED = %u\n", seed));
+      ACE_DEBUG ((LM_DEBUG, "SEED = %u\n", options.seed));
+      std::unique_ptr<Server_Peer> servant =
+        std::make_unique<Server_Peer> (options.seed,
+                                       orb.in (),
+                                       static_cast<CORBA::ULong> (options.payload_size));
+      Server_Peer *const impl = servant.get ();
+      PortableServer::ServantBase_var const owner_transfer (servant.release ());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (impl);
+      CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
+      Test::Peer_var const peer = Test::Peer::_narrow (object_act.in ());
+      CORBA::String_var const ior = orb->object_to_string (peer.in ());
 
-      Server_Peer *impl;
-      ACE_NEW_RETURN (impl,
-                      Server_Peer (seed, orb.in (), payload_size),
-                      1);
-      PortableServer::ServantBase_var owner_transfer(impl);
-
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (impl);
-
-      CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
-
-      Test::Peer_var peer =
-        Test::Peer::_narrow (object_act.in ());
-
-      CORBA::String_var ior =
-        orb->object_to_string (peer.in ());
-
-      // If the ior_output_file exists, output the ior to it
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), "w"), ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s",
+                               options.ior_output_file.c_str ()),
                               1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
-
       Sleeper sleeper (orb.in ());
-
-      ACE_Time_Value interval(0, 500000);
-      ACE_Reactor * const reactor = orb->orb_core()->reactor();
-      reactor->schedule_timer(std::addressof (sleeper), 0, interval, interval);
-
-      // ACE_Time_Value run_time(600, 0);
-      // orb->run (run_time);
+      ACE_Time_Value const interval (0, 500000);
+      ACE_Reactor *const reactor = orb->orb_core ()->reactor ();
+      reactor->schedule_timer (std::addressof (sleeper), nullptr, interval, interval);
       orb->run ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
@@ -134,43 +154,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-
-  return 0;
-}
-
-int
-parse_args (int argc, ACE_TCHAR *argv[])
-{
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:b:"));
-  int c;
-
-  while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
-
-      case 's':
-        seed = ACE_OS::atoi(get_opts.opt_arg ());
-        break;
-
-      case 'b':
-        payload_size = ACE_OS::atoi(get_opts.opt_arg ());
-        break;
-
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile> "
-                           "-s <seed> "
-                           "-b <payload_size> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
-  // Indicates successful parsing of the command line
   return 0;
 }
 

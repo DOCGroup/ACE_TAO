@@ -28,7 +28,8 @@ class ServantLocator_i :
 
 {
 public:
-  ServantLocator_i (CORBA::ORB_ptr orb);
+  explicit ServantLocator_i (CORBA::ORB_ptr orb);
+
   ServantLocator_i (ServantLocator_i const &) = delete;
   ServantLocator_i &operator= (ServantLocator_i const &) = delete;
   ServantLocator_i (ServantLocator_i &&) = delete;
@@ -68,6 +69,7 @@ public:
   /// to be invoked in the dll.
   PortableServer::ObjectId_var create_dll_object_id (char const *dllname,
                                                      char const *factory_function);
+
 private:
   /**
    * The <ServantManager_i> object that provides utility methods.  The

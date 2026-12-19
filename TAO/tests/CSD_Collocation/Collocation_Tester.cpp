@@ -5,16 +5,13 @@
  */
 
 #include "Collocation_Tester.h"
-#include <memory>
 
-Collocation_Test::Collocation_Test ()
-{
-}
+#include <memory>
 
 void
 Collocation_Test::shutdown ()
 {
-  this->root_poa_->destroy (1, 1);
+  this->root_poa_->destroy (true, true);
   this->orb_->destroy ();
 }
 
@@ -64,9 +61,6 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   PortableServer::ObjectId_var id =
     childPOA->activate_object (std::addressof (this->top_servant_));
 
-//    // We only care about the most derived class here.
-//    this->diamond_obj_ = this->diamond_servant_._this ();
-
   id =
     childPOA->activate_object (std::addressof (this->diamond_servant_));
 
@@ -78,7 +72,6 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
 
   id =
     childPOA->activate_object (std::addressof (this->right_servant_));
-
 
   CORBA::String_var str =
     this->orb_->object_to_string (this->diamond_obj_.in ());

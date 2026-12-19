@@ -9,7 +9,9 @@
 
 #include "Servant_Locator.h"
 #include "test_i.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
+#include <memory>
 
 ServantLocator::ServantLocator (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
@@ -28,21 +30,20 @@ ServantLocator::preinvoke (PortableServer::ObjectId const &oid,
   // If ObjectID string has a test substring, create and return a
   // test_i.
 
-  if (ACE_OS::strstr (s.in (), "test") != nullptr)
+  if (std::strstr (s.in (), "test") != nullptr)
     {
-      PortableServer::Servant servant =
-        new test_i (this->orb_.in (), poa);
+      std::unique_ptr<test_i> servant =
+        std::make_unique<test_i> (this->orb_.in (), poa);
 
       // Return the servant as the cookie, used as a check when
       // postinvoke is called on this ServantLocator.
 
-      cookie = servant;
-      return servant;
+      cookie = static_cast<PortableServer::Servant> (servant.get ());
+      // The POA owns the servant until postinvoke receives it.
+      return servant.release ();
     }
-  else
-    {
-      throw CORBA::OBJECT_NOT_EXIST ();
-    }
+
+  throw CORBA::OBJECT_NOT_EXIST ();
 }
 
 void
@@ -56,7 +57,7 @@ ServantLocator::postinvoke (PortableServer::ObjectId const & /* oid */,
 
   PortableServer::Servant const my_servant = static_cast<PortableServer::Servant> (cookie);
   ACE_ASSERT (servant == my_servant);
-  delete servant;
+  PortableServer::ServantBase_var servant_owner (servant);
 
   // To avoid warning about unused variable with ACE_NDEBUG.
   ACE_UNUSED_ARG (my_servant);

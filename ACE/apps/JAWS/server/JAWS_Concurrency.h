@@ -20,7 +20,7 @@
 class JAWS_Concurrency_Base : public ACE_Task<ACE_SYNCH>
 {
 public:
-  JAWS_Concurrency_Base ();
+  JAWS_Concurrency_Base () = default;
   JAWS_Concurrency_Base (JAWS_Concurrency_Base const &) = delete;
   JAWS_Concurrency_Base (JAWS_Concurrency_Base &&) = delete;
   JAWS_Concurrency_Base &operator= (JAWS_Concurrency_Base const &) = delete;
@@ -37,8 +37,8 @@ public:
 class JAWS_Dispatch_Policy
 {
 public:
-  JAWS_Dispatch_Policy ();
-  virtual ~JAWS_Dispatch_Policy ();
+  JAWS_Dispatch_Policy () = default;
+  virtual ~JAWS_Dispatch_Policy () = default;
   JAWS_Dispatch_Policy (JAWS_Dispatch_Policy const &) = delete;
   JAWS_Dispatch_Policy (JAWS_Dispatch_Policy &&) = delete;
   JAWS_Dispatch_Policy &operator= (JAWS_Dispatch_Policy const &) = delete;
@@ -55,7 +55,7 @@ public:
 class JAWS_Dispatcher
 {
 public:
-  JAWS_Dispatcher (JAWS_Dispatch_Policy *policy);
+  explicit JAWS_Dispatcher (JAWS_Dispatch_Policy *policy);
   JAWS_Dispatcher (JAWS_Dispatcher const &) = delete;
   JAWS_Dispatcher (JAWS_Dispatcher &&) = delete;
   JAWS_Dispatcher &operator= (JAWS_Dispatcher const &) = delete;
@@ -75,9 +75,9 @@ private:
 class JAWS_Thread_Pool_Task : public JAWS_Concurrency_Base
 {
 public:
-  JAWS_Thread_Pool_Task (long flags = THR_NEW_LWP,
-                         int nthreads = 5,
-                         int maxthreads = 20);
+  explicit JAWS_Thread_Pool_Task (long flags = THR_NEW_LWP,
+                                  int nthreads = 5,
+                                  int maxthreads = 20);
 
 private:
   int nthreads_;
@@ -92,9 +92,9 @@ private:
 class JAWS_Thread_Per_Task : public JAWS_Concurrency_Base
 {
 public:
-  JAWS_Thread_Per_Task (long flags = THR_NEW_LWP, int maxthreads = 20);
+  explicit JAWS_Thread_Per_Task (long flags = THR_NEW_LWP, int maxthreads = 20);
 
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr);
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
 private:
   long flags_;

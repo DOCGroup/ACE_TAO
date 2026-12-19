@@ -9,18 +9,21 @@ class Crashed_Callback
   : public virtual POA_Test::Crashed_Callback
 {
 public:
-  Crashed_Callback ();
+  Crashed_Callback () = default;
   Crashed_Callback (Crashed_Callback const&) = delete;
   Crashed_Callback (Crashed_Callback&&) = delete;
   Crashed_Callback& operator= (Crashed_Callback const&) = delete;
   Crashed_Callback& operator= (Crashed_Callback&&) = delete;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   CORBA::Boolean are_you_there () override;
 
   void crash_now_please () override;
 
   void test_oneway () override;
+  /// @}
+
 };
 
 #include /**/ "ace/post.h"

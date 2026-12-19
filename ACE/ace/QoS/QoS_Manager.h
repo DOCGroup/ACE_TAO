@@ -38,6 +38,11 @@ public:
 
   ~ACE_QoS_Manager ();
 
+  /// Copies hold an independent snapshot of the session pointer set.
+  ACE_QoS_Manager (ACE_QoS_Manager const &) = default;
+  ACE_QoS_Manager (ACE_QoS_Manager &&) = default;
+  ACE_QoS_Manager &operator= (ACE_QoS_Manager const &) = default;
+  ACE_QoS_Manager &operator= (ACE_QoS_Manager &&) = default;
   /**
    * Join the given QoS session. A socket can join multiple QoS
    * sessions.  This call adds the given QoS session to the list of
@@ -48,7 +53,7 @@ public:
   using ACE_QOS_SESSION_SET = ACE_Unbounded_Set<ACE_QoS_Session *>;
 
   /// Get the QoS session set.
-  ACE_QOS_SESSION_SET qos_session_set ();
+  ACE_QOS_SESSION_SET qos_session_set () const;
 
 private:
   /// Set of QoS sessions that this socket has joined.

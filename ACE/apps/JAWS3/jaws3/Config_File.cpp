@@ -3,7 +3,9 @@
 #include "ace/FILE_Connector.h"
 #include "ace/Message_Block.h"
 #include "ace/Singleton.h"
+#include "ace/SString.h"
 #include "ace/Unbounded_Queue.h"
+#include <memory>
 
 #ifndef JAWS_BUILD_DLL
 #define JAWS_BUILD_DLL
@@ -19,7 +21,7 @@ class JAWS_strings
 public:
   ~JAWS_strings ()
   {
-    void *p;
+    ACE_TCHAR *p {};
     while (this->queue_.dequeue_head (p) != -1)
       {
         ACE_OS::free (p);
@@ -28,13 +30,13 @@ public:
 
   ACE_TCHAR const * duplicate (ACE_TCHAR const *s)
   {
-    void **x;
+    ACE_TCHAR **x {};
     ACE_TCHAR const *d {};
-    ACE_Unbounded_Queue_Iterator<void *> iter (this->queue_);
+    ACE_Unbounded_Queue_Iterator<ACE_TCHAR *> iter (this->queue_);
 
     while (iter.next (x))
       {
-        d = (const ACE_TCHAR *) *x;
+        d = *x;
         if (ACE_OS::strcmp (d, s) == 0)
         {
           break;
@@ -45,15 +47,16 @@ public:
 
     if (d == nullptr)
       {
-        d = ACE_OS::strdup (s);
-        this->queue_.enqueue_tail ((void *) d);
+        ACE_TCHAR * const duplicate_string = ACE_OS::strdup (s);
+        this->queue_.enqueue_tail (duplicate_string);
+        d = duplicate_string;
       }
 
     return d;
   }
 
 private:
-  ACE_Unbounded_Queue<void *> queue_;
+  ACE_Unbounded_Queue<ACE_TCHAR *> queue_;
 };
 
 /// Implementation of JAWS_Config_File.
@@ -61,7 +64,7 @@ private:
 class JAWS_Config_File_Impl
 {
 public:
-  JAWS_Config_File_Impl (ACE_TCHAR const *config_file);
+  explicit JAWS_Config_File_Impl (ACE_TCHAR const *config_file);
   ~JAWS_Config_File_Impl ();
   int find (ACE_TCHAR const *key, ACE_TCHAR const *&value);
 
@@ -73,27 +76,20 @@ public:
 
 private:
   ACE_FILE_Addr faddr_;
-  JAWS_strings *strings_;
-  JAWS_Symbol_Table *symbols_;
+  std::unique_ptr<JAWS_strings> strings_;
+  std::unique_ptr<JAWS_Symbol_Table> symbols_;
 };
 
 JAWS_Config_File_Impl::JAWS_Config_File_Impl (ACE_TCHAR const *config_file)
   : faddr_ (config_file)
-  , strings_ (0)
-  , symbols_ (0)
+  , strings_ (std::make_unique<JAWS_strings> ())
+  , symbols_ (std::make_unique<JAWS_Symbol_Table> (
+      JAWS_CONFIG_FILE_SYMBOL_TABLE_SIZE))
 {
-  this->strings_ = new JAWS_strings;
-  this->symbols_ = new JAWS_Symbol_Table (JAWS_CONFIG_FILE_SYMBOL_TABLE_SIZE);
   this->parse_file ();
 }
 
-JAWS_Config_File_Impl::~JAWS_Config_File_Impl ()
-{
-  delete this->symbols_;
-  this->symbols_ = 0;
-  delete this->strings_;
-  this->strings_ = 0;
-}
+JAWS_Config_File_Impl::~JAWS_Config_File_Impl () = default;
 
 int
 JAWS_Config_File_Impl::find (ACE_TCHAR const *key, ACE_TCHAR const *&value)
@@ -123,7 +119,7 @@ JAWS_Config_File_Impl::parse_file ()
   ssize_t count = 0;
   ACE_TCHAR const *sym_name;
   ACE_TCHAR const *sym_value;
-  int last_line_was_read = 0;
+  bool last_line_was_read = false;
   ACE_TCHAR *end_of_current_line {};
   ACE_TCHAR *p {};
 
@@ -147,7 +143,7 @@ JAWS_Config_File_Impl::parse_file ()
                     {
                       break;
                     }
-                  p++;
+                  ++p;
                 }
 
               if (p == buffer.wr_ptr ())
@@ -165,7 +161,7 @@ JAWS_Config_File_Impl::parse_file ()
                   buffer.wr_ptr (1);
                 }
 
-              last_line_was_read = 1;
+              last_line_was_read = true;
             }
 
           buffer.wr_ptr ()[0] = '\0';
@@ -176,7 +172,7 @@ JAWS_Config_File_Impl::parse_file ()
           end_of_current_line = buffer.rd_ptr ();
           while (*end_of_current_line != '\n')
             {
-              end_of_current_line++;
+              ++end_of_current_line;
             }
         }
 
@@ -192,14 +188,14 @@ JAWS_Config_File_Impl::parse_file ()
           ACE_TCHAR *value {};
 
           name = line.rd_ptr ();
-          for (p = name; *p != '\0'; p++)
+          for (p = name; *p != '\0'; ++p)
             {
               if (*p == '=')
                 {
                   line.rd_ptr (p + 1);
                   while (p != name && (p[-1] == ' ' || p[-1] == '\t'))
                     {
-                      p--;
+                      --p;
                     }
                   *p = '\0';
                 }
@@ -210,12 +206,12 @@ JAWS_Config_File_Impl::parse_file ()
               value = line.rd_ptr ();
               while (*value == ' ' || *value == '\t')
                 {
-                  value++;
+                  ++value;
                 }
               p = line.wr_ptr ();
               while (p != value && (p[-1] == ' ' || p[-1] == '\t'))
                 {
-                  p--;
+                  --p;
                 }
               *p = '\0';
 
@@ -250,7 +246,7 @@ JAWS_Config_File_Impl::parse_file ()
       p = line.wr_ptr ();
       while (p != line.rd_ptr () && (p[-1] == ' ' || p[-1] == '\t'))
         {
-          p--;
+          --p;
         }
       line.wr_ptr (p);
       line.wr_ptr ()[0] = '\0';
@@ -264,10 +260,9 @@ JAWS_Config_File_Impl::parse_file ()
 void
 JAWS_Config_File_Impl::reset ()
 {
-  delete this->symbols_;
-  delete this->strings_;
-  this->strings_ = new JAWS_strings;
-  this->symbols_ = new JAWS_Symbol_Table (JAWS_CONFIG_FILE_SYMBOL_TABLE_SIZE);
+  this->strings_ = std::make_unique<JAWS_strings> ();
+  this->symbols_ = std::make_unique<JAWS_Symbol_Table> (
+    JAWS_CONFIG_FILE_SYMBOL_TABLE_SIZE);
   this->parse_file ();
 }
 
@@ -289,12 +284,12 @@ JAWS_Config_File_Impl::dump ()
 JAWS_Config_File::JAWS_Config_File (ACE_TCHAR const *config_file,
                                     ACE_TCHAR const *config_dir)
 {
-  ACE_TCHAR filename[MAXPATHLEN];
-  ACE_OS::strcpy (filename, config_dir);
-  ACE_OS::strcat (filename, config_file);
-
-  this->impl_ = new JAWS_Config_File_Impl (filename);
+  ACE_TString filename (config_dir);
+  filename += config_file;
+  this->impl_ = std::make_unique<JAWS_Config_File_Impl> (filename.c_str ());
 }
+
+JAWS_Config_File::~JAWS_Config_File () = default;
 
 int
 JAWS_Config_File::find (ACE_TCHAR const *key, ACE_TCHAR const *&value)

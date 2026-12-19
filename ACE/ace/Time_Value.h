@@ -22,7 +22,7 @@
 // Define some helpful constants.
 // Not type-safe, and signed.  For backward compatibility.
 #define ACE_ONE_SECOND_IN_MSECS 1000L
-suseconds_t const ACE_ONE_SECOND_IN_USECS = 1000000;
+inline constexpr suseconds_t ACE_ONE_SECOND_IN_USECS = 1000000;
 #define ACE_ONE_SECOND_IN_NSECS 1000000000L
 
 // needed for ACE_UINT64
@@ -115,8 +115,8 @@ public:
     using std::chrono::microseconds;
     using std::chrono::duration_cast;
 
-    auto const sec = duration_cast<seconds> (duration);
-    auto const usec = duration_cast<microseconds> (duration - sec);
+    seconds const sec = duration_cast<seconds> (duration);
+    microseconds const usec = duration_cast<microseconds> (duration - sec);
     this->set (ACE_Utils::truncate_cast<time_t> (sec.count ()), ACE_Utils::truncate_cast<suseconds_t> (usec.count ()));
   }
 
@@ -443,10 +443,10 @@ private:
   struct {
     time_t tv_sec;
     suseconds_t tv_usec;
-  } tv_;
-  // Must be mutable as the zero and max static members are const, but are modified
-  // in the timeval operations, having it not mutable will cause an access violation
-  // with some compilers as they put these in the const section.
+  } tv_ {};
+  /// Must be mutable as the zero and max static members are const, but are
+  /// modified in the timeval operations. Without mutable, some compilers place
+  /// these in the const section and cause an access violation.
   mutable timeval ext_tv_ {};
 #else
   timeval tv_ {};

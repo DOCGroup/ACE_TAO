@@ -186,10 +186,10 @@ Events::on_event_received ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   "event count = #%d\n",
-                  this->result_count_.value ()));
+                  this->result_count_.load ()));
     }
 
-  if (this->result_count_ == 2 * this->event_count_)
+  if (this->result_count_.load () == 2 * this->event_count_)
     {
       this->end_test ();
     }
@@ -232,7 +232,7 @@ Events::run_test ()
 
   CORBA::Short prio = CosNotification::LowestPriority;
 
-  for (int i = 0; i < this->event_count_; ++i)
+  for (int i {}; i < this->event_count_; ++i)
     {
       event.filterable_data[0].value <<= (CORBA::Long)i;
 
@@ -258,7 +258,7 @@ Events::check_results ()
   // Destroy the channel.
   this->ec_->destroy ();
 
-  if (this->result_count_ == 2 * this->event_count_)
+  if (this->result_count_.load () == 2 * this->event_count_)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Events test success\n"));

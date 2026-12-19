@@ -1,9 +1,9 @@
 #include "orbsvcs/SSLIOP/SSLIOP_Profile.h"
 #include "orbsvcs/SSLIOP/ssl_endpointsC.h"
 #include "tao/CDR.h"
+
 #include <cstring>
 #include <memory>
-#include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -16,8 +16,7 @@ TAO_SSLIOP_Profile::TAO_SSLIOP_Profile (ACE_INET_Addr const & addr,
                       object_key,
                       version,
                       orb_core),
-  ssl_endpoint_ (ssl_component, nullptr),
-  ssl_only_ (0)
+  ssl_endpoint_ (ssl_component, nullptr)
 {
   this->ssl_endpoint_.iiop_endpoint (std::addressof (this->endpoint_), true);
 }
@@ -35,8 +34,7 @@ TAO_SSLIOP_Profile::TAO_SSLIOP_Profile (char const * host,
                       addr,
                       version,
                       orb_core),
-  ssl_endpoint_ (ssl_component, nullptr),
-  ssl_only_ (0)
+  ssl_endpoint_ (ssl_component, nullptr)
 {
   this->ssl_endpoint_.iiop_endpoint (std::addressof (this->endpoint_), true);
 }
@@ -44,13 +42,12 @@ TAO_SSLIOP_Profile::TAO_SSLIOP_Profile (char const * host,
 TAO_SSLIOP_Profile::TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core,
                                ::SSLIOP::SSL const * ssl_component)
   : TAO_IIOP_Profile (orb_core),
-    ssl_endpoint_ (ssl_component, nullptr),
-    ssl_only_ (0)
+    ssl_endpoint_ (ssl_component, nullptr)
 {
   this->ssl_endpoint_.iiop_endpoint (std::addressof (this->endpoint_), true);
 }
 
-TAO_SSLIOP_Profile::TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core, int ssl_only)
+TAO_SSLIOP_Profile::TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core, bool ssl_only)
   : TAO_IIOP_Profile (orb_core),
     ssl_endpoint_ (nullptr, nullptr),
     ssl_only_ (ssl_only)
@@ -88,7 +85,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
 
   // Attempt to decode SSLIOP::SSL tagged component.  It may not be
   // there if we are dealing with pure IIOP profile.
-  int ssl_component_found = 0;
+  bool ssl_component_found {};
   IOP::TaggedComponent component;
   component.tag = ::SSLIOP::TAG_SSL_SEC_TRANS;
 
@@ -97,7 +94,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
       TAO_InputCDR cdr_component (reinterpret_cast<char const *> (component.component_data.get_buffer ()),
                                   component.component_data.length ());
       CORBA::Boolean byte_order {};
-      if ((cdr_component >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      if (!(cdr_component >> ACE_InputCDR::to_boolean (byte_order)))
       {
         return -1;
       }
@@ -105,7 +102,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
 
       if (cdr_component >> this->ssl_endpoint_.ssl_component_)
       {
-        ssl_component_found = 1;
+        ssl_component_found = true;
       }
       else
       {
@@ -146,7 +143,7 @@ TAO_SSLIOP_Profile::decode (TAO_InputCDR & cdr)
           // make iiop endpoints accessable and usable. Since we've
           // already got one ssliop endpoint, only add the extra
           // endpoints (count_ - 1).
-          for (size_t i = 0;
+          for (size_t i {};
                i < this->count_ -1;
                ++i)
             {
@@ -184,7 +181,7 @@ TAO_SSLIOP_Profile::do_is_equivalent (TAO_Profile const * other_profile)
   // Make sure we have a TAO_SSLIOP_Profile.
   if (op == nullptr)
   {
-    return 0;
+    return false;
   }
 
   // Now verify TAO_SSLIOP_Endpoint equivalence.
@@ -199,11 +196,11 @@ TAO_SSLIOP_Profile::do_is_equivalent (TAO_Profile const * other_profile)
       }
       else
       {
-        return 0;
+        return false;
       }
     }
 
-  return 1;
+  return true;
 }
 
 TAO_Endpoint*
@@ -243,7 +240,7 @@ TAO_SSLIOP_Profile::encode_endpoints ()
       endpoints.length (this->count_ - 1);
 
       TAO_SSLIOP_Endpoint const *endpoint = this->ssl_endpoint_.next_;
-      for (CORBA::ULong i = 0; i < this->count_ - 1; ++i)
+      for (CORBA::ULong i {}; i < this->count_ - 1; ++i)
         {
           endpoints[i] = endpoint->ssl_component ();
           endpoint = endpoint->next_;
@@ -251,9 +248,8 @@ TAO_SSLIOP_Profile::encode_endpoints ()
 
       // Encode the data structure.
       TAO_OutputCDR out_cdr;
-      if (((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER))
-           == 0)
-          || (out_cdr << endpoints) == 0)
+      if (!(out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER))
+          || !(out_cdr << endpoints))
       {
         return -1;
       }
@@ -300,7 +296,7 @@ TAO_SSLIOP_Profile::decode_tagged_endpoints ()
 
       // Extract the Byte Order.
       CORBA::Boolean byte_order;
-      if ((in_cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+      if (!(in_cdr >> ACE_InputCDR::to_boolean (byte_order)))
       {
         return -1;
       }
@@ -308,7 +304,7 @@ TAO_SSLIOP_Profile::decode_tagged_endpoints ()
 
       // Extract endpoints sequence.
       TAO_SSLEndpointSequence endpoints;
-      if ((in_cdr >> endpoints) == 0)
+      if (!(in_cdr >> endpoints))
       {
         return -1;
       }

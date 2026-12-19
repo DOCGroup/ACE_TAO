@@ -7,10 +7,10 @@
 #include "ace/Log_Msg.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_sys_socket.h"
+#include <memory>
 
-const ssize_t Send_Size = 4*1024;
+constexpr ssize_t Send_Size = 4 * 1024;
 constexpr size_t Loops = 10;
-const size_t Total_Size = Send_Size * Loops;
 ACE_TCHAR const * remote_host {};
 ACE_TCHAR const * config_file {};
 unsigned remote_port = 8088;
@@ -94,7 +94,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            ACE::HTBP::Session::next_session_id(),
                            &proxy);
 
-  ACE::HTBP::Stream *stream = new ACE::HTBP::Stream(&session);
+  std::unique_ptr<ACE::HTBP::Stream> stream =
+    std::make_unique<ACE::HTBP::Stream> (&session);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P|%t) Client: ")
               ACE_TEXT("Sending message\n")));
@@ -109,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         n += stream->send (buffer+n,Send_Size);
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT("(%P|%t) Client: ")
-                    ACE_TEXT("Sending %d of %d\n"),
+                    ACE_TEXT("Sending %b of %b\n"),
                     n, Send_Size));
       }
     if (n == -1 && errno != 0)
@@ -122,7 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT("(%P|%t) Client: ")
-                ACE_TEXT("In round %d, send returned %d\n"),
+                ACE_TEXT("In round %B, send returned %b\n"),
                 i, n));
   }
 
@@ -146,7 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P|%t) Client: ")
-              ACE_TEXT("received %d, %s\n"),
+              ACE_TEXT("received %b, %s\n"),
               n,buffer));
   return 0;
 }

@@ -1,10 +1,11 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/CosEvent/CEC_DynamicImplementation.h"
 #include "tao/DynamicInterface/Request.h"
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
 #include "tao/debug.h"
 #include "orbsvcs/CosEvent/CEC_TypedEvent.h"
+
+#include <cstring>
 
 #if !defined(__ACE_INLINE__)
 #include "orbsvcs/CosEvent/CEC_DynamicImplementation.inl"
@@ -94,7 +95,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
   if (TAO_debug_level >= 10)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("***** TAO_CEC_DynamicImplementationServer::is_a called with value %s *****\n"),
+                  ACE_TEXT ("***** TAO_CEC_DynamicImplementationServer::is_a called with value %C *****\n"),
                   value));
     }
 
@@ -104,10 +105,10 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
   if (TAO_debug_level >= 10)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("***** is_a using Server's RepositoryId %s *****\n"),
+                  ACE_TEXT ("***** is_a using Server's RepositoryId %C *****\n"),
                   this->repository_id_));
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("***** is_a using base interface %s *****\n"),
+                  ACE_TEXT ("***** is_a using base interface %C *****\n"),
                   object_id));
     }
 
@@ -115,12 +116,12 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
   if (std::strcmp (value, this->repository_id_) == 0
       || std::strcmp (value, object_id) == 0)
     {
-      result = 1;
+      result = true;
     }
   else
     {
-      CORBA::ULong num = this->typed_event_channel_->number_of_base_interfaces ();
-      for (CORBA::ULong base=0; base<num; base++)
+      CORBA::ULong const num = this->typed_event_channel_->number_of_base_interfaces ();
+      for (CORBA::ULong base {}; base < num; ++base)
         {
           if (TAO_debug_level >= 10)
             {
@@ -131,7 +132,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
 
           if (std::strcmp (value, this->typed_event_channel_->base_interfaces (base) ) == 0)
             {
-              result = 1;
+              result = true;
             }
         }
     }
@@ -144,7 +145,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
     }
 
   CORBA::Any result_any;
-  CORBA::Any::from_boolean from_boolean (result);
+  CORBA::Any::from_boolean const from_boolean (result);
   result_any <<= from_boolean;
 
   request->set_result (result_any);

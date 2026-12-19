@@ -35,11 +35,12 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
 {
   TAO_RT_Info_Ex ();
 
-  TAO_RT_Info_Ex (RtecScheduler::RT_Info const &);
-  // Constructor from an RT_Info
-  // (also serves as a copy constructor).
-  virtual ~TAO_RT_Info_Ex ();
+  /// Constructs from an RT_Info and also serves as a copy constructor.
+  explicit TAO_RT_Info_Ex (RtecScheduler::RT_Info const &);
 
+  virtual ~TAO_RT_Info_Ex () = default;
+
+  /// Assigns from an RT_Info.
   void operator = (RtecScheduler::RT_Info const &);
 
   /// Resets output data members to initial values and removes tuples
@@ -50,7 +51,7 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
   virtual void enabled_state (RtecScheduler::RT_Info_Enabled_Type_t);
 
   /// Returns the info's enable state.
-  virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state ();
+  virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state () const;
 };
 
 /**
@@ -66,21 +67,21 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
 struct TAO_RTSched_Export TAO_RT_Info_Tuple
   : public TAO_RT_Info_Ex
 {
-  TAO_RT_Info_Tuple ();
-  TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &);
-  // Constructor from an RT_Info.
-  // (also serves as a copy constructor).
+  TAO_RT_Info_Tuple () = default;
+
+  /// Constructs from an RT_Info and also serves as a copy constructor.
+  explicit TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &);
+
   ~TAO_RT_Info_Tuple () override;
 
   /// Assigns from an RT_Info.
   void operator = (RtecScheduler::RT_Info const &);
-  // Assignment operator with an RT_Info on the RHS.
 
-  bool operator < (TAO_RT_Info_Tuple const &t);
-  // Less-than comparison operator: orders tuples by ascending rate (descending period).
+  /// Orders tuples by ascending rate (descending period).
+  bool operator < (TAO_RT_Info_Tuple const &t) const;
 
+  /// Index of the tuple in the operation's ordered available rates.
   u_long rate_index {};
-  // Index of the tuple in the operation's ordered available rates
 };
 
 /**
@@ -102,7 +103,8 @@ public:
 
   enum Tuple_Type {ORIGINAL = 0x01UL, PROPAGATED = 0x02UL};
 
-  TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info);
+  explicit TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info);
+
   ~TAO_Reconfig_Scheduler_Entry ();
   TAO_Reconfig_Scheduler_Entry (TAO_Reconfig_Scheduler_Entry const &) = delete;
   TAO_Reconfig_Scheduler_Entry (TAO_Reconfig_Scheduler_Entry &&) = delete;
@@ -175,27 +177,27 @@ public:
 
   /// Accessor for flag indicating whether node is a thread
   /// delineator.
-  int is_thread_delineator () const;
+  bool is_thread_delineator () const;
 
   /// Mutator for flag indicating whether node is a thread
   /// delineator.
-  void is_thread_delineator (int i);
+  void is_thread_delineator (bool value);
 
   /// Accessor for flag indicating whether node has unresolved remote
   /// dependencies.
-  int has_unresolved_remote_dependencies () const;
+  bool has_unresolved_remote_dependencies () const;
 
   /// Mutator for flag indicating whether node has unresolved remote
   /// dependencies.
-  void has_unresolved_remote_dependencies (int i);
+  void has_unresolved_remote_dependencies (bool value);
 
   /// Accessor for flag indicating whether node has unresolved local
   /// dependencies.
-  int has_unresolved_local_dependencies () const;
+  bool has_unresolved_local_dependencies () const;
 
   /// Mutator for flag indicating whether node has unresolved local
   /// dependencies.
-  void has_unresolved_local_dependencies (int i);
+  void has_unresolved_local_dependencies (bool value);
 
   /**
    * Accessor for effective execution time of the corresponding
@@ -303,33 +305,33 @@ private:
   TAO_RT_Info_Ex *actual_rt_info_;
 
   /// Forward depth-first-search status of the entry.
-  DFS_Status fwd_dfs_status_;
+  DFS_Status fwd_dfs_status_ {NOT_VISITED};
 
   /// Reverse depth-first-search status of the entry.
-  DFS_Status rev_dfs_status_;
+  DFS_Status rev_dfs_status_ {NOT_VISITED};
 
   /// Forward depth-first-search discovery order of the entry.
-  long fwd_discovered_;
+  long fwd_discovered_ {-1};
 
   /// Reverse depth-first-search discovery order of the entry.
-  long rev_discovered_;
+  long rev_discovered_ {-1};
 
   /// Forward depth-first-search completion order of the entry.
-  long fwd_finished_;
+  long fwd_finished_ {-1};
 
   /// Reverse depth-first-search completion order of the entry.
-  long rev_finished_;
+  long rev_finished_ {-1};
 
   /// Flag identifying threads in the call graph.
-  int is_thread_delineator_;
+  bool is_thread_delineator_ {};
 
   /// Flag indicating whether or not there are unresolved remote
   /// dependencies in the entry's dependency call chain.
-  int has_unresolved_remote_dependencies_;
+  bool has_unresolved_remote_dependencies_ {};
 
   /// Flag indicating whether or not there are unresolved local
   /// dependencies in the entry's dependency call chain.
-  int has_unresolved_local_dependencies_;
+  bool has_unresolved_local_dependencies_ {};
 
   /// Effective execution time for corresponding RT_Info and its
   /// disjunctively executed dependants.
@@ -403,8 +405,9 @@ class TAO_RTSched_Export TAO_RSE_Reset_Visitor :
   public TAO_Reconfig_Sched_Entry_Visitor
 {
 public:
-  TAO_RSE_Reset_Visitor ();
-  ~TAO_RSE_Reset_Visitor () override {}
+  TAO_RSE_Reset_Visitor () = default;
+
+  ~TAO_RSE_Reset_Visitor () override = default;
 
   /// Resets the fields in the entry to pre-DFS traversal states.
   /// Returns 0 on success and -1 on error.
@@ -452,12 +455,12 @@ public:
   static int comp_entry_finish_times (void const *first, void const *second);
 
   /// Determines whether or not an entry is critical, based on
-  /// operation characteristics.  returns 1 if critical, 0 if not
-  static int is_critical (TAO_Reconfig_Scheduler_Entry &rse);
+  /// operation characteristics.
+  static bool is_critical (TAO_Reconfig_Scheduler_Entry &rse);
 
   /// Determines whether or not a tuple is critical, based on operation
-  /// characteristics.  returns 1 if critical, 0 if not
-  static int is_critical (TAO_RT_Info_Tuple &t);
+  /// characteristics.
+  static bool is_critical (TAO_RT_Info_Tuple &t);
 
   /// Compares two entries by subpriority alone.  Returns -1 if the
   /// first one is higher, 0 if they're the same, and 1 if the second one is higher.

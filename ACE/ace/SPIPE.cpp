@@ -16,10 +16,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_SPIPE)
 
 // This is the do-nothing constructor.
 
-ACE_SPIPE::ACE_SPIPE ()
-{
-  // ACE_TRACE ("ACE_SPIPE::ACE_SPIPE");
-}
+ACE_SPIPE::ACE_SPIPE () = default;
 
 void
 ACE_SPIPE::dump () const

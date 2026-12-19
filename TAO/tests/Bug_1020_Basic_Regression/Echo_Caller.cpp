@@ -26,5 +26,5 @@ void
 Echo_Caller::shutdown ()
 {
   ACE_DEBUG ((LM_DEBUG, "Server received shutdown message\n"));
-  orb_->shutdown(0);
+  this->orb_->shutdown (false);
 }

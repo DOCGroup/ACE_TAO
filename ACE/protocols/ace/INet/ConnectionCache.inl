@@ -20,7 +20,8 @@ namespace ACE
     ACE_INLINE
     bool ConnectionCacheKey::operator == (ConnectionCacheKey const& cachekey) const
       {
-        return this->key_ ? (this->key () == cachekey.key ()) : !cachekey.key_;
+        return this->key_ == nullptr ? cachekey.key_ == nullptr :
+          cachekey.key_ != nullptr && this->key () == cachekey.key ();
       }
 
     ACE_INLINE

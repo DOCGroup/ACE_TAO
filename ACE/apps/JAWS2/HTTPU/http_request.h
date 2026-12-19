@@ -29,7 +29,6 @@ public:
 
   /// Return the parsed request line.
   Parse_HTTP_Request const *request_line () const;
-  // Returns the parsed request line.
 
   /// Return the parsed URL.
   HTTP_Parse_URL *url ();
@@ -45,7 +44,6 @@ private:
   Parse_HTTP_Request request_;
   HTTP_Parse_URL url_;
 };
-
 #if defined (ACE_HAS_INLINED_OSCALLS)
 #   if defined (ACE_INLINE)
 #     undef ACE_INLINE

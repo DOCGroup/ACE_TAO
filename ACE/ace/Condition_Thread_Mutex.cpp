@@ -12,6 +12,7 @@
 #endif /* __ACE_INLINE__ */
 
 #include "ace/Log_Category.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -38,8 +39,7 @@ ACE_Condition<ACE_Thread_Mutex>::dump () const
 ACE_Condition<ACE_Thread_Mutex>::ACE_Condition (ACE_Thread_Mutex &m,
                                                 ACE_TCHAR const *name,
                                                 void *arg)
-  : mutex_ (m),
-    removed_ (false)
+  : mutex_ (m)
 {
 // ACE_TRACE ("ACE_Condition<ACE_Thread_Mutex>::ACE_Condition<ACE_Thread_Mutex>");
   if (ACE_OS::cond_init (std::addressof (this->cond_),
@@ -48,8 +48,8 @@ ACE_Condition<ACE_Thread_Mutex>::ACE_Condition (ACE_Thread_Mutex &m,
                          arg) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Condition<ACE_Thread_Mutex>::ACE_Condition<ACE_Thread_Mutex>")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Condition<ACE_Thread_Mutex>::ACE_Condition<ACE_Thread_Mutex>")));
     }
 }
 
@@ -57,8 +57,7 @@ ACE_Condition<ACE_Thread_Mutex>::ACE_Condition (ACE_Thread_Mutex &m,
                                                 ACE_Condition_Attributes const &attributes,
                                                 ACE_TCHAR const *name,
                                                 void *arg)
-  : mutex_ (m),
-    removed_ (false)
+  : mutex_ (m)
 {
 // ACE_TRACE ("ACE_Condition<ACE_Thread_Mutex>::ACE_Condition<ACE_Thread_Mutex>");
   if (ACE_OS::cond_init (std::addressof (this->cond_),
@@ -66,7 +65,7 @@ ACE_Condition<ACE_Thread_Mutex>::ACE_Condition (ACE_Thread_Mutex &m,
                          name, arg) != 0)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Condition<ACE_Thread_Mutex>::ACE_Condition<ACE_Thread_Mutex>")));
+                     ACE_TEXT ("ACE_Condition<ACE_Thread_Mutex>::ACE_Condition<ACE_Thread_Mutex>")));
     }
 }
 

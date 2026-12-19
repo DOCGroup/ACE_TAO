@@ -1,14 +1,19 @@
 #define  ACE_BUILD_SVC_DLL
-#include "ace/Log_Msg.h"
 #include "Adaptive_Lock_Performance_Test_Base.h"
 #include "ace/Semaphore.h"
 #include "ace/Lock_Adapter_T.h"
 
 #if defined (ACE_HAS_THREADS)
+#include <memory>
 
 class ACE_Svc_Export Adaptive_Sema_Test : public Adaptive_Lock_Performance_Test_Base
 {
 public:
+  Adaptive_Sema_Test () = default;
+  Adaptive_Sema_Test (Adaptive_Sema_Test const &) = delete;
+  Adaptive_Sema_Test (Adaptive_Sema_Test &&) = delete;
+  Adaptive_Sema_Test &operator= (Adaptive_Sema_Test const &) = delete;
+  Adaptive_Sema_Test &operator= (Adaptive_Sema_Test &&) = delete;
   int init (int, ACE_TCHAR *[]) override;
 
 private:
@@ -25,7 +30,7 @@ Adaptive_Sema_Test::init (int, ACE_TCHAR *[])
                   ACE_Lock_Adapter<ACE_Semaphore> (Adaptive_Sema_Test::sema),
                   -1);
 
-  return this->set_lock (lock);
+  return this->set_lock (std::unique_ptr<ACE_Lock> {lock});
 }
 
 ACE_SVC_FACTORY_DECLARE (Adaptive_Sema_Test)

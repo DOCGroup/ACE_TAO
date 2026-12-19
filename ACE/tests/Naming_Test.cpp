@@ -9,15 +9,16 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "randomize.h"
 #include "ace/Lib_Find.h"
 #include "ace/SString.h"
 #include "ace/Naming_Context.h"
 #include "ace/Profile_Timer.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <cstring>
+#include <iterator>
 
 #if !defined ACE_LACKS_FCNTL || defined ACE_WIN32
 
@@ -55,19 +56,19 @@ test_bind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the binds
-  for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
+  for (int const name_number : array)
     {
-      ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", array[i]);
+      ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", name_number);
       ACE_NS_WString const w_name (name);
 
-      ACE_OS::snprintf (value, BUFSIZ, "%s%d", "value", array[i]);
+      ACE_OS::snprintf (value, BUFSIZ, "%s%d", "value", name_number);
       ACE_NS_WString const w_value (value);
 
-      ACE_OS::snprintf (type, BUFSIZ, "%s%d", "type", array [i]);
+      ACE_OS::snprintf (type, BUFSIZ, "%s%d", "type", name_number);
       int const bind_result = ns_context.bind (w_name, w_value, type);
       ACE_TEST_ASSERT (bind_result != -1);
     }
@@ -82,7 +83,7 @@ test_find_failure (ACE_Naming_Context &ns_context)
   char *l_type {};
 
   // Do the finds.
-  for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
+  for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; ++i)
     {
       int const resolve = ns_context.resolve (w_name, w_value, l_type);
       ACE_TEST_ASSERT (resolve == -1);
@@ -94,19 +95,19 @@ test_rebind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the rebinds
-  for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
+  for (int const name_number : array)
     {
-      ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", array[i]);
+      ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", name_number);
       ACE_NS_WString const w_name (name);
 
-      ACE_OS::snprintf (value, BUFSIZ, "%s%d", "value", -array[i]);
+      ACE_OS::snprintf (value, BUFSIZ, "%s%d", "value", -name_number);
       ACE_NS_WString const w_value (value);
 
-      ACE_OS::snprintf (type, BUFSIZ, "%s%d", "type", -array[i]);
+      ACE_OS::snprintf (type, BUFSIZ, "%s%d", "type", -name_number);
       int const rebind = ns_context.rebind (w_name, w_value, type);
       ACE_TEST_ASSERT (rebind != -1);
     }
@@ -117,13 +118,13 @@ test_unbind (ACE_Naming_Context &ns_context)
 {
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the unbinds
-  for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
+  for (int const name_number : array)
     {
-      ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", array[i]);
+      ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", name_number);
       ACE_NS_WString const w_name (name);
       int const unbind = ns_context.unbind (w_name);
       ACE_TEST_ASSERT (unbind != -1);
@@ -138,24 +139,24 @@ test_find (ACE_Naming_Context &ns_context, int sign, int result)
 
   int array [ACE_NS_MAX_ENTRIES];
 
-  initialize_array (array, sizeof (array) / sizeof (array[0]));
-  randomize (array, sizeof (array) / sizeof (array[0]));
+  initialize_array (array, std::size (array));
+  randomize (array, std::size (array));
 
   // do the finds
-  for (size_t i = 0; i < ACE_NS_MAX_ENTRIES; i++)
+  for (int const name_number : array)
     {
       if (sign == 1)
         {
-          ACE_OS::snprintf (temp_val, BUFSIZ, "%s%d", "value", array[i]);
-          ACE_OS::snprintf (temp_type, BUFSIZ, "%s%d", "type", array[i]);
+          ACE_OS::snprintf (temp_val, BUFSIZ, "%s%d", "value", name_number);
+          ACE_OS::snprintf (temp_type, BUFSIZ, "%s%d", "type", name_number);
         }
       else
         {
-          ACE_OS::snprintf (temp_val, BUFSIZ, "%s%d", "value", -array[i]);
-          ACE_OS::snprintf (temp_type, BUFSIZ, "%s%d", "type", -array[i]);
+          ACE_OS::snprintf (temp_val, BUFSIZ, "%s%d", "value", -name_number);
+          ACE_OS::snprintf (temp_type, BUFSIZ, "%s%d", "type", -name_number);
         }
 
-      ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", array[i]);
+      ACE_OS::snprintf (name, BUFSIZ, "%s%d", "name", name_number);
 
       ACE_NS_WString const w_name (name);
       ACE_NS_WString w_value;
@@ -230,16 +231,14 @@ run_main (int argc, ACE_TCHAR *argv[])
 # if defined (ACE_LINUX) && defined (__x86_64__)
   name_options->base_address ((char*)0x3c00000000);
 # endif
-  bool unicode = false;
-# if (defined (ACE_WIN32) && defined (ACE_USES_WCHAR))
-  unicode = true;
-# endif /* ACE_WIN32 && ACE_USES_WCHAR */
-  if (unicode && name_options->use_registry () == 1)
+# if defined (ACE_WIN32) && defined (ACE_USES_WCHAR)
+  if (name_options->use_registry ())
     {
       name_options->namespace_dir (ACE_TEXT ("Software\\ACE\\Name Service"));
       name_options->database (ACE_TEXT ("Version 1"));
     }
   else
+# endif
     {
       ACE_TCHAR const * pname = ACE::basename (name_options->process_name (),
                                               ACE_DIRECTORY_SEPARATOR_CHAR);

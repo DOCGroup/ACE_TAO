@@ -20,6 +20,13 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/SString.h"
+#include <type_traits>
+#include <utility>
+#include <cerrno>
+#include <iterator>
+
+static_assert (!std::is_copy_constructible_v<ACE_Dirent>, "Directory streams cannot be copied");
+static_assert (!std::is_copy_assignable_v<ACE_Dirent>, "Directory streams cannot be copied");
 
 #if defined (ACE_HAS_TCHAR_DIRENT)
 #  define TEST_ENTRY ACE_TEXT ("run_test.lst")
@@ -52,6 +59,14 @@ comparator (ACE_DIRENT const **d1, ACE_DIRENT const **d2)
 static int
 dirent_selector_test ()
 {
+#if !defined (ACE_HAS_SCANDIR)
+  errno = 0;
+  if (ACE_OS::scandir_emulation (TestDir.c_str (), nullptr, nullptr, nullptr) != -1
+      || errno != EINVAL)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("scandir accepted a null output pointer\n")), -1);
+    }
+#endif
   int n;
   int error = 0;
   ACE_TCHAR const *test_dir = TestDir.c_str ();
@@ -78,6 +93,11 @@ dirent_selector_test ()
       error = 1;
     }
 
+  if (sds.open (test_dir, selector, comparator) != 1 || sds.length () != 1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not reopen selected directory\n")), -1);
+    }
+
   for (n = 0; n < sds.length (); ++n)
     {
 #if defined (ACE_HAS_TCHAR_DIRENT)
@@ -100,6 +120,11 @@ dirent_selector_test ()
                   ACE_TEXT ("after selecting, %p\n"),
                   ACE_TEXT ("close")));
       error = 1;
+    }
+
+  if (sds.close () != 0 || sds.length () != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Repeated selector close failed\n")), -1);
     }
 
   ACE_Dirent_Selector ds;
@@ -157,15 +182,32 @@ dirent_test ()
 {
   ACE_Dirent dir;
 
-   if (dir.open (TestDir.c_str ()) == -1)
-     {
-       ACE_ERROR_RETURN
-         ((LM_ERROR, ACE_TEXT ("open of dir %s failed\n"), TestDir.c_str()), -1);
-     }
+  if (dir.open (TestDir.c_str ()) == -1)
+    {
+      ACE_ERROR_RETURN
+        ((LM_ERROR, ACE_TEXT ("open of dir %s failed\n"), TestDir.c_str()), -1);
+    }
 
-  for (ACE_DIRENT *directory = nullptr;
+  ACE_Dirent moved (std::move (dir));
+  if (dir.read () != nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Moved-from directory remains open\n")), -1);
+    }
+  if (dir.open (TestDir.c_str ()) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not reopen directory for move assignment\n")), -1);
+    }
+  dir = std::move (moved);
+  if (moved.read () != nullptr)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Move-assigned directory remains open\n")), -1);
+    }
+  ACE_Dirent &same_dir = dir;
+  dir = std::move (same_dir);
+
+  for (ACE_DIRENT *directory {};
        (directory = dir.read ()) != nullptr;
-       entrycount++)
+       ++entrycount)
     {
 #if defined (ACE_HAS_TCHAR_DIRENT)
       ACE_DEBUG ((LM_DEBUG,
@@ -219,11 +261,11 @@ dirent_count (ACE_TCHAR const *dir_path,
 #endif /* !ACE_LACKS_CHDIR */
 
   ACE_Dirent dir;
-   if (dir.open (ACE_TEXT (".")) == -1)
-     {
-       ACE_ERROR_RETURN
-         ((LM_ERROR, ACE_TEXT ("open of dir . failed\n")), -1);
-     }
+  if (dir.open (ACE_TEXT (".")) == -1)
+    {
+      ACE_ERROR_RETURN
+        ((LM_ERROR, ACE_TEXT ("open of dir . failed\n")), -1);
+    }
 
   // Since the dir struct d_name type changes depending on the setting
   // of ACE_LACKS_STRUCT_DIR, copy each name into a neutral format
@@ -236,18 +278,20 @@ dirent_count (ACE_TCHAR const *dir_path,
   for (ACE_DIRENT *directory; (directory = dir.read ()) != nullptr;)
     {
       // Skip the ".." and "." files.
-      if (ACE::isdotdir(directory->d_name) == true)
+      if (ACE::isdotdir(directory->d_name))
       {
         continue;
       }
       ++entry_count;
 
 #if defined (ACE_HAS_TCHAR_DIRENT)
-      ACE_OS::strncpy (tname, directory->d_name, maxnamlen);
+      ACE_OS::strsncpy (tname,
+                        directory->d_name,
+                        std::size (tname));
 #else
-      ACE_OS::strncpy (tname,
-                       ACE_TEXT_CHAR_TO_TCHAR (directory->d_name),
-                       maxnamlen);
+      ACE_OS::strsncpy (tname,
+                        ACE_TEXT_CHAR_TO_TCHAR (directory->d_name),
+                        std::size (tname));
 #endif /* ACE_LACKS_STRUCT_DIR */
 
       int local_file_count = 0;
@@ -277,8 +321,10 @@ dirent_count (ACE_TCHAR const *dir_path,
             }
 
           if ((stat_buf.st_mode & S_IFMT) == S_IFDIR)
-            // Don't recurse through symbolic directory links!
-            ++dir_count;
+            {
+              // Don't recurse through symbolic directory links!
+              ++dir_count;
+            }
           else
           {
             ++file_count;

@@ -12,7 +12,8 @@
 // for internal or external distribution as long as this notice
 // remains attached.
 //
-// ======================================================================
+
+#if defined (ACE_USES_WCHAR)
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -28,9 +29,24 @@ ACE_UTF16_Encoding_Converter::is_legal_utf8 (ACE_Byte const * source, size_t len
       return false;
 
     // Everything else falls through when "true"...
-    case 4: if ((a = (*--srcptr)) < 0x80 || a > 0xBF) return false;
-    case 3: if ((a = (*--srcptr)) < 0x80 || a > 0xBF) return false;
-    case 2: if ((a = (*--srcptr)) > 0xBF) return false;
+    case 4:
+      a = *--srcptr;
+      if (a < 0x80 || a > 0xBF)
+        {
+          return false;
+        }
+    case 3:
+      a = *--srcptr;
+      if (a < 0x80 || a > 0xBF)
+        {
+          return false;
+        }
+    case 2:
+      a = *--srcptr;
+      if (a > 0xBF)
+        {
+          return false;
+        }
 
     switch (*source)
       {
@@ -82,3 +98,5 @@ ACE_UTF16_Encoding_Converter::is_legal_utf8 (ACE_Byte const * source, size_t len
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL
+
+#endif /* ACE_USES_WCHAR */

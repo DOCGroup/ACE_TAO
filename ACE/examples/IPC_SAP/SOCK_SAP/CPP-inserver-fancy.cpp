@@ -12,8 +12,8 @@
 #include "ace/Singleton.h"
 #include "ace/Profile_Timer.h"
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_sys_select.h"
 #include "ace/Handle_Set.h"
+#include "ace/OS_NS_sys_select.h"
 
 #include "CPP-inserver-fancy.h"
 
@@ -61,17 +61,14 @@ class Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
   /// Grants the factory access to svc().
   friend class Handler_Factory;
-  // The factory has special permission. (to access svc ()).
 
 public:
   //FUZZ: disable check_for_lack_ACE_OS
   /// Performs generic handler initialization.
   int open (void * = nullptr) override;
-  // Generic initialization method.
 
   /// Closes and deletes the handler.
   int close (u_long) override;
-  // Close down and delete this.
   //FUZZ: enable check_for_lack_ACE_OS
 
 protected:
@@ -86,12 +83,9 @@ protected:
 
   /// Implements the protocol for the handler.
   virtual int run () = 0;
-  // Hook method called by the <svc> template method to do the actual
-  // protocol.  Must be overridden by the subclass.
 
   /// Entry point for the handler task.
   int svc () override;
-  // Template method entry point into the handler task.
 
   /// Prints the handler statistics.
   virtual void print_results ();
@@ -115,7 +109,6 @@ public:
 private:
   /// Implements the two-way protocol for svc().
   int run () override;
-  // Template Method hook called by <svc>.
 };
 
 /// Handles the one-way protocol on an accepted connection.
@@ -127,11 +120,9 @@ public:
 private:
   /// Implements the one-way protocol for svc().
   int run () override;
-  // Template Method hook called by <svc>.
 
   /// Prints one-way handler statistics.
   void print_results () override;
-  // Print the results.
 };
 
 u_short
@@ -170,7 +161,8 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   for (int c; (c = getopt ()) != -1; )
   //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
+    {
+      switch (c)
       {
       case 'p':
         this->port_ = ACE_OS::atoi (getopt.opt_arg ());
@@ -186,6 +178,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                            "(%P|%t) usage: %n [-p <port>] [-v]"),
                           -1);
       }
+    }
 
   return 0;
 }
@@ -210,11 +203,11 @@ Handler::open (void *)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "disable"),
-                         0);
+                        0);
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) client %s connected from %d on handle %H\n",
+              "(%P|%t) client %C connected from %d on handle %H\n",
               cli_addr.get_host_name (),
               cli_addr.get_port_number (),
               this->peer ().get_handle ()));
@@ -225,7 +218,7 @@ int
 Handler::close (u_long)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) closing down %x\n",
+              "(%P|%t) closing down %@\n",
               this));
   delete this;
   return 0;
@@ -350,7 +343,7 @@ Twoway_Handler::run ()
             }
         }
       this->total_bytes_ += size_t (r_bytes);
-      this->message_count_++;
+      ++this->message_count_;
 
       delete [] request;
       request = nullptr;
@@ -378,7 +371,7 @@ Oneway_Handler::print_results ()
               et.system_time));
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("\t\tmessages = %d\n\t\ttotal bytes = %d\n\t\tmbits/sec = %f\n\t\tusec-per-message = %f\n"),
+              ACE_TEXT ("\t\tmessages = %B\n\t\ttotal bytes = %B\n\t\tmbits/sec = %f\n\t\tusec-per-message = %f\n"),
               this->message_count_,
               this->total_bytes_,
               (((double) this->total_bytes_ * 8) / et.real_time) / (double) (1024 * 1024),
@@ -431,7 +424,7 @@ Oneway_Handler::run ()
         }
 
       this->total_bytes_ += size_t (r_bytes);
-      this->message_count_++;
+      ++this->message_count_;
       delete [] request;
       request = nullptr;
     }
@@ -497,7 +490,7 @@ Handler_Factory::create_handler (ACE_SOCK_Acceptor &acceptor,
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "accept"),
-                         -1);
+                        -1);
     }
 
   Handler *handler;
@@ -545,22 +538,24 @@ Handler_Factory::handle_events ()
       return -1;
     }
 
+  ACE_HANDLE const twoway_handle = this->twoway_acceptor_.get_handle ();
+  ACE_HANDLE const oneway_handle = this->oneway_acceptor_.get_handle ();
   ACE_Handle_Set handles;
-  handles.set_bit (this->twoway_acceptor_.get_handle ());
-  handles.set_bit (this->oneway_acceptor_.get_handle ());
+  if (handles.set_bit_checked (twoway_handle) == -1
+      || handles.set_bit_checked (oneway_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), -1);
+    }
 
   // Performs the iterative server activities.
 
   for (;;)
     {
-      ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
+      ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handles;
 
-      int const result = ACE_OS::select (temp.select_width (),
-                                         temp,
-                                         nullptr,
-                                         nullptr,
-                                         timeout);
+      int const select_width = handles.select_width ();
+      int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -574,13 +569,13 @@ Handler_Factory::handle_events ()
         }
       else
         {
-          if (temp.is_set (this->twoway_acceptor_.get_handle ()))
+          if (temp.is_set_checked (twoway_handle) == 1)
             {
               this->create_handler (this->twoway_acceptor_,
                                     &Handler_Factory::make_twoway_handler,
                                     "twoway");
             }
-          if (temp.is_set (this->oneway_acceptor_.get_handle ()))
+          if (temp.is_set_checked (oneway_handle) == 1)
             {
               this->create_handler (this->oneway_acceptor_,
                                     &Handler_Factory::make_oneway_handler,

@@ -142,8 +142,6 @@ private:
     /// on destruction of the subobject its handle won't exist anymore
     /// and we'll have to check for that).
     ACE_Dumpable_Ptr const dumper_ {};
-
-    Tuple () : this_ (0), dumper_(0) {}
   };
 
   /// Singleton instance of this class.

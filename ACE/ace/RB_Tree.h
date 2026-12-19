@@ -9,6 +9,7 @@
 
 #include "ace/Global_Macros.h"
 #include "ace/Functor_T.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -342,10 +343,10 @@ public:
   /// Returns the current number of nodes in the tree.
   size_t current_size () const;
 
-  void operator= (const ACE_RB_Tree<EXT_ID,
+  void operator= (ACE_RB_Tree<EXT_ID,
                   INT_ID,
                   COMPARE_KEYS,
-                  ACE_LOCK> &rbt);
+                  ACE_LOCK> const &rbt);
 
   /**
    * Returns a reference to the underlying @c ACE_LOCK.  This makes it
@@ -611,6 +612,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 
 protected:
   /// Create the singular iterator.  No valid iterator can be equal to
@@ -714,6 +716,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL-style iteration methods
   /// @{
@@ -777,10 +780,10 @@ public:
 
   /**
    * @deprecated: use the base class @c done() method instead.
-   * Returns 0 if the iterator is positioned over a valid ACE_RB_Tree
-   * node, 1 if not.
+   * Returns true if the iterator is not positioned over a valid
+   * ACE_RB_Tree node.
    */
-  int is_done ();
+  bool is_done ();
   /// @}
 };
 
@@ -835,6 +838,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL-style iteration methods
   /// @{

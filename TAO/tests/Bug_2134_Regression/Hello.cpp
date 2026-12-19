@@ -6,6 +6,7 @@
 #include "ace/SString.h"
 
 #include "HelloS.h"
+
 #include <memory>
 
 namespace Test
@@ -26,12 +27,11 @@ public:
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status {};
-  CORBA::ORB_var orb = CORBA::ORB::_nil ();
 
   try
     {
       // Initialize the ORB
-      orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // create Hello object
       Test::Hello_impl hello_i;
@@ -41,25 +41,27 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POA_var const rootPOA = PortableServer::POA::_narrow (obj_root.in ());
 
-      PortableServer::ObjectId_var id =
-        rootPOA->activate_object (std::addressof (hello_i));
+      PortableServer::ObjectId_var const id =
+      rootPOA->activate_object (std::addressof (hello_i));
 
       CORBA::Object_var const object = rootPOA->id_to_reference (id.in ());
 
-      Test::Hello_var hello = Test::Hello::_narrow (object.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       // give our object a friendly name
-      CORBA::Object_var iorTableObj =
+      CORBA::Object_var const iorTableObj =
           orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var iorTable
+      IORTable::Table_var const iorTable
           = IORTable::Table::_narrow (iorTableObj.in ());
 
-      CORBA::String_var ior_string = orb->object_to_string (hello.in ());
+      CORBA::String_var const ior_string = orb->object_to_string (hello.in ());
 
       iorTable->bind ("hello", ior_string.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Created binding of name 'hello' in IOR table for IOR:\n%C\n", ior_string.in ()));
+      ACE_DEBUG ((LM_DEBUG,
+                  "Created binding of name 'hello' in IOR table for IOR:\n%C\n",
+                  ior_string.in ()));
 
       // Activate the POA manager
       PortableServer::POAManager_var const poaManager = rootPOA->the_POAManager ();
@@ -67,7 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poaManager->activate ();
 
       // try and access the object with its friendly name
-      ACE_CString full_corbaloc (ior_string.in (), 0, 1);
+      ACE_CString const full_corbaloc (ior_string.in (), nullptr, true);
 
       CORBA::ULong const first_slash = full_corbaloc.find ("/", 0);
 
@@ -93,7 +95,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
                               timeout_any);
 
-      CORBA::Object_var rtt_obj = obj->_set_policy_overrides (
+      CORBA::Object_var const rtt_obj = obj->_set_policy_overrides (
                                                   policy_list,
                                                   CORBA::SET_OVERRIDE);
 

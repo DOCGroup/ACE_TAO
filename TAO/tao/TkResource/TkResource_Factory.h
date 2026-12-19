@@ -36,14 +36,14 @@ namespace TAO
     TkResource_Factory &operator= (TkResource_Factory const &) = delete;
     TkResource_Factory (TkResource_Factory &&) = delete;
     TkResource_Factory &operator= (TkResource_Factory &&) = delete;
-    TkResource_Factory ();
+    TkResource_Factory () = default;
 
   protected:
     /// Create or obtain current reactor implementation
     ACE_Reactor_Impl *reactor_impl () override;
 
   private:
-    /// Reactor created by this factory.
+    /// Raw pointer cached while ACE_Reactor owns the implementation.
     ACE_TkReactor *reactor_impl_ {};
   };
 }

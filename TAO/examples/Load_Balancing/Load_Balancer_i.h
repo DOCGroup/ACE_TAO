@@ -9,10 +9,12 @@
 
 #include "Load_BalancerS.h"
 #include "ace/Hash_Map_Manager.h"
-#include "ace/SString.h"
 #include "ace/Synch.h"
 #include "ace/Containers.h"
+#include "ace/Functor_String.h"
 #include "ace/Null_Mutex.h"
+
+#include <string>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
@@ -29,14 +31,13 @@ class Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory
 {
 public:
-  Object_Group_Factory_i ();
-  ~Object_Group_Factory_i () override;
+  Object_Group_Factory_i () = default;
+
+  ~Object_Group_Factory_i () override = default;
   Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
-
-  // = Load_Balancer::Object_Group_Factory idl methods.
 
   /**
    * Creates an @c Object_Group that resolves requests for arbitrary
@@ -79,8 +80,8 @@ public:
    */
   Load_Balancer::Group_List * random_groups () override;
 
-  // = Implementation detail methods.
-
+  /// @name Implementation details
+  /// @{
   /**
    * This method is invoked by an @c Object_Group with group id @c id when it
    * is being destroyed.  The method removes entry corresponding to
@@ -90,17 +91,18 @@ public:
    * group from being included in lists returned from @c random_groups
    * and @c round_robin_groups methods.
    */
-  void remove_group (const ACE_CString &id, int random);
+  void remove_group (std::string const &id, bool random);
+  /// @}
 
 private:
-  // = Helper methods.
-
+  /// @name Helper methods
+  /// @{
   /**
    * This function factors out common code in @c make_round_robin and
    * @c make_random.  Creates a random @c Object_Group if @c random parameter is
    * set to true and round robin @c Object_Group if it is false.
    */
-  Load_Balancer::Object_Group_ptr make_group (int random,
+  Load_Balancer::Object_Group_ptr make_group (bool random,
                                               char const * id);
 
   /**
@@ -109,11 +111,12 @@ private:
    * groups if @c random parameter is set to true and a sequence of its
    * round robin groups if it is false.
    */
-  Load_Balancer::Group_List * list_groups (int random);
+  Load_Balancer::Group_List * list_groups (bool random);
+  /// @}
 
   /// Typedef for ease of use: hash map associating group ids to
-  /// <Object_Group> references.
-  using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, Load_Balancer::Object_Group_var, ACE_Null_Mutex>;
+  /// @c Object_Group references.
+  using HASH_MAP = ACE_Hash_Map_Manager<std::string, Load_Balancer::Object_Group_var, ACE_Null_Mutex>;
 
   /// Map containing all random @c Object_Group instances created by this factory.
   HASH_MAP random_groups_;
@@ -131,7 +134,6 @@ private:
  * different policies.
  */
 class Object_Group_i : public virtual POA_Load_Balancer::Object_Group
-
 {
 public:
   Object_Group_i (char const * id,
@@ -141,8 +143,6 @@ public:
   Object_Group_i (Object_Group_i &&) = delete;
   Object_Group_i &operator= (Object_Group_i const &) = delete;
   Object_Group_i &operator= (Object_Group_i &&) = delete;
-
-  // = Load_Balancer::Object_Group idl methods.
 
   /// Get group's id.
   char * id () override;
@@ -190,11 +190,11 @@ public:
 
 protected:
   /// Typedefs for ease of use.
-  using LIST = ACE_DLList<ACE_CString>;
-  using ITERATOR = ACE_DLList_Iterator<ACE_CString>;
-  using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, CORBA::Object_var, ACE_Null_Mutex>;
+  using LIST = ACE_DLList<std::string>;
+  using ITERATOR = ACE_DLList_Iterator<std::string>;
+  using HASH_MAP = ACE_Hash_Map_Manager<std::string, CORBA::Object_var, ACE_Null_Mutex>;
 
-  /// List of ids of all the members of this group.
+  /// ACE_DLList stores pointers; this class owns and deletes each member id.
   LIST member_id_list_;
 
   /// Mapping of member_id to obj for all the members of this group.
@@ -208,7 +208,7 @@ protected:
   // <members_> is useful for doing id-based look-up.
 
   /// This group's id.
-  ACE_CString id_;
+  std::string id_;
 
   /**
    * Pointer to the @c Object_Group_Factory servant, which created this
@@ -231,7 +231,9 @@ class Random_Object_Group : public Object_Group_i
 public:
   Random_Object_Group (char const *id,
                        Object_Group_Factory_i *my_factory);
-  ~Random_Object_Group () override;
+
+  ~Random_Object_Group () override = default;
+
   Random_Object_Group (Random_Object_Group const &) = delete;
   Random_Object_Group (Random_Object_Group &&) = delete;
   Random_Object_Group &operator= (Random_Object_Group const &) = delete;
@@ -261,7 +263,9 @@ class RR_Object_Group: public Object_Group_i
 public:
   RR_Object_Group (char const *id,
                    Object_Group_Factory_i *my_factory);
-  ~RR_Object_Group () override;
+
+  ~RR_Object_Group () override = default;
+
   RR_Object_Group (RR_Object_Group const &) = delete;
   RR_Object_Group (RR_Object_Group &&) = delete;
   RR_Object_Group &operator= (RR_Object_Group const &) = delete;

@@ -46,7 +46,8 @@ namespace TAO_Notify
                               ACE_SYNCH_NULL_MUTEX>;
 
   public:
-    Reconnection_Registry (Topology_Parent & parent);
+    explicit Reconnection_Registry (Topology_Parent & parent);
+
     ~Reconnection_Registry () override;
 
     /// @name Normal operation
@@ -62,9 +63,10 @@ namespace TAO_Notify
     CORBA::Boolean is_alive ();
     /// @}
 
-    //////////////////////
-    // During topology save
+    /// @name Topology save
+    /// @{
     void save_persistent (Topology_Saver& saver) override;
+    /// @}
 
     /// @name Persistent topology reload
     /// @{

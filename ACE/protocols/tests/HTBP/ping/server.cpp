@@ -15,6 +15,8 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_netdb.h"
 
+#include <memory>
+
 unsigned port = 8088;
 ACE_TCHAR const *notifier_file {};
 int
@@ -24,6 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
+  {
     switch (c)
       {
       case 'o':
@@ -41,6 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
+  }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -75,23 +79,29 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
               host));
   if (notifier_file != nullptr)
     {
-      FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
+      std::unique_ptr<FILE, int (*) (FILE *)> file (
+        ACE_OS::fopen (notifier_file, ACE_TEXT ("w+")), ACE_OS::fclose);
+      if (!file)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Cannot open notifier file '%s'\n"),
+                           notifier_file), 1);
+      }
       char const * const msg = "server ready";
-      ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,f);
-      ACE_OS::fclose (f);
+      ACE_OS::fwrite (msg, ACE_OS::strlen (msg), 1, file.get ());
     }
   acc.accept (sock[0]);
   ACE::HTBP::Channel channel1(sock[0]);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Server: ")
               ACE_TEXT ("Got sock[0], handle = %H\n"),
-              sock[0].get_handle()));
+              sock[0].get_handle ()));
   acc.accept (sock[1]);
   ACE::HTBP::Channel channel2 (sock[1]);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Server: ")
               ACE_TEXT ("Got sock[1], handle = %H\n"),
-              sock[1].get_handle()));
+              sock[1].get_handle ()));
   int res {};
   while ((res = channel1.pre_recv ()) != 0)
     {
@@ -114,7 +124,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
       ACE_OS::sleep (1);
     }
 
-  ACE::HTBP::Session *session = channel1.session();
+  ACE::HTBP::Session * const session = channel1.session();
   ACE::HTBP::Stream stream (session);
 
   ACE_DEBUG ((LM_DEBUG,
@@ -124,14 +134,14 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
               sock[1].get_handle(),
               session));
 
-  for (int i = 0; i >= 0; i++)
+  for (int i {}; i >= 0; ++i)
     {
       int retrycount = 10;
       while ((n = stream.recv(buffer,1000)) == -1
              && (errno == EWOULDBLOCK || errno == ETIME)
              && retrycount > 0)
         {
-          retrycount--;
+          --retrycount;
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Server: ")
                       ACE_TEXT ("waiting for inbound data, %d tries left\n"),
@@ -164,7 +174,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
       }
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) Server: Send returned %d\n"), n));
+                  ACE_TEXT ("(%P|%t) Server: Send returned %b\n"), n));
 
       int got[2] = {-1,-1};
       while (got[0] == -1 || got[1] == -1)

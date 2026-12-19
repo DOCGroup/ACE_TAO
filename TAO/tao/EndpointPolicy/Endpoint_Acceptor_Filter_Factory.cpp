@@ -14,7 +14,7 @@ TAO_Endpoint_Acceptor_Filter_Factory::create_object (TAO_POA_Manager& poamanager
   EndpointPolicy::EndpointList endpoints;
   TAO_Acceptor_Filter* filter {};
 
-  for (CORBA::ULong i = 0; i < policies.length(); ++i)
+  for (CORBA::ULong i {}; i < policies.length(); ++i)
     {
       if (policies[i]->policy_type() == EndpointPolicy::ENDPOINT_POLICY_TYPE)
         {
@@ -25,12 +25,12 @@ TAO_Endpoint_Acceptor_Filter_Factory::create_object (TAO_POA_Manager& poamanager
           }
 
           EndpointPolicy::EndpointList_var cur_endpoints = cur_policy->value ();
-          CORBA::ULong cur_num_endpoints = cur_endpoints->length ();
+          CORBA::ULong const cur_num_endpoints = cur_endpoints->length ();
 
           CORBA::ULong const num_endpoints = endpoints.length ();
           endpoints.length (num_endpoints + cur_num_endpoints);
 
-          for (CORBA::ULong ii = 0; ii < cur_num_endpoints; ++ii)
+          for (CORBA::ULong ii {}; ii < cur_num_endpoints; ++ii)
             {
               endpoints[num_endpoints + ii] = cur_endpoints[ii];
             }
@@ -40,14 +40,16 @@ TAO_Endpoint_Acceptor_Filter_Factory::create_object (TAO_POA_Manager& poamanager
   if (endpoints.length () > 0)
     {
       ACE_NEW_RETURN (filter,
-                      TAO_Endpoint_Acceptor_Filter (endpoints),
-                      nullptr);
+                    TAO_Endpoint_Acceptor_Filter (endpoints),
+                    nullptr);
     }
   else
-    // no policy was in force, just return a default filter
-    ACE_NEW_RETURN (filter,
+    {
+      // no policy was in force, just return a default filter
+      ACE_NEW_RETURN (filter,
                     TAO_Default_Acceptor_Filter (),
                     nullptr);
+    }
 
   return filter;
 }

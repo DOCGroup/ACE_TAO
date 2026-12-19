@@ -2,10 +2,6 @@
 #include "QuoterC.h"
 #include "ace/streams.h"
 
-Stock_Consumer::Stock_Consumer ()
-{
-}
-
 void
 Stock_Consumer::connect (CosEventChannelAdmin::EventChannel_ptr event_channel)
 {
@@ -30,8 +26,10 @@ void
 Stock_Consumer::push (CORBA::Any const &data)
 {
   const Quoter::Event *event {};
-  if ((data >>= event) == 0)
+  if (!(data >>= event))
+  {
     return; // Invalid event
+  }
 
   cout << "The new price for one stock in \""
        << event->full_name.in ()

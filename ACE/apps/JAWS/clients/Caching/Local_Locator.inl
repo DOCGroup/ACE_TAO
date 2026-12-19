@@ -1,4 +1,5 @@
 #include <memory>
+
 ACE_INLINE
 ACE_URL_Record::ACE_URL_Record ()
   : id_ (nullptr),
@@ -8,7 +9,8 @@ ACE_URL_Record::ACE_URL_Record ()
 
 ACE_INLINE
 ACE_URL_Record::ACE_URL_Record (ACE_URL_Offer *offer)
-  : offer_ (offer)
+  : id_ (nullptr),
+    offer_ (offer)
 {
   char buf[ACE_OFFER_ID_LENGTH];
 
@@ -35,6 +37,4 @@ ACE_URL_Record::operator!= (ACE_URL_Record const &rhs) const
 }
 
 ACE_INLINE
-ACE_URL_Local_Locator::~ACE_URL_Local_Locator ()
-{
-}
+ACE_URL_Local_Locator::~ACE_URL_Local_Locator () = default;

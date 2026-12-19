@@ -19,7 +19,7 @@ using ClientEngine_Handle = TAO_Intrusive_Ref_Count_Handle<ClientEngine>;
 class CSD_PT_TestInf_Export ClientEngine : public TAO_Intrusive_Ref_Count_Base<TAO_SYNCH_MUTEX>
 {
 public:
-  ClientEngine();
+  ClientEngine () = default;
   virtual ~ClientEngine ();
 
   virtual bool execute (unsigned num_loops) = 0;

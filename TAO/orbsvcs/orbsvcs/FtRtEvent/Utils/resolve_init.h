@@ -6,10 +6,6 @@
 #define RESOVLE_INIT_H
 
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "tao/Versioned_Namespace.h"
 
 #include "tao/ORB.h"
@@ -22,28 +18,21 @@ typename T::_ptr_type
 resolve_init (CORBA::ORB_ptr orb,
               char const *id)
 {
-    typename T::_var_type ref {};
-    CORBA::Object_var     obj {};
-    try
+  typename T::_var_type ref {};
+  CORBA::Object_var obj {};
+  try
     {
-      CORBA::Object_var obj;
       obj = orb->resolve_initial_references (id);
-
       ref = T::_narrow (obj.in ());
     }
   catch (CORBA::Exception const &)
     {
-      ORBSVCS_ERROR((
-                  LM_ERROR,
-                  " (%P|%t) Unable to initialize %s.\n",
-              id
-            ));
+      ORBSVCS_ERROR ((LM_ERROR,
+                      ACE_TEXT (" (%P|%t) Unable to initialize %C.\n"),
+                      id));
       if (!CORBA::is_nil (obj.in ()))
         {
-          ORBSVCS_ERROR((
-                      LM_ERROR,
-                      "    due to narrowing problem\n"
-                ));
+          ORBSVCS_ERROR ((LM_ERROR, "    due to narrowing problem\n"));
         }
       throw;
     }
@@ -57,10 +46,9 @@ typename T::_ptr_type
 resolve (CosNaming::NamingContext_ptr context,
          CosNaming::Name const &id)
 {
-    CORBA::Object_var obj;
-    obj = context->resolve(id);
+  CORBA::Object_var obj (context->resolve (id));
 
-  ACE_ASSERT (!CORBA::is_nil(obj.in()));
+  ACE_ASSERT (!CORBA::is_nil (obj.in ()));
 
   typename T::_var_type ref = T::_narrow (obj.in ());
   return ref._retn ();

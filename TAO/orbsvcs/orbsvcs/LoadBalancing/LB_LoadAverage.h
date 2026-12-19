@@ -19,6 +19,7 @@
 
 #include "ace/Synch_Traits.h"
 #include "ace/Thread_Mutex.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -30,11 +31,11 @@ namespace TAO_LB
    * Defaults defined by the Load Balancing specification.
    */
   /// @{
-  constexpr CORBA::Float LA_DEFAULT_TOLERANCE = 1;
-  constexpr CORBA::Float LA_DEFAULT_DAMPENING = 0;
-  constexpr CORBA::Float LA_DEFAULT_PER_BALANCE_LOAD = 0;
+  inline constexpr CORBA::Float LA_DEFAULT_TOLERANCE = 1;
+  inline constexpr CORBA::Float LA_DEFAULT_DAMPENING = 0;
+  inline constexpr CORBA::Float LA_DEFAULT_PER_BALANCE_LOAD = 0;
 
-  constexpr CORBA::Float LA_DEFAULT_DIFF_AVERAGE_CUTOFF = 0.8f;
+  inline constexpr CORBA::Float LA_DEFAULT_DIFF_AVERAGE_CUTOFF = 0.8f;
   /// @}
 
 }
@@ -51,7 +52,7 @@ class TAO_LB_LoadAverage
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  TAO_LB_LoadAverage (PortableServer::POA_ptr poa);
+  explicit TAO_LB_LoadAverage (PortableServer::POA_ptr poa);
 
   /**
    * @name CosLoadBalancing::Strategy methods
@@ -92,7 +93,7 @@ public:
   TAO_LB_LoadAverage & operator= (TAO_LB_LoadAverage &&) = delete;
 
 protected:
-  ~TAO_LB_LoadAverage () override;
+  ~TAO_LB_LoadAverage () override = default;
 
   /// Return the effective load.
   CORBA::Float effective_load (CORBA::Float previous_load,
@@ -115,11 +116,11 @@ private:
   PortableServer::POA_var poa_;
 
   /// Table that maps location to load list.
-  TAO_LB_LoadMap * load_map_ {};
+  std::unique_ptr<TAO_LB_LoadMap> load_map_;
 
   /// Lock used to ensure atomic access to state retained by this
   /// class.
-  TAO_SYNCH_MUTEX * lock_ {};
+  std::unique_ptr<TAO_SYNCH_MUTEX> lock_;
 
   /// Cached set of properties used when initializing this strategy.
   CosLoadBalancing::Properties properties_;

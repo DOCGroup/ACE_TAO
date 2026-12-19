@@ -15,12 +15,13 @@
 #include "tao/Resume_Handle.h"
 #include "tao/Thread_Lane_Resources.h"
 #include "tao/Protocols_Hooks.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIOP_Connection_Handler::TAO_UIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_UIOP_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_UIOP_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr)
 {
   // This constructor should *never* get called, it is just here to
@@ -28,7 +29,7 @@ TAO_UIOP_Connection_Handler::TAO_UIOP_Connection_Handler (ACE_Thread_Manager *t)
   // Creation_Strategy requires a constructor with that signature, we
   // don't use that implementation, but some (most?) compilers
   // instantiate it anyway.
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
 }
 
 TAO_UIOP_Connection_Handler::TAO_UIOP_Connection_Handler (TAO_ORB_Core *orb_core)
@@ -128,9 +129,9 @@ TAO_UIOP_Connection_Handler::open (void*)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - UIOP_Connection_Handler::open, connection to server ")
-                  ACE_TEXT ("<%C> on %H\n"),
-                  addr.get_path_name (), this->peer ().get_handle ()));
+                ACE_TEXT ("TAO (%P|%t) - UIOP_Connection_Handler::open, connection to server ")
+                ACE_TEXT ("<%C> on %H\n"),
+                addr.get_path_name (), this->peer ().get_handle ()));
     }
 
   // Set that the transport is now connected, if fails we return -1
@@ -189,7 +190,7 @@ TAO_UIOP_Connection_Handler::handle_timeout (ACE_Time_Value const &,
   // will delete this. At that point this->reset_state() is in no
   // man's territory and that causes SEGV on some platforms (Windows!)
 
-  TAO_Auto_Reference<TAO_UIOP_Connection_Handler> safeguard (*this);
+  TAO_Auto_Reference<TAO_UIOP_Connection_Handler> const safeguard (*this);
 
   // NOTE: Perhaps not the best solution, as it feels like the upper
   // layers should be responsible for this?
@@ -205,7 +206,7 @@ TAO_UIOP_Connection_Handler::handle_timeout (ACE_Time_Value const &,
 int
 TAO_UIOP_Connection_Handler::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
   return 0;
 }
 

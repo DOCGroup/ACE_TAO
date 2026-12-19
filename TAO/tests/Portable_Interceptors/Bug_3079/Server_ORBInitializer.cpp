@@ -5,10 +5,6 @@
 #include "Server_Request_Interceptor.h"
 #include "tao/ORB_Constants.h"
 
-Server_ORBInitializer::Server_ORBInitializer ()
-{
-}
-
 void
 Server_ORBInitializer::pre_init (
     PortableInterceptor::ORBInitInfo_ptr)
@@ -28,10 +24,9 @@ Server_ORBInitializer::post_init (
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  PortableInterceptor::ServerRequestInterceptor_var
-    server_interceptor = interceptor;
+  PortableInterceptor::ServerRequestInterceptor_var const server_interceptor (interceptor);
 
-  info->add_server_request_interceptor (interceptor);
+  info->add_server_request_interceptor (server_interceptor.in ());
 }
 
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */

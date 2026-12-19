@@ -28,6 +28,8 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_netdb.h"
 
+#include <memory>
+
 // Change to non-zero if test fails
 static int Test_Result {};
 
@@ -103,8 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       || peer_acceptor.get_local_addr (server_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("open")), 1);
+                         ACE_TEXT ("(%P|%t) open: %m\n")), 1);
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -113,10 +114,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (notifier_file != nullptr)
     {
-      FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
+      std::unique_ptr<FILE, int (*) (FILE *)> file (
+        ACE_OS::fopen (notifier_file, ACE_TEXT ("w+")), ACE_OS::fclose);
+      if (!file)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Cannot open notifier file '%s'\n"),
+                             notifier_file), 1);
+        }
       char const * const msg = "server ready";
-      ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,f);
-      ACE_OS::fclose (f);
+      ACE_OS::fwrite (msg, ACE_OS::strlen (msg), 1, file.get ());
     }
 
   ACE_INET_Addr cli_addr;
@@ -127,8 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (peer_acceptor.accept(sock_stream[0],&cli_addr,nullptr) == -1)
     {
         ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("accept")));
+                    ACE_TEXT ("(%P|%t) accept: %m\n")));
       return 1;
     }
 
@@ -140,8 +146,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (peer_acceptor.accept(sock_stream[1],&cli_addr,nullptr) == -1)
     {
         ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("accept")));
+                    ACE_TEXT ("(%P|%t) accept: %m\n")));
       return 1;
     }
 
@@ -153,7 +158,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   while ((res = channel1.pre_recv()) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("(%P)res = %d. waiting 1 sec. %p\n"),
+                  ACE_TEXT("(%P)res = %d. waiting 1 sec. after %s\n"),
                   res,
                   ACE_TEXT("stream.pre_recv()")));
       ACE_OS::sleep (1);
@@ -164,7 +169,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   while ((res = channel2.pre_recv()) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("(%P)res = %d, waiting 1 sec. %p\n"),res,
+                  ACE_TEXT("(%P)res = %d, waiting 1 sec. after %s\n"),
+                  res,
                   ACE_TEXT("stream2.pre_recv()")));
       ACE_OS::sleep (1);
     }
@@ -194,37 +200,37 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ssize_t len;
   int i;
 
-  iov[0].iov_base = reinterpret_cast<char *> (&buffer[0]);
+  iov[0].iov_base = reinterpret_cast<char *> (buffer);
   iov[0].iov_len = 75;
 
-  iov[1].iov_base = reinterpret_cast<char *> (&buffer[75]);
+  iov[1].iov_base = reinterpret_cast<char *> (buffer + 75);
   iov[1].iov_len = 100;
 
-  iov[2].iov_base = reinterpret_cast<char *> (&buffer[175]);
+  iov[2].iov_base = reinterpret_cast<char *> (buffer + 175);
   iov[2].iov_len = 80;
 
   len = stream.recvv (iov, 3);
   if (len == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("Test 1, recvv failed")));
+                  ACE_TEXT ("(%P|%t) Test 1, recvv failed: %m\n")));
       Test_Result = 1;
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("(%P) server, Test 1: recvd len = %d\n"),len));
+              ACE_TEXT("(%P) server, Test 1: recvd len = %b\n"),len));
 
-  for (i = 0; i < 255; i++)
-    if (buffer[i] != i)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
-                    i,
-                    buffer[i],
-                    i));
-        Test_Result = 1;
-      }
+  for (i = 0; i < 255; ++i)
+    {
+      if (buffer[i] != i)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
+                      i, buffer[i],
+                      i));
+          Test_Result = 1;
+        }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P) ***** server  TEST 2 *****\n")));
@@ -238,7 +244,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   len += stream.send (buffer + 48,189);
   len += stream.send (buffer + 237,18);
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("(%P) server sent len=%d\n"),len));
+              ACE_TEXT("(%P) server sent len=%b\n"),len));
   //  ACE_OS::sleep(10);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P) flushing outbound queue\n")));
@@ -247,7 +253,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          (res = channel2.pre_recv()) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("(%P)res = %d. waiting 1 sec. %p\n"),
+                  ACE_TEXT("(%P)res = %d. waiting 1 sec. after %s\n"),
                   res,
                   ACE_TEXT("stream.pre_recv()")));
       ACE_OS::sleep (1);
@@ -272,7 +278,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (len != 255)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT("(%P} server: send result %d != 255\n"), len));
+                  ACE_TEXT("(%P) server: send result %b != 255\n"), len));
       return 1;
     }
 

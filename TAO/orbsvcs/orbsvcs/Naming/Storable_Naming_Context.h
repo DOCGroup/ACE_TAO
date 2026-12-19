@@ -11,6 +11,7 @@
 #include "tao/Storable_File_Guard.h"
 #include "ace/Hash_Map_Manager.h"
 #include <memory>
+#include <string>
 
 #include "orbsvcs/Naming/Storable.h"
 
@@ -374,7 +375,7 @@ protected:
 
   /// The name of the context used as its object id when registered
   /// with the POA.
-  ACE_CString context_name_;
+  std::string context_name_;
 
   /// The POA that this context was registered with.
   PortableServer::POA_var poa_;
@@ -384,7 +385,7 @@ protected:
   TAO::Storable_Factory *factory_;
 
   /// The directory in which to store the files
-  ACE_CString persistence_directory_;
+  std::string persistence_directory_;
 
   /// Save the hash table initial size
   size_t hash_table_size_;
@@ -453,7 +454,7 @@ private:
   void Write(TAO::Storable_Base& wrtr);
 
   /// Is set by the Write operation.  Used to determine
-  int write_occurred_;
+  bool write_occurred_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

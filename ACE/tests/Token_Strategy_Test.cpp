@@ -8,13 +8,13 @@
 #include "test_config.h"
 #include "ace/Token.h"
 #include "ace/Task.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Auto_IncDec_T.h"
-#include "ace/Vector_T.h"
 #include "ace/Stats.h"
 #include "ace/ACE.h"
 #include "ace/Barrier.h"
 
+#include <vector>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -50,17 +50,17 @@ private:
   int invocations_;
 
   // Vector of token counts, one per thread.
-  ACE_Vector<ACE_INT32> vec_token_count_;
+  std::vector<ACE_INT32> vec_token_count_;
 
   // This keeps a count of the number of threads who have the token--should always
   // be 0 or 1;
-  ACE_Atomic_Op<ACE_Thread_Mutex, int> counter_;
+  std::atomic<int> counter_ {};
 
   // Number of active threads in svc() method.
-  ACE_Atomic_Op<ACE_Thread_Mutex, int> active_;
+  std::atomic<int> active_ {};
 
   // Errors count, set in svc() and returned from open().
-  ACE_Atomic_Op<ACE_Thread_Mutex, int> errors_;
+  std::atomic<int> errors_ {};
 };
 
 Token_Strategy_Test::Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy, int threads, int invocations)
@@ -73,13 +73,6 @@ Token_Strategy_Test::Token_Strategy_Test (ACE_Token::QUEUEING_STRATEGY strategy,
   this->counter_ = 0;
   this->active_ = 0;
   this->errors_ = 0;
-
-  // Initialize the per thread counters used for generating stats.
-  for (int i = 0; i < this->threads_; ++i)
-    {
-      const ACE_UINT32 sample = 0;
-      this->vec_token_count_.push_back (sample);
-    }
 
   this->token_.queueing_strategy (this->strategy_);
 
@@ -104,22 +97,22 @@ Token_Strategy_Test::open (void *)
 
   // Wait for all the threads to exit.
   this->thr_mgr ()->wait ();
-  return this->errors_.value ();
+  return this->errors_.load ();
 }
 
 int
 Token_Strategy_Test::svc ()
 {
-  int const current = this->active_.value ();
-  ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int> > active_counter (this->active_);
+  int const current = this->active_.load ();
+  ACE_Auto_IncDec<std::atomic<int>> active_counter (this->active_);
   this->barrier_.wait ();
 
   //ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) starting loop\n")));
-  for (int i = 0; i < this->invocations_; i++)
+  for (int i = 0; i < this->invocations_; ++i)
     {
       ACE_GUARD_RETURN (ACE_Token, lock, this->token_, -1);
-      this->vec_token_count_[current]++;
-      ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int> > token_count_counter (this->counter_);
+      ++this->vec_token_count_[current];
+      ACE_Auto_IncDec<std::atomic<int>> token_count_counter (this->counter_);
 
       // Turn this on to watch each thread grab the token.  LIFO has the interesting
       // behavior that two thread seem to take turns while all the other threads wait.
@@ -127,9 +120,9 @@ Token_Strategy_Test::svc ()
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) token count = %d, ")
                                 ACE_TEXT ("waiters = %d, loop: %d/%d\n"),
-                    this->counter_.value (),
-                    this->token_.waiters (), i + 1,
-                    this->invocations_));
+                      this->counter_.load (),
+                      this->token_.waiters (), i + 1,
+                      this->invocations_));
         }
 
       // Yield, then simulate some work in order to give the other threads a chance to queue up.
@@ -173,7 +166,7 @@ Token_Strategy_Test::svc ()
                 {
                   ACE_DEBUG ((LM_ERROR,
                               ACE_TEXT (" (tid = %t) LIFO: mean greater than std_dev.\n")));
-                  this->errors_++;
+                  ++this->errors_;
                 }
               if (this->strategy_ == ACE_Token::FIFO &&
                   (mean.whole () < std_dev.whole () &&
@@ -181,7 +174,7 @@ Token_Strategy_Test::svc ()
                 {
                   ACE_DEBUG ((LM_ERROR,
                               ACE_TEXT (" (tid = %t) FIFO: mean less than std_dev.\n")));
-                  this->errors_++;
+                  ++this->errors_;
                 }
             }
         }

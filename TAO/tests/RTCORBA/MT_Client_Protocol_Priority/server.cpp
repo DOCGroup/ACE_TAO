@@ -6,18 +6,19 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "tao/Strategies/advanced_resource.h"
 #include "../check_supported_priorities.cpp"
+
+#include <cstdio>
 #include <memory>
 
 /// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
-
+  explicit Test_i (CORBA::ORB_ptr orb);
   void test_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -25,7 +26,8 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  CORBA::ORB_var orb_;
+  /// ORB used to shut down the server.
+  CORBA::ORB_var const orb_;
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
@@ -45,20 +47,23 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file { ACE_TEXT("test.ior") };
+};
 
 /// Parses command-line arguments.
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -84,15 +89,16 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
                          msg),
                         -1);
     }
-  else
-    return 0;
+
+  return 0;
 }
 
 class Task : public ACE_Task_Base
 {
 public:
   Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+        CORBA::ORB_ptr orb,
+        Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -100,13 +106,17 @@ public:
 
   int svc () override;
 
-  CORBA::ORB_var orb_;
+private:
+  CORBA::ORB_var const orb_;
+  Server_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb,
+            Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)),
+    options_ (options)
 {
 }
 
@@ -127,7 +137,7 @@ Task::svc ()
       // RootPOA.
       object =
         this->orb_->resolve_initial_references("RootPOA");
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
       {
@@ -135,7 +145,7 @@ Task::svc ()
       }
 
       // POAManager.
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       // Create POA with CLIENT_PROPAGATED PriorityModelPolicy.
@@ -145,7 +155,7 @@ Task::svc ()
         rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
                                               0);
 
-      PortableServer::POA_var child_poa =
+      PortableServer::POA_var const child_poa =
         root_poa->create_POA ("Child_POA",
                               poa_manager.in (),
                               poa_policy_list);
@@ -153,29 +163,30 @@ Task::svc ()
       // Create object.
       Test_i server_impl (this->orb_.in ());
 
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         child_poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var server =
+      CORBA::Object_var const server =
         child_poa->id_to_reference (id.in ());
 
       // Print Object IOR.
-      CORBA::String_var ior =
+      CORBA::String_var const ior =
         this->orb_->object_to_string (server.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Activated as <%s>\n\n", ior.in ()));
+      ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n\n", ior.in ()));
 
-      if (ior_output_file != 0)
-        {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-          if (output_file == 0)
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (this->options_.ior_output_file, "w"), ACE_OS::fclose);
+        if (!output_file)
+          {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
+                               this->options_.ior_output_file),
                               -1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
-        }
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       // Activate POA manager.
       poa_manager->activate ();
@@ -200,12 +211,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      Server_Options options;
+
       // ORB.
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -222,34 +235,40 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create task.
       Task task (thread_manager,
-                 orb.in ());
+                 orb.in (),
+                 options);
 
       // Task activation flags.
-      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags =
+        THR_NEW_LWP |
+        THR_JOINABLE |
+        orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
-      int result =
+      int const activate_result =
         task.activate (flags);
-      if (result == -1)
+      if (activate_result == -1)
         {
           if (errno == EPERM)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Cannot create thread with scheduling policy %s\n"
+                                 "Cannot create thread with scheduling policy %C\n"
                                  "because the user does not have the appropriate privileges, terminating program....\n"
                                  "Check svc.conf options and/or run as root\n",
                                  sched_policy_name (orb->orb_core ()->orb_params ()->ace_sched_policy ())),
                                 2);
             }
           else
-            // Unexpected error.
-            ACE_ASSERT (0);
+            {
+              // Unexpected error.
+              ACE_ASSERT (0);
+            }
         }
 
       // Wait for task to exit.
-      result =
+      int const wait_result =
         thread_manager.wait ();
-      ACE_ASSERT (result != -1);
+      ACE_TEST_ASSERT (wait_result != -1);
     }
   catch (CORBA::Exception const &ex)
     {

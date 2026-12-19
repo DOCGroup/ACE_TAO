@@ -4,16 +4,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_TIO::TAO_TIO (TimeBase::TimeT lower,
                   TimeBase::TimeT upper)
+  : attr_time_interval {lower, upper}
 {
-  this->attr_time_interval.lower_bound = lower;
-  this->attr_time_interval.upper_bound = upper;
 }
 
-TAO_TIO::~TAO_TIO ()
-= default;
-
-// This is the get method for the attribute time interval.
-
+/// Returns the time interval.
 TimeBase::IntervalT
 TAO_TIO::time_interval ()
 {
@@ -31,10 +26,10 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
 
   try
     {
-      TimeBase::TimeT lb1 =
+      TimeBase::TimeT const lb1 =
         this->time_interval ().lower_bound;
 
-      TimeBase::TimeT up1 =
+      TimeBase::TimeT const up1 =
         this->time_interval ().upper_bound;
 
       TimeBase::TimeT tmp1 = uto->time ();
@@ -42,7 +37,6 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
       TimeBase::TimeT tmp2 = uto->inaccuracy ();
 
       TimeBase::TimeT const lb2 = tmp1 - tmp2;
-
 
       tmp1 = uto->time ();
 
@@ -55,6 +49,7 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
           ACE_NEW_RETURN (tio,
                           TAO_TIO (lb1, up1),
                           CosTime::OTNoOverlap);
+          PortableServer::ServantBase_var xfer = tio;
           overlap = tio->_this ();
 
           return CosTime::OTOverlap;
@@ -65,6 +60,7 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
                           TAO_TIO (lb1, up1),
                           CosTime::OTNoOverlap);
 
+          PortableServer::ServantBase_var xfer = tio;
           overlap = tio->_this ();
 
           return CosTime::OTContained;
@@ -75,6 +71,7 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
                           TAO_TIO (lb2, up2),
                           CosTime::OTNoOverlap);
 
+          PortableServer::ServantBase_var xfer = tio;
           overlap = tio->_this ();
 
           return CosTime::OTContained;
@@ -87,6 +84,7 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
                               TAO_TIO (0, 0),
                               CosTime::OTNoOverlap);
 
+              PortableServer::ServantBase_var xfer = tio;
               overlap = tio->_this ();
 
               return CosTime::OTNoOverlap;
@@ -96,6 +94,7 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
               ACE_NEW_RETURN (tio,
                               TAO_TIO (lb2, up1),
                               CosTime::OTNoOverlap);
+              PortableServer::ServantBase_var xfer = tio;
               overlap = tio->_this ();
 
               return CosTime::OTOverlap;
@@ -107,6 +106,7 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
                           TAO_TIO (0, 0),
                           CosTime::OTNoOverlap);
 
+          PortableServer::ServantBase_var xfer = tio;
           overlap = tio->_this ();
 
           return CosTime::OTNoOverlap;
@@ -117,6 +117,7 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
                           TAO_TIO (lb1, up2),
                           CosTime::OTNoOverlap);
 
+          PortableServer::ServantBase_var xfer = tio;
           overlap = tio->_this ();
         }
     }
@@ -137,16 +138,16 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
 {
   TAO_TIO * tio_i {};
 
-  TimeBase::TimeT lb1 =
+  TimeBase::TimeT const lb1 =
     this->time_interval ().lower_bound;
 
-  TimeBase::TimeT up1 =
+  TimeBase::TimeT const up1 =
     this->time_interval ().upper_bound;
 
-  TimeBase::TimeT lb2 =
+  TimeBase::TimeT const lb2 =
     tio->time_interval ().lower_bound;
 
-  TimeBase::TimeT up2 =
+  TimeBase::TimeT const up2 =
     tio->time_interval ().upper_bound;
 
   if (lb1 == lb2 && up1 == up2)
@@ -155,7 +156,7 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
                         TAO_TIO (lb1, up1),
                         CORBA::NO_MEMORY ());
 
-
+      PortableServer::ServantBase_var xfer = tio_i;
       overlap = tio_i->_this ();
 
       return CosTime::OTOverlap;
@@ -166,6 +167,7 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
                         TAO_TIO (lb1, up1),
                         CORBA::NO_MEMORY ());
 
+      PortableServer::ServantBase_var xfer = tio_i;
       overlap = tio_i->_this ();
 
       return CosTime::OTContained;
@@ -176,6 +178,7 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
                         TAO_TIO (lb2, up2),
                         CORBA::NO_MEMORY ());
 
+      PortableServer::ServantBase_var xfer = tio_i;
       overlap = tio_i->_this ();
 
       return CosTime::OTContained;
@@ -187,6 +190,7 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
           ACE_NEW_THROW_EX (tio_i,
                             TAO_TIO (0, 0),
                             CORBA::NO_MEMORY ());
+          PortableServer::ServantBase_var xfer = tio_i;
           overlap = tio_i->_this ();
 
           return CosTime::OTNoOverlap;
@@ -197,6 +201,7 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
                             TAO_TIO (lb2, up1),
                             CORBA::NO_MEMORY ());
 
+          PortableServer::ServantBase_var xfer = tio_i;
           overlap = tio_i->_this ();
 
           return CosTime::OTOverlap;
@@ -208,6 +213,7 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
                         TAO_TIO (0, 0),
                         CORBA::NO_MEMORY ());
 
+      PortableServer::ServantBase_var xfer = tio_i;
       overlap = tio_i->_this ();
 
       return CosTime::OTNoOverlap;
@@ -217,6 +223,7 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
       ACE_NEW_THROW_EX (tio_i,
                         TAO_TIO (lb1, up2),
                         CORBA::NO_MEMORY ());
+      PortableServer::ServantBase_var xfer = tio_i;
       overlap = tio_i->_this ();
     }
 
@@ -236,7 +243,7 @@ TAO_TIO::time ()
                              0),
                     CORBA::NO_MEMORY ());
 
-
+  PortableServer::ServantBase_var xfer = uto;
   return uto->_this ();
 }
 

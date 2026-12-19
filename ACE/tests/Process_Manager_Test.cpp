@@ -14,9 +14,11 @@
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Dave Madden <dhm@mersenne.com>
  */
 
+#include <string>
+
 #include "test_config.h"
 #include "ace/SString.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
@@ -36,7 +38,7 @@ class Exit_Handler : public ACE_Event_Handler
 public:
   Exit_Handler (char const *msg): msg_ (msg) { }
 
-  ~Exit_Handler () override { }
+  ~Exit_Handler () override = default;
 
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override
   {
@@ -164,7 +166,7 @@ ACE_TCHAR const *cmdline_format = ACE_TEXT (".") ACE_DIRECTORY_SEPARATOR_STR ACE
 
 ACE_CString order;
 
-ACE_Atomic_Op<ACE_SYNCH_MUTEX, int> running_tasks = 0;
+std::atomic<int> running_tasks {0};
 
 class Process_Task : public ACE_Task<ACE_SYNCH>
 {
@@ -180,8 +182,7 @@ public:
       /// FUZZ: enable check_for_lack_ACE_OS
   int open (void*) override
   {
-    char tmp[10];
-    order += ACE_OS::itoa (sleep_time_, tmp, 10);
+    order += std::to_string (sleep_time_).c_str ();
     ++running_tasks;
     activate ();
     return 0;
@@ -191,7 +192,10 @@ public:
   {
     int result = 0;
     ACE_exitcode exitcode;
-    pid_t const my_child = spawn_child (argv0_, mgr_, sleep_time_, 0);
+    pid_t const my_child = spawn_child (argv0_,
+                                  mgr_,
+                                  sleep_time_,
+                                  0);
     result = mgr_.wait (my_child,
                         &exitcode);
     if (result != my_child)
@@ -213,8 +217,7 @@ public:
                     my_child,
                     exitcode));
       }
-    char tmp[10];
-    order += ACE_OS::itoa (sleep_time_, tmp, 10);
+    order += std::to_string (sleep_time_).c_str ();
     return 0;
   }
 
@@ -347,7 +350,9 @@ run_main (int argc, ACE_TCHAR *argv[])
           ACE_OS::snprintf (prio, 64, ACE_TEXT ("and priority 'realtime'"));
         }
 #else
-      prio[0] = ACE_TEXT ('\0');
+      {
+        prio[0] = ACE_TEXT ('\0');
+      }
 #endif
       if (debug_test)
         {
@@ -386,7 +391,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_exitcode exitcode;
 
   // wait for a specific PID
-  pid_t const child1 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 1, 1);
+  pid_t const child1 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
+                              mgr,
+                              1,
+                              1);
   result = mgr.wait (child1,
                      &exitcode);
 
@@ -411,8 +419,14 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   // wait for a specific PID; another should finish first
-  pid_t const child2 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 1, 2);
-  pid_t const child3 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 4, 3);
+  pid_t const child2 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
+                              mgr,
+                              1,
+                              2);
+  pid_t const child3 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
+                              mgr,
+                              4,
+                              3);
   result = mgr.wait (child3,
                      &exitcode);
 
@@ -463,7 +477,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Try the timed wait functions
 
   // This one shouldn't timeout:
-  pid_t const child4 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 1, 4);
+  pid_t const child4 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
+                              mgr,
+                              1,
+                              4);
   result = mgr.wait (0, std::chrono::seconds (4), &exitcode);
 
   if (result != child4)
@@ -487,7 +504,10 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   // This one should timeout:
-  pid_t const child5 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 4, 5);
+  pid_t const child5 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
+                              mgr,
+                              4,
+                              5);
   result = mgr.wait (0, ACE_Time_Value (1), &exitcode);
   if (result != 0)
     {
@@ -530,7 +550,10 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   // Terminate a child process and make sure we can wait for it.
-  pid_t const child6 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 5, 6);
+  pid_t const child6 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
+                              mgr,
+                              5,
+                              6);
   ACE_exitcode status6;
   if (-1 == mgr.terminate (child6))
     {
@@ -604,7 +627,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   mgr.open (ACE_Process_Manager::DEFAULT_SIZE,
             ACE_Reactor::instance ());
 
-  pid_t const child7 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 5, 7);
+  pid_t const child7 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
+                              mgr,
+                              5,
+                              7);
   /* pid_t child8 = */ spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
                                     mgr,
                                     6,
@@ -624,7 +650,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (nr_procs != 0)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P) %d processes left in manager\n"),
+                  ACE_TEXT ("(%P) %B processes left in manager\n"),
                   nr_procs));
     }
 #endif /* defined (ACE_WIN32) */

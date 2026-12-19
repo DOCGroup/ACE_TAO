@@ -27,7 +27,8 @@ class Notifier_Handler;
 class Supplier_Input_Handler : public ACE_Event_Handler
 {
 public:
-  Supplier_Input_Handler ();
+  Supplier_Input_Handler () = default;
+
   ~Supplier_Input_Handler () override;
   Supplier_Input_Handler (Supplier_Input_Handler const &) = delete;
   Supplier_Input_Handler &operator= (Supplier_Input_Handler const &) = delete;
@@ -46,7 +47,7 @@ public:
 protected:
   /// Pointer to a @c Notifier_Handler that's used to inform Consumers
   /// that events of interest have occurred.
-    Notifier_Handler *notifier_ {};
+  Notifier_Handler *notifier_ {};
 };
 
 #endif /* SUPPLIER_INPUT_HANDLER_H */

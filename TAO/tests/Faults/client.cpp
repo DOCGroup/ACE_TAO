@@ -2,64 +2,70 @@
 #include "ace/OS_NS_unistd.h"
 
 #include "test_i.h"
+
 #include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int niterations = 10;
-int do_shutdown = 0;
-int do_suicide = 0;
-int do_self_shutdown = 0;
-int do_abort = 0;
-int do_crash = 0;
+struct Client_Options
+{
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
+  int iterations {10};
+  bool shutdown {};
+  bool suicide {};
+  bool self_shutdown {};
+  bool abort_server {};
+  bool crash_server {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("acszxk:i:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'a':
-        do_abort = 1;
-        break;
+    {
+      switch (c)
+        {
+        case 'a':
+          options.abort_server = true;
+          break;
 
-      case 'c':
-        do_crash = 1;
-        break;
+        case 'c':
+          options.crash_server = true;
+          break;
 
-      case 'x':
-        do_shutdown = 1;
-        break;
+        case 'x':
+          options.shutdown = true;
+          break;
 
-      case 's':
-        do_suicide = 1;
-        break;
+        case 's':
+          options.suicide = true;
+          break;
 
-      case 'z':
-        do_self_shutdown = 1;
-        break;
+        case 'z':
+          options.self_shutdown = true;
+          break;
 
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
+        case 'k':
+          options.ior = get_opts.opt_arg ();
+          break;
 
-      case 'i':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'i':
+          options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "[-a] [-c] [-x] [-s] [-z] "
-                           "-k <ior> "
-                           "-i <niterations> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "[-a] [-c] [-x] [-s] [-z] "
+                             "-k <ior> "
+                             "-i <niterations> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -67,12 +73,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options;
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
@@ -82,45 +89,47 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object =
+        orb->string_to_object (options.ior.c_str ());
 
-      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server =
+        Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior.c_str ()),
                             1);
         }
 
       Callback_i callback_impl (orb.in ());
 
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         root_poa->activate_object (std::addressof (callback_impl));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Callback_var const callback = Callback::_narrow (object_act.in ());
+      Callback_var const callback =
+        Callback::_narrow (object_act.in ());
 
-      for (int i = 0; i != niterations; ++i)
+      for (int i {}; i != options.iterations; ++i)
         {
-          CORBA::Long r =
-            server->test_method (0, 0, callback.in ());
+          CORBA::Long const r =
+            server->test_method (false, false, callback.in ());
 
           if (r != 0)
             {
@@ -130,42 +139,42 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      if (do_abort)
+      if (options.abort_server)
         {
           try
             {
-              server->shutdown_now (0);
+              server->shutdown_now (false);
             }
           catch (CORBA::COMM_FAILURE const &)
             {
               // Expected exception, continue....
             }
         }
-      else if (do_crash)
+      else if (options.crash_server)
         {
           try
             {
-              server->shutdown_now (1);
+              server->shutdown_now (true);
             }
           catch (CORBA::COMM_FAILURE const &)
             {
               // Expected exception, continue....
             }
         }
-      else if (do_suicide)
+      else if (options.suicide)
         {
-          (void) server->test_method (1, 0, callback.in ());
+          (void) server->test_method (true, false, callback.in ());
           // The shutdown callback could arrive after this twoway invocation
           // returned. Wait for it shutdown callback and abort,
           // otherwise it will timeout (in run_test.pl).
           ACE_OS::sleep (120);
         }
-      else if (do_self_shutdown)
+      else if (options.self_shutdown)
         {
-          (void) server->test_method (1, 1, callback.in ());
+          (void) server->test_method (true, true, callback.in ());
         }
 
-      if (do_shutdown)
+      if (options.shutdown)
         {
           server->shutdown ();
         }
@@ -175,7 +184,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (CORBA::COMM_FAILURE const &x)
     {
       // For other case this is expected.
-      if (do_self_shutdown == 0)
+      if (!options.self_shutdown)
         {
           x._tao_print_exception ("ERROR: Unexpected exception\n");
         }

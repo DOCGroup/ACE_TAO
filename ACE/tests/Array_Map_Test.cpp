@@ -10,6 +10,7 @@
 #include "ace/Array_Map.h"
 
 #include <algorithm>
+#include <iterator>
 //#include <map>  /* For STL portability testing. */
 
 static char const letters[] =
@@ -29,8 +30,8 @@ static ACE_TString const words[] =
     ACE_TEXT ("!")         // !
   };
 
-static size_t const letters_len = sizeof (letters) / sizeof (letters[0]);
-static size_t const words_len   = sizeof (words)   / sizeof (words[0]);
+static size_t const letters_len = std::size (letters);
+static size_t const words_len   = std::size (words);
 
 bool
 insertion_removal_test ()
@@ -42,7 +43,7 @@ insertion_removal_test ()
   ACE_TEST_ASSERT (phonetic[0] == phonetic[1]);  // Sanity check.
 
   static size_t const phonetic_len =
-    sizeof (phonetic) / sizeof (phonetic[0]);
+    std::size (phonetic);
 
   unsigned int count = 1;
 
@@ -64,16 +65,20 @@ insertion_removal_test ()
             m->insert (std::make_pair (*i, *word));
 
           if (result.second)
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Inserted \"%c | %s\"\n"),
-                        *i,
-                        word->c_str ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          ACE_TEXT ("Inserted \"%c | %s\"\n"),
+                          *i,
+                          word->c_str ()));
+            }
           else
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Insertion of \"%c | %s\" failed.\n"),
-                               *i,
-                               word->c_str ()),
-                              false);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Insertion of \"%c | %s\" failed.\n"),
+                                 *i,
+                                 word->c_str ()),
+                                false);
+            }
         }
 
       ACE_TEST_ASSERT (m->size () == letters_len);
@@ -97,7 +102,7 @@ insertion_removal_test ()
 
   ACE_TEST_ASSERT (!phonetic[0].is_empty ()); // Sanity check.
 
-  Map foo (phonetic[0]);  // Copy construction
+  Map const foo (phonetic[0]);  // Copy construction
   Map const bar = foo;          // Assignment
 
   if (!(foo == bar))
@@ -109,7 +114,7 @@ insertion_removal_test ()
     }
 
   Map::value_type values[letters_len];
-  size_t const values_len = sizeof (values) / sizeof (values[0]);
+  size_t const values_len = std::size (values);
 
   ACE_TString const * word = words;
   char const * letter = letters;
@@ -187,9 +192,9 @@ insertion_removal_test ()
 
   B.erase (first, last);
 
-  for (size_t s = 0; s < removed_len ; ++s)
+  for (Map::value_type const &removed_entry : removed)
     {
-      Map::key_type const key = removed[s].first;
+      Map::key_type const key = removed_entry.first;
 
       if (B.count (key) != 0
           || B.find (key) != B.end ())
@@ -250,15 +255,17 @@ index_operator_test ()
            ++n, ++letter, ++word)
         {
           if ((*n).first  != *letter || (*n).second != *word)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Key/Datum mismatch:\n")
-                               ACE_TEXT ("    key \"%c\" should be \"%c\"\n")
-                               ACE_TEXT ("  datum \"%s\" should be \"%s\"\n"),
-                               (*n).first,
-                               *letter,
-                               (*n).second.c_str (),
-                               word->c_str ()),
-                              false);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Key/Datum mismatch:\n")
+                                 ACE_TEXT ("    key \"%c\" should be \"%c\"\n")
+                                 ACE_TEXT ("  datum \"%s\" should be \"%s\"\n"),
+                                 (*n).first,
+                                 *letter,
+                                 (*n).second.c_str (),
+                                 word->c_str ()),
+                                false);
+            }
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("\t%c\t%s\n"),
@@ -289,15 +296,17 @@ index_operator_test ()
            ++r, --letter, --word)
         {
           if ((*r).first != *letter || (*r).second != *word)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("Key/Datum mismatch:\n")
-                               ACE_TEXT ("    key \"%c\" should be \"%c\"\n")
-                               ACE_TEXT ("  datum \"%s\" should be \"%s\"\n"),
-                               (*r).first,
-                               *letter,
-                               (*r).second.c_str (),
-                               word->c_str ()),
-                              false);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Key/Datum mismatch:\n")
+                                 ACE_TEXT ("    key \"%c\" should be \"%c\"\n")
+                                 ACE_TEXT ("  datum \"%s\" should be \"%s\"\n"),
+                                 (*r).first,
+                                 *letter,
+                                 (*r).second.c_str (),
+                                 word->c_str ()),
+                                false);
+            }
 
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("\t%c\t%s\n"),

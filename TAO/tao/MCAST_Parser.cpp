@@ -1,4 +1,5 @@
 #include "tao/MCAST_Parser.h"
+#include <iterator>
 
 #if (TAO_HAS_MCAST_PARSER == 1)
 
@@ -12,6 +13,7 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 
@@ -28,9 +30,8 @@ TAO_MCAST_Parser::~TAO_MCAST_Parser () = default;
 bool
 TAO_MCAST_Parser::match_prefix (char const *ior_string) const
 {
-  return (ACE_OS::strncmp (ior_string,
-                           ::mcast_prefix,
-                           sizeof (::mcast_prefix) - 1) == 0);
+  return (std::strncmp (ior_string,
+                        ::mcast_prefix, sizeof (::mcast_prefix) - 1) == 0);
 }
 
 CORBA::Object_ptr
@@ -135,7 +136,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
       if (TAO_debug_level > 0)
         {
           ACE_TCHAR addr[64] {};
-          my_addr.addr_to_string (addr, sizeof(addr));
+          my_addr.addr_to_string (addr, std::size (addr));
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT("TAO (%P|%t) - MCAST_Parser: acceptor local address %s.\n"),
                       addr));
@@ -146,21 +147,23 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
 
       // Set the address if multicast_discovery_endpoint option
       // is specified for the Naming Service.
-      ACE_CString mde (orb->orb_core ()->orb_params ()
-                       ->mcast_discovery_endpoint ());
+      ACE_CString const mde (orb->orb_core ()->orb_params ()
+                             ->mcast_discovery_endpoint ());
 
       if (ACE_OS::strcasecmp (service_name,
                               "NameService") == 0
           && mde.length () != 0)
-        if (multicast_addr.set (mde.c_str ()) == -1)
-          {
-            TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT("ORB.cpp: Multicast address setting failed\n")));
-            stream.close ();
-            dgram.close ();
-            acceptor.close ();
-            return -1;
-          }
+        {
+          if (multicast_addr.set (mde.c_str ()) == -1)
+            {
+              TAOLIB_ERROR ((LM_ERROR,
+                             ACE_TEXT ("ORB.cpp: Multicast address setting failed\n")));
+              stream.close ();
+              dgram.close ();
+              acceptor.close ();
+              return -1;
+            }
+        }
 
       // Open the datagram.
       if (dgram.open (ACE_Addr::sap_any, multicast_addr.get_type ()) == -1)
@@ -238,24 +241,24 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\nsent multicast request.")));
+                             ACE_TEXT ("\nsent multicast request.")));
             }
 
           // Check for errors.
           if (result == -1)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("error sending IIOP multicast")));
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("error sending IIOP multicast")));
             }
           else
             {
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("\n%N; Sent multicast.")
-                              ACE_TEXT ("# of bytes sent is %d.\n"),
-                              result));
+                                 ACE_TEXT ("\n%N; Sent multicast.")
+                                 ACE_TEXT ("# of bytes sent is %b.\n"),
+                                 result));
                 }
               // Wait for response until timeout.
               ACE_Time_Value tv (
@@ -328,14 +331,14 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                           if (result == -1)
                             {
                               TAOLIB_ERROR ((LM_ERROR,
-                                          ACE_TEXT ( "%p\n"),
-                                          ACE_TEXT ("error reading ior")));
+                                             ACE_TEXT ( "%p\n"),
+                                             ACE_TEXT ("error reading ior")));
                             }
                           else if (TAO_debug_level > 0)
                             {
                               TAOLIB_DEBUG ((LM_DEBUG,
-                                          ACE_TEXT ("%N: service resolved to IOR <%C>\n"),
-                                          buf));
+                                             ACE_TEXT ("%N: service resolved to IOR <%C>\n"),
+                                             buf));
                             }
                         }
                     }
@@ -403,7 +406,9 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
       else
         {
           if (mcast_name_cstring[cp_pos + 1] == ':')    // Look for a port
-            pos_colon1 = cp_pos + 1;
+            {
+              pos_colon1 = cp_pos + 1;
+            }
           else
             {
               pos_colon1 = cp_pos;
@@ -433,9 +438,11 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
         }
       else
 #endif  /* ACE_HAS_IPV6 */
-      this->mcast_address_ =
-        mcast_name_cstring.substring (0,
-                                      pos_colon1).c_str ();
+        {
+          this->mcast_address_ =
+            mcast_name_cstring.substring (0,
+                                          pos_colon1).c_str ();
+        }
     }
   mcast_name_cstring =
     mcast_name_cstring.substring (pos_colon1 + 1,
@@ -464,7 +471,7 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
   else
     {
       int const the_port =
-        ACE_OS::atoi (mcast_name_cstring.substring (0, pos_colon2).c_str ());
+        std::atoi (mcast_name_cstring.substring (0, pos_colon2).c_str ());
 
       if (the_port >= 0 && the_port <= ACE_MAX_DEFAULT_PORT)
       {
@@ -490,10 +497,12 @@ TAO_MCAST_Parser::assign_to_variables (char const * mcast_name)
     {
       // Change TTL to non-default value.
       int const the_ttl =
-        ACE_OS::atoi (mcast_name_cstring.substring (0, pos_colon4).c_str ());
+        std::atoi (mcast_name_cstring.substring (0, pos_colon4).c_str ());
 
       if (the_ttl > 0 && the_ttl <= 255)  // Valid TTLs: (0, 255]
-        this->mcast_ttl_ = the_ttl;
+        {
+          this->mcast_ttl_ = the_ttl;
+        }
     }
 
   mcast_name_cstring =

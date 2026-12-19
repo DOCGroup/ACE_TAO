@@ -105,7 +105,7 @@ public:
   /// Create a new TAO_ECG_UDP_Receiver object.
   /// (Constructor access is restricted to insure that all
   /// TAO_ECG_UDP_Receiver objects are heap-allocated.)
-  static PortableServer::Servant_var<TAO_ECG_UDP_Receiver> create (CORBA::Boolean perform_crc = 0);
+  static PortableServer::Servant_var<TAO_ECG_UDP_Receiver> create (CORBA::Boolean perform_crc = false);
 
   ~TAO_ECG_UDP_Receiver () override;
 
@@ -166,7 +166,7 @@ public:
   /// The PushSupplier idl method.
   /// Invokes shutdown (), which may result in the object being deleted, if
   /// refcounting is used to manage its lifetime.
-  virtual void disconnect_push_supplier () override;
+  void disconnect_push_supplier () override;
 
   /// TAO_ECG_Dgram_Handler method.
   /**
@@ -175,12 +175,12 @@ public:
    * Data is read from the socket, and, if complete message is
    * received, the event is pushed to the local Event Channel.
    */
-  virtual int handle_input (ACE_SOCK_Dgram& dgram) override;
+  int handle_input (ACE_SOCK_Dgram& dgram) override;
 
 protected:
   /// Constructor (protected).  Clients can create new
   /// TAO_ECG_UDP_Receiver objects using the static create() method.
-  TAO_ECG_UDP_Receiver (CORBA::Boolean perform_crc = false);
+  explicit TAO_ECG_UDP_Receiver (CORBA::Boolean perform_crc = false);
 
 private:
   /// Helpers for the connect() method.

@@ -5,17 +5,17 @@
 #include "ace/LSOCK_Dgram.h"
 #include "ace/UNIX_Addr.h"
 #include "ace/Get_Opt.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
+#include <cstring>
+#include <memory>
 
 #if defined (ACE_HAS_MSG) && !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS) && \
   !defined (ACE_DISABLE_TEMPNAM)
 // Name of the program.
-static ACE_TCHAR *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // Name of rendezvous point.
 static ACE_TCHAR const *rendezvous_codgram = ACE_TEXT ("/tmp/foo_codgram");
@@ -40,21 +40,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("c:f:r:"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
     {
-    case 'f':
-      file_name = get_opt.opt_arg ();
-      break;
-    case 'r':
-      rendezvous_dgram = get_opt.opt_arg ();
-      break;
-    case 'c':
-      rendezvous_codgram = get_opt.opt_arg ();
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 'f':
+          file_name = get_opt.opt_arg ();
+          break;
+        case 'r':
+          rendezvous_dgram = get_opt.opt_arg ();
+          break;
+        case 'c':
+          rendezvous_codgram = get_opt.opt_arg ();
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 int
@@ -64,15 +66,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   parse_args (argc, argv);
 
-  char *sock_client = ACE_OS::tempnam ();
+  std::unique_ptr<char, decltype (&ACE_OS::free)> sock_client (
+    ACE_OS::tempnam (), &ACE_OS::free);
+  if (!sock_client)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("tempnam")),
+                        -1);
+    }
 
-  ACE_LSOCK_Dgram sd ((ACE_UNIX_Addr) (sock_client));
-  if (ACE_OS::unlink (sock_client))
+  ACE_LSOCK_Dgram sd (ACE_UNIX_Addr (sock_client.get ()));
+  if (ACE_OS::unlink (sock_client.get ()))
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("unlink")),
                         -1);
     }
-  ACE_OS::free ((void *) sock_client);
 
   ACE_LSOCK_CODgram sc;
 

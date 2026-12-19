@@ -36,7 +36,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_SFP_Fragment_Node
 {
 public:
-  TAO_SFP_Fragment_Node () : data_ (nullptr) {}
+  TAO_SFP_Fragment_Node () = default;
   flowProtocol::fragment fragment_info_;
   ACE_Message_Block *data_ {};
   friend bool operator< (TAO_SFP_Fragment_Node const &left,
@@ -50,11 +50,8 @@ public:
 class TAO_SFP_Fragment_Table_Entry
 {
 public:
-  TAO_SFP_Fragment_Table_Entry ()
-    :last_received_ (0),
-     num_fragments_ (0)
-    {}
-  int last_received_;
+  TAO_SFP_Fragment_Table_Entry () = default;
+  bool last_received_ {};
   size_t num_fragments_ {};
   TAO_AV_frame_info frame_info;
   ACE_Ordered_MultiSet<TAO_SFP_Fragment_Node> fragment_set_;
@@ -84,13 +81,12 @@ public:
 
   /// InputCDR used to decode the message.
   TAO_InputCDR cdr;
-  // This is the InputCDR that will be used to decode the message.
   flowProtocol::frameHeader frame_header_;
   flowProtocol::fragment fragment_;
   flowProtocol::frame frame_;
-  CORBA::Boolean more_fragments_;
+  /// Indicates whether additional fragments follow.
+  bool more_fragments_ {};
   ACE_Message_Block *frame_block_ {};
-  // boolean flags indicating that there are more fragments.
   ACE_Message_Block static_frame_;
   TAO_SFP_Fragment_Table_Map fragment_table_map_;
 };
@@ -106,23 +102,23 @@ class TAO_AV_Export TAO_SFP_Base
 {
 public:
   /// Default arguments passed to the ORB.
-  static const char TAO_SFP_ORB_ARGUMENTS[];
+  static constexpr char TAO_SFP_ORB_ARGUMENTS[] = "-ORBObjRefStyle URL";
 
   /// SFP magic numbers.
-  static const char TAO_SFP_MAGIC_NUMBER[];
-  static const char TAO_SFP_FRAGMENT_MAGIC_NUMBER[];
-  static const char TAO_SFP_START_MAGIC_NUMBER[];
-  static const char TAO_SFP_CREDIT_MAGIC_NUMBER[];
-  static const char TAO_SFP_STARTREPLY_MAGIC_NUMBER[];
+  static constexpr char TAO_SFP_MAGIC_NUMBER[] = "=SFP";
+  static constexpr char TAO_SFP_FRAGMENT_MAGIC_NUMBER[] = "FRAG";
+  static constexpr char TAO_SFP_START_MAGIC_NUMBER[] = "=STA";
+  static constexpr char TAO_SFP_CREDIT_MAGIC_NUMBER[] = "=CRE";
+  static constexpr char TAO_SFP_STARTREPLY_MAGIC_NUMBER[] = "=STR";
 
-  // SFP version 1.0
-  static const unsigned char TAO_SFP_MAJOR_VERSION;
-  static const unsigned char TAO_SFP_MINOR_VERSION;
+  /// SFP version 1.0.
+  static constexpr unsigned char TAO_SFP_MAJOR_VERSION = 1;
+  static constexpr unsigned char TAO_SFP_MINOR_VERSION = 0;
 
-  // lengths of various SFP headers
-  static const unsigned char TAO_SFP_FRAME_HEADER_LEN;
-  static const unsigned char TAO_SFP_MESSAGE_SIZE_OFFSET;
-  static const unsigned char TAO_SFP_FRAGMENT_SIZE_OFFSET;
+  /// Lengths of SFP headers and offsets within them.
+  static constexpr unsigned char TAO_SFP_FRAME_HEADER_LEN = 12;
+  static constexpr unsigned char TAO_SFP_MESSAGE_SIZE_OFFSET = 8;
+  static constexpr unsigned char TAO_SFP_FRAGMENT_SIZE_OFFSET = 16;
   static u_int frame_header_len;
   static u_int start_reply_len;
   static u_int start_len;
@@ -229,12 +225,12 @@ public:
   ~TAO_SFP_Object () override;
 
   int handle_input () override = 0;
-  virtual int send_frame (ACE_Message_Block *frame,
-                          TAO_AV_frame_info *frame_info = nullptr) override;
+  int send_frame (ACE_Message_Block *frame,
+                  TAO_AV_frame_info *frame_info = nullptr) override;
 
-  virtual int send_frame (iovec const *iov,
-                          int iovcnt,
-                          TAO_AV_frame_info *frame_info = nullptr) override;
+  int send_frame (iovec const *iov,
+                  int iovcnt,
+                  TAO_AV_frame_info *frame_info = nullptr) override;
 
   int send_frame (char const *buf,
                   size_t len) override;

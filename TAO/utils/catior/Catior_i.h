@@ -27,12 +27,11 @@ public:
 
 private:
   /// These methods used to be functions in catior.cpp
-  CORBA::Boolean catiiop (char* string);
+  CORBA::Boolean catiiop (char const *string);
 
+  CORBA::Boolean catior (char const *str);
 
-  CORBA::Boolean catior (char const* str);
-
-  CORBA::Boolean catpoop (char* string);
+  CORBA::Boolean catpoop (char const *string);
 
   CORBA::Boolean cat_tag_orb_type (TAO_InputCDR& stream);
 
@@ -44,7 +43,7 @@ private:
 
   CORBA::Boolean cat_tag_policies (TAO_InputCDR& stream);
 
-  CORBA::Boolean cat_security_association (const CORBA::UShort& a);
+  CORBA::Boolean cat_security_association (CORBA::UShort a);
 
   CORBA::Boolean cat_tag_ssl_sec_trans (TAO_InputCDR& cdr);
 

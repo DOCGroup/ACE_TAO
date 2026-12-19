@@ -26,7 +26,7 @@
 class CEC_Test_Export CEC_Counting_Supplier : public POA_CosEventComm::PushSupplier
 {
 public:
-  CEC_Counting_Supplier ();
+  CEC_Counting_Supplier () = default;
   CEC_Counting_Supplier (CEC_Counting_Supplier const &) = delete;
   CEC_Counting_Supplier (CEC_Counting_Supplier &&) = delete;
   CEC_Counting_Supplier &operator= (CEC_Counting_Supplier const &) = delete;
@@ -70,26 +70,26 @@ public:
   int svc () override;
 
   void stop ();
-  CORBA::ULong push_count ();
+  CORBA::ULong push_count () const;
 
   /// Run a single iteration of the test
   void run ();
 
 private:
-  /// The supplier we are turning into an active object
-  CEC_Counting_Supplier *supplier_;
+  /// Borrowed supplier; it outlives this task and the task is joined first.
+  CEC_Counting_Supplier * const supplier_;
 
-  /// Set to 1 when the test must stop
-  int stop_flag_;
+  /// Set when the test must stop.
+  bool stop_flag_ {};
 
   /// Count the number of push() calls
   CORBA::ULong push_count_ {};
 
   /// If nonzero, pause for @c milliseconds_ before each
   /// event.
-  int milliseconds_;
+  int const milliseconds_;
 
-  TAO_SYNCH_MUTEX lock_;
+  mutable TAO_SYNCH_MUTEX lock_;
 };
 
 /**
@@ -102,7 +102,7 @@ private:
 class CEC_Test_Export CEC_Pull_Counting_Supplier : public POA_CosEventComm::PullSupplier
 {
 public:
-  CEC_Pull_Counting_Supplier ();
+  CEC_Pull_Counting_Supplier () = default;
   CEC_Pull_Counting_Supplier (CEC_Pull_Counting_Supplier const &) = delete;
   CEC_Pull_Counting_Supplier (CEC_Pull_Counting_Supplier &&) = delete;
   CEC_Pull_Counting_Supplier &operator= (CEC_Pull_Counting_Supplier const &) = delete;
@@ -115,7 +115,6 @@ public:
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
   void disconnect ();
 
-  // The PullSupplier methods.
   CORBA::Any* pull () override;
   CORBA::Any* try_pull (CORBA::Boolean_out has_event) override;
   void disconnect_pull_supplier () override;

@@ -4,6 +4,8 @@
 #include "ace/INet/String_IOStream.h"
 #include "ace/INet/IOS_util.h"
 #include "ace/Truncate.h"
+
+#include <cstring>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -107,7 +109,9 @@ namespace ACE
               {
                 length = this->string_ref_->length () - this->rd_ptr_;
               }
-            ACE_OS::memmove (buffer, &(*this->string_ref_)[this->rd_ptr_], length * sizeof (char_type));
+            std::memmove (buffer,
+                          this->string_ref_->c_str () + this->rd_ptr_,
+                          length * sizeof (char_type));
             this->rd_ptr_ += length;
             n = ACE_Utils::truncate_cast<int> (length);
           }

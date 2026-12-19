@@ -31,7 +31,7 @@ template <class T>
 class ACE_Unbounded_Queue_Iterator
 {
 public:
-  ACE_Unbounded_Queue_Iterator (ACE_Unbounded_Queue<T> &q, int end = 0);
+  explicit ACE_Unbounded_Queue_Iterator (ACE_Unbounded_Queue<T> &q, int end = 0);
 
   /// @name Iteration methods
   /// @{
@@ -57,6 +57,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 
 private:
   /// Pointer to the current node in the iteration.
@@ -75,7 +76,7 @@ template <class T>
 class ACE_Unbounded_Queue_Const_Iterator
 {
 public:
-  ACE_Unbounded_Queue_Const_Iterator (ACE_Unbounded_Queue<T> const &q, int end = 0);
+  explicit ACE_Unbounded_Queue_Const_Iterator (ACE_Unbounded_Queue<T> const &q, int end = 0);
 
   /// @name Iteration methods
   /// @{
@@ -101,6 +102,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 
 private:
   /// Pointer to the current node in the iteration.

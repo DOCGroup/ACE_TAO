@@ -3,21 +3,16 @@
 
 #include "tao/ORB_Core.h"
 
-Consumer_Input_Handler::Consumer_Input_Handler ()
-  : receiver_handler_ (0),
-    consumer_initiated_shutdown_ (0)
-{
-  // No-Op.
-}
+#include <cstring>
 
-int
-Consumer_Input_Handler::consumer_initiated_shutdown ()
+bool
+Consumer_Input_Handler::consumer_initiated_shutdown () const
 {
   return this->consumer_initiated_shutdown_;
 }
 
 void
-Consumer_Input_Handler::consumer_initiated_shutdown (int c)
+Consumer_Input_Handler::consumer_initiated_shutdown (bool c)
 {
   this->consumer_initiated_shutdown_ = c;
 }
@@ -62,7 +57,7 @@ Consumer_Input_Handler::close ()
     {
       ACE_ERROR ((LM_ERROR,
                   "%p\n",
-                  "remove_stdin_handler"));
+                  ACE_TEXT ("remove_stdin_handler")));
     }
 
   return 0;
@@ -79,7 +74,7 @@ int Consumer_Input_Handler::initialize (Consumer_Handler *ch)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
-                         "register_stdin_handler"),
+                         ACE_TEXT ("register_stdin_handler")),
                         -1);
     }
   return 0;
@@ -119,10 +114,10 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE h)
 
   ACE_ASSERT (notifier != nullptr);
 
-  if (ACE_OS::strncmp (buf, "quit", 4) == 0)
+  if (std::strncmp (buf, "quit", 4) == 0)
     {
       // Consumer wants to shutdown.
-      this->consumer_initiated_shutdown (1);
+      this->consumer_initiated_shutdown (true);
 
       // Tell the main event loop to shutdown.
        this->receiver_handler_->shutdown ();

@@ -7,6 +7,7 @@
 #include "ace/Message_Block.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 #include <Xm/PushB.h>
@@ -33,9 +34,14 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",
-                static_cast<double> (tv.msec ()/1000.)));
+                static_cast<double> (tv.msec () / 1000.)));
     return 0;
   }
+
+  Stdin (Stdin const &) = delete;
+  Stdin (Stdin &&) = delete;
+  Stdin &operator= (Stdin const &) = delete;
+  Stdin &operator= (Stdin &&) = delete;
 };
 
 static void
@@ -50,16 +56,19 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
 {
   // The worlds most useless user interface
   Widget const top_level = XtVaAppInitialize (nullptr,
-                                              "buttontest",
-                                              nullptr,
-                                              0,
-                                              &argc,
-                                              argv,
-                                              nullptr,
-                                              static_cast<void *>(nullptr));
-  char change[] = "change"; // XmCreatePushButton() wants a non-const
+                                        "buttontest",
+                                        nullptr,
+                                        0,
+                                        &argc,
+                                        argv,
+                                        nullptr,
+                                        static_cast<void *> (nullptr));
+  char const change[] = "change"; // XmCreatePushButton() wants a non-const
                             // string.
-  Widget const button = XmCreatePushButton (top_level, change, nullptr, 0);
+  Widget const button = XmCreatePushButton (top_level,
+                                      change,
+                                      nullptr,
+                                      0);
   XtManageChild (button);
   XtAddCallback (button,
                  XmNactivateCallback,
@@ -71,15 +80,12 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
   ACE_Reactor reactor (std::addressof (xreactor));
 
   // Print a message when data is recv'd on stdin...
-  ACE_Event_Handler * stdin_;
-  ACE_NEW_RETURN (stdin_,
-                  Stdin,
-                  -1);
-  reactor.register_handler (stdin_,
+  Stdin stdin_handler;
+  reactor.register_handler (std::addressof (stdin_handler),
                             ACE_Event_Handler::READ_MASK);
 
   // Print a message every 10 seconds
-  if (reactor.schedule_timer (stdin_, nullptr,
+  if (reactor.schedule_timer (std::addressof (stdin_handler), nullptr,
                               ACE_Time_Value (10),
                               ACE_Time_Value (10)) == -1)
     {
@@ -93,4 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
 
   // Demonstrate Reactor/Xt event loop unification:
   XtAppMainLoop (XtWidgetToApplicationContext (top_level));
+
+  reactor.cancel_timer (std::addressof (stdin_handler));
+  reactor.remove_handler (std::addressof (stdin_handler), ACE_Event_Handler::READ_MASK);
 }

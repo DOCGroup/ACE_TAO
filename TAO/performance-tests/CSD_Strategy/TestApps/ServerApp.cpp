@@ -11,19 +11,8 @@
 #include "tao/PI/PI.h"
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
 
-
 ServerApp::ServerApp ()
-  : TestAppBase("CSD_PT_ServerApp"),
-    ior_filename_prefix_(ACE_TEXT("foo")),
-    num_servants_(1),
-    num_csd_threads_(1),
-    num_orb_threads_(1),
-    num_remote_clients_(1),
-    num_collocated_clients_(0),
-    num_loops_(1),
-    use_csd_(1),
-    scenario_id_("UnknownScenarioId"),
-    trial_id_(0)
+  : TestAppBase ("CSD_PT_ServerApp")
 {
 }
 
@@ -54,6 +43,7 @@ ServerApp::run_i (int argc, ACE_TCHAR *argv[])
 
   ACE_Time_Value tv;
   timer.elapsed_time (tv);
+  ACE_UINT64 const elapsed_msec = tv.msec ();
 
   // Calling wait on ACE_Thread_Manager singleton to avoid the problem
   // that the main thread might exit before all CSD Threads exit.
@@ -61,18 +51,17 @@ ServerApp::run_i (int argc, ACE_TCHAR *argv[])
   // Wait for all CSD task threads exit.
   ACE_Thread_Manager::instance ()->wait ();
 
-  unsigned const num_operations = this->stats_.total();
+  unsigned const num_operations = this->stats_.total ();
 
-  double const ops_per_msec = (1.0 * num_operations) / tv.msec();
+  double const ops_per_msec = (1.0 * num_operations) / elapsed_msec;
 
-  ACE_DEBUG((LM_DEBUG, "%s,%d,%d,%d,%.2f\n",
-             this->scenario_id_.c_str(),
+  ACE_DEBUG ((LM_DEBUG, "%s,%u,%u,%Q,%.2f\n",
+             this->scenario_id_.c_str (),
              this->trial_id_,
              num_operations,
-             tv.msec(),
+             elapsed_msec,
              ops_per_msec));
 
-  this->cleanup();
   return this->check_results () ? 0 : -1;
 }
 
@@ -85,7 +74,7 @@ ServerApp::init (int argc, ACE_TCHAR *argv[])
   // * Raises -1 if problems are encountered.
   // * Returns 1 if the usage statement was explicitly requested.
   // * Returns 0 otherwise.
-  int const result = this->parse_args(argc, argv);
+  int const result = this->parse_args (argc, argv);
 
   if (result != 0)
     {
@@ -133,9 +122,9 @@ ServerApp::servant_setup ()
 void
 ServerApp::collocated_setup ()
 {
-  int client_id = this->num_remote_clients_;
+  unsigned client_id = this->num_remote_clients_;
 
-  for (unsigned i = 0; i < this->num_collocated_clients_; i++)
+  for (unsigned i = 0; i < this->num_collocated_clients_; ++i)
     {
       ++client_id;
 
@@ -180,13 +169,6 @@ ServerApp::run_orb_event_loop ()
   TheAppShutdown->wait ();
 }
 
-
-void
-ServerApp::cleanup()
-{
-}
-
-
 int
 ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -215,10 +197,10 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
         case 'n':
           result = this->set_arg (this->num_csd_threads_,
-                  get_opts.opt_arg (),
-                  c,
-                  "num_servants",
-                  1);
+                                  get_opts.opt_arg (),
+                                  c,
+                                  "num_csd_threads",
+                                  1);
           break;
 
         case 't':
@@ -259,7 +241,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
           break;
 
         case 'x':
-          this->scenario_id_ = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg());
+          this->scenario_id_ = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
           break;
 
         case 'z':
@@ -305,7 +287,7 @@ ServerApp::usage_statement ()
              "\t[-x <scenario_id_string>]\n"
              "\t[-z <trial_id_number>]\n"
              "\t[-?]\n\n",
-             this->exe_name_.c_str()));
+             this->exe_name_.c_str ()));
 }
 
 int
@@ -318,7 +300,7 @@ ServerApp::arg_dependency_checks ()
 int
 ServerApp::set_arg (unsigned &value, ACE_TCHAR const *arg, char opt, char const *name, int min)
 {
-  int const tmp = ACE_OS::atoi(arg);
+  int const tmp = ACE_OS::atoi (arg);
 
   if (tmp < min)
     {
@@ -344,8 +326,7 @@ ServerApp::create_poa (CORBA::ORB_ptr orb, char const *poa_name)
   PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
   // Create the child POA Policies.
-  CORBA::PolicyList policies(0);
-  policies.length(0);
+  CORBA::PolicyList policies;
 
   // Create the child POA
   PortableServer::POA_var poa = AppHelper::create_poa (poa_name,
@@ -366,12 +347,10 @@ ServerApp::check_results ()
 
   Foo_ClientEngine::expected_results (this->stats_);
 
-  for (unsigned i = 0; i < this->num_servants_; i++)
+  for (unsigned i = 0; i < this->num_servants_; ++i)
     {
       this->servants_.servant (i)->gather_stats (this->stats_);
     }
 
-  this->stats_.actual_vs_expected();
-
-  return true;
+  return this->stats_.actual_vs_expected ();
 }

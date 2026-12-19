@@ -45,7 +45,7 @@ Consumer_Handler::handle_input (ACE_HANDLE)
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
                         "(%t) IGNORED: Consumer is erroneously sending input to Consumer_Handler %d\n"
-                        "data size = %d\n",
+                        "data size = %b\n",
                         this->connection_id (),
                         received),
                         0); // Return 0 to identify received data successfully.
@@ -117,7 +117,7 @@ ssize_t
 Consumer_Handler::send (ACE_Message_Block *event)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) sending %d bytes to Consumer %d\n",
+              "(%t) sending %B bytes to Consumer %d\n",
               event->length (),
               this->connection_id ()));
 
@@ -217,7 +217,7 @@ Consumer_Handler::handle_output (ACE_HANDLE)
         default:                // Sent the whole thing
           {
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("Sent message from message Q, Q size = %d\n"),
+                        ACE_TEXT ("Sent message from message Q, Q size = %B\n"),
                         this->msg_queue()->message_count ()));
             break;
           }
@@ -303,18 +303,21 @@ Consumer_Handler::put (ACE_Message_Block *event,
                        ACE_Time_Value *)
 {
   if (this->msg_queue ()->is_empty ())
-    // Try to send the event *without* blocking!
-    return this->nonblk_put (event);
+    {
+      // Try to send the event *without* blocking!
+      return this->nonblk_put (event);
+    }
   else
-    // If we have queued up events due to flow control then just
-    // enqueue and return.
-    return this->msg_queue ()->enqueue_tail
-      (event, (ACE_Time_Value *) &ACE_Time_Value::zero);
+    {
+      // If we have queued up events due to flow control then just
+      // enqueue and return.
+      return this->msg_queue ()->enqueue_tail
+        (event, (ACE_Time_Value *) &ACE_Time_Value::zero);
+    }
 }
 
 Supplier_Handler::Supplier_Handler (Connection_Config_Info const &pci)
-  : Connection_Handler (pci),
-    msg_frag_ (0)
+  : Connection_Handler (pci)
 {
   this->connection_role_ = 'S';
   this->msg_queue ()->high_water_mark (0);
@@ -335,21 +338,24 @@ int
 Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
 {
   if (this->msg_frag_ == nullptr)
-    // No existing fragment...
-    ACE_NEW_RETURN (this->msg_frag_,
-                    ACE_Message_Block (sizeof (Event),
-                                       ACE_Message_Block::MB_DATA,
-                                       nullptr,
-                                       nullptr,
-                                       nullptr,
-                                       Options::instance ()->locking_strategy ()),
-                    -1);
+    {
+      // No existing fragment...
+      ACE_NEW_RETURN (this->msg_frag_,
+                      ACE_Message_Block (sizeof (Event),
+                                         ACE_Message_Block::MB_DATA,
+                                         nullptr,
+                                         nullptr,
+                                         nullptr,
+                                         Options::instance ()->locking_strategy ()),
+                      -1);
+    }
 
   Event *event = (Event *) this->msg_frag_->rd_ptr ();
   ssize_t header_received = 0;
 
   size_t const HEADER_SIZE = sizeof (Event_Header);
-  ssize_t const header_bytes_left_to_read = HEADER_SIZE - this->msg_frag_->length ();
+  ssize_t const header_bytes_left_to_read =
+    HEADER_SIZE - this->msg_frag_->length ();
 
   if (header_bytes_left_to_read > 0)
     {
@@ -362,7 +368,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
           ACE_ERROR ((LM_ERROR, "%p\n",
                       "Recv error during header read "));
           ACE_DEBUG ((LM_DEBUG,
-                      "attempted to read %d\n",
+                      "attempted to read %b\n",
                       header_bytes_left_to_read));
           this->msg_frag_ = this->msg_frag_->release ();
           return header_received;
@@ -375,7 +381,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
       if (this->msg_frag_->length () < HEADER_SIZE)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Partial header received: only %d bytes\n",
+                      "Partial header received: only %B bytes\n",
                      this->msg_frag_->length ()));
           // Notify the caller that we didn't get an entire event.
           errno = EWOULDBLOCK;
@@ -407,7 +413,8 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
   // subtracting how much we've already read from the
   // event->header_.len_ we complete the data_bytes_left_to_read...
 
-  ssize_t const data_bytes_left_to_read = ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
+  ssize_t const data_bytes_left_to_read =
+    ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
 
   ssize_t const data_received =
     !data_bytes_left_to_read
@@ -420,8 +427,10 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
     {
     case -1:
       if (errno == EWOULDBLOCK)
-        // This might happen if only the header came through.
-        return -1;
+        {
+          // This might happen if only the header came through.
+          return -1;
+        }
       ACE_FALLTHROUGH;
     case 0: // Premature EOF.
       if (data_bytes_left_to_read)
@@ -472,14 +481,14 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
 
       this->total_bytes (data_received + header_received);
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) connection id = %d, cur len = %d, total bytes read = %d\n",
+                  "(%t) connection id = %d, cur len = %d, total bytes read = %b\n",
                   event->header_.connection_id_,
                   event->header_.len_,
                   data_received + header_received));
       if (Options::instance ()->enabled (Options::VERBOSE))
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "data_ = %*s\n",
+                      "data_ = %*C\n",
                       event->header_.len_ - 2,
                       event->data_));
         }
@@ -513,8 +522,10 @@ Supplier_Handler::handle_input (ACE_HANDLE)
       /* NOTREACHED */
     case -1:
       if (errno == EWOULDBLOCK)
-        // A short-read, we'll come back and finish it up later on!
-        return 0;
+        {
+          // A short-read, we'll come back and finish it up later on!
+          return 0;
+        }
       else // A weird problem occurred, shut down and start again.
         {
           this->state (Connection_Handler::FAILED);
@@ -543,7 +554,6 @@ Thr_Consumer_Handler::Thr_Consumer_Handler (Connection_Config_Info const &pci)
   : Consumer_Handler (pci)
 {
   // It is not in thread svc() now.
-  in_thread_ = 0;
 }
 
 // Overriding handle_close() method.  If in thread svc(), no need to
@@ -598,10 +608,12 @@ Thr_Consumer_Handler::open (void *)
 {
   // Turn off non-blocking I/O.
   if (this->peer ().disable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "disable"),
-                      -1); // Incorrect info fixed.
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "disable"),
+                        -1); // Incorrect info fixed.
+    }
 
   // Call back to the <Event_Channel> to complete our initialization.
   else if (this->event_channel_->complete_connection_connection (this) == -1)
@@ -660,7 +672,7 @@ Thr_Consumer_Handler::put (ACE_Message_Block *mb, ACE_Time_Value *)
 int
 Thr_Consumer_Handler::svc ()
 {
-  for (in_thread_ = 1;;)
+  for (in_thread_ = true;;)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) Thr_Consumer_Handler's handle = %H\n",
@@ -669,15 +681,17 @@ Thr_Consumer_Handler::svc ()
       // Since this method runs in its own thread it is OK to block on
       // output.
 
-      for (ACE_Message_Block *mb = 0;
+      for (ACE_Message_Block *mb {};
            this->msg_queue ()->dequeue_head (mb) != -1;
            )
-        if (this->send (mb) == -1)
-          {
-            ACE_ERROR ((LM_ERROR,
-                        "(%t) %p\n",
-                        "send failed"));
-          }
+        {
+          if (this->send (mb) == -1)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          "(%t) %p\n",
+                          "send failed"));
+            }
+        }
 
       ACE_ASSERT (errno == ESHUTDOWN);
 
@@ -691,7 +705,7 @@ Thr_Consumer_Handler::svc ()
       // Re-establish the connection, using exponential backoff.
       for (this->timeout (1);
            // Default is to reconnect synchronously.
-           this->event_channel_->initiate_connection_connection (this, 1) == -1;
+           this->event_channel_->initiate_connection_connection (this, true) == -1;
            // Second parameter '1' means using sync mode directly,
            // don't care Options::blocking_semantics().  If don't do
            // so, async mode will be used to connect which won't
@@ -701,7 +715,7 @@ Thr_Consumer_Handler::svc ()
           ACE_Time_Value const tv (this->timeout ());
 
           ACE_ERROR ((LM_ERROR,
-                      "(%t) reattempting connection, sec = %d\n",
+                      "(%t) reattempting connection, sec = %:\n",
                       tv.sec ()));
 
           ACE_OS::sleep (tv);
@@ -715,7 +729,6 @@ Thr_Supplier_Handler::Thr_Supplier_Handler (Connection_Config_Info const &pci)
   : Supplier_Handler (pci)
 {
   // It is not in thread svc() now.
-  in_thread_ = 0;
 }
 
 // Overriding handle_close() method.  If in thread svc(), no need to
@@ -740,10 +753,12 @@ Thr_Supplier_Handler::open (void *)
 {
   // Turn off non-blocking I/O.
   if (this->peer ().disable (ACE_NONBLOCK) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) %p\n",
-                       "disable"),
-                      -1); // Incorrect info fixed.
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%t) %p\n",
+                         "disable"),
+                        -1); // Incorrect info fixed.
+    }
 
   // Call back to the <Event_Channel> to complete our initialization.
   else if (this->event_channel_->complete_connection_connection (this) == -1)
@@ -778,7 +793,7 @@ Thr_Supplier_Handler::open (void *)
 int
 Thr_Supplier_Handler::svc ()
 {
-  for (in_thread_ = 1;;)
+  for (in_thread_ = true;;)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) Thr_Supplier_Handler's handle = %H\n",
@@ -807,7 +822,7 @@ Thr_Supplier_Handler::svc ()
       // Re-establish the connection, using expoential backoff.
       for (this->timeout (1);
            // Default is to reconnect synchronously.
-           this->event_channel_->initiate_connection_connection (this, 1) == -1;
+           this->event_channel_->initiate_connection_connection (this, true) == -1;
            // Second parameter '1' means using sync mode directly,
            // don't care Options::blocking_semantics().  If don't do
            // so, async mode will be used to connect which won't
@@ -816,7 +831,7 @@ Thr_Supplier_Handler::svc ()
         {
           ACE_Time_Value const tv (this->timeout ());
           ACE_ERROR ((LM_ERROR,
-                      "(%t) reattempting connection, sec = %d\n",
+                      "(%t) reattempting connection, sec = %:\n",
                       tv.sec ()));
           ACE_OS::sleep (tv);
         }

@@ -16,6 +16,7 @@
 #include "tao/Base_Transport_Property.h"
 
 #include "ace/OS_NS_string.h"
+
 #include <cstring>
 #include <memory>
 
@@ -66,16 +67,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Connector
 TAO_Connector::TAO_Connector (CORBA::ULong tag)
-  : active_connect_strategy_ (nullptr),
-    tag_ (tag),
-    orb_core_ (nullptr)
+  : tag_ (tag)
 {
 }
 
-TAO_Connector::~TAO_Connector ()
-{
-  delete this->active_connect_strategy_;
-}
+TAO_Connector::~TAO_Connector () = default;
 
 TAO_Profile *
 TAO_Connector::corbaloc_scan (char const *str, size_t &len)
@@ -143,7 +139,7 @@ TAO_Connector::make_mprofile (char const *string, TAO_MProfile &mprofile)
 
   ACE_CString ior;
 
-  ior.set (string, std::strlen (string), 1);
+  ior.set (string, std::strlen (string), true);
 
   // Find out where the protocol ends
   ACE_CString::size_type ior_index = ior.find ("://");
@@ -210,11 +206,11 @@ TAO_Connector::make_mprofile (char const *string, TAO_MProfile &mprofile)
   //    `shu/arf'
   //    `1.1@chicken/arf'
 
-  ACE_CString::size_type begin = 0;
+  ACE_CString::size_type begin {};
   ACE_CString::size_type end = ior_index - 1;
   // Initialize the end of the endpoint index
 
-  for (CORBA::ULong j = 0; j < profile_count; ++j)
+  for (CORBA::ULong j {}; j < profile_count; ++j)
     {
       begin = end + 1;
 
@@ -315,7 +311,7 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
        ep != nullptr;
        ep = ep->next_filtered(this->orb_core(),root_ep))
     {
-      TAO_Base_Transport_Property desc2(ep,0);
+      TAO_Base_Transport_Property desc2 (ep, false);
       size_t busy_count {};
       if (tcm.find_transport (std::addressof (desc2), base_transport, busy_count) ==
           TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE)
@@ -342,15 +338,17 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
   for (TAO_Endpoint *ep = root_ep->next_filtered (this->orb_core(),nullptr);
        ep != nullptr;
        ep = ep->next_filtered(this->orb_core(),root_ep))
-    if (this->set_validate_endpoint (ep) == 0)
-      {
-        ++endpoint_count;
-      }
+    {
+      if (this->set_validate_endpoint (ep) == 0)
+        {
+          ++endpoint_count;
+        }
+    }
   if (endpoint_count == 0)
     {
       return nullptr;
     }
-  return this->make_parallel_connection (r,*desc,timeout);
+  return this->make_parallel_connection (r, *desc, timeout);
 }
 
 bool
@@ -506,7 +504,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
       // If transport found, reference count is incremented on assignment
       TAO_Transport *base_transport {};
       size_t busy_count {};
-      TAO::Transport_Cache_Manager::Find_Result found =
+      TAO::Transport_Cache_Manager::Find_Result const found =
           tcm.find_transport (desc,
                               base_transport,
                               busy_count);
@@ -908,7 +906,7 @@ TAO_Connector::cleanup_pending (TAO_Transport *&the_winner,
   // It is possible that we have more than one connection that happened
   // to complete, or that none completed. Therefore we need to traverse
   // the list and ensure that all of the losers are closed.
-  for (unsigned int i = 0; i < count; i++)
+  for (unsigned int i {}; i < count; ++i)
     {
       if (transport[i] != the_winner)
       {
@@ -936,11 +934,11 @@ TAO_Connector::wait_for_connection_completion (
                   ACE_TEXT("waiting for connection completion on ")
                   ACE_TEXT("%d transports, ["),
                   count));
-      for (unsigned int i = 0; i < count; i++)
+      for (unsigned int i {}; i < count; ++i)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("%B%C"),transport[i]->id (),
-                      (i < (count -1) ? ", " : "]\n")));
+                         ACE_TEXT("%B%C"), transport[i]->id (),
+                         (i < (count - 1) ? ", " : "]\n")));
         }
     }
 
@@ -974,12 +972,14 @@ TAO_Connector::wait_for_connection_completion (
       // the pending connections.
       // Of course, this shouldn't happen in any case, since the wait
       // strategy is called with a timeout value of 0.
-      for (unsigned int i = 0; i < count; i++)
-        if (!transport[i]->connection_handler()->is_closed())
-          {
-            the_winner = transport[i];
-            break;
-          }
+      for (unsigned int i {}; i < count; ++i)
+        {
+          if (!transport[i]->connection_handler()->is_closed())
+            {
+              the_winner = transport[i];
+              break;
+            }
+        }
     }
 
   this->cleanup_pending (the_winner, transport, count);
@@ -1032,9 +1032,9 @@ TAO_Connector::create_connect_strategy ()
 {
   if (this->active_connect_strategy_ == nullptr)
     {
-      this->active_connect_strategy_ =
+      this->active_connect_strategy_.reset (
         this->orb_core_->client_factory ()->create_connect_strategy (
-          this->orb_core_);
+          this->orb_core_));
     }
 
   if (this->active_connect_strategy_ == nullptr)
@@ -1053,7 +1053,8 @@ TAO_Connector::new_connection_is_ok (size_t busy_count)
     return true;
   }
 
-  unsigned int const mux_limit = this->orb_core_->resource_factory () ->max_muxed_connections ();
+  unsigned int const mux_limit = this->orb_core_->resource_factory ()
+    ->max_muxed_connections ();
 
   return mux_limit == 0 || busy_count < mux_limit;
 }

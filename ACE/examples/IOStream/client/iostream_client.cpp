@@ -2,7 +2,6 @@
 #include "ace/IOStream.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdlib.h"
-#include "ace/OS_NS_unistd.h"
 
 // This client is a simple example of using the ACE_IOStream and
 // ACE_Streambuf_T templates to create an object based on ACE_*_Stream
@@ -17,8 +16,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_IOStream<ACE_SOCK_Stream> server;
   ACE_SOCK_Connector connector;
-  ACE_INET_Addr addr (server_port,
-                      server_host);
+  ACE_INET_Addr const addr (server_port,
+                            server_host);
 
   if (connector.connect (server, addr) == -1)
     {

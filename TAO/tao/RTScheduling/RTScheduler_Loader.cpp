@@ -7,11 +7,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_RTScheduler_Loader::TAO_RTScheduler_Loader ()
-  : initialized_ (false)
-{
-}
-
 TAO_RTScheduler_Loader::~TAO_RTScheduler_Loader () = default;
 
 int
@@ -22,7 +17,7 @@ TAO_RTScheduler_Loader::init (int, ACE_TCHAR* [])
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "In RTScheduler_Loader::init\n"));
+                "In RTScheduler_Loader::init\n"));
     }
 
   // Only allow initialization once.
@@ -61,7 +56,7 @@ TAO_RTScheduler_Loader::init (int, ACE_TCHAR* [])
                           ENOMEM),
                           CORBA::COMPLETED_NO));
 
-      PortableInterceptor::ORBInitializer_var orb_initializer =
+      PortableInterceptor::ORBInitializer_var const orb_initializer =
         temp_orb_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());

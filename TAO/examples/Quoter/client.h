@@ -20,6 +20,8 @@
 #include "ace/Task.h"
 #include "ace/Thread_Manager.h"
 
+#include <memory>
+
 /**
  * @class Quoter_Client
  *
@@ -30,8 +32,9 @@
 class Quoter_Client
 {
 public:
-  Quoter_Client ();
-  ~Quoter_Client ();
+  Quoter_Client () = default;
+  ~Quoter_Client () = default;
+
   Quoter_Client (Quoter_Client const &) = delete;
   Quoter_Client &operator= (Quoter_Client const &) = delete;
   Quoter_Client (Quoter_Client &&) = delete;
@@ -44,6 +47,12 @@ public:
   int init (int argc, ACE_TCHAR **argv);
 
 private:
+  struct Options
+  {
+    int debug_level {1};
+    bool use_lifecycle_service {};
+  };
+
   /// Remember our orb.
   CORBA::ORB_var orb_ {};
 
@@ -56,17 +65,8 @@ private:
   /// # of arguments on the command line.
   int argc_ {};
 
-  /// arguments from command line.
-  ACE_TCHAR **argv_;
-
-  /// Key of factory obj ref.
-  char *quoter_factory_key_;
-
-  /// Key of the obj ref to be retrieved via the factory.
-  char *quoter_key_;
-
-  /// Flag to tell server to shutdown.
-  int shutdown_;
+  /// Copy of argv because ORB_init modifies the argument vector.
+  std::unique_ptr<ACE_TCHAR *[]> argv_;
 
   /// Pointer to a factory finder
   Stock::Quoter_Factory_Finder_var factory_Finder_var_ {};
@@ -80,12 +80,7 @@ private:
   /// Quoter obj ref.
   Stock::Quoter_var quoter_var_ {};
 
-  /// Flag to tell if the a Generic Factory is going to be used
-  /// or the LifeCycle Service (0 means Generic Factory, 1 means LCS)
-  int useLifeCycleService_;
-
-  /// debug level (0 = quiet, 1 = default, informative, 2+ = noisy);
-  int debug_level_;
+  Options options_ {};
 };
 
 /**
@@ -109,6 +104,7 @@ public:
 private:
   Quoter_Client quoter_client;
   int argc_ {};
+  /// Borrowed from main; the client threads finish before main returns.
   ACE_TCHAR **argv_ {};
 };
 

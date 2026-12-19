@@ -139,7 +139,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  static const int BIGCOUNT_;
+  static constexpr int BIGCOUNT_ = 10000;
   static sembuf op_lock_[2];
   static sembuf op_endcreate_[2];
   static sembuf op_open_[1];

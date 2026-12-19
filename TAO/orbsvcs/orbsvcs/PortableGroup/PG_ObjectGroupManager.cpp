@@ -14,8 +14,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_PG_ObjectGroupManager::TAO_PG_ObjectGroupManager ()
-  : poa_ (),
-    object_group_map_ (TAO_PG_MAX_OBJECT_GROUPS),
+  : object_group_map_ (TAO_PG_MAX_OBJECT_GROUPS),
     location_map_ (TAO_PG_MAX_LOCATIONS),
     lock_ ()
 {
@@ -70,7 +69,7 @@ TAO_PG_ObjectGroupManager::add_member (
 
   // Verify that the member's RepositoryId matches the object group's
   // type ID.
-  CORBA::Boolean const check_type_id = 1;
+  CORBA::Boolean const check_type_id = true;
 
   return this->add_member_i (object_group,
                              the_location,
@@ -101,7 +100,7 @@ TAO_PG_ObjectGroupManager::_tao_add_member (
   try
     {
       // TypeId already checked by GenericFactory.
-      CORBA::Boolean const check_type_id = 0;
+      CORBA::Boolean const check_type_id = false;
 
       new_group = this->add_member_i (object_group,
                                       the_location,
@@ -193,9 +192,7 @@ TAO_PG_ObjectGroupManager::add_member_i (
   // No object group member of the object group with the given
   // ObjectGroupId resides at the location.  Add the object group
   // entry to array of object groups residing at the location.
-  const size_t groups_len = groups->size ();
-  groups->size (groups_len + 1);
-  (*groups)[groups_len] = group_entry;
+  groups->push_back (group_entry);
 
   // Don't bother checking for duplicates since a check is already
   // performed when binding to the location map above.
@@ -347,11 +344,11 @@ TAO_PG_ObjectGroupManager::groups_at_location (
   TAO_PG_ObjectGroup_Array * groups {};
   if (this->location_map_.find (the_location, groups) == 0)
     {
-      CORBA::ULong len = static_cast<CORBA::ULong> (groups->size ());
+      CORBA::ULong const len = static_cast<CORBA::ULong> (groups->size ());
 
       ogs->length (len);
 
-      for (CORBA::ULong i = 0; i < len; ++i)
+      for (CORBA::ULong i {}; i < len; ++i)
         {
           object_groups[i] =
             PortableGroup::ObjectGroup::_duplicate (
@@ -529,7 +526,7 @@ TAO_PG_ObjectGroupManager::create_object_group (
 
   CORBA::ULong len = the_criteria.length ();
   group_entry->properties.length (len);
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     group_entry->properties[i] = the_criteria[i];
 
   {
@@ -706,7 +703,7 @@ TAO_PG_ObjectGroupManager::member_already_present (
   // same location.  Iterate through the list to attempt to find a
   // match.
   size_t const len = groups.size ();
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       // It should be enough just to compare the group_entry pointers,
       // but that seems brittle.  Better to check a controlled value,
@@ -715,12 +712,12 @@ TAO_PG_ObjectGroupManager::member_already_present (
         {
           // Member with given type ID exists at the given
           // location.
-          return 1;
+          return true;
         }
     }
 
   // No member with given type ID present at the given location.
-  return 0;
+  return false;
 }
 
 int
@@ -732,7 +729,7 @@ TAO_PG_ObjectGroupManager::get_object_group_position (
   // same location.  Iterate through the list to attempt to find a
   // match.
   size_t const len = groups.size ();
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       // It should be enough just to compare the group_entry pointers,
       // but that seems brittle.  Better to check a controlled value,
@@ -827,10 +824,10 @@ TAO_PG_ObjectGroupManager::remove_group_from_location_map (
         if (TAO_debug_level > 8)
           {
             ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%P|%t) TAO_PG_ObjectGroupManager::")
-                        ACE_TEXT ("remove_group_from_location_map -")
-                        ACE_TEXT ("Found group at location: %s, position %i, size = %i\n"),
-                        loc[0].id.in (), to_be_removed, groups->size ()));
+                            ACE_TEXT ("(%P|%t) TAO_PG_ObjectGroupManager::")
+                            ACE_TEXT ("remove_group_from_location_map -")
+                            ACE_TEXT ("Found group at location: %C, position %i, size = %B\n"),
+                            loc[0].id.in (), to_be_removed, groups->size ()));
           }
         // Dont need to destroy the entry. Just need to remove it from the
         // Groups Array.
@@ -854,22 +851,14 @@ TAO_PG_ObjectGroupManager::remove_entry_from_groups (int to_be_removed,
                                                      TAO_PG_ObjectGroup_Array * groups)
 {
   if (TAO_debug_level > 8)
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) TAO_PG_ObjectGroupManager::remove_entry_from_groups -")
-                ACE_TEXT ("Found group at position %i, size = %i\n"),
-                to_be_removed, groups->size ()));
-  // remove the element from the array and resize the array.
-  const size_t groups_len = groups->size ();
-  size_t j;
-  for (size_t i = to_be_removed; i < groups_len - 1; ++i)
     {
-      j = i + 1;
-      (*groups)[i] = (*groups)[j];
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) TAO_PG_ObjectGroupManager::remove_entry_from_groups -")
+                      ACE_TEXT ("Found group at position %i, size = %B\n"),
+                      to_be_removed, groups->size ()));
     }
-
-  size_t new_len = groups_len - 1;
-  groups->size (new_len);
-  return new_len;
+  groups->erase (groups->begin () + to_be_removed);
+  return groups->size ();
 }
 
 void
@@ -997,7 +986,7 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members start\n")));
+                      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members start\n")));
     }
 
   /// Get list of active member info.
@@ -1047,14 +1036,14 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members end\n")));
+                      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members end\n")));
     }
 }
 
 bool
 TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb, CORBA::Object_var& obj, TimeBase::TimeT const & tt)
 {
-  bool status = true;
+  bool status { true };
   if (CORBA::is_nil (obj.in ()))
   {
     throw CORBA::OBJECT_NOT_EXIST ();
@@ -1082,7 +1071,7 @@ TAO_PG_ObjectGroupManager::ping (CORBA::ORB_ptr orb, CORBA::Object_var& obj, Tim
                                 CORBA::ADD_OVERRIDE);
 
   // Clean up the policy that was allocated in the try/catch
-  for (CORBA::ULong i = 0; i < policy_list.length (); i++)
+  for (CORBA::ULong i {}; i < policy_list.length (); ++i)
     policy_list[i]->destroy ();
 
   try {

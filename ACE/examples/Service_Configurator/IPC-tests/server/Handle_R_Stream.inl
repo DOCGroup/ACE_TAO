@@ -55,13 +55,17 @@ Handle_R_Stream::info (ACE_TCHAR **strp, size_t length) const
                    ACE_TEXT("tcp"),
                    ACE_TEXT("# tests remote stream\n"));
 
-  if (*strp == 0 && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (buf);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, buf, length);
+      ACE_OS::strsncpy (*strp, buf, length);
     }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (buf));
@@ -87,7 +91,6 @@ Handle_R_Stream::init (int argc, ACE_TCHAR *argv[])
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "open"), -1);
     }
-
   else if (ACE_Reactor::instance ()->register_handler
            (this, ACE_Event_Handler::ACCEPT_MASK) == -1)
     {
@@ -122,20 +125,22 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
   // created handle. This is because the newly created handle will
   // inherit the properties of the listen handle, including its event
   // associations.
-  int reset_new_handle =
+  bool const reset_new_handle =
     ACE_Reactor::instance ()->uses_event_associations ();
 
   if (this->accept (this->new_remote_stream, // stream
                     nullptr, // remote address
                     nullptr, // timeout
-                    1, // restart
+                    true, // restart
                     reset_new_handle  // reset new handler
                     ) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_DEBUG ((LM_INFO, "new_remote_stream fd = %H\n",
-                 this->new_remote_stream.get_handle ()));
+                  this->new_remote_stream.get_handle ()));
     }
 
   ACE_INET_Addr sa;
@@ -146,7 +151,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
     }
 
   ACE_DEBUG ((LM_INFO,
-              "accepted from host %s at port %d\n",
+              "accepted from host %C at port %d\n",
               sa.get_host_name (),
               sa.get_port_number ()));
 
@@ -159,7 +164,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
 
   ACE_OS::puts (ACE_TEXT ("----------------------------------------"));
 
-  time_t t = ACE_OS::time (0L);
+  time_t const t = ACE_OS::time (nullptr);
   ACE_TCHAR *cs = ACE_OS::ctime (&t);
 
   if (this->new_remote_stream.send (4,

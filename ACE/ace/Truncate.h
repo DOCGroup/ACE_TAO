@@ -17,153 +17,27 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Global_Macros.h"
-#include "ace/If_Then_Else.h"
-#include "ace/Numeric_Limits.h"
+#include <limits>
+#include <type_traits>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE_Utils
 {
-  template<typename T> struct Sign_Check;
-
-  /// Specialize the unsigned signed cases.
-  template<> struct Sign_Check<unsigned char>  { static bool const is_signed = false; };
-  template<> struct Sign_Check<unsigned short> { static bool const is_signed = false; };
-  template<> struct Sign_Check<unsigned int>   { static bool const is_signed = false; };
-  template<> struct Sign_Check<unsigned long>  { static bool const is_signed = false; };
-# ifdef __GNUC__
-  // Silence g++ "-pedantic" warnings regarding use of "long long"
-  // type.
-  __extension__
-# endif  /* __GNUC__ */
-  template<> struct Sign_Check<unsigned long long> { static bool const is_signed = false; };
-
-  /// Specialize the signed cases.
-  template<> struct Sign_Check<signed char>  { static bool const is_signed = true; };
-  template<> struct Sign_Check<signed short> { static bool const is_signed = true; };
-  template<> struct Sign_Check<signed int>   { static bool const is_signed = true; };
-  template<> struct Sign_Check<signed long>  { static bool const is_signed = true; };
-# ifdef __GNUC__
-  // Silence g++ "-pedantic" warnings regarding use of "long long"
-  // type.
-  __extension__
-# endif  /* __GNUC__ */
-  template<> struct Sign_Check<signed long long> { static bool const is_signed = true; };
-
-  /**
-   * @struct To_Unsigned
-   *
-   * @brief Retrieve unsigned counterpart to given type or value.
-   *
-   * Retrieve unsigned counterpart to given type or value.
-   */
-  template<typename T> struct To_Unsigned;
-
-  template<>
-  struct To_Unsigned<unsigned char>
+  template<typename T>
+  struct Sign_Check
   {
-    using unsigned_type = unsigned char;
-
-    unsigned_type operator() (unsigned_type x) { return x; }
+    static constexpr bool is_signed = std::is_signed_v<T>;
   };
 
-  template<>
-  struct To_Unsigned<unsigned short>
+  /// Retrieve the unsigned counterpart of an integer type or value.
+  template<typename T>
+  struct To_Unsigned
   {
-    using unsigned_type = unsigned short;
+    using signed_type = std::make_signed_t<T>;
+    using unsigned_type = std::make_unsigned_t<T>;
 
-    unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-  template<>
-  struct To_Unsigned<unsigned int>
-  {
-    using unsigned_type = unsigned int;
-
-    unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-  template<>
-  struct To_Unsigned<unsigned long>
-  {
-    using unsigned_type = unsigned long;
-
-    unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-# ifdef __GNUC__
-  // Silence g++ "-pedantic" warnings regarding use of "long long"
-  // type.
-  __extension__
-# endif  /* __GNUC__ */
-  template<>
-  struct To_Unsigned<unsigned long long>
-  {
-    using unsigned_type = unsigned long long;
-
-    unsigned_type operator() (unsigned_type x) { return x; }
-  };
-
-  template<>
-  struct To_Unsigned<signed char>
-  {
-    using signed_type = signed char;
-    using unsigned_type = unsigned char;
-
-    unsigned_type operator() (signed_type x)
-    {
-      return static_cast<unsigned_type> (x);
-    }
-  };
-
-  template<>
-  struct To_Unsigned<signed short>
-  {
-    using signed_type = short;
-    using unsigned_type = unsigned short;
-
-    unsigned_type operator() (signed_type x)
-    {
-      return static_cast<unsigned_type> (x);
-    }
-  };
-
-  template<>
-  struct To_Unsigned<signed int>
-  {
-    using signed_type = int;
-    using unsigned_type = unsigned int;
-
-    unsigned_type operator() (signed_type x)
-    {
-      return static_cast<unsigned_type> (x);
-    }
-  };
-
-  template<>
-  struct To_Unsigned<signed long>
-  {
-    using signed_type = long;
-    using unsigned_type = unsigned long;
-
-    unsigned_type operator() (signed_type x)
-    {
-      return static_cast<unsigned_type> (x);
-    }
-  };
-
-# ifdef __GNUC__
-  // Silence g++ "-pedantic" warnings regarding use of "long long"
-  // type.
-  __extension__
-# endif  /* __GNUC__ */
-  template<>
-  struct To_Unsigned<signed long long>
-  {
-    using signed_type = long long;
-    using unsigned_type = unsigned long long;
-
-    unsigned_type operator() (signed_type x)
+    constexpr unsigned_type operator() (T x)
     {
       return static_cast<unsigned_type> (x);
     }
@@ -181,68 +55,23 @@ namespace ACE_Utils
    *
    * @internal This structure is not meant for general use.
    */
-  template<typename LEFT,
-           typename RIGHT,
-           bool IS_LEFT_SIGNED,
-           bool IS_RIGHT_SIGNED> struct Safe_Comparator;
-
-  // LEFT: signed, RIGHT: unsigned
-  template<typename LEFT, typename RIGHT>
-  struct Safe_Comparator<LEFT, RIGHT, true, false>
+  template<typename LEFT, typename RIGHT, bool IS_LEFT_SIGNED, bool IS_RIGHT_SIGNED>
+  struct Safe_Comparator
   {
-    static bool greater_than (LEFT lhs, RIGHT rhs)
+    static constexpr bool greater_than (LEFT lhs, RIGHT rhs)
     {
-      // Prevent wrap-around when casting to unsigned.
-      if (lhs < 0)
+      if constexpr (IS_LEFT_SIGNED == IS_RIGHT_SIGNED)
         {
-          return false;  // since rhs is always positive
+          return lhs > rhs;
+        }
+      else if constexpr (IS_LEFT_SIGNED)
+        {
+          return lhs >= 0 && To_Unsigned<LEFT> {} (lhs) > rhs;
         }
       else
         {
-          // Implicit promotion of unsigned LEFT and RIGHT types here.
-          return To_Unsigned<LEFT>() (lhs) > rhs;
+          return rhs < 0 || lhs > To_Unsigned<RIGHT> {} (rhs);
         }
-    }
-  };
-
-  // LEFT: unsigned, RIGHT: signed
-  template<typename LEFT, typename RIGHT>
-  struct Safe_Comparator<LEFT, RIGHT, false, true>
-  {
-    static bool greater_than (LEFT lhs, RIGHT rhs)
-    {
-      // Prevent wrap-around when casting to unsigned.
-      if (rhs < 0)
-        {
-          return true;  // since lhs is always positive
-        }
-      else
-        {
-          // Implicit promotion of unsigned LEFT and RIGHT types here.
-          return lhs > To_Unsigned<RIGHT>() (rhs);
-        }
-    }
-  };
-
-  // LEFT: unsigned, RIGHT: unsigned
-  template<typename LEFT, typename RIGHT>
-  struct Safe_Comparator<LEFT, RIGHT, false, false>
-  {
-    static bool greater_than (LEFT lhs, RIGHT rhs)
-    {
-      // Implicit promotion of unsigned LEFT and RIGHT types here.
-      return lhs > rhs;
-    }
-  };
-
-  // LEFT: signed, RIGHT: signed
-  template<typename LEFT, typename RIGHT>
-  struct Safe_Comparator<LEFT, RIGHT, true, true>
-  {
-    static bool greater_than (LEFT lhs, RIGHT rhs)
-    {
-      // Implicit promotion of signed LEFT and RIGHT types here.
-      return lhs > rhs;
     }
   };
 
@@ -262,35 +91,18 @@ namespace ACE_Utils
   template<typename LEFT, typename RIGHT>
   struct Fast_Comparator
   {
-    static bool const USE_LEFT  =
-                 ((sizeof (LEFT) > sizeof (RIGHT)
-                    && (Sign_Check<LEFT>::is_signed == 1
-                        || Sign_Check<RIGHT>::is_signed == 0))
+    static constexpr bool USE_LEFT =
+      (sizeof (LEFT) > sizeof (RIGHT) && (Sign_Check<LEFT>::is_signed || !Sign_Check<RIGHT>::is_signed))
+      || (sizeof (LEFT) == sizeof (RIGHT) && Sign_Check<LEFT>::is_signed == Sign_Check<RIGHT>::is_signed);
 
-                   // The following is basically the case where LEFT
-                   // and RIGHT are the same integral type.
-                   || (sizeof (LEFT) == sizeof (RIGHT)
-                       // Can't portably do
-                       // Sign_Check<LEFT>::is_signed ==
-                       // Sign_Check<RIGHT>::is_signed,
-                       // i.e. comparison of anonymous enumerations,
-                       // without triggering a compiler diagnostic
-                       // so expand the comparison.
-                       && ((Sign_Check<LEFT>::is_signed == 1
-                            && Sign_Check<RIGHT>::is_signed == 1)
-                           || (Sign_Check<LEFT>::is_signed == 0
-                               && Sign_Check<RIGHT>::is_signed == 0))));
+    static constexpr bool USE_RIGHT =
+      sizeof (RIGHT) > sizeof (LEFT) && (Sign_Check<RIGHT>::is_signed || !Sign_Check<LEFT>::is_signed);
 
-    static bool const USE_RIGHT =
-                  (sizeof (RIGHT) > sizeof (LEFT)
-                   && (Sign_Check<RIGHT>::is_signed == 1
-                       || Sign_Check<LEFT>::is_signed == 0));
+    static constexpr bool USABLE = USE_LEFT || USE_RIGHT;
 
-    static bool const USABLE = (USE_LEFT || USE_RIGHT);
+    using promote_type = std::conditional_t<USE_LEFT, LEFT, std::conditional_t<USE_RIGHT, RIGHT, void>>;
 
-    using promote_type = typename ACE::If_Then_Else<USE_LEFT, LEFT, typename ACE::If_Then_Else<USE_RIGHT, RIGHT, void>::result_type>::result_type;
-
-    static bool greater_than (LEFT lhs, RIGHT rhs)
+    static constexpr bool greater_than (LEFT lhs, RIGHT rhs)
     {
       // The explicit cast is assumed to change the type of rhs without
       // changing its value.
@@ -329,7 +141,9 @@ namespace ACE_Utils
   template<typename LEFT, typename RIGHT>
   struct Comparator
   {
-    using comp_type = typename ACE::If_Then_Else<Fast_Comparator<LEFT, RIGHT>::USABLE, Fast_Comparator<LEFT, RIGHT>, Safe_Comparator<LEFT, RIGHT, Sign_Check<LEFT>::is_signed, Sign_Check<RIGHT>::is_signed>>::result_type;
+    using comp_type = std::conditional_t<Fast_Comparator<LEFT, RIGHT>::USABLE, Fast_Comparator<LEFT, RIGHT>,
+                                         Safe_Comparator<LEFT, RIGHT, Sign_Check<LEFT>::is_signed,
+                                                         Sign_Check<RIGHT>::is_signed>>;
   };
 
   /**
@@ -349,21 +163,22 @@ namespace ACE_Utils
                             || (sizeof(FROM) == sizeof (TO)
                                 && Sign_Check<FROM>::is_signed == 0));
 
-    using comp_to_type = typename ACE::If_Then_Else<MAX_FROM_GT_MAX_TO, FROM, TO>::result_type;
+    using comp_to_type = std::conditional_t<MAX_FROM_GT_MAX_TO, FROM, TO>;
 
     // Take advantage of knowledge that we're casting a positive value
     // to a type large enough to hold it so that we can bypass
     // negative value checks at compile-time.  Otherwise fallback on
     // the safer comparison.
-    using comparator = typename ACE::If_Then_Else<MAX_FROM_GT_MAX_TO, Fast_Comparator<FROM, comp_to_type>, typename Comparator<FROM, comp_to_type>::comp_type>::result_type;
+    using comparator = std::conditional_t<MAX_FROM_GT_MAX_TO, Fast_Comparator<FROM, comp_to_type>,
+                                          typename Comparator<FROM, comp_to_type>::comp_type>;
 
     /// Truncate a value of type @c FROM to value of type @c TO, if
     /// the value is larger than the maximum of value of type @c TO.
-    TO operator() (FROM val)
+    constexpr TO operator() (FROM val)
     {
       return
-        (comparator::greater_than (val, ACE_Numeric_Limits<TO>::max ())
-         ? ACE_Numeric_Limits<TO>::max ()
+        (comparator::greater_than (val, (std::numeric_limits<TO>::max) ())
+         ? (std::numeric_limits<TO>::max) ()
          : static_cast<TO> (val));
     }
 
@@ -374,7 +189,7 @@ namespace ACE_Utils
   template<typename T>
   struct Truncator<T, T>
   {
-    T operator() (T val)
+    constexpr T operator() (T val)
     {
       return val;
     }
@@ -392,7 +207,7 @@ namespace ACE_Utils
   template<typename FROM, typename TO>
   struct Noop_Truncator
   {
-    TO operator() (FROM val)
+    constexpr TO operator() (FROM val)
     {
       return static_cast<TO> (val);
     }
@@ -412,17 +227,26 @@ namespace ACE_Utils
    * @internal Internal use only.
    */
   template<typename TO, typename FROM>
-  inline TO truncate_cast (FROM val)
+  constexpr TO truncate_cast (FROM val)
   {
-    // If the size of FROM is less than the size of TO, "val" will
-    // never be greater than the maximum "TO" value, so there is no
-    // need to attempt to truncate.
-    using truncator = typename ACE::If_Then_Else<
-      (sizeof (FROM) < sizeof (TO)),
-      Noop_Truncator<FROM, TO>,
-      Truncator<FROM, TO> >::result_type;
-
-    return truncator() (val);
+    if constexpr (std::is_integral_v<FROM> && std::is_integral_v<TO>)
+      {
+        if constexpr (std::numeric_limits<FROM>::digits > std::numeric_limits<TO>::digits)
+          {
+            constexpr TO maximum = (std::numeric_limits<TO>::max) ();
+            if (val > static_cast<FROM> (maximum))
+              {
+                return maximum;
+              }
+          }
+        return static_cast<TO> (val);
+      }
+    else
+      {
+        using truncator = std::conditional_t<(sizeof (FROM) < sizeof (TO)),
+                                             Noop_Truncator<FROM, TO>, Truncator<FROM, TO>>;
+        return truncator () (val);
+      }
   }
 
 } // namespace ACE_Utils

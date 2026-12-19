@@ -2,6 +2,7 @@
 #include "tao/SystemException.h"
 #include "tao/debug.h"
 #include "ace/CORBA_macros.h"
+#include <exception>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Policy_Set.inl"
@@ -9,11 +10,17 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+namespace
+{
+  constexpr bool is_cacheable (TAO_Cached_Policy_Type type)
+  {
+    return type >= 0 && type < TAO_CACHED_POLICY_MAX_CACHED;
+  }
+}
+
 TAO_Policy_Set::TAO_Policy_Set (TAO_Policy_Scope scope)
   : scope_ (scope)
 {
-  for (unsigned int i = 0; i < TAO_CACHED_POLICY_MAX_CACHED; ++i)
-    this->cached_policies_[i] = nullptr;
 }
 
 TAO_Policy_Set::~TAO_Policy_Set ()
@@ -31,62 +38,33 @@ TAO_Policy_Set::~TAO_Policy_Set ()
 TAO_Policy_Set::TAO_Policy_Set (TAO_Policy_Set const &rhs)
   : scope_ (rhs.scope_)
 {
-  // Initialize the cache.
-  for (int i = 0; i < TAO_CACHED_POLICY_MAX_CACHED; ++i)
-    {
-      this->cached_policies_[i] = nullptr;
-    }
-
-  // Copy over the policy list.
-  this->policy_list_.length (rhs.policy_list_.length ());
-
   try
     {
-      for (CORBA::ULong i = 0; i < rhs.policy_list_.length (); ++i)
-        {
-          CORBA::Policy_ptr policy = rhs.policy_list_[i];
-
-          if (CORBA::is_nil (policy))
-            {
-              continue;
-            }
-
-          CORBA::Policy_var copy = policy->copy ();
-
-          TAO_Cached_Policy_Type const cached_type = copy->_tao_cached_type ();
-
-          // Add the "cacheable" policies into the cache.
-          if (cached_type != TAO_CACHED_POLICY_UNCACHED && cached_type >= 0)
-            {
-              this->cached_policies_[cached_type] = copy.ptr ();
-            }
-
-          this->policy_list_[i] = copy._retn ();
-        }
+      this->copy_from (&rhs);
     }
   catch (::CORBA::Exception const &ex)
     {
       if (TAO_debug_level > 4)
-      {
-        ex._tao_print_exception ("TAO_Policy_Set::TAO_Policy_Set");
-      }
-
-      // "Try" to make this recoverable as we must have run out of memory.
-      this->policy_list_.length (0);
+        {
+          ex._tao_print_exception ("TAO_Policy_Set::TAO_Policy_Set");
+        }
     }
 }
 
 void
-TAO_Policy_Set::copy_from (TAO_Policy_Set *source)
+TAO_Policy_Set::copy_from (TAO_Policy_Set const *source)
 {
-  if (source == nullptr)
+  if (source == nullptr || source == this)
     {
       return;
     }
 
-  this->cleanup_i ();
+  TAO_Policy_Set replacement (this->scope_);
 
-  for (CORBA::ULong i = 0; i < source->policy_list_.length (); ++i)
+  CORBA::PolicyList storage (source->policy_list_.length ());
+  replacement.policy_list_.swap (storage);
+
+  for (CORBA::ULong i {}; i < source->policy_list_.length (); ++i)
     {
       CORBA::Policy_ptr policy = source->policy_list_[i];
 
@@ -102,40 +80,52 @@ TAO_Policy_Set::copy_from (TAO_Policy_Set *source)
 
       CORBA::Policy_var copy = policy->copy ();
 
-      CORBA::ULong const length = this->policy_list_.length ();
-      this->policy_list_.length (length + 1);
-
       TAO_Cached_Policy_Type const cached_type =
         copy->_tao_cached_type ();
 
+      CORBA::ULong const length = replacement.policy_list_.length ();
+      replacement.policy_list_.length (length + 1);
+
       // Add the "cacheable" policies into the cache.
-      if (cached_type != TAO_CACHED_POLICY_UNCACHED
-          && cached_type >= 0)
+      if (is_cacheable (cached_type))
         {
-          this->cached_policies_[cached_type] = copy.ptr ();
+          replacement.cached_policies_[cached_type] = copy.ptr ();
         }
 
-      this->policy_list_[length] = copy._retn ();
+      replacement.policy_list_[length] = copy._retn ();
     }
+  this->cleanup_i ();
+  this->policy_list_.swap (replacement.policy_list_);
+  this->cached_policies_.swap (replacement.cached_policies_);
 }
 
 void
 TAO_Policy_Set::cleanup_i ()
 {
-  CORBA::ULong const len = this->policy_list_.length ();
-  // Cleanup the policy list.
-  for (CORBA::ULong i = 0; i < len; ++i)
+  CORBA::PolicyList policies;
+  this->policy_list_.swap (policies);
+  this->cached_policies_.fill (nullptr);
+
+  std::exception_ptr failure;
+  for (CORBA::ULong i {}; i < policies.length (); ++i)
     {
-      this->policy_list_[i]->destroy ();
-      this->policy_list_[i] = CORBA::Policy::_nil ();
+      try
+        {
+          policies[i]->destroy ();
+        }
+      catch (CORBA::Exception const &)
+        {
+          if (!failure)
+            {
+              failure = std::current_exception ();
+            }
+        }
+      policies[i] = CORBA::Policy::_nil ();
     }
 
-  this->policy_list_.length (0);
-
-  // Cleanup the cache.
-  for (CORBA::ULong j = 0; j < TAO_CACHED_POLICY_MAX_CACHED; ++j)
+  if (failure)
     {
-      this->cached_policies_[j] = nullptr;
+      std::rethrow_exception (failure);
     }
 }
 
@@ -161,7 +151,7 @@ TAO_Policy_Set::set_policy_overrides (CORBA::PolicyList const &policies,
 
   CORBA::ULong const plen = policies.length ();
 
-  for (CORBA::ULong i = 0; i < plen; ++i)
+  for (CORBA::ULong i {}; i < plen; ++i)
     {
       CORBA::Policy_ptr policy = policies[i];
 
@@ -204,93 +194,61 @@ TAO_Policy_Set::set_policy (CORBA::Policy_ptr const policy)
 
   CORBA::Policy_var copy = policy->copy ();
 
-  CORBA::ULong j = 0;
+  TAO_Cached_Policy_Type const cached_type = copy->_tao_cached_type ();
   CORBA::ULong const length = this->policy_list_.length ();
-
-  while (j != length)
+  CORBA::ULong index {};
+  for (; index < length; ++index)
     {
-      CORBA::ULong const current =
-        this->policy_list_[j]->policy_type ();
-
-      if (current == policy_type)
+      CORBA::Policy_ptr const previous = this->policy_list_[index];
+      if (previous->policy_type () == policy_type)
         {
-          this->policy_list_[j]->destroy ();
-
-          this->policy_list_[j] = copy.ptr ();
+          TAO_Cached_Policy_Type const previous_type = previous->_tao_cached_type ();
+          previous->destroy ();
+          if (is_cacheable (previous_type) && this->cached_policies_[previous_type] == previous)
+            {
+              this->cached_policies_[previous_type] = nullptr;
+            }
           break;
         }
-
-      ++j;
     }
 
-  if (j == length)
+  if (index == length)
     {
       this->policy_list_.length (length + 1);
-      this->policy_list_[j] = copy.ptr ();
     }
-
-  // If this is a policy that gets accessed on the critical path,
-  // save a pointer to it in the cache.
-  TAO_Cached_Policy_Type const cached_policy_type =
-    policy->_tao_cached_type ();
-
-  if (cached_policy_type != TAO_CACHED_POLICY_UNCACHED
-      && cached_policy_type >= 0)
+  if (is_cacheable (cached_type))
     {
-      this->cached_policies_[cached_policy_type] = copy.ptr ();
+      this->cached_policies_[cached_type] = copy.in ();
     }
-
-  // Transfer ownership to the policy list.
-  (void) copy._retn ();
+  this->policy_list_[index] = copy._retn ();
 }
 
 CORBA::PolicyList *
 TAO_Policy_Set::get_policy_overrides (CORBA::PolicyTypeSeq const &types)
 {
   CORBA::ULong const slots = types.length ();
-  CORBA::PolicyList *policy_list_ptr = nullptr;
+  CORBA::PolicyList_var policy_list;
 
   if (slots == 0)
     {
-      // Copy our own policy list.
-      ACE_NEW_THROW_EX (policy_list_ptr,
-                        CORBA::PolicyList (this->policy_list_),
-                        CORBA::NO_MEMORY ());
-
-      return policy_list_ptr;
+      ACE_NEW_THROW_EX (policy_list, CORBA::PolicyList (this->policy_list_), CORBA::NO_MEMORY ());
+      return policy_list._retn ();
     }
 
-  ACE_NEW_THROW_EX (policy_list_ptr,
-                    CORBA::PolicyList (slots),
-                    CORBA::NO_MEMORY ());
-
-  CORBA::PolicyList_var policy_list (policy_list_ptr);
+  ACE_NEW_THROW_EX (policy_list, CORBA::PolicyList (slots), CORBA::NO_MEMORY ());
   policy_list->length (slots);
-  CORBA::ULong n = 0;
 
-  for (CORBA::ULong j = 0; j < slots; ++j)
+  CORBA::ULong matches {};
+  for (CORBA::ULong i {}; i < slots; ++i)
     {
-      CORBA::ULong const slot = types[j];
-      CORBA::ULong const length = this->policy_list_.length ();
-
-      for (CORBA::ULong i = 0; i < length; ++i)
+      CORBA::Policy_var policy = this->get_policy (types[i]);
+      if (!CORBA::is_nil (policy.in ()))
         {
-          CORBA::ULong const current =
-            this->policy_list_[i]->policy_type ();
-
-          if (current != slot)
-            {
-              continue;
-            }
-
-          policy_list[n++] =
-            CORBA::Policy::_duplicate (this->policy_list_[i]);
-          break;
+          policy_list[matches++] = policy._retn ();
         }
     }
 
-  policy_list->length (n);  // Truncate buffer if necessary.
-
+  policy_list->length (matches);
   return policy_list._retn ();
 }
 
@@ -299,7 +257,7 @@ TAO_Policy_Set::get_policy (CORBA::PolicyType type)
 {
   CORBA::ULong const length = this->policy_list_.length ();
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       CORBA::PolicyType const current = this->policy_list_[i]->policy_type ();
 
@@ -315,7 +273,7 @@ TAO_Policy_Set::get_policy (CORBA::PolicyType type)
 CORBA::Policy_ptr
 TAO_Policy_Set::get_cached_const_policy (TAO_Cached_Policy_Type type) const
 {
-  if (type != TAO_CACHED_POLICY_UNCACHED && type < TAO_CACHED_POLICY_MAX_CACHED)
+  if (is_cacheable (type))
     {
       return this->cached_policies_[type];
     }
@@ -326,12 +284,7 @@ TAO_Policy_Set::get_cached_const_policy (TAO_Cached_Policy_Type type) const
 CORBA::Policy_ptr
 TAO_Policy_Set::get_cached_policy (TAO_Cached_Policy_Type type)
 {
-  if (type != TAO_CACHED_POLICY_UNCACHED && type < TAO_CACHED_POLICY_MAX_CACHED)
-    {
-      return CORBA::Policy::_duplicate (this->cached_policies_[type]);
-    }
-
-  return CORBA::Policy::_nil ();
+  return CORBA::Policy::_duplicate (this->get_cached_const_policy (type));
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

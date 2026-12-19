@@ -87,7 +87,7 @@ public:
    * order to allow other objects to be deleted via other registered
    * factories.
    */
-  void delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::Boolean ignore_exceptions);
+  void delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::Boolean const ignore_exceptions);
 
   /// If the member corresponding to the given group ID and location
   /// was created by the infrastructure, call delete_object() on the
@@ -138,7 +138,7 @@ private:
    * the scope of a given ReplicationManager.  A value suitable for
    * use in a map association  ext_id  is also returned.
    */
-  void get_ObjectId (CORBA::ULong fcid,
+  void get_ObjectId (CORBA::ULong const fcid,
                      PortableServer::ObjectId_out oid);
 
   /// Process criteria to be applied to the object group being

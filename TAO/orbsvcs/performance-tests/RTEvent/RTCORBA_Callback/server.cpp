@@ -15,7 +15,7 @@
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
-int use_rt_corba = 0;
+bool use_rt_corba {};
 int nthreads {};
 
 int
@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'r':
-        use_rt_corba = 1;
+        use_rt_corba = true;
         break;
 
       case '?':

@@ -28,81 +28,58 @@
 =====================================================================*/
 
 #include "asnmp/oid.h"         // include oid class defs
-#include <cstring>
 #include "asnmp/vb.h"                  // include vb class defs
 #include "asnmp/snmperrs.h"      // error codes
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
-#include "ace/OS_Memory.h"
+#include <cerrno>
+#include <cstddef>
+#include <cstdio>
+#include <cstring>
+#include <memory>
+#include <new>
+#include <utility>
 
-//---------------[ Vb::Vb() ]--------------------------------------
-// constructor with no arguments
-// makes an vb, unitialized
-Vb::Vb(): output_(0), iv_vb_value_(0),
-    exception_status_(SNMP_CLASS_SUCCESS)
+/// Construct an uninitialized variable binding.
+Vb::Vb ()
+= default;
+
+/// Construct a variable binding with its OID initialized.
+Vb::Vb (Oid const &oid)
+  : iv_vb_oid_ (oid)
 {
 }
 
-//---------------[ Vb::Vb( const Oid &oid) ]-----------------------------
-// constructor to initialize the oid
-// makes a vb with oid portion initialized
-Vb::Vb( Oid const &oid):  output_(0), iv_vb_oid_(oid), iv_vb_value_(0),
- exception_status_(SNMP_CLASS_SUCCESS)
+Vb::Vb (Oid const &oid, SnmpSyntax const &val, SmiUINT32 status)
+  : iv_vb_oid_ (oid), iv_vb_value_ (val.clone ()), exception_status_ (status)
 {
 }
 
-//---------------[ Vb::Vb( const Oid &oid, const SmiSyntax &val) ]-------
-Vb::Vb( Oid const &oid, SnmpSyntax const &val, const SmiUINT32 status):
-  output_(0), iv_vb_oid_(oid), iv_vb_value_(0), exception_status_(status)
-{
-  // iv_vb_value_ = recast_smi_object(val);  // allocate and construct object
-  iv_vb_value_ = val.clone();
-}
-
-//---------------[ Vb::Vb( const Vb &vb) ]-----------------------------
-Vb::Vb( Vb const &vb): output_(0), iv_vb_value_(0)
+Vb::Vb (Vb const &vb)
 {
    *this = vb;
 }
 
-//---------------[ Vb::~Vb() ]------------------------------------------
-// if the vb has a oid or an octect string then
-// the associated memory needs to be freed
-Vb::~Vb()
-{
-  free_vb();
-  delete [] output_; // formatting buffer if it exists
-}
-
+/// Release the OID and value storage owned by this variable binding.
+Vb::~Vb() = default;
 
 // Return whether this variable binding has a valid OID and value.
 int Vb::valid () const
 {
-   if ( iv_vb_oid_.valid() && (iv_vb_value_ && iv_vb_value_->valid()) )
-     return 1;
-   else
-     return 0;
+   return iv_vb_oid_.valid () && iv_vb_value_ != nullptr && iv_vb_value_->valid ();
 }
 
-
-//---------------[ Vb& Vb::operator=( const Vb &vb) ]--------------------
-// overloaded assignment allows assigning one Vb to another
-// this involves deep memory thus target vb needs to be freed
-// before assigning source
+/// Assign another variable binding, cloning its value.
 Vb &Vb::operator= (Vb const &vb)
 {
-   free_vb();    // free up target to begin with
-
-   //-----[ reassign the Oid portion 1st ]
-   vb.get_oid( iv_vb_oid_);
-
-   //-----[ next set the vb value portion ]
-   if (vb.iv_vb_value_ == 0) {
-     iv_vb_value_ = 0;
+   if (this == std::addressof (vb))
+   {
+     return *this;
    }
-   else {
-     iv_vb_value_ = vb.iv_vb_value_->clone();
-   }
+
+   std::unique_ptr<SnmpSyntax> value_copy {
+     vb.iv_vb_value_ != nullptr ? vb.iv_vb_value_->clone () : nullptr
+   };
+   iv_vb_oid_ = vb.iv_vb_oid_;
+   iv_vb_value_ = std::move (value_copy);
    exception_status_ = vb.exception_status_;
 
    return *this; // return self reference
@@ -129,72 +106,70 @@ void Vb::get_oid (Oid &oid) const
 /// Free the value storage and reset the exception status.
 void Vb::free_vb()
 {
-  if (iv_vb_value_)
-    delete iv_vb_value_;
+  iv_vb_value_.reset ();
   exception_status_ = SNMP_CLASS_SUCCESS;
-  iv_vb_value_ = 0;
 }
 
 void Vb::set_value (SnmpInt32 const &i)
 {
   free_vb();
-  iv_vb_value_ = (SnmpSyntax *)new SnmpInt32(i);
+  iv_vb_value_ = std::make_unique<SnmpInt32> (i);
 }
 
 void Vb::set_value (SnmpUInt32 const &u)
 {
   free_vb();
-  iv_vb_value_ = (SnmpSyntax *)new SnmpUInt32(u);
+  iv_vb_value_ = std::make_unique<SnmpUInt32> (u);
 }
 
 void Vb::set_value (Gauge32 const &g)
 {
   free_vb();
-  iv_vb_value_ = (SnmpSyntax *)new Gauge32(g);
+  iv_vb_value_ = std::make_unique<Gauge32> (g);
 }
 
 void Vb::set_value (Counter32 const &c)
 {
   free_vb();
-  iv_vb_value_ = (SnmpSyntax *)new Counter32(c);
+  iv_vb_value_ = std::make_unique<Counter32> (c);
 }
 
 void Vb::set_value (Counter64 const &c)
 {
   free_vb();
-  iv_vb_value_ = (SnmpSyntax *)new Counter64(c);
+  iv_vb_value_ = std::make_unique<Counter64> (c);
 }
 
 void Vb::set_value (TimeTicks const &t)
 {
   free_vb();
-  iv_vb_value_ = (SnmpSyntax *)new TimeTicks(t);
+  iv_vb_value_ = std::make_unique<TimeTicks> (t);
 }
 
 void Vb::set_value (OctetStr const &s)
 {
   free_vb();
-  iv_vb_value_ = (SnmpSyntax *)new OctetStr(s);
+  iv_vb_value_ = std::make_unique<OctetStr> (s);
 }
 
 void Vb::set_value (Oid const &o)
 {
   free_vb();
-  iv_vb_value_ = (SnmpSyntax *)new Oid(o);
+  iv_vb_value_ = std::make_unique<Oid> (o);
 }
 
 void Vb::set_value (SnmpSyntax const &val)
 {
   free_vb();
-  iv_vb_value_ = val.clone();
+  iv_vb_value_.reset (val.clone ());
 }
 
 int Vb::get_value (SnmpInt32 &i)
 {
-   if (iv_vb_value_ &&
+   if (iv_vb_value_ != nullptr &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_INT32 )) {
-     i = *(static_cast<SnmpInt32 *> (iv_vb_value_));
+     i = *static_cast<SnmpInt32 *> (iv_vb_value_.get ());
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -205,7 +180,7 @@ int Vb::get_value (SnmpInt32 &i)
 
 int Vb::get_value (SnmpUInt32 &u)
 {
-   if (iv_vb_value_ && iv_vb_value_->valid())
+   if (iv_vb_value_ != nullptr && iv_vb_value_->valid())
    {
        SmiUINT32 const syntax = iv_vb_value_->get_syntax();
        if (syntax == sNMP_SYNTAX_GAUGE32 ||
@@ -213,7 +188,7 @@ int Vb::get_value (SnmpUInt32 &u)
            syntax == sNMP_SYNTAX_TIMETICKS ||
            syntax == sNMP_SYNTAX_UINT32)
        {
-           u = *(static_cast<SnmpUInt32 *> (iv_vb_value_));
+           u = *static_cast<SnmpUInt32 *> (iv_vb_value_.get ());
            return SNMP_CLASS_SUCCESS;
        }
    }
@@ -225,11 +200,11 @@ int Vb::get_value (SnmpUInt32 &u)
  */
 int Vb::get_value (Gauge32 &g)
 {
-   if (iv_vb_value_ &&
+   if (iv_vb_value_ != nullptr &&
        iv_vb_value_->valid() &&
        ((iv_vb_value_->get_syntax() == sNMP_SYNTAX_GAUGE32) ||
             iv_vb_value_->get_syntax() == sNMP_SYNTAX_UINT32) ) {
-     g = *(static_cast<Gauge32 *> (iv_vb_value_));
+     g = *static_cast<Gauge32 *> (iv_vb_value_.get ());
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -240,10 +215,10 @@ int Vb::get_value (Gauge32 &g)
 
 int Vb::get_value (Counter32 &c)
 {
-   if (iv_vb_value_ &&
+   if (iv_vb_value_ != nullptr &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_CNTR32 )) {
-     c = *(static_cast<Counter32 *> (iv_vb_value_));
+     c = *static_cast<Counter32 *> (iv_vb_value_.get ());
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -254,10 +229,10 @@ int Vb::get_value (Counter32 &c)
 
 int Vb::get_value (Counter64 &c)
 {
-   if (iv_vb_value_ &&
+   if (iv_vb_value_ != nullptr &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_CNTR64 )) {
-     c = *((Counter32 *) iv_vb_value_);
+     c = *static_cast<Counter64 *> (iv_vb_value_.get ());
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -268,10 +243,10 @@ int Vb::get_value (Counter64 &c)
 
 int Vb::get_value (TimeTicks &t)
 {
-   if (iv_vb_value_ &&
+   if (iv_vb_value_ != nullptr &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_TIMETICKS )) {
-     t = *(static_cast<TimeTicks *> (iv_vb_value_));
+     t = *static_cast<TimeTicks *> (iv_vb_value_.get ());
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -282,10 +257,10 @@ int Vb::get_value (TimeTicks &t)
 
 int Vb::get_value (OctetStr &s)
 {
-   if (iv_vb_value_ &&
+   if (iv_vb_value_ != nullptr &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_OCTETS )) {
-     s = *(static_cast<OctetStr *> (iv_vb_value_));
+     s = *static_cast<OctetStr *> (iv_vb_value_.get ());
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -296,10 +271,10 @@ int Vb::get_value (OctetStr &s)
 
 int Vb::get_value (Oid &s)
 {
-   if (iv_vb_value_ &&
+   if (iv_vb_value_ != nullptr &&
        iv_vb_value_->valid() &&
        (iv_vb_value_->get_syntax() == sNMP_SYNTAX_OID )) {
-     s = *(static_cast<Oid *> (iv_vb_value_));
+     s = *static_cast<Oid *> (iv_vb_value_.get ());
      return SNMP_CLASS_SUCCESS;
    }
    else
@@ -308,11 +283,9 @@ int Vb::get_value (Oid &s)
    }
 }
 
-
-//---------------[ Vb::get_value( Value &val) ]--------
 int Vb::get_value (SnmpSyntax &val)
 {
-  if (iv_vb_value_) {
+  if (iv_vb_value_ != nullptr) {
     val = *iv_vb_value_;
     if (val.valid())
       {
@@ -320,7 +293,7 @@ int Vb::get_value (SnmpSyntax &val)
       }
     else
     {
-        return SNMP_CLASS_INVALID;
+      return SNMP_CLASS_INVALID;
     }
   }
   else
@@ -340,14 +313,14 @@ SmiUINT32 Vb::get_syntax ()
     }
   else
   {
-    return ( iv_vb_value_ ? iv_vb_value_->get_syntax() : sNMP_SYNTAX_NULL);
+    return iv_vb_value_ != nullptr ? iv_vb_value_->get_syntax() : sNMP_SYNTAX_NULL;
   }
 }
 
 // Return the printable value.
 char const *Vb::to_string_value ()
 {
-  if (iv_vb_value_)
+  if (iv_vb_value_ != nullptr)
     {
       return iv_vb_value_->to_string();
     }
@@ -366,16 +339,22 @@ char const *Vb::to_string_oid ()
 /// Generate a string in name/value format.
 char const *Vb::to_string ()
 {
-  int len = std::strlen(iv_vb_oid_.to_string());
-  char const * const ptr = iv_vb_value_ ? iv_vb_value_->to_string() : "";
+  size_t len = std::strlen (iv_vb_oid_.to_string ());
+  char const * const ptr = iv_vb_value_ != nullptr ? iv_vb_value_->to_string () : "";
   len += std::strlen (ptr) + 3 + 1; // " / " + null
-  ACE_NEW_RETURN(output_, char[len], "");
-  ACE_OS::sprintf(output_, "%s / %s", iv_vb_oid_.to_string(), ptr);
-  return output_;
+  std::unique_ptr<char[]> buffer {new (std::nothrow) char[len]};
+  if (buffer == nullptr)
+    {
+      errno = ENOMEM;
+      return "";
+    }
+  output_ = std::move (buffer);
+  std::sprintf (output_.get (), "%s / %s", iv_vb_oid_.to_string (), ptr);
+  return output_.get ();
 }
 
 /// Set the exception status.
-void set_exception_status( Vb *vb, const SmiUINT32 status)
+void set_exception_status (Vb *vb, SmiUINT32 status)
 {
    vb->exception_status_ = status;
 }
@@ -385,7 +364,7 @@ bool operator== (Vb const &lhs, Vb const &rhs)
 {
   if ( lhs.iv_vb_oid_ != rhs.iv_vb_oid_)
   {
-       return false;
+    return false;
   }
 
   if (lhs.iv_vb_value_ != nullptr && rhs.iv_vb_value_ != nullptr)

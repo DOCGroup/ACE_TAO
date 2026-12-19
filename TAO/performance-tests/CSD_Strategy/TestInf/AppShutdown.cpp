@@ -2,17 +2,10 @@
 #include "TestAppExceptionC.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
-AppShutdown::AppShutdown()
-  : num_clients_(0),
-    num_clients_shutdown_(0)
-{
-}
-
-
-AppShutdown::~AppShutdown() = default;
-
+AppShutdown::~AppShutdown () = default;
 
 void
 AppShutdown::init (CORBA::ORB_ptr orb, unsigned num_clients)
@@ -24,14 +17,11 @@ AppShutdown::init (CORBA::ORB_ptr orb, unsigned num_clients)
       // Already init()'ed, or bad argument values.
       throw TestAppException ();
     }
-  else
-    {
-      this->orb_ = CORBA::ORB::_duplicate(orb);
-      this->num_clients_ = num_clients;
-      this->num_clients_shutdown_ = 0;
-    }
-}
 
+  this->orb_ = CORBA::ORB::_duplicate (orb);
+  this->num_clients_ = num_clients;
+  this->num_clients_shutdown_ = 0;
+}
 
 void
 AppShutdown::wait ()
@@ -61,10 +51,11 @@ AppShutdown::client_done ()
       // is a poor-man version of "wait until the CSD request queue drains".
       ACE_OS::sleep (1);
       this->orb_shutdown_task_.orb (this->orb_.in ());
-      if (this->orb_shutdown_task_.open(nullptr) != 0)
+      if (this->orb_shutdown_task_.open (nullptr) != 0)
         {
-          ACE_ERROR((LM_ERROR, "(%P|%t) AppShutdown failed to create orb "\
-            "shutdown thread.\n"));
+          ACE_ERROR ((LM_ERROR,
+                      "(%P|%t) AppShutdown failed to create orb "
+                      "shutdown thread.\n"));
           return;
         }
     }

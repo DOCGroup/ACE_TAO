@@ -13,6 +13,7 @@
 #define ACE_TEST_CONFIG_H
 
 #include "ace/config-all.h"
+
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -45,18 +46,18 @@
 
 #define ACE_LOG_FILE_EXT_NAME ACE_TEXT (".log")
 
-constexpr size_t ACE_MAX_CLIENTS = 30;
-constexpr size_t ACE_NS_MAX_ENTRIES = 1000;
-constexpr size_t ACE_DEFAULT_USECS = 1000;
-constexpr size_t ACE_MAX_TIMERS = 4;
-constexpr size_t ACE_MAX_DELAY = 10;
-const size_t ACE_MAX_INTERVAL {};
-constexpr size_t ACE_MAX_ITERATIONS = 10;
-constexpr size_t ACE_MAX_PROCESSES = 10;
-constexpr size_t ACE_MAX_THREADS = 4;
+inline constexpr size_t ACE_MAX_CLIENTS = 30;
+inline constexpr size_t ACE_NS_MAX_ENTRIES = 1000;
+inline constexpr size_t ACE_DEFAULT_USECS = 1000;
+inline constexpr size_t ACE_MAX_TIMERS = 4;
+inline constexpr size_t ACE_MAX_DELAY = 10;
+constexpr size_t ACE_MAX_INTERVAL {};
+inline constexpr size_t ACE_MAX_ITERATIONS = 10;
+inline constexpr size_t ACE_MAX_PROCESSES = 10;
+inline constexpr size_t ACE_MAX_THREADS = 4;
 
 #define ACE_START_TEST(NAME) \
-  ACE_TCHAR const *program = NAME; \
+  ACE_TCHAR const * const program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM | ACE_Log_Msg::VERBOSE_LITE); \
   if (ace_file_stream::instance()->set_output (program) != 0) \
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_output failed")), -1); \
@@ -70,7 +71,7 @@ constexpr size_t ACE_MAX_THREADS = 4;
 
 #if !defined (ACE_WIN32)
 #define ACE_APPEND_LOG(NAME) \
-  ACE_TCHAR const *program = NAME; \
+  ACE_TCHAR const * const program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM | ACE_Log_Msg::VERBOSE_LITE); \
   ace_file_stream::instance()->close (); \
   if (ace_file_stream::instance()->set_output (program, 1) != 0) \
@@ -78,7 +79,7 @@ constexpr size_t ACE_MAX_THREADS = 4;
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Starting %s test at %D\n"), program));
 #else /* ACE_WIN32 */
 #define ACE_APPEND_LOG(NAME) \
-  ACE_TCHAR const *program = NAME; \
+  ACE_TCHAR const * const program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM | ACE_Log_Msg::VERBOSE_LITE); \
   if (ace_file_stream::instance()->set_output (program, 1) != 0) \
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_output failed")), -1); \
@@ -177,9 +178,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
 {
   ACE_TCHAR temp[MAXPATHLEN];
   // Ignore the error value since the directory may already exist.
-  ACE_TCHAR const *test_dir {};
-
-  test_dir = ACE_OS::getenv (ACE_TEXT ("ACE_TEST_DIR"));
+  ACE_TCHAR const *test_dir = ACE_OS::getenv (ACE_TEXT ("ACE_TEST_DIR"));
 
   if (test_dir == nullptr)
     {
@@ -222,7 +221,7 @@ ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
       return -1;
     }
 #else /* when ACE_LACKS_IOSTREAM_TOTALLY */
-  ACE_TCHAR *fmode {};
+  ACE_TCHAR const *fmode {};
   if (append)
     {
       fmode = ACE_TEXT ("a");
@@ -259,7 +258,7 @@ randomize (int array[], size_t size)
 {
   size_t i;
 
-  for (i = 0; i < size; i++)
+  for (i = 0; i < size; ++i)
     array [i] = static_cast<int> (i);
 
   // See with a fixed number so that we can produce "repeatable"
@@ -268,7 +267,7 @@ randomize (int array[], size_t size)
 
   // Generate an array of random numbers from 0 .. size - 1.
 
-  for (i = 0; i < size; i++)
+  for (i = 0; i < size; ++i)
     {
       size_t index = ACE_OS::rand() % size--;
       int temp = array [index];
@@ -277,7 +276,7 @@ randomize (int array[], size_t size)
     }
 }
 
-typedef ACE_Singleton<ACE_Test_Output, ACE_Null_Mutex> ace_file_stream;
+using ace_file_stream = ACE_Singleton<ACE_Test_Output, ACE_Null_Mutex>;
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
 template ACE_Singleton<ACE_Test_Output, ACE_Null_Mutex> *

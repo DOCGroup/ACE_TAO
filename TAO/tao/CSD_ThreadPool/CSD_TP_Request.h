@@ -47,8 +47,7 @@ namespace TAO
       TP_Request &operator= (TP_Request const &) = delete;
       TP_Request (TP_Request &&) = delete;
       TP_Request &operator= (TP_Request &&) = delete;
-      ~TP_Request() override;
-
+      ~TP_Request() override = default;
       /// Prepare the request to be placed into the request queue.
       void prepare_for_queue();
 
@@ -97,17 +96,17 @@ namespace TAO
       /// the prev_ and next_ (private) data members.
       friend class TP_Queue;
 
-      /// The previous TP_Request object (in the queue).
+      /// Non-owning link to the previous queued TP_Request object.
       TP_Request* prev_ {};
 
-      /// The next TP_Request object (in the queue).
+      /// Non-owning link to the next queued TP_Request object.
       TP_Request* next_ {};
 
       /// Reference to the servant object.
-      PortableServer::ServantBase_var servant_;
+      PortableServer::ServantBase_var const servant_;
 
       /// Reference to the servant "state" object (contains the busy flag).
-      TP_Servant_State::HandleType servant_state_;
+      TP_Servant_State::HandleType const servant_state_;
     };
   }
 }

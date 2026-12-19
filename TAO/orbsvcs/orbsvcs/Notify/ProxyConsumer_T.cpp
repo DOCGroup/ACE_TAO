@@ -9,9 +9,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class SERVANT_TYPE>
-TAO_Notify_ProxyConsumer_T<SERVANT_TYPE>::TAO_Notify_ProxyConsumer_T ()
-{
-}
+TAO_Notify_ProxyConsumer_T<SERVANT_TYPE>::TAO_Notify_ProxyConsumer_T () = default;
 
 template <class SERVANT_TYPE>
 TAO_Notify_ProxyConsumer_T<SERVANT_TYPE>::~TAO_Notify_ProxyConsumer_T () = default;
@@ -36,7 +34,7 @@ TAO_Notify_ProxyConsumer_T<SERVANT_TYPE>::MyAdmin ()
 }
 
 template <class SERVANT_TYPE> void
-TAO_Notify_ProxyConsumer_T<SERVANT_TYPE>::offer_change (CosNotification::EventTypeSeq const & added, CosNotification::EventTypeSeq const & removed)
+TAO_Notify_ProxyConsumer_T<SERVANT_TYPE>::offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed)
 {
   TAO_Notify_EventTypeSeq seq_added (added);
   TAO_Notify_EventTypeSeq seq_removed (removed);

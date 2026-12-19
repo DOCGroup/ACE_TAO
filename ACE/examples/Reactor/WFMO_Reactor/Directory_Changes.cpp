@@ -15,17 +15,18 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Log_Msg.h"
+#include <atomic>
 #include <memory>
 
-static int stop_test = 0;
-static ACE_TCHAR const *directory = ACE_TEXT (".");
-static ACE_TCHAR const *temp_file = ACE_TEXT ("foo");
+static std::atomic<bool> stop_test {};
+static ACE_TCHAR const directory[] = ACE_TEXT (".");
+static ACE_TCHAR const temp_file[] = ACE_TEXT ("foo");
 
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  Event_Handler (ACE_Reactor &reactor);
-  ~Event_Handler () override;
+  explicit Event_Handler (ACE_Reactor &reactor);
+  ~Event_Handler () override = default;
   Event_Handler (Event_Handler const &) = delete;
   Event_Handler (Event_Handler &&) = delete;
   Event_Handler &operator= (Event_Handler const &) = delete;
@@ -61,10 +62,6 @@ Event_Handler::Event_Handler (ACE_Reactor &reactor)
     }
 }
 
-Event_Handler::~Event_Handler ()
-{
-}
-
 int
 Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
 {
@@ -85,8 +82,8 @@ Event_Handler::handle_close (ACE_HANDLE,
   return 0;
 }
 
-void
-worker ()
+static ACE_THR_FUNC_RETURN
+worker (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creating temporary file\n"));
@@ -104,6 +101,7 @@ worker ()
       stop_test = 1;
       ACE_OS::unlink (temp_file);
     }
+  return 0;
 }
 
 int
@@ -112,11 +110,12 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Reactor reactor;
   Event_Handler handler (reactor);
 
-  int result = ACE_OS::thr_create ((ACE_THR_FUNC) worker, nullptr, 0, 0);
-  ACE_TEST_ASSERT (result == 0);
+  int const thread_result = ACE_OS::thr_create (worker, nullptr, 0, 0);
+  ACE_TEST_ASSERT (thread_result == 0);
 
-  for (result = 0; result != -1; result = reactor.handle_events ())
-    continue;
+  for (int result = 0; result != -1; result = reactor.handle_events ())
+    {
+    }
 
   return 0;
 }

@@ -7,6 +7,8 @@
  *
  *  @author Curt Hibbs <hibbs_c@ociweb.com>
  */
+#include <memory>
+
 #include "orbsvcs/Log_Macros.h"
 #include "FT_ReplicationManager.h"
 #include "FT_Property_Validator.h"
@@ -65,15 +67,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO::FT_ReplicationManager::FT_ReplicationManager ()
   : orb_ (CORBA::ORB::_nil ())
   , poa_ (PortableServer::POA::_nil ())
-  , ior_output_file_ (nullptr)
-  , ns_name_ ("")
   , naming_context_ (CosNaming::NamingContext::_nil ())
   , replication_manager_ref_ (FT::ReplicationManager::_nil ())
   , fault_notifier_ (FT::FaultNotifier::_nil ())
-  , fault_notifier_ior_string_ (nullptr)
   , fault_consumer_ ()
   , factory_registry_ ("ReplicationManager::FactoryRegistry")
-  , quit_ (0)
 {
   // init must be called before using this object.
 }
@@ -84,7 +82,7 @@ TAO::FT_ReplicationManager::~FT_ReplicationManager () = default;
 int TAO::FT_ReplicationManager::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("n:o:f:"));
-  int c;
+  int c {};
 
   while ( (c = get_opts ()) != -1)
   {
@@ -170,10 +168,10 @@ int TAO::FT_ReplicationManager::init (CORBA::ORB_ptr orb)
   // If we were given an initial IOR string for a Fault Notifier on the
   // command line, convert it to an IOR, then register the fault
   // notifier.
-  if (this->fault_notifier_ior_string_ != nullptr)
+  if (!this->fault_notifier_ior_string_.empty ())
   {
     CORBA::Object_var notifier_obj = this->orb_->string_to_object (
-      this->fault_notifier_ior_string_);
+      this->fault_notifier_ior_string_.c_str ());
     FT::FaultNotifier_var notifier = FT::FaultNotifier::_narrow (
       notifier_obj.in ());
     if (! CORBA::is_nil (notifier.in ()))
@@ -216,14 +214,14 @@ int TAO::FT_ReplicationManager::init (CORBA::ORB_ptr orb)
   }
 
   // Publish our IOR, either to a file or the Naming Service.
-  if (this->ior_output_file_ != nullptr)
+  if (!this->ior_output_file_.empty ())
   {
     this->identity_ = "file:";
-    this->identity_ += ACE_TEXT_ALWAYS_CHAR(this->ior_output_file_);
+    this->identity_ += ACE_TEXT_ALWAYS_CHAR (this->ior_output_file_.c_str ());
     result = this->write_ior ();
   }
 
-  if (result == 0 && this->ns_name_.length () != 0)
+  if (result == 0 && !this->ns_name_.empty ())
   {
     this->identity_ = "name:";
     this->identity_ += this->ns_name_;
@@ -320,12 +318,12 @@ int TAO::FT_ReplicationManager::fini ()
 
   result = this->fault_consumer_.fini ();
 
-  if (this->ior_output_file_ != nullptr)
+  if (!this->ior_output_file_.empty ())
   {
-    ACE_OS::unlink (this->ior_output_file_);
-    this->ior_output_file_ = nullptr;
+    ACE_OS::unlink (this->ior_output_file_.c_str ());
+    this->ior_output_file_.clear ();
   }
-  if (this->ns_name_.length () != 0)
+  if (!this->ns_name_.empty ())
   {
     this->naming_context_->unbind (this->this_name_);
     this->ns_name_.clear ();
@@ -446,7 +444,7 @@ TAO::FT_ReplicationManager::get_factory_registry (
 //public
 void TAO::FT_ReplicationManager::shutdown ()
 {
-  this->quit_ = 1;
+  this->quit_ = true;
 }
 
 // Get the type_id associated with an object group.
@@ -724,7 +722,7 @@ PortableGroup::ObjectGroupId
 TAO::FT_ReplicationManager::get_object_group_id (
     PortableGroup::ObjectGroup_ptr object_group)
 {
-  PortableGroup::ObjectGroupId result = 0;
+  PortableGroup::ObjectGroupId result {};
   TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
@@ -875,7 +873,7 @@ void
 TAO::FT_ReplicationManager::delete_object (
   PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id)
 {
-  PortableGroup::ObjectGroupId group_id = 0;
+  PortableGroup::ObjectGroupId group_id {};
   if (factory_creation_id >>= group_id)
   {
     this->group_factory_.delete_group (
@@ -890,23 +888,27 @@ TAO::FT_ReplicationManager::delete_object (
 //private
 int TAO::FT_ReplicationManager::write_ior ()
 {
-  int result = -1;
-  FILE* out = ACE_OS::fopen (this->ior_output_file_, "w");
+  std::unique_ptr<FILE, int (*) (FILE *)> out (
+    ACE_OS::fopen (this->ior_output_file_.c_str (), ACE_TEXT ("w")),
+    ACE_OS::fclose);
   if (out)
   {
-    CORBA::String_var ior_str = this->orb_->object_to_string (
+    CORBA::String_var const ior_str = this->orb_->object_to_string (
       this->replication_manager_ref_.in ());
-    ACE_OS::fprintf (out, "%s", ior_str.in ());
-    ACE_OS::fclose (out);
-    result = 0;
+    int const write_result = ACE_OS::fprintf (out.get (), "%s", ior_str.in ());
+    int const close_result = ACE_OS::fclose (out.release ());
+    if (write_result < 0 || close_result != 0)
+      {
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot write IOR file: %s\n"),
+                               this->ior_output_file_.c_str ()), -1);
+      }
+    return 0;
   }
-  else
-  {
-    ORBSVCS_ERROR ( (LM_ERROR,
-      ACE_TEXT ("%T %n (%P|%t) - Open failed for %s\n"), this->ior_output_file_
-    ));
-  }
-  return result;
+
+  ORBSVCS_ERROR ( (LM_ERROR,
+    ACE_TEXT ("%T %n (%P|%t) - Open failed for %s\n"), this->ior_output_file_.c_str ()
+  ));
+  return -1;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

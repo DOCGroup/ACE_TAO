@@ -34,8 +34,9 @@ public:
   TAO_Base_Transport_Property &operator= (TAO_Base_Transport_Property const &) = delete;
   TAO_Base_Transport_Property &operator= (TAO_Base_Transport_Property &&) = delete;
   TAO_Base_Transport_Property () = default;
-  TAO_Base_Transport_Property (TAO_Endpoint *endpoint,
-                               CORBA::Boolean flag = false);
+
+  explicit TAO_Base_Transport_Property (TAO_Endpoint *endpoint,
+                                        CORBA::Boolean flag = false);
 
   ~TAO_Base_Transport_Property () override = default;
 

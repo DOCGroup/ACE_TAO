@@ -10,11 +10,11 @@
 #include "tao/debug.h"
 #include "tao/IIOP_EndpointsC.h"
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/Truncate.h"
 #include <cstring>
+#include <cstdio>
+#include <cstdlib>
 
 static char const the_prefix[] = "diop";
 
@@ -93,8 +93,8 @@ TAO_DIOP_Profile::decode_profile (TAO_InputCDR& cdr)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - DIOP_Profile::decode_profile, ")
-                      ACE_TEXT ("error while decoding host/port\n")));
+                    ACE_TEXT ("TAO (%P|%t) - DIOP_Profile::decode_profile, ")
+                    ACE_TEXT ("error while decoding host/port\n")));
         }
       return -1;
     }
@@ -163,7 +163,9 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
       else
         {
           if (cp_pos_a[1] == ':')    // Look for a port
-            cp_pos = cp_pos_a + 1;
+            {
+              cp_pos = cp_pos_a + 1;
+            }
           else
             {
               cp_pos = nullptr;
@@ -191,17 +193,17 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
   else if (cp_pos != nullptr)
     {
       // A port number or port name was specified.
-      CORBA::ULong length_port = ACE_Utils::truncate_cast<CORBA::ULong> (okd - cp_pos - 1);
+      CORBA::ULong const length_port = ACE_Utils::truncate_cast<CORBA::ULong> (okd - cp_pos - 1);
 
       CORBA::String_var tmp = CORBA::string_alloc (length_port);
 
-      ACE_OS::strncpy (tmp.inout (), cp_pos + 1, length_port);
+      std::memcpy (tmp.inout (), cp_pos + 1, length_port);
       tmp[length_port] = '\0';
 
-      if (ACE_OS::strspn (tmp.in (), "1234567890") == length_port)
+      if (std::strspn (tmp.in (), "1234567890") == length_port)
         {
           this->endpoint_.port_ =
-            static_cast<CORBA::UShort> (ACE_OS::atoi (tmp.in ()));
+            static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
         }
       else
         {
@@ -229,7 +231,9 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 
 #if defined (ACE_HAS_IPV6)
   if (ipv6_in_host)
-    length_host -= 2; // don't store '[' and ']'
+    {
+      length_host -= 2; // don't store '[' and ']'
+    }
 #endif /* ACE_HAS_IPV6 */
 
   CORBA::String_var tmp = CORBA::string_alloc (length_host);
@@ -237,12 +241,14 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 #if defined (ACE_HAS_IPV6)
   if (ipv6_in_host)
     {
-      ACE_OS::strncpy (tmp.inout (), ior + 1, length_host);
+      std::memcpy (tmp.inout (), ior + 1, length_host);
     }
   else
 #endif /* ACE_HAS_IPV6 */
-  // Skip the trailing '/'
-  ACE_OS::strncpy (tmp.inout (), ior, length_host);
+    {
+      // Skip the trailing '/'
+      std::memcpy (tmp.inout (), ior, length_host);
+    }
   tmp[length_host] = '\0';
 
   this->endpoint_.host_ = tmp._retn ();
@@ -252,7 +258,7 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 
   if (std::strcmp (this->endpoint_.host_.in (), "") == 0)
     {
-      ACE_INET_Addr host_addr;
+      ACE_INET_Addr const host_addr;
 
       char tmp_host [MAXHOSTNAMELEN + 1];
 
@@ -267,10 +273,10 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - ")
-                          ACE_TEXT ("DIOP_Profile::parse_string_i, ")
-                          ACE_TEXT ("%p\n\n"),
-                          ACE_TEXT ("cannot determine hostname")));
+                        ACE_TEXT ("TAO (%P|%t) - ")
+                        ACE_TEXT ("DIOP_Profile::parse_string_i, ")
+                        ACE_TEXT ("%p\n\n"),
+                        ACE_TEXT ("cannot determine hostname")));
             }
 
           // @@ What's the right exception to throw here?
@@ -303,7 +309,7 @@ TAO_DIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
   // Make sure we have a TAO_DIOP_Profile.
   if (op == nullptr)
   {
-    return 0;
+    return false;
   }
 
   // Check endpoints equivalence.
@@ -372,7 +378,7 @@ TAO_DIOP_Profile::add_endpoint (TAO_DIOP_Endpoint *endp)
   endp->next_ = this->endpoint_.next_;
   this->endpoint_.next_ = endp;
 
-  this->count_++;
+  ++this->count_;
 }
 
 char *
@@ -408,7 +414,9 @@ TAO_DIOP_Profile::to_string () const
           1 /* comma */);
 #if defined (ACE_HAS_IPV6)
       if (endp->is_ipv6_decimal_)
-        buflen += 2; // room for '[' and ']'
+        {
+          buflen += 2; // room for '[' and ']'
+        }
 #endif /* ACE_HAS_IPV6 */
    }
 
@@ -416,12 +424,14 @@ TAO_DIOP_Profile::to_string () const
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
-  ACE_OS::strcpy (buf, "corbaloc:");
+  std::strcpy (buf, "corbaloc:");
 
   for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
     {
       if (std::addressof (this->endpoint_) != endp)
-      ACE_OS::strcat (buf, ",");
+      {
+        std::strcat (buf, ",");
+      }
 
 #if defined (ACE_HAS_IPV6)
       if (endp->is_ipv6_decimal_)
@@ -434,7 +444,7 @@ TAO_DIOP_Profile::to_string () const
               tmp = tmp.substr (0, pos + 1);
               tmp[pos] = '\0';
             }
-          ACE_OS::sprintf (buf + std::strlen (buf),
+          std::sprintf (buf + std::strlen (buf),
                   "%s:%c.%c@[%s]:%d",
                   ::the_prefix,
                   digits [this->version_.major],
@@ -444,15 +454,17 @@ TAO_DIOP_Profile::to_string () const
         }
       else
 #endif
-      ACE_OS::sprintf (buf + std::strlen (buf),
+        {
+          std::sprintf (buf + std::strlen (buf),
               "%s:%c.%c@%s:%d",
               ::the_prefix,
               digits [this->version_.major],
               digits [this->version_.minor],
               endp->host (),
               endp->port ());
+        }
   }
-  ACE_OS::sprintf (buf + std::strlen (buf),
+  std::sprintf (buf + std::strlen (buf),
                    "%c%s",
                    this->object_key_delimiter_,
                    key.in ());
@@ -486,12 +498,14 @@ TAO_DIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
     {
       ACE_CString tmp;
       size_t const len = pos - host;
-      tmp.set (this->endpoint_.host (), len, 1);
+      tmp.set (this->endpoint_.host (), len, true);
       encap.write_string (tmp.c_str ());
     }
   else
 #endif /* ACE_HAS_IPV6 */
-  encap.write_string (this->endpoint_.host ());
+    {
+      encap.write_string (this->endpoint_.host ());
+    }
 
   // UNSIGNED SHORT port number
   encap.write_ushort (this->endpoint_.port ());
@@ -529,7 +543,7 @@ TAO_DIOP_Profile::encode_endpoints ()
   endpoints.length (this->count_);
 
   TAO_DIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->count_;
        ++i)
     {
@@ -552,7 +566,9 @@ TAO_DIOP_Profile::encode_endpoints ()
         }
       else
 #endif /* ACE_HAS_IPV6 */
-      endpoints[i].host = endpoint->host ();
+        {
+          endpoints[i].host = endpoint->host ();
+        }
       endpoints[i].port = endpoint->port ();
       endpoints[i].priority = endpoint->priority ();
 

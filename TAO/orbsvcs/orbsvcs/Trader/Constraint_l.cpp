@@ -715,7 +715,9 @@ YY_DECL
 #endif
 
     if ( ! (yy_start) )
+    {
       (yy_start) = 1;  /* first start state */
+    }
 
     if ( ! yyin )
     {
@@ -1572,7 +1574,9 @@ static void yy_load_buffer_state  ()
     void yy_flush_buffer (YY_BUFFER_STATE  b )
 {
       if ( ! b )
-    return;
+      {
+        return;
+      }
 
   b->yy_n_chars = 0;
 
@@ -1603,7 +1607,9 @@ static void yy_load_buffer_state  ()
 void yypush_buffer_state (YY_BUFFER_STATE new_buffer )
 {
       if (new_buffer == 0)
-    return;
+      {
+        return;
+      }
 
   yyensure_buffer_stack();
 
@@ -1635,7 +1641,9 @@ void yypush_buffer_state (YY_BUFFER_STATE new_buffer )
 void yypop_buffer_state ()
 {
       if (!YY_CURRENT_BUFFER)
-    return;
+      {
+        return;
+      }
 
   yy_delete_buffer(YY_CURRENT_BUFFER );
   YY_CURRENT_BUFFER_LVALUE = 0;
@@ -1670,7 +1678,6 @@ static void yyensure_buffer_stack ()
     {
       YY_FATAL_ERROR( "out of dynamic memory in yyensure_buffer_stack()" );
     }
-
 
     memset((yy_buffer_stack), 0, num_to_alloc * sizeof(struct yy_buffer_state*));
 
@@ -2016,7 +2023,7 @@ extract_string(const char* total)
         prev_slash = 0;
 
       str[ctr++] = *tmp;
-      tmp++;
+      ++tmp;
     }
 
   str[ctr - 1] = '\0';
@@ -2038,7 +2045,7 @@ trader_strtoull(const char* s, unsigned int base)
 
   if (*s == '+')
     {
-      s++;
+      ++s;
     }
 
   if ((base == 0 || base == 16) &&
@@ -2049,7 +2056,7 @@ trader_strtoull(const char* s, unsigned int base)
     }
   else if ((base == 0 || base == 8) && *s == '0')
     {
-      s++;
+      ++s;
       base = 8;
     }
   else
@@ -2103,7 +2110,7 @@ trader_strtoll(const char* s, unsigned int base)
   if (*s == '-')
     {
       negative = true;
-      s++;
+      ++s;
     }
 
   // Convert the raw text into a CORBA::LongLong

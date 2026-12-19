@@ -1,6 +1,17 @@
 #include "Event_Comm_i.h"
 #include "ace/OS_NS_regex.h"
 
+#include <memory>
+#include <string>
+
+struct Compiled_Regex_Deleter
+{
+  void operator() (char *regex) const
+  {
+    ACE_OS::free (regex);
+  }
+};
+
 /**
  * Keeps track of context information associated with
  * a @c Event_Comm::Consumer entry.
@@ -16,85 +27,52 @@ public:
   Consumer_Entry (Consumer_Entry &&) = delete;
   Consumer_Entry &operator= (Consumer_Entry &&) = delete;
 
-  // = Set/get filtering criteria.
-  void criteria (const char *criteria);
-  const char *criteria ();
+  std::string const &criteria () const;
 
-  // = Set/get Event_Comm::Consumer object reference.
-  Event_Comm::Consumer *consumer ();
-  void consumer (Event_Comm::Consumer *);
+  Event_Comm::Consumer *consumer () const;
 
-  // = Set/get the compiled regular expression buffer.
-  const char *regexp ();
-  void regexp (char *);
+  char *regexp ();
 
 private:
-  const char *filtering_criteria_;
-  // String containing the filtering criteria.
+  /// Filtering criteria associated with the consumer.
+  std::string filtering_criteria_;
 
-  char *compiled_regexp_;
-  // Compiled representation of the regular expression (see
-  // regexpr(3g)).
+  /// Compiled representation of the regular expression.
+  std::unique_ptr<char, Compiled_Regex_Deleter> compiled_regexp_ {};
 
   /// Object reference for the consumer.
   Event_Comm::Consumer_ptr consumer_ {};
-  // Object reference for the <Event_Comm::Consumer>.
 };
 
-// = Set/get filtering criteria.
-
-void
-Consumer_Entry::criteria (const char *criteria)
-{
-  ACE_OS::free ((void *) this->filtering_criteria_);
-  ACE_ALLOCATOR (this->filtering_criteria_,
-                 ACE_OS::strdup (criteria));
-}
-
-const char *
-Consumer_Entry::criteria ()
+std::string const &
+Consumer_Entry::criteria () const
 {
   return this->filtering_criteria_;
 }
 
 Event_Comm::Consumer *
-Consumer_Entry::consumer ()
+Consumer_Entry::consumer () const
 {
   return this->consumer_;
 }
 
-void
-Consumer_Entry::consumer (Event_Comm::Consumer *consumer)
-{
-  this->consumer_ = consumer;
-}
-
-const char *
+char *
 Consumer_Entry::regexp ()
 {
-  return this->compiled_regexp_;
-}
-
-void
-Consumer_Entry::regexp (char *regexp)
-{
-  ACE_OS::free ((void *) this->compiled_regexp_);
-  this->compiled_regexp_ = regexp;
+  return this->compiled_regexp_.get ();
 }
 
 Consumer_Entry::Consumer_Entry (Event_Comm::Consumer *consumer,
                                 char const *filtering_criteria)
-  : filtering_criteria_ (0),
-    compiled_regexp_ (0),
-    consumer_ (consumer)
+  : filtering_criteria_ (filtering_criteria)
+  , consumer_ (consumer)
 {
   char *compile_buffer {};
 
-  this->criteria (filtering_criteria);
-  ACE_ASSERT (this->criteria ());
+  ACE_ASSERT (filtering_criteria != nullptr);
 
   // Check for wildcard case first.
-  if (ACE_OS::strcmp (filtering_criteria, "") == 0)
+  if (*filtering_criteria == '\0')
     {
       ACE_ALLOCATOR (compile_buffer,
                      ACE_OS::strdup (""));
@@ -115,7 +93,7 @@ Consumer_Entry::Consumer_Entry (Event_Comm::Consumer *consumer,
   // Should throw an exception here!
   ACE_ASSERT (compile_buffer != nullptr);
 
-  this->regexp (compile_buffer);
+  this->compiled_regexp_.reset (compile_buffer);
   ACE_ASSERT (this->regexp () != nullptr);
 
   // Increment the reference count since we are keeping a copy of
@@ -125,8 +103,6 @@ Consumer_Entry::Consumer_Entry (Event_Comm::Consumer *consumer,
 
 Consumer_Entry::~Consumer_Entry ()
 {
-  ACE_OS::free ((void *) this->filtering_criteria_);
-  ACE_OS::free ((void *) this->compiled_regexp_);
   // Decrement the object reference count.
   CORBA::release (this->consumer_);
 }
@@ -152,6 +128,8 @@ void
 Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
                        char const *filtering_criteria)
 {
+  std::string const criteria (filtering_criteria);
+
   ACE_DEBUG ((LM_DEBUG,
               "in Notifier_i::subscribe for %x with filtering criteria \"%s\"\n",
               consumer_ref,
@@ -164,9 +142,9 @@ Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
   // criteria is different that is good news since we currently don't
   // allow duplicates...  @@ Should duplicates be allowed?
 
-  for (MAP_ENTRY *me = 0; mi.next (me) != 0; mi.advance ())
+  for (MAP_ENTRY *me {}; mi.next (me) != 0; mi.advance ())
     {
-      Consumer_Entry *nr_entry = me->int_id_;
+      Consumer_Entry const * const nr_entry = me->int_id_;
 
       // The <_is_equivalent> function checks if objects are the same.
       // NOTE: this call might not behave well on other ORBs since
@@ -175,10 +153,7 @@ Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
 
       // Check for a duplicate entry.
       if (consumer_ref->_is_equivalent (me->ext_id_)
-          && (ACE_OS::strcmp (filtering_criteria,
-                              "") == 0
-              || ACE_OS::strcmp (filtering_criteria,
-                                 nr_entry->criteria ()) == 0))
+          && (criteria.empty () || criteria == nr_entry->criteria ()))
         {
           // Inform the caller that the <Event_Comm::Consumer> * is
           // already being used.
@@ -190,19 +165,17 @@ Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
 
   // If we get this far then we didn't find a duplicate, so add the
   // new entry!
-  Consumer_Entry *nr_entry;
-  ACE_NEW (nr_entry,
-           Consumer_Entry (consumer_ref,
-                           filtering_criteria));
+  std::unique_ptr<Consumer_Entry> nr_entry =
+    std::make_unique<Consumer_Entry> (consumer_ref, filtering_criteria);
 
   // Try to add new <Consumer_Entry> to the map.
-  if (this->map_.bind (nr_entry->consumer(), nr_entry) == -1)
+  if (this->map_.bind (nr_entry->consumer (), nr_entry.get ()) == -1)
     {
-      // Prevent memory leaks.
-      delete nr_entry;
       throw Event_Comm::Notifier::CannotSubscribe (
         "Failed to add Consumer to internal map\n");
     }
+
+  nr_entry.release ();
 }
 
 /// Removes a consumer from the table.
@@ -211,22 +184,23 @@ void
 Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
                          char const *filtering_criteria)
 {
+  std::string const criteria (filtering_criteria);
+
   ACE_DEBUG ((LM_DEBUG,
               "in Notifier_i::unsubscribe for %x\n",
               consumer_ref));
 
-  Consumer_Entry *nr_entry = 0;
   MAP_ITERATOR mi (this->map_);
-  int found = 0;
+  bool found {};
 
   // Locate <Consumer_Entry> and free up resources.  @@ Note, we don't
   // properly handle deallocation of KEYS!
 
-  for (MAP_ENTRY *me = 0;
+  for (MAP_ENTRY *me {};
        mi.next (me) != 0;
        mi.advance ())
     {
-      nr_entry = me->int_id_;
+      Consumer_Entry *nr_entry = me->int_id_;
 
       // The <_is_equivalent> function checks if objects are the same.
       // NOTE: this call might not behave well on other ORBs since
@@ -235,15 +209,12 @@ Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
 
       // Look for a match ..
       if (consumer_ref->_is_equivalent (me->ext_id_)
-          && (ACE_OS::strcmp (filtering_criteria, "") == 0
-              || ACE_OS::strcmp (filtering_criteria,
-                                 nr_entry->criteria ()) == 0))
+          && (criteria.empty () || criteria == nr_entry->criteria ()))
         {
           ACE_DEBUG ((LM_DEBUG,
                       "removed entry %x with criteria \"%s\"\n",
                       consumer_ref,
                       filtering_criteria));
-          found = 1;
           // @@ This is a hack, we need a better approach!
           if (this->map_.unbind (me->ext_id_,
                                  nr_entry) == -1)
@@ -252,11 +223,14 @@ Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
                 "Internal map unbind failed.");
             }
           else
-            delete nr_entry;
+            {
+              found = true;
+              std::unique_ptr<Consumer_Entry> owner {nr_entry};
+            }
         }
     }
 
-  if (found == 0)
+  if (!found)
     {
       throw Event_Comm::Notifier::CannotUnsubscribe (
         "The Consumer and filtering criteria were not found.");
@@ -278,12 +252,13 @@ Notifier_i::disconnect (char const *reason)
   // Notify all the consumers, taking into account the filtering
   // criteria.
 
-  for (MAP_ENTRY *me = 0;
+  for (MAP_ENTRY *me {};
        mi.next (me) != 0;
        mi.advance ())
     {
-      Event_Comm::Consumer_ptr consumer_ref =
+      Event_Comm::Consumer_ptr const consumer_ref =
         me->ext_id_;
+      std::unique_ptr<Consumer_Entry> const entry {me->int_id_};
 
       ACE_ASSERT (consumer_ref != nullptr);
       ACE_DEBUG ((LM_DEBUG,
@@ -298,8 +273,7 @@ Notifier_i::disconnect (char const *reason)
           ex._tao_print_exception ("Unexpected exception\n");
         }
 
-      delete me->int_id_;
-      count++;
+      ++count;
     }
 
   this->map_.close ();
@@ -330,20 +304,18 @@ Notifier_i::push (Event_Comm::Event const &event)
 
   // Notify all the consumers.
 
-  for (MAP_ENTRY *me = 0; mi.next (me) != 0; mi.advance ())
+  for (MAP_ENTRY *me {}; mi.next (me) != 0; mi.advance ())
     {
       Event_Comm::Consumer_ptr const consumer_ref = me->int_id_->consumer ();
       ACE_ASSERT (consumer_ref != nullptr);
+      std::string const &criteria = me->int_id_->criteria ();
 
 #if defined (ACE_HAS_REGEX)
-      char * const regexp = const_cast<char *> (me->int_id_->regexp ());
+      char * const regexp = me->int_id_->regexp ();
       ACE_ASSERT (regexp);
 
-      const char *criteria = me->int_id_->criteria ();
-      ACE_ASSERT (criteria);
-
       // Do a regular expression comparison to determine matching.
-      if (ACE_OS::strcmp ("", criteria) == 0 // Everything matches the wildcard.
+      if (criteria.empty () // Everything matches the wildcard.
           || ACE_OS::step (event.tag_, regexp) != 0)
 #endif // #if defined (ACE_HAS_REGEX)
         // if ACE_HAS_REGEX has not been defined,
@@ -352,7 +324,7 @@ Notifier_i::push (Event_Comm::Event const &event)
           ACE_DEBUG ((LM_DEBUG,
                       "string %s matched regexp \"%s\" for client %x\n",
                       static_cast<char const *> (event.tag_),
-                      me->int_id_->criteria (),
+                      criteria.c_str (),
                       consumer_ref));
           try
             {
@@ -363,7 +335,7 @@ Notifier_i::push (Event_Comm::Event const &event)
               ex._tao_print_exception ("Unexpected exception\n");
               continue;
             }
-          count++;
+          ++count;
         }
     }
 
@@ -378,25 +350,6 @@ Notifier_i::push (Event_Comm::Event const &event)
                   "there were %d consumers\n",
                   count));
     }
-}
-
-// -------------
-
-ShutdownCallback::~ShutdownCallback ()
-{
-}
-
-// -------------
-
-//FUZZ: disable check_for_lack_ACE_OS
-Consumer_i::Consumer_i ()
-  : shutdown (0)
-{
-}
-//FUZZ: enable check_for_lack_ACE_OS
-
-Consumer_i::~Consumer_i ()
-{
 }
 
 /// Informs the @a Consumer that the @a event has occurred.
@@ -420,14 +373,14 @@ Consumer_i::disconnect (char const *reason)
               "**** got disconnected due to %s\n",
               reason));
 
-  ACE_ASSERT (shutdown != 0);
+  ACE_ASSERT (shutdown_ != nullptr);
 
-  shutdown->close ();
+  shutdown_->close ();
 }
 
 void
-Consumer_i::set (ShutdownCallback *_shutdown)
+Consumer_i::set (ShutdownCallback *shutdown_callback)
 {
-  shutdown = _shutdown;
+  shutdown_ = shutdown_callback;
 }
 

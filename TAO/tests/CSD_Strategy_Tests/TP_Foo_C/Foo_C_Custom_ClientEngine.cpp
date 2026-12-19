@@ -19,7 +19,7 @@ Foo_C_Custom_ClientEngine::execute()
 {
   // Make sure the connection is established before making
   // remote invocations.
-  if (this->proxy_.validate_connection () == false)
+  if (!this->proxy_.validate_connection ())
     {
       ACE_ERROR((LM_ERROR, "(%P|%t)Foo_A_ClientEngine::execute  " \
                           "client %d connect failed.\n", this->client_id_));
@@ -38,8 +38,7 @@ Foo_C_Custom_ClientEngine::execute()
       check_validity = false;
     }
 
-
-  for (CORBA::Long j = 1; j <= 5; j++)
+  for (CORBA::Long j = 1; j <= 5; ++j)
     {
       this->proxy_.op4(495 + (i * 5) + j);
     }
@@ -49,7 +48,7 @@ Foo_C_Custom_ClientEngine::execute()
     {
       this->proxy_.op5();
     }
-  catch (FooException const &)
+  catch (FooException const & )
     {
       // Expected
       caught_exception = true;
@@ -71,7 +70,7 @@ Foo_C_Custom_ClientEngine::execute()
       check_validity = false;
     }
 
-  for (long cust_j = 1; cust_j <= 5; cust_j++)
+  for (long cust_j = 1; cust_j <= 5; ++cust_j)
     {
       this->proxy_.cust_op4(495 + (cust_i * 5) + cust_j);
     }

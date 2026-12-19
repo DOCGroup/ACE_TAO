@@ -1,5 +1,6 @@
-#include "tao/ORB_Core.h"
 #include <cstring>
+
+#include "tao/ORB.h"
 #include "tao/StringSeqC.h"
 
 void
@@ -23,7 +24,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::StringSeq ts;
       ts.length (1);
@@ -35,15 +36,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       StringInoutTest (ts[0].inout ());
       ACE_ASSERT (std::strcmp (ts[0].in (), "StringInoutTest") == 0);
 
-      CORBA::String_var sv = ts[0]._retn ();
+      CORBA::String_var const sv (ts[0]._retn ());
       ACE_ASSERT (std::strcmp (ts[0].in (), "") == 0);
 
       ts[0] = CORBA::string_dup ("Hello Again");
+      orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR, "Exception caught: %s\"%s\"\n"
-                  , ex._name(), ex._rep_id ()));
+      ACE_ERROR ((LM_ERROR,
+                  "Exception caught: %s\"%s\"\n",
+                  ex._name (), ex._rep_id ()));
       return 1;
     }
 

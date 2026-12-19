@@ -1,10 +1,11 @@
 #include "orbsvcs/LoadBalancing/LB_RoundRobin.h"
-#include <cstring>
 
 #include "orbsvcs/PortableGroup/PG_conf.h"
 
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -111,7 +112,7 @@ TAO_LB_RoundRobin::next_member (
 
       for (CORBA::ULong k = i; k > 0 && !found; --k)
       {
-        for (CORBA::ULong j = 0; j < len && !found; ++j)
+        for (CORBA::ULong j {}; j < len && !found; ++j)
         {
           if (std::strcmp (this->last_locations_[k][0].id.in (), locations[j][0].id.in ()) == 0)
           {
@@ -135,7 +136,9 @@ TAO_LB_RoundRobin::next_member (
       }
 
       if (len <= i)
+      {
         i = 0;  // Reset, i.e. wrap around
+      }
 
       // No need to release the lock since the LoadManager is
       // collocated.
@@ -144,7 +147,7 @@ TAO_LB_RoundRobin::next_member (
                                       locations[i]);
 
       // Increment index to point to next location.
-      i++;
+      ++i;
 
       // Keep a copy of location list for use in next next_member call.
       this->copy_locations (locations);
@@ -175,7 +178,7 @@ TAO_LB_RoundRobin::copy_locations (PortableGroup::Locations_var & locations)
 {
   this->last_locations_.clear ();
   CORBA::ULong len = locations->length ();
-  for (CORBA::ULong j = 0; j < len; ++j)
+  for (CORBA::ULong j {}; j < len; ++j)
     this->last_locations_.push_back (locations[j]);
 }
 

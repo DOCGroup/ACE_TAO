@@ -8,6 +8,7 @@
 #include "tao/ORB.h"
 #include "tao/Invocation_Adapter.h"
 #include "tao/Stub.h"
+#include <array>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -41,7 +42,7 @@ TAO_IFR_Client_Adapter_Impl::get_interface (
     CORBA::ORB_ptr orb,
     char const *repo_id)
 {
-  CORBA::Object_var obj =
+  CORBA::Object_var const obj =
     orb->resolve_initial_references ("InterfaceRepository");
 
   if (CORBA::is_nil (obj.in ()))
@@ -49,9 +50,8 @@ TAO_IFR_Client_Adapter_Impl::get_interface (
       throw ::CORBA::INTF_REPOS ();
     }
 
-  CORBA::Repository_var repo =
-    CORBA::Repository::_narrow (obj.in ()
-                               );
+  CORBA::Repository_var const repo =
+    CORBA::Repository::_narrow (obj.in ());
 
   if (CORBA::is_nil (repo.in ()))
     {
@@ -64,10 +64,7 @@ TAO_IFR_Client_Adapter_Impl::get_interface (
     {
       return CORBA::InterfaceDef::_nil ();
     }
-  else
-    {
-      return CORBA::InterfaceDef::_narrow (result.in ());
-    }
+  return CORBA::InterfaceDef::_narrow (result.in ());
 }
 
 CORBA::InterfaceDef_ptr
@@ -76,14 +73,11 @@ TAO_IFR_Client_Adapter_Impl::get_interface_remote (
 {
   TAO::Arg_Traits<CORBA::InterfaceDef>::ret_val _tao_retval;
 
-  TAO::Argument *_tao_signature [] =
-    {
-      std::addressof (_tao_retval)
-    };
+  std::array<TAO::Argument *, 1> args {std::addressof (_tao_retval)};
 
   TAO::Invocation_Adapter _tao_call (
       target,
-      _tao_signature,
+      args.data (),
       1,
       "_interface",
       10,
@@ -115,18 +109,20 @@ TAO_IFR_Client_Adapter_Impl::create_operation_list (
   // parameter add a corresponding entry to the result.
   CORBA::ParDescriptionSeq_var const params = opDef->params ();
 
-  CORBA::ULong paramCount = params->length ();
+  CORBA::ULong const paramCount = params->length ();
 
-  for (CORBA::ULong i = 0; i < paramCount; ++i)
+  for (CORBA::ULong i {}; i < paramCount; ++i)
     {
       CORBA::Any value;
-      TAO::Unknown_IDL_Type *unk = nullptr;
-      ACE_NEW (unk,
+      TAO::Unknown_IDL_Type *unk_raw {};
+      ACE_NEW (unk_raw,
                TAO::Unknown_IDL_Type (params[i].type.in ()));
-      value.replace (unk);
+      std::unique_ptr<TAO::Unknown_IDL_Type> unk (unk_raw);
+      // Any::replace takes ownership of this implementation.
+      value.replace (unk.release ());
 
       // Convert the parameter mode to an arg mode
-      CORBA::Flags flags = 0;
+      CORBA::Flags flags {};
       switch (params[i].mode)
         {
         case CORBA::PARAM_IN:

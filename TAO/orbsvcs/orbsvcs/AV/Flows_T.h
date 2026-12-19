@@ -25,8 +25,7 @@ class TAO_FDev :
 public:
   TAO_FDev ();
 
-  /// constructor taking a flowname.
-  TAO_FDev (char const *flowname);
+  explicit TAO_FDev (char const *flowname);
 
   ~TAO_FDev () override;
   TAO_FDev (TAO_FDev const &) = delete;
@@ -77,6 +76,8 @@ public:
   void destroy (AVStreams::FlowEndPoint_ptr the_ep, char const *fdev_name) override;
 
 protected:
+  /// These lists hold non-owning pointers to activated servants. destroy()
+  /// deactivates and deletes each servant explicitly.
   ACE_DLList <TAO_FlowProducer> producer_list_;
   using PRODUCER_LIST_ITERATOR = ACE_DLList_Iterator<TAO_FlowProducer>;
   ACE_DLList <TAO_FlowConsumer> consumer_list_;

@@ -2,24 +2,27 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int iterations = 2000;
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int iterations {2000};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:i:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -57,40 +60,42 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      Options options {};
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp =
+        orb->string_to_object (options.ior);
 
-      Test::Oneway_Receiver_var oneway_receiver =
+      Test::Oneway_Receiver_var const oneway_receiver =
         Test::Oneway_Receiver::_narrow (tmp.in ());
 
       if (CORBA::is_nil (oneway_receiver.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil process reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
       int normal_count {};
       int exception_count {};
-      for (int i = 0; i != iterations; ++i)
+      int status {};
+      for (int i {}; i != options.iterations; ++i)
         {
           int const result = single_iteration (oneway_receiver.in ());
           if (result)
             {
-              exception_count++;
+              ++exception_count;
             }
           else
           {
-            normal_count++;
+            ++normal_count;
           }
 
           if (i % 100 == 0)
@@ -106,12 +111,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       if (exception_count == 0)
-        ACE_ERROR ((LM_ERROR, "ERROR: no exceptions detected\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "ERROR: no exceptions detected\n"));
+          status = 1;
+        }
 
       if (normal_count == 0)
-        ACE_ERROR ((LM_ERROR, "ERROR: no request was succesful\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "ERROR: no request was successful\n"));
+          status = 1;
+        }
 
       orb->destroy ();
+      return status;
     }
   catch (CORBA::Exception const & ex)
     {

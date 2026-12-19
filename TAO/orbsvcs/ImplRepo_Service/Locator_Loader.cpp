@@ -2,6 +2,7 @@
 #include "Locator_Loader.h"
 #include "ace/Dynamic_Service.h"
 #include "ace/Task.h"
+#include <memory>
 
 class ImR_Locator_ORB_Runner : public ACE_Task_Base
 {
@@ -40,8 +41,8 @@ ImR_Locator_Loader::init (int argc, ACE_TCHAR *argv[])
       }
 
       // Create a thread in which to run the service
-      ACE_ASSERT (this->runner_.get () == nullptr);
-      this->runner_.reset(new ImR_Locator_ORB_Runner (*this));
+      ACE_ASSERT (!this->runner_);
+      this->runner_ = std::make_unique<ImR_Locator_ORB_Runner> (*this);
       this->runner_->activate ();
     }
   catch (CORBA::Exception const&)
@@ -54,13 +55,13 @@ ImR_Locator_Loader::init (int argc, ACE_TCHAR *argv[])
 int
 ImR_Locator_Loader::fini ()
 {
-  ACE_ASSERT (this->runner_.get () != nullptr);
+  ACE_ASSERT (this->runner_);
   try
     {
       int ret = this->service_.fini ();
 
       this->runner_->wait ();
-      this->runner_.reset (nullptr);
+      this->runner_.reset ();
       return ret;
     }
   catch (CORBA::Exception const&)

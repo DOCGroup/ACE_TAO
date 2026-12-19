@@ -22,6 +22,10 @@
 #include "orbsvcs/CosTradingDynamicS.h"
 #include "orbsvcs/Trader/trading_serv_export.h"
 
+#include <deque>
+#include <string>
+#include <vector>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning (disable:4250)
@@ -84,22 +88,20 @@ private:
 
   void parse_args (int& argc, ACE_TCHAR** argv);
 
-  // = Command line configurable parameters.
-
-  Conformance conformance_;
+  Conformance conformance_ {TAO_TRADER_LINKED};
   CORBA::Boolean threadsafe_ {};
-  CORBA::Boolean supports_dynamic_properties_;
-  CORBA::Boolean supports_modifiable_properties_;
-  CORBA::ULong def_search_card_;
-  CORBA::ULong max_search_card_;
-  CORBA::ULong def_match_card_;
-  CORBA::ULong max_match_card_;
-  CORBA::ULong def_return_card_;
-  CORBA::ULong max_return_card_;
-  CORBA::ULong def_hop_count_;
-  CORBA::ULong max_hop_count_;
-  CosTrading::FollowOption def_follow_policy_;
-  CosTrading::FollowOption max_follow_policy_;
+  CORBA::Boolean supports_dynamic_properties_ {true};
+  CORBA::Boolean supports_modifiable_properties_ {true};
+  CORBA::ULong def_search_card_ {20};
+  CORBA::ULong max_search_card_ {50};
+  CORBA::ULong def_match_card_ {20};
+  CORBA::ULong max_match_card_ {50};
+  CORBA::ULong def_return_card_ {20};
+  CORBA::ULong max_return_card_ {50};
+  CORBA::ULong def_hop_count_ {5};
+  CORBA::ULong max_hop_count_ {10};
+  CosTrading::FollowOption def_follow_policy_ {CosTrading::if_no_local};
+  CosTrading::FollowOption max_follow_policy_ {CosTrading::always};
 };
 
   // Attribute Classes
@@ -142,7 +144,8 @@ public:
   TAO_Support_Attributes_i& operator= (TAO_Support_Attributes_i const&) = delete;
   TAO_Support_Attributes_i (TAO_Support_Attributes_i&&) = delete;
   TAO_Support_Attributes_i& operator= (TAO_Support_Attributes_i&&) = delete;
-  TAO_Support_Attributes_i (TAO_Lockable &locker);
+
+  explicit TAO_Support_Attributes_i (TAO_Lockable &locker);
   ~TAO_Support_Attributes_i ();
 
   /// @name Trading service property accessors
@@ -167,10 +170,10 @@ private:
   TAO_Lockable &locker_;
 
   /// Indicator of whether the trader supports property modification.
-  CORBA::Boolean supports_modifiable_properties_;
+  CORBA::Boolean supports_modifiable_properties_ {true};
 
   /// Indicator of whether the trader supports dynamic properties.
-  CORBA::Boolean supports_dynamic_properties_;
+  CORBA::Boolean supports_dynamic_properties_ {true};
 
   /// Indicator of whether the trader supports proxy offers.
   CORBA::Boolean supports_proxy_offers_ {};
@@ -198,10 +201,9 @@ public:
   TAO_Link_Attributes_i& operator= (TAO_Link_Attributes_i const&) = delete;
   TAO_Link_Attributes_i (TAO_Link_Attributes_i&&) = delete;
   TAO_Link_Attributes_i& operator= (TAO_Link_Attributes_i&&) = delete;
-  TAO_Link_Attributes_i (TAO_Lockable &locker);
-  ~TAO_Link_Attributes_i ();
 
-  // = Accessor methods.
+  explicit TAO_Link_Attributes_i (TAO_Lockable &locker);
+  ~TAO_Link_Attributes_i ();
 
   CosTrading::FollowOption max_link_follow_policy () const;
   void  max_link_follow_policy (CosTrading::FollowOption);
@@ -230,10 +232,9 @@ public:
   TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i const&) = delete;
   TAO_Import_Attributes_i (TAO_Import_Attributes_i&&) = delete;
   TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i&&) = delete;
-  TAO_Import_Attributes_i (TAO_Lockable &locker);
-  ~TAO_Import_Attributes_i ();
 
-  // = Accessor methods.
+  explicit TAO_Import_Attributes_i (TAO_Lockable &locker);
+  ~TAO_Import_Attributes_i ();
 
   CORBA::ULong def_search_card () const;
   void def_search_card (CORBA::ULong);
@@ -328,7 +329,8 @@ public:
   TAO_Trading_Components_i& operator= (TAO_Trading_Components_i const&) = delete;
   TAO_Trading_Components_i (TAO_Trading_Components_i&&) = delete;
   TAO_Trading_Components_i& operator= (TAO_Trading_Components_i&&) = delete;
-  TAO_Trading_Components_i (TAO_Lockable &locker);
+
+  explicit TAO_Trading_Components_i (TAO_Lockable &locker);
   ~TAO_Trading_Components_i ();
 
   /// Returns an object reference to the Lookup interface of the trader.
@@ -477,10 +479,8 @@ using TAO_Offer_Map = ACE_Hash_Map_Manager_Ex<CORBA::ULong,
                                                ACE_Hash<CORBA::ULong>,
                                                ACE_Equal_To<CORBA::ULong>,
                                                ACE_Null_Mutex>;
-using TAO_String_Set = ACE_Unbounded_Set<CORBA::String_var>;
-using TAO_String_Queue = ACE_Unbounded_Queue<char*>;
-
-// = Helpful operators.
+using TAO_String_Set = std::vector<CORBA::String_var>;
+using TAO_String_Queue = std::deque<std::string>;
 
 bool
 operator> (CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &l,

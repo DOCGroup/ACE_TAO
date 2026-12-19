@@ -62,10 +62,11 @@ private:
 
   PortableServer::Servant_var<Supplier> supplier_;
 
+  /// Borrowed barrier; its owner must outlive the active sender task.
   ACE_Barrier *barrier_ {};
 
   TAO_SYNCH_MUTEX mutex_;
-  int stop_;
+  bool stop_ {};
 };
 
 #endif /* TAO_PERF_RTEC_SEND_TASK_H */

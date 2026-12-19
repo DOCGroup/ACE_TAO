@@ -71,9 +71,9 @@ enum
 class Event_Key
 {
 public:
-  Event_Key (CONNECTION_ID cid = -1,
-             ACE_INT32 type = 0,
-             ACE_INT32 priority = 0)
+  explicit Event_Key (CONNECTION_ID cid = -1,
+                      ACE_INT32 type = 0,
+                      ACE_INT32 priority = 0)
     : connection_id_ (cid),
       type_ (type),
       priority_ (priority)
@@ -190,7 +190,7 @@ public:
     {
       this->connection_id_ = ntohl (this->connection_id_);
 
-      for (ACE_INT32 i = 0; i < this->total_consumers_; i++)
+      for (ACE_INT32 i = 0; i < this->total_consumers_; ++i)
         this->consumers_[i] = ntohl (this->consumers_[i]);
 
       this->total_consumers_ = ntohl (this->total_consumers_);
@@ -201,7 +201,7 @@ public:
     {
       this->connection_id_ = htonl (this->connection_id_);
 
-      for (ACE_INT32 i = 0; i < this->total_consumers_; i++)
+      for (ACE_INT32 i = 0; i < this->total_consumers_; ++i)
         this->consumers_[i] = htonl (this->consumers_[i]);
 
       this->total_consumers_ = htonl (this->total_consumers_);

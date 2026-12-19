@@ -5,6 +5,7 @@
 
 #include "ace/Arg_Shifter.h"
 #include "test_config.h"
+#include <iterator>
 
 int
 run_main (int, ACE_TCHAR *[])
@@ -25,6 +26,18 @@ run_main (int, ACE_TCHAR *[])
   if (!shifter1.is_anything_left ())
   {
     ACE_ERROR ((LM_ERROR, "is_anything_left() returned 0 at start.\n"));
+  }
+
+  int supplied_argc = 1;
+  ACE_TCHAR const * const supplied_arg = ACE_TEXT ("-supplied");
+  ACE_TCHAR const *supplied_args[] = {supplied_arg};
+  ACE_TCHAR const *supplied_temp[1] {};
+  {
+    ACE_Arg_Shifter supplied_shifter (supplied_argc, supplied_args, supplied_temp);
+    if (supplied_temp[0] != supplied_arg)
+    {
+      ACE_ERROR ((LM_ERROR, "caller-provided temporary array was not populated\n"));
+    }
   }
 
   const int test_argc_size2 = 4;
@@ -66,7 +79,7 @@ run_main (int, ACE_TCHAR *[])
     "-o",
     "server.ior",
   };
-  int argc3 = sizeof args3 / sizeof args3[0];
+  int argc3 = std::size (args3);
   ACE_Arg_Shifter_T<char> arg_shifter_char (argc3, args3);
   if (15 != arg_shifter_char.cur_arg_strncasecmp ("-ORBDebugLevel"))
     {

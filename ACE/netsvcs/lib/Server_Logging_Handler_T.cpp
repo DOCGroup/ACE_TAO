@@ -2,16 +2,17 @@
 #define ACE_SERVER_LOGGING_HANDLERT_C
 
 #include "ace/config-all.h"
-#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/Log_Record.h"
 #include "ace/CDR_Stream.h"
 #include "Server_Logging_Handler_T.h"
 #include "ace/Signal.h"
 
+#include <memory>
+
 // Track number of requests.
 template <ACE_PEER_STREAM_1, class COUNTER, ACE_SYNCH_DECL, class LMR>
-COUNTER ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::request_count_ = (COUNTER) 0;
+COUNTER ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::request_count_ {};
 
 template <ACE_PEER_STREAM_1, class COUNTER, ACE_SYNCH_DECL, class LMR>
 ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ACE_Server_Logging_Handler_T
@@ -63,17 +64,17 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
                   ACE_Message_Block (ACE_DEFAULT_CDR_BUFSIZE),
                   -1);
 
-  std::unique_ptr <ACE_Message_Block> header (header_p);
+  ACE_Message_Block_Unique_Ptr header {header_p};
 
   // Align the Message Block for a CDR stream
   ACE_CDR::mb_align (header.get ());
 
-  ACE_CDR::Boolean byte_order;
-  ACE_CDR::ULong length;
+  ACE_CDR::Boolean byte_order {};
+  ACE_CDR::ULong length {};
 
-  ssize_t count = ACE::recv_n (this->peer ().get_handle (),
-                               header->wr_ptr (),
-                               8);
+  ssize_t const count = ACE::recv_n (this->peer ().get_handle (),
+                                     header->wr_ptr (),
+                                     8);
   switch (count)
     {
       // Handle shutdown and error cases.
@@ -120,7 +121,7 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
   ACE_NEW_RETURN (payload_p,
                   ACE_Message_Block (length),
                   -1);
-  std::unique_ptr <ACE_Message_Block> payload (payload_p);
+  ACE_Message_Block_Unique_Ptr payload {payload_p};
 
   // Ensure there's sufficient room for log record payload.
   ACE_CDR::grow (payload.get (), 8 + ACE_CDR::MAX_ALIGNMENT + length);
@@ -197,9 +198,9 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
 
         ++this->request_count_;
 
-        u_long count = this->request_count_;
+        u_long const count = this->request_count_;
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("request count = %d, length = %d\n"),
+                    ACE_TEXT ("request count = %Lu, length = %u\n"),
                     count,
                     length));
 
@@ -209,7 +210,7 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
         if (n != length)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("%d != %d, %p at host %C\n"),
+                               ACE_TEXT ("%b != %d, %p at host %C\n"),
                                n,
                                length,
                                ACE_TEXT ("server logger"),
@@ -234,8 +235,8 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
           }
         else
           ACERROR ((LM_ERROR,
-                    ACE_TEXT ("error, lp.length = %d, n = %d\n"),
-                    lp.length (),
+                    ACE_TEXT ("error, lp.length = %q, n = %b\n"),
+                    static_cast<ACE_INT64> (lp.length ()),
                     n));
         return n;
       }
@@ -469,9 +470,11 @@ ACE_Thr_Server_Logging_Handler<LOG_MESSAGE_RECEIVER>::svc ()
   int result {};
 
   // Loop until the client terminates the connection or an error occurs.
-
-  while ((result = this->handle_input ()) == 0)
-    continue;
+  do
+    {
+      result = this->handle_input ();
+    }
+  while (result == 0);
 
   return result;
 }

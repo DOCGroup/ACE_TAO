@@ -41,6 +41,7 @@ public:
 
   void push (RtecEventComm::EventSet const & events) override;
   void disconnect_push_consumer () override;
+  /// @}
 
   /// Keep track of the number of events received.
   CORBA::ULong event_count;

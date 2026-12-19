@@ -49,7 +49,7 @@ namespace TAO
      * The delay to use between cycles of base and forward profiles. Defaults
      * to 0.1 seconds.
      */
-    ACE_Time_Value init_retry_delay_;
+    ACE_Time_Value init_retry_delay_ { 0, 100000 };
   };
 }
 

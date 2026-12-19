@@ -44,8 +44,9 @@ public:
   TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;
   TAO_Endpoint (TAO_Endpoint &&) = delete;
   TAO_Endpoint &operator= (TAO_Endpoint &&) = delete;
-  TAO_Endpoint (CORBA::ULong tag,
-                CORBA::Short priority = TAO_INVALID_PRIORITY);
+  explicit TAO_Endpoint (CORBA::ULong tag,
+                         CORBA::Short priority = TAO_INVALID_PRIORITY);
+
   virtual ~TAO_Endpoint () = default;
 
   /// IOP protocol tag accessor.
@@ -110,6 +111,10 @@ public:
   virtual CORBA::ULong hash ()  = 0;
 
 protected:
+  /// Format a host and port, leaving the buffer untouched if the address does not fit.
+  static int format_host_port (char *buffer, size_t length, char const *host, CORBA::UShort port,
+                               bool bracket_host = false);
+
   /// Lock for the address lookup.
   /**
    * @todo This lock should be strategized so that we dont lock in

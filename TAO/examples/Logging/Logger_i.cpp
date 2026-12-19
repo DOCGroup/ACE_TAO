@@ -4,15 +4,9 @@
 #include "ace/ACE.h"
 #include "ace/INET_Addr.h"
 #include "ace/Log_Record.h"
+#include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
-
-Logger_Factory_i::Logger_Factory_i ()
-{
-}
-
-Logger_Factory_i::~Logger_Factory_i ()
-{
-}
+#include <iterator>
 
 Logger_ptr
 Logger_Factory_i::make_logger (char const *name)
@@ -45,12 +39,13 @@ Logger_Factory_i::make_logger (char const *name)
       delete result;
       throw CORBA::UNKNOWN ();
     }
-  else
-    // Logger of name <name> already bound.  <result> is set
-    // appropriately by <find>.  So do nothing.
-    if (TAO_debug_level > 0)
+  else if (TAO_debug_level > 0)
+    {
+      // Logger of name <name> already bound.  <result> is set
+      // appropriately by <find>.  So do nothing.
       ACE_DEBUG ((LM_DEBUG,
                   "\nLogger name already bound"));
+    }
 
   // <_this> is an performance hit here, but apparently if the object
   // is already registered with the POA, it will ignore the second
@@ -66,15 +61,9 @@ Logger_Factory_i::make_logger (char const *name)
 }
 
 Logger_i::Logger_i (char const *name)
-  : name_ (ACE_OS::strdup (name)),
-    verbosity_level_ (Logger::VERBOSE)
+  : name_ (name)
 {
   // Do nothing
-}
-
-Logger_i::~Logger_i ()
-{
-  ACE_OS::free (this->name_);
 }
 
 ACE_Log_Priority
@@ -138,7 +127,7 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
   // code. Since Logger::Log_Priority enum tags don't cleanly map to
   // ACE_Log_Priority tags, <priority_conversion> is used to coerce
   // the mapping.
-  ACE_Log_Record rec (this->priority_conversion (log_rec.type),
+  ACE_Log_Record rec (priority_conversion (log_rec.type),
                       ACE_Time_Value (log_rec.time),
                       log_rec.app_id);
 
@@ -167,9 +156,11 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
   // Create a buffer and fill it with the host name of the logger
   ACE_TCHAR namebuf[MAXHOSTNAMELEN + 1] {};
 
-  ACE_OS::strncpy (namebuf, ACE_TEXT_CHAR_TO_TCHAR(addy.get_host_addr ()), MAXHOSTNAMELEN);
+  ACE_OS::strsncpy (namebuf,
+                    ACE_TEXT_CHAR_TO_TCHAR (addy.get_host_addr ()),
+                    std::size (namebuf));
 
-  u_long const verb_level = this->verbosity_conversion (verbosity);
+  u_long const verb_level = verbosity_conversion (verbosity);
 
   rec.print (namebuf,
              verb_level,

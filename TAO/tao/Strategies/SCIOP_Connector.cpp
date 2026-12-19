@@ -23,8 +23,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_SCIOP_Connector::~TAO_SCIOP_Connector () = default;
-
 TAO_SCIOP_Connector::TAO_SCIOP_Connector ()
   : TAO_Connector (TAO_TAG_SCIOP_PROFILE),
     connect_strategy_ (),
@@ -56,6 +54,8 @@ TAO_SCIOP_Connector::open (TAO_ORB_Core *orb_core)
                       (orb_core->thr_mgr (),
                        orb_core),
                   -1);
+  std::unique_ptr<TAO_SCIOP_CONNECT_CREATION_STRATEGY> creation_strategy_owner (
+    connect_creation_strategy);
 
   /// Our activation strategy
   TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
@@ -63,18 +63,23 @@ TAO_SCIOP_Connector::open (TAO_ORB_Core *orb_core)
   ACE_NEW_RETURN (concurrency_strategy,
                   TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core),
                   -1);
+  std::unique_ptr<TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_owner (
+    concurrency_strategy);
 
-  return this->base_connector_.open (this->orb_core ()->reactor (),
-                                     connect_creation_strategy,
-                                     std::addressof (this->connect_strategy_),
-                                     concurrency_strategy);
+  int const result = this->base_connector_.open (this->orb_core ()->reactor (),
+                                                 creation_strategy_owner.get (),
+                                                 std::addressof (this->connect_strategy_),
+                                                 concurrency_strategy_owner.get ());
+  this->creation_strategy_.reset (creation_strategy_owner.release ());
+  this->concurrency_strategy_.reset (concurrency_strategy_owner.release ());
+  return result;
 }
 
 int
 TAO_SCIOP_Connector::close ()
 {
-  delete this->base_connector_.concurrency_strategy ();
-  delete this->base_connector_.creation_strategy ();
+  this->concurrency_strategy_.reset ();
+  this->creation_strategy_.reset ();
   return this->base_connector_.close ();
 }
 
@@ -219,8 +224,8 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
               if (TAO_debug_level > 2)
                 {
                   TAOLIB_ERROR ((LM_ERROR, "TAO (%P|%t) - SCIOP_Connector::"
-                                        "make_connection_i, "
-                                        "wait for completion failed\n"));
+                                      "make_connection_i, "
+                                      "wait for completion failed\n"));
                 }
             }
          }
@@ -265,11 +270,11 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "TAO (%P|%t) - SCIOP_Connector::make_connection_i, "
-                  "new %C connection to <%C:%d> on Transport[%H]\n",
-                  transport->is_connected() ? "connected" : "not connected",
-                  sciop_endpoint->host (), sciop_endpoint->port (),
-                  svc_handler->peer ().get_handle ()));
+                "TAO (%P|%t) - SCIOP_Connector::make_connection_i, "
+                "new %C connection to <%C:%d> on handle [%H]\n",
+                transport->is_connected() ? "connected" : "not connected",
+                sciop_endpoint->host (), sciop_endpoint->port (),
+                svc_handler->peer ().get_handle ()));
     }
 
   // Add the handler to Cache
@@ -315,10 +320,10 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "TAO (%P|%t) - SCIOP_Connector [%B]::make_connection_i, "
-                      "could not register the transport "
-                      "in the reactor.\n",
-                      transport->id ()));
+                    "TAO (%P|%t) - SCIOP_Connector [%B]::make_connection_i, "
+                    "could not register the transport "
+                    "in the reactor.\n",
+                    transport->id ()));
         }
 
       return 0;
@@ -371,7 +376,9 @@ TAO_SCIOP_Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
-    return -1;  // Failure
+    {
+      return -1;  // Failure
+    }
 
   char const *protocol[] = { "sciop", "scioploc" };
 
@@ -429,8 +436,10 @@ TAO_SCIOP_Connector::cancel_svc_handler (
     dynamic_cast<TAO_SCIOP_Connection_Handler*>(svc_handler);
 
   if (handler)
-    // Cancel from the connector
-    return this->base_connector_.cancel (handler);
+    {
+      // Cancel from the connector
+      return this->base_connector_.cancel (handler);
+    }
 
   return -1;
 }

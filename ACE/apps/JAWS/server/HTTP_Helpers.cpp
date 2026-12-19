@@ -1,14 +1,13 @@
 // HTTP_Helpers.cpp -- Helper utilities for both server and client
 
 #include "HTTP_Helpers.h"
-#include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Guard_T.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_stdio.h"
+#include <cstring>
 
-// = Static initialization.
 char const *const
 HTTP_Helper::months_[12]=
 {
@@ -18,7 +17,7 @@ HTTP_Helper::months_[12]=
 
 char const *HTTP_Helper::alphabet_ = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-char * HTTP_Helper::date_string_ = 0;
+char * HTTP_Helper::date_string_ {};
 ACE_SYNCH_MUTEX HTTP_Helper::mutex_;
 
 ACE_SYNCH_MUTEX HTTP_Status_Code::lock_;
@@ -28,6 +27,11 @@ char const *HTTP_Status_Code::Reason[HTTP_Status_Code::MAX_STATUS_CODE + 1];
 time_t
 HTTP_Helper::HTTP_mktime (char const *httpdate)
 {
+  if (httpdate == nullptr)
+    {
+      return (time_t) -1;
+    }
+
   char *buf;
 
   ACE_NEW_RETURN (buf, char[std::strlen (httpdate) + 1], (time_t) -1);
@@ -64,9 +68,11 @@ HTTP_Helper::HTTP_mktime (char const *httpdate)
   // Should also support other versions (such as from NNTP and SMTP)
   // for robustness, but it should be clear how to extend this.
 
-  struct tm tms;
+  struct tm tms {};
+  tms.tm_isdst = -1;
   char month[4] {};
   char weekday[10] {};
+  bool parsed = false;
 
   if (::sscanf(buf, "%3s,;%2d;%3s;%4d;%2d:%2d:%2d;GMT", // RFC-1123 date format
                weekday,
@@ -76,13 +82,15 @@ HTTP_Helper::HTTP_mktime (char const *httpdate)
                &tms.tm_hour,
                &tms.tm_min,
                &tms.tm_sec) == 7)
-    ;
-  else if (::sscanf(buf, "%s,;%2d-%3s-%2d;%2d:%2d:%2d;GMT", // RFC-850 date format
+    {
+      parsed = true;
+    }
+  else if (::sscanf(buf, "%9s,;%2d-%3s-%2d;%2d:%2d:%2d;GMT", // RFC-850 date format
                     weekday,
                     &tms.tm_mday, month, &tms.tm_year,
                     &tms.tm_hour, &tms.tm_min, &tms.tm_sec) == 7)
     {
-      weekday[3] = '\0';
+      parsed = true;
     }
   else if (::sscanf(buf, "%3s;%3s;%2d;%2d:%2d:%2d;%4d", // ASCTIME date format.
                     weekday,
@@ -90,9 +98,15 @@ HTTP_Helper::HTTP_mktime (char const *httpdate)
                     &tms.tm_hour, &tms.tm_min, &tms.tm_sec,
                     &tms.tm_year) == 7)
     {
+      parsed = true;
     }
 
   delete [] buf;
+
+  if (!parsed)
+    {
+      return (time_t) -1;
+    }
 
   tms.tm_year = HTTP_Helper::fixyear (tms.tm_year);
   tms.tm_mon = HTTP_Helper::HTTP_month (month);
@@ -141,10 +155,6 @@ HTTP_Helper::HTTP_date (char *s)
   // Return the date-string formatted per HTTP standards.  Time must
   // be in UTC, so using the 'strftime' call (which obeys the locale)
   // isn't correct.
-  static const char* months[] = {"Jan","Feb","Mar","Apr","May","Jun",
-                                 "Jul","Aug","Sep","Oct","Nov","Dec"};
-  static const char* days[] = {"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
-
   time_t tloc;
   struct tm tms;
   char * date_string = s;
@@ -152,6 +162,10 @@ HTTP_Helper::HTTP_date (char *s)
   if (ACE_OS::time (&tloc) != (time_t) -1
       && ACE_OS::gmtime_r (&tloc, &tms) != nullptr)
   {
+    static char const * months[] = {"Jan","Feb","Mar","Apr","May","Jun",
+                                   "Jul","Aug","Sep","Oct","Nov","Dec"};
+    static char const * days[] = {"Sun","Mon","Tue","Wed","Thu","Fri","Sat"};
+
     ACE_OS::sprintf (date_string,
                      "%s, %2.2d %s %4.4d %2.2d:%2.2d:%2.2d GMT",
                      days[tms.tm_wday], tms.tm_mday, months[tms.tm_mon],
@@ -168,11 +182,13 @@ HTTP_Helper::HTTP_date (char *s)
 int
 HTTP_Helper::HTTP_month (char const *month)
 {
-  for (size_t i = 0; i < 12; i++)
-    if (std::strcmp(month, HTTP_Helper::months_[i]) == 0)
-      {
-        return i;
-      }
+  for (size_t i = 0; i < 12; ++i)
+    {
+      if (std::strcmp (month, HTTP_Helper::months_[i]) == 0)
+        {
+          return i;
+        }
+    }
 
   return -1;
 }
@@ -197,14 +213,14 @@ HTTP_Helper::HTTP_decode_string (char *path)
   int i, j;
   char percentcode[3];
 
-  for (i = j = 0; path[i] != '\0'; i++, j++)
+  for (i = j = 0; path[i] != '\0'; ++i, ++j)
     {
       if (path[i] == '%')
         {
           percentcode[0] = path[++i];
           percentcode[1] = path[++i];
           percentcode[2] = '\0';
-          path[j] = static_cast<char> (ACE_OS::strtol (percentcode, (char **) 0, 16));
+          path[j] = static_cast<char> (ACE_OS::strtol (percentcode, nullptr, 16));
         }
       else
       {
@@ -222,8 +238,8 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
 {
   char inalphabet[256], decoder[256];
 
-  ACE_OS::memset (inalphabet, 0, sizeof (inalphabet));
-  ACE_OS::memset (decoder, 0, sizeof (decoder));
+  std::memset (inalphabet, 0, sizeof (inalphabet));
+  std::memset (decoder, 0, sizeof (decoder));
 
   for (int i = std::strlen (HTTP_Helper::alphabet_) - 1;
        i >= 0;
@@ -252,7 +268,7 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
         continue;
       }
       bits += decoder[c];
-      char_count++;
+      ++char_count;
       if (char_count == 4)
         {
           *outdata++ = (bits >> 16);
@@ -274,7 +290,7 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
           ACE_DEBUG ((LM_DEBUG,
                      "base64 encoding incomplete: at least %d bits truncated\n",
                      ((4 - char_count) * 6)));
-            errors++;
+            ++errors;
         }
     }
   else
@@ -285,7 +301,7 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
         case 1:
           ACE_DEBUG ((LM_DEBUG,
                       "base64 encoding incomplete: at least 2 bits missing\n"));
-          errors++;
+          ++errors;
           break;
         case 2:
           *outdata++ = (bits >> 10);
@@ -318,11 +334,11 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
       if (c > (int)ASCII_MAX)
         {
           ACE_DEBUG ((LM_DEBUG, "encountered char > 255 (decimal %d)\n", c));
-          error++;
+          ++error;
           break;
         }
       bits += c;
-      char_count++;
+      ++char_count;
 
       if (char_count == 3)
         {
@@ -335,7 +351,7 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
         }
       else
       {
-          bits <<= 8;
+        bits <<= 8;
       }
     }
 
@@ -359,7 +375,7 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
             }
         }
       *outdata = '\0';
-      ACE_OS::strcpy (data, buf);
+      std::strcpy (data, buf);
     }
 
   return (error ? nullptr : data);
@@ -419,7 +435,7 @@ HTTP_Status_Code::instance ()
         {
           for (size_t i = 0;
                i < HTTP_Status_Code::MAX_STATUS_CODE + 1;
-               i++)
+               ++i)
             {
               switch (i)
                 {

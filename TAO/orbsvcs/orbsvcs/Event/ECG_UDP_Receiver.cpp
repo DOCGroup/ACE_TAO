@@ -91,7 +91,7 @@ TAO_ECG_UDP_Receiver::new_connect (RtecEventChannelAdmin::SupplierQOS const &pub
             deactivator);
 
   // Connect as a supplier to the local EC.
-  RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
+  RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin =
     this->lcl_ec_->for_suppliers ();
 
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy =

@@ -1,4 +1,5 @@
 #include "tao/IIOP_Connection_Handler.h"
+#include <iterator>
 
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
 
@@ -14,10 +15,11 @@
 
 #include "ace/os_include/netinet/os_tcp.h"
 #include "ace/os_include/os_netdb.h"
+
 #include <memory>
+#include <new>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
 
 #ifdef TAO_LOG_CH_REF_COUNTS
 ACE_Event_Handler::Reference_Count
@@ -72,13 +74,18 @@ TAO_IIOP_Connection_Handler::TAO_IIOP_Connection_Handler (
     TAO_Connection_Handler (orb_core),
     dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2)
 {
-  TAO_IIOP_Transport* specific_transport = nullptr;
-  ACE_NEW (specific_transport,
-           TAO_IIOP_Transport (this, orb_core));
+  std::unique_ptr<TAO_Transport> specific_transport {
+    new (std::nothrow) TAO_IIOP_Transport (this, orb_core)
+  };
+  if (!specific_transport)
+    {
+      errno = ENOMEM;
+      return;
+    }
 
   if (TAO_debug_level > 9)
     {
-      TAO_Transport *tport = static_cast<TAO_Transport *> (specific_transport);
+      TAO_Transport *tport = specific_transport.get ();
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler[%B]::")
                   ACE_TEXT("IIOP_Connection_Handler, ")
@@ -88,7 +95,7 @@ TAO_IIOP_Connection_Handler::TAO_IIOP_Connection_Handler (
     }
 
   // store this pointer (indirectly increment ref count)
-  this->transport (specific_transport);
+  this->transport (specific_transport.release ());
 }
 
 TAO_IIOP_Connection_Handler::~TAO_IIOP_Connection_Handler ()
@@ -178,7 +185,7 @@ TAO_IIOP_Connection_Handler::open (void*)
 #if !defined (ACE_LACKS_TCP_NODELAY)
   if (this->peer ().set_option (ACE_IPPROTO_TCP,
                                 TCP_NODELAY,
-                                (void *) std::addressof (protocol_properties.no_delay_),
+                                std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
   {
     return -1;
@@ -190,7 +197,7 @@ TAO_IIOP_Connection_Handler::open (void*)
       if (this->peer ().
           set_option (SOL_SOCKET,
                       SO_KEEPALIVE,
-                      (void *) std::addressof (protocol_properties.keep_alive_),
+                      std::addressof (protocol_properties.keep_alive_),
                       sizeof (protocol_properties.keep_alive_)) == -1
           && errno != ENOTSUP)
         {
@@ -204,7 +211,7 @@ TAO_IIOP_Connection_Handler::open (void*)
       if (this->peer ().
           set_option (SOL_SOCKET,
                       SO_DONTROUTE,
-                      (void *) std::addressof (protocol_properties.dont_route_),
+                      std::addressof (protocol_properties.dont_route_),
                       sizeof (protocol_properties.dont_route_)) == -1
           && errno != ENOTSUP)
         {
@@ -234,7 +241,7 @@ TAO_IIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IPV6,
             IPV6_UNICAST_HOPS,
-            (void *) std::addressof (hop_limit),
+            std::addressof (hop_limit),
             sizeof (hop_limit));
         }
       else
@@ -250,7 +257,7 @@ TAO_IIOP_Connection_Handler::open (void*)
           result = this->peer ().set_option (
             IPPROTO_IP,
             IP_TTL,
-            (void *) std::addressof (hop_limit),
+            std::addressof (hop_limit),
             sizeof (hop_limit));
         }
 
@@ -293,10 +300,10 @@ TAO_IIOP_Connection_Handler::open (void*)
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
-                  ACE_TEXT("The local addr is <%C:%d>\n"),
-                  local_addr.get_host_addr (),
-                  local_addr.get_port_number()));
+                     ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
+                     ACE_TEXT("The local addr is <%C:%d>\n"),
+                     local_addr.get_host_addr (),
+                     local_addr.get_port_number()));
     }
 
   if (local_addr == remote_addr)
@@ -306,10 +313,8 @@ TAO_IIOP_Connection_Handler::open (void*)
           ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
           ACE_TCHAR local_as_string[MAXHOSTNAMELEN + 16] {};
 
-          (void) remote_addr.addr_to_string (remote_as_string,
-                                             sizeof(remote_as_string));
-          (void) local_addr.addr_to_string (local_as_string,
-                                            sizeof(local_as_string));
+          (void) remote_addr.addr_to_string (remote_as_string, std::size (remote_as_string));
+          (void) local_addr.addr_to_string (local_as_string, std::size (local_as_string));
           TAOLIB_ERROR ((LM_ERROR,
                       ACE_TEXT("TAO(%P|%t) - IIOP_Connection_Handler::open, ")
                       ACE_TEXT("Holy Cow! The remote addr and ")
@@ -329,8 +334,7 @@ TAO_IIOP_Connection_Handler::open (void*)
         {
           ACE_TCHAR remote_as_string[MAXHOSTNAMELEN + 16] {};
 
-          (void) remote_addr.addr_to_string (remote_as_string,
-                                             sizeof(remote_as_string));
+          (void) remote_addr.addr_to_string (remote_as_string, std::size (remote_as_string));
 
           TAOLIB_ERROR ((LM_ERROR,
                       ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
@@ -346,7 +350,7 @@ TAO_IIOP_Connection_Handler::open (void*)
       ACE_TCHAR client_addr[MAXHOSTNAMELEN + 16];
 
       // Verify that we can resolve the peer hostname.
-      if (remote_addr.addr_to_string (client_addr, sizeof (client_addr)) == -1)
+      if (remote_addr.addr_to_string (client_addr, std::size (client_addr)) == -1)
       {
         return -1;
       }
@@ -384,7 +388,7 @@ TAO_IIOP_Connection_Handler::close_connection ()
   int const linger = this->orb_core()->orb_params()->linger ();
   if (linger != -1)
     {
-      struct linger lval;
+      struct linger lval {};
       lval.l_onoff = 1;
 #if defined(ACE_HAS_LINGER_MS)
       lval.l_linger_ms = linger * 1000;
@@ -393,7 +397,7 @@ TAO_IIOP_Connection_Handler::close_connection ()
 #endif
       if (this->peer ().set_option(SOL_SOCKET,
                                    SO_LINGER,
-                                   (void*) std::addressof (lval),
+                                   std::addressof (lval),
                                    sizeof (lval)) == -1)
         {
           if (TAO_debug_level)
@@ -536,7 +540,7 @@ TAO_IIOP_Connection_Handler::process_listen_point_list (
   // same transport so that rather than recaching, we simply add a
   // key.
   len = 1;
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       IIOP::ListenPoint const listen_point = listen_list[i];
 
@@ -568,7 +572,7 @@ TAO_IIOP_Connection_Handler::process_listen_point_list (
       TAO_Base_Transport_Property prop (std::addressof (endpoint));
 
       // Mark the connection as bidirectional
-      prop.set_bidir_flag (1);
+      prop.set_bidir_flag (true);
 
       // The property for this handler has changed. Recache the
       // handler with this property
@@ -596,11 +600,12 @@ TAO_IIOP_Connection_Handler::set_tos (int tos)
         {
           return -1;
         }
-      else if (local_addr.get_type () == AF_INET6)
-# if !defined (IPV6_TCLASS)
-      // IPv6 defines option IPV6_TCLASS for specifying traffic class/priority
-      // but not many implementations yet (very new;-).
+
+      if (local_addr.get_type () == AF_INET6)
         {
+# if !defined (IPV6_TCLASS)
+          // IPv6 defines option IPV6_TCLASS for specifying traffic class/priority
+          // but not many implementations yet (very new;-).
           if (TAO_debug_level)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
@@ -608,19 +613,24 @@ TAO_IIOP_Connection_Handler::set_tos (int tos)
                              ACE_TEXT("set_dscp_codepoint -> IPV6_TCLASS not supported yet\n")));
             }
           return 0;
-        }
 # else /* !IPV6_TCLASS */
-        result = this->peer ().set_option (IPPROTO_IPV6,
-                                           IPV6_TCLASS,
-                                           (int *) &tos ,
-                                           static_cast<int> (sizeof (tos)));
-      else
+          result = this->peer ().set_option (IPPROTO_IPV6,
+                                             IPV6_TCLASS, &tos, static_cast<int> (sizeof (tos)));
 # endif /* IPV6_TCLASS */
-#endif /* ACE_HAS_IPV6 */
+        }
+      else
+        {
+          result = this->peer ().set_option (IPPROTO_IP,
+                                             IP_TOS,
+                                             &tos,
+                                             static_cast<int> (sizeof (tos)));
+        }
+#else
       result = this->peer ().set_option (IPPROTO_IP,
                                          IP_TOS,
-                                         (int *) &tos ,
+                                         &tos,
                                          static_cast<int> (sizeof (tos)));
+#endif /* ACE_HAS_IPV6 */
 
       if (TAO_debug_level)
         {
@@ -644,11 +654,7 @@ TAO_IIOP_Connection_Handler::set_tos (int tos)
 int
 TAO_IIOP_Connection_Handler::set_dscp_codepoint (CORBA::Long dscp_codepoint)
 {
-  int tos = IPDSFIELD_DSCP_DEFAULT << 2;
-
-  CORBA::Long codepoint = dscp_codepoint;
-
-  tos = static_cast<int> (codepoint) << 2;
+  int const tos = static_cast<int> (dscp_codepoint) << 2;
 
   this->set_tos (tos);
 
@@ -658,17 +664,13 @@ TAO_IIOP_Connection_Handler::set_dscp_codepoint (CORBA::Long dscp_codepoint)
 int
 TAO_IIOP_Connection_Handler::set_dscp_codepoint (CORBA::Boolean set_network_priority)
 {
-  int tos = IPDSFIELD_DSCP_DEFAULT << 2;
-
   if (set_network_priority)
     {
       TAO_Protocols_Hooks *tph = this->orb_core ()->get_protocols_hooks ();
 
       if (tph != nullptr)
         {
-          CORBA::Long codepoint = tph->get_dscp_codepoint ();
-
-          tos = static_cast<int> (codepoint) << 2;
+          int const tos = static_cast<int> (tph->get_dscp_codepoint ()) << 2;
           this->set_tos (tos);
         }
     }
@@ -679,12 +681,12 @@ TAO_IIOP_Connection_Handler::set_dscp_codepoint (CORBA::Boolean set_network_prio
 void
 TAO_IIOP_Connection_Handler::abort ()
 {
-  struct linger lval = { 0, 0 };
+  struct linger lval {};
   lval.l_onoff = 1;
 
   if (this->peer ().set_option(SOL_SOCKET,
                                SO_LINGER,
-                               (void*) std::addressof (lval),
+                               std::addressof (lval),
                                sizeof (lval)) == -1)
     {
       if (TAO_debug_level)

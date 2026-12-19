@@ -5,6 +5,7 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Log_Msg.h"
 #include "ace/Time_Value.h"
+
 #include <memory>
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
@@ -37,7 +38,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
    */
   //FUZZ: enable check_for_lack_ACE_OS
 
-  while (1)
+  while (true)
     {
       ACE_SOCK_Stream peer;
       ACE_INET_Addr peer_addr;
@@ -57,7 +58,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 #endif /* 0 */
 
       // Listing 4 code/ch06
-      if (acceptor.accept (peer, &peer_addr, std::addressof (timeout), 0) == -1)
+      if (acceptor.accept (peer, &peer_addr, std::addressof (timeout), false) == -1)
         {
           if (ACE_OS::last_error () == EINTR)
             {
@@ -66,7 +67,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                           ACE_TEXT ("waiting for connection\n")));
             }
           else
-            if (ACE_OS::last_error() == ETIMEDOUT)
+            if (ACE_OS::last_error () == ETIMEDOUT)
               {
                 ACE_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("(%P|%t) Timeout while ")
@@ -87,8 +88,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
           char buffer[4096] {};
           ssize_t bytes_received {};
 
-          while ((bytes_received =
-                    peer.recv (buffer, sizeof(buffer))) != -1)
+          while ((bytes_received = peer.recv (buffer, sizeof (buffer))) > 0)
             {
               peer.send_n (buffer, bytes_received);
             }

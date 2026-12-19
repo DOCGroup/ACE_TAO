@@ -15,7 +15,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Guard_T.h"
 #include "ace/Thread_Mutex.h"
 #include "ace/Synch_Traits.h"
 
@@ -43,8 +42,8 @@ enum ACE_CompressorId
 class ACE_Compression_Export ACE_Compressor
 {
 public:
-  ACE_Compressor (const ACE_Compressor&) = delete;
-  ACE_Compressor& operator= (const ACE_Compressor&) = delete;
+  ACE_Compressor (ACE_Compressor const &) = delete;
+  ACE_Compressor &operator= (ACE_Compressor const &) = delete;
   ACE_CompressorId get_compressor_id() const;
 
   ACE_UINT32 get_compression_level () const;
@@ -99,20 +98,21 @@ public:
   ACE_Compressor &operator= (ACE_Compressor &&) = delete;
 
 protected:
-  ACE_Compressor(ACE_CompressorId compressor_id,
-                 ACE_UINT32 compression_level = 0); // Must be inherited.
+  /// Must be inherited.
+  explicit ACE_Compressor (ACE_CompressorId compressor_id,
+                           ACE_UINT32 compression_level = 0);
 
   virtual void update_stats (ACE_UINT64 uncompressed_bytes, ACE_UINT64 compressed_bytes);
 
 private:
-  ACE_CompressorId    compressor_id_;
-  ACE_UINT32          compression_level_;
+  ACE_CompressorId const compressor_id_;
+  ACE_UINT32 const compression_level_;
 
   // Ensure we can lock with immutability (i.e. const)
   mutable ACE_SYNCH_MUTEX mutex_;
 
-  ACE_UINT64          compressed_bytes_ {};
-  ACE_UINT64          uncompressed_bytes_ {};
+  ACE_UINT64 compressed_bytes_ {};
+  ACE_UINT64 uncompressed_bytes_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

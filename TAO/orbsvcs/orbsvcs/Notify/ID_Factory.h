@@ -14,7 +14,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include "ace/Atomic_Op.h"
 
 #include "orbsvcs/Notify/Object.h"
 
@@ -31,6 +30,11 @@ public:
   TAO_Notify_ID_Factory ();
 
   ~TAO_Notify_ID_Factory ();
+
+  TAO_Notify_ID_Factory (TAO_Notify_ID_Factory const &) = delete;
+  TAO_Notify_ID_Factory (TAO_Notify_ID_Factory &&) = delete;
+  TAO_Notify_ID_Factory &operator= (TAO_Notify_ID_Factory const &) = delete;
+  TAO_Notify_ID_Factory &operator= (TAO_Notify_ID_Factory &&) = delete;
 
   TAO_Notify_Object::ID id ();
 

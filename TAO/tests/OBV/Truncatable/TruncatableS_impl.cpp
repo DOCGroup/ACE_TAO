@@ -1,6 +1,7 @@
 #include "TruncatableS_impl.h"
+
+#include <cstdio>
 #include <cstring>
-#include "ace/OS_NS_stdio.h"
 
 Test_impl::Test_impl (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
@@ -24,7 +25,7 @@ Test_impl::op1 (
 
    char *tmp = CORBA::string_alloc (
      static_cast<CORBA::ULong> (std::strlen (id) + std::strlen (desc) + 2));
-   ACE_OS::sprintf (tmp, "%s: %s", id, desc);
+   std::sprintf (tmp, "%s: %s", id, desc);
    CORBA::string_free (desc);
    desc = tmp;
 
@@ -44,7 +45,7 @@ Test_impl::op2 (::OBV_TruncatableTest::TValue1 * iv, char const *id, ::OBV_Trunc
     }
   char *tmp = CORBA::string_alloc (
     static_cast<CORBA::ULong> (std::strlen (id) + std::strlen (desc) + 2));
-  ACE_OS::sprintf (tmp, "%s: %s", id, desc);
+  std::sprintf (tmp, "%s: %s", id, desc);
   CORBA::string_free (desc);
   desc = tmp;
 
@@ -66,7 +67,7 @@ Test_impl::op3 (char const *id, ::OBV_TruncatableTest::TValue4 * iv, ::OBV_Trunc
 
   char *tmp = CORBA::string_alloc (
     static_cast<CORBA::ULong> (std::strlen (id) + std::strlen (desc) + 2));
-  ACE_OS::sprintf (tmp, "%s: %s", id, desc);
+  std::sprintf (tmp, "%s: %s", id, desc);
   CORBA::string_free (desc);
   desc = tmp;
 
@@ -114,14 +115,14 @@ Test_impl::op4 (
 
   char *tmp = CORBA::string_alloc (
     static_cast<CORBA::ULong> (std::strlen (id) + std::strlen (desc) + 2));
-  ACE_OS::sprintf (tmp, "%s: %s", id, desc);
+  std::sprintf (tmp, "%s: %s", id, desc);
   CORBA::string_free (desc);
   desc = tmp;
 
   ::OBV_TruncatableTest::BaseValue * ov =
       new ::OBV_OBV_TruncatableTest::BaseValue();
 
-  CORBA::ULong total =
+  CORBA::ULong const total =
     x * (iv1->basic_data () + iv2->basic_data () +
          iv3->basic_data () + iv4->basic_data ());
   ov->basic_data (total);
@@ -154,7 +155,7 @@ Test_impl::op5 (CORBA::Any const &val, char const *id, ::OBV_TruncatableTest::TV
         }
       char *tmp = CORBA::string_alloc (
         static_cast<CORBA::ULong> (std::strlen (id) + std::strlen (desc) + 2));
-      ACE_OS::sprintf (tmp, "%s: %s", id, desc);
+      std::sprintf (tmp, "%s: %s", id, desc);
       CORBA::string_free (desc);
       desc = tmp;
 

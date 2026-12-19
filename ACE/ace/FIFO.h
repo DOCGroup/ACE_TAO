@@ -43,7 +43,7 @@ public:
    * @retval -1 for error; errno contains the error code.
    */
   int open (ACE_TCHAR const *rendezvous, int flags, mode_t perms,
-            LPSECURITY_ATTRIBUTES sa = 0);
+            LPSECURITY_ATTRIBUTES sa = {});
 
   /// Close down the ACE_FIFO without removing the rendezvous point.
   int close ();
@@ -72,7 +72,7 @@ protected:
   /// Open up the named pipe on the @a rendezvous in accordance with the
   /// flags.
   ACE_FIFO (ACE_TCHAR const *rendezvous, int flags, mode_t perms,
-            LPSECURITY_ATTRIBUTES sa = 0);
+            LPSECURITY_ATTRIBUTES sa = {});
   /// @}
 
 private:

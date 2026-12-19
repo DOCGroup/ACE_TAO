@@ -1,13 +1,9 @@
 #include "DllORB.h"
-#include "ace/Arg_Shifter.h"
-#include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_unistd.h"
 #include "tao/TAO_Singleton_Manager.h"
 
 DllORB::DllORB ()
   : failPrePostInit_ (3)
-  , mv_orb_ ()
-  , mv_rootPOA_ ()
 {
 }
 
@@ -32,6 +28,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
           // module and destroyed by this object when it is dynamically
           // unloaded.
           int const register_with_object_manager = 0;
+          // This singleton pointer is borrowed from the manager.
           TAO_Singleton_Manager * const p_tsm = TAO_Singleton_Manager::instance ();
           int const result = p_tsm->init (register_with_object_manager);
 
@@ -69,7 +66,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
           return -1;
         }
 
-      CORBA::Object_var v_poa =
+      CORBA::Object_var const v_poa =
         mv_orb_->resolve_initial_references ("RootPOA");
 
       mv_rootPOA_ = PortableServer::POA::_narrow (v_poa.in ());
@@ -132,6 +129,7 @@ DllORB::fini ()
       // support.
       // Explicitly clean up singletons created by TAO before
       // unloading this module.
+      // This singleton pointer is borrowed from the manager.
       TAO_Singleton_Manager * const p_tsm = TAO_Singleton_Manager::instance ();
       int const result = p_tsm->fini ();
       if (result == -1)

@@ -1,10 +1,6 @@
 #include "Loader.h"
 #include "Test_i.h"
 
-Loader::Loader ()
-{
-}
-
 CORBA::Object_ptr
 Loader::create_object (CORBA::ORB_ptr orb,
                        int,
@@ -18,6 +14,11 @@ Loader::create_object (CORBA::ORB_ptr orb,
       PortableServer::POA_var poa =
         PortableServer::POA::_narrow (obj.in ());
 
+      if (CORBA::is_nil (poa.in ()))
+        {
+          return CORBA::Object::_nil ();
+        }
+
       PortableServer::POAManager_var mgr =
         poa->the_POAManager ();
 
@@ -30,6 +31,8 @@ Loader::create_object (CORBA::ORB_ptr orb,
       PortableServer::ObjectId_var id =
         poa->activate_object (test);
 
+      // The POA owns an active servant reference. Keep the local reference
+      // until the object reference has been created.
       PortableServer::ServantBase_var tmp = test;
       obj = test->_this ();
 

@@ -38,7 +38,7 @@ namespace ACE
             public:
               Response();
 
-              Response(Status const& status);
+              explicit Response(Status const& status);
 
               Response(ACE_CString const& version, Status const& status = Status());
               ~Response () override;

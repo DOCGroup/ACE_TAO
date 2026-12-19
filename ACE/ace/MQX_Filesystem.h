@@ -23,7 +23,7 @@
 #endif
 
 struct stat;
-typedef struct stat ACE_stat;
+using ACE_stat = struct stat;
 
 #define ACE_MQX_ABS_PATH_SIZE (IOCFG_FS_MAX_DEVLEN + FS_FILENAME_SIZE - 1)
 

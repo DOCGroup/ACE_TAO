@@ -192,7 +192,7 @@ private:
 
   /// Whether a start_XX_group has been called yet.  This is to make
   /// sure that a designator is placed in the subscription list first.
-  int designator_set_;
+  bool designator_set_ {};
 
   /**
    * If not nullptr this is a user-provided function used to initialize

@@ -45,7 +45,7 @@ class Foo
 class Foo_v
 {
   public:
-    virtual ~Foo_v ();
+    virtual ~Foo_v () = default;
     void inline_func () { DO_SOMETHING }
     void func ();
     virtual void v_func ();

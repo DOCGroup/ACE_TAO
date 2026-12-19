@@ -3,6 +3,7 @@
 #if defined (ACE_HAS_WIN32_PDH)
 
 #include "ace/Log_Category.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -12,13 +13,17 @@ namespace ACE
   namespace Monitor_Control
   {
     Windows_Monitor::Windows_Monitor (ACE_TCHAR const *path)
-      : value_ (0.0)
-      , path_ (path)
-      , query_ (0)
-      , counter_ (0)
-      , status_ (ERROR_SUCCESS)
+      : path_ (path)
     {
       this->init ();
+    }
+
+    Windows_Monitor::~Windows_Monitor ()
+    {
+      if (this->query_ != nullptr)
+        {
+          PdhCloseQuery (this->query_);
+        }
     }
 
     void
@@ -47,11 +52,19 @@ namespace ACE
       /// Create a query and a counter here so it doesn't have
       /// to be done with each update.
 
+      if (this->query_ != nullptr)
+        {
+          PdhCloseQuery (this->query_);
+          this->query_ = nullptr;
+          this->counter_ = nullptr;
+        }
+
       this->status_ = ACE_TEXT_PdhOpenQuery (nullptr, 0, &this->query_);
 
       if (ERROR_SUCCESS != this->status_)
         {
           ACELIB_ERROR ((LM_DEBUG, ACE_TEXT ("PdhOpenQuery failed\n")));
+          return;
         }
 
       this->status_ =
@@ -65,6 +78,9 @@ namespace ACE
           ACELIB_ERROR ((LM_DEBUG,
                       ACE_TEXT ("PdhAddCounter %s failed\n"),
                       this->path_.c_str ()));
+          PdhCloseQuery (this->query_);
+          this->query_ = nullptr;
+          this->counter_ = nullptr;
         }
     }
   }

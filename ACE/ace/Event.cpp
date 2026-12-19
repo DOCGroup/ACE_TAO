@@ -6,10 +6,11 @@
 
 #include "ace/Log_Category.h"
 #include "ace/Condition_Attributes.h"
-#include <memory>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
+
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -35,8 +36,8 @@ ACE_Event_T<TIME_POLICY>::ACE_Event_T (int manual_reset,
                           sa) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Event_T<TIME_POLICY>::ACE_Event_T")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Event_T<TIME_POLICY>::ACE_Event_T")));
     }
 }
 

@@ -9,6 +9,7 @@
  * @author Johnny Willemsen
  */
 #include "tao/Basic_Types.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -41,9 +42,8 @@ public:
     , release_(rhs.release_)
   {
   }
-  ~object_reference_const_sequence_element()
-  {
-  }
+
+  ~object_reference_const_sequence_element () = default;
 
   inline operator object_reference_type * () const
   {

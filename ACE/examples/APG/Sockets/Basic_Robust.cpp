@@ -1,9 +1,11 @@
 #include "ace/OS_NS_errno.h"
+#include <iterator>
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Stream.h"
 #include "ace/SOCK_Connector.h"
 #include "ace/Log_Msg.h"
 #include "ace/Time_Value.h"
+
 #include <memory>
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
@@ -26,16 +28,15 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
    */
 
   ACE_INET_Addr addr;
-  ACE_TCHAR peerAddress[64];
+  ACE_TCHAR peer_address[64] {};
 
   // Listing 2 code/ch06
   addr.set (ACE_TEXT ("HAStatus"), ACE_LOCALHOST);
-  if (addr.addr_to_string (peerAddress,
-                           sizeof(peerAddress), 0) == 0)
+  if (addr.addr_to_string (peer_address, std::size (peer_address), 0) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Connecting to %s\n"),
-                  peerAddress));
+                  peer_address));
     }
   // Listing 2
 
@@ -52,12 +53,11 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   // Listing 3
 
   addr.set (ACE_TEXT ("HALog"), ACE_LOCALHOST);
-  if (addr.addr_to_string (peerAddress,
-                           sizeof(peerAddress), 0) == 0)
+  if (addr.addr_to_string (peer_address, std::size (peer_address), 0) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Connecting to %s\n"),
-                  peerAddress ));
+                  peer_address));
     }
 
   // Listing 4 code/ch06
@@ -78,7 +78,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("log")));
         }
-      return (101);
+      return 101;
     }
   // Listing 4
 
@@ -95,11 +95,11 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
    */
 
-  char buf[64];
+  char buffer[64] {};
 
   // Listing 6 code/ch06
-  ACE_Time_Value sendTimeout (0, 5);
-  if (status.send_n ("uptime\n", 7, &sendTimeout) == -1)
+  ACE_Time_Value const send_timeout (0, 5);
+  if (status.send_n ("uptime\n", 7, &send_timeout) == -1)
     {
       if (ACE_OS::last_error () == ETIME)
         {
@@ -114,25 +114,25 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                       ACE_TEXT ("%p\n"),
                       ACE_TEXT ("send_n")));
         }
-      return (102);
+      return 102;
     }
 
   // Listing 7 code/ch06
-  ssize_t bc ;
-  ACE_Time_Value recvTimeout (0, 1);
-  if ((bc = status.recv (buf, sizeof(buf), &recvTimeout)) == -1)
+  ACE_Time_Value const recv_timeout (0, 1);
+  ssize_t const bytes_received = status.recv (buffer, sizeof (buffer), &recv_timeout);
+  if (bytes_received == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%p\n"),
                   ACE_TEXT ("recv")));
-      return (103);
+      return 103;
     }
 
-  log.send_n (buf, bc);
+  log.send_n (buffer, bytes_received);
   // Listing 7
 
   status.close ();
   log.close ();
 
-  return (0);
+  return 0;
 }

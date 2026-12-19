@@ -9,13 +9,12 @@
  */
 
 #include "ace/Task.h"
-#include <cstring>
 #include "ace/Proactor.h"
 #include "ace/WIN32_Proactor.h"
-#include "ace/Atomic_Op.h"
 #include "ace/OS_NS_unistd.h"
+#include <atomic>
 #include <memory>
-
+#include <cstring>
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
 
@@ -27,25 +26,25 @@
 class Timeout_Handler : public ACE_Handler, public ACE_Event_Handler
 {
 public:
-  Timeout_Handler ()
-    {
-    }
+  Timeout_Handler () = default;
 
   // This is called by the Proactor. This is declared in ACE_Handler.
   void handle_time_out (ACE_Time_Value const &tv, void const *arg) override
     {
       // Print out when timeouts occur.
-      ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %d.\n",
+      ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %:.\n",
                   ++count_,
-                  (char *) arg,
+                  static_cast<char const *> (arg),
                   tv.sec ()));
 
       // Since there is only one thread that can do the timeouts in
       // Reactor, lets keep the handle_timeout short for that
       // thread.
-      if (std::strcmp ((char *) arg, "Proactor") == 0)
-      // Sleep for a while
-      ACE_OS::sleep (1);
+      if (std::strcmp (static_cast<char const *> (arg), "Proactor") == 0)
+        {
+          // Sleep for a while
+          ACE_OS::sleep (1);
+        }
     }
 
   // This method is declared in ACE_Event_Handler.
@@ -56,7 +55,7 @@ public:
     }
 
 private:
-  ACE_Atomic_Op <ACE_Thread_Mutex, int> count_;
+  std::atomic<int> count_ {0};
 };
 
 class Worker : public ACE_Task <ACE_NULL_SYNCH>
@@ -98,7 +97,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Register a 2 second timer.
   ACE_Time_Value foo_tv (2);
   if (proactor.schedule_timer (handler,
-                               (void *) "Proactor",
+                               "Proactor",
                                ACE_Time_Value::zero,
                                foo_tv) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "schedule_timer"), -1);
@@ -106,7 +105,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Register a 3 second timer.
   ACE_Time_Value bar_tv (3);
   if (ACE_Reactor::instance ()->schedule_timer (std::addressof (handler),
-                                                (void *) "Reactor",
+                                                "Reactor",
                                                 ACE_Time_Value::zero,
                                                 bar_tv) == -1)
     {

@@ -25,18 +25,17 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     //FUZZ: disable check_for_lack_ACE_OS
     // Turn on message loss and reordering simulation.
     //
-    ACE_RMCast::Socket socket (addr, false, true);
+    ACE_RMCast::Socket socket (addr, false, ACE_RMCast::Parameters {true});
     //FUZZ: enable check_for_lack_ACE_OS
 
     Message msg {};
-    msg.sn = 0;
 
-    for (unsigned short i = 0; i < payload_size; i++)
+    for (unsigned short i = 0; i < payload_size; ++i)
     {
       msg.payload[i] = i;
     }
 
-    for (; msg.sn < message_count; msg.sn++)
+    for (; msg.sn < message_count; ++msg.sn)
     {
       socket.send (std::addressof (msg), sizeof (msg));
     }

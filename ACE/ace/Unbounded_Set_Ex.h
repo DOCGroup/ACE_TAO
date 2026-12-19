@@ -10,6 +10,7 @@
 #include "ace/Node.h"
 #include "ace/os_include/os_stddef.h"
 #include <iterator>
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -49,7 +50,7 @@ public:
   using difference_type = typename container_type::difference_type;
   /// @}
 
-  ACE_Unbounded_Set_Ex_Iterator (ACE_Unbounded_Set_Ex<T, C> &s, bool end = false);
+  explicit ACE_Unbounded_Set_Ex_Iterator (ACE_Unbounded_Set_Ex<T, C> &s, bool end = false);
 
   /// @name Iteration methods
   /// @{
@@ -72,6 +73,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{
@@ -121,8 +123,7 @@ public:
   using difference_type = typename container_type::difference_type;
   /// @}
 
-  ACE_Unbounded_Set_Ex_Const_Iterator (ACE_Unbounded_Set_Ex<T, C> const &s,
-                                       bool end = false);
+  explicit ACE_Unbounded_Set_Ex_Const_Iterator (ACE_Unbounded_Set_Ex<T, C> const &s, bool end = false);
 
   /// @name Iteration methods
   /// @{
@@ -145,6 +146,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{

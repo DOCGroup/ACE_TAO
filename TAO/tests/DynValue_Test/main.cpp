@@ -15,12 +15,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "%N:%l Creating DynValue_Test::BoxedLong\n"));
-      DynValue_Test::BoxedLong *p_myBoxedLong =0;
+      DynValue_Test::BoxedLong_var myBoxedLong {};
       ACE_NEW_THROW_EX (
-        p_myBoxedLong,
+        myBoxedLong,
         DynValue_Test::BoxedLong (l1),
         CORBA::NO_MEMORY ());
-      DynValue_Test::BoxedLong_var myBoxedLong (p_myBoxedLong);
       ACE_DEBUG ((LM_DEBUG,
                   "..%N:%l checking value, long is %d\n",
                   myBoxedLong->_value ()           ));
@@ -71,6 +70,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       analyzer.analyze (dany_boxed.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-null\n"));
+      // Borrowed interface pointer; the owning DynAny_var remains in scope.
       DynamicAny::DynValueCommon *dvc =
         dynamic_cast<DynamicAny::DynValueCommon *> (dany_boxed.in ());
       if (!dvc)
@@ -262,21 +262,20 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "\n%N:%l Creating DynValue_Test::NestedValue\n"));
-      DynValue_Test::NestedValue *p_myNestedValue =0;
+      DynValue_Test::NestedValue_var myNestedValue {};
       ACE_NEW_THROW_EX (
-        p_myNestedValue,
-        NestedValue_impl(s1, s2),
+        myNestedValue,
+        NestedValue_impl (s1, s2),
         CORBA::NO_MEMORY ());
-      DynValue_Test::NestedValue_var myNestedValue (p_myNestedValue);
       ACE_DEBUG ((LM_DEBUG,
-                  "..%N:%l checking value, shorts are %hd, %hd\n",
+                  "..%N:%l checking value, shorts are %d, %d\n",
                   myNestedValue->Nested_s1 (),
                   myNestedValue->Nested_s2 ()              ));
       if (s1 != myNestedValue->Nested_s1 () ||
           s2 != myNestedValue->Nested_s2 ())
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "..%N:%l FAILED should have been %hd, %hd\n",
+                      "..%N:%l FAILED should have been %d, %d\n",
                       s1, s2));
           return 1;
         }
@@ -305,14 +304,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "..%N:%l FAILED pointer NOT extracted\n"));
           return 1;
         }
-      ACE_DEBUG ((LM_DEBUG, "..%N:%l checking value, shorts are %hd, %hd\n",
+      ACE_DEBUG ((LM_DEBUG, "..%N:%l checking value, shorts are %d, %d\n",
                   myNestedValueExtracted->Nested_s1 (),
                   myNestedValueExtracted->Nested_s2 ()));
       if (s1 != myNestedValueExtracted->Nested_s1 () ||
           s2 != myNestedValueExtracted->Nested_s2 ()   )
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "..%N:%l FAILED should have been %hd, %hd\n", s1, s2));
+                      "..%N:%l FAILED should have been %d, %d\n", s1, s2));
           return 1;
         }
 
@@ -497,7 +496,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // Expected with no factory registered
         }
 
-      CORBA::ValueFactoryBase *vf= 0;
+      CORBA::ValueFactoryBase_var vf {};
       ACE_NEW_THROW_EX (vf, NestedValue_Factory, CORBA::NO_MEMORY ());
       analyzer.register_factory (vf);
 
@@ -519,14 +518,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "..%N:%l FAILED pointer NOT extracted\n"));
           return 1;
         }
-      ACE_DEBUG ((LM_DEBUG, "..%N:%l checking value, shorts are %hd, %hd\n",
+      ACE_DEBUG ((LM_DEBUG, "..%N:%l checking value, shorts are %d, %d\n",
                   myNestedValueExtracted->Nested_s1 (),
                   myNestedValueExtracted->Nested_s2 ()));
       if (s1 != myNestedValueExtracted->Nested_s1 () ||
           s2 != myNestedValueExtracted->Nested_s2 ()   )
         {
           ACE_DEBUG ((LM_DEBUG,
-            "..%N:%l FAILED should have been %hd, %hd\n", s1, s2));
+            "..%N:%l FAILED should have been %d, %d\n", s1, s2));
           return 1;
         }
 
@@ -541,14 +540,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             "..%N:%l FAILED get_val unsuccessful even with factory\n"));
           return 1;
         }
-      ACE_DEBUG ((LM_DEBUG, "..%N:%l checking value, shorts are %hd, %hd\n",
+      ACE_DEBUG ((LM_DEBUG, "..%N:%l checking value, shorts are %d, %d\n",
                   myNestedValueExtracted->Nested_s1 (),
                   myNestedValueExtracted->Nested_s2 ()));
       if (s1 != myNestedValueExtracted->Nested_s1 () ||
           s2 != myNestedValueExtracted->Nested_s2 ()   )
         {
           ACE_DEBUG ((LM_DEBUG,
-            "..%N:%l FAILED should have been %hd, %hd\n", s1, s2));
+            "..%N:%l FAILED should have been %d, %d\n", s1, s2));
           return 1;
         }
       myNestedValueExtracted->_remove_ref ();
@@ -558,9 +557,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ////////////////////////////////////////////
 
       ACE_DEBUG ((LM_DEBUG, "\n%N:%l Creating DynValue_Test::NullValue\n"));
-      DynValue_Test::NullValue *p_myNullValue =0;
-      ACE_NEW_THROW_EX (p_myNullValue, NullValue_impl, CORBA::NO_MEMORY ());
-      DynValue_Test::NullValue_var myNullValue (p_myNullValue);
+      DynValue_Test::NullValue_var myNullValue {};
+      ACE_NEW_THROW_EX (myNullValue, NullValue_impl, CORBA::NO_MEMORY ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Inserting into an any\n"));
       myAny <<= myNullValue.in ();
@@ -763,14 +761,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Short const us1 = 12345;
       CORBA::Short const us2 = 321;
 
-      DynValue_Test::NullValue *p_myNullValue2 =0;
-      ACE_NEW_THROW_EX (p_myNullValue2, NullValue_impl, CORBA::NO_MEMORY ());
-      DynValue_Test::NullValue_var myNullValue2 (p_myNullValue2);
+      DynValue_Test::NullValue_var myNullValue2 {};
+      ACE_NEW_THROW_EX (myNullValue2, NullValue_impl, CORBA::NO_MEMORY ());
 
       ACE_DEBUG ((LM_DEBUG, "\n%N:%l Creating DynValue_Test::Trunc\n"));
-      DynValue_Test::Trunc *p_myTrunc =0;
+      DynValue_Test::Trunc_var myTrunc {};
       ACE_NEW_THROW_EX (
-        p_myTrunc,
+        myTrunc,
         Trunc_impl (
           us1,
           us2,
@@ -780,7 +777,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           dynamic_cast<NullValue_impl *> (myNullValue.in ()),
           dynamic_cast<NullValue_impl *> (myNullValue2.in ())     ),
         CORBA::NO_MEMORY ());
-      DynValue_Test::Trunc_var myTrunc (p_myTrunc);
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l checking embedded values, "));
       myTrunc->print ();
@@ -1136,7 +1132,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_base (analyzer.DynAny (myAny_trunc));
+      DynamicAny::DynAny_var const dany_base (analyzer.DynAny (myAny_trunc));
       analyzer.analyze (dany_base.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));
@@ -1194,9 +1190,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from truncted any (no truncation allowed)\n"));
       try
         {
-          DynamicAny::DynAny_var dany_base (analyzer.DynAny_NoTrunc (myAny_trunc));
+          DynamicAny::DynAny_var const dany_without_truncation (analyzer.DynAny_NoTrunc (myAny_trunc));
           ACE_DEBUG ((LM_DEBUG, "..%N:%l FAILED, obtained Dynamic any\n"));
-          analyzer.analyze (dany_base.in ());
+          analyzer.analyze (dany_without_truncation.in ());
           return 1;
         }
       catch (DynamicAny::MustTruncate const &)

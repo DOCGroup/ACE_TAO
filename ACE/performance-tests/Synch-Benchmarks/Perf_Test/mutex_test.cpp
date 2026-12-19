@@ -7,6 +7,11 @@
 class ACE_Svc_Export Mutex_Test : public Benchmark_Performance
 {
 public:
+  Mutex_Test () = default;
+  Mutex_Test (Mutex_Test const &) = delete;
+  Mutex_Test (Mutex_Test &&) = delete;
+  Mutex_Test &operator= (Mutex_Test const &) = delete;
+  Mutex_Test &operator= (Mutex_Test &&) = delete;
   int svc () override;
 
 private:
@@ -26,8 +31,8 @@ Mutex_Test::svc ()
   while (!this->done ())
     {
       mutex.acquire ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       mutex.release ();
     }
   /* NOTREACHED */

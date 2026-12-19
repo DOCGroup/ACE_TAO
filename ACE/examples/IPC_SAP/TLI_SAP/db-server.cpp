@@ -1,19 +1,20 @@
 // Simple multi-threaded database server example.
 
 #include "ace/OS_NS_stdio.h"
-#include <cstdint>
 #include "ace/TLI_Acceptor.h"
 #include "ace/Thread_Manager.h"
-
+#include <cstdint>
 
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_TLI)
 
 // Global thread manager.
 ACE_Thread_Manager thr_mgr;
 
-void *
-lookup_name (ACE_HANDLE handle)
+ACE_THR_FUNC_RETURN
+lookup_name (void *arg)
 {
+  ACE_HANDLE const handle = static_cast<ACE_HANDLE> (
+    reinterpret_cast<std::intptr_t> (arg));
   enum
   {
     MAXLINE = 255,
@@ -62,13 +63,15 @@ lookup_name (ACE_HANDLE handle)
   employee_id = ACE_OS::atoi (recvline);
   found = 0;
 
-  for (index = 0; found == 0 && employee_db[index].emp_id; index++)
-    if (employee_id == employee_db[index].emp_id)
+  for (index = 0; found == 0 && employee_db[index].emp_id; ++index)
+    {
+      if (employee_id == employee_db[index].emp_id)
       {
         found = 1;
         n = ACE_OS::sprintf (sendline,
                              "%s", employee_db[index].emp_name);
       }
+    }
 
   if (found == 0)
     {
@@ -90,7 +93,7 @@ lookup_name (ACE_HANDLE handle)
       ACE_OS::t_error ("stream.close error");
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
@@ -107,13 +110,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (;;)
     {
       if (server.accept (new_stream) == -1)
-        ACE_OS::t_error ("server.accept error");
+        {
+          ACE_OS::t_error ("server.accept error");
+          continue;
+        }
 
-      if (thr_mgr.spawn (ACE_THR_FUNC (lookup_name),
-                         reinterpret_cast<void *> (static_cast<std::intptr_t> (new_stream.get_handle ())),
+      if (thr_mgr.spawn (lookup_name,
+                         reinterpret_cast<void *> (
+                           static_cast<std::intptr_t> (new_stream.get_handle ())),
                          THR_DETACHED) == -1)
-        ACE_DEBUG ((LM_ERROR,
-                    "server: can't create worker thread %d\n"));
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "server: can't create worker thread\n"));
+        }
     }
 
   ACE_NOTREACHED (return 0);

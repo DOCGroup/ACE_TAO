@@ -3,6 +3,7 @@
 #include "orbsvcs/Event_Utilities.h"
 #include "orbsvcs/RtecEventChannelAdminC.h"
 #include "orbsvcs/RtecEventCommS.h"
+#include <cstddef>
 
 class EC_Consumer:
   public POA_RtecEventComm::PushConsumer
@@ -30,11 +31,11 @@ private:
   void disconnect ();
 
   /// Number of events of different types pushed to us by EC.
-  //@{
+  /// @{
   size_t a_events_ {};
   size_t b_events_ {};
   size_t c_events_ {};
-  //@}
+  /// @}
 
   /// Cache these pointers for cleanup.
   CORBA::ORB_var orb_;
@@ -43,10 +44,7 @@ private:
 
 EC_Consumer::EC_Consumer (CORBA::ORB_var orb,
                           RtecEventChannelAdmin::EventChannel_var ec)
-  : a_events_ (0),
-    b_events_ (0),
-    c_events_ (0),
-    orb_ (orb),
+  : orb_ (orb),
     ec_ (ec)
 {
 }
@@ -54,7 +52,7 @@ EC_Consumer::EC_Consumer (CORBA::ORB_var orb,
 void
 EC_Consumer::push (RtecEventComm::EventSet const &events)
 {
-  for (CORBA::ULong i = 0; i < events.length (); ++i)
+  for (CORBA::ULong i {}; i < events.length (); ++i)
     {
       switch (events[i].header.type)
         {

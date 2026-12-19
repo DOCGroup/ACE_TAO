@@ -6,18 +6,13 @@
 
 #include "helper.h"
 #include "typecode.h"
+#include <iterator>
 
 //               Test_TypeCode
 
 Test_TypeCode::Test_TypeCode ()
-  : opname_ (CORBA::string_dup ("test_typecode"))
+  : opname_ ("test_typecode")
 {
-}
-
-Test_TypeCode::~Test_TypeCode ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -78,8 +73,8 @@ Test_TypeCode::init_parameters (Param_Test_ptr)
   this->out_ = CORBA::TypeCode::_nil ();
   this->ret_ = CORBA::TypeCode::_nil ();
 
-  index++;
-  if (index >= sizeof(tc_table)/sizeof(tc_table[0]))
+  ++index;
+  if (index >= std::size (tc_table))
   {
     index = 0;
   }
@@ -132,18 +127,18 @@ Test_TypeCode::check_validity ()
 
       if (one && two && three)
         {
-          return 1;
+          return true;
         }
       else
       {
-        return 0;
+        return false;
       }
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_TypeCode::check_validity\n");
     }
-  return 0;
+  return false;
 }
 
 CORBA::Boolean

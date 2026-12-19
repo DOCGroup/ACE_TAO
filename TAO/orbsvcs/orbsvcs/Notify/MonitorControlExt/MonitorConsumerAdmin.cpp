@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorConsumerAdmin.h"
 
 #include "ace/Monitor_Size.h"
@@ -10,6 +8,9 @@
 #include "orbsvcs/Notify/MonitorControl/Control_Registry.h"
 #include "orbsvcs/Notify/MonitorControl/Control.h"
 #include "orbsvcs/Notify/Buffering_Strategy.h"
+
+#include <cstring>
+#include <string>
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -50,14 +51,6 @@ private:
   CosNotifyChannelAdmin::AdminID id_;
 };
 
-TAO_MonitorConsumerAdmin::TAO_MonitorConsumerAdmin ()
-  : stat_name_ (),
-    control_name_ (),
-    queue_size_ (0),
-    overflows_ (0)
-{
-}
-
 TAO_MonitorConsumerAdmin::~TAO_MonitorConsumerAdmin ()
 {
   this->remove ();
@@ -96,7 +89,7 @@ TAO_MonitorConsumerAdmin::register_stats_controls (TAO_MonitorEventChannel* mec,
                     CORBA::NO_MEMORY ());
   if (!mec->register_statistic (this->overflow_stat_name_, this->overflows_))
     {
-      delete this->overflows_;
+      this->overflows_->remove_ref ();
       this->overflows_ = nullptr;
       throw NotifyMonitoringExt::NameAlreadyUsed ();
     }
@@ -114,7 +107,7 @@ TAO_MonitorConsumerAdmin::register_stats_controls (TAO_MonitorEventChannel* mec,
     {
       delete control;
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to add control: %s\n",
+                  "Unable to add control: %C\n",
                   this->control_name_.c_str ()));
     }
 }
@@ -165,9 +158,8 @@ TAO_MonitorConsumerAdmin::obtain_notification_push_supplier (
       ctype, proxy_id);
 
   // Next, map the proxy id to the name in the ec.
-  char name[64];
-  ACE_OS::sprintf (name, "%d", proxy_id);
-  ec->map_supplier_proxy (proxy_id, name);
+  std::string const proxy_name = std::to_string (proxy_id);
+  ec->map_supplier_proxy (proxy_id, proxy_name.c_str ());
 
   return proxy._retn ();
 }

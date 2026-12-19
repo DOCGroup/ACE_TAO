@@ -9,8 +9,8 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::SSLIOP_Credentials::SSLIOP_Credentials (::X509 *cert, ::EVP_PKEY *evp)
-  : x509_ (TAO::SSLIOP::OpenSSL_traits< ::X509 >::_duplicate (cert)),
-    evp_ (TAO::SSLIOP::OpenSSL_traits< ::EVP_PKEY >::_duplicate (evp)),
+  : x509_ (TAO::SSLIOP::OpenSSL_traits<::X509>::_duplicate (cert)),
+    evp_ (TAO::SSLIOP::OpenSSL_traits<::EVP_PKEY>::_duplicate (evp)),
     id_ (),
     creds_usage_ (SecurityLevel3::CU_Indefinite),
     expiry_time_ (),
@@ -33,7 +33,7 @@ TAO::SSLIOP_Credentials::SSLIOP_Credentials (::X509 *cert, ::EVP_PKEY *evp)
 
           ACE_CString s =
             ACE_CString ("X509: ")
-            + ACE_CString (const_cast<const char *> (id));
+            + ACE_CString (id);
 
           this->id_ = CORBA::string_dup (s.c_str ());
 
@@ -61,17 +61,13 @@ TAO::SSLIOP_Credentials::SSLIOP_Credentials (::X509 *cert, ::EVP_PKEY *evp)
       else
         {
           t.time = 0;
-          for (int i = 0; i < exp->length; ++i)
+          for (int i {}; i < exp->length; ++i)
             {
               t.time <<= 8;
               t.time |= (unsigned char) exp->data[i];
             }
         }
     }
-}
-
-TAO::SSLIOP_Credentials::~SSLIOP_Credentials ()
-{
 }
 
 char *

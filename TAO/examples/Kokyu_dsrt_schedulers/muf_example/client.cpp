@@ -7,11 +7,14 @@
 #include "MUF_Scheduler.h"
 #include "orbsvcs/Time_Utilities.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int niterations = 5;
-int do_shutdown = 0;
-int enable_dynamic_scheduling = 0;
-int enable_yield = 1;
+struct Client_Options
+{
+  ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+  int niterations = 5;
+  bool do_shutdown = false;
+  bool enable_dynamic_scheduling = false;
+  bool enable_yield = true;
+};
 
 /**
  * Run a server thread
@@ -36,7 +39,6 @@ public:
     //          int sleep_time);
 
   int svc () override;
-  // The thread entry point.
 
 private:
   CORBA::ORB_var orb_;
@@ -44,55 +46,57 @@ private:
 
   Simple_Server_var server_;
   RTScheduling::Current_var scheduler_current_;
+  // Borrowed from main; workers finish before the scheduler is shut down.
   MUF_Scheduler *scheduler_;
   TimeBase::TimeT deadline_;
   TimeBase::TimeT estimated_initial_execution_time_;
   long criticality_;
   CORBA::Long server_load_;
-  int sleep_time_;
 };
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:i:ds"));
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'x':
-        do_shutdown = 1;
-        break;
+    {
+      switch (c)
+        {
+        case 'x':
+          options.do_shutdown = true;
+          break;
 
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
+        case 'k':
+          options.ior = get_opts.opt_arg ();
+          break;
 
-      case 'i':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'i':
+          options.niterations = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case 'd':
-        enable_dynamic_scheduling = 1;
-        break;
+        case 'd':
+          options.enable_dynamic_scheduling = true;
+          break;
 
-      case 's':
-        enable_yield = 0;
-        break;
+        case 's':
+          options.enable_yield = false;
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "-i <niterations> "
-                           "-d (enable dynamic scheduling)"
-                           "-s (disable yield)"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior> "
+                             "-i <niterations> "
+                             "-d (enable dynamic scheduling)"
+                             "-s (disable yield)"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -100,12 +104,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  MUF_Scheduler* scheduler {};
+  Client_Options options;
+  MUF_Scheduler *scheduler {};
   RTScheduling::Current_var current;
   int prio {};
-  int max_prio;
-  ACE_Sched_Params::Policy  sched_policy = ACE_SCHED_RR;
+  ACE_Sched_Params::Policy const sched_policy = ACE_SCHED_RR;
   int const sched_scope = ACE_SCOPE_THREAD;
+  int const max_prio = ACE_Sched_Params::priority_max (sched_policy,
+                                                       sched_scope);
   long flags {};
 
   if (sched_policy == ACE_SCHED_RR)
@@ -119,9 +125,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_hthread_t main_thr_handle {};
   ACE_Thread::self (main_thr_handle);
-
-  max_prio = ACE_Sched_Params::priority_max (sched_policy,
-                                             sched_scope);
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Sched_Params sched_params (sched_policy, max_prio);
@@ -153,13 +156,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       CORBA::Object_var object =
-        orb->string_to_object (ior);
+        orb->string_to_object (options.ior);
 
       Simple_Server_var server =
         Simple_Server::_narrow (object.in ());
@@ -167,12 +170,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior),
                             1);
         }
 
-      if (enable_dynamic_scheduling)
+      if (options.enable_dynamic_scheduling)
         {
           ACE_DEBUG ((LM_DEBUG, "Dyn Sched enabled\n"));
           CORBA::Object_var manager_obj =
@@ -182,7 +185,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             TAO_RTScheduler_Manager::_narrow (manager_obj.in ());
 
           Kokyu::DSRT_Dispatcher_Impl_t disp_impl_type;
-          if (enable_yield)
+          if (options.enable_yield)
             {
               disp_impl_type = Kokyu::DSRT_CV_BASED;
             }
@@ -209,7 +212,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       TimeBase::TimeT deadline {};
       TimeBase::TimeT exec_time {};
-      int criticality=0;
+      long criticality {};
 
       ORBSVCS_Time::Time_Value_to_TimeT (deadline,
                                          ACE_OS::gettimeofday () +
@@ -290,9 +293,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "(%t): wait for worker threads done in main thread\n"));
 
-      if (do_shutdown)
+      if (options.do_shutdown)
         {
-          if (enable_dynamic_scheduling)
+          if (options.enable_dynamic_scheduling)
             {
               MUF_Scheduling::SchedulingParameter sched_param {};
               sched_param.criticality = 0;
@@ -310,14 +313,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           server->shutdown ();
           ACE_DEBUG ((LM_DEBUG, "after shutdown call in main thread\n"));
 
-
-            if (enable_dynamic_scheduling)
+          if (options.enable_dynamic_scheduling)
             {
               current->end_scheduling_segment (nullptr);
             }
         }
 
-      scheduler->shutdown ();
+      if (scheduler != nullptr)
+      {
+        scheduler->shutdown ();
+      }
       ACE_DEBUG ((LM_DEBUG, "scheduler shutdown done\n"));
 
       orb->destroy ();
@@ -353,12 +358,6 @@ Worker::Worker (CORBA::ORB_ptr orb,
 int
 Worker::svc ()
 {
-  const char * name = 0;
-  /*
-  ACE_DEBUG ((LM_DEBUG, "(%t|%T):about to sleep for %d sec\n", sleep_time_));
-  ACE_OS::sleep (sleep_time_);
-  ACE_DEBUG ((LM_DEBUG, "(%t|%T):woke up from sleep for %d sec\n", sleep_time_));
-  */
   ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
   int prio {};
@@ -380,7 +379,7 @@ Worker::svc ()
 
   ACE_DEBUG ((LM_DEBUG, "(%t|%T) worker activated with prio %d\n", prio));
 
-  if (enable_dynamic_scheduling)
+  if (this->scheduler_ != nullptr)
     {
       MUF_Scheduling::SchedulingParameter sched_param {};
       CORBA::Policy_var sched_param_policy;
@@ -390,7 +389,7 @@ Worker::svc ()
       sched_param_policy = scheduler_->create_scheduling_parameter (sched_param);
       CORBA::Policy_ptr implicit_sched_param {};
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):before begin_sched_segment\n"));
-      scheduler_current_->begin_scheduling_segment (name,
+      scheduler_current_->begin_scheduling_segment (nullptr,
                                                     sched_param_policy.in (),
                                                     implicit_sched_param);
       ACE_DEBUG ((LM_DEBUG, "(%t|%T):after begin_sched_segment\n"));
@@ -400,9 +399,9 @@ Worker::svc ()
   server_->test_method (server_load_);
   ACE_DEBUG ((LM_DEBUG, "(%t|%T):two way call done\n"));
 
-  if (enable_dynamic_scheduling)
+  if (this->scheduler_ != nullptr)
     {
-      scheduler_current_->end_scheduling_segment (name);
+      scheduler_current_->end_scheduling_segment (nullptr);
     }
 
   ACE_DEBUG ((LM_DEBUG, "client worker thread (%t) done\n"));

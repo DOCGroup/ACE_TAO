@@ -14,7 +14,6 @@ Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
                                           char const *stock_name)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     quoter_ (Stock::StockQuoter::_nil ()),
-    consumer_ (0),
     distributor_ (Stock::StockDistributor::_duplicate (dist))
 {
   // Get a reference to the <RTORB>.
@@ -48,8 +47,7 @@ Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
   // Create and activate the <consumer_>.
   this->consumer_ =
     new Stock_StockNameConsumer_i (*this, stock_name);
-  PortableServer::ServantBase_var nameconsumer_owner_transfer =
-    this->consumer_;
+  PortableServer::ServantBase_var nameconsumer_owner_transfer (this->consumer_);
   rt_poa->activate_object (this->consumer_);
 }
 
@@ -57,7 +55,7 @@ Stock_StockBroker_i::~Stock_StockBroker_i () = default;
 
 ::Stock::StockNameConsumer_ptr Stock_StockBroker_i::get_consumer_notifier ()
 {
-  Stock::StockNameConsumer_var consumer = this->consumer_->_this ();
+  Stock::StockNameConsumer_var consumer (this->consumer_->_this ());
   return consumer._retn ();
 }
 
@@ -68,7 +66,7 @@ void Stock_StockBroker_i::connect_quoter_info (::Stock::StockQuoter_ptr c)
 
 ::Stock::StockQuoter_ptr Stock_StockBroker_i::disconnect_quoter_info ()
 {
-  Stock::StockQuoter_var old_quoter = this->quoter_;
+  Stock::StockQuoter_var old_quoter (this->quoter_);
   this->quoter_ = Stock::StockQuoter::_nil();
   return old_quoter._retn ();
 }
@@ -95,8 +93,7 @@ Stock_StockBroker_i::shutdown ()
 }
 
 Stock_StockBrokerHome_i::Stock_StockBrokerHome_i (CORBA::ORB_ptr orb)
-  : broker_ (0),
-    orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
   // Register the necessary factories and mappings with the specified
   // <orb>. If we neglect to perform these registrations then the app
@@ -133,9 +130,9 @@ Stock_StockBrokerHome_i::create (Stock::StockDistributor_ptr dist,
       // Since the broker has nothing to do with any of the RTCORBA
       // mechanisms, we can activate it under the <default_POA>, which
       // is the <RootPOA>.
-      Stock_StockBroker_i * const broker = new Stock_StockBroker_i (orb_.in (), dist, stock_name);
-      PortableServer::ServantBase_var owner_transfer
-        = broker;
+      Stock_StockBroker_i *const broker =
+        new Stock_StockBroker_i (orb_.in (), dist, stock_name);
+      PortableServer::ServantBase_var owner_transfer (broker);
       this->broker_ = broker->_this ();
     }
 

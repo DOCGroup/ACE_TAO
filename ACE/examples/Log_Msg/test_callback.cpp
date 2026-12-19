@@ -12,9 +12,8 @@
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Callback.h"
 #include "ace/Log_Record.h"
+#include <cstdio>
 #include <memory>
-#include "ace/OS_NS_stdio.h"
-
 
 /**
  * @class Logger
@@ -30,28 +29,29 @@ public:
   Logger &operator= (Logger &&) = delete;
   // Constructor sets whether we're testing "recursive" callback
   // logging!
-  Logger (int be_recursive = 1);
+  explicit Logger (bool be_recursive = true);
 
   /// Logging callback hook.
   void log (ACE_Log_Record &log_record) override;
 
-  void verbose (int be_verbose);
+  void verbose (bool be_verbose);
 
 private:
   /// Flag for testing verbose logging.
-  int verbose_logging_;
+  bool verbose_logging_ {};
 
   /// Flag for testing recursive callback logging.
-  int recursive_;
+  bool recursive_;
+
 };
 
 void
-Logger::verbose (int be_verbose)
+Logger::verbose (bool be_verbose)
 {
   this->verbose_logging_ = be_verbose;
 }
 
-Logger::Logger (int be_recursive)
+Logger::Logger (bool be_recursive)
   : recursive_ (be_recursive)
 {
 }
@@ -59,12 +59,12 @@ Logger::Logger (int be_recursive)
 void
 Logger::log (ACE_Log_Record &log_record)
 {
-  int use_log_msg = 0;
+  bool use_log_msg = false;
 
   if (this->recursive_)
     {
-      this->recursive_ = 0;
-      use_log_msg = 1;
+      this->recursive_ = false;
+      use_log_msg = true;
     }
 
   if (!this->verbose_logging_)
@@ -77,8 +77,8 @@ Logger::log (ACE_Log_Record &log_record)
         }
       else
         {
-          ACE_OS::printf ("Recursive Logger callback = %s",
-                          ACE_TEXT_ALWAYS_CHAR (log_record.msg_data ()));
+          std::printf ("Recursive Logger callback = %s",
+                       ACE_TEXT_ALWAYS_CHAR (log_record.msg_data ()));
         }
     }
   else
@@ -98,8 +98,8 @@ Logger::log (ACE_Log_Record &log_record)
             }
           else
             {
-              ACE_OS::printf ("Recursive Logger callback = %s",
-                              ACE_TEXT_ALWAYS_CHAR (verbose_msg));
+              std::printf ("Recursive Logger callback = %s",
+                           ACE_TEXT_ALWAYS_CHAR (verbose_msg));
             }
         }
     }
@@ -107,7 +107,7 @@ Logger::log (ACE_Log_Record &log_record)
   // Cleanup on the way out.
   if (use_log_msg)
   {
-    this->recursive_ = 1;
+    this->recursive_ = true;
   }
 }
 
@@ -133,7 +133,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Create a callback object and make it "verbose".
   Logger logger;
-  logger.verbose (1);
+  logger.verbose (true);
 
   // Set the callback object.
   ACE_LOG_MSG->msg_callback (std::addressof (logger));
@@ -156,7 +156,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG,
               "(%t) sixth message\n"));
 
-  logger.verbose (0);
+  logger.verbose (false);
 
   // This message should show up via the Logger callback (not
   // verbosely).

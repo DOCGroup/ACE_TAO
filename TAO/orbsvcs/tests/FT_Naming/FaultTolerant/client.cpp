@@ -6,7 +6,6 @@
  */
 
 #include "TestC.h"
-#include <cstring>
 #include "test_objectS.h"
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/FT_NamingManagerC.h"
@@ -18,6 +17,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "orbsvcs/Naming/FaultTolerant/nsgroup_svc.h"
 
+#include <cstring>
 #include <iostream>
 
 #if defined (_MSC_VER)
@@ -136,24 +136,25 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int c_depth   = 4;
   int o_breadth = 4;
 
+  // These IOR arguments borrow their storage from argv.
   ACE_TCHAR *ns1ref {};
   ACE_TCHAR *ns2ref {};
 
   ACE_TCHAR *nm1ref {};
   ACE_TCHAR *nm2ref {};
 
-  typedef enum {
+  enum fault_tolerant_test {
     TT_FAILOVER,
     TT_PERSISTENCE,
     TT_EQUIVALENCE
-  } fault_tolerant_test;
+  };
   fault_tolerant_test test_type = TT_FAILOVER;
 
-  typedef enum {
+  enum fault_tolerant_test_phase {
     TT_INIT,
     TT_CREATE,
     TT_VALIDATE
-  } fault_tolerant_test_phase;
+  };
   fault_tolerant_test_phase test_phase = TT_INIT;
 
   //////////////////////////////////////////////////////////////////////////////
@@ -193,58 +194,59 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     get_opts.long_option (ACE_TEXT ("validate"), ACE_Get_Opt::NO_ARG);
 
     while ((c = get_opts ()) != -1)
-      switch (c)
-        {
-        case 'b':
-          i = ACE_OS::atoi(get_opts.opt_arg ());
-          if (i<2)
+  {
+        switch (c)
           {
-            ACE_ERROR((LM_ERROR,
-                       ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
-            ACE_OS::exit(RC_ERROR);
-          }
-          c_breadth = i;
-          break;
-        case 'd':
-          i = ACE_OS::atoi(get_opts.opt_arg ());
-          if (i<2)
-          {
-            ACE_ERROR((LM_ERROR,
-                       ACE_TEXT ("Invalid depth, must be 2 or more\n")));
-            ACE_OS::exit(RC_ERROR);
-          }
-          c_depth = i;
-          break;
-        case 'o':
-          i = ACE_OS::atoi(get_opts.opt_arg ());
-          if (i<2)
-          {
-            ACE_ERROR((LM_ERROR,
-                       ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
-            ACE_OS::exit(RC_ERROR);
-          }
-          o_breadth = i;
-          break;
-        case 'p':
-          ns1ref = get_opts.opt_arg ();
-          break;
-        case 'q':
-          ns2ref = get_opts.opt_arg ();
-          break;
-        case 'r':
-          nm1ref = get_opts.opt_arg ();
-          break;
-        case 's':
-          nm2ref = get_opts.opt_arg ();
-          break;
-        case 0:   // A long option was found
-          {
-            ACE_TCHAR const *long_option = get_opts.long_option ();
-            if (ACE_OS::strcmp (long_option,
-                                ACE_TEXT ("failover")) == 0)
-              {
-                test_type = TT_FAILOVER;
-              }
+          case 'b':
+            i = ACE_OS::atoi(get_opts.opt_arg ());
+            if (i<2)
+            {
+              ACE_ERROR((LM_ERROR,
+                         ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
+              ACE_OS::exit(RC_ERROR);
+            }
+            c_breadth = i;
+            break;
+          case 'd':
+            i = ACE_OS::atoi(get_opts.opt_arg ());
+            if (i<2)
+            {
+              ACE_ERROR((LM_ERROR,
+                         ACE_TEXT ("Invalid depth, must be 2 or more\n")));
+              ACE_OS::exit(RC_ERROR);
+            }
+            c_depth = i;
+            break;
+          case 'o':
+            i = ACE_OS::atoi(get_opts.opt_arg ());
+            if (i<2)
+            {
+              ACE_ERROR((LM_ERROR,
+                         ACE_TEXT ("Invalid breadth, must be 2 or more\n")));
+              ACE_OS::exit(RC_ERROR);
+            }
+            o_breadth = i;
+            break;
+          case 'p':
+            ns1ref = get_opts.opt_arg ();
+            break;
+          case 'q':
+            ns2ref = get_opts.opt_arg ();
+            break;
+          case 'r':
+            nm1ref = get_opts.opt_arg ();
+            break;
+          case 's':
+            nm2ref = get_opts.opt_arg ();
+            break;
+          case 0:   // A long option was found
+            {
+              ACE_TCHAR const *long_option = get_opts.long_option ();
+              if (ACE_OS::strcmp (long_option,
+                                  ACE_TEXT ("failover")) == 0)
+                {
+                  test_type = TT_FAILOVER;
+                }
             else if (ACE_OS::strcmp (long_option,
                                        ACE_TEXT ("persistence")) == 0)
                 {
@@ -268,19 +270,20 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             }
             break;
 
-        default:
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("Argument %c \n usage:  %s")
-                             ACE_TEXT (" [-b <breadth of context tree>]")
-                             ACE_TEXT (" [-d <depth of context tree>]")
-                             ACE_TEXT (" [-o <breadth of object tree>]")
-                             ACE_TEXT (" -p <ior of first name server>")
-                             ACE_TEXT (" -q <ior of second name server>")
-                             ACE_TEXT (" -r <ior of first naming server>")
-                             ACE_TEXT (" -s <ior of second naming server>")
-                             ACE_TEXT ("\n")),
-                             RC_ERROR);
-        }
+          default:
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Argument %c \n usage:  %s")
+                               ACE_TEXT (" [-b <breadth of context tree>]")
+                               ACE_TEXT (" [-d <depth of context tree>]")
+                               ACE_TEXT (" [-o <breadth of object tree>]")
+                               ACE_TEXT (" -p <ior of first name server>")
+                               ACE_TEXT (" -q <ior of second name server>")
+                               ACE_TEXT (" -r <ior of first naming server>")
+                               ACE_TEXT (" -s <ior of second naming server>")
+                               ACE_TEXT ("\n")),
+                               RC_ERROR);
+          }
+  }
 
     switch(test_type) {
       case TT_FAILOVER:
@@ -523,7 +526,7 @@ do_failover_name_test (
     level1_context = root_context_1->bind_new_context (level1);
     ACE_OS::thr_yield ();
 
-    for (i=0; i<o_breadth; i++)
+    for (i=0; i<o_breadth; ++i)
     {
       // Instantiate a dummy object and bind it under the new context.
       My_Test_Object *impl1 = new My_Test_Object (i+1);
@@ -584,7 +587,7 @@ do_failover_name_test (
   try
   {
     CosNaming::NamingContext_var next_context = root_context_1;
-    for (i=0; i<c_depth; i++)
+    for (i=0; i<c_depth; ++i)
     {
       // Bind level1 context under root.
       CosNaming::Name deep;
@@ -608,7 +611,7 @@ do_failover_name_test (
   // Create a wide context tree
   try
   {
-    for (i=0; i<c_breadth; i++)
+    for (i=0; i<c_breadth; ++i)
     {
       // Bind all level of context under root.
       CosNaming::Name wide;
@@ -696,8 +699,11 @@ do_failover_name_test (
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR (( LM_ERROR,
-                       ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          {
+            // Was found on the retry
+            ACE_ERROR (( LM_ERROR,
+                         ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          }
       }
 
     // Remove the second to last context from the wide root Naming Context
@@ -728,7 +734,7 @@ do_failover_name_test (
     deep.length (c_depth);
 
     char deep_name[16];
-    for (i=0; i<c_depth; i++)
+    for (i=0; i<c_depth; ++i)
     {
       ACE_OS::sprintf (deep_name, "deep_%d", i);
       deep[i].id = CORBA::string_dup (deep_name);
@@ -773,8 +779,11 @@ do_failover_name_test (
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR (( LM_ERROR,
-                       ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          {
+            // Was found on the retry
+            ACE_ERROR (( LM_ERROR,
+                         ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          }
       }
   }
   catch (CORBA::Exception const & ex)
@@ -911,7 +920,7 @@ do_failover_name_test (
     CosNaming::Name deep;
     deep.length (c_depth);
     char deep_name[16];
-    for (i=0; i<c_depth; i++)
+    for (i=0; i<c_depth; ++i)
     {
       ACE_OS::sprintf (deep_name, "deep_%d", i);
       deep[i].id = CORBA::string_dup (deep_name);
@@ -942,7 +951,7 @@ do_failover_name_test (
     CosNaming::Name deep;
     deep.length (c_depth-1);
     char deep_name[16];
-    for (i=0; i<c_depth-1; i++)
+    for (i=0; i<c_depth-1; ++i)
     {
       ACE_OS::sprintf (deep_name, "deep_%d", i);
       deep[i].id = CORBA::string_dup (deep_name);
@@ -1146,7 +1155,7 @@ do_persistence_name_test (
       ACE_OS::thr_yield ();
     }
 
-    for (i=0; i<o_breadth; i++)
+    for (i=0; i<o_breadth; ++i)
     {
       // Instantiate a dummy object and bind it under the new context.
       My_Test_Object *impl1 = new My_Test_Object (i+1);
@@ -1204,7 +1213,7 @@ do_persistence_name_test (
     try
     {
       CosNaming::NamingContext_var next_context = root_context_1;
-      for (i=0; i<c_depth; i++)
+      for (i=0; i<c_depth; ++i)
       {
         // Bind level1 context under root.
         CosNaming::Name deep;
@@ -1229,7 +1238,7 @@ do_persistence_name_test (
   // Create a wide context tree
   try
   {
-    for (i=0; i<c_breadth; i++)
+    for (i=0; i<c_breadth; ++i)
     {
       // Bind all level of context under root.
       CosNaming::Name wide;
@@ -1550,7 +1559,7 @@ do_persistence_objectgroup_test (
             if (locations->length () != num_locations)
               {
                 ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("ERROR: Expected %d members but got %d ")
+                            ACE_TEXT ("ERROR: Expected %u members but got %u ")
                             ACE_TEXT ("instead\n"),
                             num_locations, locations->length ()));
               }
@@ -1725,7 +1734,7 @@ do_equivalence_name_test (
     level1_context = root_context_1->bind_new_context (level1);
     ACE_OS::thr_yield ();
 
-    for (i=0; i<o_breadth; i++)
+    for (i=0; i<o_breadth; ++i)
     {
       // Instantiate a dummy object and bind it under the new context.
       My_Test_Object *impl1 = new My_Test_Object (i+1);
@@ -1744,7 +1753,7 @@ do_equivalence_name_test (
       try {
         CORBA::Object_var obj1_on_replica = root_context_2->resolve (level1);
       }
-      catch (CosNaming::NamingContext::NotFound const &)
+      catch (CosNaming::NamingContext::NotFound const & )
         {
           ACE_DEBUG ((LM_INFO,
                       "INFO: Unable to resolve object from replica. "
@@ -1781,7 +1790,7 @@ do_equivalence_name_test (
   try
   {
     CosNaming::NamingContext_var next_context = root_context_1;
-    for (i=0; i<c_depth; i++)
+    for (i=0; i<c_depth; ++i)
     {
       // Bind level1 context under root.
       CosNaming::Name deep;
@@ -1805,7 +1814,7 @@ do_equivalence_name_test (
   // Create a wide context tree
   try
   {
-    for (i=0; i<c_breadth; i++)
+    for (i=0; i<c_breadth; ++i)
     {
       // Bind all level of context under root.
       CosNaming::Name wide;
@@ -1899,8 +1908,11 @@ do_equivalence_name_test (
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          {
+            // Was found on the retry
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          }
       }
 
     // Remove the second to last context from the wide root Naming Context
@@ -1930,7 +1942,7 @@ do_equivalence_name_test (
     CosNaming::Name deep;
     deep.length (c_depth);
     char deep_name[16];
-    for (i=0; i<c_depth; i++)
+    for (i=0; i<c_depth; ++i)
     {
       ACE_OS::sprintf (deep_name, "deep_%d", i);
       deep[i].id = CORBA::string_dup (deep_name);
@@ -1972,8 +1984,11 @@ do_equivalence_name_test (
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR (( LM_ERROR,
-                       ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          {
+            // Was found on the retry
+            ACE_ERROR (( LM_ERROR,
+                         ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          }
       }
   }
   catch (CORBA::Exception const & ex)
@@ -2115,7 +2130,7 @@ do_equivalence_name_test (
     CosNaming::Name deep;
     deep.length (c_depth);
     char deep_name[16];
-    for (i=0; i<c_depth; i++)
+    for (i=0; i<c_depth; ++i)
     {
       ACE_OS::sprintf (deep_name, "deep_%d", i);
       deep[i].id = CORBA::string_dup (deep_name);
@@ -2146,7 +2161,7 @@ do_equivalence_name_test (
     CosNaming::Name deep;
     deep.length (c_depth-1);
     char deep_name[16];
-    for (i=0; i<c_depth-1; i++)
+    for (i=0; i<c_depth-1; ++i)
     {
       ACE_OS::sprintf (deep_name, "deep_%d", i);
       deep[i].id = CORBA::string_dup (deep_name);

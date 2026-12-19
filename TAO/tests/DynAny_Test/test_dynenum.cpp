@@ -5,31 +5,22 @@
  */
 
 #include "test_dynenum.h"
-#include <cstring>
 #include "da_testsC.h"
 #include "data.h"
 #include "tao/DynamicAny/DynamicAny.h"
 #include "analyzer.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
-Test_DynEnum::Test_DynEnum (CORBA::ORB_var orb, int debug)
+Test_DynEnum::Test_DynEnum (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
-    test_name_ (CORBA::string_dup ("test_dynenum")),
-    error_count_ (0),
     debug_ (debug)
 {
-}
-
-Test_DynEnum::~Test_DynEnum ()
-{
-  CORBA::string_free (this->test_name_);
-  this->test_name_ = 0;
 }
 
 char const*
 Test_DynEnum::test_name () const
 {
-  return this->test_name_;
+  return "test_dynenum";
 }
 
 int
@@ -75,7 +66,7 @@ Test_DynEnum::run_test ()
 
         de1->set_as_string ("TE_FIRST");
 
-        CORBA::ULong ul_out1 =
+        CORBA::ULong const ul_out1 =
           de1->get_as_ulong ();
 
         analyzer.analyze(de1.in());
@@ -150,7 +141,7 @@ Test_DynEnum::run_test ()
         ACE_DEBUG ((LM_DEBUG,
                   "testing: equal\n"));
 
-        CORBA::Boolean equal =
+        CORBA::Boolean const equal =
           de1->equal (de2.in ());
 
         if (equal)

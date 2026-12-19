@@ -13,6 +13,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Select_Reactor.h"
+
 #include <memory>
 
 // Just need a simple exception class.
@@ -56,7 +57,9 @@ My_Handler::handle_input (ACE_HANDLE)
               ACE_TEXT ("Activity occurred on handle %H!\n"),
               ACE_SOCK_Dgram::get_handle ()));
 
-  ssize_t const n = ACE_SOCK_Dgram::recv (buf, sizeof buf, from_addr);
+  ssize_t const n = ACE_SOCK_Dgram::recv (buf,
+                                    sizeof buf,
+                                    from_addr);
   if (n == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -108,10 +111,12 @@ worker (void*)
   ACE_Reactor::instance ()->owner (ACE_OS::thr_self ());
 
   for (;;)
-    if (ACE_Reactor::instance ()->handle_events () == -1)
       {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) exception return\n")));
-        break;
+        if (ACE_Reactor::instance ()->handle_events () == -1)
+          {
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (%t) exception return\n")));
+            break;
+          }
       }
 
   return ACE_THR_FUNC_RETURN_NULL;
@@ -151,7 +156,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       }
 
 #if defined (ACE_HAS_THREADS)
-    thr_mgr->spawn (ACE_THR_FUNC (worker));
+    thr_mgr->spawn (worker);
 #else
     // Need to figure out how to implement this test.
     ACE_ERROR ((LM_INFO,
@@ -160,7 +165,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
     ACE_SOCK_Dgram dgram (ACE_sap_any_cast (ACE_INET_Addr &), PF_INET);
 
-    for (size_t i = 0; i < ACE_MAX_ITERATIONS; i++)
+    for (size_t i = 0; i < ACE_MAX_ITERATIONS; ++i)
       {
         dgram.send (ACE_TEXT ("Hello"),
                     sizeof (ACE_TEXT ("Hello")),

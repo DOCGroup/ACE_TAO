@@ -15,17 +15,26 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::isprime (size_t number) const
 {
   size_t d = 3;
 
-  if (number <= 2) return (number == 2);
+  if (number <= 2)
+    {
+      return number == 2;
+    }
 
-  if (number % 2 == 0) return 0;
+  if (number % 2 == 0)
+    {
+      return false;
+    }
 
   while (d <= number/d)
     {
-      if (number % d == 0) return 0;
+      if (number % d == 0)
+        {
+          return false;
+        }
       d += 2;
     }
 
-  return 1;
+  return true;
 }
 
 template <class EXT_ID, class HASH_FUNC, class EQ_FUNC> int
@@ -49,7 +58,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::JAWS_Cache_Hash (ACE_Allocator *alloc
     hashtable_ {}
 {
   while (!this->isprime (size))
-    size++;
+    ++size;
 
   this->size_ = size;
 
@@ -65,7 +74,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::JAWS_Cache_Hash (ACE_Allocator *alloc
 
   if (this->hashtable_)
     {
-      for (size_t i = 0; i < this->size_; i++)
+      for (size_t i = 0; i < this->size_; ++i)
         this->hashtable_[i] = nullptr;
     }
   else
@@ -80,7 +89,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::~JAWS_Cache_Hash ()
 {
   if (this->hashtable_)
     {
-      for (size_t i = 0; i < this->size_; i++)
+      for (size_t i = 0; i < this->size_; ++i)
         {
           if (this->hashtable_[i])
             {
@@ -90,9 +99,6 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::~JAWS_Cache_Hash ()
                                      EXT_ID,
                                      JAWS_Cache_Object *,
                                      EQ_FUNC);
-
-
-
 
               this->hashtable_[i] = nullptr;
             }

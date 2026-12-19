@@ -10,8 +10,7 @@ class BasicTask : public ACE_Task<ACE_MT_SYNCH>
 public:
   using inherited = ACE_Task<ACE_MT_SYNCH>;
 
-  BasicTask () : inherited()
-  { }
+  BasicTask () = default;
 
   int open (void * = nullptr) override
   {
@@ -36,7 +35,7 @@ public:
   // Listing 1020 code/ch18
   int svc () override
   {
-    for (ACE_Message_Block *message = 0; ; )
+    for (ACE_Message_Block *message {}; ; )
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("BasicTask::svc() - ")

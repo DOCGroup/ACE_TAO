@@ -9,7 +9,7 @@ class MessageImpl : public virtual OBV_Message,
                     public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  MessageImpl();
+  MessageImpl () = default;
 
   MessageImpl (char const *address, char const *user, char const *subject, char const *txt);
 
@@ -27,28 +27,35 @@ public:
   ::CORBA::ValueBase *_copy_value () override;
 
   ::Message::AddrList *getAddresses () override;
-  void addAddress(char const*) override;
+  void addAddress (char const *address) override;
 
   char *user () override;
-  void user(char const*) override;
+  void user (char const *value) override;
 
   char *subject () override;
-  void subject(char const*) override;
+  void subject (char const *value) override;
 
   char *text () override;
-  void text(char const*) override;
+  void text (char const *value) override;
 
   void print () override;
 
 protected:
-  ~MessageImpl() override;
+  ~MessageImpl () override = default;
 };
 
 class MessageFactory
   : public virtual CORBA::ValueFactoryBase
 {
 public:
+  MessageFactory () = default;
+
   static void register_new_factory (CORBA::ORB &orb);
+
+  MessageFactory (MessageFactory const &) = delete;
+  MessageFactory (MessageFactory &&) = delete;
+  MessageFactory &operator= (MessageFactory const &) = delete;
+  MessageFactory &operator= (MessageFactory &&) = delete;
 
 private:
   CORBA::ValueBase *create_for_unmarshal () override;

@@ -38,17 +38,18 @@ namespace TAO
     XtResource_Factory &operator= (XtResource_Factory const &) = delete;
     XtResource_Factory (XtResource_Factory &&) = delete;
     XtResource_Factory &operator= (XtResource_Factory &&) = delete;
-    XtResource_Factory (XtAppContext context);
+    explicit XtResource_Factory (XtAppContext context);
 
+  protected:
     /// Create or obtain current reactor implementation
     ACE_Reactor_Impl *reactor_impl () override;
 
   private:
-    /// Reactor created by this factory.
+    /// Non-owning cache; ACE_Reactor owns the implementation after wrapping it.
     ACE_XtReactor *reactor_impl_ {};
 
     /// Xt context for XtReactor
-    XtAppContext  context_;
+    XtAppContext const context_;
 
     /// for internal locking
     TAO_SYNCH_MUTEX lock_;

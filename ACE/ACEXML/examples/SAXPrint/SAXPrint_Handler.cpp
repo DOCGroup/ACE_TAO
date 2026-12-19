@@ -1,5 +1,4 @@
 #include "SAXPrint_Handler.h"
-#include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 
 #if !defined (__ACEXML_INLINE__)
@@ -7,13 +6,8 @@
 #endif /* __ACEXML_INLINE__ */
 
 ACEXML_SAXPrint_Handler::ACEXML_SAXPrint_Handler (ACEXML_Char const *filename)
-  : indent_ (0),  fileName_(ACE::strnew (filename)), locator_ (0)
+  : file_name_ (filename == nullptr ? ACE_TEXT ("") : filename)
 {
-}
-
-ACEXML_SAXPrint_Handler::~ACEXML_SAXPrint_Handler ()
-{
-  delete [] this->fileName_;
 }
 
 void
@@ -105,11 +99,13 @@ ACEXML_SAXPrint_Handler::startElement (ACEXML_Char const *,
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("<%s"),
               qName));
   if (alist != nullptr)
-    for (size_t i = 0; i < alist->getLength (); ++i)
       {
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT (" %s = \"%s\""),
-                    alist->getQName (i), alist->getValue (i)));
+        for (size_t i = 0; i < alist->getLength (); ++i)
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                        ACE_TEXT (" %s = \"%s\""),
+                        alist->getQName (i), alist->getValue (i)));
+          }
       }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT (">")));
   this->inc_indent ();
@@ -162,7 +158,7 @@ void
 ACEXML_SAXPrint_Handler::error (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();
@@ -172,7 +168,7 @@ void
 ACEXML_SAXPrint_Handler::fatalError (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();
@@ -182,7 +178,7 @@ void
 ACEXML_SAXPrint_Handler::warning (ACEXML_SAXParseException &ex)
 {
   ACE_DEBUG ((LM_DEBUG, "%s: line: %d col: %d ",
-              (this->locator_->getSystemId() == nullptr ? this->fileName_ : this->locator_->getSystemId()),
+              (this->locator_->getSystemId() == nullptr ? this->file_name_.c_str () : this->locator_->getSystemId ()),
               this->locator_->getLineNumber(),
               this->locator_->getColumnNumber()));
   ex.print();

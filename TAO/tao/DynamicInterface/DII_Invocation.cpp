@@ -1,5 +1,4 @@
 #include "tao/AnyTypeCode/TypeCode.h"
-#include <cstring>
 #include "tao/AnyTypeCode/DynamicC.h"
 
 #include "tao/DynamicInterface/DII_Invocation.h"
@@ -17,7 +16,7 @@
 #include "tao/ORB_Constants.h"
 #include "tao/SystemException.h"
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 #if TAO_HAS_INTERCEPTORS == 1
 # include "tao/PI/RequestInfo_Util.h"
@@ -99,13 +98,13 @@ namespace TAO
         throw ::CORBA::MARSHAL (TAO::VMCID, CORBA::COMPLETED_YES);
       }
 
-    for (CORBA::ULong i = 0;
+    for (CORBA::ULong i {};
          this->excp_list_ != nullptr && i < this->excp_list_->count ();
-         i++)
+         ++i)
       {
           CORBA::TypeCode_var const tc = this->excp_list_->item (i);
 
-          char const* const xid = tc->id ();
+          char const * const xid = tc->id ();
 
           if (std::strcmp (buf.in (), xid) != 0)
             {

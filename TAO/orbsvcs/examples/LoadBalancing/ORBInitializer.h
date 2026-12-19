@@ -38,7 +38,9 @@ class ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
-  ORBInitializer ();
+  ORBInitializer () = default;
+  ~ORBInitializer () override = default;
+
   ORBInitializer (ORBInitializer const &) = delete;
   ORBInitializer (ORBInitializer &&) = delete;
   ORBInitializer &operator= (ORBInitializer const &) = delete;
@@ -50,11 +52,11 @@ public:
    * Methods required by the PortableInterceptor::ORBInitializer
    * interface.
    */
-  //@{
+  /// @{
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-  //@}
+  /// @}
 
   /// Return a reference to the LoadAlert object.
   TAO_LB_LoadAlert & load_alert ();
@@ -70,7 +72,7 @@ private:
    */
   TAO_LB_LoadAlert load_alert_;
 
-  ServerRequestInterceptor * interceptor_ {};
+  ServerRequestInterceptor *interceptor_ {};
 };
 
 #if defined(_MSC_VER)

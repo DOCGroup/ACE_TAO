@@ -84,7 +84,7 @@ namespace ACE_Utils
 
 #ifndef ACE_LACKS_SSCANF
     /// Constructs a UUID from a string representation.
-    UUID (ACE_CString const& uuidString);
+    explicit UUID (ACE_CString const& uuidString);
 #endif
 
     UUID (UUID const &right);
@@ -140,9 +140,6 @@ namespace ACE_Utils
     ACE_ALLOC_HOOK_DECLARE;
 
   private:
-    /// Initialize the UUID
-    void init ();
-
     /**
      * Helper method to convert from a string UUID.
      *
@@ -172,7 +169,7 @@ namespace ACE_Utils
 
       /// MAC-address within the UUID.
       UUID_Node node_;
-    } uuid_;
+    } uuid_ {};
 
     ACE_CString thr_id_;
     ACE_CString pid_;
@@ -220,7 +217,7 @@ namespace ACE_Utils
     /// Get the lock used to protect UUID state.
     ACE_SYNCH_MUTEX* lock ();
 
-    /// Set a new locking strategy and return the old one.
+    /// Replace the lock. When @a release_lock is true, the generator owns it.
     void lock (ACE_SYNCH_MUTEX* lock, bool release_lock);
 
   private:
@@ -254,9 +251,11 @@ namespace ACE_Utils
     /// The UUID generator persistent state.
     UUID_State uuid_state_ {};
 
-    ACE_SYNCH_MUTEX* lock_ {};
+    /// Owns the default lock or a lock transferred through the setter.
+    std::unique_ptr<ACE_SYNCH_MUTEX> owned_lock_ {};
 
-    bool destroy_lock_;
+    /// Views the active lock, which may be borrowed.
+    ACE_SYNCH_MUTEX* lock_ {};
 
     /// Initialization state of the generator.
     bool is_init_ {};

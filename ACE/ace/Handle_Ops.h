@@ -33,7 +33,7 @@ namespace ACE
     ACE_TCHAR const *name,
     int flags,
     int perms,
-    LPSECURITY_ATTRIBUTES sa = 0);
+    LPSECURITY_ATTRIBUTES sa = {});
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

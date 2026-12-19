@@ -18,7 +18,7 @@ public:
     : completer_ (completer)
     , act_ (act)
     , interval_ (interval)
-    , expired_ (0)
+    , expired_ (false)
   {
   }
 
@@ -32,7 +32,7 @@ private:
   JAWS_Event_Completer *completer_;
   void *act_;
   const int interval_;
-  int expired_;
+  bool expired_;
 };
 
 #endif /* JAWS_TIMER_HELPERS_H */

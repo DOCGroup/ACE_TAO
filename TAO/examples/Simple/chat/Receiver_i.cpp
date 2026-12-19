@@ -6,15 +6,6 @@
 
 #include "Receiver_i.h"
 
-Receiver_i::Receiver_i ()
-  : orb_ (0)
-{
-}
-
-Receiver_i::~Receiver_i ()
-{
-}
-
 void
 Receiver_i::message (char const *msg)
 {

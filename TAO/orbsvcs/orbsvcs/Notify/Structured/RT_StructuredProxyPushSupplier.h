@@ -27,7 +27,13 @@ class TAO_RT_Notify_Export TAO_Notify_RT_StructuredProxyPushSupplier :
 {
 public:
   TAO_Notify_RT_StructuredProxyPushSupplier ();
-  ~TAO_Notify_RT_StructuredProxyPushSupplier () override;
+
+  ~TAO_Notify_RT_StructuredProxyPushSupplier () override = default;
+
+  TAO_Notify_RT_StructuredProxyPushSupplier (TAO_Notify_RT_StructuredProxyPushSupplier const &) = delete;
+  TAO_Notify_RT_StructuredProxyPushSupplier (TAO_Notify_RT_StructuredProxyPushSupplier &&) = delete;
+  TAO_Notify_RT_StructuredProxyPushSupplier &operator= (TAO_Notify_RT_StructuredProxyPushSupplier const &) = delete;
+  TAO_Notify_RT_StructuredProxyPushSupplier &operator= (TAO_Notify_RT_StructuredProxyPushSupplier &&) = delete;
 
   /// Activate this object and obtain the Event_Forwarder interface.
   CORBA::Object_ptr activate (PortableServer::Servant servant) override;

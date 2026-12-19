@@ -1,18 +1,10 @@
 #include "Consumer_Handler.h"
 #include "tao/ORB_Core.h"
 
-Consumer_Handler::Consumer_Handler ()
-  : receiver_ (0),
-    notifier_ (0),
-    shutdowncallback (0)
-{
-  // No-Op.
-}
-
 int
 Consumer_Handler::init (int argc,
                         ACE_TCHAR *argv[],
-                        ShutdownCallback *_shutdowncallback)
+                        ShutdownCallback *shutdown_callback)
 {
   char const *filtering_criteria = "";
 
@@ -41,10 +33,10 @@ Consumer_Handler::init (int argc,
       poa_manager->activate ();
 
       // Save the Shutdown callback.
-      this->shutdowncallback = _shutdowncallback;
+      this->shutdowncallback_ = shutdown_callback;
       // Set the ShutdownCallback callback object
       // in the Consumer object implementation.
-      this->receiver_i_.set (_shutdowncallback);
+      this->receiver_i_.set (shutdown_callback);
 
       // Start the servant.
       this->receiver_ =
@@ -115,9 +107,9 @@ Consumer_Handler::close ()
 void
 Consumer_Handler::shutdown ()
 {
-  ACE_ASSERT (this->shutdowncallback != 0);
+  ACE_ASSERT (this->shutdowncallback_ != nullptr);
 
-  this->shutdowncallback->close ();
+  this->shutdowncallback_->close ();
 }
 
 int
@@ -138,7 +130,7 @@ Consumer_Handler::run ()
 }
 
 ACE_Reactor *
-Consumer_Handler::reactor()
+Consumer_Handler::reactor () const
 {
   // @@ Please see if there's a way to get to the Reactor without
   // using the TAO_ORB_Core_instance().
@@ -146,13 +138,13 @@ Consumer_Handler::reactor()
 }
 
 Event_Comm::Consumer_ptr
-Consumer_Handler::receiver ()
+Consumer_Handler::receiver () const
 {
   return this->receiver_.in ();
 }
 
 Event_Comm::Notifier_ptr
-Consumer_Handler::notifier ()
+Consumer_Handler::notifier () const
 {
   return this->notifier_.in ();
 }

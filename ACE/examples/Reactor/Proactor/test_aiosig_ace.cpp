@@ -30,6 +30,8 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Asynch_IO.h" // for ACE_INFINITE
+#include "ace/Time_Value.h"
+
 #include <memory>
 
 static ACE_HANDLE file_handle = ACE_INVALID_HANDLE;
@@ -53,7 +55,7 @@ setup_signal_delivery ()
 {
   // Mask all the signals.
 
-  sigset_t full_set;
+  sigset_t const full_set;
 
   // Get full set.
   if (ACE_OS::sigfillset (&full_set) != 0)
@@ -132,14 +134,16 @@ issue_aio_calls ()
   aiocb1.aio_reqprio = 0;
   aiocb1.aio_sigevent.sigev_notify = SIGEV_SIGNAL;
   aiocb1.aio_sigevent.sigev_signo = SIGRTMIN;
-  aiocb1.aio_sigevent.sigev_value.sival_ptr = (void *) &aiocb1;
+  aiocb1.aio_sigevent.sigev_value.sival_ptr = &aiocb1;
 
   // Fire off the aio read.
   if (aio_read (&aiocb1) == -1)
-    // Queueing failed.
-    ACE_ERROR_RETURN ((LM_ERROR, "Error: %p\n",
-                       "Asynch_Read_Stream: aio_read queueing failed"),
-                      -1);
+    {
+      // Queueing failed.
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: %p\n",
+                         "Asynch_Read_Stream: aio_read queueing failed"),
+                        -1);
+    }
 
   // Setup AIOCB.
   aiocb2.aio_fildes = file_handle;
@@ -149,14 +153,16 @@ issue_aio_calls ()
   aiocb2.aio_reqprio = 0;
   aiocb2.aio_sigevent.sigev_notify = SIGEV_SIGNAL;
   aiocb2.aio_sigevent.sigev_signo = SIGRTMIN;
-  aiocb2.aio_sigevent.sigev_value.sival_ptr = (void *) &aiocb2;
+  aiocb2.aio_sigevent.sigev_value.sival_ptr = &aiocb2;
 
   // Fire off the aio read.
   if (aio_read (&aiocb2) == -1)
-    // Queueing failed.
-    ACE_ERROR_RETURN ((LM_ERROR, "Error: %p\n",
-                       "Asynch_Read_Stream: aio_read queueing failed"),
-                      -1);
+    {
+      // Queueing failed.
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: %p\n",
+                         "Asynch_Read_Stream: aio_read queueing failed"),
+                        -1);
+    }
 
   // Setup sigval.
   aiocb3.aio_fildes = ACE_INVALID_HANDLE;
@@ -166,15 +172,17 @@ issue_aio_calls ()
   aiocb3.aio_reqprio = 0;
   aiocb3.aio_sigevent.sigev_notify = SIGEV_SIGNAL;
   aiocb3.aio_sigevent.sigev_signo = SIGRTMIN;
-  aiocb3.aio_sigevent.sigev_value.sival_ptr = (void *) &aiocb3;
+  aiocb3.aio_sigevent.sigev_value.sival_ptr = &aiocb3;
   sigval value;
-  value.sival_ptr = reinterpret_cast<void *> (&aiocb3);
+  value.sival_ptr = &aiocb3;
   // Queue this one for completion right now.
   if (sigqueue (ACE_OS::getpid (), SIGRTMIN, value) == -1)
-    // Queueing failed.
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Error: %p\n", "sigqueue"),
-                      -1);
+    {
+      // Queueing failed.
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Error: %p\n", "sigqueue"),
+                        -1);
+    }
 
   return 0;
 }
@@ -184,13 +192,9 @@ query_aio_completions ()
 {
   for (size_t number_of_compleions = 0;
        number_of_compleions < 3;
-       number_of_compleions ++)
+       ++number_of_compleions)
     {
-      // Wait for <milli_seconds> amount of time.  @@ Assigning
-      // <milli_seconds> to tv_sec.
-      timespec timeout;
-      timeout.tv_sec = ACE_INFINITE;
-      timeout.tv_nsec = 0;
+      ACE_Time_Value const timeout (ACE_INFINITE);
 
       // To get back the signal info.
       siginfo_t sig_info;
@@ -252,7 +256,7 @@ query_aio_completions ()
         }
 
       // Retrive the aiocb.
-      aiocb* aiocb_ptr = static_cast<aiocb *> (sig_info.si_value.sival_ptr);
+      aiocb *aiocb_ptr = static_cast<aiocb *> (sig_info.si_value.sival_ptr);
       if (aiocb_ptr == std::addressof (aiocb3))
         {
           ACE_ASSERT (sig_info.si_code == SI_QUEUE);
@@ -272,11 +276,13 @@ query_aio_completions ()
             }
 
           if (error_code != 0)
-            // Error occurred in the <aio_>call. Return the errno
-            // corresponding to that <aio_> call.
-            ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                               "An AIO call has failed"),
-                              error_code);
+            {
+              // Error occurred in the <aio_>call. Return the errno
+              // corresponding to that <aio_> call.
+              ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
+                                 "An AIO call has failed"),
+                                error_code);
+            }
 
           // No error occurred in the AIO operation.
           int const nbytes = aio_return (aiocb_ptr);

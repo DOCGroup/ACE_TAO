@@ -15,7 +15,7 @@ class Foo_A_Statistics;
 class CSD_TP_Foo_A_Export Foo_A_ClientEngine : public ClientEngine
 {
 public:
-  Foo_A_ClientEngine(Foo_A_ptr obj, unsigned  client_id = 0);
+  explicit Foo_A_ClientEngine(Foo_A_ptr obj, unsigned  client_id = 0);
   ~Foo_A_ClientEngine() override = default;
   Foo_A_ClientEngine (Foo_A_ClientEngine const &) = delete;
   Foo_A_ClientEngine (Foo_A_ClientEngine &&) = delete;

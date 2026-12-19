@@ -2,8 +2,6 @@
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/NotifyExtC.h"
-#include "ace/OS_NS_stdio.h"
-
 #include "Messenger_i.h"
 #include "StructuredEventSupplier_i.h"
 #include "Priorities.h"
@@ -39,7 +37,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   naming_context->rebind (name, ec.in ());
 
   CosNotifyChannelAdmin::AdminID adminid {};
-  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
+  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
     CosNotifyChannelAdmin::AND_OP;
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
@@ -50,8 +48,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   tpl_params.priority_model = NotifyExt::CLIENT_PROPAGATED;
   tpl_params.server_priority = DEFAULT_PRIORITY;
   tpl_params.stacksize = 0;
-  tpl_params.allow_borrowing = 0;
-  tpl_params.allow_request_buffering = 0;
+  tpl_params.allow_borrowing = false;
+  tpl_params.allow_request_buffering = false;
   tpl_params.max_buffered_requests = 0;
   tpl_params.max_request_buffer_size = 0;
   tpl_params.lanes.length (2);
@@ -80,17 +78,17 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
 
-  StructuredEventSupplier_i *servant =
+  PortableServer::Servant_var<StructuredEventSupplier_i> servant =
     new StructuredEventSupplier_i (orb_.in ());
 
   CORBA::Object_var poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_obj.in ());
-  PortableServer::POAManager_var mgr = poa->the_POAManager ();
+  PortableServer::POAManager_var manager = poa->the_POAManager ();
 
-  mgr->activate ();
-  PortableServer::ObjectId_var objectId = poa->activate_object (servant);
+  manager->activate ();
+  PortableServer::ObjectId_var object_id = poa->activate_object (servant.in ());
 
-  CORBA::Object_var supplier_obj = poa->id_to_reference (objectId.in ());
+  CORBA::Object_var supplier_obj = poa->id_to_reference (object_id.in ());
 
   CosNotifyComm::StructuredPushSupplier_var supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
@@ -98,24 +96,15 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   consumer_proxy_ =
     CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
 
-  consumer_proxy_->
-    connect_structured_push_supplier (supplier.in());
-}
-
-
-Messenger_i::~Messenger_i ()
-{
+  consumer_proxy_->connect_structured_push_supplier (supplier.in ());
 }
 
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
-  ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
-                 user_name, subject, message);
-  //cout << "Message from: " << user_name << endl;
-  //cout << "Subject:      " << subject << endl;
-  //cout << "Message:      " << message << endl;
+  std::cout << "Message from: " << user_name << "\n"
+            << "Subject:      " << subject << "\n"
+            << "Message:      " << message << std::endl;
 
-  // Event Definition
   CosNotification::StructuredEvent event {};
 
   event.header.fixed_header.event_type.domain_name =
@@ -133,9 +122,8 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
   event.filterable_data[2].name = CORBA::string_dup ("Message:");
   event.filterable_data[2].value <<= message;
 
-  std::cout << "pushing " << std::endl;
   current_->the_priority (HIGH_PRIORITY);
   consumer_proxy_->push_structured_event (event);
 
-  return 1;
+  return true;
 }

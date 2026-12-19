@@ -26,10 +26,10 @@
 
 
 #include "tao/PI_Server/ServerRequestInterceptorC.h"
-#include <cstring>
 #include "tao/CDR.h"
 #include "tao/ORB_Core.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 // TAO_IDL - Generated from
 // be\be_visitor_arg_traits.cpp:70
@@ -83,9 +83,8 @@ PortableInterceptor::ServerRequestInterceptor::~ServerRequestInterceptor ()
 
 PortableInterceptor::ServerRequestInterceptor_ptr
 PortableInterceptor::ServerRequestInterceptor::_narrow (
-    ::CORBA::Object_ptr _tao_objref
+    ::CORBA::Object_ptr _tao_objref)
 
-  )
 {
   return ServerRequestInterceptor::_duplicate (
       dynamic_cast<ServerRequestInterceptor_ptr> (_tao_objref)
@@ -94,9 +93,8 @@ PortableInterceptor::ServerRequestInterceptor::_narrow (
 
 PortableInterceptor::ServerRequestInterceptor_ptr
 PortableInterceptor::ServerRequestInterceptor::_unchecked_narrow (
-    ::CORBA::Object_ptr _tao_objref
+    ::CORBA::Object_ptr _tao_objref)
 
-  )
 {
   return ServerRequestInterceptor::_duplicate (
       dynamic_cast<ServerRequestInterceptor_ptr> (_tao_objref)
@@ -123,12 +121,10 @@ PortableInterceptor::ServerRequestInterceptor::_tao_release (ServerRequestInterc
 ::CORBA::Boolean
 PortableInterceptor::ServerRequestInterceptor::_is_a (char const *value)
 {
-  if (
-      !std::strcmp (value, "IDL:omg.org/PortableInterceptor/Interceptor:1.0") ||
-      !std::strcmp (value, "IDL:omg.org/PortableInterceptor/ServerRequestInterceptor:1.0") ||
-      !std::strcmp (value, "IDL:omg.org/CORBA/LocalObject:1.0") ||
-      !std::strcmp (value, "IDL:omg.org/CORBA/Object:1.0")
-    )
+  if (std::strcmp (value, "IDL:omg.org/PortableInterceptor/Interceptor:1.0") == 0 ||
+      std::strcmp (value, "IDL:omg.org/PortableInterceptor/ServerRequestInterceptor:1.0") == 0 ||
+      std::strcmp (value, "IDL:omg.org/CORBA/LocalObject:1.0") == 0 ||
+      std::strcmp (value, "IDL:omg.org/CORBA/Object:1.0") == 0)
     {
       return true; // success using local knowledge
     }

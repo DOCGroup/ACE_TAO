@@ -21,9 +21,9 @@ TAO_Tagged_Profile::extract_object_key (IOP::TaggedProfile &profile)
     this->orb_core_->lane_resources ().acceptor_registry ();
 
   // Get the right acceptor for the tag in the TaggedProfile
-  TAO_Acceptor * const acceptor = acceptor_registry.get_acceptor (profile.tag);
+  TAO_Acceptor *const acceptor = acceptor_registry.get_acceptor (profile.tag);
 
-  if (acceptor)
+  if (acceptor != nullptr)
     {
       // Get the object key
       if (acceptor->object_key (profile, this->object_key_) == -1)
@@ -96,7 +96,7 @@ TAO_Tagged_Profile::unmarshall_object_key_i (TAO_InputCDR &input)
       this->object_key_.replace (key_length,
                                  key_length,
                                  reinterpret_cast<CORBA::Octet *> (input.rd_ptr ()),
-                                 0);
+                                 false);
       input.skip_bytes (key_length);
 
       this->object_key_extracted_ = true;

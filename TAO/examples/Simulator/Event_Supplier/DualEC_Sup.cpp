@@ -8,7 +8,6 @@
  */
 
 #include "DualEC_Sup.h"
-#include <cstring>
 #include "NavWeapC.h"
 
 #include "orbsvcs/Event_Utilities.h"
@@ -26,8 +25,11 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_ctype.h"
 
+#include <cstring>
+#include <memory>
+
 //FUZZ: disable check_for_lack_ACE_OS
-static const char usage [] =
+constexpr char usage [] =
 "[[-?]\n"
 "                 -f <name of input data file>\n"
 "                 [-O[RBport] ORB port number]\n"
@@ -57,7 +59,7 @@ DualEC_Supplier::DualEC_Supplier (int argc, ACE_TCHAR** argv)
   argv_(argv),
   total_messages_ (2000),
   break_count_(-1),
-  input_file_name_(nullptr),
+  input_file_name_ (nullptr),
   update_data_ (1),
   dump_schedule_headers_ (0),
   use_runtime_schedulers_ (0),
@@ -290,10 +292,7 @@ DualEC_Supplier::run_nav_thread (void *arg)
 
   try
     {
-      ACE_Unbounded_Queue_Iterator<Navigation *>
-        nav_iter (sup->navigation_data_);
-
-      if (nav_iter.done ())
+      if (sup->navigation_data_.empty ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "DualEC_Supplier::run_event_thread: "
@@ -303,13 +302,14 @@ DualEC_Supplier::run_nav_thread (void *arg)
       CORBA::Any any;
 
       long total_sent = 0;
+      size_t nav_index = 0;
 
       do
       {
         // Insert the event data
-        Navigation **nav;
+        Navigation * const *nav = &sup->navigation_data_[nav_index];
 
-        if ((nav_iter.next (nav)) && (nav) && (*nav))
+        if (nav != nullptr && *nav != nullptr)
           {
             any <<= *nav;
 
@@ -347,10 +347,10 @@ DualEC_Supplier::run_nav_thread (void *arg)
                         "Everything is running. Going to be mute.\n"));
           }
 
-        nav_iter.advance ();
-
-        if (nav_iter.done ())
-          nav_iter.first ();
+        if (++nav_index == sup->navigation_data_.size ())
+        {
+          nav_index = 0;
+        }
       }
       while (++total_sent < sup->total_messages_);
     }
@@ -371,10 +371,7 @@ DualEC_Supplier::run_weap_thread (void *arg)
 
   try
     {
-      ACE_Unbounded_Queue_Iterator<Weapons *>
-        weap_iter (sup->weapons_data_);
-
-      if (weap_iter.done ())
+      if (sup->weapons_data_.empty ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "DualEC_Supplier::run_event_thread: "
@@ -384,13 +381,14 @@ DualEC_Supplier::run_weap_thread (void *arg)
       CORBA::Any any;
 
       long total_sent = 0;
+      size_t weap_index = 0;
 
       do
       {
         // Insert the event data
-        Weapons **weap;
+        Weapons * const *weap = &sup->weapons_data_[weap_index];
 
-        if ((weap_iter.next (weap)) && (weap) && (*weap))
+        if (weap != nullptr && *weap != nullptr)
           {
             any <<= *weap;
 
@@ -417,10 +415,10 @@ DualEC_Supplier::run_weap_thread (void *arg)
                         "Everything is running. Going to be mute.\n"));
           }
 
-        weap_iter.advance ();
-
-        if (weap_iter.done ())
-          weap_iter.first ();
+        if (++weap_index == sup->weapons_data_.size ())
+        {
+          weap_index = 0;
+        }
       }
       while (++total_sent < sup->total_messages_);
     }
@@ -691,24 +689,16 @@ DualEC_Supplier::start_generating_events ()
       orb_thread_manager.wait ();
 
       // Clean up the navigation data.
-      ACE_Unbounded_Queue_Iterator<Navigation *>
-        nav_iter (this->navigation_data_);
-      Navigation **nav_temp;
-      for (nav_iter.first ();
-           nav_iter.done () == 0;
-           nav_iter.advance ())
-        if (nav_iter.next (nav_temp) && nav_temp)
-          delete (*nav_temp);
+      for (Navigation * const nav : this->navigation_data_)
+        {
+          delete nav;
+        }
 
       // Clean up the weapons data.
-      ACE_Unbounded_Queue_Iterator<Weapons *>
-        weap_iter (this->weapons_data_);
-      Weapons **weap_temp;
-      for (weap_iter.first ();
-           weap_iter.done () == 0;
-           weap_iter.advance ())
-        if (weap_iter.next (weap_temp) && weap_temp)
-          delete (*weap_temp);
+      for (Weapons * const weap : this->weapons_data_)
+        {
+          delete weap;
+        }
     }
   catch (CORBA::Exception const &ex)
     {
@@ -720,9 +710,6 @@ DualEC_Supplier::start_generating_events ()
 void
 DualEC_Supplier::load_schedule_data ()
 {
-  Navigation * nav {};
-  Weapons * weap {};
-
   Schedule_Viewer_Data data;
 
   // constants for periods (in units of one hundred nanoseconds)
@@ -735,16 +722,14 @@ DualEC_Supplier::load_schedule_data ()
     {
       // Open the scheduler data input file and read its contents into
       // a queue.
-      FILE *input_file;
-
-      int scan_count = 0;
-      input_file = ACE_OS::fopen(this->input_file_name_, "r");
+      std::unique_ptr<FILE, int (*) (FILE *)> const input_file {
+        ACE_OS::fopen (this->input_file_name_, "r"), ACE_OS::fclose};
 
       if (input_file)
         {
           // Get a line at a time from the data file and parse it.
           char input_buf[BUFSIZ];
-          while (ACE_OS::fgets (input_buf, BUFSIZ, input_file))
+          while (ACE_OS::fgets (input_buf, BUFSIZ, input_file.get ()))
             {
               // Run through leading whitespace.
               char *temp = input_buf;
@@ -758,7 +743,7 @@ DualEC_Supplier::load_schedule_data ()
               // structure.
               if (std::strlen (temp) > 0)
                 {
-                  scan_count = sscanf (temp, "%s %lf %lf %lu %lu %lu %lu",
+                  int const scan_count = sscanf (temp, "%s %lf %lf %lu %lu %lu %lu",
                                        data.operation_name,
                                        &data.utilitzation,
                                        &data.overhead,
@@ -774,10 +759,10 @@ DualEC_Supplier::load_schedule_data ()
                       return;
                     }
 
-
                   if ((std::strcmp(data.operation_name, "high_20") == 0) ||
                       (std::strcmp(data.operation_name, "low_20") == 0))
                     {
+                      Weapons *weap {};
                       ACE_NEW (weap, Weapons);
                       if (weap == nullptr)
                         {
@@ -791,19 +776,19 @@ DualEC_Supplier::load_schedule_data ()
                       weap->deadline_time = TWENTY_HZ_PERIOD;
                       weap->number_of_weapons = 2;
                       weap->weapon1_identifier = CORBA::string_alloc (30);
-                      ACE_OS::strcpy (weap->weapon1_identifier.inout (),"Photon Torpedoes");
+                      std::strcpy (weap->weapon1_identifier.inout (),"Photon Torpedoes");
                       weap->weapon1_status =(ACE_OS::rand() % 4) == 0 ? 0 : 1 ;
                       weap->weapon2_identifier = CORBA::string_alloc (30);
-                      ACE_OS::strcpy (weap->weapon2_identifier.inout (),"Quantum Torpedoes");
+                      std::strcpy (weap->weapon2_identifier.inout (),"Quantum Torpedoes");
                       weap->weapon2_status = (ACE_OS::rand() % 4) == 0 ? 0 : 1;
                       weap->weapon3_identifier = CORBA::string_alloc (1);
-                      ACE_OS::strcpy (weap->weapon3_identifier.inout (), "");
+                      std::strcpy (weap->weapon3_identifier.inout (), "");
                       weap->weapon3_status = 0;
                       weap->weapon4_identifier = CORBA::string_alloc (1);
-                      ACE_OS::strcpy (weap->weapon4_identifier.inout (), "");
+                      std::strcpy (weap->weapon4_identifier.inout (), "");
                       weap->weapon4_status = 0;
                       weap->weapon5_identifier = CORBA::string_alloc (1);
-                      ACE_OS::strcpy (weap->weapon5_identifier.inout (), "");
+                      std::strcpy (weap->weapon5_identifier.inout (), "");
                       weap->weapon5_status = 0;
                       weap->utilization =       0.0;
                       weap->overhead =          0.0;
@@ -813,10 +798,11 @@ DualEC_Supplier::load_schedule_data ()
                       weap->update_data =       update_data_;
 
                       // Insert the data into the queue.
-                      weapons_data_.enqueue_tail (weap);
+                      weapons_data_.push_back (weap);
                     }
                   else
                     {
+                      Navigation *nav {};
                       ACE_NEW (nav, Navigation);
                       if (nav == nullptr)
                         {
@@ -846,7 +832,7 @@ DualEC_Supplier::load_schedule_data ()
                       nav->overhead = (double) (ACE_OS::rand() % 10);
 
                       // Insert the data into the queue.
-                      navigation_data_.enqueue_tail (nav);
+                      navigation_data_.push_back (nav);
                     }
                 }
             }
@@ -878,7 +864,7 @@ DualEC_Supplier::get_options (int argc, ACE_TCHAR *argv [])
         case 'f':
           this->input_file_name_ = get_opt.opt_arg ();
 
-          if (!this->input_file_name_ || ACE_OS::strlen (this->input_file_name_) > 0)
+          if (!this->input_file_name_ || std::strlen (this->input_file_name_) > 0)
             {
               ACE_DEBUG ((LM_DEBUG,"Reading file!\n"));
             }
@@ -1024,13 +1010,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (ACE_OS::last_error () == EPERM)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%s: user is not superuser, "
-                      "so remain in time-sharing class\n", argv[0]));
+                        "%s: user is not superuser, "
+                        "so remain in time-sharing class\n", argv[0]));
         }
       else
         {
           ACE_ERROR ((LM_ERROR,
-                      "%s: ACE_OS::sched_params failed\n", argv[0]));
+                        "%s: ACE_OS::sched_params failed\n", argv[0]));
         }
     }
 

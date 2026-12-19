@@ -33,15 +33,15 @@ TAO::Any_Impl::marshal (TAO_OutputCDR &cdr)
       // the type we are marshaling NOT the
       // typecode of the base pointer that may
       // have been inserted into the any.
-      if ((cdr << TAO_ORB_Core_instance ()
-                  ->valuetype_adapter()
-                  ->derived_type (vb)) == 0)
+      if (!(cdr << TAO_ORB_Core_instance ()
+                    ->valuetype_adapter()
+                    ->derived_type (vb)))
         {
           return false;
         }
     }
   // Otherwise send the typecode of the inserted type.
-  else if ((cdr << this->type_) == 0)
+  else if (!(cdr << this->type_))
     {
       return false;
     }
@@ -93,7 +93,7 @@ TAO::Any_Impl::_tao_any_string_destructor (void *x)
 void
 TAO::Any_Impl::_tao_any_wstring_destructor (void *x)
 {
-  CORBA::WChar *tmp = static_cast<CORBA::WChar *> (x);
+  CORBA::WChar * const tmp = static_cast<CORBA::WChar *> (x);
   CORBA::wstring_free (tmp);
 }
 

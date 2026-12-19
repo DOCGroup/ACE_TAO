@@ -18,33 +18,7 @@ ACE_round (ACE_timer_t t)
 }
 
 Task_State::Task_State ()
-  : barrier_ (0),
-    key_ ("Cubit"),
-    loop_count_ (1000),
-    thread_count_ (2),
-    latency_ (0),
-    ave_latency_ (0),
-    datatype_ (CB_OCTET),
-    thread_per_rate_ (0),
-    global_jitter_array_ (0),
-    count_ (0),
-    shutdown_ (0),
-    oneway_ (0),
-    one_ior_ (0),
-    one_to_n_test_ (0),
-    context_switch_test_ (0),
-    iors_ (0),
-    iors_count_ (0),
-    ior_file_ (0),
-    granularity_ (1),
-    use_utilization_test_ (0),
-    high_priority_loop_count_ (0),
-    semaphore_ (0),
-    use_multiple_priority_ (0),
-    ready_ (0),
-    ready_cnd_ (ready_mtx_),
-    remote_invocations_ (1),
-    util_test_time_ (0)
+  : ready_cnd_ (ready_mtx_)
 {
 }
 
@@ -55,97 +29,99 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
   int c;
 
   while ((c = opts ()) != -1)
-    switch (c) {
-    case 'g':
-      granularity_ = ACE_OS::atoi (opts.opt_arg ());
-      if (granularity_ < 1)
-      {
-        granularity_ = 1;
+  {
+      switch (c) {
+      case 'g':
+        granularity_ = ACE_OS::atoi (opts.opt_arg ());
+        if (granularity_ < 1)
+        {
+          granularity_ = 1;
+        }
+        break;
+      case 'l':
+        remote_invocations_ = 0;
+        break;
+      case 'c':
+        context_switch_test_ = 1;
+        break;
+      case 'm':
+        use_multiple_priority_ = 1;
+        break;
+      case '1':
+        one_to_n_test_ = 1;
+        break;
+      case 'u':
+        use_utilization_test_ = 1;
+        loop_count_ = ACE_OS::atoi (opts.opt_arg ());
+        break;
+      case 'f':
+        ior_file_ = ACE_OS::strdup (opts.opt_arg ());
+        break;
+      case 'o':
+        oneway_ = 1;
+        break;
+      case 'x':
+        shutdown_ = 1;
+        break;
+      case 'r':
+        thread_per_rate_ = 1;
+        break;
+      case 'd':
+        {
+          int datatype = ACE_OS::atoi (opts.opt_arg ());
+          switch (datatype)
+            {
+            case CB_OCTET:
+              ACE_DEBUG ((LM_DEBUG,
+                          "Testing Octets\n"));
+              datatype_ = CB_OCTET;
+              break;
+            case CB_LONG:
+              ACE_DEBUG ((LM_DEBUG,
+                          "Testing Longs\n"));
+              datatype_ = CB_LONG;
+              break;
+            case CB_STRUCT:
+              ACE_DEBUG ((LM_DEBUG,
+                          "Testing Structs\n"));
+              datatype_ = CB_STRUCT;
+              break;
+            case CB_SHORT:
+            default:
+              ACE_DEBUG ((LM_DEBUG,
+                          "Testing Shorts\n"));
+              datatype_ = CB_SHORT;
+              break;
+            }
+        }
+        continue;
+      case 'n':                   // loop count
+        loop_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
+        continue;
+      case 't':
+        thread_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
+        continue;
+      case '?':
+      default:
+        ACE_DEBUG ((LM_DEBUG, "usage:  %s\t"
+                    "[<ORB OPTIONS>]        // ORB options, e.g., \"-ORBobjrefstyle url\"                               \n\t\t\t"
+                    "[-d <datatype>]        // what datatype to use for calls:  Octet=0, Short=1, Long=2, Struct=3      \n\t\t\t"
+                    "[-n <num_calls>]       // number of CORBA calls to make.                                           \n\t\t\t"
+                    "[-t <num_of_clients>]  // number of client threads to create                                       \n\t\t\t"
+                    "[-f <ior_file>]        // specify the file from which we read the object references (iors), if any.\n\t\t\t"
+                    "[-r]                   // run thread-per-rate test.                                                \n\t\t\t"
+                    "[-o]                   // makes client use oneway calls.  By default, twoway calls are used.       \n\t\t\t"
+                    "[-x]                   // makes a call to servant to shutdown                                      \n\t\t\t"
+                    "[-u <requests> ]       // run the client utilization test for a number of <requests>               \n\t\t\t"
+                    "[-1]                   // run the one-to-n test.                                                   \n\t\t\t"
+                    "[-g <granularity>]     // choose the granularity of the timing of CORBA calls                      \n\t\t\t"
+                    "[-c]                   // run the number of context switches test.                                 \n\t\t\t"
+                    "[-l]                   // use direct function calls, as opposed to CORBA requests.  ONLY to be used with -u option.\n\t\t\t"
+                    "[-m]                   // use multiple priorities for the low priority clients.                   \n"
+                    ,argv [0]));
+        return -1;
       }
-      break;
-    case 'l':
-      remote_invocations_ = 0;
-      break;
-    case 'c':
-      context_switch_test_ = 1;
-      break;
-    case 'm':
-      use_multiple_priority_ = 1;
-      break;
-    case '1':
-      one_to_n_test_ = 1;
-      break;
-    case 'u':
-      use_utilization_test_ = 1;
-      loop_count_ = ACE_OS::atoi (opts.opt_arg ());
-      break;
-    case 'f':
-      ior_file_ = ACE_OS::strdup (opts.opt_arg ());
-      break;
-    case 'o':
-      oneway_ = 1;
-      break;
-    case 'x':
-      shutdown_ = 1;
-      break;
-    case 'r':
-      thread_per_rate_ = 1;
-      break;
-    case 'd':
-      {
-        int datatype = ACE_OS::atoi (opts.opt_arg ());
-        switch (datatype)
-          {
-          case CB_OCTET:
-            ACE_DEBUG ((LM_DEBUG,
-                        "Testing Octets\n"));
-            datatype_ = CB_OCTET;
-            break;
-          case CB_LONG:
-            ACE_DEBUG ((LM_DEBUG,
-                        "Testing Longs\n"));
-            datatype_ = CB_LONG;
-            break;
-          case CB_STRUCT:
-            ACE_DEBUG ((LM_DEBUG,
-                        "Testing Structs\n"));
-            datatype_ = CB_STRUCT;
-            break;
-          case CB_SHORT:
-          default:
-            ACE_DEBUG ((LM_DEBUG,
-                        "Testing Shorts\n"));
-            datatype_ = CB_SHORT;
-            break;
-          }
-      }
-      continue;
-    case 'n':                   // loop count
-      loop_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
-      continue;
-    case 't':
-      thread_count_ = (u_int) ACE_OS::atoi (opts.opt_arg ());
-      continue;
-    case '?':
-    default:
-      ACE_DEBUG ((LM_DEBUG, "usage:  %s\t"
-                  "[<ORB OPTIONS>]        // ORB options, e.g., \"-ORBobjrefstyle url\"                               \n\t\t\t"
-                  "[-d <datatype>]        // what datatype to use for calls:  Octet=0, Short=1, Long=2, Struct=3      \n\t\t\t"
-                  "[-n <num_calls>]       // number of CORBA calls to make.                                           \n\t\t\t"
-                  "[-t <num_of_clients>]  // number of client threads to create                                       \n\t\t\t"
-                  "[-f <ior_file>]        // specify the file from which we read the object references (iors), if any.\n\t\t\t"
-                  "[-r]                   // run thread-per-rate test.                                                \n\t\t\t"
-                  "[-o]                   // makes client use oneway calls.  By default, twoway calls are used.       \n\t\t\t"
-                  "[-x]                   // makes a call to servant to shutdown                                      \n\t\t\t"
-                  "[-u <requests> ]       // run the client utilization test for a number of <requests>               \n\t\t\t"
-                  "[-1]                   // run the one-to-n test.                                                   \n\t\t\t"
-                  "[-g <granularity>]     // choose the granularity of the timing of CORBA calls                      \n\t\t\t"
-                  "[-c]                   // run the number of context switches test.                                 \n\t\t\t"
-                  "[-l]                   // use direct function calls, as opposed to CORBA requests.  ONLY to be used with -u option.\n\t\t\t"
-                  "[-m]                   // use multiple priorities for the low priority clients.                   \n"
-                  ,argv [0]));
-      return -1;
-    }
+  }
 
   if (thread_per_rate_ == 1)
   {
@@ -183,7 +159,7 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
       for (i = 0;
            ACE_OS::fgets (buf, BUFSIZ, ior_file) != 0
              && i < thread_count_;
-           i++)
+           ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       buf));
@@ -206,12 +182,14 @@ Task_State::parse_args (int argc,ACE_TCHAR *argv[])
   if (thread_per_rate_ == 0)
     {
       if (use_utilization_test_ == 1)
-        // If we are to use the utilization test, include it in the
-        // barrier count.  See description of this variable in header
-        // file.
-        ACE_NEW_RETURN (barrier_,
-                        ACE_Barrier (thread_count_ + 2),
-                        -1);
+        {
+          // If we are to use the utilization test, include it in the
+          // barrier count.  See description of this variable in header
+          // file.
+          ACE_NEW_RETURN (barrier_,
+                          ACE_Barrier (thread_count_ + 2),
+                          -1);
+        }
       else
         {
           ACE_NEW_RETURN (barrier_,
@@ -250,7 +228,7 @@ Task_State::~Task_State ()
   }
 
   // Delete the strduped memory.
-  for (i = 0; i < this->iors_count_; i++)
+  for (i = 0; i < this->iors_count_; ++i)
     {
       ACE_OS::free (this->iors_ [i]);
     }
@@ -275,14 +253,7 @@ Client::Client (ACE_Thread_Manager *thread_manager,
     cubit_impl_ (CORBA::ORB::_nil (),
                  PortableServer::POA::_nil ()),
     ts_ (ts),
-    num_ (0),
     id_ (id),
-    call_count_ (0),
-    error_count_ (0),
-    my_jitter_array_ (0),
-    timer_ (0),
-    frequency_ (0),
-    latency_ (0),
     argc_ (argc),
     argv_ (argv)
 {
@@ -337,7 +308,7 @@ Client::get_low_priority_latency ()
 
   for (u_int i = 1;
        i < this->ts_->thread_count_;
-       i++)
+       ++i)
     {
       l += (ACE_timer_t) this->ts_->latency_[i];
     }
@@ -425,7 +396,7 @@ Client::get_low_priority_jitter ()
 
   for (u_int j = 1;
        j < this->ts_->thread_count_;
-       j++)
+       ++j)
     {
       ACE_DEBUG ((LM_DEBUG, "count: %u\n", ts_->count_[j]));
 
@@ -526,45 +497,47 @@ Client::find_frequency ()
           }
       }
     else
-      switch (this->id_)
-        {
-        case CB_20HZ_CONSUMER:
-          this->frequency_ = CB_20HZ_CONSUMER_RATE;
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) I'm a %u Hz frequency client, "
-                      "my id is %u.\n",
-                      CB_20HZ_CONSUMER_RATE,
-                      this->id_));
-          break;
-        case CB_10HZ_CONSUMER:
-          this->frequency_ = CB_10HZ_CONSUMER_RATE;
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) I'm a %u Hz frequency client, "
-                      "my id is %u.\n",
-                      CB_10HZ_CONSUMER_RATE,
-                      this->id_));
-          break;
-        case CB_5HZ_CONSUMER:
-          this->frequency_ = CB_5HZ_CONSUMER_RATE;
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) I'm a %u Hz frequency client, "
-                      "my id is %u.\n",
-                      CB_5HZ_CONSUMER_RATE,
-                      this->id_));
-          break;
-        case CB_1HZ_CONSUMER:
-          this->frequency_ = CB_1HZ_CONSUMER_RATE;
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) I'm a %u Hz frequency client, "
-                      "my id is %u.\n",
-                      CB_1HZ_CONSUMER_RATE,
-                      this->id_));
-          break;
-        default:
-          ACE_DEBUG ((LM_DEBUG,
-                      "(%t) Invalid Thread ID!!!!\n",
-                      this->id_));
-        }
+      {
+        switch (this->id_)
+          {
+          case CB_20HZ_CONSUMER:
+            this->frequency_ = CB_20HZ_CONSUMER_RATE;
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) I'm a %u Hz frequency client, "
+                        "my id is %u.\n",
+                        CB_20HZ_CONSUMER_RATE,
+                        this->id_));
+            break;
+          case CB_10HZ_CONSUMER:
+            this->frequency_ = CB_10HZ_CONSUMER_RATE;
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) I'm a %u Hz frequency client, "
+                        "my id is %u.\n",
+                        CB_10HZ_CONSUMER_RATE,
+                        this->id_));
+            break;
+          case CB_5HZ_CONSUMER:
+            this->frequency_ = CB_5HZ_CONSUMER_RATE;
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) I'm a %u Hz frequency client, "
+                        "my id is %u.\n",
+                        CB_5HZ_CONSUMER_RATE,
+                        this->id_));
+            break;
+          case CB_1HZ_CONSUMER:
+            this->frequency_ = CB_1HZ_CONSUMER_RATE;
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) I'm a %u Hz frequency client, "
+                        "my id is %u.\n",
+                        CB_1HZ_CONSUMER_RATE,
+                        this->id_));
+            break;
+          default:
+            ACE_DEBUG ((LM_DEBUG,
+                        "(%t) Invalid Thread ID!!!!\n",
+                        this->id_));
+          }
+      }
 }
 
 CORBA::ORB_ptr
@@ -753,11 +726,11 @@ Client::svc ()
     }
 
   // To avoid a memPartFree on VxWorks.  It will leak memory, though.
-  ACE_THR_FUNC_RETURN status = 0;
+  ACE_THR_FUNC_RETURN const status {ACE_THR_FUNC_RETURN_NULL};
 
   if (thr_mgr ())
     {
-      thr_mgr ()->exit (status, 1);
+      thr_mgr ()->exit (status, true);
     }
   else
   {
@@ -772,7 +745,7 @@ Client::cube_octet ()
 {
   try
     {
-      this->call_count_++;
+      ++this->call_count_;
       // Cube an octet.
       CORBA::Octet arg_octet = func (this->num_);
       CORBA::Octet ret_octet = 0;
@@ -795,7 +768,7 @@ Client::cube_octet ()
 
       if (arg_octet != ret_octet)
         {
-          this->error_count_++;
+          ++this->error_count_;
           ACE_ERROR_RETURN ((LM_ERROR,
                              "** cube_octet (%d) (--> %d)\n",
                              arg_octet,
@@ -817,7 +790,7 @@ Client::cube_short ()
 {
   try
     {
-      this->call_count_++;
+      ++this->call_count_;
 
       CORBA::Short arg_short = func (this->num_);
       CORBA::Short ret_short;
@@ -829,7 +802,7 @@ Client::cube_short ()
 
       if (arg_short != ret_short)
         {
-          this->error_count_++;
+          ++this->error_count_;
           ACE_ERROR_RETURN ((LM_ERROR,
                              "** cube_short (%d) (--> %d)\n",
                              arg_short ,
@@ -850,7 +823,7 @@ Client::cube_long ()
 {
   try
     {
-      this->call_count_++;
+      ++this->call_count_;
 
       CORBA::Long arg_long = func (this->num_);
       CORBA::Long ret_long;
@@ -863,7 +836,7 @@ Client::cube_long ()
 
       if (arg_long != ret_long)
         {
-          this->error_count_++;
+          ++this->error_count_;
           ACE_ERROR ((LM_ERROR,
                       "** cube_long (%d) (--> %d)\n",
                       arg_long,
@@ -886,7 +859,7 @@ Client::cube_struct ()
       Cubit::Many arg_struct;
       Cubit::Many ret_struct;
 
-      this->call_count_++;
+      ++this->call_count_;
 
       arg_struct.l = func (this->num_);
       arg_struct.s = func (this->num_);
@@ -904,7 +877,7 @@ Client::cube_struct ()
           || arg_struct.s  != ret_struct.s
           || arg_struct.o  != ret_struct.o )
         {
-          this->error_count_++;
+          ++this->error_count_;
           ACE_ERROR ((LM_ERROR,
                       "**cube_struct error!\n"));
         }
@@ -955,7 +928,7 @@ Client::make_request ()
     {
       try
         {
-          this->call_count_++;
+          ++this->call_count_;
           START_QUANTIFY;
           this->cubit_->noop ();
           STOP_QUANTIFY;
@@ -1048,7 +1021,7 @@ Client::do_test ()
        // lowest frequency thread.
        || (this->ts_->thread_per_rate_ == 1
            && id_ < (this->ts_->thread_count_ - 1));
-       i++)
+       ++i)
     {
       // Start timing a call.
       if ((i % this->ts_->granularity_) == 0 &&
@@ -1108,7 +1081,7 @@ Client::do_test ()
           {
             if (this->ts_->semaphore_->tryacquire () != -1)
               {
-                low_priority_client_count --;
+                --low_priority_client_count;
                 // If all clients are done then break out of loop.
                 if (low_priority_client_count <= 0)
                 {

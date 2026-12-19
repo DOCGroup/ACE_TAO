@@ -7,8 +7,8 @@
 #define NS_CONTAINER_CPP
 
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "ace/Malloc_Base.h"
+
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -75,7 +75,7 @@ ACE_Unbounded_List<T>::insert_tail (T const &item)
   // Point the head to the new dummy node.
   this->head_ = temp;
 
-  this->cur_size_++;
+  ++this->cur_size_;
   return 0;
 }
 
@@ -95,7 +95,7 @@ ACE_Unbounded_List<T>::dump () const
   ORBSVCS_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ORBSVCS_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nhead_ = %u"), this->head_));
   ORBSVCS_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nhead_->next_ = %u"), this->head_->next_));
-  ORBSVCS_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncur_size_ = %d\n"), this->cur_size_));
+  ORBSVCS_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncur_size_ = %B\n"), this->cur_size_));
 
   T *item {};
 #if !defined (ACE_NLOGGING)
@@ -134,7 +134,7 @@ ACE_Unbounded_List<T>::delete_nodes ()
                              this->allocator_->free,
                              ACE_NS_Node,
                              <T>);
-      this->cur_size_--;
+      --this->cur_size_;
     }
 
   // Reset the list to be a circular list with just a dummy node.
@@ -237,7 +237,7 @@ ACE_Unbounded_List<T>::remove (T const &item)
       ACE_NS_Node<T> *temp = curr->next_;
       // Skip over the node that we're deleting.
       curr->next_ = temp->next_;
-      this->cur_size_--;
+      --this->cur_size_;
       ACE_DES_FREE_TEMPLATE (temp,
                              this->allocator_->free,
                              ACE_NS_Node,
@@ -367,14 +367,14 @@ ACE_Unbounded_List_Iterator<T>::operator!= (ACE_Unbounded_List_Iterator<T> const
 
 // ---
 
-template <class T> int
+template <class T> bool
 ACE_Unbounded_List<T>::is_empty () const
 {
   ACE_TRACE ("ACE_Unbounded_List<T>::is_empty");
   return this->head_ == this->head_->next_;
 }
 
-template <class T>  int
+template <class T> bool
 ACE_Unbounded_List<T>::is_full () const
 {
   ACE_TRACE ("ACE_Unbounded_List<T>::is_full");

@@ -12,6 +12,10 @@
 
 #include "airplane_i.h"
 
+#include "ace/OS_NS_stdio.h"
+
+#include <memory>
+
 /**
  * @class Airplane_Server_i
  *
@@ -23,8 +27,10 @@
 class Airplane_Server_i
 {
 public:
-  Airplane_Server_i ();
-  ~Airplane_Server_i ();
+  Airplane_Server_i () = default;
+
+  ~Airplane_Server_i () = default;
+
   Airplane_Server_i (Airplane_Server_i const &) = delete;
   Airplane_Server_i &operator= (Airplane_Server_i const &) = delete;
   Airplane_Server_i (Airplane_Server_i &&) = delete;
@@ -58,16 +64,17 @@ private:
   PortableServer::POAManager_var poa_manager_ {};
 
   /// The Paper Airplane Server Implementation.
-  Airplane_i *server_impl_;
+  PortableServer::ServantBase_var server_impl_ {};
 
   /// File where the IOR of the server object is stored.
-  FILE *ior_output_file_;
+  using File_Handle = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Handle ior_output_file_ {nullptr, ACE_OS::fclose};
 
   /// File where the pid of the server is stored.
-  FILE *pid_output_file_;
+  File_Handle pid_output_file_ {nullptr, ACE_OS::fclose};
 
   /// The server name
-  ACE_CString server_name_;
+  ACE_CString server_name_ {"airplane_server"};
 };
 
 #endif /* AIRPLANE_SERVER_I_H */

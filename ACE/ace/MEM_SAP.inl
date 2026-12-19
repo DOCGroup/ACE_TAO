@@ -5,7 +5,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE
 ACE_MEM_SAP_Node::ACE_MEM_SAP_Node (size_t cap)
   : capacity_ (cap),
-    size_ (0),
     next_ (nullptr)
 {
 }
@@ -33,7 +32,9 @@ ACE_MEM_SAP::acquire_buffer (ssize_t const size)
 {
   ACE_TRACE ("ACE_MEM_SAP::acquire_buffer");
   if (this->shm_malloc_ == nullptr)
-    return nullptr;                  // not initialized.
+    {
+      return nullptr; // not initialized.
+    }
 
   ACE_MEM_SAP_Node *buf {};
 
@@ -50,7 +51,9 @@ ACE_MEM_SAP::release_buffer (ACE_MEM_SAP_Node *buf)
 {
   ACE_TRACE ("ACE_MEM_SAP::release_buffer");
   if (this->shm_malloc_ == nullptr)
-    return -1;                  // not initialized.
+    {
+      return -1;                  // not initialized.
+    }
 
   this->shm_malloc_->free (buf);
   return 0;

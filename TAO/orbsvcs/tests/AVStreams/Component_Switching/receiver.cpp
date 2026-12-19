@@ -1,19 +1,17 @@
-#include "receiver.h"
+#include <cstdio>
 #include <memory>
+
+#include "receiver.h"
 #include "ace/Get_Opt.h"
 #include "tao/debug.h"
 
 #include "tao/Strategies/advanced_resource.h"
 
+/// Non-owning handle; ACE_TMAIN owns the file for all callbacks.
 static FILE *output_file {};
-/// File handle of the file into which received data is written.
 
-static int done = 0;
-/// Flag set when a signal is raised.
-
-Signal_Handler::Signal_Handler ()
-{
-}
+/// Flag set when the reactor handles a signal.
+static bool done {};
 
 int
 Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
@@ -26,12 +24,12 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
                       "In the signal handler\n"));
         }
 
-      done = 1;
+      done = true;
     }
   return 0;
 }
 
-
+/// Borrowed pointer to Receiver's connection manager for callback access.
 Connection_Manager *connection_manager {};
 
 int
@@ -58,7 +56,7 @@ Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &flows
 
   for (CORBA::ULong i = 0;
        i < flowspec.length ();
-       i++)
+       ++i)
     {
       TAO_Forward_FlowSpec_Entry entry;
       entry.parse (flowspec[i]);
@@ -73,12 +71,7 @@ Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &flows
       connection_manager->add_streamctrl (flowname.c_str (),
                                          this);
     }
-  return 1;
-}
-
-Receiver_Callback::Receiver_Callback ()
-  : frame_count_ (1)
-{
+  return true;
 }
 
 ACE_CString &
@@ -115,19 +108,19 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   // the sender.
   //
   ACE_DEBUG ((LM_DEBUG,
-              "Receiver_Callback::receive_frame for frame %d\n",
-              this->frame_count_++));
+              "Receiver_Callback::receive_frame for frame %B\n",
+              ++this->frame_count_));
 
   while (frame != nullptr)
     {
-      /// Write the received data to the file.
-      int result =
-        ACE_OS::fwrite (frame->rd_ptr (),
-                        frame->length (),
-                        1,
-                        output_file);
+      // Write the received data to the file.
+      size_t const bytes_written =
+        std::fwrite (frame->rd_ptr (),
+                     1,
+                     frame->length (),
+                     output_file);
 
-      if (result == (signed) frame->length ())
+      if (bytes_written != frame->length ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Receiver_Callback::fwrite failed\n"),
@@ -138,30 +131,6 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
     }
 
   return 0;
-}
-
-Receiver::Receiver ()
-  : mmdevice_ (0),
-    output_file_name_ ("output"),
-    sender_name_ ("distributer"),
-    receiver_name_ ("receiver")
-{
-}
-
-Receiver::~Receiver ()
-{
-}
-
-ACE_CString
-Receiver::sender_name ()
-{
-  return this->sender_name_;
-}
-
-ACE_CString
-Receiver::receiver_name ()
-{
-  return this->receiver_name_;
 }
 
 int
@@ -211,9 +180,11 @@ Receiver::init (int,
   AVStreams::MMDevice_var mmdevice =
     this->mmdevice_->_this ();
 
-  /// Bind to sender.
-  this->connection_manager_.bind_to_sender (this->sender_name_,
-                                            this->receiver_name_,
+  // Bind to sender.
+  ACE_CString const sender_name (this->options_.sender_name.c_str ());
+  ACE_CString const receiver_name (this->options_.receiver_name.c_str ());
+  this->connection_manager_.bind_to_sender (sender_name,
+                                            receiver_name,
                                             mmdevice.in ());
 
   // Connect to the sender.
@@ -229,21 +200,21 @@ Receiver::parse_args (int argc,
   // Parse the command line arguments
   ACE_Get_Opt opts (argc,
                     argv,
-                    "f:s:r:");
+                    ACE_TEXT("f:s:r:"));
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)
         {
         case 'f':
-          this->output_file_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.output_file_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 's':
-          this->sender_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.sender_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'r':
-          this->receiver_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.receiver_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -255,10 +226,10 @@ Receiver::parse_args (int argc,
   return 0;
 }
 
-ACE_CString
-Receiver::output_file_name ()
+std::string const &
+Receiver::output_file_name () const
 {
-  return this->output_file_name_;
+  return this->options_.output_file_name;
 }
 
 void
@@ -269,9 +240,10 @@ Receiver::shut_down ()
       AVStreams::MMDevice_var mmdevice_obj =
         this->mmdevice_->_this ();
 
-
-      this->connection_manager_.unbind_receiver (this->sender_name_,
-                                                 this->receiver_name_,
+      ACE_CString const sender_name (this->options_.sender_name.c_str ());
+      ACE_CString const receiver_name (this->options_.receiver_name.c_str ());
+      this->connection_manager_.unbind_receiver (sender_name,
+                                                 receiver_name,
                                                  mmdevice_obj.in ());
     }
   catch (CORBA::Exception const &ex)
@@ -314,11 +286,12 @@ ACE_TMAIN (int argc,
         return -1;
       }
 
-      /// Make sure we have a valid <output_file>
-      output_file =
-        ACE_OS::fopen (receiver.output_file_name ().c_str (),
-                       "w");
-      if (output_file == 0)
+      // Make sure we have a valid <output_file>
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file_owner (nullptr,
+                                                                 std::fclose);
+      output_file_owner.reset (std::fopen (receiver.output_file_name ().c_str (), "wb"));
+      output_file = output_file_owner.get ();
+      if (!output_file_owner)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Cannot open output file %C\n",
@@ -348,7 +321,7 @@ ACE_TMAIN (int argc,
 
       receiver.shut_down ();
 
-      ACE_OS::fclose (output_file);
+      output_file = nullptr;
     }
   catch (CORBA::Exception const &ex)
     {

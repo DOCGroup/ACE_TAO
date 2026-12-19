@@ -112,15 +112,18 @@ public:
   /// deleted before return. Otherwise, the record is returned through @a sr
   /// and the caller is responsible for disposing of it.
   int remove (ACE_TCHAR const name[], ACE_Service_Type **sr = nullptr);
+
   /// @}
 
   /// @name Service suspension and resumption
   /// @{
+
   /// Resume a service record.
   int resume (ACE_TCHAR const name[], ACE_Service_Type const **srp = nullptr);
 
   /// Suspend a service record.
   int suspend (ACE_TCHAR const name[], ACE_Service_Type const **srp = nullptr);
+
   /// @}
 
   /// Return the current size of the repository.
@@ -220,16 +223,18 @@ class ACE_Export ACE_Service_Repository_Iterator
 {
 public:
   /// Constructor initializes the iterator.
-  ACE_Service_Repository_Iterator (ACE_Service_Repository &sr,
-                                   bool ignored_suspended = true);
+  explicit ACE_Service_Repository_Iterator (ACE_Service_Repository &sr,
+                                           bool ignored_suspended = true);
+
+  ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator const &) = delete;
   ~ACE_Service_Repository_Iterator ();
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator const &) = delete;
   ACE_Service_Repository_Iterator (ACE_Service_Repository_Iterator &&) = delete;
   ACE_Service_Repository_Iterator &operator= (ACE_Service_Repository_Iterator &&) = delete;
 
-public:
   /// @name Iteration methods
   /// @{
+
   /// Pass back the @a next_item that hasn't been seen in the repository.
   /// Returns 0 when all items have been seen, else 1.
   int next (ACE_Service_Type const *&next_item);
@@ -242,6 +247,8 @@ public:
   int advance ();
   /// @}
 
+  /// @}
+
   /// Dump the state of an object.
   void dump () const;
 
@@ -252,8 +259,6 @@ private:
   bool valid () const;
 
 private:
-  ACE_Service_Repository_Iterator (const ACE_Service_Repository_Iterator&);
-
   /// Reference to the Service Repository we are iterating over.
   ACE_Service_Repository &svc_rep_;
 

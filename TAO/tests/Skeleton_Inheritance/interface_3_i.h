@@ -8,7 +8,7 @@ class interface_3_i
   : public virtual POA_Skeleton_Inheritance::Interface_3
 {
 public:
-  interface_3_i (CORBA::ORB_ptr orb);
+  explicit interface_3_i (CORBA::ORB_ptr const orb);
   interface_3_i (interface_3_i const &) = delete;
   interface_3_i (interface_3_i &&) = delete;
   interface_3_i &operator= (interface_3_i const &) = delete;
@@ -31,7 +31,7 @@ public:
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.
-  CORBA::ORB_var orb_ {};
+  CORBA::ORB_var const orb_ {};
 };
 
 #include /**/ "ace/post.h"

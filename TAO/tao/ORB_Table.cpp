@@ -1,5 +1,4 @@
 #include "tao/ORB_Table.h"
-#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/TAO_Singleton.h"
 
@@ -8,15 +7,13 @@
 #endif /* ! __ACE_INLINE__ */
 
 #include "ace/SString.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::ORB_Table::ORB_Table ()
-  : lock_ (),
-    first_orb_not_default_ (false),
-    table_ (TAO_DEFAULT_ORB_TABLE_SIZE),
-    first_orb_ (nullptr)
+  : table_ (TAO_DEFAULT_ORB_TABLE_SIZE)
 {
 }
 
@@ -30,7 +27,7 @@ TAO::ORB_Table::bind (char const * orb_id,
     {
       errno = EINVAL;
       return -1;
-    };
+    }
 
   value_type const value =
     std::make_pair (key_type (orb_id), data_type (orb_core));
@@ -40,7 +37,7 @@ TAO::ORB_Table::bind (char const * orb_id,
                     this->lock_,
                     -1);
 
-  std::pair<iterator, bool> result = this->table_.insert (value);
+  std::pair<iterator, bool> const result = this->table_.insert (value);
 
   if (result.second)
     {

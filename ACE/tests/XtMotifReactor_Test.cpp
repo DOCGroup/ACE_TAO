@@ -24,6 +24,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Service_Config.h"
 #include "ace/Thread_Manager.h"
+
 #include <memory>
 
 #include "ace/OS_NS_unistd.h"
@@ -41,7 +42,7 @@ static void set_label(Widget w, const char *p)
 {
   XtVaSetValues (w,
                  XmNlabelString,
-                 XmStringCreateLocalized( const_cast<char *> (p)),
+                 XmStringCreateLocalized (const_cast<char *> (p)),
                  static_cast<void *>(0));
 }
 #define LABEL_WIDGET xmLabelWidgetClass
@@ -51,9 +52,9 @@ static Widget create_box(Widget parent, const char *name)
 {
   Arg al[10];
   int ac = 0;
-  XtSetArg (al[ac], XmNnumColumns, 3); ac++;
-  XtSetArg (al[ac], XmNpacking, XmPACK_COLUMN); ac++;
-  XtSetArg (al[ac], XmNentryAlignment, XmALIGNMENT_CENTER); ac++;
+  XtSetArg (al[ac], XmNnumColumns, 3); ++ac;
+  XtSetArg (al[ac], XmNpacking, XmPACK_COLUMN); ++ac;
+  XtSetArg (al[ac], XmNentryAlignment, XmALIGNMENT_CENTER); ++ac;
   return XmCreateRowColumn (parent, const_cast<char *> (name), al, ac);
 }
 
@@ -98,24 +99,25 @@ client (void *)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P) %p\n",
-                  "Socket open"));
+                  ACE_TEXT ("Socket open")));
     }
 
   if (stream.send (4,
-                   (void *) &mes_len,
-                   sizeof (size_t),
-                   (void *)buf,
-                   ACE_OS::strlen (buf) + 1) == -1)
-
-    ACE_ERROR ((LM_ERROR,
-                "(%P) %p\n",
-                "Socket send"));
+                   reinterpret_cast<char *> (&mes_len),
+                   static_cast<int> (sizeof mes_len),
+                   buf,
+                   static_cast<int> (ACE_OS::strlen (buf) + 1)) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P) %p\n",
+                  ACE_TEXT ("Socket send")));
+    }
 
   if (stream.close () == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P) %p\n",
-                  "Socket close"));
+                  ACE_TEXT ("Socket close")));
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -187,7 +189,7 @@ public:
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "(%P) %p\n",
-                           "read header"),
+                           ACE_TEXT ("read header")),
                           -1);
       }
 
@@ -198,7 +200,7 @@ public:
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "(%P) %p\n",
-                           "read message"),
+                           ACE_TEXT ("read message")),
                           -1);
       }
     ACE_DEBUG ((LM_DEBUG,
@@ -236,7 +238,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   digits_rc = create_box(topLevel, "digits_rc");
 
   //"Stop Test" button.
-  goodbye = XtCreateWidget ( const_cast<char *> ("goodbye"),
+  goodbye = XtCreateWidget (const_cast<char *> ("goodbye"),
                              BUTTON_WIDGET,
                              digits_rc,
                              0,
@@ -296,12 +298,12 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
-                         "open"),
+                         ACE_TEXT ("open")),
                         -1);
     }
 
   if (reactor.schedule_timer (std::addressof (evh),
-                              (const void *) lbl,
+                              lbl,
                               ACE_Time_Value (2),
                               ACE_Time_Value (2))==-1)
     {
@@ -310,7 +312,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) client,
+  ACE_Thread_Manager::instance ()->spawn (client,
                                           nullptr,
                                           THR_NEW_LWP | THR_DETACHED);
 

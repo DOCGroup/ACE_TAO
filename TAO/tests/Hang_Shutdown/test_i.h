@@ -12,7 +12,14 @@ namespace Test
     : public virtual POA_Test::Hang
   {
   public:
-    // = The skeleton methods
+    test_i () = default;
+    test_i (test_i const &) = delete;
+    test_i (test_i &&) = delete;
+    test_i &operator= (test_i const &) = delete;
+    test_i &operator= (test_i &&) = delete;
+
+    /// @name Skeleton methods
+    /// @{
     void send_stuff (char const *str, CORBA::Boolean flag) override
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -24,11 +31,9 @@ namespace Test
 
           ACE_DEBUG ((LM_DEBUG,
                       "TAO (%P|%t) - Returning from send_stuff\n", str));
-        }
-
-      return;
+      }
     }
-  private:
+    /// @}
   };
 }
 

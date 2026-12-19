@@ -4,16 +4,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-Bit_Vector::Bit_Vector()
-  : size_(0)
-  , first_set_bit_(0)
-  , first_cleared_bit_(0)
-{
-}
-
-Bit_Vector::~Bit_Vector()
-{
-}
+Bit_Vector::Bit_Vector() = default;
 
 bool
 Bit_Vector::is_set(size_t const location) const
@@ -96,7 +87,7 @@ Bit_Vector::find_first_bit_of(size_t const location, bool set)
 {
   size_t newloc {};
   size_t idx {};
-  for (idx = location; (newloc == 0) && (idx < this->size_ + 1); idx++)
+  for (idx = location; (newloc == 0) && (idx < this->size_ + 1); ++idx)
   {
     if (is_set(idx) == set)
     {

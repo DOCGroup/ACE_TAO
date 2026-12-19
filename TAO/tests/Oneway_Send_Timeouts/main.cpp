@@ -39,7 +39,7 @@ bool MyMain::init_server (ACE_TCHAR const *args)
 {
   std::string my_args (ACE_TEXT_ALWAYS_CHAR (args));
   // main thread and extra thread for backdoor operations
-  int const thread_pool = 2;
+  const int thread_pool = 2;
 
   server_task_ = std::make_unique<Server_Task> (my_args);
 
@@ -47,7 +47,7 @@ bool MyMain::init_server (ACE_TCHAR const *args)
 
   server_task_->activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, thread_pool);
 
-  int const duration = 4; // wait 3 seconds for initialization
+  const int duration = 4; // wait 3 seconds for initialization
   ACE_Time_Value current = ACE_High_Res_Timer::gettimeofday_hr ();
   ACE_Time_Value timeout = current + ACE_Time_Value (duration);
 
@@ -77,7 +77,7 @@ bool MyMain::init_server (ACE_TCHAR const *args)
 bool MyMain::init_client (ACE_TCHAR const *args)
 {
   std::string my_args (ACE_TEXT_ALWAYS_CHAR (args));
-  int const thread_pool = 1;
+  const int thread_pool = 1;
 
   client_task_ = std::make_unique<Client_Task> (my_args);
 
@@ -92,8 +92,8 @@ MyMain::MyMain (int argc, ACE_TCHAR *argv[])
   : s_init_ (false)
   , shutdown_ (false)
 {
-  argc--;
-  for (int p = 1; p <= argc; p++)
+  --argc;
+  for (int p = 1; p <= argc; ++p)
   {
     if (ACE_OS::strcmp (argv[p], ACE_TEXT ("-?")) == 0)
     {
@@ -103,18 +103,18 @@ MyMain::MyMain (int argc, ACE_TCHAR *argv[])
 
     if (ACE_OS::strcasecmp (argv[p], ACE_TEXT ("-s")) == 0)
     {
-      ACE_TCHAR const* s_args = (((p + 1) <= argc) ? argv[p + 1] : nullptr);
+      ACE_TCHAR const *s_args = (((p + 1) <= argc) ? argv[p + 1] : nullptr);
       s_init_ = this->init_server (s_args);
-      p++;
+      ++p;
     }
     else if (ACE_OS::strcasecmp (argv[p], ACE_TEXT ("-c")) == 0)
     {
-      ACE_TCHAR const* s_args = (((p + 1) <= argc) ? argv[p + 1] : nullptr);
+      ACE_TCHAR const *s_args = (((p + 1) <= argc) ? argv[p + 1] : nullptr);
       if (s_init_)
       {
         this->init_client (s_args);
       }
-      p++;
+      ++p;
     }
   }
 }
@@ -142,7 +142,7 @@ MyMain::~MyMain ()
   }
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   MyMain my_main (argc, argv);
 

@@ -33,9 +33,9 @@ public:
                                 void const *arg)
     {
       // Print out when timeouts occur.
-      ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %d.\n",
+      ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %:.\n",
                   ++count_,
-                  (char *) arg,
+                  static_cast<char const *> (arg),
                   (tv - this->start_time_).sec ()));
     }
 
@@ -55,7 +55,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Register a 2 second timer.
   ACE_Time_Value foo_tv (2);
   if (ACE_Proactor::instance ()->schedule_timer (handler,
-                                                 (void *) "Foo",
+                                                 "Foo",
                                                  ACE_Time_Value::zero,
                                                  foo_tv) == -1)
     {
@@ -65,7 +65,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Register a 3 second timer.
   ACE_Time_Value bar_tv (3);
   if (ACE_Proactor::instance ()->schedule_timer (handler,
-                                                 (void *) "Bar",
+                                                 "Bar",
                                                  ACE_Time_Value::zero,
                                                  bar_tv) == -1)
     {

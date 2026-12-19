@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
 #include "ub_objref_seq.h"
 
@@ -20,19 +21,11 @@ static char const *Coffee_Flavor [] = {
 };
 
 Test_ObjRef_Sequence::Test_ObjRef_Sequence ()
-  : opname_ (CORBA::string_dup ("test_coffe_mix")),
+  : opname_ ("test_coffe_mix"),
     inout_ (new Param_Test::Coffee_Mix),
     out_ (new Param_Test::Coffee_Mix),
     ret_ (new Param_Test::Coffee_Mix)
 {
-}
-
-Test_ObjRef_Sequence::~Test_ObjRef_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -82,7 +75,7 @@ Test_ObjRef_Sequence::init_parameters (Param_Test_ptr objref)
       this->in_.length (len);
       // now set each individual element
 
-      for (CORBA::ULong i = 0; i < this->in_.length (); i++)
+      for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
         {
           // generate some arbitrary string to be filled into the ith location in
           // the sequence
@@ -150,13 +143,13 @@ Test_ObjRef_Sequence::check_validity ()
       this->compare (this->in_,
                      this->ret_.in ());
 
-      return 1;
+      return true;
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_ObjRef_Sequence::check_validity");
     }
-  return 0;
+  return false;
 }
 
 CORBA::Boolean
@@ -195,14 +188,14 @@ Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
     {
       if (s1.maximum () != s2.maximum ())
         {
-          return 0;
+          return false;
         }
       if (s1.length () != s2.length ())
         {
-          return 0;
+          return false;
         }
 
-      for (CORBA::ULong i=0; i < s1.length (); i++)
+      for (CORBA::ULong i=0; i < s1.length (); ++i)
         {
           Coffee_ptr vs1 = s1[i];
           Coffee_ptr vs2 = s2[i];
@@ -214,7 +207,7 @@ Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
 
           if (CORBA::is_nil (vs1) || CORBA::is_nil (vs2))
             {
-              return 0;
+              return false;
             }
 
           Coffee::Desc_var desc1 = vs1->description ();
@@ -227,29 +220,29 @@ Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
 
           if (std::strcmp(n1.in (), n2.in ()) != 0)
             {
-              return 0;
+              return false;
             }
         }
 
-      return 1; // success
+      return true; // success
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_ObjRef_Sequence::compare");
     }
-  return 0;
+  return false;
 }
 
 void
 Test_ObjRef_Sequence::print_sequence (const Param_Test::Coffee_Mix &s)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); i++)
+  for (CORBA::ULong i=0; i < s.length (); ++i)
     {
       Coffee_ptr c = s[i];
       if (CORBA::is_nil (c))

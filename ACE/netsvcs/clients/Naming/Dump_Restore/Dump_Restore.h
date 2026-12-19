@@ -6,11 +6,14 @@
 
 #include "ace/Reactor.h"
 #include "ace/Naming_Context.h"
+#include "ace/OS_NS_stdio.h"
+#include <memory>
+#include <string>
 
 class Dump_Restore : public ACE_Event_Handler
 {
 public:
-  enum Operation_Type
+  enum class Operation_Type
     {
       BIND,
       UNBIND,
@@ -18,7 +21,7 @@ public:
     };
   /// Initializes name options and the naming context.
   Dump_Restore (int argc, ACE_TCHAR *argv[]);
-  // Initialize name options and naming context
+
   ~Dump_Restore ();
   Dump_Restore (Dump_Restore const &) = delete;
   Dump_Restore (Dump_Restore &&) = delete;
@@ -27,13 +30,12 @@ public:
 
   /// Handles user-entered commands.
   int handle_input (ACE_HANDLE handle) override;
-  // Handle user entered commands
 
   void dump ();
 
 private:
-  ACE_TCHAR hostname_[MAXHOSTNAMELEN + 1];
-  // Cache the hostname and port number for remote case
+  /// Cached hostname for the remote naming context.
+  std::basic_string<ACE_TCHAR> hostname_;
 
   /// Displays the user menu.
   void display_menu ();
@@ -54,32 +56,32 @@ private:
   int populate (Dump_Restore::Operation_Type op);
 
   int doit (Dump_Restore::Operation_Type op,
-            const char *name,
-            const char *value,
-            const char *type = "");
-  int bind (const char *key,
-            const char *value,
-            const char *type = "");
-  int unbind (const char *key);
-  int rebind (const char *key,
-              const char *value,
-              const char *type = "");
+            std::string const &name,
+            std::string const &value,
+            std::string const &type = {});
+  int bind (std::string const &key,
+            std::string const &value,
+            std::string const &type = {});
+  int unbind (std::string const &key);
+  int rebind (std::string const &key,
+              std::string const &value,
+              std::string const &type = {});
 
-  char filename_[MAXPATHLEN + 1];
-  char dump_filename_[MAXPATHLEN + 1];
+  std::string filename_;
+  std::string dump_filename_;
 
+  /// Port on which the server listens.
   u_short port_ {};
-  // port server is listening on
 
-  ACE_Naming_Context *ns_context_;
-  // Current naming context
+  /// Current naming context.
+  std::unique_ptr<ACE_Naming_Context> ns_context_;
 
-  ACE_Naming_Context::Context_Scope_Type ns_scope_;
-  // Defines the scope of the naming context
+  /// Scope of the naming context.
+  ACE_Naming_Context::Context_Scope_Type ns_scope_ {ACE_Naming_Context::PROC_LOCAL};
 
-  FILE *infile_;
-  // input file
+  /// Input file.
+  std::unique_ptr<FILE, int (*) (FILE *)> infile_ {nullptr, ACE_OS::fclose};
 
+  /// Borrowed from ns_context_.
   ACE_Name_Options *name_options_ {};
-  // Name Options associated with the Naming Context
 };

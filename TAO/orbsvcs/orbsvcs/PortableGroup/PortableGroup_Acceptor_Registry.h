@@ -9,8 +9,6 @@
 
 #include /**/ "ace/pre.h"
 
-#include "ace/Unbounded_Queue.h"
-
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -18,6 +16,8 @@
 #include "ace/CORBA_macros.h"
 
 #include "orbsvcs/PortableGroup/portablegroup_export.h"
+
+#include "ace/Unbounded_Queue.h"
 
 #include "tao/Transport_Acceptor.h"
 #include "tao/Resource_Factory.h"
@@ -60,6 +60,15 @@ public:
 
   ~TAO_PortableGroup_Acceptor_Registry ();
 
+  TAO_PortableGroup_Acceptor_Registry (
+    TAO_PortableGroup_Acceptor_Registry const &) = delete;
+  TAO_PortableGroup_Acceptor_Registry (
+    TAO_PortableGroup_Acceptor_Registry &&) = delete;
+  TAO_PortableGroup_Acceptor_Registry &operator= (
+    TAO_PortableGroup_Acceptor_Registry const &) = delete;
+  TAO_PortableGroup_Acceptor_Registry &operator= (
+    TAO_PortableGroup_Acceptor_Registry &&) = delete;
+
   /// Open an acceptor based on a tagged profile.
   void open (TAO_Profile const *profile, TAO_ORB_Core &orb_core);
 
@@ -76,13 +85,6 @@ protected:
   /// Find an acceptor by using a profile.
   int find (TAO_Profile const *profile, Entry *&entry);
 
-private:
-  // The acceptor registry should not be copied.
-  TAO_PortableGroup_Acceptor_Registry (
-    const TAO_PortableGroup_Acceptor_Registry&);
-  void operator= (const TAO_PortableGroup_Acceptor_Registry&);
-
-private:
   /// List of acceptors that are currently open.
   Acceptor_Registry registry_;
 };

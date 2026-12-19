@@ -3,6 +3,8 @@
 
 #include "tao/ORB_Constants.h"
 
+#include <utility>
+
 FOO_IORInterceptor::FOO_IORInterceptor (IOP::Codec_ptr codec)
   : codec_ (IOP::Codec::_duplicate (codec))
 {
@@ -29,10 +31,10 @@ FOO_IORInterceptor::establish_components (
   // does the right thing, and ignores any IOR interceptors that throw
   // an exception.
 
-  CORBA::String_var name = this->name ();
+  CORBA::String_var component_name = this->name ();
 
   CORBA::Any data;
-  data <<= name.in ();
+  data <<= component_name.in ();
 
   CORBA::OctetSeq_var encoded_data =
     this->codec_->encode_value (data);
@@ -42,17 +44,14 @@ FOO_IORInterceptor::establish_components (
 
   component.tag = FOO::COMPONENT_ID;
 
-  CORBA::ULong const maximum   = encoded_data->maximum ();
   CORBA::ULong const length = encoded_data->length ();
-  CORBA::Octet * buffer  = encoded_data->get_buffer ();
-  const CORBA::Boolean release = 0;  // OctetSeq retains ownership.
 
-  ACE_ASSERT (maximum > 1);  // Sanity check.
   ACE_ASSERT (length > 1);   // Sanity check.
 
-  component.component_data.replace (maximum, length, buffer, release);
+  component.component_data = std::move (*encoded_data.ptr ());
 
   ACE_ASSERT (component.component_data.length () == length);
+  ACE_UNUSED_ARG (length);
 
   // Add the tagged component to all profiles.
   info->add_ior_component (component);
@@ -60,8 +59,7 @@ FOO_IORInterceptor::establish_components (
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Added tagged component containing the\n"
               "(%P|%t)   string \"%C\" to all profiles.\n",
-              name.in ()));
-
+              component_name.in ()));
 
   // Use a distinct tag so the client can verify the profile-specific registration.
   component.tag = FOO::IIOP_COMPONENT_ID;
@@ -71,8 +69,7 @@ FOO_IORInterceptor::establish_components (
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Added tagged component containing the\n"
               "(%P|%t)   string \"%C\" to all IIOP profiles.\n",
-              name.in ()));
-
+              component_name.in ()));
 
   try
     {
@@ -100,7 +97,7 @@ FOO_IORInterceptor::components_established (
   // Construct a dummy tagged component.
   IOP::TaggedComponent component;
 
-  component.tag = 0;
+  component.tag = {};
   component.component_data.length (1);
 
   try

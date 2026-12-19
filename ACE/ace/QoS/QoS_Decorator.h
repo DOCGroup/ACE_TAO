@@ -17,6 +17,7 @@
 #include "ace/Event_Handler.h"
 #include "SOCK_Dgram_Mcast_QoS.h"
 #include "ACE_QoS_Export.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -35,11 +36,16 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_QoS_Decorator_Base : public ACE_Event_Handler
 {
 public:
-  // Initialization and termination methods.
-  ACE_QoS_Decorator_Base ();
+  ACE_QoS_Decorator_Base () = default;
 
-  ACE_QoS_Decorator_Base (ACE_Event_Handler *event_handler);
+  explicit ACE_QoS_Decorator_Base (ACE_Event_Handler *event_handler);
+
   ~ACE_QoS_Decorator_Base () override;
+
+  ACE_QoS_Decorator_Base (ACE_QoS_Decorator_Base const &) = delete;
+  ACE_QoS_Decorator_Base &operator= (ACE_QoS_Decorator_Base const &) = delete;
+  ACE_QoS_Decorator_Base (ACE_QoS_Decorator_Base &&) = delete;
+  ACE_QoS_Decorator_Base &operator= (ACE_QoS_Decorator_Base &&) = delete;
 
   /// Forwards the request to its event_handler_ component.
   ACE_HANDLE get_handle () const override;
@@ -51,8 +57,8 @@ public:
   int handle_qos (ACE_HANDLE fd) override;
 
 private:
-  /// The event handler that is decorated by this class.
-  ACE_Event_Handler *event_handler_ {};
+  /// Borrowed event handler that is decorated by this class.
+  ACE_Event_Handler * const event_handler_ {};
 };
 
 /**
@@ -65,8 +71,18 @@ private:
  * receiving QoS events on a different socket so the application
  * doesnt have to be designed differently for RAPI and GQoS.
  */
+class ACE_QoS_Event_Handler;
+struct ACE_QoS_Event_Handler_Deleter;
+
 class ACE_QoS_Export ACE_QoS_Event_Handler : public ACE_Event_Handler
 {
+public:
+  ACE_QoS_Event_Handler (ACE_QoS_Event_Handler const &) = delete;
+  ACE_QoS_Event_Handler &operator= (ACE_QoS_Event_Handler const &) = delete;
+  ACE_QoS_Event_Handler (ACE_QoS_Event_Handler &&) = delete;
+  ACE_QoS_Event_Handler &operator= (ACE_QoS_Event_Handler &&) = delete;
+
+private:
   ~ACE_QoS_Event_Handler () override;
 
   /// Returns the RAPI file descriptor for receiving QoS events.
@@ -83,16 +99,26 @@ class ACE_QoS_Export ACE_QoS_Event_Handler : public ACE_Event_Handler
 private:
   /// Constructor is private because only ACE_QoS_Decorator should
   /// create this object.
-  ACE_QoS_Event_Handler ();
+  ACE_QoS_Event_Handler () = default;
 
   /// The QoS Decorator passes in its base for this handler to use.
-  ACE_QoS_Event_Handler (ACE_QoS_Decorator_Base *decorator_base);
+  explicit ACE_QoS_Event_Handler (ACE_QoS_Decorator_Base *decorator_base);
 
-  /// Used to get to the RAPI file descriptor for QoS Events.
+  friend struct ACE_QoS_Event_Handler_Deleter;
+
+  /// Borrowed session used to get the RAPI file descriptor for QoS events.
   ACE_QoS_Session *qos_session_ {};
 
-  /// Requests on the class are forwarded to this base class;
-  ACE_QoS_Decorator_Base *decorator_base_ {};
+  /// Borrowed base that forwards requests to the decorated event handler.
+  ACE_QoS_Decorator_Base * const decorator_base_ {};
+};
+
+struct ACE_QoS_Event_Handler_Deleter
+{
+  void operator() (ACE_QoS_Event_Handler *event_handler) const noexcept
+  {
+    delete event_handler;
+  }
 };
 
 /**
@@ -107,8 +133,7 @@ private:
 class ACE_QoS_Export ACE_QoS_Decorator : public ACE_QoS_Decorator_Base
 {
 public:
-  // Initialization and termination methods.
-  ACE_QoS_Decorator ();
+  ACE_QoS_Decorator () = default;
 
   ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
                      ACE_QoS_Session *qos_session,
@@ -134,19 +159,18 @@ public:
 
 private:
   /// Requests on the class are forwarded to this base class;
-  ACE_QoS_Decorator_Base *decorator_base_;
+  std::unique_ptr<ACE_QoS_Decorator_Base> decorator_base_;
 
   /// Handles the QoS events and in that sense decorates the usual
   /// ACE_Event_Handler.
-  ACE_QoS_Event_Handler *qos_event_handler_;
+  std::unique_ptr<ACE_QoS_Event_Handler, ACE_QoS_Event_Handler_Deleter> qos_event_handler_;
 
-  /// Passed to the ACE_QoS_Event_Handler for retrieving the RAPI
-  /// session specific information like rapi_fd.
-  ACE_QoS_Session *qos_session_ {};
+  /// Borrowed session passed to the ACE_QoS_Event_Handler for retrieving
+  /// RAPI session information such as the RSVP file descriptor.
+  ACE_QoS_Session * const qos_session_ {};
 
-  /// If the application wants to use an instance of Reactor other
-  /// than the Singleton one.
-  ACE_Reactor *reactor_ {};
+  /// Borrowed reactor, which may be the application's non-singleton reactor.
+  ACE_Reactor * const reactor_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

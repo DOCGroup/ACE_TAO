@@ -15,7 +15,7 @@
 ACE_THR_FUNC_RETURN
 JAWS_Signal_Task_function (void *)
 {
-  int done = 0;
+  bool done = false;
 
   while (! done)
     {
@@ -29,7 +29,7 @@ JAWS_Signal_Task_function (void *)
            JAWS_Concurrency::instance ()->shutdown ();
            JAWS_Event_Dispatcher::end_event_loop ();
 
-           done = 1;
+      done = true;
 
           break;
 # if !defined (ACE_WIN32)

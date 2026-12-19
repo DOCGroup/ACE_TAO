@@ -1,6 +1,8 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 
-#include "ace/OS_NS_string.h"
+#ifndef TMCAST_TRANSACTION_CONTROLLER_HPP
+#define TMCAST_TRANSACTION_CONTROLLER_HPP
+
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Synch.h"
 #include "ace/Bound_Ptr.h"
@@ -10,6 +12,7 @@
 
 #include <cstring>
 #include <typeinfo>
+#include <cstring>
 
 namespace ACE_TMCast
 {
@@ -145,7 +148,10 @@ namespace ACE_TMCast
             {
               // free revc_ buffer if necessary
               //
-              if (recv_.get ()) recv_ = RecvPtr ();
+              if (recv_.get ())
+                {
+                  recv_ = RecvPtr ();
+                }
             }
 
 
@@ -174,7 +180,10 @@ namespace ACE_TMCast
       case Protocol::TS_COMMITED:
       case Protocol::TS_ABORTED:
         {
-          if (separation_duration_ > 0) --separation_duration_;
+          if (separation_duration_ > 0)
+            {
+              --separation_duration_;
+            }
           break;
         }
       case Protocol::TS_BEGIN:
@@ -342,7 +351,7 @@ namespace ACE_TMCast
         Message const &msg = *m; // avoid warning for side-effects in typeid
         if (typeid (msg) == typeid (Send))
         {
-          send_ = SendPtr (m);
+          send_ = SendPtr::dynamic_pointer_cast (m);
         }
         else
         {
@@ -352,7 +361,7 @@ namespace ACE_TMCast
           ACE_OS::abort ();
         }
 
-        current_.id++;
+        ++current_.id;
         current_.status = Protocol::TS_BEGIN;
 
         initiated_ = true;
@@ -371,7 +380,7 @@ namespace ACE_TMCast
 
     Protocol::Transaction current_;
 
-    bool initiated_;
+    bool initiated_ {};
 
     unsigned short voting_duration_;
     unsigned short separation_duration_;
@@ -384,3 +393,5 @@ namespace ACE_TMCast
     RecvPtr recv_;
   };
 }
+
+#endif // TMCAST_TRANSACTION_CONTROLLER_HPP

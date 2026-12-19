@@ -45,29 +45,33 @@ void *
 Hello_Impl::operator new (size_t bytes)
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::new\n"));
-  return ::new char[bytes];
+  return ::operator new (bytes);
 }
 
 /// Overloaded new operator, nothrow_t variant.
+// Keep GCC from treating the forwarding allocator as a mismatched allocation.
+#if defined (__GNUC__)
+__attribute__ ((noinline))
+#endif
 void *
-Hello_Impl::operator new (size_t bytes, std::nothrow_t const &nt)
+Hello_Impl::operator new (size_t bytes, std::nothrow_t const &nt) noexcept
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::new\n"));
-  return ::new (nt) char[bytes];
+  return ::operator new (bytes, nt);
 }
 
 void
 Hello_Impl::operator delete (void *ptr, std::nothrow_t const &) noexcept
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::delete\n"));
-  ::delete [] static_cast<char *> (ptr);
+  ::operator delete (ptr);
 }
 
 void
 Hello_Impl::operator delete (void *ptr)
 {
   ACE_DEBUG ((LM_INFO, "Hello_Impl::delete\n"));
-  ::delete [] static_cast<char *> (ptr);
+  ::operator delete (ptr);
 }
 
 extern "C" ACE_Svc_Export Hello *
@@ -118,7 +122,7 @@ Child::test ()
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testing base exception\n")));
 
-  std::unique_ptr<Base> base_excep (new Base ());
+  std::unique_ptr<Base> base_excep = std::make_unique<Base> ();
   try
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing base exception\n")));
@@ -129,7 +133,7 @@ Child::test ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("caught base\n")));
   }
 
-  std::unique_ptr<Derived> derived_excep (new Derived ());
+  std::unique_ptr<Derived> derived_excep = std::make_unique<Derived> ();
   try
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing derived exception\n")));
@@ -140,7 +144,7 @@ Child::test ()
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("caught derived\n")));
   }
 
-  std::unique_ptr<Derived> derived_excep_base (new Derived ());
+  std::unique_ptr<Derived> derived_excep_base = std::make_unique<Derived> ();
   try
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("throwing derived exception\n")));
@@ -172,6 +176,6 @@ dynamic_cast_test (Parent *target)
   Child *c {};
   c = dynamic_cast<Child*> (target);
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("dynamic_cast_test: parent %@; child %@\n"),
-              target, c));
+              static_cast<void *> (target), static_cast<void *> (c)));
   return target == c ? 0 : -1;
 }

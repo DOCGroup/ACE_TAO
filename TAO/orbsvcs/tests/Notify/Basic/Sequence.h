@@ -12,6 +12,8 @@
 #include "Notify_SequencePushSupplier.h"
 #include "orbsvcs/TimeBaseC.h"
 
+#include <atomic>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4250)
@@ -22,10 +24,12 @@ class Sequence;
 class SequencePushConsumer : public TAO_Notify_Tests_SequencePushConsumer
 {
 public:
-  SequencePushConsumer (Sequence* client);
+  explicit SequencePushConsumer (Sequence *client);
 
-  // = SequencePushConsumer methods
+  /// @name SequencePushConsumer operations
+  /// @{
   void push_structured_events (CosNotification::EventBatch const &notifications) override;
+  /// @}
 
 protected:
   Sequence* test_client_;
@@ -34,7 +38,8 @@ protected:
 class SequencePushSupplier : public TAO_Notify_Tests_SequencePushSupplier
 {
 public:
-  SequencePushSupplier (Sequence * test_client);
+  explicit SequencePushSupplier (Sequence *test_client);
+
   ~SequencePushSupplier () override;
 
 protected:
@@ -44,9 +49,11 @@ protected:
 class Sequence : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code.
+  /// @name Initialization and termination
+  /// @{
   Sequence ();
   ~Sequence () override;
+  /// @}
 
   int parse_args (int argc,
                   ACE_TCHAR *argv[]) override;
@@ -85,7 +92,7 @@ protected:
   CORBA::Short order_policy_;
 
   /// Count the number of events received by the consumer.
-  ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> events_received_;
+  std::atomic<int> events_received_ {0};
 
   ACE_Time_Value consumer_delay_;
 

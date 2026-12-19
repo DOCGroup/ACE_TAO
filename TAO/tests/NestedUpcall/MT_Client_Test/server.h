@@ -19,6 +19,7 @@
 #include "ace/Log_Msg.h"
 #include "tao/Utils/ORB_Manager.h"
 #include "MT_Object_i.h"
+#include "IOR_File.h"
 
 /**
  * @class MT_Object_Server
@@ -30,8 +31,10 @@
 class MT_Object_Server
 {
 public:
-  MT_Object_Server ();
-  ~MT_Object_Server ();
+  MT_Object_Server () = default;
+
+  ~MT_Object_Server () = default;
+
   MT_Object_Server (MT_Object_Server const &) = delete;
   MT_Object_Server (MT_Object_Server &&) = delete;
   MT_Object_Server &operator= (MT_Object_Server const &) = delete;
@@ -49,7 +52,7 @@ private:
   int parse_args ();
 
   /// File to output the IOR of the object A.
-  FILE* ior_output_file_;
+  MT_IOR_File ior_output_file_ { nullptr, &ACE_OS::fclose };
 
   /// The ORB manager
   TAO_ORB_Manager orb_manager_;
@@ -60,10 +63,8 @@ private:
   /// Number of commandline arguments.
   int argc_ {};
 
-  /// commandline arguments.
+  /// Command-line arguments borrowed from ACE_TMAIN for this server's lifetime.
   ACE_TCHAR **argv_ {};
-
-  u_char use_mt_object_;
 };
 
 #endif /* MT_CLIENT_TEST_MT_OBJECT_SERVER_H */

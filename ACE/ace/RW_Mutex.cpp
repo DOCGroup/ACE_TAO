@@ -28,14 +28,13 @@ ACE_RW_Mutex::dump () const
 }
 
 ACE_RW_Mutex::ACE_RW_Mutex (int type, ACE_TCHAR const *name, void *arg)
-  : removed_ (false)
 {
 // ACE_TRACE ("ACE_RW_Mutex::ACE_RW_Mutex");
   if (ACE_OS::rwlock_init (&this->lock_, type, name, arg) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_RW_Mutex::ACE_RW_Mutex")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_RW_Mutex::ACE_RW_Mutex")));
     }
 }
 

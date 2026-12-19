@@ -15,31 +15,30 @@
 #include "tao/Base_Transport_Property.h"
 #include "tao/Resume_Handle.h"
 #include "tao/Protocols_Hooks.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_UIPMC_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_UIPMC_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr),
-    dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
-    send_hi_water_mark_ (0u)
+    dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2)
 {
   // This constructor should *never* get called, it is just here to
   // make the compiler happy: the default implementation of the
   // Creation_Strategy requires a constructor with that signature, we
   // don't use that implementation, but some (most?) compilers
   // instantiate it anyway.
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
 }
 
 TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (TAO_ORB_Core *orb_core)
   : TAO_UIPMC_SVC_HANDLER (orb_core->thr_mgr (), nullptr, nullptr),
     TAO_Connection_Handler (orb_core),
-    dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
-    send_hi_water_mark_ (0u)
+    dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2)
 {
-  TAO_UIPMC_Transport* specific_transport {};
+  TAO_UIPMC_Transport *specific_transport {};
   ACE_NEW(specific_transport,
           TAO_UIPMC_Transport (this, orb_core));
 
@@ -120,7 +119,8 @@ TAO_UIPMC_Connection_Handler::open (void*)
   protocol_properties.enable_multicast_loop_ =
     this->orb_core ()->orb_params ()->ip_multicastloop ();
 
-  TAO_Protocols_Hooks * const tph = this->orb_core ()->get_protocols_hooks ();
+  TAO_Protocols_Hooks * const tph =
+    this->orb_core ()->get_protocols_hooks ();
 
   if (tph != nullptr)
     {
@@ -264,7 +264,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
       result =
         this->peer ().get_option (SOL_SOCKET,
                                   SO_SNDBUF,
-                                  static_cast<void *> (std::addressof (this->send_hi_water_mark_)),
+                                  std::addressof (this->send_hi_water_mark_),
                                   std::addressof (size));
       if (!result)
         {
@@ -282,19 +282,19 @@ TAO_UIPMC_Connection_Handler::open (void*)
               if (TAO_debug_level)
                 {
                   ORBSVCS_ERROR ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
-                              ACE_TEXT ("open, -ORBSendHighWaterMark not specified, ")
-                              ACE_TEXT ("using value of %u bytes\n"),
-                              this->send_hi_water_mark_));
+                            ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
+                            ACE_TEXT ("open, -ORBSendHighWaterMark not specified, ")
+                            ACE_TEXT ("using value of %u bytes\n"),
+                            this->send_hi_water_mark_));
                 }
             }
           else if (TAO_debug_level)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
-                          ACE_TEXT ("open, -ORBSendHighWaterMark not specified, ")
-                          ACE_TEXT ("using -ORBSndSock value of %u bytes\n"),
-                          this->send_hi_water_mark_));
+                        ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
+                        ACE_TEXT ("open, -ORBSendHighWaterMark not specified, ")
+                        ACE_TEXT ("using -ORBSndSock value of %u bytes\n"),
+                        this->send_hi_water_mark_));
             }
         }
       else
@@ -304,10 +304,10 @@ TAO_UIPMC_Connection_Handler::open (void*)
           if (TAO_debug_level)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
-                          ACE_TEXT ("open, -ORBSendHighWaterMark not specified ")
-                          ACE_TEXT ("and getsockopt failed (Errno: '%m'), using %u bytes\n"),
-                          this->send_hi_water_mark_));
+                        ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
+                        ACE_TEXT ("open, -ORBSendHighWaterMark not specified ")
+                        ACE_TEXT ("and getsockopt failed (Errno: '%m'), using %u bytes\n"),
+                        this->send_hi_water_mark_));
             }
           return -1;
         }
@@ -461,14 +461,14 @@ TAO_UIPMC_Connection_Handler::set_tos (int tos)
 # else /* !IPV6_TCLASS */
         result = this->peer ().set_option (IPPROTO_IPV6,
                                            IPV6_TCLASS,
-                                           (int *) &tos,
+                                           &tos,
                                            (int) sizeof (tos));
       else
 # endif /* IPV6_TCLASS */
 #endif /* ACE_HAS_IPV6 */
       result = this->peer ().set_option (IPPROTO_IP,
                                          IP_TOS,
-                                         (int *) &tos,
+                                         &tos,
                                          (int) sizeof (tos));
 
       if (TAO_debug_level)

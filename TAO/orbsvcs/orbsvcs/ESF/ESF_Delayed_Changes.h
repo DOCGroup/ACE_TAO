@@ -17,6 +17,7 @@
 #include "orbsvcs/ESF/ESF_Busy_Lock.h"
 #include "tao/Basic_Types.h"
 #include "ace/Containers.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Command_Base;
@@ -85,7 +86,8 @@ class TAO_ESF_Delayed_Changes : public TAO_ESF_Proxy_Collection<PROXY>
 {
 public:
   TAO_ESF_Delayed_Changes ();
-  TAO_ESF_Delayed_Changes (COLLECTION const &collection);
+  explicit TAO_ESF_Delayed_Changes (COLLECTION const &collection);
+
   TAO_ESF_Delayed_Changes (TAO_ESF_Delayed_Changes const &) = delete;
   TAO_ESF_Delayed_Changes (TAO_ESF_Delayed_Changes &&) = delete;
   TAO_ESF_Delayed_Changes &operator= (TAO_ESF_Delayed_Changes const &) = delete;

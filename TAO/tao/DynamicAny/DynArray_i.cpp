@@ -7,11 +7,10 @@
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 
 #include "tao/CDR.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_DynArray_i::~TAO_DynArray_i () = default;
 
 TAO_DynArray_i::TAO_DynArray_i (CORBA::Boolean allow_truncation)
   : TAO_DynCommon (allow_truncation)
@@ -43,7 +42,7 @@ TAO_DynArray_i::init (CORBA::Any const &any)
 
   this->type_ = tc;
 
-  CORBA::ULong numfields = this->get_tc_length (tc.in ());
+  CORBA::ULong const numfields = this->get_tc_length (tc.in ());
   // Resize the array.
   this->da_members_.size (numfields);
 
@@ -73,10 +72,10 @@ TAO_DynArray_i::init (CORBA::Any const &any)
       cdr = tmp_in;
     }
 
-  CORBA::TypeCode_var field_tc =
+  CORBA::TypeCode_var const field_tc =
     this->get_element_type ();
 
-  for (CORBA::ULong i = 0; i < numfields; ++i)
+  for (CORBA::ULong i {}; i < numfields; ++i)
     {
       CORBA::Any field_any;
       TAO::Unknown_IDL_Type *field_unk {};
@@ -110,7 +109,7 @@ TAO_DynArray_i::init (CORBA::TypeCode_ptr tc)
 
   this->type_ = CORBA::TypeCode::_duplicate (tc);
 
-  CORBA::ULong numfields = this->get_tc_length (tc);
+  CORBA::ULong const numfields = this->get_tc_length (tc);
 
   // Resize the array.
   this->da_members_.size (numfields);
@@ -119,7 +118,7 @@ TAO_DynArray_i::init (CORBA::TypeCode_ptr tc)
 
   CORBA::TypeCode_var const elemtype = this->get_element_type ();
 
-  for (CORBA::ULong i = 0; i < numfields; ++i)
+  for (CORBA::ULong i {}; i < numfields; ++i)
     {
       // Recursively initialize each element.
       this->da_members_[i] =
@@ -183,7 +182,7 @@ TAO_DynArray_i::get_elements ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::ULong length = static_cast<CORBA::ULong> (this->da_members_.size ());
+  CORBA::ULong const length = static_cast<CORBA::ULong> (this->da_members_.size ());
 
   DynamicAny::AnySeq *elements {};
   ACE_NEW_THROW_EX (elements,
@@ -196,7 +195,7 @@ TAO_DynArray_i::get_elements ()
   CORBA::Any_var tmp;
 
   // Initialize each Any.
-  for (CORBA::ULong i = 0; i < length; i++)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       tmp = this->da_members_[i]->to_any ();
 
@@ -221,14 +220,13 @@ TAO_DynArray_i::set_elements (DynamicAny::AnySeq const &value)
       throw DynamicAny::DynAny::InvalidValue ();
     }
 
-  CORBA::TypeCode_var value_tc;
   CORBA::TypeCode_var const element_type = this->get_element_type ();
 
-  for (CORBA::ULong i = 0; i < length; i++)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       // Check each arg element for type match.
-      value_tc = value[i].type ();
-      CORBA::Boolean equivalent =
+      CORBA::TypeCode_var const value_tc = value[i].type ();
+      CORBA::Boolean const equivalent =
         value_tc->equivalent (element_type.in ());
 
       if (equivalent)
@@ -264,11 +262,11 @@ TAO_DynArray_i::get_elements_as_dyn_any ()
   retval->length (this->component_count_);
   DynamicAny::DynAnySeq_var safe_retval (retval);
 
-  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {
       // A deep copy is made only by copy() (CORBA 2.4.2 section 9.2.3.6).
       // Set the flag so the caller can't destroy.
-      this->set_flag (this->da_members_[i].in (), 0);
+      this->set_flag (this->da_members_[i].in (), false);
 
       safe_retval[i] =
         DynamicAny::DynAny::_duplicate (this->da_members_[i].in ());
@@ -279,33 +277,27 @@ TAO_DynArray_i::get_elements_as_dyn_any ()
 
 void
 TAO_DynArray_i::set_elements_as_dyn_any (
-    DynamicAny::DynAnySeq const & values
+    DynamicAny::DynAnySeq const &values)
 
-  )
 {
   if (this->destroyed_)
     {
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::ULong length = static_cast<CORBA::ULong> (this->da_members_.size ());
+  CORBA::ULong const length = static_cast<CORBA::ULong> (this->da_members_.size ());
 
   if (values.length () != length)
     {
       throw DynamicAny::DynAny::InvalidValue ();
     }
 
-  CORBA::TypeCode_var element_type = this->get_element_type ();
+  CORBA::TypeCode_var const element_type = this->get_element_type ();
 
-  CORBA::TypeCode_var val_type;
-  CORBA::Boolean equivalent;
-
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
-      val_type = values[i]->type ();
-
-      equivalent = val_type->equivalent (element_type.in ());
-
+      CORBA::TypeCode_var const val_type = values[i]->type ();
+      CORBA::Boolean const equivalent = val_type->equivalent (element_type.in ());
 
       if (equivalent)
         {
@@ -355,7 +347,7 @@ TAO_DynArray_i::from_any (CORBA::Any const &any)
         }
 
       CORBA::ULong const length = static_cast<CORBA::ULong> (this->da_members_.size ());
-      CORBA::ULong arg_length = this->get_tc_length (tc.in ());
+      CORBA::ULong const arg_length = this->get_tc_length (tc.in ());
 
       if (length != arg_length)
         {
@@ -364,7 +356,7 @@ TAO_DynArray_i::from_any (CORBA::Any const &any)
 
       CORBA::TypeCode_var const field_tc = this->get_element_type ();
 
-      for (CORBA::ULong i = 0; i < arg_length; ++i)
+      for (CORBA::ULong i {}; i < arg_length; ++i)
         {
           CORBA::Any field_any;
           TAO_InputCDR unk_in (cdr);
@@ -407,7 +399,7 @@ TAO_DynArray_i::to_any ()
   CORBA::Any_var field_any;
   size_t const length = this->da_members_.size ();
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     {
       // Recursive step.
       field_any = this->da_members_[i]->to_any ();
@@ -477,7 +469,7 @@ TAO_DynArray_i::equal (DynamicAny::DynAny_ptr rhs)
   DynamicAny::DynAny_var tmp;
   CORBA::Boolean member_equal;
 
-  for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+  for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {
       rhs->seek (static_cast<CORBA::Long> (i));
 
@@ -506,14 +498,14 @@ TAO_DynArray_i::destroy ()
   if (!this->ref_to_component_ || this->container_is_destroying_)
     {
       // Do a deep destroy.
-      for (CORBA::ULong i = 0; i < this->component_count_; ++i)
+      for (CORBA::ULong i {}; i < this->component_count_; ++i)
         {
-          this->set_flag (da_members_[i].in (), 1);
+          this->set_flag (da_members_[i].in (), true);
 
           this->da_members_[i]->destroy ();
         }
 
-      this->destroyed_ = 1;
+      this->destroyed_ = true;
     }
 }
 
@@ -530,9 +522,9 @@ TAO_DynArray_i::current_component ()
       return DynamicAny::DynAny::_nil ();
     }
 
-  CORBA::ULong index = static_cast<CORBA::ULong> (this->current_position_);
+  CORBA::ULong const index = static_cast<CORBA::ULong> (this->current_position_);
 
-  this->set_flag (this->da_members_[index].in (), 0);
+  this->set_flag (this->da_members_[index].in (), false);
 
   return DynamicAny::DynAny::_duplicate (this->da_members_[index].in ());
 }

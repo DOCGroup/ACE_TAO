@@ -16,7 +16,8 @@
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
 
 #include "tao/IIOP_EndpointsC.h"
-#include "ace/SString.h"
+
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -31,7 +32,7 @@ class TAO_IORManip_Export TAO_IORManip_IIOP_Filter: public TAO_IORManip_Filter
 public:
   struct Profile_Info
   {
-    ACE_CString host_name_;
+    std::string host_name_;
     TAO_GIOP_Message_Version version_ {};
     CORBA::UShort port_ {};
   };
@@ -59,10 +60,10 @@ protected:
 
 private:
   /// Fill in the Profile_Info with information from the profile.
-  int fill_profile_info (TAO_Profile* profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo);
+  void fill_profile_info (TAO_Profile *profile, TAO_IORManip_IIOP_Filter::Profile_Info &pinfo);
 
   /// Get the endpoint sequence from the profile.
-  int get_endpoints (TAO_Profile* profile, TAO::IIOPEndpointSequence &endpoints);
+  void get_endpoints (TAO_Profile *profile, TAO::IIOPEndpointSequence &endpoints);
 
   /// Allocate a new IIOP Profile based on the profile passed in.
   /// The caller holds its initial reference and must decrement it when done.

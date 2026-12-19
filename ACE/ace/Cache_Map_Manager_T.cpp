@@ -29,8 +29,8 @@ ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMP
   if (this->open (size, alloc) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Cache_Map_Manager::ACE_Cache_Map_Manager")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Cache_Map_Manager::ACE_Cache_Map_Manager")));
     }
 }
 

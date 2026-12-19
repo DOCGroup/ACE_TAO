@@ -46,13 +46,6 @@ public:
   JAWS_IO &operator= (JAWS_IO const &) = delete;
   JAWS_IO &operator= (JAWS_IO &&) = delete;
 
-  //  void acceptor (JAWS_IO_Acceptor *acceptor);
-  //  void handler (JAWS_IO_Handler *handler);
-  //  void handle (ACE_HANDLE h);
-  //  ACE_HANDLE handle ();
-
-  // James, please add documentation here.
-
   /// accept a passive connection
   virtual void accept (JAWS_IO_Handler *ioh,
                        ACE_Message_Block *mb = nullptr,
@@ -98,8 +91,9 @@ public:
 
 protected:
   ACE_HANDLE handle_;
+  /// Non-owning pointer to the active I/O handler.
   JAWS_IO_Handler *handler_;
-  ACE_INET_Addr *inet_addr_;
+  /// Non-owning pointer to the configured acceptor.
   JAWS_IO_Acceptor *acceptor_;
 };
 
@@ -245,9 +239,9 @@ class JAWS_Export JAWS_Asynch2_IO : public JAWS_Asynch_IO
 {
 public:
   /// does nothing
-  virtual void accept (JAWS_IO_Handler *ioh,
-                       ACE_Message_Block *mb = nullptr,
-                       unsigned int size = 0);
+  void accept (JAWS_IO_Handler *ioh,
+               ACE_Message_Block *mb = nullptr,
+               unsigned int size = 0) override;
 };
 
 using JAWS_Asynch2_IO_Singleton = ACE_Singleton<JAWS_Asynch2_IO, ACE_SYNCH_MUTEX>;

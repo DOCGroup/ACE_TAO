@@ -104,12 +104,12 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
   result.message_block ().rd_ptr ()[result.bytes_transferred ()] = '\0';
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_read", result.bytes_to_read ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (uintptr_t) result.act ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered", result.bytes_transferred ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "completion_key", (uintptr_t) result.completion_key ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "message_block", result.message_block ().rd_ptr ()));
@@ -178,21 +178,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != EOF)
-    switch (c)
-      {
-      case 'p':
-        port = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 's':
-        read_size = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        ACE_ERROR ((LM_ERROR, "%p.\n",
-                    "usage :\n"
-                    "-p <port>\n"
-                    "-s <read_size>\n"));
-        return -1;
-      }
+    {
+      switch (c)
+        {
+        case 'p':
+          port = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 's':
+          read_size = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          ACE_ERROR ((LM_ERROR, "%p.\n",
+                      "usage :\n"
+                      "-p <port>\n"
+                      "-s <read_size>\n"));
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -211,7 +213,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Listening passively.
   if (acceptor.open (ACE_INET_Addr (port),
                      read_size,
-                     1) == -1)
+                     true) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "ACE:acceptor::open failed\n"),
@@ -221,8 +223,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int success = 1;
 
   while (success > 0  && !done)
-    // dispatch events
-    success = ACE_Proactor::instance ()->handle_events ();
+    {
+      // dispatch events
+      success = ACE_Proactor::instance ()->handle_events ();
+    }
 
   return 0;
 }

@@ -57,7 +57,7 @@ namespace TAO
     PICurrent &operator= (PICurrent const &) = delete;
     PICurrent (PICurrent &&) = delete;
     PICurrent &operator= (PICurrent &&) = delete;
-    PICurrent (TAO_ORB_Core &orb_core);
+    explicit PICurrent (TAO_ORB_Core &orb_core);
 
     /**
      * @name PortableInterceptor::Current Methods

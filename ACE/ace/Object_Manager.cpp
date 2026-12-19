@@ -63,7 +63,7 @@ LPTOP_LEVEL_EXCEPTION_FILTER WINAPI ACEdisableSetUnhandledExceptionFilter (
 #endif // ACE_DISABLE_WIN32_ERROR_WINDOWS
 
 // Singleton pointer.
-ACE_Object_Manager *ACE_Object_Manager::instance_ = nullptr;
+ACE_Object_Manager *ACE_Object_Manager::instance_ {};
 
 void *ACE_Object_Manager::preallocated_object[
   ACE_Object_Manager::ACE_PREALLOCATED_OBJECTS] = { nullptr };
@@ -309,7 +309,7 @@ ACE_Object_Manager::init ()
                   DWORD dwRelativeAddr = dwNewEntryAddr - dwOrgEntryAddr;
 
                   newJump[ 0 ] = 0xE9;  // JMP absolute
-                  ACE_OS::memcpy (&newJump[ 1 ], &dwRelativeAddr, sizeof (pNewFunc));
+                  ACE_OS::memcpy (newJump + 1, &dwRelativeAddr, sizeof (pNewFunc));
                   SIZE_T bytesWritten;
                   WriteProcessMemory (
                     GetCurrentProcess (),
@@ -379,17 +379,6 @@ ACE_Object_Manager::ACE_Object_Manager ()
   // With ACE_HAS_TSS_EMULATION, ts_storage_ is initialized by the call to
   // ACE_OS::tss_open () in the function body.
   : exit_info_ ()
-#if !defined (ACE_LACKS_ACE_SVCCONF)
-  , preallocations_ (nullptr)
-  , ace_service_config_sig_handler_ (nullptr)
-#endif /* ! ACE_LACKS_ACE_SVCCONF */
-#if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
-  , singleton_null_lock_ (nullptr)
-  , singleton_recursive_lock_ (nullptr)
-#endif /* ACE_MT_SAFE */
-#if defined (ACE_HAS_TSS_EMULATION)
-  , ts_storage_initialized_ (false)
-#endif
 {
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   ACE_NEW (internal_lock_, ACE_Recursive_Thread_Mutex);
@@ -698,7 +687,6 @@ ACE_Object_Manager::get_singleton_lock (ACE_RW_Thread_Mutex *&lock)
                               -1);
               lock = std::addressof (lock_adapter->object ());
 
-
               // Register the lock for destruction at program
               // termination.  This call will cause us to grab the
               // ACE_Object_Manager::instance ()->internal_lock_
@@ -721,9 +709,11 @@ int
 ACE_Object_Manager::fini ()
 {
   if (shutting_down_i ())
-    // Too late.  Or, maybe too early.  Either fini () has already
-    // been called, or init () was never called.
-    return object_manager_state_ == OBJ_MAN_SHUT_DOWN ? 1 : -1;
+    {
+      // Too late.  Or, maybe too early.  Either fini () has already
+      // been called, or init () was never called.
+      return object_manager_state_ == OBJ_MAN_SHUT_DOWN ? 1 : -1;
+    }
 
   // No mutex here.  Only the main thread should destroy the singleton
   // ACE_Object_Manager instance.

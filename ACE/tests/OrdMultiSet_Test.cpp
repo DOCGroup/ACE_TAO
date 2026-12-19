@@ -20,6 +20,7 @@ run_main (int, ACE_TCHAR *[])
 {
   int const ret = 0;
   int *ptr {};
+
   ACE_START_TEST (ACE_TEXT ("OrdMultiSet_Test"));
 
   // make an empty set of int and an iterator
@@ -51,7 +52,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   // Should still have 39 elements in the set.
-  ACE_TEST_ASSERT (set.is_empty () == 0);
+  ACE_TEST_ASSERT (!set.is_empty ());
   ACE_TEST_ASSERT (set.size () == 39);
 
   // Iterate forward through the range we created: should be one of
@@ -85,10 +86,10 @@ run_main (int, ACE_TCHAR *[])
       ACE_TEST_ASSERT (iter.done () == 0);
 
       // Make sure the current element is what we expect.
-      int *ptr = nullptr;
-      iter.next (ptr);
-      ACE_TEST_ASSERT (ptr != nullptr);
-      ACE_TEST_ASSERT (*ptr == i);
+      int *reverse_ptr {};
+      iter.next (reverse_ptr);
+      ACE_TEST_ASSERT (reverse_ptr != nullptr);
+      ACE_TEST_ASSERT (*reverse_ptr == i);
 
       // Move to the previous element in the set.
       iter.retreat ();
@@ -106,7 +107,7 @@ run_main (int, ACE_TCHAR *[])
       ACE_TEST_ASSERT (iter.done () == 0);
 
       // make sure the current element is what we expect
-      int& l = *iter;
+      int const & l = *iter;
       ACE_TEST_ASSERT (l == i);
 
       // move to the next element in the set
@@ -121,7 +122,7 @@ run_main (int, ACE_TCHAR *[])
   // advance or retreat on an out of range iterator does not cause
   // problems
   set.reset ();
-  ACE_TEST_ASSERT (set.is_empty () != 0);
+  ACE_TEST_ASSERT (set.is_empty ());
   iter.first ();
   ACE_TEST_ASSERT (iter.done () != 0);
   iter.retreat ();
@@ -225,7 +226,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   // Should have no more elements in the set.
-  ACE_TEST_ASSERT (set.is_empty () != 0);
+  ACE_TEST_ASSERT (set.is_empty ());
   ACE_TEST_ASSERT (set.size () == 0);
   iter.first ();
   ACE_TEST_ASSERT (iter.done () != 0);

@@ -19,13 +19,14 @@
 #include "orbsvcs/Notify/Routing_Slip_Persistence_Manager.h"
 #include <ace/SString.h>
 
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  static const ACE_UINT32 ROUTING_SLIP_ROOT_BLOCK_NUMBER = 0;
-  static const ACE_UINT64 ROUTING_SLIP_ROOT_SERIAL_NUMBER = 1;
+  inline constexpr ACE_UINT32 ROUTING_SLIP_ROOT_BLOCK_NUMBER = 0;
+  inline constexpr ACE_UINT64 ROUTING_SLIP_ROOT_SERIAL_NUMBER = 1;
 
   /// \brief Standard (i.e. default) implementation of Event_Persistence_Factory interface
   class TAO_Notify_Serv_Export Standard_Event_Persistence_Factory :
@@ -86,7 +87,7 @@ namespace TAO_Notify
     Persistent_File_Allocator allocator_;
     Routing_Slip_Persistence_Manager root_;
     Persistent_Storage_Block* psb_ {};
-    ACE_UINT64 serial_number_;
+    ACE_UINT64 serial_number_ {ROUTING_SLIP_ROOT_SERIAL_NUMBER + 1};
     bool is_reloading_ {};
   };
 
@@ -118,8 +119,9 @@ namespace TAO_Notify
 
     /// File path specified by -file_path.
     ACE_TString filename_;
-    ACE_UINT32 block_size_; // set via -block_size
-    Standard_Event_Persistence_Factory * factory_;
+    /// Block size specified by -block_size.
+    ACE_UINT32 block_size_ {512};
+    std::unique_ptr<Standard_Event_Persistence_Factory> factory_;
   };
 }
 

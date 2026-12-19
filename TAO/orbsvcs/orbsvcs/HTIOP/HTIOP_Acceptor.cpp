@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Acceptor.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
 #include "ace/HTBP/HTBP_Environment.h"
@@ -14,6 +12,8 @@
 #include "tao/CDR.h"
 #include "tao/Codeset_Manager.h"
 
+#include <algorithm>
+#include <cstring>
 #include <memory>
 
 #if !defined(__ACE_INLINE__)
@@ -28,7 +28,6 @@ TAO::HTIOP::Acceptor::Acceptor (ACE::HTBP::Environment *ht_env,
     addrs_ (nullptr),
     hosts_ (nullptr),
     endpoint_count_ (0),
-    hostname_in_ior_ (nullptr),
     version_ (TAO_DEF_GIOP_MAJOR, TAO_DEF_GIOP_MINOR),
     orb_core_ (nullptr),
     base_acceptor_ (this),
@@ -46,16 +45,11 @@ TAO::HTIOP::Acceptor::~Acceptor ()
   // strategies.
   this->close ();
 
-  delete this->creation_strategy_;
-  delete this->concurrency_strategy_;
-  delete this->accept_strategy_;
-
-  delete [] this->addrs_;
-
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
-    CORBA::string_free (this->hosts_[i]);
-
-  delete [] this->hosts_;
+  if (this->hosts_ != nullptr)
+    {
+      for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
+        CORBA::string_free (this->hosts_[i]);
+    }
 }
 
 // TODO =
@@ -76,10 +70,11 @@ TAO::HTIOP::Acceptor::create_profile (TAO::ObjectKey const &object_key,
 
   if (priority == TAO_INVALID_PRIORITY
       /* && this->orb_core_->orb_params()->shared_profile () == 0 */)
-
-    return this->create_new_profile (object_key,
-                                     mprofile,
-                                     priority);
+    {
+      return this->create_new_profile (object_key,
+                                       mprofile,
+                                       priority);
+    }
   else
     {
       return this->create_shared_profile (object_key,
@@ -102,7 +97,7 @@ TAO::HTIOP::Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   }
 
   // Create a profile for each acceptor endpoint.
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
     {
       TAO::HTIOP::Profile *pfile {};
       ACE_NEW_RETURN (pfile,
@@ -154,7 +149,7 @@ TAO::HTIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   TAO::HTIOP::Profile *htiop_profile {};
 
   // First see if <mprofile> already contains a TAO_HTIOP profile.
-  for (TAO_PHandle i = 0; i != mprofile.profile_count (); ++i)
+  for (TAO_PHandle i {}; i != mprofile.profile_count (); ++i)
     {
       pfile = mprofile.get_profile (i);
       if (pfile->tag () == OCI_TAG_HTIOP_PROFILE)
@@ -222,7 +217,7 @@ TAO::HTIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO::HTIOP::Endpoint const *endp =
@@ -231,10 +226,10 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
   {
-    return 0;
+    return false;
   }
 
-  for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+  for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
     {
       // compare the port and host name.  Please do *NOT* optimize
       // this code by comparing the IP address instead.  That would
@@ -255,7 +250,7 @@ TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
         }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -292,11 +287,11 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
   if (rp == 0 && proxy_port != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("TAO (%P|%t) ")
-                         ACE_TEXT ("TAO::HTIOP::Acceptor::open - ")
-                         ACE_TEXT ("explicit endpoint inside proxy, port %d\n"),
-                         proxy_port),
-                        -1);
+                             ACE_TEXT ("TAO (%P|%t) ")
+                             ACE_TEXT ("TAO::HTIOP::Acceptor::open - ")
+                             ACE_TEXT ("explicit endpoint inside proxy, port %d\n"),
+                             proxy_port),
+                            -1);
     }
 
   if (address == nullptr)
@@ -320,14 +315,14 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
   // @ Mostly the address is just a host:port but in case it is
   // host:port#token, remove the #token before this is processed
   // - priyanka
-  address = ACE_OS::strtok (const_cast<char *> (address), "#");
+  address = std::strtok (const_cast<char *> (address), "#");
 
   // In the common scenario, Acceptor is in the server that is
   // outside the firewall. It means the address that is sent to
   // us can be a ACE::HTBP::Outside_Addr which is of the form
   // host:port:token. The last :token has to be taken into
   // consideration.
-  char const *port_separator_loc = ACE_OS::strchr (address, ':');
+  char const *port_separator_loc = std::strchr (address, ':');
 
   char const *specified_hostname {};
   char tmp_host[MAXHOSTNAMELEN + 1];
@@ -393,29 +388,33 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
 
   this->endpoint_count_ = 1;  // Only one hostname to store
 
-  ACE_NEW_RETURN (this->addrs_,
+  ACE::HTBP::Addr *addrs {};
+  ACE_NEW_RETURN (addrs,
                   ACE::HTBP::Addr[this->endpoint_count_],
                   -1);
+  this->addrs_.reset (addrs);
 
-  ACE_NEW_RETURN (this->hosts_,
+  char **hosts {};
+  ACE_NEW_RETURN (hosts,
                   char *[this->endpoint_count_],
                   -1);
+  this->hosts_.reset (hosts);
 
   this->hosts_[0] = nullptr;
 
-  if (this->hostname_in_ior_ != nullptr)
+  if (!this->hostname_in_ior_.empty ())
     {
       if (TAO_debug_level > 2)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("Overriding address in IOR with %s\n"),
-                      this->hostname_in_ior_));
+                      ACE_TEXT ("Overriding address in IOR with %C\n"),
+                      this->hostname_in_ior_.c_str ()));
         }
 
       if (this->hostname (orb_core,
                           addr,
                           this->hosts_[0],
-                          this->hostname_in_ior_) != 0)
+                          this->hostname_in_ior_.c_str ()) != 0)
       {
         return -1;
       }
@@ -474,7 +473,6 @@ TAO::HTIOP::Acceptor::open_default (TAO_ORB_Core *orb_core,
     return -1;
   }
 
-
   unsigned proxy_port {};
   if (this->inside_ == 1 ||
       (this->inside_ == -1 &&
@@ -482,21 +480,24 @@ TAO::HTIOP::Acceptor::open_default (TAO_ORB_Core *orb_core,
        proxy_port != 0))
     {
       this->endpoint_count_ = 1;
-      ACE_NEW_RETURN (this->addrs_,
+      ACE::HTBP::Addr *addrs {};
+      ACE_NEW_RETURN (addrs,
                       ACE::HTBP::Addr[this->endpoint_count_],
                       -1);
+      this->addrs_.reset (addrs);
 
-      ACE_NEW_RETURN (this->hosts_,
+      char **hosts {};
+      ACE_NEW_RETURN (hosts,
                       char *[this->endpoint_count_],
                       -1);
+      this->hosts_.reset (hosts);
 
-      ACE_OS::memset (this->hosts_, 0,
-                      sizeof (char*) * this->endpoint_count_);
+      std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
 
       ACE::HTBP::ID_Requestor req(ht_env_);
       ACE_TCHAR *htid = req.get_HTID ();
       std::unique_ptr<ACE_TCHAR[]> guard (htid);
-      this->addrs_[0] = ACE_TEXT_ALWAYS_CHAR (htid);
+      this->addrs_[0].set_htid (ACE_TEXT_ALWAYS_CHAR (htid));
       return 0;
     }
 
@@ -526,30 +527,36 @@ int
 TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
                             ACE_Reactor *reactor)
 {
-  ACE_NEW_RETURN (this->creation_strategy_,
+  CREATION_STRATEGY *creation_strategy {};
+  ACE_NEW_RETURN (creation_strategy,
                   CREATION_STRATEGY (this->orb_core_),
                   -1);
+  this->creation_strategy_.reset (creation_strategy);
 
-  ACE_NEW_RETURN (this->concurrency_strategy_,
+  CONCURRENCY_STRATEGY *concurrency_strategy {};
+  ACE_NEW_RETURN (concurrency_strategy,
                   CONCURRENCY_STRATEGY (this->orb_core_),
                   -1);
+  this->concurrency_strategy_.reset (concurrency_strategy);
 
-  ACE_NEW_RETURN (this->accept_strategy_,
+  ACCEPT_STRATEGY *accept_strategy {};
+  ACE_NEW_RETURN (accept_strategy,
                   ACCEPT_STRATEGY (this->orb_core_),
                   -1);
+  this->accept_strategy_.reset (accept_strategy);
 
   if (this->base_acceptor_.open (addr,
                                  reactor,
-                                 this->creation_strategy_,
-                                 this->accept_strategy_,
-                                 this->concurrency_strategy_) == -1)
+                                 this->creation_strategy_.get (),
+                                 this->accept_strategy_.get (),
+                                 this->concurrency_strategy_.get ()) == -1)
     {
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
-                      ACE_TEXT ("- %p"),
-                      ACE_TEXT ("cannot open acceptor")));
+                          ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
+                          ACE_TEXT ("- %p"),
+                          ACE_TEXT ("cannot open acceptor")));
         }
       return -1;
     }
@@ -564,9 +571,9 @@ TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
-                      ACE_TEXT ("- %p\n\n"),
-                      ACE_TEXT ("cannot get local addr")));
+                          ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot get local addr")));
         }
       return -1;
     }
@@ -577,7 +584,7 @@ TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
   // to work.
   u_short port = address.get_port_number ();
 
-  for (CORBA::ULong j = 0; j < this->endpoint_count_; ++j)
+  for (CORBA::ULong j {}; j < this->endpoint_count_; ++j)
     this->addrs_[j].set_port_number (port, 1);
 
   (void) this->accept_strategy_->acceptor().enable (ACE_CLOEXEC);
@@ -588,7 +595,7 @@ TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
 
   if (TAO_debug_level > 5)
     {
-      for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
+      for (CORBA::ULong i {}; i < this->endpoint_count_; ++i)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i - ")
@@ -643,7 +650,7 @@ TAO::HTIOP::Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
                                             char *&host)
 {
   int result {};
-  char const *tmp {};
+  char const* tmp {};
 
   // If the IP address in the INET_Addr is the INADDR_ANY address,
   // then force the actual IP address to be used by initializing a new
@@ -669,10 +676,10 @@ TAO::HTIOP::Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("\n\nTAO (%P|%t) ")
-                      ACE_TEXT ("TAO::HTIOP::Acceptor::dotted_decimal_address ")
-                      ACE_TEXT ("- %p\n\n"),
-                      ACE_TEXT ("cannot determine hostname")));
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("TAO::HTIOP::Acceptor::dotted_decimal_address ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
         }
       return -1;
     }
@@ -692,9 +699,11 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
 
   ACE_INET_Addr *inet_addrs {};
 
-  if (ACE::get_ip_interfaces (if_cnt,
-                              inet_addrs) != 0
-      && errno != ENOTSUP)
+  int const result = ACE::get_ip_interfaces (if_cnt,
+                                             inet_addrs);
+  std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs { inet_addrs };
+
+  if (result != 0 && errno != ENOTSUP)
     {
       // In the case where errno == ENOTSUP, if_cnt and if_addrs will
       // not be modified, and will each remain equal to zero.  This
@@ -712,24 +721,22 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
         }
 
       if_cnt = 1; // Force the network interface count to be one.
-      delete [] inet_addrs;
+      safe_if_addrs.reset ();
+      inet_addrs = nullptr;
       ACE_NEW_RETURN (inet_addrs,
                       ACE_INET_Addr[if_cnt],
                       -1);
+      safe_if_addrs.reset (inet_addrs);
     }
 
   // Scan for the loopback interface since it shouldn't be included in
   // the list of cached hostnames unless it is the only interface.
   size_t lo_cnt {};  // Loopback interface count
-  for (size_t j = 0; j < if_cnt; ++j)
+  for (size_t j {}; j < if_cnt; ++j)
     if (inet_addrs[j].is_loopback ())
     {
-      lo_cnt++;
+      ++lo_cnt;
     }
-
-  // The instantiation for this template is in
-  // HTIOP/HTIOP_Connector.cpp.
-  std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs (inet_addrs);
 
   // If the loopback interface is the only interface then include it
   // in the list of interfaces to query for a hostname, otherwise
@@ -743,22 +750,26 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
       this->endpoint_count_ = static_cast<CORBA::ULong> (if_cnt - lo_cnt);
     }
 
-  ACE_NEW_RETURN (this->addrs_,
+  ACE::HTBP::Addr *addrs {};
+  ACE_NEW_RETURN (addrs,
                   ACE::HTBP::Addr[this->endpoint_count_],
                   -1);
+  this->addrs_.reset (addrs);
 
-  ACE_NEW_RETURN (this->hosts_,
+  char **hosts {};
+  ACE_NEW_RETURN (hosts,
                   char *[this->endpoint_count_],
                   -1);
+  this->hosts_.reset (hosts);
 
-  ACE_OS::memset (this->hosts_, 0, sizeof (char*) * this->endpoint_count_);
+  std::fill_n (this->hosts_.get (), this->endpoint_count_, nullptr);
 
   // The number of hosts/interfaces we want to cache may not be the
   // same as the number of detected interfaces so keep a separate
   // count.
   size_t host_cnt {};
 
-  for (size_t i = 0; i < if_cnt; ++i)
+  for (size_t i {}; i < if_cnt; ++i)
     {
       // Ignore any loopback interface if there are other
       // non-loopback interfaces.
@@ -768,18 +779,18 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
         continue;
       }
 
-      if (this->hostname_in_ior_ != nullptr)
+      if (!this->hostname_in_ior_.empty ())
         {
           if (TAO_debug_level > 2)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Overriding address in IOR with %s\n"),
-                          this->hostname_in_ior_));
+                          ACE_TEXT ("Overriding address in IOR with %C\n"),
+                          this->hostname_in_ior_.c_str ()));
             }
           if (this->hostname (orb_core,
                               inet_addrs[i],
                               this->hosts_[host_cnt],
-                              this->hostname_in_ior_) != 0)
+                              this->hostname_in_ior_.c_str ()) != 0)
           {
             return -1;
           }
@@ -801,7 +812,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
         return -1;
       }
 
-      host_cnt++;
+      ++host_cnt;
     }
 
   return 0;
@@ -875,7 +886,9 @@ int
 TAO::HTIOP::Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
+  {
     return 0;  // No options to parse.  Not a problem.
+  }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -886,15 +899,15 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
   constexpr char option_delimiter = '&';
 
   // Count the number of options.
-  CORBA::ULong option_count = 1;
+  CORBA::ULong option_count { 1 };
   // Number of endpoints in the string  (initialized to 1).
 
   // Only check for endpoints after the protocol specification and
   // before the object key.
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     if (options[i] == option_delimiter)
     {
-      option_count++;
+      ++option_count;
     }
 
   // The idea behind the following loop is to split the options into
@@ -905,10 +918,10 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
   //    `option1=foo'
   //    `option2=bar'
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
 
-  for (CORBA::ULong j = 0; j < option_count; ++j)
+  for (CORBA::ULong j {}; j < option_count; ++j)
     {
       if (j < option_count - 1)
         {
@@ -922,8 +935,8 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
       if (end == begin)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("TAO (%P|%t) Zero length HTIOP option.\n")),
-                            -1);
+                                 ACE_TEXT ("TAO (%P|%t) Zero length HTIOP option.\n")),
+                                -1);
         }
       else if (end != ACE_CString::npos)
         {
@@ -935,10 +948,10 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
               || slot == ACE_CString::npos)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("TAO (%P|%t) HTIOP option <%s> is ")
-                                 ACE_TEXT ("missing a value.\n"),
-                                 opt.c_str ()),
-                                -1);
+                                     ACE_TEXT ("TAO (%P|%t) HTIOP option <%C> is ")
+                                     ACE_TEXT ("missing a value.\n"),
+                                     opt.c_str ()),
+                                    -1);
             }
 
           ACE_CString name = opt.substring (0, slot);
@@ -947,26 +960,28 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
           if (name.length () == 0)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("(%P|%t) Zero length HTIOP ")
-                                 ACE_TEXT ("option name.\n")),
-                                -1);
+                                     ACE_TEXT ("(%P|%t) Zero length HTIOP ")
+                                     ACE_TEXT ("option name.\n")),
+                                    -1);
             }
           else if (name == "hostname_in_ior")
             {
-              this->hostname_in_ior_ = value.rep ();
+              this->hostname_in_ior_ = value.c_str ();
             }
           else
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("(%P|%t) Invalid HTIOP option: <%s>\n"),
-                                 name.c_str ()),
-                                -1);
+                                     ACE_TEXT ("(%P|%t) Invalid HTIOP option: <%C>\n"),
+                                     name.c_str ()),
+                                    -1);
             }
 
           begin = end + 1;
         }
       else
+      {
         break;  // No other options.
+      }
     }
   return 0;
 }

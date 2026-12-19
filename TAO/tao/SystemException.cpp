@@ -1,6 +1,5 @@
 #include "tao/SystemException.h"
 #include <memory>
-#include <cstring>
 #include "tao/ORB_Constants.h"
 #include "tao/CORBA_String.h"
 #include "tao/CDR.h"
@@ -10,7 +9,6 @@
 #include "ace/Malloc.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
-#include "ace/OS_NS_stdio.h"
 #include "ace/Dynamic_Service.h"
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
@@ -18,6 +16,10 @@
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 #endif /* (ACE_LACKS_IOSTREAM_TOTALLY) */
+
+#include <cstring>
+#include <cstdio>
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/SystemException.inl"
@@ -58,10 +60,7 @@ CORBA::ULong const TAO_ENOTSUP_MINOR_CODE            = 0x14U;
 // ****************************************************************
 
 CORBA::SystemException::SystemException ()
-  : minor_ (0),
-    completed_ (CORBA::COMPLETED_NO)
-{
-}
+= default;
 
 CORBA::SystemException::SystemException (char const *repository_id,
                                          char const *local_name,
@@ -373,7 +372,7 @@ CORBA::SystemException::_info () const
         default:
           {
             // 7 bits of some other errno.
-            ACE_OS::sprintf (unknown_errno,
+            std::sprintf (unknown_errno,
                              "low 7 bits of errno: %3u %s",
                              minor_code, ACE_OS::strerror (minor_code));
 
@@ -382,7 +381,7 @@ CORBA::SystemException::_info () const
         }
 
       char buffer[BUFSIZ];
-      ACE_OS::sprintf (buffer,
+      std::sprintf (buffer,
                        "TAO exception, "
                        "minor code = %x (%s; %s), "
 #if defined (TAO_SUPPRESS_NEW_LINE_IN_EXCEPTION_LOGGING)
@@ -419,7 +418,7 @@ CORBA::SystemException::_info () const
         }
 
       char buffer[BUFSIZ];
-      ACE_OS::sprintf (buffer,
+      std::sprintf (buffer,
                        "OMG minor code (%d), "
                        "described as '%s', "
 #if defined (TAO_SUPPRESS_NEW_LINE_IN_EXCEPTION_LOGGING)
@@ -439,7 +438,7 @@ CORBA::SystemException::_info () const
   else
     {
       char buffer[BUFSIZ];
-      ACE_OS::sprintf (buffer,
+      std::sprintf (buffer,
                        "Unknown vendor minor code id (%x), "
 #if defined (TAO_SUPPRESS_NEW_LINE_IN_EXCEPTION_LOGGING)
                        "minor code = %x, completed = %s; ",
@@ -697,7 +696,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::UNKNOWN const * unknown_exception =
     dynamic_cast <CORBA::UNKNOWN const *> (std::addressof (exc));
   if (unknown_exception != nullptr
-      && minor_code < sizeof UNKNOWN_TABLE / sizeof (char *))
+      && minor_code < std::size (UNKNOWN_TABLE))
   {
     return UNKNOWN_TABLE[minor_code];
   }
@@ -705,7 +704,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::BAD_PARAM const * bad_param__exception =
     dynamic_cast <CORBA::BAD_PARAM const *> (std::addressof (exc));
   if (bad_param__exception != nullptr
-      && minor_code < sizeof BAD_PARAM_TABLE / sizeof (char *))
+      && minor_code < std::size (BAD_PARAM_TABLE))
   {
     return BAD_PARAM_TABLE[minor_code];
   }
@@ -713,7 +712,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::IMP_LIMIT const * imp_limit_exception =
     dynamic_cast <CORBA::IMP_LIMIT const *> (std::addressof (exc));
   if (imp_limit_exception != nullptr
-      && minor_code < sizeof IMP_LIMIT_TABLE / sizeof (char *))
+      && minor_code < std::size (IMP_LIMIT_TABLE))
   {
     return IMP_LIMIT_TABLE[minor_code];
   }
@@ -721,7 +720,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::INITIALIZE const * initialize_exception =
     dynamic_cast <CORBA::INITIALIZE const *> (std::addressof (exc));
   if (initialize_exception != nullptr
-      && minor_code < sizeof INITIALIZE_TABLE / sizeof (char *))
+      && minor_code < std::size (INITIALIZE_TABLE))
   {
     return INITIALIZE_TABLE[minor_code];
   }
@@ -729,7 +728,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::INV_OBJREF const * inv_objref_exception =
     dynamic_cast <CORBA::INV_OBJREF const *> (std::addressof (exc));
   if (inv_objref_exception != nullptr
-      && minor_code < sizeof INV_OBJREF_TABLE / sizeof (char *))
+      && minor_code < std::size (INV_OBJREF_TABLE))
   {
     return INV_OBJREF_TABLE[minor_code];
   }
@@ -737,7 +736,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::MARSHAL const * marshal_exception =
     dynamic_cast <CORBA::MARSHAL const *> (std::addressof (exc));
   if (marshal_exception != nullptr
-      && minor_code < sizeof MARSHAL_TABLE / sizeof (char *))
+      && minor_code < std::size (MARSHAL_TABLE))
   {
     return MARSHAL_TABLE[minor_code];
   }
@@ -745,7 +744,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::BAD_TYPECODE const * bad_typecode_exception =
     dynamic_cast <CORBA::BAD_TYPECODE const *> (std::addressof (exc));
   if (bad_typecode_exception != nullptr
-      && minor_code < sizeof BAD_TYPECODE_TABLE / sizeof (char *))
+      && minor_code < std::size (BAD_TYPECODE_TABLE))
   {
     return BAD_TYPECODE_TABLE[minor_code];
   }
@@ -753,7 +752,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::NO_IMPLEMENT const * no_implement_exception =
     dynamic_cast <CORBA::NO_IMPLEMENT const *> (std::addressof (exc));
   if (no_implement_exception != nullptr
-      && minor_code < sizeof NO_IMPLEMENT_TABLE / sizeof (char *))
+      && minor_code < std::size (NO_IMPLEMENT_TABLE))
   {
     return NO_IMPLEMENT_TABLE[minor_code];
   }
@@ -761,7 +760,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::NO_RESOURCES const * no_resource_exception =
     dynamic_cast <CORBA::NO_RESOURCES const *> (std::addressof (exc));
   if (no_resource_exception != nullptr
-      && minor_code < sizeof NO_RESOURCES_TABLE / sizeof (char *))
+      && minor_code < std::size (NO_RESOURCES_TABLE))
   {
     return NO_RESOURCES_TABLE[minor_code];
   }
@@ -769,7 +768,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::BAD_INV_ORDER const * bad_inv_order_exception =
     dynamic_cast <CORBA::BAD_INV_ORDER const *> (std::addressof (exc));
   if (bad_inv_order_exception != nullptr
-      && minor_code < sizeof BAD_INV_ORDER_TABLE / sizeof (char *))
+      && minor_code < std::size (BAD_INV_ORDER_TABLE))
   {
     return BAD_INV_ORDER_TABLE[minor_code];
   }
@@ -777,7 +776,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::TRANSIENT const * transient_exception =
     dynamic_cast <CORBA::TRANSIENT const *> (std::addressof (exc));
   if (transient_exception != nullptr
-      && minor_code < sizeof TRANSIENT_TABLE / sizeof (char *))
+      && minor_code < std::size (TRANSIENT_TABLE))
   {
     return TRANSIENT_TABLE[minor_code];
   }
@@ -785,7 +784,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::OBJ_ADAPTER const * obj_adapter_exception =
     dynamic_cast <CORBA::OBJ_ADAPTER const *> (std::addressof (exc));
   if (obj_adapter_exception != nullptr
-      && minor_code < sizeof OBJ_ADAPTER_TABLE / sizeof (char *))
+      && minor_code < std::size (OBJ_ADAPTER_TABLE))
   {
     return OBJ_ADAPTER_TABLE[minor_code];
   }
@@ -793,7 +792,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::DATA_CONVERSION const * data_conversion_exception =
     dynamic_cast <CORBA::DATA_CONVERSION const *> (std::addressof (exc));
   if (data_conversion_exception != nullptr
-      && minor_code < sizeof DATA_CONVERSION_TABLE / sizeof (char *))
+      && minor_code < std::size (DATA_CONVERSION_TABLE))
   {
     return DATA_CONVERSION_TABLE[minor_code];
   }
@@ -801,7 +800,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::OBJECT_NOT_EXIST const * object_not_exist_exception =
     dynamic_cast <CORBA::OBJECT_NOT_EXIST const *> (std::addressof (exc));
   if (object_not_exist_exception != nullptr
-      && minor_code < sizeof OBJECT_NOT_EXIST_TABLE / sizeof (char *))
+      && minor_code < std::size (OBJECT_NOT_EXIST_TABLE))
   {
     return OBJECT_NOT_EXIST_TABLE[minor_code];
   }
@@ -809,7 +808,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::INV_POLICY const * inv_policy_exception =
     dynamic_cast <CORBA::INV_POLICY const *> (std::addressof (exc));
   if (inv_policy_exception != nullptr
-      && minor_code < sizeof INV_POLICY_TABLE / sizeof (char *))
+      && minor_code < std::size (INV_POLICY_TABLE))
   {
     return INV_POLICY_TABLE[minor_code];
   }
@@ -817,7 +816,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::ACTIVITY_COMPLETED const * activity_completed_exception =
     dynamic_cast <CORBA::ACTIVITY_COMPLETED const *> (std::addressof (exc));
   if (activity_completed_exception != nullptr
-      && minor_code < sizeof ACTIVITY_COMPLETED_TABLE / sizeof (char *))
+      && minor_code < std::size (ACTIVITY_COMPLETED_TABLE))
   {
     return ACTIVITY_COMPLETED_TABLE[minor_code];
   }
@@ -825,7 +824,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::ACTIVITY_REQUIRED const * activity_required_exception =
     dynamic_cast <CORBA::ACTIVITY_REQUIRED const *> (std::addressof (exc));
   if (activity_required_exception != nullptr
-      && minor_code < sizeof ACTIVITY_REQUIRED_TABLE / sizeof (char *))
+      && minor_code < std::size (ACTIVITY_REQUIRED_TABLE))
   {
     return ACTIVITY_REQUIRED_TABLE[minor_code];
   }
@@ -833,7 +832,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::BAD_OPERATION const * bad_operation_exception =
     dynamic_cast <CORBA::BAD_OPERATION const *> (std::addressof (exc));
   if (bad_operation_exception != nullptr
-      && minor_code < sizeof BAD_OPERATION_TABLE / sizeof (char *))
+      && minor_code < std::size (BAD_OPERATION_TABLE))
   {
     return BAD_OPERATION_TABLE[minor_code];
   }
@@ -841,7 +840,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::BAD_CONTEXT const * bad_context_exception =
     dynamic_cast <CORBA::BAD_CONTEXT const *> (std::addressof (exc));
   if (bad_context_exception != nullptr
-      && minor_code < sizeof BAD_CONTEXT_TABLE / sizeof (char *))
+      && minor_code < std::size (BAD_CONTEXT_TABLE))
   {
     return BAD_CONTEXT_TABLE[minor_code];
   }
@@ -849,7 +848,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::CODESET_INCOMPATIBLE const * codeset_incompatible_exception =
     dynamic_cast <CORBA::CODESET_INCOMPATIBLE const *> (std::addressof (exc));
   if (codeset_incompatible_exception != nullptr
-      && minor_code < sizeof CODESET_INCOMPATIBLE_TABLE / sizeof (char *))
+      && minor_code < std::size (CODESET_INCOMPATIBLE_TABLE))
   {
     return CODESET_INCOMPATIBLE_TABLE[minor_code];
   }
@@ -857,7 +856,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::INTF_REPOS const * intf_repos_exception =
     dynamic_cast <CORBA::INTF_REPOS const *> (std::addressof (exc));
   if (intf_repos_exception != nullptr
-      && minor_code < sizeof INTF_REPOS_TABLE / sizeof (char *))
+      && minor_code < std::size (INTF_REPOS_TABLE))
   {
     return INTF_REPOS_TABLE[minor_code];
   }
@@ -865,7 +864,7 @@ CORBA::SystemException::_tao_get_omg_exception_description (
   CORBA::TIMEOUT const * timeout_exception =
     dynamic_cast <CORBA::TIMEOUT const *> (std::addressof (exc));
   if (timeout_exception != nullptr
-      && minor_code < sizeof TIMEOUT_TABLE / sizeof (char *))
+      && minor_code < std::size (TIMEOUT_TABLE))
   {
     return TIMEOUT_TABLE[minor_code];
   }
@@ -941,7 +940,7 @@ static char const *repo_id_array[] = {
 
 // Since we add an extra element subtract 1
 static CORBA::ULong const array_sz =
-  (sizeof (repo_id_array) / sizeof (char const *)) - 1;
+  std::size (repo_id_array) - 1;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -982,7 +981,9 @@ CORBA::name ::_tao_type () const \
     ACE_Dynamic_Service<TAO_AnyTypeCode_Adapter>::instance ( \
         "AnyTypeCode_Adapter"); \
   if (adapter != nullptr) \
-    return adapter->_tao_type_ ## name (); \
+    { \
+      return adapter->_tao_type_ ## name (); \
+    } \
   else \
     { \
       TAOLIB_ERROR ((LM_ERROR, \
@@ -999,7 +1000,7 @@ STANDARD_EXCEPTION_LIST
 CORBA::SystemException *
 TAO::create_system_exception (char const *id)
 {
-  for (CORBA::ULong i = 0; i < array_sz; ++i)
+  for (CORBA::ULong i {}; i < array_sz; ++i)
     {
       if (std::strcmp (id, repo_id_array[i]) == 0)
       {

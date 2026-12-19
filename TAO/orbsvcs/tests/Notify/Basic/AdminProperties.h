@@ -12,21 +12,25 @@
 #include "Notify_StructuredPushConsumer.h"
 #include "Notify_StructuredPushSupplier.h"
 
+#include <atomic>
+
 class AdminProperties;
 
 class AdminProperties_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
   friend class AdminProperties;
 public:
-  AdminProperties_StructuredPushConsumer (AdminProperties* client);
+  explicit AdminProperties_StructuredPushConsumer (AdminProperties *client);
 
-  // = StructuredPushSupplier methods
+  /// @name StructuredPushConsumer operations
+  /// @{
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
+  /// @}
 
 protected:
   AdminProperties* client_;
 
-  ACE_Atomic_Op <TAO_SYNCH_MUTEX, CORBA::Long> events_received_;
+  std::atomic<CORBA::Long> events_received_ {0};
 };
 
 /**

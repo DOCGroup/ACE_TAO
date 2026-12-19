@@ -23,7 +23,7 @@ TAO_find (CORBA::Any const& sequence, OPERAND_TYPE const& element)
 
       dyn_seq.rewind( );
 
-      for (CORBA::ULong i = 0 ; i < length && ! return_value; i++)
+      for (CORBA::ULong i {}; i < length && ! return_value; ++i)
         {
           if (functor (dyn_seq, element))
             {

@@ -11,7 +11,7 @@
 
 #include "ace/Log_Msg.h"
 #include "ace/SString.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 static const char corbaname_prefix[] = "corbaname:";
 
@@ -20,9 +20,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 bool
 TAO_CORBANAME_Parser::match_prefix (char const *ior_string) const
 {
-  return (ACE_OS::strncmp (ior_string,
-                           corbaname_prefix,
-                           sizeof corbaname_prefix - 1) == 0);
+  return (std::strncmp (ior_string,
+                        corbaname_prefix, sizeof corbaname_prefix - 1) == 0);
 }
 
 CORBA::Object_ptr
@@ -65,9 +64,9 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
     {
       // The position of the seperator between the obj_addr and key
       // string
-      ACE_CString::size_type pos_seperator = 0;
+      ACE_CString::size_type pos_seperator {};
 
-      ACE_CString corbaname_str (corbaname, nullptr, 1);
+      ACE_CString const corbaname_str (corbaname, nullptr, true);
 
       pos_seperator = corbaname_str.find ("#", 0);
 
@@ -84,7 +83,7 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
       // CORBALOC assumes "NameService" for the object key if none
       // is provided, so just pass everything between "corbaname:"
       // and "#" as the address
-      ACE_CString corbaloc_addr ("corbaloc:", nullptr, 1);
+      ACE_CString corbaloc_addr ("corbaloc:", nullptr, true);
       corbaloc_addr += corbaname_str.substring (0, pos_seperator);
 
       // Obtain a reference to the naming context
@@ -95,11 +94,11 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
       if (CORBA::is_nil (name_context.in ()))
         {
           TAOLIB_ERROR_RETURN ((LM_ERROR,
-                             "Cannot resolve Naming Service: CORBANAME_Parser\n"),
-                            0);
+                                "Cannot resolve Naming Service: CORBANAME_Parser\n"),
+                               0);
         }
 
-      CORBA::Boolean is_a =
+      CORBA::Boolean const is_a =
         name_context->_is_a ("IDL:omg.org/CosNaming/NamingContextExt:1.0");
 
       if (!is_a)

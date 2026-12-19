@@ -1,14 +1,6 @@
 #include "Time_i.h"
 #include "ace/OS_NS_time.h"
 
-Time_i::Time_i ()
-{
-}
-
-Time_i::~Time_i ()
-{
-}
-
 // Set the ORB pointer.
 void
 Time_i::orb (CORBA::ORB_ptr o)

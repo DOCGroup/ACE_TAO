@@ -77,7 +77,7 @@ TAO_Object_Ref_Table::bind_i (char const *id, CORBA::Object_ptr obj)
     {
       errno = EINVAL;
       return -1;
-    };
+    }
 
   Table::value_type const value =
     std::make_pair (CORBA::String_var (id),

@@ -18,8 +18,6 @@
 
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
-
 class Callback_i : public POA_Test::CallBack
 {
 public:
@@ -63,8 +61,6 @@ public:
 
 Worker::Worker (int ot)
   : orb_threads_ (ot)
-  , busy_threads_ (0)
-  , message_counter_ (0)
 {
 }
 
@@ -93,7 +89,7 @@ Worker::svc ()
   }
   bool excep {};
   ACE_DEBUG ((LM_DEBUG, "(%t) starting loop\n"));
-  for (int i = 0; i < 40; i++)
+  for (int i = 0; i < 40; ++i)
     {
       try
         {
@@ -145,7 +141,7 @@ Worker::svc ()
 int
 init_callback (Worker &w)
 {
-  CORBA::Object_var obj =
+  CORBA::Object_var const obj =
     w.orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
@@ -155,10 +151,10 @@ init_callback (Worker &w)
                         1);
     }
 
-  PortableServer::POA_var root_poa =
+  PortableServer::POA_var const root_poa =
     PortableServer::POA::_narrow (obj.in ());
 
-  PortableServer::POAManager_var poa_manager =
+  PortableServer::POAManager_var const poa_manager =
     root_poa->the_POAManager ();
 
   // Policies for the childPOA to be created.
@@ -174,18 +170,19 @@ init_callback (Worker &w)
   // Create POA as child of RootPOA with the above policies.  This POA
   // will receive request in the same connection in which it sent
   // the request
-  PortableServer::POA_var child_poa =
+  PortableServer::POA_var const child_poa =
     root_poa->create_POA ("childPOA",
                           poa_manager.in (),
                           policies);
 
-
-  Callback_i *servant = new Callback_i;
+  Callback_i *servant {};
+  ACE_NEW_RETURN (servant, Callback_i, 1);
+  // The ServantBase_var adopts and releases the new servant.
   PortableServer::ServantBase_var owner = servant;
 
-  PortableServer::ObjectId_var id = child_poa->activate_object (servant);
-  obj = child_poa->id_to_reference (id.in ());
-  w.callback_ = Test::CallBack::_narrow (obj.in ());
+  PortableServer::ObjectId_var const id = child_poa->activate_object (servant);
+  CORBA::Object_var const callback_obj = child_poa->id_to_reference (id.in ());
+  w.callback_ = Test::CallBack::_narrow (callback_obj.in ());
 
   // Creation of childPOA is over. Destroy the Policy objects.
   for (CORBA::ULong i = 0;
@@ -201,27 +198,29 @@ init_callback (Worker &w)
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'k':
+          ior = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -229,8 +228,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  static int const orb_threads = 5;
-  static int const total_threads = 15;
+  constexpr int orb_threads = 5;
+  constexpr int total_threads = 15;
 
   // It must be ensured that there are more total threads that there are
   // that are dedicated to running the ORB.
@@ -241,8 +240,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       worker.orb_ =
         CORBA::ORB_init (argc, argv, "test");
+      // The selected IOR points to either this literal or an argv entry.
+      ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }

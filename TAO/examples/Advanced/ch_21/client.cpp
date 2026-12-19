@@ -6,12 +6,10 @@
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
 
+#include <cassert>
+#include <iostream>
+
 #include "CCSC.h"        // ORB-specific
-#include <ace/streams.h>
-
-using namespace std;
-
-//----------------------------------------------------------------
 
 // Generic ostream inserter for exceptions. Inserts the exception
 // name, if available, and the repository ID otherwise.
@@ -21,8 +19,8 @@ using namespace std;
 
 #if 0
 
-static ostream &
-operator<<(ostream & os, CORBA::Exception const & e)
+static std::ostream &
+operator<< (std::ostream& os, CORBA::Exception const& e)
 {
     CORBA::Any tmp;
     tmp <<= e;
@@ -69,7 +67,7 @@ operator<< (std::ostream& os, CCS::Thermometer_ptr t)
     // If device is a thermostat, show nominal temperature.
     if (!CORBA::is_nil(tmstat.in()))
     {
-        os << "\tNominal temp: " << tmstat->get_nominal() << std::endl;
+      os << "\tNominal temp: " << tmstat->get_nominal() << std::endl;
     }
     return os;
 }
@@ -93,7 +91,7 @@ operator<< (std::ostream& os, CCS::Thermostat::BtData const& btd)
 static std::ostream &
 operator<< (std::ostream& os, CCS::Controller::EChange const& ec)
 {
-    for (CORBA::ULong i = 0; i < ec.errors.length(); i++) {
+    for (CORBA::ULong i {}; i < ec.errors.length(); ++i) {
         os << "Change failed:" << std::endl;
         os << ec.errors[i].tmstat_ref.in(); // Overloaded <<
         os << ec.errors[i].info << std::endl;    // Overloaded <<
@@ -109,9 +107,11 @@ static void
 set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
 {
     if (CORBA::is_nil(tmstat))  // Don't call via nil reference
-        return;
+        {
+            return;
+        }
 
-    CCS::AssetType anum = tmstat->asset_num();
+    CCS::AssetType const anum = tmstat->asset_num ();
     try {
         std::cout << "Setting thermostat " << anum
              << " to " << new_temp << " degrees." << std::endl;
@@ -129,7 +129,6 @@ set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-    CORBA::ULong i = 0;
     try {
         // Initialize the ORB
         CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
@@ -137,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Check arguments
         if (argc != 2) {
             std::cerr << "Usage: client IOR_string" << std::endl;
-            throw 0;
+            return 1;
         }
 
         // Get controller reference from argv
@@ -145,7 +144,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::Object_var obj = orb->string_to_object (argv[1]);
         if (CORBA::is_nil (obj.in ())) {
             std::cerr << "Nil controller reference" << std::endl;
-            throw 0;
+            return 1;
         }
 
         // Try to narrow to CCS::Controller.
@@ -156,11 +155,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             std::cerr << "Cannot narrow controller reference: "
                       << se
                       << std::endl;
-            throw 0;
+            return 1;
         }
         if (CORBA::is_nil (ctrl.in ())) {
             std::cerr << "Wrong type for controller ref." << std::endl;
-            throw 0;
+            return 1;
         }
 
         // Get list of devices
@@ -171,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::cout << "Controller has " << len << " device";
         if (len != 1)
         {
-            std::cout << "s";
+          std::cout << "s";
         }
         std::cout << "." << std::endl;
 
@@ -188,7 +187,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         list = ctrl->list();
         // Show details for each device.
-        for ( i = 0; i < list->length(); i++)
+        for (CORBA::ULong i {}; i < list->length (); ++i)
           {
             CCS::Thermometer_ptr ti = list[i];
             std::cout << ti;
@@ -196,21 +195,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::cout << std::endl;
 
         // Change the location of first device in the list
-        CCS::AssetType anum = list[0U]->asset_num();
+        CCS::AssetType const anum = list[0]->asset_num ();
         std::cout << "Changing location of device "
              << anum << "." << std::endl;
-        list[0U]->location("Earth");
+        list[0]->location ("Earth");
         // Check that the location was updated
         std::cout << "New details for device "
              << anum << " are:" << std::endl;
-        CCS::Thermometer_ptr tx = list[0u];
+        CCS::Thermometer_ptr tx = list[0];
         std::cout << tx << std::endl;
 
         // Find first thermostat in list.
         CCS::Thermostat_var tmstat;
-        for ( i = 0;
-                i < list->length() && CORBA::is_nil(tmstat.in());
-                i++) {
+        for (CORBA::ULong i {}; i < list->length () && CORBA::is_nil (tmstat.in ()); ++i) {
             tmstat = CCS::Thermostat::_narrow (list[i]);
         }
 
@@ -239,7 +236,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ctrl->find(ss);
 
         // Show the devices found in that room.
-        for ( i = 0; i < ss.length(); i++)
+        for (CORBA::ULong i {}; i < ss.length (); ++i)
             std::cout << ss[i].device.in();          // Overloaded <<
         std::cout << std::endl;
 
@@ -248,10 +245,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // containing only thermostats.
         std::cout << "Increasing thermostats by 40 degrees." << std::endl;
         CCS::Controller::ThermostatSeq tss;
-        for ( i = 0; i < list->length(); i++) {
+        for (CORBA::ULong i {}; i < list->length (); ++i) {
             tmstat = CCS::Thermostat::_narrow (list[i]);
             if (CORBA::is_nil(tmstat.in()))
-                continue;                   // Skip thermometers
+            {
+              continue;                   // Skip thermometers
+            }
             len = tss.length ();
             tss.length (len + 1);
             tss[len] = tmstat;

@@ -15,15 +15,14 @@ void sort (LongVector & vector)
 
   if (size > 0)
     {
-      unsigned indexOfMin;
       unsigned pass;
       unsigned j;
 
-      for (pass = 0; pass < size - 1; pass++ )
+      for (pass = 0; pass < size - 1; ++pass )
       {
-        indexOfMin = pass;
+        unsigned indexOfMin = pass;
 
-        for (j = pass + 1; j < size; j++ )
+        for (j = pass + 1; j < size; ++j )
           if (vector[j] < vector[indexOfMin] )
           {
             indexOfMin = j;

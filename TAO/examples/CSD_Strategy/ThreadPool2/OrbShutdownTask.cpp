@@ -7,11 +7,6 @@
 #include "ace/CORBA_macros.h"
 #include "ace/OS_NS_unistd.h"
 
-OrbShutdownTask::OrbShutdownTask()
-{
-}
-
-
 void
 OrbShutdownTask::orb (CORBA::ORB_ptr orb)
 {
@@ -41,9 +36,9 @@ OrbShutdownTask::svc ()
   ACE_OS::sleep (2);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t)OrbShutdownTask::svc shutdown orb\n"));
   try
-  {
-    this->orb_->shutdown(0);
-  }
+    {
+      this->orb_->shutdown (false);
+    }
   catch (...)
     {
       ACE_ERROR ((LM_ERROR,

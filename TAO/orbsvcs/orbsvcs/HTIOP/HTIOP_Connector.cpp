@@ -1,6 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Connector.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
 
@@ -19,6 +17,8 @@
 #include "tao/Profile_Transport_Resolver.h"
 #include "ace/Strategies_T.h"
 #include "ace/OS_NS_strings.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -45,16 +45,19 @@ TAO::HTIOP::Connector::open (TAO_ORB_Core *orb_core)
   }
 
   /// Our connect creation strategy
-  ACE_NEW_RETURN (this->connect_creation_strategy_,
+  CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
+  ACE_NEW_RETURN (connect_creation_strategy,
                   CONNECT_CREATION_STRATEGY
                       (orb_core->thr_mgr (),
                        orb_core),
                   -1);
+  this->connect_creation_strategy_.reset (connect_creation_strategy);
 
-
-  ACE_NEW_RETURN (this->concurrency_strategy_,
+  CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
+  ACE_NEW_RETURN (concurrency_strategy,
                   CONNECT_CONCURRENCY_STRATEGY (orb_core),
                   -1);
+  this->concurrency_strategy_.reset (concurrency_strategy);
 
   return 0;
 }
@@ -62,8 +65,8 @@ TAO::HTIOP::Connector::open (TAO_ORB_Core *orb_core)
 int
 TAO::HTIOP::Connector::close ()
 {
-  delete this->concurrency_strategy_;
-  delete this->connect_creation_strategy_;
+  this->concurrency_strategy_.reset ();
+  this->connect_creation_strategy_.reset ();
 
   return 0;
 }
@@ -143,7 +146,6 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
     return nullptr;
   }
 
-
   ACE::HTBP::Session_Id_t session_id;
   ACE_TString proxy_host;
   unsigned proxy_port;
@@ -159,7 +161,7 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
   else
     {
       ACE::HTBP::ID_Requestor req(ht_env_);
-      session_id.local_ = ACE_TEXT_ALWAYS_CHAR(req.get_HTID());
+      session_id.local_.set_htid (ACE_TEXT_ALWAYS_CHAR (req.get_HTID ()));
     }
 
   if (proxy_port == 0)
@@ -206,13 +208,13 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
       ACE_NEW_RETURN (proxy,
                       ACE_INET_Addr(static_cast<u_short> (proxy_port),proxy_host.c_str()),
                       0);
-      ACE_NEW_RETURN (session, ACE::HTBP::Session (session_id,proxy, 1), 0);
+      ACE_NEW_RETURN (session, ACE::HTBP::Session (session_id, proxy, true), 0);
       if (ACE::HTBP::Session::add_session (session) == -1)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "ACE::HTBP::Initial_Filter::recv_data_header %p",
-                             "add_session"),
-                            0);
+                                 "ACE::HTBP::Initial_Filter::recv_data_header %p",
+                                 ACE_TEXT ("add_session")),
+                                0);
         }
     }
 
@@ -255,10 +257,10 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
   if (TAO_debug_level > 2)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("(%P|%t) - TAO::HTIOP::Connector::make_connection, ")
-                  ACE_TEXT("new connection to <%s:%d> on Transport[%H]\n"),
-                  htiop_endpoint->host (), htiop_endpoint->port (),
-                  svc_handler->peer ().get_handle ()));
+                      ACE_TEXT("(%P|%t) - TAO::HTIOP::Connector::make_connection, ")
+                      ACE_TEXT("new connection to <%s:%d> on handle %H\n"),
+                      htiop_endpoint->host (), htiop_endpoint->port (),
+                      svc_handler->peer ().get_handle ()));
     }
 
   TAO_Transport *transport = svc_handler->transport ();
@@ -315,9 +317,11 @@ TAO::HTIOP::Connector::cancel_svc_handler (
     dynamic_cast<TAO::HTIOP::Connection_Handler*> (svc_handler);
 
   if (handler)
+    {
       // Cancel from the connector
       //      this->base_connector_.cancel (handler);
-    return 0;
+      return 0;
+    }
 
   return -1;
 }
@@ -372,11 +376,13 @@ TAO::HTIOP::Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
+  {
     return -1;  // Failure
+  }
 
   char const *protocol[] = { "htiop" };
 
-  size_t slot = ACE_OS::strchr (endpoint, ':') - endpoint;
+  size_t slot = std::strchr (endpoint, ':') - endpoint;
 
   size_t const len0 = std::strlen (protocol[0]);
 
@@ -412,7 +418,7 @@ TAO::HTIOP::Connector::remote_endpoint (TAO_Endpoint *endpoint)
 
  if (htiop_endpoint == nullptr)
  {
-    return nullptr;
+   return nullptr;
  }
 
   return htiop_endpoint;

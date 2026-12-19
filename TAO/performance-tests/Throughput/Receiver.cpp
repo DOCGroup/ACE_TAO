@@ -1,15 +1,6 @@
 #include "Receiver.h"
 #include "ace/High_Res_Timer.h"
 
-Receiver::Receiver ()
-  : start_time_ (0)
-  , message_count_ (0)
-  , byte_count_ (0)
-  , last_message_time_ (0)
-  , last_message_id_ (0)
-{
-}
-
 void
 Receiver::receive_data (Test::Message const &the_message)
 {
@@ -47,13 +38,14 @@ Receiver::done ()
     }
   else
     {
-      ACE_High_Res_Timer::global_scale_factor_type gsf =
+      ACE_High_Res_Timer::global_scale_factor_type const gsf =
         ACE_High_Res_Timer::global_scale_factor ();
 
-      ACE_hrtime_t const elapsed_time = this->last_message_time_ - this->start_time_;
+      ACE_hrtime_t const elapsed_time =
+        this->last_message_time_ - this->start_time_;
 
       // convert to microseconds
-      ACE_UINT32 const usecs = ACE_UINT32(elapsed_time / gsf);
+      ACE_UINT32 const usecs = ACE_UINT32 (elapsed_time / gsf);
 
       if (usecs != 0)
         {

@@ -17,8 +17,8 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_time.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -98,8 +98,8 @@ int
 Common_Task::close (u_long exit_status)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) thread is exiting with status %d in module %s\n"),
-             exit_status,
+              ACE_TEXT ("(%t) thread is exiting with status %Lu in module %s\n"),
+              exit_status,
               this->name ()));
 
   // Can do anything here that is required when a thread exits, e.g.,
@@ -121,7 +121,7 @@ Supplier::svc ()
 
   // Send one message for each letter of the alphabet, then send an empty
   // message to mark the end.
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
     {
       // Allocate a new message.
       char d[2];
@@ -192,7 +192,7 @@ Consumer::svc ()
         {
           output = mb->rd_ptr ();
           ACE_TEST_ASSERT (*c == output[0]);
-          c++;
+          ++c;
         }
       mb->release ();
 

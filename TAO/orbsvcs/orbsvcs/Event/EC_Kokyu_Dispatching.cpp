@@ -12,6 +12,8 @@
 
 #include "Kokyu/Kokyu.h"
 
+#include <utility>
+
 #if     ! defined (__ACE_INLINE__)
 #include "orbsvcs/Event/EC_Kokyu_Dispatching.inl"
 #endif /* __ACE_INLINE__ */
@@ -21,7 +23,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_EC_Kokyu_Dispatching::TAO_EC_Kokyu_Dispatching (TAO_EC_Event_Channel_Base *ec, int sched_policy, int sched_scope)
   :allocator_ (nullptr),
    dispatcher_ (nullptr),
-   lanes_setup_ (0),
    disp_sched_policy_ (sched_policy),
    disp_sched_scope_ (sched_scope)
 {
@@ -67,7 +68,7 @@ TAO_EC_Kokyu_Dispatching::setup_lanes ()
   // Convert RtecScheduler::Config_Info_Set     to Kokyu::ConfigInfoSet
   // OK to assume exact correspondence betwen Config_Info and ConfigInfo?
   Kokyu::ConfigInfoSet kconfigs(configs->length());
-  for(CORBA::ULong i=0; i<configs->length(); ++i) {
+  for(CORBA::ULong i {}; i<configs->length(); ++i) {
         kconfigs[i].preemption_priority_ = configs[i].preemption_priority;
         kconfigs[i].thread_priority_ = configs[i].thread_priority;
         switch (configs[i].dispatching_type) {
@@ -92,7 +93,7 @@ TAO_EC_Kokyu_Dispatching::setup_lanes ()
   Kokyu::Dispatcher_Auto_Ptr
     tmp(Kokyu::Dispatcher_Factory::create_dispatcher(attrs));
   this->dispatcher_ = std::move (tmp);
-  this->lanes_setup_ = 1;
+  this->lanes_setup_ = true;
 
   //ORBSVCS_DEBUG ((LM_DEBUG, "Kokyu dispatcher setup\n"));
 }
@@ -121,7 +122,7 @@ TAO_EC_Kokyu_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
 {
     if (this->dispatcher_.get () == nullptr)
     {
-        this->setup_lanes ();
+      this->setup_lanes ();
     }
 
     void* buf =
@@ -158,9 +159,6 @@ TAO_EC_Kokyu_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
   this->dispatcher_->dispatch(cmd,qosd);
 }
 
-TAO_EC_Kokyu_Shutdown_Command::~TAO_EC_Kokyu_Shutdown_Command()
-{
-}
 
 int
 TAO_EC_Kokyu_Shutdown_Command::execute()

@@ -79,14 +79,14 @@ namespace TAO
 
     void send_other (
         PortableInterceptor::ServerRequestInfo_ptr ri) override;
-    //@}
+    /// @}
+
   private:
     void check_iogr_version (IOP::ServiceContext const &svc);
 
     void update_iogr (
         PortableInterceptor::ServerRequestInfo_ptr ri);
 
-  private:
     CORBA::ULong object_group_ref_version_ {};
 
     CORBA::Boolean is_primary_ {};

@@ -3,6 +3,7 @@
 #include "ace/Singleton.h"
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Callback.h"
+#include <memory>
 
 #ifndef LOG_MANAGER_H
 #define LOG_MANAGER_H
@@ -11,8 +12,8 @@
 class LogManager
 {
 public:
-  LogManager ();
-  ~LogManager ();
+  LogManager () = default;
+  ~LogManager () = default;
   LogManager (LogManager const &) = delete;
   LogManager (LogManager &&) = delete;
   LogManager &operator= (LogManager const &) = delete;
@@ -30,24 +31,14 @@ public:
 
   // Exclude 1
 private:
-  ofstream *log_stream_;
+  std::unique_ptr<ofstream> log_stream_ {};
+  /// ACE_Log_Msg retains this borrowed stream pointer while OSTREAM logging is active.
   ACE_OSTREAM_TYPE *output_stream_ {};
   // Exclude 1
 };
 // Listing 1
 
 // Listing 2 code/ch03
-LogManager::LogManager ()
-  : log_stream_ (0), output_stream_ (0)
-{ }
-
-LogManager::~LogManager ()
-{
-  if (log_stream_)
-    log_stream_->close ();
-  delete log_stream_;
-}
-
 void LogManager::redirectToSyslog (ACE_TCHAR const *prog_name)
 {
   ACE_LOG_MSG->open (prog_name, ACE_Log_Msg::SYSLOG, prog_name);
@@ -70,9 +61,9 @@ void LogManager::redirectToOStream (ACE_OSTREAM_TYPE *output)
 
 void LogManager::redirectToFile (char const *filename)
 {
-  log_stream_ = new ofstream ();
+  log_stream_ = std::make_unique<ofstream> ();
   log_stream_->open (filename, ios::out | ios::app);
-  this->redirectToOStream ((ACE_OSTREAM_TYPE *)log_stream_);
+  this->redirectToOStream (log_stream_.get ());
 }
 
 void LogManager::redirectToStderr ()

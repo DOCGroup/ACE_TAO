@@ -1,6 +1,7 @@
 #include "orbsvcs/FtRtEvent/EventChannel/IOGR_Maker.h"
 #include "orbsvcs/FtRtEvent/EventChannel/Replication_Service.h"
 #include "tao/PortableServer/POAC.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -92,7 +93,7 @@ template <class EC_PROXY_ADMIN, class Proxy,
 void FT_ProxyAdmin<EC_PROXY_ADMIN, Proxy, ProxyInterface, State>::set_state(
   State const& state)
 {
-  for (size_t i = 0; i < state.proxies.length(); ++i)
+  for (size_t i {}; i < state.proxies.length(); ++i)
   {
     typename Proxy::State const& proxy_state
       = state.proxies[i];

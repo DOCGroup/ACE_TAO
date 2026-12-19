@@ -27,8 +27,9 @@ class TAO_Notify_ThreadPool_Task;
 class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Shutdown : public TAO_Notify_Method_Request_Queueable
 {
 public:
-  TAO_Notify_Method_Request_Shutdown (TAO_Notify_ThreadPool_Task* task);
-  ~TAO_Notify_Method_Request_Shutdown () override;
+  explicit TAO_Notify_Method_Request_Shutdown (TAO_Notify_ThreadPool_Task* task);
+
+  ~TAO_Notify_Method_Request_Shutdown () override = default;
 
   /// Create a copy of this object.
   TAO_Notify_Method_Request_Queueable* copy () override;

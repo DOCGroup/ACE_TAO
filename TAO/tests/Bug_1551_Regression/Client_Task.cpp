@@ -18,10 +18,10 @@ Client_Task::svc ()
 
   try
     {
-      CORBA::Object_var object =
+      CORBA::Object_var const object =
         this->orb_->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var policy_current =
+      CORBA::PolicyCurrent_var const policy_current =
         CORBA::PolicyCurrent::_narrow (object.in ());
 
       TimeBase::TimeT const timeout_period = 20 * 1000;
@@ -41,10 +41,10 @@ Client_Task::svc ()
       policy_list[0]->destroy ();
 
       // Start 25 separate concurrent request streams
-      for (CORBA::Short i = 0; i != 25; ++i)
-      {
-        this->receiver_->sendc_short_sleep (this->handler_var_.in ());
-      }
+      for (CORBA::Short i {}; i != 25; ++i)
+        {
+          this->receiver_->sendc_short_sleep (this->handler_var_.in ());
+        }
 
       ACE_Time_Value tv (10, 0);
       this->orb_->run (tv);

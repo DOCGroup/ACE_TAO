@@ -1,10 +1,12 @@
 #include "ace/Local_Tokens.h"
+#include <iterator>
 
 #if defined (ACE_HAS_TOKENS_LIBRARY)
 
 #include "ace/Thread.h"
 #include "ace/Token_Manager.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -30,8 +32,6 @@ ACE_Tokens::dump () const
 }
 
 ACE_Tokens::ACE_Tokens ()
-  : visited_ (0),
-    reference_count_ (0)
 {
   ACE_TRACE ("ACE_Tokens::ACE_Tokens");
 }
@@ -84,11 +84,8 @@ ACE_TPQ_Entry::dump () const
 ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
                               ACE_TCHAR const *client_id)
   : cond_var_ (lock_),
-    next_ (0),
-    // This const typecast is safe.
-    proxy_ (const_cast<ACE_Token_Proxy *> (new_proxy)),
-    nesting_level_ (0),
-    sleep_hook_ (0)
+    // The proxy is logically mutable while the entry is active.
+    proxy_ (const_cast<ACE_Token_Proxy *> (new_proxy))
 {
   ACE_TRACE ("ACE_TPQ_Entry::ACE_TPQ_Entry");
 
@@ -100,14 +97,14 @@ ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
     {
       // Just make sure we have enough space.
       ACE_TCHAR host_name[MAXHOSTNAMELEN];
-      ACE_TCHAR name[(sizeof host_name / sizeof (ACE_TCHAR)) + 256];
+      ACE_TCHAR name[std::size (host_name) + 256];
       ACE_OS::hostname (host_name, sizeof host_name);
 
       ACE_thread_t thread_id = ACE_Thread::self ();
 
       // The cast is an attempt to get this to compile (and run,
       // hopefully) regardless of the type of ACE_thread_t.
-      ACE_OS::snprintf (name, sizeof name / sizeof name[0],
+      ACE_OS::snprintf (name, std::size (name),
                         ACE_TEXT ("/%s/%u/%lu"),
                         host_name,
                         static_cast<u_int> (ACE_OS::getpid ()),
@@ -118,10 +115,7 @@ ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
 }
 
 ACE_TPQ_Entry::ACE_TPQ_Entry ()
-  : cond_var_ (lock_),
-    proxy_ (0),
-    nesting_level_ (0),
-    sleep_hook_ (0)
+  : cond_var_ (lock_)
 {
   ACE_TRACE ("ACE_TPQ_Entry::ACE_TPQ_Entry null const.");
 }
@@ -163,7 +157,7 @@ ACE_TPQ_Entry::client_id (ACE_TCHAR const *id)
     }
 
   ACE_OS::strsncpy (this->client_id_,
-                    (ACE_TCHAR *) id,
+                    id,
                     ACE_MAXCLIENTIDLEN);
 }
 
@@ -206,7 +200,7 @@ ACE_TSS_TPQ_Entry::make_TSS_TYPE () const
 ACE_TSS_TPQ_Entry::operator ACE_TPQ_Entry * ()
 {
 #if !defined (ACE_NO_TSS_TOKENS)
-  return  (ACE_TPQ_Entry *) (*(static_cast<ACE_TSS<ACE_TPQ_Entry> *> (this)));
+  return *static_cast<ACE_TSS<ACE_TPQ_Entry> *> (this);
 #else
   // Not sure this is the right thing to do, but it seems to work.
   // The base class ALSO has a proxy_ and client_id_ members (weird?)
@@ -214,7 +208,7 @@ ACE_TSS_TPQ_Entry::operator ACE_TPQ_Entry * ()
   // the same as the subclass, so that the slicing works .
   ACE_TPQ_ENTRY::proxy (const_cast<ACE_Token_Proxy *> (this->proxy_));
   ACE_TPQ_ENTRY::client_id (this->client_id_);
-  return  (ACE_TPQ_Entry *) this;
+  return this;
 #endif /* !ACE_NO_TSS_TOKENS */
 }
 
@@ -260,8 +254,8 @@ ACE_TPQ_Iterator::dump () const
   ACE_TRACE ("ACE_TPQ_Iterator::dump");
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("ACE_TPQ_Iterator::dump:\n")
-              ACE_TEXT (" current_ = %d\n"),
-              (long) this->current_));
+              ACE_TEXT (" current_ = %@\n"),
+              this->current_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("head_ and tail_\n")));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -288,9 +282,6 @@ ACE_Token_Proxy_Queue::dump () const
 }
 
 ACE_Token_Proxy_Queue::ACE_Token_Proxy_Queue ()
-  : head_ (0),
-    tail_ (0),
-    size_ (0)
 {
   ACE_TRACE ("ACE_Token_Proxy_Queue::ACE_Token_Proxy_Queue");
 }
@@ -372,28 +363,10 @@ ACE_Token_Proxy_Queue::dequeue ()
   if (this->head_ == nullptr && this->size_ != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("incorrect size = %d\n"),
-                  this->size_));
+                     ACE_TEXT ("incorrect size = %d\n"),
+                     this->size_));
     }
 }
-
-/*
-int
-ACE_Token_Proxy_Queue::member (const ACE_TCHAR *id)
-{
-  ACE_TRACE ("ACE_Token_Proxy_Queue::member");
-
-  for (ACE_TPQ_Entry *temp = this->head_;
-       temp != 0;
-       temp = temp->next_)
-    if (ACE_OS::strcmp (temp->client_id (), id) == 0)
-      // We found it!
-      return 1;
-
-  // We didn't find it :-(
-  return 0;
-}
-*/
 
 void
 ACE_Token_Proxy_Queue::remove (ACE_TPQ_Entry const *remove_me)
@@ -573,7 +546,7 @@ ACE_Mutex_Token::renew (ACE_TPQ_Entry *caller,
   ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Verify that the caller is the owner.
-  if (this->is_owner (caller->client_id ()) == 0)
+  if (!this->is_owner (caller->client_id ()))
     {
       errno = EACCES;
       ACE_RETURN (-1);
@@ -666,33 +639,33 @@ ACE_Mutex_Token::owners (OWNER_STACK &stack,
   return 0;
 }
 
-int
+bool
 ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::is_waiting_for");
   // If there is no owner, or <id> is the owner, return false.
   if ((this->owner () == nullptr) || this->is_owner (id))
     {
-      return 0;
+      return false;
     }
 
   // Step through each waiter looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
   iterator.advance ();
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
-int
+bool
 ACE_Mutex_Token::is_owner (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::is_owner");
@@ -700,11 +673,11 @@ ACE_Mutex_Token::is_owner (ACE_TCHAR const *id)
   if ((this->owner () != nullptr) &&
       this->owner ()->equal_client_id (id))
     {
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 
@@ -740,7 +713,6 @@ ACE_RW_Token::dump () const
 }
 
 ACE_RW_Token::ACE_RW_Token (ACE_TCHAR const *name)
-: num_writers_ (0)
 {
   ACE_TRACE ("ACE_RW_Token::ACE_RW_Token");
 
@@ -770,7 +742,7 @@ ACE_RW_Token::acquire (ACE_TPQ_Entry *caller,
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
-      this->num_writers_++;
+      ++this->num_writers_;
     }
 
   // Does _anyone_ own the token?
@@ -809,7 +781,7 @@ ACE_RW_Token::acquire (ACE_TPQ_Entry *caller,
     {
       if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
         {
-          this->num_writers_--;
+          --this->num_writers_;
         }
       errno = EDEADLK;
       ACE_RETURN (-1);
@@ -859,7 +831,7 @@ ACE_RW_Token::tryacquire (ACE_TPQ_Entry *caller)
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
-      this->num_writers_++;
+      ++this->num_writers_;
     }
 
   // Does _anyone_ own the token?
@@ -892,7 +864,7 @@ ACE_RW_Token::tryacquire (ACE_TPQ_Entry *caller)
   else // Writer.
     // We're going to fail, so decrement the num_writers.
     {
-      this->num_writers_--;
+      --this->num_writers_;
     }
 
   errno = EWOULDBLOCK;
@@ -909,7 +881,7 @@ ACE_RW_Token::renew (ACE_TPQ_Entry *caller,
   ACE_GUARD_RETURN (ACE_TOKEN_CONST::MUTEX, ace_mon, this->lock_, -1);
 
   // Werify that the caller is the owner
-  if (this->is_owner (caller->client_id ()) == 0)
+  if (!this->is_owner (caller->client_id ()))
     {
       errno = EACCES;
       ACE_RETURN (-1);
@@ -933,7 +905,9 @@ ACE_RW_Token::renew (ACE_TPQ_Entry *caller,
       // If the caller got queued before any writers, the caller is
       // still the owner.
       if (this->is_owner (caller->client_id ()))
-        return 0; // success
+        {
+          return 0; // success
+        }
       // else fallthrough and return would block.
     }
   // Writers will always have to block since waiters_.size () == 1 or
@@ -957,7 +931,7 @@ ACE_RW_Token::release (ACE_TPQ_Entry *caller)
 
   // Check for errors.
   if ((this->owner () == nullptr) ||
-      (this->is_owner (caller->client_id ()) == 0))
+      !this->is_owner (caller->client_id ()))
     {
       errno = EACCES;
       ACE_RETURN (-1);
@@ -965,7 +939,7 @@ ACE_RW_Token::release (ACE_TPQ_Entry *caller)
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
-      num_writers_--;
+      --num_writers_;
     }
 
   // Recursive release.
@@ -995,26 +969,32 @@ ACE_RW_Token::notify_new_owner (ACE_TPQ_Entry *old_owner)
   if (this->owner ()->proxy ()->type () == ACE_RW_Token::READER)
     {
       if (old_owner->proxy ()->type () == ACE_RW_Token::READER)
-        // the owners already know that they're owners
-        return;
+        {
+          // the owners already know that they're owners
+          return;
+        }
 
       // The current owner is a reader and the previous owner was a
       // writer, so notify all waiting readers up to the first writer.
       // call back all reader owners.
       ACE_TPQ_Iterator iterator (waiters_);
-      for (ACE_TPQ_Entry *temp = nullptr;
+      for (ACE_TPQ_Entry *temp {};
            iterator.next (temp) != 0;
            iterator.advance ())
         {
           if (temp->proxy ()->type () == WRITER)
-            // We've gone through all the readers.
-            break;
+            {
+              // We've gone through all the readers.
+              break;
+            }
 
           temp->proxy ()->token_acquired (temp);
         }
     }
   else // writer
-    this->owner ()->proxy ()->token_acquired (this->owner ());
+    {
+      this->owner ()->proxy ()->token_acquired (this->owner ());
+    }
 }
 
 int
@@ -1047,13 +1027,15 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
   else
     {
       ACE_TPQ_Iterator iterator (waiters_);
-      for (ACE_TPQ_Entry *temp = nullptr;
+      for (ACE_TPQ_Entry *temp {};
            iterator.next (temp) != 0;
            iterator.advance ())
         {
           if (temp->proxy ()->type () == WRITER)
-            // We've gone through all the readers.
-            break;
+            {
+              // We've gone through all the readers.
+              break;
+            }
 
           stack.push (temp);
 
@@ -1068,7 +1050,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
   return id_is_owner;
 }
 
-int
+bool
 ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::is_waiting_for");
@@ -1076,33 +1058,33 @@ ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
   if ((this->owner () == nullptr) ||
       this->is_owner (id))
     {
-      return 0;
+      return false;
     }
 
   // Step through each waiter looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
   iterator.advance ();
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
-int
+bool
 ACE_RW_Token::is_owner (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::is_owner");
   // If there is no owner, return false.
   if (this->owner () == nullptr)
     {
-      return 0;
+      return false;
     }
 
   // A writer owns us.
@@ -1114,7 +1096,7 @@ ACE_RW_Token::is_owner (ACE_TCHAR const *id)
   // Readers own us.
   // Step through each owning reader looking for <id>.
   ACE_TPQ_Iterator iterator (waiters_);
-  for (ACE_TPQ_Entry *temp = nullptr;
+  for (ACE_TPQ_Entry *temp {};
        iterator.next (temp) != 0;
        iterator.advance ())
     {
@@ -1125,11 +1107,11 @@ ACE_RW_Token::is_owner (ACE_TCHAR const *id)
 
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
 void
@@ -1200,8 +1182,7 @@ ACE_Token_Proxy::name () const
 #  pragma warning (disable:4355)  /* Use of 'this' in initializer list */
 #endif
 ACE_Token_Proxy::ACE_Token_Proxy ()
-: token_ (0),
-  waiter_ (this, nullptr)
+  : waiter_ (this, nullptr)
 {
   ACE_TRACE ("ACE_Token_Proxy::ACE_Token_Proxy");
 }
@@ -1211,8 +1192,7 @@ ACE_Token_Proxy::ACE_Token_Proxy ()
 // waiter info.  A copied Proxy does *not* inherit client_id.
 
 ACE_Token_Proxy::ACE_Token_Proxy (ACE_Token_Proxy const &)
-  : token_ (0),
-    waiter_ (this, nullptr)
+  : waiter_ (this, nullptr)
 {
   ACE_TRACE ("ACE_Token_Proxy::ACE_Token_Proxy");
 }
@@ -1226,9 +1206,11 @@ ACE_Token_Proxy::~ACE_Token_Proxy ()
   ACE_TRACE ("ACE_Token_Proxy::~ACE_Token_Proxy");
 
   if (token_ != nullptr)
-    // notify token manager that we are done with it so it can
-    // free it if necessary
-    ACE_Token_Manager::instance ()->release_token (token_);
+    {
+      // notify token manager that we are done with it so it can
+      // free it if necessary
+      ACE_Token_Manager::instance ()->release_token (token_);
+    }
 }
 
 int
@@ -1308,11 +1290,11 @@ ACE_Token_Proxy::acquire (int notify,
           if (this->debug_)
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("(%t) waiting for %s, owner is %s, ")
-                          ACE_TEXT ("total waiters == %d\n"),
-                          this->name (),
-                          this->token_->owner_id (),
-                          token_->no_of_waiters ()));
+                            ACE_TEXT ("(%t) waiting for %s, owner is %s, ")
+                            ACE_TEXT ("total waiters == %d\n"),
+                            this->name (),
+                            this->token_->owner_id (),
+                            token_->no_of_waiters ()));
             }
 
           // no error, but would block, if error, return error (-1),
@@ -1345,8 +1327,8 @@ ACE_Token_Proxy::acquire (int notify,
       if (debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) acquired %s\n"),
-                      this->name ()));
+                        ACE_TEXT ("(%t) acquired %s\n"),
+                        this->name ()));
         }
       waiter_->cond_var_.mutex ().release ();
     }
@@ -1394,14 +1376,14 @@ ACE_Token_Proxy::renew (int requeue_position,
       if (errno != EWOULDBLOCK)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p renew failed\n"), ACE_TEXT ("ACE_Token_Proxy")), -1);
+                               ACE_TEXT ("%p renew failed\n"), ACE_TEXT ("ACE_Token_Proxy")), -1);
         }
 
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) renew blocking for %s, owner is %s\n"),
-                      this->name (),
-                      token_->owner_id ()));
+                        this->name (),
+                        token_->owner_id ()));
         }
 
       // no error, but would block, so block or return
@@ -1413,7 +1395,7 @@ ACE_Token_Proxy::renew (int requeue_position,
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) renewed %s\n"),
-                      this->name ()));
+                        this->name ()));
         }
       waiter_->cond_var_.mutex ().release ();
       return 0;
@@ -1439,7 +1421,7 @@ ACE_Token_Proxy::handle_options (ACE_Synch_Options &options,
     // Synchronous.
     {
       // Block on condition variable.
-      while (cv.wait ((ACE_Time_Value *) options.time_value ()) == -1)
+      while (cv.wait (options.time_value ()) == -1)
         {
           // Note, this should obey whatever thread-specific
           // interrupt policy is currently in place...
@@ -1457,7 +1439,7 @@ ACE_Token_Proxy::handle_options (ACE_Synch_Options &options,
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) unblocking %s.\n"),
-                      this->client_id ()));
+                        this->client_id ()));
         }
       cv.mutex ().release ();
       return 0;       // operation succeeded
@@ -1494,8 +1476,8 @@ ACE_Token_Proxy::release (ACE_Synch_Options &)
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) released %s, owner is %s\n"),
-                      this->name (),
-                      token_->owner_id ()));
+                         this->name (),
+                         token_->owner_id ()));
         }
 
       return 0;

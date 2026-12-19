@@ -1,21 +1,13 @@
 #include "server_interceptor.h"
-#include <cstring>
 #include "tao/OctetSeqC.h"
 #include "ace/Log_Msg.h"
 #include "tao/ORB_Constants.h"
-#include "ace/OS_NS_string.h"
 #include "ace/Thread.h"
 
-Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
-  : myname_ ("Echo_Server_Interceptor"),
-    forward_location_done_ (false)
-{
-}
+#include <cstring>
 
 Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor (CORBA::Object_ptr forward_location)
-  : myname_ ("Echo_Server_Interceptor"),
-    forward_location_ (CORBA::Object::_duplicate (forward_location)),
-    forward_location_done_ (false)
+  : forward_location_ (CORBA::Object::_duplicate (forward_location))
 {
 }
 

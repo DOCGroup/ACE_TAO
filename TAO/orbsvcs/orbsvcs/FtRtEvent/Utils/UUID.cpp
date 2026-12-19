@@ -7,6 +7,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_sys_time.h"
+
 #include <cstring>
 #include <memory>
 
@@ -66,8 +67,9 @@ static char const *seperators = "----";
  * construct an UUID from the string representation
  */
 UUID::UUID (ACE_TCHAR const *string_rep)
+  : rep_ {}
 {
-  if (this->from_string(ACE_TEXT_ALWAYS_CHAR(string_rep)) == false)
+  if (!this->from_string(ACE_TEXT_ALWAYS_CHAR(string_rep)))
   {
     rep_.timestamp.hi = 0;
   }
@@ -76,11 +78,17 @@ UUID::UUID (ACE_TCHAR const *string_rep)
 bool
 UUID::from_string (char const *string_rep)
 {
+  if (string_rep == nullptr)
+  {
+    return false;
+  }
+
+  unsigned char parsed[BINARY_LENGTH] {};
   int offset {};
 
-  for (int i = 0; i < 5; ++i)
+  for (int i {}; i < 5; ++i)
   {
-    for (int j = 0; j < counts[i]; ++j)
+    for (int j {}; j < counts[i]; ++j)
     {
       int r = hexbyte_to_byte(string_rep);
       if (r == -1)
@@ -88,7 +96,7 @@ UUID::from_string (char const *string_rep)
         return false;
       }
 
-      rep_.uuid[offset++] = static_cast<unsigned char> (r);
+      parsed[offset++] = static_cast<unsigned char> (r);
       string_rep += 2;
     }
 
@@ -98,6 +106,7 @@ UUID::from_string (char const *string_rep)
     }
   }
 
+  std::memcpy (this->rep_.uuid, parsed, BINARY_LENGTH);
   return true;
 }
 
@@ -106,7 +115,7 @@ static char const *table = "0123456789abcdef";
 inline char *
 bytes_to_hex (unsigned char const *bytes, char *dest, int len)
 {
-  for (int i = 0; i < len; ++i)
+  for (int i {}; i < len; ++i)
   {
     *dest++ = table[bytes[i] >> 4];
     *dest++ = table[bytes[i] & 0x0f];
@@ -121,11 +130,13 @@ bytes_to_hex (unsigned char const *bytes, char *dest, int len)
 void
 UUID::to_string (char *string_rep) const
 {
-  for (int i = 0; i < 5; ++i)
+  size_t offset {};
+  for (int i {}; i < 5; ++i)
   {
-    string_rep = bytes_to_hex(rep_.uuid,
+    string_rep = bytes_to_hex(rep_.uuid + offset,
                               string_rep,
                               counts[i]);
+    offset += counts[i];
     *string_rep++ = seperators[i];
   }
 }
@@ -181,7 +192,7 @@ UUID::create (unsigned char *buffer)
   buffer[8] = (unsigned char) ((clockSequence >> 8) & 0x1f);
   buffer[9] = (unsigned char) (clockSequence & 0x1f);
 
-  std::memcpy(buffer + 10, &node, 6);
+  std::memcpy (buffer + 10, &node, 6);
 }
 }
 TAO_END_VERSIONED_NAMESPACE_DECL

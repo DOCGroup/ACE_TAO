@@ -20,13 +20,14 @@ int
 Event_Analyzer::control (ACE_Message_Block *mb)
 {
   ACE_IO_Cntl_Msg * const ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
-  ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds cmd;
+  ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds const cmd = ioc->cmd ();
 
-  switch (cmd = ioc->cmd ())
+  switch (cmd)
     {
     case ACE_IO_Cntl_Msg::SET_LWM:
     case ACE_IO_Cntl_Msg::SET_HWM:
-      this->water_marks (cmd, *(size_t *) mb->cont ()->rd_ptr ());
+      this->water_marks (cmd,
+                         *reinterpret_cast<size_t const *> (mb->cont ()->rd_ptr ()));
       break;
     default:
       break;
@@ -68,7 +69,7 @@ Event_Analyzer::info (ACE_TCHAR **strp, size_t length) const
   }
   else
   {
-    ACE_OS::strncpy (*strp, module_name, length);
+    ACE_OS::strsncpy (*strp, module_name, length);
   }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));

@@ -20,7 +20,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 /*
  * Default size for an ACE_Vector.
  */
-static constexpr size_t ACE_VECTOR_DEFAULT_SIZE = 32;
+inline constexpr size_t ACE_VECTOR_DEFAULT_SIZE = 32;
 
 // Forward declaration.
 template <class T, size_t DEFAULT_SIZE> class ACE_Vector_Iterator;
@@ -213,9 +213,7 @@ template <class T, size_t DEFAULT_SIZE = ACE_VECTOR_DEFAULT_SIZE>
 class ACE_Vector_Iterator
 {
 public:
-  ACE_Vector_Iterator (ACE_Vector<T, DEFAULT_SIZE> &);
-
-  // = Iteration methods.
+  explicit ACE_Vector_Iterator (ACE_Vector<T, DEFAULT_SIZE> &);
 
   /// @name Iteration methods
   /// @{

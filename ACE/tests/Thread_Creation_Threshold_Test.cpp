@@ -10,6 +10,7 @@
  */
 
 #include "test_config.h"
+#include <atomic>
 #include "ace/Task.h"
 
 #if defined (ACE_HAS_THREADS)
@@ -57,7 +58,7 @@ public:
 
   unsigned long total_threads()
     {
-      return this->total_activated_threads_.value();
+      return this->total_activated_threads_.load ();
     }
 
   /// Number of threads to spawn.
@@ -76,7 +77,7 @@ private:
   int close (u_long) override;
 
   /// Total number of threads activated through this thread pool ever.
-  ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> total_activated_threads_;
+  std::atomic<unsigned long> total_activated_threads_;
 
   /// Flag set only in worker threads to indicate whether they should print
   /// debug messages.
@@ -121,8 +122,8 @@ Thread_Pool::start ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) thread activation ")
-                  ACE_TEXT ("failed after %u threads\n"),
-                  this->total_threads()));
+                  ACE_TEXT ("failed after %Lu threads\n"),
+                  this->total_threads ()));
       this->failed_ = true;
     }
 }
@@ -160,7 +161,7 @@ Thread_Pool::open (void *)
                   this->n_threads_));
     }
 
-  if (this->total_activated_threads_ >= (65534 - this->n_threads_))
+  if (this->total_activated_threads_.load () >= static_cast<unsigned long> (65534 - this->n_threads_))
     {
       no_op ();
     }
@@ -188,7 +189,7 @@ run_main (int, ACE_TCHAR *[])
 #if defined (ACE_HAS_THREADS)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) will try to start and kill up")
-              ACE_TEXT (" to %u threads sequentially\n"),
+              ACE_TEXT (" to %Lu threads sequentially\n"),
               MAX_THREAD));
   int const initial_pool_size = 50;
 
@@ -214,8 +215,8 @@ run_main (int, ACE_TCHAR *[])
       if (PRINT_DEBUG_MSGS)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("%u total threads\n"),
-                      thread_pool.total_threads()));
+                      ACE_TEXT ("%Lu total threads\n"),
+                      thread_pool.total_threads ()));
         }
 
       int& n_threads = thread_pool.n_threads_;
@@ -227,8 +228,8 @@ run_main (int, ACE_TCHAR *[])
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%u total threads successfully started and died;")
-              ACE_TEXT (" expected %u.\n"),
+              ACE_TEXT ("%Lu total threads successfully started and died;")
+              ACE_TEXT (" expected %Lu.\n"),
               thread_pool.total_threads (),
               MAX_THREAD));
 #else

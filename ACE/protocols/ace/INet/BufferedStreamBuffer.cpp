@@ -2,8 +2,9 @@
 #define ACE_BUFFERED_STREAM_BUFFER_CPP
 
 #include "ace/INet/BufferedStreamBuffer.h"
-#include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
+#include <stdexcept>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -19,10 +20,11 @@ namespace ACE
         mode_ (mode),
         interceptor_ (nullptr)
       {
-        char_type* p = 0;
-        ACE_NEW_NORETURN (p, char_type [bufsz]);
-        this->buffer_.reset (p);
-
+        if (bufsz < 5)
+          {
+            throw std::invalid_argument ("INet stream buffer must hold at least five characters");
+          }
+        this->buffer_ = std::make_unique<char_type[]> (bufsz);
         this->setg (this->buffer_.get () + 4,
                     this->buffer_.get () + 4,
                     this->buffer_.get () + 4);
@@ -44,12 +46,24 @@ namespace ACE
 
         if (c != char_traits::eof ())
         {
+          if (this->pptr () == this->pbase () + this->bufsize_
+              && this->flush_buffer () == -1)
+            {
+              return char_traits::eof ();
+            }
           *this->pptr () = char_traits::to_char_type (c);
           this->pbump (1);
         }
-        if (this->flush_buffer () == std::streamsize (-1)) return char_traits::eof ();
+        if (this->flush_buffer () == std::streamsize (-1))
+          {
+            if (c != char_traits::eof ())
+              {
+                this->pbump (-1);
+              }
+            return char_traits::eof ();
+          }
 
-        return c;
+        return char_traits::not_eof (c);
       }
 
     template <class ACE_CHAR_T, class TR>
@@ -72,9 +86,9 @@ namespace ACE
             putback = 4;
           }
 
-        ACE_OS::memmove (this->buffer_.get () + (4 - putback),
-                         this->gptr () - putback,
-                         putback * sizeof (char_type));
+        std::memmove (this->buffer_.get () + (4 - putback),
+                      this->gptr () - putback,
+                      putback * sizeof (char_type));
 
         if (this->interceptor_)
           {
@@ -193,6 +207,12 @@ namespace ACE
           this->pbump (-n);
           return n;
         }
+        if (n_out > 0 && n_out < n)
+          {
+            std::memmove (this->pbase (), this->pbase () + n_out,
+                          (n - n_out) * sizeof (char_type));
+            this->pbump (-n_out);
+          }
         return -1;
       }
   }

@@ -13,11 +13,9 @@
 #include "tao/Profile.h"
 #include "tao/Endpoint.h"
 #include "tao/debug.h"
-#include "tao/Profile.h"
-#include "tao/Endpoint.h"
 #include "tao/Profile_Transport_Resolver.h"
-#include "tao/ORB_Core.h"
 #include "tao/SystemException.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -32,7 +30,7 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint (
     throw ::CORBA::INTERNAL ();
   }
 
-  CORBA::Policy_var client_protocol_policy_base =
+  CORBA::Policy_var const client_protocol_policy_base =
     TAO_RT_Endpoint_Utils::policy (TAO_CACHED_POLICY_RT_CLIENT_PROTOCOL, *r);
 
   if (CORBA::is_nil(client_protocol_policy_base.in ()))
@@ -46,7 +44,7 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint (
             return;
           }
         }
-      while (r->stub ()->next_profile_retry () != 0);
+      while (r->stub ()->next_profile_retry ());
 
       // If we get here, we completely failed to find an endpoint
       // that we know how to use. We used to throw an exception
@@ -58,7 +56,7 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint (
     }
   else
     {
-      RTCORBA::ClientProtocolPolicy_var client_protocol_policy =
+      RTCORBA::ClientProtocolPolicy_var const client_protocol_policy =
         RTCORBA::ClientProtocolPolicy::_narrow (
           client_protocol_policy_base.in ());
 
@@ -94,20 +92,19 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint_based_on_client_protocol_po
   // problems with the profile management in TAO which are documented
   // in bugzilla bugs 1237, 1238, and 1239.  Once the above problems
   // are fixed, this behavior should be fixed to do the right thing.
-  for (CORBA::ULong protocol_index = 0;
+  for (CORBA::ULong protocol_index {};
        protocol_index < client_protocols.length ();
        ++protocol_index)
     {
       // Find the profiles that match the current protocol.
-      TAO_Profile *profile = nullptr;
       TAO_MProfile &mprofile = (r.stub ()->forward_profiles() == nullptr) ?
         r.stub ()->base_profiles () : *r.stub ()->forward_profiles();
 
-      for (TAO_PHandle i = 0;
+      for (TAO_PHandle i {};
            i < mprofile.profile_count ();
            ++i)
         {
-          profile = mprofile.get_profile (i);
+          TAO_Profile *profile = mprofile.get_profile (i);
 
           if (profile->tag () == client_protocols[protocol_index].protocol_type)
             {
@@ -160,11 +157,11 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
   }
 
   // Get the priority model policy.
-  CORBA::Policy_var priority_model_policy =
+  CORBA::Policy_var const priority_model_policy =
     rt_stub->get_cached_policy (TAO_CACHED_POLICY_PRIORITY_MODEL);
 
   // Get the bands policy.
-  CORBA::Policy_var bands_policy =
+  CORBA::Policy_var const bands_policy =
     TAO_RT_Endpoint_Utils::policy (
       TAO_CACHED_POLICY_RT_PRIORITY_BANDED_CONNECTION, r);
 
@@ -181,7 +178,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
       // Bands without priority model do not make sense.
       if (!CORBA::is_nil (bands_policy.in ()))
         {
-          CORBA::PolicyList *p = r.inconsistent_policies ();
+          CORBA::PolicyList * const p = r.inconsistent_policies ();
           if (p)
             {
               p->length (1);
@@ -199,7 +196,8 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
   else
     {
       // Get the protocol hooks.
-      TAO_Protocols_Hooks * const protocol_hooks = r.stub ()->orb_core ()->get_protocols_hooks ();
+      TAO_Protocols_Hooks * const protocol_hooks =
+        r.stub ()->orb_core ()->get_protocols_hooks ();
 
       if (protocol_hooks != nullptr)
         {
@@ -232,8 +230,8 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
                   if (TAO_debug_level > 0)
                     {
                       TAOLIB_DEBUG ((LM_DEBUG, "ERROR: TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile. "
-                                  "Unable to access RT CORBA Priority in client thread "
-                                  "accessing object with CLIENT_PROPAGATED priority model.\n"));
+                                "Unable to access RT CORBA Priority in client thread "
+                                "accessing object with CLIENT_PROPAGATED priority model.\n"));
                     }
                   throw CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
                 }
@@ -260,7 +258,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
                   // If priority doesn't fall into any of the bands.
                   if (!in_range)
                     {
-                      CORBA::PolicyList *p = r.inconsistent_policies ();
+                      CORBA::PolicyList * const p = r.inconsistent_policies ();
                       if (p)
                         {
                           p->length (2);
@@ -315,7 +313,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
 
           TAO_RT_Transport_Descriptor rt_transport_descriptor (ep);
 
-          CORBA::Policy_var private_connection_policy =
+          CORBA::Policy_var const private_connection_policy =
             rt_stub->get_cached_policy (TAO_CACHED_POLICY_RT_PRIVATE_CONNECTION);
 
           if (!CORBA::is_nil (private_connection_policy.in ()))

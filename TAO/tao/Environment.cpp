@@ -3,7 +3,7 @@
 #include "tao/SystemException.h"
 #include "tao/default_environment.h"
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Environment.inl"
@@ -12,18 +12,15 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 CORBA::Environment::Environment (CORBA::Environment const &rhs)
-  : exception_ (nullptr)
-  , previous_ (nullptr)
 {
   if (rhs.exception_)
   {
-    this->exception_ = rhs.exception_->_tao_duplicate ();
+    this->exception_.reset (rhs.exception_->_tao_duplicate ());
   }
 }
 
-CORBA::Environment::Environment (TAO_ORB_Core* orb_core)
-  : exception_ (nullptr)
-  , previous_ (orb_core->default_environment ())
+CORBA::Environment::Environment (TAO_ORB_Core * const orb_core)
+  : previous_ (orb_core->default_environment ())
 {
   orb_core->default_environment (this);
 }
@@ -32,16 +29,10 @@ CORBA::Environment &
 CORBA::Environment::operator= (CORBA::Environment const &rhs)
 {
   CORBA::Environment tmp (rhs);
-  {
-    CORBA::Exception *tmp_ex = this->exception_;
-    this->exception_ = tmp.exception_;
-    tmp.exception_ = tmp_ex;
-  }
-  {
-    CORBA::Environment *tmp_env = this->previous_;
-    this->previous_ = rhs.previous_;
-    tmp.previous_ = tmp_env;
-  }
+  this->exception_.swap (tmp.exception_);
+  CORBA::Environment * const tmp_env = this->previous_;
+  this->previous_ = rhs.previous_;
+  tmp.previous_ = tmp_env;
   return *this;
 }
 
@@ -71,16 +62,16 @@ CORBA::Environment::exception (CORBA::Exception *ex)
   //    *BAD*, i.e. we are not helping the application to get better
   //    and only making the ORB bigger and slower.
 #if 0
-  if (ex != this->exception_)
+  if (ex != this->exception_.get ())
     {
       this->clear ();
     }
 #else
-  ACE_ASSERT (ex != this->exception_);
+  ACE_ASSERT (ex != this->exception_.get ());
   this->clear ();
 #endif /* 0 */
 
-  this->exception_ = ex;
+  this->exception_.reset (ex);
 
   if (this->exception_ != nullptr)
   {
@@ -91,8 +82,7 @@ CORBA::Environment::exception (CORBA::Exception *ex)
 void
 CORBA::Environment::clear ()
 {
-  delete this->exception_;
-  this->exception_ = nullptr;
+  this->exception_.reset ();
 }
 
 CORBA::Environment &
@@ -133,7 +123,7 @@ CORBA::Environment::exception_type () const
   static char const sysex_prefix [] = "IDL:omg.org/CORBA/";
   static char const typecode_extra [] = "TypeCode/";
 
-  if (!this->exception_)
+  if (this->exception_ == nullptr)
     {
       return CORBA::NO_EXCEPTION;
     }
@@ -144,12 +134,10 @@ CORBA::Environment::exception_type () const
 
   char const * const id = this->exception_->_rep_id ();
 
-  if ((ACE_OS::strncmp (id,
-                        sysex_prefix,
-                        sizeof sysex_prefix - 1) == 0
-       && ACE_OS::strncmp (id + sizeof sysex_prefix - 1,
-                           typecode_extra,
-                           sizeof typecode_extra - 1) != 0))
+  if ((std::strncmp (id,
+                     sysex_prefix, sizeof sysex_prefix - 1) == 0
+       && std::strncmp (id + sizeof sysex_prefix - 1,
+                        typecode_extra, sizeof typecode_extra - 1) != 0))
     {
       return CORBA::SYSTEM_EXCEPTION;
     }
@@ -185,25 +173,27 @@ CORBA::Environment::print_exception (char const *info,
                   ACE_TEXT ("TAO: (%P|%t) EXCEPTION, %C\n"),
                   info));
 
-      CORBA::SystemException *x2 =
-        CORBA::SystemException::_downcast (this->exception_);
+      CORBA::SystemException * const x2 =
+        CORBA::SystemException::_downcast (this->exception_.get ());
 
       if (x2 != nullptr)
         {
           x2->_tao_print_system_exception ();
         }
       else
-        // @@ we can use the exception's typecode to dump all the data
-        // held within it ...
+        {
+          // @@ we can use the exception's typecode to dump all the data
+          // held within it ...
 
-        TAOLIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO: (%P|%t) user exception, ID '%C'\n"),
-                    id));
+          TAOLIB_ERROR ((LM_ERROR,
+                         ACE_TEXT ("TAO: (%P|%t) user exception, ID '%C'\n"),
+                         id));
+        }
     }
   else
     {
       TAOLIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("TAO: (%P|%t) no exception, %C\n"), info));
+                    ACE_TEXT ("TAO: (%P|%t) no exception, %C\n"), info));
     }
 }
 

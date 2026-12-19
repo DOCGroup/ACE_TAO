@@ -37,7 +37,7 @@ namespace TAO
       char const *operation,
       CORBA::Object_out forward_to)
     {
-      while (1)
+      while (true)
         {
           bool wait_occurred_restart_call {};
 
@@ -75,8 +75,10 @@ namespace TAO
       // Acquire the object adapter lock first.
       int const result = this->object_adapter_->lock ().acquire ();
       if (result == -1)
-        // Locking error.
-        throw ::CORBA::OBJ_ADAPTER ();
+        {
+          // Locking error.
+          throw ::CORBA::OBJ_ADAPTER ();
+        }
 
       // We have acquired the object adapter lock.  Record this for later
       // use.
@@ -195,8 +197,10 @@ namespace TAO
     {
       // Acquire the object adapter lock first.
       if (this->object_adapter_->lock ().acquire () == -1)
-        // Locking error.
-        throw ::CORBA::OBJ_ADAPTER ();
+        {
+          // Locking error.
+          throw ::CORBA::OBJ_ADAPTER ();
+        }
 
       // We have acquired the object adapter lock.  Record this for later
       // use.
@@ -299,8 +303,10 @@ namespace TAO
       // not be able to do so since it can't acquire the object adapterx
       // lock.
       if (this->poa_->enter() == -1)
-        // Locking error.
-        throw ::CORBA::OBJ_ADAPTER ();
+        {
+          // Locking error.
+          throw ::CORBA::OBJ_ADAPTER ();
+        }
 #endif /* !TAO_HAS_MINIMUM_POA == 0 */
     }
 
@@ -365,7 +371,7 @@ namespace TAO
       //
       // Note that the object adapter lock is acquired before
       // <POA::outstanding_requests_> is decreased.
-      CORBA::ULong outstanding_requests =
+      CORBA::ULong const outstanding_requests =
         this->poa_->decrement_outstanding_requests ();
 
       // Check if all pending requests are over.

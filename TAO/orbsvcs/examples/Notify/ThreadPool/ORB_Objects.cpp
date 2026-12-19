@@ -1,14 +1,9 @@
 #include "ORB_Objects.h"
 
-
-TAO_Notify_ORB_Objects::TAO_Notify_ORB_Objects ()
-{
-}
-
 void
-TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
+TAO_Notify_ORB_Objects::init (CORBA::ORB_ptr orb)
 {
-  this->orb_ = orb;
+  this->orb_ = CORBA::ORB::_duplicate (orb);
 
   CORBA::Object_var object = this->orb_->resolve_initial_references ("RootPOA");
 
@@ -30,12 +25,8 @@ TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
   this->naming_ = CosNaming::NamingContextExt::_narrow (object.in ());
 }
 
-TAO_Notify_ORB_Objects::~TAO_Notify_ORB_Objects ()
-{
-}
-
 CosNotifyChannelAdmin::EventChannelFactory_ptr
-TAO_Notify_ORB_Objects::notify_factory ()
+TAO_Notify_ORB_Objects::notify_factory () const
 {
   CosNotifyChannelAdmin::EventChannelFactory_var ecf;
 

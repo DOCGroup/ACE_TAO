@@ -11,6 +11,7 @@
 #include "Command_Builder.h"
 #include "Name.h"
 #include "Activation_Manager.h"
+#include <memory>
 
 char const *
 sched_policy_name (int sched_policy)
@@ -59,10 +60,7 @@ check_supported_priorities (CORBA::ORB_ptr orb)
 }
 
 /*****************************************************************/
-TAO_Notify_Tests_Worker::TAO_Notify_Tests_Worker () :
-  cmd_builder_ (0)
-{
-}
+TAO_Notify_Tests_Worker::TAO_Notify_Tests_Worker () = default;
 
 void
 TAO_Notify_Tests_Worker::command_builder (TAO_Notify_Tests_Command_Builder* cmd_builder)
@@ -92,7 +90,7 @@ TAO_Notify_Tests_Worker::svc ()
       ACE_DEBUG ((LM_DEBUG, "Running Commands...\n"));
       this->cmd_builder_->execute ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Error: ORB run error\n");
     }
@@ -141,11 +139,11 @@ TAO_Notify_Tests_ORB_Run_Worker::svc ()
 
   try
     {
-      ACE_DEBUG ((LM_ERROR, "Running ORB, timeout in %d sec\n", this->run_period_.sec ()));
+      ACE_DEBUG ((LM_ERROR, "Running ORB, timeout in %: sec\n", this->run_period_.sec ()));
 
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
   return 0;
@@ -154,18 +152,17 @@ TAO_Notify_Tests_ORB_Run_Worker::svc ()
 /*****************************************************************/
 
 TAO_Notify_Tests_Driver::TAO_Notify_Tests_Driver ()
-  :cmd_builder_ (0), activation_manager_ (0), run_period_ (0,0), skip_priority_levels_check_ (0)
+  : activation_manager_ (std::make_unique<TAO_Notify_Tests_Activation_Manager> ()),
+    run_period_ (0, 0),
+    skip_priority_levels_check_ (0)
 {
-  this->activation_manager_ = new TAO_Notify_Tests_Activation_Manager ();
-  LOOKUP_MANAGER->_register (this->activation_manager_);
+  LOOKUP_MANAGER->_register (this->activation_manager_.get ());
 
   LOOKUP_MANAGER->_register (this);
 }
 
 TAO_Notify_Tests_Driver::~TAO_Notify_Tests_Driver ()
-{
-  delete this->activation_manager_;
-}
+= default;
 
 int
 TAO_Notify_Tests_Driver::parse_args (int argc, ACE_TCHAR *argv[])
@@ -176,16 +173,15 @@ TAO_Notify_Tests_Driver::parse_args (int argc, ACE_TCHAR *argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Timeout")))) // -Timeout timeout_period_S
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Timeout"));
+      if (current_arg != nullptr) // -Timeout timeout_period_S
         {
-          if (current_arg != nullptr)
-            {
-              this->run_period_ = ACE_Time_Value (ACE_OS::atoi (current_arg), 0);
-            }
-
+          this->run_period_ = ACE_Time_Value (ACE_OS::atoi (current_arg), 0);
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-IORoutput")))) // -IORoutput file_name
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-IORoutput"));
+      if (current_arg != nullptr) // -IORoutput
         {
           if (this->activation_manager_->ior_output_file (current_arg) == -1)
             {
@@ -195,8 +191,10 @@ TAO_Notify_Tests_Driver::parse_args (int argc, ACE_TCHAR *argv[])
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-IORinput")))) // -IORinput file_name
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-IORinput"));
+      if (current_arg != nullptr) // -IORinput file_name
         {
           if (this->activation_manager_->ior_input_file (current_arg) == -1)
             {
@@ -206,8 +204,9 @@ TAO_Notify_Tests_Driver::parse_args (int argc, ACE_TCHAR *argv[])
             }
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Skip_Priority_Levels_Check")) == 0) // Skip the check for multiple priority levels.
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Skip_Priority_Levels_Check")) == 0) // Skip the check for multiple priority levels.
         {
           this->skip_priority_levels_check_ = 1;
 

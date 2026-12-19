@@ -20,7 +20,8 @@ class TAO_CosEventChannelFactory_i :
   public virtual POA_CosEventChannelFactory::ChannelFactory
 {
 public:
-  TAO_CosEventChannelFactory_i ();
+  TAO_CosEventChannelFactory_i () = default;
+
   ~TAO_CosEventChannelFactory_i () override = default;
   TAO_CosEventChannelFactory_i (TAO_CosEventChannelFactory_i const &) = delete;
   TAO_CosEventChannelFactory_i (TAO_CosEventChannelFactory_i &&) = delete;
@@ -50,9 +51,8 @@ public:
             char const *child_poa_name,
             CosNaming::NamingContext_ptr naming = CosNaming::NamingContext::_nil ());
 
-  // = CosEventChannelFactory::ChannelFactory methods.
   CosEventChannelAdmin::EventChannel_ptr create (char const *channel_id,
-                                                 CORBA::Boolean store_in_naming_service) override;
+                                                  CORBA::Boolean store_in_naming_service) override;
 
   void destroy (char const *channel_id, CORBA::Boolean unbind_from_naming_service) override;
 

@@ -3,15 +3,16 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_macros.h"
 #include "ace/OS_NS_errno.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_VOIDPTR_MMAP)
 // Needed for some odd OS's
-typedef void *ACE_MMAP_TYPE;
+using ACE_MMAP_TYPE = void *;
 #else
-typedef char *ACE_MMAP_TYPE;
+using ACE_MMAP_TYPE = char *;
 #endif /* ACE_HAS_VOIDPTR_MMAP */
 
 ACE_INLINE int
@@ -147,13 +148,7 @@ ACE_OS::mmap (void *addr,
 #  endif /* ACE_OS_EXTRA_MMAP_FLAGS */
   ACE_UNUSED_ARG (file_mapping);
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_OSCALL_RETURN ((void *) ::mmap (static_cast<ACE_MMAP_TYPE> (addr),
-                                      len,
-                                      prot,
-                                      flags,
-                                      file_handle,
-                                      off),
-                     void *);
+  return ::mmap (static_cast<ACE_MMAP_TYPE> (addr), len, prot, flags, file_handle, off);
   //FUZZ: enable check_for_lack_ACE_OS
 #else
   ACE_UNUSED_ARG (addr);
@@ -240,7 +235,7 @@ ACE_OS::shm_open (ACE_TCHAR const *filename,
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("%s"),
                    filename);
-  for (size_t i = 1; i < MAXPATHLEN + 1; i++)
+  for (size_t i = 1; i < MAXPATHLEN + 1; ++i)
     {
       if (buf[i] == '/')
         {
@@ -268,7 +263,7 @@ ACE_OS::shm_unlink (ACE_TCHAR const *path)
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("%s"),
                    path);
-  for (size_t i = 1; i < MAXPATHLEN + 1; i++)
+  for (size_t i = 1; i < MAXPATHLEN + 1; ++i)
     {
       if (buf[i] == '/')
         {

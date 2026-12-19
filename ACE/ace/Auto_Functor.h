@@ -13,6 +13,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Global_Macros.h"
+#include <utility>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -57,38 +58,63 @@ public:
   explicit Auto_Functor (X * p = nullptr,
       Functor functor = Functor());
 
+  /// noexcept
   Auto_Functor (Auto_Functor & rhs);
+  Auto_Functor (Auto_Functor && rhs);
 
+  /// noexcept
   Auto_Functor<X,Functor>& operator= (Auto_Functor & rhs);
+  Auto_Functor<X,Functor>& operator= (Auto_Functor && rhs);
 
+  /// noexcept
   template<typename Y>
   Auto_Functor(Auto_Functor<Y,Functor>& rhs);
 
   template<typename Y>
-  Auto_Functor<X,Functor>& operator= (Auto_Functor<Y,Functor>& rhs); // noexcept
+  Auto_Functor(Auto_Functor<Y,Functor>&& rhs);
 
-  ~Auto_Functor(); // noexcept
+  /// noexcept
+  template<typename Y>
+  Auto_Functor<X,Functor>& operator= (Auto_Functor<Y,Functor>& rhs);
 
+  template<typename Y>
+  Auto_Functor<X,Functor>& operator= (Auto_Functor<Y,Functor>&& rhs);
+
+  /// noexcept
+  ~Auto_Functor();
+
+  /// noexcept
   X & operator*() const;
 
+  /// noexcept
   X * operator->() const;
 
+  /// noexcept
   X * get();
+  X * get() const;
 
+  /// noexcept
   X * release();
 
+  /// noexcept
   void reset (X * p = nullptr);
 
+  /// noexcept
   void reset (X * p, Functor f);
 
+  /// noexcept
   Functor const & functor() const;
 
+  /// noexcept
   Auto_Functor(Auto_Functor_Ref<X,Functor> rhs);
 
+  /// noexcept
   Auto_Functor<X,Functor> & operator=(Auto_Functor_Ref<X,Functor> rhs);
 
+  /// noexcept
   template<typename Y> operator Auto_Functor_Ref<Y,Functor>();
 
+  /// noexcept
   template<typename Y> operator Auto_Functor<Y,Functor>();
 
 private:

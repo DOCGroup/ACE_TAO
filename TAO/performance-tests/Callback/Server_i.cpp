@@ -25,5 +25,5 @@ Server_i::request (Test::TimeStamp time_stamp,
 void
 Server_i::shutdown ()
 {
-  this->done_ = 1;
+  this->done_ = true;
 }

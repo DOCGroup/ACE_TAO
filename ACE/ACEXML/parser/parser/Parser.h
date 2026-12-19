@@ -7,6 +7,8 @@
 #ifndef _ACEXML_BASIC_PARSER_H_
 #define _ACEXML_BASIC_PARSER_H_
 
+#include <memory>
+
 #include /**/ "ace/pre.h"
 #include "ACEXML/parser/parser/Parser_export.h"
 
@@ -50,24 +52,16 @@ public:
    */
   int initialize (ACEXML_InputSource* input);
 
-   /**
-   * Return the current content handler.
-   */
+  /// Return the current content handler.
   ACEXML_ContentHandler *getContentHandler () const override;
 
-  /*
-   * Return the current DTD handler.
-   */
+  /// Return the current DTD handler.
   ACEXML_DTDHandler *getDTDHandler () const override;
 
-  /*
-   * Return the current entity resolver.
-   */
+  /// Return the current entity resolver.
   ACEXML_EntityResolver *getEntityResolver () const override;
 
-  /*
-   * Return the current error handler.
-   */
+  /// Return the current error handler.
   ACEXML_ErrorHandler *getErrorHandler () const override;
 
   /**
@@ -83,46 +77,29 @@ public:
   void setFeature (ACEXML_Char const *name,
                    int boolean_value) override;
 
-  /*
-   * Look up the value of a property.
-   */
+  /// Look up the value of a property.
   void * getProperty (ACEXML_Char const *name) override;
 
-  /*
-   * Set the value of a property.
-   */
+  /// Set the value of a property.
   void setProperty (ACEXML_Char const *name,
                     void *value) override;
 
-  /*
-   * Parse an XML document.
-   */
+  /// Parse an XML document.
   void parse (ACEXML_InputSource *input) override;
 
-  /*
-   * Parse an XML document from a system identifier (URI).
-   */
-  void parse (const ACEXML_Char *systemId) override
-    ;
+  /// Parse an XML document from a system identifier (URI).
+  void parse (ACEXML_Char const *systemId) override;
 
-  /*
-   * Allow an application to register a content event handler.
-   */
+  /// Allow an application to register a content event handler.
   void setContentHandler (ACEXML_ContentHandler *handler) override;
 
-  /*
-   * Allow an application to register a DTD event handler.
-   */
+  /// Allow an application to register a DTD event handler.
   void setDTDHandler (ACEXML_DTDHandler *handler) override;
 
-  /*
-   * Allow an application to register an entity resolver.
-   */
+  /// Allow an application to register an entity resolver.
   void setEntityResolver (ACEXML_EntityResolver *resolver) override;
 
-  /*
-   * Allow an application to register an error event handler.
-   */
+  /// Allow an application to register an error event handler.
   void setErrorHandler (ACEXML_ErrorHandler *handler) override;
 
 protected:
@@ -179,14 +156,14 @@ protected:
    * of validator or allow the function to return the element name so it
    * can be used in a validator.
    */
-  void parse_element (int is_root);
+  void parse_element (bool is_root);
 
   /**
    *  Parse a content declaration.
    *
    */
   int parse_content (ACEXML_Char const *startname, ACEXML_Char const *&ns_uri,
-                     ACEXML_Char const*& ns_lname, int ns_flag);
+                     ACEXML_Char const *&ns_lname, bool ns_flag);
 
   /**
    * Parse a character reference, i.e., "&#x20;" or "&#30;".   The first
@@ -204,8 +181,8 @@ protected:
   /**
    * Parse a reference name, i.e., foo in "&foo;" or "%foo;". The first
    * character encountered should be the character following '&' or '%'.
-   * Effectively the same as @sa parse_name but we don't use the parser's
-   * obstack. Caller is responsible for deleting the memory.
+   * Effectively the same as @sa parse_name but uses the parser's alternate
+   * obstack. The returned pointer remains owned by that obstack.
    *
    * @retval  A pointer to name of reference, 0 otherwise.
    */
@@ -376,7 +353,7 @@ protected:
    *
    * @retval 0 on success, -1 otherwise.
    */
-  int parse_child (int skip_open_paren);
+  int parse_child (bool skip_open_paren);
 
   /**
    *  Parse a name from the input CharStream. If @a ch @!= 0, then we have
@@ -469,38 +446,38 @@ protected:
    */
   int parse_pubid_literal (ACEXML_Char*& str);
 
-  /// @return 1 if @a c is XML whitespace, otherwise 0.
-  int is_whitespace (ACEXML_Char const c) const;
+  /// @return true if @a c is XML whitespace, otherwise false.
+  bool is_whitespace (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c is an XML character, otherwise 0.
-  int isChar (ACEXML_UCS4 c) const;
+  /// @return true if @a c is an XML character, otherwise false.
+  bool isChar (ACEXML_UCS4 c) const;
 
-  /// @return 1 if @a c is a hexadecimal letter (A-F or a-f), otherwise 0.
-  int isCharRef (ACEXML_Char const c) const;
+  /// @return true if @a c is a hexadecimal letter (A-F or a-f), otherwise false.
+  bool isCharRef (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML BaseChar production, otherwise 0.
-  int isBasechar (ACEXML_Char const c) const;
+  /// @return true if @a c matches the XML BaseChar production, otherwise false.
+  bool isBasechar (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML Ideographic production, otherwise 0.
-  int isIdeographic (ACEXML_Char const c) const;
+  /// @return true if @a c matches the XML Ideographic production, otherwise false.
+  bool isIdeographic (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML CombiningChar production, otherwise 0.
-  int isCombiningchar (ACEXML_Char const c) const;
+  /// @return true if @a c matches the XML CombiningChar production, otherwise false.
+  bool isCombiningchar (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML Digit production, otherwise 0.
-  int isDigit (ACEXML_Char const c) const;
+  /// @return true if @a c matches the XML Digit production, otherwise false.
+  bool isDigit (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML Extender production, otherwise 0.
-  int isExtender (ACEXML_Char const c) const;
+  /// @return true if @a c matches the XML Extender production, otherwise false.
+  bool isExtender (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML Letter production, otherwise 0.
-  int isLetter (ACEXML_Char const c) const;
+  /// @return true if @a c matches the XML Letter production, otherwise false.
+  bool isLetter (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML NameChar production, otherwise 0.
-  int isNameChar (ACEXML_Char const c) const;
+  /// @return true if @a c matches the XML NameChar production, otherwise false.
+  bool isNameChar (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML PubidChar production, otherwise 0.
-  int isPubidChar (ACEXML_Char const c) const;
+  /// @return true if @a c matches the XML PubidChar production, otherwise false.
+  bool isPubidChar (ACEXML_Char const c) const;
 
   /// Get a character.
   virtual ACEXML_Char get ();
@@ -509,7 +486,8 @@ protected:
   virtual ACEXML_Char peek ();
 
 private:
-  // *** Helper functions for parsing XML
+  /// @name XML parsing helpers
+  /// @{
 
   /**
    * Skip any whitespaces encountered until the first non-whitespace
@@ -535,7 +513,7 @@ private:
    *
    * @sa skip_whitespace
    */
-  int skip_whitespace_count (ACEXML_Char *peek = nullptr);
+  size_t skip_whitespace_count (ACEXML_Char *peek = nullptr);
 
   /**
    * Skip an equal sign.
@@ -556,8 +534,8 @@ private:
    */
   int get_quoted_string (ACEXML_Char *&str);
 
-  /// @return 1 if @a c is an ASCII decimal digit, otherwise 0.
-  int isNormalDigit (ACEXML_Char const c) const;
+  /// @return true if @a c is an ASCII decimal digit, otherwise false.
+  bool isNormalDigit (ACEXML_Char const c) const;
 
   /**
    * Dispatch errors to ErrorHandler.
@@ -584,7 +562,7 @@ private:
    * @param uri Namespace URI
    * @param start true => startPrefixMapping, false => endPrefixMapping
    */
-  void prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, int start);
+  void prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, bool start);
   /**
    *  Parse a keyword.
    */
@@ -599,20 +577,24 @@ private:
   /**
    *  Pop the top element in the stack and replace current context with that.
    */
-  size_t pop_context (int GE_ref);
+  size_t pop_context (bool GE_ref);
 
   /**
    *  Create a new ACEXML_CharStream from @a systemId and @a publicId and
    *  replace the current input stream with the newly created stream.
+   *  Takes ownership of @a cstream.
    */
-  virtual int switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId,
-                            ACEXML_Char const* publicId = nullptr);
+  virtual int switch_input (ACEXML_CharStream* cstream,
+                            ACEXML_Char const *systemId,
+                            ACEXML_Char const *publicId = nullptr);
   /**
    *  Create a new ACEXML_InputSource from @a systemId and @a publicId and
    *  replace the current input source with the newly created InputSource.
+   *  Takes ownership of @a input.
    */
-  virtual int switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId,
-                            ACEXML_Char const* publicId = nullptr);
+  virtual int switch_input (ACEXML_InputSource* input,
+                            ACEXML_Char const *systemId,
+                            ACEXML_Char const *publicId = nullptr);
 
   /**
    * Check for a parameter entity reference. This is used to check for the
@@ -622,7 +604,7 @@ private:
    *
    * @retval Number of whitespace characters skipped.
    */
-  int check_for_PE_reference ();
+  size_t check_for_PE_reference ();
 
   /**
    *  Reset the parser state.
@@ -634,9 +616,8 @@ private:
    * Very trivial, non-conformant normalization of a systemid.
    *
    */
-  ACEXML_Char* normalize_systemid (ACEXML_Char const* systemId);
-
-  // Feature names:
+  std::unique_ptr<ACEXML_Char[]> normalize_systemid (ACEXML_Char const *systemId);
+  /// @}
 
   /**
    * \addtogroup acexml_parser_features
@@ -682,7 +663,7 @@ private:
    */
   static ACEXML_Char const validation_feature_[];
 
-  /* @} */
+  /// @}
 
   /// Keeping track of the handlers. We do not manage the memory for
   /// handlers.
@@ -691,13 +672,13 @@ private:
   ACEXML_ContentHandler *content_handler_ {};
   ACEXML_ErrorHandler *error_handler_ {};
 
-  /// Document Type
+  /// Non-owning pointer into obstack_ used to validate the root element.
   ACEXML_Char *doctype_ {};
 
-  /// Current parser context
+  /// Non-owning alias to the context at the top of ctx_stack_.
   ACEXML_Parser_Context* current_ {};
 
-  /// Stack used to hold the Parser_Context
+  /// Owns contexts pushed here; pop_context() and reset() delete removed contexts.
   ACE_Unbounded_Stack<ACEXML_Parser_Context*> ctx_stack_;
 
   /*
@@ -707,10 +688,10 @@ private:
    * both fall under different namespaces.
    *
    */
-  /// Set used to hold the general entity references that are active.
+  /// Non-owning references into alt_stack_ for active general entities.
   ACE_Unbounded_Stack<ACEXML_Char*> GE_reference_;
 
-  /// Set used to hold the parameter entity references that are active.
+  /// Non-owning references into alt_stack_ for active parameter entities.
   ACE_Unbounded_Stack<ACEXML_Char*> PE_reference_;
 
   /// Obstack used by the parser to hold all the strings parsed
@@ -721,9 +702,6 @@ private:
 
   /// Namespace stack used by the parser to implement support for Namespaces
   ACEXML_NamespaceSupport xml_namespace_;
-
-  /// T => We are processing a nested namespace
-  int nested_namespace_;
 
   /// Set of internal parsed general entities in the document
   ACEXML_Entity_Manager internal_GE_;
@@ -747,39 +725,39 @@ private:
   ACEXML_Entity_Manager notations_;
 
   /// State of the parser when it encounters a reference.
-  ACEXML_ParserInt::ReferenceState ref_state_;
+  ACEXML_ParserInt::ReferenceState ref_state_ {ACEXML_ParserInt::INVALID};
 
   /// T => We are parsing an external subset
-  int external_subset_;
+  bool external_subset_ {};
 
   /// T => We are parsing an external entity value
   int external_entity_ {};
 
   /// T => Internal DTD has parameter entity references
-  int has_pe_refs_;
+  bool has_pe_refs_ {};
 
   /// If set, the document is a standalone XML document
-  int standalone_;
+  bool standalone_ {};
 
   /// If set, the document has an external DTD subset
-  int external_dtd_;
+  bool external_dtd_ {};
 
   /// If set, the document has an internal DTD
-  int internal_dtd_;
+  bool internal_dtd_ {};
 
   /// Feature flags
   /// If set, the parser should parse a document without a prolog
-  int simple_parsing_;
+  bool simple_parsing_ {};
 
   /// If set, the parser should also validate
-  int validate_;
+  bool validate_ {true};
 
   /// If set, the parser should allow access by namespace qualified names.
-  int namespaces_;
+  bool namespaces_ {true};
 
   /// If set, the parser should include namespace declarations in the list
   /// of attributes of an element.
-  int namespace_prefixes_;
+  bool namespace_prefixes_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

@@ -8,18 +8,19 @@
  */
 
 #include "testS.h"
-#include <cstring>
-#include <memory>
 #include "ace/Task.h"
 #include "ace/Auto_Event.h"
 #include "tao/PortableServer/ServantLocatorC.h"
 #include "tao/CDR.h"
 
+#include <cstring>
+#include <memory>
+
 class test_i :
   public virtual POA_test
 {
 public:
-  test_i (PortableServer::POA_ptr poa);
+  explicit test_i (PortableServer::POA_ptr poa);
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -43,6 +44,12 @@ test_i::method ()
 class Task : public ACE_Task_Base
 {
 public:
+  Task () = default;
+  Task (Task const &) = delete;
+  Task (Task &&) = delete;
+  Task &operator= (Task const &) = delete;
+  Task &operator= (Task &&) = delete;
+
   void object (test_ptr test);
 
   int svc () override;
@@ -76,7 +83,7 @@ class Servant_Locator :
   public PortableServer::ServantLocator
 {
 public:
-  Servant_Locator (PortableServer::POA_ptr poa);
+  explicit Servant_Locator (PortableServer::POA_ptr poa);
   Servant_Locator (Servant_Locator const &) = delete;
   Servant_Locator (Servant_Locator &&) = delete;
   Servant_Locator &operator= (Servant_Locator const &) = delete;
@@ -246,18 +253,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       CORBA::PolicyList policies;
-      CORBA::ULong current_length = 0;
-
-      policies.length (current_length + 1);
-      policies[current_length++] =
+      policies.length (3);
+      policies[0] =
         root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
-
-      policies.length (current_length + 1);
-      policies[current_length++] =
+      policies[1] =
         root_poa->create_servant_retention_policy (PortableServer::NON_RETAIN);
-
-      policies.length (current_length + 1);
-      policies[current_length++] =
+      policies[2] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
       PortableServer::POA_var child_poa =
@@ -265,7 +266,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               poa_manager.in (),
                               policies);
 
-      if (!set_nil_servant_manager (child_poa.in()))
+      if (!set_nil_servant_manager (child_poa.in ()))
       {
         retval = -1;
       }
@@ -273,7 +274,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Servant_Locator servant_locator (child_poa.in ());
       child_poa->set_servant_manager (&servant_locator);
 
-      if (!overwrite_servant_manager (child_poa.in()))
+      if (!overwrite_servant_manager (child_poa.in ()))
       {
         retval = -1;
       }

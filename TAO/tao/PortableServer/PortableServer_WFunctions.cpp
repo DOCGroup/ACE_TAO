@@ -1,7 +1,6 @@
 #include "tao/PortableServer/PortableServer_WFunctions.h"
-#include <cstring>
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -17,13 +16,16 @@ namespace PortableServer
     //
     u_int const string_length = ACE_OS::wslen (string);
 
-    CORBA::ULong buffer_size = string_length * sizeof (CORBA::WChar);
+    CORBA::ULong const buffer_size = string_length * sizeof (CORBA::WChar);
 
     // Create the buffer for the Id
-    CORBA::Octet *buffer = PortableServer::ObjectId::allocbuf (buffer_size);
+    CORBA::Octet * const buffer = PortableServer::ObjectId::allocbuf (buffer_size);
 
     // Copy contents
-    std::memcpy (buffer, string, buffer_size);
+    if (buffer_size != 0)
+      {
+        std::memcpy (buffer, string, buffer_size);
+      }
 
     // Create a new ID
     PortableServer::ObjectId *id {};
@@ -31,7 +33,7 @@ namespace PortableServer
                     PortableServer::ObjectId (buffer_size,
                                               buffer_size,
                                               buffer,
-                                              1),
+                                              true),
                     nullptr);
 
     return id;
@@ -48,14 +50,17 @@ namespace PortableServer
     // CORBA::WChar.
     if (id.length () % sizeof (CORBA::WChar))
     {
-      string_length++;
+      ++string_length;
     }
 
     // Create space - note that this method adds + 1 for the '\0'.
     CORBA::WChar* string = CORBA::wstring_alloc (string_length);
 
     // Copy the data
-    std::memcpy (string, id.get_buffer (), id.length ());
+    if (id.length () != 0)
+      {
+        std::memcpy (string, id.get_buffer (), id.length ());
+      }
 
     // Null terminate the string
     string[string_length] = '\0';

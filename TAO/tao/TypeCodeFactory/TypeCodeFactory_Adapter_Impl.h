@@ -17,6 +17,8 @@
 #include "ace/Service_Config.h"
 #include "tao/default_environment.h"
 
+#include <vector>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -32,7 +34,13 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_Adapter_Impl
   : public TAO_TypeCodeFactory_Adapter
 {
 public:
-  ~TAO_TypeCodeFactory_Adapter_Impl () override;
+  TAO_TypeCodeFactory_Adapter_Impl () = default;
+  ~TAO_TypeCodeFactory_Adapter_Impl () override = default;
+
+  TAO_TypeCodeFactory_Adapter_Impl (TAO_TypeCodeFactory_Adapter_Impl const &) = delete;
+  TAO_TypeCodeFactory_Adapter_Impl &operator= (TAO_TypeCodeFactory_Adapter_Impl const &) = delete;
+  TAO_TypeCodeFactory_Adapter_Impl (TAO_TypeCodeFactory_Adapter_Impl &&) = delete;
+  TAO_TypeCodeFactory_Adapter_Impl &operator= (TAO_TypeCodeFactory_Adapter_Impl &&) = delete;
 
   CORBA::TypeCode_ptr create_struct_tc (
       char const *id,
@@ -136,7 +144,7 @@ public:
   CORBA::TypeCode_ptr create_enum_tc (
     char const * id,
     char const * name,
-    ACE_Array_Base<CORBA::String_var> const & enumerators,
+    std::vector<CORBA::String_var> const & enumerators,
     CORBA::ULong ncases) override;
 
   /// Create a structure or exception TypeCode.
@@ -144,9 +152,9 @@ public:
     CORBA::TCKind,
     char const * id,
     char const * name,
-    ACE_Array_Base<
+    std::vector<
       TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                  CORBA::TypeCode_var> > const & fields,
+                                  CORBA::TypeCode_var>> const & fields,
     CORBA::ULong nfields) override;
 
   /// Create a union TypeCode.
@@ -154,8 +162,8 @@ public:
     char const * id,
     char const * name,
     CORBA::TypeCode_ptr discriminant_type,
-    ACE_Array_Base<TAO::TypeCode::Case<CORBA::String_var,
-                                       CORBA::TypeCode_var> > const & cases,
+    std::vector<TAO::TypeCode::Case<CORBA::String_var,
+                                    CORBA::TypeCode_var>> const & cases,
     CORBA::ULong ncases,
     CORBA::Long default_index,
     char const * default_case_name,
@@ -168,14 +176,15 @@ public:
     char const * name,
     CORBA::ValueModifier modifier,
     CORBA::TypeCode_ptr concrete_base,
-    ACE_Array_Base<
+    std::vector<
       TAO::TypeCode::Value_Field<CORBA::String_var,
-                                 CORBA::TypeCode_var> > const & fields,
+                                 CORBA::TypeCode_var>> const & fields,
     CORBA::ULong nfields) override;
   /// @}
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();
+
 };
 
 static int

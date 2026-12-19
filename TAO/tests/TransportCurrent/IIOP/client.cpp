@@ -29,7 +29,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("yt:n:k:"));
-  int c;
+  int c = 0;
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -148,7 +148,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      Test::Client_Request_Interceptor* cri {};
+      Test::Client_Request_Interceptor *cri {};
       ACE_NEW_RETURN (cri,
                       Test::Client_Request_Interceptor (CLIENT_ORB_ID,
                                                         test_transport_current),
@@ -175,7 +175,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              ior),
                             -1);
         }
-
 
       try
         {

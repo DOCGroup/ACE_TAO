@@ -95,7 +95,7 @@ EC_Supplier::event_type (int event_number,
         i = 0;
       }
 
-      RtecEventComm::EventHeader& header =
+      RtecEventComm::EventHeader const & header =
         this->qos_.publications[i].event.header;
 
       event.header.source = header.source;
@@ -118,7 +118,9 @@ void
 EC_Supplier::connect (RtecEventChannelAdmin::SupplierQOS const & qos, int shutdown_event_type)
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
+  {
     return; // @@ Throw?
+  }
 
   this->qos_ = qos;
   this->shutdown_event_type_ = shutdown_event_type;

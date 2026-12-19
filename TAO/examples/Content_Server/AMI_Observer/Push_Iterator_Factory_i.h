@@ -14,6 +14,8 @@
 #include "Push_Web_ServerS.h"
 #include "ace/OS_NS_sys_stat.h"
 
+#include <string>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -30,6 +32,12 @@ class Push_Iterator_Factory_i :
   virtual public POA_Web_Server::Iterator_Factory
 {
 public:
+  Push_Iterator_Factory_i () = default;
+  Push_Iterator_Factory_i (Push_Iterator_Factory_i const&) = delete;
+  Push_Iterator_Factory_i (Push_Iterator_Factory_i&&) = delete;
+  Push_Iterator_Factory_i& operator= (Push_Iterator_Factory_i const&) = delete;
+  Push_Iterator_Factory_i& operator= (Push_Iterator_Factory_i&&) = delete;
+
   /**
    * This registration method passes a @c Callback that the Web server
    * uses to ``push'' data associated with @a pathname one ``chunk'' at
@@ -40,17 +48,12 @@ public:
      Web_Server::Callback_ptr client_callback) override;
 
   /// Set the file modification date in the metadata structure.
-  int modification_date (ACE_stat *file_status,
+  int modification_date (ACE_stat const& file_status,
                          Web_Server::Metadata_Type &metadata);
 
   /// Set the type of file content in the metadata structure.
-  int content_type (const char *filename,
+  int content_type (std::string const& filename,
                     Web_Server::Metadata_Type &metadata);
-
-private:
-  /// Reference to the object that is used by the server to push chunks
-  /// of data to the client.
-  Web_Server::Callback_var client_callback_;
 };
 
 #include /**/ "ace/post.h"

@@ -17,6 +17,10 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_Memory.h"
 
+#include <cstring>
+#include <memory>
+#include <new>
+
 #if !defined (ACE_LACKS_MMAP)
 
 static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
@@ -47,7 +51,7 @@ reverse_file (ACE_HANDLE file_handle,
         }
       else
       {
-        count++;
+        ++count;
       }
     }
   ACE_OS::write (file_handle, array, count+1);
@@ -56,9 +60,13 @@ reverse_file (ACE_HANDLE file_handle,
 static int
 create_test_file (ACE_TCHAR *filename, int line_length, int num_lines)
 {
-  char *mybuf = nullptr;
-
-  ACE_NEW_RETURN (mybuf, char[line_length + 1], -1);
+  std::unique_ptr<char[]> const mybuf (
+    new (std::nothrow) char[line_length + 1]);
+  if (!mybuf)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
   char const *c = ACE_ALPHABET;
   char const *d = c;
 #if defined (__QNXNTO__) || (defined (ACE_VXWORKS) && (ACE_VXWORKS <= 0x670))
@@ -67,32 +75,32 @@ create_test_file (ACE_TCHAR *filename, int line_length, int num_lines)
   mmap_4_open.open (filename, O_RDWR | O_CREAT | O_TRUNC, ACE_DEFAULT_FILE_PERMS);
   ACE_HANDLE file_handle  = mmap_4_open.handle();
 #else
-  ACE_HANDLE const file_handle = ACE_OS::open (filename, O_RDWR | O_CREAT | O_TRUNC, ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const file_handle = ACE_OS::open (filename,
+                                         O_RDWR | O_CREAT | O_TRUNC,
+                                         ACE_DEFAULT_FILE_PERMS);
 #endif
   if (file_handle  == ACE_INVALID_HANDLE)
     {
-      delete [] mybuf;
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Open failed for %s\n"),
                          filename),
                         -1);
     }
 
-  for (int j = 0; j < num_lines; j++)
+  for (int j = 0; j < num_lines; ++j)
     {
-      for (int i = 0; i < line_length; i++)
+      for (int i = 0; i < line_length; ++i)
         {
           mybuf[i] = *c;
-          c++;
+          ++c;
         }
 
       mybuf[line_length] = '\0';
 
       c = ++d;
 
-      if (ACE_OS::write (file_handle, mybuf, line_length) != line_length)
+      if (ACE_OS::write (file_handle, mybuf.get (), line_length) != line_length)
         {
-          delete [] mybuf;
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%p (%d) <%s>\n"),
                              ACE_TEXT ("Write to file failed:"),
@@ -103,7 +111,6 @@ create_test_file (ACE_TCHAR *filename, int line_length, int num_lines)
 
       if (ACE_OS::write (file_handle, ACE_TEXT ("\n"), 1) != 1)
         {
-          delete [] mybuf;
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("write to file %s failed\n"),
                              filename),
@@ -116,7 +123,6 @@ create_test_file (ACE_TCHAR *filename, int line_length, int num_lines)
   ACE_OS::close (file_handle);
 #endif
 
-  delete [] mybuf;
   return 0;
 }
 
@@ -233,8 +239,9 @@ run_main (int, ACE_TCHAR *[])
                                    ACE_DEFAULT_FILE_PERMS);
 #endif
   if ( temp_file_handle == ACE_INVALID_HANDLE)
-
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Open failed\n")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Open failed\n")), -1);
+    }
 
   // Now reverse the temporary file and write everything to the second
   // temporary file.
@@ -261,9 +268,7 @@ run_main (int, ACE_TCHAR *[])
 
   // Now do a memcmp -- the orig file and the second temporary file
   // should be identical.
-  ACE_TEST_ASSERT (ACE_OS::memcmp (temp_mmap2.addr (),
-                              mmap.addr (),
-                              mmap.size ()) == 0);
+  ACE_TEST_ASSERT (std::memcmp (temp_mmap2.addr (), mmap.addr (), mmap.size ()) == 0);
 
   // Delete the test file
   mmap.remove ();

@@ -1,6 +1,5 @@
 #include "ace/OS_main.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdlib.h"
@@ -17,9 +16,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_OS::socket_init (ACE_WSOCK_VERSION);
 
   struct sockaddr_in saddr;
-  struct hostent *hp;
   ACE_TCHAR const *host = argc > 1 ? argv[1] : ACE_DEFAULT_SERVER_HOST;
-  u_short const port_num = ACE_HTONS (argc > 2 ? ACE_OS::atoi (argv[2]) : ACE_DEFAULT_SERVER_PORT);
+  u_short const port_num =
+    ACE_HTONS (argc > 2 ? ACE_OS::atoi (argv[2]) : ACE_DEFAULT_SERVER_PORT);
   int sockbufsize = argc > 3 ? ACE_OS::atoi (argv[3]) : 0;
   char buf[BUFSIZ];
   ACE_HANDLE s_handle;
@@ -51,13 +50,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   // Determine IP address of the server.
-  if ((hp = ACE_OS::gethostbyname (ACE_TEXT_ALWAYS_CHAR(host))) == nullptr)
+  struct hostent *const hp = ACE_OS::gethostbyname (ACE_TEXT_ALWAYS_CHAR(host));
+  if (hp == nullptr)
   {
     ACE_OS::perror (ACE_TEXT("gethostbyname")), ACE_OS::exit (1);
   }
 
   // Set up the address information to contact the server.
-  ACE_OS::memset ((void *) &saddr, 0, sizeof saddr);
+  std::memset (&saddr, 0, sizeof saddr);
   saddr.sin_family = AF_INET;
   saddr.sin_port = port_num;
   std::memcpy (&saddr.sin_addr, hp->h_addr, hp->h_length);
@@ -74,12 +74,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // flow control).
 
   while ((r_bytes = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0)
+  {
     for (w_bytes = 0; w_bytes < r_bytes; w_bytes += n)
+    {
       if ((n = ACE_OS::send (s_handle, buf + w_bytes,
                       r_bytes - w_bytes)) < 0)
       {
         ACE_OS::perror (ACE_TEXT("write")), ACE_OS::exit (1);
       }
+    }
+  }
 
   if (ACE_OS::recv (s_handle, buf, 1) == 1)
   {

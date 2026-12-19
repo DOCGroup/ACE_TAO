@@ -23,20 +23,13 @@ AutoFinalizer::~AutoFinalizer ()
   ORBSVCS_DEBUG ((LM_DEBUG, "Reported service stoped\n"));
 }
 
-
-TAO_NT_Naming_Service::TAO_NT_Naming_Service ()
-  : argc_ (0),
-    argc_save_ (0),
-    argv_ (0),
-    argv_save_ (0)
-{
-}
+TAO_NT_Naming_Service::TAO_NT_Naming_Service () = default;
 
 TAO_NT_Naming_Service::~TAO_NT_Naming_Service ()
 {
   if (argv_save_)
     {
-      for (int i = 0; i < argc_save_; i++)
+      for (int i = 0; i < argc_save_; ++i)
         ACE_OS::free (argv_save_[i]);
 
       ACE_OS::free (argv_save_);
@@ -63,7 +56,7 @@ TAO_NT_Naming_Service::handle_control (DWORD control_code)
 
       try
         {
-          TAO_ORB_Core_instance ()->orb ()->shutdown (1);
+          TAO_ORB_Core_instance ()->orb ()->shutdown (true);
         }
       catch (CORBA::Exception const &)
         {
@@ -102,7 +95,7 @@ TAO_NT_Naming_Service::report_error (ACE_TCHAR const *format,
 void
 TAO_NT_Naming_Service::arg_manip (char *args, DWORD arglen, bool query)
 {
-  HKEY hkey = 0;
+  HKEY hkey {};
 
   // It looks in the NT Registry under
   // \\HKEY_LOCAL_MACHINE\SOFTWARE\ACE\TAO for the value of
@@ -218,11 +211,11 @@ TAO_NT_Naming_Service::init (int argc,
 
       // Copy the values into the internal args buffer.
       int i;
-      for (i = 0; i < argc; i++)
+      for (i = 0; i < argc; ++i)
         argv_save_[i] = ACE_OS::strdup (argv[i]);
 
       int j = 0;
-      for (i = argc; i < static_cast<int> ((args.argc () + argc)); i++)
+      for (i = argc; i < static_cast<int> ((args.argc () + argc)); ++i)
         argv_save_[i] = ACE_OS::strdup (args.argv ()[j++]);
 
       // Set the arg counter.

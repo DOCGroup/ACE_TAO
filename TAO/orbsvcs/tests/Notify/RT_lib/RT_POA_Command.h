@@ -28,7 +28,9 @@ class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_POA_Command : public TAO_Not
 {
 public:
   TAO_Notify_Tests_RT_POA_Command ();
-  ~TAO_Notify_Tests_RT_POA_Command () override;
+
+  ~TAO_Notify_Tests_RT_POA_Command () override = default;
+
   TAO_Notify_Tests_RT_POA_Command (TAO_Notify_Tests_RT_POA_Command const&) = delete;
   TAO_Notify_Tests_RT_POA_Command (TAO_Notify_Tests_RT_POA_Command&&) = delete;
   TAO_Notify_Tests_RT_POA_Command& operator= (TAO_Notify_Tests_RT_POA_Command const&) = delete;
@@ -62,7 +64,7 @@ protected:
 
   ACE_CString POA_name_ {};
 
-  RTCORBA::PriorityModel priority_model_;
+  RTCORBA::PriorityModel priority_model_ {RTCORBA::CLIENT_PROPAGATED};
   RTCORBA::Priority server_priority_ {};
   RTCORBA::ThreadpoolLanes lanes_;
   RTCORBA::PriorityBands bands_;

@@ -42,11 +42,12 @@ Simple_Server_i::validate_protocol ()
            iter != end_iter;
            ++iter)
         {
-          TAO_Transport * const t = (*iter).int_id_.transport ();
+          TAO_Transport * const t =
+            (*iter).int_id_.transport ();
 
           // @@ Worst possible way to check. If SSLIOP had a tag
           // things would have been a  lot simpler.
-          TAO::SSLIOP::Transport *ssl_t =
+          TAO::SSLIOP::Transport * const ssl_t =
             dynamic_cast<TAO::SSLIOP::Transport *> (t);
 
           // There should be no SSL Transport

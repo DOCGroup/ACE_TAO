@@ -21,7 +21,6 @@
 
 #include "tao/orbconf.h"
 
-#include "ace/Atomic_Op.h"
 #include "ace/Bound_Ptr.h"
 #include "ace/Condition_Thread_Mutex.h"
 
@@ -41,17 +40,24 @@ public:
 
   virtual ~TAO_Notify_AdminProperties ();
 
+  TAO_Notify_AdminProperties (TAO_Notify_AdminProperties const &) = delete;
+  TAO_Notify_AdminProperties (TAO_Notify_AdminProperties &&) = delete;
+  TAO_Notify_AdminProperties &operator= (TAO_Notify_AdminProperties const &) = delete;
+  TAO_Notify_AdminProperties &operator= (TAO_Notify_AdminProperties &&) = delete;
+
   /// Init
   int init (CosNotification::PropertySeq const& prop_seq);
 
   /// finish initialization after values are set by topology load
   void init ();
 
-  // = Const Accessors
+  /// @name Const property accessors
+  /// @{
   TAO_Notify_Property_Long const& max_global_queue_length () const;
   TAO_Notify_Property_Long const& max_consumers () const;
   TAO_Notify_Property_Long const& max_suppliers () const;
   TAO_Notify_Property_Boolean const& reject_new_events () const;
+  /// @}
 
   /// @name Mutable property and queue accessors
   /// @{

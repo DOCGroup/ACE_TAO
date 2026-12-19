@@ -17,6 +17,10 @@ class JAWS_Cache_Object
 public:
   JAWS_Cache_Object (void const *, size_t);
   virtual ~JAWS_Cache_Object ();
+  JAWS_Cache_Object (JAWS_Cache_Object const &) = delete;
+  JAWS_Cache_Object (JAWS_Cache_Object &&) = delete;
+  JAWS_Cache_Object &operator= (JAWS_Cache_Object const &) = delete;
+  JAWS_Cache_Object &operator= (JAWS_Cache_Object &&) = delete;
 
   void *internal () const;
   void internal (void *);
@@ -101,7 +105,7 @@ private:
 class JAWS_Cache_Object_Factory
 {
 public:
-  JAWS_Cache_Object_Factory (ACE_Allocator *alloc = nullptr);
+  explicit JAWS_Cache_Object_Factory (ACE_Allocator *alloc = nullptr);
   virtual ~JAWS_Cache_Object_Factory ();
 
   int open (ACE_Allocator *alloc = nullptr);
@@ -116,7 +120,7 @@ protected:
 class JAWS_Referenced_Cache_Object_Factory : public JAWS_Cache_Object_Factory
 {
 public:
-  JAWS_Referenced_Cache_Object_Factory (ACE_Allocator *alloc = nullptr);
+  explicit JAWS_Referenced_Cache_Object_Factory (ACE_Allocator *alloc = nullptr);
   ~JAWS_Referenced_Cache_Object_Factory () override;
 
   JAWS_Cache_Object * create (void const *, size_t) override;
@@ -126,7 +130,7 @@ public:
 class JAWS_Counted_Cache_Object_Factory : public JAWS_Cache_Object_Factory
 {
 public:
-  JAWS_Counted_Cache_Object_Factory (ACE_Allocator *alloc = nullptr);
+  explicit JAWS_Counted_Cache_Object_Factory (ACE_Allocator *alloc = nullptr);
   ~JAWS_Counted_Cache_Object_Factory () override;
 
   JAWS_Cache_Object * create (void const *, size_t) override;

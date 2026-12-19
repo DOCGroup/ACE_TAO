@@ -80,7 +80,7 @@ EC_Counting_Consumer::push (RtecEventComm::EventSet const & events)
       return;
     }
 
-  this->event_count ++;
+  ++this->event_count;
 #if 0
   if (this->event_count % 10 == 0)
     {
@@ -95,7 +95,7 @@ EC_Counting_Consumer::push (RtecEventComm::EventSet const & events)
 void
 EC_Counting_Consumer::disconnect_push_consumer ()
 {
-  this->disconnect_count++;
+  ++this->disconnect_count;
   this->supplier_proxy_ =
     RtecEventChannelAdmin::ProxyPushSupplier::_nil ();
 }

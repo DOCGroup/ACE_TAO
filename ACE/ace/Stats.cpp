@@ -347,8 +347,10 @@ ACE_Stats::square_root (ACE_UINT64 const n,
     {
       mid = (ceiling - floor) / 2  +  floor;
       if (floor == mid)
-        // Can't divide the interval any further.
-        break;
+        {
+          // Can't divide the interval any further.
+          break;
+        }
       else
         {
           // Multiply carefully to avoid overflow.

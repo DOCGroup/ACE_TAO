@@ -1,3 +1,5 @@
+#include "ace/Log_Category.h"
+
 // Open versioned namespace, if enabled by the user.
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -19,9 +21,11 @@ ACE_ATM_Acceptor::ACE_ATM_Acceptor (ACE_Addr const &remote_sap,
   //FUZZ: disable check_for_lack_ACE_OS
   if (open (remote_sap, backlog, params) < 0)
   //FUZZ: enable check_for_lack_ACE_OS
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n"),
-                ACE_TEXT ("ACE_ATM_Acceptor::ACE_ATM_Acceptor")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_ATM_Acceptor::ACE_ATM_Acceptor")));
+    }
 }
 
 ACE_INLINE

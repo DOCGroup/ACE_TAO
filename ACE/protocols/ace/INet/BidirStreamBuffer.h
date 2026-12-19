@@ -39,7 +39,7 @@ namespace ACE
         * any streamed connection that can be represented by a stream
         * handler.
         */
-        template <class ACE_CHAR_T, class STREAM_HANDLER, class TR = std::char_traits<ACE_CHAR_T> >
+        template <class ACE_CHAR_T, class STREAM_HANDLER, class TR = std::char_traits<ACE_CHAR_T>>
         class BasicBidirStreamBuffer
           : public std::basic_streambuf<ACE_CHAR_T, TR>
           {
@@ -59,11 +59,14 @@ namespace ACE
               ~BasicBidirStreamBuffer () override;
               BasicBidirStreamBuffer (BasicBidirStreamBuffer &&) = delete;
               BasicBidirStreamBuffer &operator= (BasicBidirStreamBuffer &&) = delete;
+              BasicBidirStreamBuffer (BasicBidirStreamBuffer const &) = delete;
+              BasicBidirStreamBuffer &operator= (BasicBidirStreamBuffer const &) = delete;
 
               int_type overflow (int_type c) override;
               int_type underflow () override;
               int sync () override;
 
+              STREAM_HANDLER& stream ();
               STREAM_HANDLER const& stream () const;
 
               void close_stream ();
@@ -90,10 +93,8 @@ namespace ACE
               openmode        mode_;
               /// Stream retained with the handler's ACE reference count.
               STREAM_HANDLER *stream_;
+              /// Non-owning interceptor configured by set_interceptor().
               interceptor_type* interceptor_;
-
-              BasicBidirStreamBuffer(const BasicBidirStreamBuffer&);
-              BasicBidirStreamBuffer& operator = (const BasicBidirStreamBuffer&);
           };
 
         /**
@@ -115,10 +116,8 @@ namespace ACE
               virtual ~BidirStreamBuffer ();
               BidirStreamBuffer (BidirStreamBuffer &&) = delete;
               BidirStreamBuffer &operator= (BidirStreamBuffer &&) = delete;
-
-            private:
-              BidirStreamBuffer(BidirStreamBuffer const&);
-              BidirStreamBuffer& operator = (BidirStreamBuffer const&);
+              BidirStreamBuffer (BidirStreamBuffer const &) = delete;
+              BidirStreamBuffer &operator= (BidirStreamBuffer const &) = delete;
           };
       }
   }

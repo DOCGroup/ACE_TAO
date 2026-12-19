@@ -9,20 +9,19 @@
 class HA_Device_Repository
 {
 public:
-  HA_Device_Repository() : owner_(0)
-  { }
+  HA_Device_Repository () = default;
   HA_Device_Repository (HA_Device_Repository const &) = delete;
   HA_Device_Repository (HA_Device_Repository &&) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository &&) = delete;
 
-  int is_free ()
-    { return (this->owner_ == 0); }
+  bool is_free () const
+    { return this->owner_ == nullptr; }
 
-  int is_owner (ACE_Task_Base* tb)
-    { return (this->owner_ == tb); }
+  bool is_owner (ACE_Task_Base const *tb) const
+    { return this->owner_ == tb; }
 
-  ACE_Task_Base *get_owner ()
+  ACE_Task_Base *get_owner () const
     { return this->owner_; }
 
   void set_owner (ACE_Task_Base *owner)
@@ -31,14 +30,15 @@ public:
   int update_device (int device_id);
 
 private:
-  ACE_Task_Base * owner_ {};
+  // Track which thread currently owns the repository lock.
+  ACE_Task_Base *owner_ {};
 };
 // Listing 1
 
 class HA_CommandHandler : public ACE_Task_Base
 {
 public:
-  enum {NUM_USES = 10};
+  static constexpr int NUM_USES {10};
 
   HA_CommandHandler (HA_Device_Repository &rep, ACE_Condition<ACE_Thread_Mutex> &wait, ACE_Thread_Mutex &mutex)
     : rep_(rep), waitCond_(wait), mutex_(mutex)
@@ -62,7 +62,7 @@ HA_CommandHandler::svc ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Handler Thread running\n")));
 
-  for (int i = 0; i < NUM_USES; i++)
+  for (int i = 0; i < NUM_USES; ++i)
     {
       this->mutex_.acquire ();
       while (!this->rep_.is_free ())

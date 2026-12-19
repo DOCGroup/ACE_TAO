@@ -5,7 +5,10 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "tao/Strategies/advanced_resource.h"
 
-/// Implements the Test interface defined in test.idl.
+#include <cstdio>
+#include <memory>
+
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
@@ -13,8 +16,7 @@ public:
   Test_i &operator= (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i &&) = delete;
-  Test_i (CORBA::ORB_ptr orb);
-
+  explicit Test_i (CORBA::ORB_ptr orb);
   void test_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -46,32 +48,36 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-ACE_TCHAR const *ior_output_file1 = ACE_TEXT("test1.ior");
-ACE_TCHAR const *ior_output_file2 = ACE_TEXT("test2.ior");
-CORBA::ULong protocol_type {};
+struct Server_Options
+{
+  ACE_TCHAR const *server_policy_ior {ACE_TEXT("test1.ior")};
+  ACE_TCHAR const *default_policy_ior {ACE_TEXT("test2.ior")};
+  CORBA::ULong protocol_type {};
+};
 
 /// Parses command-line arguments.
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:c:p:"));
-  int c, result;
+  int c {};
+  int result {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 's':
-        ior_output_file1 = get_opts.opt_arg ();
+        options.server_policy_ior = get_opts.opt_arg ();
         break;
 
       case 'c':
-        ior_output_file2 = get_opts.opt_arg ();
+        options.default_policy_ior = get_opts.opt_arg ();
         break;
 
       case 'p':
-        result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
-                           "%u",
-                           &protocol_type);
+        result = std::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
+                              "%u",
+                              &options.protocol_type);
         if (result == 0 || result == EOF)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -114,7 +120,7 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
 int
 create_object (PortableServer::POA_ptr poa,
                CORBA::ORB_ptr orb,
-               Test_i *server_impl,
+               Test_i * const server_impl,
                ACE_TCHAR const *filename)
 {
   // Register with poa.
@@ -133,16 +139,16 @@ create_object (PortableServer::POA_ptr poa,
   // Print ior to the file.
   if (filename != nullptr)
     {
-      FILE *output_file= ACE_OS::fopen (filename, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+        ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
+      if (!output_file)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file for writing IOR: %s",
                              filename),
                             -1);
         }
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }
 
   return 0;
@@ -158,7 +164,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      Server_Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -175,7 +182,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // RootPOA.
       object =
         orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
       {
@@ -183,26 +190,26 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       // POAManager.
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       // Create child POA with RTCORBA::ClientProtocolPolicy set.
       RTCORBA::ProtocolList protocols;
       protocols.length (1);
-      protocols[0].protocol_type = protocol_type;
+      protocols[0].protocol_type = options.protocol_type;
       protocols[0].orb_protocol_properties =
         TAO_Protocol_Properties_Factory::create_orb_protocol_property
-        (protocol_type);
+        (options.protocol_type);
       protocols[0].transport_protocol_properties =
         TAO_Protocol_Properties_Factory::create_transport_protocol_property
-        (protocol_type, orb->orb_core ());
+        (options.protocol_type, orb->orb_core ());
 
       CORBA::PolicyList poa_policy_list;
       poa_policy_list.length (1);
       poa_policy_list[0] =
         rt_orb->create_client_protocol_policy (protocols);
 
-      PortableServer::POA_var poa =
+      PortableServer::POA_var const poa =
         root_poa->create_POA ("Child_POA",
                               poa_manager.in (),
                               poa_policy_list);
@@ -214,7 +221,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int result {};
       ACE_DEBUG ((LM_DEBUG, "\nActivated object one as "));
       result = create_object (poa.in (), orb.in (), &server_impl,
-                              ior_output_file1);
+                              options.server_policy_ior);
       if (result == -1)
       {
         return -1;
@@ -223,7 +230,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Create object 2.
       ACE_DEBUG ((LM_DEBUG, "\nActivated object two as "));
       result = create_object (root_poa.in (), orb.in (), &server_impl,
-                              ior_output_file2);
+                              options.default_policy_ior);
       if (result == -1)
       {
         return -1;

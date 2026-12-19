@@ -18,21 +18,22 @@
 class Simple_Server_i : public POA_Simple_Server
 {
 public:
-  /// ctor
-  Simple_Server_i (CORBA::ORB_ptr orb);
+  explicit Simple_Server_i (CORBA::ORB_ptr orb);
   Simple_Server_i (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
-  void sendCharSeq (Char_Seq const & charSeq) override;
+  /// @name Simple_Server methods
+  /// @{
+  void sendCharSeq (Char_Seq const &charSeq) override;
 
   void sendOctetSeq (Octet_Seq const &octetSeq) override;
 
   CORBA::Long get_number (CORBA::Long num) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   CORBA::ORB_var orb_ {};

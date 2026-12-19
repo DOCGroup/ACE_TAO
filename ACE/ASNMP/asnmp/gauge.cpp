@@ -24,21 +24,17 @@
 #include "asnmp/gauge.h"          // header file for gauge class
 #include <memory>
 
-// constructor with a value
-Gauge32::Gauge32( const unsigned long i):SnmpUInt32(i)
+Gauge32::Gauge32 (unsigned long i) : SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_GAUGE32;
 }
 
 Gauge32::Gauge32 (Gauge32 const &g)
   : SnmpUInt32 (g)
-{ this->smival.value.uNumber = g.smival.value.uNumber;
-     smival.syntax = sNMP_SYNTAX_GAUGE32;
-     valid_flag = 1;
-}
-
-Gauge32::~Gauge32()
 {
+  this->smival.value.uNumber = g.smival.value.uNumber;
+  smival.syntax = sNMP_SYNTAX_GAUGE32;
+  valid_flag = true;
 }
 
 /// Syntax type.
@@ -54,8 +50,8 @@ Gauge32 &Gauge32::operator= (Gauge32 const &uli)
   return *this;
 }
 
-// overloaded assignment
-Gauge32& Gauge32::operator=( const unsigned long int i)
+/// Overloaded assignment.
+Gauge32 &Gauge32::operator= (unsigned long i)
 {
   smival.value.uNumber = i;
   return *this;
@@ -65,12 +61,12 @@ Gauge32& Gauge32::operator=( const unsigned long int i)
 // TODO: this is broken if not inherited from UInt32 (see UInt32 code).
 SnmpSyntax& Gauge32::operator=( SnmpSyntax &in_val)
 {
-  if ( this == std::addressof (in_val) )        // handle assignment from itself
+  if (this == std::addressof (in_val))        // handle assignment from itself
     {
       return *this;
     }
 
-  valid_flag = 0;               // will get set true if really valid
+  valid_flag = false;           // will get set true if really valid
   if (in_val.valid())
   {
     switch (in_val.get_syntax())
@@ -82,7 +78,7 @@ SnmpSyntax& Gauge32::operator=( SnmpSyntax &in_val)
       case sNMP_SYNTAX_INT32:           // implied cast int -> uint
           this->smival.value.uNumber =
                 ((Gauge32 &)in_val).smival.value.uNumber;
-          valid_flag = 1;
+          valid_flag = true;
           break;
     }
   }
@@ -90,7 +86,7 @@ SnmpSyntax& Gauge32::operator=( SnmpSyntax &in_val)
 }
 
 /// Otherwise, act as an unsigned long.
-Gauge32::operator unsigned long()
+Gauge32::operator unsigned long() const
 {
   return smival.value.uNumber;
 }
@@ -98,5 +94,5 @@ Gauge32::operator unsigned long()
 /// Create a new instance of this value.
 SnmpSyntax* Gauge32::clone() const
 {
-  return ( SnmpSyntax *) new Gauge32(*this);
+  return new Gauge32(*this);
 }

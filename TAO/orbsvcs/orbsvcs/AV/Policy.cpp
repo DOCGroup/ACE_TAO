@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/FlowSpec_Entry.h"
 #include "tao/debug.h"
 #include "orbsvcs/AV/Policy.h"
@@ -39,11 +38,7 @@ TAO_AV_SFP_Credit_Policy::TAO_AV_SFP_Credit_Policy ()
 }
 
 // TAO_AV_Callback
-TAO_AV_Callback::TAO_AV_Callback ()
-  : protocol_object_ (nullptr)
-  , handler_ (nullptr)
-{
-}
+TAO_AV_Callback::TAO_AV_Callback () = default;
 
 TAO_AV_Callback::~TAO_AV_Callback () = default;
 

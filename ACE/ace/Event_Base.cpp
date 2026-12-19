@@ -5,19 +5,17 @@
 #endif /* __ACE_INLINE__ */
 
 #include "ace/Log_Category.h"
-#include <memory>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
+
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE(ACE_Event_Base)
 
-ACE_Event_Base::ACE_Event_Base ()
-  : removed_ (false)
-{
-}
+ACE_Event_Base::ACE_Event_Base () = default;
 
 ACE_Event_Base::~ACE_Event_Base ()
 {

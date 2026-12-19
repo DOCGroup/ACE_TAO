@@ -16,18 +16,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     // Initialize the ORB
-    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Get the POA from the ORB.
     CORBA::Object_var const poa_obj = orb->resolve_initial_references ("RootPOA");
 
     // Narrow to the POA interface
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_obj.in ());
+    PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_obj.in ());
 
     // Create a Stock Quoter implementation object
     Stock_Quoter_i *stock_quoter = new Stock_Quoter_i (orb.in ());
+    // The servant wrapper retains ownership until after RootPOA is destroyed.
+    PortableServer::ServantBase_var stock_quoter_owner (stock_quoter);
 
     UDPTest_i *udp = new UDPTest_i ();
+    // The servant wrapper retains ownership until after RootPOA is destroyed.
+    PortableServer::ServantBase_var udp_owner (udp);
 
     // Activate the Stock Quoter in the RootPOA.
     PortableServer::ObjectId_var const oid = root_poa->activate_object (stock_quoter);
@@ -36,7 +40,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::ObjectId_var const oid1 = root_poa->activate_object (udp);
     CORBA::Object_var const udp_obj1 = root_poa->id_to_reference (oid1.in ());
 
-    CORBA::String_var ior =
+    CORBA::String_var const ior =
         orb->object_to_string (udp_obj1.in ());
 
     ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
@@ -57,7 +61,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     cout << "Server ready" << endl;
     orb->run ();
 
-    if (!udp->received_send_)
+    root_poa->destroy (true, true);
+    orb->destroy ();
+
+    if (!udp->received_send_.load (std::memory_order_acquire))
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Not received send\n"), 1);
     }

@@ -34,10 +34,14 @@ class ACE_Auto_IncDec
 {
 public:
   ACE_Auto_IncDec () = delete;
-  void operator= (const ACE_Auto_IncDec<ACE_SAFELY_INCREMENTABLE_DECREMENTABLE> &) = delete;
-  ACE_Auto_IncDec (const ACE_Auto_IncDec<ACE_SAFELY_INCREMENTABLE_DECREMENTABLE> &) = delete;
+  ACE_Auto_IncDec &operator= (ACE_Auto_IncDec const &) = delete;
+  ACE_Auto_IncDec (ACE_Auto_IncDec const &) = delete;
+  ACE_Auto_IncDec (ACE_Auto_IncDec &&) = delete;
+  ACE_Auto_IncDec &operator= (ACE_Auto_IncDec &&) = delete;
+
   /// Implicitly increment the counter.
-  ACE_Auto_IncDec (ACE_SAFELY_INCREMENTABLE_DECREMENTABLE &counter);
+  explicit ACE_Auto_IncDec (ACE_SAFELY_INCREMENTABLE_DECREMENTABLE &counter);
+
   /// Implicitly decrement the counter.
   ~ACE_Auto_IncDec ();
 

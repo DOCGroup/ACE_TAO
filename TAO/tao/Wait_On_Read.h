@@ -24,6 +24,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Wait_On_Read : public TAO_Wait_Strategy
 {
 public:
+  TAO_Wait_On_Read (TAO_Wait_On_Read const &) = delete;
+  TAO_Wait_On_Read &operator= (TAO_Wait_On_Read const &) = delete;
+  TAO_Wait_On_Read (TAO_Wait_On_Read &&) = delete;
+  TAO_Wait_On_Read &operator= (TAO_Wait_On_Read &&) = delete;
   TAO_Wait_On_Read () = delete;
   explicit TAO_Wait_On_Read (TAO_Transport *transport);
   ~TAO_Wait_On_Read () override = default;

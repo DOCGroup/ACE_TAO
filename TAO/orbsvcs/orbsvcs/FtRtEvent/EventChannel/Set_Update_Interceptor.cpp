@@ -1,10 +1,11 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "tao/CDR.h"
 #include "tao/AnyTypeCode/IOPA.h"
 #include "orbsvcs/FtRtEvent/EventChannel/Set_Update_Interceptor.h"
 #include "orbsvcs/FTRTC.h"
 #include "orbsvcs/FtRtEvent/EventChannel/Request_Context_Repository.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -44,13 +45,13 @@ TAO_Set_Update_Interceptor::send_request (
 
       IOP::ServiceContext const *scp {};
 
-      if ((a.in() >>= scp) == 0)
+      if (!(a.in () >>= scp))
       {
         return;
       }
 
       IOP::ServiceContext sc = *scp;
-      ri->add_request_service_context (sc, 0);
+      ri->add_request_service_context (sc, false);
 
       FTRT::TransactionDepth transaction_depth =
         Request_Context_Repository().get_transaction_depth(ri);
@@ -64,7 +65,7 @@ TAO_Set_Update_Interceptor::send_request (
         }
 
         // Add Transaction Depth Context
-        if ((cdr << transaction_depth) == 0)
+        if (!(cdr << transaction_depth))
         {
           throw CORBA::MARSHAL ();
         }
@@ -81,13 +82,13 @@ TAO_Set_Update_Interceptor::send_request (
 
         // Now copy over each byte.
         char* base = mb.data_block ()->base ();
-        for(CORBA::ULong i = 0; i < length; i++)
+        for(CORBA::ULong i {}; i < length; ++i)
           {
             sc.context_data[i] = base[i];
           }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-        ri->add_request_service_context (sc, 0);
+        ri->add_request_service_context (sc, false);
 
         cdr.reset();
       }
@@ -103,7 +104,7 @@ TAO_Set_Update_Interceptor::send_request (
         {
           throw CORBA::MARSHAL ();
         }
-        if ((cdr << sequence_number) == 0)
+        if (!(cdr << sequence_number))
         {
           throw CORBA::MARSHAL ();
         }
@@ -120,13 +121,13 @@ TAO_Set_Update_Interceptor::send_request (
 
         // Now copy over each byte.
         char* base = mb.data_block ()->base ();
-        for(CORBA::ULong i = 0; i < length; i++)
+        for(CORBA::ULong i {}; i < length; ++i)
           {
             sc.context_data[i] = base[i];
           }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-        ri->add_request_service_context (sc, 0);
+        ri->add_request_service_context (sc, false);
       }
     }
 }

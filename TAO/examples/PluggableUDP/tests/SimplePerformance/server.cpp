@@ -5,6 +5,8 @@
  */
 
 #include "ace/Get_Opt.h"
+
+#include <cstdio>
 #include <memory>
 
 #include "test_i.h"
@@ -13,11 +15,13 @@
 // executable and initialized for static builds.
 #include "tao/Strategies/advanced_resource.h"
 
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file { ACE_TEXT ("test.ior") };
+};
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
-
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (Server_Options &options, int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
@@ -26,15 +30,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
+                           ACE_TEXT ("usage:  %s -o <iorfile>\n"),
                            argv [0]),
                           -1);
       }
@@ -51,7 +53,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          argv,
                          "ORB_Test_Server");
 
-      if (parse_args (argc, argv) != 0)
+      Server_Options options;
+      if (parse_args (options, argc, argv) != 0)
       {
         return 1;
       }
@@ -84,18 +87,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
-      // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
-              {
-                FILE *output_file= ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), "w");
-                if (output_file == 0)
-                  ACE_ERROR_RETURN ((LM_ERROR,
-                                     "Cannot open output file for writing IOR: %s",
-                                     ACE_TEXT_ALWAYS_CHAR(ior_output_file)),
-                                    1);
-                ACE_OS::fprintf (output_file, "%s", ior.in ());
-                ACE_OS::fclose (output_file);
-              }
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file, ACE_TEXT ("w")),
+          ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s"),
+                               options.ior_output_file),
+                              1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
 

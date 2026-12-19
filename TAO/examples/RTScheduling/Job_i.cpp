@@ -1,4 +1,5 @@
 #include "Job_i.h"
+#include "Guid_Utils.h"
 #include "DT_Creator.h"
 #include "Task_Stats.h"
 
@@ -14,15 +15,11 @@ Job_i::Job_i (DT_Creator* dt_creator)
   : dt_creator_ (dt_creator),
     guid_ (0)
 {
-  // create the stat object.
-  ACE_NEW (task_stats_, Task_Stats);
+  task_stats_ = std::make_unique<Task_Stats> ();
   task_stats_->init (100);
 }
 
-Job_i::~Job_i ()
-{
-  delete task_stats_;
-}
+Job_i::~Job_i () = default;
 
 ACE_CString const &
 Job_i::name ()
@@ -59,7 +56,7 @@ Job_i::work (CORBA::ULong work,
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-      "Job_i::work: %d units of work\n",
+      "Job_i::work: %u units of work\n",
       work));
     }
 
@@ -73,15 +70,13 @@ Job_i::work (CORBA::ULong work,
 
   if (guid_ == 0)
     {
-      ACE_OS::memcpy (&guid_,
-                      guid->get_buffer (),
-                      sizeof (guid->length ()));
+      guid_ = rtscheduling_guid_value (guid.in ());
     }
 
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-      "%t Guid is %d, Importance is %d\n",
+      "%t Guid is %B, Importance is %d\n",
       guid_,
       importance));
     }
@@ -94,7 +89,7 @@ Job_i::work (CORBA::ULong work,
 
   dt_creator_->log_msg (ACE_TEXT_ALWAYS_CHAR(msg));
 
-  for (; work != 0; work--)
+  for (; work != 0; ++work)
     {
       //    ACE_hrtime_t now = ACE_OS::gethrtime ();
 
@@ -123,7 +118,7 @@ Job_i::work (CORBA::ULong work,
 
       CORBA::Policy_var sched_param;
       sched_param = dt_creator_->sched_param (importance);
-      char const * name {};
+      char const *name {};
       current->update_scheduling_segment (name,
                 sched_param.in (),
                 sched_param.in ());

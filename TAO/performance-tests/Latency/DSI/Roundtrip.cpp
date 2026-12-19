@@ -1,9 +1,10 @@
 #include "Roundtrip.h"
-#include <cstring>
 #include "tao/AnyTypeCode/TypeCode_Constants.h"
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/AnyTypeCode/SystemExceptionA.h"
 #include "tao/DynamicInterface/Server_Request.h"
+
+#include <cstring>
 
 Roundtrip::Roundtrip (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
@@ -34,14 +35,22 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
       CORBA::NamedValue_ptr nv = list->item (0);
 
       char const *arg {};
-      *(nv->value ()) >>= arg;
+      if (!(*(nv->value ()) >>= arg) || arg == nullptr)
+        {
+          CORBA::Any bad_param;
+          CORBA::BAD_PARAM exception;
+          bad_param <<= exception;
+          request->set_exception (bad_param);
 
-      CORBA::Boolean type_matches = 0;
+          return;
+        }
+
+      CORBA::Boolean type_matches = false;
       if (std::strcmp (arg, "IDL:Test/Roundtrip:1.0") == 0
           || std::strcmp (arg, "IDL:omg.org/CORBA/Object:1.0") == 0
           || std::strcmp (arg, "") == 0)
       {
-        type_matches = 1;
+        type_matches = true;
       }
 
       CORBA::Any result;

@@ -6,7 +6,8 @@
 class Manager
 {
 public:
-  Manager ();
+  Manager () = default;
+
   ~Manager ();
 
   Manager (Manager const &) = delete;
@@ -24,28 +25,23 @@ public:
   int run ();
 
   /// Returns the ORB.
-  CORBA::ORB_ptr orb ();
+  CORBA::ORB_ptr orb () const;
 
   /// Returns the server object.
-  CORBA::Object_ptr server ();
-  // Server's accessor.
+  CORBA::Object_ptr server () const;
 
 private:
   /// ORB used by this manager.
   CORBA::ORB_var orb_ {};
-  // Our ORB
 
   /// Newly created POA.
   PortableServer::POA_var new_poa_var_ {};
-  // The new poa that is created.
 
   /// Servant locator used by this manager.
   PortableServer::ServantLocator_var servant_locator_ {};
-  // Our servant locator
 
   /// Server object reference.
   CORBA::Object_var server_ {};
-  //
 };
 
 #endif /*_MANAGER_H_ */

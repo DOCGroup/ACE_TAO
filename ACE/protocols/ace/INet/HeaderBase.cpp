@@ -1,5 +1,5 @@
 #include "ace/INet/HeaderBase.h"
-#include "ace/OS_NS_stdlib.h"
+#include <string>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/INet/HeaderBase.inl"
@@ -35,9 +35,8 @@ namespace ACE
           }
         else
           {
-            char buf[32];
-            this->set (CONTENT_LENGTH,
-                       ACE_OS::itoa (length, buf, 10));
+            std::string const length_string = std::to_string (length);
+            this->set (CONTENT_LENGTH, length_string.c_str ());
           }
       }
 
@@ -85,9 +84,13 @@ namespace ACE
             // parse value
             ch = this->read_field (str, value, MAX_VALUE_LENGTH, '\r');
             if (ch == '\r')
-              ch = str.get (); // get lf
+              {
+                ch = str.get (); // get lf
+              }
             if (ch != '\n')
-              return false; // value too long/no crlf found; cannot continue
+              {
+                return false; // value too long/no crlf found; cannot continue
+              }
 
             // followup lines starting with ws are continuations of the value
             // and must be appended
@@ -96,9 +99,13 @@ namespace ACE
             {
               ch = this->read_field (str, value, MAX_VALUE_LENGTH, '\r');
               if (ch == '\r')
-                ch = str.get (); // get lf
+                {
+                  ch = str.get (); // get lf
+                }
               if (ch != '\n')
-                return false; // multiline value too long/no crlf; cannot continue
+                {
+                  return false; // multiline value too long/no crlf; cannot continue
+                }
 
               ch = str.peek ();
             }
@@ -141,8 +148,7 @@ namespace ACE
           }
       }
 
-
-    NVPair::NVPair () {}
+    NVPair::NVPair () = default;
 
     NVPair::NVPair (ACE_CString const& first)
       : first_ (first)

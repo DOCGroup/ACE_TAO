@@ -26,7 +26,7 @@ public:
   /// 3600 seconds == one hour.
   enum { MAX_CLIENT_TIMEOUT = 3600 };
 
-  Logging_Event_Handler_Ex
+  explicit Logging_Event_Handler_Ex
     (ACE_Reactor *reactor,
      ACE_Time_Value const &max_client_timeout
        = ACE_Time_Value (MAX_CLIENT_TIMEOUT))
@@ -34,9 +34,10 @@ public:
       time_of_last_log_record_ (0),
       max_client_timeout_ (max_client_timeout) {}
 
-  ~Logging_Event_Handler_Ex () override {}
+  ~Logging_Event_Handler_Ex () override = default;
 
-  int open () override; // Activate the event handler.
+  /// Activate the event handler.
+  int open () override;
 
   /// Called by a reactor when logging events arrive.
   int handle_input (ACE_HANDLE) override;

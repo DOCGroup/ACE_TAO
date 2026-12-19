@@ -1,5 +1,4 @@
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannelFactory.h"
-#include <cstring>
 #include "orbsvcs/Notify/MonitorControlExt/NotifyMonitoringExtC.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
 #include "orbsvcs/Notify/MonitorControl/Dynamic_Statistic.h"
@@ -7,6 +6,9 @@
 #include "orbsvcs/Notify/Builder.h"
 
 #include "ace/Monitor_Point_Registry.h"
+
+#include <cstring>
+#include <string>
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -152,7 +154,7 @@ TAO_MonitorEventChannelFactory::~TAO_MonitorEventChannelFactory ()
   Monitor_Point_Registry* instance = Monitor_Point_Registry::instance ();
   size_t const size = this->stat_names_.size ();
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     {
       instance->remove (this->stat_names_[i].c_str ());
     }
@@ -237,9 +239,8 @@ TAO_MonitorEventChannelFactory::create_channel (
 
   // Construct the name using the new id
   ACE_CString sname (this->name_ + "/");
-  char name[64];
-  ACE_OS::sprintf(name, "%d", id);
-  sname += name;
+  std::string const id_name = std::to_string (id);
+  sname += id_name.c_str ();
 
   ACE_WRITE_GUARD_RETURN (TAO_SYNCH_RW_MUTEX, guard, this->mutex_, nullptr);
 
@@ -290,7 +291,7 @@ TAO_MonitorEventChannelFactory::get_suppliers (
         ec->get_all_supplieradmins ();
       CORBA::ULong length = supadmin_ids->length ();
 
-      for (CORBA::ULong j = 0; j < length; ++j)
+      for (CORBA::ULong j {}; j < length; ++j)
         {
           CosNotifyChannelAdmin::SupplierAdmin_var admin =
             ec->get_supplieradmin (supadmin_ids[j]);
@@ -321,7 +322,7 @@ TAO_MonitorEventChannelFactory::get_consumers (
         ec->get_all_consumeradmins ();
       CORBA::ULong length = conadmin_ids->length ();
 
-      for (CORBA::ULong j = 0; j < length; ++j)
+      for (CORBA::ULong j {}; j < length; ++j)
         {
           CosNotifyChannelAdmin::ConsumerAdmin_var admin =
             ec->get_consumeradmin (conadmin_ids[j]);
@@ -348,7 +349,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
 
   CORBA::ULong total = ids->length ();
 
-  for (CORBA::ULong i = 0; i < total; ++i)
+  for (CORBA::ULong i {}; i < total; ++i)
     {
       CosNotifyChannelAdmin::ChannelID id = ids[i];
       bool want_event_channel = !active;
@@ -375,7 +376,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
 
       if (want_event_channel)
         {
-          count++;
+          ++count;
 
           if (names != nullptr)
             {
@@ -407,8 +408,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
 
 TAO_MonitorEventChannelFactory::Unbinder::Unbinder (TAO_MonitorEventChannelFactory::Map& map, ACE_CString const &name)
   : map_ (map),
-     name_ (name),
-     released_ (false)
+     name_ (name)
 {
 }
 

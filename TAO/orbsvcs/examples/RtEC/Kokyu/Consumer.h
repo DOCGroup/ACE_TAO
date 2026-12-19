@@ -28,16 +28,17 @@
 class Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  Consumer ();
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
+  Consumer () = default;
 
   // = The RtecEventComm::PushConsumer methods
 
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
+  /// @}
 };
 
 #endif /* CONSUMER_H */

@@ -4,6 +4,7 @@
  */
 
 #include "orbsvcs/PortableGroup/PG_Group_List_Store.h"
+#include <string>
 
 #include "tao/Storable_Base.h"
 #include "tao/Storable_Factory.h"
@@ -18,7 +19,7 @@ namespace TAO
   class PG_Group_List_Store_File_Guard : public TAO::Storable_File_Guard
   {
   public:
-    PG_Group_List_Store_File_Guard (PG_Group_List_Store &list_store, Method_Type method_type);
+    PG_Group_List_Store_File_Guard (PG_Group_List_Store &list_store, Method_Type const method_type);
 
     ~PG_Group_List_Store_File_Guard () noexcept(false) override;
 
@@ -42,7 +43,7 @@ private:
 }
 
 TAO::PG_Group_List_Store_File_Guard::PG_Group_List_Store_File_Guard (
-  PG_Group_List_Store & list_store, Method_Type method_type)
+  PG_Group_List_Store &list_store, Method_Type const method_type)
   : TAO::Storable_File_Guard(true),
   list_store_(list_store)
 {
@@ -56,13 +57,28 @@ TAO::PG_Group_List_Store_File_Guard::PG_Group_List_Store_File_Guard (
     }
   catch (TAO::Storable_Exception const &)
     {
+      list_store_.lock_.release ();
       throw CORBA::INTERNAL ();
+    }
+  catch (...)
+    {
+      list_store_.lock_.release ();
+      throw;
     }
 }
 
 TAO::PG_Group_List_Store_File_Guard::~PG_Group_List_Store_File_Guard () noexcept(false)
 {
-  this->release ();
+  try
+    {
+      this->release ();
+    }
+  catch (...)
+    {
+      list_store_.lock_.release ();
+      throw;
+    }
+
   if (list_store_.lock_.release() == -1)
     {
       throw CORBA::INTERNAL ();
@@ -124,11 +140,7 @@ using SFG = TAO::Storable_File_Guard;
 
 TAO::PG_Group_List_Store::PG_Group_List_Store (
   Storable_Factory & storable_factory)
-  : next_group_id_ (0)
-  , storable_factory_ (storable_factory)
-  , loaded_from_stream_ (false)
-  , last_changed_ (0)
-  , stale_ (false)
+  : storable_factory_ (storable_factory)
 {
   // Create a temporary stream simply to check if a readable
   // version already exists.
@@ -217,7 +229,7 @@ TAO::PG_Group_List_Store::read (TAO::Storable_Base & stream)
   stream >> size;
 
   PortableGroup::ObjectGroupId group_id {};
-  for (ACE_UINT64 i = 0; i < size; ++i)
+  for (ACE_UINT64 i {}; i < size; ++i)
     {
       stream >> group_id;
       group_ids_.insert (group_id);
@@ -243,10 +255,10 @@ TAO::PG_Group_List_Store::write (TAO::Storable_Base & stream)
 TAO::Storable_Base *
 TAO::PG_Group_List_Store::create_stream (char const *mode)
 {
-  ACE_CString file_name("ObjectGroup_global");
+  std::string const file_name ("ObjectGroup_global");
 
   return this->storable_factory_.create_stream (
-    file_name.c_str (), mode);
+    file_name, mode);
 }
 
 bool

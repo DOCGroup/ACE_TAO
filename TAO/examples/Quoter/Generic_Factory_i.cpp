@@ -15,18 +15,14 @@
 #include "ace/Get_Opt.h"
 
 Quoter_Generic_Factory_i::Quoter_Generic_Factory_i (int debug_level)
-: debug_level_ (debug_level)
-{
-}
-
-Quoter_Generic_Factory_i::~Quoter_Generic_Factory_i ()
+  : debug_level_ (debug_level)
 {
 }
 
 CORBA::Boolean
 Quoter_Generic_Factory_i::supports (CosLifeCycle::Key const &)
 {
-  return 0;
+  return false;
 }
 
 CosNaming::NamingContext_ptr

@@ -16,6 +16,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Timer_Heap.h"
 #include "ace/Timer_Queue_Adapters.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)
@@ -222,13 +223,15 @@ test_4 ()
   ACE_OS::sleep (2);
   int i;
   for (i = 0; i < recurse_count; ++i)
-    if (mutex_.acquire () == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("pass %d, %p\n"),
-                           i + 1,
-                           ACE_TEXT ("recursive acquire")),
-                          1);
-      }
+    {
+      if (mutex_.acquire () == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("pass %d, %p\n"),
+                             i + 1,
+                             ACE_TEXT ("recursive acquire")),
+                            1);
+        }
+    }
 
   // Don't report a failure if the mutex doesn't offer a view of the
   // recursion count.
@@ -334,7 +337,7 @@ run_main (int, ACE_TCHAR *[])
   timer_queue.deactivate ();
   timer_queue.wait ();
   // Scheduling every second, waiting 10 seconds, should get at least 9
-  int const expirations = handler.nr_expirations ();
+  const int expirations = handler.nr_expirations ();
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Caught %d timer expirations\n"),
               expirations));
   if (expirations < 9)

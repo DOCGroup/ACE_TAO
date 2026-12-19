@@ -10,13 +10,13 @@
 #include "tao/ORB_Core.h"
 #include "orbsvcs/NotifyExtC.h"
 #include "tao/debug.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CosNotify_Service::TAO_CosNotify_Service ()
-{
-}
+= default;
 
 TAO_CosNotify_Service::~TAO_CosNotify_Service () = default;
 
@@ -92,13 +92,13 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
         {
           arg_shifter.consume_arg ();
 
-          properties->asynch_updates (1);
+          properties->asynch_updates (true);
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-NoUpdates")) == 0)
         {
           arg_shifter.consume_arg ();
 
-          properties->updates (0);
+          properties->updates (false);
         }
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-AllocateTaskperProxy")) == 0)
         {
@@ -305,7 +305,7 @@ void
 TAO_CosNotify_Service::set_threads (CosNotification::QoSProperties &qos, int threads)
 {
   NotifyExt::ThreadPoolParams tp_params =
-    {NotifyExt::CLIENT_PROPAGATED, 0, 0, (unsigned)threads, 0, 0, 0, 0, 0 };
+    {NotifyExt::CLIENT_PROPAGATED, 0, 0, (unsigned)threads, 0, 0, false, 0, 0 };
 
   qos.length (1);
   qos[0].name = CORBA::string_dup (NotifyExt::ThreadPool);
@@ -383,7 +383,7 @@ TAO_CosNotify_Service::finalize_service (
   CosNotifyChannelAdmin::ChannelIDSeq_var channels =
     ecf->get_all_channels ();
   CORBA::ULong length = channels->length ();
-  for(CORBA::ULong i = 0; i < length; i++)
+  for(CORBA::ULong i {}; i < length; ++i)
     {
       try
         {
@@ -437,11 +437,11 @@ TAO_CosNotify_Service::init_i (CORBA::ORB_ptr orb)
 
   // Init the factory
   this->factory_.reset (this->create_factory ());
-  ACE_ASSERT( this->factory_.get() != 0 );
+  ACE_ASSERT (this->factory_);
   TAO_Notify_PROPERTIES::instance()->factory (this->factory_.get());
 
   this->builder_.reset (this->create_builder ());
-  ACE_ASSERT( this->builder_.get() != 0 );
+  ACE_ASSERT (this->builder_);
   TAO_Notify_PROPERTIES::instance()->builder (this->builder_.get());
 }
 
@@ -470,11 +470,11 @@ TAO_CosNotify_Service::init_i2 (CORBA::ORB_ptr orb, CORBA::ORB_ptr dispatching_o
 
   // Init the factory and builder
   this->factory_.reset (this->create_factory ());
-  ACE_ASSERT( this->factory_.get() != 0 );
+  ACE_ASSERT (this->factory_);
   TAO_Notify_PROPERTIES::instance()->factory (this->factory_.get());
 
   this->builder_.reset (this->create_builder ());
-  ACE_ASSERT( this->builder_.get() != 0 );
+  ACE_ASSERT (this->builder_);
   TAO_Notify_PROPERTIES::instance()->builder (this->builder_.get());
 }
 
@@ -504,7 +504,7 @@ TAO_CosNotify_Service::create_builder ()
 
 CosNotifyChannelAdmin::EventChannelFactory_ptr
 TAO_CosNotify_Service::create (PortableServer::POA_ptr poa,
-                               char const* factory_name)
+                               char const *factory_name)
 {
   return this->builder().build_event_channel_factory (poa, factory_name);
 }
@@ -518,14 +518,14 @@ TAO_CosNotify_Service::remove (TAO_Notify_EventChannelFactory* /*ecf*/)
 TAO_Notify_Factory&
 TAO_CosNotify_Service::factory ()
 {
-  ACE_ASSERT( this->factory_.get() != 0 );
+  ACE_ASSERT (this->factory_);
   return *this->factory_;
 }
 
 TAO_Notify_Builder&
 TAO_CosNotify_Service::builder ()
 {
-  ACE_ASSERT( this->builder_.get() != 0 );
+  ACE_ASSERT (this->builder_);
   return *this->builder_;
 }
 

@@ -12,12 +12,13 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_main.h"
 #include "ace/Log_Msg.h"
+
 #include <memory>
 
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  Event_Handler (ACE_Reactor &reactor);
+  explicit Event_Handler (ACE_Reactor &reactor);
   Event_Handler (Event_Handler const &) = delete;
   Event_Handler (Event_Handler &&) = delete;
   Event_Handler &operator= (Event_Handler const &) = delete;
@@ -43,14 +44,17 @@ int
 Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
 {
   ACE_TCHAR buffer[BUFSIZ];
-  int const result = ACE_OS::read (ACE_STDIN, buffer, sizeof buffer);
-  buffer[result] = '\0';
+  int const result = ACE_OS::read (ACE_STDIN,
+                                  buffer,
+                                  sizeof buffer - sizeof buffer[0]);
 
   if (result <= 0)
     {
       this->reactor ()->close ();
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_OS::read"), -1);
     }
+
+  buffer[result] = ACE_TEXT ('\0');
 
   if (ACE_OS::strcmp (ACE_TEXT("quit\r\n"), buffer) == 0)
     {

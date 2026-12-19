@@ -14,8 +14,9 @@
 
 #include "orbsvcs/Notify/Persistent_File_Allocator.h"  // for Persistent_Callback
 
-#include <ace/Vector_T.h>
 #include <ace/Malloc_Base.h>  // necessary?
+
+#include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -39,10 +40,10 @@ class Routing_Slip_Persistence_Manager;
 // referenced from this header
 
 /// A vector of Delivery Requests.  The body of a Routing_Slip.
-using Delivery_Request_Vec = ACE_Vector <Delivery_Request_Ptr>;
+using Delivery_Request_Vec = std::vector<Delivery_Request_Ptr>;
 
 /// A vector of Methods_.  Used during recovery.
-using Delivery_Method_Vec = ACE_Vector <TAO_Notify_Method_Request_Queueable *>;
+using Delivery_Method_Vec = std::vector<TAO_Notify_Method_Request_Queueable *>;
 
 class Routing_Slip;
 /// A reference-counted smart pointer to a Routing_Slip
@@ -82,8 +83,8 @@ public:
   Routing_Slip &operator= (Routing_Slip const &) = delete;
   Routing_Slip &operator= (Routing_Slip &&) = delete;
 
-  //////////////////
-  // Action requests
+  /// @name Action requests
+  /// @{
 
   /// Route this event to destinations
   /// must be the Action request after
@@ -94,13 +95,14 @@ public:
   /// \param proxy_supplier the proxy supplier that will deliver the event
   /// \param filter should consumer-based filtering be applied?
   void dispatch (TAO_Notify_ProxySupplier * proxy_supplier, bool filter);
+  /// @}
 
   /// \brief Wait until the event/routing_slip has
   /// been saved at least once.
   void wait_persist ();
 
-  /////////////////////////////////////
-  // signals from the rest of the world
+  /// @name Signals from the rest of the world
+  /// @{
 
   /// \brief A delivery request has been satisfied.
   void delivery_request_complete (size_t request_id);
@@ -110,6 +112,7 @@ public:
 
   /// \brief The persistent storage has completed the last request.
   void persist_complete () override;
+  /// @}
 
   /// Access the event associated with this routing slip.
   TAO_Notify_Event::Ptr const & event () const;
@@ -145,7 +148,7 @@ private:
   bool create_persistence_manager();
 
   /// Private constructor for use by create method
-  Routing_Slip(TAO_Notify_Event::Ptr const& event);
+  explicit Routing_Slip(TAO_Notify_Event::Ptr const& event);
 
   /// Test to see if all deliveries are complete.
   bool all_deliveries_complete () const;
@@ -192,7 +195,7 @@ private:
     rssCOMPLETE,
     rssDELETING,
     rssTERMINAL
-  } state_;
+  } state_ = rssCREATING;
 
   /// A collection of delivery requests
   Delivery_Request_Vec delivery_requests_;

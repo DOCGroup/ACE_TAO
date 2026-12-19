@@ -16,6 +16,7 @@
 
 #include "tao/debug.h"
 #include "tao/CDR.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -33,10 +34,6 @@ TAO_Notify_Method_Request_Lookup::TAO_Notify_Method_Request_Lookup (
       TAO_Notify_ProxyConsumer * proxy)
   : TAO_Notify_Method_Request_Event (delivery)
   , proxy_consumer_ (proxy)
-{
-}
-
-TAO_Notify_Method_Request_Lookup::~TAO_Notify_Method_Request_Lookup ()
 {
 }
 
@@ -58,7 +55,9 @@ TAO_Notify_Method_Request_Lookup::work (
 int TAO_Notify_Method_Request_Lookup::execute_i ()
 {
   if (this->proxy_consumer_->has_shutdown ())
+  {
     return 0; // If we were shutdown while waiting in the queue, return with no action.
+  }
 
   TAO_Notify_SupplierAdmin& parent = this->proxy_consumer_->supplier_admin ();
 
@@ -68,9 +67,9 @@ int TAO_Notify_Method_Request_Lookup::execute_i ()
 
   if (TAO_debug_level > 1)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT("Notify (%P|%t) Proxyconsumer %x filter ")
-                            ACE_TEXT("eval result = %d\n"),
-                            std::addressof (this->proxy_consumer_) , val));
+      ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT("Notify (%P|%t) Proxyconsumer %@ filter ")
+                                ACE_TEXT("eval result = %d\n"),
+                                std::addressof (this->proxy_consumer_), val));
     }
 
   // Filter failed - do nothing.
@@ -121,10 +120,11 @@ TAO_Notify_Method_Request_Lookup::unmarshal (
   CORBA::ULong count;
   if (cdr.read_ulong (count))
   {
-    TAO_Notify::IdVec id_path (count);
-    for (size_t nid = 0; ok && nid < count; ++nid)
+    TAO_Notify::IdVec id_path;
+    id_path.reserve (count);
+    for (size_t nid {}; ok && nid < count; ++nid)
     {
-      TAO_Notify_Object::ID id = 0;
+      TAO_Notify_Object::ID id {};
       if ( cdr.read_long (id))
       {
         id_path.push_back (id);
@@ -182,11 +182,6 @@ TAO_Notify_Method_Request_Lookup_Queueable::TAO_Notify_Method_Request_Lookup_Que
 {
 }
 
-
-TAO_Notify_Method_Request_Lookup_Queueable::~TAO_Notify_Method_Request_Lookup_Queueable ()
-{
-}
-
 int
 TAO_Notify_Method_Request_Lookup_Queueable::execute ()
 {
@@ -197,10 +192,6 @@ TAO_Notify_Method_Request_Lookup_No_Copy::TAO_Notify_Method_Request_Lookup_No_Co
         TAO_Notify_Event const* event,
         TAO_Notify_ProxyConsumer* proxy_consumer)
   : TAO_Notify_Method_Request_Lookup (event, proxy_consumer)
-{
-}
-
-TAO_Notify_Method_Request_Lookup_No_Copy::~TAO_Notify_Method_Request_Lookup_No_Copy ()
 {
 }
 

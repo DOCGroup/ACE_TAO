@@ -7,8 +7,6 @@
  */
 
 #include "String_Traits_Base_T.h"
-#include "ace/OS_NS_string.h"
-
 #include <algorithm>
 #include <functional>
 
@@ -27,7 +25,7 @@ struct string_traits_decorator
   inline static void zero_range(
       char_type ** begin, char_type ** end)
   {
-    ACE_OS::memset (begin, 0, static_cast<size_t> (end - begin) * sizeof (char_type*));
+    std::fill (begin, end, nullptr);
   }
 
   inline static void initialize_range(
@@ -71,7 +69,7 @@ struct string_traits_decorator
 template<class charT, bool dummy>
 struct string_traits
   : public string_traits_base<charT>
-  , public string_traits_decorator<charT,string_traits<charT,dummy> >
+  , public string_traits_decorator<charT,string_traits<charT,dummy>>
 {
 };
 } // namespace details

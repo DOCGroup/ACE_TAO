@@ -64,9 +64,9 @@ ACE_Unbounded_Set_Ex<T, C>::dump () const
   ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nhead_ = %u"), this->head_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nhead_->next_ = %u"), this->head_->next_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncur_size_ = %d\n"), this->cur_size_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nhead_ = %@"), this->head_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nhead_->next_ = %@"), this->head_->next_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncur_size_ = %B\n"), this->cur_size_));
 
   T *item {};
 #if !defined (ACE_NLOGGING)
@@ -77,7 +77,7 @@ ACE_Unbounded_Set_Ex<T, C>::dump () const
   for (const_iterator i (this->begin ());
        i != the_end;
        ++i)
-    ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("count = %u\n"), count++));
+    ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("count = %B\n"), count++));
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -133,9 +133,7 @@ ACE_Unbounded_Set_Ex<T, C>::~ACE_Unbounded_Set_Ex ()
 
 template <class T, class C>
 ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (ACE_Allocator *alloc)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (alloc)
+  : allocator_ (alloc)
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex");
 
@@ -154,9 +152,7 @@ ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (ACE_Allocator *alloc)
 template <class T, class C>
 ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (C const &comp,
                                             ACE_Allocator *alloc)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (alloc),
+  : allocator_ (alloc),
     comp_ (comp)
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex");
@@ -175,9 +171,7 @@ ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (C const &comp,
 
 template <class T, class C>
 ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (ACE_Unbounded_Set_Ex<T, C> const &us)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (us.allocator_),
+  : allocator_ (us.allocator_),
     comp_ (us.comp_)
 {
   ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex");
@@ -214,10 +208,12 @@ ACE_Unbounded_Set_Ex<T, C>::find (T const &item) const
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::find");
   const_iterator const the_end = this->end ();
   for (const_iterator i = this->begin (); i != the_end; ++i)
-    if (this->comp_(*i, item))
-      {
-        return 0;
-      }
+    {
+      if (this->comp_(*i, item))
+        {
+          return 0;
+        }
+    }
 
   return -1;
 }

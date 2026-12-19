@@ -27,14 +27,14 @@ ACE_Name_Acceptor::parse_args (int argc, ACE_TCHAR *argv[])
   // dont allow to connect to another name serever
   if(this->naming_context()->name_options()->context() == ACE_Naming_Context::NET_LOCAL)
     {
-        this->naming_context()->name_options()->nameserver_host(ACE_TEXT ("localhost"));
+      this->naming_context()->name_options()->nameserver_host(ACE_TEXT ("localhost"));
     }
 
   if (this->naming_context()->open( this->naming_context()->name_options()->context() ) == -1)
     {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                            ACE_TEXT ("%n:\n open naming context failed.\n")),
-                           -1);
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%n:\n open naming context failed.\n")),
+                        -1);
     }
 
   this->service_addr_.set (service_port);
@@ -186,7 +186,7 @@ ACE_Name_Handler::send_reply (ACE_INT32 status,
   if (n != len)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n, expected len = %d, actual len = %d"),
+                         ACE_TEXT ("%p\n, expected len = %d, actual len = %b"),
                          ACE_TEXT ("send failed"),
                          len,
                          n),
@@ -281,7 +281,7 @@ ACE_Name_Handler::recv_request ()
   // Read the first 4 bytes to get the length of the message This
   // implementation assumes that the first 4 bytes are the length of
   // the message.
-  ssize_t n = this->peer ().recv ((void *) std::addressof (this->name_request_),
+  ssize_t n = this->peer ().recv (std::addressof (this->name_request_),
                                   sizeof (ACE_UINT32));
   switch (n)
     {
@@ -291,7 +291,7 @@ ACE_Name_Handler::recv_request ()
       ACE_FALLTHROUGH;
     default:
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p got %d bytes, expected %d bytes\n"),
+                  ACE_TEXT ("%p got %b bytes, expected %B bytes\n"),
                   ACE_TEXT ("recv failed"),
                   n,
                   sizeof (ACE_UINT32)));
@@ -310,21 +310,21 @@ ACE_Name_Handler::recv_request ()
         if (length > (ssize_t) sizeof this->name_request_)
           {
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("length %d too long\n"),
+                        ACE_TEXT ("length %b too long\n"),
                         length));
             return this->abandon ();
           }
 
         // Receive the rest of the request message.
         // @@ beware of blocking read!!!.
-        n = this->peer ().recv ((void *) ((reinterpret_cast<char *> (std::addressof (this->name_request_)))
-                                        + sizeof (ACE_UINT32)),
+        n = this->peer ().recv (reinterpret_cast<char *> (std::addressof (this->name_request_))
+                                + sizeof (ACE_UINT32),
                                 length - sizeof (ACE_UINT32));
 
         // Subtract off the size of the part we skipped over...
         if (n != (length - (ssize_t) sizeof (ACE_UINT32)))
           {
-            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p expected %d, got %d\n"),
+            ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p expected %b, got %b\n"),
                        ACE_TEXT ("invalid length"), length, n));
             return this->abandon ();
           }
@@ -379,9 +379,9 @@ int
 ACE_Name_Handler::shared_bind (int rebind)
 {
   ACE_TRACE ("ACE_Name_Handler::shared_bind");
-  ACE_NS_WString a_name (this->name_request_.name (),
+  ACE_NS_WString const a_name (this->name_request_.name (),
                          this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
-  ACE_NS_WString a_value (this->name_request_.value (),
+  ACE_NS_WString const a_value (this->name_request_.value (),
                           this->name_request_.value_len () / sizeof (ACE_WCHAR_T));
   int result;
   if (rebind == 0)
@@ -425,7 +425,7 @@ ACE_Name_Handler::resolve ()
 #if 0
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("request for RESOLVE\n")));
 #endif /* 0 */
-  ACE_NS_WString a_name (this->name_request_.name (),
+  ACE_NS_WString const a_name (this->name_request_.name (),
                          this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   // The following will deliver our reply back to client we
@@ -435,7 +435,7 @@ ACE_Name_Handler::resolve ()
   char *atype;
   if (this->naming_context ()->resolve (a_name, avalue, atype) == 0)
     {
-      std::unique_ptr<ACE_WCHAR_T[]> avalue_urep (avalue.rep ());
+      std::unique_ptr<ACE_WCHAR_T[]> const avalue_urep (avalue.rep ());
       ACE_Name_Request nrq (ACE_Name_Request::RESOLVE,
                             nullptr,
                             0,
@@ -458,7 +458,7 @@ ACE_Name_Handler::unbind ()
 #if 0
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("request for UNBIND\n")));
 #endif /* 0 */
-  ACE_NS_WString a_name (this->name_request_.name (),
+  ACE_NS_WString const a_name (this->name_request_.name (),
                          this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   if (this->naming_context ()->unbind (a_name) == 0)
@@ -475,7 +475,7 @@ ACE_Name_Request
 ACE_Name_Handler::name_request (ACE_NS_WString *one_name)
 {
   ACE_TRACE ("ACE_Name_Handler::name_request");
-  std::unique_ptr<ACE_WCHAR_T[]> one_name_urep (one_name->rep ());
+  std::unique_ptr<ACE_WCHAR_T[]> const one_name_urep (one_name->rep ());
   return ACE_Name_Request (ACE_Name_Request::LIST_NAMES,
                            one_name_urep.get (),
                            one_name->length () * sizeof (ACE_WCHAR_T),
@@ -487,7 +487,7 @@ ACE_Name_Request
 ACE_Name_Handler::value_request (ACE_NS_WString *one_value)
 {
   ACE_TRACE ("ACE_Name_Handler::value_request");
-  std::unique_ptr<ACE_WCHAR_T[]> one_value_urep (one_value->rep ());
+  std::unique_ptr<ACE_WCHAR_T[]> const one_value_urep (one_value->rep ());
   return ACE_Name_Request (ACE_Name_Request::LIST_VALUES,
                            nullptr, 0,
                            one_value_urep.get (),
@@ -512,11 +512,12 @@ ACE_Name_Handler::lists ()
   ACE_TRACE ("ACE_Name_Handler::lists");
 
   ACE_PWSTRING_SET set;
-  ACE_NS_WString pattern (this->name_request_.name (),
+  ACE_NS_WString const pattern (this->name_request_.name (),
                           this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   // Get the index into the list table
-  int const index = ACE_LIST_MAP (this->name_request_.msg_type (), ACE_Name_Request::LIST_OP_MASK);
+  int const index = ACE_LIST_MAP (this->name_request_.msg_type (),
+                            ACE_Name_Request::LIST_OP_MASK);
 
   // Print the message type
   ACE_DEBUG ((LM_DEBUG, list_table_[index].description_));
@@ -565,7 +566,7 @@ ACE_Name_Handler::lists_entries ()
 {
   ACE_TRACE ("ACE_Name_Handler::lists_entries");
   ACE_BINDING_SET set;
-  ACE_NS_WString pattern (this->name_request_.name (),
+  ACE_NS_WString const pattern (this->name_request_.name (),
                           this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   int result = -1;
@@ -617,8 +618,8 @@ ACE_Name_Handler::lists_entries ()
            set_iterator.next (one_entry) !=0;
            set_iterator.advance())
         {
-           std::unique_ptr<ACE_WCHAR_T[]> name_urep (one_entry->name_.rep ());
-           std::unique_ptr<ACE_WCHAR_T[]> value_urep (one_entry->value_.rep ());
+           std::unique_ptr<ACE_WCHAR_T[]> const name_urep (one_entry->name_.rep ());
+           std::unique_ptr<ACE_WCHAR_T[]> const value_urep (one_entry->value_.rep ());
            ACE_Name_Request mynrq (this->name_request_.msg_type (),
                                   name_urep.get (),
                                   one_entry->name_.length () * sizeof (ACE_WCHAR_T),

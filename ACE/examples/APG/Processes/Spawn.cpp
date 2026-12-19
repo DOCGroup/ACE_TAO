@@ -1,6 +1,8 @@
+#include <array>
+#include <string>
+
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_fcntl.h"
-#include "ace/OS_NS_pwd.h"
 #include "ace/os_include/os_pwd.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
@@ -13,10 +15,10 @@
 class Manager : public ACE_Process
 {
 public:
-  Manager (ACE_TCHAR const* program_name)
+  explicit Manager (ACE_TCHAR const *program_name)
+    : program_name_ (program_name)
   {
     ACE_TRACE ("Manager::Manager");
-    ACE_OS::strcpy (programName_, program_name);
   }
   Manager (Manager const &) = delete;
   Manager (Manager &&) = delete;
@@ -32,8 +34,8 @@ public:
     pid_t const pid = this->spawn (options);
     if (pid == ACE_INVALID_PID)
       {
-        ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("spawn")), -1);
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("spawn")), -1);
       }
 
     // Wait forever for my child to exit.
@@ -61,16 +63,21 @@ private:
                            ACE_TEXT ("lseek")), -1);
       }
 
-    char buf[1024];
-    ssize_t length = 0;
+    std::array<char, 1024> buffer {};
 
     // Read the contents of the error stream written
     // by the child and print it out.
-    while ((length = ACE_OS::read (this->outputfd_,
-                                   buf, sizeof(buf)-1)) > 0)
+    while (true)
       {
-        buf[length] = 0;
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C\n"), buf));
+        ssize_t const length = ACE_OS::read (this->outputfd_,
+                                             buffer.data (),
+                                             buffer.size () - 1);
+        if (length <= 0)
+          {
+            break;
+          }
+        buffer[static_cast<size_t> (length)] = '\0';
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C\n"), buffer.data ()));
       }
 
     ACE_OS::close (this->outputfd_);
@@ -84,7 +91,7 @@ private:
   {
     ACE_TRACE ("Manager::prepare");
 
-    options.command_line (ACE_TEXT ("%s 1"), this->programName_);
+    options.command_line (ACE_TEXT ("%s 1"), this->program_name_.c_str ());
     if (this->setStdHandles (options) == -1 ||
         this->setEnvVariable (options) == -1)
       {
@@ -121,7 +128,7 @@ private:
   int setUserID (ACE_Process_Options &options)
   {
     ACE_TRACE ("Manager::setUserID");
-    passwd* pw = ACE_OS::getpwnam ("nobody");
+    struct passwd const *pw = ACE_OS::getpwnam ("nobody");
     if (pw == nullptr)
       {
         return -1;
@@ -133,8 +140,8 @@ private:
 #endif /* !ACE_LACKS_PWD_FUNCTIONS */
 
 private:
-  ACE_HANDLE outputfd_;
-  ACE_TCHAR programName_[256];
+  ACE_HANDLE outputfd_ {ACE_INVALID_HANDLE};
+  std::basic_string<ACE_TCHAR> program_name_;
 };
 
 // Listing 4 code/ch10
@@ -146,7 +153,7 @@ public:
     ACE_TRACE ("Slave::Slave");
   }
 
-  int doWork ()
+  int doWork () const
   {
     ACE_TRACE ("Slave::doWork");
 
@@ -158,29 +165,33 @@ public:
                 ACE_TEXT ("(%P) the private environment is %s\n"),
                 ACE_OS::getenv ("PRIVATE_VAR")));
 
-    ACE_TCHAR str[128];
-    ACE_OS::sprintf (str, ACE_TEXT ("(%d) Enter your command\n"),
+    std::array<ACE_TCHAR, 128> str {};
+    ACE_OS::sprintf (str.data (), ACE_TEXT ("(%d) Enter your command\n"),
                      static_cast<int>(ACE_OS::getpid ()));
-    ACE_OS::write (ACE_STDOUT, str, ACE_OS::strlen (str));
-    this->readLine (str);
+    ACE_OS::write (ACE_STDOUT, str.data (), ACE_OS::strlen (str.data ()));
+    this->readLine (str.data ());
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P) Executed: %C\n"),
-                str));
+                str.data ()));
     return 0;
   }
 // Listing 4
 
-  void showWho ()
+  void showWho () const
   {
     ACE_TRACE ("Slave::showWho");
 #if !defined (ACE_LACKS_PWD_FUNCTIONS)
-    passwd *pw = ::getpwuid (ACE_OS::geteuid ());
+    struct passwd const *pw = ::getpwuid (ACE_OS::geteuid ());
+    if (pw == nullptr)
+      {
+        return;
+      }
     ACE_DEBUG ((LM_INFO,
-                ACE_TEXT ("(%P) Running this process as:%s\n"),
+                ACE_TEXT ("(%P) Running this process as:%C\n"),
                 pw->pw_name));
 #endif
   }
 
-  ACE_TCHAR* readLine (ACE_TCHAR* str)
+  ACE_TCHAR *readLine (ACE_TCHAR *str) const
   {
     ACE_TRACE ("Slave::readLine");
 
@@ -195,7 +206,7 @@ public:
                 str[++i] = 0;
                 return str;
               }
-            i++;
+            ++i;
           }
         else
           {
@@ -210,7 +221,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc > 1)   // Slave mode
     {
-      Slave s;
+      Slave const s;
       return s.doWork ();
     }
 

@@ -24,6 +24,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Stream.h"
+
 #include <memory>
 
 // Change to non-zero if test fails
@@ -47,8 +48,8 @@ size_t const Test3_Total_Size = Test3_Send_Size * Test3_Loops;
 static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
-  ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
-  ACE_INET_Addr server_addr (remote_addr->get_port_number (),
+  ACE_INET_Addr *remote_addr = static_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr const server_addr (remote_addr->get_port_number (),
                              ACE_IPV6_LOCALHOST);
 
   ACE_SOCK_Stream cli_stream;
@@ -94,19 +95,19 @@ client (void *arg)
 
   iovec iov[5];
 
-  iov[0].iov_base = reinterpret_cast<char *> (&buffer[0]);
+  iov[0].iov_base = reinterpret_cast<char *> (buffer);
   iov[0].iov_len = 50;
 
-  iov[1].iov_base = reinterpret_cast<char *> (&buffer[50]);
+  iov[1].iov_base = reinterpret_cast<char *> (buffer + 50);
   iov[1].iov_len = 25;
 
-  iov[2].iov_base = reinterpret_cast<char *> (&buffer[75]);
+  iov[2].iov_base = reinterpret_cast<char *> (buffer + 75);
   iov[2].iov_len = 150;
 
-  iov[3].iov_base = reinterpret_cast<char *> (&buffer[225]);
+  iov[3].iov_base = reinterpret_cast<char *> (buffer + 225);
   iov[3].iov_len = 29;
 
-  iov[4].iov_base = reinterpret_cast<char *> (&buffer[254]);
+  iov[4].iov_base = reinterpret_cast<char *> (buffer + 254);
   iov[4].iov_len = 1;
 
   len = cli_stream.sendv (iov, 5);
@@ -133,24 +134,27 @@ client (void *arg)
   len = cli_stream.recv (4,
                          buffer2,
                          150,
-                         &buffer2[150],
+                         buffer2 + 150,
                          105);
   if (len != 255)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p; len is %d, but should be 255!\n"),
+                  ACE_TEXT ("(%P|%t) %p; len is %b, but should be 255!\n"),
+                  ACE_TEXT ("recv"),
                   len));
     }
   ACE_TEST_ASSERT (len == 255);
 
-  for (i = 0; i < 255; i++)
-    if (buffer2[i] != buffer[i])
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Test 2, rcvd byte %d is %d, not %d\n"),
-                    i, buffer2[i], buffer[i]));
-        Test_Result = 1;
-      }
+  for (i = 0; i < 255; ++i)
+    {
+      if (buffer2[i] != buffer[i])
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Test 2, rcvd byte %B is %d, not %d\n"),
+                      i, buffer2[i], buffer[i]));
+          Test_Result = 1;
+        }
+    }
 
   //*******************   TEST 3   ******************************
   //
@@ -160,17 +164,16 @@ client (void *arg)
   // case this tests only needs to be exercised if the socket is
   // non-blocking, so set that first.
 
-  ssize_t sent;
   char buff[Test3_Send_Size];
   ACE_TEST_ASSERT (cli_stream.enable (ACE_NONBLOCK) != -1);
   for (i = 0; i < Test3_Loops; ++i)
     {
       errno = 0;
-      sent = cli_stream.send_n (buff, sizeof (buff));
+      ssize_t const sent = cli_stream.send_n (buff, sizeof (buff));
       if (sent != sizeof (buff) && errno != 0)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Test 3, pass %d, sent %d, %p\n"),
+                      ACE_TEXT ("(%P|%t) Test 3, pass %B, sent %b, %p\n"),
                       i, sent, ACE_TEXT ("error")));
           Test_Result = 1;   // Fail
         }
@@ -220,13 +223,13 @@ server (void *arg)
   ssize_t len;
   int i;
 
-  iov[0].iov_base = reinterpret_cast<char *> (&buffer[0]);
+  iov[0].iov_base = reinterpret_cast<char *> (buffer);
   iov[0].iov_len = 75;
 
-  iov[1].iov_base = reinterpret_cast<char *> (&buffer[75]);
+  iov[1].iov_base = reinterpret_cast<char *> (buffer + 75);
   iov[1].iov_len = 100;
 
-  iov[2].iov_base = reinterpret_cast<char *> (&buffer[175]);
+  iov[2].iov_base = reinterpret_cast<char *> (buffer + 175);
   iov[2].iov_len = 80;
 
   len = sock_str.recvv_n (iov, 3);
@@ -239,16 +242,17 @@ server (void *arg)
     }
 
   ACE_TEST_ASSERT (len == 255);
-  for (i = 0; i < 255; i++)
-    if (buffer[i] != i)
-      {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
-                    i,
-                    buffer[i],
-                    i));
-        Test_Result = 1;
-      }
+  for (i = 0; i < 255; ++i)
+    {
+      if (buffer[i] != i)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) Test 1, rcvd byte %d is %d, not %d\n"),
+                      i, buffer[i],
+                      i));
+          Test_Result = 1;
+        }
+    }
 
   //*******************   TEST 2   ******************************
   //
@@ -257,9 +261,9 @@ server (void *arg)
   len = sock_str.send (6,
                        buffer,
                        42,
-                       &buffer[42],
+                       buffer + 42,
                        189,
-                       &buffer[231],
+                       buffer + 231,
                        24);
   ACE_TEST_ASSERT (len == 255);
 
@@ -284,7 +288,7 @@ server (void *arg)
       total_recv += got;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Test 3 received %d bytes\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Test 3 received %B bytes\n"),
                 total_recv));
 
   if (total_recv == Test3_Total_Size)
@@ -292,7 +296,7 @@ server (void *arg)
       if (got != 0 || errno != 0)
         {
           ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("(%P|%t) Test 3 final recv status %d, expected 0\n"),
+                ACE_TEXT ("(%P|%t) Test 3 final recv status %b, expected 0\n"),
                 got));
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("expected errno == 0, instead")));
@@ -301,7 +305,7 @@ server (void *arg)
     }
   else
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Test 3 expected %d %p\n"),
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Test 3 expected %B %p\n"),
                   Test3_Total_Size, ACE_TEXT ("bytes")));
       Test_Result = 1;
     }
@@ -353,13 +357,13 @@ spawn ()
           ACE_OS::exit (0);
           /* NOTREACHED */
         default:
-          server (reinterpret_cast<void *> (std::addressof (peer_acceptor)));
+          server (std::addressof (peer_acceptor));
           ACE_OS::wait ();
         }
 #elif defined (ACE_HAS_THREADS)
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           reinterpret_cast<void *> (&peer_acceptor),
+          (server,
+           &peer_acceptor,
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
@@ -367,8 +371,8 @@ spawn ()
                     1));
 
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (client),
-           reinterpret_cast<void *> (&server_addr),
+          (client,
+           &server_addr,
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),

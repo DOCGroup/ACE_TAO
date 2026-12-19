@@ -1,12 +1,10 @@
 // file      : RolyPoly/RolyPoly_i.cpp
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 #include "RolyPoly_i.h"
-#include "StateUpdate.h"
 #include "tao/AnyTypeCode/Any.h"
 
 RolyPoly_i::RolyPoly_i (CORBA::ORB_ptr orb)
-  : number_ (0)
-  , orb_ (CORBA::ORB::_duplicate (orb))
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
@@ -37,7 +35,6 @@ RolyPoly_i::number (char *&str)
   str = CORBA::string_dup ("Greetings from RolyPoly.");
 
   ++this->number_;
-
   // Preppare state update.
   //
 
@@ -53,7 +50,7 @@ RolyPoly_i::number (char *&str)
 void
 RolyPoly_i::shutdown ()
 {
-  ACE_DEBUG ((LM_DEBUG, "Server is shutting down.\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Server is shutting down.\n")));
 
   this->orb_->shutdown (false);
 }

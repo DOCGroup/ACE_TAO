@@ -9,24 +9,10 @@
 #include "tao/PI/PI.h"
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
 
-
-ServerApp::ServerApp()
-  : ior_filename_(ACE_TEXT("foo")),
-    num_servants_(1),
-    num_clients_(1)
-{
-}
-
-
-ServerApp::~ServerApp()
-{
-}
-
-
 int
 ServerApp::run (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   // Parse the command-line args for this application.
   // * Raises -1 if problems are encountered.
@@ -40,8 +26,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   TheOrbShutdownTask::instance ()->orb (orb.in ());
 
-  CORBA::Object_var obj
-    = orb->resolve_initial_references("RootPOA");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
     {
@@ -50,8 +35,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var root_poa
-    = PortableServer::POA::_narrow(obj.in());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
   if (CORBA::is_nil (root_poa.in ()))
     {
@@ -60,8 +44,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POAManager_var poa_manager
-    = root_poa->the_POAManager();
+  PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
   // Create the child POA.
   CORBA::PolicyList policies (1);
@@ -69,10 +52,10 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-  PortableServer::POA_var child_poa
-    = root_poa->create_POA("ChildPoa",
-                           poa_manager.in (),
-                           policies);
+  PortableServer::POA_var const child_poa = root_poa->create_POA (
+    "ChildPoa",
+    poa_manager.in (),
+    policies);
 
   if (CORBA::is_nil (child_poa.in ()))
     {
@@ -85,23 +68,23 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> csd_tp_strategy =
-                                                 new TAO::CSD::TP_Strategy();
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy (
+    new TAO::CSD::TP_Strategy ());
 
-  csd_tp_strategy->set_num_threads(this->num_servants_);
+  csd_tp_strategy->set_num_threads (this->options_.num_servants);
 
   // Tell the strategy to apply itself to the child poa.
-  if (csd_tp_strategy->apply_to(child_poa.in()) == false)
+  if (!csd_tp_strategy->apply_to (child_poa.in ()))
     {
       ACE_ERROR ((LM_ERROR, "(%P|%t) ERROR [ServerApp::run()]: "
                   "Failed to apply custom dispatching strategy to child poa.\n"));
       throw TestException ();
     }
 
-  FooServantList servants(this->ior_filename_.c_str(),
-                          this->num_servants_,
-                          this->num_clients_,
-                          orb.in ());
+  FooServantList servants (this->options_.ior_filename.c_str (),
+                           this->options_.num_servants,
+                           this->options_.num_clients,
+                           orb.in ());
 
   servants.create_and_activate (child_poa.in ());
 
@@ -130,7 +113,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
               "(%P|%t) ServerApp is destroying the Root POA.\n"));
 
   // Tear-down the root poa and orb.
-  root_poa->destroy(1, 1);
+  root_poa->destroy (true, true);
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) ServerApp is destroying the ORB.\n"));
@@ -150,37 +133,40 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:s:c:"));
 
-  int c;
-  int tmp;
+  int c = 0;
 
   while ((c = get_opts ()) != -1)
     {
       switch (c)
       {
         case 'p':
-          this->ior_filename_ = get_opts.opt_arg();
+          this->options_.ior_filename = get_opts.opt_arg ();
           break;
 
         case 's':
-          tmp = ACE_OS::atoi(get_opts.opt_arg());
-          if (tmp < 1)
-            {
-              this->usage_statement ();
-              return -1;
-            }
+          {
+            int const num_servants = ACE_OS::atoi (get_opts.opt_arg ());
+            if (num_servants < 1)
+              {
+                this->usage_statement ();
+                return -1;
+              }
 
-          this->num_servants_ = tmp;
+            this->options_.num_servants = static_cast<unsigned> (num_servants);
+          }
           break;
 
         case 'c':
-          tmp = ACE_OS::atoi(get_opts.opt_arg());
-          if (tmp < 1)
-            {
-              this->usage_statement ();
-              return -1;
-            }
+          {
+            int const num_clients = ACE_OS::atoi (get_opts.opt_arg ());
+            if (num_clients < 1)
+              {
+                this->usage_statement ();
+                return -1;
+              }
 
-          this->num_clients_ = tmp;
+            this->options_.num_clients = static_cast<unsigned> (num_clients);
+          }
           break;
 
         case '?':
@@ -197,18 +183,18 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ServerApp::usage_statement()
+ServerApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
-             "Usage:  %s [options]\n\n"
-             "OPTIONS:\n\n"
-             "\t[-p <ior_filename_prefix>]\n"
-             "\t[-s <num_servants>]\n"
-             "\t[-c <num_clients>]\n"
-             "\t[-?]\n",
-             "Default ior_filename_prefix is 'foo'.\n"
-             "Default num_servants is 1.\n"
-             "Default num_clients is 1.\n\n",
-             this->exe_name_.c_str()));
+              "Usage:  %s [options]\n\n"
+              "OPTIONS:\n\n"
+              "\t[-p <ior_filename_prefix>]\n"
+              "\t[-s <num_servants>]\n"
+              "\t[-c <num_clients>]\n"
+              "\t[-?]\n\n"
+              "Default ior_filename_prefix is 'foo'.\n"
+              "Default num_servants is 1.\n"
+              "Default num_clients is 1.\n\n",
+              this->exe_name_.c_str ()));
 }
 

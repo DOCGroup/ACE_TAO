@@ -6,33 +6,31 @@
 
 namespace Test
 {
-  const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
-
-  ACE_Profile_Timer profile_timer;
-  bool blocked {};
+  struct Client_Options
+  {
+    ACE_TString ior {ACE_TEXT ("file://server.ior")};
+    bool blocked {};
+  };
 
   bool
-  parse_args (int argc, ACE_TCHAR *argv[])
+  parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
   {
     ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("b:k:"));
-    int c;
+    int c {};
 
     while ((c = get_opts ()) != -1)
       switch (c)
         {
         case 'b':
           {
-            int const tmp = ACE_OS::atoi (get_opts.opt_arg ());
-
-            if (tmp)
-              blocked = true;
-            else
-              blocked = false;
+            int const tmp =
+              ACE_OS::atoi (get_opts.opt_arg ());
+            options.blocked = tmp != 0;
           }
           break;
         case 'k':
           {
-            ior = get_opts.opt_arg ();
+            options.ior = get_opts.opt_arg ();
           }
           break;
         case '?':
@@ -52,7 +50,7 @@ namespace Test
   class Client_Task : public ACE_Task_Base
   {
   public:
-    Client_Task (Hang_ptr h)
+    explicit Client_Task (Hang_ptr h)
       : h_ (Hang::_duplicate (h))
     {}
     Client_Task (Client_Task const &) = delete;
@@ -107,14 +105,15 @@ namespace Test
     }
 
   private:
-    Hang_var h_;
+    Hang_var h_ {};
   };
 
   class Shutdown_Task : public ACE_Task_Base
   {
   public:
-    Shutdown_Task (CORBA::ORB_ptr o)
-      : o_ (CORBA::ORB::_duplicate (o))
+    Shutdown_Task (CORBA::ORB_ptr o, bool blocked)
+      : o_ (CORBA::ORB::_duplicate (o)),
+        blocked_ (blocked)
     {}
     Shutdown_Task (Shutdown_Task const &) = delete;
     Shutdown_Task (Shutdown_Task &&) = delete;
@@ -133,16 +132,16 @@ namespace Test
           ACE_OS::sleep (4);
 
           // Start the timer
-          profile_timer.start ();
+          this->profile_timer_.start ();
 
-          this->o_->shutdown (blocked);
+          this->o_->shutdown (this->blocked_);
 
           // Stop the timer
-          profile_timer.stop ();
+          this->profile_timer_.stop ();
 
           // Get the elampsed time
-          ACE_Profile_Timer::ACE_Elapsed_Time el;
-          profile_timer.elapsed_time (el);
+          ACE_Profile_Timer::ACE_Elapsed_Time el {};
+          this->profile_timer_.elapsed_time (el);
 
           // The elapsed time is in secs
           if (el.real_time > 1)
@@ -168,7 +167,9 @@ namespace Test
       return 0;
     }
   private:
-    CORBA::ORB_var o_;
+    CORBA::ORB_var o_ {};
+    bool blocked_ {};
+    ACE_Profile_Timer profile_timer_;
   };
 
   static int
@@ -176,24 +177,26 @@ namespace Test
   {
     try
       {
-        CORBA::ORB_var orb =
+        Client_Options options;
+        CORBA::ORB_var const orb =
           CORBA::ORB_init (argc, argv);
 
-        if (parse_args (argc, argv) == false)
+        if (!parse_args (argc, argv, options))
         {
           return -1;
         }
 
-        CORBA::Object_var tmp =
-          orb->string_to_object (ior);
+        CORBA::Object_var const tmp = orb->string_to_object (
+          options.ior.c_str ());
 
-        Hang_var const test = Hang::_narrow (tmp.in ());
+        Hang_var const test =
+          Hang::_narrow (tmp.in ());
 
         if (CORBA::is_nil (test.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,
-                               "Nil test reference <%s>\n",
-                               ior),
+                               ACE_TEXT ("Nil test reference <%s>\n"),
+                               options.ior.c_str ()),
                               1);
           }
 
@@ -209,7 +212,7 @@ namespace Test
         ACE_DEBUG ((LM_DEBUG,
                     "(%P|%t) Activating shutdown thread\n"));
 
-        Shutdown_Task st (orb.in ());
+        Shutdown_Task st (orb.in (), options.blocked);
 
         if (st.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
           {

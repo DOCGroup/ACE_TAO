@@ -71,18 +71,18 @@ private:
 
   /// Checks for the magic word 'GIOP' in the start of the incoming
   /// stream
-  int parse_magic_bytes (char *buf);
+  int parse_magic_bytes (char const *buf);
 
   /// Extracts and validates the version information from the incoming
   /// stream, then stores it in this object.
-  int get_version_info (char *buf);
+  int get_version_info (char const *buf);
 
   /// Extracts and validates the byte order information from the incoming
   /// stream, then stores it in this object.
-  int get_byte_order_info (char *buf);
+  int get_byte_order_info (char const *buf);
 
   /// Gets the payload size and stores it in this object.
-  void get_payload_size (char *buf);
+  void get_payload_size (char const *buf);
 
   /// Read the unsigned long from the buffer. The @a buf should just
   /// point to the next 4 bytes data that represent the ULong
@@ -113,13 +113,13 @@ private:
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-constexpr size_t TAO_GIOP_MESSAGE_HEADER_LEN = 12;
-constexpr size_t TAO_GIOP_MESSAGE_SIZE_OFFSET = 8;
-constexpr size_t TAO_GIOP_MESSAGE_FLAGS_OFFSET = 6;
-constexpr size_t TAO_GIOP_MESSAGE_TYPE_OFFSET  = 7;
-constexpr size_t TAO_GIOP_VERSION_MINOR_OFFSET = 5;
-constexpr size_t TAO_GIOP_VERSION_MAJOR_OFFSET = 4;
-constexpr size_t TAO_GIOP_MESSAGE_FRAGMENT_HEADER = 4;
+inline constexpr size_t TAO_GIOP_MESSAGE_HEADER_LEN = 12;
+inline constexpr size_t TAO_GIOP_MESSAGE_SIZE_OFFSET = 8;
+inline constexpr size_t TAO_GIOP_MESSAGE_FLAGS_OFFSET = 6;
+inline constexpr size_t TAO_GIOP_MESSAGE_TYPE_OFFSET  = 7;
+inline constexpr size_t TAO_GIOP_VERSION_MINOR_OFFSET = 5;
+inline constexpr size_t TAO_GIOP_VERSION_MAJOR_OFFSET = 4;
+inline constexpr size_t TAO_GIOP_MESSAGE_FRAGMENT_HEADER = 4;
 
 #if defined (__ACE_INLINE__)
 # include "tao/GIOP_Message_State.inl"

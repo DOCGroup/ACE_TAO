@@ -1,21 +1,9 @@
 #include "Foo_Statistics.h"
 #include "Foo_ClientEngine.h"
 
-
-Foo_Statistics::Foo_Statistics()
-  : num_clients_(0),
-    num_loops_(0)
-{
-  for (unsigned i = 0; i < 5; i++)
-    {
-      this->expected_[i] = 0;
-      this->actual_[i] = 0;
-    }
-}
-
+Foo_Statistics::Foo_Statistics () = default;
 
 Foo_Statistics::~Foo_Statistics () = default;
-
 
 void
 Foo_Statistics::init (unsigned num_clients, unsigned num_loops)
@@ -37,16 +25,16 @@ Foo_Statistics::actual (unsigned op_num, unsigned count)
 }
 
 bool
-Foo_Statistics::actual_vs_expected()
+Foo_Statistics::actual_vs_expected () const
 {
-  for (unsigned i = 0; i < 5; i++)
+  for (unsigned i = 0; i < this->expected_.size (); ++i)
     {
       if (this->expected_[i] != this->actual_[i])
         {
           ACE_DEBUG ((LM_DEBUG,
                      "Actual vs. Expected Results Failure: "
-                     "op%d() expected: %d, got: %d\n",
-                     i, this->expected_[i], this->actual_[i]));
+                     "op%u() expected: %u, got: %u\n",
+                     i + 1, this->expected_[i], this->actual_[i]));
           return false;
         }
     }
@@ -57,12 +45,12 @@ Foo_Statistics::actual_vs_expected()
 unsigned
 Foo_Statistics::total () const
 {
-  unsigned t = 0;
+  unsigned total {};
 
-  for (unsigned i = 0 ; i < 5; i++)
+  for (unsigned i = 0; i < this->expected_.size (); ++i)
     {
-      t += this->expected_[i];
+      total += this->expected_[i];
     }
 
-  return t;
+  return total;
 }

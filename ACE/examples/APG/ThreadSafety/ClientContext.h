@@ -16,6 +16,12 @@ using Map = ACE_Hash_Map_Manager<char const *, void *, ACE_Null_Mutex>;
 class ClientContext
 {
 public:
+  ClientContext () = default;
+  ClientContext (ClientContext const &) = delete;
+  ClientContext (ClientContext &&) = delete;
+  ClientContext &operator= (ClientContext const &) = delete;
+  ClientContext &operator= (ClientContext &&) = delete;
+
   void *get_attribute (char const *name);
   void set_attribute (char const *name, void *value);
 

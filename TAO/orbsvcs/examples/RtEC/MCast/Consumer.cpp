@@ -2,11 +2,6 @@
 #include "orbsvcs/RtecEventChannelAdminS.h"
 #include "orbsvcs/Event_Service_Constants.h"
 
-Consumer::Consumer ()
-  : event_count_ (0)
-{
-}
-
 void
 Consumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
@@ -19,7 +14,7 @@ Consumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin)
   // Simple subscription, but usually the helper classes in
   // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
   RtecEventChannelAdmin::ConsumerQOS qos {};
-  qos.is_gateway = 0;
+  qos.is_gateway = false;
 
   qos.dependencies.length (2);
   RtecEventComm::EventHeader &h0 =
@@ -73,7 +68,7 @@ Consumer::push (RtecEventComm::EventSet const &events)
   if (this->event_count_ % 100 == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "Consumer (%P|%t): %d events received\n",
+                  "Consumer (%P|%t): %u events received\n",
                   this->event_count_));
     }
 }

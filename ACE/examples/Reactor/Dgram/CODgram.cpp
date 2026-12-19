@@ -31,8 +31,8 @@
 #include "ace/INET_Addr.h"
 #include "ace/Process.h"
 #include "ace/Log_Msg.h"
-#include <memory>
 
+#include <memory>
 
 /// Port used to receive datagrams.
 static u_short port1 {};
@@ -47,18 +47,19 @@ public:
   Dgram_Endpoint &operator= (Dgram_Endpoint const &) = delete;
   Dgram_Endpoint &operator= (Dgram_Endpoint &&) = delete;
 
-  // = Hook methods inherited from the <ACE_Event_Handler>.
+  /// @name Hook methods inherited from the @c ACE_Event_Handler
+  /// @{
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
   int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
 
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
+  /// @}
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Send the @a buf to the peer.
   int send (char const *buf, size_t len);
-  // Send the <buf> to the peer.
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
@@ -114,8 +115,8 @@ Dgram_Endpoint::handle_input (ACE_HANDLE)
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) buf of size %d = %*s\n",
-                  n, n, buf));
+                  "(%P|%t) buf of size %b = %*s\n",
+                  n, static_cast<int> (n), buf));
     }
   return 0;
 }
@@ -149,17 +150,15 @@ run_test (u_short localport,
                          "ACE_Reactor::register_handler"),
                         -1);
     }
-  char buf[BUFSIZ];
-  ACE_OS::strcpy (buf,
-                  "Data to transmit");
-  size_t const len = ACE_OS::strlen (buf);
+  char const buf[] = "Data to transmit";
+  size_t const len = sizeof (buf) - 1;
 
   // "peer1" is the "initiator."
   if (ACE_OS::strncmp (peer, ACE_TEXT("peer1"), 5) == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) sending data\n"));
-      for (size_t i = 0; i < 20; i++)
+      for (size_t i = 0; i < 20; ++i)
         {
           endpoint.send (buf, len);
           ACE_DEBUG ((LM_DEBUG,
@@ -168,7 +167,7 @@ run_test (u_short localport,
         }
     }
 
-  for (int i = 0; i < 40; i++)
+  for (int i = 0; i < 40; ++i)
     {
       // Wait up to 10 seconds for data.
       ACE_Time_Value tv (10, 0);

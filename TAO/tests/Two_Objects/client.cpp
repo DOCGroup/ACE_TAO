@@ -1,16 +1,14 @@
 #include "Two_ObjectsC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("r:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'r':
         ior = get_opts.opt_arg ();
@@ -19,10 +17,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-r <ior> "
-                           "\n",
-                           argv [0]),
+                           ACE_TEXT ("usage:  %s -r <ior>\n"),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -35,11 +31,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
+      ACE_TString ior {ACE_TEXT ("file://test.ior")};
       // Parse the arguments
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
@@ -47,18 +44,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Convert the ior string to an object reference.
       // The object reference obtained is a reference to the factory
       // object.
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp =
+        orb->string_to_object (ior.c_str ());
 
       // Narrow the object reference to the appropriate type
-      Two_Objects_Test::Object_Factory_var factory =
+      Two_Objects_Test::Object_Factory_var const factory =
         Two_Objects_Test::Object_Factory::_narrow (tmp.in ());
 
       if (CORBA::is_nil (factory.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Two_Objects_Test::Object_Factory reference <%s>\n",
-                             ior),
+                             ACE_TEXT ("Nil Two_Objects_Test::Object_Factory reference <%s>\n"),
+                             ior.c_str ()),
                             1);
         }
 
@@ -74,10 +71,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Client : one way call done\n"));
 
-      Two_Objects_Test::Octet_Seq_var reply_seq =
-      second->twoway_method ();
+      Two_Objects_Test::Octet_Seq_var const reply_seq = second->twoway_method ();
 
-      ACE_DEBUG ((LM_DEBUG, "Client : length of returned data is %d\n",
+      ACE_DEBUG ((LM_DEBUG, "Client : length of returned data is %u\n",
                      reply_seq->length() ));
 
       second->shutdown ();

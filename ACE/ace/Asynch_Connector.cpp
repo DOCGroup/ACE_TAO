@@ -19,13 +19,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-template <class HANDLER>
-ACE_Asynch_Connector<HANDLER>::ACE_Asynch_Connector ()
-  : pass_addresses_ (false),
-    validate_new_connection_ (false)
-{
-}
-
 template <class HANDLER> int
 ACE_Asynch_Connector<HANDLER>::open (bool pass_addresses,
                                      ACE_Proactor *proactor,
@@ -42,9 +35,9 @@ ACE_Asynch_Connector<HANDLER>::open (bool pass_addresses,
                                   this->proactor ()) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE_Asynch_Connect::open")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("ACE_Asynch_Connect::open")),
+                           -1);
     }
   return 0;
 }
@@ -63,9 +56,9 @@ ACE_Asynch_Connector<HANDLER>::connect (ACE_INET_Addr const & remote_sap,
                                      act) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE_Asynch_Connect::connect")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("ACE_Asynch_Connect::connect")),
+                           -1);
     }
   return 0;
 }
@@ -209,8 +202,8 @@ ACE_Asynch_Connector<HANDLER>::parse_address (ACE_Asynch_Connect::Result const &
                            &local_size) < 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT("%p\n"),
-                  ACE_TEXT("ACE_Asynch_Connector::<getsockname> failed")));
+                    ACE_TEXT("%p\n"),
+                    ACE_TEXT("ACE_Asynch_Connector::<getsockname> failed")));
     }
 
   // Get the remote address.
@@ -219,8 +212,8 @@ ACE_Asynch_Connector<HANDLER>::parse_address (ACE_Asynch_Connect::Result const &
                            &remote_size) < 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT("%p\n"),
-                  ACE_TEXT("ACE_Asynch_Connector::<getpeername> failed")));
+                    ACE_TEXT("%p\n"),
+                    ACE_TEXT("ACE_Asynch_Connector::<getpeername> failed")));
     }
 
   // Set the addresses.

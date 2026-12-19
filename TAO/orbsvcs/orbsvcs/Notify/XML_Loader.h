@@ -21,6 +21,8 @@
 
 #include "ace/streams.h"
 
+#include <vector>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
@@ -43,9 +45,8 @@ public:
   // See Topology_Loader.h for the load() contract.
   void load (Topology_Object *root) override;
 
-
-  /////////////////////////////////////////
-  // Override ACEXML_DefaultHandler methods
+  /// @name ACEXML_DefaultHandler operations
+  /// @{
 
   void startElement (ACEXML_Char const *namespaceURI,
     ACEXML_Char const *localName,
@@ -53,12 +54,13 @@ public:
     ACEXML_Attributes *atts) override;
 
   void endElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *name) override;
+  /// @}
 
 private:
   /// The name of the file from which data is read.
   ACE_TString file_name_;
 
-  using TopoStack = ACE_Unbounded_Stack<Topology_Object *>;
+  using TopoStack = std::vector<Topology_Object *>;
   TopoStack object_stack_;
   /// If false, then we're just checking syntax of topology file.
   bool live_ {};

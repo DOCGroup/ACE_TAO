@@ -19,8 +19,10 @@
 class Object_A_i : public POA_Object_A
 {
 public:
-  Object_A_i ();
-  ~Object_A_i () override;
+  Object_A_i () = default;
+
+  ~Object_A_i () override = default;
+
   Object_A_i (Object_A_i const &) = delete;
   Object_A_i (Object_A_i &&) = delete;
   Object_A_i &operator= (Object_A_i const &) = delete;
@@ -32,7 +34,7 @@ public:
 
   void shutdown () override;
 
-  unsigned long finish_two_way_call_;
+  bool finish_two_way_call_ {};
 };
 
 #endif /* OBJECT_B_IMPL_H */

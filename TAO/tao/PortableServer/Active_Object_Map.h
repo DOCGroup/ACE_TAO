@@ -184,6 +184,8 @@ public:
     TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters);
 
   /// Base class of the id map.
+  /// This map owns each entry stored as its value; successful unbinds and
+  /// TAO_Active_Object_Map destruction delete those entries.
   using user_id_map = ACE_Map<
     PortableServer::ObjectId,
     TAO_Active_Object_Map_Entry *>;
@@ -209,6 +211,8 @@ public:
     TAO_Ignore_Original_Key_Adapter>;
 
   /// Base class of the servant map.
+  /// This is a secondary index of entries owned by user_id_map; it never
+  /// deletes the entries.
   using servant_map = ACE_Map<
     PortableServer::Servant,
     TAO_Active_Object_Map_Entry *>;
@@ -219,14 +223,14 @@ public:
     TAO_Active_Object_Map_Entry *,
     TAO_Servant_Hash,
     ACE_Equal_To<PortableServer::Servant>,
-    ACE_Noop_Key_Generator<PortableServer::Servant> >;
+    ACE_Noop_Key_Generator<PortableServer::Servant>>;
 
 #if (TAO_HAS_MINIMUM_POA_MAPS == 0)
   /// Servant linear map.
   using servant_linear_map = ACE_Map_Manager_Adapter<
     PortableServer::Servant,
     TAO_Active_Object_Map_Entry *,
-    ACE_Noop_Key_Generator<PortableServer::Servant> >;
+    ACE_Noop_Key_Generator<PortableServer::Servant>>;
 #endif /* TAO_HAS_MINIMUM_POA_MAPS == 0 */
 
   /// Id map.
@@ -255,7 +259,20 @@ public:
   static size_t system_id_size_;
 
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
-  ACE::Monitor_Control::Size_Monitor *monitor_;
+  struct Size_Monitor_Deleter
+  {
+    void operator() (ACE::Monitor_Control::Size_Monitor *monitor) const
+    {
+      if (monitor != nullptr)
+        {
+          monitor->remove_from_registry ();
+          monitor->remove_ref ();
+        }
+    }
+  };
+
+  /// remove_ref() owns the final destruction after registry removal.
+  std::unique_ptr<ACE::Monitor_Control::Size_Monitor, Size_Monitor_Deleter> monitor_;
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
 };
 
@@ -313,7 +330,7 @@ public:
   set_active_object_map (TAO_Active_Object_Map *active_object_map);
 
 protected:
-  /// Pointer to the active map.
+  /// Non-owning back-reference to the active map that owns this strategy.
   TAO_Active_Object_Map *active_object_map_ {};
 };
 
@@ -439,7 +456,7 @@ public:
   set_active_object_map (TAO_Active_Object_Map *active_object_map);
 
 protected:
-  /// Pointer to the active map.
+  /// Non-owning back-reference to the active map that owns this strategy.
   TAO_Active_Object_Map *active_object_map_ {};
 };
 
@@ -507,7 +524,7 @@ public:
   set_active_object_map (TAO_Active_Object_Map *active_object_map);
 
 protected:
-  /// Pointer to the active map.
+  /// Non-owning back-reference to the active map that owns this strategy.
   TAO_Active_Object_Map *active_object_map_ {};
 };
 

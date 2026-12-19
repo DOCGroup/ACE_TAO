@@ -42,7 +42,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
   do { \
     int const __ace_error = ACE_Log_Msg::last_error_adapter (); \
     ACE_Log_Category_TSS *ace___ = ACE_Log_Category::ace_lib().per_thr_obj(); \
-    if (ace___ == 0) break;\
+    if (ace___ == 0) \
+      { \
+        break; \
+      } \
     ace___->conditional_set (__FILE__, __LINE__, 0, __ace_error); \
     ace___->log_hexdump X; \
   } while (0)
@@ -63,7 +66,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
   do { \
     int const __ace_error = ACE_Log_Msg::last_error_adapter (); \
     ACE_Log_Category_TSS *ace___ = ACE_Log_Category::ace_lib().per_thr_obj(); \
-    if (ace___ == 0) return Y;\
+    if (ace___ == 0) \
+      { \
+        return Y; \
+      } \
     ace___->conditional_set (__FILE__, __LINE__, Y, __ace_error); \
     ace___->log (X);                                              \
     return Y; \
@@ -73,7 +79,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
   do { \
     int const __ace_error = ACE_Log_Msg::last_error_adapter (); \
     ACE_Log_Category_TSS *ace___ = ACE_Log_Category::ace_lib().per_thr_obj(); \
-    if (ace___ == 0) return Y;\
+    if (ace___ == 0) \
+      { \
+        return Y; \
+      } \
     ace___->conditional_set (__FILE__, __LINE__, Y, __ace_error); \
     ace___->log X; \
     return Y; \
@@ -86,7 +95,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
   do { \
     int const __ace_error = ACE_Log_Msg::last_error_adapter (); \
     ACE_Log_Category_TSS *ace___ = ACE_Log_Category::ace_lib().per_thr_obj(); \
-    if (ace___ == 0) break;\
+    if (ace___ == 0) \
+      { \
+        break; \
+      } \
     ace___->conditional_set (__FILE__, __LINE__, -1, __ace_error); \
     ace___->log (X);                                               \
   } while (0)
@@ -95,7 +107,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
   do { \
     int const __ace_error = ACE_Log_Msg::last_error_adapter (); \
     ACE_Log_Category_TSS *ace___ = ACE_Log_Category::ace_lib().per_thr_obj(); \
-    if (ace___ == 0) break;\
+    if (ace___ == 0) \
+      { \
+        break; \
+      } \
     ace___->conditional_set (__FILE__, __LINE__, -1, __ace_error); \
     ace___->log X; \
   } while (0)
@@ -107,7 +122,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
   do { \
     int const __ace_error = ACE_Log_Msg::last_error_adapter (); \
     ACE_Log_Category_TSS *ace___ = ACE_Log_Category::ace_lib().per_thr_obj(); \
-    if (ace___ == 0) break;\
+    if (ace___ == 0) \
+      { \
+        break; \
+      } \
     ace___->conditional_set (__FILE__, __LINE__, 0, __ace_error); \
     ace___->log (X);                                              \
   } while (0)
@@ -116,7 +134,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
   do { \
     int const __ace_error = ACE_Log_Msg::last_error_adapter (); \
     ACE_Log_Category_TSS *ace___ = ACE_Log_Category::ace_lib().per_thr_obj(); \
-    if (ace___ == 0) break;\
+    if (ace___ == 0) \
+      { \
+        break; \
+      } \
     ace___->conditional_set (__FILE__, __LINE__, 0, __ace_error); \
     ace___->log X; \
   } while (0)
@@ -259,10 +280,12 @@ public:
    * static initialization problem when the ACE_Log_Category
    * is created in static storage.
    */
-  ACE_Log_Category(char const* name);
+  explicit ACE_Log_Category(char const * name);
   ~ACE_Log_Category();
   ACE_Log_Category (ACE_Log_Category &&) = delete;
   ACE_Log_Category &operator= (ACE_Log_Category &&) = delete;
+  ACE_Log_Category (ACE_Log_Category const &) = delete;
+  ACE_Log_Category &operator= (ACE_Log_Category const &) = delete;
 
   unsigned int id() const;
   char const * name() const;
@@ -279,10 +302,6 @@ public:
 
 private:
   friend class ACE_Log_Category_TSS;
-
-  // disable copying
-  ACE_Log_Category(const ACE_Log_Category&);
-  ACE_Log_Category& operator = (const ACE_Log_Category&);
 
   char const * name_;
   unsigned int id_ {};

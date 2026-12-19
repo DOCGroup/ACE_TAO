@@ -7,10 +7,10 @@
 #define TAO_RECONFIG_SCHED_UTILS_T_CPP
 
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Sched/Reconfig_Sched_Utils_T.h"
 #include "ace/Sched_Params.h"
 #include "ace/ACE.h"
+
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -79,7 +79,7 @@ visit (TAO_Reconfig_Scheduler_Entry &rse)
           // Iterate over the set of dependencies for the current entry.
           TAO_Reconfig_Scheduler_Entry * next_rse {};
           TAO_RT_Info_Ex *next_rt_info {};
-          for (u_int i = 0; i < dependency_set->length (); ++i)
+          for (u_int i {}; i < dependency_set->length (); ++i)
             {
               // Skip over disabled dependencies
               if ((*dependency_set) [i].enabled == RtecBase::DEPENDENCY_DISABLED)
@@ -258,7 +258,7 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry & /* entry */,
       && successor.actual_rt_info ()->period == 0
       && successor.actual_rt_info ()->threads == 0)
     {
-      successor.is_thread_delineator (0);
+      successor.is_thread_delineator (false);
     }
 
   return 0;
@@ -285,8 +285,7 @@ TAO_RSE_SCC_Visitor
   : TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
       (dependency_map, rt_info_map),
     DFS_time_ (0),
-    number_of_cycles_ (0),
-    in_a_cycle_ (0)
+    number_of_cycles_ (0)
 {
 }
 
@@ -299,11 +298,10 @@ number_of_cycles ()
   return this->number_of_cycles_;
 }
 
+/// Accessor for whether or not the recursion is within a previously
+/// detected cycle.
 
-// Accessor for whether or not the recursion is within a previously
-// detected cycle.
-
-template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> int
+template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> bool
 TAO_RSE_SCC_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
 in_a_cycle ()
 {
@@ -315,9 +313,9 @@ in_a_cycle ()
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> void
 TAO_RSE_SCC_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
-in_a_cycle (int i)
+in_a_cycle (bool value)
 {
-  this->in_a_cycle_ = i;
+  this->in_a_cycle_ = value;
 }
 
 /* WSOA merge - commented out
@@ -389,14 +387,14 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
        && successor.rev_dfs_status () ==
        TAO_Reconfig_Scheduler_Entry::NOT_VISITED)
     {
-      if (this->in_a_cycle () == 0)
+      if (!this->in_a_cycle ())
         {
-          this->in_a_cycle (1);
+          this->in_a_cycle (true);
           ++this->number_of_cycles_;
         }
 
       ORBSVCS_DEBUG ((LM_ERROR,
-                  "RT_Infos \"%s\" and \"%s\" are part of dependency cycle %d.\n",
+                  "RT_Infos \"%C\" and \"%C\" are part of dependency cycle %d.\n",
                   entry.actual_rt_info ()->entry_point.in (),
                   successor.actual_rt_info ()->entry_point.in (),
                   this->number_of_cycles_));
@@ -569,7 +567,7 @@ prefix_action (TAO_Reconfig_Scheduler_Entry &rse)
                 ++this->unresolved_remotes_;
 
                 ORBSVCS_DEBUG ((LM_ERROR,
-                            "RT_Info \"%s\" has unresolved "
+                            "RT_Info \"%C\" has unresolved "
                             "remote dependencies.\n",
                             rse.actual_rt_info ()->entry_point.in ()));
               }
@@ -578,7 +576,7 @@ prefix_action (TAO_Reconfig_Scheduler_Entry &rse)
                 ++this->unresolved_locals_;
 
                 ORBSVCS_DEBUG ((LM_ERROR,
-                            "RT_Info \"%s\" has unresolved "
+                            "RT_Info \"%C\" has unresolved "
                             "local dependencies.\n",
                             rse.actual_rt_info ()->entry_point.in ()));
               }
@@ -589,7 +587,7 @@ prefix_action (TAO_Reconfig_Scheduler_Entry &rse)
             // must also specify a period.
             ++this->thread_specification_errors_;
             ORBSVCS_DEBUG ((LM_ERROR,
-                        "RT_Info \"%s\" specifies %1d "
+                        "RT_Info \"%C\" specifies %1d "
                         "threads, but no period.\n",
                         rse.actual_rt_info ()->entry_point.in (),
                         rse.actual_rt_info ()->threads));
@@ -632,10 +630,10 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
       // function on existing rate tuples.
 
 #ifdef SCHEDULER_LOGGING
-      ORBSVCS_DEBUG((LM_DEBUG, "Inserting new propagated tuple for RT_Info: %d, entry_ptr: 0x%x, tuple_ptr: 0x%x\n",
-                 successor.actual_rt_info ()->handle,
-                 &successor,
-                 (*tuple_ptr_ptr)));
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      "Inserting new propagated tuple for RT_Info: %d, entry_ptr: %@, tuple_ptr: %@\n",
+                      successor.actual_rt_info ()->handle, &successor,
+                      *tuple_ptr_ptr));
 #endif
       // Propagate tuples disjunctively.
       successor.insert_tuple (**tuple_ptr_ptr,
@@ -665,10 +663,10 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
       // function on existing rate tuples.
 
 #ifdef SCHEDULER_LOGGING
-      ORBSVCS_DEBUG((LM_DEBUG, "Inserting new propagated tuple for RT_Info: %d, entry_ptr: 0x%x, tuple_ptr: 0x%x\n",
-                 successor.actual_rt_info ()->handle,
-                 &successor,
-                 (*tuple_ptr_ptr)));
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      "Inserting new propagated tuple for RT_Info: %d, entry_ptr: %@, tuple_ptr: %@\n",
+                      successor.actual_rt_info ()->handle, &successor,
+                      *tuple_ptr_ptr));
 #endif
 
       // Propagate tuples disjunctively.
@@ -692,9 +690,7 @@ template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 TAO_RSE_Priority_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
 TAO_RSE_Priority_Visitor (RtecScheduler::handle_t handles,
                           TAO_Reconfig_Scheduler_Entry ** entry_ptr_array)
-  : previous_entry_ (0),
-    first_subpriority_entry_ (0),
-    priority_ (0),
+  : priority_ (0),
     subpriority_ (0),
     os_priority_ (ACE_Sched_Params::priority_max (ACE_SCHED_FIFO,
                                                   ACE_SCOPE_PROCESS)),
@@ -714,7 +710,7 @@ TAO_RSE_Priority_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::visit (TAO_Reconfig
   int result {};
 #ifdef SCHEDULER_LOGGING
   ORBSVCS_DEBUG ((LM_DEBUG,
-              "Priority_Visitor visiting %s[%d],crit=%d,period=%d\n",
+              "Priority_Visitor visiting %C[%d],crit=%d,period=%d\n",
               rse.actual_rt_info ()->entry_point.in(),
               rse.actual_rt_info ()->handle,
               rse.actual_rt_info ()->criticality,
@@ -735,7 +731,7 @@ TAO_RSE_Priority_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::visit (TAO_Reconfig
     {
 #ifdef SCHEDULER_LOGGING
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "Previous entry %s[%d],crit=%d,period=%d\n",
+                  "Previous entry %C[%d],crit=%d,period=%d\n",
                   previous_entry_->actual_rt_info ()->entry_point.in(),
                   previous_entry_->actual_rt_info ()->handle,
                   previous_entry_->actual_rt_info ()->criticality,
@@ -760,7 +756,7 @@ TAO_RSE_Priority_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::visit (TAO_Reconfig
           result = 1;
 
           // Iterate back through and adjust the subpriority levels.
-          for (int i = 0; i <= subpriority_; ++i, ++first_subpriority_entry_)
+          for (int i {}; i <= subpriority_; ++i, ++first_subpriority_entry_)
             {
               (*first_subpriority_entry_)->actual_rt_info ()->
                   preemption_subpriority += subpriority_;
@@ -796,7 +792,7 @@ template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> int
 TAO_RSE_Priority_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::finish ()
 {
   // Iterate back through and adjust the subpriority levels.
-  for (int i = 0; i <= subpriority_; ++i, ++first_subpriority_entry_)
+  for (int i {}; i <= subpriority_; ++i, ++first_subpriority_entry_)
     {
       (*first_subpriority_entry_)->actual_rt_info ()->
         preemption_subpriority += subpriority_;
@@ -947,7 +943,7 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
 {
 #ifdef SCHEDULER_LOGGING
   ORBSVCS_DEBUG ((LM_DEBUG,
-              "Crit Prop_Visitor visiting %s[%d], successor is %s[%d]\n",
+              "Crit Prop_Visitor visiting %C[%d], successor is %C[%d]\n",
               entry.actual_rt_info ()->entry_point.in(),
               entry.actual_rt_info ()->handle,
               successor.actual_rt_info ()->entry_point.in(),

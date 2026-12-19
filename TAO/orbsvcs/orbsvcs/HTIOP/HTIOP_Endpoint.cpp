@@ -1,5 +1,4 @@
 #include "orbsvcs/HTIOP/HTIOP_Endpoint.h"
-#include <cstring>
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
 
 #include "ace/os_include/os_netdb.h"
@@ -7,6 +6,8 @@
 
 #include "tao/IOPC.h"
 #include "tao/debug.h"
+
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 # include "orbsvcs/HTIOP/HTIOP_Endpoint.inl"
@@ -125,28 +126,13 @@ TAO::HTIOP::Endpoint::addr_to_string (char *buffer, size_t length)
 {
   if (this->port_ != 0)
     {
-      size_t actual_len =
-        std::strlen (this->host_.in ()) // chars in host name
-        + sizeof (':')                     // delimiter
-        + std::strlen ("65536")         // max port
-        + sizeof ('\0');
-
-      if (length < actual_len)
-      {
-        return -1;
-      }
-
-      ACE_OS::sprintf (buffer, "%s:%d",
-                       this->host_.in (), this->port_);
+      return format_host_port (buffer, length, this->host_.in (), this->port_);
     }
-  else
+  if (length <= std::strlen (this->htid_.in ()))
     {
-      if (length < std::strlen (this->htid_.in())+1)
-      {
-        return -1;
-      }
-      ACE_OS::strcpy (buffer,this->htid_.in());
+      return -1;
     }
+  std::strcpy (buffer, this->htid_.in ());
   return 0;
 }
 
@@ -211,13 +197,13 @@ TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
     dynamic_cast<TAO::HTIOP::Endpoint *> (endpt);
   if (endpoint == nullptr)
   {
-    return 0;
+    return false;
   }
 
-  if (this->htid_.in() && std::strlen (this->htid_.in()))
+  if (this->htid_.in() && std::strlen (this->htid_.in ()))
   {
     return (endpoint->htid() &&
-            std::strcmp (this->htid_.in(),endpoint->htid()) == 0);
+            std::strcmp (this->htid_.in (), endpoint->htid ()) == 0);
   }
 
   return (this->port_ == endpoint->port_
@@ -227,7 +213,7 @@ TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 CORBA::ULong
 TAO::HTIOP::Endpoint::hash ()
 {
-  if (this->htid_.in() && std::strlen (this->htid_.in()))
+  if (this->htid_.in() && std::strlen (this->htid_.in ()))
   {
     return ACE::hash_pjw(this->htid_.in());
   }

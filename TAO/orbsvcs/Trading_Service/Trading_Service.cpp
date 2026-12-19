@@ -9,16 +9,16 @@ Trading_Shutdown::Trading_Shutdown (Trading_Service &trader)
                                         this) == -1)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  ACE_TEXT("%p\n"),
-                  ACE_TEXT("register_handler")));
+                      ACE_TEXT("%p\n"),
+                      ACE_TEXT("register_handler")));
     }
 
   if (this->shutdown_.register_handler (SIGTERM,
                                         this) == -1)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  ACE_TEXT("%p\n"),
-                  ACE_TEXT("register_handler")));
+                      ACE_TEXT("%p\n"),
+                      ACE_TEXT("register_handler")));
     }
 }
 
@@ -27,7 +27,7 @@ Trading_Shutdown::handle_signal (int,
                                  siginfo_t *,
                                  ucontext_t *)
 {
-  this->trader_.~Trading_Service ();
+  this->trader_.shutdown ();
   ACE_OS::exit (0);
   return 0;
 }

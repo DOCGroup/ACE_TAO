@@ -36,6 +36,10 @@ class TAO_Synch_Reply_Dispatcher;
 class TAO_Export TAO_Wait_Strategy
 {
 public:
+  TAO_Wait_Strategy (TAO_Wait_Strategy const &) = delete;
+  TAO_Wait_Strategy &operator= (TAO_Wait_Strategy const &) = delete;
+  TAO_Wait_Strategy (TAO_Wait_Strategy &&) = delete;
+  TAO_Wait_Strategy &operator= (TAO_Wait_Strategy &&) = delete;
   TAO_Wait_Strategy () = delete;
   explicit TAO_Wait_Strategy (TAO_Transport *transport);
   virtual ~TAO_Wait_Strategy () = default;
@@ -89,7 +93,7 @@ public:
   void is_registered (bool flag);
 
 protected:
-  /// Transport object.
+  /// Non-owning transport; the transport owns this strategy.
   TAO_Transport *transport_;
 
   /// Flag to indicate whether the service handler that created the

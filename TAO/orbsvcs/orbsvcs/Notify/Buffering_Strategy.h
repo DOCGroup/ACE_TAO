@@ -42,7 +42,7 @@ public:
     TAO_Notify_Message_Queue& msg_queue,
     TAO_Notify_AdminProperties::Ptr const& admin_properties);
 
-  ~TAO_Notify_Buffering_Strategy ();
+  ~TAO_Notify_Buffering_Strategy () = default;
 
   /// Update state with the following QoS Properties:
   /// Order Policy
@@ -89,8 +89,8 @@ private:
   /// Discard as per the Discard Policy.
   bool discard (TAO_Notify_Method_Request_Queueable* method_request);
 
-  ///= Data Members
-
+  /// @name Data members
+  /// @{
   /// The local Message Queue
   TAO_Notify_Message_Queue& msg_queue_;
 
@@ -126,6 +126,7 @@ private:
 
   /// Optional queue tracker
   Tracker* tracker_ {};
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

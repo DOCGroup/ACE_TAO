@@ -1,7 +1,6 @@
 #include "Control.h"
 
-
-Control::Control (Widget &parent)
+Control::Control (Widget parent)
 {
   // Instantiate the  sub-components of the Control
   this->frame_ = XmCreateFrame (parent,
@@ -11,8 +10,8 @@ Control::Control (Widget &parent)
 
   this->rowcolumn_ = XmCreateRowColumn (this->frame_,
                                          (char *)"rwc",
-                                        nullptr,
-                                        0);
+                                         nullptr,
+                                         0);
 
   this->startwidget_ = XmCreatePushButton (this->rowcolumn_,
                                            (char *) "Start",
@@ -25,10 +24,6 @@ Control::Control (Widget &parent)
                                           0);
 }
 
-Control::~Control ()
-{
-}
-
 void
 Control::manage ()
 {
@@ -38,14 +33,14 @@ Control::manage ()
   XtManageChild (stopwidget_);
 }
 
-Widget &
-Control::startwidget ()
+Widget
+Control::startwidget () const
 {
   return this->startwidget_;
 }
 
-Widget &
-Control::stopwidget ()
+Widget
+Control::stopwidget () const
 {
   return this->stopwidget_;
 }

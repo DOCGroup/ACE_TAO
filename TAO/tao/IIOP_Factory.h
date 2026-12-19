@@ -34,7 +34,7 @@ public:
   int init (int argc, ACE_TCHAR * argv[]) override;
 
   /// Verify prefix is a match
-  int match_prefix (ACE_CString const &prefix) override;
+  int match_prefix (std::string const &prefix) override;
 
   /// Returns the prefix used by the protocol.
   char const *prefix () const override;
@@ -43,7 +43,6 @@ public:
   /// where its options begin.
   char options_delimiter () const override;
 
-  // = Check Protocol_Factory.h for a description of these methods.
   TAO_Acceptor *make_acceptor () override;
   TAO_Connector *make_connector () override;
   int requires_explicit_endpoint () const override;

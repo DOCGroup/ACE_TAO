@@ -9,7 +9,8 @@ class ServerInterceptor
 {
 public:
   ServerInterceptor ();
-  ~ServerInterceptor () override;
+
+  ~ServerInterceptor () override = default;
   ServerInterceptor (ServerInterceptor const &) = delete;
   ServerInterceptor (ServerInterceptor &&) = delete;
   ServerInterceptor &operator= (ServerInterceptor const &) = delete;
@@ -30,7 +31,7 @@ public:
 
   void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
- private:
+private:
   char const *myname_;
 };
 

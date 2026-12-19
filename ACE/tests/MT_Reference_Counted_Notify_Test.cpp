@@ -17,6 +17,7 @@
 #include "ace/Dev_Poll_Reactor.h"
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)
@@ -55,7 +56,7 @@ Reference_Counted_Event_Handler::Reference_Counted_Event_Handler ()
       ACE_DEBUG
         ((LM_DEBUG,
           ACE_TEXT ("Reference count in Reference_Counted_Event_Handler() ")
-          ACE_TEXT ("is %d\n"),
+          ACE_TEXT ("is %Ld\n"),
           this->reference_count_.load ()));
     }
 }
@@ -67,7 +68,7 @@ Reference_Counted_Event_Handler::~Reference_Counted_Event_Handler ()
       ACE_DEBUG
         ((LM_DEBUG,
           ACE_TEXT ("Reference count in ~Reference_Counted_Event_Handler() ")
-          ACE_TEXT ("is %d\n"),
+          ACE_TEXT ("is %Ld\n"),
           this->reference_count_.load ()));
     }
 
@@ -76,7 +77,7 @@ Reference_Counted_Event_Handler::~Reference_Counted_Event_Handler ()
       ACE_ERROR
         ((LM_ERROR,
           ACE_TEXT ("Reference count in ~Reference_Counted_Event_Handler() ")
-          ACE_TEXT ("should be 0 but is %d\n"),
+          ACE_TEXT ("should be 0 but is %Ld\n"),
           this->reference_count_.load ()));
     }
 }
@@ -89,7 +90,7 @@ Reference_Counted_Event_Handler::handle_input (ACE_HANDLE)
       ACE_DEBUG
         ((LM_DEBUG,
           ACE_TEXT ("Reference count in Reference_Counted_Event_Handler::")
-          ACE_TEXT ("handle_input() is %d\n"),
+          ACE_TEXT ("handle_input() is %Ld\n"),
           this->reference_count_.load ()));
     }
 
@@ -98,7 +99,7 @@ Reference_Counted_Event_Handler::handle_input (ACE_HANDLE)
       ACE_ERROR
         ((LM_ERROR,
           ACE_TEXT ("Reference count in Reference_Counted_Event_Handler::")
-          ACE_TEXT ("handle_input() should be 2 but is %d\n"),
+          ACE_TEXT ("handle_input() should be 2 but is %Ld\n"),
           this->reference_count_.load ()));
     }
 
@@ -114,7 +115,7 @@ Reference_Counted_Event_Handler::add_reference ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Reference count after add_reference() is %d\n"),
+                  ACE_TEXT ("Reference count after add_reference() is %Ld\n"),
                   this->reference_count_.load ()));
     }
 
@@ -130,7 +131,7 @@ Reference_Counted_Event_Handler::remove_reference ()
   if (debug)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Reference count after remove_reference() is %d\n"),
+                  ACE_TEXT ("Reference count after remove_reference() is %Ld\n"),
                   reference_count));
     }
 
@@ -175,7 +176,7 @@ Simple_Event_Handler::handle_input (ACE_HANDLE)
                   ACE_TEXT ("Simple_Event_Handler::handle_input()\n")));
     }
 
-  this->notifies_--;
+  --this->notifies_;
 
   if (this->notifies_ == 0)
   {
@@ -218,7 +219,7 @@ Event_Loop_Thread::svc ()
 
   while (true)
     {
-      counter++;
+      ++counter;
 
       if (debug)
         {
@@ -394,7 +395,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("MT_Reference_Counted_Notify_Test"));
 
   // Validate options.
-  int const result = parse_args (argc, argv);
+  int const result =
+    parse_args (argc, argv);
   if (result != 0)
   {
     return result;

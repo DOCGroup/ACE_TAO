@@ -14,21 +14,23 @@
 #include "Notify_Test_Client.h"
 
 #include "ace/OS_NS_unistd.h"
+#include "ace/OS_NS_stdio.h"
+
 #include <memory>
 
 // Data Section
-const int PER_BATCH = 1;
-static TAO_Notify_Tests_StructuredPushSupplier* supplier = 0;
-static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
-static ACE_TCHAR const *domain = ACE_TEXT ("domain1");
+struct Supplier_Options
+{
+  ACE_TCHAR const* ior_output_file { ACE_TEXT ("supplier.ior") };
+  ACE_TCHAR const* domain { ACE_TEXT ("domain1") };
+};
 
 // Subroutine Section
 class sig_i : public POA_sig
 {
 public:
-  sig_i(CORBA::ORB_ptr orb)
+  explicit sig_i (CORBA::ORB_ptr orb)
     : orb_ (orb)
-    , started_(false)
   {
   }
   sig_i (sig_i const&) = delete;
@@ -48,18 +50,20 @@ public:
 
   void wait_for_startup ()
   {
-    while (! started_) {
-      ACE_Time_Value tv (0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (!this->started_)
+      {
+        ACE_Time_Value tv (0, 100 * 1000); // 100ms
+        this->orb_->run (tv);
+      }
   }
 
   void wait_for_completion ()
   {
-    while (started_) {
-      ACE_Time_Value tv (0, 100 * 1000); // 100ms
-      orb_->run(tv);
-    }
+    while (this->started_)
+      {
+        ACE_Time_Value tv (0, 100 * 1000); // 100ms
+        this->orb_->run (tv);
+      }
   }
 
 private:
@@ -70,33 +74,43 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
-  int parse_args (int argc, ACE_TCHAR *argv[]) override;
-};
+  Supplier_Client () = default;
+  Supplier_Client (Supplier_Client const&) = delete;
+  Supplier_Client (Supplier_Client&&) = delete;
+  Supplier_Client& operator= (Supplier_Client const&) = delete;
+  Supplier_Client& operator= (Supplier_Client&&) = delete;
 
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
+  Supplier_Options const& options () const
+  {
+    return this->options_;
+  }
+
+private:
+  Supplier_Options options_;
+};
 
 int
 Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, "o:e:d:");
-  int c;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:e:d:"));
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
   {
     case 'o':
-      ior_output_file = get_opts.optarg;
+      this->options_.ior_output_file = get_opts.optarg;
       break;
 
     case 'd':
-      domain = get_opts.optarg;
+      this->options_.domain = get_opts.optarg;
       break;
 
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
-        "usage:  %s "
-        "-o <iorfile> -d <domain>"
-        "\n",
-        argv [0]),
+        ACE_TEXT ("usage: %s -o <iorfile> -d <domain>\n"),
+        argv[0]),
         -1);
   }
 
@@ -107,7 +121,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
 
@@ -115,7 +129,8 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 }
 
 static void
-SendEvent ()
+SendEvent (TAO_Notify_Tests_StructuredPushSupplier* supplier,
+           ACE_TCHAR const* domain)
 {
   static char const* const types[] = { "good", "bad", "ugly" };
 
@@ -155,24 +170,25 @@ SendEvent ()
   }
 }
 
-static void
+static TAO_Notify_Tests_StructuredPushSupplier*
 create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   PortableServer::POA_ptr poa)
 {
-  // start up the supplier
+  TAO_Notify_Tests_StructuredPushSupplier* supplier {};
   ACE_NEW_THROW_EX (supplier,
     TAO_Notify_Tests_StructuredPushSupplier (),
     CORBA::NO_MEMORY ());
 
   supplier->init (poa);
   supplier->connect (admin);
+  // The POA owns the servant; return a borrowed pointer.
+  return supplier;
 }
 
 // Main Section
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  std::unique_ptr<sig_i> sig_impl;
   int status {};
   try
   {
@@ -182,40 +198,43 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (status == 0)
     {
       CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", 0);
+        client.create_event_channel ("MyEventChannel", false);
 
       CORBA::ORB_ptr orb = client.orb ();
 
-      sig_impl.reset( new sig_i(orb));
+      sig_i* sig_impl {};
+      ACE_NEW_THROW_EX (sig_impl, sig_i (orb), CORBA::NO_MEMORY ());
+      PortableServer::ServantBase_var servant_owner (sig_impl);
       sig_var sig = sig_impl->_this ();
 
       CORBA::String_var ior =
         orb->object_to_string (sig.in ());
 
-      // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
       {
-        FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-        if (output_file == 0)
-          ACE_ERROR_RETURN ((LM_ERROR,
-          "Cannot open output file for "
-          "writing IOR: %s",
-          ior_output_file),
-          1);
-        ACE_OS::fprintf (output_file, "%s", ior.in ());
-        ACE_OS::fclose (output_file);
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (client.options ().ior_output_file, ACE_TEXT ("w")),
+          ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               ACE_TEXT ("Cannot open output file for writing IOR: %s\n"),
+                               client.options ().ior_output_file),
+                              1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
 
       CosNotifyChannelAdmin::SupplierAdmin_var admin =
         create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
-      {
-        create_suppliers (admin.in (), client.root_poa ());
+        {
+          TAO_Notify_Tests_StructuredPushSupplier* const event_supplier =
+            create_suppliers (admin.in (), client.root_poa ());
 
           sig_impl->wait_for_startup ();
 
-        ACE_DEBUG ((LM_DEBUG, " supplier sending event...\n"));
-        SendEvent ();
+          ACE_DEBUG ((LM_DEBUG, " supplier sending event...\n"));
+          SendEvent (event_supplier, client.options ().domain);
 
           ACE_DEBUG ((LM_DEBUG, "\nSupplier waiting for consumer...\n"));
 
@@ -223,7 +242,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           ACE_DEBUG ((LM_DEBUG, "\nSupplier done.\n"));
 
-        ACE_OS::unlink (ior_output_file);
+          ACE_OS::unlink (client.options ().ior_output_file);
 
           ec->destroy ();
         }

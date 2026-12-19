@@ -3,7 +3,9 @@
 #include "tao/debug.h"
 #include "orbsvcs/Notify/Notify_Constraint_Visitors.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
+#include <cstdlib>
 #include <memory>
+#include <vector>
 
 #ifndef DEBUG_LEVEL
 # define DEBUG_LEVEL TAO_debug_level
@@ -12,9 +14,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Constraint_Expr::TAO_Notify_Constraint_Expr ()
-{
-}
-
+= default;
 
 TAO_Notify_Constraint_Expr::~TAO_Notify_Constraint_Expr () = default;
 
@@ -23,7 +23,7 @@ TAO_Notify_Constraint_Expr::save_persistent (TAO_Notify::Topology_Saver &saver)
 {
   CosNotification::EventTypeSeq& event_types = this->constr_expr.event_types;
   CORBA::ULong len = event_types.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
   {
     TAO_Notify::NVPList attrs;
     bool changed = true;
@@ -39,7 +39,7 @@ void
 TAO_Notify_Constraint_Expr::load_attrs(TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
-  char const* expr {};
+  char const *expr {};
   if (attrs.find ("Expression", expr))
   {
     this->constr_expr.constraint_expr = CORBA::string_dup (expr);
@@ -53,8 +53,8 @@ TAO_Notify_Constraint_Expr::load_child (ACE_CString const &type, CORBA::Long id,
   TAO_Notify::Topology_Object* result = this;
   if (type == "EventType")
   {
-    char const* domain {};
-    char const* type {};
+    char const *domain {};
+    char const *type {};
     attrs.find ("Domain", domain);
     attrs.find ("Type", type);
 
@@ -86,8 +86,7 @@ TAO_Notify_Constraint_Expr::release ()
 TAO_Notify_ETCL_Filter::TAO_Notify_ETCL_Filter (PortableServer::POA_ptr poa,
                                                 char const *constraint_grammar,
                                                 TAO_Notify_Object::ID const& id)
-  :constraint_expr_ids_ (0),
-   poa_ (PortableServer::POA::_duplicate (poa)),
+  : poa_ (PortableServer::POA::_duplicate (poa)),
    id_ (id),
    grammar_ (constraint_grammar)
 {
@@ -125,7 +124,7 @@ void
 TAO_Notify_ETCL_Filter::add_constraints_i (
   CosNotifyFilter::ConstraintInfoSeq const& constraint_info_seq)
 {
-  for (CORBA::ULong index = 0; index < constraint_info_seq.length (); ++index)
+  for (CORBA::ULong index {}; index < constraint_info_seq.length (); ++index)
     {
       this->add_constraint_i (constraint_info_seq[index]);
     }
@@ -217,7 +216,7 @@ TAO_Notify_ETCL_Filter::add_constraints (
   if (TAO_debug_level > 0)
   {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("constraint_length = %d\n"),
+                  ACE_TEXT ("constraint_length = %u\n"),
                   constraint_length));
   }
 
@@ -231,7 +230,7 @@ TAO_Notify_ETCL_Filter::add_constraints (
   infoseq->length (constraint_length);
 
   // Populate infoseq.
-  for (CORBA::ULong pop_index = 0; pop_index < constraint_length; ++pop_index)
+  for (CORBA::ULong pop_index {}; pop_index < constraint_length; ++pop_index)
     {
       infoseq[pop_index].constraint_expression =
         constraint_list [pop_index];
@@ -279,7 +278,7 @@ TAO_Notify_ETCL_Filter::modify_constraints (
     }
 
   // Remove previous entries and save them in case we need to reinstate them.
-  ACE_Array<TAO_Notify_Constraint_Expr*> constr_saved (modify_list.length ());
+  std::vector<TAO_Notify_Constraint_Expr*> constr_saved (modify_list.length (), nullptr);
   TAO_Notify_Constraint_Expr* constr_expr {};
 
   for (index = 0; index < modify_list.length (); ++index)
@@ -326,7 +325,7 @@ TAO_Notify_ETCL_Filter::modify_constraints (
     }
 
   // Delete the old constraints.
-  for (index = 0; index < constr_saved.max_size (); ++index)
+  for (index = 0; index < constr_saved.size (); ++index)
     {
       delete constr_saved[index];
     }
@@ -351,7 +350,7 @@ TAO_Notify_ETCL_Filter::get_constraints (
 
   TAO_Notify_Constraint_Expr *notify_constr_expr {};
 
-  for (CORBA::ULong index = 0; index < id_list.length (); ++index)
+  for (CORBA::ULong index {}; index < id_list.length (); ++index)
     {
       if (this->constraint_expr_list_.find (id_list[index],
                                             notify_constr_expr) == -1)
@@ -391,7 +390,7 @@ TAO_Notify_ETCL_Filter::get_all_constraints ()
   CONSTRAINT_EXPR_LIST::ITERATOR iter (this->constraint_expr_list_);
   CONSTRAINT_EXPR_LIST::ENTRY *entry;
 
-  for (u_int index = 0; iter.done () == 0; iter.advance (), ++index)
+  for (u_int index {}; iter.done () == 0; iter.advance (), ++index)
     {
       if (iter.next (entry) != 0)
         {
@@ -424,7 +423,7 @@ TAO_Notify_ETCL_Filter::remove_all_constraints_i ()
   CONSTRAINT_EXPR_LIST::ITERATOR iter (this->constraint_expr_list_);
   CONSTRAINT_EXPR_LIST::ENTRY *entry;
 
-  for (CORBA::ULong index = 0; iter.done () == 0; iter.advance (), ++index)
+  for (CORBA::ULong index {}; iter.done () == 0; iter.advance (), ++index)
     {
       if (iter.next (entry) != 0)
         {
@@ -474,7 +473,7 @@ TAO_Notify_ETCL_Filter::match_structured (
   if (visitor.bind_structured_event (filterable_data) != 0)
     {
       // Maybe throw some kind of exception here, or lower down,
-      return 0;
+      return false;
     }
 
   for (; iter.done () == 0; iter.advance ())
@@ -483,12 +482,12 @@ TAO_Notify_ETCL_Filter::match_structured (
         {
           if (entry->int_id_->interpreter.evaluate (visitor) == 1)
             {
-              return 1;
+              return true;
             }
         }
     }
 
-  return 0;
+  return false;
 }
 
 CORBA::Boolean
@@ -531,7 +530,7 @@ TAO_Notify_ETCL_Filter::save_persistent (TAO_Notify::Topology_Saver &saver)
     int index {};
     CONSTRAINT_EXPR_LIST::ITERATOR iterator (this->constraint_expr_list_);
 
-    for (CONSTRAINT_EXPR_LIST::ENTRY *entry = nullptr;
+    for (CONSTRAINT_EXPR_LIST::ENTRY *entry {};
       iterator.next (entry) != 0;
       iterator.advance (), ++index)
     {
@@ -561,11 +560,11 @@ TAO_Notify_ETCL_Filter::release ()
 void
 TAO_Notify_ETCL_Filter::load_attrs(TAO_Notify::NVPList const &attrs)
 {
-  char const* value {};
+  char const *value {};
   TAO_Notify_Object::load_attrs (attrs);
   if (attrs.find ("FilterId", value))
   {
-    ACE_ASSERT (this->id_ == ACE_OS::atoi (value));
+    ACE_ASSERT (this->id_ == std::atoi (value));
   }
 
   if (attrs.find ("Grammar", value))
@@ -580,10 +579,10 @@ TAO_Notify_ETCL_Filter::load_child (ACE_CString const &type, CORBA::Long, TAO_No
   TAO_Notify::Topology_Object* result = this;
   if (type == "constraint")
   {
-    char const* value {};
+    char const *value {};
     if (attrs.find ("ConstraintId", value))
     {
-      TAO_Notify_Object::ID id = ACE_OS::atoi (value);
+      TAO_Notify_Object::ID id = std::atoi (value);
       constraint_expr_ids_ = id;
 
       if (DEBUG_LEVEL)

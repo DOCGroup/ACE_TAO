@@ -4,15 +4,43 @@
 #include "orbsvcs/CosEventChannelAdminC.h"
 #include "orbsvcs/CosNamingC.h"
 
+#include <cstring>
 #include <memory>
+
 #include "ace/Task.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_unistd.h"
 
-namespace
+static char const forty_bytes[] = "1234567890123456789012345678901234567890";
+
+struct Test_Options
 {
-  const char *forty_bytes = "1234567890123456789012345678901234567890";
+  bool consumer {};
+  bool supplier {};
+  bool hang {};
+};
+
+static Test_Options
+parse_options (int argc, ACE_TCHAR *argv[])
+{
+  Test_Options options {};
+  for (int i {1}; i < argc; ++i)
+    {
+      if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-consumer")) == 0)
+        {
+          options.consumer = true;
+        }
+      else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-supplier")) == 0)
+        {
+          options.supplier = true;
+        }
+      else if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-hang")) == 0)
+        {
+          options.hang = true;
+        }
+    }
+  return options;
 }
 
 struct SupplierTask : ACE_Task_Base
@@ -30,9 +58,11 @@ struct SupplierTask : ACE_Task_Base
   SupplierTask &operator= (SupplierTask const &) = delete;
   SupplierTask &operator= (SupplierTask &&) = delete;
 
-  CosEventChannelAdmin::ProxyPushConsumer_var consumer_;
-  CORBA::ORB_var orb_;
+private:
+  CosEventChannelAdmin::ProxyPushConsumer_var const consumer_;
+  CORBA::ORB_var const orb_;
 
+public:
   int svc () override
   {
     // Create an event (just a string in this case).
@@ -63,18 +93,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       CORBA::ORB_var s_orb {};
 
       // Find the Naming Service.
       CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContextExt_var root_context =
+      CosNaming::NamingContextExt_var const root_context =
         CosNaming::NamingContextExt::_narrow (obj.in ());
 
       obj = root_context->resolve_str ("CosEventService");
 
       // Downcast the object reference to an EventChannel reference.
-      CosEventChannelAdmin::EventChannel_var ec =
+      CosEventChannelAdmin::EventChannel_var const ec =
         CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
       if (CORBA::is_nil (ec.in ()))
         {
@@ -84,38 +114,27 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Found the EventChannel.\n")));
 
-      bool consumer = false;
-      bool supplier = false;
-      bool hang = false;
-      for (int i=1; i < argc; ++i)
-        {
-          if (0 == ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-consumer")))
-            consumer = true;
-          else if (0 == ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-supplier")))
-            supplier = true;
-          else if (0 == ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-hang")))
-            hang = true;
-        }
+      Test_Options const options = parse_options (argc, argv);
 
-      TestEventConsumer_i servant (orb.in (), hang);
+      TestEventConsumer_i servant (orb.in (), options.hang);
 
-      if (consumer)
+      if (options.consumer)
         {
           // Register it with the RootPOA.
           obj = orb->resolve_initial_references ("RootPOA");
-          PortableServer::POA_var poa =
+          PortableServer::POA_var const poa =
             PortableServer::POA::_narrow (obj.in ());
           PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (servant));
           CORBA::Object_var const consumer_obj = poa->id_to_reference (oid.in ());
-          CosEventComm::PushConsumer_var consumer =
+          CosEventComm::PushConsumer_var const consumer =
             CosEventComm::PushConsumer::_narrow (consumer_obj.in ());
 
           // Get a ConsumerAdmin object from the EventChannel.
-          CosEventChannelAdmin::ConsumerAdmin_var consumerAdmin =
+          CosEventChannelAdmin::ConsumerAdmin_var const consumerAdmin =
             ec->for_consumers ();
 
           // Get a ProxyPushSupplier from the ConsumerAdmin.
-          CosEventChannelAdmin::ProxyPushSupplier_var supplier =
+          CosEventChannelAdmin::ProxyPushSupplier_var const supplier =
             consumerAdmin->obtain_push_supplier ();
 
           // Connect to the ProxyPushSupplier, passing our PushConsumer object
@@ -129,8 +148,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           servant.activate ();
         }
 
-      std::unique_ptr<SupplierTask> pST;
-      if (supplier)
+      std::unique_ptr<SupplierTask> supplier_task;
+      if (options.supplier)
         {
           // The supplier will use its own ORB.
           CORBA::String_var const ec_str = orb->object_to_string (ec.in ());
@@ -142,15 +161,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::Object_var const s_ec_obj = s_orb->string_to_object (ec_str.in ());
 
-          CosEventChannelAdmin::EventChannel_var s_ec =
+          CosEventChannelAdmin::EventChannel_var const s_ec =
             CosEventChannelAdmin::EventChannel::_narrow (s_ec_obj.in ());
 
           // Get a SupplierAdmin object from the EventChannel.
-          CosEventChannelAdmin::SupplierAdmin_var supplierAdmin =
+          CosEventChannelAdmin::SupplierAdmin_var const supplierAdmin =
             s_ec->for_suppliers ();
 
           // Get a ProxyPushConsumer from the SupplierAdmin.
-          CosEventChannelAdmin::ProxyPushConsumer_var consumer =
+          CosEventChannelAdmin::ProxyPushConsumer_var const consumer =
             supplierAdmin->obtain_push_consumer ();
 
           // Connect to the ProxyPushConsumer as a PushSupplier
@@ -159,10 +178,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           consumer->connect_push_supplier
             (CosEventComm::PushSupplier::_nil ());
 
-          SupplierTask *tmp = 0;
-          ACE_NEW_RETURN (tmp, SupplierTask (consumer.in (), s_orb.in ()), -1);
-          pST.reset (tmp);
-          pST->activate ();
+          supplier_task = std::make_unique<SupplierTask> (consumer.in (), s_orb.in ());
+          supplier_task->activate ();
         }
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Ready to receive events...\n")));

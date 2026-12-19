@@ -19,6 +19,7 @@
 #include "ace/Service_Config.h"
 #include "ace/Lock.h"
 #include "tao/ORB_Core.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -30,11 +31,13 @@ public:
   TAO_Table_Adapter &operator= (TAO_Table_Adapter const &) = delete;
   TAO_Table_Adapter (TAO_Table_Adapter &&) = delete;
   TAO_Table_Adapter &operator= (TAO_Table_Adapter &&) = delete;
-  TAO_Table_Adapter (TAO_ORB_Core &orb_core);
-  ~TAO_Table_Adapter () override;
+  explicit TAO_Table_Adapter (TAO_ORB_Core &orb_core);
 
-  // = The TAO_Adapter methods, please check tao/Adapter.h for the
-  // documentation
+  ~TAO_Table_Adapter () override = default;
+
+  /// @name TAO_Adapter methods
+  /// @{
+
   void open () override;
   void close (int wait_for_completion) override;
   void check_close (int wait_for_completion) override;
@@ -50,8 +53,10 @@ public:
 
   CORBA::Long initialize_collocated_object (TAO_Stub *stub) override;
 
+  /// @}
+
 protected:
-  static ACE_Lock * create_lock (TAO_SYNCH_MUTEX &l);
+  static std::unique_ptr<ACE_Lock> create_lock (TAO_SYNCH_MUTEX &l);
 
   /// Helper method to find an object bound in the table.
   bool find_object (TAO::ObjectKey &key,
@@ -65,7 +70,7 @@ protected:
 
   bool closed_ {true};
   TAO_SYNCH_MUTEX thread_lock_;
-  ACE_Lock *lock_;
+  std::unique_ptr<ACE_Lock> lock_;
 };
 
 class TAO_IORTable_Export TAO_Table_Adapter_Factory : public TAO_Adapter_Factory

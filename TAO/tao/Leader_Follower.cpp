@@ -64,7 +64,7 @@ TAO_Leader_Follower::allocate_follower ()
     return this->follower_free_list_.pop_front ();
   }
 
-  TAO_LF_Follower* ptr {};
+  TAO_LF_Follower *ptr {};
   ACE_NEW_RETURN (ptr,
                   TAO_LF_Follower (*this),
                   nullptr);
@@ -118,16 +118,16 @@ TAO_Leader_Follower::wait_for_client_leader_to_complete (ACE_Time_Value *max_wai
       else
         {
           countdown.update ();
-          ACE_Time_Value tv = ACE_OS::gettimeofday ();
+          ACE_Time_Value tv {ACE_OS::gettimeofday ()};
           tv += *max_wait_time;
           if (this->event_loop_threads_condition_.wait (std::addressof (tv)) == -1)
             {
               if (errno != ETIME)
                 {
                   TAOLIB_ERROR ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::")
-                              ACE_TEXT ("wait_for_client_leader_to_complete - ")
-                              ACE_TEXT ("Condition variable wait failed\n")));
+                                 ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::")
+                                 ACE_TEXT ("wait_for_client_leader_to_complete - ")
+                                 ACE_TEXT ("Condition variable wait failed\n")));
                 }
 
               result = -1;
@@ -221,11 +221,11 @@ TAO_Leader_Follower::defer_event (ACE_Event_Handler *eh)
   if (TAO_debug_level > 7)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::defer_event, ")
-                  ACE_TEXT ("deferring event handler[%H]\n"),
-                  eh->get_handle ()));
+                     ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::defer_event, ")
+                     ACE_TEXT ("deferring event handler[%H]\n"),
+                     eh->get_handle ()));
     }
-  Deferred_Event* ptr {};
+  Deferred_Event *ptr {};
   ACE_NEW_RETURN (ptr,
                   Deferred_Event (eh),
                   -1);
@@ -318,9 +318,9 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         if (TAO_debug_level >= 5)
           {
             TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                        ACE_TEXT (" (follower), cond <%@>\n"),
-                        t_id, follower.get ()));
+                           ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                           ACE_TEXT (" (follower), cond <%@>\n"),
+                           t_id, follower.get ()));
           }
 
         // Bound the follower and the LF_Event, this is important to
@@ -330,7 +330,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         // Scope #4: this loop handles spurious wake-ups.
         while (event->keep_waiting_i () &&
                this->leader_available ())
-        { // Scope #4: this loop handles spurious wake-ups
+          {
             // Add ourselves to the list, do it everytime we wake up
             // from the CV loop. Because:
             //
@@ -357,44 +357,50 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
             // lost.
             TAO_LF_Follower_Auto_Adder auto_adder (*this, follower);
 
-          if (max_wait_time == nullptr)
-          {
-            if (follower->wait (max_wait_time) == -1)
-              {
-                if (TAO_debug_level >= 5)
-                  TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event, ")
-                              ACE_TEXT (" (follower) [no timer, cond failed]\n"),
-                              t_id));
-
-                // @@ Michael: What is our error handling in this case?
-                //             We could be elected as leader and
-                //             no leader would come in?
-                return -1;
-              }
-          }
-          else
-          {
-            countdown.update ();
-            ACE_Time_Value tv = ACE_OS::gettimeofday ();
-            tv += *max_wait_time;
-            if (follower->wait (std::addressof (tv)) == -1)
-              {
-                if (TAO_debug_level >= 5)
-                  TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait, ")
-                              ACE_TEXT ("(follower) [has timer, follower failed]\n"),
-                              t_id ));
-
-                // If we have timedout set the state in the
-                // LF_Event. We call the non-locking,
-                // no-signalling method on LF_Event.
-                if (errno == ETIME)
-                    // We have timedout
-                    event->set_state (TAO_LF_Event::LFS_TIMEOUT);
-
-                if (!event->successful_i ())
+            if (max_wait_time == nullptr)
+            {
+              if (follower->wait (max_wait_time) == -1)
                 {
+                  if (TAO_debug_level >= 5)
+                    {
+                      TAOLIB_DEBUG ((LM_DEBUG,
+                                     ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event, ")
+                                     ACE_TEXT (" (follower) [no timer, cond failed]\n"),
+                                     t_id));
+                    }
+
+                  // @@ Michael: What is our error handling in this case?
+                  //             We could be elected as leader and
+                  //             no leader would come in?
+                  return -1;
+                }
+            }
+            else
+            {
+              countdown.update ();
+              ACE_Time_Value tv {ACE_OS::gettimeofday ()};
+              tv += *max_wait_time;
+              if (follower->wait (std::addressof (tv)) == -1)
+                {
+                  if (TAO_debug_level >= 5)
+                    {
+                      TAOLIB_DEBUG ((LM_DEBUG,
+                                     ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait, ")
+                                     ACE_TEXT ("(follower) [has timer, follower failed]\n"),
+                                     t_id ));
+                    }
+
+                  // If we have timedout set the state in the
+                  // LF_Event. We call the non-locking,
+                  // no-signalling method on LF_Event.
+                  if (errno == ETIME)
+                    {
+                      // We have timedout
+                      event->set_state (TAO_LF_Event::LFS_TIMEOUT);
+                    }
+
+                  if (!event->successful_i ())
+                  {
                     // Remove follower can fail because either
                     // 1) the condition was satisfied (i.e. reply
                     //    received or queue drained), or
@@ -410,21 +416,19 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
                     // new leader.
                     //
 
-                  if (this->elect_new_leader () == -1
-                      && TAO_debug_level > 0)
-                  {
-                    TAOLIB_ERROR ((LM_ERROR,
-                                ACE_TEXT("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event, ")
-                                ACE_TEXT("elect_new_leader failed\n"),
-                                t_id ));
+                    if (this->elect_new_leader () == -1
+                        && TAO_debug_level > 0)
+                    {
+                      TAOLIB_ERROR ((LM_ERROR,
+                                  ACE_TEXT("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event, ")
+                                  ACE_TEXT("elect_new_leader failed\n"),
+                                  t_id ));
+                    }
                   }
-                }
-
-
-              return -1;
+                return -1;
+              }
             }
           } // End Scope #4: loop to handle spurious wakeups
-        } // End Scope #4: loop to handle spurious wakeups
 
         countdown.update ();
 
@@ -437,10 +441,10 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         if (TAO_debug_level >= 5)
           {
             TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                        ACE_TEXT (" done (follower), successful %d\n"),
-                        t_id,
-                        event->successful_i ()));
+                           ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                           ACE_TEXT (" done (follower), successful %d\n"),
+                           t_id,
+                           event->successful_i ()));
           }
 
         // Now somebody woke us up to become a leader or to handle our
@@ -519,9 +523,9 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
           if (TAO_debug_level >= 5)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                          ACE_TEXT (" (leader) enter reactor event loop\n"),
-                          t_id));
+                             ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                             ACE_TEXT (" (leader) enter reactor event loop\n"),
+                             t_id));
             }
 
           // If we got our event, no need to run the event loop any
@@ -564,9 +568,9 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
           if (TAO_debug_level >= 5)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                          ACE_TEXT (" (leader) exit reactor event loop\n"),
-                          t_id));
+                             ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                             ACE_TEXT (" (leader) exit reactor event loop\n"),
+                             t_id));
             }
         } // End Scope #6: we should now hold the lock again
 
@@ -585,32 +589,32 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
       // take leadership - otherwise we will just loop around and take
       // leadership again (because we hold the lock).
       if (this->event_loop_threads_waiting_ && !this->leader_available ())
-      {
-        if (TAO_debug_level >= 5)
-          {
-            TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                        ACE_TEXT (" (client) waking and yielding to allow event thread leadership\n"),
-                        t_id));
-          }
-
-        // Wake up the next leader (in case not yet done)
-        if (this->elect_new_leader () == -1)
-          TAOLIB_ERROR_RETURN ((LM_ERROR,
+        {
+          if (TAO_debug_level >= 5)
+            {
+              TAOLIB_DEBUG ((LM_DEBUG,
                              ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                             ACE_TEXT (" failed to elect new leader\n"),
-                             t_id),
-                            -1);
+                             ACE_TEXT (" (client) waking and yielding to allow event thread leadership\n"),
+                             t_id));
+            }
 
-        // Yield, providing the event thread some time to grab leadership
-        ACE_GUARD_RETURN (ACE_Reverse_Lock<TAO_SYNCH_MUTEX>, rev_mon,
-                          this->reverse_lock (), -1);
-        ACE_OS::thr_yield ();
-      }
+          // Wake up the next leader (in case not yet done)
+          if (this->elect_new_leader () == -1)
+            {
+              TAOLIB_ERROR_RETURN ((LM_ERROR,
+                                    ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                                    ACE_TEXT (" failed to elect new leader\n"),
+                                    t_id),
+                                   -1);
+            }
+
+          // Yield, providing the event thread some time to grab leadership
+          ACE_GUARD_RETURN (ACE_Reverse_Lock<TAO_SYNCH_MUTEX>, rev_mon,
+                            this->reverse_lock (), -1);
+          ACE_OS::thr_yield ();
+        }
 
     } // End Scope #2: we loop here if our event is incomplete
-
-
   // End artificial scope for auto_ptr like helpers calling:
   // this->reset_client_thread ()
 
@@ -627,19 +631,19 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
   if (this->elect_new_leader () == -1)
     {
       TAOLIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                         ACE_TEXT (" failed to elect new leader\n"),
-                         t_id),
-                        -1);
+                           ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                           ACE_TEXT (" failed to elect new leader\n"),
+                           t_id),
+                          -1);
     }
 
   if (result == -1 && !this->reactor_->reactor_event_loop_done ())
     {
       TAOLIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                         ACE_TEXT (" handle_events failed\n"),
-                         t_id),
-                        -1);
+                           ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                           ACE_TEXT (" handle_events failed\n"),
+                           t_id),
+                          -1);
     }
 
   // Return an error if there was a problem receiving the reply...

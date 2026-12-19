@@ -1,8 +1,9 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/Event/ECG_Complex_Address_Server.h"
 #include "ace/SString.h"
 #include "ace/streams.h"
+
+#include <cstring>
 
 #if !defined(__ACE_INLINE__)
 #include "orbsvcs/Event/ECG_Complex_Address_Server.inl"
@@ -11,12 +12,8 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_ECG_Complex_Address_Server::TAO_ECG_Complex_Address_Server (
-                                              int is_source_mapping)
+                                              bool is_source_mapping)
   : is_source_mapping_ (is_source_mapping)
-{
-}
-
-TAO_ECG_Complex_Address_Server::~TAO_ECG_Complex_Address_Server ()
 {
 }
 
@@ -33,8 +30,8 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
   while (*data != '\0')
     {
       // Extract lookup value (it is followed by '@').
-      char const * location {};
-      location = ACE_OS::strchr (data, '@');
+      char const *location {};
+      location = std::strchr (data, '@');
       if (!location)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -51,7 +48,7 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
       // Extract mcast address to be mapped to just extracted lookup
       // value.
       location = nullptr;
-      location = ACE_OS::strchr (data, ' ');
+      location = std::strchr (data, ' ');
       if (location)
         {
           len = location - data;
@@ -85,10 +82,10 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
     {
       if (this->default_addr_.set (mcast_addr) == -1)
         {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
-                                       "mcast address specified: %s.\n",
-                             mcast_addr),
-                            -1);
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to initialize: invalid ")
+                                       ACE_TEXT ("mcast address specified: %C.\n"),
+                                 mcast_addr),
+                                -1);
         }
       return 0;
     }
@@ -98,8 +95,8 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
   CORBA::Long const header_value = ACE_OS::strtol (key, &endptr, 0);
   if (*endptr != '\0')
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
-                                   "source/type specified: %s.\n",
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to initialize: invalid ")
+                                   ACE_TEXT ("source/type specified: %C.\n"),
                          key),
                         -1);
     }
@@ -107,8 +104,8 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
   ACE_INET_Addr addr;
   if (addr.set (mcast_addr) == -1)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
-                                   "mcast address specified: %s.\n",
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to initialize: invalid ")
+                                   ACE_TEXT ("mcast address specified: %C.\n"),
                          mcast_addr),
                          -1);
     }
@@ -187,7 +184,7 @@ TAO_ECG_Complex_Address_Server::get_address (
       RtecUDPAdmin::UDP_Addr_v6 v6;
       sockaddr_in6 *in6 =
         reinterpret_cast<sockaddr_in6 *>(src_addr.get_addr());
-      std::memcpy (v6.ipaddr,&in6->sin6_addr,16);
+      std::memcpy (v6.ipaddr, &in6->sin6_addr, 16);
       v6.port = src_addr.get_port_number();
       addr.v6_addr (v6);
       return;
@@ -202,16 +199,16 @@ TAO_ECG_Complex_Address_Server::get_address (
 void
 TAO_ECG_Complex_Address_Server::dump_content ()
 {
-  ORBSVCS_DEBUG ((LM_DEBUG, "Default address: %s:%d\n",
+  ORBSVCS_DEBUG ((LM_DEBUG, "Default address: %C:%d\n",
               this->default_addr_.get_host_addr (),
               this->default_addr_.get_port_number ()));
 
   for (MAP::iterator iter = this->mcast_mapping_.begin ();
        iter != this->mcast_mapping_.end ();
-       iter++)
+       ++iter)
     {
       MAP::ENTRY & entry = *iter;
-      ORBSVCS_DEBUG ((LM_DEBUG, "%d --> %s:%d\n",
+      ORBSVCS_DEBUG ((LM_DEBUG, "%d --> %C:%d\n",
                   entry.ext_id_,
                   this->default_addr_.get_host_addr (),
                   this->default_addr_.get_port_number ()));

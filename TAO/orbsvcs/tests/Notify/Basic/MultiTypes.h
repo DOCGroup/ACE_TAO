@@ -15,6 +15,8 @@
 #include "Notify_SequencePushConsumer.h"
 #include "Notify_SequencePushSupplier.h"
 
+#include <atomic>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4250)
@@ -25,7 +27,7 @@ class MultiTypes;
 class MultiTypes_PushConsumer : public TAO_Notify_Tests_PushConsumer
 {
 public:
-  MultiTypes_PushConsumer (MultiTypes* client);
+  explicit MultiTypes_PushConsumer (MultiTypes *client);
 
   void push (CORBA::Any const &data) override;
 
@@ -36,10 +38,12 @@ protected:
 class MultiTypes_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  MultiTypes_StructuredPushConsumer (MultiTypes* client);
+  explicit MultiTypes_StructuredPushConsumer (MultiTypes *client);
 
-  // = StructuredPushSupplier methods
+  /// @name StructuredPushConsumer operations
+  /// @{
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
+  /// @}
 
 protected:
   MultiTypes* client_;
@@ -48,10 +52,12 @@ protected:
 class MultiTypes_SequencePushConsumer : public TAO_Notify_Tests_SequencePushConsumer
 {
 public:
-  MultiTypes_SequencePushConsumer (MultiTypes* client);
+  explicit MultiTypes_SequencePushConsumer (MultiTypes *client);
 
-  // = SequencePushConsumer methods
+  /// @name SequencePushConsumer operations
+  /// @{
   void push_structured_events (CosNotification::EventBatch const &notifications) override;
+  /// @}
 
 protected:
   MultiTypes* client_;
@@ -60,9 +66,11 @@ protected:
 class MultiTypes : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code.
+  /// @name Initialization and termination
+  /// @{
   MultiTypes ();
   ~MultiTypes () override;
+  /// @}
 
   void on_received_event (MultiTypes_PushConsumer* consumer);
   void on_received_event (MultiTypes_StructuredPushConsumer* consumer);
@@ -110,14 +118,14 @@ protected:
   TAO_Notify_Tests_StructuredPushSupplier* structured_supplier_;
   TAO_Notify_Tests_SequencePushSupplier* sequence_supplier_;
 
-  // Count of Any events received;
-  ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> any_event_count_;
+  /// Count of Any events received.
+  std::atomic<int> any_event_count_ {0};
 
-  // Count of Structured events received;
-  ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> struct_event_count_;
+  /// Count of Structured events received.
+  std::atomic<int> struct_event_count_ {0};
 
-  // Count of Sequence events received;
-  ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> seq_event_count_;
+  /// Count of Sequence events received.
+  std::atomic<int> seq_event_count_ {0};
 
   /// disconnect_on_last_event_
   int disconnect_on_last_event_;

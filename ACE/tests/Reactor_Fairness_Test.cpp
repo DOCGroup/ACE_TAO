@@ -18,9 +18,9 @@
 #include "ace/Select_Reactor.h"
 #include "ace/TP_Reactor.h"
 #include <memory>
-#include "ace/Numeric_Limits.h"
+#include <limits>
 #include "ace/Signal.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Thread_Mutex.h"
 
 #if defined (ACE_HAS_THREADS)
@@ -40,7 +40,7 @@ namespace {
   // Extra debug messages
   int opt_debug = 0;
 
-  ACE_Atomic_Op<ACE_Thread_Mutex, int> reactor_thread_nr = 0;
+  std::atomic<int> reactor_thread_nr {0};
 
   // Class to collect and report on data handling for each test pass.
   struct Result_Set {
@@ -56,7 +56,7 @@ namespace {
 
     void report (ACE_HANDLE h, unsigned int chunks)
     {
-      std::pair<ACE_HANDLE, unsigned int> newval (h, chunks);
+      std::pair<ACE_HANDLE, unsigned int> const newval (h, chunks);
       reports.insert (newval);
     }
 
@@ -64,21 +64,23 @@ namespace {
     int analyze_reports ()
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Results (%d entries):\n"),
+                  ACE_TEXT ("Results (%B entries):\n"),
                   reports.size()));
       unsigned int max_chunks = 0;
-      unsigned int min_chunks = ACE_Numeric_Limits<unsigned int>::max();
-      for (report_map::iterator iter = reports.begin();
-           iter != reports.end ();
-           ++iter)
+      unsigned int min_chunks = (std::numeric_limits<unsigned int>::max) ();
+      for (report_map::value_type const &report : reports)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("   handle %H: %u\n"),
-                      (*iter).first, (*iter).second));
-          if ((*iter).second > max_chunks)
-            max_chunks = (*iter).second;
-          if ((*iter).second < min_chunks)
-            min_chunks = (*iter).second;
+                      report.first, report.second));
+          if (report.second > max_chunks)
+          {
+              max_chunks = report.second;
+          }
+          if (report.second < min_chunks)
+          {
+              min_chunks = report.second;
+          }
         }
       if ((max_chunks - min_chunks) > max_chunks / 10)
         {
@@ -128,7 +130,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("handle_input: h %H: %p (errno: %d)\n"),
-                      h, ACE_TEXT ("recv"), ACE_ERRNO_GET));
+                      h, ACE_TEXT ("recv failed"), ACE_ERRNO_GET));
 
           // This will cause handle_close to get called.
           return -1;
@@ -138,7 +140,8 @@ Read_Handler::handle_input (ACE_HANDLE h)
     {
       if (opt_debug)
       {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %H closing\n"), h));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %H closing\n"),
+                    h));
       }
       // This will cause handle_close to get called.
       return -1;
@@ -185,11 +188,11 @@ sender (void *arg)
   ACE_NEW_RETURN (temp_socks,
                   ACE_SOCK_Stream [opt_nconnections],
                   ACE_THR_FUNC_RETURN_NULL);
-  std::unique_ptr <ACE_SOCK_Stream[]> socks (temp_socks);
+  std::unique_ptr <ACE_SOCK_Stream[]> const socks (temp_socks);
 
   // Connection all <opt_nconnections> connections before sending data.
   ACE_SOCK_Connector c;
-  for (i = 0; i < opt_nconnections; i++)
+  for (i = 0; i < opt_nconnections; ++i)
     {
       if (c.connect (socks[i], *connection_addr) == -1)
         {
@@ -222,14 +225,14 @@ sender (void *arg)
   while (!tm->testcancel (me) && !fail)
     {
       bool sent_something = false;
-      for (i = 0; i < opt_nconnections; i++)
+      for (i = 0; i < opt_nconnections; ++i)
         {
           ssize_t const cnt = socks[i].send (ACE_ALPHABET, send_cnt);
           if (opt_debug)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%t) h %H sent %b\n"),
-                          socks[i].get_handle(),
+                          socks[i].get_handle (),
                           cnt));
             }
           if (cnt > 0)
@@ -257,7 +260,7 @@ sender (void *arg)
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Done sending.\n")));
-  for (i = 0; i < opt_nconnections; i++)
+  for (i = 0; i < opt_nconnections; ++i)
     {
       socks[i].close ();
     }
@@ -296,7 +299,7 @@ run (ACE_Reactor_Impl &ri, ACE_TCHAR const *what, bool tp = true)
 
   // Bind acceptor to any port and then find out what the port was.
   ACE_INET_Addr server_addr;
-  ACE_INET_Addr local_addr (ACE_sap_any_cast (ACE_INET_Addr const &));
+  ACE_INET_Addr const local_addr (ACE_sap_any_cast (ACE_INET_Addr const &));
   if (acceptor.open (local_addr, std::addressof (r)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
     {
@@ -348,22 +351,24 @@ run_main (int argc, ACE_TCHAR *argv[])
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("c:s:t:d"), 1);
   for (int c; (c = getopt ()) != -1; )
-  //FUZZ: enble check_for_lack_ACE_OS
-    switch (c)
-      {
-      case 'c':
-        opt_nconnections = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 's':
-        opt_secs = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 't':
-        opt_reactor_threads = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'd':
-        opt_debug = 1;
-        break;
-      }
+    {
+      //FUZZ: enble check_for_lack_ACE_OS
+      switch (c)
+        {
+        case 'c':
+          opt_nconnections = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 's':
+          opt_secs = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 't':
+          opt_reactor_threads = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'd':
+          opt_debug = 1;
+          break;
+        }
+    }
 
   // Run the test once for each reactor type available.
   int fails = 0;

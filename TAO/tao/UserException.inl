@@ -12,10 +12,7 @@ CORBA::UserException::UserException (char const * repository_id,
 }
 
 ACE_INLINE
-CORBA::UserException::UserException (CORBA::UserException const & rhs)
-  : CORBA::Exception (rhs)
-{
-}
+CORBA::UserException::UserException (CORBA::UserException const &rhs) = default;
 
 ACE_INLINE CORBA::UserException *
 CORBA::UserException::_downcast (CORBA::Exception * exception)

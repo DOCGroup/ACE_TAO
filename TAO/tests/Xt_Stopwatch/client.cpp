@@ -8,15 +8,22 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   XtAppContext app {};
-  Widget const toplevel = XtAppInitialize (&app, "Start & Stop", 0, nullptr, &argc, argv, nullptr, nullptr, 0);
+  Widget const toplevel = XtAppInitialize (&app,
+                                           "Start & Stop",
+                                           0,
+                                           nullptr,
+                                           &argc,
+                                           argv,
+                                           nullptr,
+                                           nullptr,
+                                           0);
 
   TAO::XtResource_Loader xt_loader (app);
 
   Control control (toplevel);
-
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       Client client (orb.in ());
@@ -43,10 +50,6 @@ Client::Client (CORBA::ORB_ptr orb)
 {
 }
 
-Client::~Client ()
-{
-}
-
 void
 Client::parse_args (int argc,
                     ACE_TCHAR *argv[])
@@ -54,7 +57,7 @@ Client::parse_args (int argc,
   ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -65,13 +68,13 @@ Client::parse_args (int argc,
       case '?':
       default:
         ACE_ERROR ((LM_ERROR,
-                    "usage:  %s "
-                    "-k <ior> "
-                    "\n",
+                    ACE_TEXT ("usage:  %s "
+                              "-k <ior> "
+                              "\n"),
                     argv [0]));
       }
 
-  CORBA::Object_var object =
+  CORBA::Object_var const object =
     this->orb_->string_to_object (ior);
 
   this->server_ =
@@ -85,7 +88,7 @@ Client::parse_args (int argc,
 }
 
 void
-Client::add_callback (Control &ctrl)
+Client::add_callback (Control const &ctrl)
 {
   XtPointer const client_data = static_cast<XtPointer> (this);
 

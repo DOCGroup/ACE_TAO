@@ -5,11 +5,6 @@
 #include "test_i.inl"
 #endif /* __ACE_INLINE__ */
 
-Database_i::~Database_i ()
-{
-  delete[] this->elements_;
-}
-
 void
 Database_i::set (Test::Index i,
                  Test::OctetSeq const &seq,
@@ -25,7 +20,6 @@ Database_i::set (Test::Index i,
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
   CORBA::ULong const len = seq.length ();
-  // CORBA::ULong max = seq.maximum ();
   ACE_Message_Block * const mb = seq.mb ();
   if (mb == nullptr)
     {
@@ -48,7 +42,7 @@ Database_i::get (Test::Index i)
     throw Test::OutOfRange (0, this->max_range_);
   }
 
-  Test::OctetSeq* copy {};
+  Test::OctetSeq *copy {};
   ACE_NEW_THROW_EX (copy,
                     Test::OctetSeq (this->elements_[i]),
                     CORBA::NO_MEMORY ());

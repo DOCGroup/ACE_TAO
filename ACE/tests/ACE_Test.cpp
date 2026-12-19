@@ -8,6 +8,7 @@
 
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdlib.h"
+#include <iterator>
 
 int
 log2_test ()
@@ -17,13 +18,16 @@ log2_test ()
   u_long result = 0;
   int error_count = 0;
 
-  for (size_t i = 0 ; i < sizeof (values) / sizeof (u_long) ; i++)
+  for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
       result = ACE::log2(values [i]);
       if (result != results [i])
         {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Log2 error: input %d, output %d, expected %d\n"), values [i], result, results [i]));
-          error_count++;
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Log2 error: input %Lu, output %Lu, expected %Lu\n"),
+                      values[i],
+                      result,
+                      results[i]));
+          ++error_count;
         }
     }
 
@@ -121,7 +125,7 @@ run_main (int, ACE_TCHAR *[])
 
   if ((result = ace_debug_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   ACE_END_TEST;

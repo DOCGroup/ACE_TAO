@@ -70,7 +70,11 @@ class SCTP_Fault_Detector : public Fault_Detector_T<
           SCTP_ConnectionDetectHandler >
 {
 public:
-    ~SCTP_Fault_Detector() override;
+    ~SCTP_Fault_Detector() override = default;
+    SCTP_Fault_Detector(SCTP_Fault_Detector const&) = delete;
+    SCTP_Fault_Detector(SCTP_Fault_Detector&&) = delete;
+    SCTP_Fault_Detector& operator=(SCTP_Fault_Detector const&) = delete;
+    SCTP_Fault_Detector& operator=(SCTP_Fault_Detector&&) = delete;
 private:
     int parse_conf(int argc, ACE_TCHAR** argv) override;
 };

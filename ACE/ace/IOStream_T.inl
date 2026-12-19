@@ -36,9 +36,7 @@ ACE_IOStream<STREAM>::eof () const
 }
 
 template <class STREAM> ACE_INLINE
-ACE_SOCK_Dgram_SC<STREAM>::ACE_SOCK_Dgram_SC ()
-{
-}
+ACE_SOCK_Dgram_SC<STREAM>::ACE_SOCK_Dgram_SC () = default;
 
 template <class STREAM> ACE_INLINE
 ACE_SOCK_Dgram_SC<STREAM>::ACE_SOCK_Dgram_SC (STREAM &source,
@@ -75,17 +73,22 @@ ACE_SOCK_Dgram_SC<STREAM>::recv (char *buf,
     {
       ACE_HANDLE handle = this->get_handle ();
       ACE_Handle_Set handle_set;
+      if (handle_set.set_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
 
-      handle_set.set_bit (handle);
+      int const select_width = handle_set.select_width ();
 
-      switch (ACE_OS::select (handle_set.select_width (),
-                              handle_set, // read_fds.
+      switch (ACE_OS::select (select_width,
+                              handle_set.fdset (), // read_fds.
                               nullptr,             // write_fds.
                               nullptr,             // exception_fds.
                               tv))
         {
         case 0:
           errno = ETIME;
+          [[fallthrough]];
         case -1:
           return -1;
         default:
@@ -96,11 +99,15 @@ ACE_SOCK_Dgram_SC<STREAM>::recv (char *buf,
   int rval = STREAM::recv (buf, len, peer_, flags);
 #if defined (ACE_WIN32)
   if (rval == SOCKET_ERROR)
-    if (::WSAGetLastError () == WSAEMSGSIZE)
-      if (ACE_BIT_ENABLED (flags, MSG_PEEK))
+    {
+      if (::WSAGetLastError () == WSAEMSGSIZE)
         {
-          rval = len;
+          if (ACE_BIT_ENABLED (flags, MSG_PEEK))
+            {
+              rval = len;
+            }
         }
+    }
 #endif /* ACE_WIN32 */
   return rval < len ? rval : len;
 }

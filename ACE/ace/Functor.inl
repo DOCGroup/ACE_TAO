@@ -1,3 +1,6 @@
+#include <cstring>
+#include <cwchar>
+
 /**
  *  @file Functor.inl
  *
@@ -18,7 +21,6 @@
  */
 
 #include "ace/ACE.h"
-#include <cstring>
 #include "ace/OS_NS_string.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -223,26 +225,26 @@ ACE_INLINE int
 ACE_Equal_To<const wchar_t *>::operator () (const wchar_t *lhs,
                                             const wchar_t *rhs) const
 {
-  return !ACE_OS::strcmp (lhs, rhs);
+  return !std::wcscmp (lhs, rhs);
 }
 
 ACE_INLINE int
 ACE_Equal_To<wchar_t *>::operator () (const wchar_t *lhs,
                                       const wchar_t *rhs) const
 {
-  return !ACE_OS::strcmp (lhs, rhs);
+  return !std::wcscmp (lhs, rhs);
 }
 
 ACE_INLINE int
 ACE_Less_Than<const wchar_t *>::operator () (const wchar_t *lhs, const wchar_t *rhs) const
 {
-  return (ACE_OS::strcmp (lhs, rhs) < 0) ? 1 : 0;
+  return (std::wcscmp (lhs, rhs) < 0) ? 1 : 0;
 }
 
 ACE_INLINE int
 ACE_Less_Than<wchar_t *>::operator () (const wchar_t *lhs, const wchar_t *rhs) const
 {
-  return (ACE_OS::strcmp (lhs, rhs) < 0) ? 1 : 0;
+  return (std::wcscmp (lhs, rhs) < 0) ? 1 : 0;
 }
 
 #endif  // ACE_HAS_WCHAR

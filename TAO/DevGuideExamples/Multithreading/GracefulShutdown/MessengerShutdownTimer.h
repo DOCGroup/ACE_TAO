@@ -7,15 +7,15 @@
 class MessengerShutdownTimer : public ACE_Event_Handler
 {
 public:
-  MessengerShutdownTimer (CORBA::ORB_ptr orb);
+  explicit MessengerShutdownTimer (CORBA::ORB_ptr orb);
   MessengerShutdownTimer (MessengerShutdownTimer const &) = delete;
   MessengerShutdownTimer (MessengerShutdownTimer &&) = delete;
   MessengerShutdownTimer &operator= (MessengerShutdownTimer const &) = delete;
   MessengerShutdownTimer &operator= (MessengerShutdownTimer &&) = delete;
 
   int handle_timeout (
-    const ACE_Time_Value & current_time,
-    const void * act) override;
+    ACE_Time_Value const &current_time,
+    void const *act) override;
 
 private:
   CORBA::ORB_var orb_;

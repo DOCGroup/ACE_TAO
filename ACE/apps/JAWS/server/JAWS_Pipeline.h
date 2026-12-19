@@ -25,7 +25,6 @@ public:
   JAWS_Pipeline (JAWS_Pipeline &&) = delete;
   JAWS_Pipeline &operator= (JAWS_Pipeline const &) = delete;
   JAWS_Pipeline &operator= (JAWS_Pipeline &&) = delete;
-  // ACE_Task hooks
 
   int open (void * = nullptr) override;
   int close (u_long = 0) override;

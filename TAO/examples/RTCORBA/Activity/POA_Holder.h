@@ -19,7 +19,7 @@
 class POA_Holder
 {
  public:
-  POA_Holder ();
+  POA_Holder () = default;
   POA_Holder (POA_Holder const &) = delete;
   POA_Holder (POA_Holder &&) = delete;
   POA_Holder &operator= (POA_Holder const &) = delete;
@@ -41,7 +41,7 @@ class POA_Holder
   /// @name POA creation options
   /// @{
   ACE_CString POA_name_;
-  RTCORBA::PriorityModel priority_model_;
+  RTCORBA::PriorityModel priority_model_ {RTCORBA::CLIENT_PROPAGATED};
   RTCORBA::Priority server_priority_ {};
   RTCORBA::ThreadpoolLanes lanes_;
   RTCORBA::PriorityBands bands_;

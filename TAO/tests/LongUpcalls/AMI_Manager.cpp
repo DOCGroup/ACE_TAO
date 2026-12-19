@@ -2,7 +2,7 @@
 #include "ace/OS_NS_unistd.h"
 
 static void
-validate_connection (Test::Controller_ptr controller)
+validate_connection (Test::Controller_ptr const controller)
 {
   try
     {
@@ -64,7 +64,7 @@ Worker::svc ()
   try
     {
       TAO_SYNCH_MUTEX mutex;
-      int pending_requests = 2;
+      int pending_requests {2};
       Test::AMI_ControllerHandler_var handler;
 
       {
@@ -74,13 +74,13 @@ Worker::svc ()
                                             &pending_requests),
                         -1);
 
-        CORBA::Object_var poa_object =
+        CORBA::Object_var const poa_object =
           this->orb_->resolve_initial_references ("RootPOA");
 
-        PortableServer::POA_var root_poa =
+        PortableServer::POA_var const root_poa =
           PortableServer::POA::_narrow (poa_object.in ());
 
-        PortableServer::ObjectId_var id =
+        PortableServer::ObjectId_var const id =
           root_poa->activate_object (handler_impl);
 
         CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
@@ -96,7 +96,7 @@ Worker::svc ()
 
       // ACE_DEBUG ((LM_DEBUG, "Worker start reported\n"));
 
-      ACE_Time_Value tv (0, 1000 * this->milliseconds_);
+      ACE_Time_Value const tv (0, 1000 * this->milliseconds_);
       ACE_OS::sleep (tv);
 
       this->controller_->sendc_worker_finished (handler.in ());
@@ -105,8 +105,8 @@ Worker::svc ()
 
       for (;;)
         {
-          ACE_Time_Value tv (0, 1000 * this->milliseconds_);
-          this->orb_->run (tv);
+          ACE_Time_Value run_timeout (0, 1000 * this->milliseconds_);
+          this->orb_->run (run_timeout);
 
           ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, mutex, -1);
           if (pending_requests == 0)

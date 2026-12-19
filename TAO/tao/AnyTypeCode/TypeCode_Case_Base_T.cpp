@@ -60,7 +60,7 @@ TAO::TypeCode::Case<StringType, TypeCodeType>::equivalent (
 
   if (!equivalent_members)
     {
-      return 0;
+      return false;
     }
 
   // Check case label.

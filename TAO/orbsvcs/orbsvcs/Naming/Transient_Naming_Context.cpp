@@ -4,6 +4,7 @@
  */
 
 #include <memory>
+#include <utility>
 #include "orbsvcs/Naming/Transient_Naming_Context.h"
 #include "orbsvcs/Naming/Bindings_Iterator_T.h"
 #include "ace/OS_NS_stdio.h"
@@ -92,8 +93,10 @@ TAO_Transient_Bindings_Map::shared_bind (char const *id,
   TAO_IntId old_entry;
 
   if (rebind == 0)
-    // Do a normal bind.
-    return this->map_.bind (new_name, new_entry);
+    {
+      // Do a normal bind.
+      return this->map_.bind (new_name, new_entry);
+    }
 
   else
     // Rebind.
@@ -150,12 +153,12 @@ TAO_Transient_Naming_Context::make_new_context (PortableServer::POA_ptr poa,
                     TAO_Naming_Context (context_impl),
                     CORBA::NO_MEMORY ());
 
+  // Transfer ownership to TAO_Naming_Context after it was constructed.
+  temp.release ();
+
   // Let <implementation> know about it's <interface>.
   context_impl->interface (context);
 
-  // Release unique pointer, and start using reference counting to
-  // control our servant.
-  temp.release ();
   PortableServer::ServantBase_var s = context;
 
   // Register the new context with the POA.
@@ -255,14 +258,14 @@ TAO_Transient_Naming_Context::list (CORBA::ULong how_many,
 
   ENTRY_DEF *hash_entry {};
 
-  for (CORBA::ULong i = 0; i < n; i++)
+  for (CORBA::ULong i {}; i < n; ++i)
     {
       hash_iter->next (hash_entry);
       hash_iter->advance ();
 
       if (ITER_SERVANT::populate_binding (hash_entry, bl[i]) == 0)
       {
-          throw CORBA::NO_MEMORY();
+        throw CORBA::NO_MEMORY();
       }
     }
 
@@ -278,12 +281,10 @@ TAO_Transient_Naming_Context::list (CORBA::ULong how_many,
     {
       // Create a BindingIterator for return.
       ACE_NEW_THROW_EX (bind_iter,
-                        ITER_SERVANT (this, hash_iter, this->poa_.in ()),
+                        ITER_SERVANT (this, std::move (temp), this->poa_.in ()),
                         CORBA::NO_MEMORY ());
 
-      // Release <hash_iter> from unique pointer, and start using
-      // reference counting to control our servant.
-      temp.release ();
+      // Start using reference counting to control our servant.
       PortableServer::ServantBase_var iter = bind_iter;
 
       // Increment reference count on this Naming Context, so it doesn't get

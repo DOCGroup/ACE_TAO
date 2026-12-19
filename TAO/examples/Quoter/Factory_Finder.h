@@ -13,6 +13,8 @@
 #include "tao/Utils/ORB_Manager.h"
 #include "Factory_Finder_i.h"
 
+#include <memory>
+
 #ifndef QUOTER_FACTORY_FINDER_H
 #define QUOTER_FACTORY_FINDER_H
 
@@ -24,7 +26,8 @@
 class Quoter_Factory_Finder_Server
 {
 public:
-  Quoter_Factory_Finder_Server ();
+  Quoter_Factory_Finder_Server () = default;
+
   ~Quoter_Factory_Finder_Server ();
   Quoter_Factory_Finder_Server (Quoter_Factory_Finder_Server const &) = delete;
   Quoter_Factory_Finder_Server &operator= (Quoter_Factory_Finder_Server const &) = delete;
@@ -41,11 +44,11 @@ public:
   u_int parse_args ();
 
 private:
-  /// instance of the ORB Manager
-  TAO_ORB_Manager orb_manager_;
+  /// Instance of the Quoter Factory Finder.
+  std::unique_ptr<Quoter_Factory_Finder_i> quoter_Factory_Finder_i_ptr_;
 
-  /// instance of the Quoter Factory Finder
-  Quoter_Factory_Finder_i *quoter_Factory_Finder_i_ptr_;
+  /// Instance of the ORB Manager.
+  TAO_ORB_Manager orb_manager_;
 
   /// reference to the Quoter naming context
   CosNaming::NamingContext_var quoterNamingContext_var_ {};
@@ -53,11 +56,11 @@ private:
   /// Number of application arguments remaining after ORB_init.
   int argc_ {};
 
-  /// commandline arguments.
-  ACE_TCHAR **argv_;
+  /// Pointer-array copy made after ORB_init removes its own options.
+  std::unique_ptr<ACE_TCHAR *[]> argv_;
 
   /// debug level (0 = quiet, 1 = default, informative, 2+ = noisy);
-  int debug_level_;
+  int debug_level_ {1};
 };
 
 #endif /* QUOTER_FACTORY_FINDER_H */

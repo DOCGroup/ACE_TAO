@@ -15,7 +15,10 @@ class Peer_Handler_i : public POA_AMI_PeerHandler
 {
 public:
   /// The peer
-  Peer_Handler_i (Peer_i *peer);
+  explicit Peer_Handler_i (Peer_i *peer);
+
+  ~Peer_Handler_i () override = default;
+
   Peer_Handler_i (Peer_Handler_i const &) = delete;
   Peer_Handler_i &operator= (Peer_Handler_i const &) = delete;
   Peer_Handler_i (Peer_Handler_i &&) = delete;
@@ -25,9 +28,9 @@ public:
 
   void request_excep (::Messaging::ExceptionHolder *excep_holder) override;
 
-  virtual void start ();
+  void start ();
 
-  virtual void shutdown ();
+  void shutdown ();
 
 private:
   /// The real implementation
@@ -38,7 +41,9 @@ class Peer_i : public POA_Peer
 {
 public:
   Peer_i ();
-  ~Peer_i () override;
+
+  ~Peer_i () override = default;
+
   Peer_i (Peer_i const &) = delete;
   Peer_i &operator= (Peer_i const &) = delete;
   Peer_i (Peer_i &&) = delete;

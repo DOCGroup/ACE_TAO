@@ -6,19 +6,19 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 template <class X, class ACE_LOCK> inline long
 ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::count () const
 {
-  return this->ref_count_.value();
+  return this->ref_count_.load ();
 }
 
 template <class X, class ACE_LOCK> inline long
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::count () const
 {
-  return this->rep_->count ();
+  return this->rep_ == nullptr ? 0 : this->rep_->count ();
 }
 
 template <class X, class ACE_LOCK> inline bool
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::null () const
 {
-  return (this->rep_ == nullptr || this->rep_->get () == 0);
+  return this->rep_ == nullptr || this->rep_->get () == nullptr;
 }
 
 template <class X, class ACE_LOCK> inline ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK> *
@@ -40,11 +40,11 @@ ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::create (X *p)
     {
       throw std::bad_alloc ();
     }
-   return temp;
+  return temp;
 }
 
 template <class X, class ACE_LOCK> inline ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK> *
-ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::attach (ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>*& rep)
+ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::attach (ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK> *rep)
 {
   if (rep == nullptr)
     {
@@ -78,9 +78,7 @@ ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::ACE_Refcounted_Auto_Ptr_Rep (X *p)
 }
 
 template <class X, class ACE_LOCK> inline
-ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::~ACE_Refcounted_Auto_Ptr_Rep ()
-{
-}
+ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::~ACE_Refcounted_Auto_Ptr_Rep () = default;
 
 template <class X, class ACE_LOCK> inline X *
 ACE_Refcounted_Auto_Ptr_Rep<X, ACE_LOCK>::get () const
@@ -96,7 +94,7 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::ACE_Refcounted_Auto_Ptr (X *p)
 
 template <class X, class ACE_LOCK> inline
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::ACE_Refcounted_Auto_Ptr (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &r)
-  : rep_ (AUTO_REFCOUNTED_PTR_REP::attach (const_cast<ACE_Refcounted_Auto_Ptr &> (r).rep_))
+  : rep_ (AUTO_REFCOUNTED_PTR_REP::attach (r.rep_))
 {
 }
 
@@ -115,32 +113,31 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator!= (ACE_Refcounted_Auto_Ptr<X, ACE
 template <class X, class ACE_LOCK> inline X *
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator-> () const
 {
-    return this->rep_->get();
+  return this->get ();
 }
 
 template<class X, class ACE_LOCK> inline X &
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator *() const
 {
-  return *this->rep_->get ();
+  return *this->get ();
 }
 
 template<class X, class ACE_LOCK> inline bool
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator !() const
 {
-  return this->rep_->get () == 0;
+  return this->null ();
 }
 
 template<class X, class ACE_LOCK> inline
-ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator unspecified_bool_type () const
+ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator bool () const
 {
-  return this->rep_->get () != 0 ? unspecified_bool : 0;
+  return !this->null ();
 }
 
 template <class X, class ACE_LOCK> inline X *
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::get () const
 {
-  // We return the ACE_Future_rep.
-  return this->rep_->get ();
+  return this->rep_ == nullptr ? nullptr : this->rep_->get ();
 }
 
 template<class X, class ACE_LOCK> inline X *
@@ -163,7 +160,8 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::reset (X *p)
     }
 
   AUTO_REFCOUNTED_PTR_REP *old_rep = this->rep_;
-  if ((this->rep_ = AUTO_REFCOUNTED_PTR_REP::create (p)) != 0)
+  this->rep_ = AUTO_REFCOUNTED_PTR_REP::create (p);
+  if (this->rep_ != nullptr)
     {
       AUTO_REFCOUNTED_PTR_REP::detach (old_rep);
     }
@@ -181,8 +179,7 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator = (ACE_Refcounted_Auto_Ptr<X, ACE
   AUTO_REFCOUNTED_PTR_REP *old_rep = this->rep_;
   if (rhs.rep_ != nullptr)
     {
-      this->rep_ = AUTO_REFCOUNTED_PTR_REP::attach
-        (const_cast<ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>& > (rhs).rep_);
+      this->rep_ = AUTO_REFCOUNTED_PTR_REP::attach (rhs.rep_);
       if (this->rep_ != nullptr)
         {
           AUTO_REFCOUNTED_PTR_REP::detach (old_rep);

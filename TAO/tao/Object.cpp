@@ -7,7 +7,6 @@
 // ORB:         CORBA::Object operations
 
 #include "tao/Object.h"
-#include <cstring>
 #include "tao/Stub.h"
 #include "tao/Profile.h"
 #include "tao/ORB_Core.h"
@@ -22,8 +21,11 @@
 #include "tao/PolicyC.h"
 
 #include "ace/Dynamic_Service.h"
-#include "ace/OS_NS_string.h"
 #include "ace/CORBA_macros.h"
+
+#include <cstring>
+#include <memory>
+#include <new>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Object.inl"
@@ -133,7 +135,7 @@ CORBA::Object::marshal (TAO_OutputCDR &cdr)
 }
 
 /*static*/ CORBA::Boolean
-CORBA::Object::marshal (const CORBA::Object_ptr x, TAO_OutputCDR &cdr)
+CORBA::Object::marshal (CORBA::Object_ptr x, TAO_OutputCDR &cdr)
 {
   if (x == nullptr)
     {
@@ -151,7 +153,7 @@ CORBA::Object::marshal (const CORBA::Object_ptr x, TAO_OutputCDR &cdr)
 
 /*static*/ std::ostream &
 CORBA::Object::_tao_stream (std::ostream &strm,
-                            const CORBA::Object_ptr _tao_objref)
+                            CORBA::Object_ptr _tao_objref)
 {
   return _tao_objref->_tao_stream_v (strm);
 }
@@ -218,8 +220,8 @@ CORBA::Object::_is_a (char const *type_id)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
-                      type_id));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
+                         type_id));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -390,8 +392,8 @@ CORBA::Object::_create_request (CORBA::Context_ptr ctx,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
-                      operation));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
+                         operation));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -436,8 +438,8 @@ CORBA::Object::_create_request (CORBA::Context_ptr ctx,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
-                      operation));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
+                         operation));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -481,8 +483,8 @@ CORBA::Object::_request (char const *operation)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
-                      operation));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
+                         operation));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -558,7 +560,7 @@ CORBA::Object::_get_policy (CORBA::PolicyType type)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -579,7 +581,7 @@ CORBA::Object::_get_cached_policy (TAO_Cached_Policy_Type type)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -596,7 +598,7 @@ CORBA::Object::_set_policy_overrides (CORBA::PolicyList const &policies, CORBA::
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -643,7 +645,7 @@ CORBA::Object::_get_policy_overrides (CORBA::PolicyTypeSeq const &types)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -666,7 +668,7 @@ CORBA::Object::_validate_connection (
   // with the non-collocated case.
   if (this->_is_collocated ())
   {
-      return !(this->proxy_broker ()->_non_existent (this));
+    return !(this->proxy_broker ()->_non_existent (this));
   }
 
   TAO::LocateRequest_Invocation_Adapter tao_call (this);
@@ -707,7 +709,7 @@ CORBA::Object::_get_orb ()
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                             ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
             }
 
           throw ::CORBA::NO_IMPLEMENT ();
@@ -801,9 +803,9 @@ CORBA::Object::tao_object_initialize (CORBA::Object *obj)
       TAO_Connector_Registry *connector_registry =
         orb_core->connector_registry ();
 
-      for (CORBA::ULong i = 0; i != profile_count; ++i)
+      for (CORBA::ULong i {}; i != profile_count; ++i)
         {
-          IOP::TaggedProfile &tpfile = obj->ior_->profiles[i];
+          IOP::TaggedProfile const &tpfile = obj->ior_->profiles[i];
 
           // NOTE: This is a place for optimizations. Here we have an
           // 2 allocations and 2 copies. Future optimizations should
@@ -948,7 +950,7 @@ operator>> (TAO_InputCDR& cdr, CORBA::Object*& x)
           TAO_Connector_Registry *connector_registry =
             orb_core2->connector_registry ();
 
-          for (CORBA::ULong i = 0; i != profile_count && cdr.good_bit (); ++i)
+          for (CORBA::ULong i {}; i != profile_count && cdr.good_bit (); ++i)
             {
               TAO_Profile *pfile = connector_registry->create_profile (cdr);
               if (pfile != nullptr)
@@ -1004,29 +1006,25 @@ operator>> (TAO_InputCDR& cdr, CORBA::Object*& x)
   else
     {
       // Lazy strategy!
-      IOP::IOR *ior = nullptr;
-
-      ACE_NEW_RETURN (ior,
-                      IOP::IOR (),
-                      false);
+      std::unique_ptr<IOP::IOR> ior {new (std::nothrow) IOP::IOR};
+      if (!ior)
+        {
+          return false;
+        }
 
       if (!(cdr >> *ior))
         {
-          // Can't extract the IOR, so delete the already allocated
-          // ior to not have a memory leak
-          delete ior;
           return false;
         }
 
-      x = new (std::nothrow) CORBA::Object (ior, orb_core);
+      x = new (std::nothrow) CORBA::Object (ior.get (), orb_core);
 
       if (!x)
         {
-          // Can't allocate a CORBA Object so delete first the
-          // memory we already allocated before we return
-          delete ior;
           return false;
         }
+
+      (void) ior.release ();
     }
 
   return cdr.good_bit ();
@@ -1074,13 +1072,13 @@ namespace TAO
   }
 
   CORBA::Boolean
-  Objref_Traits<CORBA::Object>::marshal (const CORBA::Object_ptr p,
+  Objref_Traits<CORBA::Object>::marshal (CORBA::Object_ptr p,
                                          TAO_OutputCDR & cdr)
   {
     return ::CORBA::Object::marshal (p, cdr);
   }
 } // close TAO namespace
 
-TAO::Object_Proxy_Broker * (*_TAO_Object_Proxy_Broker_Factory_function_pointer) () = nullptr;
+TAO::Object_Proxy_Broker * (*_TAO_Object_Proxy_Broker_Factory_function_pointer) () {};
 
 TAO_END_VERSIONED_NAMESPACE_DECL

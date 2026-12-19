@@ -63,9 +63,12 @@ namespace CORBA
 
     Any () = default;
     Any (Any const &);
+    Any (Any &&) noexcept;
+
     ~Any ();
 
     Any &operator= (Any const &);
+    Any &operator= (Any &&) noexcept;
     TAO::Any_Impl *impl () const;
 
     /// Used in our destruction if we ourselves are stored in an Any.
@@ -182,6 +185,7 @@ namespace CORBA
     Any_var ();
     Any_var (Any *a);
     Any_var (Any_var const &);
+    Any_var (Any_var &&) noexcept;
     ~Any_var ();
 
     Any_var &operator= (Any *);
@@ -193,15 +197,16 @@ namespace CORBA
      * unmodified.
      */
     Any_var &operator= (Any_var const &);
+    Any_var &operator= (Any_var &&) noexcept;
 
     /// Arrow operator (smart pointer).
     Any *operator-> ();
 
     /// Cast.
-    operator Any const *() const;
+    operator CORBA::Any const *() const;
 
     /// Cast.
-    operator Any *&();
+    operator CORBA::Any *&();
 
     /// For in Any parameter.
     Any const &in () const;
@@ -236,7 +241,8 @@ namespace CORBA
     Any_out () = delete;
     Any_out (Any *&);
     Any_out (Any_var &);
-    Any_out (Any_out const &);
+    Any_out (Any_out const &) = default;
+    Any_out (Any_out &&) = default;
 
     /// Assignment from a Any_out.
     Any_out &operator= (Any_out const &s);
@@ -245,7 +251,7 @@ namespace CORBA
     Any_out &operator= (Any *);
 
     /// Cast.
-    operator Any *&();
+    operator CORBA::Any *&();
 
     /// Return underlying instance.
     Any *& ptr ();

@@ -7,26 +7,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_UTO::TAO_UTO (TimeBase::TimeT time,
                   TimeBase::InaccuracyT inaccuracy,
                   TimeBase::TdfT tdf)
+  : attr_utc_time_ {time,
+                    static_cast<CORBA::ULong> (ACE_U64_TO_U32 (inaccuracy)),
+                    static_cast<CORBA::UShort> ((inaccuracy >> 32U) & 0xFFFF),
+                    tdf}
 {
-  this->attr_utc_time_.time = time;
-
-  // Extract the lower 32 bits in the inacclo.
-  this->attr_utc_time_.inacclo = (CORBA::ULong) ACE_U64_TO_U32 (inaccuracy);
-
-  // Extract the lower 16 bits of the remaining bits. 'And'ing with 0xFFFF
-  // is only a sanity check.
-
-  this->attr_utc_time_.inacchi =
-    static_cast<CORBA::UShort> ((inaccuracy >> 32U) & 0xFFFF);
-
-  this->attr_utc_time_.tdf = tdf;
 }
 
-TAO_UTO::~TAO_UTO ()
-= default;
-
-// Get Method for the readonly attribute time.
-
+/// Returns the readonly time attribute.
 TimeBase::TimeT
 TAO_UTO::time ()
 {
@@ -74,10 +62,10 @@ TAO_UTO::compare_time (CosTime::ComparisonType comparison_type,
 {
   TimeBase::TimeT const uto_time = uto->time ();
 
-  TimeBase::InaccuracyT this_inaccuracy =
+  TimeBase::InaccuracyT const this_inaccuracy =
     this->inaccuracy ();
 
-  TimeBase::InaccuracyT uto_inaccuracy =
+  TimeBase::InaccuracyT const uto_inaccuracy =
     uto->inaccuracy ();
 
   if (comparison_type == CosTime::MidC)
@@ -131,6 +119,7 @@ CosTime::TIO_ptr
 TAO_UTO::time_to_interval (CosTime::UTO_ptr uto)
 {
   TAO_TIO * tio {};
+  PortableServer::ServantBase_var xfer;
 
   try
     {
@@ -150,6 +139,7 @@ TAO_UTO::time_to_interval (CosTime::UTO_ptr uto)
                                      uto_time),
                             CORBA::NO_MEMORY ());
         }
+      xfer = tio;
     }
   catch (CORBA::Exception const & ex)
     {
@@ -165,22 +155,24 @@ CosTime::TIO_ptr
 TAO_UTO::interval ()
 {
   TAO_TIO * tio {};
+  PortableServer::ServantBase_var xfer;
 
   try
     {
-      TimeBase::TimeT this_inaccuracy =
+      TimeBase::TimeT const this_inaccuracy =
           this->inaccuracy ();
 
-      TimeBase::TimeT lower =
+      TimeBase::TimeT const lower =
         this->time () - this_inaccuracy;
 
-      TimeBase::TimeT upper =
+      TimeBase::TimeT const upper =
         this->time () + this_inaccuracy;
 
       ACE_NEW_THROW_EX (tio,
                         TAO_TIO (lower,
                                  upper),
                         CORBA::NO_MEMORY ());
+      xfer = tio;
     }
   catch (CORBA::Exception const & ex)
     {

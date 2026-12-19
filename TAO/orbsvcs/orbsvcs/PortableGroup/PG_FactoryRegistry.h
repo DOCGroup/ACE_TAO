@@ -53,7 +53,8 @@ namespace TAO
       ACE_CString type_id_;
       PortableGroup::FactoryInfos infos_;
 
-      RoleInfo(size_t estimated_number_entries = 5);
+      explicit RoleInfo (size_t estimated_number_entries = 5);
+
       RoleInfo (RoleInfo const &) = delete;
       RoleInfo (RoleInfo &&) = delete;
       RoleInfo & operator= (RoleInfo const &) = delete;
@@ -65,13 +66,16 @@ namespace TAO
     using RegistryType_Iterator = ACE_Hash_Map_Iterator<ACE_CString, RoleInfo *, MapMutex>;
 
   public:
-    PG_FactoryRegistry (char const * name = "FactoryRegistry");
+    explicit PG_FactoryRegistry (char const * name = "FactoryRegistry");
+
     ~PG_FactoryRegistry () override;
     PG_FactoryRegistry (PG_FactoryRegistry const &) = delete;
     PG_FactoryRegistry (PG_FactoryRegistry &&) = delete;
     PG_FactoryRegistry & operator= (PG_FactoryRegistry const &) = delete;
     PG_FactoryRegistry & operator= (PG_FactoryRegistry &&) = delete;
 
+    /// @name Non-CORBA interface
+    /// @{
     /**
      * Parse command line arguments.
      * @param argc traditional C argc
@@ -120,9 +124,9 @@ namespace TAO
     /// Override the servant base reference-counting method.
     void _remove_ref () override;
 
-    //////////////////
-    // CORBA interface
-    // See IDL for documentation
+    /// @name CORBA interface
+    /// See IDL for documentation.
+    /// @{
 
     void register_factory (
         char const *role,
@@ -131,24 +135,26 @@ namespace TAO
 
     void unregister_factory (char const *role, PortableGroup::Location const &location) override;
 
-    void unregister_factory_by_role (char const * role) override;
-
+    void unregister_factory_by_role (char const *role) override;
 
     void unregister_factory_by_location (PortableGroup::Location const &location) override;
 
     ::PortableGroup::FactoryInfos * list_factories_by_role (char const *role, CORBA::String_out type_id) override;
 
     ::PortableGroup::FactoryInfos * list_factories_by_location (PortableGroup::Location const &location) override;
+    /// @}
 
   private:
+    /// @name Implementation methods
+    /// @{
     /**
      * Write this factory's IOR to a file
      */
     int write_ior_file (ACE_TCHAR const *outputFile, char const *ior);
+    /// @}
 
-    ///////////////
-    // Data Members
-  private:
+    /// @name Data members
+    /// @{
     /**
      * A human-readable string to distinguish this from other Notifiers.
      */
@@ -196,16 +202,18 @@ namespace TAO
     /**
      * Quit on idle flag.
      */
-    int quit_on_idle_;
+    bool quit_on_idle_ {};
 
     /**
      * State of the quit process
      */
-    enum {LIVE, DEACTIVATED, GONE} quit_state_;
+    enum class Quit_State { live, deactivated, gone };
+    Quit_State quit_state_ {Quit_State::live};
 
     int linger_ {};
 
     RegistryType registry_;
+    /// @}
   };
 } // namespace TAO
 

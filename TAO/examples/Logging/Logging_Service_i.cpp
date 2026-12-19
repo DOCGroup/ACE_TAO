@@ -1,12 +1,7 @@
 #include "Logging_Service_i.h"
 #include "tao/debug.h"
-#include <memory>
 
-Logger_Server::Logger_Server ()
-  :service_name_ (ACE_TEXT("LoggingService"))
-{
-  // Do nothing
-}
+#include <memory>
 
 int
 Logger_Server::parse_args ()
@@ -15,24 +10,26 @@ Logger_Server::parse_args ()
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'd':  // debug flag.
-        TAO_debug_level++;
-        break;
-      case 'n':  // Set factory name to cmnd line arg
-        service_name_ = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           " [-n service-name]"
-                           "\n",
-                           argv_ [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'd':  // debug flag.
+          ++TAO_debug_level;
+          break;
+        case 'n':  // Set factory name to cmnd line arg
+          service_name_ = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s"
+                             " [-d]"
+                             " [-n service-name]"
+                             "\n",
+                             argv_ [0]),
+                            -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -53,10 +50,9 @@ Logger_Server::init (int argc,
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
-                         "init_child_poa"),
+                         ACE_TEXT ("init_child_poa")),
                         -1);
     }
-
 
   this->orb_manager_.activate_poa_manager ();
 
@@ -65,7 +61,7 @@ Logger_Server::init (int argc,
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
-                         "parse_args"),
+                         ACE_TEXT ("parse_args")),
                         -1);
     }
 
@@ -73,24 +69,25 @@ Logger_Server::init (int argc,
   CORBA::String_var str =
     this->orb_manager_.activate_under_child_poa ("logger_factory",
                                                  std::addressof (this->factory_impl_));
-    if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "The IOR is: <%s>\n",
-                str.in ()));
+  if (TAO_debug_level > 0)
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "The IOR is: <%C>\n",
+                  str.in ()));
+    }
 
-    // Initialize the naming service
-    int const ret = this->init_naming_service ();
-    if (ret != 0)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
+  // Initialize the naming service
+  int const ret = this->init_naming_service ();
+  if (ret != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
-                         "init_naming_service"),
+                         ACE_TEXT ("init_naming_service")),
                         -1);
-      }
-  else
-    return 0;
-}
+    }
 
+  return 0;
+}
 
 // Initialisation of Naming Service and register IDL_Logger Context
 // and logger_factory object.
@@ -131,9 +128,4 @@ Logger_Server::run ()
                         -1);
     }
   return 0;
-}
-
-Logger_Server::~Logger_Server ()
-{
-  // Do nothing
 }

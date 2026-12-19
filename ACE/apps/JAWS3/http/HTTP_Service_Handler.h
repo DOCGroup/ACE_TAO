@@ -5,6 +5,7 @@
 #include "ace/Acceptor.h"
 #include "ace/Svc_Handler.h"
 #include "ace/SOCK_Acceptor.h"
+#include "ace/svc_export.h"
 
 #include "jaws3/Protocol_Handler.h"
 
@@ -38,6 +39,12 @@ class ACE_Svc_Export JAWS_HTTP_Acceptor
   : public ACE_Acceptor<JAWS_HTTP_Service_Handler, ACE_SOCK_ACCEPTOR>
 {
 public:
+  JAWS_HTTP_Acceptor () = default;
+  JAWS_HTTP_Acceptor (JAWS_HTTP_Acceptor const &) = delete;
+  JAWS_HTTP_Acceptor (JAWS_HTTP_Acceptor &&) = delete;
+  JAWS_HTTP_Acceptor &operator= (JAWS_HTTP_Acceptor const &) = delete;
+  JAWS_HTTP_Acceptor &operator= (JAWS_HTTP_Acceptor &&) = delete;
+
   int init (int argc, ACE_TCHAR *argv[]) override;
 };
 

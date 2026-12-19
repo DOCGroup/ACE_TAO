@@ -1,5 +1,6 @@
-//
+#include <cstring>
 #include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE_Utils
@@ -17,23 +18,14 @@ namespace ACE_Utils
   }
 
   ACE_INLINE
-  UUID::UUID ()
-  {
-    this->init ();
-  }
+  UUID::UUID () = default;
 
   ACE_INLINE
   UUID::UUID (UUID const &right)
-    : thr_id_ (right.thr_id_),
+    : uuid_ (right.uuid_),
+      thr_id_ (right.thr_id_),
       pid_ (right.pid_)
   {
-    ACE_OS::memcpy (std::addressof (this->uuid_), std::addressof (right.uuid_), BINARY_SIZE);
-  }
-
-  ACE_INLINE void
-  UUID::init ()
-  {
-    ACE_OS::memset (std::addressof (this->uuid_), 0, BINARY_SIZE);
   }
 
   ACE_INLINE unsigned long
@@ -118,9 +110,7 @@ namespace ACE_Utils
   ACE_INLINE void
   UUID::node (UUID_Node const & node)
   {
-    ACE_OS::memcpy (std::addressof (this->uuid_.node_),
-                    node.node_ID (),
-                    UUID_Node::NODE_ID_SIZE);
+    this->uuid_.node_ = node;
   }
 
   ACE_INLINE ACE_CString*
@@ -158,25 +148,19 @@ namespace ACE_Utils
   ACE_INLINE bool
   UUID::operator == (UUID const &right) const
   {
-    return 0 == ACE_OS::memcmp (std::addressof (this->uuid_), std::addressof (right.uuid_), BINARY_SIZE);
+    return 0 == std::memcmp (std::addressof (this->uuid_), std::addressof (right.uuid_), BINARY_SIZE);
   }
 
   ACE_INLINE bool
   UUID::operator != (UUID const &right) const
   {
-    return 0 != ACE_OS::memcmp (std::addressof (this->uuid_), std::addressof (right.uuid_), BINARY_SIZE);
+    return !(*this == right);
   }
 
   ACE_INLINE bool
   UUID_Node::operator == (UUID_Node const& rt) const
   {
-    for (size_t i = 0; i < NODE_ID_SIZE; ++i)
-      if (node_ID_ [i] != rt.node_ID_ [i])
-        {
-          return false;
-        }
-
-    return true;
+    return std::memcmp (this->node_ID_, rt.node_ID_, sizeof this->node_ID_) == 0;
   }
 
   ACE_INLINE bool
@@ -185,16 +169,6 @@ namespace ACE_Utils
     return !(*this == right);
   }
 
-//  ACE_INLINE bool
-//  UUID_node::operator < (const UUID_node& rt) const
-//  {
-//    UUID_node right = rt;
-//    for (size_t i = 0; i < NODE_ID_SIZE; ++i)
-//      if (nodeID_ [i] < right.nodeID ()[i])
-//      return true;
-//
-//    return false;
-//  }
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

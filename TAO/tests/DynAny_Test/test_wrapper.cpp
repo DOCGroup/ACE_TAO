@@ -11,22 +11,10 @@
 #include "ace/Log_Msg.h"
 
 template <class T>
-Test_Wrapper<T>::Test_Wrapper (T* t)
-  : test_object_ (t)
-{
-}
-
-template <class T>
-Test_Wrapper<T>::~Test_Wrapper ()
-{
-  delete this->test_object_;
-}
-
-template <class T>
 int
 Test_Wrapper<T>::run_test ()
 {
-  char const* const test_name = this->test_object_->test_name ();
+  char const *const test_name = this->test_object_->test_name ();
 
   ACE_DEBUG ((LM_DEBUG,
               "********************* %C *******************\n\n",

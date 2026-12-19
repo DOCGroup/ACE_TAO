@@ -16,7 +16,7 @@ class ThreadTest
     int run(bool doubleLock);
 
  private:
-    static void * workerThreadWrapper(void *);
+    static ACE_THR_FUNC_RETURN workerThreadWrapper(void *);
     void workerThread();
     ACE_Recursive_Thread_Mutex m_mutex;
     ACE_Condition_Recursive_Thread_Mutex m_startedCondition;
@@ -46,7 +46,7 @@ ThreadTest::run(bool doubleLock)
   m_mutex.acquire();
 
   // Start worker thread
-  int const rval = ACE_Thread::spawn((ACE_THR_FUNC) workerThreadWrapper, this,
+  int const rval = ACE_Thread::spawn(workerThreadWrapper, this,
      THR_JOINABLE | THR_NEW_LWP, &m_workerThreadId, &m_workerThreadHandle,
      ACE_DEFAULT_THREAD_PRIORITY);
 
@@ -84,11 +84,11 @@ ThreadTest::run(bool doubleLock)
   return 0;
 }
 
-void* ThreadTest::workerThreadWrapper(void *data)
+ACE_THR_FUNC_RETURN ThreadTest::workerThreadWrapper(void *data)
 {
    ThreadTest *thisPtr = reinterpret_cast<ThreadTest *>(data);
    thisPtr->workerThread();
-   return nullptr;
+   return ACE_THR_FUNC_RETURN_NULL;
 }
 
 void ThreadTest::workerThread()

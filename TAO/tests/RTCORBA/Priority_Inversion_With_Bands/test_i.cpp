@@ -2,6 +2,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/RTCORBA/Thread_Pool.h"
 #include "ace/Countdown_Time.h"
+
 #include <memory>
 
 test_i::test_i (CORBA::ORB_ptr orb,
@@ -11,43 +12,33 @@ test_i::test_i (CORBA::ORB_ptr orb,
   : orb_ (CORBA::ORB::_duplicate (orb)),
     poa_ (PortableServer::POA::_duplicate (poa)),
     low_priority_ (low_priority),
-    high_priority_ (high_priority),
-    rt_current_ (),
-    work_iterations_in_one_sec_ (0),
-    prime_number_ (9619),
-    current_iteration_ (0),
-    total_iterations_ (0)
+    high_priority_ (high_priority)
 {
-  try
-    {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RTCurrent");
+  CORBA::Object_var const object =
+    this->orb_->resolve_initial_references ("RTCurrent");
 
   this->rt_current_ =
     RTCORBA::Current::_narrow (object.in ());
 
-      this->work_iterations_in_one_sec_ =
-        this->estimate_iterations ();
-    }
-  catch (const CORBA::Exception&)
-    {
-      throw;
-    }
+  this->work_iterations_in_one_sec_ =
+    this->estimate_iterations ();
 }
 
 void
 test_i::method (CORBA::ULong work, char const *iteration)
 {
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources * const tss = this->orb_->orb_core ()->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources * const tss =
+    this->orb_->orb_core ()->get_tss_resources ();
 
   /// Get the lane attribute in TSS.
-  TAO_Thread_Lane * const lane = static_cast<TAO_Thread_Lane *> (tss->lane_);
+  TAO_Thread_Lane * const lane =
+    static_cast<TAO_Thread_Lane *> (tss->lane_);
 
-  RTCORBA::Priority current_priority =
+  RTCORBA::Priority const current_priority =
     this->rt_current_->the_priority ();
 
-  char const *priority_string = 0;
+  char const *priority_string {"unknown"};
   if (current_priority == this->low_priority_)
     {
       priority_string = "low";
@@ -61,7 +52,7 @@ test_i::method (CORBA::ULong work, char const *iteration)
       ACE_ERROR ((LM_ERROR, "ERROR: %d != %d and %d != %d\n",
                             current_priority, this->low_priority_,
                             current_priority, this->high_priority_));
-      ACE_ASSERT (0);
+      ACE_ASSERT (false);
     }
 
   ACE_DEBUG ((LM_DEBUG,

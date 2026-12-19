@@ -8,10 +8,6 @@ TAO::Security::EstablishTrustPolicy::EstablishTrustPolicy (::Security::Establish
 {
 }
 
-TAO::Security::EstablishTrustPolicy::~EstablishTrustPolicy ()
-{
-}
-
 CORBA::PolicyType
 TAO::Security::EstablishTrustPolicy::policy_type ()
 {

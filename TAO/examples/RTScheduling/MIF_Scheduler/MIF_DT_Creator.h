@@ -3,6 +3,7 @@
 
 #include "../DT_Creator.h"
 #include "mif_dt_creator_export.h"
+#include <memory>
 
 class MIF_DT_Creator: public DT_Creator
 {
@@ -12,12 +13,12 @@ public:
   CORBA::Policy_ptr sched_param (int importance) override;
 
   //virtual Task* task ();
-  Thread_Task* create_thr_task (int importance,
-                                time_t start_time,
-                                int load,
-                                int iter,
-                                int dist,
-                                char *job_name) override;
+  std::unique_ptr<Thread_Task> create_thr_task (int importance,
+                                        time_t start_time,
+                                        int load,
+                                        int iter,
+                                        int dist,
+                                        char *job_name) override;
 
   void yield (time_t suspend_time,
               Thread_Task* task) override;

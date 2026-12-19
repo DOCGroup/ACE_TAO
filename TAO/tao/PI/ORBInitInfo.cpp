@@ -20,8 +20,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_ORBInitInfo::~TAO_ORBInitInfo () = default;
-
 // Traits specializations for TAO_ORBInitInfo.
 
 TAO_ORBInitInfo_ptr
@@ -55,7 +53,6 @@ TAO_ORBInitInfo::TAO_ORBInitInfo (TAO_ORB_Core *orb_core,
   : orb_core_ (orb_core),
     argc_ (argc),
     argv_ (argv),
-    codec_factory_ (),
     slot_count_ (slotid)
 {
 }
@@ -82,7 +79,7 @@ TAO_ORBInitInfo::arguments ()
   // Copy the argument vector to the string sequence.
 
   args->length (this->argc_);   // Not a problem if argc is zero.
-  for (int i = 0; i < this->argc_; ++i)
+  for (int i {}; i < this->argc_; ++i)
     {
       (*args)[i] = CORBA::string_dup (this->argv_[i]);
     }
@@ -122,7 +119,7 @@ TAO_ORBInitInfo::codec_factory ()
 
       if (loader != nullptr)
         {
-          CORBA::Object_var cf =
+          CORBA::Object_var const cf =
             loader->create_object (this->orb_core_->orb (), 0, nullptr);
 
           this->codec_factory_ = IOP::CodecFactory::_narrow (cf.in ());

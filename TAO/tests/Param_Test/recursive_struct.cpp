@@ -13,16 +13,8 @@ CORBA::ULong const MAX_SEQ_LENGTH = 3;
 //               Test_Recursive_Struct
 
 Test_Recursive_Struct::Test_Recursive_Struct ()
-  : opname_ (CORBA::string_dup ("test_recursive_struct"))
+  : opname_ ("test_recursive_struct")
 {
-}
-
-Test_Recursive_Struct::~Test_Recursive_Struct ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
 }
 
 char const *
@@ -126,7 +118,7 @@ Test_Recursive_Struct::check_validity ()
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of inout arg\n"));
 
-      return 0;
+      return false;
     }
 
   if (this->deep_check (this->in_, this->out_.in ()) == 0)
@@ -134,7 +126,7 @@ Test_Recursive_Struct::check_validity ()
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of out arg\n"));
 
-      return 0;
+      return false;
     }
 
   if (this->deep_check (this->in_, this->ret_.in ()) == 0)
@@ -142,11 +134,11 @@ Test_Recursive_Struct::check_validity ()
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of ret value\n"));
 
-      return 0;
+      return false;
     }
 
   // If we get this far, all is correct.
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -178,12 +170,12 @@ Test_Recursive_Struct::deep_init (Param_Test::Recursive_Struct &rs,
   else
     {
       // Generate a sequence length.
-      CORBA::ULong len = (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
+      CORBA::ULong const len = (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
 
       rs.children.length (len);
 
       // We recurse for each element of the member sequence.
-      for (CORBA::ULong i = 0; i < len; i++)
+      for (CORBA::ULong i = 0; i < len; ++i)
         {
           this->deep_init (rs.children[i],
                            gen,
@@ -203,7 +195,7 @@ Test_Recursive_Struct::deep_check (const Param_Test::Recursive_Struct &in_struct
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of CORBA::Long struct members\n"));
 
-      return 0;
+      return false;
     }
 
   // Do the sequence lengths match?
@@ -212,12 +204,12 @@ Test_Recursive_Struct::deep_check (const Param_Test::Recursive_Struct &in_struct
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of member sequence lengths\n"));
 
-      return 0;
+      return false;
     }
 
   // At the bottom level, the length is 0 and we skip this part.
   // Otherwise recurse.
-  for (CORBA::ULong i = 0; i < in_struct.children.length (); i++)
+  for (CORBA::ULong i = 0; i < in_struct.children.length (); ++i)
     {
       if (!this->deep_check (in_struct.children[i],
                              test_struct.children[i]))
@@ -225,9 +217,9 @@ Test_Recursive_Struct::deep_check (const Param_Test::Recursive_Struct &in_struct
           ACE_DEBUG ((LM_DEBUG,
                       "mismatch of contained structs\n"));
 
-          return 0;
+          return false;
         }
     }
 
-  return 1;
+  return true;
 }

@@ -50,33 +50,11 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_GIOP_Message_Base *mesg_base,
                                       TAO_Transport *transport,
                                       TAO_ORB_Core *orb_core)
   : mesg_base_ (mesg_base),
-    operation_ (nullptr),
-    operation_len_ (0),
-    release_operation_ (false),
-    is_forwarded_ (false),
     incoming_ (std::addressof (input)),
     outgoing_ (std::addressof (output)),
-    response_expected_ (false),
-    deferred_reply_ (false),
-    sync_with_server_ (false),
-    is_queued_ (false),
-    is_dsi_ (false),
-    // @@ We shouldn't be using GIOP specific types here. Need to be revisited.
-    reply_status_ (GIOP::NO_EXCEPTION),
     orb_core_ (orb_core),
-    request_id_ (0),
     profile_ (orb_core),
-    requesting_principal_ (nullptr),
-    dsi_nvlist_align_ (0),
-    operation_details_ (nullptr),
-    argument_flag_ (true)
-#if TAO_HAS_INTERCEPTORS == 1
-    , interceptor_count_ (0)
-    , rs_pi_current_ (nullptr)
-    , caught_exception_ (nullptr)
-    , pi_reply_status_ (-1)
-#endif  /* TAO_HAS_INTERCEPTORS == 1 */
-    , transport_(transport) //already duplicated in TAO_Transport::process_parsed_messages ()
+    transport_ (transport) // already duplicated in TAO_Transport::process_parsed_messages ()
 {
   ACE_FUNCTION_TIMEPROBE (TAO_SERVER_REQUEST_START);
   // No-op.
@@ -97,29 +75,13 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_GIOP_Message_Base *mesg_base,
     operation_ (CORBA::string_dup (operation)),
     operation_len_ (operation == nullptr ? 0 : std::strlen (operation)),
     release_operation_ (true),
-    is_forwarded_ (false),
-    incoming_ (nullptr),
     outgoing_ (std::addressof (output)),
     response_expected_ (response_expected),
     deferred_reply_ (deferred_reply),
-    sync_with_server_ (false),
-    is_queued_ (false),
-    is_dsi_ (false),
-    reply_status_ (GIOP::NO_EXCEPTION),
     orb_core_ (orb_core),
     request_id_ (request_id),
     profile_ (orb_core),
-    requesting_principal_ (nullptr),
-    dsi_nvlist_align_ (0),
-    operation_details_ (nullptr),
-    argument_flag_ (true)
-#if TAO_HAS_INTERCEPTORS == 1
-  , interceptor_count_ (0)
-  , rs_pi_current_ (nullptr)
-  , caught_exception_ (nullptr)
-  , pi_reply_status_ (-1)
-#endif  /* TAO_HAS_INTERCEPTORS == 1 */
-  , transport_(transport) //already duplicated in TAO_Transport::process_parsed_messages ()
+    transport_ (transport) // already duplicated in TAO_Transport::process_parsed_messages ()
 {
   this->profile_.object_key (object_key);
   parse_error = 0;
@@ -127,39 +89,20 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_GIOP_Message_Base *mesg_base,
 
 /// Constructor used in Thru-POA collocation code.
 TAO_ServerRequest::TAO_ServerRequest (TAO_ORB_Core * orb_core,
-                                      TAO_Operation_Details const & details,
+                                      TAO_Operation_Details & details,
                                       CORBA::Object_ptr target)
-  : mesg_base_ (nullptr),
-    operation_ (details.opname ()),
+  : operation_ (details.opname ()),
     operation_len_ (details.opname_len ()),
-    release_operation_ (false),
-    is_forwarded_ (false),
-    incoming_ (nullptr),
-    outgoing_ (nullptr),
     response_expected_ (details.response_flags () == TAO_TWOWAY_RESPONSE_FLAG
                         || details.response_flags () == static_cast<CORBA::Octet> (Messaging::SYNC_WITH_SERVER)
                         || details.response_flags () == static_cast<CORBA::Octet> (Messaging::SYNC_WITH_TARGET)),
-    deferred_reply_ (false),
     sync_with_server_ (details.response_flags () == static_cast<CORBA::Octet> (Messaging::SYNC_WITH_SERVER)),
-    is_queued_ (false),
-    is_dsi_ (false),
-    reply_status_ (GIOP::NO_EXCEPTION),
     orb_core_ (orb_core),
-    request_id_ (0),
     profile_ (orb_core),
-    requesting_principal_ (nullptr),
-    dsi_nvlist_align_ (0),
     operation_details_ (std::addressof (details)),
     argument_flag_ (false)
-#if TAO_HAS_INTERCEPTORS == 1
-  , interceptor_count_ (0)
-  , rs_pi_current_ (nullptr)
-  , caught_exception_ (nullptr)
-  , pi_reply_status_ (-1)
-#endif  /* TAO_HAS_INTERCEPTORS == 1 */
   , transport_ (nullptr)
 {
-  // Have to use a const_cast<>.  *sigh*
   this->profile_.object_key (
     const_cast<TAO::ObjectKey &> (target->_stubobj ()->object_key ()));
 
@@ -168,8 +111,7 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_ORB_Core * orb_core,
   IOP::ServiceContextList & dest_request_contexts =
     this->request_service_context_.service_info ();
 
-  IOP::ServiceContextList & src_request_contexts =
-    (const_cast <TAO_Operation_Details&> (details)).request_service_info ();
+  IOP::ServiceContextList & src_request_contexts = details.request_service_info ();
 
   dest_request_contexts.replace (src_request_contexts.maximum (),
                                  src_request_contexts.length (),
@@ -217,8 +159,7 @@ TAO_ServerRequest::reply_service_context ()
     }
   else
     {
-      return const_cast <TAO_Operation_Details*> (
-        this->operation_details_)->reply_service_context ();
+      return this->operation_details_->reply_service_context ();
     }
 }
 
@@ -226,7 +167,9 @@ void
 TAO_ServerRequest::init_reply ()
 {
   if (!this->outgoing_)
+  {
     return;  // Collocated
+  }
 
   // Construct our reply generator.
   TAO_Pluggable_Reply_Params_Base reply_params;
@@ -348,7 +291,9 @@ void
 TAO_ServerRequest::tao_send_reply ()
 {
   if (this->collocated ())
+  {
     return;  // No transport in the collocated case.
+  }
 
   this->outgoing_->more_fragments (false);
 

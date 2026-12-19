@@ -1,19 +1,10 @@
 #include "Messenger_i.h"
 
-#include "tao/AnyTypeCode/TypeCode.h"
-#include "ace/Vector_T.h"
-
+#include <algorithm>
 #include <sstream>
+#include <vector>
 
-Messenger_i::Messenger_i()
-{
-}
-
-Messenger_i::~Messenger_i()
-{
-}
-
-char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue * b)
+char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue *b)
 {
   std::ostringstream os;
   if (b == nullptr)
@@ -21,7 +12,18 @@ char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue * b)
       os << "null boxed values";
     }
   else
-    os << "boxed values: " << b->b1 ()->_value() << ", " << b->b2 ()->_value();
+    {
+      ::demo::value::idl::boxedLong * const b1 = b->b1 ();
+      ::demo::value::idl::boxedLong * const b2 = b->b2 ();
+      if (b1 == nullptr || b2 == nullptr)
+        {
+          os << "null boxed member";
+        }
+      else
+        {
+          os << "boxed values: " << b1->_value () << ", " << b2->_value ();
+        }
+    }
 
   return CORBA::string_dup (os.str ().c_str ());
 }
@@ -67,47 +69,45 @@ char * Messenger_i::receive_string (::demo::value::idl::boxedString *s1, ::demo:
 char * Messenger_i::receive_list (::demo::value::idl::Node *node)
 {
   std::ostringstream os;
-  typedef ACE_Vector< ::demo::value::idl::Node *> NodeVector;
-  NodeVector l;
-  ::demo::value::idl::Node* x = node;
+  // These pointers borrow nodes from the request's valuetype graph.
+  std::vector<::demo::value::idl::Node const *> nodes;
+  ::demo::value::idl::Node const *x = node;
 
   while (x != nullptr)
-  {
-    size_t const len = l.size ();
-    size_t i = 0;
-    for (i = 0; i < len; ++i)
     {
-      if (l[i] == x)
+      if (std::find (nodes.begin (), nodes.end (), x) != nodes.end ())
       {
         break;
       }
       }
 
-    if (l[i] == x)
-      break;
+      nodes.push_back (x);
+      x = x->next ();
+    }
 
-    l.push_back (x);
-    x = x->next ();
-  }
-
-  size_t const len = l.size ();
+  size_t const len = nodes.size ();
 
   os << "list of length: " << len << " -- ";
 
-  for (size_t i = 0; i < len; ++i)
-  {
-    os << l[i]->id ();
-    if (l[i]->next () != 0)
+  for (size_t i {}; i < len; ++i)
     {
-      os << " ";
+      os << nodes[i]->id ();
+      if (nodes[i]->next () != nullptr)
+      {
+        os << " ";
+      }
     }
-  }
   return CORBA::string_dup (os.str ().c_str ());
 }
 
 char *
 Messenger_i::receive_truncatable (::demo::value::idl::TValue *& v)
 {
+  if (v == nullptr)
+    {
+      return CORBA::string_dup ("null truncatable value");
+    }
+
   v->data (v->data () + 1);
   v->basic_data (v->basic_data () + 1);
 
@@ -122,13 +122,26 @@ Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const &v)
   std::ostringstream os;
   os << "valuetype sequence: " << std::endl;
   CORBA::ULong const len = v.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
-  {
-    os << v[i]->name();
-    char const* str {};
-    v[i]->value () >>= str;
-    os << " - " << str << std::endl;
-  }
+  for (CORBA::ULong i {}; i < len; ++i)
+    {
+      ::demo::value::idl::ConfigValue const * const value = v[i];
+      if (value == nullptr)
+        {
+          os << "null config value" << std::endl;
+          continue;
+        }
+
+      os << value->name ();
+      char const *str {};
+      if (value->value () >>= str)
+        {
+          os << " - " << (str == nullptr ? "" : str) << std::endl;
+        }
+      else
+        {
+          os << " - <not a string>" << std::endl;
+        }
+    }
   os << std::endl;
   return CORBA::string_dup (os.str ().c_str ());
 }

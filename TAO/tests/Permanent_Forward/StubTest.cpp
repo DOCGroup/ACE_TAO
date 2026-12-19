@@ -8,8 +8,6 @@
  */
 
 #include "ace/Log_Msg.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "tao/ORB.h"
 #include "tao/Environment.h"
 #include "tao/SystemException.h"
@@ -17,6 +15,8 @@
 #include "tao/Stub.h"
 #include "tao/Profile.h"
 #include "tao/IIOP_Profile.h"
+
+#include <cstring>
 
 #ifndef FRANKS_ASSERT
 #define FRANKS_ASSERT(X) \

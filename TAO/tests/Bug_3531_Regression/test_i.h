@@ -12,7 +12,8 @@
 class Simple_Server_i : public POA_Simple_Server, public ACE_Event_Handler
 {
 public:
-  Simple_Server_i (CORBA::ORB_ptr orb);
+  explicit Simple_Server_i (CORBA::ORB_ptr orb);
+
   Simple_Server_i (Simple_Server_i const &) = delete;
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
@@ -33,10 +34,9 @@ public:
 private:
   /// The ORB.
   CORBA::ORB_var orb_;
-  // The ORB
   TAO_SYNCH_MUTEX lock_;
   TAO_SYNCH_CONDITION cond_;
-  bool                timer_registed_ {};
+  bool timer_registed_ {};
 };
 
 #if defined(__ACE_INLINE__)

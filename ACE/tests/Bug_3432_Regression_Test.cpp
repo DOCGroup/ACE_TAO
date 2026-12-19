@@ -4,13 +4,12 @@
 /// @author Johnny Willemsen
 
 #include "test_config.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_time.h"
 
+#include <cstring>
 
 int
 strptime_test ()
@@ -22,7 +21,7 @@ strptime_test ()
   ACE_OS::strptime(original_time, "%Y-%m-%d %H:%M", &lTime);
   lTime.tm_isdst = 0; // do not change due to daylight saving time
   time_t const lNewTime = ACE_OS::mktime(&lTime);
-  ACE_Time_Value lValue(lNewTime - ACE_OS::timezone(), 0); // do  not change because of timezone
+  ACE_Time_Value const lValue(lNewTime - ACE_OS::timezone(), 0); // do  not change because of timezone
 
   // convert UTC ACE_Time_Value to UTC time string
   char lBuffer[128];
@@ -59,7 +58,7 @@ run_main (int, ACE_TCHAR *[])
 
   if ((result = strptime_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   ACE_END_TEST;

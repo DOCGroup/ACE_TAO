@@ -10,18 +10,12 @@
 //               Test_Short_Sequence
 
 Test_Short_Sequence::Test_Short_Sequence ()
-  : opname_ (CORBA::string_dup ("test_short_sequence")),
+  : opname_ ("test_short_sequence"),
     in_ (new CORBA::ShortSeq),
     inout_ (new CORBA::ShortSeq),
     out_ (new CORBA::ShortSeq),
     ret_ (new CORBA::ShortSeq)
 {
-}
-
-Test_Short_Sequence::~Test_Short_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -68,7 +62,7 @@ Test_Short_Sequence::init_parameters (Param_Test_ptr)
   this->in_->length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i=0; i < this->in_->length (); i++)
+  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
     {
       // generate some arbitrary string to be filled into the ith location in
       // the sequence
@@ -110,20 +104,20 @@ Test_Short_Sequence::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Short_Sequence::check_validity ()
 {
-  CORBA::Boolean flag = 0;
+  CORBA::Boolean flag = false;
   if ((this->in_->length () == this->inout_->length ()) &&
       (this->in_->length () == this->out_->length ()) &&
       (this->in_->length () == this->ret_->length ()))
     {
-      flag = 1; // assume all are equal
+      flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_->length () && flag; i++)
+      for (CORBA::ULong i=0; i < this->in_->length () && flag; ++i)
         {
           if (this->in_[i] != this->inout_[i] ||
               this->in_[i] != this->out_[i] ||
               this->in_[i] != this->ret_[i])
             // not equal
-            flag = 0;
+            flag = false;
         }
     }
   return flag;
@@ -140,7 +134,7 @@ Test_Short_Sequence::print_values ()
 {
   CORBA::ULong i;
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
-  for (i=0; this->in_.ptr () && (i < this->in_->length ()); i++)
+  for (i=0; this->in_.ptr () && (i < this->in_->length ()); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"
@@ -153,7 +147,7 @@ Test_Short_Sequence::print_values ()
     ACE_DEBUG ((LM_DEBUG, "\nin sequence is NUL\n"));
   }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
-  for (i=0; this->inout_.ptr () && (i < this->inout_->length ()); i++)
+  for (i=0; this->inout_.ptr () && (i < this->inout_->length ()); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"
@@ -166,7 +160,7 @@ Test_Short_Sequence::print_values ()
     ACE_DEBUG ((LM_DEBUG, "\ninout sequence is NUL\n"));
   }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
-  for (i=0; this->out_.ptr () && (i < this->out_->length ()); i++)
+  for (i=0; this->out_.ptr () && (i < this->out_->length ()); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"
@@ -179,7 +173,7 @@ Test_Short_Sequence::print_values ()
     ACE_DEBUG ((LM_DEBUG, "\nout sequence is NUL\n"));
   }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
-  for (i=0; this->ret_.ptr () && (i < this->ret_->length ()); i++)
+  for (i=0; this->ret_.ptr () && (i < this->ret_->length ()); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"

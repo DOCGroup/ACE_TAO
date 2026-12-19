@@ -24,7 +24,7 @@ class Updates;
 class Updates_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  Updates_StructuredPushConsumer (Updates *test_client);
+  explicit Updates_StructuredPushConsumer (Updates *test_client);
 
   /// Offer change is conveyed here.
   void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
@@ -36,7 +36,8 @@ protected:
 class Updates_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
-  Updates_StructuredPushSupplier (Updates * test_client);
+  explicit Updates_StructuredPushSupplier (Updates *test_client);
+
   ~Updates_StructuredPushSupplier () override;
 
   /// Subscription change is conveyed here.
@@ -51,9 +52,11 @@ protected:
 class Updates : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code
+  /// @name Initialization and termination
+  /// @{
   Updates ();
   ~Updates () override;
+  /// @}
 
   /// initialization.
   int init (int argc, ACE_TCHAR *argv []) override;

@@ -1,6 +1,6 @@
 #include "Foo_Bar.h"
 #include "ace/Time_Value.h"
-#include "ace/Get_Opt.h"
+#include <memory>
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -10,7 +10,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
@@ -26,17 +26,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
+      // Keep the servant pointer until ownership transfers to ServantBase_var below.
       Foo_Bar *foobar_impl {};
       ACE_NEW_RETURN (foobar_impl,
                       Foo_Bar (orb.in ()),
                       1);
+      std::unique_ptr<Foo_Bar> servant_owner {foobar_impl};
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (foobar_impl);
+        root_poa->activate_object (servant_owner.get ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Foo_var foo =
+      Test::Foo_var const foo =
         Test::Foo::_narrow (object.in ());
 
       poa_manager->activate ();
@@ -45,11 +47,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // purpose. If you dont understand this, please re-read the
       // README file.
       {
-        PortableServer::ServantBase_var owner_transfer (foobar_impl);
+        PortableServer::ServantBase_var owner_transfer (servant_owner.release ());
       }
 
-      ACE_Time_Value tv (10,
-                         0);
+      ACE_Time_Value tv (10);
 
       // Just run the ORB for ten seconds.
       orb->run (tv);

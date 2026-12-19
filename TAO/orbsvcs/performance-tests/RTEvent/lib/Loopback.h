@@ -31,7 +31,7 @@ public:
   /** @name The Federated_Test::Loopback methods
    */
   void disconnect () override;
-  //@}
+  /// @}
 
 private:
   Loopback_Pair loopback_pair_;

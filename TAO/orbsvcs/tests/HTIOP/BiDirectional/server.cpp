@@ -4,7 +4,6 @@
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
 
-
 ACE_TCHAR const *ior_output_file {};
 int no_iterations = 10;
 

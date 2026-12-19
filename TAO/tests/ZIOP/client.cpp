@@ -6,8 +6,11 @@
 #include "TestCompressor/TestCompressor_Factory.h"
 
 #include "common.h"
+
+#include <cstring>
+
 static ACE_TCHAR const *ior = ACE_TEXT("file://") DEFAULT_IOR_FILENAME;
-static ::Compression::CompressionManager_var compression_manager = 0;
+static ::Compression::CompressionManager_var compression_manager {};
 CORBA::ULong big_msg_size = 40000;
 
 int start_tests (Test::Hello_ptr hello, CORBA::ORB_ptr orb);
@@ -247,7 +250,7 @@ check_results (CORBA::ORB_ptr orb)
               }
             else
             {
-               return 0;
+              return 0;
             }
           }
         else
@@ -329,7 +332,7 @@ run_string_test (Test::Hello_ptr hello)
                                                     "This is a test string");
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
               the_string.in ()));
-  if (ACE_OS::strstr (the_string.in (), "Hello there") == nullptr)
+  if (std::strstr (the_string.in (), "Hello there") == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("ERROR : run_string_test, unexpected string received\n")),
@@ -356,7 +359,7 @@ run_big_reply_test (Test::Hello_ptr hello)
   if (dummy->length () > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("get_big_reply, received = %d bytes\n"),
+                  ACE_TEXT("get_big_reply, received = %u bytes\n"),
                       dummy->length ()));
     }
   else

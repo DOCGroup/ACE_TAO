@@ -13,20 +13,13 @@
 TimeoutClient::TimeoutClient (CORBA::ORB_ptr orb,
                               TimeoutObj_ptr timeoutObject,
                               AMI_TimeoutObjHandler_ptr replyHandlerObject,
-                              TimeoutHandler_i *timeoutHandler_i,
+                              TimeoutHandler_i &timeoutHandler_i,
                               unsigned long timeToWait)
-: orb_ (CORBA::ORB::_duplicate (orb))
-  , timeoutObject_ (TimeoutObj::_duplicate (timeoutObject))
-  , replyHandlerObject_ (AMI_TimeoutObjHandler::_duplicate (replyHandlerObject))
-  , timeoutHandler_i_ (timeoutHandler_i)
-  , local_reply_excep_counter_ (0)
-  , INVOKE_SYNCH (0)
-  , INVOKE_ASYNCH (1)
-  , timeToWait_ (timeToWait)
-{
-}
-
-TimeoutClient::~TimeoutClient ()
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    timeoutObject_ (TimeoutObj::_duplicate (timeoutObject)),
+    replyHandlerObject_ (AMI_TimeoutObjHandler::_duplicate (replyHandlerObject)),
+    timeoutHandler_i_ (timeoutHandler_i),
+    timeToWait_ (timeToWait)
 {
 }
 
@@ -91,7 +84,7 @@ TimeoutClient::initialize ()
 }
 
 void
-TimeoutClient::send (CORBA::Boolean async,
+TimeoutClient::send (bool async,
                      unsigned long local_timeout,
                      unsigned long remote_sleep)
 {
@@ -109,7 +102,7 @@ TimeoutClient::send (CORBA::Boolean async,
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "local: %dms remote: %dms  ... ",
+              "local: %Lums remote: %Lums  ... ",
               local_timeout,
               remote_sleep));
 
@@ -140,7 +133,7 @@ TimeoutClient::send (CORBA::Boolean async,
         }
 
       // Start time measurement at the reply handler
-      timeoutHandler_i_->start ();
+      timeoutHandler_i_.start ();
 
       if (async)
         {
@@ -154,7 +147,7 @@ TimeoutClient::send (CORBA::Boolean async,
     }
   catch (CORBA::TIMEOUT const &)
     {
-      local_reply_excep_counter_++;
+      ++local_reply_excep_counter_;
 
       // Trap this exception and continue...
       ACE_DEBUG ((LM_DEBUG,
@@ -179,13 +172,13 @@ TimeoutClient::send (CORBA::Boolean async,
   ACE_Time_Value tv (0, (local_timeout + remote_sleep)*2000 + 4000);
   ACE_OS::sleep (tv);
 
-  ACE_Time_Value &elapsed_time = timeoutHandler_i_->elapsed_time ();
+  ACE_Time_Value elapsed_time = timeoutHandler_i_.elapsed_time ();
 
   if (async)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  " .. needed %dms\n",
-                  elapsed_time.msec()));
+                  " .. needed %Lums\n",
+                  elapsed_time.msec ()));
     }
   else
     {
@@ -199,29 +192,29 @@ TimeoutClient::synch_test ()
 {
   ACE_DEBUG ((LM_DEBUG,
               "TimeoutClient::synch_test - Begin\n"));
-  timeoutHandler_i_->reset_reply_counter ();
-  timeoutHandler_i_->reset_reply_excep_counter ();
+  timeoutHandler_i_.reset_reply_counter ();
+  timeoutHandler_i_.reset_reply_excep_counter ();
   local_reply_excep_counter_ = 0;
 
-  this->send (INVOKE_SYNCH,
+  this->send (false,
               0,    // local
               0);   // remote
 
-  this->send (INVOKE_SYNCH,
+  this->send (false,
               timeToWait_,    // local
               timeToWait_*2); // remote
 
-  this->send (INVOKE_SYNCH,
+  this->send (false,
               0,    // local
               0);   // remote
 
-  if (timeoutHandler_i_->reply_counter () != 0
-   || timeoutHandler_i_->reply_excep_counter () != 0
+  if (timeoutHandler_i_.reply_counter () != 0
+   || timeoutHandler_i_.reply_excep_counter () != 0
    || local_reply_excep_counter_ != 1)
     ACE_DEBUG ((LM_DEBUG,
                 "**** Error in replies %d %d %d.\n\n",
-                timeoutHandler_i_->reply_counter (),
-                timeoutHandler_i_->reply_excep_counter (),
+                timeoutHandler_i_.reply_counter (),
+                timeoutHandler_i_.reply_excep_counter (),
                 local_reply_excep_counter_));
 
   ACE_DEBUG ((LM_DEBUG,
@@ -236,25 +229,25 @@ TimeoutClient::accuracy_test ()
   ACE_DEBUG ((LM_DEBUG,
               "TimeoutClient::accuracy_test - Begin\n\n"));
 
-  timeoutHandler_i_->reset_reply_counter ();
-  timeoutHandler_i_->reset_reply_excep_counter ();
+  timeoutHandler_i_.reset_reply_counter ();
+  timeoutHandler_i_.reset_reply_excep_counter ();
   local_reply_excep_counter_ = 0;
 
-  this->send (INVOKE_ASYNCH,
+  this->send (true,
               timeToWait_,
               (unsigned long)(timeToWait_*1.5));
 
-  this->send (INVOKE_ASYNCH,
+  this->send (true,
               timeToWait_,
               (unsigned long)(timeToWait_*0.5));
 
-  if (timeoutHandler_i_->reply_counter () != 1
-   || timeoutHandler_i_->reply_excep_counter () != 1
+  if (timeoutHandler_i_.reply_counter () != 1
+   || timeoutHandler_i_.reply_excep_counter () != 1
    || local_reply_excep_counter_ != 0)
     ACE_DEBUG ((LM_DEBUG,
                 "**** Error in replies %d %d %d.\n\n",
-                timeoutHandler_i_->reply_counter (),
-                timeoutHandler_i_->reply_excep_counter (),
+                timeoutHandler_i_.reply_counter (),
+                timeoutHandler_i_.reply_excep_counter (),
                 local_reply_excep_counter_));
 
   ACE_DEBUG ((LM_DEBUG,
@@ -269,29 +262,29 @@ TimeoutClient::none_test ()
   ACE_DEBUG ((LM_DEBUG,
               "TimeoutClient::none_test - Begin\n\n"));
 
-  timeoutHandler_i_->reset_reply_counter ();
-  timeoutHandler_i_->reset_reply_excep_counter ();
+  timeoutHandler_i_.reset_reply_counter ();
+  timeoutHandler_i_.reset_reply_excep_counter ();
   local_reply_excep_counter_ = 0;
 
-  this->send (INVOKE_ASYNCH,
+  this->send (true,
               0,
               0);
 
-  this->send (INVOKE_ASYNCH,
+  this->send (true,
               timeToWait_,
               timeToWait_+10);  // trigger a timeout
 
-  this->send (INVOKE_ASYNCH,
+  this->send (true,
               timeToWait_,
               0);
 
-  if (timeoutHandler_i_->reply_counter () != 2
-   || timeoutHandler_i_->reply_excep_counter () != 1
+  if (timeoutHandler_i_.reply_counter () != 2
+   || timeoutHandler_i_.reply_excep_counter () != 1
    || local_reply_excep_counter_ != 0)
     ACE_DEBUG ((LM_DEBUG,
                 "**** Error in replies %d %d %d.\n\n",
-                timeoutHandler_i_->reply_counter (),
-                timeoutHandler_i_->reply_excep_counter (),
+                timeoutHandler_i_.reply_counter (),
+                timeoutHandler_i_.reply_excep_counter (),
                 local_reply_excep_counter_));
 
   ACE_DEBUG ((LM_DEBUG,

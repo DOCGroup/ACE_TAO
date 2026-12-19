@@ -110,10 +110,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   char buffer[1000];
   ssize_t n {};
   int retrycount = 10;
-  for (int i = 0; i < 3; i++)
+  for (int i {}; i < 3; ++i)
     {
       ACE_OS::sprintf (buffer, "Do you hear me? %d", i);
-      ACE::HTBP::Channel *ob = session.outbound ();
+      ACE::HTBP::Channel * const ob = session.outbound ();
       n = stream.send (buffer, ACE_OS::strlen (buffer)+1);
       if (n == -1)
       {
@@ -138,7 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              && (errno == EWOULDBLOCK || errno == ETIME)
              && retrycount > 0)
         {
-          retrycount--;
+          --retrycount;
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Client: ")
                       ACE_TEXT ("waiting for ack, %d tries left\n"),
@@ -155,7 +155,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              && (errno == EWOULDBLOCK || errno == ETIME)
              && retrycount > 0)
         {
-          retrycount--;
+          --retrycount;
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Client: ")
                       ACE_TEXT ("waiting for inbound data, %d tries left\n"),
@@ -177,7 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   buffer));
     }
 
-  ACE::HTBP::Channel *ob = session.outbound ();
+  ACE::HTBP::Channel * const ob = session.outbound ();
   n = stream.send ("goodbye", 7);
   if (n == -1)
   {
@@ -197,7 +197,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          && (errno == EWOULDBLOCK || errno == ETIME)
          && retrycount > 0)
     {
-      retrycount--;
+      --retrycount;
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Client: ")
                   ACE_TEXT ("waiting for ack, %d tries left\n"),

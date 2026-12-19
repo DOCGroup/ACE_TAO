@@ -2,15 +2,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
 TAO_Tagged_Profile::TAO_Tagged_Profile (TAO_ORB_Core *orb_core)
-  : orb_core_ (orb_core),
-    discriminator_ (0),
-    object_key_extracted_ (false),
-    object_key_ (),
-    profile_ (),
-    profile_index_ (0),
-    type_id_ (0)
+  : orb_core_ (orb_core)
 {
-
 }
 
 ACE_INLINE TAO::ObjectKey &

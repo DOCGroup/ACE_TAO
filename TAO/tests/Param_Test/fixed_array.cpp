@@ -10,15 +10,9 @@
 //               Test_Fixed_Array
 
 Test_Fixed_Array::Test_Fixed_Array ()
-  : opname_ (CORBA::string_dup ("test_fixed_array")),
+  : opname_ ("test_fixed_array"),
     ret_ (new Param_Test::Fixed_Array)
 {
-}
-
-Test_Fixed_Array::~Test_Fixed_Array ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -61,7 +55,7 @@ Test_Fixed_Array::init_parameters (Param_Test_ptr /*objref*/
 
   //ACE_UNUSED_ARG (objref);
 
-  for (CORBA::ULong i=0; i < Param_Test::DIM1; i++)
+  for (CORBA::ULong i=0; i < Param_Test::DIM1; ++i)
     {
       this->in_ [i] = gen->gen_long ();
     }
@@ -72,7 +66,7 @@ Test_Fixed_Array::init_parameters (Param_Test_ptr /*objref*/
 int
 Test_Fixed_Array::reset_parameters ()
 {
-  for (CORBA::ULong i=0; i < Param_Test::DIM1; i++)
+  for (CORBA::ULong i=0; i < Param_Test::DIM1; ++i)
     {
       this->inout_ [i] = 0;
       this->out_ [i] = 0;
@@ -108,10 +102,10 @@ Test_Fixed_Array::check_validity ()
   if (this->compare (this->in_, this->inout_) &&
       this->compare (this->in_, this->out_) &&
       this->compare (this->in_, this->ret_.in ()))
-    return 1;
+    return true;
   else
   {
-    return 0;
+    return false;
   }
 }
 
@@ -126,14 +120,14 @@ CORBA::Boolean
 Test_Fixed_Array::compare (const Param_Test::Fixed_Array_slice *a1,
                            const Param_Test::Fixed_Array_slice *a2)
 {
-  for (CORBA::ULong i=0; i < Param_Test::DIM1; i++)
+  for (CORBA::ULong i=0; i < Param_Test::DIM1; ++i)
     {
       if (a1[i] != a2[i])
       {
-        return 0;
+        return false;
       }
     }
-  return 1; // success
+  return true; // success
 }
 
 void
@@ -152,7 +146,7 @@ Test_Fixed_Array::print_values ()
 void
 Test_Fixed_Array::print (const Param_Test::Fixed_Array_slice *a)
 {
-  for (CORBA::ULong i = 0; i < Param_Test::DIM1; i++)
+  for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
     {
       ACE_DEBUG ((LM_DEBUG, "\t\tElement #%d = %d\n",i, a[i]));
     }

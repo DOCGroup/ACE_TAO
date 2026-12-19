@@ -86,7 +86,8 @@ public:
   ACE_TP_Token_Guard (ACE_TP_Token_Guard &&) = delete;
   ACE_TP_Token_Guard &operator= (ACE_TP_Token_Guard &&) = delete;
   /// Constructor that will grab the token for us
-  ACE_TP_Token_Guard (ACE_Select_Reactor_Token &token);
+  explicit ACE_TP_Token_Guard (ACE_Select_Reactor_Token &token);
+
   /// Destructor. This will release the token if it hasnt been
   /// released till this point
   ~ACE_TP_Token_Guard ();
@@ -160,8 +161,8 @@ private:
 class ACE_Export ACE_TP_Reactor : public ACE_Select_Reactor
 {
 public:
-  ACE_TP_Reactor (const ACE_TP_Reactor &) = delete;
-  ACE_TP_Reactor &operator = (const ACE_TP_Reactor &) = delete;
+  ACE_TP_Reactor (ACE_TP_Reactor const &) = delete;
+  ACE_TP_Reactor &operator= (ACE_TP_Reactor const &) = delete;
   /// Initialize ACE_TP_Reactor with the default size.
   ACE_TP_Reactor (ACE_Sig_Handler * = nullptr,
                   ACE_Timer_Queue * = nullptr,

@@ -23,7 +23,7 @@ class Base_Optimizer : public Base
 {
 public:
   Base_Optimizer ();
-  Base_Optimizer (Base const &base);
+  explicit Base_Optimizer (Base const &base);
   Base_Optimizer (Base const &base,
                   Member const &member);
 

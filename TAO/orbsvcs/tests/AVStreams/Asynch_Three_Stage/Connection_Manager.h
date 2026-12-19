@@ -8,6 +8,8 @@
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 
+#ifndef TAO_AV_ASYNCH_THREE_STAGE_CONNECTION_MANAGER_H
+#define TAO_AV_ASYNCH_THREE_STAGE_CONNECTION_MANAGER_H
 
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -16,7 +18,8 @@
 
 class Endpoint_Addresses
 {
- public:
+public:
+  /// Sender transport address.
   ACE_CString sender_addr {};
   /// Receiver transport address.
   ACE_CString receiver_addr {};
@@ -34,8 +37,7 @@ class Endpoint_Addresses
 class Connection_Manager
 {
 public:
-  Connection_Manager ();
-  ~Connection_Manager ();
+  Connection_Manager () = default;
   Connection_Manager (Connection_Manager const &) = delete;
   Connection_Manager &operator= (Connection_Manager const &) = delete;
   Connection_Manager (Connection_Manager &&) = delete;
@@ -60,12 +62,6 @@ public:
   /// Connect to the sender that we found.
   void connect_to_sender ();
 
-  /// Destroy all streams.
-  void destroy ();
-
-  /// Destroy streams associated with <flowname>.
-  void destroy (const ACE_CString &flowname);
-
   /// Add new streamctrl.
   void add_streamctrl (ACE_CString const &flowname,
                        TAO_StreamEndPoint *endpoint);
@@ -75,7 +71,7 @@ public:
                                         AVStreams::MMDevice_var,
                                         ACE_Null_Mutex>;
 
-  // Map of protocol objects.
+  /// Map of borrowed protocol objects from AVStreams endpoints.
   using Protocol_Objects = ACE_Hash_Map_Manager<ACE_CString,
                                                 TAO_AV_Protocol_Object *,
                                                 ACE_Null_Mutex>;
@@ -87,11 +83,12 @@ public:
 
   /// Map of flow names to transport endpoint addresses.
   using EP_Addr = ACE_Hash_Map_Manager<ACE_CString,
-                               Endpoint_Addresses*,
+                               Endpoint_Addresses,
                                ACE_Null_Mutex>;
 
   /// Access the retained receiver devices.
   Receivers &receivers ();
+  /// Access borrowed endpoint protocol objects.
   Protocol_Objects &protocol_objects ();
   /// Access retained stream controllers.
   StreamCtrls &streamctrls ();
@@ -109,6 +106,7 @@ protected:
 
   /// Receiver device references indexed by flow name.
   Receivers receivers_;
+  /// Borrowed protocol objects indexed by flow name.
   Protocol_Objects protocol_objects_;
   /// Stream controller references indexed by flow name.
   StreamCtrls streamctrls_;
@@ -133,3 +131,5 @@ protected:
   /// Receiver naming context.
   CosNaming::NamingContext_var receiver_context_;
 };
+
+#endif /* TAO_AV_ASYNCH_THREE_STAGE_CONNECTION_MANAGER_H */

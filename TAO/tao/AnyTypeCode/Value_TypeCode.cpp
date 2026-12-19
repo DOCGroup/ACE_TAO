@@ -12,6 +12,9 @@
 #include "ace/Dynamic_Service.h"
 #include "ace/Truncate.h"
 
+#include <cstring>
+#include <vector>
+
 #ifndef __ACE_INLINE__
 # include "tao/AnyTypeCode/Value_TypeCode.inl"
 #endif  /* !__ACE_INLINE__ */
@@ -63,14 +66,9 @@ TAO::TypeCode::Value<StringType,
       return false;
     }
 
-  Value_Field<StringType, TypeCodeType> const * const begin =
-    &this->fields_[0];
-  Value_Field<StringType, TypeCodeType> const * const end =
-    begin + this->nfields_;
-
-  for (Value_Field<StringType, TypeCodeType> const * i = begin; i != end; ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
-      Value_Field<StringType, TypeCodeType> const & field = *i;
+      Value_Field<StringType, TypeCodeType> const & field = this->fields_[i];
 
       if (!(enc << Traits<StringType>::get_string (field.name))
           || !marshal (enc,
@@ -163,7 +161,7 @@ TAO::TypeCode::Value<StringType,
       return false;
     }
 
-  CORBA::TypeCode_var rhs_concrete_base_type =
+  CORBA::TypeCode_var const rhs_concrete_base_type =
     tc->concrete_base_type ();
 
   CORBA::Boolean const equal_concrete_base_types =
@@ -182,7 +180,7 @@ TAO::TypeCode::Value<StringType,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
       Value_Field<StringType, TypeCodeType> const & lhs_field =
         this->fields_[i];
@@ -239,7 +237,7 @@ TAO::TypeCode::Value<StringType,
       return false;
     }
 
-  CORBA::TypeCode_var rhs_concrete_base_type =
+  CORBA::TypeCode_var const rhs_concrete_base_type =
     tc->concrete_base_type ();
 
   CORBA::Boolean const equivalent_concrete_base_types =
@@ -261,7 +259,7 @@ TAO::TypeCode::Value<StringType,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
       Value_Field<StringType, TypeCodeType> const & lhs_field =
         this->fields_[i];
@@ -303,7 +301,7 @@ TAO::TypeCode::Value<StringType,
                      FieldArrayType,
                      RefCountPolicy>::get_compact_typecode_i () const
 {
-  ACE_Array_Base<Value_Field<CORBA::String_var, CORBA::TypeCode_var> >
+  std::vector<Value_Field<CORBA::String_var, CORBA::TypeCode_var>>
     tc_fields (this->nfields_);
 
   if (this->nfields_ > 0)
@@ -313,7 +311,7 @@ TAO::TypeCode::Value<StringType,
 
       static char const empty_name[] = "";
 
-      for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+      for (CORBA::ULong i {}; i < this->nfields_; ++i)
         {
           // Member names will be stripped, i.e. not embedded within
           // the compact TypeCode.

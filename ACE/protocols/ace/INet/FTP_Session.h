@@ -17,6 +17,7 @@
 #include "ace/INet/FTP_Response.h"
 #include "ace/INet/StreamHandler.h"
 #include "ace/INet/Sock_IOStream.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -43,7 +44,7 @@ namespace ACE
 
               Session_T ();
 
-              Session_T (ACE_Time_Value const& timeout);
+              explicit Session_T (ACE_Time_Value const& timeout);
               virtual ~Session_T ();
               Session_T (Session_T const&) = delete;
               Session_T& operator= (Session_T const&) = delete;
@@ -102,7 +103,7 @@ namespace ACE
               bool reactive_;
               /// The session holds an ACE event-handler reference to this connection.
               connection_type* connection_ {};
-              sock_stream_type* sock_stream_;
+              std::unique_ptr<sock_stream_type> sock_stream_ {};
               ACE_Time_Value ftp_timeout_;
               bool cannot_reconnect_;
               /// Whether the server supports RFC 2428 IPv6/NAT extensions.

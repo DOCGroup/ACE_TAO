@@ -1,3 +1,10 @@
+#ifndef TAO_AV_BIDIRECTIONAL_FLOWS_RECEIVER_H
+#define TAO_AV_BIDIRECTIONAL_FLOWS_RECEIVER_H
+
+#include <cstdio>
+#include <memory>
+#include <string>
+
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
@@ -23,7 +30,7 @@
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  Receiver_Callback ();
+  Receiver_Callback () = default;
   Receiver_Callback (Receiver_Callback const &) = delete;
   Receiver_Callback &operator= (Receiver_Callback const &) = delete;
   Receiver_Callback (Receiver_Callback &&) = delete;
@@ -39,10 +46,10 @@ public:
 
 private:
   /// Keeping a count of the incoming frames.
-  int frame_count_;
+  int frame_count_ {1};
 
   /// Message block into which data is read from a file and then sent.
-  ACE_Message_Block mb_;
+  ACE_Message_Block mb_ {BUFSIZ};
 };
 
 /**
@@ -55,7 +62,13 @@ private:
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
-  // Create a receiver application callback.
+  Receiver_StreamEndPoint () = default;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
+
+  /// Return the receiver callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -79,8 +92,8 @@ private:
 class Receiver
 {
 public:
-  Receiver ();
-  ~Receiver ();
+  Receiver () = default;
+  ~Receiver () = default;
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;
@@ -94,9 +107,10 @@ public:
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
 
   /// Get the protocol object corresponding to the selected transport protocol.
-  TAO_AV_Protocol_Object *protocol_object ();
+  TAO_AV_Protocol_Object *protocol_object () const;
 
-  FILE *input_file ();
+  /// Return the input file owned by this receiver.
+  FILE *input_file () const;
 
 protected:
   /// The Naming Service Client.
@@ -106,27 +120,21 @@ protected:
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
-  /// Receiver MMDevice.
-  TAO_MMDevice *mmdevice_;
-
-  /// Rate at which the data will be sent.
-  int frame_rate_;
-
-  /// Protocol object corresponding to the transport protocol selected.
+  /// Borrowed from AVStreams transport setup; this object does not own it.
   TAO_AV_Protocol_Object *protocol_object_ {};
 
-  /// File handle of the file read from.
-  FILE *input_file_;
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr input_file_ {nullptr, std::fclose};
 
-  /// Number of frames sent.
-  int frame_count_;
+  struct Options
+  {
+    std::string filename {"input"};
+  };
 
-  /// File from which data is read.
-  ACE_CString filename_;
+  Options options_;
 
   /// Method to parse the command line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
-
-  /// Message block into which data is read from a file and then sent.
-  ACE_Message_Block mb_;
 };
+
+#endif /* TAO_AV_BIDIRECTIONAL_FLOWS_RECEIVER_H */

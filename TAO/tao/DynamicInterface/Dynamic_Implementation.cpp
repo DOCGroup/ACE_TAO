@@ -1,6 +1,4 @@
 #include "tao/DynamicInterface/Dynamic_Implementation.h"
-#include <cstring>
-#include <memory>
 #include "tao/DynamicInterface/Server_Request.h"
 #include "tao/ORB_Core.h"
 #include "tao/TSS_Resources.h"
@@ -9,9 +7,12 @@
 #include "tao/PortableServer/POA_Current_Impl.h"
 #include "tao/PortableServer/Collocated_Arguments_Converter.h"
 #include "tao/operation_details.h"
+#include "tao/Stub.h"
 
 #include "ace/Dynamic_Service.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -30,15 +31,16 @@ TAO_DynamicImplementation::_this ()
   // object. Unlike _this() for static skeletons, its return type is
   // not interface-specific because a DSI servant may very well
   // incarnate multiple CORBA objects of different types.
-  TAO_Stub *stub = this->_create_stub ();
+  TAO_Stub_Auto_Ptr stub (this->_create_stub ());
 
   // Create a object.
-  CORBA::Object_ptr retval = CORBA::Object_ptr ();
+  CORBA::Object_ptr retval {};
   ACE_NEW_RETURN (retval,
-                  CORBA::Object (stub,
-                                 1,
+                  CORBA::Object (stub.get (),
+                                 true,
                                  this),
                   CORBA::Object::_nil ());
+  stub.release ();
 
   return retval;
 }
@@ -93,14 +95,14 @@ TAO_DynamicImplementation::_create_stub ()
       throw PortableServer::POA::WrongPolicy ();
     }
 
-  PortableServer::POA_var poa =
+  PortableServer::POA_var const poa =
     poa_current_impl->get_POA ();
 
-  CORBA::PolicyList_var client_exposed_policies =
+  CORBA::PolicyList_var const client_exposed_policies =
     poa_current_impl->poa ()->client_exposed_policies (
         poa_current_impl->priority ());
 
-  CORBA::RepositoryId_var pinterface =
+  CORBA::RepositoryId_var const pinterface =
     this->_primary_interface (poa_current_impl->object_id (), poa.in ());
 
   return
@@ -136,14 +138,15 @@ TAO_DynamicImplementation::_dispatch (
     }
 
   // Create DSI request object.
-  CORBA::ServerRequest *dsi_request = nullptr;
-  ACE_NEW (dsi_request,
+  CORBA::ServerRequest *dsi_request_ptr {};
+  ACE_NEW (dsi_request_ptr,
            CORBA::ServerRequest (request));
+  CORBA::ServerRequest_var const dsi_request (dsi_request_ptr);
 
   try
     {
       // Delegate to user.
-      this->invoke (dsi_request);
+      this->invoke (dsi_request.in ());
 
       // Only if the client is waiting.
       if (request.response_expected () && !request.sync_with_server ())
@@ -171,8 +174,6 @@ TAO_DynamicImplementation::_dispatch (
           }
         }
     }
-
-  ::CORBA::release (dsi_request);
 }
 
 CORBA::RepositoryId

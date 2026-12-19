@@ -67,15 +67,12 @@ ACE_Dynamic_Message_Strategy::priority_status (ACE_Message_Block & mb,
   // the dynamic portion of the message's priority
   mb.msg_priority((mb.msg_priority() & static_bit_field_mask_) |
                   ((priority.usec () +
-                    ACE_ONE_SECOND_IN_USECS * static_cast<suseconds_t> (priority.sec())) <<
+                    ACE_ONE_SECOND_IN_USECS * static_cast<suseconds_t> (priority.sec ())) <<
                    static_bit_field_shift_));
 
   // returns the priority status of the message
   return status;
 }
-
-
-// Dump the state of the strategy.
 
 void
 ACE_Dynamic_Message_Strategy::dump () const
@@ -86,23 +83,23 @@ ACE_Dynamic_Message_Strategy::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("static_bit_field_mask_ = %u\n")
-              ACE_TEXT ("static_bit_field_shift_ = %u\n")
-              ACE_TEXT ("dynamic_priority_max_ = %u\n")
-              ACE_TEXT ("dynamic_priority_offset_ = %u\n")
-              ACE_TEXT ("max_late_ = [%d sec, %d usec]\n")
-              ACE_TEXT ("min_pending_ = [%d sec, %d usec]\n")
-              ACE_TEXT ("pending_shift_ = [%d sec, %d usec]\n"),
+              ACE_TEXT ("static_bit_field_mask_ = %Lu\n")
+              ACE_TEXT ("static_bit_field_shift_ = %Lu\n")
+              ACE_TEXT ("dynamic_priority_max_ = %Lu\n")
+              ACE_TEXT ("dynamic_priority_offset_ = %Lu\n")
+              ACE_TEXT ("max_late_ = [%: sec, %q usec]\n")
+              ACE_TEXT ("min_pending_ = [%: sec, %q usec]\n")
+              ACE_TEXT ("pending_shift_ = [%: sec, %q usec]\n"),
               this->static_bit_field_mask_,
               this->static_bit_field_shift_,
               this->dynamic_priority_max_,
               this->dynamic_priority_offset_,
               this->max_late_.sec (),
-              this->max_late_.usec (),
+              static_cast<ACE_INT64> (this->max_late_.usec ()),
               this->min_pending_.sec (),
-              this->min_pending_.usec (),
+              static_cast<ACE_INT64> (this->min_pending_.usec ()),
               this->pending_shift_.sec (),
-              this->pending_shift_.usec ()));
+              static_cast<ACE_INT64> (this->pending_shift_.usec ())));
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */

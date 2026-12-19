@@ -9,13 +9,15 @@
 #include "../Utils/resolve_init.h"
 #include "../Utils/ScopeGuard.h"
 #include "../Utils/Log.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 AMI_Primary_Replication_Strategy::AMI_Primary_Replication_Strategy (bool mt)
-  : handler_(this),
-    mutex_ (mt ? new ACE_SYNCH_RW_MUTEX : nullptr)
+  : handler_ (this)
+  , mutex_ (mt ? std::make_unique<ACE_SYNCH_RW_MUTEX> ()
+               : std::unique_ptr<ACE_SYNCH_RW_MUTEX> {})
 {
 }
 
@@ -113,7 +115,7 @@ AMI_Primary_Replication_Strategy::replicate_request(
 
    Request_Context_Repository().set_transaction_depth(0);
 
-   for (size_t i = 0; i < num_backups; ++i)  {
+   for (size_t i {}; i < num_backups; ++i)  {
       PortableServer::ObjectId oid;
       try{
           FTRT::AMI_UpdateableHandler_ptr handler = handler_.activate(manager, i, oid);
@@ -137,7 +139,7 @@ AMI_Primary_Replication_Strategy::replicate_request(
    event.wait();
 
    if (!success) { // replication failed, transaction depth too high
-     for (size_t i =0; i < num_backups; ++i)  {
+     for (size_t i {}; i < num_backups; ++i)  {
        try{
          FtRtecEventChannelAdmin::EventChannel_ptr ec = backups[i];
          (ec->*rollback)(oid);
@@ -173,7 +175,7 @@ AMI_Primary_Replication_Strategy::add_member(FTRT::ManagerInfo const &info, CORB
   FTRT::AMI_ObjectGroupManagerHandler_var handler =
     FTRT::AMI_ObjectGroupManagerHandler::_narrow(obj.in());
 
-  for (unsigned i = 0; i < num_backups; ++i) {
+  for (unsigned i {}; i < num_backups; ++i) {
     try{
       backups[i]->sendc_add_member(handler.in(),
                                    info,

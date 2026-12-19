@@ -8,7 +8,7 @@
 #include "ace/config-all.h"
 
 #include "tao/Versioned_Namespace.h"
-#include "ace/OS_NS_string.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -49,7 +49,7 @@ public:
 private:
   size_type buffer_size_;
   size_type bit_size_;
-  block* buffer_;
+  std::unique_ptr<block[]> buffer_;
 };
 
 bool operator == (Dynamic_Bitset const& lhs, Dynamic_Bitset const& rhs);

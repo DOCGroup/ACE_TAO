@@ -14,6 +14,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ACEXML/common/CharStream.h"
+#include <memory>
 
 /**
  * @class ACEXML_StrCharStream
@@ -67,14 +68,10 @@ public:
    */
   int peek () override;
 
-  /*
-   * Get the character encoding for a byte stream or URI.
-   */
+  /// Get the character encoding for a byte stream or URI.
   ACEXML_Char const *getEncoding () override;
 
-  /*
-   * Get the systemId for the underlying CharStream
-   */
+  /// Get the systemId for the underlying CharStream
   ACEXML_Char const *getSystemId () override;
 
   /**
@@ -83,11 +80,11 @@ public:
   void rewind () override;
 
 private:
-  ACEXML_Char *start_;
+  std::unique_ptr<ACEXML_Char[]> start_ {};
   ACEXML_Char *ptr_ {};
   ACEXML_Char *end_ {};
-  ACEXML_Char* encoding_;
-  ACEXML_Char* name_;
+  std::unique_ptr<ACEXML_Char[]> encoding_ {};
+  std::unique_ptr<ACEXML_Char[]> name_ {};
 };
 
 #include /**/ "ace/post.h"

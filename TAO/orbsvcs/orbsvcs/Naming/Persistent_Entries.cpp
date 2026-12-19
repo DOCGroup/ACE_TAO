@@ -4,9 +4,10 @@
  */
 
 #include "orbsvcs/Naming/Persistent_Entries.h"
+#include "ace/SString.h"
+
 #include <cstring>
 #include <memory>
-#include "ace/SString.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -54,7 +55,6 @@ TAO_Persistent_ExtId::TAO_Persistent_ExtId (char const *id,
                                             char const *kind)
   : id_ (id),
     kind_ (kind)
-
 {
 }
 

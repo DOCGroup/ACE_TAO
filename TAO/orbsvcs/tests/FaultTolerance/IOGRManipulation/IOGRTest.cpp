@@ -11,26 +11,26 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_DEBUG ((LM_DEBUG, "---------------------------------------------\n"));
-  ACE_DEBUG ((LM_DEBUG, "Running the IOGRManipulation Tests.\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("---------------------------------------------\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Running the IOGRManipulation Tests.\n")));
 
   try
     {
       // Retrieve the ORB.
-      CORBA::ORB_var orb_ = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get an object reference for the ORBs IORManipulation object!
-      CORBA::Object_var IORM =
-        orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+      CORBA::Object_var const iorm_object =
+        orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
-      TAO_IOP::TAO_IOR_Manipulation_var iorm =
-               TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm =
+        TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       // Create a few fictitious IORs
-      CORBA::Object_var name1 =
-        orb_->string_to_object ("iiop://acme.cs.wustl.edu:6060/xyz");
-      CORBA::Object_var name2 =
-        orb_->string_to_object ("iiop://tango.cs.wustl.edu:7070/xyz");
+      CORBA::Object_var const name1 =
+        orb->string_to_object ("iiop://acme.cs.wustl.edu:6060/xyz");
+      CORBA::Object_var const name2 =
+        orb->string_to_object ("iiop://tango.cs.wustl.edu:7070/xyz");
 
       // Create IOR list for use with merge_iors.
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
@@ -48,7 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Boolean retval =
         iorm->set_primary (&prop, name2.in (), merged.in ());
 
-      if (retval != 0)
+      if (retval)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("\tThe primary has been set\n")));
@@ -137,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("\tWe have set the property\n")));
         }
 
-      orb_->destroy ();
+      orb->destroy ();
     }
   catch (TAO_IOP::NotFound const &userex)
     {
@@ -166,8 +166,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, "IORManipulation Tests Successfully Completed!\n"));
-  ACE_DEBUG ((LM_DEBUG, "---------------------------------------------\n"));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IORManipulation Tests Successfully Completed!\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("---------------------------------------------\n")));
 
   return 0;
 }

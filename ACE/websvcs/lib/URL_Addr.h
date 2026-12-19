@@ -15,6 +15,8 @@
 #include "websvcs_export.h"
 #include "ace/ACE.h"
 
+#include <memory>
+
 class ACE_URL_Addr_Visitor;
 
 /**
@@ -65,18 +67,25 @@ public:
   static ACE_URL_Addr* create_address (const ACE_TCHAR *url);
 
   /// Returns 1 if the URL scheme is recognized, 0 otherwise.
-  static int known_scheme (const ACE_TCHAR *url);
+  static bool known_scheme (const ACE_TCHAR *url);
 
   /// Hash function
   u_long hash () const override;
 
 protected:
+  struct URL_Deleter
+  {
+    void operator () (ACE_TCHAR *) const;
+  };
+
+  using URL_String = std::unique_ptr<ACE_TCHAR, URL_Deleter>;
+
   /// Allows the derived classes to store the compact representation of
   /// the URL
   void set_url (ACE_TCHAR *url);
 
 private:
-  ACE_TCHAR *url_;
+  URL_String url_ {};
 };
 
 /**
@@ -200,12 +209,14 @@ public:
    */
   ACE_URL_Addr* create_relative_address (const ACE_TCHAR *url) const;
 
-  // = The ACE_URL methods, see the documentation above.
+  /// @name Address conversion and visitor methods
+  /// @{
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
+  /// @}
 
 private:
   /// Compute the size required to store the URL in a string
@@ -217,14 +228,14 @@ private:
 
 private:
   /// The host:port component in the URL
-  ACE_TCHAR *hostname_;
+  URL_String hostname_;
   u_short port_number_;
 
   /// The path component in the URL
-  ACE_TCHAR *path_;
+  URL_String path_;
 
   /// The query component in the URL
-  ACE_TCHAR *query_;
+  URL_String query_;
 };
 
 /**
@@ -281,12 +292,14 @@ public:
   /// obtain the host and the port.
   ACE_INET_Addr get_inet_address () const;
 
-  // = The ACE_Addr methods, see the documentation above.
+  /// @name Address conversion and visitor methods
+  /// @{
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
+  /// @}
 
 private:
   /// Compute the size required to store the URL in a string
@@ -298,14 +311,14 @@ private:
 
 private:
   /// The login name
-  ACE_TCHAR *user_;
-  ACE_TCHAR *password_;
+  URL_String user_;
+  URL_String password_;
 
   /// The hostname part.
-  ACE_TCHAR *hostname_;
+  URL_String hostname_;
 
   /// The other components.
-  ACE_TCHAR *path_;
+  URL_String path_;
 };
 
 /**
@@ -352,12 +365,14 @@ public:
   // over them would be a good idea. Similarly a method to *add*
   // headers would be nice also.
 
-  // = The ACE_URL methods, see the documentation above.
+  /// @name Address conversion and visitor methods
+  /// @{
   int string_to_addr (const ACE_TCHAR *address) override;
   int addr_to_string (ACE_TCHAR *s,
                       size_t size,
                       int flags = 0) const override;
   int accept (ACE_URL_Addr_Visitor* visitor) override;
+  /// @}
 
 private:
   /// Compute the size required to store the URL in a string
@@ -368,9 +383,9 @@ private:
   void clear ();
 
 private:
-  ACE_TCHAR *user_;
-  ACE_TCHAR *hostname_;
-  ACE_TCHAR *headers_;
+  URL_String user_;
+  URL_String hostname_;
+  URL_String headers_;
 };
 
 #if defined (__ACE_INLINE__)

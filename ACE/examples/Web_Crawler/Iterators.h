@@ -48,7 +48,10 @@ protected:
 class HTML_Body_Iterator : public URL_Iterator
 {
 public:
-  HTML_Body_Iterator (URL &url);
+  explicit HTML_Body_Iterator (URL &url);
+
+  /// @name Iterator methods
+  /// @{
 
   /**
    * Pass back the next @a url that hasn't been seen in the
@@ -56,6 +59,8 @@ public:
    * else 1.
    */
   int next (ACE_CString &url) override;
+
+  /// @}
 
 private:
   /// HTTP URL that we're iterating over.
@@ -70,7 +75,10 @@ private:
 class HTTP_Header_Iterator : public URL_Iterator
 {
 public:
-  HTTP_Header_Iterator (URL &url);
+  explicit HTTP_Header_Iterator (URL &url);
+
+  /// @name Iterator methods
+  /// @{
 
   /**
    * Pass back the next @a line that hasn't been seen in the
@@ -79,13 +87,15 @@ public:
    */
   int next (ACE_CString &line) override;
 
+  /// @}
+
 private:
   /// HTTP URL that we're iterating over.
   URL &url_;
 
   /// We've found the end of the header, which means this iterator is
   /// finished.
-  int end_of_header_;
+  bool end_of_header_ {};
 };
 
 /**
@@ -98,7 +108,10 @@ private:
 class URL_Download_Iterator : public URL_Iterator
 {
 public:
-  URL_Download_Iterator (URL &url);
+  explicit URL_Download_Iterator (URL &url);
+
+  /// @name Iterator methods
+  /// @{
 
   /**
    * Pass back the next @a buffer data from the stream, where
@@ -106,6 +119,8 @@ public:
    * of the header, else 1.
    */
   int next (ACE_CString &buffer) override;
+
+  /// @}
 
 private:
   /// HTTP URL that we're iterating over.

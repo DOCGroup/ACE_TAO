@@ -7,13 +7,15 @@
 #include "ace/Global_Macros.h"
 #include <cstring>
 
+#include <cstring>
+
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-typedef const struct strbuf *ACE_STRBUF_TYPE;
+using ACE_STRBUF_TYPE = const struct strbuf *;
 
 ACE_INLINE
 ACE_Str_Buf::ACE_Str_Buf (void *b, int l, int max)
@@ -167,7 +169,7 @@ ACE_OS::putmsg (ACE_HANDLE handle, const struct strbuf *ctl,
     {
       // This is the hard case.
       char *buf;
-      const auto alloc {static_cast<unsigned int> (ctl->len) + static_cast<unsigned int> (data->len)};
+      unsigned int const alloc {static_cast<unsigned int> (ctl->len) + static_cast<unsigned int> (data->len)};
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_ALLOCATOR_RETURN (buf, static_cast<char*> (ACE_Allocator::instance ()->malloc (alloc)), -1);
 #else

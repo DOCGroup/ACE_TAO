@@ -1,15 +1,17 @@
 // ACE_HTBP_Filter.cpp
-#include "ace/Log_Msg.h"
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
-#include "ace/OS_NS_stdio.h"
+#include <memory>
+#include <string>
+
+#include "ace/Log_Msg.h"
 #include "HTBP_Session.h"
 #include "HTBP_Inside_Squid_Filter.h"
 
 #if !defined (__ACE_INLINE__)
 #include "HTBP_Inside_Squid_Filter.inl"
 #endif
-
-#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -43,9 +45,15 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
   ACE_UINT32 tempId = session->session_id().id_;
   size_t sid_size = 1;
   size_t rid_size = 1;
-  while (tempId /= 10) sid_size++;
+  while (tempId /= 10)
+  {
+    ++sid_size;
+  }
   tempId = ch->request_count();
-  while (tempId /= 10) rid_size++;
+  while (tempId /= 10)
+  {
+    ++rid_size;
+  }
 
   // This test was originally get_host_name() == -1, but this is
   // problematic if the address doesn't resolve to a name. I think
@@ -61,7 +69,6 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
                         -1);
     }
 
-
   size_t const size =
     std::strlen (format)
     - 12    // subtract out the size of the format specifiers
@@ -76,13 +83,13 @@ ACE::HTBP::Inside_Squid_Filter::make_request_header (ACE::HTBP::Channel *ch,
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT("HTBP::Inside_Squid_Filter: insufficient ")
-                         ACE_TEXT("buffer space for request header, need %d ")
-                         ACE_TEXT("got %d\n"),
+                         ACE_TEXT("buffer space for request header, need %B ")
+                         ACE_TEXT("got %B\n"),
                          size, buffer_size),
                         -1);
     }
 
-  ACE_OS::sprintf (buffer,format,
+  std::sprintf (buffer, format,
                    cmd,remote_host,remote_port,
                    local_htid, session->session_id().id_,
                    ch->request_count());
@@ -94,16 +101,14 @@ ssize_t
 ACE::HTBP::Inside_Squid_Filter::send_data_header (ssize_t data_len,
                                                 ACE::HTBP::Channel *ch)
 {
-  char *buffer = new char[BUFSIZ];
-  std::unique_ptr<char[]> guard (buffer);
+  std::unique_ptr<char[]> const buffer = std::make_unique<char[]> (BUFSIZ);
   ssize_t result = -1;
-  if (this->make_request_header (ch,"POST ",buffer,BUFSIZ) != -1)
+  if (this->make_request_header (ch,"POST ",buffer.get (),BUFSIZ) != -1)
     {
-      ACE_CString header (buffer);
+      ACE_CString header (buffer.get ());
       header += "Content-Type: application/octet-stream\nContent-Length: ";
-      char datalenstr[20];
-      ACE_OS::itoa (data_len,datalenstr,10);
-      header += datalenstr;
+      std::string const data_length = std::to_string (data_len);
+      header += data_length.c_str ();
       header += "\n\n";
       result = ch->ace_stream().send(header.c_str(),header.length());
     }
@@ -145,13 +150,13 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     }
   char *start = ch->leftovers().rd_ptr();
   ACE_CString const token = "Content-Length: ";
-  char *tpos = ACE_OS::strstr(start,token.c_str());
-  char *nl = ACE_OS::strchr (start,'\n');
+  char *tpos = std::strstr (start, token.c_str ());
+  char *nl = std::strchr (start, '\n');
   if (tpos != nullptr)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,nullptr,10));
+      ch->data_len (std::strtol (tpos, nullptr, 10));
       start = nl+1;
     }
 
@@ -181,8 +186,7 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_trailer (ACE::HTBP::Channel *ch)
 int
 ACE::HTBP::Inside_Squid_Filter::send_ack (ACE::HTBP::Channel *ch)
 {
-  char *buffer = new char[BUFSIZ];
-  std::unique_ptr<char[]> guard (buffer);
+  std::unique_ptr<char[]> const buffer = std::make_unique<char[]> (BUFSIZ);
   ssize_t result = -1;
   if (ch->state() == ACE::HTBP::Channel::Ack_Sent)
     {
@@ -191,9 +195,9 @@ ACE::HTBP::Inside_Squid_Filter::send_ack (ACE::HTBP::Channel *ch)
                          ACE_TEXT("state is already ACK_SENT\n")),
                         1);
     }
-  if (this->make_request_header (ch,"GET ",buffer,BUFSIZ) != -1)
+  if (this->make_request_header (ch,"GET ",buffer.get (),BUFSIZ) != -1)
     {
-      ACE_CString header (buffer);
+      ACE_CString header (buffer.get ());
       header += "\n";
       result = ch->ace_stream().send(header.c_str(),header.length());
     }
@@ -227,13 +231,13 @@ ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
 
   char *start = ch->leftovers().rd_ptr();
   ACE_CString const token = "Content-Length: ";
-  char *tpos = ACE_OS::strstr(start,token.c_str());
-  char *nl = ACE_OS::strchr (start,'\n');
+  char *tpos = std::strstr (start, token.c_str ());
+  char *nl = std::strchr (start, '\n');
   if (tpos != nullptr)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,nullptr,10));
+      ch->data_len (std::strtol (tpos, nullptr, 10));
       start = nl+1;
     }
 

@@ -14,8 +14,8 @@ class ServantList
     using T_stub_ptr = typename T::_stub_ptr_type;
     using T_stub_var = typename T::_stub_var_type;
 
-    ServantList();
-    ~ServantList();
+    ServantList () = default;
+    ~ServantList () = default;
     ServantList (ServantList const &) = delete;
     ServantList (ServantList &&) = delete;
     ServantList &operator= (ServantList const &) = delete;
@@ -39,7 +39,8 @@ class ServantList
   private:
     struct ServantRecord
     {
-      T*                              servant_ {};
+      // Non-owning alias; safe_servant_ owns the servant reference.
+      T *servant_ {};
       PortableServer::ServantBase_var safe_servant_;
       T_stub_var                      obj_;
     };

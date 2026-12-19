@@ -22,21 +22,11 @@ ACE_Service_Manager::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Static variables.
-
-u_short ACE_Service_Manager::DEFAULT_PORT_ = 10000;
-
 ACE_Service_Manager::ACE_Service_Manager ()
-  : debug_ (false),
-    signum_ (SIGHUP)
-{
-  ACE_TRACE ("ACE_Service_Manager::ACE_Service_Manager");
-}
+  = default;
 
 ACE_Service_Manager::~ACE_Service_Manager ()
-{
-  ACE_TRACE ("ACE_Service_Manager::~ACE_Service_Manager");
-}
+  = default;
 
 int
 ACE_Service_Manager::suspend ()
@@ -58,7 +48,7 @@ ACE_Service_Manager::open (ACE_INET_Addr const &sia)
   ACE_TRACE ("ACE_Service_Manager::open");
 
   // Reuse the listening address, even if it's already in use!
-  if (this->acceptor_.open (sia, 1) == -1)
+  if (this->acceptor_.open (sia, true) == -1)
     {
       return -1;
     }
@@ -84,14 +74,15 @@ ACE_Service_Manager::info (ACE_TCHAR **strp, size_t length) const
                     ACE_TEXT ("tcp"),
                     ACE_TEXT ("# lists all services in the daemon\n"));
 
-  if (*strp == nullptr && (*strp = ACE_OS::strdup (buf)) == nullptr)
+  if (*strp == nullptr)
     {
-      return -1;
+      *strp = ACE_OS::strdup (buf);
+      if (*strp == nullptr)
+        {
+          return -1;
+        }
     }
-  else
-    {
-      ACE_OS::strsncpy (*strp, buf, length);
-    }
+  ACE_OS::strsncpy (*strp, buf, length);
 
   return static_cast<int> (ACE_OS::strlen (buf));
 }
@@ -103,24 +94,23 @@ ACE_Service_Manager::init (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr local_addr (ACE_Service_Manager::DEFAULT_PORT_);
 
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("dp:s:"), 0); // Start at argv[0]
+  ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("dp:"), 0); // Start at argv[0]
 
-  for (int c; (c = getopt ()) != -1; )
+  for (int c {}; (c = getopt ()) != -1; )
   //FUZZ: enable check_for_lack_ACE_OS
-     switch (c)
-       {
-       case 'd':
-         this->debug_ = true;
-         break;
-       case 'p':
-         local_addr.set ((u_short) ACE_OS::atoi (getopt.opt_arg ()));
-         break;
-       case 's':
-         this->signum_ = ACE_OS::atoi (getopt.opt_arg ());
-         break;
-       default:
-         break;
-       }
+    {
+      switch (c)
+        {
+        case 'd':
+          this->debug_ = true;
+          break;
+        case 'p':
+          local_addr.set ((u_short) ACE_OS::atoi (getopt.opt_arg ()));
+          break;
+        default:
+          break;
+        }
+    }
 
   if (this->get_handle () == ACE_INVALID_HANDLE &&
       this->open (local_addr) == -1)
@@ -153,18 +143,18 @@ ACE_Service_Manager::fini ()
 {
   ACE_TRACE ("ACE_Service_Manager::fini");
 
-  int retv = 0;
+  if (this->get_handle () == ACE_INVALID_HANDLE)
+  {
+    return 0;
+  }
 
-  if (this->get_handle () != ACE_INVALID_HANDLE)
-    {
-      retv =
-        ACE_Reactor::instance ()->remove_handler (
-          this,
-          ACE_Event_Handler::ACCEPT_MASK | ACE_Event_Handler::DONT_CALL);
+  int const retv =
+    ACE_Reactor::instance ()->remove_handler (
+      this,
+      ACE_Event_Handler::ACCEPT_MASK | ACE_Event_Handler::DONT_CALL);
 
-      this->handle_close (ACE_INVALID_HANDLE,
-                          ACE_Event_Handler::NULL_MASK);
-    }
+  this->handle_close (ACE_INVALID_HANDLE,
+                      ACE_Event_Handler::NULL_MASK);
 
   return retv;
 }
@@ -189,9 +179,9 @@ int
 ACE_Service_Manager::list_services ()
 {
   ACE_TRACE ("ACE_Service_Manager::list_services");
-  ACE_Service_Repository_Iterator sri (*ACE_Service_Repository::instance (), 0);
+  ACE_Service_Repository_Iterator sri (*ACE_Service_Repository::instance (), false);
 
-  for (ACE_Service_Type const *sr;
+  for (ACE_Service_Type const *sr {};
        sri.next (sr) != 0;
        sri.advance ())
     {
@@ -212,7 +202,7 @@ ACE_Service_Manager::list_services ()
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("len = %d, info = %s%s"),
+                      ACE_TEXT ("len = %b, info = %s%s"),
                       len,
                       buf,
                       buf[len - 1] == '\n' ? ACE_TEXT ("") : ACE_TEXT ("\n")));
@@ -242,11 +232,6 @@ ACE_Service_Manager::reconfigure_services ()
 {
   ACE_TRACE ("ACE_Service_Manager::reconfigure_services");
 
-#if 0
-// Send ourselves a signal!  ACE_OS::kill (ACE_OS::getpid (),
-// this->signum_);
-#endif /* 0 */
-
   // Flag the main event loop that a reconfiguration should occur.
   // The next trip through the <ACE_Reactor::run_event_loop> should
   // pick this up and cause a reconfiguration.  Note that we can't
@@ -263,14 +248,10 @@ void
 ACE_Service_Manager::process_request (ACE_TCHAR *request)
 {
   ACE_TRACE ("ACE_Service_Manager::process_request");
-  ACE_TCHAR *p;
-
-  // Kill trailing newlines.
-  for (p = request;
-       (*p != '\0') && (*p != '\r') && (*p != '\n');
-       p++)
+  ACE_TCHAR *p = request;
+  while (*p != '\0' && *p != '\r' && *p != '\n')
     {
-      continue;
+      ++p;
     }
 
   *p = '\0';
@@ -308,12 +289,13 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   // created handle. This is because the newly created handle will
   // inherit the properties of the listen handle, including its event
   // associations.
-  bool const reset_new_handle = ACE_Reactor::instance ()->uses_event_associations ();
+  bool const reset_new_handle =
+    ACE_Reactor::instance ()->uses_event_associations ();
 
   if (this->acceptor_.accept (this->client_stream_, // stream
                               nullptr, // remote address
                               nullptr, // timeout
-                              1, // restart
+                              true, // restart
                               reset_new_handle  // reset new handler
                               ) == -1)
     {
@@ -352,7 +334,7 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   // '\n' or '\r' is found in the buffer, otherwise the buffer
   // contains an incomplete string.
 
-  int error;
+  int error {};
 
   do
     {

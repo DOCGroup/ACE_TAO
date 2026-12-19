@@ -7,6 +7,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Reactor.h"
 #include "ace/Sig_Adapter.h"
+
 #include <memory>
 
 static void end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
@@ -17,9 +18,15 @@ static void end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
 class Event_Handler : public ACE_Event_Handler
 {
 public:
+  Event_Handler () = default;
+
   int handle_input (ACE_HANDLE handle) override;
-  int handle_close (ACE_HANDLE,
-                            ACE_Reactor_Mask) override;
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
+
+  Event_Handler (Event_Handler const &) = delete;
+  Event_Handler (Event_Handler &&) = delete;
+  Event_Handler &operator= (Event_Handler const &) = delete;
+  Event_Handler &operator= (Event_Handler &&) = delete;
 };
 
 int
@@ -42,7 +49,7 @@ Event_Handler::handle_input (ACE_HANDLE handle)
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
                          ACE_TEXT ("%p\n"), ACE_TEXT ("write failed")),
-                         -1);
+                        -1);
     }
   else
     {
@@ -62,7 +69,7 @@ Event_Handler::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Service_Config loggerd;
+  ACE_Service_Config const loggerd;
   Event_Handler handler;
   ACE_Sig_Adapter shutdown_handler (end_reactor_event_loop);
 
@@ -79,11 +86,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     argv,
                     ACE_DEFAULT_LOGGER_KEY,
                     // Don't ignore static services!
-                    0) == -1 && errno != ENOENT)
-    ACE_ERROR ((LM_ERROR,
-                ACE_TEXT ("%p\n%a"),
-                ACE_TEXT ("open"),
-                1));
+                    false) == -1 && errno != ENOENT)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("%p\n%a"),
+                  ACE_TEXT ("open"),
+                  1));
+    }
   else if (ACE_Reactor::instance ()->register_handler
     (SIGINT, std::addressof (shutdown_handler)) == -1)
     {

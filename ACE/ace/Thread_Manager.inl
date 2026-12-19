@@ -1,13 +1,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-ACE_At_Thread_Exit::ACE_At_Thread_Exit ()
-  : next_ (0),
-    td_ (0),
-    was_applied_ (false),
-    is_owner_ (true)
-{
-}
+ACE_At_Thread_Exit::ACE_At_Thread_Exit () = default;
 
 ACE_INLINE bool
 ACE_At_Thread_Exit::was_applied() const
@@ -63,18 +57,12 @@ ACE_Thread_Descriptor_Base::ACE_Thread_Descriptor_Base ()
   : ACE_OS_Thread_Descriptor (),
     thr_id_ (ACE_OS::NULL_thread),
     thr_handle_ (ACE_OS::NULL_hthread),
-    grp_id_ (0),
-    thr_state_ (ACE_Thread_Manager::ACE_THR_IDLE),
-    task_ (0),
-    next_ (0),
-    prev_ (0)
+    thr_state_ (ACE_Thread_Manager::ACE_THR_IDLE)
 {
 }
 
 ACE_INLINE
-ACE_Thread_Descriptor_Base::~ACE_Thread_Descriptor_Base ()
-{
-}
+ACE_Thread_Descriptor_Base::~ACE_Thread_Descriptor_Base () = default;
 
 ACE_INLINE bool
 ACE_Thread_Descriptor_Base::operator== (
@@ -203,8 +191,10 @@ ACE_Thread_Manager::thread_desc_self ()
       // Thread descriptor adapter might not have been put into the
       // list yet.
       if (desc != 0)
-        // Update the TSS cache.
-        ACE_LOG_MSG->thr_desc (desc);
+        {
+          // Update the TSS cache.
+          ACE_LOG_MSG->thr_desc (desc);
+        }
     }
 #endif
   return desc;

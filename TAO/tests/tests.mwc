@@ -1,3 +1,4 @@
 workspace {
+  ../tao/Valuetype
   cmdline += -include $PWD
 }

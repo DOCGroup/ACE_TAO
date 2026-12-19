@@ -170,15 +170,10 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::sibling (ACE_Task<ACE_SYNCH_USE, TIME_PO
 
 template <ACE_SYNCH_DECL, class TIME_POLICY>
 ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::ACE_Module ()
-  : next_ (0)
-  , arg_ (nullptr)
-  , flags_ (M_FLAGS_NOT_SET)
 {
   ACE_TRACE ("ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::ACE_Module");
   this->name (ACE_TEXT ("<unknown>"));
   // Do nothing...
-  this->q_pair_[0] = 0;
-  this->q_pair_[1] = 0;
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY>
@@ -199,19 +194,14 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::ACE_Module (ACE_TCHAR const *module_name
                                        ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *reader_q,
                                        void *args,
                                        int flags /* = M_DELETE */)
-  : next_ (0),
-    flags_ (M_FLAGS_NOT_SET)
 {
   ACE_TRACE ("ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::ACE_Module");
-
-  this->q_pair_[0] = 0;
-  this->q_pair_[1] = 0;
 
   if (this->open (module_name, writer_q, reader_q, args, flags) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Module")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Module")));
     }
 }
 

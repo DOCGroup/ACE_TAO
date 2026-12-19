@@ -21,14 +21,10 @@ RPS_Monitor::RPS_Monitor (ServerRequestInterceptor * interceptor)
   this->location_[0].kind = CORBA::string_dup ("UUID");
 }
 
-RPS_Monitor::~RPS_Monitor ()
-{
-}
-
 CosLoadBalancing::Location *
 RPS_Monitor::the_location ()
 {
-  CosLoadBalancing::Location * location {};
+  CosLoadBalancing::Location *location {};
   ACE_NEW_THROW_EX (location,
                     CosLoadBalancing::Location (this->location_),
                     CORBA::NO_MEMORY (
@@ -56,7 +52,7 @@ RPS_Monitor::loads ()
 
   CORBA::Long const request_count = this->interceptor_->request_count ();
 
-  CosLoadBalancing::LoadList * tmp {};
+  CosLoadBalancing::LoadList *tmp {};
   ACE_NEW_THROW_EX (tmp,
                     CosLoadBalancing::LoadList (1),
                     CORBA::NO_MEMORY (
@@ -75,8 +71,10 @@ RPS_Monitor::loads ()
   load_list[0].value =
     static_cast<CORBA::Float> (request_count / elapsed_time.msec () * 1000);
 
-  // Strictly for debugging or
-  ACE_DEBUG ((LM_DEBUG, "%f\n", load_list[0].value));
+  if (TAO_debug_level > 0)
+  {
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%f\n"), load_list[0].value));
+  }
 
   return load_list._retn ();
 }

@@ -28,13 +28,19 @@ class TAO_Export TAO_LF_Follower_Auto_Ptr
 {
 public:
   TAO_LF_Follower_Auto_Ptr () = delete;
-  TAO_LF_Follower_Auto_Ptr (TAO_Leader_Follower &);
+  explicit TAO_LF_Follower_Auto_Ptr (TAO_Leader_Follower &);
+
   ~TAO_LF_Follower_Auto_Ptr ();
 
   /// Implement the smart pointer methods
   TAO_LF_Follower *get ();
   TAO_LF_Follower *operator-> ();
   operator TAO_LF_Follower * ();
+
+  TAO_LF_Follower_Auto_Ptr (TAO_LF_Follower_Auto_Ptr const &) = delete;
+  TAO_LF_Follower_Auto_Ptr &operator= (TAO_LF_Follower_Auto_Ptr const &) = delete;
+  TAO_LF_Follower_Auto_Ptr (TAO_LF_Follower_Auto_Ptr &&) = delete;
+  TAO_LF_Follower_Auto_Ptr &operator= (TAO_LF_Follower_Auto_Ptr &&) = delete;
 
 private:
   /// Keep a reference to the leader follower

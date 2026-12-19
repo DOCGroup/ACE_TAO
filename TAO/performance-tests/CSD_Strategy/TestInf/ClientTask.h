@@ -15,7 +15,7 @@
 class CSD_PT_TestInf_Export ClientTask : public ACE_Task_Base
 {
 public:
-  ClientTask();
+  ClientTask () = default;
   virtual ~ClientTask();
   ClientTask (ClientTask const &) = delete;
   ClientTask (ClientTask &&) = delete;
@@ -25,7 +25,7 @@ public:
   void add_engine (ClientEngine *engine);
   void num_loops (unsigned num_loops);
 
-  int open(void* arg = nullptr) override;
+  int open (void *arg = nullptr) override;
   int svc () override;
   int close (u_long) override;
 
@@ -37,7 +37,7 @@ private:
     TAO_SYNCH_MUTEX lock_;
     EngineVector    engines_;
     unsigned        failure_count_ {};
-    unsigned        num_loops_;
+    unsigned        num_loops_ {1};
 };
 
 #endif

@@ -28,7 +28,7 @@ ACE_WIN32_Asynch_Result::act () const
   return this->act_;
 }
 
-int
+bool
 ACE_WIN32_Asynch_Result::success () const
 {
   return this->success_;
@@ -85,8 +85,8 @@ ACE_WIN32_Asynch_Result::post_completion (ACE_Proactor_Impl *proactor)
   if (win32_proactor == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Dynamic cast to WIN32 Proactor failed\n")),
-                        -1);
+                            ACE_TEXT ("Dynamic cast to WIN32 Proactor failed\n")),
+                           -1);
     }
 
   // Post myself.
@@ -119,7 +119,7 @@ ACE_WIN32_Asynch_Result::ACE_WIN32_Asynch_Result
     handler_proxy_ (handler_proxy),
     act_ (act),
     bytes_transferred_ (0),
-    success_ (0),
+    success_ (false),
     completion_key_ (0),
     error_ (0)
 {
@@ -158,10 +158,11 @@ ACE_WIN32_Asynch_Operation::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
       return -1;
     }
 
-  if (this->proactor_!= nullptr)
-    // update implementation.
-    this->win32_proactor_ =
-      dynamic_cast <ACE_WIN32_Proactor *>(this->proactor_->implementation ());
+  if (this->proactor_ != nullptr)
+    {
+      // update implementation.
+      this->win32_proactor_ = dynamic_cast <ACE_WIN32_Proactor *>(this->proactor_->implementation ());
+    }
 
   // Register with the <proactor>.
   return this->win32_proactor_->register_handle (this->handle_,
@@ -182,8 +183,10 @@ ACE_WIN32_Asynch_Operation::cancel ()
   int const result = (int) ::CancelIoEx (this->handle_, nullptr);
 #endif // < _WIN32_WINNT_VISTA
   if (result == 0)
-    // Couldn't cancel the operations.
-    return 2;
+    {
+      // Couldn't cancel the operations.
+      return 2;
+    }
 
   // result is non-zero. All the operations are cancelled then.
   return 0;
@@ -316,7 +319,7 @@ ACE_WIN32_Asynch_Read_Stream_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Read_Stream_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -502,9 +505,9 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
   if (bytes_to_read == 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE_WIN32_Asynch_Read_Stream::readv:")
-                         ACE_TEXT ("Attempt to read 0 bytes\n")),
-                        -1);
+                            ACE_TEXT ("ACE_WIN32_Asynch_Read_Stream::readv:")
+                            ACE_TEXT ("Attempt to read 0 bytes\n")),
+                           -1);
     }
 
   // Create the Asynch_Result.
@@ -537,8 +540,10 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
                                    0);
 
   if (0 == initiate_result)
-    // Immediate success: the OVERLAPPED will still get queued.
-    return 1;
+    {
+      // Immediate success: the OVERLAPPED will still get queued.
+      return 1;
+    }
 
   ACE_ASSERT (initiate_result == SOCKET_ERROR);
 
@@ -601,8 +606,10 @@ ACE_WIN32_Asynch_Read_Stream::shared_read (ACE_WIN32_Asynch_Read_Stream_Result *
                                     0,
                                     result);
   if (initiate_result == 1)
-    // Immediate success: the OVERLAPPED will still get queued.
-    return 0;
+    {
+      // Immediate success: the OVERLAPPED will still get queued.
+      return 0;
+    }
 
   // If initiate failed, check for a bad error.
   ACE_OS::set_errno_to_last_error ();
@@ -761,7 +768,7 @@ ACE_WIN32_Asynch_Write_Stream_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Write_Stream_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -918,8 +925,8 @@ ACE_WIN32_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
       if (ACE::debug ())
         {
           ACELIB_DEBUG ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("Initiating write")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Initiating write")));
         }
       delete result;
       initiate_result = -1;
@@ -982,7 +989,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
         // Increment iovec counter if there's more to do.
         if (msg_len > 0)
           {
-            iovcnt++;
+            ++iovcnt;
           }
       }
     if (msg_len > 0)       // Ran out of iovecs before msg_space exhausted
@@ -1002,11 +1009,10 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
   if ( bytes_to_write == 0 )
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE_WIN32_Asynch_Write_Stream::writev:")
-                         ACE_TEXT ("Attempt to write 0 bytes\n")),
-                        -1);
+                            ACE_TEXT ("ACE_WIN32_Asynch_Write_Stream::writev:")
+                            ACE_TEXT ("Attempt to write 0 bytes\n")),
+                           -1);
     }
-
 
   ACE_WIN32_Asynch_Write_Stream_Result *result {};
   ACE_NEW_RETURN (result,
@@ -1034,8 +1040,10 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
                                    0);
 
   if (0 == initiate_result)
-    // Immediate success: the OVERLAPPED will still get queued.
-    return 1;
+    {
+      // Immediate success: the OVERLAPPED will still get queued.
+      return 1;
+    }
 
   ACE_ASSERT (initiate_result == SOCKET_ERROR);
 
@@ -1205,7 +1213,7 @@ ACE_WIN32_Asynch_Read_File_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Read_File_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -1314,7 +1322,6 @@ ACE_WIN32_Asynch_Read_File::read (ACE_Message_Block &message_block,
          -1);
     }
 
-
   ACE_WIN32_Asynch_Read_File_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Read_File_Result (this->handler_proxy_,
@@ -1373,9 +1380,9 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
     if (msg_space < page_size)
       {
         ACELIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("ACE_WIN32_Asynch_Read_File::readv:")
-                           ACE_TEXT ("Invalid message block size\n")),
-                          -1);
+                             ACE_TEXT ("ACE_WIN32_Asynch_Read_File::readv:")
+                             ACE_TEXT ("Invalid message block size\n")),
+                            -1);
       }
 
     buffer_pointers[buffer_pointers_count].Buffer = msg->wr_ptr ();
@@ -1420,12 +1427,14 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
   int initiate_result = ::ReadFileScatter (result->handle (),
                                            buffer_pointers,
                                            dword_bytes_to_read,
-                                           nullptr, // reserved, must be NULL
+                                           nullptr, // reserved
                                            result);
 
   if (0 != initiate_result)
-    // Immediate success: the OVERLAPPED will still get queued.
-    return 1;
+    {
+      // Immediate success: the OVERLAPPED will still get queued.
+      return 1;
+    }
 
   // If initiate failed, check for a bad error.
   ACE_OS::set_errno_to_last_error ();
@@ -1617,7 +1626,7 @@ ACE_WIN32_Asynch_Write_File_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Write_File_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -1780,8 +1789,8 @@ ACE_WIN32_Asynch_Write_File::write (ACE_Message_Block &message_block,
       if (ACE::debug ())
         {
           ACELIB_DEBUG ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("Initiating write")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Initiating write")));
         }
       delete result;
       initiate_result = -1;
@@ -1826,10 +1835,12 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
     if (msg_len < page_size &&
         (msg->size () - (msg->rd_ptr () - msg->base ()) < page_size || // message block too small
          bytes_to_write - total_len > page_size ))// NOT last chunk
-      ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE_WIN32_Asynch_Write_File::writev:")
-                         ACE_TEXT ("Invalid message block length\n")),
-                        -1);
+      {
+        ACELIB_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("ACE_WIN32_Asynch_Write_File::writev:")
+                             ACE_TEXT ("Invalid message block length\n")),
+                            -1);
+      }
 
     buffer_pointers[buffer_pointers_count].Buffer = msg->rd_ptr ();
     total_len += page_size;
@@ -1872,12 +1883,14 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
   int initiate_result = ::WriteFileGather (result->handle (),
                                            buffer_pointers,
                                            dword_bytes_to_write,
-                                           nullptr, // reserved, must be NULL
+                                           nullptr, // reserved
                                            result);
 
   if (0 != initiate_result)
-    // Immediate success: the OVERLAPPED will still get queued.
-    return 1;
+    {
+      // Immediate success: the OVERLAPPED will still get queued.
+      return 1;
+    }
 
   // If initiate failed, check for a bad error.
   ACE_OS::set_errno_to_last_error ();
@@ -2072,7 +2085,7 @@ ACE_WIN32_Asynch_Accept_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Accept_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -2187,8 +2200,10 @@ ACE_WIN32_Asynch_Accept::accept (ACE_Message_Block &message_block,
           return -1;
         }
       else
-        // Remember to close the socket down if failures occur.
-        close_accept_handle = 1;
+        {
+          // Remember to close the socket down if failures occur.
+          close_accept_handle = 1;
+        }
     }
 
   // Common code for both WIN and POSIX.
@@ -2217,8 +2232,10 @@ ACE_WIN32_Asynch_Accept::accept (ACE_Message_Block &message_block,
                                     &bytes_read,
                                     result);
   if (initiate_result == 1)
-    // Immediate success: the OVERLAPPED will still get queued.
-    return 1;
+    {
+      // Immediate success: the OVERLAPPED will still get queued.
+      return 1;
+    }
 
   // If initiate failed, check for a bad error.
   ACE_OS::set_errno_to_last_error ();
@@ -2234,8 +2251,10 @@ ACE_WIN32_Asynch_Accept::accept (ACE_Message_Block &message_block,
       // queued.
 
       if (close_accept_handle == 1)
-        // Close the newly created socket
-        ACE_OS::closesocket (accept_handle);
+        {
+          // Close the newly created socket
+          ACE_OS::closesocket (accept_handle);
+        }
 
       // Cleanup dynamically allocated Asynch_Result.
       delete result;
@@ -2357,7 +2376,7 @@ ACE_WIN32_Asynch_Connect_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Connect_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -2457,9 +2476,9 @@ ACE_WIN32_Asynch_Connect::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
   if (this->flg_open_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%N:%l:ACE_WIN32_Asynch_Connect::open:")
-                         ACE_TEXT ("connector already open\n")),
-                        -1);
+                            ACE_TEXT ("%N:%l:ACE_WIN32_Asynch_Connect::open:")
+                            ACE_TEXT ("connector already open\n")),
+                           -1);
     }
 
   //int result =
@@ -2491,9 +2510,9 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
   if (!this->flg_open_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%N:%l:ACE_WIN32_Asynch_Connect::connect")
-                         ACE_TEXT ("connector was not opened before\n")),
-                        -1);
+                            ACE_TEXT ("%N:%l:ACE_WIN32_Asynch_Connect::connect")
+                            ACE_TEXT ("connector was not opened before\n")),
+                           -1);
     }
 
   // Common code for both WIN and WIN32.
@@ -2680,7 +2699,9 @@ ACE_WIN32_Asynch_Connect::connect_i (ACE_WIN32_Asynch_Connect_Result *result,
       if (rc < 0)  // failure
         {
           if (errno == EWOULDBLOCK || errno == EINPROGRESS)
-            return 0; // connect started
+            {
+              return 0; // connect started
+            }
 
           if (errno == EINTR)
             {
@@ -2718,12 +2739,19 @@ ACE_WIN32_Asynch_Connect::cancel_uncompleted (bool flg_notify,
 
   set.reset ();
 
-  for (; iter.next (me) != 0; retval++, iter.advance ())
+  int const saved_error = ACE_OS::last_error ();
+  MAP_MANAGER::ITERATOR handle_iter (result_map_);
+  for (; handle_iter.next (me) != 0; handle_iter.advance ())
     {
-       ACE_HANDLE handle = me->ext_id_;
-       ACE_WIN32_Asynch_Connect_Result* result = me->int_id_ ;
+      // An unrepresentable handle must not prevent the remaining
+      // results from being cancelled and posted.
+      (void) set.set_bit_checked (me->ext_id_);
+    }
+  ACE_OS::last_error (saved_error);
 
-       set.set_bit (handle);
+  for (; iter.next (me) != 0; ++retval, iter.advance ())
+    {
+       ACE_WIN32_Asynch_Connect_Result* result = me->int_id_ ;
 
        result->set_bytes_transferred (0);
        result->set_error (ERROR_OPERATION_ABORTED);
@@ -2750,9 +2778,13 @@ ACE_WIN32_Asynch_Connect::cancel ()
     num_cancelled = cancel_uncompleted (flg_open_, set);
   }
   if (num_cancelled == 0)
-    rc = 1;        // AIO_ALLDONE
+    {
+      rc = 1;        // AIO_ALLDONE
+    }
   else if (num_cancelled > 0)
-    rc = 0;        // AIO_CANCELED
+    {
+      rc = 0;        // AIO_CANCELED
+    }
 
   if (!this->flg_open_)
     {
@@ -2815,7 +2847,9 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
-      return -1;
+      {
+        return -1;
+      }
   }
 
   int sockerror  = 0 ;
@@ -2824,7 +2858,7 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
   ACE_OS::getsockopt (fd,
                       SOL_SOCKET,
                       SO_ERROR,
-                      reinterpret_cast<char *> (& sockerror),
+                      reinterpret_cast<char *> (&sockerror),
                       & lsockerror);
 
   // This previously just did a "return -1" and let handle_close() clean
@@ -2854,7 +2888,9 @@ ACE_WIN32_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
-      return -1;
+      {
+        return -1;
+      }
   }
 
   result->set_bytes_transferred (0);
@@ -2988,7 +3024,7 @@ ACE_WIN32_Asynch_Transmit_File_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Transmit_File_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -3104,8 +3140,10 @@ ACE_WIN32_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
                                         transmit_buffers,
                                         result->flags ());
   if (initiate_result == 1)
-    // Immediate success: the OVERLAPPED will still get queued.
-    return 1;
+    {
+      // Immediate success: the OVERLAPPED will still get queued.
+      return 1;
+    }
 
   // If initiate failed, check for a bad error.
   ACE_OS::set_errno_to_last_error ();
@@ -3234,7 +3272,7 @@ ACE_WIN32_Asynch_Read_Dgram_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Read_Dgram_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -3421,7 +3459,7 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
         // Increment iovec counter if there's more to do.
         if (msg_space > 0)
           {
-            iovcnt++;
+            ++iovcnt;
           }
       }
     if (msg_space > 0)       // Ran out of iovecs before msg_space exhausted
@@ -3434,9 +3472,9 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
   if (bytes_to_read == 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE_WIN32_Asynch_Read_Dgram::recv:")
-                         ACE_TEXT ("Attempt to read 0 bytes\n")),
-                        -1);
+                            ACE_TEXT ("ACE_WIN32_Asynch_Read_Dgram::recv:")
+                            ACE_TEXT ("Attempt to read 0 bytes\n")),
+                           -1);
     }
 
   // Create the Asynch_Result.
@@ -3578,7 +3616,7 @@ ACE_WIN32_Asynch_Write_Dgram_Result::act () const
   return ACE_WIN32_Asynch_Result::act ();
 }
 
-int
+bool
 ACE_WIN32_Asynch_Write_Dgram_Result::success () const
 {
   return ACE_WIN32_Asynch_Result::success ();
@@ -3754,7 +3792,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
             // Increment iovec counter if there's more to do.
             if (msg_len > 0)
               {
-                iovcnt++;
+                ++iovcnt;
               }
           }
       }

@@ -42,7 +42,7 @@ namespace ACE
 #endif
     {
     public:
-      Memory_Usage_Monitor (char const* name);
+      explicit Memory_Usage_Monitor (char const* name);
 
       /// Implementation of the pure virtual method.
       void update () override;
@@ -53,9 +53,6 @@ namespace ACE
     private:
       /// Overridden reset, calls platform-specific reset.
       void clear_i () override;
-
-    private:
-      static const char* default_name_;
 
 #if defined (ACE_HAS_LINUX_SYSINFO)
       struct sysinfo sysinfo_;

@@ -280,110 +280,112 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 's':
-        payload_size = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-
-      case 'p':
-        payload_test = 1;
-        break;
-
-      case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-
-      case 'k':
-        ior = get_opts.opt_arg ();
-        break;
-
-      case 't':
+    {
+      switch (c)
         {
-          ACE_TCHAR *tmp = get_opts.opt_arg ();
+        case 's':
+          payload_size = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-          if (!ACE_OS::strcmp (tmp, ACE_TEXT("none")))
-            {
-              sync_scope = Messaging::SYNC_NONE;
-            }
-          else if (!ACE_OS::strcmp (tmp, ACE_TEXT("transport")))
-            {
-              sync_scope = Messaging::SYNC_WITH_TRANSPORT;
-            }
-          else if (!ACE_OS::strcmp (tmp, ACE_TEXT("server")))
-            {
-              sync_scope = Messaging::SYNC_WITH_SERVER;
-            }
-          else if (!ACE_OS::strcmp (tmp, ACE_TEXT("target")))
-            {
-              sync_scope = Messaging::SYNC_WITH_TARGET;
-            }
-          else if (!ACE_OS::strcmp (tmp, ACE_TEXT("twoway")))
-            {
-              test_twoway = 1;
-            }
-          else
-            {
-              error = 1;
-            }
+        case 'p':
+          payload_test = 1;
+          break;
+
+        case 'i':
+          iterations = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+
+        case 'k':
+          ior = get_opts.opt_arg ();
+          break;
+
+        case 't':
+          {
+            ACE_TCHAR *tmp = get_opts.opt_arg ();
+
+            if (!ACE_OS::strcmp (tmp, ACE_TEXT("none")))
+              {
+                sync_scope = Messaging::SYNC_NONE;
+              }
+            else if (!ACE_OS::strcmp (tmp, ACE_TEXT("transport")))
+              {
+                sync_scope = Messaging::SYNC_WITH_TRANSPORT;
+              }
+            else if (!ACE_OS::strcmp (tmp, ACE_TEXT("server")))
+              {
+                sync_scope = Messaging::SYNC_WITH_SERVER;
+              }
+            else if (!ACE_OS::strcmp (tmp, ACE_TEXT("target")))
+              {
+                sync_scope = Messaging::SYNC_WITH_TARGET;
+              }
+            else if (!ACE_OS::strcmp (tmp, ACE_TEXT("twoway")))
+              {
+                test_twoway = 1;
+              }
+            else
+              {
+                error = 1;
+              }
+            break;
+          }
+
+        case 'l':
+          {
+            ACE_TCHAR *tmp = get_opts.opt_arg ();
+
+            if (!ACE_OS::strcmp (tmp, ACE_TEXT("orb")))
+              {
+                level = ORB_LEVEL;
+              }
+            else if (!ACE_OS::strcmp (tmp, ACE_TEXT("thread")))
+              {
+                level = THREAD_LEVEL;
+              }
+            else if (!ACE_OS::strcmp (tmp, ACE_TEXT("object")))
+              {
+                level = OBJECT_LEVEL;
+              }
+            else
+              {
+                error = 1;
+              }
+            break;
+          }
+
+        case 'm':
+          buffering_queue_size = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+
+        case 'w':
+          work = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+
+        case 'x':
+          shutdown_server = 1;
+          break;
+
+        case '?':
+        default:
+          error = 1;
           break;
         }
-
-      case 'l':
-        {
-          ACE_TCHAR *tmp = get_opts.opt_arg ();
-
-          if (!ACE_OS::strcmp (tmp, ACE_TEXT("orb")))
-            {
-              level = ORB_LEVEL;
-            }
-          else if (!ACE_OS::strcmp (tmp, ACE_TEXT("thread")))
-            {
-              level = THREAD_LEVEL;
-            }
-          else if (!ACE_OS::strcmp (tmp, ACE_TEXT("object")))
-            {
-              level = OBJECT_LEVEL;
-            }
-          else
-            {
-              error = 1;
-            }
-          break;
-        }
-
-      case 'm':
-        buffering_queue_size = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-
-      case 'w':
-        work = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-
-      case 'x':
-        shutdown_server = 1;
-        break;
-
-      case '?':
-      default:
-        error = 1;
-        break;
-      }
+    }
 
   if (error)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "usage:  %s "
-                         "-k <ior> "
-                         "-s <payload size> "
-                         "-p <payload based test> "
-                         "-i <# of iterations> "
-                         "-t <none|transport|server|target|twoway> "
-                         "-l <orb|thread|object> "
-                         "-m <message count> "
-                         "-w <# of server loops> "
-                         "-x shutdown server "
-                         "\n",
+                       "usage:  %s "
+                       "-k <ior> "
+                       "-s <payload size> "
+                       "-p <payload based test> "
+                       "-i <# of iterations> "
+                       "-t <none|transport|server|target|twoway> "
+                       "-l <orb|thread|object> "
+                       "-m <message count> "
+                       "-w <# of server loops> "
+                       "-x shutdown server "
+                       "\n",
                          argv [0]),
                         -1);
     }

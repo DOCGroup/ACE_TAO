@@ -16,7 +16,8 @@
 class Collocation_Test
 {
 public:
-  Collocation_Test ();
+  Collocation_Test () = default;
+  ~Collocation_Test ();
   Collocation_Test (Collocation_Test const &) = delete;
   Collocation_Test (Collocation_Test &&) = delete;
   Collocation_Test &operator= (Collocation_Test const &) = delete;
@@ -24,10 +25,6 @@ public:
 
   /// Initialize the ORB and activate the servants.
   int init (int argc, ACE_TCHAR *argv[]);
-  // Initializing the Collocation_Test object.
-
-  int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parse the test specific arguments.
 
   /// Narrow the object reference to the diamond interfaces and test calls.
   int test_narrow ();

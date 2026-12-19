@@ -8,7 +8,6 @@
 
 #include /**/ "ace/pre.h"
 #include "ace/Task.h"
-#include "ace/SString.h"
 
 #include "ORB_Objects.h"
 #include "tao/RTCORBA/RTCORBA.h"
@@ -23,8 +22,8 @@ class TAO_Notify_ThreadPool_Consumer;
 class TAO_Notify_ThreadPool_Consumer_Client  : public ACE_Task_Base
 {
 public:
-  TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ORB_Objects& orb_objects);
-  ~TAO_Notify_ThreadPool_Consumer_Client () override;
+  explicit TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ORB_Objects& orb_objects);
+  ~TAO_Notify_ThreadPool_Consumer_Client () override = default;
   TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ThreadPool_Consumer_Client const&) = delete;
   TAO_Notify_ThreadPool_Consumer_Client (TAO_Notify_ThreadPool_Consumer_Client&&) = delete;
   TAO_Notify_ThreadPool_Consumer_Client& operator= (TAO_Notify_ThreadPool_Consumer_Client const&) = delete;
@@ -34,8 +33,6 @@ public:
   void _init ();
 
   /// Run
-  void run ();
-
   /// Parse Args
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
@@ -50,25 +47,19 @@ protected:
   PortableServer::POA_ptr create_rt_poa ();
 
   /// ORB Objects.
-  TAO_Notify_ORB_Objects orb_objects_;
+  TAO_Notify_ORB_Objects& orb_objects_;
 
-  /// Lock to serialize internal state.
-  TAO_SYNCH_MUTEX lock_;
-
-  /// Count how many consumers are done
-  int consumer_done_count_;
-
-  /// The Consumer.
+  /// The POA retains ownership of this servant after implicit activation.
   TAO_Notify_ThreadPool_Consumer* consumer_ {};
 
-  /// ProxySuppler Thread count.
-  int proxy_supplier_thread_count_;
+  struct Options
+  {
+    int proxy_supplier_thread_count {};
+    int max_events {10};
+    long delay {};
+  };
 
-  /// Max events that we expect to receive.
-  int max_events_;
-
-  /// Delay in ms
-  long delay_;
+  Options options_ {};
 };
 
 #include /**/ "ace/post.h"

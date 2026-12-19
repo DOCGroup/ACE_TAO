@@ -1,9 +1,9 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 
 #include "Group.hpp"
+
 #include <cstring>
 #include <memory>
-
 #include <typeinfo>
 
 // OS primitives
@@ -69,7 +69,7 @@ namespace ACE_TMCast
 
           transaction_controller_ (in_data_, out_send_data, out_recv_data)
     {
-      ACE_OS::strncpy (id_, id, Protocol::MEMBER_ID_LENGTH);
+      std::strncpy (id_, id, Protocol::MEMBER_ID_LENGTH);
       id_[Protocol::MEMBER_ID_LENGTH - 1] = '\0';
 
       sock_.set_option (IP_MULTICAST_TTL, 32); // @@ ttl is hardcoded
@@ -83,9 +83,13 @@ namespace ACE_TMCast
                               this,
                               THR_JOINABLE,
                               std::addressof (unused),
-                              std::addressof (thread_)) != 0) ACE_OS::abort ();
+                              std::addressof (thread_)) != 0)
+      {
+        ACE_OS::abort ();
+      }
     }
-    virtual ~Scheduler ()
+
+    ~Scheduler ()
     {
       {
         MessageQueueAutoLock lock (in_control_);
@@ -116,7 +120,7 @@ namespace ACE_TMCast
     static ACE_THR_FUNC_RETURN
     thread_thunk (void* arg)
     {
-      Scheduler* obj = reinterpret_cast<Scheduler*> (arg);
+      Scheduler* obj = static_cast<Scheduler*> (arg);
       obj->execute ();
       return ACE_THR_FUNC_RETURN_NULL;
     }
@@ -127,7 +131,8 @@ namespace ACE_TMCast
       try
       {
         sock_.join (addr_);
-        std::unique_ptr<LinkListener> ll (new LinkListener (sock_, in_link_data_));
+        [[maybe_unused]] std::unique_ptr<LinkListener> const link_listener =
+          std::make_unique<LinkListener> (sock_, in_link_data_);
 
         {
           AutoLock lock (mutex_);
@@ -175,23 +180,23 @@ namespace ACE_TMCast
               //
               if (!in_link_data_.empty ())
               {
-                MessagePtr m (in_link_data_.front ());
+                MessagePtr const m (in_link_data_.front ());
                 in_link_data_.pop ();
 
-                LinkData* data;
+                LinkData *data = dynamic_cast<LinkData *> (m.get ());
 
                 if (dynamic_cast<LinkFailure *> (m.get ()))
                 {
                   // cerr << "link failure" << endl;
                   throw false;
                 }
-                else if ((data = dynamic_cast<LinkData*> (m.get ())))
+                else if (data != nullptr)
                 {
                   // INSYNC, TL, CT
 
                   // Filter out loopback.
                   //
-                  if (std::strcmp (data->header().member_id.id, id_) != 0)
+                  if (data->valid () && std::strcmp (data->header().member_id.id, id_) != 0)
                   {
                     insync ();
                     transaction_list ();
@@ -256,26 +261,26 @@ namespace ACE_TMCast
     {
       char buf[Protocol::MAX_MESSAGE_SIZE];
 
-      Protocol::MessageHeader* hdr =
-        reinterpret_cast<Protocol::MessageHeader*> (buf);
+      Protocol::MessageHeader hdr {};
 
       void* data = buf + sizeof (Protocol::MessageHeader);
 
-      hdr->length = sizeof (Protocol::MessageHeader);
-      hdr->check_sum = 0;
+      hdr.length = sizeof (Protocol::MessageHeader);
+      hdr.check_sum = 0;
 
-      ACE_OS::strcpy (hdr->member_id.id, id_);
+      std::strcpy (hdr.member_id.id, id_);
 
       size_t size (0);
 
-      transaction_controller_.outsync (hdr->current, data, size);
+      transaction_controller_.outsync (hdr.current, data, size);
 
-      hdr->length += size;
+      hdr.length += size;
+      std::memcpy (buf, std::addressof (hdr), sizeof (hdr));
 
       fault_detector_.outsync ();
 
-      // sock_.send (buf, hdr->length, addr_);
-      sock_.send (buf, hdr->length);
+      // sock_.send (buf, hdr.length, addr_);
+      sock_.send (buf, hdr.length);
     }
 
     void
@@ -334,9 +339,8 @@ namespace ACE_TMCast
   class Group::GroupImpl
   {
   public:
-    virtual ~GroupImpl ()
-    {
-    }
+    ~GroupImpl () = default;
+
     GroupImpl (ACE_INET_Addr const& addr, char const* id)
         : send_cond_ (mutex_),
           recv_cond_ (mutex_),
@@ -344,11 +348,11 @@ namespace ACE_TMCast
           in_send_data_ (mutex_),
           in_recv_data_ (mutex_),
           in_control_ (mutex_),
-          scheduler_ (new  Scheduler (addr,
-                                      id,
-                                      in_send_data_,
-                                      in_recv_data_,
-                                      in_control_)),
+          scheduler_ (std::make_unique<Scheduler> (addr,
+                                                   id,
+                                                   in_send_data_,
+                                                   in_recv_data_,
+                                                   in_control_)),
           out_data_ (scheduler_->in_data ())
     {
       in_send_data_.subscribe (send_cond_);
@@ -386,7 +390,7 @@ namespace ACE_TMCast
 
         if (!in_send_data_.empty ())
         {
-          MessagePtr m (in_send_data_.front ());
+          MessagePtr const m (in_send_data_.front ());
           in_send_data_.pop ();
 
           if (dynamic_cast<ACE_TMCast::Aborted*>(m.get()))
@@ -426,14 +430,12 @@ namespace ACE_TMCast
 
         if (!in_recv_data_.empty ())
         {
-          MessagePtr m (in_recv_data_.front ());
+          MessagePtr const m (in_recv_data_.front ());
           in_recv_data_.pop ();
 
           Recv* data = dynamic_cast<Recv*> (m.get ());
           if (data)
           {
-            Recv* data = dynamic_cast<Recv*> (m.get ());
-
             if (size < data->size ())
             {
               throw Group::InsufficienSpace ();
@@ -496,7 +498,7 @@ namespace ACE_TMCast
   //
   Group::
   Group (ACE_INET_Addr const& addr, char const* id)
-      : pimpl_ (new GroupImpl (addr, id))
+      : pimpl_ (std::make_unique<GroupImpl> (addr, id))
   {
   }
 

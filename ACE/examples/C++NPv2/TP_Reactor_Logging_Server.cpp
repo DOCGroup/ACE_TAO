@@ -4,7 +4,6 @@
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
-#include <cstring>
 
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
@@ -15,6 +14,7 @@
 #else
 # include <string>
 #endif
+#include <cstring>
 
 #include <memory>
 #include "Reactor_Logging_Server_T.h"
@@ -24,7 +24,7 @@ using Server_Logging_Daemon = Reactor_Logging_Server<Logging_Acceptor_Ex>;
 
 class Quit_Handler : public ACE_Event_Handler {
 public:
-  Quit_Handler (ACE_Reactor *r) : ACE_Event_Handler (r) {}
+  explicit Quit_Handler (ACE_Reactor *r) : ACE_Event_Handler (r) {}
 
   int handle_exception (ACE_HANDLE) override {
     reactor ()->end_reactor_event_loop ();
@@ -82,7 +82,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   size_t const N_THREADS = 4;
   ACE_TP_Reactor tp_reactor;
   ACE_Reactor reactor (std::addressof (tp_reactor));
-  std::unique_ptr<ACE_Reactor> delete_instance
+  std::unique_ptr<ACE_Reactor> const delete_instance
     (ACE_Reactor::instance (std::addressof (reactor)));
 
   Server_Logging_Daemon *server;

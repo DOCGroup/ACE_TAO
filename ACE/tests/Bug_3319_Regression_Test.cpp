@@ -19,7 +19,9 @@ run_main (int, ACE_TCHAR *[])
   ACE_Log_Msg *log_msg = ACE_LOG_MSG;
   ACE_ARGV args;
   args.add (ACE_TEXT("MyProgram"), true);
-  int const ret = ACE_Service_Config::open(args.argc(), args.argv(), ACE_DEFAULT_LOGGER_KEY, true, true, true);
+  int const ret = ACE_Service_Config::open(args.argc(), args.argv(),
+                                     ACE_DEFAULT_LOGGER_KEY,
+                                     true, true, true);
 
   if (ACE_OS::strcmp (log_msg->program_name (), ACE_TEXT("MyProgram")) != 0)
   {

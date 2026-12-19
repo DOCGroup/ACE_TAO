@@ -9,6 +9,9 @@
 
 #include "tao/Utils/ORB_Manager.h"
 
+#include <cstdio>
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -23,8 +26,10 @@
 class Load_Balancing_Service
 {
 public:
-  Load_Balancing_Service ();
-  ~Load_Balancing_Service ();
+  Load_Balancing_Service () = default;
+
+  ~Load_Balancing_Service () = default;
+
   Load_Balancing_Service (Load_Balancing_Service const &) = delete;
   Load_Balancing_Service (Load_Balancing_Service &&) = delete;
   Load_Balancing_Service &operator= (Load_Balancing_Service const &) = delete;
@@ -44,8 +49,9 @@ private:
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
-  /// File to output the <Object_Group_Factory> IOR.
-  FILE *ior_output_file_;
+  /// File to output the @c Object_Group_Factory IOR.
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr ior_output_file_ {nullptr, &std::fclose};
 };
 
 #endif /* LOAD_BALANCING_SERVICE_H_ */

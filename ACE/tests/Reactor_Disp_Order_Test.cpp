@@ -8,15 +8,16 @@
  */
 
 #include "test_config.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Dev_Poll_Reactor.h"
 #include "ace/Pipe.h"
 #include "ace/ACE.h"
+
 #include <memory>
+
+#include <cstring>
 
 static char const *message = "Hello there! Hope you get this message";
 
@@ -184,7 +185,10 @@ test_reactor_dispatch_order (ACE_Reactor &reactor)
   bool ok_to_go = true;
 
   // This should trigger a call to <handle_input>.
-  ssize_t const result = ACE::send_n (handler.pipe_.write_handle (), message, std::strlen (message));
+  ssize_t const result =
+    ACE::send_n (handler.pipe_.write_handle (),
+                 message,
+                 std::strlen (message));
   if (result != ssize_t (std::strlen (message)))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Handler sent %b bytes; should be %B\n"),

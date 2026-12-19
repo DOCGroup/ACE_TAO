@@ -27,7 +27,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO::traverse_status
 TAO_Marshal_Primitive::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
 {
-  CORBA::Boolean continue_skipping = true;
+  CORBA::Boolean continue_skipping {true};
 
   // Status of skip operation.
   TAO::traverse_status retval = TAO::TRAVERSE_CONTINUE;
@@ -86,8 +86,8 @@ TAO_Marshal_Primitive::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((
-              LM_DEBUG,
-              ACE_TEXT ("TAO_Marshal_Primitive::skip detected error\n")
+            LM_DEBUG,
+            ACE_TEXT ("TAO_Marshal_Primitive::skip detected error\n")
             ));
         }
       throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
@@ -112,10 +112,10 @@ TAO_Marshal_Any::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
 TAO::traverse_status
 TAO_Marshal_TypeCode::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
 {
-  CORBA::Boolean continue_skipping = true;
+  CORBA::Boolean continue_skipping {true};
 
   // Typecode kind.
-  CORBA::ULong kind;
+  CORBA::ULong kind {};
 
   // Decode the "kind" field of the typecode from the stream.
   continue_skipping = stream->read_ulong (kind);
@@ -171,7 +171,7 @@ TAO_Marshal_TypeCode::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
             case CORBA::tk_home:
             case CORBA::tk_event:
               {
-                CORBA::ULong length;
+                CORBA::ULong length {};
 
                 // get the encapsulation length
                 continue_skipping = stream->read_ulong (length);
@@ -189,8 +189,8 @@ TAO_Marshal_TypeCode::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO_Marshal_TypeCode::skip: ")
-                          ACE_TEXT ("Bad kind_ value in CDR stream\n")));
+                        ACE_TEXT ("TAO_Marshal_TypeCode::skip: ")
+                        ACE_TEXT ("Bad kind_ value in CDR stream\n")));
             }
           throw ::CORBA::BAD_TYPECODE ();
         }
@@ -205,8 +205,8 @@ TAO_Marshal_TypeCode::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((
-              LM_DEBUG,
-              ACE_TEXT ("TAO_Marshal_TypeCode::skip detected error\n")
+            LM_DEBUG,
+            ACE_TEXT ("TAO_Marshal_TypeCode::skip detected error\n")
             ));
         }
       throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
@@ -216,7 +216,7 @@ TAO_Marshal_TypeCode::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
 TAO::traverse_status
 TAO_Marshal_Principal::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
 {
-  CORBA::Boolean continue_skipping = true;
+  CORBA::Boolean continue_skipping {true};
 
   // specifies the number of bytes in the Principal
   CORBA::ULong len {};
@@ -236,8 +236,8 @@ TAO_Marshal_Principal::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((
-              LM_DEBUG,
-              ACE_TEXT ("TAO_Marshal_Principal::skip detected error\n")
+            LM_DEBUG,
+            ACE_TEXT ("TAO_Marshal_Principal::skip detected error\n")
             ));
         }
       throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
@@ -247,7 +247,7 @@ TAO_Marshal_Principal::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
 TAO::traverse_status
 TAO_Marshal_ObjRef::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
 {
-  CORBA::Boolean continue_skipping = true;
+  CORBA::Boolean continue_skipping {true};
 
   // return status
   TAO::traverse_status const retval = TAO::TRAVERSE_CONTINUE;
@@ -269,12 +269,14 @@ TAO_Marshal_ObjRef::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
   // get the count of profiles that follow
   continue_skipping = stream->read_ulong (profiles);
 
-  while (profiles-- != 0 && continue_skipping)
+  while (profiles != 0 && continue_skipping)
       {
+        --profiles;
         CORBA::ULong tag {};
 
         // get the profile ID tag
-        if ( (continue_skipping = stream->read_ulong (tag)) == 0)
+        continue_skipping = stream->read_ulong (tag);
+        if (!continue_skipping)
           {
             continue;
           }
@@ -284,7 +286,8 @@ TAO_Marshal_ObjRef::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
         // the length of the sequence.
         // Create the decoding stream from the encapsulation in the
         // buffer, and skip the encapsulation.
-        if ( (continue_skipping = stream->read_ulong (encap_len)) == 0)
+        continue_skipping = stream->read_ulong (encap_len);
+        if (!continue_skipping)
           {
             continue;
           }
@@ -301,8 +304,8 @@ TAO_Marshal_ObjRef::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((
-              LM_DEBUG,
-              ACE_TEXT ("TAO_Marshal_ObjRef::skip detected error\n")
+            LM_DEBUG,
+            ACE_TEXT ("TAO_Marshal_ObjRef::skip detected error\n")
             ));
         }
       throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
@@ -319,7 +322,7 @@ TAO_Marshal_Struct::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
   CORBA::ULong const member_count =
     tc->member_count ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < member_count && retval == TAO::TRAVERSE_CONTINUE;
        ++i)
     {
@@ -336,7 +339,7 @@ TAO_Marshal_Struct::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO_Marshal_Struct::skip detected error\n")));
+                ACE_TEXT ("TAO_Marshal_Struct::skip detected error\n")));
     }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
@@ -345,21 +348,21 @@ TAO_Marshal_Struct::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
 TAO::traverse_status
 TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 {
-  CORBA::TypeCode_var discrim_tc =
+  CORBA::TypeCode_var const discrim_tc =
     tc->discriminator_type ();
 
   CORBA::ULong const kind =
     discrim_tc->kind ();
 
   // Save the discriminator value in a temporary variable...
-  CORBA::Short short_v = CORBA::Short();
-  CORBA::UShort ushort_v = CORBA::UShort();
-  CORBA::Long long_v = CORBA::Long();
-  CORBA::ULong ulong_v = CORBA::ULong();
-  CORBA::ULong enum_v = CORBA::ULong();
-  CORBA::Char char_v = CORBA::Char();
-  CORBA::WChar wchar_v = CORBA::WChar();
-  CORBA::Boolean boolean_v = false;
+  CORBA::Short short_v {};
+  CORBA::UShort ushort_v {};
+  CORBA::Long long_v {};
+  CORBA::ULong ulong_v {};
+  CORBA::ULong enum_v {};
+  CORBA::Char char_v {};
+  CORBA::WChar wchar_v {};
+  CORBA::Boolean boolean_v {false};
 
   switch (kind)
     {
@@ -447,16 +450,16 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
   CORBA::ULong current_member = null_member;
   CORBA::ULong default_member = null_member;
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < member_count && current_member == null_member;
        ++i)
     {
       CORBA::Any_var any = tc->member_label (i);
 
-      CORBA::Octet o;
+      CORBA::Octet o {};
       if ((any >>= CORBA::Any::to_octet (o)) && o == 0)
         {
-          CORBA::ULong default_index =
+          CORBA::ULong const default_index =
             tc->default_index ();
 
           if (i != default_index)
@@ -473,7 +476,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
         {
         case CORBA::tk_short:
           {
-            CORBA::Short d;
+            CORBA::Short d {};
             if ((any >>= d) && d == short_v)
               {
                 current_member = i;
@@ -483,7 +486,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 
         case CORBA::tk_ushort:
           {
-            CORBA::UShort d;
+            CORBA::UShort d {};
             if ((any >>= d) && d == ushort_v)
               {
                 current_member = i;
@@ -493,7 +496,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 
         case CORBA::tk_long:
           {
-            CORBA::Long d;
+            CORBA::Long d {};
             if ((any >>= d) && d == long_v)
               {
                 current_member = i;
@@ -503,7 +506,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 
         case CORBA::tk_ulong:
           {
-            CORBA::ULong d;
+            CORBA::ULong d {};
             if ((any >>= d) && d == ulong_v)
               {
                 current_member = i;
@@ -513,7 +516,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 
         case CORBA::tk_enum:
           {
-            CORBA::ULong d;
+            CORBA::ULong d {};
             TAO::Any_Impl *impl = any->impl ();
 
             if (impl->encoded ())
@@ -550,7 +553,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 
         case CORBA::tk_char:
           {
-            CORBA::Char d;
+            CORBA::Char d {};
             if ((any >>= CORBA::Any::to_char (d)) && d == char_v)
               {
                 current_member = i;
@@ -560,7 +563,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 
         case CORBA::tk_wchar:
           {
-            CORBA::WChar d;
+            CORBA::WChar d {};
             if ((any >>= CORBA::Any::to_wchar (d)) && d == wchar_v)
               {
                 current_member = i;
@@ -570,7 +573,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 
         case CORBA::tk_boolean:
           {
-            CORBA::Boolean d;
+            CORBA::Boolean d {};
             if ((any >>= CORBA::Any::to_boolean (d)) && d == boolean_v)
               {
                 current_member = i;
@@ -590,7 +593,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
       if (default_member != null_member)
         {
           // Good, use the default to append...
-          CORBA::TypeCode_var member_tc =
+          CORBA::TypeCode_var const member_tc =
             tc->member_type (default_member);
           return TAO_Marshal_Object::perform_skip (member_tc.in (), src);
         }
@@ -602,7 +605,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
     }
 
   // If we found the member successfully then just use that one...
-  CORBA::TypeCode_var member_tc =
+  CORBA::TypeCode_var const member_tc =
     tc->member_type (current_member);
 
   return TAO_Marshal_Object::perform_skip (member_tc.in (), src);
@@ -611,7 +614,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 TAO::traverse_status
 TAO_Marshal_String::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
 {
-  CORBA::Boolean continue_skipping = true;
+  CORBA::Boolean continue_skipping {true};
 
   // On decode, omit the check against specified string bounds, and
   // cope with illegal "zero length" strings (all lengths on the wire
@@ -631,7 +634,7 @@ TAO_Marshal_String::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO_Marshal_String::skip detected error\n")));
+                    ACE_TEXT ("TAO_Marshal_String::skip detected error\n")));
         }
       throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
     }
@@ -641,14 +644,13 @@ TAO::traverse_status
 TAO_Marshal_Sequence::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
 {
   // Size of element.
-  CORBA::ULong bounds;
+  CORBA::ULong bounds {};
 
   // First unmarshal the sequence length ... we trust it to be right
   // here, on the "be gracious in what you accept" principle.  We
   // don't generate illegal sequences (i.e. length > bounds).
 
-  CORBA::Boolean continue_skipping =
-    stream->read_ulong (bounds);
+  CORBA::Boolean continue_skipping {stream->read_ulong (bounds)};
 
   if (!continue_skipping)
     {
@@ -664,7 +666,7 @@ TAO_Marshal_Sequence::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
     }
 
   // Get element typecode.
-  CORBA::TypeCode_var tc2 =
+  CORBA::TypeCode_var const tc2 =
     tc->content_type ();
 
   // For CORBA basic types, the skip can be optimized
@@ -718,8 +720,9 @@ TAO_Marshal_Sequence::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
       break;
 
     default:
-      while (bounds-- && continue_skipping)
+      while (bounds != 0 && continue_skipping)
         {
+          --bounds;
           continue_skipping =
             TAO_Marshal_Object::perform_skip (tc2.in (), stream);
         }
@@ -735,7 +738,7 @@ TAO_Marshal_Sequence::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO_Marshal_Sequence::skip detected error\n")));
+                ACE_TEXT ("TAO_Marshal_Sequence::skip detected error\n")));
     }
 
   throw ::CORBA::MARSHAL ();
@@ -744,7 +747,7 @@ TAO_Marshal_Sequence::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
 TAO::traverse_status
 TAO_Marshal_Array::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
 {
-  CORBA::Boolean continue_skipping = true;
+  CORBA::Boolean continue_skipping {true};
 
   // retrieve the bounds of the array
   CORBA::ULong bounds = tc->length ();
@@ -804,9 +807,11 @@ TAO_Marshal_Array::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
       break;
 
     default:
-      while (bounds-- && continue_skipping)
+      while (bounds != 0 && continue_skipping)
         {
-          int const stop = TAO_Marshal_Object::perform_skip (tc2.in (), stream);
+          --bounds;
+          int const stop =
+            TAO_Marshal_Object::perform_skip (tc2.in (), stream);
           if (stop == TAO::TRAVERSE_STOP)
             {
               continue_skipping = false;
@@ -824,7 +829,7 @@ TAO_Marshal_Array::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO_Marshal_Sequence::skip detected error\n")));
+                ACE_TEXT ("TAO_Marshal_Sequence::skip detected error\n")));
     }
 
   throw ::CORBA::MARSHAL ();
@@ -835,8 +840,6 @@ TAO_Marshal_Alias::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
 {
   // Typecode of the aliased type.
   CORBA::TypeCode_var tc2;
-  CORBA::Boolean continue_skipping = true;
-
   // Status of decode operation.
   TAO::traverse_status retval =
     TAO::TRAVERSE_CONTINUE;
@@ -846,8 +849,7 @@ TAO_Marshal_Alias::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
   retval = TAO_Marshal_Object::perform_skip (tc2.in (), stream);
 
   //  tc2->_decr_refcnt ();
-  if (retval == TAO::TRAVERSE_CONTINUE
-      && continue_skipping)
+  if (retval == TAO::TRAVERSE_CONTINUE)
     {
       return TAO::TRAVERSE_CONTINUE;
     }
@@ -855,7 +857,7 @@ TAO_Marshal_Alias::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO_Marshal_Alias::skip detected error\n")));
+                ACE_TEXT ("TAO_Marshal_Alias::skip detected error\n")));
     }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
@@ -885,7 +887,7 @@ TAO_Marshal_Except::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
   CORBA::ULong const member_count =
     tc->member_count ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < member_count && retval == TAO::TRAVERSE_CONTINUE;
        ++i)
     {
@@ -902,7 +904,7 @@ TAO_Marshal_Except::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO_Marshal_Except::skip detected error\n")));
+                ACE_TEXT ("TAO_Marshal_Except::skip detected error\n")));
     }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
@@ -912,7 +914,7 @@ TAO_Marshal_Except::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
 TAO::traverse_status
 TAO_Marshal_WString::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
 {
-  CORBA::Boolean continue_skipping = true;
+  CORBA::Boolean continue_skipping {true};
 
   // On decode, omit the check against specified wstring bounds, and
   // cope with illegal "zero length" strings (all lengths on the wire
@@ -934,7 +936,7 @@ TAO_Marshal_WString::skip (CORBA::TypeCode_ptr, TAO_InputCDR *stream)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO_Marshal_WString::skip detected error\n")));
+                ACE_TEXT ("TAO_Marshal_WString::skip detected error\n")));
     }
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
 }
@@ -949,7 +951,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
   // first-time/nested skips so that we won't attempt to
   // skip rep_id several times.
   //
-  if (this->nested_processing_ == false)
+  if (!this->nested_processing_)
     {
       this->nested_processing_ = true;
 
@@ -995,7 +997,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
           while (num_types > 0)
             {
               stream->skip_string();
-              num_types--;
+              --num_types;
             }
         }
       else if (!adapter->is_type_info_implied (value_tag))
@@ -1049,7 +1051,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
           CORBA::ULong const member_count =
             tc->member_count ();
 
-          for (CORBA::ULong i = 0;
+          for (CORBA::ULong i {};
                i < member_count && retval == TAO::TRAVERSE_CONTINUE;
                ++i)
             {
@@ -1068,7 +1070,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO_Marshal_Value::skip detected error\n")));
+                ACE_TEXT ("TAO_Marshal_Value::skip detected error\n")));
     }
 
   throw ::CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);

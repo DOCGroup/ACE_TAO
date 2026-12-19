@@ -26,7 +26,7 @@ public:
   int svc () override;
 
 private:
-  int const niterations;
+  int const niterations_;
   Test::Roundtrip_var remote_ref_;
 };
 

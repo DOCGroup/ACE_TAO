@@ -1,23 +1,27 @@
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include "Receiver_i.h"
 #include "SenderC.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
 #include "Client_Task.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TString ior {ACE_TEXT ("file://test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        ior = get_opts.optarg;
+        options.ior = get_opts.optarg;
         break;
       case '?':
       default:
@@ -37,15 +41,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      Client_Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var poa_object =
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
@@ -55,10 +60,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       // Policies for the childPOA to be created.
@@ -74,13 +79,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create POA as child of RootPOA with the above policies.  This POA
       // will receive request in the same connection in which it sent
       // the request
-      PortableServer::POA_var child_poa =
+      PortableServer::POA_var const child_poa =
         root_poa->create_POA ("childPOA",
                               poa_manager.in (),
                               policies);
 
       // Creation of childPOA is over. Destroy the Policy objects.
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {
@@ -89,20 +94,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object =
+        orb->string_to_object (options.ior.c_str ());
 
-      Sender_var const sender = Sender::_narrow (object.in ());
+      Sender_var const sender =
+        Sender::_narrow (object.in ());
 
       if (CORBA::is_nil (sender.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Object reference <%s> is nil.\n",
-                             ior),
+                             ACE_TEXT ("Object reference <%s> is nil.\n"),
+                             options.ior.c_str ()),
                             1);
         }
-
-
+      // The servant reference is owned by owner_transfer below.
       Receiver_i *receiver {};
       ACE_NEW_RETURN (receiver,
                       Receiver_i (),
@@ -110,12 +115,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::ServantBase_var owner_transfer (receiver);
 
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         root_poa->activate_object (receiver);
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Receiver_var const receiver_obj = Receiver::_narrow (object_act.in ());
+      Receiver_var const receiver_obj =
+        Receiver::_narrow (object_act.in ());
 
       // Send the callback object to the server
       sender->receiver_object (receiver_obj.in ());
@@ -124,15 +130,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client_Task client_task (orb.in (),
                                ACE_Thread_Manager::instance ());
 
-      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, 1) == -1)
+      if (client_task.activate (THR_NEW_LWP | THR_JOINABLE, 4, true) == -1)
         {
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }
 
       ACE_Thread_Manager::instance ()->wait ();
 
-      CORBA::Long count =
-        receiver->get_event_count ();
+      CORBA::Long const count = receiver->get_event_count ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Number of events received.. [%d]\n",

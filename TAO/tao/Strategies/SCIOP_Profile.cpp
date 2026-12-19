@@ -1,6 +1,4 @@
 #include "tao/Strategies/SCIOP_Profile.h"
-#include <cstring>
-#include <memory>
 
 #if TAO_HAS_SCIOP == 1
 
@@ -12,6 +10,11 @@
 #include "tao/StringSeqC.h"
 #include "tao/Strategies/sciop_endpointsC.h"
 #include "ace/os_include/os_netdb.h"
+
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <memory>
 
 static char const prefix_[] = "sciop";
 
@@ -87,15 +90,15 @@ TAO_SCIOP_Profile::decode_profile (TAO_InputCDR& cdr)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) SCIOP_Profile::decode - ")
-                      ACE_TEXT ("error while decoding host/port")));
+                    ACE_TEXT ("TAO (%P|%t) SCIOP_Profile::decode - ")
+                    ACE_TEXT ("error while decoding host/port")));
         }
       return -1;
     }
 
   // Add multiple endpoints > 1
 
-  for (int i=endpointSeq.length() - 1; i > 0 ; i--)
+  for (int i = endpointSeq.length () - 1; i > 0; --i)
     {
       TAO_SCIOP_Endpoint *endpoint {};
       ACE_NEW_RETURN (endpoint,
@@ -169,11 +172,11 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
 
       CORBA::String_var tmp = CORBA::string_alloc (length_port);
 
-      ACE_OS::strncpy (tmp.inout (), cp_pos + 1, length_port);
+      std::memcpy (tmp.inout (), cp_pos + 1, length_port);
       tmp[length_port] = '\0';
 
       this->endpoint_.port_ =
-        static_cast<CORBA::UShort> (ACE_OS::atoi (tmp.in ()));
+        static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
 
       length_host = cp_pos - ior;
     }
@@ -185,7 +188,7 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
   CORBA::String_var tmp = CORBA::string_alloc (length_host);
 
   // Skip the trailing '/'
-  ACE_OS::strncpy (tmp.inout (), ior, length_host);
+  std::memcpy (tmp.inout (), ior, length_host);
   tmp[length_host] = '\0';
 
   this->endpoint_.host_ = tmp._retn ();
@@ -207,10 +210,10 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SCIOP_Profile::parse_string ")
-                          ACE_TEXT ("- %p\n\n"),
-                          ACE_TEXT ("cannot determine hostname")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) ")
+                        ACE_TEXT ("SCIOP_Profile::parse_string ")
+                        ACE_TEXT ("- %p\n\n"),
+                        ACE_TEXT ("cannot determine hostname")));
             }
 
           // @@ What's the right exception to throw here?
@@ -311,7 +314,7 @@ TAO_SCIOP_Profile::add_endpoint (TAO_SCIOP_Endpoint *endp)
   endp->next_ = this->endpoint_.next_;
   this->endpoint_.next_ = endp;
 
-  this->count_++;
+  ++this->count_;
 }
 
 char *
@@ -339,7 +342,7 @@ TAO_SCIOP_Profile::to_string () const
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s:%d%c%s",
                    ::prefix_,
                    digits [this->version_.major],
@@ -374,7 +377,7 @@ TAO_SCIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
   strseq.length(this->count_);
 
   TAO_SCIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->count_;
        ++i)
     {
@@ -415,7 +418,7 @@ TAO_SCIOP_Profile::encode_endpoints ()
   TAO_SCIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
 
   // Count the number of endpoints that needs to be encoded
-  for (CORBA::ULong c = 0;
+  for (CORBA::ULong c {};
        c != this->count_;
        ++c)
     {
@@ -439,7 +442,7 @@ TAO_SCIOP_Profile::encode_endpoints ()
 
   endpoint = std::addressof (this->endpoint_);
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->count_;
        ++i)
     {
@@ -455,8 +458,7 @@ TAO_SCIOP_Profile::encode_endpoints ()
 
   // Encode the data structure.
   TAO_OutputCDR out_cdr;
-  if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)
-       == 0)
+  if ((out_cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)) == 0
       || (out_cdr << endpoints) == 0)
     {
       return -1;

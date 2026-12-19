@@ -1,4 +1,12 @@
 #include "ace/OS_NS_errno.h"
+#if !defined (ACE_HAS_WINSOCK2) || (ACE_HAS_WINSOCK2 == 0)
+# if !defined (ACE_HAS_MSG) || defined (ACE_LACKS_SENDMSG)
+#  include <cstring>
+#  include <limits>
+#  include <memory>
+#  include <new>
+# endif
+#endif
 #include "ace/OS_NS_macros.h"
 #include "ace/OS_NS_sys_uio.h"
 #include "ace/OS_NS_stdio.h"
@@ -15,11 +23,11 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_HAS_VOIDPTR_SOCKOPT)
-typedef void *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = void *;
 #elif defined (ACE_HAS_CHARPTR_SOCKOPT)
-typedef char *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = char *;
 #else
-typedef char const *ACE_SOCKOPT_TYPE1;
+using ACE_SOCKOPT_TYPE1 = char const *;
 #endif /* ACE_HAS_VOIDPTR_SOCKOPT */
 
 ACE_INLINE ACE_HANDLE
@@ -436,20 +444,21 @@ ACE_OS::recvfrom (ACE_HANDLE handle,
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
   DWORD bytes_recvd {};
-  DWORD the_flags = flags;
-  int result = ::WSARecvFrom (reinterpret_cast<SOCKET> (handle),
-                              reinterpret_cast<WSABUF *> (buffers),
-                              buffer_count,
-                              &bytes_recvd,
-                              &the_flags,
-                              addr,
-                              addrlen,
-                              overlapped,
-                              func);
-  if (result != 0) {
-    ACE_OS::set_errno_to_wsa_last_error ();
-  }
-  flags = the_flags;
+  DWORD the_flags = static_cast<DWORD> (flags);
+  int const result = ::WSARecvFrom (reinterpret_cast<SOCKET> (handle),
+                                    reinterpret_cast<WSABUF *> (buffers),
+                                    static_cast<DWORD> (buffer_count),
+                                    &bytes_recvd,
+                                    &the_flags,
+                                    addr,
+                                    addrlen,
+                                    overlapped,
+                                    func);
+  if (result != 0)
+    {
+      ACE_OS::set_errno_to_wsa_last_error ();
+    }
+  flags = static_cast<int> (the_flags);
   number_of_bytes_recvd = static_cast<size_t> (bytes_recvd);
   return result;
 #else
@@ -595,7 +604,7 @@ ACE_OS::send (ACE_HANDLE handle, char const *buf, size_t len, int flags)
           return -1;
         }
 
-      ACE_SOCKCALL_RETURN(send_partial_i(handle, buf, len, flags), ssize_t, -1);
+      return send_partial_i (handle, buf, len, flags);
     }
   else
     {
@@ -701,13 +710,8 @@ ACE_OS::sendto (ACE_HANDLE handle,
                                  addrlen),
                        ssize_t, -1);
 #elif defined (ACE_WIN32)
-  ACE_SOCKCALL_RETURN (::sendto (reinterpret_cast<ACE_SOCKET> (handle),
-                                 buf,
-                                 static_cast<int> (len),
-                                 flags,
-                                 const_cast<struct sockaddr *> (addr),
-                                 addrlen),
-                       ssize_t, -1);
+  ACE_SOCKCALL_RETURN (::sendto (reinterpret_cast<ACE_SOCKET> (handle), buf, static_cast<int> (len),
+                                 flags, addr, addrlen), ssize_t, -1);
 #elif defined (ACE_MQX)
   ACE_SOCKCALL_RETURN (::sendto ((ACE_SOCKET) handle,
                                  (void*)buf,
@@ -717,13 +721,7 @@ ACE_OS::sendto (ACE_HANDLE handle,
                                  addrlen),
                        ssize_t, -1);
 #else
-  ACE_SOCKCALL_RETURN (::sendto ((ACE_SOCKET) handle,
-                                 buf,
-                                 len,
-                                 flags,
-                                 const_cast<struct sockaddr *> (addr),
-                                 static_cast<socklen_t> (addrlen)),
-                       ssize_t, -1);
+  ACE_SOCKCALL_RETURN (::sendto (handle, buf, len, flags, addr, static_cast<socklen_t> (addrlen)), ssize_t, -1);
 #endif /* ACE_LACKS_SENDTO */
 }
 
@@ -761,23 +759,70 @@ ACE_OS::sendto (ACE_HANDLE handle,
 
   number_of_bytes_sent = 0;
 
-  ssize_t result = 0;
-
-  for (int i = 0; i < buffer_count; ++i)
+  if (buffer_count < 0 || (buffer_count > 0 && buffers == nullptr))
     {
-       result = ACE_OS::sendto (handle,
-                                reinterpret_cast<char *> (
-                                                 buffers[i].iov_base),
-                                buffers[i].iov_len,
-                                flags,
-                                addr,
-                                addrlen);
-       if (result == -1)
-         break;
-       number_of_bytes_sent += static_cast<size_t> (result);
+      errno = EINVAL;
+      return -1;
     }
 
-  return result;
+# if defined (ACE_HAS_MSG) && !defined (ACE_LACKS_SENDMSG)
+  msghdr msg {};
+  msg.msg_name = reinterpret_cast<decltype (msg.msg_name)> (const_cast<sockaddr *> (addr));
+  msg.msg_namelen = addrlen;
+  msg.msg_iov = const_cast<iovec *> (buffers);
+  msg.msg_iovlen = buffer_count;
+  ssize_t const result = ACE_OS::sendmsg (handle, &msg, flags);
+# else
+  // A socket without sendmsg still needs one sendto for the whole datagram.
+  size_t length {};
+  for (int i {}; i < buffer_count; ++i)
+    {
+      size_t const part = buffers[i].iov_len;
+      if (part > static_cast<size_t> ((std::numeric_limits<ssize_t>::max) ()) - length)
+        {
+          errno = EMSGSIZE;
+          return -1;
+        }
+      if (part != 0 && buffers[i].iov_base == nullptr)
+        {
+          errno = EFAULT;
+          return -1;
+        }
+      length += part;
+    }
+  char const *data = "";
+  std::unique_ptr<char[]> joined;
+  if (buffer_count == 1 && length != 0)
+    {
+      data = static_cast<char const *> (buffers[0].iov_base);
+    }
+  else if (length != 0)
+    {
+      joined.reset (new (std::nothrow) char[length]);
+      if (!joined)
+        {
+          errno = ENOMEM;
+          return -1;
+        }
+      char *next = joined.get ();
+      for (int i {}; i < buffer_count; ++i)
+        {
+          if (buffers[i].iov_len != 0)
+            {
+              std::memcpy (next, buffers[i].iov_base, buffers[i].iov_len);
+              next += buffers[i].iov_len;
+            }
+        }
+      data = joined.get ();
+    }
+  ssize_t const result = ACE_OS::sendto (handle, data, length, flags, addr, addrlen);
+# endif
+  if (result == -1)
+    {
+      return -1;
+    }
+  number_of_bytes_sent = static_cast<size_t> (result);
+  return 0;
 #endif /* defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0) */
 }
 
@@ -808,13 +853,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
         {
           return -1;
         }
-      result = sendv_partial_i(handle, buffers, n);
-      if (result == SOCKET_ERROR)
-        {
-          ACE_OS::set_errno_to_wsa_last_error ();
-          return -1;
-        }
-      bytes_sent = static_cast<DWORD>(result);
+      return sendv_partial_i (handle, buffers, n);
     }
 # else
   for (int i = 0; i < n; ++i)
@@ -902,7 +941,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
   iovec local_iov[ACE_IOV_MAX];
   long total = 0;
   long new_total = 0;
-  for (int i = 0; i < n; i++)
+  for (int i = 0; i < n; ++i)
     {
       local_iov[i].iov_base = buffers[i].iov_base;
       local_iov[i].iov_len  = buffers[i].iov_len;
@@ -952,7 +991,9 @@ ACE_OS::setsockopt (ACE_HANDLE handle,
 #else
   if (result == -1)
 #endif /* WSAEOPNOTSUPP */
-    errno = ENOTSUP;
+    {
+      errno = ENOTSUP;
+    }
   return result;
 #endif
 }

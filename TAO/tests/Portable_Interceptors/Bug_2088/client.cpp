@@ -1,12 +1,11 @@
-#include "ace/Get_Opt.h"
 #include "Client_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Client_ORBInitializer* initializer1 {};
-  Client_ORBInitializer* initializer2 {};
+  Client_ORBInitializer *initializer1 {};
+  Client_ORBInitializer *initializer2 {};
   bool caught_exception {};
 
   ACE_NEW_RETURN (initializer1,
@@ -17,6 +16,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   Client_ORBInitializer,
                   -1);  // No exceptions yet!
 
+  // Keep these typed pointers to inspect the initializer state; the vars own them.
   PortableInterceptor::ORBInitializer_var const initializer_var1 = initializer1;
   PortableInterceptor::ORBInitializer_var const initializer_var2 = initializer2;
 
@@ -41,31 +41,31 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   // Only the pre init for initializer 1 must be called, other initializers
   // shouldn't be caught
-  if (initializer1->pre_init_called != true)
+  if (!initializer1->pre_init_called)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Pre init not called for 1\n"),
                         -1);
     }
-  if (initializer2->pre_init_called != false)
+  if (initializer2->pre_init_called)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Pre init called for 2\n"),
                         -1);
     }
-  if (initializer1->post_init_called != false)
+  if (initializer1->post_init_called)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Post init not called for 1\n"),
                         -1);
     }
-  if (initializer2->post_init_called != false)
+  if (initializer2->post_init_called)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Post init not called for 1\n"),
                         -1);
     }
-  if (caught_exception != true)
+  if (!caught_exception)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Excep not caught\n"),

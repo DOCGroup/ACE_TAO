@@ -83,7 +83,6 @@ ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_List_T (FUNCTO
                     TIME_POLICY const &time_policy)
   : Base_Timer_Queue (uf, fl, time_policy)
   , head_ (new ACE_Timer_Node_T<TYPE>)
-  , id_counter_ (0)
 {
   ACE_TRACE ("ACE_Timer_List_T::ACE_Timer_List_T");
 
@@ -108,7 +107,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_T
 ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::earliest_time () const
 {
   ACE_TRACE ("ACE_Timer_List_T::earliest_time");
-  ACE_Timer_Node_T<TYPE>* const first = this->get_first_i();
+  ACE_Timer_Node_T<TYPE> *const first = this->get_first_i();
   if (first != nullptr)
     {
       return first->get_timer_value ();
@@ -386,8 +385,8 @@ ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::unlink (ACE_Timer_Node_T
 {
   n->get_prev()->set_next(n->get_next());
   n->get_next()->set_prev(n->get_prev());
-  n->set_prev(nullptr);
-  n->set_next(nullptr);
+  n->set_prev (nullptr);
+  n->set_next (nullptr);
 }
 
 /// Shared subset of the two cancel() methods.
@@ -410,7 +409,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_T
 ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::get_first_i () const
 {
   ACE_TRACE ("ACE_Timer_List_T::get_first_i");
-  ACE_Timer_Node_T<TYPE>* const first = this->head_->get_next();
+  ACE_Timer_Node_T<TYPE> *const first = this->head_->get_next();
   if (first != this->head_) // Note : is_empty() uses get_first()
     {
       return first;
@@ -424,7 +423,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_T
 ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::remove_first ()
 {
   ACE_TRACE ("ACE_Timer_List_T::remove_first");
-  ACE_Timer_Node_T<TYPE>* const first = this->get_first();
+  ACE_Timer_Node_T<TYPE> *const first = this->get_first();
   if (first != nullptr) {
     this->unlink(first);
     return first;

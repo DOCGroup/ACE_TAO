@@ -23,13 +23,13 @@ ACE_Sbrk_Memory_Pool::acquire (size_t nbytes,
   if (cp == MAP_FAILED)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "(%P|%t) cp = %u\n",
-                         cp),
-                        0);
+                            "(%P|%t) cp = %u\n",
+                            cp),
+                           0);
     }
   else
-    // ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%P|%t) acquired more chunks, nbytes = %d, rounded_bytes = %d, new break = %u\n"), nbytes, rounded_bytes, cp));
     {
+      // ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%P|%t) acquired more chunks, nbytes = %d, rounded_bytes = %d, new break = %u\n"), nbytes, rounded_bytes, cp));
       return cp;
     }
 }

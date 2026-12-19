@@ -1,12 +1,14 @@
 #include "ace/Service_Config.h"
 #include "ace/Logging_Strategy.h"
 #include "ace/Sig_Adapter.h"
+#include "ace/Signal.h"
 #include "TS_Clerk_Handler.h"
 #include "TS_Server_Handler.h"
 #include "Client_Logging_Handler.h"
 #include "Name_Handler.h"
 #include "Token_Handler.h"
 #include "Server_Logging_Handler.h"
+#include <array>
 #include <memory>
 
 static void
@@ -26,7 +28,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // up to before this call - if the user specified -b (be a daemon),
   // all handles will be closed, including the Reactor's pipe.
 
-  if (ACE_Service_Config::open (argc, argv, ACE_DEFAULT_LOGGER_KEY, 1, 0, 1) == -1)
+  if (ACE_Service_Config::open (argc, argv, ACE_DEFAULT_LOGGER_KEY, true, false, true) == -1)
     {
       if (errno != ENOENT)
         {
@@ -43,20 +45,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                           ACE_Log_Msg::PROCESS);
             }
 
-          // Calling ACE_SVC_INVOKE to create a new Service_Object.
-          // Stash the newly created Service_Object into an
-          // ACE_Service_Object_Ptr which is an <auto_ptr> specialized
-          // for ACE_Service_Object.
+          // Create each statically linked service under scoped ownership;
+          // ACE_Service_Object_Ptr calls fini() and deletes it on scope exit.
 
-          ACE_TCHAR *l_argv[3];
+          std::array<ACE_TCHAR *, 3> l_argv {};
           ACE_TCHAR name_port[] =
             ACE_TEXT ("-p ") ACE_TEXT (ACE_DEFAULT_NAME_SERVER_PORT_STR);
 
           l_argv[0] = name_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr sp_1 = ACE_SVC_INVOKE (ACE_Name_Acceptor);
+          ACE_Service_Object_Ptr const sp_1 (ACE_SVC_INVOKE (ACE_Name_Acceptor));
 
-          if (sp_1->init (1, l_argv) == -1)
+          if (sp_1->init (1, l_argv.data ()) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("%p\n"),
@@ -68,9 +68,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_TEXT ("-p ") ACE_TEXT (ACE_DEFAULT_TIME_SERVER_PORT_STR);
           l_argv[0] = time_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr sp_2 = ACE_SVC_INVOKE (ACE_TS_Server_Acceptor);
+          ACE_Service_Object_Ptr const sp_2 (ACE_SVC_INVOKE (ACE_TS_Server_Acceptor));
 
-          if (sp_2->init (1, l_argv) == -1)
+          if (sp_2->init (1, l_argv.data ()) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("%p\n"),
@@ -82,9 +82,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           l_argv[0] = argv[0];
           l_argv[1] = clerk_port;
           l_argv[2] = nullptr;
-          ACE_Service_Object_Ptr sp_3 = ACE_SVC_INVOKE (ACE_TS_Clerk_Processor);
+          ACE_Service_Object_Ptr const sp_3 (ACE_SVC_INVOKE (ACE_TS_Clerk_Processor));
 
-          if (sp_3->init (2, l_argv) == -1)
+          if (sp_3->init (2, l_argv.data ()) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("%p\n"),
@@ -97,9 +97,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_TEXT ("-p ") ACE_TEXT (ACE_DEFAULT_TOKEN_SERVER_PORT_STR);
           l_argv[0] = token_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr sp_4 = ACE_SVC_INVOKE (ACE_Token_Acceptor);
+          ACE_Service_Object_Ptr sp_4 (ACE_SVC_INVOKE (ACE_Token_Acceptor));
 
-          if (sp_4->init (1, l_argv) == -1)
+          if (sp_4->init (1, l_argv.data ()) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("%p\n"),
@@ -112,10 +112,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_TEXT ("-p ") ACE_TEXT (ACE_DEFAULT_THR_LOGGING_SERVER_PORT_STR);
           l_argv[0] = thr_logging_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr sp_5 =
-            ACE_SVC_INVOKE (ACE_Thr_Server_Logging_Acceptor);
+          ACE_Service_Object_Ptr const sp_5 (
+            ACE_SVC_INVOKE (ACE_Thr_Server_Logging_Acceptor));
 
-          if (sp_5->init (1, l_argv) == -1)
+          if (sp_5->init (1, l_argv.data ()) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("%p\n"),
@@ -127,10 +127,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_TEXT ("-p ") ACE_TEXT (ACE_DEFAULT_LOGGING_SERVER_PORT_STR);
           l_argv[0] = logging_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr sp_6 =
-            ACE_SVC_INVOKE (ACE_Server_Logging_Acceptor);
+          ACE_Service_Object_Ptr const sp_6 (
+            ACE_SVC_INVOKE (ACE_Server_Logging_Acceptor));
 
-          if (sp_6->init (1, l_argv) == -1)
+          if (sp_6->init (1, l_argv.data ()) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("%p\n"),
@@ -140,10 +140,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           l_argv[0] = logging_port;
           l_argv[1] = nullptr;
-          ACE_Service_Object_Ptr sp_7 =
-            ACE_SVC_INVOKE (ACE_Client_Logging_Acceptor);
+          ACE_Service_Object_Ptr const sp_7 (
+            ACE_SVC_INVOKE (ACE_Client_Logging_Acceptor));
 
-          if (sp_7->init (1, l_argv) == -1)
+          if (sp_7->init (1, l_argv.data ()) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("%p\n"),

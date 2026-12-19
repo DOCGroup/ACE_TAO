@@ -8,7 +8,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -54,10 +54,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Boolean result =
+      CORBA::Boolean const result =
         server->request_server ();
 
-      if (result == 0)
+      if (!result)
       {
         ACE_DEBUG ((LM_DEBUG, "Successful invocation\n"));
       }

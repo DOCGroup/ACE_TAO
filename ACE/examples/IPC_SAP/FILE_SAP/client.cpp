@@ -5,12 +5,12 @@
 #include "ace/Truncate.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
-
+#include <memory>
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  if (argc < 3 || argc > 3)
+  if (argc != 3)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "usage: %s filename string\n",
@@ -18,7 +18,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         1);
     }
 
-  ACE_TCHAR *readback = new ACE_TCHAR[ACE_OS::strlen (argv[1]) + 1];
+  ssize_t const len =
+    ACE_Utils::truncate_cast<ssize_t> (ACE_OS::strlen (argv[2]) + 1);
+  std::unique_ptr<ACE_TCHAR[]> const readback =
+    std::make_unique<ACE_TCHAR[]> (ACE_OS::strlen (argv[2]) + 1);
 
   ACE_FILE_Info fileinfo;
   ACE_FILE_IO cli_file;
@@ -37,8 +40,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          argv[1]),
                         -1);
     }
-
-  ssize_t const len = ACE_Utils::truncate_cast<ssize_t> (ACE_OS::strlen (argv[2]) + 1);
 
   if (cli_file.send (argv[2], len) != len)
     {
@@ -86,7 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          "seek"),
                         1);
     }
-  if (cli_file.recv (readback, len) != len)
+  if (cli_file.recv (readback.get (), len) != len)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -95,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   ACE_OS::printf ("read back :%s\n",
-                  ACE_TEXT_ALWAYS_CHAR (readback));
+                  ACE_TEXT_ALWAYS_CHAR (readback.get ()));
 
   if (cli_file.close () == -1)
     {

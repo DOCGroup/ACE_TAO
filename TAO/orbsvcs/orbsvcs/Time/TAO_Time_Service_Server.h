@@ -32,8 +32,9 @@ public:
   TAO_Time_Service_Server (TAO_Time_Service_Server &&) = delete;
   TAO_Time_Service_Server &operator= (TAO_Time_Service_Server const &) = delete;
   TAO_Time_Service_Server &operator= (TAO_Time_Service_Server &&) = delete;
-  TAO_Time_Service_Server ();
-  ~TAO_Time_Service_Server () override;
+  TAO_Time_Service_Server () = default;
+
+  ~TAO_Time_Service_Server () override = default;
 
   /// This operation returns the current system time and an estimate of
   /// inaccuracy in a UTO.

@@ -10,6 +10,8 @@
 #include "CosEvent_Utilities.h"
 #include "orbsvcs/CosNamingC.h"
 
+#include <string>
+
 #if defined (_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4250)
@@ -25,8 +27,8 @@
 class RtEC_Based_CosEC : public CosEC_ServantBase
 {
  public:
-  RtEC_Based_CosEC ();
-  ~RtEC_Based_CosEC () override;
+  RtEC_Based_CosEC () = default;
+  ~RtEC_Based_CosEC () override = default;
   RtEC_Based_CosEC (RtEC_Based_CosEC const &) = delete;
   RtEC_Based_CosEC (RtEC_Based_CosEC &&) = delete;
   RtEC_Based_CosEC &operator= (RtEC_Based_CosEC const &) = delete;
@@ -58,7 +60,6 @@ protected:
 
   /// Deactivates the rtec.
   void deactivate_rtec () override;
-  /// @}
 
   /// initialize the ORB.
   void init_ORB (int& argc, ACE_TCHAR *argv []);
@@ -70,10 +71,10 @@ protected:
   void locate_rtec ();
 
   /// The name we use to register with the Naming Service.
-  const ACE_TCHAR *service_name;
+  std::basic_string<ACE_TCHAR> service_name {ACE_TEXT ("CosEventService")};
 
   /// The name of the Real Time Event Service.
-  const ACE_TCHAR *rt_service_name;
+  std::basic_string<ACE_TCHAR> rt_service_name {ACE_TEXT ("EventService")};
 
   /// The ORB that we use.
   CORBA::ORB_var orb_ {};
@@ -85,8 +86,8 @@ protected:
   CosNaming::NamingContext_var naming_ {};
 
   /// Flag to indicate if the RtEC is local/remote,
-  /// 0 => local, 1 => remote, default is local.
-  CORBA::Boolean remote_rtec_;
+  /// false => local, true => remote, default is local.
+  bool remote_rtec_ {};
 };
 
 #if defined (_MSC_VER)

@@ -1,4 +1,5 @@
 #include "tao/PI/PI_ORBInitializer.h"
+#include <iterator>
 
 #if TAO_HAS_INTERCEPTORS == 1
 
@@ -46,13 +47,13 @@ TAO_PI_ORBInitializer::register_policy_factories (
   // Bind the same policy factory to all PortableInterceptor related policy
   // types since a single policy factory is used to create each of the
   // different types of PortableInterceptor policies.
-  CORBA::PolicyType type[] = {
+  CORBA::PolicyType const type[] = {
     PortableInterceptor::PROCESSING_MODE_POLICY_TYPE
   };
 
-  CORBA::PolicyType const *end = type + sizeof (type) / sizeof (type[0]);
+  CORBA::PolicyType const *end = type + std::size (type);
 
-  for (CORBA::PolicyType *i = type; i != end; ++i)
+  for (CORBA::PolicyType const *i = type; i != end; ++i)
     {
       try
         {

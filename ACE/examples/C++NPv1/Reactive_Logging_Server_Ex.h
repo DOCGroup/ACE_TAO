@@ -13,17 +13,27 @@
 #include "ace/Log_Record.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Stream.h"
+#include "ace/OS_NS_errno.h"
 #include "Logging_Server.h"
 #include "Logging_Handler.h"
 #include "ace/Null_Mutex.h"
 #include "ace/os_include/os_fcntl.h"
+#include <memory>
+#include <new>
 
 using LOG_MAP = ACE_Hash_Map_Manager<ACE_HANDLE, ACE_FILE_IO *, ACE_Null_Mutex>;
 
 class Reactive_Logging_Server_Ex : public Logging_Server
 {
+public:
+  Reactive_Logging_Server_Ex () = default;
+  Reactive_Logging_Server_Ex (Reactive_Logging_Server_Ex const &) = delete;
+  Reactive_Logging_Server_Ex (Reactive_Logging_Server_Ex &&) = delete;
+  Reactive_Logging_Server_Ex &operator= (Reactive_Logging_Server_Ex const &) = delete;
+  Reactive_Logging_Server_Ex &operator= (Reactive_Logging_Server_Ex &&) = delete;
+
 protected:
-  // Associate an active handle to an <ACE_FILE_IO> pointer.
+  /// ACE_FILE_IO values are manually owned by the map after a successful bind.
   LOG_MAP log_map_;
 
   /// Keep track of acceptor socket and all the connected
@@ -35,7 +45,11 @@ protected:
 
   int open (u_short port) override {
     Logging_Server::open (port);
-    master_handle_set_.set_bit (acceptor ().get_handle ());
+    if (master_handle_set_.set_bit_checked (acceptor ().get_handle ()) == -1)
+      {
+        acceptor ().close ();
+        return -1;
+      }
     acceptor ().enable (ACE_NONBLOCK);
     return 0;
   }
@@ -49,17 +63,38 @@ protected:
     ACE_SOCK_Stream logging_peer;
 
     while (acceptor ().accept (logging_peer) != -1) {
-      ACE_FILE_IO *log_file = new ACE_FILE_IO;
+      ACE_HANDLE const handle = logging_peer.get_handle ();
+
+      std::unique_ptr<ACE_FILE_IO> log_file (
+        new (std::nothrow) ACE_FILE_IO);
+      if (!log_file)
+        {
+          errno = ENOMEM;
+          return -1;
+        }
 
       // Use the client's hostname as the logfile name.
-      make_log_file (*log_file, &logging_peer);
+      if (make_log_file (*log_file, &logging_peer) == -1)
+        {
+          return -1;
+        }
 
       // Add the new <logging_peer>'s handle to the map and
       // to the set of handles we <select> for input.
-      log_map_.bind (logging_peer.get_handle (), log_file);
-      master_handle_set_.set_bit (logging_peer.get_handle ());
+      if (log_map_.bind (handle, log_file.get ()) == 0)
+        {
+          if (master_handle_set_.set_bit_checked (handle) == -1)
+            {
+              log_map_.unbind (handle);
+              return -1;
+            }
+          log_file.release ();
+        }
     }
-    active_read_handles_.clr_bit (acceptor ().get_handle ());
+    if (active_read_handles_.clr_bit_checked (acceptor ().get_handle ()) == -1)
+      {
+        return -1;
+      }
     return 0;
   }
 
@@ -70,15 +105,24 @@ protected:
          (handle = peer_iterator ()) != ACE_INVALID_HANDLE;
          ) {
       ACE_FILE_IO *log_file {};
-      log_map_.find (handle, log_file);
+      if (log_map_.find (handle, log_file) == -1 || log_file == nullptr)
+        {
+          (void) master_handle_set_.clr_bit_checked (handle);
+          continue;
+        }
       Logging_Handler logging_handler (*log_file, handle);
 
       if (logging_handler.log_record () == -1) {
         logging_handler.close ();
-        master_handle_set_.clr_bit (handle);
-        log_map_.unbind (handle);
-        log_file->close ();
-        delete log_file;
+        if (master_handle_set_.clr_bit_checked (handle) == -1)
+          {
+            return -1;
+          }
+        if (log_map_.unbind (handle) == 0)
+          {
+            std::unique_ptr<ACE_FILE_IO> log_file_owner (log_file);
+            log_file_owner->close ();
+          }
       }
     }
     return 0;

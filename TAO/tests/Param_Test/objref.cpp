@@ -5,20 +5,15 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
 #include "objref.h"
 
 //               Test_ObjRef
 
 Test_ObjRef::Test_ObjRef ()
-  : opname_ (CORBA::string_dup ("test_objref"))
+  : opname_ ("test_objref")
 {
-}
-
-Test_ObjRef::~Test_ObjRef ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -72,7 +67,7 @@ Test_ObjRef::init_parameters (Param_Test_ptr objref)
 
   try
     {
-      ACE_OS::strcpy (msg_str, "make_cofee");
+      std::strcpy (msg_str, "make_cofee");
 
       // first get a Coffee object
       this->in_ = objref->make_coffee ();
@@ -82,7 +77,7 @@ Test_ObjRef::init_parameters (Param_Test_ptr objref)
       desc.name = Coffee_Flavor [index];
 
       // set the attribute of the object
-      ACE_OS::strcpy (msg_str, "set coffee attribute");
+      std::strcpy (msg_str, "set coffee attribute");
       this->in_->description (desc); // set the attribute for the in object
 
       this->inout_ = Coffee::_nil ();
@@ -159,7 +154,7 @@ Test_ObjRef::check_validity ()
           || CORBA::is_nil (this->ret_.in ()))
         {
           ACE_ERROR ((LM_ERROR, "Nil object references returned\n"));
-          return 0;
+          return false;
         }
       Coffee::Desc_var in_desc =
         this->in_->description ();
@@ -184,15 +179,17 @@ Test_ObjRef::check_validity ()
       if (!std::strcmp (in, inout) &&
           !std::strcmp (in, out) &&
           !std::strcmp (in, ret))
-        return 1; // success
+      {
+        return true; // success
+      }
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Retrieving description");
-      return 0;
+      return false;
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean

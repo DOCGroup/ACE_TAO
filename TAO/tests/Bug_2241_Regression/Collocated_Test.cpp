@@ -5,16 +5,16 @@
 #include "ace/SString.h"
 #include "ace/Manual_Event.h"
 
-const ACE_TCHAR *output = ACE_TEXT("test.ior");
-const ACE_TCHAR *input = ACE_TEXT("file://test.ior");
-// static int named_orbs = 0;
-ACE_CString server_orb;
-ACE_CString client_orb;
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc,
+            ACE_TCHAR *argv[],
+            ACE_TCHAR const *&input,
+            ACE_TCHAR const *&output,
+            ACE_CString &server_orb,
+            ACE_CString &client_orb)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:n"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -41,8 +41,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  if (parse_args (argc,
-                  argv) == -1)
+  ACE_TCHAR const *output = ACE_TEXT ("test.ior");
+  ACE_TCHAR const *input = ACE_TEXT ("file://test.ior");
+  ACE_CString server_orb;
+  ACE_CString client_orb;
+
+  if (parse_args (argc, argv, input, output, server_orb, client_orb) != 0)
   {
     return -1;
   }
@@ -50,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       ACE_Argv_Type_Converter satc (argc, argv);
-      CORBA::ORB_var sorb =
+      CORBA::ORB_var const sorb =
         CORBA::ORB_init (satc.get_argc (),
                          satc.get_TCHAR_argv (),
                          server_orb.c_str ());
@@ -72,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       me.wait ();
 
       ACE_Argv_Type_Converter catc (argc, argv);
-      CORBA::ORB_var corb =
+      CORBA::ORB_var const corb =
         CORBA::ORB_init (catc.get_argc (),
                          catc.get_TCHAR_argv (),
                          client_orb.c_str ());

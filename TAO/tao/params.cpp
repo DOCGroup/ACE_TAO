@@ -35,7 +35,7 @@ TAO_ORB_Parameters::TAO_ORB_Parameters ()
   , cache_incoming_by_dotted_decimal_address_ (0)
   , linger_ (-1)
   , accept_error_delay_ (0)
-  , std_profile_components_ (1)
+  , std_profile_components_ (true)
   , ace_sched_policy_ (ACE_SCHED_OTHER)
   , sched_policy_ (THR_SCHED_DEFAULT)
   , scope_policy_ (THR_SCOPE_PROCESS)
@@ -70,7 +70,7 @@ TAO_ORB_Parameters::TAO_ORB_Parameters ()
   , collocation_resolver_name_ ("Default_Collocation_Resolver")
   , allow_ziop_no_server_policies_ (!!TAO_ALLOW_ZIOP_NO_SERVER_POLICIES_DEFAULT)
 {
-  for (int i = 0; i != TAO_NO_OF_MCAST_SERVICES; ++i)
+  for (int i {}; i != TAO_NO_OF_MCAST_SERVICES; ++i)
     {
       this->service_port_[i] = 0;
     }
@@ -164,7 +164,7 @@ TAO_ORB_Parameters::parse_and_add_endpoints (ACE_CString const &endpoints,
     {
       int endpoints_count = 1;
 
-      for (size_t j = 0; j != length; ++j)
+      for (size_t j {}; j != length; ++j)
         {
           if (endpoints[j] == endpoints_delimiter)
             {
@@ -175,7 +175,7 @@ TAO_ORB_Parameters::parse_and_add_endpoints (ACE_CString const &endpoints,
       ssize_t begin {};
       ssize_t end = endpoints.find (endpoints_delimiter);
 
-      for (int i = 0; i < endpoints_count; ++i)
+      for (int i {}; i < endpoints_count; ++i)
         {
           if (end == 0)
             {
@@ -199,7 +199,7 @@ TAO_ORB_Parameters::parse_and_add_endpoints (ACE_CString const &endpoints,
           if (check_offset > 0 &&
               check_offset != endpt.npos)
             {
-              endpoint_set.enqueue_tail (endpt);
+              endpoint_set.push_back (endpt);
               // Insert endpoint into list
             }
           else
@@ -230,54 +230,57 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
   // treated as wildcards.
   bool expect_assign {};
   bool expect_comma {};
-  bool expect_wild = true;
+  bool expect_wild {true};
   bool found_remote {};
 
-  for (char const *p = s; *p; ++p) switch (*p)
+  for (char const *p = s; *p; ++p)
     {
+      switch (*p)
+        {
 #if !defined (ACE_HAS_IPV6)
           // Can't use this as assignment operator when IPv6 decimal
           // addresses may be involved.
         case ':':
 #endif /* ACE_HAS_IPV6 */
-    case '=':
-      if (!expect_assign)
-        {
-          return false;
-        }
-      found_remote = true;
-      expect_assign = false;
-      expect_comma = false;
-      expect_wild = true;
-      break;
+        case '=':
+          if (!expect_assign)
+            {
+              return false;
+            }
+          found_remote = true;
+          expect_assign = false;
+          expect_comma = false;
+          expect_wild = true;
+          break;
 
-    case ',':
-      if (!expect_comma)
-        {
-          return false;
-        }
-      found_remote = false;
-      expect_assign = false;
-      expect_comma = false;
-      expect_wild = true;
-      break;
+        case ',':
+          if (!expect_comma)
+            {
+              return false;
+            }
+          found_remote = false;
+          expect_assign = false;
+          expect_comma = false;
+          expect_wild = true;
+          break;
 
-    case '*':
-    case '?':
-      if (!expect_wild)
-        {
-          return false;
-        }
-      expect_assign = !found_remote;
-      expect_comma = found_remote;
-      expect_wild = false;
-      break;
+        case '*':
+        case '?':
+          if (!expect_wild)
+            {
+              return false;
+            }
+          expect_assign = !found_remote;
+          expect_comma = found_remote;
+          expect_wild = false;
+          break;
 
-    default:
-      expect_assign = !found_remote;
-      expect_comma = found_remote;
-      expect_wild = true;
-      break;
+        default:
+          expect_assign = !found_remote;
+          expect_comma = found_remote;
+          expect_wild = true;
+          break;
+        }
     }
 
   return expect_comma && !expect_assign;
@@ -292,7 +295,7 @@ TAO_ORB_Parameters::preferred_interfaces (char const *s)
       // Append any valid string to those already specified
       // (by other -ORBPreferredInterfaces options that have been
       // seen previously)
-      if (this->pref_network_.length ())
+      if (!this->pref_network_.empty ())
       {
         this->pref_network_+= ',';
       }

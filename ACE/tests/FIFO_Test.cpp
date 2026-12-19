@@ -10,7 +10,6 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_sys_wait.h"
@@ -22,7 +21,10 @@
 #include "ace/Lib_Find.h"
 #include "ace/Thread.h"
 #include "ace/Thread_Manager.h"
+
 #include <memory>
+
+#include <cstring>
 
 #if !defined (ACE_LACKS_MKFIFO)
 
@@ -54,7 +56,9 @@ client (void *arg)
       // to be sure it finds the start of the next message ok.
       char big[big_size];
       for (size_t i = 0; i < big_size; ++i)
-        big[i] = (i % 2) ? 0x05 : 0x0A;  // Make nice pattern in blown stack
+        {
+          big[i] = (i % 2) ? 0x05 : 0x0A;  // Make nice pattern in blown stack
+        }
       expect = static_cast <ssize_t> (big_size);
       send_count = fifo.send (big, big_size);
       if (send_count == expect)
@@ -64,7 +68,7 @@ client (void *arg)
           if (send_count != expect)
             {
               ACE_ERROR ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) Final send; sent %d, expected %d")
+                          ACE_TEXT ("(%P|%t) Final send; sent %b, expected %b")
                           ACE_TEXT ("%p\n"),
                           send_count, expect, ACE_TEXT ("send")));
             }
@@ -77,14 +81,14 @@ client (void *arg)
         {
           ACE_ERROR
             ((LM_ERROR,
-              ACE_TEXT ("(%P|%t) Second send expected %d; sent %d. %p\n"),
+              ACE_TEXT ("(%P|%t) Second send expected %b; sent %b. %p\n"),
               expect, send_count, ACE_TEXT ("send")));
         }
     }
   else
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) First send expected %d; sent %d. %p\n"),
+                  ACE_TEXT ("(%P|%t) First send expected %b; sent %b. %p\n"),
                   expect, send_count, ACE_TEXT ("send")));
     }
 
@@ -96,7 +100,7 @@ client (void *arg)
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 server (void *arg)
 {
   ACE_FIFO_Recv_Msg *fifo = reinterpret_cast <ACE_FIFO_Recv_Msg *> (arg);
@@ -105,7 +109,13 @@ server (void *arg)
   errno = 0;
   ACE_Handle_Set h;
   ACE_Time_Value delay (10);
-  h.set_bit (fifo->get_handle ());
+  if (h.set_bit_checked (fifo->get_handle ()) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) server %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      return nullptr;
+    }
   if (ACE::select (h.select_width (), h, &delay) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) server %p\n"),
@@ -122,7 +132,7 @@ server (void *arg)
   if (recv_count != expect)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) Recv 1 expected %d, got %d. %p\n"),
+                         ACE_TEXT ("(%P|%t) Recv 1 expected %b, got %b. %p\n"),
                          expect, recv_count, ACE_TEXT ("recv")),
                         0);
     }
@@ -160,8 +170,8 @@ server (void *arg)
       if (recv_count != expect)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) Recv 2 expected %d, ")
-                             ACE_TEXT ("got %d. %p\n"),
+                             ACE_TEXT ("(%P|%t) Recv 2 expected %b, ")
+                             ACE_TEXT ("got %b. %p\n"),
                              expect, recv_count, ACE_TEXT ("recv")),
                             0);
         }
@@ -174,7 +184,7 @@ server (void *arg)
   if (recv_count != expect)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) Recv 3 expected %d, got %d. %p\n"),
+                         ACE_TEXT ("(%P|%t) Recv 3 expected %b, got %b. %p\n"),
                          expect, recv_count, ACE_TEXT ("recv")),
                         0);
     }
@@ -189,7 +199,7 @@ server (void *arg)
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) All receives ok\n")));
   }
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int
@@ -247,7 +257,7 @@ test_fifo_msg ()
     }
 #elif defined (ACE_HAS_THREADS)
   if (ACE_Thread_Manager::instance ()->spawn
-        (ACE_THR_FUNC (server),
+        (server,
          &read_side,
          THR_NEW_LWP | THR_DETACHED) == -1)
     {
@@ -256,7 +266,7 @@ test_fifo_msg ()
     }
 
   if (ACE_Thread_Manager::instance ()->spawn
-        (ACE_THR_FUNC (client),
+        (client,
          fifo_path,
          THR_NEW_LWP | THR_DETACHED) == -1)
     {

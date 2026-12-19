@@ -24,15 +24,16 @@
 class Abstract_Worker
 {
 public:
-  Abstract_Worker (ACE_TCHAR const *ior);
+  explicit Abstract_Worker (ACE_TCHAR const *ior);
   virtual ~Abstract_Worker ();
   Abstract_Worker (Abstract_Worker const &) = delete;
   Abstract_Worker &operator= (Abstract_Worker const &) = delete;
   Abstract_Worker (Abstract_Worker &&) = delete;
   Abstract_Worker &operator= (Abstract_Worker &&) = delete;
   virtual int test_main (int argc,
-                    ACE_TCHAR *argv[]) = 0;
+                         ACE_TCHAR *argv[]) = 0;
   virtual ACE_TCHAR const *kind () const = 0;
+
 protected:
   ACE_TString ior_file_;
 };
@@ -91,7 +92,14 @@ public:
   int svc () override;
 
 private:
-  signed char is_server_;
+  enum class Worker_Type
+  {
+    unspecified,
+    client,
+    server
+  };
+
+  Worker_Type worker_type_ {};
   std::unique_ptr<Abstract_Worker> worker_ {};
   std::unique_ptr<ACE_ARGV> argv_ {};
 };

@@ -8,8 +8,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::CSD::TP_Queue::~TP_Queue () = default;
-
 void
 TAO::CSD::TP_Queue::put(TP_Request* request)
 {
@@ -36,7 +34,6 @@ TAO::CSD::TP_Queue::put(TP_Request* request)
       this->tail_->next_ = request;
       this->tail_ = request;
     }
-
 }
 
 void
@@ -64,7 +61,7 @@ TAO::CSD::TP_Queue::accept_visitor(TP_Queue_Visitor& visitor)
           // Create a local handle to release the current request once
           // the handle falls out of scope.  We need to do this because the
           // queue "owns" a "copy" of each request in the queue.
-          TP_Request_Handle handle = cur;
+          TP_Request_Handle const handle {cur};
 
           if (this->head_ == cur)
             {

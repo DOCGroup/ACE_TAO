@@ -3,7 +3,7 @@
 class server_i : public POA_server
 {
 public:
-  server_i (int quiet,
+  server_i (bool quiet,
             CORBA::ORB_ptr orb);
   server_i (server_i const &) = delete;
   server_i (server_i &&) = delete;
@@ -18,8 +18,8 @@ public:
   void shutdown () override;
 
 private:
-  int quiet_;
-  // Be quiet.
+  /// Be quiet.
+  bool quiet_ {};
 
   /// Pointer to the client.
   client_var client_ {};

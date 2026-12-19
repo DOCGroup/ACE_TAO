@@ -77,16 +77,17 @@ namespace ACE
             ACE::IOS::CString_OStream sos;
             ACE::IOS::CString_IStream sis (uri);
 
-            int ch;
-
             // parse authority part (if any)
-            if ((ch = this->parse_authority (sis)) == '/' ||
+            int ch = this->parse_authority (sis);
+            if (ch == '/' ||
                 !this->has_authority ())      // relative paths allowed if no authority
               {
                 // parse path part
                 sos.put (ch);
                 for (ch = sis.get (); ch != '?' && ch != '#' && ch != eof ;ch = sis.get ())
-                  sos.put (ch);
+                  {
+                    sos.put (ch);
+                  }
                 this->set_path (sos.str ());
                 sos.clear ();
               }
@@ -100,7 +101,9 @@ namespace ACE
               {
                 // parse query part
                 for (ch = sis.get (); ch != '#' && ch != eof ;ch = sis.get ())
-                  sos.put (ch);
+                  {
+                    sos.put (ch);
+                  }
                 this->set_query (sos.str ());
                 sos.clear ();
               }
@@ -143,8 +146,9 @@ namespace ACE
         ClientRequestHandler* rh = this->create_default_request_handler ();
         if (rh)
           {
-            rh->handle_open_request (*this);
-            return URLStream (rh);
+            URLStream stream (rh);
+            stream.request_handler_->handle_open_request (*this);
+            return stream;
           }
         else
         {
@@ -230,7 +234,7 @@ namespace ACE
           };
       }
 
-    URL_Base::TURLFactoryMap* URL_Base::factories_ = 0;
+    URL_Base::TURLFactoryMap* URL_Base::factories_ {};
 
     URL_Base::Factory::Factory () = default;
 
@@ -270,7 +274,9 @@ namespace ACE
                  ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
 #endif
                  ch = is.get ())
-              sos.put (ch);
+              {
+                sos.put (ch);
+              }
           }
 
 #if defined (ACE_HAS_IPV6)
@@ -280,7 +286,9 @@ namespace ACE
             for (ch = is.get (); ch != ']' && ch != eof ;ch = is.get ())
               sos.put (ch);
             if (ch != eof)
-              ch = is.get (); // skip ']'
+              {
+                ch = is.get (); // skip ']'
+              }
             if (ch != '/' && ch != ':' && ch != '?' && ch != '#' && ch != eof)
               {
                 this->set_host (empty_); // invalid URL, clear host field
@@ -306,7 +314,9 @@ namespace ACE
             is >> port; // should stop at '/' or '?' or '#' or eof
             ch = is.get ();
             if (ch == '/' || ch == '?' || ch == '#' || ch == eof)
-              this->set_port (port);
+              {
+                this->set_port (port);
+              }
             else
             {
               this->set_port (0);
@@ -381,7 +391,9 @@ namespace ACE
              ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
 #endif
              ch = is.get ())
-          sos.put (ch);
+          {
+            sos.put (ch);
+          }
 
         if (ch == '@')
           {
@@ -418,7 +430,7 @@ namespace ACE
         authenticator_ptr auth;
         if (URL_INetAuthBase::authenticators_.unbind (auth_id, auth) == 0)
           {
-            auth.release ();
+            return auth.release ();
           }
         return nullptr;
       }

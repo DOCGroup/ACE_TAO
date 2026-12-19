@@ -1,14 +1,6 @@
 #include "CosEventChannelFactory_i.h"
 #include "orbsvcs/CosEvent/CEC_EventChannel.h"
 #include "tao/PortableServer/PortableServer.h"
-#include <memory>
-
-TAO_CosEventChannelFactory_i::TAO_CosEventChannelFactory_i ()
-  :poa_ (PortableServer::POA::_nil ()),
-   naming_ (CosNaming::NamingContext::_nil ())
-{
-}
-
 int
 TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
                                     char const *child_poa_name,
@@ -25,10 +17,10 @@ TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
 
   // Create a UNIQUE_ID and USER_ID policy because we want the POA
   // to detect duplicates for us.
-  PortableServer::IdUniquenessPolicy_var idpolicy =
+  PortableServer::IdUniquenessPolicy_var const idpolicy =
     poa->create_id_uniqueness_policy (PortableServer::UNIQUE_ID);
 
-  PortableServer::IdAssignmentPolicy_var assignpolicy =
+  PortableServer::IdAssignmentPolicy_var const assignpolicy =
     poa->create_id_assignment_policy (PortableServer::USER_ID);
 
   // Create a PolicyList
@@ -39,7 +31,7 @@ TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
   policy_list [1] =
     PortableServer::IdAssignmentPolicy::_duplicate (assignpolicy.in ());
 
-  PortableServer::POAManager_ptr manager =
+  PortableServer::POAManager_ptr const manager =
     poa->the_POAManager ();
 
   // Create the child POA.
@@ -48,7 +40,6 @@ TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
                                 policy_list);
 
   idpolicy->destroy ();
-
   assignpolicy->destroy ();
   return 0;
 }
@@ -62,36 +53,35 @@ TAO_CosEventChannelFactory_i::create (char const *channel_id, CORBA::Boolean sto
 
   try
     {
-      PortableServer::ObjectId_var oid =
+      PortableServer::ObjectId_var const oid =
         PortableServer::string_to_ObjectId (channel_id);
 
       // let all those contained in FactoryEC use the default POA.
       // We only need the FactoryEC's to be unique!
-      PortableServer::POA_ptr defPOA = this->_default_POA ();
+      PortableServer::POA_ptr const default_poa = this->_default_POA ();
 
-      TAO_CEC_EventChannel_Attributes attr (defPOA, defPOA);
+      TAO_CEC_EventChannel_Attributes const attr (default_poa, default_poa);
 
       TAO_CEC_EventChannel *impl {};
       ACE_NEW_THROW_EX (impl,
-                        TAO_CEC_EventChannel (attr, 0, 0),
+                        TAO_CEC_EventChannel (attr, nullptr, false),
                         CORBA::NO_MEMORY ());
 
-      std::unique_ptr <TAO_CEC_EventChannel> ec (impl);
+      // Use TAO's reference-counted servant ownership while activating the channel.
+      PortableServer::ServantBase_var const event_channel_owner (impl);
 
       impl->activate ();
 
       this->poa_->activate_object_with_id (oid.in (),
-                                           ec.get ());
+                                           event_channel_owner.in ());
 
-      ec.release ();
-
-      CORBA::Object_var obj =
+      CORBA::Object_var const obj =
         this->poa_->id_to_reference (oid.in ());
 
       if (store_in_naming_service &&
           !CORBA::is_nil (this->naming_.in ()))
         {
-          CosNaming::Name name (1);
+          CosNaming::Name name;
           name.length (1);
           name[0].id = CORBA::string_dup (channel_id);
 
@@ -147,13 +137,13 @@ TAO_CosEventChannelFactory_i::destroy
   try
     {
       // Get hold of the objectid first.
-      PortableServer::ObjectId_var oid =
+      PortableServer::ObjectId_var const oid =
         PortableServer::string_to_ObjectId (channel_id);
 
-      CORBA::Object_var obj =
+      CORBA::Object_var const obj =
         this->poa_->id_to_reference (oid.in ());
 
-      CosEventChannelAdmin::EventChannel_var fact_ec =
+      CosEventChannelAdmin::EventChannel_var const fact_ec =
         CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
 
       fact_ec->destroy ();
@@ -162,7 +152,7 @@ TAO_CosEventChannelFactory_i::destroy
       if (unbind_from_naming_service &&
           !CORBA::is_nil (this->naming_.in ()))
         {
-          CosNaming::Name name (1);
+          CosNaming::Name name;
           name.length (1);
           name[0].id = CORBA::string_dup (channel_id);
 
@@ -196,10 +186,10 @@ TAO_CosEventChannelFactory_i::find (char const *channel_id)
 
   try
     {
-      PortableServer::ObjectId_var oid =
+      PortableServer::ObjectId_var const oid =
         PortableServer::string_to_ObjectId (channel_id);
 
-      CORBA::Object_var obj =
+      CORBA::Object_var const obj =
         this->poa_->id_to_reference (oid.in ());
 
       ec_return = CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
@@ -220,7 +210,7 @@ TAO_CosEventChannelFactory_i::find_channel_id (CosEventChannelAdmin::EventChanne
   CORBA::String_var str_return {};
   try
     {
-      PortableServer::ObjectId_var oid =
+      PortableServer::ObjectId_var const oid =
         this->poa_->reference_to_id (channel);
 
       str_return = PortableServer::ObjectId_to_string (oid.in ());

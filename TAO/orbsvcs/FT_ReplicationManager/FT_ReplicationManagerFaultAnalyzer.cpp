@@ -5,7 +5,6 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "FT_ReplicationManagerFaultAnalyzer.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/FT_NotifierC.h"
@@ -15,14 +14,14 @@
 #include "orbsvcs/PortableGroup/PG_Operators.h"
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 #include "tao/debug.h"
+#include <cstring>
 #include <iostream>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::FT_ReplicationManagerFaultAnalyzer::FT_ReplicationManagerFaultAnalyzer (
-  TAO::FT_ReplicationManager const * replication_manager)
-  : replication_manager_ (
-      const_cast<TAO::FT_ReplicationManager *> (replication_manager))
+  TAO::FT_ReplicationManager * replication_manager)
+  : replication_manager_ (replication_manager)
 {
 }
 
@@ -36,10 +35,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::validate_event_type (
   CosNotification::StructuredEvent const & event)
 {
   // Delegate to base class.
-  //@@ Visual C++ 6.0 won't compile this if I include the namespace name
-  // on the base class.
-  // return TAO::FT_DefaultFaultAnalyzer::validate_event_type (event);
-  return FT_DefaultFaultAnalyzer::validate_event_type (event);
+  return TAO::FT_DefaultFaultAnalyzer::validate_event_type (event);
 }
 
 /// Analyze a fault event.
@@ -87,13 +83,13 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   if ((result == 0) && (item_count == 2))
   {
     // All objects at location failed.
-    fault_event_desc.all_at_location_failed = 1;
+    fault_event_desc.all_at_location_failed = true;
   }
 
   if ((result == 0) && (item_count == 3))
   {
     // All objects of type at location failed.
-    fault_event_desc.all_of_type_at_location_failed = 1;
+    fault_event_desc.all_of_type_at_location_failed = true;
     result = this->get_type_id (
       filterable[2].value, fault_event_desc.type_id.out());
   }
@@ -101,7 +97,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   if ((result == 0) && (item_count == 4))
   {
     // An object (replica) at a location failed.
-    fault_event_desc.object_at_location_failed = 1;
+    fault_event_desc.object_at_location_failed = true;
     result = this->get_type_id (
       filterable[2].value, fault_event_desc.type_id.out());
     if (result == 0)
@@ -112,19 +108,19 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   }
 
   // A specific object at a location failed.
-  if ((result == 0) && (fault_event_desc.object_at_location_failed == 1))
+  if ((result == 0) && fault_event_desc.object_at_location_failed)
   {
     result = this->single_replica_failure (fault_event_desc);
   }
 
   // All objects at location failed.
-  if ((result == 0) && (fault_event_desc.all_at_location_failed == 1))
+  if ((result == 0) && fault_event_desc.all_at_location_failed)
   {
     result = this->location_failure (fault_event_desc);
   }
 
   // All objects of type at location failed.
-  if ((result == 0) && (fault_event_desc.all_of_type_at_location_failed == 1))
+  if ((result == 0) && fault_event_desc.all_of_type_at_location_failed)
   {
     result = this->type_failure (fault_event_desc);
   }
@@ -142,7 +138,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
 // Caller owns the string returned via <type_id>.
 int TAO::FT_ReplicationManagerFaultAnalyzer::get_type_id (CORBA::Any const &val, PortableGroup::TypeId_out type_id)
 {
-  char const* type_id_value {};
+  char const *type_id_value {};
   if ((val >>= type_id_value) == 0)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -174,7 +170,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_object_group_id (
 
 int TAO::FT_ReplicationManagerFaultAnalyzer::get_location (CORBA::Any const &val, PortableGroup::Location_out location)
 {
-  PortableGroup::Location const* temp_loc {};
+  PortableGroup::Location const *temp_loc {};
   if ((val >>= temp_loc) == 0)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -322,7 +318,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_factories (
   prop_name[0].id = CORBA::string_dup (FT::FT_FACTORIES);
   int result {};
 
-  PortableGroup::FactoryInfos const* temp_factories {};
+  PortableGroup::FactoryInfos const *temp_factories {};
   PortableGroup::Value value;
   if (TAO_PG::get_property_value (prop_name, properties, value) == 1)
   {
@@ -355,7 +351,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_factories (
 int TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member (
   PortableGroup::ObjectGroup_ptr const iogr,
   PortableGroup::Location const & location,
-  int & object_is_primary)
+  bool & object_is_primary)
 {
   // To determine if this was a primary that faulted:
   // Get the TagFTGroupTaggedComponent from the IOGR and search
@@ -364,7 +360,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member (
   // those of the primary.  If they match, it was a primary fault.
 
   int result {};
-  object_is_primary = 0;
+  object_is_primary = false;
 
   try
   {
@@ -414,7 +410,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member (
           failed_obj.in());
         if (equiv)
         {
-          object_is_primary = 1;
+          object_is_primary = true;
           result = 0;
         }
       }
@@ -669,7 +665,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::single_replica_failure (
       the_object_group = new_object_group;
     }
 
-    if (fault_event_desc.object_is_primary == 1)
+    if (fault_event_desc.object_is_primary)
     {
       if (TAO_debug_level > 6)
       {

@@ -24,7 +24,7 @@ public:
 
 private:
   /// Total running time for each thread
-  ACE_Time_Value running_time_;
+  ACE_Time_Value const running_time_;
 };
 
 #include /**/ "ace/post.h"

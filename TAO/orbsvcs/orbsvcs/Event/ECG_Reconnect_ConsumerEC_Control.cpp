@@ -3,8 +3,8 @@
 #include "tao/Messaging/Messaging.h"
 #include "tao/ORB_Core.h"
 #include "ace/Reactor.h"
-#include <memory>
 
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -17,8 +17,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::
     timeout_ (timeout),
     adapter_ (this),
     gateway_ (gateway),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    is_consumer_ec_connected_ (1)
+    orb_ (CORBA::ORB::_duplicate (orb))
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
     , timer_id_ (-1)
 #endif /* TAO_HAS_CORBA_MESSAGING != 0*/
@@ -27,17 +26,13 @@ TAO_ECG_Reconnect_ConsumerEC_Control::
     this->orb_->orb_core ()->reactor ();
 }
 
-TAO_ECG_Reconnect_ConsumerEC_Control::~TAO_ECG_Reconnect_ConsumerEC_Control ()
-{
-}
-
 void
 TAO_ECG_Reconnect_ConsumerEC_Control::try_reconnect ()
 {
   try
     {
       CORBA::Boolean disconnected;
-      CORBA::Boolean non_existent =
+      CORBA::Boolean const non_existent =
       gateway_->consumer_ec_non_existent (disconnected);
       if (!non_existent)
         {
@@ -55,7 +50,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::reconnect ()
 {
   try
     {
-      is_consumer_ec_connected_ = 1;
+      is_consumer_ec_connected_ = true;
 
       gateway_->reconnect_consumer_ec();
     }
@@ -70,10 +65,10 @@ TAO_ECG_Reconnect_ConsumerEC_Control::query_eventchannel ()
 {
   try
     {
-      if (is_consumer_ec_connected_ == 1)
+      if (is_consumer_ec_connected_)
         {
           CORBA::Boolean disconnected;
-          CORBA::Boolean non_existent =
+          CORBA::Boolean const non_existent =
             gateway_->consumer_ec_non_existent (disconnected);
           if (non_existent && !disconnected)
             {
@@ -131,7 +126,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::handle_timeout (
 
       this->policy_current_->set_policy_overrides (policies.in (),
                                                    CORBA::SET_OVERRIDE);
-      for (CORBA::ULong i = 0; i != policies->length (); ++i)
+      for (CORBA::ULong i {}; i != policies->length (); ++i)
         {
           policies[i]->destroy ();
         }
@@ -149,7 +144,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::activate ()
   try
     {
       // Get the PolicyCurrent object
-      CORBA::Object_var tmp =
+      CORBA::Object_var const tmp =
         this->orb_->resolve_initial_references ("PolicyCurrent");
 
       this->policy_current_ =
@@ -213,7 +208,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::event_channel_not_exist (
       //ORBSVCS_DEBUG ((LM_DEBUG,
       //            "ECG_Reconnect_ConsumerControl(%P|%t) - "
       //            "channel %x does not exists\n"));
-      is_consumer_ec_connected_ = 0;
+      is_consumer_ec_connected_ = false;
 
       gateway->suspend_supplier_ec ();
 
@@ -247,7 +242,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::system_exception (
       //ORBSVCS_DEBUG ((LM_DEBUG,
       //            "ECG_Reconnect_ConsumerControl(%P|%t) - "
       //            "channel %x does not exists system except\n"));
-      is_consumer_ec_connected_ = 0;
+      is_consumer_ec_connected_ = false;
 
       gateway->suspend_supplier_ec ();
 

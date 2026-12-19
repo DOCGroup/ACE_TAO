@@ -3,22 +3,21 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdlib.h"
 
-int runtime = 5; //sec
+constexpr int DEFAULT_RUNTIME { 5 };
 
 namespace CosNotifyCommImpl
 {
   class StructuredPushConsumer : public virtual POA_CosNotifyComm::StructuredPushConsumer
   {
   public:
-    StructuredPushConsumer () : received_ (false) {};
     StructuredPushConsumer (StructuredPushConsumer const&) = delete;
     StructuredPushConsumer (StructuredPushConsumer&&) = delete;
     StructuredPushConsumer& operator= (StructuredPushConsumer const&) = delete;
     StructuredPushConsumer& operator= (StructuredPushConsumer&&) = delete;
-    ~ StructuredPushConsumer () override {};
+    StructuredPushConsumer () = default;
+    ~StructuredPushConsumer () override = default;
 
-    void push_structured_event(
-      CosNotification::StructuredEvent const &event) override
+    void push_structured_event (CosNotification::StructuredEvent const& event) override
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;
@@ -31,12 +30,12 @@ namespace CosNotifyCommImpl
     };
 
     void disconnect_structured_push_consumer () override
-    {};
+    {}
 
     void offer_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
-    {};
+    {}
 
-    bool received_events ()
+    bool received_events () const
     {
       return this->received_;
     };
@@ -46,10 +45,10 @@ namespace CosNotifyCommImpl
   };
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+int parse_args (int argc, ACE_TCHAR *argv[], int& runtime)
 {
-  ACE_Get_Opt get_opts (argc, argv, "t:");
-  int x;
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("t:"));
+  int x {};
 
   while ((x = get_opts ()) != -1)
     switch (x)
@@ -70,6 +69,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  int runtime { DEFAULT_RUNTIME };
   try
   {
     PortableServer::POAManager_var poa_manager;
@@ -81,7 +81,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     poa_manager = root_poa->the_POAManager ();
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, runtime) != 0)
     {
       return 1;
     }
@@ -96,15 +96,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyComm::StructuredPushConsumer_var spc =
       CosNotifyComm::StructuredPushConsumer::_nil();
 
-    CosNotifyCommImpl::StructuredPushConsumer *pImpl_spc = new CosNotifyCommImpl::StructuredPushConsumer;
-    spc = pImpl_spc->_this();
+    CosNotifyCommImpl::StructuredPushConsumer* const servant_impl = new CosNotifyCommImpl::StructuredPushConsumer;
+    PortableServer::ServantBase_var servant_owner (servant_impl);
+    spc = servant_impl->_this ();
 
     //Obtain a Consumer Admin
-    CosNotifyChannelAdmin::AdminID adminid = 0;
+    CosNotifyChannelAdmin::AdminID adminid {};
     CosNotifyChannelAdmin::ConsumerAdmin_var ca =
       ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP, adminid);
 
-    if( ca.in() == CosNotifyChannelAdmin::ConsumerAdmin::_nil() ){
+    if (CORBA::is_nil (ca.in ()))
+      {
       std::cerr << "ca is nil!" << std::endl;
       return 1;
     }
@@ -118,7 +120,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       proxySupplier_obj = ca->obtain_notification_push_supplier (ctype, proxy_id);
     }
-    catch(CosNotifyChannelAdmin::AdminLimitExceeded& err)
+    catch (CosNotifyChannelAdmin::AdminLimitExceeded&)
     {
       std::cerr << "CosNotifyChannelAdmin::AdminLimitExceeded Exception!" << std::endl;
       throw;
@@ -131,7 +133,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyFilter::FilterFactory_var dff =
       ec->default_filter_factory ();
 
-    ACE_ASSERT (!CORBA::is_nil(dff.in()));
+    ACE_ASSERT (!CORBA::is_nil (dff.in ()));
 
     CosNotifyFilter::Filter_var filter = dff->create_filter ("EXTENDED_TCL");
 
@@ -164,7 +166,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       pps->connect_structured_push_consumer (spc.in ());
     }
-    catch (CosEventChannelAdmin::AlreadyConnected& ac)
+    catch (CosEventChannelAdmin::AlreadyConnected&)
     {
       std::cerr << "CosEventChannelAdmin::AlreadyConnected" << std::endl;
       throw;
@@ -180,7 +182,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run (tv);
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Consumer done.\n")));
 
-    if (pImpl_spc->received_events ())
+    if (servant_impl->received_events ())
     {
       //Consumer should not receive any events as it's filtered with event type.
       std::cerr << "Test failed - received test events." << std::endl;

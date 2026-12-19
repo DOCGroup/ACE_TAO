@@ -6,7 +6,7 @@
 class StructuredEventSupplier_i : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-    StructuredEventSupplier_i (CORBA::ORB_ptr orb);
+  explicit StructuredEventSupplier_i (CORBA::ORB_ptr orb);
 
   StructuredEventSupplier_i (StructuredEventSupplier_i const &) = delete;
   StructuredEventSupplier_i (StructuredEventSupplier_i &&) = delete;
@@ -19,7 +19,7 @@ public:
                             CosNotification::EventTypeSeq const &removed) override;
 
 private:
-    CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #endif

@@ -29,26 +29,26 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 # if defined (_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64 && defined (ACE_WIN32)
 #   if defined (_MSC_VER)
-typedef struct _stat64 ACE_stat;
+using ACE_stat = struct _stat64;
 #       define ACE_STAT_FUNC_NAME ::_stat64
 #       define ACE_WSTAT_FUNC_NAME ::_wstat64
 #   elif defined (__MINGW32__)
-typedef struct _stati64 ACE_stat;
+using ACE_stat = struct _stati64;
 #     define ACE_STAT_FUNC_NAME ::_stati64
 #     define ACE_WSTAT_FUNC_NAME ::_wstati64
 #   elif defined (__BORLANDC__)
-typedef struct stati64 ACE_stat;
+using ACE_stat = struct stati64;
 #       define ACE_STAT_FUNC_NAME ::_stati64
 #       define ACE_WSTAT_FUNC_NAME ::_wstati64
 #   else
-typedef struct stat ACE_stat;
+using ACE_stat = struct stat;
 #     define ACE_STAT_FUNC_NAME ::stat
 #     define ACE_WSTAT_FUNC_NAME ACE_STAT_FUNC_NAME
 #   endif  /**/
 # else
 //  Default file offset case.
 #   if defined (ACE_WIN32)
-typedef struct _stat ACE_stat;
+using ACE_stat = struct _stat;
 #     define ACE_STAT_FUNC_NAME ::_stat
 #     define ACE_WSTAT_FUNC_NAME ::_wstat
 #   else

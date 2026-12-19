@@ -8,21 +8,19 @@
  */
 
 #include "Custom_Handler.h"
-#include "ace/OS_NS_stdio.h"
+#include <atomic>
+#include <cstdio>
+#include <memory>
 
-Custom_Handler::Custom_Handler(ACE_Time_Value const &expiration_time)
-  :  expires_ (expiration_time),
-     id_ (0)
+Custom_Handler::Custom_Handler (
+  ACE_Time_Value const &expiration_time,
+  std::shared_ptr<std::atomic<long>> const &id)
+  : expires_ (expiration_time),
+    id_ (id)
 {
 }
 
 Custom_Handler::~Custom_Handler () = default;
-
-void
-Custom_Handler::set_id (int id)
-{
-  this->id_ = id;
-}
 
 // This is the method invoked when the Timer expires.
 int
@@ -33,9 +31,9 @@ Custom_Handler::on_timeout (ACE_Time_Value const &current_time,
 
   // No need to protect this printf is always called from a Async safe
   // point.
-  ACE_OS::printf ("\nexpiring timer %d at %lu.%7.7lu secs\n"
+  std::printf ("\nexpiring timer %ld at %lu.%7.7lu secs\n"
                   "\tthere was a %lu.%7.7lu secs delay\n",
-                  this->id_,
+                  this->id_->load (std::memory_order_relaxed),
                   static_cast<unsigned long> (current_time.sec ()),
                   static_cast<unsigned long> (current_time.usec ()),
                   static_cast<unsigned long> (delay.sec ()),
@@ -72,12 +70,9 @@ Custom_Handler_Upcall::timeout (TTimerQueue &,
                                 int,
                                 ACE_Time_Value const &cur_time)
 {
-    ACE_TRACE ("timeout");
-
-    // Do the actual timer call
-    handler->on_timeout (cur_time, arg);
-
-    return 0;
+  ACE_TRACE ("timeout");
+  handler->on_timeout (cur_time, arg);
+  return 0;
 }
 
 int

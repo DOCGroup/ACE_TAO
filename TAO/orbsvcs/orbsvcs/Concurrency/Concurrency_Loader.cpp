@@ -10,14 +10,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Concurrency_Loader::TAO_Concurrency_Loader ()
-{
-}
-
-TAO_Concurrency_Loader::~TAO_Concurrency_Loader ()
-{
-}
-
 int
 TAO_Concurrency_Loader::init (int argc, ACE_TCHAR *argv[])
 {

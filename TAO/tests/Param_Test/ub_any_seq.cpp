@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
 #include "ub_any_seq.h"
 #include "tao/debug.h"
@@ -15,18 +16,12 @@ CORBA::ULong const NUM_TEST_TYPES = 4;
 //               Test_AnySeq
 
 Test_AnySeq::Test_AnySeq ()
-  : opname_ (CORBA::string_dup ("test_anyseq")),
+  : opname_ ("test_anyseq"),
     in_ (new CORBA::AnySeq (TEST_SEQ_LENGTH)),
     inout_ (new CORBA::AnySeq (TEST_SEQ_LENGTH)),
     out_ (new CORBA::AnySeq),
     ret_ (new CORBA::AnySeq)
 {
-}
-
-Test_AnySeq::~Test_AnySeq ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -46,7 +41,7 @@ Test_AnySeq::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  CORBA::AnySeq const* tmp {};
+  CORBA::AnySeq const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = new CORBA::AnySeq (*tmp);
 
@@ -70,9 +65,9 @@ Test_AnySeq::init_parameters (Param_Test_ptr objref)
   this->in_->length (TEST_SEQ_LENGTH);
   this->inout_->length (TEST_SEQ_LENGTH);
 
-  for (CORBA::ULong i=0; i < this->in_->length (); i++)
+  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
     {
-      CORBA::ULong index =
+      CORBA::ULong const index =
         (CORBA::ULong) (gen->gen_short () % NUM_TEST_TYPES);
       switch (index)
         {
@@ -81,8 +76,10 @@ Test_AnySeq::init_parameters (Param_Test_ptr objref)
             CORBA::Short s;
             s = gen->gen_short ();
                   if (TAO_debug_level > 0)
-              ACE_DEBUG ((LM_DEBUG,
-                          "setting short = %d\n", s));
+                    {
+                ACE_DEBUG ((LM_DEBUG,
+                            "setting short = %d\n", s));
+                    }
             this->in_[i] <<= s;
             this->inout_[i] <<= 0; // different from in_
           }
@@ -143,9 +140,9 @@ Test_AnySeq::reset_parameters ()
 {
   Generator *gen = GENERATOR::instance (); // value generator
 
-  for (CORBA::ULong i=0; i < this->in_->length (); i++)
+  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
     {
-      CORBA::ULong index =
+      CORBA::ULong const index =
         (CORBA::ULong) (gen->gen_long () % NUM_TEST_TYPES);
 
       switch (index)
@@ -210,7 +207,7 @@ Test_AnySeq::check_validity ()
   char const *str_ret;
   Coffee_ptr obj_in, obj_inout, obj_out, obj_ret;
 
-  for (CORBA::ULong i=0; i < this->in_->length (); i++)
+  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
     {
       if ((this->in_[i] >>= short_in) &&
           (this->inout_[i] >>= short_inout) &&
@@ -234,7 +231,7 @@ Test_AnySeq::check_validity ()
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of short values\n"));
-              return 0;
+              return false;
             }
           else
           {
@@ -252,7 +249,7 @@ Test_AnySeq::check_validity ()
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of string values\n"));
-              return 0;
+              return false;
             }
           else
           {
@@ -270,7 +267,7 @@ Test_AnySeq::check_validity ()
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of Coffee values\n"));
-              return 0;
+              return false;
             }
         }
       else
@@ -280,7 +277,7 @@ Test_AnySeq::check_validity ()
     }
 
   // Everything checks out.
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -314,12 +311,12 @@ void
 Test_AnySeq::print_sequence (CORBA::AnySeq const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %u\n"
+              "length = %u\n",
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); i++)
+  for (CORBA::ULong i=0; i < s.length (); ++i)
     {
       /*     const CORBA::Any& vs = s[i];
 

@@ -18,8 +18,7 @@
 
 #include "tao/RTCORBA/Thread_Pool.h"
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
+#include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -30,10 +29,11 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
   TAO_ServerRequest &req,
   TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State &pre_invoke_state)
 {
-  TAO_Service_Context &request_service_context = req.request_service_context ();
+  TAO_Service_Context const &request_service_context = req.request_service_context ();
   TAO_Service_Context &reply_service_context = req.reply_service_context ();
 
-  TAO_Thread_Pool * const thread_pool = static_cast <TAO_Thread_Pool *> (poa.thread_pool ());
+  TAO_Thread_Pool * const thread_pool =
+    static_cast <TAO_Thread_Pool *> (poa.thread_pool ());
 
   if (thread_pool != nullptr &&
       thread_pool->with_lanes ())
@@ -45,10 +45,12 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
       if (TAO_debug_level > 0)
         {
           // Get the ORB_Core's TSS resources.
-          TAO_ORB_Core_TSS_Resources * const tss = poa.orb_core ().get_tss_resources ();
+          TAO_ORB_Core_TSS_Resources * const tss =
+            poa.orb_core ().get_tss_resources ();
 
           /// Get the lane attribute in TSS.
-          TAO_Thread_Lane * const lane = static_cast<TAO_Thread_Lane *> (tss->lane_);
+          TAO_Thread_Lane * const lane =
+            static_cast<TAO_Thread_Lane *> (tss->lane_);
 
           ACE_ASSERT (lane->pool ().id () ==
                       thread_pool->id ());
@@ -102,14 +104,14 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
               CORBA::Boolean byte_order;
               if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
                 {
-                  throw ::CORBA::MARSHAL ();
-                }
+                throw ::CORBA::MARSHAL ();
+              }
               cdr.reset_byte_order (static_cast<int> (byte_order));
 
               if (!(cdr >> target_priority))
                 {
-                  throw ::CORBA::MARSHAL ();
-                }
+                throw ::CORBA::MARSHAL ();
+              }
 
               // Save the target priority in the response service
               // context to propagate back to the client as specified
@@ -132,20 +134,17 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
           target_priority = servant_priority;
         }
 
-      char thread_pool_id[BUFSIZ];
+      std::string thread_pool_id {};
       if (TAO_debug_level > 0)
         {
           if (thread_pool == nullptr)
             {
-              ACE_OS::strcpy (thread_pool_id,
-                              "default thread pool");
+              thread_pool_id = "default thread pool";
             }
           else
             {
-              ACE_OS::sprintf (thread_pool_id,
-                               "thread pool %d",
-                               thread_pool->id ());
-            }
+            thread_pool_id = "thread pool " + std::to_string (thread_pool->id ());
+          }
         }
 
       // Target priority is invalid.
@@ -170,7 +169,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                           ACE_TEXT ("original thread CORBA/native priority %d/%d ")
                           ACE_TEXT ("not changed\n"),
                           priority_model,
-                          thread_pool_id,
+                          thread_pool_id.c_str (),
                           pre_invoke_state.original_CORBA_priority_,
                           pre_invoke_state.original_native_priority_));
 
@@ -183,7 +182,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                           ACE_TEXT ("original thread CORBA/native priority ")
                           ACE_TEXT ("not changed\n"),
                           priority_model,
-                          thread_pool_id));
+                          thread_pool_id.c_str ());
 
     #endif /* ACE_HAS_THREADS */
 
@@ -224,7 +223,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                               ACE_TEXT ("(%P|%t): original thread CORBA/native priority %d/%d ")
                               ACE_TEXT ("temporarily changed to CORBA/native priority %d/%d\n"),
                               priority_model,
-                              thread_pool_id,
+                              thread_pool_id.c_str (),
                               pre_invoke_state.original_CORBA_priority_,
                               pre_invoke_state.original_native_priority_,
                               target_priority,
@@ -241,7 +240,7 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                               ACE_TEXT ("(%P|%t): original thread CORBA/native priority %d/%d ")
                               ACE_TEXT ("is the same as the target priority\n"),
                               priority_model,
-                              thread_pool_id,
+                              thread_pool_id.c_str (),
                               pre_invoke_state.original_CORBA_priority_,
                               pre_invoke_state.original_native_priority_));
                 }
@@ -249,7 +248,8 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
         }
     }
 
-  TAO_Network_Priority_Protocols_Hooks * const nph = poa.orb_core ().get_network_priority_protocols_hooks ();
+  TAO_Network_Priority_Protocols_Hooks * const nph =
+    poa.orb_core ().get_network_priority_protocols_hooks ();
 
   if (nph != nullptr)
     {
@@ -257,13 +257,14 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
     }
   else if (tph != nullptr)
     {
-      CORBA::Policy_var policy =
+      CORBA::Policy_var const policy =
         poa.policies ().get_cached_policy (
           TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
-      CORBA::Boolean set_server_network_priority =
+      CORBA::Boolean const set_server_network_priority =
         tph->set_server_network_priority (
           req.transport ()->tag (), policy.in ());
-      TAO_Connection_Handler * const connection_handler = req.transport ()->connection_handler ();
+      TAO_Connection_Handler * const connection_handler =
+        req.transport ()->connection_handler ();
       connection_handler->set_dscp_codepoint (set_server_network_priority);
     }
 }
@@ -273,7 +274,8 @@ TAO_RT_Servant_Dispatcher::pre_invoke_collocated_request (TAO_Root_POA &poa,
                                                           CORBA::Short servant_priority,
                                                           TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State &pre_invoke_state)
 {
-  TAO_Thread_Pool * const thread_pool = static_cast <TAO_Thread_Pool *> (poa.thread_pool ());
+  TAO_Thread_Pool * const thread_pool =
+    static_cast <TAO_Thread_Pool *> (poa.thread_pool ());
 
   if (thread_pool == nullptr || thread_pool->with_lanes ())
     {
@@ -308,8 +310,8 @@ TAO_RT_Servant_Dispatcher::pre_invoke_collocated_request (TAO_Root_POA &poa,
             pre_invoke_state.original_CORBA_priority_,
             pre_invoke_state.original_native_priority_) == -1)
         {
-          throw ::CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
-        }
+        throw ::CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+      }
 
       // Change the priority of the current thread for the duration of
       // request.
@@ -317,8 +319,8 @@ TAO_RT_Servant_Dispatcher::pre_invoke_collocated_request (TAO_Root_POA &poa,
         {
           if (tph->set_thread_CORBA_priority (servant_priority) == -1)
             {
-              throw ::CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
-            }
+            throw ::CORBA::DATA_CONVERSION (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+          }
 
           pre_invoke_state.state_ =
             TAO::Portable_Server::Servant_Upcall::Pre_Invoke_State::PRIORITY_RESET_REQUIRED;

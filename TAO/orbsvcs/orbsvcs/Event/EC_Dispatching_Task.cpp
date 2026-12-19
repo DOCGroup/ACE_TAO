@@ -153,7 +153,9 @@ TAO_EC_Dispatching_Task::push (TAO_EC_ProxyPushSupplier *proxy,
     {
       if (nullptr != this->queue_full_service_object_)
         {
-          int const action = this->queue_full_service_object_->queue_full_action (this, proxy, consumer, event);
+          int const action =
+            this->queue_full_service_object_->queue_full_action (this, proxy,
+                                                                 consumer, event);
 
           if (action == TAO_EC_Queue_Full_Service_Object::SILENTLY_DISCARD)
           {
@@ -185,9 +187,6 @@ TAO_EC_Dispatching_Task::push (TAO_EC_ProxyPushSupplier *proxy,
   this->putq (mb);
 }
 
-TAO_EC_Dispatch_Command::~TAO_EC_Dispatch_Command ()
-{
-}
 
 int
 TAO_EC_Shutdown_Task_Command::execute ()

@@ -26,21 +26,22 @@
 class Consumer_Router : public Peer_Router
 {
 public:
-  Consumer_Router (Peer_Router_Context *prc);
   Consumer_Router (Consumer_Router const &) = delete;
   Consumer_Router (Consumer_Router &&) = delete;
   Consumer_Router &operator= (Consumer_Router const &) = delete;
   Consumer_Router &operator= (Consumer_Router &&) = delete;
-  // Initialization method.
+  /// Construct a router using the shared peer-router context.
+  explicit Consumer_Router (Peer_Router_Context *prc);
 
 protected:
-  // = ACE_Task hooks.
+  /// @name ACE_Task hooks
+  /// @{
+
+  /// Initialize the router when it is added to the stream.
   int open (void *a = nullptr) override;
-  // Called by the Stream to initialize the router.
 
   /// Shut down the router when it is removed from the stream.
   int close (u_long flags = 0) override;
-  // Called by the Stream to shutdown the router.
 
   /// Broadcast reader messages to consumers and queue writer messages for forwarding.
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
@@ -48,9 +49,14 @@ protected:
   /// Dequeue writer messages and forward them down the stream.
   int svc () override;
 
-  // = Dynamic linking hooks.
+  /// @}
+
+  /// @name Dynamic linking hooks
+  /// @{
+
   int info (ACE_TCHAR **info_string, size_t length) const override;
-  // Returns information about this service.
+
+  /// @}
 };
 
 #endif /* _CONSUMER_ROUTER_H */

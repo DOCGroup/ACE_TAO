@@ -1,6 +1,7 @@
 #include "Client_Task.h"
-#include <cstring>
 #include "TestC.h"
+
+#include <cstring>
 
 Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
@@ -18,22 +19,19 @@ Client_Task::svc ()
 
   try
     {
-      CORBA::Object_var tmp =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const tmp {this->corb_->string_to_object (this->input_.c_str ())};
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello {Test::Hello::_narrow (tmp.in ())};
 
       if (CORBA::is_nil (hello.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             "Nil Test::Hello reference <%s>\n",
-                             input_),
-                             1);
+                             ACE_TEXT ("Nil Test::Hello reference <%s>\n"),
+                             this->input_.c_str ()),
+                           1);
         }
 
-      CORBA::String_var the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string {hello->get_string ()};
 
       if (std::strcmp (the_string.in (), "Hello there!") != 0)
         {

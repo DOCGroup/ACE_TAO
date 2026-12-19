@@ -43,7 +43,9 @@ class TAO_Notify_Serv_Export TAO_Notify_SequenceProxyPushSupplier
 
 public:
   TAO_Notify_SequenceProxyPushSupplier ();
-  ~TAO_Notify_SequenceProxyPushSupplier () override;
+
+  ~TAO_Notify_SequenceProxyPushSupplier () override = default;
+
   TAO_Notify_SequenceProxyPushSupplier (TAO_Notify_SequenceProxyPushSupplier const &) = delete;
   TAO_Notify_SequenceProxyPushSupplier (TAO_Notify_SequenceProxyPushSupplier &&) = delete;
   TAO_Notify_SequenceProxyPushSupplier &operator= (TAO_Notify_SequenceProxyPushSupplier const &) = delete;
@@ -56,13 +58,14 @@ public:
 
   virtual void configure(TAO_Notify_ConsumerAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
-  /// = Servant methods
+  /// @name Servant methods
+  /// @{
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
   void connect_sequence_push_consumer (CosNotifyComm::SequencePushConsumer_ptr push_consumer) override;
 
-  void disconnect_sequence_push_supplier (
-  ) override;
+  void disconnect_sequence_push_supplier () override;
+  /// @}
 
   /// TAO_Notify_Destroy_Callback methods
   void release () override;

@@ -1,20 +1,18 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
+#include <iterator>
 #include "orbsvcs/AV/TCP.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 
 #include "tao/debug.h"
 #include "ace/OS_NS_strings.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // TAO_AV_TCP_Transport
 
-TAO_AV_TCP_Transport::TAO_AV_TCP_Transport ()
-  : handler_ (nullptr)
-{
-}
+TAO_AV_TCP_Transport::TAO_AV_TCP_Transport () = default;
 
 TAO_AV_TCP_Transport::TAO_AV_TCP_Transport (TAO_AV_TCP_Flow_Handler *handler)
   :handler_ (handler)
@@ -67,7 +65,7 @@ TAO_AV_TCP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
         {
           iov[iovcnt].iov_base = i->rd_ptr ();
           iov[iovcnt].iov_len  = static_cast<u_long> (i->length ());
-          iovcnt++;
+          ++iovcnt;
 
           // The buffer is full make a OS call.  @@ TODO this should
           // be optimized on a per-platform basis, for instance, some
@@ -262,10 +260,7 @@ TAO_AV_TCP_Object::destroy ()
 }
 
 // TAO_AV_TCP_Flow_Factory
-//------------------------------------------------------------
-TAO_AV_TCP_Flow_Factory::TAO_AV_TCP_Flow_Factory ()
-{
-}
+TAO_AV_TCP_Flow_Factory::TAO_AV_TCP_Flow_Factory () = default;
 
 TAO_AV_TCP_Flow_Factory::~TAO_AV_TCP_Flow_Factory () = default;
 
@@ -358,10 +353,7 @@ TAO_AV_TCP_Base_Connector::connector_connect (TAO_AV_TCP_Flow_Handler *&handler,
 }
 
 // TAO_AV_TCP_Connector
-//------------------------------------------------------------
-TAO_AV_TCP_Connector::TAO_AV_TCP_Connector ()
-{
-}
+TAO_AV_TCP_Connector::TAO_AV_TCP_Connector () = default;
 
 TAO_AV_TCP_Connector::~TAO_AV_TCP_Connector () = default;
 
@@ -493,8 +485,7 @@ TAO_AV_TCP_Acceptor::make_svc_handler (TAO_AV_TCP_Flow_Handler *&tcp_handler)
 {
   if (TAO_debug_level > 0)
   {
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_TCP_Acceptor::make_svc_handler\n"));
+    ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_TCP_Acceptor::make_svc_handler\n"));
   }
 
   if (this->endpoint_ != nullptr)
@@ -529,8 +520,7 @@ TAO_AV_TCP_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_TCP_Acceptor::open "));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_TCP_Acceptor::open "));
     }
 
   this->av_core_ = av_core;
@@ -557,10 +547,7 @@ TAO_AV_TCP_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_TCP_Acceptor::open: %s",
-                  buf
-                  ));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_TCP_Acceptor::open: %s", buf));
     }
 
   int result = this->acceptor_.acceptor_open (this,
@@ -570,9 +557,7 @@ TAO_AV_TCP_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
 
   if (result < 0)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "TAO_AV_TCP_Acceptor::open failed"),
-                        -1);
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_AV_TCP_Acceptor::open failed"), -1);
     }
 
   entry->set_local_addr (address);
@@ -592,7 +577,7 @@ TAO_AV_TCP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   this->entry_ = entry;
   if (flow_comp == TAO_AV_Core::TAO_AV_CONTROL)
     {
-      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname());
+      this->flowname_ = TAO_AV_Core::get_control_flowname (entry->flowname ());
     }
   else
     {
@@ -611,9 +596,7 @@ TAO_AV_TCP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
 
   if (result < 0)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "TAO_AV_TCP_Acceptor::open failed"),
-                        -1);
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_AV_TCP_Acceptor::open failed"), -1);
     }
 
   this->acceptor_.acceptor ().get_local_addr (*address);
@@ -626,9 +609,7 @@ TAO_AV_TCP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_TCP_Acceptor::open_default: %s\n",
-                  buf));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_TCP_Acceptor::open_default: %s\n", buf));
     }
 
   entry->set_local_addr (address);
@@ -647,19 +628,15 @@ TAO_AV_TCP_Acceptor::close ()
 TAO_AV_TCP_Flow_Handler::TAO_AV_TCP_Flow_Handler (TAO_AV_Callback * /*callback*/)
   //  :TAO_AV_Flow_Handler (callback)
 {
-  ACE_NEW (this->transport_,
-           TAO_AV_TCP_Transport (this));
+  this->transport_ = std::make_unique<TAO_AV_TCP_Transport> (this);
 }
 
-TAO_AV_TCP_Flow_Handler::~TAO_AV_TCP_Flow_Handler ()
-{
-  delete this->transport_;
-}
+TAO_AV_TCP_Flow_Handler::~TAO_AV_TCP_Flow_Handler () = default;
 
 TAO_AV_Transport *
 TAO_AV_TCP_Flow_Handler::transport ()
 {
-  return this->transport_;
+  return this->transport_.get ();
 }
 
 int
@@ -682,7 +659,9 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
   if (this->peer ().get_option (SOL_SOCKET, /*IPPROTO_TCP,*/
                                 SO_RCVBUF,
                                 (void *) &buf_size, &s) == -1)
-       buf_size = BUFSIZ;
+  {
+    buf_size = BUFSIZ;
+  }
 
     ((TAO_AV_TCP_Object*)(this->protocol_object_))->frame_.size (buf_size);
 
@@ -697,24 +676,22 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
 
   ACE_TCHAR server[MAXHOSTNAMELEN + 16] {};
 
-  (void) addr.addr_to_string (server, sizeof (server));
+  (void) addr.addr_to_string (server, std::size (server));
 
   if (TAO_debug_level > 0)
-    if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
-                "(%P|%t) connection to server <%s> on %H\n",
-                server, this->peer ().get_handle ()));
+  {
+    if (TAO_debug_level > 0)
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) connection to server <%s> on %H\n",
+                        server, this->peer ().get_handle ()));
+      }
+  }
 
   this->peer ().enable (ACE_NONBLOCK);
   // Register the handler with the reactor.
-  if (this->reactor ()
-      && this->reactor ()->register_handler
-      (this,
-       ACE_Event_Handler::READ_MASK) == -1)
+  if (this->reactor () && this->reactor ()->register_handler (this, ACE_Event_Handler::READ_MASK) == -1)
   {
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("unable to register client handler")),
-                      -1);
+    ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("unable to register client handler")), -1);
   }
   return 0;
 }

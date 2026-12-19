@@ -5,7 +5,6 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/PortableGroup/PG_Group_Factory.h"
 #include "orbsvcs/PortableGroup/PG_Property_Utils.h"
 #include "orbsvcs/PortableGroup/PG_Group_List_Store.h"
@@ -19,6 +18,9 @@
 
 #include <ace/SString.h>
 
+#include <cstring>
+#include <set>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace
@@ -30,24 +32,20 @@ namespace
   find_missing (std::set<T> const & set1, std::set<T> const & set2, std::set<T> & missing_in_2)
   {
     missing_in_2.clear ();
-    for (typename std::set<T>::const_iterator it = set1.begin();
-         it != set1.end(); ++it)
+    for (T const & value : set1)
       {
-        if (set2.find(*it) == set2.end())
+        if (set2.find (value) == set2.end ())
           {
-            missing_in_2.insert(*it);
+            missing_in_2.insert (value);
           }
       }
   }
 }
 
 TAO::PG_Group_Factory::PG_Group_Factory ()
-  : use_persistence_ (false)
-  , orb_ (CORBA::ORB::_nil())
+  : orb_ (CORBA::ORB::_nil())
   , poa_ (PortableServer::POA::_nil())
-  , manipulator_ ()
   , domain_id_ ("default-domain")
-  , groups_read_ (false)
 {
 }
 
@@ -61,8 +59,8 @@ TAO::PG_Group_Factory::~PG_Group_Factory ()
     delete group;
   }
   this->group_map_.unbind_all ();
-  delete this->list_store_;
-  delete this->storable_factory_;
+  this->list_store_.reset ();
+  this->storable_factory_.reset ();
 }
 
 void TAO::PG_Group_Factory::init (
@@ -95,7 +93,7 @@ TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
   ///////////////////////////////////
   // Create an empty group reference
 
-  PortableGroup::ObjectGroupId group_id = 0;
+  PortableGroup::ObjectGroupId group_id {};
   PortableGroup::ObjectGroup_var empty_group;
 
   if (this->use_persistence_)
@@ -125,11 +123,11 @@ TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
     throw PortableGroup::ObjectNotCreated();
   }
 
-  TAO::PG_Object_Group * objectGroup = nullptr;
+  TAO::PG_Object_Group * object_group {};
 
   if (this->use_persistence_)
     {
-      objectGroup = this->create_persistent_group (
+      object_group = this->create_persistent_group (
           this->orb_.in (),
           this->factory_registry_.in (),
           this->manipulator_,
@@ -145,7 +143,7 @@ TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
   else
     {
       ACE_NEW_THROW_EX (
-        objectGroup,
+        object_group,
         TAO::PG_Object_Group (
           this->orb_.in (),
           this->factory_registry_.in (),
@@ -155,15 +153,15 @@ TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
           type_id,
           the_criteria,
           typeid_properties),
-        CORBA::NO_MEMORY());
+        CORBA::NO_MEMORY ());
     }
 
-  if (this->group_map_.bind (group_id, objectGroup) != 0)
+  if (this->group_map_.bind (group_id, object_group) != 0)
   {
-    delete objectGroup;
+    delete object_group;
     throw PortableGroup::ObjectNotCreated ();
   }
-  return objectGroup;
+  return object_group;
 }
 
 void TAO::PG_Group_Factory::delete_group (
@@ -227,7 +225,7 @@ int TAO::PG_Group_Factory::find_group_with_name (char const * target_group_name,
     TAO::PG_Object_Group * a_group = (*it).int_id_;
     // If the group has the group name in the property
     //
-    char const* const a_group_name = a_group->get_name ();
+    char const * const a_group_name = a_group->get_name ();
     if (a_group_name != nullptr && std::strcmp (target_group_name, a_group_name) == 0)
       { // This is the group we were looking for
         group_target = a_group;
@@ -340,10 +338,16 @@ TAO::PG_Group_Factory::set_object_group_storable_factory (
   TAO::Storable_Factory * factory)
 {
   this->use_persistence_ = true;
-  this->storable_factory_  = factory;
-  ACE_NEW_THROW_EX (this->list_store_,
+  this->list_store_.reset ();
+  if (this->storable_factory_.get () != factory)
+  {
+    this->storable_factory_.reset (factory);
+  }
+  PG_Group_List_Store *list_store {};
+  ACE_NEW_THROW_EX (list_store,
                     TAO::PG_Group_List_Store (*this->storable_factory_),
                     CORBA::NO_MEMORY ());
+  this->list_store_.reset (list_store);
 }
 
 TAO::PG_Group_Factory::Group_Map &
@@ -379,10 +383,8 @@ TAO::PG_Group_Factory::get_group_map ()
           find_missing (map_ids, persistent_ids, groups_removed);
 
           // Bind added groups
-          for (PG_Group_List_Store::Group_Id_Const_Iterator it = groups_added.begin ();
-              it != groups_added.end (); ++it)
+          for (PortableGroup::ObjectGroupId const group_id : groups_added)
             {
-              PortableGroup::ObjectGroupId group_id = *it;
               TAO::PG_Object_Group * objectGroup {};
               objectGroup = this->restore_persistent_group (
                 group_id,
@@ -399,10 +401,8 @@ TAO::PG_Group_Factory::get_group_map ()
             }
 
           // Unbind removed groups
-          for (PG_Group_List_Store::Group_Id_Const_Iterator it = groups_removed.begin ();
-               it != groups_removed.end (); ++it)
+          for (PortableGroup::ObjectGroupId const group_id : groups_removed)
             {
-              PortableGroup::ObjectGroupId group_id = *it;
               PG_Object_Group * group {};
               int result = (this->get_group_map ().unbind (group_id, group) == 0);
               if (result)

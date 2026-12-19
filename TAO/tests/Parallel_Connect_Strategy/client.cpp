@@ -4,7 +4,7 @@
 #include "tao/ORB_Core.h"
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int kill_server = 0;
+bool kill_server = false;
 bool sanity_timeout = false;
 
 void hook (TAO_ORB_Core *,
@@ -21,7 +21,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:xt"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ior = get_opts.opt_arg ();
         break;
       case 'x':
-        kill_server = 1;
+        kill_server = true;
         break;
       case 't':
         sanity_timeout = true;

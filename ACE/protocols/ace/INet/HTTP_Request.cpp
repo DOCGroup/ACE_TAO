@@ -1,6 +1,7 @@
 #include "ace/String_Base.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/INet/HTTP_Request.h"
+#include <string>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/INet/HTTP_Request.inl"
@@ -58,8 +59,8 @@ namespace ACE
       {
         ACE_CString val(host);
         val += ':';
-        char buf[16];
-        val += ACE_OS::itoa (port, buf, 10);
+        std::string const port_string = std::to_string (port);
+        val += port_string.c_str ();
         this->set (HOST, val);
       }
 
@@ -85,13 +86,19 @@ namespace ACE
             ++it;
           }
           while (!it.done () && !ACE_OS::ace_isspace (*it))
-            scheme += *it++;
+            {
+              scheme += *it;
+              ++it;
+            }
           while (!it.done () && ACE_OS::ace_isspace (*it))
           {
             ++it;
           }
           while (!it.done ())
-            auth_info += *it++;
+            {
+              auth_info += *it;
+              ++it;
+            }
         }
       }
 
@@ -137,7 +144,9 @@ namespace ACE
         // get method
         ch = this->read_ws_field (str, method, MAX_METHOD_LENGTH);
         if (ch == eof_  || !ACE_OS::ace_isspace (ch))
+        {
           return false; // invalid HTTP method string
+        }
         // skip whitespace
         while (ACE_OS::ace_isspace (str.peek ()))
           {
@@ -146,7 +155,9 @@ namespace ACE
         // get uri
         ch = this->read_ws_field (str, uri, MAX_URI_LENGTH);
         if (ch == eof_ || !ACE_OS::ace_isspace (ch))
+        {
           return false; // invalid HTTP uri string
+        }
         // skip whitespace
         while (ACE_OS::ace_isspace (str.peek ()))
           {
@@ -155,7 +166,9 @@ namespace ACE
         // get version
         ch = this->read_ws_field (str, version, MAX_VERSION_LENGTH);
         if (ch == eof_ || !ACE_OS::ace_isspace (ch))
+        {
           return false; // invalid HTTP version string
+        }
         // skip to eol
         while (ch != '\n' && ch != eof_)
         {

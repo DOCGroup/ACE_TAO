@@ -45,19 +45,28 @@ class ACE_Stream_Head : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
   ACE_Stream_Head ();
-  /// Destruction
+
+  ACE_Stream_Head (ACE_Stream_Head const &) = delete;
+  ACE_Stream_Head (ACE_Stream_Head &&) = delete;
+  ACE_Stream_Head &operator= (ACE_Stream_Head const &) = delete;
+  ACE_Stream_Head &operator= (ACE_Stream_Head &&) = delete;
+
   ~ACE_Stream_Head () override;
 
-  // = ACE_Task hooks
+  /// @name Task hooks
+  /// @{
   int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
   int svc () override;
+  /// @}
 
-  // = Dynamic linking hooks
+  /// @name Dynamic linking hooks
+  /// @{
   int init (int argc, ACE_TCHAR *argv[]) override;
   int info (ACE_TCHAR **info_string, size_t length) const override;
   int fini () override;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -81,23 +90,26 @@ class ACE_Stream_Tail : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
   ACE_Stream_Tail ();
-  /// Destruction
   ~ACE_Stream_Tail () override;
   ACE_Stream_Tail (ACE_Stream_Tail const &) = delete;
   ACE_Stream_Tail (ACE_Stream_Tail &&) = delete;
   ACE_Stream_Tail &operator= (ACE_Stream_Tail const &) = delete;
   ACE_Stream_Tail &operator= (ACE_Stream_Tail &&) = delete;
 
-  // = ACE_Task hooks
+  /// @name Task hooks
+  /// @{
   int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
   int svc () override;
+  /// @}
 
-  // = Dynamic linking hooks
+  /// @name Dynamic linking hooks
+  /// @{
   int init (int argc, ACE_TCHAR *argv[]) override;
   int info (ACE_TCHAR **info_string, size_t length) const override;
   int fini () override;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -122,23 +134,26 @@ class ACE_Thru_Task : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
   ACE_Thru_Task ();
-  /// Destruction
   ~ACE_Thru_Task () override;
   ACE_Thru_Task (ACE_Thru_Task const &) = delete;
   ACE_Thru_Task (ACE_Thru_Task &&) = delete;
   ACE_Thru_Task &operator= (ACE_Thru_Task const &) = delete;
   ACE_Thru_Task &operator= (ACE_Thru_Task &&) = delete;
 
-  // = ACE_Task hooks
+  /// @name Task hooks
+  /// @{
   int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
   int svc () override;
+  /// @}
 
-  // = Dynamic linking hooks
+  /// @name Dynamic linking hooks
+  /// @{
   int init (int argc, ACE_TCHAR *argv[]) override;
   int info (ACE_TCHAR **info_string, size_t length) const override;
   int fini () override;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

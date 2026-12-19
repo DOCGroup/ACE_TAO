@@ -12,8 +12,8 @@
 class Test_DynEnum
 {
 public:
-  Test_DynEnum (CORBA::ORB_var orb, int debug);
-  ~Test_DynEnum ();
+  Test_DynEnum (CORBA::ORB_var orb, bool debug);
+  ~Test_DynEnum () = default;
   Test_DynEnum (Test_DynEnum const&) = delete;
   Test_DynEnum (Test_DynEnum&&) = delete;
   Test_DynEnum& operator= (Test_DynEnum const&) = delete;
@@ -25,9 +25,8 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  char* test_name_;
   CORBA::ULong error_count_ {};
-  int debug_;
+  bool debug_ {};
 };
 
 #endif /* TEST_DYNENUM_H */

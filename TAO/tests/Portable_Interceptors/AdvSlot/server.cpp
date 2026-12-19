@@ -7,6 +7,7 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
 #include "StateTransferS.h"
 
@@ -45,12 +46,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
 //
 PortableInterceptor::SlotId slot_id {};
 
-
 //
 class StateTransferImpl : public virtual POA_StateTransfer
 {
 public:
-  StateTransferImpl (ORB_ptr orb)
+  explicit StateTransferImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
   }
@@ -68,7 +68,7 @@ public:
     state <<= number;
 
     Object_var const obj (orb_->resolve_initial_references ("PICurrent"));
-    PortableInterceptor::Current_var pic (
+    PortableInterceptor::Current_var const pic (
       PortableInterceptor::Current::_narrow (obj.in ()));
 
     pic->set_slot (slot_id, state);
@@ -93,8 +93,9 @@ class ReplicaController : public virtual ServerRequestInterceptor,
                           public virtual ::CORBA::LocalObject
 {
 public:
-  char*
-  name () override
+  ReplicaController () = default;
+
+  char * name () override
   {
     return string_dup ("ReplicaController");
   }
@@ -140,16 +141,21 @@ public:
   void send_other (ServerRequestInfo_ptr) override
   {
   }
-};
 
+  ReplicaController (ReplicaController const &) = delete;
+  ReplicaController (ReplicaController &&) = delete;
+  ReplicaController & operator = (ReplicaController const &) = delete;
+  ReplicaController & operator = (ReplicaController &&) = delete;
+};
 
 //
 class ORB_Initializer : public virtual ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
-  void
-  pre_init (ORBInitInfo_ptr) override
+  ORB_Initializer () = default;
+
+  void pre_init (ORBInitInfo_ptr) override
   {
   }
 
@@ -161,6 +167,11 @@ public:
     ServerRequestInterceptor_var const interceptor (new ReplicaController ());
     info->add_server_request_interceptor (interceptor.in ());
   }
+
+  ORB_Initializer (ORB_Initializer const &) = delete;
+  ORB_Initializer (ORB_Initializer &&) = delete;
+  ORB_Initializer & operator = (ORB_Initializer const &) = delete;
+  ORB_Initializer & operator = (ORB_Initializer &&) = delete;
 };
 
 int
@@ -171,7 +182,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ORBInitializer_var const orb_initializer (new ORB_Initializer ());
       register_orb_initializer (orb_initializer.in ());
 
-      ORB_var orb (ORB_init (argc, argv));
+      ORB_var const orb (ORB_init (argc, argv));
 
       if (parse_args (argc, argv) != 0)
       {
@@ -183,34 +194,37 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       POA_var const root_poa (POA::_narrow (obj.in ()));
       POAManager_var const poa_manager (root_poa->the_POAManager ());
 
-      StateTransferImpl* const impl = new StateTransferImpl (orb.in ());
+      StateTransferImpl * const impl = new StateTransferImpl (orb.in ());
+      // Transfer the initial servant reference to the owning var.
       ServantBase_var const impl_var (impl);
 
-      PortableServer::ObjectId_var id_act =
+      PortableServer::ObjectId_var const id_act =
         root_poa->activate_object (impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
       StateTransfer_var const ref = StateTransfer::_narrow (object.in ());
-      String_var ior (orb->object_to_string (ref.in ()));
+      String_var const ior (orb->object_to_string (ref.in ()));
 
       poa_manager->activate ();
 
       // Dump the ior.
       //
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file <%s> for writing "
-                          "IOR: %C",
-                          ior_output_file,
-                          ior.in ()),
-                          1);
-      }
+        {
+          std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+            ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+          if (!output_file)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Cannot open output file <%s> for writing "
+                                 "IOR: %C",
+                                 ior_output_file,
+                                 ior.in ()),
+                                1);
+            }
 
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        }
 
       ACE_DEBUG ((LM_DEBUG, "Server is ready, IOR is in '%s'\n", ior_output_file));
 

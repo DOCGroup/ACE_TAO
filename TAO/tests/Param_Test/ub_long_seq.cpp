@@ -10,18 +10,12 @@
 //               Test_Long_Sequence
 
 Test_Long_Sequence::Test_Long_Sequence ()
-  : opname_ (CORBA::string_dup ("test_long_sequence")),
+  : opname_ ("test_long_sequence"),
     in_ (new CORBA::LongSeq),
     inout_ (new CORBA::LongSeq),
     out_ (new CORBA::LongSeq),
     ret_ (new CORBA::LongSeq)
 {
-}
-
-Test_Long_Sequence::~Test_Long_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -43,17 +37,17 @@ Test_Long_Sequence::dii_req_invoke (CORBA::Request *req)
 
   CORBA::LongSeq const *tmp {};
   req->return_value () >>= tmp;
-  this->ret_ = CORBA::LongSeq (*tmp);
+  this->ret_ = new CORBA::LongSeq (*tmp);
 
   CORBA::NamedValue_ptr o2 =
     req->arguments ()->item (1);
   *o2->value () >>= tmp;
-  this->inout_ = CORBA::LongSeq (*tmp);
+  this->inout_ = new CORBA::LongSeq (*tmp);
 
   CORBA::NamedValue_ptr o3 =
     req->arguments ()->item (2);
   *o3->value () >>= tmp;
-  this->out_ = CORBA::LongSeq (*tmp);
+  this->out_ = new CORBA::LongSeq (*tmp);
 }
 
 int
@@ -68,7 +62,7 @@ Test_Long_Sequence::init_parameters (Param_Test_ptr)
   this->in_->length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i=0; i < this->in_->length (); i++)
+  for (CORBA::ULong i=0; i < this->in_->length (); ++i)
     {
       this->in_[i] = i;
       this->inout_[i] = i+1;
@@ -108,20 +102,20 @@ Test_Long_Sequence::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Long_Sequence::check_validity ()
 {
-  CORBA::Boolean flag = 0;
+  CORBA::Boolean flag = false;
   if ((this->in_->length () == this->inout_->length ()) &&
       (this->in_->length () == this->out_->length ()) &&
       (this->in_->length () == this->ret_->length ()))
     {
-      flag = 1; // assume all are equal
+      flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_->length () && flag; i++)
+      for (CORBA::ULong i=0; i < this->in_->length () && flag; ++i)
         {
           if (this->in_[i] != this->inout_[i] ||
               this->in_[i] != this->out_[i] ||
               this->in_[i] != this->ret_[i])
             // not equal
-            flag = 0;
+            flag = false;
         }
     }
   return flag;
@@ -138,7 +132,7 @@ Test_Long_Sequence::print_values ()
 {
   CORBA::ULong i;
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
-  for (i=0; this->in_.ptr () && (i < this->in_->length ()); i++)
+  for (i=0; this->in_.ptr () && (i < this->in_->length ()); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"
@@ -151,7 +145,7 @@ Test_Long_Sequence::print_values ()
     ACE_DEBUG ((LM_DEBUG, "\nin sequence is NUL\n"));
   }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
-  for (i=0; this->inout_.ptr () && (i < this->inout_->length ()); i++)
+  for (i=0; this->inout_.ptr () && (i < this->inout_->length ()); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"
@@ -164,7 +158,7 @@ Test_Long_Sequence::print_values ()
     ACE_DEBUG ((LM_DEBUG, "\ninout sequence is NUL\n"));
   }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
-  for (i=0; this->out_.ptr () && (i < this->out_->length ()); i++)
+  for (i=0; this->out_.ptr () && (i < this->out_->length ()); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"
@@ -177,7 +171,7 @@ Test_Long_Sequence::print_values ()
     ACE_DEBUG ((LM_DEBUG, "\nout sequence is NUL\n"));
   }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
-  for (i=0; this->ret_.ptr () && (i < this->ret_->length ()); i++)
+  for (i=0; this->ret_.ptr () && (i < this->ret_->length ()); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Element #%d\n"

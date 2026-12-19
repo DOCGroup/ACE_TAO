@@ -2,8 +2,8 @@
 #include "ace/ATM_QoS.h"
 #include "ace/ATM_Addr.h"
 #include "ace/Log_Msg.h"
-#include <memory>
 
+#include <memory>
 
 #if defined (ACE_HAS_FORE_ATM_XTI)
 
@@ -25,19 +25,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int opt;
   while ((opt = ACE_OS::getopt (argc, argv, "s:?h")) != EOF)
     {
-    switch (opt)
-      {
-      case 's':
-        selector = ACE_OS::atoi (optarg);
-        selector_specified = 1;
-        break;
-      case '?':
-      case 'h':
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Usage: %s hostname [-s selector] [QoS in KB/s]\n",
-                           argv[0]),
-                          1);
-      } // switch
+      switch (opt)
+        {
+        case 's':
+          selector = ACE_OS::atoi (optarg);
+          selector_specified = 1;
+          break;
+        case '?':
+        case 'h':
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Usage: %s hostname [-s selector] [QoS in KB/s]\n",
+                             argv[0]),
+                            1);
+        }
     } // while getopt
 
   char const *host = argv[optind];
@@ -55,7 +55,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_ATM_Addr remote_addr (host);
   if (selector_specified)
     {
-      remote_addr.set_selector(selector);
+      remote_addr.set_selector (selector);
     }
   char hostname[MAXNAMELEN];
   ACE_OS::hostname(hostname, MAXNAMELEN);
@@ -146,15 +146,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (int r_bytes;
        (r_bytes = ACE_OS::read (ACE_STDIN, buf, sizeof buf)) > 0;
        )
-    if (cli_stream.send_n (buf,
-                           r_bytes,
-                           0) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "send_n"),
-                          1);
-      }
+    {
+      if (cli_stream.send_n (buf,
+                             r_bytes,
+                             0) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "send_n"),
+                            1);
+        }
+    }
 
   // Explicitly close the connection.
   if (cli_stream.close () == -1)

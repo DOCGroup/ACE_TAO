@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_Acceptor.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Profile.h"
 
@@ -15,6 +14,7 @@
 #endif /* __ACE_INLINE__ */
 
 #include <algorithm>
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -56,7 +56,6 @@ TAO::SSLIOP::Acceptor::Acceptor (::Security::QOP qop,
                     ::Security::NoProtection);
     }
 
-
   // --- CSIv2 ---
 
   // Clear all bits in the CSIIOP::TLS_SEC_TRANS association option
@@ -91,10 +90,6 @@ TAO::SSLIOP::Acceptor::~Acceptor ()
   // Make sure we are closed before we start destroying the
   // strategies.
   this->close ();
-
-  delete this->creation_strategy_;
-  delete this->concurrency_strategy_;
-  delete this->accept_strategy_;
 }
 
 int
@@ -138,7 +133,7 @@ TAO::SSLIOP::Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   }
 
   // Create a profile for each acceptor endpoint.
-  for (size_t i = 0; i < this->endpoint_count_; ++i)
+  for (size_t i {}; i < this->endpoint_count_; ++i)
     {
       TAO_SSLIOP_Profile *pfile {};
 
@@ -349,7 +344,7 @@ TAO::SSLIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_SSLIOP_Endpoint const *endp =
@@ -358,21 +353,21 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
   {
-    return 0;
+    return false;
   }
 
   TAO_IIOP_Endpoint const *iiop = endp->iiop_endpoint ();
 
-  for (size_t i = 0; i < this->endpoint_count_; ++i)
+  for (size_t i {}; i < this->endpoint_count_; ++i)
     {
       if (iiop->port () == this->addrs_[i].get_port_number ()
           && std::strcmp (iiop->host (), this->hosts_[i]) == 0)
       {
-        return 1;
+        return true;
       }
     }
 
-  return 0;
+  return false;
 }
 
 int
@@ -485,19 +480,25 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
 {
   this->orb_core_ = orb_core;
 
-  ACE_NEW_RETURN (this->creation_strategy_,
+  CREATION_STRATEGY *creation_strategy {};
+  ACE_NEW_RETURN (creation_strategy,
                   CREATION_STRATEGY (this->orb_core_),
                   -1);
+  this->creation_strategy_.reset (creation_strategy);
 
-  ACE_NEW_RETURN (this->concurrency_strategy_,
+  CONCURRENCY_STRATEGY *concurrency_strategy {};
+  ACE_NEW_RETURN (concurrency_strategy,
                   CONCURRENCY_STRATEGY (this->orb_core_),
                   -1);
+  this->concurrency_strategy_.reset (concurrency_strategy);
 
-  ACE_NEW_RETURN (this->accept_strategy_,
+  ACCEPT_STRATEGY *accept_strategy {};
+  ACE_NEW_RETURN (accept_strategy,
                   ACCEPT_STRATEGY (this->orb_core_,
                                    this->timeout_,
                                    this->check_host_),
                   -1);
+  this->accept_strategy_.reset (accept_strategy);
 
   u_short requested_port = addr.get_port_number ();
   if (requested_port == 0)
@@ -505,18 +506,18 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
       // don't care, i.e., let the OS choose an ephemeral port
       if (this->ssl_acceptor_.open (addr,
                                     reactor,
-                                    this->creation_strategy_,
-                                    this->accept_strategy_,
-                                    this->concurrency_strategy_,
+                                    this->creation_strategy_.get (),
+                                    this->accept_strategy_.get (),
+                                    this->concurrency_strategy_.get (),
                                     0, 0, 0, 1,
                                     this->reuse_addr_) == -1)
         {
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                          ACE_TEXT ("cannot open acceptor")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) ")
+                        ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                        ACE_TEXT ("cannot open acceptor")));
             }
           return -1;
         }
@@ -525,29 +526,29 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
     {
       ACE_INET_Addr a(addr);
 
-      int found_a_port = 0;
+      bool found_a_port {};
       ACE_UINT32 const last_port = (std::min) (requested_port + this->port_span_ - 1, ACE_MAX_DEFAULT_PORT);
 
-      for (ACE_UINT32 p = requested_port; p <= last_port; p++)
+      for (ACE_UINT32 p = requested_port; p <= last_port; ++p)
         {
           if (TAO_debug_level > 5)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) IIOP_Acceptor::open_i() ")
-                          ACE_TEXT ("trying to listen on port %d\n"), p));
+                        ACE_TEXT ("TAO (%P|%t) IIOP_Acceptor::open_i() ")
+                        ACE_TEXT ("trying to listen on port %d\n"), p));
             }
 
           // Now try to actually open on that port
           a.set_port_number ((u_short)p);
           if (this->ssl_acceptor_.open (a,
                                         reactor,
-                                        this->creation_strategy_,
-                                        this->accept_strategy_,
-                                        this->concurrency_strategy_,
+                                        this->creation_strategy_.get (),
+                                        this->accept_strategy_.get (),
+                                        this->concurrency_strategy_.get (),
                                         0, 0, 0, 1,
                                         this->reuse_addr_) != -1)
             {
-              found_a_port = 1;
+              found_a_port = true;
               break;
             }
         }
@@ -558,9 +559,9 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                          ACE_TEXT ("cannot open acceptor")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) ")
+                        ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                        ACE_TEXT ("cannot open acceptor")));
             }
           return -1;
         }
@@ -576,9 +577,9 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("\n\nTAO (%P|%t) ")
-                      ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                      ACE_TEXT ("cannot get local addr")));
+                    ACE_TEXT ("\n\nTAO (%P|%t) ")
+                    ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                    ACE_TEXT ("cannot get local addr")));
         }
       return -1;
     }
@@ -595,7 +596,7 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
 
   if (TAO_debug_level > 5)
     {
-      for (size_t i = 0; i < this->endpoint_count_; ++i)
+      for (size_t i {}; i < this->endpoint_count_; ++i)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) ")
@@ -656,26 +657,26 @@ TAO::SSLIOP::Acceptor::parse_options_i (int &argc, ACE_CString ** argv)
           else
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("TAO (%P|%t) Invalid ")
-                                 ACE_TEXT ("IIOP/SSL endpoint ")
-                                 ACE_TEXT ("port: <%s>\n"),
-                                 value.c_str ()),
-                                -1);
+                               ACE_TEXT ("TAO (%P|%t) Invalid ")
+                               ACE_TEXT ("IIOP/SSL endpoint ")
+                               ACE_TEXT ("port: <%s>\n"),
+                               value.c_str ()),
+                              -1);
             }
         }
       else
         {
           // the name is not known, skip to the next option
-          i++;
+          ++i;
           continue;
         }
       // at the end, we've consumed this argument. Shift the list and
       // put this one on the end. This technique has the effect of
       // putting them in reverse order, but that doesn't matter, since
       // these arguments are only whole strings.
-      argc--;
+      --argc;
       ACE_CString *temp = argv[i];
-      for (int j = i; j <= argc-1; j++)
+      for (int j = i; j <= argc-1; ++j)
         argv[j] = argv[j+1];
       argv[argc] = temp;
     }
@@ -717,12 +718,12 @@ TAO::SSLIOP::Acceptor::verify_secure_configuration (TAO_ORB_Core *orb_core,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Cannot support secure ")
-                      ACE_TEXT ("IIOP over SSL connection if\n")
-                      ACE_TEXT ("(%P|%t) standard profile ")
-                      ACE_TEXT ("components are disabled\n")
-                      ACE_TEXT ("(%P|%t) or IIOP 1.0 endpoint is ")
-                      ACE_TEXT ("used.\n")));
+                    ACE_TEXT ("(%P|%t) Cannot support secure ")
+                    ACE_TEXT ("IIOP over SSL connection if\n")
+                    ACE_TEXT ("(%P|%t) standard profile ")
+                    ACE_TEXT ("components are disabled\n")
+                    ACE_TEXT ("(%P|%t) or IIOP 1.0 endpoint is ")
+                    ACE_TEXT ("used.\n")));
         }
 
       errno = EINVAL;

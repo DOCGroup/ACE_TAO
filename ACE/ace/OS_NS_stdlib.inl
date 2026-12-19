@@ -8,6 +8,8 @@
 # include "ace/os_include/os_signal.h"
 #endif
 
+#include <cstring>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Doesn't need a macro since it *never* returns!
@@ -258,14 +260,14 @@ ACE_OS::putenv (char const *string)
   ACE_OS_TRACE ("ACE_OS::putenv");
 #if defined (ACE_LACKS_PUTENV) && defined (ACE_HAS_SETENV)
   int result = 0;
-  char *sp = ACE_OS::strchr (const_cast <char *> (string), '=');
+  char const *const sp = std::strchr (string, '=');
   if (sp)
     {
       char *stmp = ACE_OS::strdup (string);
       if (stmp)
         {
           stmp[sp - string] = '\0';
-          result = ACE_OS::setenv (stmp, sp+sizeof (char), 1);
+          result = ACE_OS::setenv (stmp, sp + 1, 1);
           ACE_OS::free (stmp);
         }
       else
@@ -405,7 +407,7 @@ ACE_OS::realpath (const wchar_t *file_name,
 #    else /* ACE_WIN32 */
   ACE_Wide_To_Ascii n_file_name (file_name);
   char n_resolved[PATH_MAX];
-  if (0 != ACE_OS::realpath (n_file_name.char_rep (), n_resolved))
+  if (ACE_OS::realpath (n_file_name.char_rep (), n_resolved) != nullptr)
     {
       ACE_Ascii_To_Wide w_resolved (n_resolved);
       ACE_OS::strcpy (resolved_name, w_resolved.wchar_rep ());

@@ -31,10 +31,6 @@ ACE_Map_Entry<EXT_ID, INT_ID>::prev (ACE_UINT32 p)
 template <class EXT_ID, class INT_ID, class ACE_LOCK> ACE_INLINE
 ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Manager (size_t size,
                                                             ACE_Allocator *alloc)
-  : allocator_ (0),
-    search_structure_ (0),
-    total_size_ (0),
-    cur_size_ (0)
 {
   if (this->open (size, alloc) == -1)
     {
@@ -44,10 +40,6 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Manager (size_t size,
 
 template <class EXT_ID, class INT_ID, class ACE_LOCK> ACE_INLINE
 ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Manager (ACE_Allocator *alloc)
-  : allocator_ (0),
-    search_structure_ (0),
-    total_size_ (0),
-    cur_size_ (0)
 {
   if (this->open (ACE_DEFAULT_MAP_SIZE, alloc) == -1)
     {
@@ -296,7 +288,7 @@ ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::forward_i ()
 
 #if defined (ACE_HAS_LAZY_MAP_MANAGER)
 
-  while (1)
+  while (true)
     {
       // Go to the next item in the list.
       this->next_ = this->map_man_->search_structure_[this->next_].next ();
@@ -329,7 +321,7 @@ ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::reverse_i ()
 
 #if defined (ACE_HAS_LAZY_MAP_MANAGER)
 
-  while (1)
+  while (true)
     {
       // Go to the prev item in the list.
       this->next_ = this->map_man_->search_structure_[this->next_].prev ();
@@ -409,7 +401,7 @@ ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::forward_i ()
 
 #if defined (ACE_HAS_LAZY_MAP_MANAGER)
 
-  while (1)
+  while (true)
     {
       // Go to the next item in the list.
       this->next_ = this->map_man_->search_structure_[this->next_].next ();
@@ -442,7 +434,7 @@ ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK>::reverse_i ()
 
 #if defined (ACE_HAS_LAZY_MAP_MANAGER)
 
-  while (1)
+  while (true)
     {
       // Go to the prev item in the list.
       this->next_ = this->map_man_->search_structure_[this->next_].prev ();
@@ -502,7 +494,7 @@ ACE_Map_Iterator<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Iterator (ACE_Map_Manager<EX
       // Start here.
       this->next_ = this->map_man_->occupied_list_.next ();
 
-      while (1)
+      while (true)
         {
           // Stop if we reach the end.
           if (this->done ())
@@ -582,7 +574,7 @@ ACE_Map_Const_Iterator<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Const_Iterator (ACE_Ma
       // Start here.
       this->next_ = this->map_man_->occupied_list_.next ();
 
-      while (1)
+      while (true)
         {
           // Stop if we reach the end.
           if (this->done ())
@@ -662,7 +654,7 @@ ACE_Map_Reverse_Iterator<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Reverse_Iterator (AC
       // Start here.
       this->next_ = this->map_man_->occupied_list_.prev ();
 
-      while (1)
+      while (true)
         {
           // Stop if we reach the end.
           if (this->done ())

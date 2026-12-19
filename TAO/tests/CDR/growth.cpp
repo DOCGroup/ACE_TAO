@@ -17,7 +17,7 @@
 #include "ace/OS_NS_stdio.h"
 
 static int
-test_write (TAO_OutputCDR &cdr, int n)
+test_write (TAO_OutputCDR &cdr, int const n)
 {
   CORBA::Long const l = 0xdeadbeef;
 
@@ -36,7 +36,7 @@ test_write (TAO_OutputCDR &cdr, int n)
 }
 
 static int
-test_read (TAO_InputCDR &cdr, int n)
+test_read (TAO_InputCDR &cdr, int const n)
 {
   CORBA::Long xl {};
 
@@ -57,21 +57,21 @@ test_read (TAO_InputCDR &cdr, int n)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int n = 100;
-  int low = 64;
-  int hi = 4096;
-  int s = 4;
-  int quiet = 0;
+  int n {100};
+  int low {64};
+  int hi {4096};
+  int s {4};
+  bool quiet {};
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:h:s:q"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {
       switch (opt)
         {
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         case 'n':
           n = ACE_OS::atoi (get_opt.opt_arg ());
@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           s = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'q':
-          quiet = 1;
+          quiet = true;
           break;
         case '?':
         default:

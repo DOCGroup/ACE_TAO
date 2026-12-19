@@ -26,15 +26,6 @@ JAWS_Hash_Bucket_Item<EXT_ID, INT_ID>
 {
 }
 
-template <class EXT_ID, class INT_ID>
-JAWS_Hash_Bucket_Item<EXT_ID, INT_ID>::~JAWS_Hash_Bucket_Item ()
-{
-  this->next_ = 0;
-  this->prev_ = 0;
-}
-
-
-// ---------------------
 // Hash_Bucket_DLCStack
 
 template <class EXT_ID, class INT_ID>
@@ -57,7 +48,7 @@ JAWS_Hash_Bucket_DLCStack<EXT_ID, INT_ID>::
   this->reset ();
 }
 
-template <class EXT_ID, class INT_ID> int
+template <class EXT_ID, class INT_ID> bool
 JAWS_Hash_Bucket_DLCStack<EXT_ID, INT_ID>::
 is_empty () const
 {
@@ -327,11 +318,6 @@ JAWS_Hash_Bucket_Manager<EXT_ID,INT_ID,EQ_FUNC>::open (ACE_Allocator *alloc)
   return 0;
 }
 
-template <class EXT_ID, class INT_ID, class EQ_FUNC>
-JAWS_Hash_Bucket_Manager<EXT_ID,INT_ID,EQ_FUNC>::~JAWS_Hash_Bucket_Manager ()
-{
-}
-
 template <class EXT_ID, class INT_ID, class EQ_FUNC> int
 JAWS_Hash_Bucket_Manager<EXT_ID,INT_ID,EQ_FUNC>::close ()
 {
@@ -357,7 +343,7 @@ JAWS_Hash_Bucket_Manager<EXT_ID,INT_ID,EQ_FUNC>
         iter.advance ();
       }
 
-  return (item && EQ_FUNC (item->ext_id_, ext_id)) ? item : nullptr;
+  return item && EQ_FUNC (item->ext_id_, ext_id) ? item : nullptr;
 }
 
 template <class EXT_ID, class INT_ID, class EQ_FUNC> int

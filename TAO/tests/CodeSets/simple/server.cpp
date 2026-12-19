@@ -12,31 +12,37 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+#include <memory>
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+};
 
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        ior_output_file = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'o':
+          options.ior_output_file = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-o <iorfile>"
+                             "\n",
+                             argv[0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -45,7 +51,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class SimpleImpl : public POA_simple
 {
 public:
-  SimpleImpl (CORBA::ORB_ptr orb)
+  explicit SimpleImpl (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {}
   SimpleImpl (SimpleImpl const &) = delete;
@@ -65,12 +71,9 @@ public:
     ACE_DEBUG ((LM_DEBUG,
                 "Server: inserted string: %C\n\n", any_str));
 
-    CORBA::Any *out_ptr = 0;
-    ACE_NEW_RETURN (out_ptr,
-                    CORBA::Any,
-                    0);
-    (*out_ptr) <<= any_str;
-    outany = out_ptr;
+    std::unique_ptr<CORBA::Any> out_ptr = std::make_unique<CORBA::Any> ();
+    *out_ptr <<= any_str;
+    outany = out_ptr.release ();
 
     return CORBA::string_dup (name);
   };
@@ -99,10 +102,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Init the orb
-      CORBA::ORB_var orb= CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+
+      Options options {};
+      if (parse_args (argc, argv, options) != 0)
+      {
+        return 1;
+      }
 
       // Initialize POA
-      CORBA::Object_var poa_object=
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       // Check POA
@@ -114,25 +123,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get the ROOT POA
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
       // Get the POA manager
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
-        return 1;
-
       // Create a C++ implementation of CORBA object
-      SimpleImpl* my_impl {};
+      SimpleImpl *my_impl {};
       ACE_NEW_RETURN (my_impl,
                       SimpleImpl (orb.in ()),
                       -1);
       PortableServer::ServantBase_var const safe (my_impl);
 
       // Create CORBA object for servant and REGISTER with POA
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         root_poa->activate_object (my_impl);
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
@@ -140,17 +146,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       simple_var const server = simple::_narrow (object_act.in ());
 
       // Get the IOR for our object
-      CORBA::String_var ior = orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: server.ior"),
-                             1);
-        }
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: server.ior"),
+                              1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       // Activate POA manager
       poa_manager->activate ();

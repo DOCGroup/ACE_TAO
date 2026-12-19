@@ -49,11 +49,11 @@ FT_ReplicaFactory_i::FT_ReplicaFactory_i ()
   , ior_output_file_ (nullptr)
   , identity_ ()
   , have_replication_manager_(0)
-  , replication_manager_(nullptr)
-  , factory_registry_ior_(nullptr)
+  , replication_manager_ (nullptr)
+  , factory_registry_ior_ (nullptr)
   , factory_registry_ (nullptr)
   , registered_(0)
-  , test_output_file_(nullptr)
+  , test_output_file_ (nullptr)
   , ns_name_("")
   , naming_context_ (CosNaming::NamingContext::_nil ())
   , this_name_ ()
@@ -108,7 +108,7 @@ CORBA::ULong FT_ReplicaFactory_i::allocate_id()
   }
   else
   {
-    this->replicas_.push_back(nullptr);
+    this->replicas_.push_back (nullptr);
     this->empty_slots_ += 1;
   }
   return id;
@@ -415,7 +415,7 @@ int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
 
   int identified = 0; // bool
 
-  if (this->roles_.size() > 0)
+  if (!this->roles_.empty ())
   {
     this->identity_ = ACE_TEXT("Factory");
     if (this->location_.length () != 0)
@@ -514,11 +514,11 @@ int FT_ReplicaFactory_i::fini ()
          location_.c_str ()
          ));
 
-      PortableGroup::Location location(1);
-      location.length(1);
-      location[0].id = CORBA::string_dup(location_.c_str ());
+      PortableGroup::Location factory_location(1);
+      factory_location.length(1);
+      factory_location[0].id = CORBA::string_dup(location_.c_str ());
       this->factory_registry_->unregister_factory_by_location (
-              location);
+              factory_location);
     }
     else
     {
@@ -532,12 +532,12 @@ int FT_ReplicaFactory_i::fini ()
            location_.c_str ()
            ));
 
-        PortableGroup::Location location(1);
-        location.length(1);
-        location[0].id = CORBA::string_dup(location_.c_str ());
+        PortableGroup::Location factory_location(1);
+        factory_location.length(1);
+        factory_location[0].id = CORBA::string_dup(location_.c_str ());
         this->factory_registry_->unregister_factory (
                 roleName,
-                location);
+                factory_location);
       }
     }
   }
@@ -568,9 +568,9 @@ void FT_ReplicaFactory_i::remove_replica(CORBA::ULong id, FT_TestReplica_i * rep
   else
   {
     ACE_ERROR (( LM_ERROR,
-      "Attempt to remove invalid replica %d. Limit %d.\n",
+      "Attempt to remove invalid replica %d. Limit %B.\n",
       static_cast<int> (id),
-      static_cast<int> (this->replicas_.size())
+      this->replicas_.size ()
       ));
   }
 }
@@ -591,7 +591,6 @@ CORBA::Object_ptr FT_ReplicaFactory_i::create_object (
 
   // boolean, becomes true if a required parameter is missing
   int missingParameter = 0;
-  const char * missingParameterName {};
 
   CORBA::Long initialValue = 0;
   if (! ::TAO::find (decoder, criterion_initial_value, initialValue) )
@@ -614,6 +613,7 @@ CORBA::Object_ptr FT_ReplicaFactory_i::create_object (
 
   if (missingParameter)
   {
+    char const *missingParameterName {};
     ACE_ERROR ((LM_ERROR,
       "Throwing 'InvalidCriteria' due to missing %s\n",
       missingParameterName
@@ -650,7 +650,7 @@ FT_TestReplica_i * FT_ReplicaFactory_i::create_replica(char const *name)
   // assume mutex is locked
   CORBA::ULong factoryId = allocate_id();
 
-  FT_TestReplica_i * pFTReplica {};
+  FT_TestReplica_i *pFTReplica {};
 
   ACE_NEW_NORETURN(pFTReplica, FT_TestReplica_i(
     this,
@@ -676,7 +676,7 @@ void FT_ReplicaFactory_i::delete_object (
   factory_creation_id >>= factoryId;
   if (factoryId < this->replicas_.size())
   {
-    if(this->replicas_[factoryId] != nullptr)
+    if (this->replicas_[factoryId] != nullptr)
     {
       this->replicas_[factoryId]->request_quit();
     }

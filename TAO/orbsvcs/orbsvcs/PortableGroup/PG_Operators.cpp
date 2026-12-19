@@ -1,6 +1,5 @@
 #include "orbsvcs/PortableGroup/PG_Operators.h"
 #include <cstring>
-#include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -15,7 +14,7 @@ operator== (CosNaming::Name const &lhs, CosNaming::Name const &rhs)
     return false;
   }
 
-  for (CORBA::ULong i = 0; i < lhs_len; ++i)
+  for (CORBA::ULong i {}; i < lhs_len; ++i)
     if (std::strcmp (lhs[i].id.in (), rhs[i].id.in ()) != 0
         || std::strcmp (lhs[i].kind.in (), rhs[i].kind.in ()) != 0)
     {

@@ -4,6 +4,8 @@
 #include "EC_Wrapper.h"
 #include "ECMcastTests_export.h"
 
+#include <string>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -41,7 +43,7 @@ private:
   /// Event Channel ior is written to this file.
   /// Default is "gateway-ec.ior", which can be overridden with the "-i"
   /// argument option.
-  const ACE_TCHAR * ec_ior_file_;
+  std::basic_string<ACE_TCHAR> ec_ior_file_ {};
 };
 
 #endif /* GATEWAY_EC_H */

@@ -40,7 +40,9 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
   ACE_TRACE ("ACE_UPIPE_Connector::connect");
   ACE_ASSERT (new_stream.get_handle () == ACE_INVALID_HANDLE);
 
-  ACE_HANDLE const handle = ACE::handle_timed_open (timeout, addr.get_path_name (), flags, perms);
+  ACE_HANDLE const handle = ACE::handle_timed_open (timeout,
+                                              addr.get_path_name (),
+                                              flags, perms);
 
   if (handle == ACE_INVALID_HANDLE)
     {
@@ -60,7 +62,7 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
 
       new_stream.set_handle (handle);
       new_stream.remote_addr_ = addr; // class copy.
-      new_stream.reference_count_++;
+      ++new_stream.reference_count_;
 
       // Now send the address of our ACE_UPIPE_Stream over this pipe
       // to our corresponding ACE_UPIPE_Acceptor, so he may link the
@@ -71,8 +73,8 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
       if (result == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
-                      ACE_TEXT ("write to pipe failed")));
+                         ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
+                         ACE_TEXT ("write to pipe failed")));
         }
 
       // Wait for confirmation of stream linking.
@@ -86,8 +88,8 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
       if (result == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
-                      ACE_TEXT ("no confirmation from server")));
+                         ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
+                         ACE_TEXT ("no confirmation from server")));
         }
       else
         {

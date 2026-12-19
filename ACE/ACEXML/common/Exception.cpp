@@ -12,12 +12,11 @@ ACEXML_Char const *ACEXML_Exception::null_ = ACE_TEXT ("");
 #endif /* __ACEXML_INLINE__ */
 
 ACEXML_Exception::ACEXML_Exception()
-{
-}
+= default;
 
 ACEXML_Exception::~ACEXML_Exception() = default;
 
-int
+bool
 ACEXML_Exception::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_Exception::exception_name_, name) == 0;

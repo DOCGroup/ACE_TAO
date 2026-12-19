@@ -59,16 +59,16 @@ TAO::Any_Array_Impl_T<T_slice, T_forany>::extract (CORBA::Any const & any,
       CORBA::TypeCode_ptr const any_tc = any._tao_get_typecode ();
       CORBA::Boolean const _tao_equiv = any_tc->equivalent (tc);
 
-      if (_tao_equiv == false)
+      if (!_tao_equiv)
         {
           return false;
         }
 
-      TAO::Any_Impl *impl = any.impl ();
+      TAO::Any_Impl * const impl = any.impl ();
 
       if (!impl->encoded ())
         {
-          TAO::Any_Array_Impl_T<T_slice, T_forany> *narrow_impl =
+          TAO::Any_Array_Impl_T<T_slice, T_forany> * const narrow_impl =
             dynamic_cast <TAO::Any_Array_Impl_T <T_slice, T_forany> *> (impl);
 
           if (narrow_impl == nullptr)
@@ -88,7 +88,7 @@ TAO::Any_Array_Impl_T<T_slice, T_forany>::extract (CORBA::Any const & any,
                                       T_forany::tao_alloc ()),
                       false);
 
-      std::unique_ptr<TAO::Any_Array_Impl_T<T_slice, T_forany> > replacement_safety (replacement);
+      std::unique_ptr<TAO::Any_Array_Impl_T<T_slice, T_forany>> replacement_safety (replacement);
 
       // We know this will work since the unencoded case is covered above.
       TAO::Unknown_IDL_Type * const unk =

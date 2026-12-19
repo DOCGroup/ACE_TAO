@@ -9,8 +9,8 @@ public RTScheduling::Scheduler,
   public ::CORBA::LocalObject
 {
  public:
-  TAO_Scheduler (CORBA::ORB_ptr orb);
-  ~TAO_Scheduler () override;
+  explicit TAO_Scheduler (CORBA::ORB_ptr orb);
+  ~TAO_Scheduler () override = default;
   TAO_Scheduler (TAO_Scheduler const &) = delete;
   TAO_Scheduler (TAO_Scheduler &&) = delete;
   TAO_Scheduler & operator= (TAO_Scheduler const &) = delete;
@@ -24,7 +24,8 @@ public RTScheduling::Scheduler,
 
   char * scheduling_discipline_name () override;
 
-  RTScheduling::ResourceManager_ptr create_resource_manager (char const * name,
+  RTScheduling::ResourceManager_ptr create_resource_manager (
+    char const * name,
     CORBA::Policy_ptr scheduling_parameter) override;
 
   void set_scheduling_parameter (PortableServer::Servant & resource,
@@ -75,7 +76,8 @@ public RTScheduling::Scheduler,
 
   void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  void cancel (const RTScheduling::Current::IdType & guid) override;
+  void cancel (RTScheduling::Current::IdType const & guid) override;
+
  private:
   RTScheduling::Current_var current_;
 };

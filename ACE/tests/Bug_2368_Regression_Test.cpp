@@ -12,6 +12,7 @@
 #include "ace/Reactor.h"
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
+
 #include <memory>
 
 static bool handleA_close_called = false;

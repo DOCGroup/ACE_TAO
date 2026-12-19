@@ -32,6 +32,13 @@ class TAO_PortableGroup_Export TAO_PortableGroup_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_PortableGroup_ORBInitializer () = default;
+
+  TAO_PortableGroup_ORBInitializer (TAO_PortableGroup_ORBInitializer const &) = delete;
+  TAO_PortableGroup_ORBInitializer (TAO_PortableGroup_ORBInitializer &&) = delete;
+  TAO_PortableGroup_ORBInitializer & operator= (TAO_PortableGroup_ORBInitializer const &) = delete;
+  TAO_PortableGroup_ORBInitializer & operator= (TAO_PortableGroup_ORBInitializer &&) = delete;
+
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;

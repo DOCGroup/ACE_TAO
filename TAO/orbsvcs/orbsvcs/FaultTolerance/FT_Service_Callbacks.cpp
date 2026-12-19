@@ -1,5 +1,4 @@
 #include "orbsvcs/FaultTolerance/FT_Service_Callbacks.h"
-#include <cstring>
 #include "orbsvcs/FaultTolerance/FT_ClientPolicy_i.h"
 
 #include "ace/OS_NS_sys_time.h"
@@ -14,6 +13,8 @@
 #include "tao/CDR.h"
 #include "tao/SystemException.h"
 
+#include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_FT_Service_Callbacks::TAO_FT_Service_Callbacks (TAO_ORB_Core *)
@@ -26,28 +27,28 @@ CORBA::Boolean
 TAO_FT_Service_Callbacks::select_profile (TAO_MProfile const& mprofile,
     TAO_Profile *&pfile)
 {
-  CORBA::ULong const sz = mprofile.size ();
+  CORBA::ULong const size = mprofile.size ();
 
   // Iterate through the list in a circular fashion. Stop one before
   // the list instead of trying the same thing again.
-  for (CORBA::ULong i = 0;
-       i != sz;
+  for (CORBA::ULong i {};
+       i != size;
        ++i)
     {
-      TAO_Profile const* curr_pfile = mprofile.get_profile (i);
+      TAO_Profile const* const current_profile = mprofile.get_profile (i);
 
       IOP::TaggedComponent tagged_component;
       tagged_component.tag = IOP::TAG_FT_PRIMARY;
 
       // Get the tagged component from the  profile
       TAO_Tagged_Components const& pfile_tagged =
-        curr_pfile->tagged_components ();
+        current_profile->tagged_components ();
 
       // Search for the TaggedComponent that we want
       if (pfile_tagged.get_component (tagged_component) == 1)
       {
         // We have found a primary IOR
-        pfile = const_cast<TAO_Profile *>(curr_pfile);
+        pfile = const_cast<TAO_Profile *> (current_profile);
         return true;
       }
     }
@@ -56,7 +57,7 @@ TAO_FT_Service_Callbacks::select_profile (TAO_MProfile const& mprofile,
 }
 
 CORBA::Boolean
-TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
+TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr const obj)
 {
   // Get the count
   CORBA::ULong const count = obj->_stubobj ()->base_profiles ().profile_count ();
@@ -66,21 +67,19 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
   {
     return true;
   }
-  else
-    {
-      // else if each of the profile is nil
-      for (CORBA::ULong cnt = 0;
-           cnt < count;
-           cnt++)
-        {
-          TAO_Profile *pfile =
-            obj->_stubobj ()->base_profiles ().get_profile (cnt);
 
-          if (pfile != nullptr)
-          {
-            return false;
-          }
-        }
+  // Otherwise, check whether any profile is not nil.
+  for (CORBA::ULong cnt {};
+       cnt < count;
+       ++cnt)
+    {
+      TAO_Profile * const profile =
+        obj->_stubobj ()->base_profiles ().get_profile (cnt);
+
+      if (profile != nullptr)
+      {
+        return false;
+      }
     }
 
   // If it reaches here then it should be nill
@@ -88,8 +87,8 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
 }
 
 TAO_Service_Callbacks::Profile_Equivalence
-TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* this_p,
-                                                 TAO_Profile const* that_p)
+TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* const this_p,
+                                                 TAO_Profile const* const that_p)
 {
   TAO_Tagged_Components const& this_comp =
     this_p->tagged_components ();
@@ -113,8 +112,8 @@ TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* this_p,
           CORBA::Boolean this_byte_order {};
           CORBA::Boolean that_byte_order {};
 
-          if ((this_cdr >> ACE_InputCDR::to_boolean (this_byte_order)) == 0 ||
-              (that_cdr >> ACE_InputCDR::to_boolean (that_byte_order)) == 0)
+          if (!(this_cdr >> ACE_InputCDR::to_boolean (this_byte_order)) ||
+              !(that_cdr >> ACE_InputCDR::to_boolean (that_byte_order)))
             {
               // Have tags but full of garbage - not equivalent
               return TAO_Service_Callbacks::NOT_EQUIVALENT;
@@ -153,7 +152,7 @@ TAO_FT_Service_Callbacks::is_profile_equivalent (TAO_Profile const* this_p,
 }
 
 CORBA::ULong
-TAO_FT_Service_Callbacks::hash_ft (TAO_Profile *p, CORBA::ULong max)
+TAO_FT_Service_Callbacks::hash_ft (TAO_Profile * const p, CORBA::ULong const max)
 {
   // At this point we assume that all the checks for other things
   // within the profiles have been satisfied
@@ -173,10 +172,10 @@ TAO_FT_Service_Callbacks::hash_ft (TAO_Profile *p, CORBA::ULong max)
                     tc.component_data.length ());
 
   CORBA::Boolean byte_order {};
-  if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
-  {
-    return 0;
-  }
+  if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
+    {
+      return 0;
+    }
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
@@ -196,7 +195,9 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
   sc.context_id = IOP::FT_GROUP_VERSION;
 
   if (service_context.get_context (sc) == 0)
-      return false; /* false */
+  {
+    return false;
+  }
 
   IOP::TaggedComponent tc;
   tc.tag = IOP::TAG_FT_GROUP;
@@ -209,7 +210,7 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
       ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                                 guard,
                                 const_cast <TAO_SYNCH_MUTEX&>(stub->profile_lock ()),
-                                0));
+                                false));
 
       // even now, the forward profiles might have been deleted in the meanwhile
       TAO_MProfile const& mprofile = stub->forward_profiles()
@@ -217,8 +218,10 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
           : stub->base_profiles();
 
       if (mprofile.profile_count () == 0)
-        // releasing lock
-        return false;
+        {
+          // releasing lock
+          return false;
+        }
 
       // assuming group-attributes are set for all profiles, check
       // only the first profile
@@ -226,8 +229,10 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
               mprofile.get_profile (0)->tagged_components ();
 
       if (tagged_components.get_component (tc) == 0)
-        // releasing lock
-        return false; /* false */
+        {
+          // releasing lock
+          return false;
+        }
 
       return true; /* true */
 
@@ -247,7 +252,9 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
               mprofile.get_profile (0)->tagged_components ();
 
       if (tagged_components.get_component (tc) == 0)
-        return false; /* false */
+      {
+        return false;
+      }
 
       return true; /* true */
     }
@@ -291,8 +298,8 @@ TAO_FT_Service_Callbacks::raise_transient_failure (
 
 CORBA::Boolean
 TAO_FT_Service_Callbacks::restart_policy_check (
-    IOP::ServiceContextList& service_list,
-    TAO_Profile const* profile)
+    IOP::ServiceContextList const& service_list,
+    TAO_Profile const* const profile) const
 {
   // Check whether the IOP::FT_REQUEST exists within the service
   // context list and FT::FT_GROUP exists within the profile that we
@@ -304,9 +311,9 @@ TAO_FT_Service_Callbacks::restart_policy_check (
       == 1)
     {
       // Look for the FT_REQUEST context id
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < service_list.length ();
-           i++)
+           ++i)
         {
           if (service_list[i].context_id == IOP::FT_REQUEST)
             {
@@ -315,12 +322,16 @@ TAO_FT_Service_Callbacks::restart_policy_check (
               TAO_InputCDR cdr (reinterpret_cast <char const *> (service_list[i].context_data.get_buffer ()),
                                 service_list[i].context_data.length ());
               CORBA::Boolean byte_order {};
-              if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
-                return 0;
+              if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
+              {
+                return false;
+              }
               cdr.reset_byte_order (static_cast <int> (byte_order));
               FT::FTRequestServiceContext ftsrc;
-              if ((cdr >> ftsrc) == 0)
-                return 0;
+              if (!(cdr >> ftsrc))
+              {
+                return false;
+              }
 
               return (ftsrc.expiration_time > now ());
             }
@@ -328,7 +339,7 @@ TAO_FT_Service_Callbacks::restart_policy_check (
     }
 
   // Failure
-  return 0;
+  return false;
 }
 
 TimeBase::TimeT
@@ -336,8 +347,8 @@ TAO_FT_Service_Callbacks::now ()
 {
   // Grab the localtime on the machine where this is running
   ACE_Time_Value const time_val = ACE_OS::gettimeofday ();
-  TimeBase::TimeT sec_part  = (static_cast<TimeBase::TimeT> (time_val.sec ())) * 10000000;
-  TimeBase::TimeT usec_part = (static_cast<TimeBase::TimeT> (time_val.usec ())) * 10;
+  TimeBase::TimeT const sec_part = static_cast<TimeBase::TimeT> (time_val.sec ()) * 10000000;
+  TimeBase::TimeT const usec_part = static_cast<TimeBase::TimeT> (time_val.usec ()) * 10;
 
   // Add the offset to convert from posix time.
   return (sec_part + usec_part + ACE_UINT64_LITERAL (0x1B21DD213814000));

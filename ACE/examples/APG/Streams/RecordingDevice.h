@@ -13,15 +13,9 @@ class MessageType;
 class RecordingDevice
 {
 public:
-  RecordingDevice ()
-  {
-    // Initialize the semaphore so that we don't block on the
-    // first call to wait_for_activity().
-  }
+  RecordingDevice () = default;
 
-  virtual ~RecordingDevice ()
-  {
-  }
+  virtual ~RecordingDevice () = default;
 
   virtual ACE_TCHAR const *get_name () const
   {

@@ -3,29 +3,24 @@
 #include <iostream>
 
 MessengerHandler::MessengerHandler (CORBA::ORB_ptr orb)
-: time_(0)
-, orb_(CORBA::ORB::_duplicate(orb))
-{
-}
-
-// Implementation skeleton destructor
-MessengerHandler::~MessengerHandler ()
+  : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
 
 void MessengerHandler::send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time)
 {
   if (ami_return_val)
-  {
-    time_ = time;
-    time_t const t = time_;
-    ACE_TCHAR const *time_str = ACE_OS::ctime (&t);
-    if (time_str != nullptr) {
-      std::cout << std::endl << "Message sent at " <<
-        ACE_TEXT_ALWAYS_CHAR (time_str) << std::endl;
+    {
+      time_ = time;
+      time_t const t = time;
+      ACE_TCHAR const *time_str = ACE_OS::ctime (&t);
+      if (time_str != nullptr)
+        {
+          std::cout << std::endl << "Message sent at " <<
+            ACE_TEXT_ALWAYS_CHAR (time_str) << std::endl;
+        }
+      std::cout << "Content of message: " << message << std::endl;
     }
-    std::cout << "Content of message: " << message << std::endl;
-  }
   else
     {
       std::cerr << "Error: Message was not sent." << std::endl;

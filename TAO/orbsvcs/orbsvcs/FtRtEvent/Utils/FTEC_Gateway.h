@@ -10,6 +10,8 @@
 #include "orbsvcs/FtRtecEventChannelAdminC.h"
 #include "orbsvcs/RtecEventChannelAdminS.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_FTRTEC
@@ -48,10 +50,10 @@ namespace TAO_FTRTEC
       /// @}
 
       void push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consumer,
-                RtecEventComm::EventSet const & data);
+                RtecEventComm::EventSet const &data);
 
   private:
-      struct FTEC_Gateway_Impl  *impl_;
+      std::unique_ptr<FTEC_Gateway_Impl> impl_;
   };
 }
 

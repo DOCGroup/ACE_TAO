@@ -6,11 +6,11 @@
  * @author Johnny Willemsen
  */
 #include "tao/orbconf.h"
+#include <cstring>
 #include <memory>
 #include <utility>
 
 #include "tao/Unbounded_Value_Sequence_T.h"
-#include "ace/OS_NS_string.h"
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
 
@@ -117,6 +117,7 @@ public:
 
         this->mb_->rd_ptr (rd_pos);
         this->mb_->wr_ptr (wr_pos);
+        this->buffer_ = reinterpret_cast<value_type *> (this->mb_->rd_ptr ());
       }
   }
   inline CORBA::ULong maximum() const {
@@ -217,7 +218,7 @@ public:
       (len == rhs.length()
        && (len == 0
            ? true
-           : ACE_OS::memcmp(&lhs[0], &rhs[0], len) == 0));
+           : std::memcmp (&lhs[0], &rhs[0], len) == 0));
   }
 
   inline bool operator!= (unbounded_value_sequence const &rhs) const
@@ -268,23 +269,9 @@ public:
     }
     unbounded_value_sequence tmp(rhs.maximum_);
     tmp.length_ = rhs.length_;
-    if (rhs.mb_ == nullptr)
+    if (rhs.length_ != 0)
       {
-        ACE_OS::memcpy (tmp.buffer_,
-                        rhs.buffer_,
-                        rhs.length_);
-      }
-    else
-      {
-        size_t offset = 0;
-        for (ACE_Message_Block const *i = rhs.mb_; i != nullptr; i = i->cont ())
-          {
-            ACE_OS::memcpy (tmp.buffer_ + offset,
-                            i->rd_ptr (),
-                            i->length ());
-
-            offset += i->length ();
-          }
+        std::memcpy (tmp.buffer_, rhs.buffer_, rhs.length_);
       }
     swap(tmp);
   }
@@ -306,20 +293,11 @@ public:
   {
     if (rhs.release_ || rhs.mb_ != nullptr)
       {
-        maximum_ = rhs.maximum_;
-        length_ = rhs.length_;
-        buffer_ = rhs.buffer_;
-        release_ = rhs.release_;
-        mb_ = rhs.mb_;
-        rhs.maximum_ = 0;
-        rhs.length_ = 0;
-        rhs.buffer_ = nullptr;
-        rhs.release_ = false;
-        rhs.mb_ = nullptr;
+        this->swap (rhs);
       }
     else
       {
-        unbounded_value_sequence tmp (static_cast<unbounded_value_sequence const &> (rhs));
+        unbounded_value_sequence tmp (rhs);
         this->swap (tmp);
       }
   }
@@ -373,10 +351,14 @@ operator== (TAO_VERSIONED_NAMESPACE_NAME::TAO::unbounded_value_sequence<CORBA::O
     {
       return false;
     }
+  if (rlen == 0)
+    {
+      return true;
+    }
 
   CORBA::Octet const *rhs_buff = rhs.get_buffer ();
   CORBA::Octet const *lhs_buff = lhs.get_buffer ();
-  bool const result = (ACE_OS::memcmp (lhs_buff, rhs_buff, rlen) == 0);
+  bool const result = (std::memcmp (lhs_buff, rhs_buff, rlen) == 0);
 
   return result;
 }

@@ -11,7 +11,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 #include "ace/Synch.h"
-#include "ace/OS_NS_stdio.h"
 #include "tao/ORB_Core.h"
 #include <cstring>
 
@@ -91,10 +90,10 @@ TAO_SCIOP_Endpoint::set (ACE_INET_Addr const &addr,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SCIOP_Endpoint::set ")
-                          ACE_TEXT ("- %p\n\n"),
-                          ACE_TEXT ("cannot determine hostname")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) ")
+                        ACE_TEXT ("SCIOP_Endpoint::set ")
+                        ACE_TEXT ("- %p\n\n"),
+                        ACE_TEXT ("cannot determine hostname")));
             }
           return -1;
         }
@@ -116,21 +115,7 @@ TAO_SCIOP_Endpoint::set (ACE_INET_Addr const &addr,
 int
 TAO_SCIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  size_t actual_len =
-    std::strlen (this->host_.in ()) // chars in host name
-    + sizeof (':')                     // delimiter
-    + std::strlen ("65536")         // max port
-    + sizeof ('\0');
-
-  if (length < actual_len)
-    {
-      return -1;
-    }
-
-  ACE_OS::sprintf (buffer, "%s:%d",
-                   this->host_.in (), this->port_);
-
-  return 0;
+  return format_host_port (buffer, length, this->host_.in (), this->port_);
 }
 
 char const *
@@ -265,7 +250,7 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
   ACE_CString tmp (
     oc->orb_params ()->preferred_interfaces ());
 
-  ACE_CString::size_type pos = 0;
+  ACE_CString::size_type pos {};
 
   pos = tmp.find (this->host_.in ());
 
@@ -279,7 +264,7 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
       ACE_CString::size_type new_pos = tmp.find (",", pos + 1);
 
       // Length of the preferred path
-      ACE_CString::size_type length = 0;
+      ACE_CString::size_type length {};
 
       if (new_pos == ACE_CString::npos)
         {
@@ -310,9 +295,9 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
       if (TAO_debug_level > 3)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "(%P|%t) Adding path [%C] "
-                      " as preferred path for [%C]\n",
-                      path.c_str (), this->host_.in ()));
+                    "(%P|%t) Adding path [%C] "
+                    " as preferred path for [%C]\n",
+                    path.c_str (), this->host_.in ()));
         }
 
       pos = tmp.find (latest->host_.in (),

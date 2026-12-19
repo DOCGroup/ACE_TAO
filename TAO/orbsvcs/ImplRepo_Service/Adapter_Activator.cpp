@@ -54,7 +54,7 @@ ImR_Adapter::unknown_adapter (PortableServer::POA_ptr parent,
                             policies);
 
       exception_message = "While policy->destroy";
-      for (CORBA::ULong i = 0; i < policies.length (); ++i)
+      for (CORBA::ULong i {}; i < policies.length (); ++i)
         {
           CORBA::Policy_ptr policy = policies[i];
           policy->destroy ();
@@ -72,9 +72,9 @@ ImR_Adapter::unknown_adapter (PortableServer::POA_ptr parent,
                   "IMR_Adapter_Activator::unknown_adapter - %C\n",
                   exception_message));
       ex._tao_print_exception ("System Exception");
-      return 0;
+      return false;
     }
 
   // Finally, now everything is fine
-  return 1;
+  return true;
 }

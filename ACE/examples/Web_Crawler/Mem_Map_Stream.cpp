@@ -11,7 +11,7 @@ Mem_Map_Stream::stream ()
 }
 
 ssize_t
-Mem_Map_Stream::send_n (void const *buf, size_t size, ACE_Time_Value *tv)
+Mem_Map_Stream::send_n (void const *buf, size_t size, ACE_Time_Value const *tv)
 {
   return svc_handler_->peer ().send_n (buf, size, 0, tv);
 }
@@ -49,10 +49,12 @@ Mem_Map_Stream::peek_char (size_t offset)
 {
   // We may need to iterate if the size of <n> is large.
   while (this->get_pos_ + offset >= this->end_of_mapping_plus1_)
-    if (this->grow_file_and_remap () == -1)
-      {
-        return EOF;
-      }
+    {
+      if (this->grow_file_and_remap () == -1)
+        {
+          return EOF;
+        }
+    }
 
   return this->get_pos_[offset];
 }
@@ -71,9 +73,8 @@ Mem_Map_Stream::recv (size_t &len)
     return nullptr;
   }
 
-
   char const * const s = this->recv_pos_;
-  ACE_OFF_T const olen = static_cast <ACE_OFF_T> (len);
+  ACE_OFF_T const olen = static_cast<ACE_OFF_T> (len);
   this->seek (olen, SEEK_CUR);
   len = this->get_pos_ - s;
   return s;
@@ -91,12 +92,14 @@ Mem_Map_Stream::peek_str (size_t offset,
 {
   // We will iterate if the size of <offset> is large.
   while (this->get_pos_ + (offset + size) > this->end_of_mapping_plus1_)
-    if (this->grow_file_and_remap () == -1)
-      {
-        return nullptr;
-      }
+    {
+      if (this->grow_file_and_remap () == -1)
+        {
+          return nullptr;
+        }
+    }
 
-  return &this->get_pos_[offset];
+  return this->get_pos_ + offset;
 }
 
 ACE_OFF_T
@@ -123,10 +126,12 @@ Mem_Map_Stream::seek (ACE_OFF_T offset, int whence)
 
   // Make sure that the backing store will cover this.
   while (this->get_pos_ > this->end_of_mapping_plus1_)
-    if (this->grow_file_and_remap () == -1)
-      {
-        return (ACE_OFF_T) -1;
-      }
+    {
+      if (this->grow_file_and_remap () == -1)
+        {
+          return (ACE_OFF_T) -1;
+        }
+    }
 
   this->recv_pos_ = this->get_pos_;
   return
@@ -153,8 +158,8 @@ Mem_Map_Stream::open (STRAT_CONNECTOR *connector,
                           addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p %s %d\n",
-                         "Connect failed",
+                         "%p %C %d\n",
+                         ACE_TEXT ("Connect failed"),
                          addr.get_host_name (),
                          addr.get_port_number ()),
                         -1);
@@ -164,26 +169,16 @@ Mem_Map_Stream::open (STRAT_CONNECTOR *connector,
 
   // Create the temporary file via the <ACE_Mem_Map> class API.
   if (this->mem_map_.open (file.get_path_name (),
-                          O_RDWR | O_CREAT | O_APPEND,
-                          ACE_DEFAULT_FILE_PERMS) == -1)
+                           O_RDWR | O_CREAT | O_APPEND,
+                           ACE_DEFAULT_FILE_PERMS) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "open"),
                         -1);
     }
-  // Make sure to unlink this right away so that if this process
-  // crashes these files will be removed automatically.
-#if 0
-  else if (ACE_OS::unlink (file.get_path_name ()) == -1)
-  ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "unlink"),
-                      -1);
-  else
-#endif
-    // Initialize all the position pointers to 0.
-    this->rewind ();
+  // Initialize all the position pointers to 0.
+  this->rewind ();
 
   return 0;
 }
@@ -195,7 +190,7 @@ Mem_Map_Stream::grow_file_and_remap ()
 
   // Copy the next chunk of bytes from the socket into the temporary
   // file.
-  ACE_Time_Value tv (*OPTIONS::instance ()->timeout ());
+  ACE_Time_Value const tv (*OPTIONS::instance ()->timeout ());
 
   ssize_t const n = this->svc_handler_->peer ().recv_n (buf, sizeof buf, 0, std::addressof (tv));
   if (n == -1)

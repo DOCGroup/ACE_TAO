@@ -1,4 +1,5 @@
 #include "tao/debug.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -37,7 +38,7 @@ TAO::CSD::Strategy_Base::dispatch_request
       case DISPATCH_REJECTED:
         if (server_request.collocated ())
           {
-             CORBA::NO_IMPLEMENT ex;
+             CORBA::NO_IMPLEMENT const ex;
              ex._raise ();
           }
         else
@@ -48,7 +49,7 @@ TAO::CSD::Strategy_Base::dispatch_request
                 server_request.response_expected() &&
                 !server_request.deferred_reply())
               {
-                CORBA::NO_IMPLEMENT ex;
+                CORBA::NO_IMPLEMENT const ex;
                 server_request.tao_send_reply_exception(ex);
               }
           }
@@ -64,8 +65,8 @@ TAO::CSD::Strategy_Base::dispatch_request
         if (TAO_debug_level > 0)
           {
             TAOLIB_ERROR((LM_ERROR,
-                       ACE_TEXT("(%P|%t) Unknown result (%d) from call to ")
-                       ACE_TEXT("dispatch_remote_request_i().\n"), result));
+                          ACE_TEXT("(%P|%t) Unknown result (%d) from call to ")
+                          ACE_TEXT("dispatch_remote_request_i().\n"), result));
           }
         // Since we do not know what to do here, just do the minimum, which
         // treats this case just like the DISPATCH_HANDLED case, for better

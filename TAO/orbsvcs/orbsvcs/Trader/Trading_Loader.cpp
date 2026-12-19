@@ -1,22 +1,11 @@
 /**
  * @file Trading_Loader.cpp
+ *
  * @brief Loads the Trading Service dynamically.
+ *
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
 
-// LIBRARY
-//   libTAO_CosTrading.so
-//
-// DESCRIPTION
-//   This class allows for dynamically loading
-//   the Trading Service.
-//
-// AUTHORS
-//   Priyanka Gontla <pgontla@ece.uci.edu>
-
-#include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include <memory>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Trader/Trading_Loader.h"
 
@@ -32,52 +21,52 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
 
-TAO_Trading_Loader::TAO_Trading_Loader ()
-  : federate_ (false),
-    ior_output_file_ (nullptr),
-    bootstrapper_ (false)
-{
-  char *trader_name = CORBA::string_alloc (MAXHOSTNAMELEN + 10);
+#include <array>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+#include <string>
+#include <utility>
 
-  if (trader_name != nullptr)
+TAO_Trading_Loader::TAO_Trading_Loader ()
+{
+  // The trader name is the concatenation of the local host name
+  // and the server's process id.
+  std::array<char, MAXHOSTNAMELEN + 1> host_name {};
+  ACE_INET_Addr localhost {};
+  if (localhost.get_host_name (host_name.data (), host_name.size ()) != 0)
     {
-      // The trader name is the concatenation of the local host name
-      // and the server's process id.
-      char host_name[MAXHOSTNAMELEN + 1];
-      ACE_INET_Addr localhost ((u_short) 0);
-      if (localhost.get_host_name (host_name, sizeof (host_name)) != 0)
+      char const * const host_address = localhost.get_host_addr ();
+      if (host_address == nullptr)
         {
-          char const* tmp = localhost.get_host_addr ();
-          if (tmp == nullptr)
-            {
-              ORBSVCS_DEBUG ((LM_DEBUG,
+          ORBSVCS_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("\n\nTAO Trading Service (%P|%t) ")
                           ACE_TEXT ("TAO_Trading_Loader ")
                           ACE_TEXT ("- %p\n\n"),
                           ACE_TEXT ("cannot determine hostname")));
-            }
-          else
-            {
-              ACE_OS::strcpy (host_name, tmp);
-            }
         }
+      else
+        {
+          std::snprintf (host_name.data (), host_name.size (), "%s", host_address);
+        }
+    }
 
-      ACE_OS::sprintf (trader_name,
-                       "%s_%ld",
-                       host_name,
-                       static_cast<long> (ACE_OS::getpid ()));
+  std::string trader_name (host_name.data ());
+  for (char &character : trader_name)
+    if (character == '.')
+    {
+      character = '_';
+    }
 
-      for (char* dot = nullptr;
-           (dot = ACE_OS::strchr (trader_name, '.')) != nullptr;
-           *dot = '_')
-        continue;
+  trader_name += '_';
+  trader_name += std::to_string (static_cast<long> (ACE_OS::getpid ()));
 
   ORBSVCS_DEBUG ((LM_DEBUG,
                   "*** Trading Service %C initializing.\n",
-                  trader_name));
+                  trader_name.c_str ()));
 
-      this->name_ = trader_name;
-    }
+  this->name_ = CORBA::string_dup (trader_name.c_str ());
 }
 
 int
@@ -116,7 +105,7 @@ TAO_Trading_Loader::fini ()
 {
   try
     {
-      if (this->trader_.get () != nullptr)
+      if (this->trader_)
         {
           TAO_Trading_Components_i& trd_comp
             = this->trader_->trading_components ();
@@ -129,7 +118,7 @@ TAO_Trading_Loader::fini ()
           ORBSVCS_DEBUG ((LM_DEBUG,
                       "*** Unlinking from federated traders.\n"));
 
-          for (CORBA::ULong j = 0;
+          for (CORBA::ULong j {};
                j != link_name_seq->length ();
                ++j)
             {
@@ -227,10 +216,16 @@ TAO_Trading_Loader::create_object (CORBA::ORB_ptr orb_ptr,
   // Dump the ior to a file.
   if (this->ior_output_file_ != nullptr)
     {
-      ACE_OS::fprintf (this->ior_output_file_,
-                       "%s",
-                       this->ior_.in ());
-      ACE_OS::fclose (this->ior_output_file_);
+      int const write_result = ACE_OS::fprintf (this->ior_output_file_.get (),
+                                                "%s",
+                                                this->ior_.in ());
+      FILE * const output = this->ior_output_file_.release ();
+      int const close_result = this->ior_output_file_.get_deleter () (output);
+      if (write_result < 0 || close_result != 0)
+        {
+          ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Could not write Trading Service IOR\n")));
+          return CORBA::Object::_nil ();
+        }
     }
 
   CORBA::Object_var table_object =
@@ -287,9 +282,9 @@ TAO_Trading_Loader::bootstrap_to_federation ()
   if (CORBA::is_nil (trading_obj.in ()))
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "We're all alone. "
-                         "Unable to link to other traders.\n"),
-                        -1);
+                             "We're all alone. "
+                             "Unable to link to other traders.\n"),
+                            -1);
     }
 
   ORBSVCS_DEBUG ((LM_DEBUG,
@@ -332,7 +327,7 @@ TAO_Trading_Loader::bootstrap_to_federation ()
               "*** Linking self to all linked traders.\n"));
   for (CORBA::ULong i = link_name_seq->length () - 1;
        i > 0;
-       i--)
+       --i)
     {
       // Avoid linking to ourselves.
       if (std::strcmp (static_cast<char const *> (link_name_seq[i]), this->name_.in ()) != 0)
@@ -393,7 +388,7 @@ TAO_Trading_Loader::init_multicast_server ()
 
       if (port_number != nullptr)
         {
-          port = static_cast<u_short> (ACE_OS::atoi (port_number));
+          port = static_cast<u_short> (std::atoi (port_number));
         }
       else
         {
@@ -419,8 +414,8 @@ TAO_Trading_Loader::init_multicast_server ()
                                      TAO_SERVICEID_TRADINGSERVICE) == -1)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "Failed to init IOR multicast.\n"),
-                            -1);
+                                 "Failed to init IOR multicast.\n"),
+                                -1);
         }
     }
 
@@ -429,16 +424,16 @@ TAO_Trading_Loader::init_multicast_server ()
                                  ACE_Event_Handler::READ_MASK) == -1)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "cannot register Event handler\n"));
+                      "cannot register Event handler\n"));
     }
   else
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "The multicast server setup is done.\n"));
+                      "The multicast server setup is done.\n"));
     }
 
   // Other trader instances will bootstrap to us.
-  this->bootstrapper_ = 1;
+  this->bootstrapper_ = true;
 
 #endif /* ACE_HAS_IP_MULTICAST */
   return 0;
@@ -457,7 +452,7 @@ TAO_Trading_Loader::parse_args (int &argc, ACE_TCHAR *argv [])
                           ACE_TEXT("-TSfederate")) == 0)
         {
           arg_shifter.consume_arg ();
-          this->federate_ = 1;
+          this->federate_ = true;
         }
       if (ACE_OS::strcmp (current_arg,
                           ACE_TEXT("-TSdumpior")) == 0)
@@ -467,21 +462,25 @@ TAO_Trading_Loader::parse_args (int &argc, ACE_TCHAR *argv [])
             {
               ACE_TCHAR const *file_name =
                 arg_shifter.get_current ();
-              this->ior_output_file_ =
-                ACE_OS::fopen (file_name, ACE_TEXT("w"));
+              this->ior_output_file_.reset ();
+              this->ior_output_file_.get_deleter () = ACE_OS::fclose;
+              this->ior_output_file_.reset (
+                ACE_OS::fopen (file_name, ACE_TEXT("w")));
 
               if (this->ior_output_file_ == nullptr)
                 {
                   ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                     "Unable to open %s for writing: %p\n",
-                                     file_name), -1);
+                                        ACE_TEXT ("Unable to open %s for writing: %p\n"),
+                                        file_name, ACE_TEXT ("fopen")), -1);
                 }
               arg_shifter.consume_arg ();
             }
           else
-            this->ior_output_file_ =
-              ACE_OS::fdopen (ACE_STDOUT,
-                              ACE_TEXT("w"));
+            {
+              this->ior_output_file_.reset ();
+              this->ior_output_file_.get_deleter () = ACE_OS::fflush;
+              this->ior_output_file_.reset (stdout);
+            }
         }
 
       else

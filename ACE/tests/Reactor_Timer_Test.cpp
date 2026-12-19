@@ -96,7 +96,7 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
   else if (current_count == -1)
     {
       int const result = ACE_Reactor::instance ()->reset_timer_interval (this->timer_id (),
-                                                                         std::chrono::seconds {the_count + 1});
+                                                                   std::chrono::seconds {the_count + 1});
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -128,7 +128,7 @@ test_registering_all_handlers ()
   Time_Handler rt[ACE_MAX_TIMERS];
   long t_id[ACE_MAX_TIMERS];
 
-  for (size_t i = 0; i < ACE_MAX_TIMERS; i++)
+  for (size_t i = 0; i < ACE_MAX_TIMERS; ++i)
     {
       t_id[i] =
         ACE_Reactor::instance ()->schedule_timer (std::addressof (rt[i]),
@@ -156,7 +156,7 @@ test_registering_one_handler ()
   done = 0;
   the_count = 0;
 
-  for (size_t i = 0; i < ACE_MAX_TIMERS; i++)
+  for (size_t i = 0; i < ACE_MAX_TIMERS; ++i)
     {
       t_id[i] =
         ACE_Reactor::instance ()->schedule_timer (std::addressof (rt[0]),
@@ -184,7 +184,7 @@ test_canceling_odd_timers ()
   the_count = 1;
   odd = 1;
 
-  for (size_t i = 0; i < ACE_MAX_TIMERS; i++)
+  for (size_t i = 0; i < ACE_MAX_TIMERS; ++i)
     {
       t_id[i] = ACE_Reactor::instance ()->schedule_timer (std::addressof (rt[i]),
                                                           reinterpret_cast<void const *> (i),
@@ -193,16 +193,18 @@ test_canceling_odd_timers ()
       rt[i].timer_id (t_id[i]);
     }
 
-  for (size_t j = 0; (u_long) j < ACE_MAX_TIMERS; j++)
-    // Cancel handlers with odd numbered timer ids.
-    if (ACE_ODD (rt[j].timer_id ()))
+  for (size_t j = 0; (u_long) j < ACE_MAX_TIMERS; ++j)
       {
-        int result =
-          ACE_Reactor::instance ()->cancel_timer (rt[j].timer_id ());
-        if (result == -1)
+        // Cancel handlers with odd numbered timer ids.
+        if (ACE_ODD (rt[j].timer_id ()))
           {
-            ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Error cancelling timer\n")));
+            int const result =
+              ACE_Reactor::instance ()->cancel_timer (rt[j].timer_id ());
+            if (result == -1)
+              {
+                ACE_ERROR ((LM_ERROR,
+                            ACE_TEXT ("Error cancelling timer\n")));
+              }
           }
       }
 
@@ -261,11 +263,13 @@ run_main (int argc, ACE_TCHAR *[])
       // high-resolution  timer.  Why does this test require such
       // precision for a 1 second timer is beyond me ...  I think it
       // is a cut&paste error.
-      std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq(
-          new ACE_Timer_Heap_Variable_Time_Source);
+      //
+      std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq =
+        std::make_unique<ACE_Timer_Heap_Variable_Time_Source> ();
       // ... notice how the policy is in the derived timer queue type.
       // The abstract timer queue does not have a time policy ...
-      tq->set_time_policy(&ACE_High_Res_Timer::gettimeofday_hr);
+      ACE_FPointer_Time_Policy const time_policy (&ACE_High_Res_Timer::gettimeofday_hr);
+      tq->set_time_policy (time_policy);
       // ... and then the timer queue is replaced.  Strangely, the
       // Reactor does *not* copy the timers, it just deletes the
       // existing timer queue ....

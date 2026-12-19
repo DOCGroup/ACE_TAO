@@ -37,7 +37,9 @@ ACE_DEV_Connector::connect (ACE_DEV_IO &new_io,
 {
   ACE_TRACE ("ACE_DEV_Connector::connect");
 
-  ACE_HANDLE const handle = ACE::handle_timed_open (timeout, remote_sap.get_path_name (), flags, perms);
+  ACE_HANDLE const handle = ACE::handle_timed_open (timeout,
+                                              remote_sap.get_path_name (),
+                                              flags, perms);
   new_io.set_handle (handle);
   new_io.addr_ = remote_sap; // class copy.
   return handle == ACE_INVALID_HANDLE ? -1 : 0;

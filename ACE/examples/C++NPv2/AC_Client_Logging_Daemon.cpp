@@ -17,11 +17,13 @@
 #include "ace/Log_Record.h"
 #include "ace/Truncate.h"
 #include "ace/Message_Block.h"
+#include "ace/OS_NS_errno.h"
 #include "ace/Reactor.h"
 #include "ace/Service_Object.h"
 #include "ace/Signal.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Thread_Manager.h"
+
 #include <memory>
 #include "ace/os_include/os_netdb.h"
 #include "Logging_Handler.h"
@@ -34,7 +36,7 @@
 class AC_CLD_Acceptor
   : public ACE_Acceptor<AC_Input_Handler, ACE_SOCK_ACCEPTOR> {
 public:
-  AC_CLD_Acceptor (AC_Output_Handler *handler = nullptr)
+  explicit AC_CLD_Acceptor (AC_Output_Handler *handler = nullptr)
     : output_handler_ (handler), input_handler_ (handler) {}
 
 protected:
@@ -59,7 +61,7 @@ class AC_CLD_Connector
 public:
   using PARENT = ACE_Connector<AC_Output_Handler, ACE_SOCK_CONNECTOR>;
 
-  AC_CLD_Connector (AC_Output_Handler *handler = nullptr)
+  explicit AC_CLD_Connector (AC_Output_Handler *handler = nullptr)
     : handler_ (handler), ssl_ctx_ (nullptr), ssl_ (nullptr) {}
 
   // Destructor frees the SSL resources.
@@ -151,7 +153,11 @@ int AC_Output_Handler::open (void *connector) {
       == ACE_Message_Queue_Base::ACTIVATED) {
     msg_queue ()->high_water_mark (QUEUE_MAX);
     return activate (THR_SCOPE_SYSTEM);
-  } else return 0;
+  }
+  else
+  {
+    return 0;
+  }
 }
 
 int AC_Output_Handler::put (ACE_Message_Block *mb,
@@ -176,7 +182,7 @@ int AC_Output_Handler::handle_input (ACE_HANDLE h) {
 }
 
 int AC_Output_Handler::svc () {
-  ACE_Message_Block *chunk[ACE_IOV_MAX];
+  std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> chunk {};
   size_t message_index = 0;
   ACE_Time_Value time_of_last_send (ACE_OS::gettimeofday ());
   ACE_Time_Value timeout;
@@ -197,16 +203,23 @@ int AC_Output_Handler::svc () {
           break;
         }
         continue;
-      } else if (errno != EWOULDBLOCK) break;
+      }
+      else if (errno != EWOULDBLOCK)
+        {
+          break;
+        }
       else if (message_index == 0)
         {
           continue;
         }
     } else {
+      ACE_Message_Block_Unique_Ptr mblk_owner {mblk};
       if (mblk->size () == 0
           && mblk->msg_type () == ACE_Message_Block::MB_STOP)
-        { mblk->release (); break; }
-      chunk[message_index] = mblk;
+      {
+        break;
+      }
+      chunk[message_index].reset (mblk_owner.release ());
       ++message_index;
     }
     if (message_index >= ACE_IOV_MAX ||
@@ -228,38 +241,50 @@ int AC_Output_Handler::svc () {
   return 0;
 }
 
-int AC_Output_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
+int AC_Output_Handler::send (
+  std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk,
+  size_t &count) {
   iovec iov[ACE_IOV_MAX];
-  size_t iov_size;
+  size_t iov_size = 0;
   int result = 0;
 
-  for (iov_size = 0; iov_size < count; ++iov_size) {
+  for (; iov_size < count; ++iov_size) {
     iov[iov_size].iov_base = chunk[iov_size]->rd_ptr ();
     iov[iov_size].iov_len =
       ACE_Utils::truncate_cast<u_long> (chunk[iov_size]->length ());
   }
   while (peer ().sendv_n (iov, ACE_Utils::truncate_cast<int> (iov_size)) == -1)
+  {
     if (connector_->reconnect () == -1) {
       result = -1;
       break;
     }
-
-  while (iov_size > 0) {
-    chunk[--iov_size]->release (); chunk[iov_size] = nullptr;
   }
-  count = iov_size;
+
+  for (size_t i = 0; i < count; ++i)
+  {
+    chunk[i].reset ();
+  }
+  count = 0;
   return result;
 }
 
 int AC_Input_Handler::open (void *) {
   ACE_HANDLE const handle = peer ().get_handle ();
+#if !defined (ACE_WIN32)
+  if (handle < 0 || handle >= ACE_FD_SETSIZE)
+    {
+      errno = EINVAL;
+      return -1;
+    }
+#endif /* ! ACE_WIN32 */
+
   if (reactor ()->register_handler
         (handle, this, ACE_Event_Handler::READ_MASK) == -1)
   {
     return -1;
   }
-  connected_clients_.set_bit (handle);
-  return 0;
+  return connected_clients_.set_bit_checked (handle);
 }
 
 int AC_Input_Handler::close (u_long) {
@@ -267,7 +292,12 @@ int AC_Input_Handler::close (u_long) {
   ACE_NEW_RETURN
     (shutdown_message,
      ACE_Message_Block (0, ACE_Message_Block::MB_STOP), -1);
-  output_handler_->put (shutdown_message);
+  ACE_Message_Block_Unique_Ptr shutdown_owner {shutdown_message};
+  if (output_handler_->put (shutdown_message) == -1)
+  {
+    return -1;
+  }
+  shutdown_owner.release ();
 
   reactor ()->remove_handler
     (connected_clients_, ACE_Event_Handler::READ_MASK);
@@ -275,20 +305,16 @@ int AC_Input_Handler::close (u_long) {
 }
 
 int AC_Input_Handler::handle_input (ACE_HANDLE handle) {
-  ACE_Message_Block *mblk = nullptr;
+  ACE_Message_Block_Unique_Ptr mblk;
   Logging_Handler logging_handler (handle);
 
   if (logging_handler.recv_log_record (mblk) != -1)
     {
-      if (output_handler_->put (mblk->cont ()) != -1)
+      ACE_Message_Block * const payload = mblk->cont ();
+      if (output_handler_->put (payload) != -1)
         {
           mblk->cont (nullptr);
-          mblk->release ();
           return 0; // Success return.
-        }
-      else
-        {
-          mblk->release ();
         }
     }
 
@@ -297,7 +323,10 @@ int AC_Input_Handler::handle_input (ACE_HANDLE handle) {
 
 int AC_Input_Handler::handle_close (ACE_HANDLE handle,
                                     ACE_Reactor_Mask) {
-  connected_clients_.clr_bit (handle);
+  if (connected_clients_.clr_bit_checked (handle) == -1)
+    {
+      return -1;
+    }
   return ACE_OS::closesocket (handle);
 }
 
@@ -357,7 +386,10 @@ int AC_CLD_Connector::connect_svc_handler
      int reuse_addr, int flags, int perms) {
   if (PARENT::connect_svc_handler
       (svc_handler, remote_addr, timeout,
-       local_addr, reuse_addr, flags, perms) == -1) return -1;
+       local_addr, reuse_addr, flags, perms) == -1)
+  {
+    return -1;
+  }
   SSL_clear (ssl_);
 #if defined (ACE_WIN32)
   // ACE_WIN32 is the only platform where ACE_HANDLE is not an int.
@@ -370,7 +402,10 @@ int AC_CLD_Connector::connect_svc_handler
   SSL_set_verify (ssl_, SSL_VERIFY_PEER, nullptr);
 
   if (SSL_connect (ssl_) == -1
-      || SSL_shutdown (ssl_) == -1) return -1;
+      || SSL_shutdown (ssl_) == -1)
+  {
+    return -1;
+  }
   remote_addr_ = remote_addr;
   return 0;
 }
@@ -424,6 +459,7 @@ int AC_Client_Logging_Daemon::init
                        ACE_Get_Opt::ARG_REQUIRED);
 
   for (int c; (c = get_opt ()) != -1;)
+  {
     switch (c) {
     case 'p': // Client logging daemon acceptor port number.
       cld_port = static_cast<u_short> (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -436,6 +472,7 @@ int AC_Client_Logging_Daemon::init
         (sld_host, get_opt.opt_arg (), MAXHOSTNAMELEN);
       break;
     }
+  }
 
   ACE_INET_Addr cld_addr (cld_port);
   ACE_INET_Addr sld_addr (sld_port, sld_host);

@@ -17,9 +17,12 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Get_Opt.h"
+#include "ace/Barrier.h"
 #include "ace/Sched_Params.h"
 #include "ace/Singleton.h"
 #include "ace/Condition_Thread_Mutex.h"
+
+#include <memory>
 
 #include "tao/orbconf.h"
 
@@ -82,10 +85,6 @@ argv = force_argv;
 // A constant to avoid the utility thread blocking the machine and to
 // bound its  number of computations.
 
-ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-class ACE_Barrier;
-ACE_END_VERSIONED_NAMESPACE_DECL
-
 /**
  * @class Globals
  *
@@ -100,6 +99,11 @@ public:
 
   /// parse the arguments.
   int parse_args (int argc, ACE_TCHAR **argv);
+
+  Globals (Globals const &) = delete;
+  Globals (Globals &&) = delete;
+  Globals &operator= (Globals const &) = delete;
+  Globals &operator= (Globals &&) = delete;
 
   /**
    * Enables fifo scheduling.
@@ -121,10 +125,10 @@ public:
   ACE_TCHAR endpoint[BUFSIZ] {};
 
   /// file name to read/write the iors of the servants.
-  ACE_TCHAR *ior_file;
+  std::unique_ptr<ACE_TCHAR[]> ior_file {};
 
   /// number of objects per servant thread.
-  u_int num_of_objs;
+  u_int num_of_objs {2};
 
   ///  thread_per_rate test flag.
   u_int thread_per_rate {};
@@ -146,7 +150,7 @@ public:
 
   /// Barrier for the multiple servants to synchronize after binding to
   /// the orb.
-  ACE_Barrier *barrier_;
+  std::unique_ptr<ACE_Barrier> barrier_ {};
 };
 
 // Make the globals a Singleton.
@@ -166,8 +170,9 @@ using GLOBALS = ACE_Singleton<Globals, ACE_Null_Mutex>;
 class MT_Priority
 {
 public:
-  MT_Priority ();
-  virtual ~MT_Priority ();
+  MT_Priority () = default;
+
+  virtual ~MT_Priority () = default;
 
   /// Sets the priority of the high priority thread.
   virtual ACE_Sched_Priority get_high_priority ();

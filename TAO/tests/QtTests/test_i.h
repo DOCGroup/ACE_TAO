@@ -18,19 +18,10 @@
  */
 class LCD_Display_imp : public QObject,
                         public POA_LCD_Display
-
 {
-  /**
-   * = TITLE
-   *   LCD_Display implementation class
-   *
-   * = DESCRIPTION
-   *   Implements the LCD_Display interface in test.idl
-   *
-   */
   Q_OBJECT
 public:
-  LCD_Display_imp (CORBA::ORB_ptr);
+  explicit LCD_Display_imp (CORBA::ORB_ptr);
 
   void shutdown ();
 

@@ -11,6 +11,7 @@
 #include "tao/PI/PICurrent_Impl.h"
 #include "tao/PortableServer/Upcall_Command.h"
 #include "tao/PortableInterceptor.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -282,7 +283,6 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request (
                         exceptions,
                         nexceptions);
     }
-
 }
 
 void
@@ -515,7 +515,7 @@ TAO::ServerRequestInterceptor_Adapter_Impl::allocate_pi_current ()
   TAO::PICurrent_Impl *pi {};
   ACE_NEW_RETURN (pi,
                   TAO::PICurrent_Impl,
-                  pi);
+                  nullptr);
   return pi;
 }
 

@@ -37,6 +37,11 @@ public:
 
   ~TAO_Notify_Event_Map_T ();
 
+  TAO_Notify_Event_Map_T (TAO_Notify_Event_Map_T const &) = delete;
+  TAO_Notify_Event_Map_T (TAO_Notify_Event_Map_T &&) = delete;
+  TAO_Notify_Event_Map_T &operator= (TAO_Notify_Event_Map_T const &) = delete;
+  TAO_Notify_Event_Map_T &operator= (TAO_Notify_Event_Map_T &&) = delete;
+
   /// Init
   void init ();
 

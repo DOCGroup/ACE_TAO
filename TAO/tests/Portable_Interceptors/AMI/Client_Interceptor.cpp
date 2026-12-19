@@ -8,18 +8,13 @@
 #include "tao/OctetSeqC.h"
 
 #include "ace/Log_Msg.h"
+
 #include <cstring>
-#include "ace/OS_NS_string.h"
 
-unsigned long Echo_Client_Request_Interceptor::request_count = 0;
-unsigned long Echo_Client_Request_Interceptor::reply_count = 0;
-unsigned long Echo_Client_Request_Interceptor::other_count = 0;
-unsigned long Echo_Client_Request_Interceptor::exception_count = 0;
-
-Echo_Client_Request_Interceptor::
-Echo_Client_Request_Interceptor ()
-{
-}
+unsigned long Echo_Client_Request_Interceptor::request_count {};
+unsigned long Echo_Client_Request_Interceptor::reply_count {};
+unsigned long Echo_Client_Request_Interceptor::other_count {};
+unsigned long Echo_Client_Request_Interceptor::exception_count {};
 
 char *
 Echo_Client_Request_Interceptor::name ()
@@ -48,28 +43,26 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext sc {};
   sc.context_id = ::service_id;
 
-  CORBA::Octet *buf = CORBA::OctetSeq::allocbuf(magic_cookie_len);
-  std::memcpy(buf, magic_cookie, magic_cookie_len);
-  sc.context_data.replace (magic_cookie_len, magic_cookie_len, buf, 1);
+  CORBA::Octet *const buf = CORBA::OctetSeq::allocbuf (magic_cookie_len);
+  std::memcpy (buf, magic_cookie, magic_cookie_len);
+  sc.context_data.replace (magic_cookie_len, magic_cookie_len, buf, true);
 
   // Add this context to the service context list.
-  ri->add_request_service_context (sc,
-                                   0);
+  ri->add_request_service_context (sc, false);
 
   // Check that the request service context can be retrieved.
   IOP::ServiceContext_var rc =
     ri->get_request_service_context (::service_id);
 
   if (rc->context_data.length () != magic_cookie_len
-      || ACE_OS::memcmp(
-             magic_cookie, rc->context_data.get_buffer(),
-             magic_cookie_len) != 0
-      )
+      || std::memcmp (magic_cookie,
+                      rc->context_data.get_buffer (),
+                      magic_cookie_len) != 0)
     {
       throw CORBA::BAD_PARAM();
     }
 
-  Echo_Client_Request_Interceptor::request_count++;
+  ++Echo_Client_Request_Interceptor::request_count;
 }
 
 void
@@ -81,10 +74,9 @@ Echo_Client_Request_Interceptor::receive_reply (
     ri->get_request_service_context (::service_id);
 
   if (rc->context_data.length () != magic_cookie_len
-      || ACE_OS::memcmp(
-             magic_cookie, rc->context_data.get_buffer(),
-             magic_cookie_len) != 0
-      )
+      || std::memcmp (magic_cookie,
+                      rc->context_data.get_buffer (),
+                      magic_cookie_len) != 0)
     {
       throw CORBA::BAD_PARAM();
     }
@@ -101,20 +93,19 @@ Echo_Client_Request_Interceptor::receive_other (
     ri->get_request_service_context (::service_id);
 
   if (rc->context_data.length () != magic_cookie_len
-      || ACE_OS::memcmp(
-             magic_cookie, rc->context_data.get_buffer(),
-             magic_cookie_len) != 0
-      )
+      || std::memcmp (magic_cookie,
+                      rc->context_data.get_buffer (),
+                      magic_cookie_len) != 0)
     {
       throw CORBA::BAD_PARAM ();
     }
 
-  Echo_Client_Request_Interceptor::other_count++;
+  ++Echo_Client_Request_Interceptor::other_count;
 }
 
 void
 Echo_Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr)
 {
-  Echo_Client_Request_Interceptor::exception_count++;
+  ++Echo_Client_Request_Interceptor::exception_count;
 }

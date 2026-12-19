@@ -15,14 +15,10 @@ TAO_Security_Current::TAO_Security_Current (size_t tss_slot,
 {
 }
 
-TAO_Security_Current::~TAO_Security_Current ()
-{
-}
-
 Security::AttributeList *
 TAO_Security_Current::get_attributes (Security::AttributeTypeList const & attributes)
 {
-  TAO::Security::Current_Impl *impl = this->implementation ();
+  TAO::Security::Current_Impl * const impl = this->implementation ();
 
   // If the implementation pointer returned from TSS is zero, then
   // we're not in the middle of a request/upcall.  Throw an exception
@@ -38,7 +34,7 @@ TAO_Security_Current::get_attributes (Security::AttributeTypeList const & attrib
 SecurityLevel2::ReceivedCredentials_ptr
 TAO_Security_Current::received_credentials ()
 {
-  TAO::Security::Current_Impl *impl = this->implementation ();
+  TAO::Security::Current_Impl * const impl = this->implementation ();
 
   // If the implementation pointer returned from TSS is zero, then
   // we're not in the middle of a request/upcall.  Throw an exception
@@ -60,9 +56,9 @@ TAO_Security_Current::init ()
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv,
-                                            this->orb_id_.in ());
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc,
+                                                  argv,
+                                                  this->orb_id_.in ());
 
       this->orb_core_ = orb.in ()->orb_core ();
 

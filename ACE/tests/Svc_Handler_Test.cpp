@@ -8,11 +8,17 @@
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
+#include "ace/OS_NS_unistd.h"
 #include "ace/FILE_Connector.h"
 #include "ace/Null_Condition.h"
 #include "ace/Null_Mutex.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Synch_Traits.h"
+#include <cstring>
+#include <memory>
+#if defined (ACE_HAS_ALLOC_HOOKS)
+# include "ace/Malloc_Base.h"
+#endif
 
 using SVC_HANDLER = ACE_Buffered_Svc_Handler<ACE_FILE_IO, ACE_NULL_SYNCH>;
 
@@ -22,7 +28,7 @@ run_test (SVC_HANDLER &svc_handler,
 {
   // Create a whole slew of message blocks and pass them to the
   // <svc_handler>.
-  for (size_t i = 0; i < iterations; i++)
+  for (size_t i = 0; i < iterations; ++i)
     {
       ACE_Message_Block *mb {};
       ACE_NEW (mb,
@@ -132,7 +138,8 @@ run_main (int argc, ACE_TCHAR *argv[])
 
     ACE_FILE_Info info;
     file_io.get_info (info);
-    ACE_DEBUG ((LM_DEBUG, ACE_TEXT("file size = %d\n"), info.size_));
+    ACE_DEBUG ((LM_DEBUG, ACE_TEXT("file size = %q\n"),
+                static_cast<ACE_INT64> (info.size_)));
 
     for (ssize_t n_bytes; (n_bytes = file_io.recv (buf, ACE_MAXLOGMSGLEN)) > 0; )
       {
@@ -142,7 +149,67 @@ run_main (int argc, ACE_TCHAR *argv[])
 
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT("\n")));
 
+    if (info.size_ > 0)
+      {
+        if (ACE_OS::lseek (file_io.get_handle (), 0, SEEK_SET) == -1)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not rewind file\n")), 1);
+          }
+        iovec result {};
+        ssize_t const received = file_io.recvv (std::addressof (result));
+        bool const valid = received == info.size_
+          && result.iov_len == static_cast<size_t> (received)
+          && result.iov_base != nullptr
+          && (received < 6 || std::memcmp (result.iov_base, "hello ", 6) == 0);
+#if defined (ACE_HAS_ALLOC_HOOKS)
+        ACE_Allocator::instance ()->free (result.iov_base);
+#else
+        delete [] static_cast<char *> (result.iov_base);
+#endif
+        if (!valid)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Reading file into allocated buffer failed\n")), 1);
+          }
+        if (info.size_ > 6)
+          {
+            if (ACE_OS::lseek (file_io.get_handle (), 3, SEEK_SET) == -1)
+              {
+                ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not seek in file\n")), 1);
+              }
+            iovec remaining {};
+            ssize_t const read_remaining = file_io.recvv (std::addressof (remaining));
+            bool const remaining_valid = read_remaining == info.size_ - 3
+              && remaining.iov_len == static_cast<size_t> (read_remaining)
+              && remaining.iov_base != nullptr
+              && std::memcmp (remaining.iov_base, "lo ", 3) == 0;
+#if defined (ACE_HAS_ALLOC_HOOKS)
+            ACE_Allocator::instance ()->free (remaining.iov_base);
+#else
+            delete [] static_cast<char *> (remaining.iov_base);
+#endif
+            if (!remaining_valid)
+              {
+                ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Reading remaining file data failed\n")), 1);
+              }
+          }
+      }
+
     file_io.close ();
+
+    if (info.size_ > 0)
+      {
+        if (connector.connect (file_io, file, nullptr, ACE_Addr::sap_any, 0, O_WRONLY) == -1)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Could not reopen file for writing\n")), 1);
+          }
+        iovec result {};
+        ssize_t const received = file_io.recvv (std::addressof (result));
+        file_io.close ();
+        if (received != -1 || result.iov_base != nullptr || result.iov_len != 0)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Reading a write-only file unexpectedly succeeded\n")), 1);
+          }
+      }
 
     if (file_io.unlink () == -1)
       {

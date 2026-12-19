@@ -22,6 +22,9 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 
 #include "ace/Timer_Queuefwd.h"
 
+#include <string>
+#include <vector>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Object_Adapter;
@@ -65,7 +68,7 @@ public:
   /// Add a new codeset
   void add_translator (ACE_TCHAR const *name);
 
-  using iterator = ACE_Unbounded_Queue_Iterator<ACE_TCHAR*>;
+  using iterator = std::vector<std::basic_string<ACE_TCHAR>>::const_iterator;
 
   /// Iterate through the registered translators
   iterator translators ();
@@ -74,8 +77,9 @@ public:
   void apply_to (TAO_Codeset_Descriptor_Base *csd);
 
 private:
-  ACE_Unbounded_Queue<ACE_TCHAR*> translators_;
-  ACE_TCHAR* native_;
+  std::vector<std::basic_string<ACE_TCHAR>> translators_;
+  std::basic_string<ACE_TCHAR> native_;
+  bool native_set_;
 };
 
 /**
@@ -119,6 +123,7 @@ public:
    * @name Service Configurator Hooks
    */
   /// @{
+
   /// Dynamic linking hook
   int init (int argc, ACE_TCHAR *argv[]) override;
 
@@ -140,7 +145,6 @@ public:
   /// Modify and get the source for the CDR allocators
   int cdr_allocator_source ();
 
-  // = Resource Retrieval
   int use_locked_data_blocks () const override;
   ACE_Reactor *get_reactor () override;
   void reclaim_reactor (ACE_Reactor *) override;
@@ -203,10 +207,12 @@ protected:
   /// The type of data blocks that the ORB should use
   int use_locked_data_blocks_;
 
-  /// The number of the different types of Parsers.
+  /// Number of parser names in the owned array below.
   int parser_names_count_;
 
-  /// Array consisting of the names of the parsers
+  /// Owns the CORBA strings and pointer array returned through the legacy
+  /// get_parser_names(char **&) API. The array is allocated with ACE_NEW_RETURN
+  /// to preserve ACE allocator hooks; each string is freed with string_free.
   char **parser_names_;
 
   /// Index of the current element in the parser_names_ array

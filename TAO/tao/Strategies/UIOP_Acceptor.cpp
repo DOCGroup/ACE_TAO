@@ -13,8 +13,10 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
+
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -31,9 +33,9 @@ TAO_UIOP_Acceptor::~TAO_UIOP_Acceptor ()
   // strategies.
   this->close ();
 
-  delete this->creation_strategy_;
-  delete this->concurrency_strategy_;
-  delete this->accept_strategy_;
+  this->creation_strategy_.reset ();
+  this->concurrency_strategy_.reset ();
+  this->accept_strategy_.reset ();
 }
 
 int
@@ -120,7 +122,7 @@ TAO_UIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   TAO_UIOP_Profile *uiop_profile {};
 
   // First see if <mprofile> already contains a UIOP profile.
-  for (TAO_PHandle i = 0; i != mprofile.profile_count (); ++i)
+  for (TAO_PHandle i {}; i != mprofile.profile_count (); ++i)
     {
       pfile = mprofile.get_profile (i);
       if (pfile->tag () == TAO_TAG_UIOP_PROFILE)
@@ -159,7 +161,7 @@ TAO_UIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
     }
 }
 
-int
+bool
 TAO_UIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_UIOP_Endpoint const *endp =
@@ -168,14 +170,14 @@ TAO_UIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
     {
-      return 0;
+      return false;
     }
 
   // For UNIX Files this is relatively cheap.
   ACE_UNIX_Addr address;
   if (this->base_acceptor_.acceptor ().get_local_addr (address) == -1)
     {
-      return 0;
+      return false;
     }
 
   return endp->object_addr () == address;
@@ -267,17 +269,23 @@ int
 TAO_UIOP_Acceptor::open_i (char const *rendezvous,
                            ACE_Reactor *reactor)
 {
-  ACE_NEW_RETURN (this->creation_strategy_,
+  TAO_UIOP_CREATION_STRATEGY *creation_strategy {};
+  ACE_NEW_RETURN (creation_strategy,
                   TAO_UIOP_CREATION_STRATEGY (this->orb_core_),
                   -1);
+  this->creation_strategy_.reset (creation_strategy);
 
-  ACE_NEW_RETURN (this->concurrency_strategy_,
+  TAO_UIOP_CONCURRENCY_STRATEGY *concurrency_strategy {};
+  ACE_NEW_RETURN (concurrency_strategy,
                   TAO_UIOP_CONCURRENCY_STRATEGY (this->orb_core_),
                   -1);
+  this->concurrency_strategy_.reset (concurrency_strategy);
 
-  ACE_NEW_RETURN (this->accept_strategy_,
+  TAO_UIOP_ACCEPT_STRATEGY *accept_strategy {};
+  ACE_NEW_RETURN (accept_strategy,
                   TAO_UIOP_ACCEPT_STRATEGY (this->orb_core_),
                   -1);
+  this->accept_strategy_.reset (accept_strategy);
 
   ACE_UNIX_Addr addr;
 
@@ -285,9 +293,9 @@ TAO_UIOP_Acceptor::open_i (char const *rendezvous,
 
   if (this->base_acceptor_.open (addr,
                                  reactor,
-                                 this->creation_strategy_,
-                                 this->accept_strategy_,
-                                 this->concurrency_strategy_) == -1)
+                                 this->creation_strategy_.get (),
+                                 this->accept_strategy_.get (),
+                                 this->concurrency_strategy_.get ()) == -1)
     {
       // Don't unlink an existing rendezvous point since it may be in
       // use by another UIOP server/client.
@@ -310,9 +318,9 @@ TAO_UIOP_Acceptor::open_i (char const *rendezvous,
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "\nTAO (%P|%t) - UIOP_Acceptor::open_i - "
-                  "listening on: <%C>\n",
-                  addr.get_path_name ()));
+                "\nTAO (%P|%t) - UIOP_Acceptor::open_i - "
+                "listening on: <%C>\n",
+                addr.get_path_name ()));
     }
 
   // In the event that an accept() fails, we can examine the reason.  If
@@ -362,10 +370,10 @@ TAO_UIOP_Acceptor::rendezvous_point (ACE_UNIX_Addr &addr,
   if (length < std::strlen (rendezvous))
     {
       TAOLIB_DEBUG ((LM_WARNING,
-                  "TAO (%P|%t) - UIOP rendezvous point was truncated to <%s>\n"
-                  "since it was longer than %d characters long.\n",
-                  addr.get_path_name (),
-                  length));
+                "TAO (%P|%t) - UIOP rendezvous point was truncated to <%s>\n"
+                "since it was longer than %B characters long.\n",
+                addr.get_path_name (),
+                length));
     }
 }
 
@@ -408,15 +416,14 @@ TAO_UIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
   char *rendezvous {};
 
   // Get rendezvous_point
-  if (cdr.read_string (rendezvous) == 0)
+  int const read_result = cdr.read_string (rendezvous);
+  std::unique_ptr<char[]> const rendezvous_owner (rendezvous);
+  if (read_result == 0)
     {
       TAOLIB_ERROR ((LM_ERROR, "error decoding UIOP rendezvous_point"));
 
       return -1;
     }
-
-  // delete the rendezvous point. We don't do any processing.
-  delete [] rendezvous;
 
   // ... and object key.
   if ((cdr >> object_key) == 0)
@@ -431,7 +438,9 @@ int
 TAO_UIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    return 0;  // No options to parse.  Not a problem.
+    {
+      return 0;  // No options to parse.  Not a problem.
+    }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -450,11 +459,13 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
 
   // Only check for endpoints after the protocol specification and
   // before the object key.
-  for (size_t i = 0; i < len; ++i)
-    if (options[i] == option_delimiter)
-      {
-        ++option_count;
-      }
+  for (size_t i {}; i < len; ++i)
+    {
+      if (options[i] == option_delimiter)
+        {
+          ++option_count;
+        }
+    }
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
@@ -464,10 +475,10 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
   //    `option1=foo'
   //    `option2=bar'
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
 
-  for (CORBA::ULong j = 0; j < option_count; ++j)
+  for (CORBA::ULong j {}; j < option_count; ++j)
     {
       if (j < option_count - 1)
         {
@@ -486,7 +497,8 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
         }
       else if (end != ACE_CString::npos)
         {
-          ACE_CString const opt = options.substring (begin, end - begin);
+          ACE_CString const opt =
+            options.substring (begin, end - begin);
 
           ACE_CString::size_type const slot = opt.find ("=");
 
@@ -529,7 +541,9 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
             }
         }
       else
+      {
         break;  // No other options.
+      }
     }
   return 0;
 }

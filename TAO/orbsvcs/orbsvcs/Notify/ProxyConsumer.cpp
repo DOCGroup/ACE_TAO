@@ -6,7 +6,6 @@
 #endif /* __ACE_INLINE__ */
 
 #include "tao/debug.h"
-#include "ace/Atomic_Op.h"
 #include "orbsvcs/Notify/Supplier.h"
 #include "orbsvcs/Notify/AdminProperties.h"
 #include "orbsvcs/Notify/Property.h"
@@ -19,17 +18,17 @@
 #include "orbsvcs/Notify/EventChannel.h"
 #include "orbsvcs/Notify/Routing_Slip.h"
 
+#include <utility>
+
 //#define DEBUG_LEVEL 10
 #ifndef DEBUG_LEVEL
 # define DEBUG_LEVEL TAO_debug_level
 #endif //DEBUG_LEVEL
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_ProxyConsumer::TAO_Notify_ProxyConsumer ()
-  : supplier_admin_ (0)
-{
-}
+TAO_Notify_ProxyConsumer::TAO_Notify_ProxyConsumer () = default;
 
 TAO_Notify_ProxyConsumer::~TAO_Notify_ProxyConsumer () = default;
 
@@ -80,7 +79,7 @@ TAO_Notify_ProxyConsumer::connect (TAO_Notify_Supplier *supplier)
                         CORBA::INTERNAL ());
 
     // if supplier is set and reconnect not allowed we get out.
-    if (this->is_connected () && TAO_Notify_PROPERTIES::instance()->allow_reconnect() == false)
+    if (this->is_connected () && !TAO_Notify_PROPERTIES::instance()->allow_reconnect())
       {
         throw CosEventChannelAdmin::AlreadyConnected ();
       }
@@ -92,7 +91,7 @@ TAO_Notify_ProxyConsumer::connect (TAO_Notify_Supplier *supplier)
   }
 
   // Inform QoS values.
-  ACE_ASSERT (this->supplier_.get() != nullptr);
+  ACE_ASSERT (this->supplier_);
   this->supplier_->qos_changed (this->qos_properties_);
 
   TAO_Notify_EventTypeSeq removed;
@@ -107,7 +106,7 @@ TAO_Notify_ProxyConsumer::connect (TAO_Notify_Supplier *supplier)
 void
 TAO_Notify_ProxyConsumer::push_i (TAO_Notify_Event * event)
 {
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
 
   if (this->supports_reliable_events ())
     {
@@ -165,10 +164,9 @@ TAO_Notify_ProxyConsumer::shutdown ()
     return 1;
   }
 
-
   this->disconnect ();
 
-  if (this->supplier_.get() != nullptr)
+  if (this->supplier_)
   {
     this->supplier_->shutdown ();
   }
@@ -188,12 +186,14 @@ TAO_Notify_ProxyConsumer::destroy ()
 ACE_Time_Value
 TAO_Notify_ProxyConsumer::last_ping() const
 {
-  return this->last_ping_.value ();
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->last_ping_lock_, ACE_Time_Value::zero);
+  return this->last_ping_;
 }
 
 void
 TAO_Notify_ProxyConsumer::last_ping(ACE_Time_Value const& tv)
 {
+  ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->last_ping_lock_);
   this->last_ping_ = tv;
 }
 

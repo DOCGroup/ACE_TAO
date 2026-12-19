@@ -8,7 +8,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      MessageFactory *mf = new MessageFactory ();
+      CORBA::ValueFactoryBase_var mf = new MessageFactory ();
       CORBA::String_var const id = _tc_Message->id ();
 
       ACE_DEBUG ((LM_DEBUG, "Registering factory reference\n"));
@@ -17,12 +17,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Unregistering factory reference\n"));
       orb->unregister_value_factory (id.in ());
 
-      ACE_DEBUG ((LM_DEBUG, "Value factory destructor flag: %i\n", MessageFactory::destructorInvoked_));
+      ACE_DEBUG ((LM_DEBUG, "Value factory destructor flag: %i\n",
+                  MessageFactory::destructorInvoked_));
 
-      ACE_DEBUG ((LM_DEBUG, "Actively removing reference\n"));
-      mf->_remove_ref ();
+      ACE_DEBUG ((LM_DEBUG, "Releasing the local factory reference\n"));
+      mf = nullptr;
 
-      ACE_DEBUG ((LM_DEBUG, "Value factory destructor flag: %i\n", MessageFactory::destructorInvoked_));
+      ACE_DEBUG ((LM_DEBUG, "Value factory destructor flag: %i\n",
+                  MessageFactory::destructorInvoked_));
 
       ACE_DEBUG ((LM_DEBUG, "Shutting down / destroying ORB\n"));
       orb->shutdown (true);
@@ -30,12 +32,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (MessageFactory::destructorInvoked_ == 1)
         {
-          ACE_DEBUG ((LM_ERROR, "Test passed: value factory destructor was invoked as expected\n"));
+          ACE_DEBUG ((LM_ERROR,
+                      "Test passed: value factory destructor was invoked as expected\n"));
           return 0;
         }
       else
         {
-          ACE_DEBUG ((LM_ERROR, "Test failed: value factory destructor was not invoked\n"));
+          ACE_DEBUG ((LM_ERROR,
+                      "Test failed: value factory destructor was not invoked\n"));
           return 1;
         }
     }

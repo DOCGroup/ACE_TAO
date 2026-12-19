@@ -9,7 +9,7 @@
 void
 Callback_i::shutdown (CORBA::Boolean is_clean)
 {
-  if (is_clean == 0)
+  if (!is_clean)
     {
       ACE_DEBUG ((LM_DEBUG, "Performing catastrophic shutdown\n"));
 
@@ -40,7 +40,7 @@ Simple_Server_i::test_method (CORBA::Boolean do_callback,
 void
 Simple_Server_i::shutdown_now (CORBA::Boolean is_clean)
 {
-  if (is_clean == 0)
+  if (!is_clean)
     {
       ACE_DEBUG ((LM_DEBUG, "Performing catastrophic shutdown\n"));
       ACE_OS::abort();
@@ -65,8 +65,8 @@ Middle_i::test_method (CORBA::Boolean do_callback,
   int i {};
   for (; i != 10; ++i)
     {
-      this->server_->test_method (0,
-                                  0,
+      this->server_->test_method (false,
+                                  false,
                                   callback);
     }
 
@@ -76,8 +76,8 @@ Middle_i::test_method (CORBA::Boolean do_callback,
 
   for (; i != 10; ++i)
     {
-      this->server_->test_method (0,
-                                  0,
+      this->server_->test_method (false,
+                                  false,
                                   callback);
     }
 

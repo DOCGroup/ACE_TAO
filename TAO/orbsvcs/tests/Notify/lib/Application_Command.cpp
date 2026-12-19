@@ -6,11 +6,9 @@
 #include "Activation_Manager.h"
 #include "Driver_Base.h"
 #include "Priority_Mapping.h"
+#include <memory>
 
-TAO_Notify_Tests_Application_Command::TAO_Notify_Tests_Application_Command ()
-  : dump_samples_ (0)
-{
-}
+TAO_Notify_Tests_Application_Command::TAO_Notify_Tests_Application_Command () = default;
 
 TAO_Notify_Tests_Application_Command::~TAO_Notify_Tests_Application_Command () = default;
 
@@ -64,7 +62,7 @@ TAO_Notify_Tests_Application_Command::init (ACE_Arg_Shifter& arg_shifter)
 
           if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Samples")) == 0)
             {
-              this->dump_samples_ = 1;
+              this->dump_samples_ = true;
 
               arg_shifter.consume_arg ();
             }
@@ -98,9 +96,8 @@ TAO_Notify_Tests_Application_Command::handle_init ()
   /// Activate the root POA.
   poa_manager->activate ();
 
-  TAO_Notify_Tests_Priority_Mapping* mapping = new TAO_Notify_Tests_Priority_Mapping ();
-
-  LOOKUP_MANAGER->_register (mapping);
+  this->priority_mapping_ = std::make_unique<TAO_Notify_Tests_Priority_Mapping> ();
+  LOOKUP_MANAGER->_register (this->priority_mapping_.get ());
 }
 
 void
@@ -139,10 +136,6 @@ TAO_Notify_Tests_Application_Command::handle_dump_stats ()
 void
 TAO_Notify_Tests_Application_Command::handle_run ()
 {
-  // Run the Consumers
-
-
-  //= Run the Suppliers
   TAO_Notify_Tests_Activation_Manager* act_mgr {};
   LOOKUP_MANAGER->resolve (act_mgr);
 

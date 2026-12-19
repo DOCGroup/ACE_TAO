@@ -1,6 +1,4 @@
 #include "orbsvcs/Notify/EventType.h"
-#include <cstring>
-#include <memory>
 
 #include "ace/ACE.h"
 #include "orbsvcs/Log_Macros.h"
@@ -12,6 +10,9 @@
 
 #include "orbsvcs/Notify/Topology_Saver.h"
 
+#include <cstring>
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_EventType
@@ -21,8 +22,7 @@ TAO_Notify_EventType::special ()
 }
 
 TAO_Notify_EventType::TAO_Notify_EventType ()
-{
-}
+= default;
 
 void
 TAO_Notify_EventType::init_i (char const *domain_name, char const *type_name)
@@ -30,7 +30,7 @@ TAO_Notify_EventType::init_i (char const *domain_name, char const *type_name)
   this->event_type_.domain_name = domain_name;
   this->event_type_.type_name = type_name;
 
-  if (this->is_special () == 1)
+  if (this->is_special ())
     {
       this->event_type_.domain_name = CORBA::string_dup ("*");
       this->event_type_.type_name = CORBA::string_dup ("%ALL");
@@ -49,6 +49,8 @@ TAO_Notify_EventType::TAO_Notify_EventType (CosNotification::EventType const& ev
   this->init_i (event_type.domain_name.in (), event_type.type_name.in ());
 }
 
+TAO_Notify_EventType::TAO_Notify_EventType (TAO_Notify_EventType const& event_type) = default;
+
 TAO_Notify_EventType::~TAO_Notify_EventType () = default;
 
 void
@@ -64,8 +66,8 @@ TAO_Notify_EventType::recompute_hash ()
   // values or something, but fix this code!
   //
   char buffer[BUFSIZ];
-  ACE_OS::strcpy (buffer, this->event_type_.domain_name.in ());
-  ACE_OS::strcat (buffer, this->event_type_.type_name.in ());
+  std::strcpy (buffer, this->event_type_.domain_name.in ());
+  std::strcat (buffer, this->event_type_.type_name.in ());
 
   this->hash_value_ =  ACE::hash_pjw (buffer);
 }
@@ -119,7 +121,7 @@ void
 TAO_Notify_EventType::dump () const
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
-              "(%s,%s)",
+              "(%C,%C)",
               this->event_type_.domain_name.in (),
               this->event_type_.type_name.in ()));
 }

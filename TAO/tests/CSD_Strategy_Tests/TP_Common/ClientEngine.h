@@ -19,14 +19,15 @@ using ClientEngine_Handle = TAO_Intrusive_Ref_Count_Handle<ClientEngine>;
 class CSD_TP_Test_Export ClientEngine : public TAO_Intrusive_Ref_Count_Base<TAO_SYNCH_MUTEX>
 {
 public:
-  ClientEngine();
-  ~ClientEngine() override;
+  ClientEngine () = default;
+  ~ClientEngine () override;
   ClientEngine (ClientEngine const &) = delete;
   ClientEngine (ClientEngine &&) = delete;
   ClientEngine & operator= (ClientEngine const &) = delete;
   ClientEngine & operator= (ClientEngine &&) = delete;
 
   virtual bool execute() = 0;
+
 };
 
 #endif

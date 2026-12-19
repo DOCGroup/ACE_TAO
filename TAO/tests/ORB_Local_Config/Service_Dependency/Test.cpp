@@ -11,12 +11,10 @@
 
 #include "Service_Configuration_Per_ORB.h"
 
-// Return the name of the service configuration file, based on the current ACE
-// support for wide characters and unicode
-/// Borrowing this from the $ACE_ROOT/test/Service_Config_Test
-/// The various config files have the same effect of loading 5
-/// new service objects.
+#include <memory>
 
+/// Returns the service configuration filename for the current character
+/// encoding. The files all load the same five service objects.
 ACE_TCHAR const *
 file_Service_Config_Test ()
 {
@@ -58,33 +56,38 @@ testOpenDynamicServices (int, ACE_TCHAR *[])
 
   ACE_ARGV new_argv;
 
-  // Process the Service Configurator directives in this test's
-  if (false == (new_argv.add (ACE_TEXT ("bogus")) != -1
-                && new_argv.add (ACE_TEXT ("-f")) != -1
-                && new_argv.add (file_Service_Config_Test ()) != -1))
+  // Build the Service Configurator argument list for this test.
+  if (new_argv.add (ACE_TEXT ("bogus")) == -1
+      || new_argv.add (ACE_TEXT ("-f")) == -1
+      || new_argv.add (file_Service_Config_Test ()) == -1)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error: Failed to build an argv\n")));
       return -1;
     }
 
-  // We need this scope to make sure that the destructor for the
-  // <ACE_Service_Config> gets called.
-  ACE_Service_Gestalt_Test daemon(10);
+  // The service-config guard keeps an intrusive reference to the current
+  // gestalt, so it must be heap-allocated and owned by an intrusive pointer.
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const daemon {
+    new ACE_Service_Gestalt_Test (10)
+  };
 
-  if (daemon.open (new_argv.argc (),
-                   new_argv.argv ()) == -1 && errno == ENOENT)
+  if (daemon->open (new_argv.argc (),
+                    new_argv.argv ()) == -1)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error: Unable to open service config\n")));
       return -1;
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              "\tdaemon.services_count () -> %d\n",
-              daemon.services_count ()));
+              "\tdaemon.services_count () -> %B\n",
+              daemon->services_count ()));
 
-  if (5 != daemon.services_count ())
+  if (daemon->services_count () != 5)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error: Expected %d service, but found %d instead\n"), 5, daemon.services_count ()));
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("Error: Expected %d service, but found %B instead\n"),
+                  5,
+                  daemon->services_count ()));
       return -1;
     }
 
@@ -102,9 +105,13 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
   ACE_TRACE ("testORBInitializer_Registry");
 
   // for global service registrations
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> glob (new ACE_Service_Gestalt_Test ());
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const glob {
+    new ACE_Service_Gestalt_Test ()
+  };
 
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> one (new ACE_Service_Gestalt_Test (10));
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const one {
+    new ACE_Service_Gestalt_Test (10)
+  };
 
   size_t const glob_size = glob->services_count ();
   size_t const loca_size = one->services_count ();
@@ -122,9 +129,9 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
     ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (one.get (), "ORBInitializer_Registry");
 
 #if defined (TAO_AS_STATIC_LIBS)
-  if ((oir == 0))
+  if (oir == nullptr)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected to find staticaly linked ORBInitializer_Registry\n")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected to find statically linked ORBInitializer_Registry\n")));
       return -1;
     }
 #else
@@ -134,19 +141,24 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
       return -1;
     }
 #endif
-
 #if !defined (TAO_AS_STATIC_LIBS)
       // In case we build shared, try to load the PI Client library, in a
       // static build we just can't do this, so don't try it, lower layers
       // output an error then.
   if (oir == nullptr)
     {
-      one->process_directive (
+      int const result = one->process_directive (
         ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("ORBInitializer_Registry",
-                                      "TAO_PI",
-                                      TAO_VERSION,
-                                      "_make_ORBInitializer_Registry",
-                                      ""));
+                                                 "TAO_PI",
+                                                 TAO_VERSION,
+                                                 "_make_ORBInitializer_Registry",
+                                                 ""));
+      if (result != 0)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("Failed to load ORBInitializer_Registry\n")),
+                          -1);
+      }
       oir =
         ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
         (one.get (), "ORBInitializer_Registry");
@@ -161,9 +173,9 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
   if (glob_size != glob->services_count ())
     {
       ACE_ERROR ((LM_ERROR,
-              "Expected %d local static service registrations, found %d\n",
-              glob_size,
-              glob->services_count ()));
+                  "Expected %B local static service registrations, found %B\n",
+                  glob_size,
+                  glob->services_count ()));
       return -1;
     }
 
@@ -185,17 +197,16 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               " on ORBInitializer_Registry ...\n"));
 
   // Try to instantiate the dynamic service from the global repository ...
-  TAO::ORBInitializer_Registry_Adapter* oir1 =
-    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
-      ("ORBInitializer_Registry");
+  TAO::ORBInitializer_Registry_Adapter * const oir1 =
+    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (
+      "ORBInitializer_Registry");
 
-
-// Right! It should not have been global.
+  // Right! It should not have been global.
   if (oir1 != nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Unexpected to find ORBInitializer_Registry\n")),
-                     -1);
+                       ACE_TEXT ("Unexpected to find ORBInitializer_Registry\n")),
+                      -1);
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -203,20 +214,20 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               " on ORBInitializer_Registry ...\n"));
 
   // Try to instantiate the dynamic service from the local repository ...
-  TAO::ORBInitializer_Registry_Adapter* oir2 =
-    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
-    (one.get (), "ORBInitializer_Registry");
+  TAO::ORBInitializer_Registry_Adapter * const oir2 =
+    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (
+      one.get (), "ORBInitializer_Registry");
 
   // Right! That's local.
   if (oir2 == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Expected to find ORBInitializer_Registry locally\n")),
-                     -1);
+                       ACE_TEXT ("Expected to find ORBInitializer_Registry locally\n")),
+                      -1);
   }
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) Explicitely initialize ORBInitializer_Registry"
+              "(%P|%t) Explicitly initialize ORBInitializer_Registry"
               " (although Dynamic_Service already did it) ...\n"));
 
   // ... initialize, but note that without the guard there is nothing to tell
@@ -225,7 +236,12 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
   // be in memory, which may not be mapped by finalization time!
   {
     ACE_Service_Config_Guard guard (one.get ());
-    oir2->init (0,nullptr);
+    if (oir2->init (0, nullptr) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Failed to initialize ORBInitializer_Registry\n")),
+                        -1);
+    }
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -233,34 +249,38 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               "dependent static service (CodecFactory_Loader) ...\n"));
 
   // ... and also one of the dependent static services
-  if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
-      (one.get (), "CodecFactory_Loader"))
+  if (ACE_Dynamic_Service<ACE_Service_Object>::instance
+      (one.get (), "CodecFactory_Loader") == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Error: Expected to find CodecFactory_Loader locally\n")),
-                     -1);
+                       ACE_TEXT ("Error: Expected to find CodecFactory_Loader locally\n")),
+                      -1);
   }
 
-
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) Explicitely dynamic_service PolicyFactory_Loader"
+              "(%P|%t) Explicitly dynamic_service PolicyFactory_Loader"
               " (although ORBInitializer_Registry already did it) ...\n"));
 
-  one->process_directive
-    (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE("PolicyFactory_Loader",
-                                   "TAO_PI",
-                                   TAO_VERSION,
-                                   "_make_TAO_PolicyFactory_Loader",
-                                   ""));
-
-
-  if (0 == ACE_Dynamic_Service <ACE_Service_Object>::instance
-      (one.get (), "PolicyFactory_Loader"))
+  int const policy_factory_result = one->process_directive (
+    ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("PolicyFactory_Loader",
+                                             "TAO_PI",
+                                             TAO_VERSION,
+                                             "_make_TAO_PolicyFactory_Loader",
+                                             ""));
+  if (policy_factory_result != 0)
+  {
     ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Error: Expected to find PolicyFactory_Loader locally\n")),
-                     -1);
+                       ACE_TEXT ("Failed to load PolicyFactory_Loader\n")),
+                      -1);
+  }
 
-
+  if (ACE_Dynamic_Service<ACE_Service_Object>::instance
+      (one.get (), "PolicyFactory_Loader") == nullptr)
+  {
+    ACE_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("Error: Expected to find PolicyFactory_Loader locally\n")),
+                      -1);
+  }
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) We're done testing.\n"));
   return 0;
@@ -273,43 +293,50 @@ testServiceDependency (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testServiceDependency");
 
-  ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_DLL) == %d\n", sizeof (ACE_DLL)));
-  ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_Dynamic_Service_Dependency) == %d\n",
+  ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_DLL) == %B\n", sizeof (ACE_DLL)));
+  ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_Dynamic_Service_Dependency) == %B\n",
               sizeof (ACE_Dynamic_Service_Dependency)));
 
-  TAO_Codeset_Manager *codeset_manager = 0;
-  ACE_Dynamic_Service_Dependency *pdep = 0;
+  std::unique_ptr<TAO_Codeset_Manager> codeset_manager {};
+  std::unique_ptr<ACE_Dynamic_Service_Dependency> dependency {};
 
   {
     // Start a block to limit the lifespan of a gestalt
-    ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> one (new ACE_Service_Gestalt_Test (10));
+    ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const one {
+      new ACE_Service_Gestalt_Test (10)
+    };
 
-    int const result = one->process_directive
-      (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE("TAO_Codeset",
-                                     "TAO_Codeset",
-                                     TAO_VERSION,
-                                     "_make_TAO_Codeset_Manager_Factory",
-                                     ""));
+    int const result = one->process_directive (
+      ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("TAO_Codeset",
+                                               "TAO_Codeset",
+                                               TAO_VERSION,
+                                               "_make_TAO_Codeset_Manager_Factory",
+                                               ""));
     if (result != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        ACE_TEXT ("Expected to register TAO_Codeset successfuly\n")),
-                       -1);
+                         ACE_TEXT ("Expected to register TAO_Codeset successfuly\n")),
+                        -1);
     }
 
     TAO_Codeset_Manager_Factory_Base * const factory =
-      ACE_Dynamic_Service<TAO_Codeset_Manager_Factory_Base>::instance
-      (one.get (), "TAO_Codeset");
+      ACE_Dynamic_Service<TAO_Codeset_Manager_Factory_Base>::instance (
+        one.get (), "TAO_Codeset");
 
     if (factory == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        ACE_TEXT ("Expected to obtain an instance successfuly\n")),
-                       -1);
+                         ACE_TEXT ("Expected to obtain an instance successfuly\n")),
+                        -1);
     }
 
-    codeset_manager = factory->create ();
-    if (codeset_manager == 0)
+    codeset_manager.reset (factory->create ());
+    if (!codeset_manager)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Factory failed to create the codeset manager\n")),
+                        -1);
+    }
 
     ACE_DEBUG ((LM_DEBUG, "Creating dependency ...\n"));
 
@@ -318,7 +345,8 @@ testServiceDependency (int, ACE_TCHAR *[])
     // Stating that a thing depends on that dynamic service. Why?
     // Read on ...
 
-    pdep = new ACE_Dynamic_Service_Dependency (one.get (), ACE_TEXT ("TAO_Codeset"));
+    dependency = std::make_unique<ACE_Dynamic_Service_Dependency> (
+      one.get (), ACE_TEXT ("TAO_Codeset"));
 
     // This would ordinarily cause the dynamic services to get
     // unloaded and their DLL's unmapped ...
@@ -327,11 +355,11 @@ testServiceDependency (int, ACE_TCHAR *[])
   // ... therefore the following code would crash miserably because it
   // needs the ~TAO_Codeset_Manager()'s code, which is in the
   // (unlodaed) DLL's text segment ...
-  delete codeset_manager;
+  codeset_manager.reset ();
 
   // ... unless of course we used the magic dependency statement,
   // above - [1]
-  delete pdep;
+  dependency.reset ();
 
   return 0;
 }
@@ -339,8 +367,11 @@ testServiceDependency (int, ACE_TCHAR *[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  return
-    testServiceDependency (argc, argv)
-    && testOpenDynamicServices (argc, argv)
-    && testORBInitializer_Registry(argc, argv);
+  if (testServiceDependency (argc, argv) != 0
+      || testOpenDynamicServices (argc, argv) != 0)
+  {
+    return -1;
+  }
+
+  return testORBInitializer_Registry (argc, argv);
 }

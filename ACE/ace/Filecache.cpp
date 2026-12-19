@@ -8,7 +8,9 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Truncate.h"
+
 #include <memory>
+#include <iterator>
 
 #if defined (ACE_WIN32)
 // Specifies no sharing flags.
@@ -41,26 +43,13 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // static data members
-ACE_Filecache *ACE_Filecache::cvf_ = nullptr;
+ACE_Filecache *ACE_Filecache::cvf_ {};
 
-void
-ACE_Filecache_Handle::init ()
-{
-  this->file_ = nullptr;
-  this->handle_ = ACE_INVALID_HANDLE;
-}
-
-ACE_Filecache_Handle::ACE_Filecache_Handle ()
-  : file_ (nullptr), handle_ (0)
-{
-  this->init ();
-}
+ACE_Filecache_Handle::ACE_Filecache_Handle () = default;
 
 ACE_Filecache_Handle::ACE_Filecache_Handle (ACE_TCHAR const *filename,
                                             ACE_Filecache_Flag mapit)
-  : file_ (nullptr), handle_ (0)
 {
-  this->init ();
   // Fetch the file from the Virtual_Filesystem let the
   // Virtual_Filesystem do the work of cache coherency.
 
@@ -72,10 +61,7 @@ ACE_Filecache_Handle::ACE_Filecache_Handle (ACE_TCHAR const *filename,
 ACE_Filecache_Handle::ACE_Filecache_Handle (ACE_TCHAR const *filename,
                                             int size,
                                             ACE_Filecache_Flag )
-  : file_ (nullptr), handle_ (0)
 {
-  this->init ();
-
   if (size == 0)
     {
       ACE_Filecache::instance ()->remove (filename);
@@ -95,8 +81,10 @@ ACE_Filecache_Handle::ACE_Filecache_Handle (ACE_TCHAR const *filename,
 ACE_Filecache_Handle::~ACE_Filecache_Handle ()
 {
   if (this->handle_ != ACE_INVALID_HANDLE)
-    // this was dup ()'d
-    ACE_OS::close (this->handle_);
+    {
+      // this was dup ()'d
+      ACE_OS::close (this->handle_);
+    }
 
   ACE_Filecache::instance ()->finish (this->file_);
 }
@@ -126,8 +114,8 @@ ACE_Filecache_Handle::error () const
     {
       return -1;
     }
-  else
-    return this->file_->error ();
+
+  return this->file_->error ();
 }
 
 ACE_OFF_T
@@ -137,16 +125,20 @@ ACE_Filecache_Handle::size () const
     {
       return -1;
     }
-  else
-    return this->file_->size ();
+
+  return this->file_->size ();
 }
 
 // ACE_Filecache_Hash
 
-#define ACE_Filecache_Hash \
-        ACE_Hash_Map_Manager_Ex<ACE_TCHAR const *, ACE_Filecache_Object *, ACE_Hash<ACE_TCHAR const *>, ACE_Equal_To<ACE_TCHAR const *>, ACE_Null_Mutex>
-#define ACE_Filecache_Hash_Entry \
-        ACE_Hash_Map_Entry<ACE_TCHAR const *, ACE_Filecache_Object *>
+using ACE_Filecache_Hash =
+  ACE_Hash_Map_Manager_Ex<ACE_TCHAR const *,
+                          ACE_Filecache_Object *,
+                          ACE_Hash<ACE_TCHAR const *>,
+                          ACE_Equal_To<ACE_TCHAR const *>,
+                          ACE_Null_Mutex>;
+using ACE_Filecache_Hash_Entry =
+  ACE_Hash_Map_Entry<ACE_TCHAR const *, ACE_Filecache_Object *>;
 
 template <>
 ACE_Filecache_Hash_Entry::ACE_Hash_Map_Entry (
@@ -177,9 +169,9 @@ template <>
 ACE_Filecache_Hash_Entry::~ACE_Hash_Map_Entry ()
 {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free ((void *) ext_id_);
+  ACE_Allocator::instance()->free (const_cast<ACE_TCHAR *> (ext_id_));
 #else
-  ACE_OS::free ((void *) ext_id_);
+  ACE_OS::free (const_cast<ACE_TCHAR *> (ext_id_));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
@@ -201,11 +193,6 @@ ACE_Filecache_Hash::equal (ACE_TCHAR const *const &id1,
   return ACE_OS::strcmp (id1, id2) == 0;
 }
 
-#undef ACE_Filecache_Hash
-#undef ACE_Filecache_Hash_Entry
-
-
-// -------------
 // ACE_Filecache
 
 ACE_Filecache *
@@ -223,9 +210,7 @@ ACE_Filecache::instance ()
       // make sure that it is safe to return if allocation fails.
       if (ACE_Filecache::cvf_ == nullptr)
         {
-          ACE_NEW_RETURN (ACE_Filecache::cvf_,
-                          ACE_Filecache,
-                          nullptr);
+          ACE_NEW_RETURN (ACE_Filecache::cvf_, ACE_Filecache, nullptr);
         }
     }
 
@@ -313,12 +298,22 @@ ACE_Filecache::update_i (ACE_TCHAR const *filename,
 int
 ACE_Filecache::find (ACE_TCHAR const *filename)
 {
+  if (filename == nullptr || ACE_OS::strlen (filename) > MAXPATHLEN)
+    {
+      return -1;
+    }
+
   return this->hash_.find (filename);
 }
 
 ACE_Filecache_Object *
 ACE_Filecache::remove (ACE_TCHAR const *filename)
 {
+  if (filename == nullptr || ACE_OS::strlen (filename) > MAXPATHLEN)
+    {
+      return nullptr;
+    }
+
   ACE_Filecache_Object *handle {};
 
   ACE_OFF_T const loc = ACE::hash_pjw (filename) % this->size_;
@@ -341,6 +336,11 @@ ACE_Filecache::remove (ACE_TCHAR const *filename)
 ACE_Filecache_Object *
 ACE_Filecache::fetch (ACE_TCHAR const *filename, int mapit)
 {
+  if (filename == nullptr || ACE_OS::strlen (filename) > MAXPATHLEN)
+    {
+      return nullptr;
+    }
+
   ACE_Filecache_Object *handle {};
 
   ACE_OFF_T const loc = ACE::hash_pjw (filename) % this->size_;
@@ -393,6 +393,11 @@ ACE_Filecache::fetch (ACE_TCHAR const *filename, int mapit)
 ACE_Filecache_Object *
 ACE_Filecache::create (ACE_TCHAR const *filename, int size)
 {
+  if (filename == nullptr || ACE_OS::strlen (filename) > MAXPATHLEN)
+    {
+      return nullptr;
+    }
+
   ACE_Filecache_Object *handle {};
 
   ACE_OFF_T const loc = ACE::hash_pjw (filename) % this->size_;
@@ -417,15 +422,14 @@ ACE_Filecache::finish (ACE_Filecache_Object *&file)
   ACE_OFF_T const loc = ACE::hash_pjw (file->filename_) % this->size_;
   ACE_SYNCH_RW_MUTEX &hashlock = this->hash_lock_[loc];
 
-  if (file != nullptr)
-    switch (file->action_)
+  switch (file->action_)
+    {
+    case ACE_Filecache_Object::ACE_WRITING:
       {
-      case ACE_Filecache_Object::ACE_WRITING:
-        {
-          ACE_WRITE_GUARD_RETURN (ACE_SYNCH_RW_MUTEX,
-                                  ace_mon,
-                                  hashlock,
-                                  nullptr);
+        ACE_WRITE_GUARD_RETURN (ACE_SYNCH_RW_MUTEX,
+                                ace_mon,
+                                hashlock,
+                                nullptr);
 
         file->release ();
 
@@ -433,10 +437,10 @@ ACE_Filecache::finish (ACE_Filecache_Object *&file)
 #if 0
         int result = this->hash_.bind (file->filename (), file);
 
-          if (result == 0)
-            {
-              file->acquire ();
-            }
+        if (result == 0)
+          {
+            file->acquire ();
+          }
 #else
         // Last one using a stale file is resposible for deleting it.
         if (file->stale_)
@@ -474,55 +478,26 @@ ACE_Filecache::finish (ACE_Filecache_Object *&file)
   return file;
 }
 
-void
-ACE_Filecache_Object::init ()
-{
-  this->filename_[0] = '\0';
-  this->handle_ = ACE_INVALID_HANDLE;
-  this->error_ = ACE_SUCCESS;
-  this->tempname_ = nullptr;
-  this->size_ = 0;
-
-  ACE_OS::memset (&(this->stat_), 0, sizeof (this->stat_));
-}
-
-ACE_Filecache_Object::ACE_Filecache_Object ()
-  : tempname_ (nullptr),
-    mmap_ (),
-    handle_ (0),
-    // stat_ (),
-    size_ (0),
-    action_ (0),
-    error_ (0),
-    stale_ (0),
-    // sa_ (),
-    junklock_ (),
-    lock_ (junklock_)
-{
-  this->init ();
-}
+ACE_Filecache_Object::ACE_Filecache_Object () = default;
 
 ACE_Filecache_Object::ACE_Filecache_Object (ACE_TCHAR const *filename,
                                             ACE_SYNCH_RW_MUTEX &lock,
                                             LPSECURITY_ATTRIBUTES sa,
                                             int mapit)
-  : tempname_ (nullptr),
-    mmap_ (),
-    handle_ (0),
-    // stat_ (),
-    size_ (0),
-    action_ (0),
-    error_ (0),
-    stale_ (0),
-    sa_ (sa),
-    junklock_ (),
+  : sa_ (sa),
     lock_ (lock)
 {
-  this->init ();
-
-  // ASSERT strlen(filename) < sizeof (this->filename_)
-  ACE_OS::strcpy (this->filename_, filename);
   this->action_ = ACE_Filecache_Object::ACE_READING;
+  if (filename == nullptr
+      || ACE_OS::strlen (filename)
+         >= std::size (this->filename_))
+    {
+      this->error_i (ACE_Filecache_Object::ACE_ACCESS_FAILED,
+                     ACE_TEXT ("ACE_Filecache_Object::ctor: invalid filename"));
+      return;
+    }
+
+  ACE_OS::strcpy (this->filename_, filename);
   // place ourselves into the READING state
 
   // Can we access the file?
@@ -574,15 +549,21 @@ ACE_Filecache_Object::ACE_Filecache_Object (ACE_TCHAR const *filename,
                                             ACE_OFF_T size,
                                             ACE_SYNCH_RW_MUTEX &lock,
                                             LPSECURITY_ATTRIBUTES sa)
-  : stale_ (0),
-    sa_ (sa),
+  : sa_ (sa),
     lock_ (lock)
 {
-  this->init ();
-
   this->size_ = size;
-  ACE_OS::strcpy (this->filename_, filename);
   this->action_ = ACE_Filecache_Object::ACE_WRITING;
+  if (filename == nullptr
+      || ACE_OS::strlen (filename)
+         >= std::size (this->filename_))
+    {
+      this->error_i (ACE_Filecache_Object::ACE_ACCESS_FAILED,
+                     ACE_TEXT ("ACE_Filecache_Object::ctor: invalid filename"));
+      return;
+    }
+
+  ACE_OS::strcpy (this->filename_, filename);
 
   // Can we access the file?
   if (ACE_OS::access (this->filename_, R_OK|W_OK) == -1

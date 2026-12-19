@@ -3,20 +3,17 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/ORB_Constants.h"
 
-Server_ORBInitializer::Server_ORBInitializer ()
-{
-}
-
 void
 Server_ORBInitializer::pre_init (
     PortableInterceptor::ORBInitInfo_ptr orbinitinfo)
 {
-  POA_TestModule::test* test {};
+  POA_TestModule::test *test {};
   ACE_NEW (test,
            test_i);
+  // Transfer ownership of the servant to the CORBA var.
   PortableServer::ServantBase_var safe (test);
 
-  CORBA::Object_var object = test->_this ();
+  CORBA::Object_var const object (test->_this ());
 
   orbinitinfo->register_initial_reference ("MyService",
                                            object.in ());

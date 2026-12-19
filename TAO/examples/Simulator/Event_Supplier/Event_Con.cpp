@@ -26,8 +26,9 @@
 #include "ace/streams.h"
 
 #include "ace/os_include/os_limits.h"
+#include <memory>
 
-static const char usage [] =
+constexpr char usage [] =
 "[-? |\n"
 "            [-c <consumers> [4]]\n"
 "            [-d directly connect all consumers/suppliers\n"
@@ -38,9 +39,6 @@ static const char usage [] =
 
 static int received {};
 
-Demo_Consumer::Demo_Consumer ()
-{
-}
 
 int
 Demo_Consumer::open_consumer (RtecEventChannelAdmin::EventChannel_ptr ec,
@@ -314,10 +312,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create consumer.
 
-      Demo_Consumer *demo_consumer = 0;
-      ACE_NEW_RETURN (demo_consumer,
-                      Demo_Consumer (),
-                      -1);
+      std::unique_ptr<Demo_Consumer> demo_consumer =
+        std::make_unique<Demo_Consumer> ();
 
       if (demo_consumer->open_consumer (ec.in (),
                                         "demo_consumer") == -1)
@@ -330,8 +326,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Run the ORB
 
       orb->run ();
-
-      delete demo_consumer;
 
       root_poa->destroy (true, true);
     }

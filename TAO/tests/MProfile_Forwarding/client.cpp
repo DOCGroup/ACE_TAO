@@ -3,19 +3,22 @@
 #include "ace/OS_NS_unistd.h"
 #include "testC.h"
 
-const ACE_TCHAR *ior_input_file = 0;
+struct Client_Options
+{
+  ACE_TString ior_input_file;
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'o':
-        ior_input_file = get_opts.opt_arg ();
+        options.ior_input_file = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -31,23 +34,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-run_test (Simple_Server_ptr server);
+run_test (Simple_Server_ptr const server);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      Client_Options options;
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) == -1)
+      if (parse_args (argc, argv, options) == -1)
       {
         return -1;
       }
 
-      CORBA::Object_var objref =
-        orb->string_to_object (ior_input_file);
+      CORBA::Object_var const objref =
+        orb->string_to_object (options.ior_input_file.c_str ());
 
       if (objref.in () == nullptr)
         {
@@ -56,7 +59,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              -1);
         }
 
-      Simple_Server_var const server = Simple_Server::_narrow (objref.in ());
+      Simple_Server_var const server =
+        Simple_Server::_narrow (objref.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -75,9 +79,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-void run_test (Simple_Server_ptr server)
+void run_test (Simple_Server_ptr const server)
 {
-  for (int loop = 0; loop < 10; loop++)
+  for (int loop {}; loop < 10; ++loop)
     {
       try
         {

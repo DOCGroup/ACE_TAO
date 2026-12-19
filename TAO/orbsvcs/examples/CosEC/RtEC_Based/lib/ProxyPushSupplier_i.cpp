@@ -20,7 +20,8 @@ class TAO_CosEC_PushConsumerWrapper :
   public POA_RtecEventComm::PushConsumer
 {
 public:
-  TAO_CosEC_PushConsumerWrapper (CosEventComm::PushConsumer_ptr consumer);
+  explicit TAO_CosEC_PushConsumerWrapper (CosEventComm::PushConsumer_ptr consumer);
+
   ~TAO_CosEC_PushConsumerWrapper () override = default;
   TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper const &) = delete;
   TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper &&) = delete;
@@ -31,7 +32,6 @@ public:
 
   /// Disconnects the consumer from the event channel.
   void disconnect_push_consumer () override;
-  // Disconnects the consumer from the event channel.
 
 private:
   /// The Cos PushConsumer being proxied.
@@ -72,10 +72,10 @@ TAO_CosEC_PushConsumerWrapper::disconnect_push_consumer ()
   // Deactivate the supplier proxy.
   this->consumer_->disconnect_push_consumer ();
 
-  PortableServer::POA_var poa =
+  PortableServer::POA_var const poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
+  PortableServer::ObjectId_var const id =
     poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
@@ -88,8 +88,7 @@ TAO_CosEC_ProxyPushSupplier_i::TAO_CosEC_ProxyPushSupplier_i
   (RtecEventChannelAdmin::ConsumerQOS const &qos,
    RtecEventChannelAdmin::ProxyPushSupplier_ptr pps)
   : qos_ (qos),
-    pps_ (RtecEventChannelAdmin::ProxyPushSupplier::_duplicate (pps)),
-    wrapper_ (0)
+    pps_ (RtecEventChannelAdmin::ProxyPushSupplier::_duplicate (pps))
 {
 }
 
@@ -99,10 +98,10 @@ TAO_CosEC_ProxyPushSupplier_i::disconnect_push_supplier ()
   this->pps_->disconnect_push_supplier ();
 
   // Deactivate the supplier proxy
-  PortableServer::POA_var poa =
+  PortableServer::POA_var const poa =
     this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
+  PortableServer::ObjectId_var const id =
     poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
@@ -119,7 +118,7 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
     throw CosEventChannelAdmin::AlreadyConnected ();
   }
 
-  if (push_consumer == CosEventComm::PushConsumer::_nil())
+  if (push_consumer == CosEventComm::PushConsumer::_nil ())
   {
     throw CORBA::BAD_PARAM ();
   }
@@ -132,7 +131,7 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
   std::unique_ptr<TAO_CosEC_PushConsumerWrapper> auto_wrapper (wrapper);
 
   // @@ This code is not exception safe.
-  RtecEventComm::PushConsumer_ptr  rtecpushconsumer =
+  RtecEventComm::PushConsumer_ptr const rtecpushconsumer =
     auto_wrapper.get ()->_this ();
 
   // give the ownership to the POA.
@@ -144,9 +143,9 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
   this->wrapper_ = auto_wrapper.release ();
 }
 
-int
-TAO_CosEC_ProxyPushSupplier_i::connected ()
+bool
+TAO_CosEC_ProxyPushSupplier_i::connected () const
 {
-  return this->wrapper_ == 0 ? 0 : 1;
+  return this->wrapper_ != nullptr;
 }
 

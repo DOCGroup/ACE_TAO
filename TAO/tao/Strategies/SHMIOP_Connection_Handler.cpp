@@ -1,4 +1,5 @@
 #include "tao/Strategies/SHMIOP_Connection_Handler.h"
+#include <iterator>
 
 #if defined (TAO_HAS_SHMIOP) && (TAO_HAS_SHMIOP != 0)
 
@@ -17,12 +18,13 @@
 
 #include "ace/os_include/netinet/os_tcp.h"
 #include "ace/os_include/os_netdb.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_SHMIOP_Connection_Handler::TAO_SHMIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_SHMIOP_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_SHMIOP_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr)
 {
   // This constructor should *never* get called, it is just here to
@@ -30,7 +32,7 @@ TAO_SHMIOP_Connection_Handler::TAO_SHMIOP_Connection_Handler (ACE_Thread_Manager
   // Creation_Strategy requires a constructor with that signature, we
   // don't use that implementation, but some (most?) compilers
   // instantiate it anyway.
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
 }
 
 TAO_SHMIOP_Connection_Handler::TAO_SHMIOP_Connection_Handler (TAO_ORB_Core *orb_core)
@@ -116,7 +118,7 @@ TAO_SHMIOP_Connection_Handler::open (void*)
 #if !defined (ACE_LACKS_TCP_NODELAY)
   if (this->peer ().set_option (ACE_IPPROTO_TCP,
                                 TCP_NODELAY,
-                                (void *) std::addressof (protocol_properties.no_delay_),
+                                std::addressof (protocol_properties.no_delay_),
                                 sizeof (protocol_properties.no_delay_)) == -1)
   {
     return -1;
@@ -145,7 +147,7 @@ TAO_SHMIOP_Connection_Handler::open (void*)
     }
 
   // Verify that we can resolve the peer hostname.
-  else if (addr.addr_to_string (local_as_string, sizeof (local_as_string)) == -1)
+  else if (addr.addr_to_string (local_as_string, std::size (local_as_string)) == -1)
     {
       return -1;
     }
@@ -194,7 +196,8 @@ TAO_SHMIOP_Connection_Handler::handle_input (ACE_HANDLE h)
 int
 TAO_SHMIOP_Connection_Handler::handle_output (ACE_HANDLE handle)
 {
-  int const result = this->handle_output_eh (handle, this);
+  int const result =
+    this->handle_output_eh (handle, this);
 
   if (result == -1)
     {
@@ -215,7 +218,7 @@ TAO_SHMIOP_Connection_Handler::handle_timeout (ACE_Time_Value const &,
   // will delete this. At that point this->reset_state() is in no
   // man's territory and that causes SEGV on some platforms (Windows!)
 
-  TAO_Auto_Reference<TAO_SHMIOP_Connection_Handler> safeguard (*this);
+  TAO_Auto_Reference<TAO_SHMIOP_Connection_Handler> const safeguard (*this);
 
   // NOTE: Perhaps not the best solution, as it feels like the upper
   // layers should be responsible for this?
@@ -232,7 +235,7 @@ int
 TAO_SHMIOP_Connection_Handler::handle_close (ACE_HANDLE,
                                              ACE_Reactor_Mask)
 {
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
   return 0;
 }
 

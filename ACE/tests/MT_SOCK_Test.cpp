@@ -21,6 +21,7 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
 #include "ace/Time_Value.h"
+
 #include <memory>
 
 static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
@@ -83,8 +84,9 @@ client (void *arg)
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: Sending data...\n"));
 
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
-    if (cli_stream.send_n (c, 1) == -1)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
+    {
+      if (cli_stream.send_n (c, 1) == -1)
       {
         // This is, I believe, more of an issue with WinXP-64 _server_
         // side, but we can trap it here since we know we're connecting
@@ -112,6 +114,7 @@ client (void *arg)
         cli_stream.close();
         return ACE_THR_FUNC_RETURN_NULL;
       }
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) client: Closing writer...\n")));
@@ -133,7 +136,7 @@ client (void *arg)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
-      ACE_TEXT ("client: recv_n")));
+                  ACE_TEXT ("client: recv_n")));
     }
 
   ACE_DEBUG
@@ -257,7 +260,7 @@ server (void *arg)
               while ((r_bytes = new_stream.recv (buf, 1)) > 0)
                 {
                   ACE_TEST_ASSERT (*t == buf[0]);
-                  t++;
+                  ++t;
                 }
 
               ACE_DEBUG((LM_DEBUG, "(%P|%t) server: Received data.\n"));
@@ -352,13 +355,13 @@ spawn (int num_clients)
                   server_addr.get_port_number ()));
 
 #if !defined (ACE_LACKS_FORK)
-    for (int i = 0; i < num_clients; i++)
+    for (int i = 0; i < num_clients; ++i)
         {
           switch (ACE_OS::fork (ACE_TEXT ("child")))
             {
             case -1:
               ACE_ERROR ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) %p\n"), "spawn: fork failed"));
+                          ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("spawn: fork failed")));
               i = num_clients;
               // Break out of 'for' loop.
               break;
@@ -372,7 +375,7 @@ spawn (int num_clients)
             }
         }
 
-      server ((void *) std::addressof (peer_acceptor));
+      server (std::addressof (peer_acceptor));
 
       peer_acceptor.close();
 
@@ -388,8 +391,8 @@ spawn (int num_clients)
       ACE_DEBUG((LM_DEBUG, "Spawning server...\n"));
 
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
-           (void *) &peer_acceptor,
+          (server,
+           &peer_acceptor,
            THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
@@ -400,8 +403,8 @@ spawn (int num_clients)
 
       if (ACE_Thread_Manager::instance ()->spawn_n
           (num_clients,
-           ACE_THR_FUNC (client),
-           (void *) &server_addr,
+           client,
+           &server_addr,
            THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),

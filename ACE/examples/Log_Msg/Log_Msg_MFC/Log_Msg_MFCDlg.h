@@ -18,8 +18,7 @@
 class CLog_Msg_MFCDlg : public CDialog
 {
 public:
-  // Construction
-  CLog_Msg_MFCDlg(CWnd* pParent = nullptr); // standard constructor
+  CLog_Msg_MFCDlg (CWnd *pParent = nullptr);
 
   // Dialog Data
   //{{AFX_DATA(CLog_Msg_MFCDlg)
@@ -30,7 +29,8 @@ public:
   // ClassWizard generated virtual function overrides
   //{{AFX_VIRTUAL(CLog_Msg_MFCDlg)
   protected:
-  void DoDataExchange(CDataExchange* pDX) override; // DDX/DDV support
+  /// DDX/DDV support.
+  void DoDataExchange (CDataExchange *pDX) override;
   //}}AFX_VIRTUAL
 
   // Implementation

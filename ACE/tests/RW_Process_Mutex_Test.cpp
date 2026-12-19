@@ -21,7 +21,6 @@ static int child_nr = -1;
 static u_short reporting_port = 0;
 static constexpr int Nr_Processes = 4;
 static ACE_TString mutex_name;
-static ACE_TCHAR mutex_check[MAXPATHLEN+1];
 
 // The child processes spawned will report times that they hold the lock.
 // The Child class gets records of the timestamps when the lock is acquired
@@ -138,25 +137,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   mutex_name.set (ACE_TEXT ("RW_Process_Mutex_Test.lock"));    // Default name
   int c;
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 'c':
-      child_nr = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'n':
-      mutex_name.set (get_opt.opt_arg ());
-      break;
-    case 'p':
-      reporting_port = (u_short)ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
-
-  // Now that the mutex name is known, set up the checker file name.
-  ACE_OS::strncpy (mutex_check, mutex_name.c_str (), MAXPATHLEN);
-  ACE_OS::strncat (mutex_check, ACE_TEXT ("_checker"), MAXPATHLEN);
+      switch (c)
+        {
+        case 'c':
+          child_nr = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'n':
+          mutex_name.set (get_opt.opt_arg ());
+          break;
+        case 'p':
+          reporting_port = (u_short)ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 /*
@@ -482,7 +479,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       Child readers[Nr_Processes - 1];
       int i;
 
-      for (i = 0; i < Nr_Processes; i++)
+      for (i = 0; i < Nr_Processes; ++i)
         {
           Child *child = (i == 0 ? &writer : &readers[i-1]);
           ACE_Process_Options options;
@@ -516,7 +513,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       // checking for exits.
       int processes = Nr_Processes;
       Child *children[Nr_Processes];
-      for (i = 0; i < Nr_Processes; i++)
+      for (i = 0; i < Nr_Processes; ++i)
         {
           children[i] = (i == 0 ? &writer : &readers[i-1]);
         }
@@ -565,7 +562,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                 }
             }
 
-          for (i = 0; i < Nr_Processes; i++)
+          for (i = 0; i < Nr_Processes; ++i)
             {
               if (children[i] == nullptr)
                 {

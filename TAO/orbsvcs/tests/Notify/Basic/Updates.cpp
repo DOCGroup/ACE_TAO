@@ -123,7 +123,7 @@ Updates::print_event_types (CosNotification::EventTypeSeq const &types)
 {
   for (CORBA::ULong i = 0; i < types.length (); ++i)
     {
-      ACE_DEBUG ((LM_DEBUG, "(%s, %s)\n", types[i].domain_name.in (), types[i].type_name. in()));
+      ACE_DEBUG ((LM_DEBUG, "(%C, %C)\n", types[i].domain_name.in (), types[i].type_name. in()));
     }
 }
 
@@ -141,7 +141,7 @@ Updates::add_type (CosNotification::EventTypeSeq &type_seq, char const *type)
 void
 Updates::wait_for_updates (int expected_added, int expected_removed)
 {
-  while (1)
+  while (true)
     {
       if (added_count_ == expected_added &&
           removed_count_ == expected_removed)

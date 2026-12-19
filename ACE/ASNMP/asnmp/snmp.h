@@ -63,30 +63,31 @@ public:
  */
 class ASNMP_Export Snmp : public transaction_result
 {
-  Snmp_Result * result_ {};
-  Pdu * pdu_ {};
+  Snmp_Result *result_ {};
+  Pdu *pdu_ {};
   unsigned hold_req_id_ {};
 public:
-  Snmp(unsigned short port = INADDR_ANY);
-  ~Snmp() override;
+  explicit Snmp (unsigned short port = INADDR_ANY);
+  ~Snmp () override;
+  Snmp (Snmp const &) = delete;
   Snmp (Snmp &&) = delete;
   Snmp &operator= (Snmp const &) = delete;
   Snmp &operator= (Snmp &&) = delete;
 
   /// retrieve data from a peer agent for a given list of oid values
   /// default port 161
-  int get( Pdu &pdu, UdpTarget &target, Snmp_Result * cb = nullptr);
+  int get (Pdu &pdu, UdpTarget &target, Snmp_Result *cb = nullptr);
 
   /**
    * retrieve data lexically adjacent to the oids specified in the pdu
    * from the peer agent
    * default port 161
    */
-  int get_next( Pdu &pdu, UdpTarget &target, Snmp_Result * cb = nullptr);
+  int get_next (Pdu &pdu, UdpTarget &target, Snmp_Result *cb = nullptr);
 
   /// set data in the agent from the list of oids in the pdu
   /// default port 161
-  int set( Pdu &pdu, UdpTarget &target, Snmp_Result * cb = nullptr);
+  int set (Pdu &pdu, UdpTarget &target, Snmp_Result *cb = nullptr);
 
   /// send an SNMPv1 trap (unreliable) to a remote system (def port 162)
   int trap (Pdu &pdu, UdpTarget &target);
@@ -115,13 +116,11 @@ protected:
   int run_transaction (Pdu &pdu, UdpTarget &target, Snmp_Result *cb);
   int validate_args (Pdu const &pdu, UdpTarget const &target) const;
 
-  Snmp(const Snmp&);
-
   /// io object
   ACE_SOCK_Dgram iv_snmp_session_;
 
   /// status of construction
-  int construct_status_;
+  int construct_status_ {SNMP_CLASS_ERROR};
 
   /// result code from last transaction
   int last_transaction_status_ {};

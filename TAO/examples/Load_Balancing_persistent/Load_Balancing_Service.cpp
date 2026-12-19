@@ -9,11 +9,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-Load_Balancing_Service::Load_Balancing_Service ()
-  : ior_output_file_ (0)
-{
-}
-
 int
 Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -24,7 +19,7 @@ Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o': // outputs object ior to the specified file.
         this->ior_output_file_ =
@@ -55,20 +50,22 @@ Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
 int
 Load_Balancing_Service::init (int argc, ACE_TCHAR* argv[])
 {
-  int result;
   CORBA::String_var ior;
 
   try
     {
-      result = this->orb_manager_.init (argc, argv);
-      if (result == -1)
-        return result;
+      int const init_result = this->orb_manager_.init (argc, argv);
+      if (init_result == -1)
+      {
+        return init_result;
+      }
 
       // Check the non-ORB arguments.
-      result = this->parse_args (argc, argv);
-      if (result < 0)
-        return result;
-
+      int const parse_result = this->parse_args (argc, argv);
+      if (parse_result < 0)
+      {
+        return parse_result;
+      }
 
       CORBA::PolicyList policies (2);
       policies.length (2);
@@ -115,7 +112,7 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR* argv[])
       else if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "Object Group Factory ior: %s\n",
+                      "Object Group Factory ior: %C\n",
                       ior.in ()));
         }
     }
@@ -143,10 +140,6 @@ Load_Balancing_Service::run ()
   result = this->orb_manager_.run ();
 
   return result;
-}
-
-Load_Balancing_Service::~Load_Balancing_Service ()
-{
 }
 
 int

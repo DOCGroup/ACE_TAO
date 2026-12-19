@@ -5,16 +5,11 @@
 #include "tao/IORTable/IORTable.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_fcntl.h"
 
 template <class Servant>
 Server<Servant>::Server ()
-  : servant_ (0)
-  , ior_output_file_ (0)
-  , naming_ (0)
-  , ins_ (0)
 {
   Servant *tmp {};
   ACE_NEW_THROW_EX (tmp,
@@ -36,13 +31,13 @@ Server<Servant>::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o':  // output the IOR to a file.
         this->ior_output_file_ = get_opts.opt_arg ();
         break;
       case 'n': //Use naming service
-        this->naming_ = 1;
+        this->naming_ = true;
         break;
       case 'i': // For Testing the InterOperable Naming Service.
         this->ins_ = get_opts.opt_arg ();
@@ -135,7 +130,7 @@ Server<Servant>::init (char const *servant_name,
   // Stash our ORB pointer for later reference.
   this->servant_->orb (orb.in ());
 
-  if (this->naming_ == 1)
+  if (this->naming_)
     {
       // Call naming service
       if (this->register_name (servant_name) == -1)
@@ -245,13 +240,6 @@ Server<Servant>::register_name (char const *name)
   return 0;
 }
 
-template <class ServerInterface>
-Client<ServerInterface>::Client ()
-  : ior_ ("")
-  , do_shutdown_ (0)
-{
-}
-
 // Reads the Server ior from a file
 template <class ServerInterface> int
 Client<ServerInterface>::read_ior (ACE_TCHAR *filename)
@@ -267,18 +255,16 @@ Client<ServerInterface>::read_ior (ACE_TCHAR *filename)
                       -1);
 
   ACE_Read_Buffer ior_buffer (f_handle, true);
-  char *data = ior_buffer.read ();
+  ACE_Read_Buffer_Unique_Ptr data (
+    ior_buffer.read (), {ior_buffer.alloc ()});
 
-  if (data == 0)
+  if (!data)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Unable to read ior (%p)\n"),
                        ACE_TEXT ("read")),
                       -1);
 
-  this->ior_ = data;
-  ior_buffer.alloc ()->free (data);
-
-  ACE_OS::close (f_handle);
+  this->ior_ = data.get ();
 
   return 0;
 }
@@ -297,13 +283,13 @@ Client<ServerInterface>::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'k':  // ior provide on command line
         this->ior_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
         break;
       case 'n': // Use naming service
-        this->naming_ = 1;
+        this->naming_ = true;
         break;
       case 'f': // read the IOR from the file.
         result = this->read_ior (get_opts.opt_arg ());
@@ -315,7 +301,7 @@ Client<ServerInterface>::parse_args ()
                             -1);
         break;
       case 'x': // read the flag for shutting down
-        this->do_shutdown_ = 1;
+        this->do_shutdown_ = true;
         break;
       case 'h':  // display help for use of the client.
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -378,7 +364,7 @@ Client<ServerInterface>::init (char const *name,
                                 -1);
             }
         }
-      else if (this->naming_ == 1)
+      else if (this->naming_)
         {
           // No IOR specified. Use the Naming Service
           ACE_DEBUG((LM_DEBUG,
@@ -450,7 +436,7 @@ template <class ServerInterface> void
 Client<ServerInterface>::do_shutdown (int flag)
 {
   // Fills the flag
-  this->do_shutdown_ = flag;
+  this->do_shutdown_ = flag != 0;
 }
 
 #endif /* SIMPLE_UTIL_C */

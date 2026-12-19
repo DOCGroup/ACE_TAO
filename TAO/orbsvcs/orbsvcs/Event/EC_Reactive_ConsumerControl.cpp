@@ -8,6 +8,7 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/Reactor.h"
+
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)
@@ -32,10 +33,6 @@ TAO_EC_Reactive_ConsumerControl::
 {
   this->reactor_ =
     this->orb_->orb_core ()->reactor ();
-}
-
-TAO_EC_Reactive_ConsumerControl::~TAO_EC_Reactive_ConsumerControl ()
-{
 }
 
 void
@@ -75,7 +72,7 @@ TAO_EC_Reactive_ConsumerControl::handle_timeout (
 
       this->policy_current_->set_policy_overrides (policies.in (),
                                                    CORBA::SET_OVERRIDE);
-      for (CORBA::ULong i = 0; i != policies->length (); ++i)
+      for (CORBA::ULong i {}; i != policies->length (); ++i)
         {
           policies[i]->destroy ();
         }
@@ -93,14 +90,14 @@ TAO_EC_Reactive_ConsumerControl::activate ()
   try
     {
       // Get the PolicyCurrent object
-      CORBA::Object_var tmp =
+      CORBA::Object_var const tmp =
         this->orb_->resolve_initial_references ("PolicyCurrent");
 
       this->policy_current_ =
         CORBA::PolicyCurrent::_narrow (tmp.in ());
 
       // Timeout for polling state (default = 10 msec)
-      TimeBase::TimeT const timeout = timeout_.usec() * 10;
+      const TimeBase::TimeT timeout = timeout_.usec() * 10;
       CORBA::Any any;
       any <<= timeout;
 
@@ -210,7 +207,7 @@ TAO_EC_Ping_Consumer::work (TAO_EC_ProxyPushSupplier *supplier)
   try
     {
       CORBA::Boolean disconnected;
-      CORBA::Boolean non_existent =
+      CORBA::Boolean const non_existent =
         supplier->consumer_non_existent (disconnected);
       if (non_existent && !disconnected)
         {

@@ -46,13 +46,13 @@ Chatter::svc ()
      {
        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, request_reply_count_mutex_, -1);
        nrq= nrequests ();
-       nrequests_++;
+       ++nrequests_;
      }
      ACE_DEBUG((LM_INFO,"(%P|%t) Chatter[%d] started for %s\n", nrq, ior_));
      intf_var->ping();
      {
        ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, request_reply_count_mutex_, -1);
-       nreplies_++;
+       ++nreplies_;
      }
 
      ACE_DEBUG((LM_INFO,"(%P|%t) Chatter[%d,%d,%d] completed for %s\n", nrq, nrequests_, nreplies_, ior_));
@@ -62,7 +62,7 @@ Chatter::svc ()
    catch (CORBA::Exception const& ex)
    {
       ex._tao_print_exception ("Exception caught:");
-      ACE_DEBUG((LM_INFO,"(%P|%t) Chatter[%d] %p for %s\n", nrq, "failed", ior_));
+      ACE_DEBUG((LM_INFO,"(%P|%t) Chatter[%d] %p for %s\n", nrq, ACE_TEXT ("failed"), ior_));
    }
    return -1;
 }
@@ -94,7 +94,7 @@ Chatter::farewell ()
    catch (CORBA::Exception const& ex)
    {
       ex._tao_print_exception ("Exception caught:");
-      ACE_DEBUG((LM_INFO,"(%P|%t) %p for %s\n", "farewell FAILED", ior_));
+      ACE_DEBUG((LM_INFO,"(%P|%t) %p for %s\n", ACE_TEXT ("farewell FAILED"), ior_));
    }
    return 0;
 }

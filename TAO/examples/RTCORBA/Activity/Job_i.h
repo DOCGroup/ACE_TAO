@@ -18,7 +18,8 @@
 class Job_i : public POA_Job
 {
  public:
-  Job_i ();
+  Job_i () = default;
+
   Job_i (Job_i const &) = delete;
   Job_i (Job_i &&) = delete;
   Job_i &operator= (Job_i const &) = delete;
@@ -27,9 +28,11 @@ class Job_i : public POA_Job
   /// Init the state of this object.
   int init (ACE_Arg_Shifter& arg_shifter);
 
-  /// = Accessors
-  ACE_CString const& name ();
-  ACE_CString const& poa ();
+  /// @name Accessors
+  /// @{
+  ACE_CString const &name () const;
+  ACE_CString const &poa () const;
+  /// @}
 
   /// Implements the Job::work operation.
   void work (CORBA::ULong work) override;

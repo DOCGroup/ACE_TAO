@@ -79,10 +79,9 @@ public:
    * timer nodes.  If nullptr, then a default freelist will be created.
    */
   ACE_Timer_Queue_T (FUNCTOR *upcall_functor = nullptr,
-                    ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
-                    TIME_POLICY const & time_policy = TIME_POLICY());
-  /// Destructor - make virtual for proper destruction of inherited
-  /// classes.
+                    ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = nullptr,
+                    TIME_POLICY const &time_policy = TIME_POLICY());
+
   ~ACE_Timer_Queue_T () override;
   ACE_Timer_Queue_T (ACE_Timer_Queue_T const &) = delete;
   ACE_Timer_Queue_T (ACE_Timer_Queue_T &&) = delete;
@@ -106,7 +105,7 @@ public:
   int expire (ACE_Time_Value const &current_time) override;
   int expire () override;
   int expire_single(ACE_Command_Base & pre_dispatch_command) override;
-  //@}
+  /// @}
 
   /**
    * Get the dispatch information for a timer whose value is <= @a current_time.
@@ -121,7 +120,7 @@ public:
    * Implement the gettimeofday() virtual function
    */
   ACE_Time_Value gettimeofday () override;
-  //@}
+  /// @}
 
   /**
    * Allows applications to control how the timer queue gets the time
@@ -153,7 +152,7 @@ public:
   ACE_Time_Value *calculate_timeout (ACE_Time_Value *max,
                                      ACE_Time_Value *the_timeout) override;
   ACE_Time_Value current_time() override;
-  //@}
+  /// @}
 
   /// Set the timer skew for the Timer_Queue.
   void timer_skew (ACE_Time_Value const &skew);
@@ -212,8 +211,8 @@ protected:
   /// @note The right name would be lock_, but HP/C++ will choke on that!
   ACE_LOCK mutex_;
 
-  /// Class that implements a free list
-  ACE_Free_List<ACE_Timer_Node_T<TYPE> > *free_list_ {};
+  /// Borrowed when supplied to the constructor; otherwise owned by this queue.
+  ACE_Free_List<ACE_Timer_Node_T<TYPE>> *free_list_ {};
 
   /// The policy to return the current time of day
   TIME_POLICY time_policy_;

@@ -3,7 +3,6 @@
 #include "chatter.h"
 #include "police.h"
 
-#include "ace/SString.h"
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const* ior_output_file = ACE_TEXT ("server.ior");
@@ -16,11 +15,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 't':
-        nr_threads = ACE_OS::atoi(get_opts.opt_arg ());
-        break;
+    {
+      switch (c)
+        {
+        case 't':
+          nr_threads = ACE_OS::atoi(get_opts.opt_arg ());
+          break;
 
       case '?':
       default:
@@ -30,7 +30,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "\n",
                            argv [0]),
                           -1);
-      }
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -68,9 +69,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Creating the servant and activating it
     //
-    Test_Idl_SharedIntf_i* intf_i = new Test_Idl_SharedIntf_i(orb_.in());
-
-    PortableServer::ServantBase_var base_var = intf_i;
+    PortableServer::ServantBase_var base_var = new Test_Idl_SharedIntf_i (orb_.in());
     PortableServer::ObjectId_var intfId_var =
       poa->activate_object(base_var.in());
 
@@ -90,9 +89,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     if (output_file == nullptr)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                            "Cannot open output file for writing IOR: %s\n",
-                            ior_output_file),
-                            1);
+                           "Cannot open output file for writing IOR: %s\n",
+                           ior_output_file),
+                          1);
       }
     ACE_OS::fprintf (output_file, "%s", intfString_var.in ());
     ACE_OS::fclose (output_file);
@@ -104,7 +103,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     Worker worker (orb_.in ());
     if (worker.activate (THR_NEW_LWP | THR_JOINABLE, nr_threads) != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) %p\n", "Cannot activate server thread(s)"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) %p\n", ACE_TEXT ("Cannot activate server thread(s)")), -1);
     }
 
     ACE_DEBUG((LM_INFO,"(%P|%t) Await client initialization\n"));
@@ -119,7 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Chatter worker2 (orb_.in (), ACE_TEXT("file://client.ior"), stop_condition);
       if (worker2.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
         {
-          ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) %p\n", "Cannot activate chatty client threads"), -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) %p\n", ACE_TEXT ("Cannot activate chatty client threads")), -1);
         }
 
       do {
@@ -130,7 +129,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       worker.thr_mgr()->wait ();
 
-      root_poa->destroy(1, 1);
+      root_poa->destroy(true, true);
 
       orb_->destroy();
 

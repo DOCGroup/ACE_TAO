@@ -33,10 +33,10 @@ public:
 
 private:
   /// Output file for server IOR
-  const ACE_TCHAR *output_;
+  ACE_TString output_;
 
   /// Output file for Simple_Test IOR
-  const ACE_TCHAR *simple_test_output_;
+  ACE_TString simple_test_output_;
 
   /// Manual event to wake up the main thread to create a client
   /// thread.

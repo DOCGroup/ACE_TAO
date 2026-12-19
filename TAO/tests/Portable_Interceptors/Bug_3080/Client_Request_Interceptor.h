@@ -26,7 +26,8 @@ class Client_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Client_Request_Interceptor ();
+  Client_Request_Interceptor () = default;
+
   Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;
@@ -60,7 +61,7 @@ public:
 
   void receive_other (
       PortableInterceptor::ClientRequestInfo_ptr ri) override;
-  //@}
+  /// @}
 
   CORBA::ULong request_count () const;
 

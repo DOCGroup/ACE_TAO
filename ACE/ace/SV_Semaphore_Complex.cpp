@@ -21,9 +21,6 @@ ACE_SV_Semaphore_Complex::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// initial value of process
-const int ACE_SV_Semaphore_Complex::BIGCOUNT_ = 10000;
-
 // Define the ACE_SV_Semaphore operation arrays for the semop() calls.
 sembuf ACE_SV_Semaphore_Complex::op_lock_[2] =
 {
@@ -94,7 +91,9 @@ ACE_SV_Semaphore_Complex::open (key_t k,
              perms | ACE_SV_Semaphore_Complex::ACE_CREATE);
 
           if (this->internal_id_ == -1)
-            return -1; // permission problem or tables full
+            {
+              return -1; // permission problem or tables full
+            }
 
           // When the <ACE_SV_Semaphore_Complex> is created, we know
           // that the value of all 3 members is 0.  Get a lock on the
@@ -122,14 +121,16 @@ ACE_SV_Semaphore_Complex::open (key_t k,
       // Get the value of the process counter. If it equals 0, then no
       // one has initialized the ACE_SV_Semaphore yet.
 
-      int const semval = ACE_SV_Semaphore_Simple::control (GETVAL, 0, 1);
+      const int semval = ACE_SV_Semaphore_Simple::control (GETVAL, 0, 1);
 
       if (semval == -1)
+        {
 #ifdef ACE_HAS_SYSV_IPC
           return this->init ();
 #else
           return -1;
 #endif
+        }
       else if (semval == 0)
         {
           // We should initialize by doing a SETALL, but that would
@@ -144,11 +145,15 @@ ACE_SV_Semaphore_Complex::open (key_t k,
               return -1;
             }
           else
-            for (u_short i = 0; i < nsems; i++)
-              if (this->control (SETVAL, initial_value, i) == -1)
+            {
+              for (u_short i = 0; i < nsems; ++i)
                 {
-                  return -1;
+                  if (this->control (SETVAL, initial_value, i) == -1)
+                    {
+                      return -1;
+                    }
                 }
+            }
         }
 
       // Decrement the process counter and then release the lock.
@@ -160,16 +165,20 @@ ACE_SV_Semaphore_Complex::open (key_t k,
     {
       this->internal_id_ = ACE_OS::semget (this->key_, 2 + nsems, 0);
       if (this->internal_id_ == -1)
-        return -1;                      // doesn't exist or tables full
+        {
+          return -1;                      // doesn't exist or tables full
+        }
 
       // Decrement the process counter. We don't need a lock to do this.
       if (ACE_OS::semop (this->internal_id_,
                          &ACE_SV_Semaphore_Complex::op_open_[0], 1) < 0)
+        {
 #ifdef ACE_HAS_SYSV_IPC
           return this->init ();
 #else
           return -1;
 #endif
+        }
       return 0;
     }
 }
@@ -196,7 +205,6 @@ int
 ACE_SV_Semaphore_Complex::close ()
 {
   ACE_TRACE ("ACE_SV_Semaphore_Complex::close");
-  int semval;
 
 #ifdef ACE_HAS_SYSV_IPC
   if (this->key_ == (key_t) - 1 || this->internal_id_ == -1)
@@ -219,7 +227,8 @@ ACE_SV_Semaphore_Complex::close ()
   // see if this is the last reference to the ACE_SV_Semaphore. There
   // is a race condition here - see the comments in create ().
 
-  if ((semval = ACE_SV_Semaphore_Simple::control (GETVAL, 0, 1)) == -1)
+  int const semval = ACE_SV_Semaphore_Simple::control (GETVAL, 0, 1);
+  if (semval == -1)
     {
       return -1;
     }
@@ -234,7 +243,8 @@ ACE_SV_Semaphore_Complex::close ()
     }
   else
     {
-      int const result = ACE_OS::semop (this->internal_id_, &ACE_SV_Semaphore_Complex::op_unlock_[0], 1);
+      const int result = ACE_OS::semop (this->internal_id_,
+                                  &ACE_SV_Semaphore_Complex::op_unlock_[0], 1);
 #ifdef ACE_HAS_SYSV_IPC
       this->init ();
 #endif

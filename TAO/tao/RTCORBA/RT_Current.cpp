@@ -25,7 +25,7 @@ TAO_RT_Current::the_priority ()
 {
   TAO_Protocols_Hooks * const tph = this->orb_core_->get_protocols_hooks ();
 
-  RTCORBA::Priority priority = 0;
+  RTCORBA::Priority priority {};
 
   int const result =
       tph->get_thread_CORBA_priority (priority);
@@ -35,7 +35,7 @@ TAO_RT_Current::the_priority ()
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG, "ERROR: TAO_RT_Current::the_priority. "
-                      "RT CORBA Priority accessed in a thread where it has not been set.\n"));
+                    "RT CORBA Priority accessed in a thread where it has not been set.\n"));
         }
       // Spec does not define a minor code
       throw CORBA::INITIALIZE ();

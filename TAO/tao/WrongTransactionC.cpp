@@ -28,7 +28,6 @@
 #include "tao/WrongTransactionC.h"
 #include "tao/CDR.h"
 #include "tao/SystemException.h"
-#include "ace/OS_NS_string.h"
 #include "tao/AnyTypeCode_Adapter.h"
 #include "ace/Dynamic_Service.h"
 #include "ace/Log_Msg.h"
@@ -50,12 +49,7 @@ namespace TAO
 CORBA::WrongTransaction::WrongTransaction ()
   : CORBA::UserException (
         "IDL:omg.org/CORBA/WrongTransaction:1.0",
-        "WrongTransaction"
-      )
-{
-}
-
-CORBA::WrongTransaction::~WrongTransaction ()
+        "WrongTransaction")
 {
 }
 
@@ -75,7 +69,8 @@ CORBA::WrongTransaction::operator= (::CORBA::WrongTransaction const &_tao_excp)
 
 void CORBA::WrongTransaction::_tao_any_destructor (void *_tao_void_pointer)
 {
-  WrongTransaction * const _tao_tmp_pointer = static_cast<WrongTransaction *> (_tao_void_pointer);
+  WrongTransaction *const _tao_tmp_pointer =
+    static_cast<WrongTransaction *> (_tao_void_pointer);
   delete _tao_tmp_pointer;
 }
 
@@ -139,13 +134,11 @@ void CORBA::WrongTransaction::_tao_decode (TAO_InputCDR &cdr)
 // TAO extension - the virtual _type method.
 CORBA::TypeCode_ptr CORBA::WrongTransaction::_tao_type () const
 {
-  TAO_AnyTypeCode_Adapter * const adapter =
+  TAO_AnyTypeCode_Adapter *const adapter =
     ACE_Dynamic_Service<TAO_AnyTypeCode_Adapter>::instance (
         "AnyTypeCode_Adapter"
       );
-  if (adapter != nullptr)
-    return adapter->_tao_type_WrongTransaction ();
-  else
+  if (adapter == nullptr)
     {
       TAOLIB_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
@@ -153,6 +146,8 @@ CORBA::TypeCode_ptr CORBA::WrongTransaction::_tao_type () const
                   ACE_TEXT ("AnyTypeCode Adapter instance")));
       return nullptr;
     }
+
+  return adapter->_tao_type_WrongTransaction ();
 }
 
 // TAO_IDL - Generated from

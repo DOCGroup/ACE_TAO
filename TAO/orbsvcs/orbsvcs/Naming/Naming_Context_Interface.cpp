@@ -6,8 +6,10 @@
 #include "orbsvcs/Naming/Naming_Context_Interface.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_ctype.h"
+
+#include <cstring>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -17,9 +19,7 @@ TAO_Naming_Context::TAO_Naming_Context (TAO_Naming_Context_Impl *impl)
 }
 
 TAO_Naming_Context::~TAO_Naming_Context ()
-{
-  delete impl_;
-}
+= default;
 
 PortableServer::POA_ptr
 TAO_Naming_Context::_default_POA (/*env*/)
@@ -219,7 +219,7 @@ to_name_helper (char *dest, char const *&src, Hint hint)
 
       if (*src == '\\')
         {
-          src++;
+          ++src;
           if (*src == '\0')
             {
               // Case: The very last component
@@ -253,7 +253,7 @@ TAO_Naming_Context::to_name (char const *sn)
       // Make a pass through the Name and count each character
       if (*j == '/')
         {
-          ncomp++;
+          ++ncomp;
         }
       else if (*j == '\\')
         {
@@ -300,7 +300,7 @@ TAO_Naming_Context::to_name (char const *sn)
 
       if (*k == '.')
         {
-          k++;
+          ++k;
           // Assign to kind
           this->to_name_helper (kind, k, HINT_KIND);
         }
@@ -312,14 +312,14 @@ TAO_Naming_Context::to_name (char const *sn)
       n[count].id   = id;
       n[count].kind = kind;
 
-      count++;
+      ++count;
 
       // End
-       if (*k == '\0')
-         {
-           break;
-         }
-      k++;
+      if (*k == '\0')
+        {
+          break;
+        }
+      ++k;
     }
 
   return new CosNaming::Name (n);
@@ -339,7 +339,7 @@ TAO_Naming_Context::to_url_is_alnum_or_punctuation (char c)
     { ';', '/', ':', '?', '@', '=', '+', '$', ',', '-',
       '_', '.', '!', '~', '*', '\'', '(', ')' };
   size_t const non_escaped_punctuation_count =
-    sizeof(non_escaped_punctuation)/sizeof(non_escaped_punctuation[0]);
+    std::size (non_escaped_punctuation);
   for (char const *j = non_escaped_punctuation;
        j != non_escaped_punctuation + non_escaped_punctuation_count;
        ++j)
@@ -408,17 +408,17 @@ TAO_Naming_Context::to_url (char const *addr, char const *sn)
   char *str_url = CORBA::string_alloc (static_cast<CORBA::ULong> (no_char + sizeof (prefix)));
 
   // Copy 'prefix' to the return parameter.
-  char *dest = ACE_OS::strcpy (str_url , prefix);
+  char *dest = std::strcpy (str_url , prefix);
 
   /// move to end of dest string
   dest += std::strlen(dest);
 
   // Concatenate the address
-  dest = ACE_OS::strcat (dest, addr);
+  dest = std::strcat (dest, addr);
 
   /// Concatenate the seperator between the addr and Name
   dest += std::strlen(dest);
-  dest = ACE_OS::strcat (dest, "#");
+  dest = std::strcat (dest, "#");
 
   /// move to end of dest string
   dest += std::strlen(dest);

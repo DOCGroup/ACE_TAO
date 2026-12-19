@@ -4,6 +4,11 @@
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 
+#ifndef TAO_ORBsvcs_AVSTREAMS_TESTS_MODIFY_QOS_RECEIVER_H
+#define TAO_ORBsvcs_AVSTREAMS_TESTS_MODIFY_QOS_RECEIVER_H
+
+#include <cstddef>
+
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
@@ -13,7 +18,7 @@
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  Receiver_Callback ();
+  Receiver_Callback () = default;
   Receiver_Callback (Receiver_Callback const &) = delete;
   Receiver_Callback &operator= (Receiver_Callback const &) = delete;
   Receiver_Callback (Receiver_Callback &&) = delete;
@@ -33,8 +38,8 @@ public:
   void streamctrl (AVStreams::StreamCtrl_ptr streamctrl);
 
 private:
-  int frame_count_;
   /// Keeping a count of the incoming frames.
+  size_t frame_count_ {};
 
   /// Related stream control.
   AVStreams::StreamCtrl_ptr streamctrl_ {};
@@ -44,6 +49,12 @@ private:
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
+  Receiver_StreamEndPoint () = default;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
+
   /// Create a receiver application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
@@ -57,8 +68,9 @@ private:
 class Receiver
 {
 public:
-  Receiver ();
-  ~Receiver ();
+  Receiver () = default;
+  ~Receiver () = default;
+
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;
@@ -76,6 +88,8 @@ protected:
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 
-  TAO_MMDevice *mmdevice_ {};
   /// Receiver MMDevice.
+  TAO_MMDevice *mmdevice_ {};
 };
+
+#endif /* TAO_ORBsvcs_AVSTREAMS_TESTS_MODIFY_QOS_RECEIVER_H */

@@ -85,7 +85,7 @@ public:
     Test::Session_var session =
       this->session_factory_->create_new_session (cb.in ());
 
-    ACE_Utils::Auto_Functor<Test::Session,Shutdown<Test::Session> > auto_shutdown (session.in ());
+    ACE_Utils::Auto_Functor<Test::Session,Shutdown<Test::Session>> auto_shutdown (session.in ());
 
     for (int i = 0; i != this->iterations_; ++i)
       {
@@ -124,7 +124,6 @@ public:
                      int period_in_usecs)
     : Roundtrip_Task (session_factory, the_barrier)
     , callback (new Callback (1, poa))
-    , stopped_ (0)
     , period_in_usecs_ (period_in_usecs)
   {
   }
@@ -132,7 +131,7 @@ public:
   void stop ()
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
-    this->stopped_ = 1;
+    this->stopped_ = true;
   }
 
   void run_test () override
@@ -145,7 +144,7 @@ public:
     Test::Session_var session =
       this->session_factory_->create_new_session (cb.in ());
 
-    ACE_Utils::Auto_Functor<Test::Session,Shutdown<Test::Session> > auto_shutdown (session.in ());
+    ACE_Utils::Auto_Functor<Test::Session,Shutdown<Test::Session>> auto_shutdown (session.in ());
 
     for (;;)
       {
@@ -173,7 +172,7 @@ private:
 
   Servant_var<Callback> callback;
 
-  int stopped_;
+  bool stopped_ {};
 
   int period_in_usecs_;
 };

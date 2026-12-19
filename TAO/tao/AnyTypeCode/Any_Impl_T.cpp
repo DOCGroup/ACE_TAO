@@ -58,7 +58,7 @@ TAO::Any_Impl_T<T>::extract (CORBA::Any const & any,
       CORBA::TypeCode_ptr any_tc = any._tao_get_typecode ();
       CORBA::Boolean const _tao_equiv = any_tc->equivalent (tc);
 
-      if (_tao_equiv == false)
+      if (!_tao_equiv)
         {
           return false;
         }
@@ -75,7 +75,7 @@ TAO::Any_Impl_T<T>::extract (CORBA::Any const & any,
               return false;
             }
 
-          _tao_elem = (T *) narrow_impl->value_;
+          _tao_elem = narrow_impl->value_;
           return true;
         }
 
@@ -86,7 +86,7 @@ TAO::Any_Impl_T<T>::extract (CORBA::Any const & any,
                                           nullptr),
                       false);
 
-      std::unique_ptr<TAO::Any_Impl_T<T> > replacement_safety (replacement);
+      std::unique_ptr<TAO::Any_Impl_T<T>> replacement_safety (replacement);
 
       // We know this will work since the unencoded case is covered above.
       TAO::Unknown_IDL_Type * const unk =

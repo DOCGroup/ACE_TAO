@@ -11,22 +11,13 @@
 #include "Reactor_Logging_Server_Adapter.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
-#include <memory>
 
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::init (int argc,
                                                 ACE_TCHAR *argv[]) {
-  int i;
-  char **array = nullptr;
-  ACE_NEW_RETURN (array, char*[argc], -1);
-  std::unique_ptr<char *[]> char_argv (array);
-
-  for (i = 0; i < argc; ++i)
-    char_argv[i] = ACE::strnew (ACE_TEXT_ALWAYS_CHAR (argv[i]));
   ACE_NEW_NORETURN (server_, Reactor_Logging_Server<ACCEPTOR>
-                               (i, char_argv.get (),
+                               (argc, argv,
                                 ACE_Reactor::instance ()));
-  for (i = 0; i < argc; ++i) ACE::strdelete (char_argv[i]);
   return server_ == nullptr ? -1 : 0;
 }
 
@@ -36,7 +27,6 @@ Reactor_Logging_Server_Adapter<ACCEPTOR>::init (int argc,
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::fini ()
 { (static_cast<ACCEPTOR *> (server_))->handle_close (); server_ = nullptr; return 0; }
-
 
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::info
@@ -51,10 +41,12 @@ Reactor_Logging_Server_Adapter<ACCEPTOR>::info
   ACE_OS::strcat
     (buf, ACE_TEXT ("/tcp  # Reactor-based logging server\n"));
   if (*bufferp == nullptr)
-    *bufferp = ACE::strnew (buf);
+    {
+      *bufferp = ACE::strnew (buf);
+    }
   else
     {
-      ACE_OS::strncpy (*bufferp, buf, length);
+      ACE_OS::strsncpy (*bufferp, buf, length);
     }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (*bufferp));

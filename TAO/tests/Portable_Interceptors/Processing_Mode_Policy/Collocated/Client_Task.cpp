@@ -16,17 +16,17 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        corb_->string_to_object (input_);
+      CORBA::Object_var const object =
+        corb_->string_to_object (this->input_.c_str ());
 
-      Test_Interceptors::Visual_var server =
+      Test_Interceptors::Visual_var const server =
         Test_Interceptors::Visual::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil\n",
-                             this->input_),
+                             this->input_.c_str ()),
                             1);
         }
 
@@ -48,9 +48,9 @@ Client_Task::run_test (Test_Interceptors::Visual_ptr server)
 {
   server->normal (10);
 
-  CORBA::Long one = 1, two = 1;
-  (void) server->calculate (one,
-                            two);
+  CORBA::Long const one (1);
+  CORBA::Long const two (1);
+  (void) server->calculate (one, two);
 
   try
     {

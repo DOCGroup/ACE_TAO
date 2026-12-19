@@ -23,20 +23,17 @@
 class Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  Supplier ();
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
+  Supplier () = default;
 
-  int run (int argc, ACE_TCHAR* argv[]);
-  // Run the test
-
-  // = The RtecEventComm::PushSupplier methods
+  /// Run the test.
+  int run (int argc, ACE_TCHAR *argv[]);
 
   /// The skeleton method.
   void disconnect_push_supplier () override;
-  // The skeleton methods.
 
 private:
   /// Handle to the name service.

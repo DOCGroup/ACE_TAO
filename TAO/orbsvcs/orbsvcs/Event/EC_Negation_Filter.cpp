@@ -1,5 +1,6 @@
 #include "orbsvcs/Event/EC_Negation_Filter.h"
 
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -17,13 +18,13 @@ TAO_EC_Negation_Filter::~TAO_EC_Negation_Filter ()
 TAO_EC_Filter::ChildrenIterator
 TAO_EC_Negation_Filter::begin () const
 {
-  return const_cast<TAO_EC_Filter**> (&this->child_);
+  return std::addressof (this->child_);
 }
 
 TAO_EC_Filter::ChildrenIterator
 TAO_EC_Negation_Filter::end () const
 {
-  return const_cast<TAO_EC_Filter**> (&this->child_) + 1;
+  return std::addressof (this->child_) + 1;
 }
 
 int
@@ -35,7 +36,8 @@ TAO_EC_Negation_Filter::size () const
 int
 TAO_EC_Negation_Filter::filter (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info)
 {
-  int const n = this->child_->filter (event, qos_info);
+  int const n =
+    this->child_->filter (event, qos_info);
   if (this->parent () != nullptr && n == 0)
     {
       this->parent ()->push (event, qos_info);
@@ -48,7 +50,8 @@ int
 TAO_EC_Negation_Filter::filter_nocopy (RtecEventComm::EventSet& event,
                                    TAO_EC_QOS_Info& qos_info)
 {
-  int const n = this->child_->filter_nocopy (event, qos_info);
+  int const n =
+    this->child_->filter_nocopy (event, qos_info);
   if (this->parent () != nullptr && n == 0)
     {
       this->parent ()->push_nocopy (event, qos_info);

@@ -5,19 +5,26 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Task.h"
 #include "ace/Log_Msg.h"
+
 #include <memory>
 
 // Listing 1 code/ch13
 class CanceledTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  CanceledTask () = default;
+  CanceledTask (CanceledTask const &) = delete;
+  CanceledTask (CanceledTask &&) = delete;
+  CanceledTask &operator= (CanceledTask const &) = delete;
+  CanceledTask &operator= (CanceledTask &&) = delete;
+
   int svc () override
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) starting up\n")));
 
     // Cache our ACE_Thread_Manager pointer.
-    ACE_Thread_Manager * const mgr = this->thr_mgr ();
-    while (1)
+    ACE_Thread_Manager *const mgr = this->thr_mgr ();
+    while (true)
       {
         if (mgr->testcancel (mgr->thr_self ()))
         {
@@ -25,7 +32,7 @@ public:
         }
 
         ACE_Message_Block *mb {};
-        ACE_Time_Value tv (0, 1000);
+        ACE_Time_Value tv {0, 1000};
         tv += ACE_OS::time (nullptr);
         int const result = this->getq (mb, std::addressof (tv));
         if (result == -1 && errno == EWOULDBLOCK)

@@ -3,6 +3,7 @@
 #include /**/ "ace/pre.h"
 
 #include "tao/PI/PI.h"
+#include "Interceptor_Type.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -23,7 +24,8 @@ class Client_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  Client_ORBInitializer (int interceptor_type);
+  explicit Client_ORBInitializer (Interceptor_Type interceptor_type);
+
   Client_ORBInitializer (Client_ORBInitializer const &) = delete;
   Client_ORBInitializer (Client_ORBInitializer &&) = delete;
   Client_ORBInitializer &operator= (Client_ORBInitializer const &) = delete;
@@ -34,8 +36,8 @@ public:
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
 private:
-  int interceptor_type_;
-  // The type of interceptor that this initializer will create
+  /// The type of interceptor that this initializer will create.
+  Interceptor_Type const interceptor_type_;
 };
 
 #if defined(_MSC_VER)

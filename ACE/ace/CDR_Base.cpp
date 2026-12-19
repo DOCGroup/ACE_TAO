@@ -497,7 +497,8 @@ ACE_CDR::mb_align (ACE_Message_Block *mb)
 int
 ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
 {
-  size_t const newsize = ACE_CDR::first_size (minsize + ACE_CDR::MAX_ALIGNMENT);
+  size_t const newsize =
+    ACE_CDR::first_size (minsize + ACE_CDR::MAX_ALIGNMENT);
 
   if (newsize <= mb->size ())
     {
@@ -569,8 +570,10 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
 #if !defined (ACE_CDR_IGNORE_ALIGNMENT)
   // We must copy the contents of src into the new buffer, but
   // respecting the alignment.
-  ptrdiff_t const srcalign = ptrdiff_t(src->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
-  ptrdiff_t const dstalign = ptrdiff_t(dst->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
+  ptrdiff_t const srcalign =
+    ptrdiff_t(src->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
+  ptrdiff_t const dstalign =
+    ptrdiff_t(dst->rd_ptr ()) % ACE_CDR::MAX_ALIGNMENT;
   ptrdiff_t offset = srcalign - dstalign;
   if (offset < 0)
     {
@@ -602,7 +605,7 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
 ACE_CDR::LongDouble&
 ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const & rhs)
 {
-  ACE_OS::memset (this->ld, 0, sizeof (this->ld));
+  std::memset (this->ld, 0, sizeof (this->ld));
 
   if (sizeof (rhs) == 8)
     {
@@ -664,7 +667,7 @@ ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const & rhs)
     }
   else
     {
-      std::memcpy(this->ld, std::addressof (rhs), sizeof (rhs));
+      std::memcpy (this->ld, reinterpret_cast<char const *> (std::addressof (rhs)), sizeof (rhs));
     }
   return *this;
 }
@@ -673,20 +676,22 @@ ACE_CDR::LongDouble&
 ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble const & rhs)
 {
   if (this != std::addressof (rhs))
-    *this = rhs;
+    {
+      *this = rhs;
+    }
   return *this;
 }
 
 bool
 ACE_CDR::LongDouble::operator== (ACE_CDR::LongDouble const &rhs) const
 {
-  return ACE_OS::memcmp (this->ld, rhs.ld, 16) == 0;
+  return std::memcmp (this->ld, rhs.ld, 16) == 0;
 }
 
 bool
 ACE_CDR::LongDouble::operator!= (ACE_CDR::LongDouble const &rhs) const
 {
-  return ACE_OS::memcmp (this->ld, rhs.ld, 16) != 0;
+  return std::memcmp (this->ld, rhs.ld, 16) != 0;
 }
 
 ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
@@ -756,13 +761,8 @@ ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
     }
   else
     {
-      std::memcpy(lhs_ptr, this->ld, sizeof (ret));
+      std::memcpy (lhs_ptr, this->ld, sizeof (ret));
     }
-
-  // This bit of code is unnecessary.  However, this code is
-  // necessary to work around a bug in the gcc 4.1.1 optimizer.
-  ACE_CDR::LongDouble tmp;
-  tmp.assign (ret);
 
   return ret;
 }
@@ -802,7 +802,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_integer (ACE_CDR::LongLong val)
       }
     }
 
-  ACE_OS::memset (f.value_, 0, idx + !high);
+  std::memset (f.value_, 0, idx + !high);
   return f;
 }
 
@@ -837,7 +837,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_integer (ACE_CDR::ULongLong val)
       }
     }
 
-  ACE_OS::memset (f.value_, 0, idx + !high);
+  std::memset (f.value_, 0, idx + !high);
   return f;
 }
 
@@ -865,7 +865,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
     static_cast<size_t> (1 + ((val > 0) ? std::log10 (val) : 0));
   if (digits_left > MAX_DIGITS)
     {
-      ACE_OS::memset (f.value_, 0, sizeof f.value_);
+      std::memset (f.value_, 0, sizeof f.value_);
       return f;
     }
 
@@ -914,7 +914,9 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
     }
 
   if (frac_part >= 0.5)
-    ++f; // scale set after here so that ++ applies to the fractional part
+    {
+      ++f; // scale set after here so that ++ applies to the fractional part
+    }
 
   f.scale_ = static_cast<Octet> (MAX_DIGITS - digits_left);
   f.normalize ();
@@ -955,7 +957,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_string (char const *str)
       ++str;
     }
 
-  size_t const span = ACE_OS::strspn (str, ".0123456789");
+  size_t const span = std::strspn (str, ".0123456789");
 
   Fixed f;
   f.value_[15] = negative ? NEGATIVE : POSITIVE;
@@ -970,7 +972,9 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_string (char const *str)
         {
           f.scale_ = static_cast<Octet> (span - iter);
           if (--iter == 0)
-            break; // skip '.'
+            {
+              break; // skip '.'
+            }
         }
 
       unsigned int const digit = str[iter - 1] - '0';
@@ -992,7 +996,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_string (char const *str)
 
   if (idx >= 0)
     {
-      ACE_OS::memset (f.value_, 0, idx + !high);
+      std::memset (f.value_, 0, idx + !high);
     }
   return f;
 }
@@ -1002,7 +1006,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_octets (Octet const *array, int len,
 {
   Fixed f;
   std::memcpy (f.value_ + 16 - len, array, len);
-  ACE_OS::memset (f.value_, 0, 16 - len);
+  std::memset (f.value_, 0, 16 - len);
   f.scale_ = static_cast<Octet> (scale);
 
   f.digits_ = static_cast<Octet> (len * 2 - 1);
@@ -1135,7 +1139,9 @@ bool ACE_CDR::Fixed::to_string (char *buffer, size_t buffer_size) const
 
   bool const negative = this->sign ();
   if (negative)
-    *buffer = '-';
+    {
+      *buffer = '-';
+    }
   BufferAppender ba (buffer + negative, buffer_size - negative);
 
   for (int i = 15 - this->digits_ / 2; i < 16; ++i)
@@ -1295,10 +1301,12 @@ int ACE_CDR::Fixed::lshift (int digits)
 {
   int bytes = 0;
   for (; bytes < digits / 2; ++bytes)
-    if (this->value_[bytes])
-      {
-        break;
-      }
+    {
+      if (this->value_[bytes])
+        {
+          break;
+        }
+    }
 
   int shifted = 0;
   if ((digits % 2) && !(this->value_[bytes] & 0xf0))
@@ -1361,25 +1369,31 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (Fixed const &rhs)
 
   bool borrow = false;
   for (; rhs_iter != rhs.end (); ++lhs_iter, ++rhs_iter)
-    if (*rhs_iter + borrow <= *lhs_iter)
       {
-        *lhs_iter -= *rhs_iter + borrow;
-        borrow = false;
-      }
-    else
-      {
-        *lhs_iter += 10 - *rhs_iter - borrow;
-        borrow = true;
+        if (*rhs_iter + borrow <= *lhs_iter)
+          {
+            *lhs_iter -= *rhs_iter + borrow;
+            borrow = false;
+          }
+        else
+          {
+            *lhs_iter += 10 - *rhs_iter - borrow;
+            borrow = true;
+          }
       }
 
   while (borrow && lhs_iter != this->end ())
-    if (*lhs_iter)
       {
-        --*lhs_iter;
-        borrow = false;
+        if (*lhs_iter)
+          {
+            --*lhs_iter;
+            borrow = false;
+          }
+        else
+          {
+            *lhs_iter = 9;
+          }
       }
-    else
-      *lhs_iter = 9;
 
   if (borrow)
     {
@@ -1602,15 +1616,17 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (Fixed const &rhs, Fixed &r) const
       r = *this;
     }
   else if (this->digits_ == rhs.digits_)
-    if (*this < rhs)
-      {
-        r = *this;
-      }
-    else
-      {
-        r = *this - rhs;
-        return from_integer (LongLong (1));
-      }
+    {
+      if (*this < rhs)
+        {
+          r = *this;
+        }
+      else
+        {
+          r = *this - rhs;
+          return from_integer (LongLong (1));
+        }
+    }
   else if (this->digits_ == rhs.digits_ + 1)
     {
       return this->div_helper1 (rhs, r);
@@ -1683,7 +1699,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator++ ()
     {
       this->value_[15] = (this->value_[15] & 0xf0) | POSITIVE;
       if (!!--*this) // decrement and check if result is nonzero
-        this->value_[15] = (this->value_[15] & 0xf0) | NEGATIVE;
+        {
+          this->value_[15] = (this->value_[15] & 0xf0) | NEGATIVE;
+        }
     }
   else
     {
@@ -1738,7 +1756,7 @@ bool ACE_CDR::Fixed::operator! () const
 {
   static const Octet ZERO[] = {0, 0, 0, 0, 0, 0, 0, 0,
                                0, 0, 0, 0, 0, 0, 0, POSITIVE};
-  return 0 == ACE_OS::memcmp (this->value_, ZERO, sizeof ZERO);
+  return 0 == std::memcmp (this->value_, ZERO, sizeof ZERO);
 }
 
 ACE_OSTREAM_TYPE &operator<< (ACE_OSTREAM_TYPE &lhs, ACE_CDR::Fixed const &rhs)
@@ -1783,7 +1801,7 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
 
   if (a.scale_ == b.scale_)
     {
-      return ACE_OS::memcmp (a.value_, b.value_, sizeof a.value_) < 0;
+      return std::memcmp (a.value_, b.value_, sizeof a.value_) < 0;
     }
 
   int const a_int_dig = a.digits_ - a.scale_, b_int_dig = b.digits_ - b.scale_;
@@ -1791,18 +1809,22 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
   if (a_int_dig > b_int_dig)
     {
       for (int i = 1; i <= a_int_dig - b_int_dig; ++i)
-        if (a.digit (a.digits_ - i))
-          {
-            return false;
-          }
+        {
+          if (a.digit (a.digits_ - i))
+            {
+              return false;
+            }
+        }
     }
   else if (a_int_dig < b_int_dig)
     {
       for (int i = 1; i <= b_int_dig - a_int_dig; ++i)
-        if (b.digit (b.digits_ - i))
-          {
-            return true;
-          }
+        {
+          if (b.digit (b.digits_ - i))
+            {
+              return true;
+            }
+        }
     }
 
   int const common_frac = (std::min) (a.scale_, b.scale_),
@@ -1811,22 +1833,28 @@ bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
     b_off = b.scale_ - common_frac; // b's offset (more scale than a)
 
   for (int i = 1; i <= common_dig; ++i)
-    if (a.digit (a_off + common_dig - i) < b.digit (b_off + common_dig - i))
-      {
-        return true;
-      }
+    {
+      if (a.digit (a_off + common_dig - i) < b.digit (b_off + common_dig - i))
+        {
+          return true;
+        }
+    }
 
   for (int i = 1; i <= a_off; ++i)
-    if (a.digit (a_off - i))
-      {
-        return false;
-      }
+    {
+      if (a.digit (a_off - i))
+        {
+          return false;
+        }
+    }
 
   for (int i = 1; i <= b_off; ++i)
-    if (b.digit (b_off - i))
-      {
-        return true;
-      }
+    {
+      if (b.digit (b_off - i))
+        {
+          return true;
+        }
+    }
 
   return false;
 }
@@ -1841,7 +1869,7 @@ bool ACE_CDR::Fixed::equal (ACE_CDR::Fixed const &rhs) const
 
   if (lhs.scale_ == rhs.scale_)
     {
-      return 0 == ACE_OS::memcmp (lhs.value_, rhs.value_, sizeof lhs.value_);
+      return 0 == std::memcmp (lhs.value_, rhs.value_, sizeof lhs.value_);
     }
 
   ACE_CDR::Fixed const &more = (lhs.scale_ > rhs.scale_) ? lhs : rhs,
@@ -1853,23 +1881,39 @@ bool ACE_CDR::Fixed::equal (ACE_CDR::Fixed const &rhs) const
     more_end = more.end ();
 
   for (ACE_CDR::Octet i = 0; i < scale_diff; ++i)
-    if (more_iter == more_end || *more_iter++)
-      return false; // digits in more that are missing in fewer must be 0
+    {
+      if (more_iter == more_end || *more_iter++)
+        {
+          return false; // digits in more that are missing in fewer must be 0
+        }
+    }
 
   ACE_CDR::Fixed::ConstIterator fewer_iter = fewer.begin (),
     fewer_end = fewer.end ();
 
   while (more_iter != more_end && fewer_iter != fewer_end)
-    if (*more_iter++ != *fewer_iter++)
-      return false; // digits in common must match
+    {
+      if (*more_iter++ != *fewer_iter++)
+        {
+          return false; // digits in common must match
+        }
+    }
 
   while (more_iter != more_end)
-    if (*more_iter++)
-      return false; // extra (more significant) digits in more must be 0
+    {
+      if (*more_iter++)
+        {
+          return false; // extra (more significant) digits in more must be 0
+        }
+    }
 
   while (fewer_iter != fewer_end)
-    if (*fewer_iter++)
-      return false; // extra (more significant) digits in fewer must be 0
+    {
+      if (*fewer_iter++)
+        {
+          return false; // extra (more significant) digits in fewer must be 0
+        }
+    }
 
   return true;
 }

@@ -13,6 +13,7 @@
 #include "tao/ORB.h"
 #include "tao/Profile.h"
 #include "tao/TAO_Server_Request.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -24,18 +25,13 @@ TAO_Table_Adapter::TAO_Table_Adapter (TAO_ORB_Core &orb_core)
 {
 }
 
-TAO_Table_Adapter::~TAO_Table_Adapter ()
-{
-  delete this->lock_;
-}
-
 /* static */
-ACE_Lock *
+std::unique_ptr<ACE_Lock>
 TAO_Table_Adapter::create_lock (TAO_SYNCH_MUTEX &thread_lock)
 {
   ACE_Lock *the_lock {};
   ACE_NEW_NORETURN (the_lock, ACE_Lock_Adapter<TAO_SYNCH_MUTEX> (thread_lock));
-  return the_lock;
+  return std::unique_ptr<ACE_Lock> (the_lock);
 }
 
 void
@@ -126,7 +122,7 @@ TAO_Table_Adapter::initialize_collocated_object (TAO_Stub *stub)
   // Get the effective profile set.
   TAO_MProfile const &mp = stub->forward_profiles () ? *(stub->forward_profiles ())
                                                        : stub->base_profiles ();
-  TAO_PHandle j = 0;
+  TAO_PHandle const j {};
   // We only look at the key from the 0th profile but we only really care about
   // corbaloc's here where all profiles share a single object key
   TAO::ObjectKey_var key = mp.get_profile (j)->_key ();
@@ -174,7 +170,7 @@ TAO_Table_Adapter::find_object (TAO::ObjectKey &key,
   TAO::ObjectKey::encode_sequence_to_string (object_key.out (), key);
   try
     {
-      CORBA::String_var ior = this->root_->find (object_key.in ());
+      CORBA::String_var const ior = rootref->find (object_key.in ());
       forward_to = this->orb_core_.orb ()->string_to_object (ior.in ());
     }
   catch (::IORTable::NotFound const &)

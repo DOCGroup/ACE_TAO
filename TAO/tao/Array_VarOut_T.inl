@@ -3,7 +3,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE
 TAO_Array_Var_Base_T<T,T_slice,TAG>::TAO_Array_Var_Base_T ()
-  : ptr_ (nullptr)
 {}
 
 template<typename T, typename T_slice, typename TAG>
@@ -176,7 +175,7 @@ template<typename T, typename T_var, typename T_slice, typename TAG>
 ACE_INLINE
 TAO_Array_Out_T<T,T_var,T_slice,TAG>::TAO_Array_Out_T (
     TAO_Array_Out_T<T,T_var,T_slice,TAG> const & p)
-  : ptr_ (const_cast<THIS_OUT_TYPE &> (p).ptr_)
+  : ptr_ (p.ptr_)
 {}
 
 template<typename T, typename T_var, typename T_slice, typename TAG>
@@ -185,7 +184,7 @@ TAO_Array_Out_T<T,T_var,T_slice,TAG> &
 TAO_Array_Out_T<T,T_var,T_slice,TAG>::operator= (
     TAO_Array_Out_T<T,T_var,T_slice,TAG> const & p)
 {
-  this->ptr_ = const_cast<THIS_OUT_TYPE &> (p).ptr_;
+  this->ptr_ = p.ptr_;
   return *this;
 }
 
@@ -223,13 +222,6 @@ TAO_Array_Out_T<T,T_var,T_slice,TAG>::ptr ()
 
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE
-TAO_Array_Forany_T<T,T_slice,TAG>::TAO_Array_Forany_T ()
-  : ptr_ (nullptr),
-    nocopy_ (false)
-{}
-
-template<typename T, typename T_slice, typename TAG>
-ACE_INLINE
 TAO_Array_Forany_T<T,T_slice,TAG>::TAO_Array_Forany_T (
     T_slice * p,
     CORBA::Boolean nocopy)
@@ -243,12 +235,6 @@ TAO_Array_Forany_T<T,T_slice,TAG>::TAO_Array_Forany_T (
     TAO_Array_Forany_T<T,T_slice,TAG> const & p)
   : ptr_ (p.ptr_),
     nocopy_ (p.nocopy_)
-{
-}
-
-template<typename T, typename T_slice, typename TAG>
-ACE_INLINE
-TAO_Array_Forany_T<T,T_slice,TAG>::~TAO_Array_Forany_T ()
 {
 }
 

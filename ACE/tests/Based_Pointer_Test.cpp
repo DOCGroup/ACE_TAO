@@ -7,6 +7,7 @@
 #include "test_config.h"
 #include "ace/DLL.h"
 #include "ace/ACE.h"
+#include "ace/Basic_Types.h"
 #ifdef ACE_HAS_POSITION_INDEPENDENT_POINTERS
 #include "ace/Based_Pointer_Repository.h"
 #endif /* ACE_HAS_POSITION_INDEPENDENT_POINTERS */
@@ -60,8 +61,8 @@ using MMAP_Allocator = ACE_Malloc_T<ACE_MMAP_Memory_Pool, ACE_Null_Mutex, ACE_PI
 // (see https://github.com/DOCGroup/bugzilla/issues/1991)
 int singleton_test ()
 {
-    void* const baddr1 = ACE_BASED_POINTER_REPOSITORY::instance();
-    void* const baddr2 = ACE_BASED_POINTER_REPOSITORY::instance();
+    void * const baddr1 = ACE_BASED_POINTER_REPOSITORY::instance();
+    void * const baddr2 = ACE_BASED_POINTER_REPOSITORY::instance();
 
     if (baddr1 != baddr2)
     {
@@ -88,7 +89,9 @@ int singleton_test ()
     // at exit time if the library is unloaded. Override
     // the default close on destruct.
     ACE_DLL dll;
-    int const retval = dll.open (dll_file.c_str (), ACE_DEFAULT_SHLIB_MODE, false);
+    int const retval = dll.open (dll_file.c_str (),
+                                 ACE_DEFAULT_SHLIB_MODE,
+                                 false);
 
     if (retval != 0)
        {
@@ -99,11 +102,12 @@ int singleton_test ()
                            -1);
        }
 
-    void* const foo = dll.symbol (ACE_TEXT ("get_based_pointer_repository_instance"));
+    void * const foo = dll.symbol (ACE_TEXT ("get_based_pointer_repository_instance"));
 
     // Cast the void* to function* with a long as intermediate.
     ptrdiff_t const tmp = reinterpret_cast<ptrdiff_t> (foo);
-    Get_Bp_Repository_Inst const get_bp_repository_inst = reinterpret_cast<Get_Bp_Repository_Inst> (tmp);
+    Get_Bp_Repository_Inst const get_bp_repository_inst =
+       reinterpret_cast<Get_Bp_Repository_Inst> (tmp);
     if (get_bp_repository_inst == nullptr)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -112,7 +116,7 @@ int singleton_test ()
                           -1);
       }
 
-    void* const baddr_dll = get_bp_repository_inst ();
+    void * const baddr_dll = get_bp_repository_inst ();
 
     dll.close ();
 
@@ -141,13 +145,13 @@ mmap_map_test()
       {
         // The 'options' are only here to quiet MSVC 6. It can be removed
         // when MSVC 6 support is removed.
-        MMAP_Allocator::MEMORY_POOL_OPTIONS *options {};
+        MMAP_Allocator::MEMORY_POOL_OPTIONS * const options {};
         ACE_NEW_RETURN
           (alloc,
            MMAP_Allocator (ACE_TEXT ("foo"), ACE_TEXT ("foo"), options),
            -1);
 
-        void* const addr = alloc->base_addr();
+        void * const addr = alloc->base_addr();
         if(addr == nullptr)
          {
            ACE_ERROR((LM_ERROR,
@@ -207,7 +211,7 @@ mmap_persistent_map_test()
 
     // The 'options' are only here to quiet MSVC 6. It can be removed
     // when MSVC 6 support is removed.
-    MMAP_Allocator::MEMORY_POOL_OPTIONS *options {};
+    MMAP_Allocator::MEMORY_POOL_OPTIONS * const options {};
     ACE_OS::unlink("foo");
       {
         ACE_NEW_RETURN
@@ -229,7 +233,7 @@ mmap_persistent_map_test()
        MMAP_Allocator (ACE_TEXT ("foo"), ACE_TEXT("foo"), options),
        -1);
 
-    void* const addr = alloc->base_addr();
+    void * const addr = alloc->base_addr();
     if(addr == nullptr)
       {
         ACE_ERROR ((LM_ERROR,
@@ -273,12 +277,12 @@ mmap_remap_test()
     // Use a Position Independent memory segment
     // because this one is going to move
 
-    MMAP_Allocator *alloc[ 3 ]= {nullptr, nullptr, nullptr};
-    void *pool_base[ 3 ]= {nullptr, nullptr, nullptr};
+    MMAP_Allocator *alloc[ 3 ] {};
+    void *pool_base[ 3 ] {};
 
     // Make sure the Pool options are set to allow
     // the segment to move
-    ACE_MMAP_Memory_Pool_Options data_opts(
+    ACE_MMAP_Memory_Pool_Options const data_opts(
                nullptr,
                ACE_MMAP_Memory_Pool_Options::NEVER_FIXED );
     int i;
@@ -298,10 +302,15 @@ mmap_remap_test()
     // sort pools into base address order
     for (i= 0; i<2; ++i)
       {
-        if (pool_base[ i ] < pool_base[ i+1 ])
+        uintptr_t const current_address =
+          reinterpret_cast<uintptr_t> (pool_base[i]);
+        uintptr_t const next_address =
+          reinterpret_cast<uintptr_t> (pool_base[i + 1]);
+
+        if (current_address < next_address)
           {
-            void * const tmp1= pool_base[ i ];
-            MMAP_Allocator * const tmp2= alloc[ i ];
+            void * const tmp1 = pool_base[ i ];
+            MMAP_Allocator * const tmp2 = alloc[ i ];
             pool_base[ i ]= pool_base[ i+1 ];
             alloc[ i ]= alloc[ i+1 ];
             pool_base[ i+1 ]= tmp1;
@@ -316,15 +325,21 @@ mmap_remap_test()
     //
     // Calculate maximum space between base addresses
 
-    size_t size= (char *) pool_base[ 0 ] - (char *) pool_base[ 1 ];
-    size_t const tmpsize= (char *) pool_base[ 1 ] - (char *) pool_base[ 2 ];
+    uintptr_t const first_address =
+      reinterpret_cast<uintptr_t> (pool_base[0]);
+    uintptr_t const second_address =
+      reinterpret_cast<uintptr_t> (pool_base[1]);
+    uintptr_t const third_address =
+      reinterpret_cast<uintptr_t> (pool_base[2]);
+    size_t size = static_cast<size_t> (first_address - second_address);
+    size_t const tmpsize = static_cast<size_t> (second_address - third_address);
     size= (size < tmpsize) ? tmpsize : size;
 
     // force pool to move
     ++size;
 
     (void)alloc[ 1 ]->malloc(size);
-    void * const nba= alloc[ 1 ]->base_addr();
+    void * const nba = alloc[ 1 ]->base_addr();
 
     if (pool_base[ 1 ] == nba)
       {

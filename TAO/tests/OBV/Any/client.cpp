@@ -1,10 +1,8 @@
 #include "AnyC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c;
@@ -36,10 +34,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - test started.\n"));
 
+      ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
+
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior) != 0)
       {
         return 1;
       }
@@ -54,7 +54,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->register_value_factory (va_factory->tao_repository_id (),
                                    va_factory);
       va_factory->_remove_ref (); // release ownership
-
 
       OBV_AnyTest::VB_init *vb_factory {};
       ACE_NEW_RETURN (vb_factory,
@@ -84,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       OBV_AnyTest::VA *pva = va2._retn ();
       a2 <<= &pva;
 
-      OBV_AnyTest::VA* dst {};
+      OBV_AnyTest::VA *dst {};
 
       if (!(a1 >>= dst) || dst->id () != magic)
         {
@@ -114,7 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
       dst = OBV_AnyTest::VA::_downcast (target.in ());
-      if (dst == nullptr || dst->id() != magic)
+      if (dst == nullptr || dst->id () != magic)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "(%P|%t) client - base extraction test failed.\n"),
@@ -139,7 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // STEP 1.
       CORBA::Any_var result = test->get_something (
-          0);
+          false);
 
       if (!(result.inout () >>= dst) || dst->id () != magic)
         {
@@ -149,9 +148,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // STEP 2.
-      OBV_AnyTest::VB* dst_vb {};
+      OBV_AnyTest::VB *dst_vb {};
       result = test->get_something (
-          1);
+          true);
 
       if (!(result.inout () >>= dst_vb) || dst_vb->id () != magic)
         {
@@ -180,7 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // STEP 4. get a VB, but extract to a VA*.
       result = test->get_something (
-          1);
+          true);
 
       if (!(result.inout () >>= CORBA::Any::to_value(target.out())))
         {
@@ -189,7 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
       dst_va = OBV_AnyTest::VA::_downcast (target._retn ());
-      if (dst_va == nullptr || dst_va->id() != magic)
+      if (dst_va == nullptr || dst_va->id () != magic)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "(%P|%t) client -  test 4 failed.\n"),

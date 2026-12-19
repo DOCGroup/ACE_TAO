@@ -37,17 +37,28 @@ public:
   explicit TAO_DynValueCommon_i (CORBA::Boolean allow_truncation = true);
   ~TAO_DynValueCommon_i () override = default;
 
+  /// Use copy() or assign() instead of these.
+
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynValueCommon_i *_narrow (CORBA::Object_ptr obj);
+
+  /// @}
 
   /// Called by DynValue and DynValueBox init() functions.
   void init_common ();
 
-  // = Functions specific to DynValueCommon.
+  /// @name Functions specific to DynValueCommon
+  /// @{
+
   CORBA::Boolean is_null () override;
 
   void set_to_null () override;
 
   void set_to_value () override = 0;
+
+  /// @}
 
 private:
   /// Check if the typecode is acceptable. Needs to be provided by DynValue or DynValueBox

@@ -30,9 +30,9 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Type-safe, and unsigned.
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_MSECS = 1000U;
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_USECS = 1000000U;
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_NSECS = 1000000000U;
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_MSECS = 1000U;
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_USECS = 1000000U;
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_NSECS = 1000000000U;
 
 /// Helper for the ACE_OS::timezone() function
 /**
@@ -47,8 +47,11 @@ inline long ace_timezone ()
 {
 #if defined (ACE_WIN32)
   TIME_ZONE_INFORMATION tz;
-  GetTimeZoneInformation (&tz);
-  return tz.Bias * 60;
+  if (::GetTimeZoneInformation (&tz) == TIME_ZONE_ID_INVALID)
+    {
+      return 0;
+    }
+  return tz.Bias * 60L;
 #elif defined (ACE_HAS_TIMEZONE)
   // The XPG/POSIX specification requires that tzset() be called to
   // set the global variable <timezone>.
@@ -58,12 +61,13 @@ inline long ace_timezone ()
   // The XPG/POSIX specification does not require gettimeofday to
   // set the timezone struct (it leaves the behavior of passing a
   // non-null struct undefined).
-  long result = 0;
   struct timeval time;
-  struct timezone zone;
-  ACE_UNUSED_ARG (result);
-  ACE_OSCALL (::gettimeofday (&time, &zone), int, result);
-  return zone.tz_minuteswest * 60;
+  struct timezone zone {};
+  if (::gettimeofday (&time, &zone) == -1)
+    {
+      return 0;
+    }
+  return zone.tz_minuteswest * 60L;
 #else
   ACE_NOTSUP_RETURN (0);
 #endif
@@ -131,13 +135,13 @@ inline double ace_difftime (time_t t1, time_t t0)
 }
 
 #if defined (ACE_WIN32)
-typedef unsigned __int64 ACE_hrtime_t;
+using ACE_hrtime_t = unsigned __int64;
 #elif defined (_TNS_R_TARGET)
-typedef long long ACE_hrtime_t;
+using ACE_hrtime_t = long long;
 #else /* !ACE_WIN32 */
 #  if defined (ACE_HAS_HI_RES_TIMER)
   /* hrtime_t is defined on systems (Suns) with ACE_HAS_HI_RES_TIMER */
-  typedef hrtime_t ACE_hrtime_t;
+  using ACE_hrtime_t = hrtime_t;
 #  else  /* ! ACE_HAS_HI_RES_TIMER */
   using ACE_hrtime_t = ACE_UINT64;
 #  endif /* ! ACE_HAS_HI_RES_TIMER */

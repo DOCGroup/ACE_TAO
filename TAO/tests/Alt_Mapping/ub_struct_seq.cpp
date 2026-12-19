@@ -9,25 +9,10 @@
 
 //               Test_Struct_Sequence
 
-Test_Unbounded_Struct_Sequence::Test_Unbounded_Struct_Sequence (
-  void)
-  : opname_ (CORBA::string_dup ("test_struct_sequence"))
-{
-}
-
-Test_Unbounded_Struct_Sequence::~Test_Unbounded_Struct_Sequence (
-  void)
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
-  // the other data members will be freed as they are "_var"s and objects
-  // (rather than pointers to objects)
-}
-
 char const *
 Test_Unbounded_Struct_Sequence::opname () const
 {
-  return this->opname_;
+  return this->opname_.c_str ();
 }
 
 int
@@ -43,7 +28,7 @@ Test_Unbounded_Struct_Sequence::init_parameters (Alt_Mapping_ptr)
   this->inout_.resize (len);
 
   // Now set each individual element.
-  for (CORBA::ULong i = 0; i < this->in_.size (); i++)
+  for (CORBA::ULong i {}; i < this->in_.size (); ++i)
     {
       // Generate some arbitrary struct to be filled into the ith location in
       // the sequence.
@@ -83,8 +68,8 @@ Test_Unbounded_Struct_Sequence::run_sii_test (
   return -1;
 }
 
-CORBA::Boolean
-Test_Unbounded_Struct_Sequence::check_validity ()
+bool
+Test_Unbounded_Struct_Sequence::check_validity () const
 {
   return (this->compare (this->in_, this->inout_)
           && this->compare (this->in_, this->out_)
@@ -92,7 +77,7 @@ Test_Unbounded_Struct_Sequence::check_validity ()
 }
 
 void
-Test_Unbounded_Struct_Sequence::print_values ()
+Test_Unbounded_Struct_Sequence::print_values () const
 {
   ACE_DEBUG ((LM_DEBUG,
               "*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*\n"
@@ -112,10 +97,10 @@ Test_Unbounded_Struct_Sequence::print_values ()
   this->print_sequence (this->ret_);
 }
 
-CORBA::Boolean
+bool
 Test_Unbounded_Struct_Sequence::compare (
   Alt_Mapping::StructSeq const &s1,
-  Alt_Mapping::StructSeq const &s2)
+  Alt_Mapping::StructSeq const &s2) const
 {
   ACE_CDR::ULong s1v = s1.capacity ();
   ACE_CDR::ULong s2v = s2.capacity ();
@@ -133,7 +118,7 @@ Test_Unbounded_Struct_Sequence::compare (
       return false;
     }
 
-  for (CORBA::ULong i=0; i < s1.size (); i++)
+  for (CORBA::ULong i {}; i < s1.size (); ++i)
     {
       Alt_Mapping::Fixed_Struct const &vs1 = s1[i];
       Alt_Mapping::Fixed_Struct const &vs2 = s2[i];
@@ -155,16 +140,16 @@ Test_Unbounded_Struct_Sequence::compare (
 
 void
 Test_Unbounded_Struct_Sequence::print_sequence (
-  Alt_Mapping::StructSeq const &s)
+  Alt_Mapping::StructSeq const &s) const
 {
   ACE_DEBUG ((LM_DEBUG,
-              "maximum = %d\n"
-              "length = %d\n",
+              "maximum = %B\n"
+              "length = %B\n",
               s.capacity (),
               s.size ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
 
-  for (CORBA::ULong i = 0; i < s.size (); i++)
+  for (CORBA::ULong i {}; i < s.size (); ++i)
     {
       Alt_Mapping::Fixed_Struct const &vs = s[i];
 

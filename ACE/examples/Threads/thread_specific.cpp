@@ -6,6 +6,7 @@
 #include "ace/Signal.h"
 #include "ace/Truncate.h"
 #include "ace/Log_Msg.h"
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -25,10 +26,10 @@ extern "C" void
 cleanup (void *ptr)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) in cleanup, ptr = %x\n",
+              "(%t) in cleanup, ptr = %@\n",
               ptr));
 
-  delete reinterpret_cast<char *> (ptr);
+  std::unique_ptr<int> owned_data {static_cast<int *> (ptr)};
 }
 
 // This worker function is the entry point for each thread.
@@ -54,15 +55,20 @@ worker (void *c)
   ACE_NEW_RETURN (ip,
                   int,
                   ACE_THR_FUNC_RETURN_NULL);
+  std::unique_ptr<int> owned_ip {ip};
 
-  if (ACE_Thread::setspecific (key, (void *) ip) == -1)
+  if (ACE_Thread::setspecific (key, ip) == -1)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%t) %p\n",
                   "ACE_Thread::setspecific"));
     }
+  else
+  {
+    owned_ip.release ();
+  }
 
-  for (intptr_t i = 0; i < count; i++)
+  for (intptr_t i = 0; i < count; ++i)
     {
       if (ACE_Thread::keycreate (&key, cleanup) == -1)
         {
@@ -74,15 +80,16 @@ worker (void *c)
       ACE_NEW_RETURN (ip,
                       int,
                       ACE_THR_FUNC_RETURN_NULL);
+      std::unique_ptr<int> thread_owned_ip {ip};
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) in worker 1, key = %d, ip = %x\n",
+                  "(%t) in worker 1, key = %d, ip = %@\n",
                   key,
-                  ip));
+                  static_cast<void *> (ip)));
 
       {
         // tmp is workaround for gcc strict aliasing warning.
-        void *tmp = reinterpret_cast <void *> (ip);
+        void *tmp = ip;
 
         if (ACE_Thread::setspecific (key, tmp) == -1)
           {
@@ -98,15 +105,17 @@ worker (void *c)
                         "ACE_Thread::setspecific"));
           }
 
-        if (ACE_Thread::setspecific (key, (void *) 0) == -1)
+        if (ACE_Thread::setspecific (key, nullptr) == -1)
           {
             ACE_ERROR ((LM_ERROR,
                         "(%t) %p\n",
                         "ACE_Thread::setspecific"));
           }
+        else
+        {
+          thread_owned_ip.reset ();
+        }
       }
-
-      delete ip;
 
       if (ACE_Thread::keyfree (key) == -1)
         {
@@ -149,15 +158,16 @@ worker (void *c)
       ACE_NEW_RETURN (ip,
                       int,
                       ACE_THR_FUNC_RETURN_NULL);
+      std::unique_ptr<int> owned_ip_second {ip};
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) in worker 2, key = %d, ip = %x\n",
+                  "(%t) in worker 2, key = %d, ip = %@\n",
                   key,
-                  ip));
+                  static_cast<void *> (ip)));
 
       {
         // Tmp is workaround for GCC strict aliasing warning.
-        void *tmp (reinterpret_cast <void *> (ip));
+        void *tmp (ip);
 
         if (ACE_Thread::setspecific (key, tmp) == -1)
           {
@@ -173,15 +183,17 @@ worker (void *c)
                         "ACE_Thread::setspecific"));
           }
 
-        if (ACE_Thread::setspecific (key, (void *) 0) == -1)
+        if (ACE_Thread::setspecific (key, nullptr) == -1)
           {
             ACE_ERROR ((LM_ERROR,
                         "(%t) %p\n",
                         "ACE_Thread::setspecific"));
           }
+        else
+        {
+          owned_ip_second.reset ();
+        }
       }
-
-      delete ip;
 
       if (ACE_Thread::keyfree (key) == -1)
         {
@@ -219,7 +231,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 #if defined (ACE_HAS_THREADS)
   if (ACE_Thread_Manager::instance ()->spawn_n (threads,
-                                               ACE_THR_FUNC (&worker),
+                                               worker,
                                                reinterpret_cast<void *> (count),
                                                THR_BOUND | THR_DETACHED) == -1)
     {

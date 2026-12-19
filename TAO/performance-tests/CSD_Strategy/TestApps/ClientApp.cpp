@@ -4,12 +4,8 @@
 #include "TestServant/Foo_ClientEngine.h"
 #include "ace/Get_Opt.h"
 
-
 ClientApp::ClientApp ()
-  : TestAppBase("CSD_PT_ClientApp"),
-    ior_(ACE_TEXT("Not Set")),
-    client_id_(0),
-    num_loops_(1)
+  : TestAppBase ("CSD_PT_ClientApp")
 {
 }
 
@@ -28,7 +24,6 @@ ClientApp::run_i (int argc, ACE_TCHAR *argv[])
 
   result = this->run_engine();
 
-  this->cleanup();
   return result;
 }
 
@@ -58,16 +53,9 @@ ClientApp::client_setup ()
 int
 ClientApp::run_engine ()
 {
-  bool const result = this->engine_->execute(this->num_loops_);
+  bool const result = this->engine_->execute (this->num_loops_);
   return result ? 0 : -1;
 }
-
-
-void
-ClientApp::cleanup()
-{
-}
-
 
 int
 ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
@@ -131,7 +119,7 @@ ClientApp::usage_statement ()
              "\t[-n <client_id>]\n"
              "\t[-l <num_loops>]\n"
              "\t[-?]\n\n",
-             this->exe_name_.c_str()));
+             this->exe_name_.c_str ()));
 }
 
 int
@@ -160,7 +148,7 @@ ClientApp::arg_dependency_checks ()
 int
 ClientApp::set_arg (unsigned &value, ACE_TCHAR const *arg, char opt, char const *name, int min)
 {
-  int const tmp = ACE_OS::atoi(arg);
+  int const tmp = ACE_OS::atoi (arg);
 
   if (tmp < min)
     {

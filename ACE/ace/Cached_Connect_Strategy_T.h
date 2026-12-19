@@ -51,6 +51,10 @@ public:
     MUTEX *lock = nullptr,
     int delete_lock = 0);
   ~ACE_Cached_Connect_Strategy_Ex () override;
+  ACE_Cached_Connect_Strategy_Ex (ACE_Cached_Connect_Strategy_Ex const &) = delete;
+  ACE_Cached_Connect_Strategy_Ex &operator= (ACE_Cached_Connect_Strategy_Ex const &) = delete;
+  ACE_Cached_Connect_Strategy_Ex (ACE_Cached_Connect_Strategy_Ex &&) = delete;
+  ACE_Cached_Connect_Strategy_Ex &operator= (ACE_Cached_Connect_Strategy_Ex &&) = delete;
 
   /// Explicit purging of connection entries from the connection cache.
   virtual int purge_connections ();
@@ -66,7 +70,9 @@ public:
    */
   void cleanup ();
 
-  // = Typedefs for managing the map
+  /// @name Connection cache types
+  /// @{
+
   using REFCOUNTED_HASH_RECYCLABLE_ADDRESS = ARHR<typename _ACE_PEER_CONNECTOR::PEER_ADDR>;
   using CONNECTION_CACHE =
     ACE_Hash_Cache_Map_Manager<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
@@ -90,7 +96,9 @@ public:
 
   using CCSBASE = ACE_Cached_Connect_Strategy<SVC_HANDLER, _ACE_PEER_CONNECTOR, MUTEX>;
 
-  // = Accessor.
+  /// @}
+
+  /// Accessor.
   CACHING_STRATEGY &caching_strategy ();
 
   /// Declare the dynamic allocation hooks.
@@ -99,7 +107,7 @@ public:
 protected:
   /// Find an idle handle.
   int find (ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR> &search_addr,
-            ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry);
+            ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry);
 
   /// Remove from cache (non-locking version).
   int purge_i (void const *recycling_act) override;
@@ -116,6 +124,9 @@ protected:
   int cleanup_hint_i (void const *recycling_act,
                       void **act_holder) override;
 
+  /// @name Internal cache operations
+  /// @{
+
   /// @name Connection helpers
   /// @{
   int check_hint_i (SVC_HANDLER *&sh,
@@ -125,7 +136,7 @@ protected:
                     bool reuse_addr,
                     int flags,
                     int perms,
-                    ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+                    ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
                     int &found);
 
   virtual int find_or_create_svc_handler_i (SVC_HANDLER *&sh,
@@ -135,7 +146,7 @@ protected:
                                     bool reuse_addr,
                                     int flags,
                                     int perms,
-                                    ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+                                    ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
                                     int &found);
 
   int connect_svc_handler_i (SVC_HANDLER *&sh,
@@ -163,6 +174,8 @@ protected:
                               bool reuse_addr,
                               int flags,
                               int perms);
+  /// @}
+
   /// @}
 
   /// Table that maintains the cache of connected SVC_HANDLERs.
@@ -230,7 +243,7 @@ protected:
                                             int flags,
                                             int perms,
                                             ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
-                                            std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+                                            std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
                                             int &found);
 
 protected:

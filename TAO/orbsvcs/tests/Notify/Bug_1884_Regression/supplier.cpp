@@ -5,10 +5,16 @@ namespace CosNotifyCommImpl
   class StructuredPushSupplier : public virtual POA_CosNotifyComm::StructuredPushSupplier
   {
   public:
+    StructuredPushSupplier () = default;
+    StructuredPushSupplier (StructuredPushSupplier const&) = delete;
+    StructuredPushSupplier (StructuredPushSupplier&&) = delete;
+    StructuredPushSupplier& operator= (StructuredPushSupplier const&) = delete;
+    StructuredPushSupplier& operator= (StructuredPushSupplier&&) = delete;
+
     void disconnect_structured_push_supplier () override
-    {};
+    {}
     void subscription_change (CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
-    {};
+    {}
   };
 }
 
@@ -35,13 +41,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyComm::StructuredPushSupplier_var sps =
       CosNotifyComm::StructuredPushSupplier::_nil();
 
-
-    CosNotifyCommImpl::StructuredPushSupplier *pImpl_sps = new CosNotifyCommImpl::StructuredPushSupplier;
-    sps = pImpl_sps->_this();
+    CosNotifyCommImpl::StructuredPushSupplier* const servant_impl = new CosNotifyCommImpl::StructuredPushSupplier;
+    PortableServer::ServantBase_var servant_owner (servant_impl);
+    sps = servant_impl->_this ();
 
     //Obtain a Supplier Admin
     CosNotifyChannelAdmin::SupplierAdmin_var sa = ec->default_supplier_admin();
-    if( sa.in() == CosNotifyChannelAdmin::SupplierAdmin::_nil() ){
+    if (CORBA::is_nil (sa.in ()))
+      {
       std::cerr << "sa is nil!" << std::endl;
       return 1;
     }

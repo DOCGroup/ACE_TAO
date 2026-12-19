@@ -86,8 +86,6 @@ public:
 
   /// Traverse the typedef chain to return the most primitive base type.
   AST_Type *primitive_base_type () const;
-  // Return the most primitive base type by traversing the chain of typedefed
-  // base types.
 
   // Data Accessors.
   AST_Type *base_type () const;
@@ -96,16 +94,15 @@ public:
   /// Overridden for valuetypes, structs, sequences, unions, arrays,
   /// typedefs and interfaces.
   bool legal_for_primary_key () const override;
-  // Recursively called on valuetype to check for legal use as
-  // a primary key. Overridden for valuetype, struct, sequence,
-  // union, array, typedef, and interface.
 
-  bool is_local () override;
   // Override the base class method.
+  bool is_local () override;
 
+  /// @name Base type ownership accessors
+  /// @{
   bool owns_base_type () const;
   void owns_base_type (bool val);
-  // Sometimes this has to be accessed or managed from outside.
+  /// @}
 
   void dump (ACE_OSTREAM_TYPE &o) override;
 
@@ -123,11 +120,8 @@ public:
 protected:
   /// Compute the size type if it is unknown.
   int compute_size_type () override;
-  // Compute the size type if it is unknown.
 
-  /**
-   * Cache of Recursively acquired annotations from typedefs.
-   */
+  /// @name Cache of recursively acquired typedef annotations
   /// @{
   AST_Annotation_Appls cached_annotations_;
   bool has_cached_annotations_ {};

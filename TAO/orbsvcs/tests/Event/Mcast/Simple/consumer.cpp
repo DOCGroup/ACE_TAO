@@ -4,8 +4,9 @@
 #include "orbsvcs/RtecEventChannelAdminC.h"
 #include "orbsvcs/RtecEventCommS.h"
 
-class EC_Consumer:
-  public POA_RtecEventComm::PushConsumer
+#include <cstddef>
+
+class EC_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
   EC_Consumer (CORBA::ORB_var orb,
@@ -21,7 +22,7 @@ public:
   void push (RtecEventComm::EventSet const &events) override;
   /// No-op.
   void disconnect_push_consumer () override;
-  //@}
+  /// @}
 
 private:
   /// Helper - destroys EC, shutdowns the ORB and prints number of
@@ -38,8 +39,7 @@ private:
 
 EC_Consumer::EC_Consumer (CORBA::ORB_var orb,
                           RtecEventChannelAdmin::EventChannel_var ec)
-  : n_events_ (0),
-    orb_ (orb),
+  : orb_ (orb),
     ec_ (ec)
 {
 }
@@ -47,7 +47,7 @@ EC_Consumer::EC_Consumer (CORBA::ORB_var orb,
 void
 EC_Consumer::push (RtecEventComm::EventSet const& events)
 {
-  for (CORBA::ULong i = 0; i < events.length (); ++i)
+  for (CORBA::ULong i {}; i < events.length (); ++i)
     {
       ++this->n_events_;
       ACE_DEBUG ((LM_DEBUG, " Received event\n"));
@@ -89,13 +89,6 @@ check_for_nil (CORBA::Object_ptr obj, char const *message)
                        message),
                       -1);
   }
-  else
-    return 0;
-}
-
-int
-parse_args (int /* argc */, ACE_TCHAR ** /* argv */)
-{
   return 0;
 }
 
@@ -107,9 +100,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize ORB and POA, POA Manager, parse args.
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
-
-      if (parse_args (argc, argv) == -1)
-        return 1;
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");

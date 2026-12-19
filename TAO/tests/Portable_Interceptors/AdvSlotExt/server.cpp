@@ -1,6 +1,5 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "tao/LocalObject.h"
-#include <cstring>
 #include "tao/ORBInitializer_Registry.h"
 
 #include "tao/PI/PI.h"
@@ -8,6 +7,8 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+#include <cstring>
+#include <memory>
 
 #include "StateTransferS.h"
 
@@ -50,7 +51,7 @@ PortableInterceptor::SlotId slot_id;
 class StateTransferImpl: public virtual POA_StateTransfer
 {
 public:
-  StateTransferImpl (ORB_ptr orb)
+  explicit StateTransferImpl (ORB_ptr orb)
       : orb_ (ORB::_duplicate (orb))
   {
   }
@@ -60,11 +61,11 @@ public:
     // Prepare state update.
     //
     Any state;
-    CORBA::Long number = 5;
+    CORBA::Long const number {5};
     state <<= number;
 
     Object_var const obj (orb_->resolve_initial_references ("PICurrent"));
-    PortableInterceptor::Current_var pic (
+    PortableInterceptor::Current_var const pic (
       PortableInterceptor::Current::_narrow (obj.in ()));
 
     pic->set_slot (slot_id, state);
@@ -89,7 +90,7 @@ class ReplicaController: public virtual ServerRequestInterceptor,
                          public virtual ::CORBA::LocalObject
 {
 public:
-  ReplicaController (PortableInterceptor::Current_ptr pi_current)
+  explicit ReplicaController (PortableInterceptor::Current_ptr pi_current)
    : pi_current_ (PortableInterceptor::Current::_duplicate (pi_current))
   {
   }
@@ -116,13 +117,13 @@ public:
   void receive_request (ServerRequestInfo_ptr ri) override
   {
     Any state;
-    CORBA::Long number = 5;
+    CORBA::Long const number {5};
     state <<= number;
 
     // After we have set things to TSC, change the value in RSC, at this
     // moment no copy should be done anymore.
     pi_current_->set_slot (slot_id, state);
-    CORBA::Long number6 = 6;
+    CORBA::Long const number6 {6};
     state <<= number6;
     ri->set_slot (slot_id, state);
 
@@ -145,7 +146,9 @@ public:
     CORBA::String_var const op = ri->operation ();
 
     if (std::strcmp (op.in (), "number") != 0)
+    {
       return; // Don't mess with PICurrent if not invoking test method.
+    }
 
     Any_var const state (ri->get_slot (slot_id));
     CORBA::Long n {};
@@ -185,10 +188,10 @@ public:
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
 
-    CORBA::Object_var obj =
+    CORBA::Object_var const obj =
       info->resolve_initial_references ("PICurrent");
 
-    PortableInterceptor::Current_var pi_current =
+    PortableInterceptor::Current_var const pi_current =
       PortableInterceptor::Current::_narrow (obj.in ());
 
     if (CORBA::is_nil (pi_current.in ()))
@@ -227,31 +230,33 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       StateTransferImpl* impl = new StateTransferImpl (orb.in ());
       ServantBase_var const impl_var (impl);
 
-      PortableServer::ObjectId_var id_act =
+      PortableServer::ObjectId_var const id_act =
         root_poa->activate_object (impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
       StateTransfer_var const ref = StateTransfer::_narrow (object.in ());
-      String_var ior (orb->object_to_string (ref.in ()));
+      String_var const ior (orb->object_to_string (ref.in ()));
 
       poa_manager->activate ();
 
       // Dump the ior.
       //
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
       {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file <%s> for writing "
-                          "IOR: %s",
-                          ior_output_file,
-                          ior.in ()),
-                          1);
-      }
+        std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
+          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file <%s> for writing "
+                               "IOR: %s",
+                               ior_output_file,
+                               ior.in ()),
+                              1);
+          }
 
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       ACE_DEBUG ((LM_DEBUG, "Server is ready, IOR is in '%s'\n", ior_output_file));
 

@@ -20,13 +20,13 @@
 #include "tao/Exception_Data.h"
 
 #include "ace/CORBA_macros.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_ClientRequestInfo::TAO_ClientRequestInfo (TAO::Invocation_Base *inv)
-  : invocation_ (inv),
-    rs_pi_current_ ()
+  : invocation_ (inv)
 {
   this->setup_picurrent ();
 }
@@ -189,10 +189,10 @@ TAO_ClientRequestInfo::get_effective_component (IOP::ComponentId id)
 
   TAO_Tagged_Components &ecs = stub->profile_in_use ()->tagged_components ();
 
-  IOP::MultipleComponentProfile &components = ecs.components ();
+  IOP::MultipleComponentProfile const &components = ecs.components ();
 
   CORBA::ULong const len = components.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       if (components[i].tag == id)
         {
@@ -231,13 +231,13 @@ TAO_ClientRequestInfo::get_effective_components (IOP::ComponentId id)
 
   TAO_Tagged_Components &ecs = stub->profile_in_use ()->tagged_components ();
 
-  IOP::MultipleComponentProfile &components = ecs.components ();
+  IOP::MultipleComponentProfile const &components = ecs.components ();
 
   IOP::TaggedComponentSeq *tagged_components {};
   IOP::TaggedComponentSeq_var safe_tagged_components;
 
   CORBA::ULong const len = components.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       if (components[i].tag == id)
         {
@@ -357,9 +357,11 @@ TAO_ClientRequestInfo::request_id ()
   // buffer that makes this object is configurable.
   else if (sizeof (this) == 8
            && sizeof (*(this->invocation_)) > 256 /* 2 << 8 */)
-    id =
-      (static_cast<CORBA::ULong> (
-         reinterpret_cast<ptrdiff_t> (this->invocation_)) >> 8) & 0xFFFFFFFFu;
+    {
+      id =
+        (static_cast<CORBA::ULong> (
+           reinterpret_cast<ptrdiff_t> (this->invocation_)) >> 8) & 0xFFFFFFFFu;
+    }
 
   // 64 bit address -- lower 32 bits
   else if (sizeof (this) == 8)
@@ -388,9 +390,9 @@ TAO_ClientRequestInfo::request_id ()
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "(%P|%t) ClientRequestInfo::request_id() failed\n"
-                      "(%P|%t) since its request ID generator is not\n"
-                      "(%P|%t) supported on this platform.\n"));
+                    "(%P|%t) ClientRequestInfo::request_id() failed\n"
+                    "(%P|%t) since its request ID generator is not\n"
+                    "(%P|%t) supported on this platform.\n"));
         }
 
       throw ::CORBA::INTERNAL ();
@@ -418,7 +420,7 @@ TAO_ClientRequestInfo::arguments ()
 
   Dynamic::ParameterList_var safe_parameter_list = parameter_list;
 
-  if (this->parameter_list (*parameter_list) == false)
+  if (!this->parameter_list (*parameter_list))
   {
     throw ::CORBA::MARSHAL ();
   }
@@ -461,7 +463,7 @@ TAO_ClientRequestInfo::exceptions ()
 
   Dynamic::ExceptionList_var safe_exception_list = exception_list;
 
-  if (this->exception_list (*exception_list) == false)
+  if (!this->exception_list (*exception_list))
   {
     throw ::CORBA::MARSHAL ();
   }
@@ -476,7 +478,7 @@ TAO_ClientRequestInfo::exception_list (Dynamic::ExceptionList &exception_list)
     {
       exception_list.length (this->invocation_->operation_details ().ex_count ());
 
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i != this->invocation_->operation_details ().ex_count ();
            ++i)
         {
@@ -519,7 +521,7 @@ TAO_ClientRequestInfo::result ()
 
   CORBA::Any_var safe_result_any = result_any;
 
-  if (this->result (result_any) == false)
+  if (!this->result (result_any))
   {
     throw ::CORBA::MARSHAL ();
   }

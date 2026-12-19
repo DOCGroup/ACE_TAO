@@ -8,8 +8,6 @@
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> and Roger Tragin <r.tragin@computer.org>
  */
 
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_main.h"
 #include "ace/Proactor.h"
 #include "ace/Asynch_IO.h"
@@ -18,7 +16,7 @@
 #include "ace/Message_Block.h"
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
-
+#include <cstring>
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on asynch I/O-capable platforms.
@@ -102,7 +100,7 @@ Receiver::open_addr (ACE_INET_Addr const &localAddr)
   // read the message header and message body into 2 buffers
 
   // create a message block to read the message header
-  ACE_Message_Block* msg {};
+  ACE_Message_Block *msg {};
   ACE_NEW_RETURN (msg, ACE_Message_Block (1024), -1);
 
   // the next line sets the size of the header, even though we
@@ -112,7 +110,7 @@ Receiver::open_addr (ACE_INET_Addr const &localAddr)
   msg->size (20); // size of header to read is 20 bytes
 
   // create a message block to read the message body
-  ACE_Message_Block* body {};
+  ACE_Message_Block *body {};
   ACE_NEW_RETURN (body, ACE_Message_Block (1024), -1);
   // The message body will not exceed 1024 bytes, at least not in this test.
 
@@ -141,7 +139,7 @@ Receiver::open_addr (ACE_INET_Addr const &localAddr)
       // actually read something, we will handle it in the handler callback
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG,
-                  "%s = %d\n",
+                  "%s = %B\n",
                   "bytes received immediately",
                   number_of_bytes_recvd));
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
@@ -174,16 +172,16 @@ Receiver::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
               "handle_read_dgram called\n"));
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_read", result.bytes_to_read ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered", result.bytes_transferred ()));
   ACE_INET_Addr peerAddr;
   result.remote_address (peerAddr);
-  ACE_DEBUG ((LM_DEBUG, "%s = %s:%d\n", "peer_address", peerAddr.get_host_addr (), peerAddr.get_port_number ()));
+  ACE_DEBUG ((LM_DEBUG, "%C = %C:%d\n", "peer_address", peerAddr.get_host_addr (), peerAddr.get_port_number ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "flags", result.flags ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "act", result.act ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "completion_key", result.completion_key ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
 
@@ -193,7 +191,7 @@ Receiver::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
       for (ACE_Message_Block const *msg = result.message_block (); msg != nullptr; msg = msg->cont ())
         { // use msg->length () to get the number of bytes written to the message
           // block.
-          ACE_DEBUG ((LM_DEBUG, "Buf=[size=<%d>", msg->length ()));
+          ACE_DEBUG ((LM_DEBUG, "Buf=[size=<%B>", msg->length ()));
           for (u_long i = 0; i < msg->length (); ++i)
             {
               ACE_DEBUG ((LM_DEBUG,
@@ -210,7 +208,7 @@ Receiver::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
   result.message_block ()->release ();
 
   // Note that we are done with the test.
-  done++;
+  ++done;
 }
 
 /**
@@ -285,16 +283,16 @@ Sender::open (ACE_TCHAR const *host,
   // message body using 2 buffers
 
   // create a message block for the message header
-  ACE_Message_Block* msg {};
+  ACE_Message_Block *msg {};
   ACE_NEW_RETURN (msg, ACE_Message_Block (100), -1);
   char const raw_msg [] = "To be or not to be.";
   // Copy buf into the Message_Block and update the wr_ptr ().
   msg->copy (raw_msg, std::strlen (raw_msg) + 1);
 
   // create a message block for the message body
-  ACE_Message_Block* body {};
+  ACE_Message_Block *body {};
   ACE_NEW_RETURN (body, ACE_Message_Block (100), -1);
-  ACE_OS::memset (body->wr_ptr (), 'X', 100);
+  std::memset (body->wr_ptr (), 'X', 100);
   body->wr_ptr (100); // always remember to update the wr_ptr ()
 
   // set body as the cont of msg.  This associates the 2 message blocks so
@@ -318,7 +316,7 @@ Sender::open (ACE_TCHAR const *host,
       // actually sent something, we will handle it in the handler callback
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG,
-                  "%s = %d\n",
+                  "%s = %B\n",
                   "bytes sent immediately",
                   number_of_bytes_sent));
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
@@ -350,13 +348,13 @@ Sender::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
               "handle_write_dgram called\n"));
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write", result.bytes_to_write ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_to_write", result.bytes_to_write ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %B\n", "bytes_transfered", result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "flags", result.flags ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "act", result.act ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "act", const_cast<void *> (result.act ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %s\n", "completion_key", result.completion_key ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %@\n", "completion_key", const_cast<void *> (result.completion_key ())));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "error", result.error ()));
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
 
@@ -367,7 +365,7 @@ Sender::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
   result.message_block ()->release ();
 
   // Note that we are done with the test.
-  done++;
+  ++done;
 }
 
 static int
@@ -377,19 +375,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != EOF)
-    switch (c)
-      {
-      case 'h':
-        host = get_opt.opt_arg ();
-        break;
-      case 'p':
-        port = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR, "%p.\n",
-                           "usage :\n"
-                           "-h <host>\n"), -1);
-      }
+    {
+      switch (c)
+        {
+        case 'h':
+          host = get_opt.opt_arg ();
+          break;
+        case 'p':
+          port = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR, "%p.\n",
+                             "usage :\n"
+                             "-h <host>\n"), -1);
+        }
+    }
 
   return 0;
 }
@@ -423,8 +423,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (int success = 1;
        success > 0  && !done;
        )
-    // Dispatch events via Proactor singleton.
-    success = ACE_Proactor::instance ()->handle_events ();
+    {
+      // Dispatch events via Proactor singleton.
+      success = ACE_Proactor::instance ()->handle_events ();
+    }
 
   return 0;
 }

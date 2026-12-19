@@ -13,7 +13,7 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  Client_Task (CORBA::ORB_ptr orb);
+  explicit Client_Task (CORBA::ORB_ptr orb);
   Client_Task (Client_Task const &) = delete;
   Client_Task &operator= (Client_Task const &) = delete;
   Client_Task (Client_Task &&) = delete;
@@ -27,7 +27,7 @@ public:
 
 private:
   /// Reference to the ORB
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 
   /// A mutex, synchronize access to the termination flag
   TAO_SYNCH_MUTEX mutex_;

@@ -57,18 +57,27 @@ int ACE_TTY_IO::control (Control_Mode cmd, Serial_Params *arg) const
   struct termios devpar;
   speed_t newbaudrate = 0;
   if (tcgetattr (get_handle () , &devpar) == -1)
+    {
+      return -1;
+    }
 #elif defined (TCGETS)
   struct termios devpar;
   unsigned int newbaudrate = 0;
   if (this->ACE_IO_SAP::control (TCGETS, static_cast<void*>(&devpar)) == -1)
+    {
+      return -1;
+    }
 #elif defined (TCGETA)
   struct termio devpar;
   unsigned int newbaudrate = 0;
   if (this->ACE_IO_SAP::control (TCGETA, static_cast<void*>(&devpar)) == -1)
+    {
+      return -1;
+    }
 #else
   errno = ENOSYS;
-#endif /* ACE_HAS_TERMIOS */
   return -1;
+#endif /* ACE_HAS_TERMIOS */
 
   switch (cmd)
     {

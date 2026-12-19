@@ -7,6 +7,7 @@
 #include "ace/INet/String_IOStream.h"
 #include "ace/Truncate.h"
 #include <iostream>
+#include <iterator>
 
 int n_threads =  3;
 
@@ -88,7 +89,7 @@ int Get_Task::svc ()
         }
       else
       {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) failed to open URL %C\n"), http_url.to_string ().c_str ()));
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) failed to open URL %C\n"), http_url.to_string ().c_str ()));
       }
       shutdown ();
     }
@@ -140,7 +141,7 @@ const char* urls_[] = {
 
 Get_MultiTask::Get_MultiTask (ACE_Thread_Manager *thr_mgr)
   : ACE_Task<ACE_MT_SYNCH> (thr_mgr),
-    n_threads_ (sizeof (urls_)/sizeof (const char*)),
+    n_threads_ (std::size (urls_)),
     n_thread_starts_ (0),
     n_open_urls_ (0),
     n_fails_ (n_threads_),
@@ -174,9 +175,13 @@ void Get_MultiTask::wait_for_all ()
   ++n_open_urls_;
 
   if (n_open_urls_ == n_threads_)
-    signal_.broadcast (); // signal all threads that all urls are opened
+    {
+      signal_.broadcast (); // signal all threads that all urls are opened
+    }
   else
+  {
     signal_.wait (); // wait for all urls to be opened
+  }
 }
 
 void Get_MultiTask::shutdown ()
@@ -208,11 +213,11 @@ int Get_MultiTask::svc ()
       http_url.open (rh);
       if (rh.response_stream ())
       {
-          ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) opened URL %C\n"), http_url.to_string ().c_str ()));
+        ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) opened URL %C\n"), http_url.to_string ().c_str ()));
       }
       else
       {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) failed to open URL %C\n"), http_url.to_string ().c_str ()));
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) failed to open URL %C\n"), http_url.to_string ().c_str ()));
       }
       wait_for_all ();
       if (rh.response_stream ())
@@ -269,7 +274,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   if (get_task.results ().size () != ACE_Utils::truncate_cast<size_t> (n_threads))
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%d results found; ")
+                  ACE_TEXT ("%B results found; ")
                   ACE_TEXT ("should be %d\n"),
                   get_task.results ().size (),
                   n_threads));

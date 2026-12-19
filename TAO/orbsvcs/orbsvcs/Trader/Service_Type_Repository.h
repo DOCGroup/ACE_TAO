@@ -12,6 +12,8 @@
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -34,7 +36,8 @@ public:
    * probably best. The Service_Type_Repository assumes control of the
    * lock.
    */
-  TAO_Service_Type_Repository (ACE_Lock* lock = nullptr);
+  explicit TAO_Service_Type_Repository (ACE_Lock* lock = nullptr);
+
   ~TAO_Service_Type_Repository () override;
 
   CosTradingRepos::ServiceTypeRepository::IncarnationNumber incarnation () override;
@@ -190,7 +193,7 @@ private:
 
   /// Store property values because inherited property sequences are temporary.
   using Prop_Map = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
-                                           CosTradingRepos::ServiceTypeRepository::PropStruct*,
+                                           CosTradingRepos::ServiceTypeRepository::PropStruct,
                                            ACE_Hash<CORBA::String_var>,
                                            ACE_Equal_To<CORBA::String_var>,
                                            ACE_Null_Mutex>;
@@ -243,7 +246,7 @@ private:
                         Service_Type_Map &super_map);
 
   /// Lock with which to serialize access to the service type map.
-  ACE_Lock *lock_;
+  std::unique_ptr<ACE_Lock> lock_;
 
   /**
    * Stores information for each service type in the repository.  This

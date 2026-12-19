@@ -3,6 +3,8 @@
 #include "ACEXML/common/StreamFactory.h"
 #include "ACEXML/common/FileCharStream.h"
 #include "ACEXML/common/HttpCharStream.h"
+#include <memory>
+#include <new>
 
 #ifdef USE_ZZIP
 #include "ACEXML/common/ZipCharStream.h"
@@ -13,40 +15,57 @@ ACEXML_StreamFactory::create_stream (ACEXML_Char const *uri)
 {
   if (uri == nullptr)
   {
-    return 0;
+    return nullptr;
   }
-  ACEXML_FileCharStream* fstream = 0;
-  ACEXML_HttpCharStream* hstream = 0;
-
   if (ACE_OS::strstr (uri, ACE_TEXT("ftp://")) != nullptr)
     {
       return nullptr;
     }
   else if (ACE_OS::strstr (uri, ACE_TEXT ("http://")) != nullptr)
     {
-      ACE_NEW_RETURN (hstream, ACEXML_HttpCharStream, 0);
+      std::unique_ptr<ACEXML_HttpCharStream> hstream {
+        new (std::nothrow) ACEXML_HttpCharStream};
+      if (!hstream)
+        {
+          errno = ENOMEM;
+          return nullptr;
+        }
       if (hstream->open (uri) != -1)
       {
-        return hstream;
+        return hstream.release ();
       }
     }
   else
     {
       if (ACE_OS::strstr (uri, ACE_TEXT ("file://")) != nullptr)
+      {
         uri += 7; // Skip over file://
-      ACE_NEW_RETURN (fstream, ACEXML_FileCharStream, 0);
+      }
+      std::unique_ptr<ACEXML_FileCharStream> fstream {
+        new (std::nothrow) ACEXML_FileCharStream};
+      if (!fstream)
+        {
+          errno = ENOMEM;
+          return nullptr;
+        }
       if (fstream->open (uri) != -1)
       {
-        return fstream;
+        return fstream.release ();
       }
 #ifdef USE_ZZIP
       else
         {
-          ACEXML_ZipCharStream* zstream = 0;
-          ACE_NEW_RETURN (zstream, ACEXML_ZipCharStream, 0);
+          fstream.reset ();
+          std::unique_ptr<ACEXML_ZipCharStream> zstream {
+            new (std::nothrow) ACEXML_ZipCharStream};
+          if (!zstream)
+            {
+              errno = ENOMEM;
+              return nullptr;
+            }
           if (zstream->open (uri) != -1)
             {
-              return zstream;
+              return zstream.release ();
             }
         }
 #endif /* USE_ZZIP */
@@ -54,7 +73,4 @@ ACEXML_StreamFactory::create_stream (ACEXML_Char const *uri)
   return nullptr;
 }
 
-ACEXML_StreamFactory::~ACEXML_StreamFactory ()
-{
-  // No op
-}
+ACEXML_StreamFactory::~ACEXML_StreamFactory () = default;

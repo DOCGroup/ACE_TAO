@@ -13,6 +13,7 @@
 
 #include <errno.h>
 #include <memory>
+#include <new>
 
 namespace {
   extern "C" void sigterm_handler (int /* signum */) { /* No-op. */ }
@@ -21,7 +22,7 @@ namespace {
 int
 RT_Thread_Per_Connection_Logging_Server::open (u_short port)
 {
-  ACE_Sched_Params fifo_sched_params
+  ACE_Sched_Params const fifo_sched_params
     (ACE_SCHED_FIFO,
      ACE_Sched_Params::priority_min (ACE_SCHED_FIFO),
      ACE_SCOPE_PROCESS);
@@ -36,7 +37,7 @@ RT_Thread_Per_Connection_Logging_Server::open (u_short port)
     else
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n", "ACE_OS::sched_params()"), -1);
+                         "%p\n", ACE_TEXT ("ACE_OS::sched_params()")), -1);
     }
   }
   // Initialize the parent classes.
@@ -62,15 +63,20 @@ ACE_THR_FUNC_RETURN Thread_Per_Connection_Logging_Server::run_svc (void *arg)
 {
   std::unique_ptr<Thread_Args> thread_args (static_cast<Thread_Args *> (arg));
 
-  thread_args->this_->handle_data (std::addressof (thread_args->logging_peer_));
+  thread_args->server_->handle_data (std::addressof (thread_args->logging_peer_));
   thread_args->logging_peer_.close ();
-  return ACE_THR_FUNC_RETURN_NULL;    // Return value is ignored
+  return ACE_THR_FUNC_RETURN_NULL; // Return value is ignored
 }
 
 int
 Thread_Per_Connection_Logging_Server::handle_connections ()
 {
-  std::unique_ptr<Thread_Args> thread_args (new Thread_Args (this));
+  std::unique_ptr<Thread_Args> thread_args (new (std::nothrow) Thread_Args (this));
+  if (!thread_args)
+    {
+      errno = ENOMEM;
+      return -1;
+    }
 
   if (acceptor ().accept (thread_args->logging_peer_) == -1)
   {
@@ -80,10 +86,12 @@ Thread_Per_Connection_Logging_Server::handle_connections ()
                    // Pointer to function entry point.
                   Thread_Per_Connection_Logging_Server::run_svc,
                    // <run_svc> parameter.
-                  static_cast<void *> (thread_args.get ()),
+                  thread_args.get (),
                   THR_DETACHED | THR_SCOPE_SYSTEM) == -1)
+  {
     return -1;
-  thread_args.release ();   // Spawned thread now owns memory
+  }
+  thread_args.release ();   // Spawned thread now owns the arguments.
   return 0;
 }
 
@@ -117,14 +125,13 @@ Thread_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Register to receive the <SIGTERM> signal.
-  ACE_Sig_Action sa ((ACE_SignalHandler) sigterm_handler,
-                     SIGTERM);
+  ACE_Sig_Action const sa (sigterm_handler, SIGTERM);
 
   RT_Thread_Per_Connection_Logging_Server server;
 
   if (server.run (argc, argv) == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "server.run()"), 1);
+    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", ACE_TEXT ("server.run()")), 1);
   }
 
   // Cooperative thread cancellation and barrier synchronization.

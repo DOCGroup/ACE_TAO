@@ -14,6 +14,7 @@
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Functor.h"
+
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -74,8 +75,10 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::calculate_timeout (ACE_
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, max_wait_time));
 
   if (this->is_empty ())
-    // Nothing on the Timer_Queue, so use whatever the caller gave us.
-    return max_wait_time;
+    {
+      // Nothing on the Timer_Queue, so use whatever the caller gave us.
+      return max_wait_time;
+    }
   else
     {
       ACE_Time_Value const cur_time = this->gettimeofday_static ();
@@ -183,7 +186,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Queue_T (FUNCTOR *upcall_functor,
-                                          ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist,
+                                          ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist,
                                           TIME_POLICY const &time_policy)
   : ACE_Timer_Queue_Upcall_Base<TYPE,FUNCTOR>(upcall_functor),
     time_policy_ (time_policy),
@@ -192,7 +195,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Queue_T (FUNC
 {
   ACE_TRACE ("ACE_Timer_Queue_T::ACE_Timer_Queue_T");
 
-  if (!freelist)
+  if (freelist == nullptr)
     {
       ACE_NEW (free_list_,
                (ACE_Locked_Free_List<ACE_Timer_Node_T<TYPE>,ACE_Null_Mutex>));
@@ -359,11 +362,12 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recompute_next_abs_inte
       // modulo arithmetic accomodates the likely case that
       // the current time doesn't fall precisely on a timer
       // firing interval.
-      ACE_UINT64 const new_timer_usec = interval_usec - (old_diff_usec % interval_usec);
+      ACE_UINT64 const new_timer_usec =
+        interval_usec - (old_diff_usec % interval_usec);
 
       // Compute the absolute time in the future when this
       // interval timer should expire.
-      ACE_Time_Value new_timer_value
+      ACE_Time_Value const new_timer_value
         (cur_time.sec ()
          + static_cast<time_t>(new_timer_usec / ACE_ONE_SECOND_IN_USECS),
          cur_time.usec ()

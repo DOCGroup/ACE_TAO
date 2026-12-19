@@ -21,6 +21,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <iterator>
 
 int overall_result = 0;
 
@@ -319,7 +320,6 @@ handle_events (ACE_Reactor & reactor,
       timeout.sec (2);
       int const result = reactor.handle_events (std::addressof (timeout));
 
-
       if (result > 0)
         {
           ACE_ERROR ((LM_ERROR,
@@ -349,7 +349,7 @@ tp_reactor_factory ()
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("Creating ACE_TP_Reactor.\n")));
 
-  return std::unique_ptr<ACE_Reactor_Impl> (new ACE_TP_Reactor);
+  return std::make_unique<ACE_TP_Reactor> ();
 }
 
 /**
@@ -376,7 +376,7 @@ struct Run_Test
     bool const * const begin = suspension_test;
     bool const * const end =
       suspension_test
-      + sizeof (suspension_test) / sizeof (suspension_test[0]);
+      + std::size (suspension_test);
 
     for (bool const * i = begin; i != end; ++i)
       {
@@ -393,7 +393,7 @@ struct Run_Test
                         ACE_TEXT ("** Running removal test **\n")));
           }
 
-        std::unique_ptr<ACE_Reactor_Impl> the_factory (factory ());
+        std::unique_ptr<ACE_Reactor_Impl> const the_factory (factory ());
         ACE_Reactor reactor (the_factory.get ());
 
         // In this test, it's only okay to close the Bogus_Handler
@@ -429,7 +429,7 @@ run_main (int, ACE_TCHAR *[])
       tp_reactor_factory
     };
 
-  static size_t const factory_count = sizeof (factories) / sizeof (factories[0]);
+  static size_t const factory_count = std::size (factories);
 
   std::for_each (factories, factories + factory_count, Run_Test ());
 

@@ -34,7 +34,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSched_Export ACE_DynScheduler
 {
 public:
-  ACE_DynScheduler (const ACE_DynScheduler &) = delete;
+  ACE_DynScheduler (ACE_DynScheduler const &) = delete;
   ACE_DynScheduler (ACE_DynScheduler &&) = delete;
   ACE_DynScheduler &operator= (ACE_DynScheduler const &) = delete;
   ACE_DynScheduler &operator= (ACE_DynScheduler &&) = delete;
@@ -96,12 +96,6 @@ public:
     , UNABLE_TO_WRITE_SCHEDULE_FILE
   };
 
-
-  /////////////////////////////
-  // public member functions //
-  /////////////////////////////
-
-    /// public dtor
   virtual ~ACE_DynScheduler ();
 
   /// Utility function for outputting the textual
@@ -302,12 +296,7 @@ protected:
   /// schedule a dispatch entry into the timeline being created
   virtual status_t
     schedule_timeline_entry (Dispatch_Entry &dispatch_entry,
-                             ACE_Unbounded_Queue <Dispatch_Entry *>
-                               &reschedule_queue) = 0;
-
-  ////////////////////////////
-  // protected data members //
-  ////////////////////////////
+                             ACE_Unbounded_Queue <Dispatch_Entry *> &reschedule_queue) = 0;
 
   /// The minimum OS thread priority value that the application specified (in
   /// its call to init ()).
@@ -317,37 +306,34 @@ protected:
   /// its call to init ()).
   OS_Priority maximum_priority_;
 
-  /// Collection of known tasks.
+  /// Owns the Task_Entry array for the current schedule.
   Task_Entry *task_entries_ {};
 
   /**
-   * An array of pointers to task entries which wrap RT_Infos. It is
-   * sorted by the DFS finishing time and then the resulting topological
-   * over the call graph is used both to check for call chain cycles and
-   * to correctly propagate scheduling information away from the threads.
+   * Owns an array of non-owning pointers into task_entries_. The array is
+   * sorted by DFS finishing time and used to check call-chain cycles and
+   * propagate scheduling information away from threads.
    */
   Task_Entry **ordered_task_entries_ {};
 
-    /// identifies dispatch entries whose underlying
-    /// Task Entries delineate threads
+  /// Owns the set container; its dispatch-entry pointers are non-owning.
   ACE_Unbounded_Set <Dispatch_Entry *> *thread_delineators_ {};
 
-  /// An array of pointers to task entries which initiate call chains.
-  /// It is sorted by the schedule_threads method defined in the derived class.
+  /// Owns an array of non-owning pointers into thread_delineators_.
+  /// The derived schedule_threads implementation sorts this array.
   Dispatch_Entry **ordered_thread_dispatch_entries_ {};
 
-    /// the set of dispatch entries
+  /// Owns the set container and the Dispatch_Entry objects it contains.
   ACE_Unbounded_Set <Dispatch_Entry *> *dispatch_entries_ {};
 
-  /// Collection of dispatch configuration entries.
+  /// Owns the set container and the Config_Info objects it contains.
   ACE_Unbounded_Set <Config_Info *> *config_info_entries_ {};
 
-    /// expanded set of dispatch entries (all dispatch entries produced by
-    /// expanding sub-frames to the total frame size during timeline creation)
+  /// Owns the set container and entries produced by expanding sub-frames.
   ACE_Unbounded_Set <Dispatch_Entry *> *expanded_dispatches_ {};
 
-  /// An array of pointers to  dispatch entries. It is
-  /// sorted by the schedule_dispatches method.
+  /// Owns an array of non-owning pointers into dispatch_entries_.
+  /// The schedule_dispatches method sorts this array.
   Dispatch_Entry **ordered_dispatch_entries_ {};
 
   /// the number of dispatch entries in the schedule
@@ -356,7 +342,7 @@ protected:
   /// the number of dispatch entries in the schedule
   u_int threads_ {};
 
-  /// Ordered MultiSet of timeline entries.
+  /// Owns the timeline set; reset() separately deletes each linked TimeLine_Entry.
   ACE_Ordered_MultiSet <TimeLine_Entry_Link> *timeline_ {};
 
 private:
@@ -439,11 +425,6 @@ private:
   /// calculate utilization, frame size, etc.
   status_t calculate_utilization_params ();
 
-private:
-  //////////////////////////
-  // private data members //
-  //////////////////////////
-
   /// This protects access to the scheduler during configuration runs.
   LOCK lock_;
 
@@ -468,15 +449,15 @@ private:
 
   u_int tasks_ {};
 
-  status_t status_;
+  status_t status_ {NOT_SCHEDULED};
 
   u_int output_level_ {};
 
-    /// minimum frame size for all tasks
-  u_long frame_size_; /* 100 nanosec */
+  /// minimum frame size for all tasks
+  u_long frame_size_ {1}; /* 100 nanosec */
 
-    /// minimum frame size for guaranteed schedulable tasks
-  u_long critical_set_frame_size_; /* 100 nanosec */
+  /// minimum frame size for guaranteed schedulable tasks
+  u_long critical_set_frame_size_ {}; /* 100 nanosec */
 
   /// total utilization for all tasks
   double utilization_ {};
@@ -484,24 +465,24 @@ private:
   /// Total utilization of the critical set.
   double critical_set_utilization_ {};
 
-    /**
-     * The platform-independent priority value of the Event Channel's
-     * minimum priority dispatch queue.  The value of the maximum priority
-     * dispatch queue is always 0.
-     */
+  /**
+   * The platform-independent priority value of the Event Channel's
+   * minimum priority dispatch queue.  The value of the maximum priority
+   * dispatch queue is always 0.
+   */
   Preemption_Priority minimum_priority_queue_ {};
 
-    /**
-     * The platform-independent priority value of the minimum priority dispatch
-     * queue whose operations are guaranteed to be schedulable.  The value of
-     * the maximum priority dispatch queue is always 0, -1 indicates none can
-     * be guaranteed.
-     */
-  Preemption_Priority minimum_guaranteed_priority_queue_;
+  /**
+   * The platform-independent priority value of the minimum priority dispatch
+   * queue whose operations are guaranteed to be schedulable.  The value of
+   * the maximum priority dispatch queue is always 0, -1 indicates none can
+   * be guaranteed.
+   */
+  Preemption_Priority minimum_guaranteed_priority_queue_ {-1};
 
-    /// indicates whether the a valid schedule has been generated since the last
-    /// relevant change (addition, alteration or removal of an RT_Info, etc.)
-  u_int up_to_date_;
+  /// indicates whether the a valid schedule has been generated since the last
+  /// relevant change (addition, alteration or removal of an RT_Info, etc.)
+  bool up_to_date_ {};
 
   u_long min_dispatch_id_ {};
 

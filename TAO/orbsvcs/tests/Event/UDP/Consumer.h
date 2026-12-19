@@ -24,7 +24,7 @@
 class Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  Consumer (bool valuetype);
+  explicit Consumer (bool valuetype);
   Consumer (Consumer const &) = delete;
   Consumer (Consumer&&) = delete;
   Consumer& operator= (Consumer const &) = delete;
@@ -42,6 +42,7 @@ public:
   void disconnect_push_consumer () override;
 
   CORBA::ULong event_count () const;
+
 private:
   /// Keep track of the number of events received.
   CORBA::ULong event_count_ {};

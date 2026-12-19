@@ -17,7 +17,8 @@
 #include "tao/LocalObject.h"
 #include "ace/Hash_Map_Manager_T.h"
 #include "ace/Task.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -146,6 +147,7 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
 
 private:
   RTCORBA::Current_var rt_current_;
+  /// Borrowed from the ORB; the ORB owns the core.
   TAO_ORB_Core* orb_ {};
   DT_Hash_Map dt_hash_;
 };
@@ -161,7 +163,7 @@ public:
   TAO_RTScheduler_Current_var &operator= (TAO_Base_var const &rhs) = delete;
   TAO_RTScheduler_Current_var ();
   TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_ptr p) : ptr_ (p) {}
-  TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_var const &); // copy constructor
+  TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_var const &);
   ~TAO_RTScheduler_Current_var ();
 
   TAO_RTScheduler_Current_var &operator= (TAO_RTScheduler_Current_ptr);
@@ -267,6 +269,7 @@ public:
 
 private:
   RTScheduling::Scheduler_var scheduler_;
+  /// Borrowed from the ORB; the ORB owns the core.
   TAO_ORB_Core* orb_ {};
   RTScheduling::Current::IdType guid_ {};
   CORBA::String_var name_;
@@ -276,6 +279,7 @@ private:
   /// Links this context to the prior TSS context; cleanup_current manages the
   /// allocated contexts in this chain.
   TAO_RTScheduler_Current_i* previous_current_ {};
+  /// Borrowed from the enclosing TAO_RTScheduler_Current.
   DT_Hash_Map* dt_hash_ {};
 };
 
@@ -289,7 +293,7 @@ public:
   DTTask &operator= (DTTask &&) = delete;
   DTTask (TAO_ORB_Core* orb,
           DT_Hash_Map* ,
-          TAO_RTScheduler_Current_i*,
+          std::unique_ptr<TAO_RTScheduler_Current_i> current,
           RTScheduling::ThreadAction_ptr start,
           CORBA::VoidData data,
           char const *name,
@@ -305,7 +309,8 @@ public:
 private:
   /// The ORB outlives a spawned scheduling task.
   TAO_ORB_Core* orb_ {};
-  TAO_RTScheduler_Current_i* current_ {};
+  /// Ownership transfers to the worker's TSS current, which self-deletes.
+  std::unique_ptr<TAO_RTScheduler_Current_i> current_;
   RTScheduling::ThreadAction_var start_;
   CORBA::VoidData data_ {};
   RTScheduling::Current::IdType guid_ {};

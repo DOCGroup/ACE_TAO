@@ -54,7 +54,7 @@ sigchld_nop (int, siginfo_t *, ucontext_t *)
 ACE_ALLOC_HOOK_DEFINE(ACE_Process_Manager)
 
 // Singleton instance.
-ACE_Process_Manager *ACE_Process_Manager::instance_ = nullptr;
+ACE_Process_Manager *ACE_Process_Manager::instance_ {};
 
 // Controls whether the Process_Manager is deleted when we shut down
 // (we can only delete it safely if we created it!)
@@ -87,10 +87,10 @@ ACE_Process_Manager::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nmax_process_table_size_ = %d"), this->max_process_table_size_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncurrent_count_ = %d"), this->current_count_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nmax_process_table_size_ = %B"), this->max_process_table_size_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\ncurrent_count_ = %B"), this->current_count_));
 
-  for (size_t i = 0; i < this->current_count_; i++)
+  for (size_t i = 0; i < this->current_count_; ++i)
     this->process_table_[i].dump ();
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -98,8 +98,6 @@ ACE_Process_Manager::dump () const
 }
 
 ACE_Process_Manager::Process_Descriptor::Process_Descriptor ()
-  : process_ (nullptr),
-    exit_notify_ (nullptr)
 {
   ACE_TRACE ("ACE_Process_Manager::Process_Descriptor::Process_Descriptor");
 }
@@ -190,17 +188,18 @@ ACE_Process_Manager::resize (size_t size)
                   Process_Descriptor[size],
                   -1);
 
+  std::unique_ptr<Process_Descriptor[]> new_table (temp);
+
   for (size_t i = 0;
        i < this->current_count_;
-       i++)
-    // Structure assignment.
-    temp[i] = this->process_table_[i];
+       ++i)
+    {
+      // Structure assignment.
+      new_table[i] = this->process_table_[i];
+    }
 
   this->max_process_table_size_ = size;
-
-  delete [] this->process_table_;
-
-  this->process_table_ = temp;
+  this->process_table_.swap (new_table);
   return 0;
 }
 
@@ -210,7 +209,7 @@ ACE_Process_Manager::open (size_t size, ACE_Reactor *r)
 {
   ACE_TRACE ("ACE_Process_Manager::open");
 
-  if (r)
+  if (r != nullptr)
     {
       this->reactor (r);
 #if !defined (ACE_WIN32) && !defined (ACE_LACKS_UNIX_SIGNALS)
@@ -234,11 +233,7 @@ ACE_Process_Manager::open (size_t size, ACE_Reactor *r)
 // Initialize the synchronization variables.
 ACE_Process_Manager::ACE_Process_Manager (size_t size,
                                           ACE_Reactor *r)
-  : ACE_Event_Handler (),
-    process_table_ (nullptr),
-    max_process_table_size_ (0),
-    current_count_ (0),
-    default_exit_handler_ (nullptr)
+  : ACE_Event_Handler ()
 #if defined (ACE_HAS_THREADS)
   , lock_ ()
 #endif /* ACE_HAS_THREADS */
@@ -276,15 +271,14 @@ ACE_Process_Manager::close ()
           this->remove_proc (0);
         }
 
-      delete [] this->process_table_;
-      this->process_table_ = nullptr;
+      this->process_table_.reset ();
       this->max_process_table_size_ = 0;
       this->current_count_ = 0;
     }
 
   if (this->default_exit_handler_ != nullptr)
   {
-      this->default_exit_handler_->handle_close (ACE_INVALID_HANDLE,0);
+    this->default_exit_handler_->handle_close (ACE_INVALID_HANDLE,0);
   }
   this->default_exit_handler_ = nullptr;
 
@@ -312,7 +306,9 @@ ACE_Process_Manager::handle_input (ACE_HANDLE)
    pid_t pid;
 
    do
-     pid = this->wait (0, ACE_Time_Value::zero);
+     {
+       pid = this->wait (0, ACE_Time_Value::zero);
+     }
    while (pid != 0 && pid != ACE_INVALID_PID);
 
   return 0;
@@ -370,10 +366,12 @@ ACE_Process_Manager::handle_signal (int, siginfo_t *si, ucontext_t *)
           return -1; // remove this HANDLE/Event_Handler combination
         }
       else
-        ACELIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("Process still active")
-                           ACE_TEXT (" -- shouldn't have been called yet!\n")),
-                          0); // return 0 : stay registered
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                                ACE_TEXT ("Process still active")
+                                ACE_TEXT (" -- shouldn't have been called yet!\n")),
+                               0); // return 0 : stay registered
+        }
     }
   else
     {
@@ -431,10 +429,13 @@ ACE_Process_Manager::spawn (ACE_Process_Options &options,
   ACE_NEW_RETURN (process,
                   ACE_Managed_Process,
                   ACE_INVALID_PID);
+  std::unique_ptr<ACE_Process> process_owner (process);
 
-  pid_t const pid = this->spawn (process, options, event_handler);
-  if (pid == ACE_INVALID_PID || pid == 0)
-    delete process;
+  pid_t const pid = this->spawn (process_owner.get (), options, event_handler);
+  if (pid != ACE_INVALID_PID && pid != 0)
+    {
+      process_owner.release ();
+    }
 
   return pid;
 }
@@ -459,8 +460,10 @@ ACE_Process_Manager::spawn (ACE_Process *process,
                             ace_mon, this->lock_, -1));
 
   if (this->append_proc (process, event_handler) == -1)
-    // bad news: spawned, but not registered in table.
-    return ACE_INVALID_PID;
+    {
+      // bad news: spawned, but not registered in table.
+      return ACE_INVALID_PID;
+    }
 
   return pid;
 }
@@ -475,21 +478,25 @@ ACE_Process_Manager::spawn_n (size_t n,
   ACE_TRACE ("ACE_Process_Manager::spawn_n");
 
   if (child_pids != nullptr)
-    for (size_t i = 0;
-         i < n;
-         ++i)
-      {
-        child_pids[i] = ACE_INVALID_PID;
-      }
+    {
+      for (size_t i = 0;
+           i < n;
+           ++i)
+        {
+          child_pids[i] = ACE_INVALID_PID;
+        }
+    }
 
   for (size_t i = 0;
        i < n;
-       i++)
+       ++i)
     {
       pid_t const pid = this->spawn (options, event_handler);
       if (pid == ACE_INVALID_PID || pid == 0)
-        // We're in the child or something's gone wrong.
-        return pid;
+        {
+          // We're in the child or something's gone wrong.
+          return pid;
+        }
       else if (child_pids != nullptr)
         {
           child_pids[i] = pid;
@@ -610,13 +617,15 @@ ACE_Process_Manager::remove_proc (size_t i)
 
   this->process_table_[i].process_ = nullptr;
 
-  this->current_count_--;
+  --this->current_count_;
 
   if (this->current_count_ > 0)
-    // Compact the table by moving the last item into the slot vacated
-    // by the index being removed (this is a structure assignment).
-    this->process_table_[i] =
-      this->process_table_[this->current_count_];
+    {
+      // Compact the table by moving the last item into the slot vacated
+      // by the index being removed (this is a structure assignment).
+      this->process_table_[i] =
+        this->process_table_[this->current_count_];
+    }
 
   return 0;
 }
@@ -633,8 +642,10 @@ ACE_Process_Manager::terminate (pid_t pid)
   ssize_t const i = this->find_proc (pid);
 
   if (i == -1)
-    // set "no such process" error
-    return -1;
+    {
+      // set "no such process" error
+      return -1;
+    }
 
   return ACE::terminate_process (pid);
 }
@@ -651,8 +662,10 @@ ACE_Process_Manager::terminate (pid_t pid, int sig)
   ssize_t const i = this->find_proc (pid);
 
   if (i == -1)
-    // set "no such process" error
-    return -1;
+    {
+      // set "no such process" error
+      return -1;
+    }
 
   return ACE_OS::kill (pid, sig);
 }
@@ -671,8 +684,10 @@ ACE_Process_Manager::set_scheduler (ACE_Sched_Params const & params,
   ssize_t const i = this->find_proc (pid);
 
   if (i == -1)
-    // set "no such process" error
-    return ACE_INVALID_PID;
+    {
+      // set "no such process" error
+      return ACE_INVALID_PID;
+    }
 
   return ACE_OS::sched_params (params, pid);
 }
@@ -754,9 +769,13 @@ ACE_Process_Manager::wait (ACE_Time_Value const &timeout)
       pid_t const pid = this->wait (0, remaining);
 
       if (pid == ACE_INVALID_PID)       // wait() failed
-        return -1;
+        {
+          return -1;
+        }
       else if (pid == 0)     // timeout
-        break;
+        {
+          break;
+        }
 
       remaining = until < ACE_Time_Value::max_time
         ? until - ACE_OS::gettimeofday ()
@@ -842,16 +861,17 @@ ACE_Process_Manager::wait (pid_t pid,
       ACE_NEW_RETURN (handles,
                       HANDLE[this->current_count_],
                       ACE_INVALID_PID);
+      std::unique_ptr<HANDLE[]> handles_owner (handles);
 
       for (size_t i = 0;
            i < this->current_count_;
            ++i)
-        handles[i] =
+        handles_owner[i] =
           process_table_[i].process_->gethandle ();
 
       DWORD handle_count = static_cast<DWORD> (this->current_count_);
       DWORD result = ::WaitForMultipleObjects (handle_count,
-                                               handles,
+                                               handles_owner.get (),
                                                FALSE,
                                                timeout == ACE_Time_Value::max_time
                                                ? INFINITE
@@ -877,12 +897,12 @@ ACE_Process_Manager::wait (pid_t pid,
                       && result < WAIT_OBJECT_0 + this->current_count_);
 # endif
 
-          idx = this->find_proc (handles[result - WAIT_OBJECT_0]);
+          idx = this->find_proc (handles_owner[result - WAIT_OBJECT_0]);
 
           if (idx != -1)
             {
               pid = process_table_[idx].process_->getpid ();
-              result = ::GetExitCodeProcess (handles[result - WAIT_OBJECT_0],
+              result = ::GetExitCodeProcess (handles_owner[result - WAIT_OBJECT_0],
                                              status);
               if (result == 0)
                 {
@@ -895,7 +915,6 @@ ACE_Process_Manager::wait (pid_t pid,
             {
               // uh oh...handle removed from process_table_, even though
               // we're holding a lock!
-              delete [] handles;
               ACELIB_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("Process removed")
                                  ACE_TEXT (" -- somebody's ignoring the lock!\n")),
@@ -903,7 +922,6 @@ ACE_Process_Manager::wait (pid_t pid,
             }
         }
 
-      delete [] handles;
 #else /* !defined(ACE_WIN32) */
       if (timeout == ACE_Time_Value::max_time)
         {
@@ -919,13 +937,17 @@ ACE_Process_Manager::wait (pid_t pid,
           pid = 0;
           ACE_Time_Value sleeptm (1);    // 1 msec
           if (sleeptm > timeout)         // if sleeptime > waittime
-            sleeptm = timeout;
+            {
+              sleeptm = timeout;
+            }
           ACE_Time_Value tmo (timeout);  // Need one we can change
           for (ACE_Countdown_Time time_left (std::addressof (tmo)); tmo > ACE_Time_Value::zero ; time_left.update ())
             {
               pid = ACE_OS::waitpid (-1, status, WNOHANG);
               if (pid > 0 || pid == ACE_INVALID_PID)
-                break;          // Got a child or an error - all done
+                {
+                  break;          // Got a child or an error - all done
+                }
 
               // pid 0, nothing is ready yet, so wait.
               // Do a (very) short sleep (only this thread sleeps).
@@ -954,7 +976,9 @@ ACE_Process_Manager::wait (pid_t pid,
 #   else
                 if (pid > 0 || pid == ACE_INVALID_PID)
 #   endif
-                  break;          // Got a child or an error - all done
+                  {
+                    break;          // Got a child or an error - all done
+                  }
 
               // pid 0, nothing is ready yet, so wait.
               // Do a sleep (only this thread sleeps) til something

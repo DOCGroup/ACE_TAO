@@ -5,8 +5,9 @@
 #include "ace/Log_Category.h"
 #include "ace/Guard_T.h"
 #include "ace/OS_NS_errno.h"
-#include "ace/OS_NS_string.h"
-#include "ace/Numeric_Limits.h"
+#include <limits>
+
+#include <cstring>
 #include <memory>
 #include <cstring>
 
@@ -95,7 +96,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
   size_t size,
   bool preallocated,
   FUNCTOR *upcall_functor,
-  ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist,
+  ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist,
   TIME_POLICY const &time_policy)
   : Base_Time_Policy (upcall_functor,
       freelist,
@@ -103,18 +104,15 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
     max_size_ (size),
     cur_size_ (0),
     cur_limbo_ (0),
-    iterator_ (nullptr),
     timer_ids_curr_ (0),
-    timer_ids_min_free_ (0),
-    preallocated_nodes_ (0),
-    preallocated_nodes_freelist_ (0)
+    timer_ids_min_free_ (0)
 {
   ACE_TRACE ("ACE_Timer_Heap_T::ACE_Timer_Heap_T");
 
   // Possibly reduce size to fit in a long.
-  if (size > static_cast<size_t> (ACE_Numeric_Limits<long>::max ()))
+  if (size > static_cast<size_t> ((std::numeric_limits<long>::max) ()))
     {
-      size = static_cast<size_t> (ACE_Numeric_Limits<long>::max ());
+      size = static_cast<size_t> ((std::numeric_limits<long>::max) ());
       this->max_size_ = size;
     }
 
@@ -173,7 +171,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
   FUNCTOR *upcall_functor,
-  ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist,
+  ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist,
   TIME_POLICY const &time_policy)
   : Base_Time_Policy (upcall_functor,
           freelist,
@@ -182,15 +180,15 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_T (
     cur_size_ (0),
     cur_limbo_ (0),
     timer_ids_curr_ (0),
-    timer_ids_min_free_ (0),
-    preallocated_nodes_ (0),
-    preallocated_nodes_freelist_ (0)
+    timer_ids_min_free_ (0)
 {
   ACE_TRACE ("ACE_Timer_Heap_T::ACE_Timer_Heap_T");
 
   // Possibly reduce size to fit in a long.
-  if (this->max_size_ > static_cast<size_t> (ACE_Numeric_Limits<long>::max ()))
-    this->max_size_ = static_cast<size_t> (ACE_Numeric_Limits<long>::max ());
+  if (this->max_size_ > static_cast<size_t> ((std::numeric_limits<long>::max) ()))
+    {
+      this->max_size_ = static_cast<size_t> ((std::numeric_limits<long>::max) ());
+    }
 
   // Create the heap array.
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -232,7 +230,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Heap_T ()
   this->close ();
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  if (this->heap_)
+  if (this->heap_ != nullptr)
     {
       (ACE_Allocator::instance ()->free (this->heap_));
     }
@@ -241,7 +239,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Heap_T ()
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  if (this->timer_ids_)
+  if (this->timer_ids_ != nullptr)
     {
       (ACE_Allocator::instance ()->free (this->timer_ids_));
     }
@@ -255,7 +253,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Heap_T ()
       ACE_Unbounded_Set_Iterator<ACE_Timer_Node_T<TYPE> *>
         set_iterator (this->preallocated_node_set_);
 
-      for (ACE_Timer_Node_T<TYPE> **entry = nullptr;
+      for (ACE_Timer_Node_T<TYPE> **entry {};
            set_iterator.next (entry) !=0;
            set_iterator.advance ())
         {
@@ -269,7 +267,8 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::close ()
 {
   ACE_TRACE ("ACE_Timer_Heap_T::close");
 
-  size_t const current_size = this->cur_size_;
+  size_t const current_size =
+    this->cur_size_;
 
   // Clean up all the nodes still in the queue
   for (size_t i = 0; i < current_size; ++i)
@@ -400,12 +399,12 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
   ACE_TRACE ("ACE_Timer_Heap_T::dump");
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmax_size_ = %d"), this->max_size_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ncur_size_ = %d"), this->cur_size_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ncur_limbo_= %d"), this->cur_limbo_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nids_curr_ = %d"),
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmax_size_ = %B"), this->max_size_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ncur_size_ = %B"), this->cur_size_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ncur_limbo_= %B"), this->cur_limbo_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nids_curr_ = %B"),
               this->timer_ids_curr_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmin_free_ = %d"),
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmin_free_ = %B"),
               this->timer_ids_min_free_));
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nheap_ =\n")));
@@ -413,7 +412,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
   for (size_t i = 0; i < this->cur_size_; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%d\n"),
+                  ACE_TEXT ("%B\n"),
                   i));
       this->heap_[i]->dump ();
     }
@@ -422,7 +421,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
 
   for (size_t j = 0; j < this->max_size_; ++j)
     ACELIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("%d\t%d\n"),
+                ACE_TEXT ("%B\t%b\n"),
                 j,
                 this->timer_ids_[j]));
 
@@ -515,7 +514,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::reheap_down (
           && this->heap_[child + 1]->get_timer_value ()
           < this->heap_[child]->get_timer_value ())
         {
-          child++;
+          ++child;
         }
 
       // Perform a <copy> if the child has a larger timeout value than
@@ -583,7 +582,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::insert (
   this->reheap_up (new_node,
                    this->cur_size_,
                    ACE_HEAP_PARENT (this->cur_size_));
-  this->cur_size_++;
+  ++this->cur_size_;
 }
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
@@ -629,7 +628,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
   std::memcpy (new_timer_ids, this->timer_ids_, this->max_size_ * sizeof (ssize_t));
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  if (this->timer_ids_)
+  if (this->timer_ids_ != nullptr)
     {
       (ACE_Allocator::instance ()->free (this->timer_ids_));
     }
@@ -668,7 +667,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::grow_heap ()
       if (this->preallocated_nodes_freelist_ == nullptr)
         {
           this->preallocated_nodes_freelist_ =
-            &preallocated_nodes_[0];
+            std::addressof (this->preallocated_nodes_[0]);
         }
       else
         {
@@ -737,7 +736,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::alloc_node ()
 
       temp = this->preallocated_nodes_freelist_;
 
-      if (this->preallocated_nodes_freelist_)
+      if (this->preallocated_nodes_freelist_ != nullptr)
         {
           // Remove the first element from the freelist.
           this->preallocated_nodes_freelist_ =

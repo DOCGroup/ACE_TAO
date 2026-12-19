@@ -1,4 +1,5 @@
 #include "ace/OS_NS_string.h"
+
 #include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -6,9 +7,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE
 ACE_SizeCDR::ACE_SizeCDR (ACE_CDR::Octet major_version,
                           ACE_CDR::Octet minor_version)
-    : good_bit_ (true),
-      size_ (0),
-      major_version_ (major_version),
+    : major_version_ (major_version),
       minor_version_ (minor_version)
 {
 }
@@ -135,7 +134,7 @@ ACE_SizeCDR::write_wstring (ACE_CDR::WChar const *x)
 {
   if (x != nullptr)
     {
-      ACE_CDR::ULong len =
+      ACE_CDR::ULong const len =
         static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x));
       return this->write_wstring (len, x);
     }

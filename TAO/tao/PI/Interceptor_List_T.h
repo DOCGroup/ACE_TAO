@@ -58,7 +58,7 @@ namespace TAO
       DetailsType              details_;
     };
 
-    Interceptor_List ();
+    Interceptor_List () = default;
 
     void add_interceptor (InterceptorType_ptr_type i);
 

@@ -5,7 +5,6 @@
 
 #include "ace/INET_Addr.h"
 #include "ace/UUID.h"
-
 #include "ace/Thread_Mutex.h"
 #include "ace/Thread_Manager.h"
 
@@ -62,8 +61,6 @@ private:
   disconnect_structured_push_consumer () override;
 
 private:
-  ACE_thread_t thread_;
-
   CosNotifyChannelAdmin::ProxyID consumer_id_ {};
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var consumer_ {};
 

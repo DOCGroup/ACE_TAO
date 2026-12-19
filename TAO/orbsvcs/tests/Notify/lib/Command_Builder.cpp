@@ -5,12 +5,10 @@
 #include "Command_Factory.h"
 #include "Name.h"
 
+#include <utility>
+#include <memory>
 
-TAO_Notify_Tests_Command_Builder::TAO_Notify_Tests_Command_Builder ()
-  : start_command_ (0),
-    last_command_ (0)
-{
-}
+TAO_Notify_Tests_Command_Builder::TAO_Notify_Tests_Command_Builder () = default;
 
 TAO_Notify_Tests_Command_Builder::~TAO_Notify_Tests_Command_Builder () = default;
 
@@ -30,14 +28,16 @@ TAO_Notify_Tests_Command_Builder::init (int argc, ACE_TCHAR *argv[])
 
       // obtain the factory
       if (this->factory_map_.find (current_arg, factory) == -1)
-        {
-          ACE_DEBUG ((LM_DEBUG, "NS Command: %s not recognized!\n", current_arg.c_str ()));
-        }
+          {
+            ACE_DEBUG ((LM_DEBUG, "NS Command: %s not recognized!\n", current_arg.c_str ()));
+          }
       else
         {
-          TAO_Notify_Tests_Command* new_command = factory->create ();
+          std::unique_ptr<TAO_Notify_Tests_Command> new_command_owner (factory->create ());
+          TAO_Notify_Tests_Command* new_command = new_command_owner.get ();
 
           new_command->init (arg_shifter);
+          this->commands_.push_back (std::move (new_command_owner));
 
           if (this->start_command_ == nullptr)
             {

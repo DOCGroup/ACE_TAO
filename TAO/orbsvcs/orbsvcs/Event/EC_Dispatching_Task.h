@@ -35,6 +35,12 @@ class TAO_EC_Dispatching_Task;
 class TAO_RTEvent_Serv_Export TAO_EC_Queue_Full_Service_Object : public ACE_Service_Object
 {
 public:
+  TAO_EC_Queue_Full_Service_Object () = default;
+  TAO_EC_Queue_Full_Service_Object (TAO_EC_Queue_Full_Service_Object const&) = delete;
+  TAO_EC_Queue_Full_Service_Object (TAO_EC_Queue_Full_Service_Object&&) = delete;
+  TAO_EC_Queue_Full_Service_Object& operator= (TAO_EC_Queue_Full_Service_Object const&) = delete;
+  TAO_EC_Queue_Full_Service_Object& operator= (TAO_EC_Queue_Full_Service_Object&&) = delete;
+
   enum QueueFullActionReturnValue
   {
     WAIT_TO_EMPTY = 0,
@@ -62,15 +68,17 @@ public:
   /// configurator.
   static int init_svcs ();
 
-  // = The Service_Object entry points
-  virtual int init (int argc, ACE_TCHAR* argv[]) override;
-  virtual int fini () override;
+  /// @name The Service_Object entry points
+  /// @{
+  int init (int argc, ACE_TCHAR* argv[]) override;
+  int fini () override;
 
-  virtual int queue_full_action (TAO_EC_Dispatching_Task *task,
+  int queue_full_action (TAO_EC_Dispatching_Task *task,
                                  TAO_EC_ProxyPushSupplier *proxy,
                                  RtecEventComm::PushConsumer_ptr consumer,
                                  RtecEventComm::EventSet& event) override;
 
+  /// @}
 protected:
   int queue_full_action_return_value_;
 };
@@ -87,9 +95,9 @@ public:
   TAO_EC_Queue& operator= (TAO_EC_Queue&&) = delete;
 
 protected:
-  // = Override the default definition in the Message_Queue, to count
-  // the number of messages (and not their size).
-  virtual bool is_full_i () override;
+  /// Override the default definition in the Message_Queue, to count
+  /// the number of messages (and not their size).
+  bool is_full_i () override;
 };
 
 /**
@@ -103,14 +111,20 @@ class TAO_RTEvent_Serv_Export TAO_EC_Dispatching_Task : public ACE_Task<ACE_SYNC
 public:
 #ifdef ACE_WIN32_VC14
   // Work around for Connect #2869042 Bugzilla #4215
-  TAO_EC_Dispatching_Task (ACE_Thread_Manager *thr_manager, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
+  explicit TAO_EC_Dispatching_Task (
+    ACE_Thread_Manager *thr_manager, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
   TAO_EC_Dispatching_Task ();
 #else
-  TAO_EC_Dispatching_Task (ACE_Thread_Manager *thr_manager = nullptr, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
+  explicit TAO_EC_Dispatching_Task (
+    ACE_Thread_Manager *thr_manager = nullptr, TAO_EC_Queue_Full_Service_Object *queue_full_service_object = nullptr);
 #endif
+  TAO_EC_Dispatching_Task (TAO_EC_Dispatching_Task const&) = delete;
+  TAO_EC_Dispatching_Task (TAO_EC_Dispatching_Task&&) = delete;
+  TAO_EC_Dispatching_Task& operator= (TAO_EC_Dispatching_Task const&) = delete;
+  TAO_EC_Dispatching_Task& operator= (TAO_EC_Dispatching_Task&&) = delete;
 
   /// Process the events in the queue.
-  virtual int svc () override;
+  int svc () override;
 
   virtual void push (TAO_EC_ProxyPushSupplier *proxy,
                      RtecEventComm::PushConsumer_ptr consumer,
@@ -121,7 +135,7 @@ private:
   ACE_Allocator *allocator_;
 
   /// Helper data structure to minimize memory allocations...
-  ACE_Locked_Data_Block<ACE_Lock_Adapter<TAO_SYNCH_MUTEX> > data_block_;
+  ACE_Locked_Data_Block<ACE_Lock_Adapter<TAO_SYNCH_MUTEX>> data_block_;
 
   /// The queue
   TAO_EC_Queue the_queue_;
@@ -133,12 +147,13 @@ class TAO_RTEvent_Serv_Export TAO_EC_Dispatch_Command : public ACE_Message_Block
 {
 public:
   /// Constructor, it will allocate its own data block
-  TAO_EC_Dispatch_Command (ACE_Allocator *mb_allocator = nullptr);
+  explicit TAO_EC_Dispatch_Command (ACE_Allocator *mb_allocator = nullptr);
 
   /// Constructor, it assumes ownership of the data block
-  TAO_EC_Dispatch_Command (ACE_Data_Block*,
-                           ACE_Allocator *mb_allocator = nullptr);
-  ~TAO_EC_Dispatch_Command () override;
+  explicit TAO_EC_Dispatch_Command (ACE_Data_Block*,
+                                    ACE_Allocator *mb_allocator = nullptr);
+
+  ~TAO_EC_Dispatch_Command () override = default;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command const&) = delete;
   TAO_EC_Dispatch_Command (TAO_EC_Dispatch_Command&&) = delete;
   TAO_EC_Dispatch_Command& operator= (TAO_EC_Dispatch_Command const&) = delete;
@@ -158,7 +173,7 @@ public:
   TAO_EC_Shutdown_Task_Command& operator= (TAO_EC_Shutdown_Task_Command&&) = delete;
 
   /// Command callback
-  virtual int execute () override;
+  int execute () override;
 };
 
 class TAO_RTEvent_Serv_Export TAO_EC_Push_Command : public TAO_EC_Dispatch_Command
@@ -169,14 +184,15 @@ public:
                        RtecEventComm::EventSet& event,
                        ACE_Data_Block* data_block,
                        ACE_Allocator *mb_allocator);
-  virtual ~TAO_EC_Push_Command () override;
+
+  ~TAO_EC_Push_Command () override;
   TAO_EC_Push_Command (TAO_EC_Push_Command const&) = delete;
   TAO_EC_Push_Command (TAO_EC_Push_Command&&) = delete;
   TAO_EC_Push_Command& operator= (TAO_EC_Push_Command const&) = delete;
   TAO_EC_Push_Command& operator= (TAO_EC_Push_Command&&) = delete;
 
   /// Command callback
-  virtual int execute () override;
+  int execute () override;
 
 private:
   /// The proxy

@@ -5,9 +5,15 @@
 #include "tao/Strategies/advanced_resource.h"
 #include "tao/PI_Server/PI_Server.h"
 #include "tao/ORB_Constants.h"
+#include "tao/IIOP_Factory.h"
+#include "tao/Resource_Factory.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <string>
+#include <vector>
+#include <iterator>
 
 ACE_TCHAR const *good_ior_file = ACE_TEXT ("good.ior");
 ACE_TCHAR const *bad_ior_file = ACE_TEXT ("bad.ior");
@@ -18,9 +24,25 @@ int load_advanced_resources =
 ACE_Service_Config::process_directive (ace_svc_desc_TAO_Advanced_Resource_Factory);
 
 CORBA::Short endpoint_port = 12345;
-int verbose = 0;
+bool verbose = false;
 
-enum HostNameForm
+class Counting_Protocol_Factory : public TAO_IIOP_Protocol_Factory
+{
+public:
+  explicit Counting_Protocol_Factory (bool &destroyed) : destroyed_ (destroyed)
+  {
+  }
+
+  ~Counting_Protocol_Factory () override
+  {
+    this->destroyed_ = true;
+  }
+
+private:
+  bool &destroyed_;
+};
+
+enum class HostNameForm
   {
     from_hostname,
     use_localhost,
@@ -30,12 +52,12 @@ enum HostNameForm
 
 ACE_TCHAR const *form_arg;
 
-HostNameForm host_form = from_hostname;
+HostNameForm host_form = HostNameForm::from_hostname;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  for (int c = 1; c < argc; c++) {
+  for (int c = 1; c < argc; ++c) {
     if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-g")) == 0)
       {
         good_ior_file = argv[++c];
@@ -54,7 +76,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
     else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-v")) == 0)
       {
-        verbose = 1;
+        verbose = true;
       }
     else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-h")) == 0)
       {
@@ -67,15 +89,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
         form_arg = argv[c];
         if (ACE_OS::strcasecmp (form_arg, ACE_TEXT ("local")) == 0)
           {
-            host_form = use_localhost;
+            host_form = HostNameForm::use_localhost;
           }
         else if (ACE_OS::strcasecmp (form_arg, ACE_TEXT ("default")) == 0)
           {
-            host_form = use_defaulted;
+            host_form = HostNameForm::use_defaulted;
           }
         else if (ACE_OS::strcasecmp (form_arg, ACE_TEXT ("multi")) == 0)
           {
-            host_form = multi_protocol;
+            host_form = HostNameForm::multi_protocol;
           }
         else
           {
@@ -85,7 +107,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
     else if (ACE_OS::strstr (argv[c], ACE_TEXT ("-ORB")) == argv[c])
       {
-        c++;
+        ++c;
         continue;
       }
     else
@@ -118,8 +140,7 @@ make_ior (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var oid = poa->activate_object (servant);
   CORBA::Object_var o = poa->id_to_reference (oid.in ());
 
-
-  if (host_form == from_hostname || host_form == use_localhost)
+  if (host_form == HostNameForm::from_hostname || host_form == HostNameForm::use_localhost)
     {
       CORBA::String_var ior =
         orb->object_to_string (o.in ());
@@ -142,6 +163,24 @@ make_ior (CORBA::ORB_ptr orb,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  bool factory_destroyed = false;
+  Counting_Protocol_Factory *const factory =
+    new Counting_Protocol_Factory (factory_destroyed);
+  {
+    TAO_Protocol_Item item ("test");
+    item.factory (factory, 1);
+    item.factory (factory, 0);
+  }
+  if (factory_destroyed)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Factory ownership was not released\n")), 1);
+    }
+  delete factory;
+  if (!factory_destroyed)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Factory was not destroyed\n")), 1);
+    }
+
   CORBA::ORB_var orb;
   CORBA::Object_var obj;
   PortableServer::POA_var root_poa;
@@ -159,19 +198,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   switch (host_form)
     {
-    case from_hostname:
-      ACE_OS::hostname (hostname, sizeof(hostname) / sizeof (ACE_TCHAR));
+    case HostNameForm::from_hostname:
+      ACE_OS::hostname (hostname, std::size (hostname));
       break;
 
-    case use_localhost:
+    case HostNameForm::use_localhost:
       ACE_OS::strcpy (hostname, ACE_TEXT ("localhost"));
       break;
 
-    case use_defaulted:
+    case HostNameForm::use_defaulted:
       hostname[0] = ACE_TEXT ('\0');
       break;
 
-    case multi_protocol:
+    case HostNameForm::multi_protocol:
       hostname[0] = ACE_TEXT ('\0');
       e2_format = ACE_TEXT ("diop://");
       num_extra = 6;
@@ -181,35 +220,30 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   size_t const hostname_len = ACE_OS::strlen (hostname);
   size_t const e1_len = ACE_OS::strlen (e1_format) + 5; // 5 for the port#
   size_t const e2_len = ACE_OS::strlen (e2_format) + 5;
-  ACE_TCHAR **extra = 0;
-  ACE_NEW_RETURN (extra, ACE_TCHAR *[num_extra], -1);
-
-  extra[0] = ACE::strnew (ACE_TEXT ("-ORBEndpoint"));
-  ACE_NEW_RETURN (extra[1],
-                  ACE_TCHAR[e1_len + hostname_len + 1],
-                  -1);
-  ACE_OS::sprintf (extra[1], e1_format, hostname, endpoint_port);
-  extra[2] = ACE::strnew (ACE_TEXT ("-ORBEndpoint"));
-  ACE_NEW_RETURN (extra[3],
-                  ACE_TCHAR[e2_len + hostname_len + 1],
-                  -1);
-  ACE_OS::sprintf (extra[3], e2_format, hostname, endpoint_port+1);
-  if (host_form == multi_protocol)
+  std::vector<std::basic_string<ACE_TCHAR>> extra;
+  extra.reserve (num_extra);
+  extra.emplace_back (ACE_TEXT ("-ORBEndpoint"));
+  extra.emplace_back (e1_len + hostname_len + 1, ACE_TEXT ('\0'));
+  ACE_OS::sprintf (extra.back ().data (), e1_format, hostname, endpoint_port);
+  extra.emplace_back (ACE_TEXT ("-ORBEndpoint"));
+  extra.emplace_back (e2_len + hostname_len + 1, ACE_TEXT ('\0'));
+  ACE_OS::sprintf (extra.back ().data (), e2_format, hostname, endpoint_port + 1);
+  if (host_form == HostNameForm::multi_protocol)
     {
-      extra[4] = ACE::strnew (ACE_TEXT ("-ORBSvcConf"));
-      extra[5] = ACE::strnew (svc_conf_file);
+      extra.emplace_back (ACE_TEXT ("-ORBSvcConf"));
+      extra.emplace_back (svc_conf_file);
     }
 
-  ACE_TCHAR **largv = new ACE_TCHAR *[argc+num_extra];
-  int i = 0;
-  for (i = 0; i < argc; i++)
-    largv[i] = argv[i];
+  std::vector<ACE_TCHAR *> largv;
+  largv.reserve (argc + num_extra);
+  for (int i = 0; i < argc; ++i)
+    largv.push_back (argv[i]);
 
-  ACE_DEBUG ((LM_DEBUG,"server adding args: "));
-  for (i = 0; i < num_extra; i++)
+  ACE_DEBUG ((LM_DEBUG, "server adding args: "));
+  for (std::basic_string<ACE_TCHAR> &arg : extra)
     {
-      ACE_DEBUG ((LM_DEBUG, "%s ", extra[i]));
-      largv[argc+i] = extra[i];
+      ACE_DEBUG ((LM_DEBUG, "%s ", arg.c_str ()));
+      largv.push_back (arg.data ());
     }
   ACE_DEBUG ((LM_DEBUG, "\n"));
 
@@ -218,7 +252,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       orb =
-        CORBA::ORB_init (argc, largv, "EndpointPolicy");
+        CORBA::ORB_init (argc, largv.data (), "EndpointPolicy");
 
       obj =
         orb->resolve_initial_references("RootPOA");
@@ -242,12 +276,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  for (i = 0; i < num_extra; i++)
-    ACE::strdelete (extra[i]);
-  delete [] extra;
-  delete [] largv;
-
-  //-----------------------------------------------------------------------
 
   // Create two valid endpoint policies. One to match each of the generated
   // endpoint arguments supplied to ORB_init().
@@ -269,7 +297,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       good_pm = poa_manager_factory->create_POAManager ("goodPOAManager",
                                                         policies);
 
-      if (host_form == use_defaulted)
+      if (host_form == HostNameForm::use_defaulted)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "ERROR: Expected to catch policy error with "
@@ -278,7 +306,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::PolicyError const &)
     {
-      if (host_form == use_defaulted)
+      if (host_form == HostNameForm::use_defaulted)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Defaulted hostname properly rejected\n"), 0);
@@ -342,7 +370,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POA_var bad_poa;
 
-      if (host_form != multi_protocol)
+      if (host_form != HostNameForm::multi_protocol)
         {
           bad_poa =
           root_poa->create_POA ("badPOA",
@@ -357,7 +385,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           bad_pm->activate ();
         }
 
-      if (host_form == from_hostname || host_form == use_localhost)
+      if (host_form == HostNameForm::from_hostname || host_form == HostNameForm::use_localhost)
         {
           orb->run ();
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));

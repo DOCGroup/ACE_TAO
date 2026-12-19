@@ -3,8 +3,6 @@
 #include "ace/OS_Errno.h"
 #include "ace/Reactor.h"
 #include "ace/Thread_Manager.h"
-/* Need to see if ACE_HAS_BUILTIN_ATOMIC_OP defined */
-#include "ace/Atomic_Op.h"
 
 #include <algorithm>
 
@@ -14,8 +12,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 // so derived classes don't have to implement unused ones.
 ACE_Event_Handler::ACE_Event_Handler (ACE_Reactor *r,
                                       int p)
-  : reference_count_ (1),
-    priority_ (p),
+  : priority_ (p),
     reactor_ (r),
     reference_counting_policy_ (Reference_Counting_Policy::DISABLED)
 {
@@ -277,9 +274,7 @@ ACE_Event_Handler::remove_stdin_handler (ACE_Reactor *reactor,
 }
 
 ACE_Event_Handler_var::ACE_Event_Handler_var ()
-  : ptr_ (nullptr)
-{
-}
+= default;
 
 ACE_Event_Handler_var::ACE_Event_Handler_var (ACE_Event_Handler *p)
   : ptr_ (p)
@@ -369,8 +364,7 @@ ACE_Event_Handler_var::operator !=(std::nullptr_t) const
 }
 
 ACE_Notification_Buffer::ACE_Notification_Buffer ()
-  : eh_ (nullptr),
-    mask_ (ACE_Event_Handler::NULL_MASK)
+  : mask_ (ACE_Event_Handler::NULL_MASK)
 {
   ACE_TRACE ("ACE_Notification_Buffer::ACE_Notification_Buffer");
 }

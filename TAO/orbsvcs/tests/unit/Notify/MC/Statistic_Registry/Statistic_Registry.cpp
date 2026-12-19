@@ -30,7 +30,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
       TAO_Singleton_Manager::instance ()->init ();
 
       // Test registry acquisition.
-      Monitor_Point_Registry* const reg = Monitor_Point_Registry::instance ();
+      Monitor_Point_Registry * const reg = Monitor_Point_Registry::instance ();
 
       if (reg == nullptr)
         {
@@ -38,36 +38,36 @@ ACE_TMAIN (int, ACE_TCHAR*[])
         }
 
       // Test registry addition.
-      Monitor_Base* s {};
+      Monitor_Base *s {};
       ACE_NEW_RETURN (s,
                       Monitor_Base ("test1",
                                     Monitor_Control_Types::MC_COUNTER),
                       2);
 
-      if (reg->add (s) == false)
+      if (!reg->add (s))
         {
           error ("clean Monitor_Point_Registry::add() failed");
         }
 
-      if (reg->add (s) == true)
+      if (reg->add (s))
         {
           error ("duplicate Monitor_Point_Registry::add() failed");
         }
 
       // Test registry addition of null value - should get ACE_ERROR
       // message and return value of 'false'.
-      if (reg->add (0) == true)
+      if (reg->add (0))
         {
           error ("Monitor_Point_Registry::add() of null succeeded");
         }
 
       // Test registry removal.
-      if (reg->remove ("fake name") == true)
+      if (reg->remove ("fake name"))
         {
           error ("non-existent Monitor_Point_Registry::remove() failed");
         }
 
-      if (reg->remove ("test1") == false)
+      if (!reg->remove ("test1"))
         {
           error ("existent Monitor_Point_Registry::remove() failed");
         }
@@ -78,7 +78,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
                                     Monitor_Control_Types::MC_COUNTER),
                       2);
 
-      if (reg->add (s) == false)
+      if (!reg->add (s))
         {
           error ("re-addition Monitor_Point_Registry::add() failed");
         }
@@ -88,7 +88,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
                                     Monitor_Control_Types::MC_NUMBER),
                       2);
 
-      if (reg->add (s) == false)
+      if (!reg->add (s))
         {
           error ("second Monitor_Point_Registry::add() failed");
         }

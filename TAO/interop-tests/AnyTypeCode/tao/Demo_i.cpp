@@ -30,16 +30,6 @@
 #include "Demo_i.h"
 #include "ace/Log_Msg.h"
 
-// Implementation skeleton constructor
-ATC_Test_i::ATC_Test_i ()
-{
-}
-
-// Implementation skeleton destructor
-ATC_Test_i::~ATC_Test_i ()
-{
-}
-
 char *
 ATC_Test_i::do_union (::CORBA::Any const &a)
 {
@@ -55,7 +45,7 @@ ATC_Test_i::do_union (::CORBA::Any const &a)
         {
         case 1:
           {
-            Demo::BaseUnion bar1 = any_union->bar1 ();
+            Demo::BaseUnion const &bar1 = any_union->bar1 ();
             if (bar1._d () == 1)
               {
                 result = bar1.str ();
@@ -67,7 +57,7 @@ ATC_Test_i::do_union (::CORBA::Any const &a)
           break;
         case 2:
           {
-            Demo::BaseUnion bar2 = any_union->bar2 ();
+            Demo::BaseUnion const &bar2 = any_union->bar2 ();
             if (bar2._d () == 2)
               {
                 CORBA::Long const l = bar2.l ();
@@ -80,7 +70,7 @@ ATC_Test_i::do_union (::CORBA::Any const &a)
           break;
         default:
           {
-            Demo::BaseUnion defaultBar = any_union->defaultBar ();
+            Demo::BaseUnion const &defaultBar = any_union->defaultBar ();
             if (defaultBar._d () != 1 && defaultBar._d () != 2)
               {
                 CORBA::Short const s = defaultBar.s ();
@@ -108,10 +98,10 @@ ATC_Test_i::do_struct (::CORBA::Any const &a)
   if (a >>= bar)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P: a >>= any_struct went well\n")));
-      Demo::BaseStruct foo1 = bar->foo1;
-      Demo::BaseStruct foo2 = bar->foo2;
-      Demo::BaseStruct foo3 = bar->foo3;
-      Demo::NestedSeq bars = bar->bars;
+      Demo::BaseStruct const &foo1 = bar->foo1;
+      Demo::BaseStruct const &foo2 = bar->foo2;
+      Demo::BaseStruct const &foo3 = bar->foo3;
+      Demo::NestedSeq const &bars = bar->bars;
       if (bars.length () > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -120,7 +110,7 @@ ATC_Test_i::do_struct (::CORBA::Any const &a)
         }
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%P: foo1.str = %s, foo2.str = %s, ")
-                  ACE_TEXT ("foo3.str = %s, bars.length() = %d\n"),
+                  ACE_TEXT ("foo3.str = %s, bars.length() = %u\n"),
                   foo1.str.in (), foo2.str.in (), foo3.str.in (), bars.length ()));
 
       if (bars.length() > 0)

@@ -44,13 +44,13 @@ namespace ACE_OS {
   ACE_HANDLE open (char const *filename,
                    int mode,
                    mode_t perms = ACE_DEFAULT_OPEN_PERMS,
-                   LPSECURITY_ATTRIBUTES sa = 0);
+                   LPSECURITY_ATTRIBUTES sa = {});
 #if defined (ACE_HAS_WCHAR)
   extern ACE_Export
   ACE_HANDLE open (const wchar_t *filename,
                    int mode,
                    mode_t perms = ACE_DEFAULT_OPEN_PERMS,
-                   LPSECURITY_ATTRIBUTES sa = 0);
+                   LPSECURITY_ATTRIBUTES sa = {});
 #endif /* ACE_HAS_WCHAR */
 
 } /* namespace ACE_OS */

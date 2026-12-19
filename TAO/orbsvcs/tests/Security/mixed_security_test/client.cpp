@@ -4,7 +4,7 @@
 #include "FooC.h"
 #include "constants.h"
 
-bool shutdown_server = true;
+constexpr bool shutdown_server {true};
 
 class ClientTest
 {
@@ -14,9 +14,6 @@ public:
     bool secure {};
     bool non_secure {};
     bool successful {}; // set by "run" if actual meets expected
-
-    Results(bool sec = false, bool nsec = false)
-      : secure(sec), non_secure(nsec), successful(false) { }
   };
 
   ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const *ior);
@@ -41,7 +38,7 @@ ClientTest::ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const *ior)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
   CORBA::Object_var o = this->orb_->string_to_object (ior);
-  if (CORBA::is_nil (o.in()))
+  if (CORBA::is_nil (o.in ()))
   {
     throw CORBA::INTERNAL ();
   }
@@ -53,11 +50,7 @@ ClientTest::Results
 ClientTest::run (ClientTest::Results const &expected)
 {
   Results actual;
-#if 1
   actual.non_secure = this->non_secure_invocation ();
-#else
-  actual.non_secure = true;
-#endif
   actual.secure = this->secure_invocation ();
 
   actual.successful = (expected.secure == actual.secure
@@ -163,7 +156,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Run the restricted test
       ClientTest::Results restricted_results =
-        restricted.run (ClientTest::Results(true, false));
+        restricted.run (ClientTest::Results {true, false});
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("===> Restricted test %C: secure=%d, non-secure=%d\n"),
                   restricted_results.successful ? "PASSED" : "FAILED",
@@ -177,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("mixed_security/client: running permitted test\n")));
       ClientTest::Results permitted_results =
-        permitted.run (ClientTest::Results(true, true));
+        permitted.run (ClientTest::Results {true, true});
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("===> Permitted test %C: secure=%d, non-secure=%d\n"),
                   permitted_results.successful ? "PASSED" : "FAILED",

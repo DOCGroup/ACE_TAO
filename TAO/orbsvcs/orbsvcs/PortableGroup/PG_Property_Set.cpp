@@ -10,22 +10,18 @@
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/PortableGroup/PG_Property_Set.h"
 #include "tao/debug.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 //////////////////////
 // PG_Property_Set
 
-TAO::PG_Property_Set::PG_Property_Set()
-  : defaults_ (0)
-{
-}
+TAO::PG_Property_Set::PG_Property_Set () = default;
 
 TAO::PG_Property_Set::PG_Property_Set (PortableGroup::Properties const & ps)
-  : defaults_ (0)
 {
   this->decode (ps);
 }
@@ -53,7 +49,7 @@ TAO::PG_Property_Set::decode (PortableGroup::Properties const & property_set)
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->internals_);
 
   CORBA::ULong const count = property_set.length ();
-  for (CORBA::ULong nItem = 0; nItem < count; ++nItem)
+  for (CORBA::ULong nItem {}; nItem < count; ++nItem)
   {
     PortableGroup::Property const & property = property_set[nItem];
     CosNaming::Name const & nsName = property.nam;
@@ -72,7 +68,7 @@ TAO::PG_Property_Set::decode (PortableGroup::Properties const & property_set)
                       PortableGroup::Value (property.val),
                       CORBA::NO_MEMORY ());
 
-    const PortableGroup::Value * replaced_value {};
+  const PortableGroup::Value * replaced_value {};
     if (0 == this->values_.rebind (name, value_copy, replaced_value))
     {
       if (0 != replaced_value)
@@ -111,7 +107,7 @@ void TAO::PG_Property_Set::remove (PortableGroup::Properties const & property_se
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->internals_);
   CORBA::ULong const count = property_set.length ();
-  for (CORBA::ULong nItem = 0; nItem < count; ++nItem)
+  for (CORBA::ULong nItem {}; nItem < count; ++nItem)
   {
     PortableGroup::Property const & property = property_set[nItem];
     CosNaming::Name const & nsName = property.nam;
@@ -192,7 +188,7 @@ void TAO::PG_Property_Set::export_properties (PortableGroup::Properties & proper
 void TAO::PG_Property_Set::merge_properties (ValueMap & merged_values) const
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, this->internals_);
-  if (this->defaults_ != nullptr)
+  if (this->defaults_)
   {
     this->defaults_->merge_properties (merged_values);
   }
@@ -214,7 +210,7 @@ int TAO::PG_Property_Set::find (
   int found = (0 == this->values_.find (key, pValue));
   if (! found)
   {
-    if (this->defaults_ != nullptr)
+    if (this->defaults_)
     {
       found = this->defaults_->find (key, pValue);
     }
@@ -230,7 +226,7 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-int TAO_PG::test_encode_decode ()
+int TAO::test_encode_decode ()
 {
   int result = 1;
   static const long testLong = 123456L;
@@ -245,7 +241,7 @@ int TAO_PG::test_encode_decode ()
   PortableGroup::Properties_var property_set = new PortableGroup::Properties;
   //scope encoder to be sure its gone before decoding
   {
-    TAO_PG::Encoder encoder;
+    TAO_PG::Properties_Encoder encoder;
     PortableGroup::Value value;
     value <<= (CORBA::Long) testLong;
     encoder.add (testLongKey, value);
@@ -267,7 +263,7 @@ int TAO_PG::test_encode_decode ()
     if (longResult != testLong)
     {
       ORBSVCS_ERROR ( (LM_ERROR,
-        "%n\n%T: %s = %d expecting %d\n",
+        "%n\n%T: %C = %d expecting %d\n",
           testLongKey,
           (int)longResult,
           (int)testLong
@@ -278,7 +274,7 @@ int TAO_PG::test_encode_decode ()
   else
   {
     ORBSVCS_ERROR ( (LM_ERROR,
-      "%n\n%T: Can't find value for %s\n", testLongKey
+      "%n\n%T: Can't find value for %C\n", testLongKey
       ));
     result = 0;
   }
@@ -289,10 +285,10 @@ int TAO_PG::test_encode_decode ()
     if (0 != std::strcmp (testString, stringResult))
     {
       ORBSVCS_ERROR ( (LM_ERROR,
-        "%n\n%T: %s = \"%s\" expecting \"%s\"\n",
+        "%n\n%T: %C = \"%C\" expecting \"%C\"\n",
           testStringKey,
-          (int)stringResult,
-          (int)testString
+          stringResult,
+          testString
         ));
       result = 0;
     }
@@ -300,7 +296,7 @@ int TAO_PG::test_encode_decode ()
   else
   {
     ORBSVCS_ERROR ( (LM_ERROR,
-      "%n\n%T: Can't find value for %s\n", testStringKey
+      "%n\n%T: Can't find value for %C\n", testStringKey
       ));
     result = 0;
   }
@@ -311,7 +307,7 @@ int TAO_PG::test_encode_decode ()
     if (doubleResult != testDouble)
     {
       ORBSVCS_ERROR ( (LM_ERROR,
-        "%n\n%T: %s = \"%f\" expecting \"%f\"\n",
+        "%n\n%T: %C = \"%f\" expecting \"%f\"\n",
           testDoubleKey,
           doubleResult,
           testDouble
@@ -322,7 +318,7 @@ int TAO_PG::test_encode_decode ()
   else
   {
     ORBSVCS_ERROR ( (LM_ERROR,
-      "%n\n%T: Can't find value for %s\n", testDoubleKey
+      "%n\n%T: Can't find value for %C\n", testDoubleKey
       ));
     result = 0;
   }

@@ -32,15 +32,16 @@ class UTF16_UCS2_Export UTF16_UCS2_Translator : public ACE_WChar_Codeset_Transla
 {
 public:
   /// @param tcs: the target codeset id to use (and report)
-  UTF16_UCS2_Translator (CONV_FRAME::CodeSetId tcs = ACE_CODESET_ID_ISO_UCS_2_LEVEL_1);
-  /// Virtual destruction
+  explicit UTF16_UCS2_Translator (CONV_FRAME::CodeSetId tcs = ACE_CODESET_ID_ISO_UCS_2_LEVEL_1);
+
   ~UTF16_UCS2_Translator () override;
   UTF16_UCS2_Translator (UTF16_UCS2_Translator const &) = delete;
   UTF16_UCS2_Translator (UTF16_UCS2_Translator &&) = delete;
   UTF16_UCS2_Translator &operator= (UTF16_UCS2_Translator const &) = delete;
   UTF16_UCS2_Translator &operator= (UTF16_UCS2_Translator &&) = delete;
 
-  // = Documented in $ACE_ROOT/ace/CDR_Stream.h
+  /// @name Methods documented in $ACE_ROOT/ace/CDR_Stream.h
+  /// @{
   ACE_CDR::Boolean read_wchar (ACE_InputCDR &, ACE_CDR::WChar &) override;
   ACE_CDR::Boolean read_wstring (ACE_InputCDR &, ACE_CDR::WChar *&) override;
   ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
@@ -56,6 +57,7 @@ public:
                                       ACE_CDR::ULong) override;
   ACE_CDR::ULong ncs () override {return 0x00010109;}
   ACE_CDR::ULong tcs () override {return this->tcs_;}
+  /// @}
 
 private:
   ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &,

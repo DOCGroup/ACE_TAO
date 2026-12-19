@@ -7,6 +7,8 @@
 #define _URL_VISITOR_H
 #include /**/ "ace/pre.h"
 
+#include <memory>
+
 #include "ace/Strategies_T.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -116,7 +118,8 @@ public:
 class URL_Visitation_Strategy_Factory
 {
 public:
-  URL_Visitation_Strategy_Factory (URL *);
+  explicit URL_Visitation_Strategy_Factory (URL *);
+
   virtual ~URL_Visitation_Strategy_Factory ();
 
   /// @name Factory methods
@@ -152,7 +155,10 @@ protected:
 class URL_Download_Visitation_Strategy_Factory : public URL_Visitation_Strategy_Factory
 {
 public:
-  URL_Download_Visitation_Strategy_Factory (URL *);
+  explicit URL_Download_Visitation_Strategy_Factory (URL *);
+
+  /// @name Factory methods
+  /// @{
 
   /// Factory Method that makes an @c HTTP_Header_Iterator.
   URL_Iterator *make_header_iterator () override;
@@ -168,6 +174,8 @@ public:
 
   /// Close down the resources.
   int destroy () override;
+
+  /// @}
 };
 
 /**
@@ -196,6 +204,8 @@ public:
 
   /// Close down the resources.
   int destroy () override;
+
+  /// @}
 
 private:
   /// Context of the visitor.
@@ -311,13 +321,13 @@ protected:
   NULL_CREATION_STRATEGY creation_strategy_;
   NULL_ACTIVATION_STRATEGY activation_strategy_;
 
-  // Configure the Strategy Connector with a strategy that caches
-  // connection.
-  CACHED_CONNECT_STRATEGY *caching_connect_strategy_;
-
-  STRATEGY_CONNECTOR *strat_connector_;
-
   CACHING_STRATEGY caching_strategy_;
+
+  /// Cached connection strategy used by the connector.
+  std::unique_ptr<CACHED_CONNECT_STRATEGY> caching_connect_strategy_;
+
+  /// Strategy connector used to open URL streams.
+  std::unique_ptr<STRATEGY_CONNECTOR> strat_connector_;
 };
 
 /**
@@ -355,31 +365,23 @@ protected:
  * @brief Simple class that ensures the @c destroy method is called on our
  * <URL_*> objects when they go out of scope.
  *
- * This class is similar to an auto_ptr<> and should be used to
- * simplify blocks of code that must create/destroy pointers to
- * various <URL_*> related strategies and iterators.
+ * Use it as a unique_ptr deleter for objects whose cleanup is
+ * performed by their destroy() operation.
  */
 template <class T>
-class Auto_Destroyer
+struct Destroy_Deleter
 {
-public:
-  Auto_Destroyer (T *t): t_ (t) {}
-  T *operator-> () { return this->t_; }
-  T *operator *() { return this->t_; }
-  void operator= (T *t)
+  void operator () (T *ptr) const
   {
-    if (this->t_ != 0)
-      this->t_->destroy ();
-    this->t_ = t;
+    if (ptr != nullptr)
+      {
+        ptr->destroy ();
+      }
   }
-  ~Auto_Destroyer ()
-  {
-    if (this->t_ != 0)
-      t_->destroy ();
-  }
-private:
-  T *t_;
 };
+
+template <class T>
+using Destroyable_Unique_Ptr = std::unique_ptr<T, Destroy_Deleter<T>>;
 
 #include /**/ "ace/post.h"
 #endif /* _URL_VISITOR_H */

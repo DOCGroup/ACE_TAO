@@ -14,7 +14,7 @@ namespace ACE_TMCast
   template <typename T,
             typename M,
             typename C,
-            typename Q = ACE_Unbounded_Queue<T> >
+            typename Q = ACE_Unbounded_Queue<T>>
   class MTQueue
   {
   public:
@@ -25,18 +25,13 @@ namespace ACE_TMCast
 
   public:
     MTQueue ()
-        : mutexp_ (new MutexType),
-          mutex_ (*mutexp_),
-          queue_ (),
-          signal_ (false)
+        : mutexp_ (std::make_unique<MutexType> ()),
+          mutex_ (*mutexp_)
     {
     }
 
-    MTQueue (MutexType& mutex)
-        : mutexp_ (),
-          mutex_ (mutex),
-          queue_ (),
-          signal_ (false)
+    explicit MTQueue (MutexType& mutex)
+        : mutex_ (mutex)
     {
     }
     MTQueue (MTQueue const&) = delete;
@@ -66,7 +61,10 @@ namespace ACE_TMCast
     {
       ACE_Unbounded_Queue_Iterator<T> f (queue_);
       T* tmp;
-      if (!f.next (tmp)) throw Empty ();
+      if (!f.next (tmp))
+        {
+          throw Empty ();
+        }
 
       return *tmp;
     }
@@ -77,7 +75,10 @@ namespace ACE_TMCast
     {
       ACE_Unbounded_Queue_Const_Iterator<T> f (queue_);
       T* tmp;
-      if (!f.next (tmp)) throw Empty ();
+      if (!f.next (tmp))
+        {
+          throw Empty ();
+        }
 
       return *tmp;
     }
@@ -167,7 +168,7 @@ namespace ACE_TMCast
 
     ConditionalSet_ cond_set_;
 
-    mutable bool signal_;
+    mutable bool signal_ {false};
   };
 }
 

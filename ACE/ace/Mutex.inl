@@ -214,7 +214,7 @@ ACE_Mutex::remove ()
   // shm_open needs to be deleted as well.
   if (this->process_lock_)
     {
-      if (this->removed_ == false)
+      if (!this->removed_)
         {
           this->removed_ = true;
           // Only destroy the lock if we're the ones who initialized
@@ -222,13 +222,13 @@ ACE_Mutex::remove ()
 # ifdef ACE_MUTEX_PROCESS_LOCK_IS_MUTEX
           if (!this->lockname_)
             {
-              ACE_OS::munmap ((void *) this->process_lock_,
+              ACE_OS::munmap (this->process_lock_,
                               sizeof (ACE_mutex_t));
             }
           else
             {
               result = ACE_OS::mutex_destroy (this->process_lock_);
-              ACE_OS::munmap ((void *) this->process_lock_,
+              ACE_OS::munmap (this->process_lock_,
                               sizeof (ACE_mutex_t));
               ACE_OS::shm_unlink (this->lockname_);
             }
@@ -247,7 +247,7 @@ ACE_Mutex::remove ()
     }
 #endif /* ACE_MUTEX_USE_PROCESS_LOCK */
 
-  if (this->removed_ == false)
+  if (!this->removed_)
     {
       this->removed_ = true;
       result = ACE_OS::mutex_destroy (&this->lock_);

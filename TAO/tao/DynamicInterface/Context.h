@@ -70,7 +70,6 @@ namespace CORBA
     Context (Context &&) = delete;
     Context &operator= (Context &&) = delete;
 
-    // = Pseudo-object methods
     static Context *_duplicate (Context*);
     static Context *_nil ();
 
@@ -148,7 +147,7 @@ namespace CORBA
     /// Duplicate a string and add it to the list.
     void add (char *ctx);
 
-    /// Add and consume a string to the list.
+    /// Transfer ownership of a string to the list.
     void add_consume (char *ctx);
 
     /// Return the typecode at slot i. Raises the "Bounds" exception.
@@ -170,7 +169,7 @@ namespace CORBA
     /// Reference counter.
     std::atomic<uint32_t> refcount_ { 1 };
 
-    /// Internal list of typecodes.
+    /// Owns strings duplicated by add() or transferred by add_consume().
     ACE_Unbounded_Queue<char *> ctx_list_;
   };
 } // End CORBA namespace.

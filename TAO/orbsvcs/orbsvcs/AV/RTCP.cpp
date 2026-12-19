@@ -33,8 +33,6 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/ntp-time.h"
 #include "orbsvcs/AV/RTCP.h"
 #include "orbsvcs/AV/media_timer.h"
@@ -46,7 +44,12 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/Truncate.h"
+
+#include <cstring>
+#include <cstdio>
+#include <utility>
 #include <memory>
+#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -57,8 +60,8 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
   int length = static_cast<int> (data->length ());
   int more = length;
   char *buf_ptr = data->rd_ptr ();
-  char first_rtcp_packet = 1;
-  RTCP_Channel_In *c;
+  bool first_rtcp_packet = true;
+  RTCP_Channel_In *channel;
 
   // This code performs the RTCP Header validity checks detailed in RFC 1889
   // Appendix A.2
@@ -74,19 +77,18 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
                               std::addressof (more));
 
             if (!sr.is_valid (first_rtcp_packet))
-              ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO_AV_RTCP_Callback::receive_control_frame - "
-                          "warning invalid rtcp packet\n"));
-
-            if (this->inputs_.find (sr.ssrc (), c) == -1)
               {
-                ACE_NEW_RETURN (c,
-                                RTCP_Channel_In (sr.ssrc (),
-                                                 std::addressof (peer_address)),
-                                -1);
-                this->inputs_.bind (sr.ssrc (), c);
+                ORBSVCS_DEBUG ((LM_DEBUG,
+                                "TAO_AV_RTCP_Callback::receive_control_frame - "
+                                "warning invalid rtcp packet\n"));
               }
-            c->updateStatistics (std::addressof (sr));
+
+            if (this->inputs_.find (sr.ssrc (), channel) == -1 &&
+                this->add_input_channel (sr.ssrc (), std::addressof (peer_address), channel) < 0)
+            {
+              return -1;
+            }
+            channel->updateStatistics (std::addressof (sr));
 
             if (TAO_debug_level > 0)
             {
@@ -102,20 +104,17 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             if (!rr.is_valid (first_rtcp_packet))
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO_AV_RTCP_Callback::receive_control_frame - "
-                          "warning invalid rtcp packet\n"));
+                              "TAO_AV_RTCP_Callback::receive_control_frame - "
+                              "warning invalid rtcp packet\n"));
             }
 
-            if (this->inputs_.find (rr.ssrc (), c) == -1)
-              {
-                ACE_NEW_RETURN (c,
-                                RTCP_Channel_In (rr.ssrc (),
-                                                 std::addressof (peer_address)),
-                                -1);
-                this->inputs_.bind (rr.ssrc (), c);
-              }
+            if (this->inputs_.find (rr.ssrc (), channel) == -1 &&
+                this->add_input_channel (rr.ssrc (), std::addressof (peer_address), channel) < 0)
+            {
+              return -1;
+            }
 
-            c->updateStatistics (std::addressof (rr));
+            channel->updateStatistics (std::addressof (rr));
 
             if (TAO_debug_level > 0)
             {
@@ -131,8 +130,8 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             if (!sdes.is_valid (first_rtcp_packet))
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO_AV_RTCP_Callback::receive_control_frame - "
-                          "warning invalid rtcp packet\n"));
+                              "TAO_AV_RTCP_Callback::receive_control_frame - "
+                              "warning invalid rtcp packet\n"));
             }
 
             if (TAO_debug_level > 0)
@@ -149,25 +148,27 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             if (!bye.is_valid (first_rtcp_packet))
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO_AV_RTCP_Callback::receive_control_frame - "
-                          "warning invalid rtcp packet\n"));
+                              "TAO_AV_RTCP_Callback::receive_control_frame - "
+                              "warning invalid rtcp packet\n"));
             }
 
             // Inform the listener that a source(s) has left the session
             ACE_UINT32 *ssrc_list;
-            unsigned char length;
+            unsigned char ssrc_count;
 
-            bye.ssrc_list(std::addressof (ssrc_list), length);
+            bye.ssrc_list (std::addressof (ssrc_list), ssrc_count);
 
-            for (int i=0; i<length; i++)
+            for (int i {}; i < ssrc_count; ++i)
               {
-                RTCP_Channel_In *c = nullptr;
+                RTCP_Channel_In *channel_to_remove {};
 
                 // remove the channel from the list
-                this->inputs_.unbind(ssrc_list[i], c);
+                this->inputs_.unbind(ssrc_list[i], channel_to_remove);
 
-                if (c != nullptr)
-                  delete c;
+                if (channel_to_remove != nullptr)
+                {
+                  delete channel_to_remove;
+                }
               }
 
             if (TAO_debug_level > 0)
@@ -192,15 +193,15 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
           more = 0;
       }
 
-      first_rtcp_packet = 0;
+      first_rtcp_packet = false;
     }
 
-    if (more != 0)
-      {
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    "TAO_AV_RTCP_Callback::receive_control_frame - "
-                    "Error in overall packet length\n"));
-      }
+  if (more != 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      "TAO_AV_RTCP_Callback::receive_control_frame - "
+                      "Error in overall packet length\n"));
+    }
     return 0;
 }
 
@@ -223,20 +224,17 @@ TAO_AV_RTCP::alloc_srcid (ACE_UINT32 addr)
   int length = sizeof(s);
 
   MD5_CTX context;
-  union
-    {
-      char c[16];
-      u_long x[4];
-    } digest;
+  ACE_UINT32 digest[4] {};
   ACE_UINT32 r;
-  int i;
 
   MD5Init (std::addressof (context));
   MD5Update (std::addressof (context), string_val, length);
-  MD5Final (reinterpret_cast<unsigned char *> (&digest), std::addressof (context));
-  r=0;
-  for (i=0; i<3; i++)
-    r ^= digest.x[i];
+  MD5Final (reinterpret_cast<unsigned char *> (digest), std::addressof (context));
+  r = 0;
+  for (size_t i {}; i < 3; ++i)
+    {
+      r ^= digest[i];
+    }
 
   return r;
 
@@ -357,7 +355,7 @@ TAO_AV_RTCP_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strncasecmp (flow_string,"RTCP",4) == 0)
   {
-      return 1;
+    return 1;
   }
 
   return 0;
@@ -512,21 +510,49 @@ TAO_AV_RTCP_Object::ts_offset (ACE_UINT32 ts_offset)
 
 // TAO_AV_RTCP_Callback
 TAO_AV_RTCP_Callback::TAO_AV_RTCP_Callback ()
-  :is_initial_timeout_(1),
-   packet_size_(0)
 {
-  char cname[256];
   char host[256];
+  char cname[sizeof ("username@") + sizeof (host) - 1];
   ACE_OS::hostname(host, sizeof(host));
 
   // TODO: determine username auto-magically?
-  ACE_OS::sprintf(cname, "username@%s", host);
+  std::snprintf (cname, sizeof (cname), "username@%s", host);
 
   this->output_.cname(cname);
 }
 
 TAO_AV_RTCP_Callback::~TAO_AV_RTCP_Callback ()
 {
+  ACE_Hash_Map_Iterator<ACE_UINT32, RTCP_Channel_In*, ACE_Null_Mutex> iter (this->inputs_);
+  for (; iter != this->inputs_.end (); ++iter)
+    {
+      delete (*iter).int_id_;
+    }
+}
+
+int
+TAO_AV_RTCP_Callback::add_input_channel (ACE_UINT32 ssrc,
+                                         ACE_Addr const *peer_address,
+                                         RTCP_Channel_In *&channel)
+{
+  RTCP_Channel_In *raw_channel {};
+  ACE_NEW_RETURN (raw_channel,
+                  RTCP_Channel_In (ssrc, peer_address),
+                  -1);
+  std::unique_ptr<RTCP_Channel_In> channel_owner (raw_channel);
+
+  if (this->inputs_.bind (ssrc, channel_owner.get ()) == -1)
+    {
+      if (this->inputs_.find (ssrc, channel) == 0)
+      {
+        return 0;
+      }
+
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to add RTCP input channel\n"), -1);
+    }
+
+  channel = channel_owner.release ();
+  return 0;
 }
 
 void
@@ -560,12 +586,13 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   TAO_AV_RTCP_Object *rtcp_prot_obj = dynamic_cast<TAO_AV_RTCP_Object*> (this->protocol_object_);
   ACE_UINT32 my_ssrc = rtcp_prot_obj->ssrc ();
 
-  RTCP_Packet *cp;
+  std::unique_ptr<RTCP_Packet> cp;
+  RTCP_Packet *raw_cp {};
   RTCP_SDES_Packet sdes;
   ACE_CString value = "";
   ACE_CString note = "";
   unsigned char sdes_type = 0;
-  RTCP_BYE_Packet *bye_packet = nullptr;  // only used for bye
+  std::unique_ptr<RTCP_BYE_Packet> bye_packet;  // only used for bye
   ACE_UINT32 ssrc_list[1];          // only used for bye
 
   // get an iterator for the incoming channels.
@@ -573,35 +600,28 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   iter = this->inputs_.begin();
 
   // first send an SR/RR
-  RR_Block *blocks = nullptr;
-  RR_Block *b_iter = nullptr;
-  RR_Block *b_ptr = nullptr;
+  std::unique_ptr<RR_Block> blocks;
+  RR_Block *tail {};
 
   while (iter != this->inputs_.end ())
     {
-      if (!b_iter)
-      {
-        b_ptr = (*iter).int_id_->getRRBlock ();
-        if (b_ptr)
-          {
-            blocks = b_ptr;
-            b_iter = b_ptr;
-          }
-      }
-      else
-      {
-        b_ptr = (*iter).int_id_->getRRBlock ();
-        if (b_ptr)
-          {
-            b_iter->next_ = b_ptr;
-          }
-      }
+      std::unique_ptr<RR_Block> block = (*iter).int_id_->getRRBlock ();
+      if (block != nullptr)
+        {
+          if (tail == nullptr)
+            {
+              blocks = std::move (block);
+              tail = blocks.get ();
+            }
+          else
+            {
+              tail->next_ = std::move (block);
+              tail = tail->next_.get ();
+            }
+        }
 
-      iter++;
+      ++iter;
     }
-
-  if (b_iter)
-    b_iter->next_ = 0;
 
   if (this->output_.active ())
     {
@@ -611,22 +631,24 @@ TAO_AV_RTCP_Callback::send_report (int bye)
       ACE_UINT32 rtp_ts = ACE_Utils::truncate_cast<ACE_UINT32> (
                             unix_now.sec () * 8000 + unix_now.usec () / 125 +
                             this->timestamp_offset_);
-      ACE_NEW_RETURN(cp,
+      ACE_NEW_RETURN(raw_cp,
                      RTCP_SR_Packet (my_ssrc,
                                      ntp_now.upper,
                                      ntp_now.lower,
                                      rtp_ts,
                                      this->output_.packets_sent (),
                                      this->output_.octets_sent (),
-                                     blocks),
+                                     std::move (blocks)),
                      -1);
+      cp.reset (raw_cp);
     }
   else
     {
-      ACE_NEW_RETURN(cp,
+      ACE_NEW_RETURN(raw_cp,
                      RTCP_RR_Packet (my_ssrc,
-                                     blocks),
+                                     std::move (blocks)),
                      -1);
+      cp.reset (raw_cp);
     }
 
   /*
@@ -691,11 +713,13 @@ TAO_AV_RTCP_Callback::send_report (int bye)
     {
       ssrc_list[0] = rtcp_prot_obj->ssrc ();
 
-      ACE_NEW_RETURN (bye_packet,
+      RTCP_BYE_Packet *raw_bye_packet {};
+      ACE_NEW_RETURN (raw_bye_packet,
                       RTCP_BYE_Packet(ssrc_list,
-                                      sizeof(ssrc_list)/sizeof(ssrc_list[0]),
+                                      std::size (ssrc_list),
                                       "Got bored."),
                       -1);
+      bye_packet.reset (raw_bye_packet);
     }
   else
     {
@@ -714,7 +738,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   sdes.get_packet_data (std::addressof (sdes_ptr), sdes_length);
   if (bye_packet)
   {
-    bye_packet->get_packet_data(std::addressof (bye_ptr), bye_length);
+    bye_packet->get_packet_data (std::addressof (bye_ptr), bye_length);
   }
 
   ACE_Message_Block mb (cp_length + sdes_length + bye_length);
@@ -733,10 +757,6 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   this->protocol_object_->send_frame (std::addressof (mb));
 
   this->packet_size_ = cp_length + sdes_length + bye_length;
-
-  delete cp;
-  if (bye_packet)
-    delete bye_packet;
 
   return 0;
 }
@@ -758,7 +778,7 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
 
   if (this->output_.active ())
   {
-    senders++;
+    ++senders;
   }
 
   // determine the number of senders and members of this session
@@ -768,11 +788,11 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
         {
           if ((*iter).int_id_->sender ())
           {
-            senders++;
+            ++senders;
           }
-          members++;
+          ++members;
         }
-      iter++;
+      ++iter;
     }
 
   // Here we do the RTCP timeout calculation.
@@ -784,7 +804,7 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
                                          std::addressof (this->avg_rtcp_size_), // avg_rtcp_size
                                          this->is_initial_timeout_);  // initial)
 
-  this->is_initial_timeout_ = 0;
+  this->is_initial_timeout_ = false;
 
   ACE_NEW (tv,
            ACE_Time_Value);
@@ -808,15 +828,11 @@ TAO_AV_RTCP_Callback::receive_frame (ACE_Message_Block *frame,
 
   RTP_Packet packet (frame->rd_ptr(), static_cast<int> (frame->length()));
 
-  if (this->inputs_.find (packet.ssrc(), c) < 0)
-    {
-      ACE_NEW_RETURN (c,
-                      RTCP_Channel_In (packet.ssrc(),
-                                       std::addressof (peer_address)),
-                      -1);
-
-      this->inputs_.bind (packet.ssrc(), c);
-    }
+  if (this->inputs_.find (packet.ssrc(), c) < 0 &&
+      this->add_input_channel (packet.ssrc (), std::addressof (peer_address), c) < 0)
+  {
+    return -1;
+  }
 
   c->recv_rtp_packet (frame, std::addressof (peer_address));
   return 0;

@@ -24,24 +24,23 @@ class TestHandler
   : public ACE_Event_Handler
 {
 public:
-  TestHandler (CORBA::ORB_ptr orb)
+  explicit TestHandler (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb)),
-      timeout_triggered_ (false)
+      timeout_triggered_ {}
   {}
   TestHandler (TestHandler const &) = delete;
   TestHandler (TestHandler &&) = delete;
   TestHandler & operator= (TestHandler const &) = delete;
   TestHandler & operator= (TestHandler &&) = delete;
 
-  int handle_timeout (const ACE_Time_Value &tv,
-                      const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
 
-  bool trigger_in(ACE_Time_Value const &delay);
+  bool trigger_in (ACE_Time_Value const &delay);
 
-  bool timeout_triggered () { return this->timeout_triggered_; }
+  bool timeout_triggered () const { return this->timeout_triggered_; }
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
   bool timeout_triggered_;
 };
 
@@ -94,11 +93,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (tv_diff.sec () != 10)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "Incorrect time offset (%us). Time policy doesn't seem to be loaded\n", tv_diff.sec ()),
+                           "Incorrect time offset (%:s). Time policy doesn't seem to be loaded\n", tv_diff.sec ()),
                           1);
       }
 
-      CORBA::Object_var poa_object =
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
@@ -108,10 +107,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       poa_manager->activate ();
@@ -119,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TestHandler test_handler (orb.in ());
 
       // trigger in 2 seconds
-      if (!test_handler.trigger_in (ACE_Time_Value (2, 0)))
+      if (!test_handler.trigger_in (ACE_Time_Value (2)))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to schedule trigger.\n"),
@@ -127,7 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // run for max. 4 seconds
-      ACE_Time_Value timeout (4, 0);
+      ACE_Time_Value timeout (4);
       orb->run (timeout);
 
       root_poa->destroy (true,  // ethernalize objects
@@ -154,7 +153,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 #else
 int
-ACE_TMAIN (int , ACE_TCHAR * [])
+ACE_TMAIN (int, ACE_TCHAR * [])
 {
   ACE_DEBUG ((LM_INFO, "TAO built without Time Policy support\n"));
   return 0;

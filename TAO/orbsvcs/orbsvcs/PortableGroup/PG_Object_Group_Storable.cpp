@@ -5,6 +5,10 @@
 #include "tao/Storable_Factory.h"
 #include "tao/CDR.h"
 
+#include <cstdio>
+#include <string>
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace
@@ -40,7 +44,7 @@ namespace TAO
   class Object_Group_File_Guard : public TAO::Storable_File_Guard
   {
   public:
-    Object_Group_File_Guard (TAO::PG_Object_Group_Storable &object_group, Method_Type method_type);
+    Object_Group_File_Guard (TAO::PG_Object_Group_Storable &object_group, Method_Type const method_type);
 
     ~Object_Group_File_Guard () override;
 
@@ -70,7 +74,7 @@ namespace TAO
 
 TAO::Object_Group_File_Guard::Object_Group_File_Guard (
   TAO::PG_Object_Group_Storable &object_group,
-  Method_Type method_type)
+  Method_Type const method_type)
   : TAO::Storable_File_Guard(true)
   , object_group_(object_group)
 {
@@ -235,13 +239,7 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
                     type_id,
                     the_criteria,
                     type_properties)
-  , group_previously_stored_(false)
-  , group_id_previously_stored_(0)
   , storable_factory_ (storable_factory)
-  , last_changed_ (0)
-  , loaded_from_stream_ (false)
-  , destroyed_ (false)
-  , write_occurred_ (false)
 {
   // Create a temporary stream simply to check if a readable
   // version already exists.
@@ -278,10 +276,6 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
   , group_previously_stored_(true)
   , group_id_previously_stored_(group_id)
   , storable_factory_ (storable_factory)
-  , last_changed_ (0)
-  , loaded_from_stream_ (false)
-  , destroyed_ (false)
-  , write_occurred_ (false)
 {
   // Create a temporary stream to simply to check if a readable
   // version already exists.
@@ -409,8 +403,7 @@ TAO::PG_Object_Group_Storable::minimum_populate ()
   this->write (fg.peer ());
 }
 
-int
-TAO::PG_Object_Group_Storable::has_member_at (PortableGroup::Location const &location)
+bool TAO::PG_Object_Group_Storable::has_member_at (PortableGroup::Location const &location)
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
   return PG_Object_Group::has_member_at (location);
@@ -446,8 +439,8 @@ TAO::Storable_Base *
 TAO::PG_Object_Group_Storable::create_stream (char const *mode)
 {
   char file_name[BUFSIZ];
-  int const id =  static_cast<int> (this->get_object_group_id ());
-  ACE_OS::sprintf (file_name, "ObjectGroup_%d", id);
+  int const id = static_cast<int> (this->get_object_group_id ());
+  std::sprintf (file_name, "ObjectGroup_%d", id);
   return this->storable_factory_.create_stream (file_name, mode);
 }
 
@@ -456,20 +449,22 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
 {
   stream.rewind ();
 
-  ACE_CString group_name;
+  std::string group_name;
   stream >> group_name;
 
   PG_Object_Group::set_name (group_name.c_str ());
 
   stream >> this->distribute_;
 
-  stream >> this->role_;
+  std::string role;
+  stream >> role;
+  this->role_ = role.c_str ();
 
   ///// primary_location_ /////
   read_cdr (stream, this->primary_location_);
 
   ///// reference_ /////
-  ACE_CString reference_ior;
+  std::string reference_ior;
   stream >> reference_ior;
   this->reference_ = this->orb_->string_to_object (reference_ior.c_str ());
 
@@ -494,23 +489,23 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
 
   if (num_members == 0)
     {
-      this->empty_ = 1;
+      this->empty_ = true;
     }
   else
     {
-      this->empty_ = 0;
+      this->empty_ = false;
     }
 
   this->clear_members_map ();
 
-  for (int i = 0; i < num_members; ++i)
+  for (int i {}; i < num_members; ++i)
     {
       ///// location used as members_ key /////
       PortableGroup::Location the_location;
       read_cdr (stream, the_location);
 
       ///// member /////
-      ACE_CString member_ior;
+      std::string member_ior;
       stream >> member_ior;
       CORBA::Object_var member =
         this->orb_->string_to_object (member_ior.c_str ());
@@ -530,7 +525,7 @@ TAO::PG_Object_Group_Storable::read (TAO::Storable_Base & stream)
       read_cdr (stream, location);
 
       ///// factory /////
-      ACE_CString factory_ior;
+      std::string factory_ior;
       stream >> factory_ior;
       CORBA::Object_var obj =
         this->orb_->string_to_object (factory_ior.c_str ());
@@ -566,10 +561,12 @@ TAO::PG_Object_Group_Storable::write (TAO::Storable_Base & stream)
 {
   stream.rewind ();
 
-  ACE_CString group_name = PG_Object_Group::get_name ();
+  char const *const name = PG_Object_Group::get_name ();
+  std::string const group_name = name == nullptr ? "" : name;
   stream << group_name;
   stream << this->distribute_;
-  stream << this->role_;
+  std::string role (this->role_.c_str ());
+  stream << role;
 
   TAO_OutputCDR primary_location_cdr;
   primary_location_cdr << PG_Object_Group::get_primary_location ();

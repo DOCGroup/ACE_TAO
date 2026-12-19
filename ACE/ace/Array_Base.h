@@ -70,6 +70,7 @@ public:
    * return true.
    */
   ACE_Array_Base (ACE_Array_Base<T> const &s);
+  ACE_Array_Base (ACE_Array_Base<T> &&) = delete;
 
   /**
    * Assignment operator performs an assignment by making an exact
@@ -82,6 +83,7 @@ public:
    * reallocate a new @c array_, and then copy the contents of @a s.
    */
   void operator= (ACE_Array_Base<T> const &s);
+  void operator= (ACE_Array_Base<T> &&) = delete;
 
   /// Clean up the array (e.g., delete dynamically allocated memory).
   ~ACE_Array_Base ();
@@ -109,6 +111,9 @@ public:
    * the const operator [], but then you'll be responsible for range checking.
    */
   int get (T &item, size_type slot) const;
+
+  /// Returns true if the array contains no elements.
+  bool empty () const noexcept;
 
   /// Returns the @c cur_size_ of the array.
   size_type size () const;
@@ -171,10 +176,10 @@ protected:
   size_type cur_size_ {};
 
   /// Pointer to the array's storage buffer.
-  value_type * array_ {};
+  value_type *array_ {};
 
   /// Allocation strategy of the ACE_Array_Base.
-  ACE_Allocator * allocator_ {};
+  ACE_Allocator *allocator_ {};
 
   friend class ACE_Array_Iterator<T>;
 };
@@ -193,7 +198,7 @@ template <class T>
 class ACE_Array_Iterator
 {
 public:
-  ACE_Array_Iterator (ACE_Array_Base<T> &);
+  explicit ACE_Array_Iterator (ACE_Array_Base<T> &);
 
   /// @name Iteration methods
   /// @{
@@ -212,6 +217,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;

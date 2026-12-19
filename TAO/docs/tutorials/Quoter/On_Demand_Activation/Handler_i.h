@@ -6,7 +6,7 @@
 class Single_Query_Stock_Handler_i : public POA_Quoter::AMI_Single_Query_StockHandler
 {
 public:
-  Single_Query_Stock_Handler_i (int *response_count);
+  explicit Single_Query_Stock_Handler_i (int *response_count);
   Single_Query_Stock_Handler_i (Single_Query_Stock_Handler_i const &) = delete;
   Single_Query_Stock_Handler_i (Single_Query_Stock_Handler_i &&) = delete;
   Single_Query_Stock_Handler_i &operator= (Single_Query_Stock_Handler_i const &) = delete;
@@ -21,7 +21,7 @@ public:
   void get_symbol (char const *) override;
   void get_symbol_excep (::Messaging::ExceptionHolder *) override;
 
-  void get_full_name (const char *) override;
+  void get_full_name (char const *) override;
   void get_full_name_excep (::Messaging::ExceptionHolder *) override;
 
   void price (double) override;

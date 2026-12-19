@@ -1,7 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
-#include <memory>
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
 #include "orbsvcs/HTIOP/htiop_endpointsC.h"
 
@@ -13,11 +10,13 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+
 static constexpr char the_prefix[] = "htiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-char const TAO::HTIOP::Profile::object_key_delimiter_ = '/';
 
 char
 TAO::HTIOP::Profile::object_key_delimiter () const
@@ -117,7 +116,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
   // Pull off the "hostname:port#token/" part of the objref
   // Copy the string because we are going to modify it...
 
-  char const *okd = ACE_OS::strchr (ior, this->object_key_delimiter_);
+  char const *okd = std::strchr (ior, this->object_key_delimiter_);
 
   if (okd == nullptr || okd == ior)
     {
@@ -132,7 +131,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
   // Length of host string.
   CORBA::ULong length_host {};
 
-  char const *cp_pos = ACE_OS::strchr (ior, ':');  // Look for a port
+  char const *cp_pos = std::strchr (ior, ':');  // Look for a port
 
   if (cp_pos == ior)
     {
@@ -150,11 +149,11 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
 
       CORBA::String_var tmp = CORBA::string_alloc (length_port);
 
-      ACE_OS::strncpy (tmp.inout (), cp_pos + 1, length_port);
+      std::memcpy (tmp.inout (), cp_pos + 1, length_port);
       tmp[length_port] = '\0';
 
       this->endpoint_.port_ =
-        static_cast<CORBA::UShort> (ACE_OS::atoi (tmp.in ()));
+        static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
 
       length_host = cp_pos - ior;
     }
@@ -166,7 +165,7 @@ TAO::HTIOP::Profile::parse_string_i (char const *ior)
   CORBA::String_var tmp = CORBA::string_alloc (length_host);
 
   // Skip the trailing '/'
-  ACE_OS::strncpy (tmp.inout (), ior, length_host);
+  std::memcpy (tmp.inout (), ior, length_host);
   tmp[length_host] = '\0';
 
   this->endpoint_.host_ = tmp._retn ();
@@ -222,7 +221,7 @@ TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
 
   if (op == nullptr)
   {
-    return 0;
+    return false;
   }
 
   // Check endpoints equivalence.
@@ -237,11 +236,11 @@ TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
         }
       else
       {
-        return 0;
+        return false;
       }
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::ULong
@@ -289,7 +288,7 @@ TAO::HTIOP::Profile::add_endpoint (TAO::HTIOP::Endpoint *endp)
   endp->next_ = this->endpoint_.next_;
   this->endpoint_.next_ = endp;
 
-  this->count_++;
+  ++this->count_;
 }
 
 char *
@@ -387,7 +386,7 @@ TAO::HTIOP::Profile::encode_endpoints ()
   endpoints.length (this->count_);
 
   TAO::HTIOP::Endpoint const *endpoint = std::addressof (this->endpoint_);
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->count_;
        ++i)
     {

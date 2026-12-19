@@ -1,6 +1,7 @@
 #include "HTTPU/parse_http_response.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdlib.h"
+#include <cstring>
 
 Parse_HTTP_Response::Parse_HTTP_Response (char const *response)
   : code_ (200),
@@ -19,13 +20,10 @@ Parse_HTTP_Response::Parse_HTTP_Response (char const *response)
 
 Parse_HTTP_Response::~Parse_HTTP_Response ()
 {
-  if (this->response_)
+  if (this->response_ != nullptr)
   {
     ACE_OS::free (this->response_);
   }
-  this->response_ = 0;
-  this->code_str_ = 0;
-  this->version_ = 0;
 }
 
 void
@@ -39,9 +37,9 @@ Parse_HTTP_Response::init (char const *response)
     }
 
   int const n = ::sscanf (this->response_, "HTTP/%d.%d %d %*s",
-                          &(this->major_version_),
-                          &(this->minor_version_),
-                          &(this->code_));
+                    &(this->major_version_),
+                    &(this->minor_version_),
+                    &(this->code_));
 
   if (n == 3)
     {
@@ -49,27 +47,29 @@ Parse_HTTP_Response::init (char const *response)
 
       while (*p == ' ' || *p == '\t')
         {
-          p++;
+          ++p;
         }
 
       this->version_ = p++;
 
       while (*p != ' ' && *p != '\t')
         {
-          p++;
+          ++p;
         }
 
       *p++ = '\0';
 
       while (*p == ' ' || *p == '\t')
         {
-          p++;
+          ++p;
         }
 
       this->code_str_ = p;
 
-      while (*p && !ACE_OS::strchr (" \t\r\n", *p))
-        p++;
+      while (*p && !std::strchr (" \t\r\n", *p))
+        {
+          ++p;
+        }
 
       *p++ = '\0';
     }

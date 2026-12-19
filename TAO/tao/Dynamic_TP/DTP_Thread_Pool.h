@@ -48,7 +48,7 @@ public:
   TAO_DTP_New_Leader_Generator &operator= (TAO_DTP_New_Leader_Generator const &) = delete;
   TAO_DTP_New_Leader_Generator (TAO_DTP_New_Leader_Generator &&) = delete;
   TAO_DTP_New_Leader_Generator &operator= (TAO_DTP_New_Leader_Generator &&) = delete;
-  TAO_DTP_New_Leader_Generator (TAO_DTP_Thread_Pool &lane);
+  explicit TAO_DTP_New_Leader_Generator (TAO_DTP_Thread_Pool &lane);
 
   /// Leader/Follower class uses this method to notify the system that
   /// we are out of leaders.
@@ -75,7 +75,7 @@ public:
   TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads const &) = delete;
   TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool_Threads &&) = delete;
   TAO_DTP_Thread_Pool_Threads &operator= (TAO_DTP_Thread_Pool_Threads &&) = delete;
-  TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool &pool);
+  explicit TAO_DTP_Thread_Pool_Threads (TAO_DTP_Thread_Pool &pool);
 
   /// Method executed when a thread is spawned.
   int svc () override;
@@ -106,7 +106,7 @@ public:
   TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter const &) = delete;
   TAO_DTP_Termination_Waiter (TAO_DTP_Termination_Waiter &&) = delete;
   TAO_DTP_Termination_Waiter &operator= (TAO_DTP_Termination_Waiter &&) = delete;
-  TAO_DTP_Termination_Waiter (TAO_DTP_Thread_Pool &pool);
+  explicit TAO_DTP_Termination_Waiter (TAO_DTP_Thread_Pool &pool);
 
   /// Method executed when a thread is spawned.
   int svc () override;
@@ -139,7 +139,8 @@ public:
   TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool_Manager &manager,
                        CORBA::ULong id,
                        TAO_DTP_Definition &definition);
-  ~TAO_DTP_Thread_Pool ();
+
+  ~TAO_DTP_Thread_Pool () = default;
 
   /// Open the pool.
   void open ();
@@ -186,7 +187,7 @@ private:
 
   TAO_DTP_Thread_Pool_Manager &manager_;
 
-  CORBA::ULong id_;
+  CORBA::ULong const id_;
 
   /// This boolean is set when we are shutting down, then we will not create
   /// any new dynamic threads
@@ -228,7 +229,8 @@ public:
   TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager const &) = delete;
   TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager &&) = delete;
   TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager &&) = delete;
-  TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
+  explicit TAO_DTP_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
+
   ~TAO_DTP_Thread_Pool_Manager ();
 
   /// Wait for threads to exit.

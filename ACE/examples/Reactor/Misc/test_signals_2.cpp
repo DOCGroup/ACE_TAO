@@ -99,8 +99,8 @@
 #include "ace/Select_Reactor.h"
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
-#include <memory>
 
+#include <memory>
 
 class Sig_Handler_1 : public ACE_Event_Handler
 {
@@ -132,7 +132,7 @@ public:
   // it does print statements within the signal handler.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override
   {
-    this->count_++;
+    ++this->count_;
     ACE_DEBUG ((LM_DEBUG,
                 "\nsignal %S occurred in Sig_Handler_1 (%s, %d, %d) with count = %d",
                 signum,
@@ -202,7 +202,7 @@ public:
 
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override
   {
-    this->count_++;
+    ++this->count_;
     ACE_DEBUG ((LM_DEBUG,
                 "\nsignal %S occurred in Sig_Handler_2 (%s, %d, %d) with count = %d",
                 signum,
@@ -249,11 +249,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
 #if defined (ACE_WIN32)
   ACE_WFMO_Reactor reactor_impl (argc > 1
                                  ? &multi_handlers
-                                 : (ACE_Sig_Handler *) 0);
+                                 : nullptr);
 #else
   ACE_Select_Reactor reactor_impl (argc > 1
                                    ? &multi_handlers
-                                   : (ACE_Sig_Handler *) nullptr);
+                                   : nullptr);
 #endif /* ACE_WIN32 */
   ACE_Reactor reactor (std::addressof (reactor_impl));
 
@@ -262,7 +262,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
       // Register an "external" signal handler so that the
       // ACE_Sig_Handlers code will have something to incorporate!
 
-      ACE_SignalHandler eh = (ACE_SignalHandler) external_handler;
+      ACE_SignalHandler eh = &external_handler;
       ACE_Sig_Action sa (eh);
 
       sa.register_action (SIGINT);

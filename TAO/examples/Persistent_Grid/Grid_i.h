@@ -11,10 +11,13 @@
 #include "ace/Null_Mutex.h"
 #include "ace/Malloc_T.h"
 
-using pool_t = ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
-// Memory pool for the persistent stuff
+#include <memory>
+#include <vector>
 
-//class Grid_Factory_i;
+/// Memory pool for the persistent stuff.
+using pool_t = ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
+
+class Grid_i;
 /**
  * @class Grid_Factory_i
  *
@@ -23,7 +26,9 @@ using pool_t = ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
 class Grid_Factory_i : public POA_Grid_Factory
 {
 public:
-  Grid_Factory_i ();
+  Grid_Factory_i () = default;
+
+  /// Out-of-line because grid_owners_ owns the forward-declared Grid_i.
   ~Grid_Factory_i ();
   Grid_Factory_i (Grid_Factory_i const&) = delete;
   Grid_Factory_i (Grid_Factory_i&&) = delete;
@@ -51,12 +56,18 @@ private:
   CORBA::ORB_var orb_;
 
   /// Name of the pool
-  ACE_TCHAR *pool_name_ {};
+  /// Borrowed from the server's command-line arguments.
+  ACE_TCHAR const *pool_name_ {};
 
-  /// Hold the pool of name pool_name_
+  /// Borrowed pointer to the latest pool wrapper, used by cleanup().
   pool_t *pool_t_ {};
-};
 
+  /// Owns pool wrappers while Grid_i servants borrow pointers to them.
+  std::vector<std::unique_ptr<pool_t>> pool_owners_;
+
+  /// Keeps activated Grid_i servants alive for the factory's lifetime.
+  std::vector<std::unique_ptr<Grid_i>> grid_owners_;
+};
 
 /**
  * @class Grid_i:
@@ -68,10 +79,10 @@ private:
 class Grid_i: public POA_Grid
 {
 public:
-  Grid_i ();
-
   Grid_i (CORBA::Short, CORBA::Short, pool_t *);
-  ~Grid_i () override;
+
+  ~Grid_i () override = default;
+
   Grid_i (Grid_i const&) = delete;
   Grid_i (Grid_i&&) = delete;
   Grid_i& operator= (Grid_i const&) = delete;
@@ -101,9 +112,6 @@ public:
   /// Destroy the grid.
   void destroy () override;
 
-  /// Set a pointer to the pool
-  void set_pool (pool_t *);
-
 private:
   /// Width of the grid.
   CORBA::Short width_ {};
@@ -115,7 +123,7 @@ private:
   /// Keep this representation because it is persisted in the memory pool.
   CORBA::Long **array_ {};
 
-  ///Pointer to the memory pool..
+  /// Borrowed pointer to a pool wrapper kept alive by Grid_Factory_i.
   pool_t *pool_t_ {};
 };
 

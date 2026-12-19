@@ -1,10 +1,9 @@
 #include "tao/Invocation_Utils.h"
 
 ACE_INLINE
-Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb)
+Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb, int raise_exception)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-     ncalls_ (0),
-     raise_exception_ (TAO::FOE_NON)
+    raise_exception_ (raise_exception)
 {
 }
 

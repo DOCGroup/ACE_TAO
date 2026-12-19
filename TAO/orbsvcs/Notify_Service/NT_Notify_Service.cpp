@@ -13,19 +13,13 @@
 #define TAO_NOTIFY_SERVICE_OPTS_NAME ACE_TEXT ("TaoNotifyServiceOptions")
 #define TAO_SERVICE_PARAM_COUNT ACE_TEXT ("TaoServiceParameterCount")
 
-TAO_NT_Notify_Service::TAO_NT_Notify_Service ()
-  : argc_ (0),
-    argc_save_ (0),
-    argv_ (0),
-    argv_save_ (0)
-{
-}
+TAO_NT_Notify_Service::TAO_NT_Notify_Service () = default;
 
 TAO_NT_Notify_Service::~TAO_NT_Notify_Service ()
 {
   if (argv_save_)
     {
-      for (int i = 0; i < argc_save_; i++)
+      for (int i = 0; i < argc_save_; ++i)
         ACE_OS::free (argv_save_[i]);
 
       ACE_OS::free (argv_save_);
@@ -40,7 +34,7 @@ TAO_NT_Notify_Service::handle_control (DWORD control_code)
     {
       report_status (SERVICE_STOP_PENDING);
       TAO_ORB_Core_instance ()->reactor ()->end_reactor_event_loop ();
-      TAO_ORB_Core_instance ()->orb ()->shutdown (1);
+      TAO_ORB_Core_instance ()->orb ()->shutdown (true);
       report_status (SERVICE_STOPPED);
     }
   else
@@ -73,7 +67,7 @@ TAO_NT_Notify_Service::report_error (ACE_TCHAR const *format,
 void
 TAO_NT_Notify_Service::arg_manip (char *args, DWORD arglen, bool query)
 {
-  HKEY hkey = 0;
+  HKEY hkey {};
 
   // It looks in the NT Registry under
   // \\HKEY_LOCAL_MACHINE\SOFTWARE\ACE\TAO for the value of
@@ -173,7 +167,7 @@ int
 TAO_NT_Notify_Service::init (int argc,
                              ACE_TCHAR *argv[])
 {
-  HKEY hkey = 0;
+  HKEY hkey {};
   BYTE buf[ACE_DEFAULT_ARGV_BUFSIZ];
 
   *buf = '\0';
@@ -217,11 +211,11 @@ TAO_NT_Notify_Service::init (int argc,
 
       // Copy the values into the internal args buffer.
       int i;
-      for (i = 0; i < argc; i++)
+      for (i = 0; i < argc; ++i)
         argv_save_[i] = ACE_OS::strdup (argv[i]);
 
       int j = 0;
-      for (i = argc; i < static_cast<int> ((args.argc () + argc)); i++)
+      for (i = argc; i < static_cast<int> ((args.argc () + argc)); ++i)
         argv_save_[i] = ACE_OS::strdup (args.argv ()[j++]);
 
       // Set the arg counter.

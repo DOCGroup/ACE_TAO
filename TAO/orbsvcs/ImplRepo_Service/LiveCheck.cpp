@@ -8,6 +8,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Timer_Queue.h"
 #include "ace/Timer_Queue_Iterator.h"
+#include <iterator>
 
 LiveListener::LiveListener (char const *server)
   : server_ (server),
@@ -52,8 +53,7 @@ LiveListener::_remove_ref ()
     }
 }
 
-const int LiveEntry::reping_msec_[] = {10, 100, 500, 1000, 1000, 2000, 2000, 5000, 5000};
-int LiveEntry::reping_limit_ = sizeof (LiveEntry::reping_msec_) / sizeof (int);
+int LiveEntry::reping_limit_ = std::size (LiveEntry::reping_msec_);
 
 char const *
 LiveEntry::status_name (LiveStatus s)
@@ -85,7 +85,7 @@ LiveEntry::status_name (LiveStatus s)
 void
 LiveEntry::set_reping_limit (int max)
 {
-  int array_max =  sizeof (LiveEntry::reping_msec_) / sizeof (int);
+  int array_max =  std::size (LiveEntry::reping_msec_);
   LiveEntry::reping_limit_ = max < array_max && max >= 0 ? max : array_max;
 }
 
@@ -343,7 +343,7 @@ LiveEntry::validate_ping (bool &want_reping, ACE_Time_Value& next)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) LiveEntry::validate_ping, status ")
-                      ACE_TEXT ("<%C> listeners <%d> server <%C> pid <%d> want_reping <%d> may_ping <%d>\n"),
+                      ACE_TEXT ("<%C> listeners <%B> server <%C> pid <%d> want_reping <%d> may_ping <%d>\n"),
                       status_name (this->liveliness_), this->listeners_.size (),
                       this->server_.c_str(), this->pid_, want_reping, this->may_ping_));
     }
@@ -368,7 +368,7 @@ LiveEntry::validate_ping (bool &want_reping, ACE_Time_Value& next)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) LiveEntry::validate_ping, ")
-                          ACE_TEXT ("status <%C> listeners <%d> ")
+                          ACE_TEXT ("status <%C> listeners <%B> ")
                           ACE_TEXT ("msec <%d> server <%C> pid <%d>\n"),
                           status_name (this->liveliness_), this->listeners_.size (),
                           msec, this->server_.c_str(), this->pid_));
@@ -612,9 +612,9 @@ LC_TimeoutGuard::LC_TimeoutGuard (LiveCheck *owner, LC_token_type token)
   if (ImR_Locator_i::debug () > 3)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) LC_TimeoutGuard(%d)::ctor, ")
+                      ACE_TEXT ("(%P|%t) LC_TimeoutGuard(%q)::ctor, ")
                       ACE_TEXT ("blocked <%d>\n"),
-                      this->token_, this->blocked_));
+                      static_cast<ACE_INT64> (this->token_), this->blocked_));
     }
   owner_->enter_handle_timeout ();
 }
@@ -628,9 +628,9 @@ LC_TimeoutGuard::~LC_TimeoutGuard ()
     if (ImR_Locator_i::debug () > 3)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%P|%t) LC_TimeoutGuard(%d)::dtor, ")
+                        ACE_TEXT ("(%P|%t) LC_TimeoutGuard(%q)::dtor, ")
                         ACE_TEXT ("doing nothing because our owner is blocked\n"),
-                        this->token_));
+                        static_cast<ACE_INT64> (this->token_)));
       }
     return;
   }
@@ -652,9 +652,11 @@ LC_TimeoutGuard::~LC_TimeoutGuard ()
       if (ImR_Locator_i::debug () > 2)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("(%P|%t) LC_TimeoutGuard(%d)::dtor, ")
-                          ACE_TEXT ("scheduling new timeout(%d), delay = %d,%d\n"),
-                          this->token_, owner_->token_, delay.sec(), delay.usec()));
+                          ACE_TEXT ("(%P|%t) LC_TimeoutGuard(%q)::dtor, ")
+                          ACE_TEXT ("scheduling new timeout(%q), delay = %:,%q\n"),
+                          static_cast<ACE_INT64> (this->token_),
+                          static_cast<ACE_INT64> (owner_->token_), delay.sec (),
+                          static_cast<ACE_INT64> (delay.usec ())));
         }
       owner_->reactor()->schedule_timer (owner_,
                                          reinterpret_cast<void *>(owner_->token_),
@@ -666,9 +668,9 @@ LC_TimeoutGuard::~LC_TimeoutGuard ()
       if (ImR_Locator_i::debug () > 3)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("(%P|%t) LC_TimeoutGuard(%d)::dtor, ")
+                          ACE_TEXT ("(%P|%t) LC_TimeoutGuard(%q)::dtor, ")
                           ACE_TEXT ("no pending timeouts requested\n"),
-                          this->token_));
+                          static_cast<ACE_INT64> (this->token_)));
         }
     }
 }
@@ -690,13 +692,13 @@ LiveCheck::LiveCheck ()
 
 LiveCheck::~LiveCheck ()
 {
-  for (LiveEntryMap::iterator em (this->entry_map_); !em.done(); em++)
+  for (LiveEntryMap::iterator em (this->entry_map_); !em.done(); ++em)
     {
       delete em->int_id_;
     }
   this->entry_map_.unbind_all();
 
-  for (PerClientStack::iterator pc (this->per_client_); !pc.done(); pc++)
+  for (PerClientStack::iterator pc (this->per_client_); !pc.done(); ++pc)
     {
       delete *pc;
     }
@@ -755,9 +757,9 @@ LiveCheck::handle_timeout (ACE_Time_Value const &,
   if (ImR_Locator_i::debug () > 2)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) LiveCheck::handle_timeout(%d), ")
+                      ACE_TEXT ("(%P|%t) LiveCheck::handle_timeout(%q), ")
                       ACE_TEXT ("running <%d>\n"),
-                      token, this->running_));
+                      static_cast<ACE_INT64> (token), this->running_));
     }
   if (!this->running_)
   {
@@ -782,9 +784,9 @@ LiveCheck::handle_timeout (ACE_Time_Value const &,
           if (ImR_Locator_i::debug () > 2)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("(%P|%t) LiveCheck::handle_timeout(%d)")
+                              ACE_TEXT ("(%P|%t) LiveCheck::handle_timeout(%q)")
                               ACE_TEXT (", ping sent to server <%C>\n"),
-                              token, entry->server_name ()));
+                              static_cast<ACE_INT64> (token), entry->server_name ()));
             }
         }
       else
@@ -792,9 +794,9 @@ LiveCheck::handle_timeout (ACE_Time_Value const &,
           if (ImR_Locator_i::debug () > 4)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("(%P|%t) LiveCheck::handle_timeout(%d)")
+                              ACE_TEXT ("(%P|%t) LiveCheck::handle_timeout(%q)")
                               ACE_TEXT (", ping skipped for server <%C> may_ping <%d>\n"),
-                              token, entry->server_name (), entry->may_ping ()));
+                              static_cast<ACE_INT64> (token), entry->server_name (), entry->may_ping ()));
             }
         }
     }
@@ -1042,7 +1044,7 @@ LiveCheck::remove_deferred_servers ()
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("(%P|%t) LiveCheck::remove_deferred_servers ")
-                              ACE_TEXT ("Can't remove <%d> servers because we are still in handle timeout\n"),
+                              ACE_TEXT ("Can't remove <%B> servers because we are still in handle timeout\n"),
                               this->removed_entries_.size ()));
             }
         }
@@ -1198,9 +1200,10 @@ LiveCheck::schedule_ping (LiveEntry *entry)
       if (ImR_Locator_i::debug () > 2)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("(%P|%t) LiveCheck::schedule_ping (%d),")
-                          ACE_TEXT (" delay <%d,%d>\n"),
-                          this->token_, delay.sec(), delay.usec()));
+                          ACE_TEXT ("(%P|%t) LiveCheck::schedule_ping (%q),")
+                          ACE_TEXT (" delay <%:,%q>\n"),
+                          static_cast<ACE_INT64> (this->token_), delay.sec (),
+                          static_cast<ACE_INT64> (delay.usec ())));
         }
       this->reactor()->schedule_timer (this,
                                        reinterpret_cast<void *>(this->token_),

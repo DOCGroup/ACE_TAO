@@ -35,8 +35,15 @@ namespace ACE
     {
       friend class Windows_Multi_Instance_Monitor;
 
+    public:
+      ~Windows_Monitor ();
+      Windows_Monitor (Windows_Monitor const &) = delete;
+      Windows_Monitor (Windows_Monitor &&) = delete;
+      Windows_Monitor &operator= (Windows_Monitor const &) = delete;
+      Windows_Monitor &operator= (Windows_Monitor &&) = delete;
+
     protected:
-      Windows_Monitor (ACE_TCHAR const *path);
+      explicit Windows_Monitor (ACE_TCHAR const *path);
 
       /// Platform-specific implementation.
       void update_i ();
@@ -57,7 +64,7 @@ namespace ACE
       ACE_TString path_;
       HQUERY query_ {};
       HCOUNTER counter_ {};
-      PDH_STATUS status_;
+      PDH_STATUS status_ {ERROR_SUCCESS};
     };
   }
 }

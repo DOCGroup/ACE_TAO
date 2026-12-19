@@ -27,8 +27,8 @@ class Consumer_Handler;
 class Consumer_Input_Handler : public ACE_Event_Handler
 {
 public:
-  // Initialization and termination methods.
-  Consumer_Input_Handler();
+  Consumer_Input_Handler () = default;
+
   ~Consumer_Input_Handler () override = default;
   Consumer_Input_Handler (Consumer_Input_Handler const &) = delete;
   Consumer_Input_Handler &operator= (Consumer_Input_Handler const &) = delete;
@@ -46,18 +46,18 @@ public:
   int close ();
 
   /// Report whether the Consumer initiated the shutdown.
-  int consumer_initiated_shutdown ();
+  bool consumer_initiated_shutdown () const;
 
   /// Indicate that the Consumer initiated the shutdown.
-  void consumer_initiated_shutdown (int);
+  void consumer_initiated_shutdown (bool);
 
 private:
-  /// Pointer to the <Consumer_Handler> that receives notifications
-  /// from the <Event_Comm::Notifier>.
-    Consumer_Handler *receiver_handler_ {};
+  /// Pointer to the @c Consumer_Handler that receives notifications
+  /// from the @c Event_Comm::Notifier.
+  Consumer_Handler *receiver_handler_ {};
 
   /// Keep track of whether the Consumer initiated the shutdown.
-  int consumer_initiated_shutdown_;
+  bool consumer_initiated_shutdown_ {};
 };
 
 #endif /* CONSUMER_INPUT_HANDLER_H */

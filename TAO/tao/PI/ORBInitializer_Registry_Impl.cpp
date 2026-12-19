@@ -14,9 +14,9 @@
 #include "ace/Log_Msg.h"
 #include "ace/CORBA_macros.h"
 
-TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+#include <new>
 
-TAO::ORBInitializer_Registry::ORBInitializer_Registry () = default;
+TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int
 TAO::ORBInitializer_Registry::init (int, ACE_TCHAR *[])
@@ -28,8 +28,7 @@ TAO::ORBInitializer_Registry::init (int, ACE_TCHAR *[])
   ACE_Service_Config::process_directive
     (ace_svc_desc_TAO_PICurrent_Loader);
 
-  PortableInterceptor::ORBInitializer_ptr temp_orb_initializer =
-    PortableInterceptor::ORBInitializer::_nil ();
+  PortableInterceptor::ORBInitializer_ptr temp_orb_initializer {};
 
   PortableInterceptor::ORBInitializer_var orb_initializer;
 
@@ -76,9 +75,10 @@ TAO::ORBInitializer_Registry::fini ()
       --i;
       if (TAO_debug_level > 8)
         {
-          TAOLIB_DEBUG((LM_DEBUG, ACE_TEXT("TAO (%P|%t) - ORBInitializer_Registry::fini clearing %d @%@\n"),
-            i, this->initializers_[i].operator->()
-            ));
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT ("TAO (%P|%t) - ORBInitializer_Registry::fini clearing %B @%@\n"),
+                         i,
+                         this->initializers_[i].operator->()));
         }
       this->initializers_[i] = PortableInterceptor::ORBInitializer::_nil();
     }
@@ -96,20 +96,20 @@ TAO::ORBInitializer_Registry::register_orb_initializer (
                  guard,
                  this->lock_);
 
-      // Increase the length of the ORBInitializer array by one.
       size_t const cur_len = this->initializers_.size ();
       size_t const new_len = cur_len + 1;
       if (this->initializers_.size (new_len) != 0)
         {
-          throw ::CORBA::INTERNAL ();
+          throw ::CORBA::NO_MEMORY ();
         }
 
       // Add the given ORBInitializer to the sequence.
       if (TAO_debug_level > 8)
         {
-          TAOLIB_DEBUG((LM_DEBUG, ACE_TEXT("TAO (%P|%t) - ORBInitializer_Registry::register_orb_initializer %d @%@\n"),
-            cur_len, init
-            ));
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT ("TAO (%P|%t) - ORBInitializer_Registry::register_orb_initializer %B @%@\n"),
+                         cur_len,
+                         init));
         }
 
       this->initializers_[cur_len] =
@@ -118,10 +118,8 @@ TAO::ORBInitializer_Registry::register_orb_initializer (
   else
     {
       throw ::CORBA::INV_OBJREF (
-                   CORBA::SystemException::_tao_minor_code (
-                     0,
-                     EINVAL),
-                   CORBA::COMPLETED_NO);
+        CORBA::SystemException::_tao_minor_code (0, EINVAL),
+        CORBA::COMPLETED_NO);
     }
 }
 
@@ -156,7 +154,7 @@ TAO::ORBInitializer_Registry::pre_init (
 
       TAO_ORBInitInfo_var const orb_init_info_ = orb_init_info_temp;
 
-      for (size_t i = 0; i < initializer_count; ++i)
+      for (size_t i {}; i < initializer_count; ++i)
         {
           this->initializers_[i]->pre_init (orb_init_info_.in ());
         }
@@ -201,7 +199,7 @@ TAO::ORBInitializer_Registry::post_init (
 
       TAO_ORBInitInfo_var const orb_init_info_ = orb_init_info_temp;
 
-      for (size_t i = 0; i < pre_init_count; ++i)
+      for (size_t i {}; i < pre_init_count; ++i)
         {
           this->initializers_[i]->post_init (orb_init_info_.in ());
         }

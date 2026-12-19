@@ -37,7 +37,6 @@ private:
   void run_collocated_clients ();
   void run_orb_event_loop ();
   bool check_results ();
-  void cleanup();
 
   // Helper methods used by the methods above.
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -56,21 +55,20 @@ private:
   TAO::CSD::TP_Strategy_Handle tp_strategy_;
 
   ServantListType servants_;
-
   ClientTask collocated_client_task_;
 
   ACE_TString exe_name_;
-  ACE_TString ior_filename_prefix_;
-  unsigned    num_servants_;
-  unsigned    num_csd_threads_;
-  unsigned    num_orb_threads_;
-  unsigned    num_remote_clients_;
-  unsigned    num_collocated_clients_ {};
-  unsigned    num_loops_;
-  unsigned    use_csd_;
+  ACE_TString ior_filename_prefix_ {ACE_TEXT("foo")};
+  unsigned num_servants_ {1};
+  unsigned num_csd_threads_ {1};
+  unsigned num_orb_threads_ {1};
+  unsigned num_remote_clients_ {1};
+  unsigned num_collocated_clients_ {};
+  unsigned num_loops_ {1};
+  unsigned use_csd_ {1};
 
-  ACE_CString scenario_id_;
-  unsigned    trial_id_ {};
+  ACE_CString scenario_id_ {"UnknownScenarioId"};
+  unsigned trial_id_ {};
 
   Foo_Statistics stats_;
 };

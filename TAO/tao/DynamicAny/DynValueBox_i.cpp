@@ -51,7 +51,7 @@ TAO_DynValueBox_i::init (CORBA::TypeCode_ptr tc)
   this->type_ = CORBA::TypeCode::_duplicate (tc);
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
+  CORBA::TypeCode_var const unaliased_tc =
     TAO_DynAnyFactory::strip_alias (this->type_.in ());
   CORBA::TypeCode_var
     const mtype (unaliased_tc->content_type ());
@@ -105,7 +105,7 @@ TAO_DynValueBox_i::set_boxed_value (CORBA::Any const& boxed)
     }
 
   // content_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
+  CORBA::TypeCode_var const unaliased_tc =
     TAO_DynAnyFactory::strip_alias (this->type_.in ());
   CORBA::TypeCode_var const my_tc = unaliased_tc->content_type ();
   CORBA::TypeCode_var const value_tc = boxed._tao_get_typecode ();
@@ -149,7 +149,7 @@ TAO_DynValueBox_i::set_boxed_value_as_dyn_any (DynamicAny::DynAny_ptr boxed )
     }
 
   // content_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
+  CORBA::TypeCode_var const unaliased_tc =
     TAO_DynAnyFactory::strip_alias (this->type_.in ());
   CORBA::TypeCode_var const my_tc = unaliased_tc->content_type ();
   CORBA::TypeCode_var const value_tc = boxed->type ();
@@ -304,7 +304,7 @@ TAO_DynValueBox_i::set_from_any (CORBA::Any const& any)
     }
 
   // content_type() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
+  CORBA::TypeCode_var const unaliased_tc =
     TAO_DynAnyFactory::strip_alias (this->type_.in ());
   CORBA::TypeCode_var const boxed_tc (unaliased_tc->content_type ());
   TAO::Unknown_IDL_Type *unk {};
@@ -337,7 +337,7 @@ TAO_DynValueBox_i::to_any ()
       // Build <value-tag>, which states if chunking is used
       // and if type information ((list of) repository id(s))
       // is provided.
-      CORBA::Long valuetag =
+      CORBA::Long const valuetag =
         TAO_OBV_GIOP_Flags::Value_tag_base |
         TAO_OBV_GIOP_Flags::Type_info_single;
 

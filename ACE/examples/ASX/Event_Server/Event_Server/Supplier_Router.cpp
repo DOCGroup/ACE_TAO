@@ -14,7 +14,7 @@ Supplier_Router::svc ()
 
   ACE_DEBUG ((LM_DEBUG, "(%t) starting svc in Supplier_Router\n"));
 
-  for (ACE_Message_Block *mb = 0;
+  for (ACE_Message_Block *mb {};
        this->getq (mb) >= 0;
        )
     {
@@ -27,9 +27,11 @@ Supplier_Router::svc ()
       // to Consumers)!
 
       if (this->context ()->send_peers (mb) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) send_peers failed in Supplier_Router\n"),
-                      -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) send_peers failed in Supplier_Router\n"),
+                            -1);
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -65,7 +67,7 @@ Supplier_Router::open (void *)
 
       // Make this an active object to handle the error cases in a
       // separate thread.
-      return this->activate (Options::instance ()->t_flags ());
+      return this->activate (Options::instance ().t_flags ());
     }
 }
 
@@ -79,8 +81,10 @@ Supplier_Router::close (u_long)
               this->is_reader () ? "reader" : "writer"));
 
   if (this->is_writer ())
-    // Inform the thread to shut down.
-    this->msg_queue ()->deactivate ();
+    {
+      // Inform the thread to shut down.
+      this->msg_queue ()->deactivate ();
+    }
 
   // Both writer and reader call release(), so the context knows when
   // to clean itself up.
@@ -156,13 +160,17 @@ Supplier_Router::info (ACE_TCHAR **strp, size_t length) const
                    ACE_TEXT ("# supplier router"),
                    this->is_reader () ?
                      ACE_TEXT ("reader") : ACE_TEXT ("writer"));
-  if (*strp == 0 && (*strp = ACE_OS::strdup (module_name)) == 0)
+  if (*strp == nullptr)
+    {
+      *strp = ACE_OS::strdup (module_name);
+    }
+  if (*strp == nullptr)
     {
       return -1;
     }
   else
     {
-      ACE_OS::strncpy (*strp, module_name, length);
+      ACE_OS::strsncpy (*strp, module_name, length);
     }
 
   return ACE_Utils::truncate_cast<int> (ACE_OS::strlen (module_name));

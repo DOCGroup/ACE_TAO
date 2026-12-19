@@ -23,6 +23,8 @@
 #include "ace/SOCK_SEQPACK_Connector.h"
 #include "ace/Connector.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_SCIOP_Endpoint;
@@ -44,7 +46,8 @@ public:
   TAO_SCIOP_Connector (TAO_SCIOP_Connector &&) = delete;
   TAO_SCIOP_Connector &operator= (TAO_SCIOP_Connector &&) = delete;
   TAO_SCIOP_Connector ();
-  ~TAO_SCIOP_Connector () override;
+
+  ~TAO_SCIOP_Connector () override = default;
 
   /// @name TAO_Connector methods
   /// See Transport_Connector.h for their documentation.
@@ -58,7 +61,6 @@ public:
   char object_key_delimiter () const override;
   /// @}
 
-public:
   using TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY =
     TAO_Connect_Concurrency_Strategy<TAO_SCIOP_Connection_Handler>;
 
@@ -103,6 +105,9 @@ private:
 
   /// The connector initiating connection requests for SCIOP.
   TAO_SCIOP_BASE_CONNECTOR base_connector_;
+
+  std::unique_ptr<TAO_SCIOP_CONNECT_CREATION_STRATEGY> creation_strategy_;
+  std::unique_ptr<TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1,6 +1,7 @@
 #ifndef FOO_STATISTICS_H
 #define FOO_STATISTICS_H
 
+#include <array>
 #include "CSD_PT_TestServant_Export.h"
 
 class CSD_PT_TestServant_Export Foo_Statistics
@@ -13,21 +14,20 @@ class CSD_PT_TestServant_Export Foo_Statistics
     Foo_Statistics &operator= (Foo_Statistics const &) = delete;
     Foo_Statistics &operator= (Foo_Statistics &&) = delete;
 
-    void init(unsigned num_clients, unsigned num_loops);
+  void init (unsigned num_clients, unsigned num_loops);
 
-    void expected(unsigned op_num, unsigned count);
-    void actual(unsigned op_num, unsigned count);
+  void expected (unsigned op_num, unsigned count);
+  void actual (unsigned op_num, unsigned count);
 
-    bool actual_vs_expected();
+  bool actual_vs_expected () const;
 
-    unsigned total() const;
+  unsigned total () const;
 
-
-  private:
-    unsigned num_clients_ {};
-    unsigned num_loops_ {};
-    unsigned expected_[5];
-    unsigned actual_[5];
+private:
+  unsigned num_clients_ {};
+  unsigned num_loops_ {};
+  std::array<unsigned, 5> expected_ {};
+  std::array<unsigned, 5> actual_ {};
 };
 
 #endif

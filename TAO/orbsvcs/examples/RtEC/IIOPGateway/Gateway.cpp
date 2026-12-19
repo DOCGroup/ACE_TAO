@@ -6,10 +6,8 @@
 #include "orbsvcs/Event/EC_Gateway_IIOP_Factory.h"
 #include "ace/Arg_Shifter.h"
 #include "ace/Dynamic_Service.h"
-#include <memory>
 
-static const ACE_TCHAR *supplierec = 0;
-static const ACE_TCHAR *consumerec = 0;
+#include <memory>
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -19,9 +17,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return gateway.run (argc, argv);
 }
 
-Gateway::Gateway ()
-{
-}
 
 int
 Gateway::run (int argc, ACE_TCHAR* argv[])
@@ -64,14 +59,16 @@ Gateway::run (int argc, ACE_TCHAR* argv[])
 
       CosNaming::Name supplierecname (1);
       supplierecname.length (1);
-      supplierecname[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(supplierec));
+      supplierecname[0].id = CORBA::string_dup (
+        ACE_TEXT_ALWAYS_CHAR (this->supplier_event_channel_name_.c_str ()));
 
       CORBA::Object_var supplierec_obj =
         naming_context->resolve (supplierecname);
 
       CosNaming::Name consumerecname (1);
       consumerecname.length (1);
-      consumerecname[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(consumerec));
+      consumerecname[0].id = CORBA::string_dup (
+        ACE_TEXT_ALWAYS_CHAR (this->consumer_event_channel_name_.c_str ()));
 
       CORBA::Object_var consumerec_obj =
         naming_context->resolve (consumerecname);
@@ -121,7 +118,7 @@ Gateway::run (int argc, ACE_TCHAR* argv[])
       poa->deactivate_object (gateway_oid.in ());
 
       // Destroy the POA
-      poa->destroy (1, 0);
+      poa->destroy (true, false);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -139,22 +136,30 @@ Gateway::parse_args (int argc, ACE_TCHAR *argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *arg = arg_shifter.get_current ();
-
-      if (ACE_OS::strcmp (arg, ACE_TEXT("-s")) == 0)
+      ACE_TCHAR const *const supplier_parameter =
+        arg_shifter.get_the_parameter (ACE_TEXT ("-s"));
+      if (supplier_parameter != nullptr)
         {
+          this->supplier_event_channel_name_ = supplier_parameter;
           arg_shifter.consume_arg ();
-          supplierec = arg_shifter.get_current ();
         }
-      if (ACE_OS::strcmp (arg, ACE_TEXT("-c")) == 0)
+      else
         {
-          arg_shifter.consume_arg ();
-          consumerec = arg_shifter.get_current ();
+          ACE_TCHAR const *const consumer_parameter =
+            arg_shifter.get_the_parameter (ACE_TEXT ("-c"));
+          if (consumer_parameter != nullptr)
+            {
+              this->consumer_event_channel_name_ = consumer_parameter;
+              arg_shifter.consume_arg ();
+            }
+          else
+          {
+            arg_shifter.ignore_arg ();
+          }
         }
-
-      arg_shifter.ignore_arg ();
     }
   // Indicates successful parsing of the command line
-  return 0;
+  return !this->supplier_event_channel_name_.empty ()
+      && !this->consumer_event_channel_name_.empty () ? 0 : -1;
 }
 

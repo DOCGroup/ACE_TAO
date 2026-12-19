@@ -10,7 +10,9 @@ ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::water_marks (ACE_IO_Cntl_Msg::ACE_IO_Cntl_
       this->msg_queue_->low_water_mark (wm_size);
     }
   else /* cmd == ACE_IO_Cntl_Msg::SET_HWM */
-    this->msg_queue_->high_water_mark (wm_size);
+    {
+      this->msg_queue_->high_water_mark (wm_size);
+    }
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> ACE_INLINE int
@@ -43,7 +45,9 @@ ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::flush (u_long f)
       return this->msg_queue_ != nullptr && this->msg_queue_->close ();
     }
   else
-    return -1;   // Note, need to be more careful about what we free...
+    {
+      return -1;   // Note, need to be more careful about what we free...
+    }
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> ACE_INLINE void

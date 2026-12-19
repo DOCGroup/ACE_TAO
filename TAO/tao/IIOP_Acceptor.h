@@ -26,6 +26,9 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Acceptor.h"
 
+#include <memory>
+#include <string>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -38,6 +41,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_IIOP_Acceptor : public TAO_Acceptor
 {
 public:
+  TAO_IIOP_Acceptor (TAO_IIOP_Acceptor const &) = delete;
+  TAO_IIOP_Acceptor &operator= (TAO_IIOP_Acceptor const &) = delete;
+  TAO_IIOP_Acceptor (TAO_IIOP_Acceptor &&) = delete;
+  TAO_IIOP_Acceptor &operator= (TAO_IIOP_Acceptor &&) = delete;
   TAO_IIOP_Acceptor ();
 
   ~TAO_IIOP_Acceptor () override;
@@ -79,7 +86,7 @@ public:
   int create_profile (TAO::ObjectKey const &object_key,
                       TAO_MProfile &mprofile,
                       CORBA::Short priority) override;
-  int is_collocated (TAO_Endpoint const *endpoint) override;
+  bool is_collocated (TAO_Endpoint const *endpoint) override;
   CORBA::ULong endpoint_count () override;
 
   int object_key (IOP::TaggedProfile &profile,
@@ -188,22 +195,17 @@ protected:
   int create_shared_profile (TAO::ObjectKey const &object_key,
                              TAO_MProfile &mprofile,
                              CORBA::Short priority);
-
-private:
-  void operator= (TAO_IIOP_Acceptor const &);
-  TAO_IIOP_Acceptor (TAO_IIOP_Acceptor const &);
-
 protected:
   /// Array of ACE_INET_Addr instances, each one corresponding to a
   /// given network interface.
-  ACE_INET_Addr *addrs_;
+  std::unique_ptr<ACE_INET_Addr[]> addrs_;
 
   /**
    * The number of ports over which the acceptor should search (starting
    * at the port specified in each element of addrs_) for an available
    * port.  This is specified via the "portspan=" option to the endpoint.
    */
-  unsigned short port_span_;
+  unsigned short port_span_ {1};
 
   /**
    * Cache the information about the endpoints serviced by this
@@ -212,12 +214,12 @@ protected:
    * example, if the IP address is INADDR_ANY (0.0.0.0) then there
    * will be possibly a different hostname for each interface.
    */
-  char **hosts_;
+  std::unique_ptr<char *[]> hosts_;
 
   /**
    * Override the hostname used in the ORBEndPoint.
    */
-  char *hostname_in_ior_;
+  std::string hostname_in_ior_;
 
   /// The number of host names cached in the hosts_ array (equivalent
   /// to the number of endpoints opened by this Acceptor).
@@ -231,10 +233,11 @@ protected:
   TAO_GIOP_Message_Version version_;
 
   /// ORB Core.
+  /// Borrowed from the owning ORB.
   TAO_ORB_Core *orb_core_ {};
 
   /// Enable socket option SO_REUSEADDR to be set
-  int reuse_addr_;
+  int reuse_addr_ {1};
 
   /// Address for default endpoint
   ACE_INET_Addr default_address_;
@@ -244,9 +247,9 @@ private:
   BASE_ACCEPTOR base_acceptor_;
 
   /// Acceptor strategies.
-  CREATION_STRATEGY *creation_strategy_;
-  CONCURRENCY_STRATEGY *concurrency_strategy_;
-  ACCEPT_STRATEGY *accept_strategy_;
+  std::unique_ptr<CREATION_STRATEGY> creation_strategy_;
+  std::unique_ptr<CONCURRENCY_STRATEGY> concurrency_strategy_;
+  std::unique_ptr<ACCEPT_STRATEGY> accept_strategy_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

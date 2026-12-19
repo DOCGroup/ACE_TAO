@@ -11,8 +11,9 @@ class  Manager_i
   : public virtual POA_Manager
 {
 public:
-  Manager_i (long retryCount);
-  ~Manager_i () override;
+  explicit Manager_i (long retry_count);
+
+  ~Manager_i () override = default;
   Manager_i (Manager_i const &) = delete;
   Manager_i (Manager_i &&) = delete;
   Manager_i &operator= (Manager_i const &) = delete;

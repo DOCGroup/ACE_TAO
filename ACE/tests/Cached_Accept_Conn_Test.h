@@ -30,7 +30,7 @@ class Server_Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNC
 {
 public:
   Server_Svc_Handler (ACE_Thread_Manager *t = nullptr);
-  int open (void *v = nullptr);
+  int open (void *v = nullptr) override;
 };
 
 using ATTRIBUTES = size_t;

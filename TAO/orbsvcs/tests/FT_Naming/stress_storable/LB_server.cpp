@@ -3,6 +3,7 @@
 
 #include "TestC.h"
 #include "ace/OS_NS_stdio.h"
+
 #include <memory>
 
 LB_server::LB_server (int argc, ACE_TCHAR **argv)
@@ -17,7 +18,7 @@ LB_server::destroy ()
 {
   try
     {
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
 
       this->orb_->destroy ();
     }
@@ -73,20 +74,22 @@ LB_server::parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'o':
-        this->ior_output_file_ = get_opts.opt_arg ();
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("usage:  %s ")
-                           ACE_TEXT ("-o <iorfile>")
-                           ACE_TEXT ("\n"),
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'o':
+          this->ior_output_file_ = get_opts.opt_arg ();
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("usage:  %s ")
+                             ACE_TEXT ("-o <iorfile>")
+                             ACE_TEXT ("\n"),
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -176,7 +179,7 @@ LB_server::create_object_group ()
                                  "Basic Group", "Java Group", "Forth Group",
                                  "COBOL Group", "Ruby Group", "Scala Group",
                                  "R Group", 0};
-      for (int i = 0; group_names[i] != 0; i++)
+      for (int i = 0; group_names[i] != 0; ++i)
         {
           try
             {

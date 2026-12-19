@@ -13,7 +13,8 @@ template <class T>
 class TAO_Simple_Dynamic_Property : public TAO_Dynamic_Property
 {
 public:
-  TAO_Simple_Dynamic_Property (T const& dp);
+  explicit TAO_Simple_Dynamic_Property (T const &dp);
+  explicit TAO_Simple_Dynamic_Property (T &&dp);
 
   CORBA::Any *evalDP (char const * /* name */,
                       CORBA::TypeCode_ptr /* returned_type */,

@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_Factory.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Acceptor.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Connector.h"
@@ -10,6 +9,9 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <cstring>
+
 #if defined (ACE_WIN32)
 # include <conio.h>
 #elif defined (ACE_HAS_TERMIOS)
@@ -112,7 +114,7 @@ namespace TAO
 {
   namespace SSLIOP
   {
-    static const long ACCEPT_TIMEOUT = 10;  // Default accept timeout
+    constexpr long ACCEPT_TIMEOUT = 10;  // Default accept timeout
                                             // in seconds.
   }
 }
@@ -125,6 +127,11 @@ ACE_CString const key_env("env:");
 int
 TAO::SSLIOP::Protocol_Factory::pem_passwd_cb (char *buf, int size, int , void *the_passwd)
 {
+  if (buf == nullptr || size <= 0)
+    {
+      return 0;
+    }
+
   char const *passwd_str = reinterpret_cast<char const *>(the_passwd);
   int len {};
   if (the_passwd != nullptr)
@@ -172,11 +179,11 @@ TAO::SSLIOP::Protocol_Factory::pem_passwd_cb (char *buf, int size, int , void *t
           else
             {
               ACE_Read_Buffer reader (file, true);
-              char* string = reader.read ();
+              ACE_Read_Buffer_Unique_Ptr const string (
+                reader.read (), {reader.alloc ()});
               if (string != nullptr)
                 {
-                  pem_passwd_ = string;
-                  reader.alloc ()->free (string);
+                  pem_passwd_ = string.get ();
                 }
               else
                 {
@@ -189,7 +196,6 @@ TAO::SSLIOP::Protocol_Factory::pem_passwd_cb (char *buf, int size, int , void *t
                     }
                   pem_passwd_ = "";
                 }
-              ACE_OS::fclose (file);
             }
         }
       else if (pem_passwd_.find (key_env) == 0)
@@ -234,25 +240,19 @@ TAO::SSLIOP::Protocol_Factory::pem_passwd_cb (char *buf, int size, int , void *t
                                                 (void *) passwd_str);
     }
 
-  ACE_OS::strncpy (buf, pem_passwd_.c_str(), len);
-  buf[len] = 0;
+  ACE_OS::strsncpy (buf, pem_passwd_.c_str (), len + 1);
   return len;
 }
 
 TAO::SSLIOP::Protocol_Factory::Protocol_Factory ()
   :  TAO_Protocol_Factory (IOP::TAG_INTERNET_IOP),
      qop_ (::Security::SecQOPIntegrityAndConfidentiality),
-     timeout_ (TAO::SSLIOP::ACCEPT_TIMEOUT),
-     check_host_ (false)
-{
-}
-
-TAO::SSLIOP::Protocol_Factory::~Protocol_Factory ()
+     timeout_ (TAO::SSLIOP::ACCEPT_TIMEOUT)
 {
 }
 
 int
-TAO::SSLIOP::Protocol_Factory::match_prefix (const ACE_CString &prefix)
+TAO::SSLIOP::Protocol_Factory::match_prefix (std::string const &prefix)
 {
   // Check for the proper prefix for this protocol.
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix[0]) == 0)
@@ -300,12 +300,12 @@ TAO::SSLIOP::Protocol_Factory::parse_x509_file (char *arg, char *&path)
 
   if (ACE_OS::strcasecmp (type_name, "ASN1") == 0)
   {
-      return SSL_FILETYPE_ASN1;
+    return SSL_FILETYPE_ASN1;
   }
 
   if (ACE_OS::strcasecmp (type_name, "PEM") == 0)
   {
-      return SSL_FILETYPE_PEM;
+    return SSL_FILETYPE_PEM;
   }
 
   return -1;
@@ -357,14 +357,14 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
     if (TAO_debug_level > 0)
       {
         ORBSVCS_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - Unable to set the session id ")
-                    ACE_TEXT ("context to \'%C\'\n"), session_id_context_));
+                        ACE_TEXT ("TAO (%P|%t) - Unable to set the session id ")
+                        ACE_TEXT ("context to \'%C\'\n"), session_id_context_));
       }
 
     return -1;
   }
 
-  for (int curarg = 0; curarg != argc; ++curarg)
+  for (int curarg {}; curarg != argc; ++curarg)
     {
       if ((ACE_OS::strcasecmp (argv[curarg],
                                ACE_TEXT("-verbose")) == 0)
@@ -406,7 +406,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLCertificate")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               certificate_type = parse_x509_file (ACE_TEXT_ALWAYS_CHAR(argv[curarg]),
@@ -417,7 +417,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLPrivateKey")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               private_key_type = parse_x509_file (ACE_TEXT_ALWAYS_CHAR(argv[curarg]),
@@ -428,7 +428,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLAuthenticate")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               int mode = SSL_VERIFY_NONE;
@@ -454,7 +454,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLAcceptTimeout")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               float timeout {};
@@ -463,10 +463,10 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
                   || timeout < 0)
                 {
                   ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                     "ERROR: Invalid -SSLAcceptTimeout "
-                                     "value: %s.\n",
-                                     argv[curarg]),
-                                    -1);
+                                         "ERROR: Invalid -SSLAcceptTimeout "
+                                         "value: %s.\n",
+                                         argv[curarg]),
+                                        -1);
                 }
               else
                 {
@@ -478,7 +478,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLDHparams")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               dhparams_type = parse_x509_file (ACE_TEXT_ALWAYS_CHAR(argv[curarg]),
@@ -489,7 +489,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLCAfile")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               (void) parse_x509_file (ACE_TEXT_ALWAYS_CHAR(argv[curarg]), ca_file.out());
@@ -499,7 +499,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLCApath")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               ca_dir = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR(argv[curarg]));
@@ -509,7 +509,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLrand")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               rand_path = argv[curarg];
@@ -527,7 +527,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLCipherList")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               if (::SSL_CTX_set_cipher_list (ssl_ctx->context (),
@@ -546,7 +546,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLVersionList")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               ssl_ctx->filter_versions (ACE_TEXT_ALWAYS_CHAR(argv[curarg]));
@@ -555,7 +555,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       else if (ACE_OS::strcasecmp (argv[curarg],
                                    ACE_TEXT("-SSLPassword")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
             {
               pem_passwd_ = ACE_TEXT_ALWAYS_CHAR(argv[curarg]);
@@ -605,8 +605,8 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
         if (TAO_debug_level > 0)
           {
             ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Loaded ")
-                        ACE_TEXT ("more entropy from <%s>\n"), path));
+                            ACE_TEXT ("TAO (%P|%t) - Loaded ")
+                            ACE_TEXT ("more entropy from <%s>\n"), path));
           }
       }
 
@@ -676,7 +676,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       if (ssl_ctx->dh_params (dhparams_path.in(),
                               dhparams_type) != 0)
         {
-          if (std::strcmp (dhparams_path.in(), certificate_path.in()))
+          if (std::strcmp (dhparams_path.in (), certificate_path.in ()))
             {
               // We only want to fail catastrophically if the user specified
               // a dh parameter file and we were unable to actually find it

@@ -1,5 +1,7 @@
 #include "Client_Task.h"
 
+#include "ace/OS_NS_stdlib.h"
+
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

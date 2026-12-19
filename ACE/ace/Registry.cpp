@@ -1,5 +1,6 @@
 #include "ace/Registry.h"
 #include <memory>
+#include <iterator>
 
 #if defined (ACE_WIN32)
 
@@ -9,14 +10,17 @@
 // Funky macro to deal with strange error passing semantics
 // of Win32 Reg*() functions
 #define ACE_REGISTRY_CALL_RETURN(X) \
-  do { \
-    if (X != ERROR_SUCCESS) \
+  do \
     { \
-      errno = X; \
-      return -1; \
-    } \
+    if (X != ERROR_SUCCESS) \
+      { \
+        errno = X; \
+        return -1; \
+      } \
     else \
-      return 0; \
+      { \
+        return 0; \
+      } \
     } while (0)
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -213,11 +217,15 @@ ACE_Registry::Naming_Context::bind_new (ACE_TString const &name,
   Object temp;
   long result = this->resolve (name, temp);
   if (result == 0)
-    // resolve succeeded
-    result = -1;
+    {
+      // resolve succeeded
+      result = -1;
+    }
   else
-    // resolve failed
-    result = this->bind (name, object);
+    {
+      // resolve failed
+      result = this->bind (name, object);
+    }
   return result;
 }
 
@@ -264,8 +272,10 @@ ACE_Registry::Naming_Context::rebind (ACE_TString const &name,
   // find the old one first
   long result = this->resolve (name, old_object);
   if (result == 0)
-    // no need to delete first
-    result = this->bind (name, new_object);
+    {
+      // no need to delete first
+      result = this->bind (name, new_object);
+    }
   return result;
 }
 
@@ -570,11 +580,13 @@ ACE_Registry::make_string (const Name &const_name)
   // Iterator through the components of name
   for (Name::iterator iterator = name.begin ();
        iterator != name.end ();
-       iterator++)
+       ++iterator)
     {
       if (iterator != name.begin ())
-        // If this is not the first component, we will add separators
-        string += STRING_SEPARATOR;
+        {
+          // If this is not the first component, we will add separators
+          string += STRING_SEPARATOR;
+        }
       const Name_Component &component = *iterator;
       // Add to string
       string += component.id_;
@@ -734,11 +746,10 @@ ACE_Registry::Naming_Context::list (Binding_List &list)
   // Start iterations from the objects
   iterator.current_enumeration (iterator.object_iteration_);
 
-  long result = 0;
-  while (1)
+  while (true)
     {
       ACE_Registry::Binding binding;
-      result = iterator.next_one (binding);
+      long const result = iterator.next_one (binding);
       if (result == 0)
         {
           list.insert (binding);
@@ -781,9 +792,7 @@ ACE_Registry::Binding_Iterator::Iteration_State::iterator (Binding_Iterator *ite
 }
 
 ACE_Registry::Binding_Iterator::Iteration_State::Iteration_State ()
-  : index_ (0)
-{
-}
+= default;
 
 ACE_Registry::Binding_Iterator::Iteration_State::~Iteration_State () = default;
 
@@ -798,8 +807,10 @@ ACE_Registry::Binding_Iterator::next_one (Binding &binding)
   long result = this->next_n (how_many, list);
 
   if (result == 0)
-    // Success
-    binding = (*list.begin ());
+    {
+      // Success
+      binding = (*list.begin ());
+    }
 
   return result;
 }
@@ -860,7 +871,7 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
   while (how_many > 0)
     {
       ACE_TCHAR string [ACE_Registry::Naming_Context::MAX_OBJECT_NAME_SIZE];
-      u_long size = sizeof string / sizeof (ACE_TCHAR);
+      u_long size = std::size (string);
       long result = ACE_TEXT_RegEnumValue (this->parent_->naming_context ().key (),
                                            this->index_,
                                            string,
@@ -875,8 +886,8 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
           // Object found
           {
             // Readjust counters
-            this->index_++;
-            how_many--;
+            ++this->index_;
+            --how_many;
 
             // Add to list
             // Create binding
@@ -933,7 +944,7 @@ ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
   while (how_many > 0)
     {
       ACE_TCHAR string [ACE_Registry::Naming_Context::MAX_CONTEXT_NAME_SIZE];
-      u_long size = sizeof string / sizeof (ACE_TCHAR);
+      u_long size = std::size (string);
       long result = ACE_TEXT_RegEnumKeyEx (this->parent_->naming_context (). key (),
                                            this->index_,
                                            string,
@@ -948,8 +959,8 @@ ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
           // Object found
           {
             // Readjust counters
-            this->index_++;
-            how_many--;
+            ++this->index_;
+            --how_many;
 
             // Add to list
             // Create binding
@@ -1028,16 +1039,16 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
   if (predefined == HKEY_CURRENT_USER || predefined == HKEY_CLASSES_ROOT)
     {
       // Make sure that for these types, the machine is local
-    if (machine_name == 0 ||
-        ACE_Predefined_Naming_Contexts::is_local_host (machine_name))
-      {
-        naming_context.key_ = predefined;
-        result = 0;
-      }
-    else
-      {
-        result = -1;
-      }
+      if (machine_name == 0 ||
+          ACE_Predefined_Naming_Contexts::is_local_host (machine_name))
+        {
+          naming_context.key_ = predefined;
+          result = 0;
+        }
+      else
+        {
+          result = -1;
+        }
     }
 
   ACE_REGISTRY_CALL_RETURN (result);
@@ -1045,16 +1056,16 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
 
 /// Check if @a machine_name is the local host
 /* static */
-int
+bool
 ACE_Predefined_Naming_Contexts::is_local_host (ACE_TCHAR const *machine_name)
 {
   ACE_TCHAR local_host[MAXHOSTNAMELEN];
-  int result = ACE_OS::hostname (local_host, sizeof local_host / sizeof (ACE_TCHAR));
-  if (result == 0)
-    result = !ACE_OS::strcmp (local_host, machine_name);
-  else
-    result = 0;
-  return result;
+  if (ACE_OS::hostname (local_host, std::size (local_host)) == 0)
+    {
+      return ACE_OS::strcmp (local_host, machine_name) == 0;
+    }
+
+  return false;
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

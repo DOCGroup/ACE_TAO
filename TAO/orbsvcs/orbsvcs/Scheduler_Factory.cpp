@@ -100,7 +100,7 @@ struct ACE_Scheduler_Factory_Data
   TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX> scheduler_;
 
   /// Dispatch queue number for the calling thread, set by the application or Event Channel.
-  ACE_TSS<ACE_TSS_Type_Adapter<RtecScheduler::Preemption_Priority_t> >
+  ACE_TSS<ACE_TSS_Type_Adapter<RtecScheduler::Preemption_Priority_t>>
   preemption_priority_;
 
   ACE_Scheduler_Factory_Data ()
@@ -126,9 +126,9 @@ int ACE_Scheduler_Factory::use_runtime (int cc,
   if (server_ != nullptr || TAO_SF_entry_count != -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("ACE_Scheduler_Factory::use_runtime - ")
-                         ACE_TEXT("server already configured\n")),
-                        -1);
+                             ACE_TEXT("ACE_Scheduler_Factory::use_runtime - ")
+                             ACE_TEXT("server already configured\n")),
+                            -1);
     }
   TAO_SF_config_count = cc;
   TAO_SF_config_info = cfgi;
@@ -153,7 +153,7 @@ static_server ()
          ACE_Singleton<ACE_Scheduler_Factory_Data,
                        ACE_Null_Mutex>::instance ()) == nullptr)
   {
-        return nullptr;
+    return nullptr;
   }
 
   try
@@ -184,9 +184,11 @@ int
 ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming, char const *name)
 {
   if (server_ != nullptr || TAO_SF_entry_count != -1)
-    // No errors, runtime execution simply takes precedence over
-    // config runs.
-    return 0;
+    {
+      // No errors, runtime execution simply takes precedence over
+      // config runs.
+      return 0;
+    }
 
   try
     {
@@ -234,9 +236,9 @@ ACE_Scheduler_Factory::server ()
   if (server_ == nullptr)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("ACE_Scheduler_Factor::server - ")
-                         ACE_TEXT("no scheduling service configured\n")),
-                        0);
+                             ACE_TEXT("ACE_Scheduler_Factor::server - ")
+                             ACE_TEXT("no scheduling service configured\n")),
+                            0);
     }
   return server_;
 }
@@ -330,7 +332,6 @@ int ACE_Scheduler_Factory::dump_schedule
                        "(RtecScheduler::RT_Info_Enabled_Type_t) %d } /* [RT_INFO_DISABLED = 0, RT_INFO_ENABLED = 1, RT_INFO_NON_VOLATILE = 2] */\n";
     }
 
-
   // Default format for printing dependency output.
   if (dependency_format == nullptr)
     {
@@ -352,7 +353,7 @@ int ACE_Scheduler_Factory::dump_schedule
       file = ACE_OS::fopen (file_name, ACE_TEXT("w"));
       if (file == nullptr)
       {
-          return -1;
+        return -1;
       }
     }
   ACE_OS::fprintf (file, "%s", header);
@@ -414,8 +415,10 @@ int ACE_Scheduler_Factory::dump_schedule
           || info.enabled == RtecScheduler::RT_INFO_NON_VOLATILE)
         {
       if (i != 0)
-        // Finish previous line.
-        ACE_OS::fprintf(file, ",\n");
+        {
+          // Finish previous line.
+          ACE_OS::fprintf(file, ",\n");
+        }
 
       RtecScheduler::RT_Info const& info = infos[i];
 
@@ -509,7 +512,6 @@ int ACE_Scheduler_Factory::dump_schedule
     ACE_OS::fprintf (file, "%s", end_dependencies_empty);
   }
 
-
   // Print out queue configuration info.
   ACE_OS::fprintf (file, "%s", start_configs);
 
@@ -518,8 +520,10 @@ int ACE_Scheduler_Factory::dump_schedule
        ++i)
     {
       if (i != 0)
-        // Finish previous line.
-        ACE_OS::fprintf (file, ",\n");
+        {
+          // Finish previous line.
+          ACE_OS::fprintf (file, ",\n");
+        }
 
       RtecScheduler::Config_Info const& config = configs[i];
       ACE_OS::fprintf (file,
@@ -727,7 +731,7 @@ ACE_Scheduler_Factory::log_scheduling_tuples(
      "%13d, /* preemption_priority */\n"
      "%13d } /* enabled */\n";
 
-   for (int ndx = 0; ndx < tuple_ptr_array_size; ndx++)
+   for (int ndx = 0; ndx < tuple_ptr_array_size; ++ndx)
      {
        ACE_OS::fprintf(file,
                        subset_tuple_format,
@@ -775,7 +779,7 @@ ACE_Scheduler_Factory::set_preemption_priority
           ACE_Singleton<ACE_Scheduler_Factory_Data,
           ACE_Null_Mutex>::instance ()) == nullptr)
   {
-        return;
+    return;
   }
 
   ace_scheduler_factory_data->preemption_priority_->

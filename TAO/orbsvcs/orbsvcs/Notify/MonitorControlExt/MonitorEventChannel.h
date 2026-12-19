@@ -42,7 +42,8 @@ class TAO_Notify_MC_Ext_Export TAO_MonitorEventChannel
 public:
   /// Construct a named event channel and associate various
   /// statistic objects with it in the statistic registry.
-  TAO_MonitorEventChannel (char const* name);
+  explicit TAO_MonitorEventChannel (char const *name);
+
   /// Remove the statistics for this event channel.
   ~TAO_MonitorEventChannel () override;
   TAO_MonitorEventChannel (TAO_MonitorEventChannel const&) = delete;
@@ -79,7 +80,7 @@ public:
   /// Add the statistics for this event channel.  If the ec was
   /// constructed with a non-zero length string, this method will
   /// do nothing.
-  void add_stats (char const* name = nullptr);
+  void add_stats (char const *name = nullptr);
 
   CosNotifyChannelAdmin::ConsumerAdmin_ptr
     new_for_consumers (CosNotifyChannelAdmin::InterFilterGroupOperator op,

@@ -18,13 +18,10 @@ Parse_HTTP_Request::Parse_HTTP_Request (char const *request)
 
 Parse_HTTP_Request::~Parse_HTTP_Request ()
 {
-  if (this->request_)
+  if (this->request_ != nullptr)
   {
     ACE_OS::free (this->request_);
   }
-  this->request_ = 0;
-  this->version_ = 0;
-  this->url_ = 0;
 }
 
 void
@@ -37,8 +34,6 @@ Parse_HTTP_Request::dump ()
 void
 Parse_HTTP_Request::init (char const *request)
 {
-  char *method;
-
   this->request_ = ACE_OS::strdup (request);
   if (this->request_ == nullptr)
     {
@@ -46,8 +41,11 @@ Parse_HTTP_Request::init (char const *request)
       return;
     }
 
-  char buf[BUFSIZ];
-  int const n = ::sscanf (this->request_, "%s %*s HTTP/%d.%d", buf, &(this->major_version_), &(this->minor_version_));
+  char buf[256];
+  int const n = ::sscanf (this->request_, "%255s %*s HTTP/%d.%d",
+                    buf,
+                    &(this->major_version_),
+                    &(this->minor_version_));
 
   if (n == 1 || n == 3)
     {
@@ -55,27 +53,29 @@ Parse_HTTP_Request::init (char const *request)
 
       while (*p == ' ' || *p == '\t')
         {
-          p++;
+          ++p;
         }
 
-      method = p++;
+      char *method = p++;
 
       while (*p != ' ' && *p != '\t')
         {
-          p++;
+          ++p;
         }
 
       *p++ = '\0';
 
       while (*p == ' ' || *p == '\t')
         {
-          p++;
+          ++p;
         }
 
       this->url_ = p;
 
-      while (*p && !ACE_OS::strchr (" \t\r\n", *p))
-        p++;
+      while (*p && !std::strchr (" \t\r\n", *p))
+        {
+          ++p;
+        }
 
       *p++ = '\0';
 
@@ -88,13 +88,15 @@ Parse_HTTP_Request::init (char const *request)
         {
           while (*p == ' ' || *p == '\t')
             {
-              p++;
+              ++p;
             }
 
           this->version_ = p;
 
-          while (*p && !ACE_OS::strchr (" \t\r\n", *p))
-            p++;
+          while (*p && !std::strchr (" \t\r\n", *p))
+            {
+              ++p;
+            }
 
           *p++ = '\0';
         }

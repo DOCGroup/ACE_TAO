@@ -13,13 +13,11 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_Memory.h"
 #include "ace/Countdown_Time.h"
 #include "ace/Truncate.h"
-#include "ace/Vector_T.h"
 #include "ace/Tokenizer_T.h"
 
 #if defined (ACE_VXWORKS) && defined (__RTP__)
@@ -27,7 +25,11 @@
 # include <taskLib.h>
 #endif
 
+#include <cstring>
+#include <cwchar>
 #include <memory>
+#include <utility>
+#include <vector>
 
 // This function acts as a signal handler for SIGCHLD. We don't really want
 // to do anything with the signal - it's just needed to interrupt a sleep.
@@ -42,14 +44,9 @@ static void sigchld_nop (int, siginfo_t *, ucontext_t *)
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Process::ACE_Process ()
-  :
-#if !defined (ACE_WIN32)
-  child_id_ (ACE_INVALID_PID),
-#endif /* !defined (ACE_WIN32) */
-  exit_code_ (0)
 {
 #if defined (ACE_WIN32)
-  ACE_OS::memset ((void *) &this->process_info_,
+  ACE_OS::memset (&this->process_info_,
                   0,
                   sizeof this->process_info_);
 #endif /* ACE_WIN32 */
@@ -125,19 +122,19 @@ ACE_Process::spawn (ACE_Process_Options &options)
 #   pragma GCC diagnostic ignored "-Wformat"
 #   pragma GCC diagnostic ignored "-Wformat-extra-args"
 #  endif /* __GNUC__ */
-          curr_len += ACE_OS::sprintf (&cmd_line_buf[curr_len],
+          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len,
                                        ACE_TEXT (" +H %I64p"),
                                        h);
 #  if defined (__GNUC__)
 #   pragma GCC diagnostic pop
 #  endif /* __GNUC__ */
 # else
-          curr_len += ACE_OS::sprintf (&cmd_line_buf[curr_len],
+          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len,
                                        ACE_TEXT (" +H %p"),
                                        h);
 # endif  /* ACE_WIN64 */
 #else
-          curr_len += ACE_OS::sprintf (&cmd_line_buf[curr_len],
+          curr_len += ACE_OS::sprintf (cmd_line_buf + curr_len,
                                        ACE_TEXT (" +H %d"),
                                        h);
 #endif /* ACE_WIN32 */
@@ -148,11 +145,11 @@ ACE_Process::spawn (ACE_Process_Options &options)
   void* env_buf = options.env_buf ();
   DWORD flags = options.creation_flags ();
 # if defined (ACE_HAS_WCHAR) && !defined (ACE_USES_WCHAR)
-  wchar_t* wenv_buf = nullptr;
+  std::unique_ptr<wchar_t[]> wenv_buf;
   if (options.use_unicode_environment ())
     {
-      wenv_buf = this->convert_env_buffer (options.env_buf ());
-      env_buf = wenv_buf;
+      wenv_buf.reset (this->convert_env_buffer (options.env_buf ()));
+      env_buf = wenv_buf.get ();
       flags |= CREATE_UNICODE_ENVIRONMENT;
     }
 # endif
@@ -186,11 +183,6 @@ ACE_Process::spawn (ACE_Process_Options &options)
                                                   &this->process_info_);
     }
 
-# if defined (ACE_HAS_WCHAR) && !defined (ACE_USES_WCHAR)
-  if (options.use_unicode_environment ())
-    delete wenv_buf;
-# endif
-
   if (fork_result)
     {
       parent (this->getpid ());
@@ -211,57 +203,86 @@ ACE_Process::spawn (ACE_Process_Options &options)
   int saved_stdout = ACE_STDOUT;
   int saved_stderr = ACE_STDERR;
   // Save STD file descriptors and redirect
-  if (options.get_stdin () != ACE_INVALID_HANDLE) {
-    if ((saved_stdin = ACE_OS::dup (ACE_STDIN)) == -1 && errno != EBADF)
-      {
-        ACE_OS::exit (errno);
-      }
-    if (ACE_OS::dup2 (options.get_stdin (), ACE_STDIN) == -1)
-      {
-        ACE_OS::exit (errno);
-      }
-  }
-  if (options.get_stdout () != ACE_INVALID_HANDLE) {
-    if ((saved_stdout = ACE_OS::dup (ACE_STDOUT)) == -1 && errno != EBADF)
-      ACE_OS::exit (errno);
-    if (ACE_OS::dup2 (options.get_stdout (), ACE_STDOUT) == -1)
-      {
-        ACE_OS::exit (errno);
-      }
-  }
-  if (options.get_stderr () != ACE_INVALID_HANDLE) {
-    if ((saved_stderr = ACE_OS::dup (ACE_STDERR)) == -1 && errno != EBADF)
-      {
-        ACE_OS::exit (errno);
-      }
-    if (ACE_OS::dup2 (options.get_stderr (), ACE_STDERR) == -1)
-      {
-        ACE_OS::exit (errno);
-      }
-  }
+  if (options.get_stdin () != ACE_INVALID_HANDLE)
+    {
+      saved_stdin = ACE_OS::dup (ACE_STDIN);
+      if (saved_stdin == -1 && errno != EBADF)
+        {
+          ACE_OS::exit (errno);
+        }
+      if (ACE_OS::dup2 (options.get_stdin (), ACE_STDIN) == -1)
+        {
+          ACE_OS::exit (errno);
+        }
+    }
+  if (options.get_stdout () != ACE_INVALID_HANDLE)
+    {
+      saved_stdout = ACE_OS::dup (ACE_STDOUT);
+      if (saved_stdout == -1 && errno != EBADF)
+        {
+          ACE_OS::exit (errno);
+        }
+      if (ACE_OS::dup2 (options.get_stdout (), ACE_STDOUT) == -1)
+        {
+          ACE_OS::exit (errno);
+        }
+    }
+  if (options.get_stderr () != ACE_INVALID_HANDLE)
+    {
+      saved_stderr = ACE_OS::dup (ACE_STDERR);
+      if (saved_stderr == -1 && errno != EBADF)
+        {
+          ACE_OS::exit (errno);
+        }
+      if (ACE_OS::dup2 (options.get_stderr (), ACE_STDERR) == -1)
+        {
+          ACE_OS::exit (errno);
+        }
+    }
 
   // Wide-char builds need narrow-char strings for commandline and
   // environment variables.
 # if defined (ACE_USES_WCHAR)
   wchar_t * const *wargv = options.command_line_argv ();
-  size_t vcount, i;
-  for (vcount = 0; wargv[vcount] != 0; ++vcount)
-    ;
-  char **procargv = new char *[vcount + 1];  // Need 0 at the end
+  size_t vcount {};
+  while (wargv[vcount] != nullptr)
+    {
+      ++vcount;
+    }
+  std::unique_ptr<char *[]> procargv_owner =
+    std::make_unique<char *[]> (vcount + 1);
+  char **procargv = procargv_owner.get ();
+  std::vector<std::unique_ptr<char[]>> procargv_strings;
+  procargv_strings.reserve (vcount);
+  for (size_t i {}; i < vcount; ++i)
+    {
+      std::unique_ptr<char[]> converted {ACE_Wide_To_Ascii::convert (wargv[i])};
+      procargv[i] = converted.get ();
+      procargv_strings.push_back (std::move (converted));
+    }
   procargv[vcount] = nullptr;
-  for (i = 0; i < vcount; ++i)
-    procargv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
 
+  std::unique_ptr<char *[]> procenv_owner;
+  std::vector<std::unique_ptr<char[]>> procenv_strings;
   char **procenv {};
   if (options.inherit_environment ())
     {
-      wargv = options.env_argv ();
-      for (vcount = 0; wargv[vcount] != 0; ++vcount)
-        ;
-      procenv = new char *[vcount + 1];  // Need 0 at the end
-      procenv[vcount] = 0;
-      for (i = 0; i < vcount; ++i)
-        procenv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
+      wchar_t * const *wenv = options.env_argv ();
+      size_t env_count {};
+      while (wenv[env_count] != nullptr)
+        {
+          ++env_count;
+        }
+      procenv_owner = std::make_unique<char *[]> (env_count + 1);
+      procenv = procenv_owner.get ();
+      procenv_strings.reserve (env_count);
+      for (size_t i {}; i < env_count; ++i)
+        {
+          std::unique_ptr<char[]> converted {ACE_Wide_To_Ascii::convert (wenv[i])};
+          procenv[i] = converted.get ();
+          procenv_strings.push_back (std::move (converted));
+        }
+      procenv[env_count] = nullptr;
     }
 # else
   char const **procargv = const_cast<char const **> (options.command_line_argv ());
@@ -280,11 +301,6 @@ ACE_Process::spawn (ACE_Process_Options &options)
       // something went wrong
       this->child_id_ = ACE_INVALID_PID;
   }
-
-# if defined (ACE_USES_WCHAR)
-  if (procenv)
-    delete [] procenv;
-# endif /* ACE_USES_WCHAR */
 
   // restore STD file descriptors (if necessary)
   if (options.get_stdin () != ACE_INVALID_HANDLE) {
@@ -354,9 +370,10 @@ ACE_Process::spawn (ACE_Process_Options &options)
 # if !defined (ACE_LACKS_SETREGID)
       if (options.getrgid () != (gid_t) -1
           || options.getegid () != (gid_t) -1)
-        if (ACE_OS::setregid (options.getrgid (),
-                              options.getegid ()) == -1)
-          {
+        {
+          if (ACE_OS::setregid (options.getrgid (),
+                                options.getegid ()) == -1)
+            {
 #if !defined (ACE_HAS_THREADS)
               // We can't emit this log message because ACELIB_ERROR(), etc.
               // will invoke async signal unsafe functions, which results
@@ -365,16 +382,18 @@ ACE_Process::spawn (ACE_Process_Options &options)
                              ACE_TEXT ("%p.\n"),
                              ACE_TEXT ("ACE_Process::spawn: setregid failed.")));
 #endif
-          }
+            }
+        }
 # endif /* ACE_LACKS_SETREGID */
 
 # if !defined (ACE_LACKS_SETREUID)
       // Set user and group id's.
       if (options.getruid () != (uid_t) -1
           || options.geteuid () != (uid_t) -1)
-        if (ACE_OS::setreuid (options.getruid (),
-                              options.geteuid ()) == -1)
-          {
+        {
+          if (ACE_OS::setreuid (options.getruid (),
+                                options.geteuid ()) == -1)
+            {
 #if !defined (ACE_HAS_THREADS)
               // We can't emit this log message because ACELIB_ERROR(), etc.
               // will invoke async signal unsafe functions, which results
@@ -383,7 +402,8 @@ ACE_Process::spawn (ACE_Process_Options &options)
                              ACE_TEXT ("%p.\n"),
                              ACE_TEXT ("ACE_Process::spawn: setreuid failed.")));
 #endif
-          }
+            }
+        }
 # endif /* ACE_LACKS_SETREUID */
 
       this->child (ACE_OS::getppid ());
@@ -434,7 +454,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
         if (!options.handle_inheritance ())
           {
             // Set close-on-exec for all FDs except standard handles
-            for (int i = ACE::max_handles () - 1; i >= 0; i--)
+            for (int i = ACE::max_handles () - 1; i >= 0; --i)
               {
                 if (i == ACE_STDIN || i == ACE_STDOUT || i == ACE_STDERR)
                 {
@@ -464,21 +484,42 @@ ACE_Process::spawn (ACE_Process_Options &options)
         char const *procname = n_procname.char_rep ();
 
         wchar_t * const *wargv = options.command_line_argv ();
-        size_t vcount, i;
-        for (vcount = 0; wargv[vcount] != 0; ++vcount)
-          ;
-        char **procargv = new char *[vcount + 1];  // Need 0 at the end
+        size_t vcount {};
+        while (wargv[vcount] != nullptr)
+          {
+            ++vcount;
+          }
+        std::unique_ptr<char *[]> procargv_owner =
+          std::make_unique<char *[]> (vcount + 1);
+        char **procargv = procargv_owner.get ();
+        std::vector<std::unique_ptr<char[]>> procargv_strings;
+        procargv_strings.reserve (vcount);
+        for (size_t i {}; i < vcount; ++i)
+          {
+            std::unique_ptr<char[]> converted {ACE_Wide_To_Ascii::convert (wargv[i])};
+            procargv[i] = converted.get ();
+            procargv_strings.push_back (std::move (converted));
+          }
         procargv[vcount] = nullptr;
-        for (i = 0; i < vcount; ++i)
-          procargv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
 
-        wargv = options.env_argv ();
-        for (vcount = 0; wargv[vcount] != 0; ++vcount)
-          ;
-        char **procenv = new char *[vcount + 1];  // Need 0 at the end
-        procenv[vcount] = 0;
-        for (i = 0; i < vcount; ++i)
-          procenv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
+        wchar_t * const *wenv = options.env_argv ();
+        size_t env_count {};
+        while (wenv[env_count] != nullptr)
+          {
+            ++env_count;
+          }
+        std::unique_ptr<char *[]> procenv_owner =
+          std::make_unique<char *[]> (env_count + 1);
+        char **procenv = procenv_owner.get ();
+        std::vector<std::unique_ptr<char[]>> procenv_strings;
+        procenv_strings.reserve (env_count);
+        for (size_t i {}; i < env_count; ++i)
+          {
+            std::unique_ptr<char[]> converted {ACE_Wide_To_Ascii::convert (wenv[i])};
+            procenv[i] = converted.get ();
+            procenv_strings.push_back (std::move (converted));
+          }
+        procenv[env_count] = nullptr;
 # else
         char const *procname = options.process_name ();
         char *const *procargv = options.command_line_argv ();
@@ -489,11 +530,13 @@ ACE_Process::spawn (ACE_Process_Options &options)
           {
             // Add the new environment variables to the environment
             // context of the context before doing an <execvp>.
-            for (size_t i = 0; procenv[i] != nullptr; i++)
-              if (ACE_OS::putenv (procenv[i]) != 0)
-                {
-                  return ACE_INVALID_PID;
-                }
+            for (size_t i = 0; procenv[i] != nullptr; ++i)
+              {
+                if (ACE_OS::putenv (procenv[i]) != 0)
+                  {
+                    return ACE_INVALID_PID;
+                  }
+              }
 
             // Now the forked process has both inherited variables and
             // the user's supplied variables.
@@ -582,7 +625,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
         ::GetExitCodeProcess (process_info_.hProcess,
                               &this->exit_code_);
       if (status != 0)
-        *status = this->exit_code_;
+        {
+          *status = this->exit_code_;
+        }
       return this->getpid ();
     case WAIT_TIMEOUT:
       errno = ETIME;
@@ -599,7 +644,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
                          &this->exit_code_,
                          WNOHANG);
       if (status != 0)
-        *status = this->exit_code_;
+        {
+          *status = this->exit_code_;
+        }
 
       return retv;
     }
@@ -618,7 +665,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
   pid_t pid = 0;
   ACE_Time_Value sleeptm (1);    // 1 msec
   if (sleeptm > tv)              // if sleeptime > waittime
+    {
       sleeptm = tv;
+    }
   ACE_Time_Value tmo (tv);       // Need one we can change
   for (ACE_Countdown_Time time_left (std::addressof (tmo)); tmo > ACE_Time_Value::zero ; time_left.update ())
     {
@@ -626,10 +675,14 @@ ACE_Process::wait (ACE_Time_Value const &tv,
                              &this->exit_code_,
                              WNOHANG);
       if (status != 0)
-        *status = this->exit_code_;
+        {
+          *status = this->exit_code_;
+        }
 
       if (pid > 0 || pid == ACE_INVALID_PID)
-        break;          // Got a child or an error - all done
+        {
+          break;          // Got a child or an error - all done
+        }
 
       // pid 0, nothing is ready yet, so wait.
       // Do a (very) short sleep (only this thread sleeps).
@@ -640,12 +693,14 @@ ACE_Process::wait (ACE_Time_Value const &tv,
 #else /* !ACE_WIN32 && !ACE_LACKS_UNIX_SIGNALS */
   if (tv == ACE_Time_Value::zero)
     {
-      pid_t retv =
+      pid_t const retv =
         ACE_OS::waitpid (this->child_id_,
                          &this->exit_code_,
                          WNOHANG);
       if (status != nullptr)
+      {
         *status = this->exit_code_;
+      }
 
       return retv;
     }
@@ -674,10 +729,14 @@ ACE_Process::wait (ACE_Time_Value const &tv,
                              &this->exit_code_,
                              WNOHANG);
       if (status != nullptr)
+      {
         *status = this->exit_code_;
+      }
 
       if (pid > 0 || pid == ACE_INVALID_PID)
+      {
         break;          // Got a child or an error - all done
+      }
 
       // pid 0, nothing is ready yet, so wait.
       // Do a sleep (only this thread sleeps) til something
@@ -744,7 +803,7 @@ ACE_Process::convert_env_buffer (char const *env) const
 
   // Convert each individual character string to the equivalent wide
   // character string.
-  ACE_Vector<wchar_t*> buffer;
+  std::vector<std::unique_ptr<wchar_t[]>> buffer;
   size_t start = 0;
   size_t i = 0;
   while (true)
@@ -752,13 +811,13 @@ ACE_Process::convert_env_buffer (char const *env) const
       if (env[i] == '\0')
         {
           // Convert the char string to wchar_t
-          wchar_t* str = ACE_Ascii_To_Wide::convert (env + start);
+          std::unique_ptr<wchar_t[]> str (ACE_Ascii_To_Wide::convert (env + start));
 
           // Add the length of the string plus the nul terminator
-          total += ACE_OS::strlen (str) + 1;
+          total += std::wcslen (str.get ()) + 1;
 
           // Save it and set up for the next string
-          buffer.push_back (str);
+          buffer.push_back (std::move (str));
           start = ++i;
           if (env[start] == '\0')
             {
@@ -774,16 +833,14 @@ ACE_Process::convert_env_buffer (char const *env) const
   // Copy each string into the buffer leaving a nul terminator between
   // each string and adding a second nul terminator at the end
   start = 0;
-  wchar_t* wenv = new wchar_t[total];
-  size_t length = buffer.size ();
-  for (i = 0; i < length; ++i)
+  std::unique_ptr<wchar_t[]> wenv = std::make_unique<wchar_t[]> (total);
+  for (i = 0; i < buffer.size (); ++i)
     {
-      ACE_OS::strcpy(wenv + start, buffer[i]);
-      start += ACE_OS::strlen (buffer[i]) + 1;
-      delete [] buffer[i];
+      std::wcscpy (wenv.get () + start, buffer[i].get ());
+      start += std::wcslen (buffer[i].get ()) + 1;
     }
-  wenv[start] = 0;
-  return wenv;
+  wenv[start] = L'\0';
+  return wenv.release ();
 }
 #endif
 
@@ -792,41 +849,12 @@ ACE_Process_Options::ACE_Process_Options (bool inherit_environment,
                                           size_t env_buf_len,
                                           size_t max_env_args,
                                           size_t max_cmdline_args)
-  :
-    inherit_environment_ (inherit_environment),
-    creation_flags_ (0),
-    avoid_zombies_ (0),
-#if defined (ACE_WIN32)
-    environment_inherited_ (0),
-    process_attributes_ (0),
-    thread_attributes_ (0),
-    user_token_ (ACE_INVALID_HANDLE),
-    close_user_token_ (false),
-#else /* ACE_WIN32 */
-    stdin_ (ACE_INVALID_HANDLE),
-    stdout_ (ACE_INVALID_HANDLE),
-    stderr_ (ACE_INVALID_HANDLE),
-    ruid_ ((uid_t) -1),
-    euid_ ((uid_t) -1),
-    rgid_ ((gid_t) -1),
-    egid_ ((gid_t) -1),
-#endif /* ACE_WIN32 */
-    handle_inheritance_ (true),
-    set_handles_called_ (0),
-    environment_buf_index_ (0),
-    environment_argv_index_ (0),
-    environment_buf_ (nullptr),
+  : inherit_environment_ (inherit_environment),
     environment_buf_len_ (env_buf_len),
     max_environment_args_ (max_env_args),
     max_environ_argv_index_ (max_env_args - 1),
-    command_line_argv_calculated_ (false),
-    command_line_buf_ (nullptr),
-    command_line_copy_ (nullptr),
     command_line_buf_len_ (command_line_buf_len),
-    max_command_line_args_ (max_cmdline_args),
-    command_line_argv_ (nullptr),
-    process_group_ (ACE_INVALID_PID),
-    use_unicode_environment_ (false)
+    max_command_line_args_ (max_cmdline_args)
 {
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR (command_line_buf_,
@@ -856,7 +884,7 @@ ACE_Process_Options::ACE_Process_Options (bool inherit_environment,
   environment_buf_[0] = '\0';
   environment_argv_[0] = nullptr;
 #if defined (ACE_WIN32)
-  ACE_OS::memset ((void *) &this->startup_info_,
+  ACE_OS::memset (&this->startup_info_,
                   0,
                   sizeof this->startup_info_);
   this->startup_info_.cb = sizeof this->startup_info_;
@@ -879,13 +907,13 @@ ACE_Process_Options::inherit_environment ()
     {
       return;
     }
-  environment_inherited_ = 1;
+  environment_inherited_ = true;
 
   // Get the existing environment.
   ACE_TCHAR *existing_environment {};
 #if defined (ACE_HAS_WCHAR) && !defined (ACE_USES_WCHAR)
   WCHAR *existing_wide_env {};
-  ACE_Vector<char> temp_narrow_env;
+  std::vector<char> temp_narrow_env;
   if (this->use_unicode_environment_)
     {
       existing_wide_env = ::GetEnvironmentStringsW ();
@@ -894,12 +922,12 @@ ACE_Process_Options::inherit_environment ()
           ACE_Wide_To_Ascii wta (iter);
           size_t const len = std::strlen (wta.char_rep ());
           size_t const idx = temp_narrow_env.size ();
-          temp_narrow_env.resize (idx + len + 1, 0);
-          ACE_OS::strncpy (&temp_narrow_env[idx], wta.char_rep (), len);
+          temp_narrow_env.resize (idx + len + 1, '\0');
+          std::memcpy (temp_narrow_env.data () + idx, wta.char_rep (), len);
           iter += len;
         }
-      temp_narrow_env.push_back (0);
-      existing_environment = &temp_narrow_env[0];
+      temp_narrow_env.push_back ('\0');
+      existing_environment = temp_narrow_env.data ();
     }
   else
 #endif
@@ -953,7 +981,7 @@ ACE_Process_Options::setenv (ACE_TCHAR *envp[])
       {
         return -1;
       }
-      i++;
+      ++i;
     }
 
 #if defined (ACE_WIN32)
@@ -1011,7 +1039,7 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
   size_t const buflen = ACE_OS::strlen (variable_name) + ACE_OS::strlen (format) + 2;
   ACE_TCHAR *newformat {};
   ACE_NEW_RETURN (newformat, ACE_TCHAR[buflen], -1);
-  std::unique_ptr<ACE_TCHAR[]> safe_newformat (newformat);
+  std::unique_ptr<ACE_TCHAR[]> const safe_newformat (newformat);
 
   // Add in the variable name.
   ACE_OS::snprintf (safe_newformat.get (), buflen,
@@ -1052,7 +1080,7 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
         break;
       }
     }
-  while (1);
+  while (true);
 
   if (retval == -1)
     {
@@ -1069,12 +1097,16 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
           retval = ACE_OS::vsprintf (safe_stack_buf.get (), safe_newformat.get (), argp);
           va_end (argp);
           if (retval == -1)
-            // vsprintf is failed.
-            return -1;
+            {
+              // vsprintf is failed.
+              return -1;
+            }
         }
       else
-        // vsnprintf is failed.
-        return -1;
+        {
+          // vsnprintf is failed.
+          return -1;
+        }
     }
 
   // Append the string to our environment buffer.
@@ -1130,7 +1162,7 @@ ACE_Process_Options::set_handles (ACE_HANDLE std_in,
                                   ACE_HANDLE std_out,
                                   ACE_HANDLE std_err)
 {
-  this->set_handles_called_ = 1;
+  this->set_handles_called_ = true;
 #if defined (ACE_WIN32)
 
   // Tell the new process to use our std handles.
@@ -1220,7 +1252,7 @@ ACE_Process_Options::release_handles ()
       stdout_ = ACE_INVALID_HANDLE;
       stderr_ = ACE_INVALID_HANDLE;
 #endif /* ACE_WIN32 */
-      set_handles_called_ = 0;
+      set_handles_called_ = false;
     }
 }
 
@@ -1257,34 +1289,41 @@ ACE_Process_Options::~ACE_Process_Options ()
 int
 ACE_Process_Options::command_line (ACE_TCHAR const *const argv[])
 {
-  int i = 0;
-
-  if (argv[i])
+  size_t length = ACE_OS::strlen (command_line_buf_);
+  for (size_t i = 0; argv[i] != nullptr; ++i)
     {
-      ACE_OS::strcat (command_line_buf_, argv[i]);
-
-      while (argv[++i])
+      if (length >= command_line_buf_len_)
         {
-          // Check to see if the next argument will overflow the
-          // command_line buffer.
-          size_t const cur_len =
-            ACE_OS::strlen (command_line_buf_)
-              + ACE_OS::strlen (argv[i])
-              + 2;
-
-          if (cur_len > command_line_buf_len_)
-            {
-              ACELIB_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("ACE_Process:command_line: ")
-                                 ACE_TEXT ("command line is ")
-                                 ACE_TEXT ("longer than %d\n"),
-                                 command_line_buf_len_),
-                                1);
-            }
-
-          ACE_OS::strcat (command_line_buf_, ACE_TEXT (" "));
-          ACE_OS::strcat (command_line_buf_, argv[i]);
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                                ACE_TEXT ("ACE_Process:command_line: ")
+                                ACE_TEXT ("command line is ")
+                                ACE_TEXT ("longer than %B\n"),
+                                command_line_buf_len_),
+                               1);
         }
+
+      size_t remaining = command_line_buf_len_ - length;
+      size_t const separator = length == 0 ? 0 : 1;
+      size_t const arg_length = ACE_OS::strlen (argv[i]);
+
+      if (arg_length >= remaining || separator >= remaining - arg_length)
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                                ACE_TEXT ("ACE_Process:command_line: ")
+                                ACE_TEXT ("command line is ")
+                                ACE_TEXT ("longer than %B\n"),
+                                command_line_buf_len_),
+                               1);
+        }
+
+      if (separator != 0)
+        {
+          command_line_buf_[length++] = ' ';
+          --remaining;
+        }
+
+      ACE_OS::strsncpy (command_line_buf_ + length, argv[i], remaining);
+      length += arg_length;
     }
 
   command_line_argv_calculated_ = false;
@@ -1381,7 +1420,9 @@ ACE_Process_Options::command_line_argv ()
 
       unsigned int x = 0;
       do
-        command_line_argv_[x] = parser.next ();
+        {
+          command_line_argv_[x] = parser.next ();
+        }
       while (command_line_argv_[x] != nullptr
              // subtract one for the ending zero.
              && ++x < max_command_line_args_ - 1);
@@ -1397,8 +1438,7 @@ ACE_Process_Options::command_line_argv ()
 int
 ACE_Process_Options::pass_handle (ACE_HANDLE h)
 {
-  this->handles_passed_.set_bit (h);
-  return 0;
+  return this->handles_passed_.set_bit_checked (h);
 }
 
 // Get a copy of the handles the ACE_Process_Options duplicated

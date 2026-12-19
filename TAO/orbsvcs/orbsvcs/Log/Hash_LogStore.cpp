@@ -6,7 +6,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Hash_LogStore::TAO_Hash_LogStore (TAO_LogMgr_i * logmgr_i)
-  : next_id_ (0),
+  : next_id_ {},
     logmgr_i_ (logmgr_i)
 {
 }
@@ -24,7 +24,7 @@ TAO_Hash_LogStore::list_logs ()
   DsLogAdmin::LogList* list;
 
   // Figure out the length of the list.
-  CORBA::ULong len = static_cast<CORBA::ULong> (hash_map_.current_size ());
+  CORBA::ULong const len = static_cast<CORBA::ULong> (hash_map_.current_size ());
 
   // Allocate the list of <len> length.
   ACE_NEW_THROW_EX (list,
@@ -39,7 +39,7 @@ TAO_Hash_LogStore::list_logs ()
   // Iterate over and populate the list.
   HASHMAP::ENTRY *hash_entry {};
 
-  for (CORBA::ULong i = 0; i < len; i++)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       iter.next (hash_entry);
       iter.advance ();
@@ -60,7 +60,7 @@ TAO_Hash_LogStore::list_logs_by_id ()
   DsLogAdmin::LogIdList* list;
 
   // Figure out the length of the list.
-  CORBA::ULong len = static_cast<CORBA::ULong> (hash_map_.current_size ());
+  CORBA::ULong const len = static_cast<CORBA::ULong> (hash_map_.current_size ());
 
   // Allocate the list of <len> length.
   ACE_NEW_THROW_EX (list,
@@ -75,7 +75,7 @@ TAO_Hash_LogStore::list_logs_by_id ()
   // Iterate over and populate the list.
   HASHMAP::ENTRY *hash_entry {};
 
-  for (CORBA::ULong i = 0; i < len; i++)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       iter.next (hash_entry);
       iter.advance ();

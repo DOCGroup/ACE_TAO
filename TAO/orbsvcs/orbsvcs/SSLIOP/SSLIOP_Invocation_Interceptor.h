@@ -65,6 +65,11 @@ namespace TAO
                                      size_t tss_slot,
                                      bool collocated);
 
+      Server_Invocation_Interceptor (Server_Invocation_Interceptor const &) = delete;
+      Server_Invocation_Interceptor (Server_Invocation_Interceptor &&) = delete;
+      Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor const &) = delete;
+      Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor &&) = delete;
+
       /**
        * @name PortableInterceptor::ServerRequestInterceptor Methods
        *
@@ -97,13 +102,7 @@ namespace TAO
        * Protected destructor to force deallocation by the reference
        * counting mechanism.
        */
-      ~Server_Invocation_Interceptor () override;
-
-    public:
-      Server_Invocation_Interceptor (Server_Invocation_Interceptor const &) = delete;
-      Server_Invocation_Interceptor (Server_Invocation_Interceptor &&) = delete;
-      Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor const &) = delete;
-      Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor &&) = delete;
+      ~Server_Invocation_Interceptor () override = default;
 
     private:
       /// Reference to the current SSLIOP execution context.
@@ -116,7 +115,7 @@ namespace TAO
       ::Security::QOP qop_;
 
       /// Are we handling collocated calls
-      bool collocated_;
+      bool const collocated_;
 
       /// SecurityLevel2 security manager reference
       SecurityLevel2::SecurityManager_var sec2manager_;

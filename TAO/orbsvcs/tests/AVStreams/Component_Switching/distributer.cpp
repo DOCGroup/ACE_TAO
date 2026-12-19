@@ -5,13 +5,10 @@
 #include "orbsvcs/AV/FlowSpec_Entry.h"
 
 #include "tao/Strategies/advanced_resource.h"
+
 #include <memory>
 
 using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;
-
-Signal_Handler::Signal_Handler ()
-{
-}
 
 int
 Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
@@ -24,7 +21,7 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
                       "In the signal handler\n"));
         }
 
-      DISTRIBUTER::instance ()->done (1);
+      DISTRIBUTER::instance ()->done (true);
     }
   return 0;
 }
@@ -87,9 +84,11 @@ Distributer_Receiver_StreamEndPoint::set_protocol_object (char const *,
 CORBA::Boolean
 Distributer_Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &flowspec)
 {
-  //if (TAO_debug_level > 0)
-    ACE_DEBUG ((LM_DEBUG,
-                "Distributer_Receiver_StreamEndPoint::handle_connection_requested\n"));
+  if (TAO_debug_level > 0)
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  "Distributer_Receiver_StreamEndPoint::handle_connection_requested\n"));
+    }
 
   Connection_Manager &connection_manager =
     DISTRIBUTER::instance ()->connection_manager ();
@@ -99,15 +98,17 @@ Distributer_Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flo
 
   for (CORBA::ULong i = 0;
        i < flowspec.length ();
-       i++)
+       ++i)
     {
       TAO_Forward_FlowSpec_Entry entry;
       entry.parse (flowspec[i]);
 
-      //if (TAO_debug_level > 0)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Handle Connection Requested flowname %C\n",
-                    entry.flowname ()));
+      if (TAO_debug_level > 0)
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Handle Connection Requested flowname %C\n",
+                      entry.flowname ()));
+        }
 
       ACE_CString const flowname (entry.flowname ());
 
@@ -126,12 +127,6 @@ Distributer_Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flo
       connection_manager.add_streamctrl (flowname.c_str (), this);
     }
   return true;
-}
-
-
-Distributer_Receiver_Callback::Distributer_Receiver_Callback ()
-  : frame_count_ (1)
-{
 }
 
 ACE_CString &
@@ -154,8 +149,8 @@ Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   // Upcall from the AVStreams when there is data to be received from
   // the sender.
   ACE_DEBUG ((LM_DEBUG,
-              "Distributer_Callback::receive_frame for frame %d\n",
-              this->frame_count_++));
+              "Distributer_Callback::receive_frame for frame %B\n",
+              ++this->frame_count_));
 
   Connection_Manager::Protocol_Objects &protocol_objects =
     DISTRIBUTER::instance ()->connection_manager ().protocol_objects ();
@@ -223,19 +218,6 @@ Distributer_Sender_Callback::handle_destroy ()
   return 0;
 }
 
-Distributer::Distributer ()
-  : distributer_receiver_mmdevice_ (0),
-    sender_name_ ("sender"),
-    distributer_name_ ("distributer"),
-    done_ (false),
-    stream_count_ (0)
-{
-}
-
-Distributer::~Distributer ()
-{
-}
-
 void
 Distributer::stream_created ()
 {
@@ -266,16 +248,16 @@ Distributer::parse_args (int argc,
   // Parse command line arguments
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("s:r:"));
 
-  int c;
+  int c {};
   while ((c= opts ()) != -1)
     {
       switch (c)
         {
         case 's':
-          this->sender_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.sender_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         case 'r':
-          this->distributer_name_ = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
+          this->options_.distributer_name = ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ());
           break;
         default:
           ACE_DEBUG ((LM_DEBUG,"Unknown Option\n"));
@@ -357,17 +339,19 @@ Distributer::init (int argc,
   AVStreams::MMDevice_var distributer_receiver_mmdevice =
     this->distributer_receiver_mmdevice_->_this ();
 
+  ACE_CString const sender_name (this->options_.sender_name.c_str ());
+  ACE_CString const distributer_name (this->options_.distributer_name.c_str ());
 
-  /// Bind to sender.
-  this->connection_manager_.bind_to_sender (this->sender_name_,
-                                            this->distributer_name_,
+  // Bind to sender.
+  this->connection_manager_.bind_to_sender (sender_name,
+                                            distributer_name,
                                             distributer_receiver_mmdevice.in ());
 
   // Connect to sender.
   this->connection_manager_.connect_to_sender ();
 
-  /// Bind to receivers.
-  this->connection_manager_.bind_to_receivers (this->distributer_name_,
+  // Bind to receivers.
+  this->connection_manager_.bind_to_receivers (distributer_name,
                                                distributer_sender_mmdevice.in ());
 
   // Connect to receivers
@@ -390,13 +374,15 @@ Distributer::shut_down ()
       AVStreams::MMDevice_var receiver_mmdevice =
         this->distributer_receiver_mmdevice_->_this ();
 
-      DISTRIBUTER::instance ()->connection_manager ().unbind_receiver (this->sender_name_,
-                                                                       this->distributer_name_,
+      ACE_CString const sender_name (this->options_.sender_name.c_str ());
+      ACE_CString const distributer_name (this->options_.distributer_name.c_str ());
+      DISTRIBUTER::instance ()->connection_manager ().unbind_receiver (sender_name,
+                                                                       distributer_name,
                                                                        receiver_mmdevice.in ());
       AVStreams::MMDevice_var sender_mmdevice =
         this->distributer_sender_mmdevice_->_this ();
 
-      DISTRIBUTER::instance ()->connection_manager ().unbind_sender (this->distributer_name_,
+      DISTRIBUTER::instance ()->connection_manager ().unbind_sender (distributer_name,
                                                                      sender_mmdevice.in ());
 
     }

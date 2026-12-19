@@ -5,12 +5,12 @@
 
 #include "OrbTask.h"
 
-namespace { enum { MAX_ORB_TASK_WORKER_THREADS = 20 }; }
+constexpr unsigned MAX_ORB_TASK_WORKER_THREADS = 20;
 
 OrbTask::OrbTask (CORBA::ORB_ptr orb, unsigned num_threads)
-  : num_threads_(num_threads)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    num_threads_ (num_threads)
 {
-  this->orb_ = CORBA::ORB::_duplicate(orb);
 }
 
 int
@@ -20,7 +20,7 @@ OrbTask::open (void *)
     {
       ACE_ERROR_RETURN((LM_ERROR,
                         "(%P|%t) OrbTask failed to open.  "
-                        "num_threads_ (%d) is less-than 1.\n",
+                        "num_threads_ (%u) is less-than 1.\n",
                         this->num_threads_),
                        -1);
     }
@@ -29,7 +29,7 @@ OrbTask::open (void *)
     {
       ACE_ERROR_RETURN((LM_ERROR,
                         "(%P|%t) OrbTask failed to open.  "
-                        "num_threads_ (%d) is too large.  Max is %d.\n",
+                        "num_threads_ (%u) is too large.  Max is %u.\n",
                         this->num_threads_, MAX_ORB_TASK_WORKER_THREADS),
                        -1);
     }
@@ -48,7 +48,7 @@ OrbTask::open (void *)
       // no threads were activated.
       ACE_ERROR_RETURN((LM_ERROR,
                         "(%P|%t) OrbTask failed to activate "
-                        "(%d) worker threads.\n",
+                        "(%u) worker threads.\n",
                         this->num_threads_),
                        -1);
     }

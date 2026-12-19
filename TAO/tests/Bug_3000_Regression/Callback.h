@@ -9,7 +9,7 @@ class Callback
   : public virtual POA_Test::Callback
 {
 public:
-  Callback ();
+  Callback () = default;
   Callback (Callback const &) = delete;
   Callback &operator= (Callback const &) = delete;
   Callback (Callback &&) = delete;
@@ -17,9 +17,9 @@ public:
 
   void test_oneway () override;
 
-  bool received_callback ();
+  bool received_callback () const;
 
- private:
+private:
   bool received_callback_ {};
 };
 

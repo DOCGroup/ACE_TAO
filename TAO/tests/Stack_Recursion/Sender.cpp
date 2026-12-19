@@ -13,8 +13,8 @@ Sender::dump_results ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
   ACE_DEBUG ((LM_DEBUG,
-              "Total messages = %d\n"
-              "Total bytes = %d\n",
+              "Total messages = %u\n"
+              "Total bytes = %u\n",
               this->message_count_,
               this->byte_count_));
 }
@@ -32,7 +32,7 @@ Sender::get_data (CORBA::ULong size,
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     ace_mon,
                     this->mutex_,
-                    0);
+                    false);
 
   ++this->message_count_;
   payload =
@@ -40,7 +40,7 @@ Sender::get_data (CORBA::ULong size,
   payload->length (size);
   this->byte_count_ += size;
 
-  return 1;
+  return true;
 }
 
 CORBA::Long
@@ -61,13 +61,13 @@ Sender::ping ()
 void
 Sender::shutdown ()
 {
-  if (this->is_done_ == false)
+  if (!this->is_done_)
     {
       ACE_GUARD (TAO_SYNCH_MUTEX,
                  ace_mon,
                  this->mutex_);
 
-      if (this->is_done_ == false)
+      if (!this->is_done_)
       {
         this->is_done_ = true;
       }

@@ -1,14 +1,6 @@
 #include "Connection_Manager.h"
 #include "tao/debug.h"
 
-Connection_Manager::Connection_Manager ()
-{
-}
-
-Connection_Manager::~Connection_Manager ()
-{
-}
-
 int
 Connection_Manager::init (CORBA::ORB_ptr orb)
 {
@@ -113,7 +105,7 @@ Connection_Manager::find_receivers ()
 
   if (!CORBA::is_nil (iterator.in ()))
     {
-      CORBA::Boolean more = 1;
+      CORBA::Boolean more = true;
 
       // Check to see if there are more receivers listed.
       while (more)
@@ -131,10 +123,11 @@ Connection_Manager::add_to_receivers (CosNaming::BindingList &binding_list)
 {
   for (CORBA::ULong i = 0;
        i < binding_list.length ();
-       i++)
+       ++i)
     {
       // Get the receiver name from the binding list.
-      ACE_CString const receiver_name = binding_list [i].binding_name [0].id.in ();
+      ACE_CString const receiver_name =
+        binding_list [i].binding_name [0].id.in ();
 
       CosNaming::Name name (1);
       name.length (1);
@@ -150,7 +143,10 @@ Connection_Manager::add_to_receivers (CosNaming::BindingList &binding_list)
         AVStreams::MMDevice::_narrow (obj.in ());
 
       // Add this receiver to the receiver map.
-      ACE_CString const flowname = this->sender_name_ + "_" + receiver_name;
+      ACE_CString const flowname =
+        this->sender_name_ +
+        "_" +
+        receiver_name;
       this->receivers_.bind (flowname,
                              receiver_device);
     }
@@ -167,7 +163,8 @@ Connection_Manager::connect_to_receivers ()
       // Initialize the QoS
       AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
-      ACE_CString const flowname = (*iterator).ext_id_;
+      ACE_CString const flowname =
+        (*iterator).ext_id_;
 
       // Create the forward flow specification to describe the flow.
       TAO_Forward_FlowSpec_Entry sender_entry (flowname.c_str (),
@@ -224,12 +221,12 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
   this->receiver_ =
     AVStreams::MMDevice::_duplicate (receiver);
 
-  this->sender_ = nullptr ;
+  this->sender_ = nullptr;
 
   CosNaming::Name name (1);
   name.length (1);
 
-  int sender_context_exists = 0;
+  bool sender_context_exists {};
 
   try
     {
@@ -244,7 +241,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
       // We reach here if there was no exception raised in <resolve>.
       // Therefore, there must be a valid sender context available.
       //
-      sender_context_exists = 1;
+      sender_context_exists = true;
 
       this->sender_context_ =
         CosNaming::NamingContext::_narrow (object.in ());
@@ -341,7 +338,7 @@ Connection_Manager::connect_to_sender ()
     CORBA::string_dup (sender_entry.entry_to_string ());
 
   // Create the stream control for this stream
-  TAO_StreamCtrl* streamctrl {};
+  TAO_StreamCtrl *streamctrl {};
   ACE_NEW (streamctrl,
            TAO_StreamCtrl);
 
@@ -361,7 +358,7 @@ Connection_Manager::connect_to_sender ()
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
   // Connect the sender and receiver devices.
-  CORBA::Boolean result =
+  CORBA::Boolean const result =
     streamctrl->bind_devs (this->sender_.in (),
                            this->receiver_.in (),
                            the_qos.inout (),
@@ -389,13 +386,13 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
   AVStreams::StreamCtrl_ptr streamctrl {};
 
   if (streamctrl_any.in () >>= streamctrl)
-  {
-    // the CORBA::Any_var owns the pointer, so we should
-    // _duplicate it before passing it around
-    AVStreams::StreamCtrl::_duplicate (streamctrl);
-    this->streamctrls_.unbind (flowname);
-    this->streamctrls_.bind (flowname, streamctrl);
-  }
+    {
+      // The Any owns the extracted reference; retain one for the map entry.
+      AVStreams::StreamCtrl_var streamctrl_copy =
+        AVStreams::StreamCtrl::_duplicate (streamctrl);
+      this->streamctrls_.unbind (flowname);
+      this->streamctrls_.bind (flowname, streamctrl_copy);
+    }
 }
 
 void

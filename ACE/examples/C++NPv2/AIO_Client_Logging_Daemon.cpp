@@ -24,6 +24,7 @@
 #include "ace/Singleton.h"
 #include "ace/Task.h"
 #include "ace/Thread_Manager.h"
+
 #include <memory>
 #include "ace/Unbounded_Set.h"
 #include "ace/os_include/os_netdb.h"
@@ -97,7 +98,7 @@ void AIO_Output_Handler::open
   reader_.read (*mb, 1);
   ACE_Sig_Action no_sigpipe ((ACE_SignalHandler) SIG_IGN);
   no_sigpipe.register_action (SIGPIPE, nullptr);
-  can_write_ = 1;
+  can_write_ = true;
   start_write (nullptr);
 }
 
@@ -107,7 +108,7 @@ void AIO_Output_Handler::start_write (ACE_Message_Block *mblk) {
     getq (mblk, &nonblock);
   }
   if (mblk != nullptr) {
-    can_write_ = 0;
+    can_write_ = false;
     if (writer_.write (*mblk, mblk->length ()) == -1)
     {
       ungetq (mblk);
@@ -121,7 +122,7 @@ void AIO_Output_Handler::handle_read_stream
   writer_.cancel ();
   ACE_OS::closesocket (result.handle ());
   handle (ACE_INVALID_HANDLE);
-  can_write_ = 0;
+  can_write_ = false;
   CLD_CONNECTOR::instance ()->reconnect ();
 }
 
@@ -145,25 +146,29 @@ void AIO_Output_Handler::handle_write_stream
       {
         start_write (std::addressof (mblk));
       }
-    else { mblk.rd_ptr (mblk.base ()); ungetq (std::addressof (mblk)); }
+    else
+      {
+        mblk.rd_ptr (mblk.base ());
+        ungetq (std::addressof (mblk));
+      }
   }
 }
 
 AIO_Input_Handler::~AIO_Input_Handler () {
   reader_.cancel ();
   ACE_OS::closesocket (handle ());
-  if (mblk_ != 0) mblk_->release ();
-  mblk_ = 0;
+  mblk_.reset ();
   acceptor_->remove (this);
 }
 
 void AIO_Input_Handler::open
   (ACE_HANDLE new_handle, ACE_Message_Block &) {
   reader_.open (*this, new_handle, nullptr, proactor ());
-  ACE_NEW_NORETURN
-    (mblk_, ACE_Message_Block (ACE_DEFAULT_CDR_BUFSIZE));
+  ACE_Message_Block *message_block {};
+  ACE_NEW_NORETURN (message_block, ACE_Message_Block (ACE_DEFAULT_CDR_BUFSIZE));
+  mblk_.reset (message_block);
   // Align the Message Block for a CDR stream
-  ACE_CDR::mb_align (mblk_);
+  ACE_CDR::mb_align (mblk_.get ());
   reader_.read (*mblk_, LOG_HEADER_SIZE);
 }
 
@@ -179,7 +184,7 @@ void AIO_Input_Handler::handle_read_stream
                     result.bytes_transferred ());
     }
   else if (mblk_->length () == LOG_HEADER_SIZE) {
-    ACE_InputCDR cdr (mblk_);
+    ACE_InputCDR cdr (mblk_.get ());
 
     ACE_CDR::Boolean byte_order {};
     cdr >> ACE_InputCDR::to_boolean (byte_order);
@@ -192,12 +197,15 @@ void AIO_Input_Handler::handle_read_stream
     reader_.read (*mblk_, length);
   }
   else {
-    if (OUTPUT_HANDLER::instance ()->put (mblk_) == -1)
-      mblk_->release ();
+    ACE_Message_Block *message_block = mblk_.release ();
+    if (OUTPUT_HANDLER::instance ()->put (message_block) == -1)
+    {
+      message_block->release ();
+    }
 
-    ACE_NEW_NORETURN
-      (mblk_, ACE_Message_Block (ACE_DEFAULT_CDR_BUFSIZE));
-    ACE_CDR::mb_align (mblk_);
+    ACE_NEW_NORETURN (message_block, ACE_Message_Block (ACE_DEFAULT_CDR_BUFSIZE));
+    mblk_.reset (message_block);
+    ACE_CDR::mb_align (mblk_.get ());
     reader_.read (*mblk_, LOG_HEADER_SIZE);
   }
 }
@@ -216,7 +224,10 @@ AIO_Input_Handler * AIO_CLD_Acceptor::make_handler () {
   AIO_Input_Handler *ih;
   ACE_NEW_RETURN (ih, AIO_Input_Handler (this), nullptr);
   if (clients_.insert (ih) == -1)
-    { delete ih; return nullptr; }
+    {
+      delete ih;
+      return nullptr;
+    }
   return ih;
 }
 
@@ -280,7 +291,10 @@ int AIO_CLD_Connector::validate_connection
   SSL_set_verify (ssl_, SSL_VERIFY_PEER, nullptr);
 
   if (SSL_connect (ssl_) == -1
-      || SSL_shutdown (ssl_) == -1) return -1;
+      || SSL_shutdown (ssl_) == -1)
+  {
+    return -1;
+  }
   return 0;
 }
 
@@ -305,6 +319,7 @@ int AIO_Client_Logging_Daemon::init
                        ACE_Get_Opt::ARG_REQUIRED);
 
   for (int c; (c = get_opt ()) != -1;)
+  {
     switch (c) {
     case 'p': // Client logging daemon acceptor port number.
       cld_port = static_cast<u_short> (ACE_OS::atoi (get_opt.opt_arg ()));
@@ -317,6 +332,7 @@ int AIO_Client_Logging_Daemon::init
         (sld_host, get_opt.opt_arg (), MAXHOSTNAMELEN);
       break;
     }
+  }
 
   if (cld_addr_.set (cld_port) == -1 ||
       sld_addr_.set (sld_port, sld_host) == -1)

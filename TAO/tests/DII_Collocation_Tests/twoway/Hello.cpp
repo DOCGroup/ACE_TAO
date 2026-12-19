@@ -1,12 +1,13 @@
 #include "Hello.h"
-#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/ORB_Table.h"
 #include "tao/ORB_Core_Auto_Ptr.h"
 // Force static build to load the DII_Arguments_Converter service.
 #include "tao/DynamicInterface/DII_Arguments_Converter_Impl.h"
+#include <cstdio>
+#include <cstring>
 
-extern CORBA::Boolean debug;
+extern bool debug;
 extern char TEST_STR[];
 extern CORBA::Long TEST_BASIC_VALUE;
 extern CORBA::Char TEST_SPECIAL_VALUE;
@@ -14,32 +15,22 @@ extern CORBA::Short TEST_HOUR;
 extern CORBA::Short TEST_MINUTE;
 extern CORBA::Short TEST_SECOND;
 
-#define ERROR_COUNT(message)                                                 \
-{ error_count_ ++;                                                           \
-  ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)%s - failed error_count = %u\n"),    \
-                       message, error_count_));                              \
+#define ERROR_COUNT(message) \
+{ ++error_count_; \
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)%s - failed error_count = %u\n"), \
+              message, error_count_)); \
 }
 
-// Implementation skeleton constructor
-Test_Simple_Test_i::Test_Simple_Test_i ()
+void Test_Simple_Test_i::test_method (
+    ::CORBA::ULong & error_count)
 {
-}
-
-// Implementation skeleton destructor
-Test_Simple_Test_i::~Test_Simple_Test_i ()
-{
-}
-
-void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
-{
-  error_count --;
+  --error_count;
 }
 
 Hello::Hello (CORBA::ORB_ptr orb,
               ACE_thread_t thrid)
   : orb_ (CORBA::ORB::_duplicate (orb))
     , thr_id_ (thrid)
-    , error_count_ (0)
 {
 }
 
@@ -61,7 +52,7 @@ Hello::test_unbounded_string_arg (char const *message)
                           ACE_TEXT("got unbounded string: %s\n"),
                           message));
     }
-  if (ACE_OS::strncmp (message, TEST_STR, ACE_OS::strlen (TEST_STR) != 0))
+  if (std::strcmp (message, TEST_STR) != 0)
   {
     ERROR_COUNT ("Hello::test_unbounded_string_arg")
   }
@@ -76,7 +67,7 @@ Hello::test_unbounded_string_arg_out (char const *message, ::CORBA::String_out o
                           ACE_TEXT("got unbounded string: %s\n"),
                           message));
     }
-  if (ACE_OS::strncmp (message, TEST_STR, ACE_OS::strlen (TEST_STR) != 0))
+  if (std::strcmp (message, TEST_STR) != 0)
   {
     ERROR_COUNT ("Hello::test_unbounded_string_arg_out")
   }
@@ -92,7 +83,7 @@ Hello::test_bounded_string_arg (char const *message)
                           ACE_TEXT("got bounded string: %s\n"),
                           message));
     }
-  if (ACE_OS::strncmp (message, TEST_STR, ::Test::BOUNDED_STRING_SIZE) != 0)
+  if (std::strncmp (message, TEST_STR, ::Test::BOUNDED_STRING_SIZE) != 0)
   {
     ERROR_COUNT ("Hello::test_bounded_string_arg")
   }
@@ -101,7 +92,7 @@ Hello::test_bounded_string_arg (char const *message)
 void
 Hello::test_fixed_array_arg (::Test::Fixed_Array const message)
 {
-  for (unsigned i = 0; i < ::Test::FIX_ARRAY_SIZE; i++)
+  for (CORBA::ULong i = 0; i < ::Test::FIX_ARRAY_SIZE; ++i)
   {
     if (debug)
       {
@@ -122,7 +113,8 @@ Hello::test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const &message)
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_bounded_var_size_arg ")
         ACE_TEXT("got bounded var size arg\n")));
     }
-  if (ACE_OS::strncmp (message.get_buffer (), TEST_STR, ::Test::BOUNDED_VAR_SIZE) != 0)
+  if (message.length () != ::Test::BOUNDED_VAR_SIZE
+      || std::memcmp (message.get_buffer (), TEST_STR, ::Test::BOUNDED_VAR_SIZE) != 0)
     ERROR_COUNT ("Hello::test_bounded_var_size_arg")
 }
 
@@ -134,7 +126,8 @@ Hello::test_unbounded_var_size_arg (::Test::Unbounded_Var_Size_Arg const &messag
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_var_size_arg ")
                           ACE_TEXT("got unbounded var size arg.\n")));
     }
-  if (ACE_OS::strncmp (message.get_buffer (), TEST_STR, std::strlen (TEST_STR)) != 0)
+  if (message.length () != std::strlen (TEST_STR)
+      || std::memcmp (message.get_buffer (), TEST_STR, message.length ()) != 0)
     ERROR_COUNT ("Hello::test_unbounded_var_size_arg")
 }
 
@@ -157,14 +150,14 @@ Hello::test_fixed_size_arg (::Test::TimeOfDay const &t)
 void
 Hello::test_var_array_arg (Test::Var_Array const messages)
 {
-  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; i ++)
+  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; ++i)
   {
     if (debug)
       {
         ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_var_array_arg ")
                           ACE_TEXT("messages[%d] = %s\n"), i, messages[i].in ()));
       }
-    if (ACE_OS::strncmp (messages[i].in (), TEST_STR, ACE_OS::strlen (TEST_STR)) != 0)
+    if (std::strcmp (messages[i].in (), TEST_STR) != 0)
       ERROR_COUNT ("Hello::test_var_array_arg")
   }
 }
@@ -195,7 +188,7 @@ void Hello::test_objref_arg (::Test::Simple_Test_ptr test)
     // Increment the error_count before calling test_method() and decrement
     // the error_count when the server handling the test_method() call.
     CORBA::ULong error_count {};
-    error_count ++;
+    ++error_count;
     test->test_method (error_count);
     if (error_count != 0)
     {
@@ -213,7 +206,7 @@ void Hello::test_object_arg (::CORBA::Object_ptr o)
   ::Test::Simple_Test_var const simple_test = ::Test::Simple_Test::_narrow (o);
 
   CORBA::ULong error_count {};
-  error_count ++;
+  ++error_count;
   simple_test->test_method (error_count);
   if (error_count != 0)
   {
@@ -230,9 +223,9 @@ void Hello::test_args_1 (::CORBA::Object_ptr arg1, ::CORBA::Char arg2, ::Test::S
   ::Test::Simple_Test_var const simple_test = ::Test::Simple_Test::_narrow (arg1);
 
   CORBA::ULong error_count {};
-  error_count ++;
+  ++error_count;
   simple_test->test_method (error_count);
-  error_count ++;
+  ++error_count;
   arg3->test_method (error_count);
 
   if (error_count != 0)
@@ -250,10 +243,10 @@ void Hello::test_args_2 (char const *arg1, ::Test::Fixed_Array const arg2, ::Tes
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_2\n")));
   }
-  if (ACE_OS::strncmp (arg1, TEST_STR, ACE_OS::strlen (TEST_STR)) != 0 )
+  if (std::strcmp (arg1, TEST_STR) != 0)
     ERROR_COUNT ("Hello::test_args_2")
 
-  for (unsigned i = 0; i < ::Test::FIX_ARRAY_SIZE; i++)
+  for (CORBA::ULong i = 0; i < ::Test::FIX_ARRAY_SIZE; ++i)
   {
     if (arg2[i] != static_cast<CORBA::Long> (i + 999))
       ERROR_COUNT ("Hello::test_args_2")
@@ -275,15 +268,18 @@ void Hello::test_args_3 (
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_3\n")));
   }
-  if (ACE_OS::strncmp (arg1, TEST_STR, std::strlen (arg1)) != 0)
+  if (std::strlen (arg1) != ::Test::BOUNDED_STRING_SIZE
+      || std::strncmp (arg1, TEST_STR, ::Test::BOUNDED_STRING_SIZE) != 0)
     ERROR_COUNT ("Hello::test_args_3")
-  if (ACE_OS::strncmp (arg2.get_buffer (), TEST_STR, ::Test::BOUNDED_VAR_SIZE) != 0)
+  if (arg2.length () != ::Test::BOUNDED_VAR_SIZE
+      || std::memcmp (arg2.get_buffer (), TEST_STR, ::Test::BOUNDED_VAR_SIZE) != 0)
     ERROR_COUNT ("Hello::test_args_3")
-  if (ACE_OS::strncmp (arg3.get_buffer (), TEST_STR, std::strlen (TEST_STR)) != 0)
+  if (arg3.length () != std::strlen (TEST_STR)
+      || std::memcmp (arg3.get_buffer (), TEST_STR, arg3.length ()) != 0)
     ERROR_COUNT ("Hello::test_args_3")
-  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; i ++)
+  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; ++i)
   {
-    if (ACE_OS::strncmp (arg4[i].in (), TEST_STR, ACE_OS::strlen (TEST_STR)) != 0)
+    if (std::strcmp (arg4[i].in (), TEST_STR) != 0)
       ERROR_COUNT ("Hello::test_args_3")
   }
 }
@@ -332,13 +328,13 @@ Hello::get_string ()
 char *
 Hello::test_unbounded_string (char const *s1, char *& s2, CORBA::String_out s3)
 {
-  char *retstr = CORBA::string_dup (s1);
+  CORBA::String_var retstr (CORBA::string_dup (s1));
   s3 = CORBA::string_dup (s1);
-  char *tmp = CORBA::string_alloc (2*std::strlen (s2));
-  ACE_OS::sprintf (tmp, "%s%s", s2, s2);
+  CORBA::String_var tmp (CORBA::string_alloc (2 * std::strlen (s2) + 1));
+  std::sprintf (tmp.inout (), "%s%s", s2, s2);
   CORBA::string_free (s2);
-  s2 = tmp;
-  return retstr;
+  s2 = tmp._retn ();
+  return retstr._retn ();
 }
 
 void

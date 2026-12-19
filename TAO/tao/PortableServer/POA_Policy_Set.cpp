@@ -11,15 +11,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_POA_Policy_Set::TAO_POA_Policy_Set ()
-  : impl_ (TAO_POLICY_POA_SCOPE)
-{
-}
+TAO_POA_Policy_Set::TAO_POA_Policy_Set () = default;
 
-TAO_POA_Policy_Set::TAO_POA_Policy_Set (TAO_POA_Policy_Set const &rhs)
-  : impl_ (rhs.impl_)
-{
-}
+TAO_POA_Policy_Set::TAO_POA_Policy_Set (TAO_POA_Policy_Set const &) = default;
 
 void
 TAO_POA_Policy_Set::add_client_exposed_fixed_policies (
@@ -27,7 +21,7 @@ TAO_POA_Policy_Set::add_client_exposed_fixed_policies (
 {
   CORBA::ULong cep_index = client_exposed_policies->length ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->num_policies ();
        ++i)
     {
@@ -56,9 +50,9 @@ TAO_POA_Policy_Set::validate_policies (TAO_Policy_Validator &validator,
 
   // Verify that all policies are legal for the currently loaded
   // POA extensions.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->impl_.num_policies ();
-       i++)
+       ++i)
     {
       CORBA::Policy_var const policy = this->impl_.get_policy_by_index (i);
 

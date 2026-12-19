@@ -11,18 +11,12 @@
 //               Test_Bounded_WString_Sequence
 
 Test_Bounded_WString_Sequence::Test_Bounded_WString_Sequence ()
-  : opname_ (CORBA::string_dup ("test_bounded_wstrseq")),
+  : opname_ ("test_bounded_wstrseq"),
     in_ (new Param_Test::Bounded_WStrSeq),
     inout_ (new Param_Test::Bounded_WStrSeq),
     out_ (new Param_Test::Bounded_WStrSeq),
     ret_ (new Param_Test::Bounded_WStrSeq)
 {
-}
-
-Test_Bounded_WString_Sequence::~Test_Bounded_WString_Sequence ()
-{
-  CORBA::string_free (this->opname_);
-  this->opname_ = 0;
 }
 
 char const *
@@ -69,7 +63,7 @@ Test_Bounded_WString_Sequence::init_parameters (Param_Test_ptr)
   this->inout_->length (len);
 
   // now set each individual element
-  for (CORBA::ULong i = 0; i < this->in_->length (); i++)
+  for (CORBA::ULong i = 0; i < this->in_->length (); ++i)
     {
       this->in_[i] = gen->gen_wstring ();
 
@@ -112,20 +106,20 @@ Test_Bounded_WString_Sequence::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Bounded_WString_Sequence::check_validity ()
 {
-  CORBA::Boolean flag = 0;
+  CORBA::Boolean flag = false;
   if ((this->in_->length () == this->inout_->length ()) &&
       (this->in_->length () == this->out_->length ()) &&
       (this->in_->length () == this->ret_->length ()))
     {
-      flag = 1; // assume all are equal
+      flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_->length () && flag; i++)
+      for (CORBA::ULong i=0; i < this->in_->length () && flag; ++i)
         {
           if (ACE_OS::wscmp (this->in_[i], this->inout_[i]) ||
               ACE_OS::wscmp (this->in_[i], this->out_[i]) ||
               ACE_OS::wscmp (this->in_[i], this->ret_[i]))
             // not equal
-            flag = 0;
+            flag = false;
         }
     }
   return flag;

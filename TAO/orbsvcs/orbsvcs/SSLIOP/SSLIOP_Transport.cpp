@@ -12,10 +12,12 @@
 #include "tao/Wait_Strategy.h"
 #include "tao/Stub.h"
 #include "tao/ORB_Core.h"
-#include "tao/debug.h"
 #include "tao/GIOP_Message_Base.h"
 #include "tao/Acceptor_Registry.h"
 #include "tao/Thread_Lane_Resources.h"
+
+#include <cstring>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -24,10 +26,6 @@ TAO::SSLIOP::Transport::Transport (
   TAO_ORB_Core *orb_core)
   : TAO_Transport (IOP::TAG_INTERNET_IOP, orb_core),
     connection_handler_ (handler)
-{
-}
-
-TAO::SSLIOP::Transport::~Transport ()
 {
 }
 
@@ -133,8 +131,8 @@ TAO::SSLIOP::Transport::send_request (TAO_Stub *stub,
                           nullptr,
                           message_semantics,
                           max_wait_time) == -1)
-
   {
+
     return -1;
   }
 
@@ -213,19 +211,14 @@ TAO::SSLIOP::Transport::set_bidir_context_info (
   TAO_Acceptor_Registry &ar =
     this->orb_core ()->lane_resources ().acceptor_registry ();
 
-  // Get the first acceptor in the registry
-  TAO_AcceptorSetIterator acceptor = ar.begin ();
-
   IIOP::ListenPointList listen_point_list;
 
-  for (;
-       acceptor != ar.end ();
-       acceptor++)
+  for (std::unique_ptr<TAO_Acceptor> const& acceptor : ar.acceptors ())
     {
       // Check whether it is a IIOP acceptor
-      if ((*acceptor)->tag () == this->tag ())
+      if (acceptor->tag () == this->tag ())
         {
-          if (this->get_listen_point (listen_point_list, *acceptor) == -1)
+          if (this->get_listen_point (listen_point_list, acceptor.get ()) == -1)
             {
               ORBSVCS_ERROR ((LM_ERROR,
                           "TAO (%P|%t) - SSLIOP_Transport::set_bidir_info, ",
@@ -309,18 +302,18 @@ TAO::SSLIOP::Transport::get_listen_point (
     }
 
 #if defined (ACE_HAS_IPV6)
-  // If this is an IPv6 decimal linklocal address containing a scopeid than
-  // remove the scopeid from the information being sent.
-  char const *cp_scope {};
-  if (local_addr.get_type () == PF_INET6 &&
-        (cp_scope = ACE_OS::strchr (local_interface.in (), '%')) != nullptr)
+  // IPv6 scope identifiers are local to the host.
+  if (local_addr.get_type () == PF_INET6)
     {
-      CORBA::ULong len = cp_scope - local_interface.in ();
-      local_interface[len] = '\0';
+      char *const scope = std::strchr (local_interface.inout (), '%');
+      if (scope != nullptr)
+        {
+          *scope = '\0';
+        }
     }
 #endif /* ACE_HAS_IPV6 */
 
-  for (size_t index = 0; index < count; ++index)
+  for (size_t index {}; index < count; ++index)
     {
       // Make sure port numbers are equal so the following comparison
       // only concerns the IP(v4/v6) address.

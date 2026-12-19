@@ -15,9 +15,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO_Monitor
 {
   TAO_Monitor_Export void get_monitor_data (
-   ::ACE::Monitor_Control::Monitor_Base *monitor,
-   Monitor::Data &data,
-   bool clear);
+    ACE::Monitor_Control::Monitor_Base *monitor,
+    Monitor::Data &data,
+    bool clear);
 }
 
 class Monitor_Impl
@@ -28,7 +28,7 @@ public:
   Monitor_Impl &operator= (Monitor_Impl const &) = delete;
   Monitor_Impl (Monitor_Impl &&) = delete;
   Monitor_Impl &operator= (Monitor_Impl &&) = delete;
-  Monitor_Impl (CORBA::ORB_ptr orb);
+  Monitor_Impl () = default;
 
   ::Monitor::NameList * get_statistic_names (char const *filter) override;
 
@@ -45,10 +45,6 @@ public:
 
   void unregister_constraints (::Monitor::ConstraintStructList const &constraint) override;
 
-private:
-  /// Use an ORB reference to convert strings to objects and shutdown
-  /// the application.
-  CORBA::ORB_var orb_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

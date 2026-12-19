@@ -69,7 +69,7 @@ namespace CORBA
 }
 
 /// Check the IDL bound and representable CDR length before narrowing.
-inline bool tao_valid_std_string_length (std::size_t length, ACE_CDR::ULong bound)
+inline bool tao_valid_std_string_length (size_t length, ACE_CDR::ULong bound)
 {
   return (bound == 0 || length <= bound) &&
     length < (std::numeric_limits<ACE_CDR::ULong>::max) ();
@@ -96,10 +96,10 @@ inline bool tao_valid_std_string_length (std::size_t length, ACE_CDR::ULong boun
 class TAO_Export TAO_OutputCDR : public ACE_OutputCDR
 {
 public:
-  TAO_OutputCDR (const TAO_OutputCDR&rhs) = delete;
-  TAO_OutputCDR& operator= (const TAO_OutputCDR&) = delete;
-  TAO_OutputCDR (TAO_OutputCDR&&) = delete;
-  TAO_OutputCDR& operator= (TAO_OutputCDR&&) = delete;
+  TAO_OutputCDR (TAO_OutputCDR const &) = delete;
+  TAO_OutputCDR &operator= (TAO_OutputCDR const &) = delete;
+  TAO_OutputCDR (TAO_OutputCDR &&) = delete;
+  TAO_OutputCDR &operator= (TAO_OutputCDR &&) = delete;
   /// For reading from a output CDR stream.
   friend class TAO_InputCDR;
   using VALUEBASE_HASH = ACE_Pointer_Hash<CORBA::ValueBase *>;
@@ -181,10 +181,14 @@ public:
   // @todo do we want a special method to write an array of
   // strings and wstrings?
 
-  // = TAO specific methods.
+  /// @name TAO-specific methods
+  /// @{
+
   static void throw_skel_exception (int error_num);
 
   void get_version (TAO_GIOP_Message_Version& giop_version);
+
+  /// @}
 
   /**
    * @name Outgoing GIOP Fragment Related Methods
@@ -192,7 +196,8 @@ public:
    * These methods are only used when fragmenting outgoing GIOP
    * requests and replies.
    */
-  //@{
+  /// @{
+
   /// Fragment this output CDR stream if necessary.
   /**
    * Fragmentation will done through GIOP fragments when the length of
@@ -224,9 +229,11 @@ public:
 
   /// Maximum time to wait for outgoing message to be sent.
   ACE_Time_Value * timeout () const;
-  //@}
+  /// @}
 
-  /// These methods are used by valuetype indirection support.
+  /// @name Valuetype indirection support
+  /// @{
+
   /// Accessor to the indirect maps.
   Repo_Id_Map_Handle& get_repo_id_map ();
 #ifdef TAO_HAS_VALUETYPE_CODEBASE
@@ -251,6 +258,9 @@ public:
   /// Calculate the offset between pos and current wr_ptr.
   int offset (char* pos);
 
+  /// @}
+
+private:
 private:
   /**
    * @name Outgoing GIOP Fragment Related Attributes
@@ -258,7 +268,8 @@ private:
    * These attributes are only used when fragmenting outgoing GIOP
    * requests and replies.
    */
-  //@{
+  /// @{
+
   /// Strategy that sends data currently marshaled into this
   /// TAO_OutputCDR stream if necessary.
   TAO_GIOP_Fragmentation_Strategy * const fragmentation_strategy_;
@@ -280,7 +291,7 @@ private:
 
   /// Request/reply send timeout.
   ACE_Time_Value * timeout_ {};
-  //@}
+  /// @}
 
   /// These maps are used by valuetype indirection support.
   Repo_Id_Map_Handle repo_id_map_;
@@ -418,7 +429,8 @@ public:
 
   virtual ~TAO_InputCDR ();
 
-  // = TAO specific methods.
+  /// @name TAO-specific methods
+  /// @{
 
   /// Accessor
   TAO_ORB_Core *orb_core () const;
@@ -427,7 +439,11 @@ public:
 
   static void throw_skel_exception (int error_num);
 
-  /// These methods are used by valuetype indirection support.
+  /// @}
+
+  /// @name Valuetype indirection support
+  /// @{
+
   /// Accessor to the indirect maps.
   Repo_Id_Map_Handle& get_repo_id_map ();
   Codebase_URL_Map_Handle& get_codebase_url_map ();
@@ -443,6 +459,8 @@ public:
   /// If indirect map is not nil and not empty, unbind all entries.
   /// Called after demarshalling.
   void reset_vt_indirect_maps ();
+
+  /// @}
 
 private:
   /// The ORB_Core, required to extract object references.

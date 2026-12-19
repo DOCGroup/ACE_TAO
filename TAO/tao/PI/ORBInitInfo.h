@@ -211,7 +211,7 @@ public:
 protected:
   /// Destructor is protected to enforce proper memory management
   /// through the reference counting mechanism.
-  ~TAO_ORBInitInfo () override;
+  ~TAO_ORBInitInfo () override = default;
 
   /// Check if this ORBInitInfo instance is valid.  Once post_init()
   /// has been called on each of the ORBInitializers, this ORBInitInfo
@@ -219,14 +219,15 @@ protected:
   void check_validity ();
 
 private:
-  /// Reference to the ORB Core.
+private:
+  /// Borrowed ORB Core; this object is valid only during ORB initialization.
   TAO_ORB_Core *orb_core_;
 
   /// The number of arguments in the argument vector passed to
   /// CORBA::ORB_init().
   int argc_;
 
-  /// The argument vector passed to CORBA::ORB_init().
+  /// Borrowed argument vector passed to CORBA::ORB_init().
   char **argv_;
 
   /// Reference to the CodecFactory returned by

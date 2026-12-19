@@ -17,14 +17,6 @@ DSRT_Dispatch_Item_var (DSRT_Dispatch_Item<DSRT_Scheduler_Traits> *p)
 {
 }
 
-template <class DSRT_Scheduler_Traits>
-DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>::
-DSRT_Dispatch_Item_var (DSRT_Dispatch_Item_var const &r)
-  :ACE_Strong_Bound_Ptr<DSRT_Dispatch_Item<DSRT_Scheduler_Traits>,
-                        ACE_SYNCH_MUTEX> (r)
-{
-}
-
 }
 
 #endif /* DSRT_DISPATCH_ITEM_T_CPP */

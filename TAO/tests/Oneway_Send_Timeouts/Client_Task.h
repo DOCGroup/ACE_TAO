@@ -6,10 +6,12 @@
 #include "ace/ARGV.h"
 #include "ace/Task.h"
 
+#include <string>
+
 class Client_Task : public ACE_Task_Base
 {
 public:
-  Client_Task (std::string const& args)
+  explicit Client_Task (std::string const &args)
     : args_ (args)
   {}
   Client_Task (Client_Task const &) = delete;

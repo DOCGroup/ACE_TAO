@@ -4,47 +4,37 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_unistd.h"
 #include "tao/TAO_Singleton_Manager.h"
+#include <memory>
 
+DllORB::DllORB () = default;
 
-DllORB::DllORB ()
- : failPrePostInit_ (3),
-   mp_barrier_ (nullptr),
-   mv_orb_ (),
-   mv_rootPOA_ ()
-{
-}
-
-
-DllORB::~DllORB ()
-{
-  delete mp_barrier_;
-}
-
+DllORB::~DllORB () = default;
 
 int
 DllORB::init (int argc, ACE_TCHAR *argv[])
 {
-  int threadCnt = 1;
+  int thread_count { 1 };
 
   try
     {
       ACE_Arg_Shifter as (argc, argv);
-      ACE_TCHAR const *currentArg = nullptr;
       while (as.is_anything_left ())
         {
-          if ((currentArg = as.get_the_parameter (ACE_TEXT ("-NumThreads"))))
+          ACE_TCHAR const * const current_arg =
+            as.get_the_parameter (ACE_TEXT ("-NumThreads"));
+          if (current_arg != nullptr)
             {
-              int const num = ACE_OS::atoi (currentArg);
+              int const num = ACE_OS::atoi (current_arg);
               if (num >= 1)
               {
-                threadCnt = num;
+                thread_count = num;
               }
               as.consume_arg ();
             }
-        else
-          {
-            as.ignore_arg ();
-          }
+          else
+            {
+              as.ignore_arg ();
+            }
         }
 
       if (failPrePostInit_ < 3)
@@ -60,7 +50,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
           // (dangling) references to instances of objects created by this
           // module and destroyed by this object when it is dynamically
           // unloaded.
-          int register_with_object_manager {};
+          int const register_with_object_manager {};
           TAO_Singleton_Manager * const p_tsm = TAO_Singleton_Manager::instance ();
           int const result = p_tsm->init (register_with_object_manager);
 
@@ -124,9 +114,9 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
     return -1;
   }
 
-  mp_barrier_ = new ACE_Thread_Barrier (threadCnt + 1);
+  mp_barrier_ = std::make_unique<ACE_Thread_Barrier> (thread_count + 1);
 
-  this->activate (THR_NEW_LWP|THR_JOINABLE|THR_INHERIT_SCHED, threadCnt);
+  this->activate (THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, thread_count);
   mp_barrier_->wait ();
 
   return 0;
@@ -154,8 +144,7 @@ DllORB::fini ()
   // wait for our threads to finish
   this->wait ();
 
-  delete mp_barrier_;
-  mp_barrier_ = nullptr;
+  mp_barrier_.reset ();
 
   try
     {

@@ -1,6 +1,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Task.h"
 #include "ace/Log_Msg.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_PTHREADS) && !defined (ACE_LACKS_PTHREAD_CANCEL)
@@ -10,6 +11,12 @@
 class CanceledTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  CanceledTask () = default;
+  CanceledTask (CanceledTask const &) = delete;
+  CanceledTask (CanceledTask &&) = delete;
+  CanceledTask &operator= (CanceledTask const &) = delete;
+  CanceledTask &operator= (CanceledTask &&) = delete;
+
   int svc () override
   {
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Starting thread\n")));
@@ -19,7 +26,7 @@ public:
       return -1;
     }
 
-    while (1)
+    while (true)
       {
         // Put this thread in a compute loop.. no
         // cancellation points are available.

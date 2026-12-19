@@ -6,6 +6,8 @@
 #define _SO_GROUP_H_
 
 #include "Library.h"
+#include <memory>
+#include <vector>
 
 /**
  * @brief Holds information used to reduce libraries shared by applications.
@@ -14,16 +16,16 @@ class SO_Group
 {
 public:
   SO_Group ();
-  ~SO_Group ();
+  ~SO_Group () = default;
   SO_Group (SO_Group const &) = delete;
   SO_Group (SO_Group &&) = delete;
   SO_Group &operator= (SO_Group const &) = delete;
   SO_Group &operator= (SO_Group &&) = delete;
 
-  // For each executable named, run ldd to get the dependances list, For each
-  // library listed, see if there is a path to .shobj and add to the list of
-  // libraries if found. Finally, add the undefined symbols from the executable
-  // to the undefs collection.
+  /**
+   * Runs ldd for the executable, adds libraries with a .shobj directory, and
+   * adds the executable's undefined symbols to the unresolved list.
+   */
   void add_executable (char const *);
 
   /// Resolves references across the executable's libraries.
@@ -40,9 +42,7 @@ public:
 private:
   Obj_Module undef_wrapper_;
   Sig_List &undefs_;
-  Library **libs_;
-  int max_libs_;
-  int num_libs_;
+  std::vector<std::unique_ptr<Library>> libs_;
 };
 
 #endif //_SO_GROUP_H_

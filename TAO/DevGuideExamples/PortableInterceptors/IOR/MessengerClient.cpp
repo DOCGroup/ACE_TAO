@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Destringify ior
       CORBA::Object_var obj = orb->string_to_object( ior );
-      if (CORBA::is_nil (obj.in ()))
+      if( CORBA::is_nil( obj.in() ) )
         {
           std::cerr << "Nil Messenger reference" << std::endl;
           return 1;
@@ -62,7 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Narrow
       Messenger_var messenger = Messenger::_narrow( obj.in() );
-      if (CORBA::is_nil (messenger.in ()))
+      if( CORBA::is_nil( messenger.in() ) )
         {
           std::cerr << "Argument is not a Messenger reference" << std::endl;
           return 1;
@@ -101,8 +101,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Any uid_as_any;
 
       uid_as_any <<= uid;
-      CORBA::OctetSeq client_uid = *codec->encode (uid_as_any);
-      messenger->send_message( client_uid );
+      CORBA::OctetSeq_var const client_uid {codec->encode (uid_as_any)};
+      messenger->send_message (client_uid.in ());
     }
 
   catch (CORBA::Exception const& ex)

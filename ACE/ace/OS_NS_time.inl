@@ -7,6 +7,9 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
+// Both asctime_r and ctime_r need 26 characters including the terminator.
+inline constexpr int ctime_buf_size = 26;
+
 ACE_INLINE char *
 ACE_OS::asctime (const struct tm *t)
 {
@@ -25,10 +28,12 @@ ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
   ACE_OS_TRACE ("ACE_OS::asctime_r");
 #if defined (ACE_HAS_REENTRANT_FUNCTIONS)
 # if defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
-  char *result {};
-  ace_asctime_r_helper (t, buf);
-  ACE_OS::strsncpy (buf, result, static_cast<size_t> (buflen));
-  return buf;
+  if (buflen < ctime_buf_size)
+    {
+      errno = ERANGE;
+      return nullptr;
+    }
+  return ace_asctime_r_helper (t, buf);
 # else
 #   if defined (ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R)
   return ::asctime_r (t, buf, reinterpret_cast<size_t*>(&buflen));
@@ -47,8 +52,7 @@ ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
   ACE_UNUSED_ARG (buflen);
   ACE_NOTSUP_RETURN (0);
 #else
-  char *result {};
-  ACE_OSCALL (std::asctime (t), char *, result);
+  char const *const result = std::asctime (t);
   ACE_OS::strsncpy (buf, result, buflen);
   return buf;
 #endif /* ACE_HAS_REENTRANT_FUNCTIONS */
@@ -83,9 +87,6 @@ ACE_OS::clock_settime (clockid_t clockid, const struct timespec *ts)
 #endif /* ACE_HAS_CLOCK_SETTIME */
 }
 
-// Magic number declaration and definition for ctime and ctime_r ()
-static constexpr int ctime_buf_size = 26;
-
 ACE_INLINE ACE_TCHAR *
 ACE_OS::ctime (const time_t *t)
 {
@@ -97,8 +98,7 @@ ACE_OS::ctime (const time_t *t)
   return ::_wctime (t);
 #else
 #  if defined (ACE_USES_WCHAR)   /* Not Win32, else it would do the above */
-  char *narrow_time;
-  ACE_OSCALL (::ctime (t), char *, narrow_time);
+  char const *const narrow_time = ::ctime (t);
   if (narrow_time == nullptr)
     {
       return nullptr;
@@ -141,7 +141,7 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
       return nullptr;
     }
 #   if defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
-  ACE_OSCALL (::ctime_r (t, bufp), char *, bufp);
+  bufp = ::ctime_r (t, bufp);
 #   else /* ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
 
 #      if defined (ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R)
@@ -186,11 +186,10 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
       return nullptr;
     }
 
-  ACE_TCHAR *result {};
 #     if defined (ACE_USES_WCHAR)
-  ACE_OSCALL (::_wctime (t), wchar_t *, result);
+  ACE_TCHAR const *const result = ::_wctime (t);
 #     else /* ACE_USES_WCHAR */
-  ACE_OSCALL (::ctime (t), char *, result);
+  ACE_TCHAR const *const result = ::ctime (t);
 #     endif /* ACE_USES_WCHAR */
   if (result != nullptr)
     {
@@ -359,10 +358,11 @@ ACE_OS::gmtime_r (const time_t *t, struct tm *res)
   ACE_UNUSED_ARG (res);
   ACE_NOTSUP_RETURN (0);
 #else
-  struct tm *result;
-  ACE_OSCALL (::gmtime (t), struct tm *, result) ;
-  if (result != 0)
-    *res = *result;
+  struct tm const *const result = ::gmtime (t);
+  if (result != nullptr)
+    {
+      *res = *result;
+    }
   return res;
 #endif /* ACE_HAS_REENTRANT_FUNCTIONS */
 }
@@ -439,7 +439,9 @@ ACE_OS::time (time_t *tloc)
 #if defined (ACE_LACKS_TIME)
   time_t const retv = ACE_OS::gettimeofday ().sec ();
   if (tloc)
-    *tloc = retv;
+    {
+      *tloc = retv;
+    }
   return retv;
 #else
   return ::time (tloc);

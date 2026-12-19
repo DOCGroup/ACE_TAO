@@ -4,12 +4,12 @@
  * @author Johnny Willemsen
  */
 #include "testing_string_traits.hpp"
-#include <cstring>
 #include "tao/CORBA_String.h"
 
-#include "ace/OS_NS_string.h"
-
 #include "test_macros.h"
+
+#include <cstring>
+#include <cwchar>
 
 using namespace TAO::details;
 
@@ -70,8 +70,9 @@ struct helper<CORBA::WChar>
   {
     return string_traits<CORBA::WChar,true>::duplicate(sample1());
   }
-  static bool equal(CORBA::WChar const * lhs, CORBA::WChar const * rhs) {
-    return ACE_OS::strcmp(lhs, rhs) == 0;
+  static bool equal (CORBA::WChar const *lhs, CORBA::WChar const *rhs)
+  {
+    return std::wcscmp (lhs, rhs) == 0;
   }
 };
 
@@ -117,7 +118,7 @@ struct Tester
   }
 
 private:
-  Tester() {}
+  Tester () = default;
 
   boost::weak_ptr<Tester> self_;
 };
@@ -128,11 +129,11 @@ init_unit_test_suite(int, char*[])
   test_suite * ts =
       BOOST_TEST_SUITE("string unit test");
 
-  boost::shared_ptr<Tester<char> > char_tester(
+  boost::shared_ptr<Tester<char>> char_tester(
       Tester<char>::allocate());
   char_tester->add_all(ts);
 
-  boost::shared_ptr<Tester<CORBA::WChar> > wchar_tester(
+  boost::shared_ptr<Tester<CORBA::WChar>> wchar_tester(
       Tester<CORBA::WChar>::allocate());
   wchar_tester->add_all(ts);
 

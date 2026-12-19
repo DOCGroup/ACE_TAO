@@ -13,8 +13,9 @@
 #include "MT_Reactor_Timer_Test.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
+#include <algorithm>
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -32,10 +33,9 @@
 
 Time_Handler::Time_Handler ()
 {
-  for (int i = 0;
-       i < Time_Handler::TIMER_SLOTS;
-       this->timer_id_[i++] = Time_Handler::TIMER_NOTSET)
-    continue;
+  std::fill_n (this->timer_id_,
+               Time_Handler::TIMER_SLOTS,
+               Time_Handler::TIMER_NOTSET);
 
   this->prev_timer_ = -1;
 }
@@ -72,7 +72,7 @@ Time_Handler::verify_results ()
   ACE_TEST_ASSERT (this->timer_id_[5] == Time_Handler::TIMER_FIRED);
   ACE_TEST_ASSERT (this->timer_id_[6] == Time_Handler::TIMER_FIRED);
 
-  for (int i = 7; i < Time_Handler::TIMER_SLOTS; i++)
+  for (int i = 7; i < Time_Handler::TIMER_SLOTS; ++i)
     {
       ACE_TEST_ASSERT (this->timer_id_[i] == Time_Handler::TIMER_NOTSET);
     }
@@ -94,7 +94,7 @@ Time_Handler::svc ()
   // This one may get the callback before we return, so serialize.
   this->lock_.acquire ();
   this->timer_id_[0] = r->schedule_timer(this,
-                                         (const void *) nullptr,
+                                         nullptr,
                                          ACE_Time_Value (0, -5));
   this->lock_.release ();
   ACE_OS::sleep(3);
@@ -127,7 +127,7 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
   ACE_GUARD_RETURN (ACE_Thread_Mutex, id_lock, this->lock_, 0);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%T (%t): Timer #%d (id #%d) expired\n"),
+              ACE_TEXT ("%T (%t): Timer #%Ld (id #%Ld) expired\n"),
               time_tag,
               this->timer_id_[time_tag]));
 
@@ -246,7 +246,7 @@ Dispatch_Count_Handler::handle_timeout (ACE_Time_Value const &tv,
   // This case just tests to make sure the Reactor is counting timer
   // expiration correctly.
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%T (%t): expiration %d\n"),
+              ACE_TEXT ("%T (%t): expiration %Ld\n"),
               value));
   return 0;
 }
@@ -296,17 +296,19 @@ run_main (int, ACE_TCHAR *[])
 
   Dispatch_Count_Handler callback;
 
-  for (int i = ACE_MAX_TIMERS; i > 0; i--)
-    // Schedule a timeout to expire immediately.
-    if (r->schedule_timer (std::addressof (callback),
-                           reinterpret_cast <void const *> (static_cast <size_t> (i)),
-                           ACE_Time_Value (0)) == -1)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p\n"),
-                           ACE_TEXT ("schedule_timer")),
-                          1);
-      }
+  for (int i = ACE_MAX_TIMERS; i > 0; --i)
+    {
+      // Schedule a timeout to expire immediately.
+      if (r->schedule_timer (std::addressof (callback),
+                             reinterpret_cast <void const *> (static_cast <size_t> (i)),
+                             ACE_Time_Value (0)) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("schedule_timer")),
+                            1);
+        }
+    }
 
   ACE_Time_Value no_waiting (0);
   size_t events = 0;
@@ -333,7 +335,7 @@ run_main (int, ACE_TCHAR *[])
   if (events < ACE_MAX_TIMERS + 2)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("expected %d events, got %d instead\n"),
+                  ACE_TEXT ("expected %d events, got %B instead\n"),
                   ACE_MAX_TIMERS + 2,
                   events));
     }
@@ -365,7 +367,7 @@ run_main (int, ACE_TCHAR *[])
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("%p, errno is %d\n"),
-                  "wait ()",
+                  ACE_TEXT ("wait ()"),
                   ACE_ERRNO_GET));
       ACE_TEST_ASSERT (status != -1);
     }

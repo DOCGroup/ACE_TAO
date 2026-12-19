@@ -10,6 +10,9 @@
  */
 
 #include "orbsvcs/CosConcurrencyControlC.h"
+#include <memory>
+#include <string>
+#include <vector>
 
 #ifndef _CC_COMMAND_H_
 #define _CC_COMMAND_H_
@@ -74,8 +77,9 @@ class CC_Command
 class CC_Start_Cmd : public CC_Command
 {
  public:
-  CC_Start_Cmd (char const *config_file_name);
-  ~CC_Start_Cmd() override;
+  explicit CC_Start_Cmd (char const* config_file_name);
+
+  ~CC_Start_Cmd() override = default;
 
   /// Start the child process. The current version does not wait for the
   /// process to terminate.
@@ -83,7 +87,7 @@ class CC_Start_Cmd : public CC_Command
 
 private:
   /// The name of the script file
-  char *cfg_name_;
+  std::string cfg_name_;
 };
 
 /**
@@ -98,8 +102,9 @@ private:
 class CC_CreateLockSet_Cmd : public CC_Command
 {
  public:
-  CC_CreateLockSet_Cmd (char const *lock_set_name);
-  ~CC_CreateLockSet_Cmd () override;
+  explicit CC_CreateLockSet_Cmd (char const* lock_set_name);
+
+  ~CC_CreateLockSet_Cmd () override = default;
 
   /// Executes the command, i.e. creates the lock set and binds the name
   /// in the naming service.
@@ -107,7 +112,7 @@ class CC_CreateLockSet_Cmd : public CC_Command
 
 private:
   /// The name used to bind in the naming service.
-  char *name_;
+  std::string name_;
 };
 
 /**
@@ -121,9 +126,10 @@ private:
 class CC_Lock_Cmd:public CC_Command
 {
  public:
-  CC_Lock_Cmd(char const *lock_set_name,
+  CC_Lock_Cmd(char const* lock_set_name,
               CosConcurrencyControl::lock_mode mode);
-  ~CC_Lock_Cmd() override;
+
+  ~CC_Lock_Cmd() override = default;
 
   /// Executes the command, i.e. looks up the lock set with the requested
   /// name in the naming server and executes the lock command on that lock set.
@@ -131,7 +137,7 @@ class CC_Lock_Cmd:public CC_Command
 
 private:
   /// The name to look up in the naming service.
-  char *name_;
+  std::string name_;
 
   /// The mode of the lock.
   CosConcurrencyControl::lock_mode mode_;
@@ -148,9 +154,10 @@ private:
 class CC_UnLock_Cmd:public CC_Command
 {
  public:
-  CC_UnLock_Cmd(char const *lock_set_name,
+  CC_UnLock_Cmd(char const* lock_set_name,
                 CosConcurrencyControl::lock_mode mode);
-  ~CC_UnLock_Cmd() override;
+
+  ~CC_UnLock_Cmd() override = default;
 
   /**
    * Executes the command, i.e. looks up the lock set with the requested
@@ -161,7 +168,7 @@ class CC_UnLock_Cmd:public CC_Command
 
 private:
   /// The name to look up in the naming service.
-  char *name_;
+  std::string name_;
 
   /// The mode of the lock.
   CosConcurrencyControl::lock_mode mode_;
@@ -178,9 +185,10 @@ private:
 class CC_TryLock_Cmd:public CC_Command
 {
  public:
-  CC_TryLock_Cmd(char const *lock_set_name,
+  CC_TryLock_Cmd(char const* lock_set_name,
                  CosConcurrencyControl::lock_mode mode);
-  ~CC_TryLock_Cmd() override;
+
+  ~CC_TryLock_Cmd() override = default;
 
   /**
    * Executes the command, i.e. looks up the lock set with the requested
@@ -191,7 +199,7 @@ class CC_TryLock_Cmd:public CC_Command
 
 private:
   /// The name to look up in the naming service.
-  char *name_;
+  std::string name_;
 
   /// The mode of the lock.
   CosConcurrencyControl::lock_mode mode_;
@@ -208,10 +216,11 @@ private:
 class CC_ChangeMode_Cmd:public CC_Command
 {
  public:
-  CC_ChangeMode_Cmd (char const *lock_set_name,
+  CC_ChangeMode_Cmd (char const* lock_set_name,
                      CosConcurrencyControl::lock_mode held_mode,
                      CosConcurrencyControl::lock_mode new_mode);
-  ~CC_ChangeMode_Cmd() override;
+
+  ~CC_ChangeMode_Cmd() override = default;
 
   /**
    * Executes the command, i.e. looks up the lock set with the requested
@@ -222,7 +231,7 @@ class CC_ChangeMode_Cmd:public CC_Command
 
 private:
   /// The name to look up in the naming service.
-  char *name_;
+  std::string name_;
 
   /// The mode of the held lock
   CosConcurrencyControl::lock_mode held_mode_;
@@ -243,8 +252,9 @@ private:
 class CC_Sleep_Cmd:public CC_Command
 {
  public:
-  CC_Sleep_Cmd(int seconds);
-  ~CC_Sleep_Cmd() override;
+  explicit CC_Sleep_Cmd(int seconds);
+
+  ~CC_Sleep_Cmd() override = default;
 
   /// Executes the command.
   int execute() override;
@@ -266,8 +276,9 @@ class CC_Sleep_Cmd:public CC_Command
 class CC_Repeat_Cmd:public CC_Command
 {
  public:
-  CC_Repeat_Cmd(int times);
-  ~CC_Repeat_Cmd() override;
+  explicit CC_Repeat_Cmd(int times);
+
+  ~CC_Repeat_Cmd() override = default;
 
   /// Executes the command.
   int execute() override;
@@ -288,15 +299,16 @@ class CC_Repeat_Cmd:public CC_Command
 class CC_Wait_Cmd:public CC_Command
 {
  public:
-  CC_Wait_Cmd (char const *prompt);
-  ~CC_Wait_Cmd() override;
+  explicit CC_Wait_Cmd (char const* prompt);
+
+  ~CC_Wait_Cmd() override = default;
 
   /// Executes the command.
   int execute() override;
 
 private:
   /// The prompt to print on the screen
-  char *prompt_;
+  std::string prompt_;
 };
 
 /**
@@ -311,8 +323,9 @@ private:
 class CC_Excep_Cmd : public CC_Command
 {
  public:
-  CC_Excep_Cmd (char const *excep);
-  ~CC_Excep_Cmd() override;
+  explicit CC_Excep_Cmd (char const* excep);
+
+  ~CC_Excep_Cmd() override = default;
 
   /**
    * Executes the command. Checks to see if the excep_ class variable is set,
@@ -323,7 +336,7 @@ class CC_Excep_Cmd : public CC_Command
 
 private:
   /// The string representation of the expected exception
-  char *ex_;
+  std::string ex_;
 };
 
 /**
@@ -337,8 +350,9 @@ private:
 class CC_Dummy_Cmd: public CC_Command
 {
  public:
-  CC_Dummy_Cmd();
-  ~CC_Dummy_Cmd() override;
+  CC_Dummy_Cmd() = default;
+
+  ~CC_Dummy_Cmd() override = default;
 
   /// Executes the command, i.e. does nothing.
   int execute() override;
@@ -357,15 +371,16 @@ class CC_Dummy_Cmd: public CC_Command
 class CC_Print_Cmd: public CC_Command
 {
 public:
-  CC_Print_Cmd (char const *message);
-  ~CC_Print_Cmd() override;
+  explicit CC_Print_Cmd (char const* message);
+
+  ~CC_Print_Cmd() override = default;
 
   /// Executes the command.
   int execute() override;
 
 private:
   /// Holds the message to print
-  char *msg_;
+  std::string msg_;
 };
 
 /**
@@ -380,8 +395,9 @@ private:
 class CC_Lookup_Cmd:public CC_Command
 {
 public:
-  CC_Lookup_Cmd (char const *lock_set_name);
-  ~CC_Lookup_Cmd() override;
+  explicit CC_Lookup_Cmd (char const* lock_set_name);
+
+  ~CC_Lookup_Cmd() override = default;
 
   /// Executes the command, i.e. looks up the lock set with the requested
   /// name in the naming server and sets the cc_lockset_ variable.
@@ -389,39 +405,7 @@ public:
 
 private:
   /// The name to look up in the naming service.
-  char *name_;
-};
-
-/**
- * @class CC_CommandElem
- *
- * @brief Defines a class for a command element
- *
- * This class implements a command element used in the command list
- * below. The class is a simple tupple holding a pointer to the command
- * and a pointer to the next element in the list.
- */
-class CC_CommandElem
-{
- public:
-  CC_CommandElem (CC_Command *cmd, CC_CommandElem *next);
-  ~CC_CommandElem();
-
-  /// Returns a pointer to the command in this element
-  CC_Command *GetCommand();
-
-  /// Returns the pointer to the next element
-  CC_CommandElem *GetNext();
-
-  /// Sets the next pointer
-  void SetNext(CC_CommandElem *next);
-
- private:
-  /// Pointer to the next element
-  CC_CommandElem *next_;
-
-  /// Pointer to the command element
-  CC_Command *cmd_;
+  std::string name_;
 };
 
 /**
@@ -437,7 +421,9 @@ class CC_CommandList
 {
  public:
   CC_CommandList();
-  ~CC_CommandList();
+
+  ~CC_CommandList() = default;
+
   CC_CommandList (CC_CommandList const&) = delete;
   CC_CommandList (CC_CommandList&&) = delete;
   CC_CommandList& operator= (CC_CommandList const&) = delete;
@@ -453,11 +439,8 @@ class CC_CommandList
   void setrepeat(int times);
 
  private:
-  ///  The head of the command list
-  CC_CommandElem *head_;
-
-  /// The last inserted element
-  CC_CommandElem *last_;
+  /// Takes ownership of the command.
+  std::vector<std::unique_ptr<CC_Command>> commands_;
 
   /// The number of times the script should be repeated
   int times_;

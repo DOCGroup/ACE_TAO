@@ -5,7 +5,6 @@
  */
 
 #include "ace/Netlink_Addr.h"
-#include <cstring>
 
 #ifdef ACE_HAS_NETLINK
 
@@ -23,7 +22,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Netlink_Addr)
 
 int ACE_Netlink_Addr::set (ACE_Netlink_Addr const &sa)
 {
-  ACE_OS::memset ((void *) &this->nl_,0,sizeof this->nl_);
+  std::memset (&this->nl_, 0, sizeof this->nl_);
   this->nl_.nl_family = AF_NETLINK;
   this->base_set (sa.get_type (), sa.get_size ());
   return 0;
@@ -37,7 +36,7 @@ ACE_Netlink_Addr::ACE_Netlink_Addr (ACE_Netlink_Addr const &sa)
 
 int ACE_Netlink_Addr::set (sockaddr_nl const *un, int len)
 {
-  (void) std::memcpy (&this->nl_,un,len);
+  (void) std::memcpy (&this->nl_, un, len);
   return 0;
 }
 

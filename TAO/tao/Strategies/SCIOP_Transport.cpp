@@ -18,10 +18,9 @@
 #include "tao/GIOP_Message_Base.h"
 #include "tao/Protocols_Hooks.h"
 #include "tao/Adapter.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_SCIOP_Transport::~TAO_SCIOP_Transport () = default;
 
 TAO_SCIOP_Transport::TAO_SCIOP_Transport (TAO_SCIOP_Connection_Handler *handler,
                                           TAO_ORB_Core *orb_core)
@@ -48,7 +47,8 @@ TAO_SCIOP_Transport::send (iovec *iov, int iovcnt,
                            size_t &bytes_transferred,
                            ACE_Time_Value const *max_wait_time)
 {
-  ssize_t const retval = this->connection_handler_->peer ().sendv (iov, iovcnt, max_wait_time);
+  ssize_t const retval = this->connection_handler_->peer ().sendv (iov, iovcnt,
+                                                                   max_wait_time);
   if (retval > 0)
     {
       bytes_transferred = retval;
@@ -62,7 +62,9 @@ TAO_SCIOP_Transport::recv (char *buf,
                            size_t len,
                            ACE_Time_Value const *max_wait_time)
 {
-  ssize_t const n = this->connection_handler_->peer ().recv (buf, len, max_wait_time);
+  ssize_t const n = this->connection_handler_->peer ().recv (buf,
+                                                             len,
+                                                             max_wait_time);
 
   // Do not print the error message if it is a timeout, which could
   // occur in thread-per-connection.
@@ -83,7 +85,6 @@ TAO_SCIOP_Transport::recv (char *buf,
         {
           return 0;
         }
-
 
       return -1;
     }
@@ -109,7 +110,6 @@ TAO_SCIOP_Transport::send_request (TAO_Stub *stub,
 {
   if (this->ws_->sending_request (orb_core,
                                   message_semantics) == -1)
-
     {
       return -1;
     }
@@ -142,16 +142,19 @@ TAO_SCIOP_Transport::send_message (TAO_OutputCDR &stream,
     }
 
   // This guarantees to send all data (bytes) or return an error.
-  ssize_t const n = this->send_message_shared (stub, message_semantics, stream.begin (), max_wait_time);
+  ssize_t const n = this->send_message_shared (stub,
+                                               message_semantics,
+                                               stream.begin (),
+                                               max_wait_time);
 
   if (n == -1)
     {
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - SCIOP_Transport[%B]::send_message, ")
-                      ACE_TEXT (" write failure - %m\n"),
-                      this->id ()));
+                    ACE_TEXT ("TAO (%P|%t) - SCIOP_Transport[%B]::send_message, ")
+                    ACE_TEXT (" write failure - %m\n"),
+                    this->id ()));
         }
       return -1;
     }
@@ -190,20 +193,15 @@ TAO_SCIOP_Transport::set_bidir_context_info (TAO_Operation_Details &opdetails)
   TAO_Acceptor_Registry &ar =
     this->orb_core ()->lane_resources ().acceptor_registry ();
 
-  // Get the first acceptor in the registry
-  TAO_AcceptorSetIterator acceptor = ar.begin ();
-
   IIOP::ListenPointList listen_point_list;
 
-  for (;
-       acceptor != ar.end ();
-       acceptor++)
+  for (std::unique_ptr<TAO_Acceptor> const& acceptor : ar.acceptors ())
     {
       // Check whether it is a SCIOP acceptor
-      if ((*acceptor)->tag () == this->tag ())
+      if (acceptor->tag () == this->tag ())
         {
           if (this->get_listen_point (listen_point_list,
-                                      *acceptor) == -1)
+                                      acceptor.get ()) == -1)
             {
               TAOLIB_ERROR ((LM_ERROR,
                           "TAO (%P|%t) - SCIOP_Transport::set_bidir_info, "
@@ -234,13 +232,16 @@ TAO_SCIOP_Transport::get_listen_point (
     IIOP::ListenPointList &listen_point_list,
     TAO_Acceptor *acceptor)
 {
-  TAO_SCIOP_Acceptor * const sciop_acceptor = dynamic_cast<TAO_SCIOP_Acceptor *> (acceptor );
+  TAO_SCIOP_Acceptor * const sciop_acceptor =
+    dynamic_cast<TAO_SCIOP_Acceptor *> (acceptor );
 
   // Get the array of endpoints serviced by TAO_SCIOP_Acceptor
-  ACE_INET_Addr const * const endpoint_addr = sciop_acceptor->endpoints ();
+  ACE_INET_Addr const * const endpoint_addr =
+    sciop_acceptor->endpoints ();
 
   // Get the endpoint count
-  size_t const count = sciop_acceptor->endpoint_count ();
+  size_t const count =
+    sciop_acceptor->endpoint_count ();
 
   // Get the local address of the connection
   ACE_INET_Addr local_addr;
@@ -270,7 +271,7 @@ TAO_SCIOP_Transport::get_listen_point (
                         -1);
     }
 
-  for (size_t index = 0; index != count; index++)
+  for (size_t index {}; index != count; ++index)
     {
       if (local_addr.get_ip_address() == endpoint_addr[index].get_ip_address())
         {

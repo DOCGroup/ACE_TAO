@@ -9,7 +9,7 @@
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
 
-#include <utility>
+#include <memory>
 
 #include "test_config.h"
 #include "ace/Profile_Timer.h"
@@ -19,8 +19,7 @@
 #include "ace/WFMO_Reactor.h"
 #include "ace/Select_Reactor.h"
 #include "ace/Dev_Poll_Reactor.h"
-#include <memory>
-#include "ace/Atomic_Op.h"
+#include <atomic>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -64,7 +63,7 @@ static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   // Number of client (user) threads
-  static ACE_Atomic_Op<ACE_Thread_Mutex, long> thread_counter;
+  static std::atomic<long> thread_counter;
   thread_counter = opt_nthreads;
 
   // To pass or not to pass is the question
@@ -78,7 +77,7 @@ client (void *arg)
     handler = static_cast<Handler *> (arg);
   }
 
-  for (int i = 0; i < opt_nloops; i++)
+  for (int i = 0; i < opt_nloops; ++i)
     {
       ACE_Reactor::instance ()->notify (handler);
     }
@@ -180,43 +179,36 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT ("pswdc:l:"));
 
   for (int c; (c = getopt ()) != -1; )
-    switch (c)
-      {
-  //FUZZ: enable check_for_lack_ACE_OS
-      case 'p':
-        opt_dev_poll_reactor = 1;
-        break;
-      case 's':
-        opt_select_reactor = 1;
-        break;
-      case 'w':
-        opt_wfmo_reactor = 1;
-        break;
-      case 'c':
-        opt_nthreads = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'l':
-        opt_nloops = ACE_OS::atoi (getopt.opt_arg ());
-        break;
-      case 'd':
-        opt_pass_notify_data = 1;
-        break;
-      }
+    {
+      switch (c)
+        {
+        //FUZZ: enable check_for_lack_ACE_OS
+        case 'p':
+          opt_dev_poll_reactor = 1;
+          break;
+        case 's':
+          opt_select_reactor = 1;
+          break;
+        case 'w':
+          opt_wfmo_reactor = 1;
+          break;
+        case 'c':
+          opt_nthreads = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'l':
+          opt_nloops = ACE_OS::atoi (getopt.opt_arg ());
+          break;
+        case 'd':
+          opt_pass_notify_data = 1;
+          break;
+        }
+    }
 
   // Sets up the correct reactor (based on platform and options)
   create_reactor ();
 
   // Manage memory automagically.
-  std::unique_ptr<ACE_Reactor> reactor (ACE_Reactor::instance ());
-  std::unique_ptr<ACE_Reactor_Impl> impl;
-
-  // If we are using other that the default implementation, we must
-  // clean up.
-  if (opt_select_reactor || opt_wfmo_reactor || opt_dev_poll_reactor)
-    {
-      std::unique_ptr<ACE_Reactor_Impl> auto_impl (ACE_Reactor::instance ()->implementation ());
-      impl = std::move(auto_impl);
-    }
+  std::unique_ptr<ACE_Reactor> const reactor (ACE_Reactor::instance ());
 
   // Callback object
   Handler handler;
@@ -224,8 +216,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Spawn worker threads
   if (ACE_Thread_Manager::instance ()->spawn_n
       (opt_nthreads,
-       ACE_THR_FUNC (client),
-       (void *) std::addressof (handler),
+       client,
+       std::addressof (handler),
        THR_NEW_LWP | THR_DETACHED) == -1)
   {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n%a"), ACE_TEXT ("thread create failed")));

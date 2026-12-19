@@ -18,7 +18,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Unbounded_Set.h"
-#include "ace/Array_Base.h"
 #include "ace/SOCK_Dgram_Mcast.h"
 
 #include "orbsvcs/RtecEventChannelAdminS.h"
@@ -27,6 +26,12 @@
 #include "orbsvcs/Event/ECG_Adapters.h"
 #include "orbsvcs/Event/EC_Lifetime_Utils.h"
 #include "orbsvcs/Event/EC_Lifetime_Utils_T.h"
+
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -62,7 +67,8 @@ public:
   TAO_ECG_Mcast_EH (TAO_ECG_Dgram_Handler *recv,
                     ACE_TCHAR const *net_if = nullptr,
                     CORBA::ULong buf_sz = 0);
-  virtual ~TAO_ECG_Mcast_EH () override;
+
+  ~TAO_ECG_Mcast_EH () override;
 
   /**
    * Register for changes in the EC subscription list.
@@ -83,12 +89,12 @@ public:
    * multicast groups, close the sockets and deregister from the
    * reactor.
    */
-  virtual int shutdown () override;
-  //@}
+  int shutdown () override;
+  /// @}
 
   /// Reactor callback.  Notify receiver_ that a dgram corresponding
   /// to \a fd is ready for reading.
-  virtual int handle_input (ACE_HANDLE fd) override;
+  int handle_input (ACE_HANDLE fd) override;
 
 private:
   /**
@@ -104,14 +110,14 @@ private:
   public:
     /// Constructor.  Changes in the EC subscriptions will be reported
     /// to the \a eh.
-    Observer (TAO_ECG_Mcast_EH* eh);
+    explicit Observer (TAO_ECG_Mcast_EH* eh);
 
     /// Shut down the observer: disconnect from EC and deactivate from
     /// POA.
     void shutdown ();
 
     /// Event Channel Observer methods
-    //@{
+    /// @{
     void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub) override;
     void update_supplier (RtecEventChannelAdmin::SupplierQOS const &pub) override;
     /// @}
@@ -204,14 +210,14 @@ private:
 
 private:
   /// The NIC used to subscribe for multicast traffic.
-  ACE_TCHAR *net_if_;
+  std::optional<std::basic_string<ACE_TCHAR>> net_if_;
 
   struct Subscription
   {
     ACE_INET_Addr mcast_addr;
-    ACE_SOCK_Dgram_Mcast* dgram;
+    std::unique_ptr<ACE_SOCK_Dgram_Mcast> dgram;
   };
-  using Subscriptions = ACE_Array_Base<Subscription>;
+  using Subscriptions = std::vector<Subscription>;
 
   /// List of multicast addresses we subscribe to and dgrams we use.
   /// We use a dedicated socket for each multicast subscription.  The

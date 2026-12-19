@@ -17,16 +17,17 @@
 #include "ace/OS_NS_string.h"
 #include <cstring>
 #include "ace/OS_NS_time.h"
+#include <iterator>
 
 template <class TASK>
 class Logrec_Module : public ACE_Module<ACE_SYNCH>
 {
 public:
-  Logrec_Module (ACE_TCHAR const *name)
+  explicit Logrec_Module (ACE_TCHAR const *name)
   {
     this->open (name,
                 &task_, // Initialize writer-side task.
-                nullptr,      // Ignore reader-side task.
+                nullptr, // Ignore reader-side task.
                 nullptr,
                 ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
@@ -46,7 +47,7 @@ public:
   enum {MB_CLIENT = ACE_Message_Block::MB_USER,
         MB_TYPE, MB_PID, MB_TIME, MB_TEXT};
 
-  Logrec_Reader (ACE_TString const &file): filename_ (file) {}
+  explicit Logrec_Reader (ACE_TString const &file): filename_ (file) {}
 
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *) override {
@@ -67,7 +68,8 @@ public:
 
     for (;; mblk.crunch ()) {
       // Read as much as will fit in the message block.
-      ssize_t const bytes_read = logfile_.recv (mblk.wr_ptr (), mblk.space ());
+      ssize_t const bytes_read = logfile_.recv (mblk.wr_ptr (),
+                                                mblk.space ());
       if (bytes_read <= 0)
       {
         break;
@@ -87,23 +89,26 @@ public:
       // extract what's needed, crunch the block to move all remaining
       // data to the beginning and read more from the file.
       for (;;) {
-        size_t const name_len = ACE_OS::strnlen (mblk.rd_ptr (), mblk.length ());
+        size_t const name_len = ACE_OS::strnlen
+                                  (mblk.rd_ptr (), mblk.length ());
         if (name_len == mblk.length ())
         {
           break;
         }
 
         char * const name_p = mblk.rd_ptr ();
-        ACE_Message_Block *rec, *head, *temp;
-        ACE_NEW_RETURN
-          (head, ACE_Message_Block (name_len, MB_CLIENT), 0);
-        head->copy (name_p, name_len);
+        ACE_Message_Block *head {};
+        ACE_NEW_RETURN (head, ACE_Message_Block (name_len, MB_CLIENT), 0);
+        ACE_Message_Block_Unique_Ptr head_owner {head};
+        head_owner->copy (name_p, name_len);
         mblk.rd_ptr (name_len + 1);   // Skip nul also
 
         size_t const need = mblk.length () + ACE_CDR::MAX_ALIGNMENT;
+        ACE_Message_Block *rec {};
         ACE_NEW_RETURN (rec, ACE_Message_Block (need), 0);
-        ACE_CDR::mb_align (rec);
-        rec->copy (mblk.rd_ptr (), mblk.length ());
+        ACE_Message_Block_Unique_Ptr rec_owner {rec};
+        ACE_CDR::mb_align (rec_owner.get ());
+        rec_owner->copy (mblk.rd_ptr (), mblk.length ());
 
         // Now rec contains the remaining data we've read so far from
         // the file. Create an ACE_InputCDR to start demarshaling the
@@ -111,10 +116,11 @@ public:
         // Since the ACE_InputCDR constructor increases the reference count
         // on rec, we release it upon return to prevent leaks.
         // The cdr 'read' methods return 0 on failure, 1 on success.
-        ACE_InputCDR cdr (rec); rec->release ();
+        ACE_InputCDR cdr (rec_owner.get ());
+        rec_owner.reset ();
         ACE_CDR::Boolean byte_order {};
         if (!cdr.read_boolean (byte_order)) {
-          head->release (); rec->release (); break;
+          break;
         }
         cdr.reset_byte_order (byte_order);
 
@@ -122,33 +128,34 @@ public:
         // if rec contains the complete record or not.
         ACE_CDR::ULong length {};
         if (!cdr.read_ulong (length)) {
-          head->release (); mblk.rd_ptr (name_p); break;
+          mblk.rd_ptr (name_p); break;
         }
         if (length > cdr.length ()) {
-          head->release (); mblk.rd_ptr (name_p); break;
+          mblk.rd_ptr (name_p); break;
         }
 
         // The complete record is in rec... grab all the fields into
         // separate, chained message blocks.
+        ACE_Message_Block *temp {};
+        ACE_NEW_RETURN (temp, ACE_Message_Block (length, MB_TEXT), 0);
+        ACE_Message_Block_Unique_Ptr temp_owner {temp};
         ACE_NEW_RETURN (temp,
-                        ACE_Message_Block (length, MB_TEXT),
+                        ACE_Message_Block (2 * sizeof (ACE_CDR::Long), MB_TIME),
                         0);
-        ACE_NEW_RETURN
-          (temp,
-           ACE_Message_Block (2 * sizeof (ACE_CDR::Long),
-                              MB_TIME, temp),
-           0);
-        ACE_NEW_RETURN
-          (temp,
-           ACE_Message_Block (sizeof (ACE_CDR::Long),
-                              MB_PID, temp),
-           0);
-        ACE_NEW_RETURN
-          (temp,
-           ACE_Message_Block (sizeof (ACE_CDR::Long),
-                              MB_TYPE, temp),
-           0);
-        head->cont (temp);
+        temp->cont (temp_owner.release ());
+        temp_owner.reset (temp);
+        ACE_NEW_RETURN (temp,
+                        ACE_Message_Block (sizeof (ACE_CDR::Long), MB_PID),
+                        0);
+        temp->cont (temp_owner.release ());
+        temp_owner.reset (temp);
+        ACE_NEW_RETURN (temp,
+                        ACE_Message_Block (sizeof (ACE_CDR::Long), MB_TYPE),
+                        0);
+        temp->cont (temp_owner.release ());
+        temp_owner.reset (temp);
+        head_owner->cont (temp_owner.release ());
+        temp = head_owner->cont ();
 
         // Extract the type
         ACE_CDR::Long *lp {};
@@ -177,7 +184,11 @@ public:
         temp->wr_ptr (text_len);
 
         // Forward the whole lot to the next module.
-        if (put_next (head) == -1) break;
+        if (put_next (head_owner.get ()) == -1)
+        {
+          break;
+        }
+        head_owner.release ();
 
         // Move the file-content block's read pointer up past whatever
         // was just processed. Although the mblk's rd_ptr has not been
@@ -193,7 +204,11 @@ public:
     ACE_NEW_RETURN
       (stop, ACE_Message_Block (0, ACE_Message_Block::MB_STOP),
        0);
-    put_next (stop);
+    ACE_Message_Block_Unique_Ptr stop_owner {stop};
+    if (put_next (stop_owner.get ()) != -1)
+    {
+      stop_owner.release ();
+    }
     return 0;
   }
 };
@@ -201,12 +216,12 @@ public:
 class Logrec_Reader_Module : public ACE_Module<ACE_SYNCH>
 {
 public:
-  Logrec_Reader_Module (ACE_TString const &filename)
+  explicit Logrec_Reader_Module (ACE_TString const &filename)
     : task_ (filename)
   {
     this->open (ACE_TEXT ("Logrec Reader"),
                 &task_, // Initialize writer-side.
-                nullptr,      // Ignore reader-side.
+                nullptr, // Ignore reader-side.
                 nullptr,
                 ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
@@ -226,17 +241,21 @@ public:
   { return putq (mblk, to); }
 
   int svc () override {
-    int stop = 0;
-    for (ACE_Message_Block *mb = 0; !stop && getq (mb) != -1; ) {
+    bool stop = false;
+    for (ACE_Message_Block *mb {}; !stop && getq (mb) != -1; ) {
+      ACE_Message_Block_Unique_Ptr mb_owner {mb};
       if (mb->msg_type () == ACE_Message_Block::MB_STOP)
         {
-          stop = 1;
+          stop = true;
         }
       else
       {
         ACE::write_n (ACE_STDOUT, mb);
       }
-      put_next (mb);
+      if (put_next (mb) != -1)
+      {
+        mb_owner.release ();
+      }
     }
     return 0;
   }
@@ -254,11 +273,14 @@ private:
 public:
   int put (ACE_Message_Block *mblk, ACE_Time_Value *) override {
     if (mblk->msg_type () == Logrec_Reader::MB_CLIENT)
-      for (ACE_Message_Block *temp = mblk;
-           temp != nullptr;
-           temp = temp->cont ()) {
-        int const mb_type = temp->msg_type () - ACE_Message_Block::MB_USER;
-        (*format_[mb_type])(temp);
+      {
+        for (ACE_Message_Block *temp = mblk;
+             temp != nullptr;
+             temp = temp->cont ()) {
+          int const mb_type =
+            temp->msg_type () - ACE_Message_Block::MB_USER;
+          (*format_[mb_type])(temp);
+        }
       }
     return put_next (mblk);
   }
@@ -290,17 +312,17 @@ public:
     time_t time_secs (secs);
     ACE_OS::ctime_r (&time_secs,
                      timestamp_t,
-                     sizeof timestamp_t / sizeof (ACE_TCHAR));
-    ACE_OS::strcpy (timestamp, ACE_TEXT_ALWAYS_CHAR (timestamp_t));
+                     std::size (timestamp_t));
+    std::strcpy (timestamp, ACE_TEXT_ALWAYS_CHAR (timestamp_t));
     mblk->size (26); // Max size of ctime_r() string.
     mblk->reset ();
     timestamp[19] = '\0'; // NUL-terminate after the time.
     timestamp[24] = '\0'; // NUL-terminate after the date.
-    size_t fmt_len (ACE_OS::sprintf (mblk->wr_ptr (),
-                                     "%s.%03d %s",
-                                     timestamp + 4,
-                                     usecs / 1000,
-                                     timestamp + 20));
+    size_t const fmt_len (ACE_OS::sprintf (mblk->wr_ptr (),
+                                           "%s.%03d %s",
+                                           timestamp + 4,
+                                           usecs / 1000,
+                                           timestamp + 20));
     mblk->wr_ptr (fmt_len);
   }
 
@@ -323,6 +345,7 @@ private:
 public:
   int put (ACE_Message_Block *mblk,
            ACE_Time_Value *) override {
+    ACE_Message_Block_Unique_Ptr mblk_owner {mblk};
     if (mblk->msg_type () != ACE_Message_Block::MB_STOP) {
       ACE_Message_Block *separator {};
       ACE_NEW_RETURN
@@ -331,22 +354,34 @@ public:
                             ACE_Message_Block::MB_DATA,
                             nullptr, nullptr, nullptr, &lock_strategy_),
          -1);
+      ACE_Message_Block_Unique_Ptr separator_owner {separator};
       separator->copy ("|");
 
       ACE_Message_Block *dup {};
       for (ACE_Message_Block *temp = mblk; temp != nullptr; ) {
         dup = separator->duplicate ();
-        dup->cont (temp->cont ());
+        if (dup == nullptr)
+        {
+          return -1;
+        }
+        ACE_Message_Block * const next = temp->cont ();
+        dup->cont (next);
         temp->cont (dup);
-        temp = dup->cont ();
+        temp = next;
       }
       ACE_Message_Block *nl {};
       ACE_NEW_RETURN (nl, ACE_Message_Block (2), 0);
+      ACE_Message_Block_Unique_Ptr nl_owner {nl};
       nl->copy ("\n");
       dup->cont (nl);
-      separator->release ();
+      nl_owner.release ();
     }
-    return put_next (mblk);
+    int const result = put_next (mblk_owner.get ());
+    if (result != -1)
+    {
+      mblk_owner.release ();
+    }
+    return result;
   }
 };
 

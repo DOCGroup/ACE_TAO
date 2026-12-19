@@ -1,4 +1,5 @@
 #include "MIF_Scheduler.h"
+#include "examples/RTScheduling/Guid_Utils.h"
 #include "tao/RTScheduling/Request_Interceptor.h"
 #include "test.h"
 #include <atomic>
@@ -7,7 +8,7 @@
 std::atomic<long> server_guid_counter;
 
 DT::DT (TAO_SYNCH_MUTEX &lock,
-        int guid)
+        size_t guid)
   : dt_cond_ (lock),
     guid_ (guid),
     eligible_ (0)
@@ -105,7 +106,7 @@ void
 MIF_Scheduler::incr_thr_count ()
 {
   lock_.acquire ();
-  wait_++;
+  ++wait_;
   lock_.release ();
 }
 
@@ -126,7 +127,7 @@ MIF_Scheduler::wait ()
 void
 MIF_Scheduler::resume_main ()
 {
-  wait_--;
+  --wait_;
   wait_cond_.signal ();
 }
 
@@ -153,13 +154,8 @@ MIF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const
                                              CORBA::Policy_ptr sched_policy,
                                              CORBA::Policy_ptr)
 {
-  size_t count = 0;
   RTScheduling::Current::IdType_var guid = this->current_->id ();
-
-  ACE_OS::memcpy (&count,
-                  guid->get_buffer (),
-                  guid->length ());
-
+  size_t const count = rtscheduling_guid_value (guid.in ());
 
   MIF_Scheduling::SegmentSchedulingParameterPolicy_var sched_param =
     MIF_Scheduling::SegmentSchedulingParameterPolicy::_narrow (sched_policy);
@@ -173,11 +169,10 @@ MIF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const
                   desired_priority));
     }
 
-
   if (desired_priority != 100)
     {
       //NOT Main Thread
-      DT* new_dt {};
+      DT *new_dt {};
       ACE_NEW (new_dt,
                DT (this->lock_,
                    count));
@@ -209,10 +204,8 @@ MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/
                                           CORBA::Policy_ptr sched_policy,
                                           CORBA::Policy_ptr /*implicit_sched_param*/)
 {
-  size_t count = 0;
   RTScheduling::Current::IdType_var guid = this->current_->id ();
-
-  std::memcpy (&count, guid->get_buffer (), guid->length ());
+  size_t const count = rtscheduling_guid_value (guid.in ());
 
   MIF_Scheduling::SegmentSchedulingParameterPolicy_var sched_param =
     MIF_Scheduling::SegmentSchedulingParameterPolicy::_narrow (sched_policy);
@@ -226,7 +219,7 @@ MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/
                   desired_priority));
     }
 
-  DT* new_dt {};
+  DT *new_dt {};
   ACE_NEW (new_dt,
            DT (this->lock_,
                count));
@@ -236,7 +229,7 @@ MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/
   if (ready_que_.message_count () > 0)
     {
       DT* run_dt;
-      ACE_Message_Block* msg {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       if ((desired_priority == 100) || run_dt->msg_priority () >= (unsigned int)desired_priority)
@@ -264,19 +257,16 @@ void
 MIF_Scheduler::end_scheduling_segment (RTScheduling::Current::IdType const &guid,
                                        char const *)
 {
-  size_t count = 0;
-  ACE_OS::memcpy (&count,
-                  guid.get_buffer (),
-                  guid.length ());
+  size_t const count = rtscheduling_guid_value (guid);
 
   ACE_DEBUG ((LM_DEBUG,
-              "MIF_Scheduler::end_scheduling_segment %d\n",
+              "MIF_Scheduler::end_scheduling_segment %B\n",
                   count));
 
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt {};
-      ACE_Message_Block* msg {};
+      DT *run_dt {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -306,36 +296,15 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
 
   RTScheduling::Current::IdType_var guid = current_->id ();
 
-  int guid_length = guid->length ();
-
-  CORBA::OctetSeq seq_buf (guid_length);
-  seq_buf.length (seq_buf.maximum ());
-  ACE_OS::memcpy (seq_buf.get_buffer (),
-                  guid->get_buffer (),
-                  guid_length);
-
-  int cxt_data_length = sizeof (int) + guid_length;
-  srv_con.context_data.length (cxt_data_length);
-
-  int i = 0;
-  for (;i < guid_length;i++)
-    {
-      srv_con.context_data [i] = seq_buf [i];
-    }
-
+  rtscheduling_guid_value (guid.in ());
   int const importance = sched_param_var->importance ();
-  CORBA::OctetSeq int_buf (sizeof (importance));
-  int_buf.length (int_buf.maximum ());
-  std::memcpy (int_buf.get_buffer (), &importance, sizeof (importance));
-
-  int j = 0;
-  for (;i < cxt_data_length;i++)
-    {
-      srv_con.context_data [i] = int_buf [j++];
-    }
+  srv_con.context_data.length (sizeof (size_t) + sizeof (importance));
+  CORBA::Octet * const data = srv_con.context_data.get_buffer ();
+  std::memcpy (data, guid->get_buffer (), sizeof (size_t));
+  std::memcpy (data + sizeof (size_t), &importance, sizeof (importance));
 
   request_info->add_request_service_context (srv_con,
-                                             0);
+                                             false);
 
   lock_.acquire ();
   if (ready_que_.message_count () > 0)
@@ -370,8 +339,8 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
                       priority));
         }
 
-      DT* run_dt {};
-      ACE_Message_Block* msg {};
+      DT *run_dt {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       run_dt->resume ();
@@ -401,36 +370,38 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
       ACE_DEBUG ((LM_DEBUG,
                   "Got scheduling info\n"));
 
-      size_t gu_id {};
-      int importance {};
-      if (serv_cxt->context_data.length () != sizeof (gu_id) + sizeof (importance))
+      if (serv_cxt->context_data.length () != sizeof (size_t) + sizeof (int))
         {
           throw CORBA::MARSHAL ();
         }
 
-      RTScheduling::Current::IdType* guid;
-      ACE_NEW (guid,
-               RTScheduling::Current::IdType);
+      RTScheduling::Current::IdType *guid_ptr {};
+      ACE_NEW_THROW_EX (guid_ptr,
+                        RTScheduling::Current::IdType,
+                        CORBA::NO_MEMORY ());
+      RTScheduling::Current::IdType_var guid = guid_ptr;
 
       guid->length (sizeof(size_t));
       std::memcpy (guid->get_buffer (), serv_cxt->context_data.get_buffer (), sizeof (size_t));
 
-      std::memcpy (&gu_id, guid->get_buffer (), sizeof (gu_id));
+      size_t const gu_id = rtscheduling_guid_value (guid.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "MIF_Scheduler::receive_request %d\n",
+                  "MIF_Scheduler::receive_request %B\n",
                   gu_id));
 
+      int importance = 0;
+      std::memcpy (&importance,
+                   serv_cxt->context_data.get_buffer () + sizeof (size_t),
+                   sizeof (importance));
 
-      std::memcpy (&importance, serv_cxt->context_data.get_buffer () + sizeof (gu_id), sizeof (importance));
-
-      guid_out = guid;
+      guid_out = guid._retn ();
       sched_param_out = DT_TEST::instance ()->scheduler ()->create_segment_scheduling_parameter (importance);
 
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "%t The Guid is %d Importance is %d\n",
+                      "%t The Guid is %B Importance is %d\n",
                       gu_id,
                       importance));
         }
@@ -453,19 +424,16 @@ MIF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr)
 {
   RTScheduling::Current::IdType_var guid = current_->id ();
 
-  size_t count;
-  ACE_OS::memcpy (&count,
-                  guid->get_buffer (),
-                  guid->length ());
+  size_t const count = rtscheduling_guid_value (guid.in ());
 
   ACE_DEBUG ((LM_DEBUG,
-              "MIF_Scheduler::send_reply %d\n",
+              "MIF_Scheduler::send_reply %B\n",
               count));
 
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt {};
-      ACE_Message_Block* msg {};
+      DT *run_dt {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -480,8 +448,8 @@ MIF_Scheduler::send_exception (PortableInterceptor::ServerRequestInfo_ptr)
 {
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt {};
-      ACE_Message_Block* msg {};
+      DT *run_dt {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -498,14 +466,10 @@ MIF_Scheduler::send_other (PortableInterceptor::ServerRequestInfo_ptr)
     {
       RTScheduling::Current::IdType_var guid = current_->id ();
 
-      size_t count;
-      ACE_OS::memcpy (&count,
-                      guid->get_buffer (),
-                      guid->length ());
-
+      size_t const count = rtscheduling_guid_value (guid.in ());
 
       ACE_DEBUG ((LM_DEBUG,
-                  "MIF_Scheduler::send_other %d\n",
+                  "MIF_Scheduler::send_other %B\n",
                   count));
     }
 
@@ -539,19 +503,15 @@ MIF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr)
 
   RTScheduling::Current::IdType_var guid = current_->id ();
 
-  size_t gu_id;
-  ACE_OS::memcpy (&gu_id,
-                  guid->get_buffer (),
-                  guid->length ());
+  size_t const gu_id = rtscheduling_guid_value (guid.in ());
 
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "MIF_Scheduler::receive_reply Guid = %d Imp = %d\n",
+                  "MIF_Scheduler::receive_reply Guid = %B Imp = %d\n",
                   gu_id,
                   importance));
     }
-
 
   DT* new_dt;
   ACE_NEW (new_dt,
@@ -593,10 +553,7 @@ MIF_Scheduler::receive_exception (PortableInterceptor::ClientRequestInfo_ptr)
 
   RTScheduling::Current::IdType_var guid = current_->id ();
 
-  size_t gu_id;
-  ACE_OS::memcpy (&gu_id,
-                  guid->get_buffer (),
-                  guid->length ());
+  size_t const gu_id = rtscheduling_guid_value (guid.in ());
 
   DT* new_dt;
   ACE_NEW (new_dt,
@@ -639,12 +596,9 @@ MIF_Scheduler::receive_other (PortableInterceptor::ClientRequestInfo_ptr)
 
   RTScheduling::Current::IdType_var guid = current_->id ();
 
-  size_t gu_id;
-  ACE_OS::memcpy (&gu_id,
-                  guid->get_buffer (),
-                  guid->length ());
+  size_t const gu_id = rtscheduling_guid_value (guid.in ());
 
-  DT* new_dt {};
+  DT *new_dt {};
   ACE_NEW (new_dt,
            DT (this->lock_,
                gu_id));

@@ -5,31 +5,22 @@
  */
 
 #include "test_dynstruct.h"
-#include <cstring>
 #include "da_testsC.h"
 #include "data.h"
 #include "tao/DynamicAny/DynamicAny.h"
 #include "analyzer.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
-Test_DynStruct::Test_DynStruct (CORBA::ORB_var orb, int debug)
+Test_DynStruct::Test_DynStruct (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
-    test_name_ (CORBA::string_dup ("test_dynstruct")),
-    error_count_ (0),
     debug_ (debug)
 {
-}
-
-Test_DynStruct::~Test_DynStruct ()
-{
-  CORBA::string_free (this->test_name_);
-  this->test_name_ = 0;
 }
 
 char const*
 Test_DynStruct::test_name () const
 {
-  return this->test_name_;
+  return "test_dynstruct";
 }
 
 int
@@ -110,7 +101,8 @@ Test_DynStruct::run_test ()
       data.m_shortseq2 =
         fa1->get_short_seq ();
 
-      bool const good = data.m_shortseq2->length () == data.m_shortseq1.length ();
+      bool const good =
+        data.m_shortseq2->length () == data.m_shortseq1.length ();
 
       if (good)
         {
@@ -192,8 +184,7 @@ Test_DynStruct::run_test ()
       ACE_DEBUG ((LM_DEBUG,
                   "testing: constructor(TypeCode alias)/from_any/to_any\n"));
 
-
-      DynAnyTests::test_struct const *ts_out2 {};
+      DynAnyTests::test_struct const* ts_out2 {};
       CORBA::Any_var out_any2 ;
       DynamicAny::DynStruct_var ftc2;
 
@@ -232,7 +223,7 @@ Test_DynStruct::run_test ()
               ts_out2 = nullptr;
             }
         }
-      catch (CORBA::TypeCode::BadKind const &)
+      catch (CORBA::TypeCode::BadKind const & )
         {
         }
 

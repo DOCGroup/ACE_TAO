@@ -1,6 +1,4 @@
 #include "orbsvcs/AV/QoS_UDP.h"
-#include <cstring>
-#include <memory>
 
 #if defined (ACE_HAS_RAPI) || defined (ACE_HAS_WINSOCK2_GQOS)
 
@@ -10,6 +8,9 @@
 #include "orbsvcs/AV/Fill_ACE_QoS.h"
 
 #include "ace/OS_NS_strings.h"
+
+#include <cstring>
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 #include "orbsvcs/AV/QoS_UDP.inl"
@@ -176,19 +177,15 @@ TAO_AV_UDP_QoS_Session_Helper::activate_qos_handler (ACE_QoS_Session *qos_sessio
 
 TAO_AV_UDP_QoS_Flow_Handler::TAO_AV_UDP_QoS_Flow_Handler ()
 {
-  ACE_NEW (this->transport_,
-           TAO_AV_UDP_QoS_Transport (this));
+  this->transport_ = std::make_unique<TAO_AV_UDP_QoS_Transport> (this);
 }
 
-TAO_AV_UDP_QoS_Flow_Handler::~TAO_AV_UDP_QoS_Flow_Handler ()
-{
-  delete this->transport_;
-}
+TAO_AV_UDP_QoS_Flow_Handler::~TAO_AV_UDP_QoS_Flow_Handler () = default;
 
 TAO_AV_Transport *
 TAO_AV_UDP_QoS_Flow_Handler::transport ()
 {
-  return this->transport_;
+  return this->transport_.get ();
 }
 
 int
@@ -202,9 +199,9 @@ int
 TAO_AV_UDP_QoS_Flow_Handler::translate (CosPropertyService::Properties &qos_params,
                                         ACE_Flow_Spec *ace_flow_spec)
 {
-  for (unsigned int i = 0;
+  for (unsigned int i {};
        i < qos_params.length ();
-       i++)
+       ++i)
     {
       if (std::strcmp (qos_params [i].property_name, "Service_Type") == 0)
         {
@@ -402,6 +399,8 @@ TAO_AV_UDP_QoS_Flow_Handler::change_qos (AVStreams::QoS new_qos)
                   ACE_QoS,
                   -1);
 
+  Fill_ACE_QoS fill_ace_qos;
+
   if (new_qos.QoSParams.length () != 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
@@ -415,9 +414,6 @@ TAO_AV_UDP_QoS_Flow_Handler::change_qos (AVStreams::QoS new_qos)
 
       this->translate (new_qos.QoSParams,
                        ace_flow_spec);
-
-
-      Fill_ACE_QoS fill_ace_qos;
 
       if (this->qos_session_->flags () == ACE_QoS_Session::ACE_QOS_SENDER)
         {
@@ -496,7 +492,7 @@ TAO_AV_UDP_QoS_Flow_Handler::set_remote_address (ACE_Addr *address)
   this->peer_addr_ = *inet_addr;
 
   TAO_AV_UDP_QoS_Transport *transport =
-    dynamic_cast<TAO_AV_UDP_QoS_Transport*> (this->transport_);
+    dynamic_cast<TAO_AV_UDP_QoS_Transport*> (this->transport_.get ());
 
   if (this->entry_->role () == TAO_FlowSpec_Entry::TAO_AV_PRODUCER)
     {
@@ -543,14 +539,10 @@ TAO_AV_UDP_QoS_Flow_Handler::get_handle () const
 
 // TAO_AV_UDP_Transport
 
-TAO_AV_UDP_QoS_Transport::TAO_AV_UDP_QoS_Transport ()
-  :handler_ (0)
-{
-}
+TAO_AV_UDP_QoS_Transport::TAO_AV_UDP_QoS_Transport () = default;
 
 TAO_AV_UDP_QoS_Transport::TAO_AV_UDP_QoS_Transport (TAO_AV_UDP_QoS_Flow_Handler *handler)
-  :handler_ (handler),
-   addr_ (0)
+  :handler_ (handler)
 {
 }
 
@@ -608,7 +600,7 @@ TAO_AV_UDP_QoS_Transport::send (ACE_Message_Block const *mblk,
         {
           iov[iovcnt].iov_base = i->rd_ptr ();
           iov[iovcnt].iov_len  = static_cast<u_long> (i->length ());
-          iovcnt++;
+          ++iovcnt;
 
           // The buffer is full make a OS call.  @@ TODO this should
           // be optimized on a per-platform basis, for instance, some
@@ -634,7 +626,7 @@ TAO_AV_UDP_QoS_Transport::send (ACE_Message_Block const *mblk,
               else
                 if (TAO_debug_level > 0)
                   ORBSVCS_DEBUG ((LM_DEBUG,
-                              "Using ACE_OS::sendto () : Bytes sent : %d",
+                              "Using ACE_OS::sendto () : Bytes sent : %B",
                               bytes_sent));
 
               if (n < 1)
@@ -666,7 +658,7 @@ TAO_AV_UDP_QoS_Transport::send (ACE_Message_Block const *mblk,
       else
         if( TAO_debug_level > 0)
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "(%N,%l) Using ACE_OS::sendto () : Bytes sent : %d",
+                      "(%N,%l) Using ACE_OS::sendto () : Bytes sent : %B",
                       bytes_sent));
 
       if (n < 1)
@@ -724,7 +716,7 @@ TAO_AV_UDP_QoS_Transport::send (iovec const *iov,
   {
     if( TAO_debug_level > 0)
        ORBSVCS_DEBUG ((LM_DEBUG,
-                   "(%N,%l) Using ACE_OS::sendto () : Bytes sent : %d",
+                   "(%N,%l) Using ACE_OS::sendto () : Bytes sent : %B",
                    bytes_sent));
   }
 
@@ -853,7 +845,7 @@ TAO_AV_UDP_QoS_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
   address->addr_to_string (buf,
                            BUFSIZ);*/
   ORBSVCS_DEBUG ((LM_DEBUG,
-              "(%N,%l) ADDRESS IS %s:%d\n",
+              "(%N,%l) ADDRESS IS %C:%d\n",
               buf, qos_acceptor_addr_.get_port_number() ));
 
   int result = this->open_i (std::addressof (qos_acceptor_addr_));
@@ -890,7 +882,6 @@ TAO_AV_UDP_QoS_Acceptor::open_i (ACE_INET_Addr *inet_addr)
   ACE_NEW_RETURN (handler,
                   TAO_AV_UDP_QoS_Flow_Handler,
                   -1);
-
 
   TAO_AV_Flow_Handler *flow_handler {};
   flow_handler = handler;
@@ -1055,10 +1046,7 @@ TAO_AV_UDP_QoS_Acceptor::close ()
 }
 
 // TAO_AV_UDP_Connector
-//------------------------------------------------------------
-TAO_AV_UDP_QoS_Connector::TAO_AV_UDP_QoS_Connector ()
-{
-}
+TAO_AV_UDP_QoS_Connector::TAO_AV_UDP_QoS_Connector () = default;
 
 TAO_AV_UDP_QoS_Connector::~TAO_AV_UDP_QoS_Connector () = default;
 
@@ -1077,57 +1065,6 @@ TAO_AV_UDP_QoS_Connector::open (TAO_Base_StreamEndPoint *endpoint,
   this->flow_protocol_factory_ = factory;
   return 0;
 }
-
-//  int
-//  TAO_AV_UDP_QoS_Connector::translate (CosPropertyService::Properties &qos_params,
-//                                   ACE_Flow_Spec *ace_flow_spec)
-//  {
-//    for (unsigned int i = 0;
-//         i < qos_params.length ();
-//         i++)
-//      {
-//        if (ACE_OS::strcmp (qos_params [i].property_name, "Service_Type") == 0)
-//          {
-//            CORBA::Short type;
-//            qos_params [i].property_value >>= type;
-//            ace_flow_spec->service_type (type);
-//          }
-//        else if (ACE_OS::strcmp (qos_params [i].property_name, "Token_Rate") == 0)
-//          {
-//            CORBA::ULong tok_rate;
-//            qos_params [i].property_value >>= tok_rate;
-//            ace_flow_spec->token_rate (tok_rate);
-//          }
-//        else if (ACE_OS::strcmp (qos_params [i].property_name, "Token_Bucket_Rate") == 0)
-//          {
-//            CORBA::ULong tok_buck_size;
-//            qos_params [i].property_value >>= tok_buck_size;
-//            ace_flow_spec->token_bucket_size (tok_buck_size);
-//          }
-//        else if (ACE_OS::strcmp (qos_params [i].property_name, "Peak_Bandwidth") == 0)
-//          {
-//            CORBA::ULong peak_bw;
-//            qos_params [i].property_value >>= peak_bw;
-//            ace_flow_spec->peak_bandwidth (peak_bw);
-//          }
-//        else if (ACE_OS::strcmp (qos_params [i].property_name, "Latency") == 0)
-//          {
-//            CORBA::ULong lat;
-//            qos_params [i].property_value >>= lat;
-//            ace_flow_spec->latency (lat);
-//          }
-//        else if (ACE_OS::strcmp (qos_params [i].property_name, "Delay_Variation") == 0)
-//          {
-//            CORBA::ULong delay_var;
-//            qos_params [i].property_value >>= delay_var;
-//            ace_flow_spec->delay_variation (delay_var);
-//          }
-
-//      }
-
-//    return 0;
-//  }
-
 
 int
 TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
@@ -1192,7 +1129,6 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
 
   result = handler->get_socket ()->get_local_addr (*local_addr);
 
-
   ACE_INET_Addr *session_addr {};
   if (this->entry_->role () == TAO_FlowSpec_Entry::TAO_AV_CONSUMER)
     {
@@ -1250,8 +1186,9 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
 
   handler->qos_session (this->qos_session_);
 
-  this->qos_manager_ =
+  ACE_QoS_Manager const qos_manager =
     handler->get_socket ()->qos_manager ();
+  this->qos_manager_ = qos_manager;
 
   AVStreams::QoS qos;
 
@@ -1299,7 +1236,7 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
   catch (CORBA::Exception const &)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "Negotiator not found for flow %s\n",
+                  "Negotiator not found for flow %C\n",
                   this->entry_->flowname ()));
     }
 
@@ -1456,7 +1393,6 @@ TAO_AV_UDP_QoS_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
   TAO_AV_Callback *callback {};
   endpoint->get_callback (entry->flowname (),
                           callback);
-
 
   TAO_AV_UDP_Object *object {};
   ACE_NEW_RETURN (object,

@@ -11,6 +11,7 @@
 #define AIRPLANE_CLIENT_I_H
 
 #include "AirplaneC.h"
+#include "ace/SString.h"
 
 /**
  * @class Airplane_Client_i
@@ -23,8 +24,9 @@
 class Airplane_Client_i
 {
 public:
-  Airplane_Client_i ();
-  ~Airplane_Client_i ();
+  Airplane_Client_i () = default;
+  ~Airplane_Client_i () = default;
+
   Airplane_Client_i (Airplane_Client_i const &) = delete;
   Airplane_Client_i &operator= (Airplane_Client_i const &) = delete;
   Airplane_Client_i (Airplane_Client_i &&) = delete;
@@ -50,13 +52,13 @@ private:
   ACE_TCHAR **argv_ {};
 
   /// Key of the obj ref of the server.
-  ACE_TCHAR *server_key_;
+  ACE_TString server_key_ {ACE_TEXT ("key0")};
 
   /// Number of airplanes to query for.
-  size_t loop_count_;
+  size_t loop_count_ {10};
 
   /// Server object ptr.
-  Paper_Airplane_Server_ptr server_;
+  Paper_Airplane_Server_var server_ {};
 
   /// Remember our orb.
   CORBA::ORB_var orb_ {};

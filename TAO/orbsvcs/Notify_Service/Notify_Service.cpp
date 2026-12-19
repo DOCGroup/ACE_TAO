@@ -31,19 +31,11 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Logging_Strategy.h"
 
+#include <algorithm>
+
 TAO_Notify_Service_Driver::TAO_Notify_Service_Driver ()
-: notify_service_ (nullptr)
-, bootstrap_ (false)
-, use_name_svc_ (true)
-, ior_output_file_name_ (nullptr)
-, notify_factory_name_ (NOTIFY_KEY)
-, register_event_channel_ (false)
-, nthreads_ (1)
-, separate_dispatching_orb_ (false)
-, timeout_ (0)
-, logging_worker_(this)
-, shutdown_orb_ (true)
-, shutdown_dispatching_orb_ (true)
+  : notify_factory_name_ (NOTIFY_KEY),
+    logging_worker_ (this)
 {
 }
 
@@ -266,13 +258,12 @@ TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR * argv[])
       if (this->register_event_channel_)
         {
           // If we don't have any name configured, default to the standard name
-          if (this->notify_channel_name_.is_empty ())
+          if (this->notify_channel_name_.empty ())
             {
-              notify_channel_name_.insert (NOTIFY_CHANNEL_NAME);
+              this->notify_channel_name_.emplace_back (NOTIFY_CHANNEL_NAME);
             }
 
-          for (ACE_Unbounded_Set<ACE_CString>::const_iterator ci (
-                this->notify_channel_name_); !ci.done(); ci++)
+          for (std::string const& channel_name : this->notify_channel_name_)
             {
               // create an event channel
               CosNotifyChannelAdmin::ChannelID id;
@@ -294,10 +285,10 @@ TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR * argv[])
                 {
                   ec = factory_impl->create_named_channel (
                                        initial_qos, initial_admin,id,
-                                       (*ci).c_str ());
+                                       channel_name.c_str ());
                 }
 
-              name = this->naming_->to_name ((*ci).c_str ());
+              name = this->naming_->to_name (channel_name.c_str ());
 
               this->naming_->rebind (name.in (), ec.in ());
 
@@ -306,7 +297,7 @@ TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR * argv[])
                   ORBSVCS_DEBUG ((LM_DEBUG,
                               "Registered an Event Channel with the naming "
                               "service as: %C\n",
-                              (*ci).c_str()));
+                              channel_name.c_str()));
                 }
             }
         }
@@ -329,8 +320,14 @@ TAO_Notify_Service_Driver::init (int argc, ACE_TCHAR * argv[])
                              -1);
         }
 
-      ACE_OS::fprintf (ior_output_file, "%s", str.in ());
-      ACE_OS::fclose (ior_output_file);
+      int const write_result = ACE_OS::fprintf (ior_output_file, "%s", str.in ());
+      int const close_result = ACE_OS::fclose (ior_output_file);
+      if (write_result < 0 || close_result != 0)
+        {
+          ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("Unable to write IOR file %s\n"),
+                                 this->ior_output_file_name_), -1);
+        }
     }
   else if (TAO_debug_level > 0)
     {
@@ -424,10 +421,9 @@ TAO_Notify_Service_Driver::fini ()
       // Unbind all event channels from the naming service
       if (this->register_event_channel_)
         {
-          for (ACE_Unbounded_Set<ACE_CString>::const_iterator ci (
-               this->notify_channel_name_); !ci.done(); ci++)
+          for (std::string const& channel_name : this->notify_channel_name_)
             {
-              CosNaming::Name_var name = naming->to_name ((*ci).c_str ());
+              CosNaming::Name_var name = naming->to_name (channel_name.c_str ());
               naming->unbind (name.in ());
             }
         }
@@ -491,12 +487,14 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
   ACE_TCHAR const * current_arg {};
   while (arg_shifter.is_anything_left ())
     {
-      if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Factory"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Factory"));
+      if (current_arg != nullptr)
         {
           this->notify_factory_name_.set (ACE_TEXT_ALWAYS_CHAR(current_arg));
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ShutdownORB")) == 0)
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ShutdownORB")) == 0)
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-ShutdownORB"));
@@ -505,14 +503,15 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
               this->shutdown_orb_ =
-                            static_cast<bool> (ACE_OS::atoi(current_arg));
+                ACE_OS::atoi (current_arg) != 0;
             }
           if (current_arg != nullptr)
           {
             arg_shifter.consume_arg ();
           }
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ShutdownDispatchingORB")) == 0)
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ShutdownDispatchingORB")) == 0)
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-ShutdownDispatchingORB"));
@@ -521,14 +520,15 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
                ACE_OS::strcmp(ACE_TEXT ("1"), current_arg) == 0))
             {
               this->shutdown_dispatching_orb_ =
-                            static_cast<bool> (ACE_OS::atoi(current_arg));
+                ACE_OS::atoi (current_arg) != 0;
             }
           if (current_arg != nullptr)
           {
             arg_shifter.consume_arg ();
           }
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-UseSeparateDispatchingORB")) == 0)
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-UseSeparateDispatchingORB")) == 0)
         {
           current_arg = arg_shifter.get_the_parameter
                               (ACE_TEXT("-UseSeparateDispatchingORB"));
@@ -542,7 +542,7 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
                               ACE_TEXT ("Using separate dispatching ORB\n")));
                 }
               this->separate_dispatching_orb_ =
-                            static_cast<bool> (ACE_OS::atoi(current_arg));
+                ACE_OS::atoi (current_arg) != 0;
             }
           else
             {
@@ -559,46 +559,62 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
           {
             arg_shifter.consume_arg ();
           }
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Boot")) == 0)
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Boot")) == 0)
         {
           this->bootstrap_ = true;
           // Make it bootstrappable
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-NameSvc")) == 0)
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-NameSvc")) == 0)
         {
           this->use_name_svc_ = true;
           // Register ref with the name service
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-NoNameSvc")) == 0)
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-NoNameSvc")) == 0)
         {
           this->use_name_svc_ = false;
           // Don't Register ref with the name service
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-IORoutput"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-IORoutput"));
+      if (current_arg != nullptr)
         {
           this->ior_output_file_name_ = current_arg;
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ChannelName"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-ChannelName"));
+      if (current_arg != nullptr)
         {
-          this->notify_channel_name_.insert(ACE_CString(ACE_TEXT_ALWAYS_CHAR(current_arg)));
+          std::string const channel_name (ACE_TEXT_ALWAYS_CHAR (current_arg));
+          if (std::find (this->notify_channel_name_.begin (),
+                         this->notify_channel_name_.end (),
+                         channel_name) == this->notify_channel_name_.end ())
+            {
+              this->notify_channel_name_.push_back (channel_name);
+            }
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Channel")) == 0)
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Channel")) == 0)
         {
           this->register_event_channel_ = true;
           // Register one EC with naming.
 
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Notify_TPReactor"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Notify_TPReactor"));
+      if (current_arg != nullptr)
         {
           if (TAO_debug_level > 0)
             {
@@ -609,13 +625,17 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
 
           this->nthreads_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-RunThreads"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-RunThreads"));
+      if (current_arg != nullptr)
         {
           this->nthreads_ = ACE_OS::atoi (current_arg);
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Timeout"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Timeout"));
+      if (current_arg != nullptr)
         {
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
           this->timeout_ = ACE_OS::atoi (current_arg);
@@ -628,13 +648,16 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
                          ACE_TExT ("The timeout will not be applied.\n")));
             }
 #endif /* TAO_HAS_CORBA_MESSAGING != 0 */
+          continue;
         }
-      else if ((current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-LoggingInterval"))))
+      current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-LoggingInterval"));
+      if (current_arg != nullptr)
         {
           this->logging_interval_ = ACE_Time_Value (ACE_OS::atoi (current_arg));
           arg_shifter.consume_arg ();
+          continue;
         }
-      else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-?")) == 0)
+      if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-?")) == 0)
         {
           ORBSVCS_DEBUG((LM_DEBUG,
                      ACE_TEXT ("usage: %s -Factory factory_name ")
@@ -653,10 +676,7 @@ TAO_Notify_Service_Driver::parse_args (int argc, ACE_TCHAR * argv[])
 
           return -1;
         }
-      else
-        {
-          arg_shifter.ignore_arg ();
-        }
+      arg_shifter.ignore_arg ();
     }
   return 0;
 }

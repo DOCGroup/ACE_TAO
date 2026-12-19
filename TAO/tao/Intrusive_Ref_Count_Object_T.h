@@ -12,10 +12,10 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-#include /**/ "tao/Versioned_Namespace.h"
+#include "tao/orbconf.h"
 #include /**/ "tao/Intrusive_Ref_Count_Base_T.h"
 
-#include "ace/Atomic_Op.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -37,13 +37,17 @@ public:
   TAO_Intrusive_Ref_Count_Object (TAO_Intrusive_Ref_Count_Object &&) = delete;
   TAO_Intrusive_Ref_Count_Object &operator= (TAO_Intrusive_Ref_Count_Object &&) = delete;
   /// take ownership of obj.
-  TAO_Intrusive_Ref_Count_Object (OBJ *obj);
+  explicit TAO_Intrusive_Ref_Count_Object (OBJ *obj);
   ~TAO_Intrusive_Ref_Count_Object () override;
 
   OBJ *get () const;
 
 private:
-  OBJ *obj_ {};
+  /// Prevent default constructor used.
+
+  /// Prevent copying/assignment.
+
+  std::unique_ptr<OBJ> obj_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -10,13 +10,12 @@
 #include "orbsvcs/Event/ECG_UDP_Out_Endpoint.h"
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
+#include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
-const ACE_TCHAR *udp_mcast_address =
-    ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
-
-int parse_args (int argc, ACE_TCHAR *argv[]);
+int parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &udp_mcast_address);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -47,12 +46,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Parse the arguments, you usually want to do this after
       // invoking ORB_init() because ORB_init() will remove all the
       // -ORB options from the command line.
-      if (parse_args (argc, argv) == -1)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      "Usage: Service [-m udp_mcast_addr]\n"));
-          return 1;
-        }
+      ACE_TString udp_mcast_address {
+        ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT (":10001")};
+      if (parse_args (argc, argv, udp_mcast_address) == -1)
+      {
+        return 1;
+      }
 
       // This is the standard code to get access to the POA and
       // activate it.
@@ -117,10 +116,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // First we convert the string into an INET address, then we
       // convert that into the right IDL structure:
-      ACE_INET_Addr udp_addr (udp_mcast_address);
+      ACE_INET_Addr udp_addr (udp_mcast_address.c_str ());
       ACE_DEBUG ((LM_DEBUG,
-                  "Multicast address is: %s\n",
-                  udp_mcast_address));
+                  ACE_TEXT ("Multicast address is: %s\n"),
+                  udp_mcast_address.c_str ()));
       RtecUDPAdmin::UDP_Addr addr {};
       addr.ipaddr = udp_addr.get_ip_address ();
       addr.port   = udp_addr.get_port_number ();
@@ -150,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // receive any event from any source and send it to the "right"
       // multicast group, as defined by the address server set above:
       RtecEventChannelAdmin::ConsumerQOS sub {};
-      sub.is_gateway = 1;
+      sub.is_gateway = true;
 
       sub.dependencies.length (1);
       sub.dependencies[0].event.header.type =
@@ -199,7 +198,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       pub.publications.length (1);
       pub.publications[0].event.header.type   = ACE_ES_EVENT_ANY;
       pub.publications[0].event.header.source = ACE_ES_EVENT_SOURCE_ANY;
-      pub.is_gateway = 1;
+      pub.is_gateway = true;
 
       receiver->connect (pub);
 
@@ -227,21 +226,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Wait for events, including incoming multicast data.
       // We could also use orb->run(), but that will not let us
       // terminate the application in a nice way.
+      ACE_Time_Value const sleep_timeout {0, 100000};
       for (int i = 0; i != 1000; ++i)
         {
-          CORBA::Boolean there_is_work =
-            orb->work_pending ();
-          if (there_is_work)
+          if (orb->work_pending ())
             {
               // We use a TAO extension. The CORBA mechanism does not
               // provide any decent way to control the duration of
               // perform_work() or work_pending(), so just calling
               // them results in a spin loop.
-              ACE_Time_Value tv (0, 50000);
-              orb->perform_work (tv);
+              ACE_Time_Value perform_work_timeout {0, 50000};
+              orb->perform_work (perform_work_timeout);
             }
-          ACE_Time_Value tv (0, 100000);
-          ACE_OS::sleep (tv);
+          ACE_OS::sleep (sleep_timeout);
           supplier.perform_push ();
         }
 
@@ -309,13 +306,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+int parse_args (int argc, ACE_TCHAR *argv[], ACE_TString &udp_mcast_address)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("m:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'm':
         udp_mcast_address = get_opts.opt_arg ();
@@ -324,10 +321,8 @@ int parse_args (int argc, ACE_TCHAR *argv[])
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "[-m udp_mcast_address]"
-                           "\n",
-                           argv [0]),
+                           ACE_TEXT ("usage:  %s [-m udp_mcast_address]\n"),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line

@@ -100,28 +100,28 @@ ACE_INLINE ssize_t
 ACE_FILE_IO::recv (ACE_Str_Buf *cntl, ACE_Str_Buf *data, int *band, int *flags) const
 {
   ACE_TRACE ("ACE_FILE_IO::recv");
-  return ACE_OS::getpmsg (this->get_handle (), (strbuf *) cntl, (strbuf *) data, band, flags);
+  return ACE_OS::getpmsg (this->get_handle (), cntl, data, band, flags);
 }
 
 ACE_INLINE ssize_t
 ACE_FILE_IO::send (ACE_Str_Buf const *cntl, ACE_Str_Buf const *data, int band, int flags) const
 {
   ACE_TRACE ("ACE_FILE_IO::send");
-  return ACE_OS::putpmsg (this->get_handle (), (strbuf *) cntl, (strbuf *) data, band, flags);
+  return ACE_OS::putpmsg (this->get_handle (), cntl, data, band, flags);
 }
 
 ACE_INLINE ssize_t
 ACE_FILE_IO::recv (ACE_Str_Buf *cntl, ACE_Str_Buf *data, int *flags) const
 {
   ACE_TRACE ("ACE_FILE_IO::recv");
-  return ACE_OS::getmsg (this->get_handle (), (strbuf *) cntl, (strbuf *) data, flags);
+  return ACE_OS::getmsg (this->get_handle (), cntl, data, flags);
 }
 
 ACE_INLINE ssize_t
 ACE_FILE_IO::send (ACE_Str_Buf const *cntl, ACE_Str_Buf const *data, int flags) const
 {
   ACE_TRACE ("ACE_FILE_IO::send");
-  return ACE_OS::putmsg (this->get_handle (), (strbuf *) cntl, (strbuf *) data, flags);
+  return ACE_OS::putmsg (this->get_handle (), cntl, data, flags);
 }
 
 ACE_INLINE ssize_t

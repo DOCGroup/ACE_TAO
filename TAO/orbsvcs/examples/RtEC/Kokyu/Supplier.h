@@ -39,11 +39,13 @@ public:
   // = The RtecEventComm::PushSupplier methods
 
   void disconnect_push_supplier () override;
+  /// @}
 
   void timeout_occurred ();
 
 private:
   RtecEventComm::EventSourceID id_;
+  /// Borrowed from the active ProxyPushConsumer_var in Service::ACE_TMAIN.
   RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy_;
 };
 
@@ -59,18 +61,20 @@ private:
 class Timeout_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  Timeout_Consumer (Supplier * supplier_impl);
   Timeout_Consumer (Timeout_Consumer const &) = delete;
   Timeout_Consumer (Timeout_Consumer &&) = delete;
   Timeout_Consumer &operator= (Timeout_Consumer const &) = delete;
   Timeout_Consumer &operator= (Timeout_Consumer &&) = delete;
+  explicit Timeout_Consumer (Supplier *supplier_impl);
 
   // = The RtecEventComm::PushConsumer methods
 
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
+  /// @}
 
 private:
+  // Borrowed from the Supplier objects in Service::ACE_TMAIN.
   Supplier *supplier_impl_;
 };
 

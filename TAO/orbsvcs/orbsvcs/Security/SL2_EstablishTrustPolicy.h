@@ -47,7 +47,8 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      EstablishTrustPolicy (::Security::EstablishTrust const &trust);
+      explicit EstablishTrustPolicy (::Security::EstablishTrust const & trust);
+
       EstablishTrustPolicy (EstablishTrustPolicy const &) = delete;
       EstablishTrustPolicy (EstablishTrustPolicy &&) = delete;
       EstablishTrustPolicy &operator= (EstablishTrustPolicy const &) = delete;
@@ -73,7 +74,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~EstablishTrustPolicy () override;
+      ~EstablishTrustPolicy () override = default;
 
     private:
       /// Quality of protection which can be specified for an object

@@ -2,15 +2,20 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_unistd.h"
 #include <chrono>
+#include <memory>
+#include <string>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
+struct Server_Options
+{
+  std::basic_string<ACE_TCHAR> ior_output_file {ACE_TEXT ("server.ior")};
+};
 
 void
 sleep_with_reactor (CORBA::ORB_ptr orb, int seconds)
 {
-  const auto deadline = std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
+  std::chrono::steady_clock::time_point const deadline =
+    std::chrono::steady_clock::now () + std::chrono::seconds (seconds);
 
   while (std::chrono::steady_clock::now () < deadline)
     {
@@ -53,25 +58,25 @@ public:
   }
 
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
-  int c;
+  int option {};
 
-  while ((c = get_opts ()) != -1)
+  while ((option = get_opts ()) != -1)
     {
-      switch (c)
+      switch (option)
         {
         case 'o':
-          ior_output_file = get_opts.opt_arg ();
+          options.ior_output_file = get_opts.opt_arg ();
           break;
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "usage: %s [-o <iorfile>]\n", argv[0]), -1);
+                             ACE_TEXT ("usage: %s [-o <iorfile>]\n"), argv [0]), -1);
         }
     }
   return 0;
@@ -82,8 +87,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
+      Server_Options options;
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
@@ -103,12 +109,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
       CORBA::String_var ior = orb->object_to_string (object.in ());
 
-      FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s>\n",
-                           ior_output_file), 1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (options.ior_output_file.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open output file <%s>\n"),
+                             options.ior_output_file.c_str ()), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
       orb->run ();

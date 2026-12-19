@@ -51,7 +51,7 @@ ACEXML_Parser::setErrorHandler (ACEXML_ErrorHandler *handler)
   this->error_handler_ = handler;
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isChar (ACEXML_UCS4 c) const
 {
   return (c == 0x9
@@ -62,20 +62,20 @@ ACEXML_Parser::isChar (ACEXML_UCS4 c) const
           || (c >= 0x10000 && c <= 0x10FFFF));
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isCharRef (ACEXML_Char const c) const
 {
   return ((c >= 'a' && c <= 'f')
           || (c >= 'A' && c <= 'F'));
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isNormalDigit (ACEXML_Char const c) const
 {
   return (c >= '\x30' && c <= '\x39');
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isBasechar (ACEXML_Char const c) const
 {
 #if defined (ACE_USES_WCHAR)
@@ -85,29 +85,29 @@ ACEXML_Parser::isBasechar (ACEXML_Char const c) const
 #endif /* ACE_USES_WCHAR */
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isIdeographic (ACEXML_Char const c) const
 {
 #if defined (ACE_USES_WCHAR)
   return ACEXML_ParserInt::isIdeographic_i (c);
 #else
   ACE_UNUSED_ARG (c);
-  return 0;
+  return false;
 #endif /* ACE_USES_WCHAR */
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isCombiningchar (ACEXML_Char const c) const
 {
 #if defined (ACE_USES_WCHAR)
   return ACEXML_ParserInt::isCombiningchar_i (c);
 #else
   ACE_UNUSED_ARG (c);
-      return 0;
+  return false;
 #endif /* ACE_USES_WCHAR */
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isDigit (ACEXML_Char const c) const
 {
 #if defined (ACE_USES_WCHAR)
@@ -117,7 +117,7 @@ ACEXML_Parser::isDigit (ACEXML_Char const c) const
 #endif /* ACE_USES_WCHAR */
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isExtender (ACEXML_Char const c) const
 {
 #if defined (ACE_USES_WCHAR)
@@ -127,13 +127,13 @@ ACEXML_Parser::isExtender (ACEXML_Char const c) const
 #endif /* ACE_USES_WCHAR */
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isLetter (ACEXML_Char const c) const
 {
   return (this->isBasechar (c) || this->isIdeographic (c));
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isNameChar (ACEXML_Char const c) const
 {
   return (this->isLetter (c) || this->isDigit (c) || c == '.' || c == '-' ||
@@ -141,7 +141,7 @@ ACEXML_Parser::isNameChar (ACEXML_Char const c) const
           this->isExtender (c));
 }
 
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::isPubidChar (ACEXML_Char const c) const
 {
   return (c == '\x20' || c == '\x0D' || c == '\x0A' ||
@@ -153,17 +153,16 @@ ACEXML_Parser::isPubidChar (ACEXML_Char const c) const
           c == '%');
 }
 
-
-ACEXML_INLINE int
+ACEXML_INLINE bool
 ACEXML_Parser::is_whitespace (ACEXML_Char const c) const
 {
   switch (c)
     {
       case '\x0A': case '\x20':
       case '\x09': case '\x0D':
-      return 1;
+      return true;
     default:
-      return 0;
+      return false;
     }
 }
 
@@ -176,11 +175,10 @@ ACEXML_Parser::skip_whitespace ()
   return ch;
 }
 
-
-ACEXML_INLINE int
+ACEXML_INLINE size_t
 ACEXML_Parser::skip_whitespace_count (ACEXML_Char *peeky)
 {
-  int wscount = 0;
+  size_t wscount {};
   ACEXML_Char dummy {};
   ACEXML_Char &forward = (peeky == nullptr ? dummy : *peeky);
 
@@ -204,9 +202,9 @@ ACEXML_Parser::skip_equal ()
 ACEXML_INLINE ACEXML_Char
 ACEXML_Parser::get ()
 {
-  ACEXML_Char ch = 0;
-  ACEXML_InputSource const* ip = this->current_->getInputSource();
-  ACEXML_CharStream* instream = ip->getCharStream();
+  ACEXML_Char ch {};
+  ACEXML_InputSource const * const ip = this->current_->getInputSource();
+  ACEXML_CharStream * const instream = ip->getCharStream();
 
   if (instream->get (ch) != -1)
     {
@@ -236,9 +234,9 @@ ACEXML_Parser::peek ()
 {
   // Using an extra level of indirection so we can
   // manage document location in the future.
-  ACEXML_Char ch = 0;
-  ACEXML_InputSource const* ip = this->current_->getInputSource();
-  ACEXML_CharStream* instream = ip->getCharStream();
+  ACEXML_Char ch {};
+  ACEXML_InputSource const * const ip = this->current_->getInputSource();
+  ACEXML_CharStream * const instream = ip->getCharStream();
   ch = static_cast<ACEXML_Char> (instream->peek ());
   return (ch > 0 ? ch : 0);
 }
@@ -250,7 +248,7 @@ ACEXML_Parser::parse_token (ACEXML_Char const *keyword)
     {
       return -1;
     }
-  ACEXML_Char const* ptr = keyword;
+  ACEXML_Char const *ptr = keyword;
   for (; *ptr != 0 && (this->get() == *ptr); ++ptr)
     ;
   if (*ptr == 0)

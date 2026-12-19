@@ -79,7 +79,7 @@ namespace TAO
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.
        */
-      ~SecurityCurrent () override;
+      ~SecurityCurrent () override = default;
 
     private:
       /// Set the thread-specific storage
@@ -96,10 +96,17 @@ namespace TAO
        */
       SecurityCurrent_Impl * implementation ();
 
-    public:
+    private:
+      /**
+       * @name Retricted Copying and Assignment
+       *
+       * Prevent copying through the copy constructor and the
+       * assignment operator.
+       */
+      /// @{
+      /// @}
       SecurityCurrent (SecurityCurrent const &) = delete;
       SecurityCurrent (SecurityCurrent &&) = delete;
-
     private:
       /// Thread-specific storage slot assigned to this object.
       size_t const tss_slot_;

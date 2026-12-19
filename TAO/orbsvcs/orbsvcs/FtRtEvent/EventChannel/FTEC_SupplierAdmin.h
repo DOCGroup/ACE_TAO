@@ -46,8 +46,8 @@ public:
 
   using StateWorker = ProxyConsumerStateWorker;
 
-  TAO_FTEC_SupplierAdmin (TAO_EC_Event_Channel_Base* event_channel);
-  ~TAO_FTEC_SupplierAdmin () override;
+  explicit TAO_FTEC_SupplierAdmin (TAO_EC_Event_Channel_Base* event_channel);
+  ~TAO_FTEC_SupplierAdmin () override = default;
   TAO_FTEC_SupplierAdmin(TAO_FTEC_SupplierAdmin const&) = delete;
   TAO_FTEC_SupplierAdmin(TAO_FTEC_SupplierAdmin&&) = delete;
   TAO_FTEC_SupplierAdmin& operator=(TAO_FTEC_SupplierAdmin const&) = delete;

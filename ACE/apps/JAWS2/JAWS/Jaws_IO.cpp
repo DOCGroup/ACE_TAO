@@ -1,7 +1,6 @@
 #include "ace/Message_Block.h"
 #include "ace/SOCK_Stream.h"
 #include "ace/Filecache.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_uio.h"
 #include "ace/OS_NS_sys_socket.h"
@@ -20,38 +19,11 @@
 JAWS_IO::JAWS_IO ()
   : handle_ (ACE_INVALID_HANDLE),
     handler_ (nullptr),
-    inet_addr_ (0),
     acceptor_ (nullptr)
 {
 }
 
 JAWS_IO::~JAWS_IO () = default;
-
-#if 0
-ACE_HANDLE
-JAWS_IO::handle ()
-{
-  return this->handle_;
-}
-
-void
-JAWS_IO::handle (ACE_HANDLE handle)
-{
-  this->handle_ = handle;
-}
-
-void
-JAWS_IO::handler (JAWS_IO_Handler *handler)
-{
-  this->handler_ = handler;
-}
-
-void
-JAWS_IO::acceptor (JAWS_IO_Acceptor *acceptor)
-{
-  this->acceptor_ = acceptor;
-}
-#endif /* 0 */
 
 JAWS_Synch_IO::JAWS_Synch_IO ()
 {
@@ -114,8 +86,8 @@ JAWS_Synch_IO::receive_file (JAWS_IO_Handler *ioh,
                              unsigned int initial_data_length,
                              unsigned int entire_length)
 {
-  ACE_Filecache_Handle handle (filename,
-                               (int) entire_length);
+  ACE_Filecache_Handle const handle (filename,
+                                     (int) entire_length);
 
   int result = handle.error ();
 
@@ -129,7 +101,9 @@ JAWS_Synch_IO::receive_file (JAWS_IO_Handler *ioh,
 
       int const bytes_to_read = entire_length - bytes_to_memcpy;
 
-      int const bytes = stream.recv_n ((char *) handle.address () + initial_data_length, bytes_to_read);
+      int const bytes = stream.recv_n ((char *)
+                                       handle.address () + initial_data_length,
+                                       bytes_to_read);
       if (bytes == bytes_to_read)
         {
           ioh->receive_file_complete ();
@@ -259,7 +233,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
         {
           iov[iovcnt].iov_base = const_cast<char*> (header);
           iov[iovcnt].iov_len =  header_size;
-          iovcnt++;
+          ++iovcnt;
         }
 
       ACE_FILE_Info info;
@@ -268,13 +242,13 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
         {
           iov[iovcnt].iov_base = (char *) cf.mmap ()->addr ();
           iov[iovcnt].iov_len = info.size_;
-          iovcnt++;
+          ++iovcnt;
         }
       if (trailer_size > 0)
         {
           iov[iovcnt].iov_base = const_cast<char*> (trailer);
           iov[iovcnt].iov_len = trailer_size;
-          iovcnt++;
+          ++iovcnt;
         }
       if (ACE_OS::writev (ioh->handle (), iov, iovcnt) < 0)
         {
@@ -419,7 +393,7 @@ JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
     {
       std::memcpy (handle->address (), initial_data, initial_data_length);
 
-      int const bytes_to_read = entire_length - initial_data_length;
+  int const bytes_to_read = entire_length - initial_data_length;
 
       ACE_NEW (mb, ACE_Message_Block ((char *)handle->address ()
                                       + initial_data_length, bytes_to_read));

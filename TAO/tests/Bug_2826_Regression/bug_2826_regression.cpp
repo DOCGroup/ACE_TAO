@@ -1,6 +1,7 @@
-#include "tao/ORB_Core.h"
+#include "tao/ORB.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "fooS.h"
+
 #include <memory>
 
 namespace
@@ -8,6 +9,12 @@ namespace
 class Foo_i : public virtual POA_foo
 {
 public:
+  Foo_i () = default;
+  Foo_i (Foo_i const &) = delete;
+  Foo_i &operator= (Foo_i const &) = delete;
+  Foo_i (Foo_i &&) = delete;
+  Foo_i &operator= (Foo_i &&) = delete;
+
   void check () override
   {
     ACE_DEBUG ((LM_DEBUG, "(%P|%t) checking\n"));
@@ -15,7 +22,7 @@ public:
 };
 
 int
-vc_check (foo_ptr ff, bool active = true)
+vc_check (foo_ptr ff, bool const active = true)
 {
   try
     {
@@ -33,8 +40,8 @@ vc_check (foo_ptr ff, bool active = true)
       if (!active)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                               " (%P|%t) unexpect inlaid policies\n"),
-                                2);
+                             " (%P|%t) unexpect inlaid policies\n"),
+                            2);
         }
     }
   catch (CORBA::OBJECT_NOT_EXIST const &)
@@ -42,8 +49,8 @@ vc_check (foo_ptr ff, bool active = true)
       if (active)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                               " (%P|%t) unexpect object not exists\n"),
-                                3);
+                             " (%P|%t) unexpect object not exists\n"),
+                            3);
         }
     }
   catch (CORBA::Exception const &)
@@ -59,15 +66,14 @@ vc_check (foo_ptr ff, bool active = true)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb;
   try
     {
-      orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var root_poa_o =
+      CORBA::Object_var const root_poa_o =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var rootPOA =
+      PortableServer::POA_var const rootPOA =
         PortableServer::POA::_narrow (root_poa_o.in ());
 
       if (CORBA::is_nil (rootPOA.in ()))
@@ -90,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[2] = rootPOA->create_lifespan_policy (
         PortableServer::TRANSIENT);
 
-      PortableServer::POA_var fooPoa = rootPOA->create_POA (
+      PortableServer::POA_var const fooPoa = rootPOA->create_POA (
         "FOO_POA", poaMgr.in (), policies);
 
       for (CORBA::ULong i = 0; i < policies.length (); ++i)
@@ -98,10 +104,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           policies[i]->destroy ();
         }
 
+      // The POA borrows this stack servant until it is explicitly deactivated.
       Foo_i servant;
       PortableServer::ObjectId_var const oid = fooPoa->activate_object (std::addressof (servant));
 
-    CORBA::Object_var const obj = fooPoa->id_to_reference (oid.in ());
+      CORBA::Object_var const obj = fooPoa->id_to_reference (oid.in ());
 
       foo_var const client = foo::_narrow (obj.in ());
 
@@ -120,6 +127,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           orb->destroy ();
           return 2;
         }
+
+      orb->destroy ();
     }
   catch (...)
     {

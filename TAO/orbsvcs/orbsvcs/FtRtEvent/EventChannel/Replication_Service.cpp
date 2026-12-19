@@ -34,7 +34,7 @@ namespace FTRTEC
 
   int Replication_Service::init (int argc, ACE_TCHAR* argv[])
   {
-    static int initialized = 0;
+    static bool initialized {};
 
     // Only allow initialization once.
     if (initialized)
@@ -42,7 +42,7 @@ namespace FTRTEC
       return 0;
     }
 
-    initialized = 1;
+    initialized = true;
     bool ami {};
 
     // Parse any service configurator parameters.
@@ -116,7 +116,8 @@ namespace FTRTEC
     replication_strategy->check_validity();
   }
 
-  void Replication_Service::replicate_request(FtRtecEventChannelAdmin::Operation const& update,
+  void Replication_Service::replicate_request(
+    FtRtecEventChannelAdmin::Operation const& update,
     RollbackOperation rollback)
   {
     TAO_OutputCDR cdr;
@@ -135,7 +136,7 @@ namespace FTRTEC
 
     // Now copy over each byte.
     char* base = mb.data_block ()->base ();
-    for(CORBA::ULong i = 0; i < length; i++)
+    for(CORBA::ULong i {}; i < length; ++i)
       {
         state[i] = base[i];
       }
@@ -154,21 +155,21 @@ namespace FTRTEC
 
   int  Replication_Service::acquire_read ()
   {
-    int const r =  replication_strategy->acquire_read();
+    int const r = replication_strategy->acquire_read();
     TAO_FTRTEC::Log(3, ACE_TEXT("Read Lock acquired %d\n"), r);
     return r;
   }
 
   int  Replication_Service::acquire_write ()
   {
-    int const r= replication_strategy->acquire_write();
+    int const r = replication_strategy->acquire_write();
     TAO_FTRTEC::Log(3, ACE_TEXT("Write Lock acqured %d\n"), r);
     return r;
   }
 
   int  Replication_Service::release ()
   {
-    int const r= replication_strategy->release();
+    int const r = replication_strategy->release();
     TAO_FTRTEC::Log(3, ACE_TEXT("Lock Released %d\n"), r);
     return r;
   }

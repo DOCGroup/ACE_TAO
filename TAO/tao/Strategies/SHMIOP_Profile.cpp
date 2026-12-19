@@ -9,10 +9,10 @@
 #include "tao/debug.h"
 #include "tao/IIOP_EndpointsC.h"
 
-#include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/Truncate.h"
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 
@@ -159,13 +159,13 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
 
   CORBA::String_var tmp = CORBA::string_alloc (length);
 
-  ACE_OS::strncpy (tmp.inout (), cp + 1, length);
+  std::memcpy (tmp.inout (), cp + 1, length);
   tmp[length] = '\0';
 
-  if (ACE_OS::strspn (tmp.in (), "1234567890") == length)
+  if (std::strspn (tmp.in (), "1234567890") == length)
     {
       this->endpoint_.port_ =
-        static_cast <CORBA::UShort> (ACE_OS::atoi (tmp.in ()));
+        static_cast <CORBA::UShort> (std::atoi (tmp.in ()));
     }
   else
     {
@@ -188,12 +188,12 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
 
   tmp = CORBA::string_alloc (length);
 
-  ACE_OS::strncpy (tmp.inout (), start, length);
+  std::memcpy (tmp.inout (), start, length);
   tmp[length] = '\0';
 
   this->endpoint_.host_ = tmp._retn ();
 
-  ACE_INET_Addr host_addr;
+  ACE_INET_Addr const host_addr;
 
   if (std::strcmp (this->endpoint_.host_.in (), "") == 0)
     {
@@ -209,10 +209,10 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
             if (TAO_debug_level > 0)
               {
                 TAOLIB_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("\n\nTAO (%P|%t) ")
-                            ACE_TEXT ("SHMIOP_Profile::parse_string ")
-                            ACE_TEXT ("- %p\n\n"),
-                            ACE_TEXT ("cannot determine hostname")));
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("SHMIOP_Profile::parse_string ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
               }
 
             // @@ What's the right exception to throw here?
@@ -267,7 +267,7 @@ TAO_SHMIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 
   if (op == nullptr)
   {
-    return 0;
+    return false;
   }
 
   // Check endpoints equivalence.
@@ -282,11 +282,11 @@ TAO_SHMIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
         }
       else
       {
-        return 0;
+        return false;
       }
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::ULong
@@ -324,7 +324,7 @@ TAO_SHMIOP_Profile::add_endpoint (TAO_SHMIOP_Endpoint *endp)
   endp->next_ = this->endpoint_.next_;
   this->endpoint_.next_ = endp;
 
-  this->count_++;
+  ++this->count_;
 }
 
 char *
@@ -335,24 +335,24 @@ TAO_SHMIOP_Profile::to_string () const
                                              this->ref_object_key_->object_key ());
 
   size_t const buflen = (8 /* corbaloc */ +
-                         1 /* colon separator */ +
-                         std::strlen (::prefix_) +
-                         1 /* colon separator */ +
-                         1 /* major version */ +
-                         1 /* decimal point */ +
-                         1 /* minor version */ +
-                         1 /* `@' character */ +
-                         std::strlen (this->endpoint_.host ()) +
-                         1 /* colon separator */ +
-                         5 /* port number */ +
-                         1 /* object key separator */ +
-                         std::strlen (key.in ()));
+                   1 /* colon separator */ +
+                   std::strlen (::prefix_) +
+                   1 /* colon separator */ +
+                   1 /* major version */ +
+                   1 /* decimal point */ +
+                   1 /* minor version */ +
+                   1 /* `@' character */ +
+                   std::strlen (this->endpoint_.host ()) +
+                   1 /* colon separator */ +
+                   5 /* port number */ +
+                   1 /* object key separator */ +
+                   std::strlen (key.in ()));
 
   char * buf = CORBA::string_alloc (static_cast <CORBA::ULong> (buflen));
 
   static char const digits [] = "0123456789";
 
-  ACE_OS::sprintf (buf,
+  std::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s:%d%c%s",
                    ::prefix_,
                    digits [this->version_.major],
@@ -417,7 +417,7 @@ TAO_SHMIOP_Profile::encode_endpoints ()
   endpoints.length (this->count_);
 
   TAO_SHMIOP_Endpoint *endpoint = std::addressof (this->endpoint_);
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->count_;
        ++i)
     {

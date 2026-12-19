@@ -27,8 +27,14 @@ template <class SERVANT_TYPE>
 class TAO_Notify_ProxySupplier_T : public virtual TAO_Notify_Proxy_T <SERVANT_TYPE>, public virtual TAO_Notify_ProxySupplier
 {
 public:
-  TAO_Notify_ProxySupplier_T ();
-  virtual ~TAO_Notify_ProxySupplier_T ();
+  TAO_Notify_ProxySupplier_T () = default;
+
+  TAO_Notify_ProxySupplier_T (TAO_Notify_ProxySupplier_T const &) = delete;
+  TAO_Notify_ProxySupplier_T (TAO_Notify_ProxySupplier_T &&) = delete;
+  TAO_Notify_ProxySupplier_T &operator= (TAO_Notify_ProxySupplier_T const &) = delete;
+  TAO_Notify_ProxySupplier_T &operator= (TAO_Notify_ProxySupplier_T &&) = delete;
+
+  virtual ~TAO_Notify_ProxySupplier_T () = default;
 
   /// Notification of subscriptions set at the admin.
   virtual void admin_types_changed (CosNotification::EventTypeSeq const &added,
@@ -50,12 +56,15 @@ public:
   /// @}
 
 protected:
-  //= Data Members
+  /// @name Data members
+  /// @{
   CORBA::Boolean is_suspended_ {};
+  /// @}
 
-  // = Interface methods
-  virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr MyAdmin (
-  );
+  /// These operations are absent from the CosEvent servant variants.
+  /// @name Interface methods
+  /// @{
+  virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr MyAdmin ();
 
   virtual void suspend_connection ();
 
@@ -71,10 +80,9 @@ protected:
 
   virtual CosNotification::EventTypeSeq *obtain_offered_types (CosNotifyChannelAdmin::ObtainInfoMode mode);
 
-  virtual void subscription_change (
-    CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed
-  );
+  virtual void subscription_change (CosNotification::EventTypeSeq const &added,
+                                    CosNotification::EventTypeSeq const &removed);
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

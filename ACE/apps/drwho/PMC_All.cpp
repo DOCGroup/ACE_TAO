@@ -4,10 +4,9 @@
 #include "PMC_All.h"
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_Memory.h"
+#include <cstring>
 
 // This function is pretty much a no-op that just sets up the
 // appropriate lookup function to use.
@@ -15,19 +14,19 @@
 int
 PMC_All::encode (char *packet, int &packet_length)
 {
-  if (Options::get_opt (Options::DEBUGGING) != 0)
+  if (Options::get_opt (Options::DEBUGGING))
     {
       ACE_DEBUG ((LM_DEBUG,
                   "in PMC_All::encode\n"));
     }
 
-  ACE_NEW_RETURN (this->ss,
-                  HT_Client,
-                  -1);
+  Search_Struct *lookup {};
+  ACE_NEW_RETURN (lookup, HT_Client, -1);
+  this->ss.reset (lookup);
 
-  SET_PACKET_TYPE (packet, Options::PROTO_ALL);
+  drwho_set_packet_type (packet, Options::PROTO_ALL);
 
-  char *buf_ptr = SKIP_PACKET_TYPE (packet);
+  char *buf_ptr = drwho_skip_packet_type (packet);
 
   packet_length = buf_ptr - packet;
   return 1;
@@ -40,7 +39,7 @@ PMC_All::encode (char *packet, int &packet_length)
 int
 PMC_All::decode (char *packet, int &packet_length)
 {
-  if (Options::get_opt (Options::DEBUGGING) != 0)
+  if (Options::get_opt (Options::DEBUGGING))
     {
       ACE_DEBUG ((LM_DEBUG,
                   "in PMC_All::decode, packet_length = %d\n",
@@ -61,7 +60,7 @@ PMC_All::decode (char *packet, int &packet_length)
 
   for (cp = const_cast<char *> (ACE::strend (cp));
        *cp != '\n';
-       cp++)
+       ++cp)
     {
       // Skip over the LOGIN_NAME.
 
@@ -71,7 +70,8 @@ PMC_All::decode (char *packet, int &packet_length)
       for (cp = const_cast<char *> (ACE::strend (cp));
            *(cp = this->handle_protocol_entries (cp, login_name, real_name)) != '\t';
            )
-        continue;
+        {
+        }
     }
 
   return 1;

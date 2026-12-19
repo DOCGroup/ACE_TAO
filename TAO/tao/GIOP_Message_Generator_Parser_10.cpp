@@ -95,7 +95,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_request_header (
       req_principal.replace (username_size + 1,
                              username_size + 1,
                              buffer,
-                             1);
+                             true);
     }
 
 #else
@@ -169,9 +169,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
       CORBA::ULong count {};
       IOP::ServiceContextList &svc_ctx = reply.service_context_notowned ();
       CORBA::ULong const l = svc_ctx.length ();
-      CORBA::ULong i;
-
-      for (i = 0; i != l; ++i)
+      for (CORBA::ULong i {}; i != l; ++i)
         {
           if (svc_ctx[i].context_id == TAO_SVC_CONTEXT_ALIGN)
             {
@@ -190,7 +188,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
         return false;
       }
 
-      for (i = 0; i != l; ++i)
+      for (CORBA::ULong i {}; i != l; ++i)
         {
           if (svc_ctx[i].context_id == TAO_SVC_CONTEXT_ALIGN)
             {
@@ -205,7 +203,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
 
     }
 
-  if (reply.is_dsi_ == true)
+  if (reply.is_dsi_)
     {
       // @@ Much of this code is GIOP 1.1 specific and should be
       size_t const target = static_cast<size_t>(reply.dsi_nvlist_align_);
@@ -261,7 +259,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
       output << CORBA::ULong (TAO_SVC_CONTEXT_ALIGN);
       output << pad;
 
-      for (CORBA::ULong j = 0; j != pad; ++j)
+      for (CORBA::ULong j {}; j != pad; ++j)
         {
           output << ACE_OutputCDR::from_octet(0);
         }
@@ -349,12 +347,12 @@ TAO_GIOP_Message_Generator_Parser_10::parse_request_header (
 
   request.request_id (req_id);
 
-  CORBA::Octet response_flags = CORBA::Octet();
+  CORBA::Octet response_flags {};
   hdr_status = hdr_status && input.read_octet (response_flags);
   request.response_expected ((response_flags != 0));
 
   // This is not supported now in GIOP 1.1
-  request.sync_with_server (0);
+  request.sync_with_server (false);
 
   // We use ad-hoc demarshalling here: there is no need to increase
   // the reference count on the CDR message block, because this key
@@ -383,7 +381,7 @@ TAO_GIOP_Message_Generator_Parser_10::parse_request_header (
       // here!
       request.operation (input.rd_ptr (),
                          length - 1,
-                         0 /* TAO_ServerRequest does NOT own string */);
+                         false /* TAO_ServerRequest does NOT own string */);
       hdr_status = input.skip_bytes (length);
     }
 
@@ -458,7 +456,6 @@ TAO_GIOP_Message_Generator_Parser_10::parse_locate_reply (
 {
   if (TAO_GIOP_Message_Generator_Parser::parse_locate_reply (cdr,
                                                              params) == -1)
-
     {
       return -1;
     }

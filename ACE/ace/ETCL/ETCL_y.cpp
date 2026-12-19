@@ -652,7 +652,9 @@ yynewstate:
   }
       yystacksize *= 2;
       if (yystacksize > YYMAXDEPTH)
-  yystacksize = YYMAXDEPTH;
+      {
+        yystacksize = YYMAXDEPTH;
+      }
 #ifndef YYSTACK_USE_ALLOCA
       yyfree_stacks = 1;
 #endif
@@ -681,7 +683,9 @@ yynewstate:
 #endif
 
       if (yyssp >= yyss + yystacksize - 1)
-  YYABORT;
+      {
+        YYABORT;
+      }
     }
 
 #if YYDEBUG != 0
@@ -766,7 +770,9 @@ yynewstate:
   if (yyn < 0)
     {
       if (yyn == YYFLAG)
-  goto yyerrlab;
+      {
+        goto yyerrlab;
+      }
       yyn = -yyn;
       goto yyreduce;
     }
@@ -818,7 +824,9 @@ yydefault:
 yyreduce:
   yylen = yyr2[yyn];
   if (yylen > 0)
+  {
     yyval = yyvsp[1-yylen]; /* implement default value of the action */
+  }
 
 #if YYDEBUG != 0
   if (yydebug)
@@ -1170,7 +1178,9 @@ yyerrlab1:   /* here on error raised explicitly by an action */
 
       /* return failure if at end of input */
       if (yychar == YYEOF)
-  YYABORT;
+      {
+        YYABORT;
+      }
 
 #if YYDEBUG != 0
       if (yydebug)
@@ -1237,7 +1247,9 @@ yyerrhandle:
   if (yyn < 0)
     {
       if (yyn == YYFLAG)
-  goto yyerrpop;
+      {
+        goto yyerrpop;
+      }
       yyn = -yyn;
       goto yyreduce;
     }

@@ -85,10 +85,10 @@ child (void * = nullptr)
 
   ACE_TEST_ASSERT (shm != nullptr);
 
-  for (char *s = shm; *s != '\0'; s++)
+  for (char *s = shm; *s != '\0'; ++s)
     {
       ACE_TEST_ASSERT (*t == s[0]);
-      t++;
+      ++t;
     }
 
   // Indicate to the parent that we're done.
@@ -112,8 +112,10 @@ parent (void * = nullptr)
 
   char *s = shm;
 
-  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
-    *s++ = *c;
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
+    {
+      *s++ = *c;
+    }
 
   *s = '\0';
 
@@ -169,16 +171,16 @@ spawn ()
     }
 #elif defined (ACE_HAS_THREADS)
   if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (child),
-       (void *) 0,
+      (child,
+       nullptr,
        THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) %p\n"),
                        ACE_TEXT ("thread create failed")),
                       1);
   else if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (parent),
-       (void *) 0,
+      (parent,
+       nullptr,
        THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) %p\n"),

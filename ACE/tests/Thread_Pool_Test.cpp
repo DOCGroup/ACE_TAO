@@ -22,6 +22,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 // Number of iterations to run the test.
@@ -116,11 +117,11 @@ Thread_Pool::svc ()
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.
 
-  for (int count = 1; ; count++)
+  for (int count = 1; ; ++count)
     {
       ACE_Message_Block *mb {};
 
-      int const result = this->getq (mb);
+      const int result = this->getq (mb);
 
       ACE_TEST_ASSERT (result != -1 || errno == ESHUTDOWN);
 
@@ -128,7 +129,7 @@ Thread_Pool::svc ()
         {
           // The queue has been deactivated, so let's bail out.
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) in iteration %d, queue len = %d, ")
+                      ACE_TEXT ("(%t) in iteration %d, queue len = %B, ")
                       ACE_TEXT ("queue deactivated, exiting\n"),
                       count,
                       this->msg_queue ()->message_count ()));
@@ -141,12 +142,12 @@ Thread_Pool::svc ()
       if (length > 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) in iteration %d, queue len = %d, ")
-                      ACE_TEXT ("length = %d, text = \"%*s\"\n"),
+                      ACE_TEXT ("(%t) in iteration %d, queue len = %B, ")
+                      ACE_TEXT ("length = %B, text = \"%*s\"\n"),
                       count,
                       this->msg_queue ()->message_count (),
                       length,
-                      length - 1,
+                      static_cast<int> (length - 1),
                       mb->rd_ptr ()));
         }
 
@@ -156,7 +157,7 @@ Thread_Pool::svc ()
       if (length == 0)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) in iteration %d, queue len = %d, ")
+                      ACE_TEXT ("(%t) in iteration %d, queue len = %B, ")
                       ACE_TEXT ("got \"empty\" message, exiting\n"),
                       count,
                       this->msg_queue ()->message_count ()));
@@ -243,7 +244,7 @@ Thread_Pool::test_queue_deactivation_shutdown ()
             }
           else
           {
-            count++;
+            ++count;
           }
 
           if (count == 0 || (count % 20 == 0))
@@ -340,7 +341,7 @@ Thread_Pool::test_empty_message_shutdown ()
             }
           else
           {
-            count++;
+            ++count;
           }
 
           if (count == 0 || (count % 20 == 0))
@@ -378,11 +379,11 @@ Thread_Pool::test_empty_message_shutdown ()
           // inform it to shutdown.
           for (i = this->thr_count ();
                i > 0;
-               i--)
+               --i)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%t) end of input, ")
-                          ACE_TEXT ("enqueueing \"empty\" message %d\n"),
+                          ACE_TEXT ("enqueueing \"empty\" message %B\n"),
                           i));
 
               // Note the use of reference counting to avoid copying
@@ -416,7 +417,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("Thread_Pool_Test"));
 
 #if defined (ACE_HAS_THREADS)
-  int const n_threads = ACE_MAX_THREADS;
+  const int n_threads = ACE_MAX_THREADS;
 
   // Create the worker tasks.
   Thread_Pool thread_pool (n_threads);

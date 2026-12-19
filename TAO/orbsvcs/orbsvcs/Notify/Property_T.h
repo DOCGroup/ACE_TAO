@@ -32,9 +32,12 @@ class TAO_Notify_PropertyBase_T
 {
 public:
   TAO_Notify_PropertyBase_T (char const *name, TYPE const& initial);
-  TAO_Notify_PropertyBase_T (char const* name);
+
+  explicit TAO_Notify_PropertyBase_T (char const *name);
+
   TAO_Notify_PropertyBase_T (TAO_Notify_PropertyBase_T const &rhs);
-  ~TAO_Notify_PropertyBase_T ();
+
+  ~TAO_Notify_PropertyBase_T () = default;
 
   /// Equality comparison operator.
   bool operator== (TYPE const &rhs) const;
@@ -81,7 +84,8 @@ class TAO_Notify_Property_T : public TAO_Notify_PropertyBase_T<TYPE>
 {
 public:
   TAO_Notify_Property_T (char const *name, TYPE const& initial);
-  TAO_Notify_Property_T (char const* name);
+
+  explicit TAO_Notify_Property_T (char const *name);
 
   /// Init this Property from the sequence.
   /// Returns 0 on success, -1 on error
@@ -102,7 +106,8 @@ class TAO_Notify_StructProperty_T
 {
 public:
   TAO_Notify_StructProperty_T (char const *name, TYPE const& initial);
-  TAO_Notify_StructProperty_T (char const* name);
+
+  explicit TAO_Notify_StructProperty_T (char const *name);
 
   /// Init this Property from the sequence.
   /// Returns 0 on success, -1 on error

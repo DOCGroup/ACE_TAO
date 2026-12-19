@@ -29,7 +29,7 @@ public:
   JAWS_Reaper (JAWS_Concurrency_Base *concurrency);
   ~JAWS_Reaper () override;
 
-  virtual int open (void * = nullptr);
+  int open (void * = nullptr) override;
   int svc () override;
 
 private:

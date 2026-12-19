@@ -6,10 +6,9 @@
 
 class Messenger_i : public POA_Messenger
 {
- public:
-  Messenger_i (CORBA::ORB_ptr orb);
-
-  ~Messenger_i () override;
+public:
+  explicit Messenger_i (CORBA::ORB_ptr orb);
+  ~Messenger_i () override = default;
 
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;
@@ -18,8 +17,8 @@ class Messenger_i : public POA_Messenger
 
   CORBA::Boolean send_message (char const *user_name, char const *subject, char *&message) override;
 
- private:
-  CORBA::ORB_var orb_;
+private:
+  CORBA::ORB_var const orb_;
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var consumer_proxy_;
 };
 

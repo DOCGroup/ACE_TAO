@@ -40,7 +40,8 @@ class TAO_Notify_MC_Ext_Export TAO_MonitorConsumerAdmin
 {
 public:
   /// Construct a monitor supplier admin.
-  TAO_MonitorConsumerAdmin ();
+  TAO_MonitorConsumerAdmin () = default;
+
   /// Remove the statistics for this event channel.
   ~TAO_MonitorConsumerAdmin () override;
   TAO_MonitorConsumerAdmin (TAO_MonitorConsumerAdmin const&) = delete;
@@ -81,8 +82,8 @@ private:
   ACE_CString queue_size_stat_name_;
   ACE_CString overflow_stat_name_;
   ACE_CString control_name_;
-  Monitor_Base * queue_size_ {};
-  Monitor_Base * overflows_ {};
+  Monitor_Base *queue_size_ {};
+  Monitor_Base *overflows_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

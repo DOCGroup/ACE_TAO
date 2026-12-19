@@ -12,6 +12,10 @@
 
 #include "nestea_i.h"
 
+#include "ace/OS_NS_stdio.h"
+
+#include <memory>
+
 /**
  * @class Nestea_Server_i
  *
@@ -23,8 +27,10 @@
 class Nestea_Server_i
 {
 public:
-  Nestea_Server_i (const char *filename = "nestea.dat");
-  ~Nestea_Server_i ();
+  Nestea_Server_i () = default;
+
+  ~Nestea_Server_i () = default;
+
   Nestea_Server_i (Nestea_Server_i const &) = delete;
   Nestea_Server_i &operator= (Nestea_Server_i const &) = delete;
   Nestea_Server_i (Nestea_Server_i &&) = delete;
@@ -57,10 +63,11 @@ private:
   PortableServer::POAManager_var poa_manager_ {};
 
   /// The Nestea Bookshelf Server Implementation.
-  Nestea_i *server_impl_;
+  PortableServer::ServantBase_var server_impl_ {};
 
   /// File where the IOR of the server object is stored.
-  FILE *ior_output_file_;
+  using File_Handle = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Handle ior_output_file_ {nullptr, ACE_OS::fclose};
 };
 
 #endif /* NESTEA_SERVER_I_H */

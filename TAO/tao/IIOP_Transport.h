@@ -117,10 +117,10 @@ private:
   /// endpoints in the @a acceptor
   int get_listen_point (IIOP::ListenPointList &listen_point_list,
                         TAO_Acceptor *acceptor);
-private:
+
   /// The connection service handler used for accessing lower layer
-  /// communication protocols.
-  TAO_IIOP_Connection_Handler *connection_handler_;
+  /// communication protocols. This transport does not own the handler.
+  TAO_IIOP_Connection_Handler * const connection_handler_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

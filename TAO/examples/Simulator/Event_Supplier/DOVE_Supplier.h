@@ -15,6 +15,9 @@
 #include "orbsvcs/Event_Service_Constants.h"
 #include "orbsvcs/Scheduler_Factory.h"
 
+#include <cstddef>
+#include <memory>
+#include <vector>
 
 #ifndef DOVE_SUPPLIER_H
 #define DOVE_SUPPLIER_H
@@ -25,7 +28,9 @@ class DOVE_Supplier
 {
 public:
   DOVE_Supplier ();
-  ~DOVE_Supplier ();
+
+  ~DOVE_Supplier () = default;
+
   DOVE_Supplier (DOVE_Supplier const &) = delete;
   DOVE_Supplier (DOVE_Supplier &&) = delete;
   DOVE_Supplier &operator= (DOVE_Supplier const &) = delete;
@@ -35,10 +40,10 @@ public:
   int init ();
 
   /// Connect to the event service.
-  int connect (char const * MIB_name = nullptr,
-               char const* es_name = nullptr,
-               char const * ss_name = nullptr,
-               ACE_Scheduler_Factory::POD_RT_Info * pod_rt_info = nullptr);
+  int connect (char const *MIB_name = nullptr,
+               char const *es_name = nullptr,
+               char const *ss_name = nullptr,
+               ACE_Scheduler_Factory::POD_RT_Info *pod_rt_info = nullptr);
 
   /// Perform all post-connection-establishment processing.
   void connected ();
@@ -47,7 +52,7 @@ public:
   void disconnect ();
 
   /// Notify the consumer proxy that we have events
-  void notify (CORBA::Any& message);
+  void notify (CORBA::Any const &message);
 
   /// Use the next connection in the list of established connections.
   void use_next_connection ();
@@ -69,7 +74,7 @@ private:
     }
 
   private:
-    Internal_DOVE_Supplier (DOVE_Supplier* impl_ptr);
+    explicit Internal_DOVE_Supplier (DOVE_Supplier *impl_ptr);
 
     DOVE_Supplier *impl_ptr_;
   };
@@ -101,14 +106,13 @@ private:
 
   static ACE_Scheduler_Factory::POD_RT_Info * pod_rt_info_instance_;
 
-  // Object initialization flags
-  int initialized_;
-  int connected_;
+  /// Object initialization flags.
+  bool initialized_ {};
+  bool connected_ {};
 
-  Connection_Params ** connection_params_list_;
-  Connection_Params * current_connection_params_ {};
-  int connection_count_;
-  int current_connection_index_;
+  std::vector<std::unique_ptr<Connection_Params>> connection_params_list_;
+  Connection_Params *current_connection_params_ {};
+  size_t current_connection_index_ {};
 
   /// @name ORB and ORB Services references
   /// @{
@@ -117,10 +121,10 @@ private:
   PortableServer::POAManager_var poa_manager_;
   /// @}
 
-  Internal_DOVE_Supplier* internal_DOVE_Supplier_ptr_;
+  std::unique_ptr<Internal_DOVE_Supplier> internal_DOVE_Supplier_ptr_;
 
   /// Keep the name of the MIB around.
-  char const * MIB_name_ {};
+  char const *MIB_name_ {};
 };
 
 #endif /* DOVE_SUPPLIER_H */

@@ -9,13 +9,17 @@
  */
 
 #include "test_config.h"
-#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_arpa_inet.h"
+#include "ace/os_include/os_netdb.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
+
+#include <cstring>
+#include <iterator>
+#include <memory>
 
 // Make sure that ACE_Addr::addr_type_ is the same
 // as the family of the inet_addr_.
@@ -114,7 +118,7 @@ static bool test_multiple ()
   // Check the behavior when there are multiple addresses assigned to a name.
   // The NTP pool should always return multiples, though always different.
   ACE_INET_Addr ntp;
-  if (ntp.set (123, ACE_TEXT ("pool.ntp.org")) == -1)
+  if (ntp.set (123, ACE_TEXT ("pool.ntp.org"), 1, AF_INET) == -1)
     {
       // This is just a warning to prevent fails on lookups on hosts with no
       // DNS service. The real value of this test is to accurately get
@@ -122,15 +126,33 @@ static bool test_multiple ()
       ACE_ERROR ((LM_WARNING, ACE_TEXT ("%p\n"), ACE_TEXT ("pool.ntp.org")));
       return true;
     }
+  ntp.set_port_number (456);
   size_t count = 0;
   ACE_TCHAR addr_string[256];
-  do
+  for (;;)
     {
-      ++count;      // If lookup succeeded, there's at least one
-      ntp.addr_to_string (addr_string, sizeof (addr_string));
+      ++count;
+      ACE_TEST_ASSERT (ntp.get_port_number () == 456);
+      ntp.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv4 %B: %s\n"), count, addr_string));
+
+      ACE_INET_Addr copy (ntp);
+      ACE_INET_Addr assigned;
+      assigned = ntp;
+      ACE_TEST_ASSERT (copy == ntp && assigned == ntp);
+      bool const more = ntp.next ();
+      ACE_TEST_ASSERT (copy.next () == more && copy == ntp);
+      ACE_TEST_ASSERT (assigned.next () == more && assigned == ntp);
+      if (!more)
+        {
+          break;
+        }
     }
-  while (ntp.next ());
+  ACE_INET_Addr exhausted (ntp);
+  ACE_TEST_ASSERT (!exhausted.next ());
+  exhausted.reset ();
+  ACE_TEST_ASSERT (exhausted.next () || count == 1);
+  ACE_TEST_ASSERT (!ntp.next ());
   success = count > 1;
 
 #if defined (ACE_HAS_IPV6)
@@ -140,11 +162,13 @@ static bool test_multiple ()
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("2.pool.ntp.org")));
       return false;
     }
+  ntp6.set_port_number (ACE_HTONS (789), 0);
   count = 0;
   do
     {
       ++count;      // If lookup succeeded, there's at least one
-      ntp6.addr_to_string (addr_string, sizeof (addr_string));
+      ACE_TEST_ASSERT (ntp6.get_port_number () == 789);
+      ntp6.addr_to_string (addr_string, std::size (addr_string));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 %B: %s\n"), count, addr_string));
     }
   while (ntp6.next ());
@@ -206,9 +230,9 @@ int run_main (int, ACE_TCHAR *[])
   int status = 0;     // Innocent until proven guilty
 
   // Try to set up known IP and port.
-  u_short port (80);
+  u_short const port (80);
   ACE_UINT32 const ia_any = INADDR_ANY;
-  ACE_INET_Addr local_addr(port, ia_any);
+  ACE_INET_Addr const local_addr(port, ia_any);
   status |= check_type_consistency (local_addr);
   if (local_addr.get_port_number () != 80)
     {
@@ -222,6 +246,22 @@ int run_main (int, ACE_TCHAR *[])
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Mismatch on local IP addr\n")));
       status = 1;
     }
+
+  ACE_TCHAR formatted[sizeof ("0.0.0.0:80")];
+  ACE_TEST_ASSERT (local_addr.addr_to_string (formatted, std::size (formatted)) == 0);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (formatted, ACE_TEXT ("0.0.0.0:80")) == 0);
+  formatted[0] = ACE_TEXT ('!');
+  ACE_TEST_ASSERT (local_addr.addr_to_string (formatted, std::size (formatted) - 1) == -1);
+  ACE_TEST_ASSERT (formatted[0] == ACE_TEXT ('!'));
+
+  // The byte buffer passed to set_address need not be aligned for ACE_UINT32.
+  alignas (ACE_UINT32) char bytes[sizeof (ACE_UINT32) + 1];
+  ACE_UINT32 const ipv4 = 0xc0000201;
+  std::memcpy (bytes + 1, &ipv4, sizeof (ipv4));
+  ACE_INET_Addr from_bytes (local_addr);
+  ACE_TEST_ASSERT (from_bytes.set_address (bytes + 1, sizeof (ipv4)) == 0);
+  ACE_TEST_ASSERT (from_bytes.get_ip_address () == ipv4);
+  ACE_TEST_ASSERT (from_bytes.get_port_number () == port);
 
   // Assignment constructor
   ACE_INET_Addr const local_addr2 (local_addr);
@@ -298,9 +338,9 @@ int run_main (int, ACE_TCHAR *[])
                     , (int)addr_port_in6->sin6_scope_id, (int)check_in6->sin6_scope_id));
 
                   ACE_ERROR((LM_DEBUG, ACE_TEXT ("  addr_port_in6->sin6_addr=")));
-                  ACE_HEX_DUMP((LM_DEBUG, reinterpret_cast<char const*>(&addr_port_in6->sin6_addr), sizeof(addr_port_in6->sin6_addr)));
+                  ACE_HEX_DUMP((LM_DEBUG, reinterpret_cast<char const *>(&addr_port_in6->sin6_addr), sizeof(addr_port_in6->sin6_addr)));
                   ACE_ERROR((LM_DEBUG, ACE_TEXT ("  check_in6->sin6_addr=")));
-                  ACE_HEX_DUMP((LM_DEBUG, reinterpret_cast<char const*>(&check_in6->sin6_addr), sizeof(check_in6->sin6_addr)));
+                  ACE_HEX_DUMP((LM_DEBUG, reinterpret_cast<char const *>(&check_in6->sin6_addr), sizeof(check_in6->sin6_addr)));
                 }
               }
 #endif
@@ -338,15 +378,11 @@ int run_main (int, ACE_TCHAR *[])
   status |= check_type_consistency (addr);
   char hostaddr[1024];
 
-  for (int i=0; ipv4_addresses[i] != nullptr; i++)
+  for (int i=0; ipv4_addresses[i] != nullptr; ++i)
     {
-      struct in_addr addrv4;
-      ACE_OS::memset ((void *) &addrv4, 0, sizeof addrv4);
-      ACE_UINT32 addr32;
-
-      ACE_OS::inet_pton (AF_INET, ipv4_addresses[i], &addrv4);
-
-      ACE_OS::memcpy (&addr32, &addrv4, sizeof (addr32));
+      in_addr addrv4 {};
+      ACE_TEST_ASSERT (ACE_OS::inet_pton (AF_INET, ipv4_addresses[i], &addrv4) == 1);
+      ACE_UINT32 const addr32 = addrv4.s_addr;
 
       status |= !(addr.set (80, ipv4_addresses[i]) == 0);
       status |= check_type_consistency (addr);
@@ -355,14 +391,14 @@ int run_main (int, ACE_TCHAR *[])
       ** Now check to make sure get_ip_address matches and get_host_addr
       ** matches.
       */
-      if (addr.get_ip_address () != ACE_HTONL (addr32))
+      if (addr.get_ip_address () != ACE_NTOHL (addr32))
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Error: %C failed get_ip_address() check\n")
                       ACE_TEXT ("0x%x != 0x%x\n"),
                       ipv4_addresses[i],
                       addr.get_ip_address (),
-                      ACE_HTONL (addr32)));
+                      ACE_NTOHL (addr32)));
           status = 1;
         }
 
@@ -379,25 +415,25 @@ int run_main (int, ACE_TCHAR *[])
         }
 
       // Now we check the operation of get_host_addr(char*,int)
-      char const* haddr = addr.get_host_addr (&hostaddr[0], sizeof(hostaddr));
+      char const * haddr = addr.get_host_addr (hostaddr, sizeof(hostaddr));
       if (haddr != nullptr &&
-          std::strcmp (&hostaddr[0], haddr) != 0)
+          std::strcmp (hostaddr, haddr) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%C failed get_host_addr(char* buf,int) check\n")
                       ACE_TEXT ("buf ['%C'] != return value ['%C']\n"),
                       ipv4_addresses[i],
-                      &hostaddr[0],
+                      hostaddr,
                       haddr));
           status = 1;
         }
-      if (std::strcmp (&hostaddr[0], ipv4_addresses[i]) != 0)
+      if (std::strcmp (hostaddr, ipv4_addresses[i]) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%C failed get_host_addr(char*,int) check\n")
                       ACE_TEXT ("buf ['%C'] != expected value ['%C']\n"),
                       ipv4_addresses[i],
-                      &hostaddr[0],
+                      hostaddr,
                       ipv4_addresses[i]));
           status = 1;
         }
@@ -446,7 +482,7 @@ int run_main (int, ACE_TCHAR *[])
           status = 1;
         }
 
-      if (addr.get_ip_address () != ACE_HTONL (addr32))
+      if (addr.get_ip_address () != ACE_NTOHL (addr32))
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("ACE_INET_Addr::set_addr() ")
@@ -459,26 +495,51 @@ int run_main (int, ACE_TCHAR *[])
 #if defined (ACE_HAS_IPV6)
   if (ACE::ipv6_enabled ())
     {
+      ACE_INET_Addr const endpoint (80, "2001:db8:0:1:0:2:0:3");
+      ACE_INET_Addr const other_port (81, "2001:db8:0:1:0:2:0:3");
+      ACE_INET_Addr const other_host (80, "2001:db8:0:1:0:2:0:4");
+      ACE_TEST_ASSERT (endpoint.is_ip_equal (other_port));
+      ACE_TEST_ASSERT (!endpoint.is_ip_equal (other_host));
+      ACE_UINT32 const expected_hash = ACE_HTONL (0x20010db8u) + ACE_HTONL (1u) + ACE_HTONL (2u) + ACE_HTONL (3u) + 80u;
+      ACE_TEST_ASSERT (endpoint.hash () == expected_hash);
+      ACE_TEST_ASSERT (other_port.hash () == expected_hash + 1u);
+
+      ACE_INET_Addr switched (80, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+      sockaddr_in6 native {};
+      native.sin6_family = AF_INET6;
+      native.sin6_addr = in6addr_loopback;
+      native.sin6_port = ACE_HTONS (8080);
+      native.sin6_scope_id = 3;
+      native.sin6_flowinfo = ACE_HTONL (1);
+      switched.set_addr (std::addressof (native), sizeof (native));
+      ACE_TEST_ASSERT (switched.get_type () == AF_INET6);
+      ACE_TEST_ASSERT (switched.get_size () == sizeof (native));
+      ACE_TEST_ASSERT (switched.is_loopback ());
+      ACE_TEST_ASSERT (switched.get_port_number () == 8080);
+      sockaddr_in6 const *stored = static_cast<sockaddr_in6 const *> (switched.get_addr ());
+      ACE_TEST_ASSERT (stored->sin6_scope_id == native.sin6_scope_id);
+      ACE_TEST_ASSERT (stored->sin6_flowinfo == native.sin6_flowinfo);
+
       char local_host_name[1024];
       ACE_OS::hostname(local_host_name, 1024);
       char const * local_names[] = {"localhost", local_host_name};
 
-      for (int i = 0; i < 2; ++i)
+      for (char const *local_name : local_names)
       {
          ACE_INET_Addr addr;
          int const old_type = addr.get_type();
-         if (addr.set(12345, local_names[i]) == 0) {
+         if (addr.set(12345, local_name) == 0) {
            if (addr.get_type() != old_type) {
              ACE_ERROR ((LM_ERROR,
                          ACE_TEXT ("IPv6 set failed: addr.set(12345, \"%C\"), old addr.type() = %d, new addr_type()= %d\n"),
-                         local_names[i],
+                         local_name,
                          old_type,
                          addr.get_type ()));
              status = 1;
            }
          }
          else {
-           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 set failed: addr.set(12345, \"%C\") returns nonzero\n"), local_names[i]));
+           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 set failed: addr.set(12345, \"%C\") returns nonzero\n"), local_name));
          }
       }
 
@@ -490,9 +551,9 @@ int run_main (int, ACE_TCHAR *[])
         nullptr
       };
 
-      for (int i=0; ipv6_addresses[i] != nullptr; i++)
+      for (int i=0; ipv6_addresses[i] != nullptr; ++i)
         {
-          ACE_INET_Addr addr (80, ipv6_addresses[i]);
+          ACE_INET_Addr const addr (80, ipv6_addresses[i]);
           status |= check_type_consistency (addr);
 
           if (0 != std::strcmp (addr.get_host_addr (), ipv6_addresses[i]))
@@ -505,38 +566,31 @@ int run_main (int, ACE_TCHAR *[])
             }
         }
 
-      char const *ipv6_names[] = {
-        "naboo.dre.vanderbilt.edu",
-        "v6.ipv6-test.com",
-        nullptr
-      };
-      for (int i=0; ipv6_names[i] != nullptr; i++)
-        {
-          ACE_INET_Addr addr (80, ipv6_names[i]);
-          status |= check_type_consistency (addr);
+      ACE_INET_Addr loopback;
+      ACE_TEST_ASSERT (loopback.set (80, "::1", 1, AF_INET6) == 0);
+      status |= check_type_consistency (loopback);
 
-          if (0 != std::strcmp (addr.get_host_name (), ipv6_names[i]))
+      char hostname[MAXHOSTNAMELEN + 1];
+      if (loopback.get_host_name (hostname, std::size (hostname)) == 0)
+        {
+          ACE_INET_Addr resolved;
+          bool found = false;
+          if (resolved.set (80, hostname, 1, AF_INET6) == 0)
             {
-              // Alias? Check lookup on the reverse.
-              ACE_INET_Addr alias_check;
-              if (alias_check.set (80, addr.get_host_name ()) == 0)
+              do
                 {
-                  if (addr != alias_check)
-                    ACE_ERROR ((LM_WARNING,
-                                ACE_TEXT ("IPv6 name mismatch: %s (%s) != %s\n"),
-                                addr.get_host_name (),
-                                addr.get_host_addr (),
-                                ipv6_names[i]));
+                  found = loopback.is_ip_equal (resolved);
                 }
-              else
-                {
-                  ACE_ERROR ((LM_WARNING,
-                              ACE_TEXT ("IPv6 reverse lookup mismatch: %s (%s) != %s\n"),
-                              addr.get_host_name (),
-                              addr.get_host_addr (),
-                              ipv6_names[i]));
-                }
+              while (!found && resolved.next ());
             }
+          if (!found)
+            {
+              ACE_DEBUG ((LM_WARNING, ACE_TEXT ("IPv6 loopback is missing from the addresses for %C\n"), hostname));
+            }
+        }
+      else
+        {
+          ACE_DEBUG ((LM_WARNING, ACE_TEXT ("No reverse name for the IPv6 loopback address\n")));
         }
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IPv6 tests done\n")));
@@ -550,16 +604,9 @@ int run_main (int, ACE_TCHAR *[])
       , {"126.255.255.255", false}, {"128.0.0.0", false}, {nullptr, true}
     };
 
-  for (int i=0; loopback_addresses[i].name != nullptr; i++)
+  for (int i=0; loopback_addresses[i].name != nullptr; ++i)
     {
-      struct in_addr addrv4;
-      ACE_UINT32 addr32 = 0;
-
-      ACE_OS::inet_pton (AF_INET, loopback_addresses[i].name, &addrv4);
-
-      ACE_OS::memcpy (&addr32, &addrv4, sizeof (addr32));
-
-      addr.set (80, loopback_addresses[i].name);
+      ACE_TEST_ASSERT (addr.set (80, loopback_addresses[i].name) == 0);
 
       if (addr.is_loopback() != loopback_addresses[i].loopback)
         {
@@ -570,6 +617,16 @@ int run_main (int, ACE_TCHAR *[])
           status = 1;
         }
     }
+
+  ACE_TEST_ASSERT (addr.string_to_addr ("65535", AF_INET) == 0);
+  ACE_TEST_ASSERT (addr.is_any () && addr.get_port_number () == 65535);
+  ACE_TEST_ASSERT (addr.string_to_addr ("65536", AF_INET) == -1);
+  ACE_TEST_ASSERT (addr.string_to_addr ("127.0.0.1:0", AF_INET) == 0);
+  ACE_TEST_ASSERT (addr.is_loopback () && addr.get_port_number () == 0);
+#if defined (ACE_HAS_IPV6)
+  ACE_TEST_ASSERT (addr.string_to_addr ("[::1]:8080", AF_INET6) == 0);
+  ACE_TEST_ASSERT (addr.is_loopback () && addr.get_port_number () == 8080);
+#endif
 
   if (addr.string_to_addr ("127.0.0.1:72000", AF_INET) != -1)
     {

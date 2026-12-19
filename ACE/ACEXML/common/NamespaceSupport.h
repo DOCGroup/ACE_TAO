@@ -18,7 +18,7 @@
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Containers_T.h"
 #include "ace/Null_Mutex.h"
-
+#include <memory>
 
 using ACEXML_NS_CONTEXT_ENTRY = ACE_Hash_Map_Entry<ACEXML_String, ACEXML_String>;
 
@@ -68,7 +68,7 @@ public:
   ACEXML_NS_CONTEXT *pop ();
 
 private:
-  /// Internal stack structure to hold namespace context.
+  /// Owns contexts passed to push; pop transfers ownership back to the caller.
   ACE_Unbounded_Stack<ACEXML_NS_CONTEXT*> stack_;
 };
 
@@ -192,7 +192,7 @@ public:
   int processName (ACEXML_Char const *qName,
                    ACEXML_Char const *&uri,
                    ACEXML_Char const *&name,
-                   int is_attribute) const;
+                   bool is_attribute) const;
 
   /**
    * Start a new Namespace context.  Prefixes defined in previous
@@ -217,7 +217,7 @@ private:
   /**
    * The effective namespace context.
    */
-  ACEXML_NS_CONTEXT *effective_context_;
+  std::unique_ptr<ACEXML_NS_CONTEXT> effective_context_ {};
 };
 
 #include /**/ "ace/post.h"

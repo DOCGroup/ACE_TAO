@@ -2,6 +2,7 @@
 #define TAO_BD_STRING_SARGUMENT_T_CPP
 
 #include "tao/SystemException.h"
+#include "ace/OS_NS_string.h"
 
 #if !defined (__ACE_INLINE__)
 #include "tao/PortableServer/BD_String_SArgument_T.inl"

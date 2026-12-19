@@ -35,7 +35,7 @@ namespace ACE
         */
         template <ACE_SYNCH_DECL>
         class SSLSock_StreamBufferBase
-          : public BidirStreamBuffer<StreamHandler<ACE_SSL_SOCK_Stream, ACE_SYNCH_USE> >
+          : public BidirStreamBuffer<StreamHandler<ACE_SSL_SOCK_Stream, ACE_SYNCH_USE>>
           {
             public:
               using stream_type = StreamHandler<ACE_SSL_SOCK_Stream, ACE_SYNCH_USE>;
@@ -71,6 +71,7 @@ namespace ACE
 
               void close ();
 
+              stream_type& stream ();
               stream_type const& stream () const;
 
             protected:

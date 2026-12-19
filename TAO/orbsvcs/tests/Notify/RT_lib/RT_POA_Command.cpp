@@ -5,14 +5,7 @@
 #include "../lib/Name.h"
 
 TAO_Notify_Tests_RT_POA_Command::TAO_Notify_Tests_RT_POA_Command ()
-  :priority_model_ (RTCORBA::CLIENT_PROPAGATED)
-  , server_priority_ (0)
-  , thread_pool_static_threads_ (0)
-  , thread_pool_default_priority_ (0)
-{
-}
-
-TAO_Notify_Tests_RT_POA_Command::~TAO_Notify_Tests_RT_POA_Command ()
+  : TAO_Notify_Tests_Command ()
 {
 }
 
@@ -31,8 +24,6 @@ TAO_Notify_Tests_RT_POA_Command::name ()
 void
 TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 {
-  const ACE_TCHAR *current_arg {};
-
   if (arg_shifter.is_anything_left ())
     {
       if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Create")) == 0)
@@ -47,7 +38,9 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 
           while (arg_shifter.is_anything_left ())
             {
-              if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-PriorityModel"))))
+              ACE_TCHAR const *current_arg {};
+              current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-PriorityModel"));
+              if (current_arg != nullptr)
                 {
                   if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("CLIENT")) == 0)
                     {
@@ -65,7 +58,8 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   continue;
                 }
               // -Lanes lane-count -Lane prio statc_thr dyn_thr
-              if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Lanes"))))
+              current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-Lanes"));
+              if (current_arg != nullptr)
                 {
                   int const lanecount = ACE_OS::atoi (current_arg);
                   lanes_.length (lanecount);
@@ -93,10 +87,12 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 
                           if (TAO_debug_level > 0)
                             {
-                              ACE_DEBUG ((LM_DEBUG, "POA Create: lane parsed - %d, %d, %d\n",
-                                          lanes_[l_index].lane_priority, lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
+                              ACE_DEBUG ((LM_DEBUG,
+                                          "POA Create: lane parsed - %d, %d, %d\n",
+                                          lanes_[l_index].lane_priority,
+                                          lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
                             }
-                          l_index++;
+                          ++l_index;
                         }
                       else
                       {
@@ -107,7 +103,8 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                   continue;
                 } /* if -Lanes */
 
-              if (0 != (current_arg = arg_shifter.get_the_parameter (ACE_TEXT("-Bands"))))
+              current_arg = arg_shifter.get_the_parameter (ACE_TEXT ("-Bands"));
+              if (current_arg != nullptr)
                 {
                   int const bandcount = ACE_OS::atoi (current_arg);
                   bands_.length (bandcount);
@@ -134,7 +131,7 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
                               ACE_DEBUG ((LM_DEBUG, "POA Create: band parsed - %d, %d\n",
                                           bands_[b_index].low, bands_[b_index].high));
                             }
-                          b_index++;
+                          ++b_index;
                         }
                       else
                       {
@@ -197,10 +194,10 @@ TAO_Notify_Tests_RT_POA_Command::execute_i ()
       LOOKUP_MANAGER->resolve (orb);
 
       // Resolve RTORB
-      CORBA::Object_var object =
+      CORBA::Object_var const object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
+      RTCORBA::RTORB_var const rt_orb =
         RTCORBA::RTORB::_narrow (object.in ());
 
       // Resolve parent poa.
@@ -219,7 +216,7 @@ TAO_Notify_Tests_RT_POA_Command::execute_i ()
 
       LOOKUP_MANAGER->resolve (poa, this->POA_name_.c_str ());
 
-      poa->destroy (1,0);
+      poa->destroy (true, false);
 
       ACE_DEBUG ((LM_DEBUG, "Destroyed RT POA %s\n", this->POA_name_.c_str ()));
     }
@@ -261,11 +258,11 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
   if (lanes_.length () != 0)
     {
       // Create a thread-pool.
-      CORBA::ULong stacksize {};
-      CORBA::Boolean allow_request_buffering {};
-      CORBA::ULong max_buffered_requests {};
-      CORBA::ULong max_request_buffer_size {};
-      CORBA::Boolean allow_borrowing {};
+      CORBA::ULong const stacksize {};
+      CORBA::Boolean const allow_request_buffering {};
+      CORBA::ULong const max_buffered_requests {};
+      CORBA::ULong const max_request_buffer_size {};
+      CORBA::Boolean const allow_borrowing {};
       // CORBA::ULong static_threads = 1;
       // CORBA::ULong dynamic_threads = 0;
 
@@ -284,13 +281,13 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
     }
   else if (thread_pool_static_threads_ > 0)
     {
-      CORBA::ULong stacksize {};
+      CORBA::ULong const stacksize {};
       CORBA::ULong static_threads = this->thread_pool_static_threads_;
-      CORBA::ULong dynamic_threads {};
+      CORBA::ULong const dynamic_threads {};
       RTCORBA::Priority default_priority = this->thread_pool_default_priority_;
-      CORBA::Boolean allow_request_buffering {};
-      CORBA::ULong max_buffered_requests {};
-      CORBA::ULong max_request_buffer_size {};
+      CORBA::Boolean const allow_request_buffering {};
+      CORBA::ULong const max_buffered_requests {};
+      CORBA::ULong const max_request_buffer_size {};
 
        // Create the thread-pool.
       RTCORBA::ThreadpoolId threadpool_id =
@@ -368,7 +365,7 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
   }
 
   // Get the POA Manager.
-  PortableServer::POAManager_var poa_manager =
+  PortableServer::POAManager_var const poa_manager =
     parent_poa->the_POAManager ();
 
   parent_poa->create_POA (POA_name_.c_str (),

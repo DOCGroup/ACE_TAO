@@ -20,8 +20,10 @@
 class Notifier_Server
 {
 public:
-  Notifier_Server ();
-  ~Notifier_Server ();
+  Notifier_Server () = default;
+
+  ~Notifier_Server () = default;
+
   Notifier_Server (Notifier_Server const &) = delete;
   Notifier_Server &operator= (Notifier_Server const &) = delete;
   Notifier_Server (Notifier_Server &&) = delete;
@@ -37,7 +39,7 @@ public:
   int close ();
 
   /// Reactor accessor.
-  ACE_Reactor *reactor();
+  ACE_Reactor *reactor () const;
 
 private:
   /// Initialises the name server and registers the Notifier server

@@ -1,4 +1,4 @@
-#include "ace/OS_NS_string.h"
+#include <cstring>
 #include <memory>
 #include <cstring>
 
@@ -6,19 +6,17 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
 ACE_Active_Map_Manager_Key::ACE_Active_Map_Manager_Key ()
+  : key_data_ {ACE_UINT32_MAX, 0}
 {
   // If you change the slot index, please change ACE_Map_Manager::free_list_id()
   // accordingly.
-  this->key_data_.slot_index_ = (ACE_UINT32) ~0;
-  this->key_data_.slot_generation_ = 0;
 }
 
 ACE_INLINE
 ACE_Active_Map_Manager_Key::ACE_Active_Map_Manager_Key (ACE_UINT32 slot_index,
                                                         ACE_UINT32 slot_generation)
+  : key_data_ {slot_index, slot_generation}
 {
-  this->key_data_.slot_index_ = slot_index;
-  this->key_data_.slot_generation_ = slot_generation;
 }
 
 ACE_INLINE ACE_UINT32

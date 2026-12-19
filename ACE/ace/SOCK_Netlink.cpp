@@ -34,7 +34,7 @@ int ACE_SOCK_Netlink::open (ACE_Netlink_Addr &local,
   }
 
   if (ACE_OS::bind(this->get_handle(),
-                   static_cast<sockaddr *> (local.get_addr()),
+                   static_cast<sockaddr *> (local.get_addr ()),
                    local.get_addr_size())  == -1 ) {
     ACE_TRACE ("ACE_SOCK_Netlink::open failed to bind socket");
     return -1;
@@ -53,8 +53,8 @@ ACE_SOCK_Netlink::ACE_SOCK_Netlink (ACE_Netlink_Addr &local,
                   protocol) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Netlink")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Netlink")));
     }
 }
 
@@ -69,7 +69,7 @@ ACE_SOCK_Netlink::send (const iovec iov[],
 
   send_msg.msg_iov = const_cast<iovec *> (iov);
   send_msg.msg_iovlen = n;
-  send_msg.msg_name = (char *) addr.get_addr ();
+  send_msg.msg_name = addr.get_addr ();
   send_msg.msg_namelen = addr.get_size ();
   send_msg.msg_control = nullptr;
   send_msg.msg_controllen = 0;
@@ -89,15 +89,17 @@ ACE_SOCK_Netlink::recv (iovec iov[],
   ACE_TRACE ("ACE_SOCK_Netlink::recv");
   msghdr recv_msg;
 
-  recv_msg.msg_iov = (iovec *) iov;
+  recv_msg.msg_iov = iov;
   recv_msg.msg_iovlen = n;
-  recv_msg.msg_name = (char *) addr.get_addr ();
+  recv_msg.msg_name = addr.get_addr ();
   recv_msg.msg_namelen = addr.get_size ();
   recv_msg.msg_control = nullptr;
   recv_msg.msg_controllen = 0;
   recv_msg.msg_flags = 0;
 
-  ssize_t const status = ACE_OS::recvmsg (this->get_handle (), &recv_msg, flags);
+  ssize_t const status = ACE_OS::recvmsg (this->get_handle (),
+                                    &recv_msg,
+                                    flags);
 
   if (recv_msg.msg_flags & MSG_TRUNC)
   {
@@ -105,7 +107,7 @@ ACE_SOCK_Netlink::recv (iovec iov[],
   }
 
   addr.set_size (recv_msg.msg_namelen);
-  addr.set_type ((reinterpret_cast<sockaddr_in *> (addr.get_addr()))->sin_family);
+  addr.set_type (reinterpret_cast<sockaddr_in *> (addr.get_addr ())->sin_family);
 
   return status;
 }

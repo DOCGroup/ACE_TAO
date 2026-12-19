@@ -34,17 +34,19 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
   int result {};
 
   if (wait_time == 0)
-    // No wait.
-    result = this->mu_.tryacquire ();
+    {
+      // No wait.
+      result = this->mu_.tryacquire ();
+    }
   else
     {
       // Wait for the specified amount of time before giving up.
       // (wait_time units are 100ns.  See TimeBase.pidl)
-      TimeBase::TimeT seconds = wait_time / 10000000u;
-      TimeBase::TimeT microseconds = (wait_time % 10000000u) / 10;
+      TimeBase::TimeT const seconds {wait_time / 10000000u};
+      TimeBase::TimeT const microseconds {(wait_time % 10000000u) / 10};
 
-      ACE_Time_Value relative_time (ACE_U64_TO_U32 (seconds),
-                                    ACE_U64_TO_U32 (microseconds));
+      ACE_Time_Value const relative_time (ACE_U64_TO_U32 (seconds),
+                                          ACE_U64_TO_U32 (microseconds));
 
       ACE_Time_Value absolute_time =
         relative_time +
@@ -55,13 +57,13 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
 
   if (result == 0)
     {
-      return 1;
+      return true;
     }
   else if (result == -1 &&
            (errno == ETIME ||
             errno == EBUSY))
     {
-      return 0;
+      return false;
     }
   else
     {

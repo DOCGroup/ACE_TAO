@@ -25,6 +25,8 @@
 #include "tao/Resource_Factory.h"
 #include "tao/Connector_Impl.h"
 
+#include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_UIOP_Endpoint;
@@ -48,7 +50,8 @@ public:
    * defined?
    */
   TAO_UIOP_Connector ();
-  ~TAO_UIOP_Connector () override;
+
+  ~TAO_UIOP_Connector () override = default;
 
   /**
    * @name The TAO_Connector Methods
@@ -111,6 +114,9 @@ private:
 
   /// The connector initiating connection requests for UIOP.
   TAO_UIOP_BASE_CONNECTOR base_connector_;
+
+  std::unique_ptr<TAO_UIOP_CONNECT_CREATION_STRATEGY> creation_strategy_;
+  std::unique_ptr<TAO_UIOP_CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

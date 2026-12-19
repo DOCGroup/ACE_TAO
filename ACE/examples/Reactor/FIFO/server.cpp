@@ -71,7 +71,7 @@ FIFO_Recv_Handler::handle_input (ACE_HANDLE)
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("msg.len = %d, n = %d\n"), msg.len, n));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("msg.len = %d, n = %b\n"), msg.len, n));
 
       if (msg.len > 0)
         {
@@ -87,7 +87,7 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
 {
   ACE_Service_Config const daemon (argv[0]);
 
-  FIFO_Recv_Handler fr_handler;
+  FIFO_Recv_Handler const fr_handler;
 
   ACE_Reactor::instance ()->run_reactor_event_loop ();
 

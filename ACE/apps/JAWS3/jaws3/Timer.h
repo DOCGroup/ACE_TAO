@@ -16,32 +16,26 @@ class JAWS_Timer_Impl;
 class JAWS_Export JAWS_Timer_Impl
 {
 public:
-  virtual ~JAWS_Timer_Impl () {}
+  virtual ~JAWS_Timer_Impl () = default;
 
   /// Schedules a timer to expire at the current time plus delta.
   virtual void schedule_timer ( long *timer_id
                               , ACE_Time_Value const &delta
                               , JAWS_Event_Completer *completer
-                              , void *act = nullptr
-                              ) = 0;
-  // Schedule a timer to expire at now+delta.
+                              , void *act = nullptr) = 0;
 
   /// Schedules a timer to expire at tv.
   virtual void schedule_absolute_timer ( long *timer_id
                                        , ACE_Time_Value const &tv
                                        , JAWS_Event_Completer *completer
-                                       , void *act = nullptr
-                                       ) = 0;
-  // Schedule a timer to expire at tv.
+                                       , void *act = nullptr) = 0;
 
   /// Schedules a timer at the current time plus interval, then repeats it
   /// after each interval.
   virtual void schedule_interval_timer ( long *timer_id
                                        , ACE_Time_Value const &interval
                                        , JAWS_Event_Completer *completer
-                                       , void *act = nullptr
-                                       ) = 0;
-  // Schedule a timer to expire at now+interval, and every interval following.
+                                       , void *act = nullptr) = 0;
 
   /// Cancels a timer.
   virtual void cancel_timer (long timer_id) = 0;
@@ -52,7 +46,7 @@ public:
 class JAWS_Export JAWS_Timer
 {
 public:
-  JAWS_Timer (JAWS_Timer_Impl *impl = nullptr);
+  explicit JAWS_Timer (JAWS_Timer_Impl *impl = nullptr);
 
   static JAWS_Timer * instance ()
   {
@@ -62,20 +56,17 @@ public:
   void schedule_timer ( long *timer_id
                       , ACE_Time_Value const &delta
                       , JAWS_Event_Completer *completer
-                      , void *act = nullptr
-                      );
+                      , void *act = nullptr);
 
   void schedule_absolute_timer ( long *timer_id
                                , ACE_Time_Value const &tv
                                , JAWS_Event_Completer *completer
-                               , void *act = nullptr
-                               );
+                               , void *act = nullptr);
 
   void schedule_interval_timer ( long *timer_id
                                , ACE_Time_Value const &interval
                                , JAWS_Event_Completer *completer
-                               , void *act = nullptr
-                               );
+                               , void *act = nullptr);
 
   void cancel_timer (long timer_id);
 

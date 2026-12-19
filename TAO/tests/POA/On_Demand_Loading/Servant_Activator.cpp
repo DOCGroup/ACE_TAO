@@ -24,15 +24,14 @@ ServantActivator_i::incarnate (PortableServer::ObjectId const &oid,
   CORBA::String_var s = PortableServer::ObjectId_to_string (oid);
 
   // Activate and return the servant else exception.
-  PortableServer::Servant servant =
+  PortableServer::Servant const servant =
     this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()),
                                            poa);
   if (servant != nullptr)
   {
     return servant;
   }
-  else
-    throw CORBA::OBJECT_NOT_EXIST ();
+  throw CORBA::OBJECT_NOT_EXIST ();
 }
 
 // This is the method invoked when the object is deactivated or the
@@ -49,7 +48,7 @@ ServantActivator_i::etherealize (PortableServer::ObjectId const &oid,
   // with test servant, deactivate it.  Etheralization happens on
   // POA::destroy() and/or Object::deactivate().
 
-  if (remaining_activations == 0)
+  if (!remaining_activations)
   {
     this->servant_manager_.destroy_servant (servant, oid);
   }

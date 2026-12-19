@@ -77,7 +77,7 @@ issue_aio_calls ()
   aiocb1.aio_reqprio = 0;
   aiocb1.aio_sigevent.sigev_notify = SIGEV_SIGNAL;
   aiocb1.aio_sigevent.sigev_signo = SIGRTMIN;
-  aiocb1.aio_sigevent.sigev_value.sival_ptr = (void *) &aiocb1;
+  aiocb1.aio_sigevent.sigev_value.sival_ptr = &aiocb1;
 
   // Fire off the aio write.
   if (aio_read (&aiocb1) == -1)
@@ -95,7 +95,7 @@ issue_aio_calls ()
   aiocb2.aio_reqprio = 0;
   aiocb2.aio_sigevent.sigev_notify = SIGEV_SIGNAL;
   aiocb2.aio_sigevent.sigev_signo = SIGRTMIN;
-  aiocb2.aio_sigevent.sigev_value.sival_ptr = (void *) &aiocb2;
+  aiocb2.aio_sigevent.sigev_value.sival_ptr = &aiocb2;
 
   // Fire off the aio write.
   if (aio_read (&aiocb2) == -1)
@@ -113,7 +113,7 @@ query_aio_completions ()
   size_t number_of_compleions = 0;
   for (number_of_compleions = 0;
        number_of_compleions < 2;
-       number_of_compleions ++)
+       ++number_of_compleions)
     {
       // Wait for <milli_seconds> amount of time.
       // @@ Assigning <milli_seconds> to tv_sec.
@@ -125,7 +125,9 @@ query_aio_completions ()
       siginfo_t sig_info;
 
       // Await the RT completion signal.
-      int const sig_return = sigtimedwait (&completion_signal, &sig_info, &timeout);
+      int const sig_return = sigtimedwait (&completion_signal,
+                                     &sig_info,
+                                     &timeout);
 
       // Error case.
       // If failure is coz of timeout, then return *0* but set
@@ -171,7 +173,7 @@ query_aio_completions ()
         }
 
       // Retrive the aiocb.
-      aiocb* aiocb_ptr = static_cast<aiocb *> (sig_info.si_value.sival_ptr);
+      aiocb *aiocb_ptr = static_cast<aiocb *> (sig_info.si_value.sival_ptr);
 
       // Analyze error and return values. Return values are
       // actually <errno>'s associated with the <aio_> call
@@ -201,15 +203,19 @@ query_aio_completions ()
         }
 
       if (number_of_compleions == 0)
-        // Print the buffer.
-        printf ("Number of bytes transferred : %d\n The buffer : %s\n",
-                nbytes,
-                mb1);
+        {
+          // Print the buffer.
+          printf ("Number of bytes transferred : %d\n The buffer : %s\n",
+                  nbytes,
+                  mb1);
+        }
       else
-        // Print the buffer.
-        printf ("Number of bytes transferred : %d\n The buffer : %s\n",
-                nbytes,
-                mb2);
+        {
+          // Print the buffer.
+          printf ("Number of bytes transferred : %d\n The buffer : %s\n",
+                  nbytes,
+                  mb2);
+        }
     }
   return 0;
 }
@@ -264,7 +270,9 @@ setup_signal_handler (int signal_number)
   reaction.sa_flags &= SA_SIGACTION;
 #endif /* SA_SIGACTION */
   reaction.sa_sigaction = null_handler;     // Null handler.
-  int const sigaction_return = sigaction (SIGRTMIN, &reaction, 0);
+  int const sigaction_return = sigaction (SIGRTMIN,
+                                    &reaction,
+                                    0);
   if (sigaction_return == -1)
     {
       perror ("Error:Proactor couldnt do sigaction for the RT SIGNAL");

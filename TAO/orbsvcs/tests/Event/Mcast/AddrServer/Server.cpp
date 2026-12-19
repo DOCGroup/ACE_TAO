@@ -5,6 +5,7 @@
 #include "TestAddrServer.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_strings.h"
+
 #include <memory>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -20,16 +21,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       char const* address6 = "FF01::ABCD";
       u_short const port = 12345;
 
-      for (int i = 0; argv[i] != nullptr; i++)
+      for (int i = 1; argv[i] != nullptr; ++i)
         {
           if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-o")) == 0)
             {
-              if (argv[i+1] != nullptr)
+              if (argv[i + 1] != nullptr)
                 {
                   ior_file_name = argv[++i];
                 }
             }
-
         }
 
       // Get the POA
@@ -53,15 +53,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior = orb->object_to_string (tmpobj.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_file_name, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file %s for writing IOR: %C\n",
-                           ior_file_name,
-                           ior.in ()),
-                          1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (ior_file_name, "w"), ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file %s for writing IOR: %C\n",
+                             ior_file_name,
+                             ior.in ()),
+                            1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       // run the ORB
       orb->run ();

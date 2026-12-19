@@ -26,7 +26,7 @@ TAO_EndpointPolicy_ORBInitializer::register_policy_factories (
 {
   TAO_ORBInitInfo * const local_info = dynamic_cast <TAO_ORBInitInfo *> (info);
 
-  if (!local_info)
+  if (local_info == nullptr)
   {
     throw CORBA::INTERNAL ();
   }
@@ -43,8 +43,7 @@ TAO_EndpointPolicy_ORBInitializer::register_policy_factories (
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-
-  PortableInterceptor::PolicyFactory_var policy_factory =
+  PortableInterceptor::PolicyFactory_var const policy_factory =
     policy_factory_ptr;
 
   try

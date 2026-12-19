@@ -254,10 +254,10 @@ Supplier_Task::perform_notifications (int notifications)
 #endif
     }
 
-  for (size_t i = 0; i < iterations; i++)
+  for (size_t i = 0; i < iterations; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) notifying reactor on iteration %d\n"),
+                  ACE_TEXT ("(%t) notifying reactor on iteration %B\n"),
                   i));
 
       int result;
@@ -364,11 +364,11 @@ run_test (int disable_notify_pipe,
 
   ACE_Reactor *reactor;
   ACE_NEW_RETURN (reactor,
-                  ACE_Reactor (reactor_impl, 1),    // Delete implementation
+                  ACE_Reactor (reactor_impl, true),    // Delete implementation
                   -1);
 
   // Make sure this stuff gets cleaned up when this function exits.
-  std::unique_ptr<ACE_Reactor> r (reactor);
+  std::unique_ptr<ACE_Reactor> const r (reactor);
 
   // Set the Singleton Reactor.
   ACE_Reactor *orig_reactor = ACE_Reactor::instance (reactor);
@@ -385,9 +385,11 @@ run_test (int disable_notify_pipe,
   ACE_TEST_ASSERT (result != -1);
 
   if (tv.sec () == LONG_TIMEOUT)
-    // Sleep for a while so that the <ACE_Reactor>'s notification
-    // buffers will fill up!
-    ACE_OS::sleep (tv);
+    {
+      // Sleep for a while so that the <ACE_Reactor>'s notification
+      // buffers will fill up!
+      ACE_OS::sleep (tv);
+    }
 
   int shutdown = 0;
 
@@ -395,13 +397,13 @@ run_test (int disable_notify_pipe,
   // <handle_exception> notifications.
   for (int iteration = 1;
        shutdown == 0;
-       iteration++)
+       ++iteration)
     {
       ACE_Time_Value timeout (tv);
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) starting handle_events() on iteration %d")
-                  ACE_TEXT (" with time-out = %d seconds\n"),
+                  ACE_TEXT (" with time-out = %: seconds\n"),
                   iteration,
                   timeout.sec ()));
 
@@ -470,7 +472,7 @@ run_notify_purge_test ()
     Purged_Notify *n2;
 
     ACE_NEW_RETURN (n2, Purged_Notify, -1);
-    std::unique_ptr<Purged_Notify> ap (n2);
+    std::unique_ptr<Purged_Notify> const ap (n2);
 
     // First test:
     // Notify EXCEPT, and purge ALL
@@ -478,7 +480,9 @@ run_notify_purge_test ()
 
     status = r->purge_pending_notifications (std::addressof (n1));
     if (status == -1 && errno == ENOTSUP)
+    {
       return 0;         // Select Reactor w/o ACE_HAS_REACTOR_NOTIFICATION_QUEUE
+    }
     if (status != 1)
       {
         ACE_ERROR ((LM_ERROR,
@@ -568,13 +572,13 @@ run_main (int, ACE_TCHAR *[])
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) running tests with notify pipe enabled")
-              ACE_TEXT (" and time-out = %d seconds\n"),
+              ACE_TEXT (" and time-out = %: seconds\n"),
               timeout.sec ()));
   run_test (0, timeout);
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) running tests with notify pipe disabled")
-              ACE_TEXT (" and time-out = %d seconds\n"),
+              ACE_TEXT (" and time-out = %: seconds\n"),
               timeout.sec ()));
   run_test (1, timeout);
 
@@ -582,7 +586,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) running tests with reactor notification ")
               ACE_TEXT ("pipe enabled\n")
-              ACE_TEXT (" and time-out = %d seconds\n"),
+              ACE_TEXT (" and time-out = %: seconds\n"),
               timeout.sec ()));
   run_test (0, timeout);
 

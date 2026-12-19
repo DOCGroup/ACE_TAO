@@ -58,10 +58,8 @@ CORBA::Object_ptr get_forward(PortableInterceptor::ServerRequestInfo_ptr ri)
   return forward._retn();
 }
 
-
 ForwardCtrlServerInterceptor::ForwardCtrlServerInterceptor ()
-{
-}
+= default;
 
 char * ForwardCtrlServerInterceptor::name ()
 {
@@ -104,7 +102,7 @@ FT::ObjectGroupRefVersion get_ft_group_version(IOP::ServiceContext_var service_c
 
   CORBA::Boolean byte_order;
 
-  if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
+  if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
   {
     throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
   }
@@ -113,7 +111,7 @@ FT::ObjectGroupRefVersion get_ft_group_version(IOP::ServiceContext_var service_c
 
   FT::FTGroupVersionServiceContext fgvsc;
 
-  if ((cdr >> fgvsc) == 0)
+  if (!(cdr >> fgvsc))
   {
     throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
   }
@@ -124,7 +122,7 @@ FT::ObjectGroupRefVersion get_ft_group_version(IOP::ServiceContext_var service_c
 void ForwardCtrlServerInterceptor::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   IOP::ServiceContext_var service_context;
-  FT::ObjectGroupRefVersion version=0;
+  FT::ObjectGroupRefVersion version {};
 
   try
   {
@@ -163,7 +161,7 @@ void ForwardCtrlServerInterceptor::send_reply (PortableInterceptor::ServerReques
       //if (!(cdr << ACE_OutputCDR::from_boolean (TAO_ENCAP_BYTE_ORDER)))
       //ACE_THROW (CORBA::MARSHAL ());
 
-      if ((cdr << forward.in() ) == 0 )
+      if (!(cdr << forward.in ()))
       {
         throw CORBA::MARSHAL ();
       }
@@ -180,13 +178,13 @@ void ForwardCtrlServerInterceptor::send_reply (PortableInterceptor::ServerReques
 
       // Now copy over each byte.
       char* base = mb.data_block ()->base ();
-      for(CORBA::ULong i = 0; i < length; i++)
+      for(CORBA::ULong i {}; i < length; ++i)
         {
           sc.context_data[i] = base[i];
         }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-      ri->add_reply_service_context (sc, 0);
+      ri->add_reply_service_context (sc, false);
 
       ORBSVCS_DEBUG((LM_DEBUG, "reply_service_context added\n"));
     }

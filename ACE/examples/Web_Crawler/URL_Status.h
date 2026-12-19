@@ -38,7 +38,7 @@ public:
     STATUS_INSUFFICIENT_DATA = 399
   };
 
-  URL_Status (STATUS_CODE = STATUS_INSUFFICIENT_DATA);
+  explicit URL_Status (STATUS_CODE = STATUS_INSUFFICIENT_DATA);
   URL_Status (URL_Status const &) = default;
   URL_Status& operator= (URL_Status const &) = default;
 

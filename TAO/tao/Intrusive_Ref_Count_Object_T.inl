@@ -10,7 +10,7 @@ template <typename OBJ, typename ACE_LOCK>
 ACE_INLINE OBJ *
 TAO_Intrusive_Ref_Count_Object<OBJ, ACE_LOCK>::get () const
 {
-  return this->obj_;
+  return this->obj_.get ();
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

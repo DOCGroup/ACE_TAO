@@ -15,6 +15,7 @@
 
 #include "ACEXML/common/CharStream.h"
 #include "ACEXML/common/Encoding.h"
+#include <memory>
 
 /**
  * @class ACEXML_FileCharStream
@@ -79,14 +80,10 @@ public:
    */
   void rewind () override;
 
-  /*
-   * Get the character encoding for the file.
-   */
+  /// Get the character encoding for the file.
   ACEXML_Char const *getEncoding () override;
 
-  /*
-   * Get the systemId for the underlying CharStream
-   */
+  /// Get the systemId for the underlying CharStream
   ACEXML_Char const *getSystemId () override;
 
 private:
@@ -114,15 +111,15 @@ private:
   /// internal accept an already opened file.
   int use_stream_i (FILE* open_file, ACEXML_Char const *name);
 
-  ACEXML_Char*  filename_;
-  ACEXML_Char*  encoding_;
+  std::unique_ptr<ACEXML_Char[]> filename_ {};
+  std::unique_ptr<ACEXML_Char[]> encoding_ {};
   ACE_OFF_T     size_ {};
   FILE*         infile_ {};
-  bool          close_infile_;
-  // This is needed to ensure that we can implement a peek operation on a
-  // UTF-16 encoded file. It is a bit hackish, but there is no other way of
-  // implementing a peek() as the standard I/O FILE* guarantees only one
-  // pushback.
+  bool          close_infile_ {true};
+  /// This is needed to ensure that we can implement a peek operation on a
+  /// UTF-16 encoded file. It is a bit hackish, but there is no other way of
+  /// implementing a peek() as the standard I/O FILE* guarantees only one
+  /// pushback.
   ACEXML_Char   peek_ {};
 };
 

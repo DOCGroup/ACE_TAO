@@ -3,21 +3,10 @@
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 
-
-ClientApp::ClientApp()
-{
-}
-
-
-ClientApp::~ClientApp()
-{
-}
-
-
 int
 ClientApp::run (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   // Parse the command-line args for this application.
   // * Raises -1 if problems are encountered.
@@ -29,7 +18,7 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
       return result;
     }
 
-  CORBA::Object_var obj
+  CORBA::Object_var const obj
     = orb->string_to_object (this->ior_.c_str ());
 
   if (CORBA::is_nil (obj.in ()))
@@ -39,7 +28,7 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  Foo_var const foo = Foo::_narrow(obj.in());
+  Foo_var const foo = Foo::_narrow (obj.in ());
 
   if (CORBA::is_nil (foo.in ()))
     {
@@ -48,17 +37,17 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  for (CORBA::Long i = 1; i <= 100; i++)
+  for (CORBA::Long i = 1; i <= 100; ++i)
     {
       foo->op1 ();
       foo->op2 (i);
-      CORBA::Long value = foo->op3();
+      CORBA::Long const value = foo->op3 ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) ===> Value retrieved from op3() == %d\n",
                   value));
 
-      for (CORBA::Long j = 1; j <= 5; j++)
+      for (CORBA::Long j = 1; j <= 5; ++j)
         {
           foo->op4 (495 + (i * 5) + j);
         }
@@ -92,7 +81,7 @@ ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("i:"));
 
-  int c;
+  int c = 0;
 
   while ((c = get_opts ()) != -1)
     {
@@ -105,6 +94,7 @@ ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
         case '?':
           this->usage_statement ();
           return 1;
+
         default:
           this->usage_statement ();
           return -1;
@@ -115,13 +105,13 @@ ClientApp::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-ClientApp::usage_statement()
+ClientApp::usage_statement () const
 {
   ACE_ERROR ((LM_ERROR,
               "Usage:  %s [options]\n\n"
               "OPTIONS:\n\n"
               "\t[-i <ior>]\n"
               "\t[-?]\n\n",
-              this->exe_name_.c_str()));
+              this->exe_name_.c_str ()));
 }
 

@@ -1,4 +1,5 @@
 #include "ace/Configuration.h"
+#include "ace/Malloc_Base.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_strings.h"
@@ -64,6 +65,12 @@ ACE_Configuration_Section_Key::ACE_Configuration_Section_Key (ACE_Configuration_
     }
 }
 
+ACE_Configuration_Section_Key::ACE_Configuration_Section_Key (ACE_Configuration_Section_Key&& rhs) noexcept
+  : key_ (rhs.key_)
+{
+  rhs.key_ = nullptr;
+}
+
 ACE_Configuration_Section_Key&
 ACE_Configuration_Section_Key::operator= (ACE_Configuration_Section_Key const & rhs)
 {
@@ -80,6 +87,22 @@ ACE_Configuration_Section_Key::operator= (ACE_Configuration_Section_Key const & 
         {
           key_->add_ref ();
         }
+    }
+  return *this;
+}
+
+ACE_Configuration_Section_Key&
+ACE_Configuration_Section_Key::operator= (ACE_Configuration_Section_Key&& rhs) noexcept
+{
+  if (this != std::addressof (rhs))
+    {
+      if (key_)
+        {
+          key_->dec_ref ();
+        }
+
+      key_ = rhs.key_;
+      rhs.key_ = nullptr;
     }
   return *this;
 }
@@ -107,7 +130,7 @@ ACE_Configuration::expand_path (ACE_Configuration_Section_Key const & key,
 {
   // Make a copy of key
   ACE_Configuration_Section_Key current_section = key;
-  std::unique_ptr<ACE_TCHAR[]> pData (path_in.rep ());
+  std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> const pData (path_in.rep ());
   ACE_Tokenizer parser (pData.get ());
   parser.delimiter_replace ('\\', '\0');
   parser.delimiter_replace ('/', '\0');
@@ -208,7 +231,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
       // find that section in the rhs object
       if (nonconst_rhs.open_section (rhsRoot,
                                      sectionName.c_str (),
-                                     0,
+                                     false,
                                      rhsSection) != 0)
         {
           // If the rhs object does not contain the section then we are
@@ -217,7 +240,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
         }
       else if (nonconst_this->open_section (this->root_,
                                             sectionName.c_str (),
-                                            0,
+                                            false,
                                             thisSection) != 0)
         {
           // if there is some error opening the section in this object
@@ -272,7 +295,10 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
                           // we're not equal if we cannot get rhs string
                           rc = false;
                         }
-                      rc = (thisString == rhsString);
+                      else
+                        {
+                          rc = thisString == rhsString;
+                        }
                     }
                   else if (valueType == INTEGER)
                     {
@@ -294,56 +320,50 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
                           // we're not equal if we cannot get rhs int
                           rc = false;
                         }
-                      rc = (thisInt == rhsInt);
+                      else
+                        {
+                          rc = thisInt == rhsInt;
+                        }
                     }
                   else if (valueType == BINARY)
                     {
                       void* thisData {};
-                      void* rhsData {};
                       size_t thisLength {};
-                      size_t rhsLength = 0;
-                      if (nonconst_this->get_binary_value (thisSection,
-                                                           valueName.c_str (),
-                                                           thisData,
-                                                           thisLength) != 0)
+                      int const this_result = nonconst_this->get_binary_value (
+                        thisSection,
+                        valueName.c_str (),
+                        thisData,
+                        thisLength);
+                      std::unique_ptr<char[], ACE_Array_Deleter<char>> const thisDataOwner (
+                        static_cast<char *> (thisData));
+                      if (this_result != 0)
                         {
                           // we're not equal if we cannot get this data
                           rc = false;
                         }
-                      else if (nonconst_rhs.get_binary_value (
-                                 rhsSection,
-                                 valueName.c_str (),
-                                 rhsData,
-                                 rhsLength) != 0)
+                      else
                         {
-                          // we're not equal if we cannot get this data
-                          rc = false;
-                        }
-
-                      rc = (thisLength == rhsLength);
-                      // are the length's the same?
-
-                      if (rc)
-                        {
-                          unsigned char* thisCharData =
-                            (unsigned char*)thisData;
-                          unsigned char* rhsCharData = (unsigned char*)rhsData;
-                          // yes, then check each element
-                          for (size_t count = 0;
-                               (rc) && (count < thisLength);
-                               count++)
+                          void* rhsData {};
+                          size_t rhsLength {};
+                          int const rhs_result = nonconst_rhs.get_binary_value (
+                            rhsSection,
+                            valueName.c_str (),
+                            rhsData,
+                            rhsLength);
+                          std::unique_ptr<char[], ACE_Array_Deleter<char>> const rhsDataOwner (
+                            static_cast<char *> (rhsData));
+                          if (rhs_result != 0)
                             {
-                              rc = (* (thisCharData + count) == * (rhsCharData + count));
+                              // we're not equal if we cannot get rhs data
+                              rc = false;
                             }
-
-#if defined (ACE_HAS_ALLOC_HOOKS)
-                          ACE_Allocator::instance()->free(thisCharData);
-                          ACE_Allocator::instance()->free(rhsCharData);
-#else
-                          delete [] thisCharData;
-                          delete [] rhsCharData;
-#endif /* ACE_HAS_ALLOC_HOOKS */
-                        }// end if the length's match
+                          else
+                            {
+                              rc = thisLength == rhsLength &&
+                                (thisLength == 0 ||
+                                 std::memcmp (thisData, rhsData, thisLength) == 0);
+                            }
+                        }
                     }
                   // We should never have valueTypes of INVALID, therefore
                   // we're not comparing them.  How would we since we have
@@ -390,7 +410,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
       // find the section in this
       if (nonconst_this->open_section (this->root_,
                                        sectionName.c_str (),
-                                       0,
+                                       false,
                                        thisSection) != 0)
         {
           // if there is some error opening the section in this object
@@ -398,7 +418,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
         }
       else if (nonconst_rhs.open_section (rhsRoot,
                                           sectionName.c_str (),
-                                          0,
+                                          false,
                                           rhsSection) != 0)
         {
           // If the rhs object does not contain the section then we
@@ -473,7 +493,7 @@ ACE_Configuration_Win32Registry::open_section (ACE_Configuration_Section_Key con
                                                bool create,
                                                ACE_Configuration_Section_Key& result)
 {
-  if (validate_name (sub_section, 1))
+  if (validate_name (sub_section, true))
     {
       return -1;
     }
@@ -540,7 +560,7 @@ ACE_Configuration_Win32Registry::remove_section (ACE_Configuration_Section_Key c
   if (recursive)
     {
       ACE_Configuration_Section_Key section;
-      if (open_section (key, sub_section, 0, section))
+      if (open_section (key, sub_section, false, section))
         {
           return -1;
         }
@@ -1027,8 +1047,8 @@ ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path,
 {
   HKEY result = nullptr;
   // Make a copy of hKey
-  int errnum;
-  if ((errnum = RegOpenKey (hKey, 0, &result)) != ERROR_SUCCESS)
+  int errnum = RegOpenKey (hKey, nullptr, &result);
+  if (errnum != ERROR_SUCCESS)
     {
       errno = errnum;
       return nullptr;
@@ -1087,22 +1107,19 @@ ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path,
 ///////////////////////////////////////////////////////////////
 
 ACE_Configuration_Value_IntId::ACE_Configuration_Value_IntId ()
-  : type_ (ACE_Configuration::INVALID),
-    length_ (0)
+  : type_ (ACE_Configuration::INVALID)
 {
   this->data_.ptr_ = nullptr;
 }
 
 ACE_Configuration_Value_IntId::ACE_Configuration_Value_IntId (ACE_TCHAR* string)
-  : type_ (ACE_Configuration::STRING),
-    length_ (0)
+  : type_ (ACE_Configuration::STRING)
 {
   this->data_.ptr_ = string;
 }
 
 ACE_Configuration_Value_IntId::ACE_Configuration_Value_IntId (u_int integer)
-  : type_ (ACE_Configuration::INTEGER),
-    length_ (0)
+  : type_ (ACE_Configuration::INTEGER)
 {
   this->data_.int_ = integer;
 }
@@ -1182,11 +1199,7 @@ ACE_Configuration_ExtId::free (ACE_Allocator *alloc)
 
 ///////////////////////////////////////////////////////////////////////
 
-ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId ()
-  : value_hash_map_ (nullptr),
-    section_hash_map_ (nullptr)
-{
-}
+ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId () = default;
 
 ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (VALUE_MAP* value_hash_map, SUBSECTION_MAP* section_hash_map)
   : value_hash_map_ (value_hash_map),
@@ -1194,7 +1207,7 @@ ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (VALUE_MAP* val
 {
 }
 
-ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const& rhs) = default;
+ACE_Configuration_Section_IntId::ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const & rhs) = default;
 
 ACE_Configuration_Section_IntId&
 ACE_Configuration_Section_IntId::operator= (ACE_Configuration_Section_IntId const & rhs)
@@ -1214,23 +1227,19 @@ ACE_Configuration_Section_IntId::free (ACE_Allocator *alloc)
   alloc->free ((void *) (section_hash_map_));
 }
 
-ACE_Configuration_Section_Key_Heap::ACE_Configuration_Section_Key_Heap (const ACE_TCHAR* path)
-  : path_ (nullptr),
-    value_iter_ (nullptr),
-    section_iter_ (nullptr)
+void
+ACE_Configuration_Path_Deleter::operator() (ACE_TCHAR* path) const
 {
-  path_ = ACE_OS::strdup (path);
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  ACE_Allocator::instance ()->free (path);
+#else
+  ACE_OS::free (path);
+#endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
-ACE_Configuration_Section_Key_Heap::~ACE_Configuration_Section_Key_Heap ()
+ACE_Configuration_Section_Key_Heap::ACE_Configuration_Section_Key_Heap (ACE_TCHAR const * path)
+  : path_ (ACE_OS::strdup (path))
 {
-  delete value_iter_;
-  delete section_iter_;
-#if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance()->free (path_);
-#else
-  ACE_OS::free (path_);
-#endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
 ACE_ALLOC_HOOK_DEFINE(ACE_Configuration_Section_Key_Heap)
@@ -1238,9 +1247,6 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Configuration_Section_Key_Heap)
 //////////////////////////////////////////////////////////////////////////////
 
 ACE_Configuration_Heap::ACE_Configuration_Heap ()
-  : allocator_ (nullptr),
-    index_ (nullptr),
-    default_map_size_ (0)
 {
   ACE_Configuration_Section_Key_Heap *temp {};
 
@@ -1254,8 +1260,6 @@ ACE_Configuration_Heap::~ACE_Configuration_Heap ()
     {
       allocator_->sync ();
     }
-
-  delete allocator_;
 }
 
 int
@@ -1271,9 +1275,11 @@ ACE_Configuration_Heap::open (size_t default_map_size)
   // Create the allocator with the appropriate options.
   // The name used for  the lock is the same as one used
   // for the file.
-  ACE_NEW_RETURN (this->allocator_,
+  HEAP_ALLOCATOR* allocator {};
+  ACE_NEW_RETURN (allocator,
                   HEAP_ALLOCATOR (),
                   -1);
+  this->allocator_.reset (allocator);
   return create_index ();
 }
 
@@ -1299,19 +1305,21 @@ ACE_Configuration_Heap::open (ACE_TCHAR const * file_name, void* base_address, s
 
   // Create the allocator with the appropriate options.  The name used
   // for  the lock is the same as one used for the file.
-  ACE_NEW_RETURN (this->allocator_,
+  PERSISTENT_ALLOCATOR* allocator {};
+  ACE_NEW_RETURN (allocator,
                   PERSISTENT_ALLOCATOR (file_name,
                                         file_name,
                                         &options),
                   -1);
+  this->allocator_.reset (allocator);
 
 #if !defined (ACE_LACKS_ACCESS)
   // Now check if the backing store has been created successfully.
   if (ACE_OS::access (file_name, F_OK) != 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("create_index\n")),
-                        -1);
+                            ACE_TEXT ("create_index\n")),
+                           -1);
     }
 #endif /* ACE_LACKS_ACCESS */
 
@@ -1358,7 +1366,7 @@ int
 ACE_Configuration_Heap::create_index_helper (void *buffer)
 {
   ACE_ASSERT (this->allocator_);
-  this->index_ = new (buffer) SECTION_MAP (this->allocator_);
+  this->index_ = new (buffer) SECTION_MAP (this->allocator_.get ());
   return 0;
 }
 
@@ -1374,7 +1382,7 @@ ACE_Configuration_Heap::load_key (ACE_Configuration_Section_Key const & key, ACE
       return -1;
     }
 
-  ACE_TString temp (pKey->path_, nullptr, false);
+  ACE_TString const temp (pKey->path_.get (), nullptr, false);
   name.assign_nocopy (temp);
   return 0;
 }
@@ -1392,18 +1400,18 @@ ACE_Configuration_Heap::add_section (ACE_Configuration_Section_Key const & base,
     }
 
   // Find the base section
-  ACE_Configuration_ExtId ExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const ExtId (section.fast_rep ());
   ACE_Configuration_Section_IntId IntId;
-  if (index_->find (ExtId, IntId, allocator_))
+  if (index_->find (ExtId, IntId, allocator_.get ()))
     {
       return -1;
     }
 
   // See if this section already exists
-  ACE_Configuration_ExtId SubSectionExtId (sub_section);
+  ACE_Configuration_ExtId const SubSectionExtId (sub_section);
   int ignored = 0;
 
-  if (!IntId.section_hash_map_->find (SubSectionExtId, ignored, allocator_))
+  if (!IntId.section_hash_map_->find (SubSectionExtId, ignored, allocator_.get ()))
     {
       // already exists!
       errno = EEXIST;
@@ -1420,10 +1428,11 @@ ACE_Configuration_Heap::add_section (ACE_Configuration_Section_Key const & base,
   section += sub_section;
 
   // Add it to the base section
-  ACE_TCHAR* pers_name = static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (sub_section) + 1) * sizeof (ACE_TCHAR)));
+  ACE_TCHAR* pers_name = static_cast<ACE_TCHAR *> (
+    allocator_->malloc ((ACE_OS::strlen (sub_section) + 1) * sizeof (ACE_TCHAR)));
   ACE_OS::strcpy (pers_name, sub_section);
-  ACE_Configuration_ExtId SSExtId (pers_name);
-  if (IntId.section_hash_map_->bind (SSExtId, ignored, allocator_))
+  ACE_Configuration_ExtId const SSExtId (pers_name);
+  if (IntId.section_hash_map_->bind (SSExtId, ignored, allocator_.get ()))
     {
       allocator_->free (pers_name);
       return -1;
@@ -1486,13 +1495,14 @@ ACE_Configuration_Heap::new_section (ACE_TString const & section, ACE_Configurat
           return -1;
         }
 
-      ACE_Configuration_ExtId name (ptr);
-      ACE_Configuration_Section_IntId entry (static_cast<VALUE_MAP *> (value_hash_map),
-                                             static_cast<SUBSECTION_MAP *> (section_hash_map));
+      ACE_Configuration_ExtId const name (ptr);
+      ACE_Configuration_Section_IntId const entry (
+        static_cast<VALUE_MAP *> (value_hash_map),
+        static_cast<SUBSECTION_MAP *> (section_hash_map));
 
       // Do a normal bind.  This will fail if there's already an
       // entry with the same name.
-      return_value = this->index_->bind (name, entry, this->allocator_);
+      return_value = this->index_->bind (name, entry, this->allocator_.get ());
 
       if (return_value == 1      /* Entry already existed so bind failed. */
           || return_value == -1  /* Unable to bind for other reasons. */)
@@ -1522,7 +1532,7 @@ ACE_Configuration_Heap::value_open_helper (size_t hash_table_size,
                                           void *buffer)
 {
   ACE_ASSERT (this->allocator_);
-  new (buffer) VALUE_MAP (hash_table_size, this->allocator_);
+  new (buffer) VALUE_MAP (hash_table_size, this->allocator_.get ());
   return 0;
 }
 
@@ -1531,7 +1541,7 @@ ACE_Configuration_Heap::section_open_helper (size_t hash_table_size,
                                              void *buffer)
 {
   ACE_ASSERT (this->allocator_);
-  new (buffer) SUBSECTION_MAP (hash_table_size, this->allocator_);
+  new (buffer) SUBSECTION_MAP (hash_table_size, this->allocator_.get ());
   return 0;
 }
 
@@ -1542,12 +1552,14 @@ ACE_Configuration_Heap::open_section (ACE_Configuration_Section_Key const & base
                                       ACE_Configuration_Section_Key& result)
 {
   ACE_ASSERT (this->allocator_);
-  if (validate_name (sub_section, 1))    // 1 == allow_path
-    return -1;
+  if (validate_name (sub_section, true))
+    {
+      return -1;
+    }
 
   result = base;
 
-  for (ACE_TCHAR const* separator = nullptr;
+  for (ACE_TCHAR const * separator {};
        (separator = ACE_OS::strchr (sub_section, ACE_TEXT ('\\'))) != nullptr;
        )
     {
@@ -1589,10 +1601,10 @@ ACE_Configuration_Heap::open_simple_section (ACE_Configuration_Section_Key const
   section += sub_section;
 
   // resolve the section
-  ACE_Configuration_ExtId ExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const ExtId (section.fast_rep ());
   ACE_Configuration_Section_IntId IntId;
 
-  if (index_->find (ExtId, IntId, allocator_))
+  if (index_->find (ExtId, IntId, allocator_.get ()))
     {
       if (!create)
         {
@@ -1629,10 +1641,12 @@ ACE_Configuration_Heap::remove_section (ACE_Configuration_Section_Key const & ke
     }
 
   // Find this key
-  ACE_Configuration_ExtId ParentExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const ParentExtId (section.fast_rep ());
   ACE_Configuration_Section_IntId ParentIntId;
-  if (index_->find (ParentExtId, ParentIntId, allocator_))
-    return -1;// no parent key
+  if (index_->find (ParentExtId, ParentIntId, allocator_.get ()))
+    {
+      return -1;// no parent key
+    }
 
   // Find this subkey
   if (section.length ())
@@ -1641,7 +1655,7 @@ ACE_Configuration_Heap::remove_section (ACE_Configuration_Section_Key const & ke
     }
 
   section += sub_section;
-  ACE_Configuration_ExtId SectionExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const SectionExtId (section.fast_rep ());
   SECTION_HASH::ENTRY* section_entry {};
   SECTION_HASH* hashmap = index_;
   if (hashmap->find (SectionExtId, section_entry))
@@ -1652,7 +1666,7 @@ ACE_Configuration_Heap::remove_section (ACE_Configuration_Section_Key const & ke
   if (recursive)
     {
       ACE_Configuration_Section_Key recursive_section;
-      if (open_section (key, sub_section, 0, recursive_section))
+      if (open_section (key, sub_section, false, recursive_section))
         {
           return -1;
         }
@@ -1678,20 +1692,20 @@ ACE_Configuration_Heap::remove_section (ACE_Configuration_Section_Key const & ke
     }
 
   // Now remove subkey from parent key
-  ACE_Configuration_ExtId SubSExtId (sub_section);
+  ACE_Configuration_ExtId const SubSExtId (sub_section);
   SUBSECTION_HASH::ENTRY* subsection_entry {};
-  if ((static_cast<SUBSECTION_HASH *> (ParentIntId.section_hash_map_))->
+  if (static_cast<SUBSECTION_HASH *> (ParentIntId.section_hash_map_)->
       find (SubSExtId, subsection_entry))
   {
     return -1;
   }
 
-  if (ParentIntId.section_hash_map_->unbind (SubSExtId, allocator_))
+  if (ParentIntId.section_hash_map_->unbind (SubSExtId, allocator_.get ()))
     {
       return -1;
     }
 
-  subsection_entry->ext_id_.free (allocator_);
+  subsection_entry->ext_id_.free (allocator_.get ());
 
   // Remember the pointers so we can free them after we unbind
   ACE_Configuration_ExtId ExtIdToFree (section_entry->ext_id_);
@@ -1708,24 +1722,24 @@ ACE_Configuration_Heap::remove_section (ACE_Configuration_Section_Key const & ke
           return 1;
         }
 
-      value_entry->ext_id_.free (allocator_);
-      value_entry->int_id_.free (allocator_);
+      value_entry->ext_id_.free (allocator_.get ());
+      value_entry->int_id_.free (allocator_.get ());
 
       value_iter.advance ();
     }
 
   // remove it
-  if (index_->unbind (SectionExtId, allocator_))
+  if (index_->unbind (SectionExtId, allocator_.get ()))
     {
       return -1;
     }
 
   value_hash_map->close ();
-  section_entry->int_id_.section_hash_map_->close (allocator_);
+  section_entry->int_id_.section_hash_map_->close (allocator_.get ());
 
   // Free the memory
-  ExtIdToFree.free (allocator_);
-  IntIdToFree.free (allocator_);
+  ExtIdToFree.free (allocator_.get ());
+  IntIdToFree.free (allocator_.get ());
 
   return 0;
 }
@@ -1744,12 +1758,12 @@ ACE_Configuration_Heap::enumerate_values (ACE_Configuration_Section_Key const & 
       return -1;
     }
 
-  name = pKey->path_;
+  name = pKey->path_.get ();
 
   // resolve the section
-  ACE_Configuration_ExtId ExtId (pKey->path_);
+  ACE_Configuration_ExtId const ExtId (pKey->path_.get ());
   ACE_Configuration_Section_IntId IntId;
-  if (index_->find (ExtId, IntId, allocator_))
+  if (index_->find (ExtId, IntId, allocator_.get ()))
     {
       return -1;
     }
@@ -1762,11 +1776,13 @@ ACE_Configuration_Heap::enumerate_values (ACE_Configuration_Section_Key const & 
                               ACE_Hash<ACE_Configuration_ExtId>,
                               ACE_Equal_To<ACE_Configuration_ExtId>,
                               ACE_Null_Mutex>* hash_map = IntId.value_hash_map_;
-      delete pKey->value_iter_;
+      pKey->value_iter_.reset ();
 
-      ACE_NEW_RETURN (pKey->value_iter_,
+      VALUE_HASH::ITERATOR* iterator {};
+      ACE_NEW_RETURN (iterator,
                       VALUE_HASH::ITERATOR (hash_map->begin ()),
                       -1);
+      pKey->value_iter_.reset (iterator);
     }
 
   // Get the next entry
@@ -1793,23 +1809,28 @@ ACE_Configuration_Heap::enumerate_sections (ACE_Configuration_Section_Key const 
   ACE_Configuration_Section_Key_Heap* pKey =
     dynamic_cast<ACE_Configuration_Section_Key_Heap*> (get_internal_key (key));
   if (!pKey)
-    return -1;  // not a heap key!
+    {
+      return -1;  // not a heap key!
+    }
 
   // resolve the section
-  ACE_Configuration_ExtId ExtId (pKey->path_);
+  ACE_Configuration_ExtId const ExtId (pKey->path_.get ());
   ACE_Configuration_Section_IntId IntId;
-  if (index_->find (ExtId, IntId, allocator_))
-    return -1; // unknown section
+  if (index_->find (ExtId, IntId, allocator_.get ()))
+    {
+      return -1; // unknown section
+    }
 
   // Handle iterator resets
   if (index == 0)
     {
-      if (pKey->section_iter_)
-        delete pKey->section_iter_;
+      pKey->section_iter_.reset ();
 
-      ACE_NEW_RETURN (pKey->section_iter_,
+      SUBSECTION_HASH::ITERATOR* iterator {};
+      ACE_NEW_RETURN (iterator,
                       SUBSECTION_HASH::ITERATOR (IntId.section_hash_map_->begin ()),
                       -1);
+      pKey->section_iter_.reset (iterator);
     }
 
   // Get the next entry
@@ -1844,9 +1865,9 @@ ACE_Configuration_Heap::set_string_value (ACE_Configuration_Section_Key const & 
       return -1;
     }
 
-  ACE_Configuration_ExtId section_ext (section.fast_rep ());
+  ACE_Configuration_ExtId const section_ext (section.fast_rep ());
   ACE_Configuration_Section_IntId section_int;
-  if (index_->find (section_ext, section_int, allocator_))
+  if (index_->find (section_ext, section_int, allocator_.get ()))
     {
       return -1;
     }
@@ -1858,10 +1879,10 @@ ACE_Configuration_Heap::set_string_value (ACE_Configuration_Section_Key const & 
     {
       // found item, replace it
       // Free the old value
-      entry->int_id_.free (allocator_);
+      entry->int_id_.free (allocator_.get ());
       // Allocate the new value in this heap
       ACE_TCHAR* pers_value =
- static_cast<ACE_TCHAR *> (allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_value, value.fast_rep ());
       ACE_Configuration_Value_IntId const new_value_int (pers_value);
       entry->int_id_ = new_value_int;
@@ -1870,14 +1891,14 @@ ACE_Configuration_Heap::set_string_value (ACE_Configuration_Section_Key const & 
     {
       // it doesn't exist, bind it
       ACE_TCHAR* pers_name =
- static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_name, t_name);
       ACE_TCHAR* pers_value =
- static_cast<ACE_TCHAR *> (allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((value.length () + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_value, value.fast_rep ());
-      ACE_Configuration_ExtId new_item_name (pers_name);
-      ACE_Configuration_Value_IntId item_value (pers_value);
-      if (section_int.value_hash_map_->bind (new_item_name, item_value, allocator_))
+      ACE_Configuration_ExtId const new_item_name (pers_name);
+      ACE_Configuration_Value_IntId const item_value (pers_value);
+      if (section_int.value_hash_map_->bind (new_item_name, item_value, allocator_.get ()))
         {
           allocator_->free (pers_value);
           allocator_->free (pers_name);
@@ -1909,10 +1930,12 @@ ACE_Configuration_Heap::set_integer_value (ACE_Configuration_Section_Key const &
     }
 
   // Find this section
-  ACE_Configuration_ExtId section_ext (section.fast_rep ());
+  ACE_Configuration_ExtId const section_ext (section.fast_rep ());
   ACE_Configuration_Section_IntId section_int;
-  if (index_->find (section_ext, section_int, allocator_))
-    return -1;  // section does not exist
+  if (index_->find (section_ext, section_int, allocator_.get ()))
+    {
+      return -1;  // section does not exist
+    }
 
   // Get the entry for this item (if it exists)
   VALUE_HASH::ENTRY* entry {};
@@ -1927,11 +1950,11 @@ ACE_Configuration_Heap::set_integer_value (ACE_Configuration_Section_Key const &
     {
       // it doesn't exist, bind it
       ACE_TCHAR* pers_name =
- static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_name, t_name);
-      ACE_Configuration_ExtId item_name_pers (pers_name);
-      ACE_Configuration_Value_IntId item_value (value);
-      if (section_int.value_hash_map_->bind (item_name_pers, item_value, allocator_))
+      ACE_Configuration_ExtId const item_name_pers (pers_name);
+      ACE_Configuration_Value_IntId const item_value (value);
+      if (section_int.value_hash_map_->bind (item_name_pers, item_value, allocator_.get ()))
         {
           allocator_->free (pers_name);
           return -1;
@@ -1963,10 +1986,12 @@ ACE_Configuration_Heap::set_binary_value (ACE_Configuration_Section_Key const & 
     }
 
   // Find this section
-  ACE_Configuration_ExtId section_ext (section.fast_rep ());
+  ACE_Configuration_ExtId const section_ext (section.fast_rep ());
   ACE_Configuration_Section_IntId section_int;
-  if (index_->find (section_ext, section_int, allocator_))
-    return -1;    // section does not exist
+  if (index_->find (section_ext, section_int, allocator_.get ()))
+    {
+      return -1;    // section does not exist
+    }
 
   // Get the entry for this item (if it exists)
   VALUE_HASH::ENTRY* entry {};
@@ -1975,7 +2000,7 @@ ACE_Configuration_Heap::set_binary_value (ACE_Configuration_Section_Key const & 
     {
       // found item, replace it
       // Free the old value
-      entry->int_id_.free (allocator_);
+      entry->int_id_.free (allocator_.get ());
       // Allocate the new value in this heap
       ACE_TCHAR* pers_value = static_cast<ACE_TCHAR *> (allocator_->malloc (length));
       std::memcpy (pers_value, data, length);
@@ -1986,13 +2011,13 @@ ACE_Configuration_Heap::set_binary_value (ACE_Configuration_Section_Key const & 
     {
       // it doesn't exist, bind it
       ACE_TCHAR* pers_name =
- static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (allocator_->malloc ((ACE_OS::strlen (t_name) + 1) * sizeof (ACE_TCHAR)));
       ACE_OS::strcpy (pers_name, t_name);
       ACE_TCHAR* pers_value = static_cast<ACE_TCHAR *> (allocator_->malloc (length));
       std::memcpy (pers_value, data, length);
-      ACE_Configuration_ExtId item_name_pers (pers_name);
-      ACE_Configuration_Value_IntId item_value (pers_value, length);
-      if (section_int.value_hash_map_->bind (item_name_pers, item_value, allocator_))
+      ACE_Configuration_ExtId const item_name_pers (pers_name);
+      ACE_Configuration_Value_IntId const item_value (pers_value, length);
+      if (section_int.value_hash_map_->bind (item_name_pers, item_value, allocator_.get ()))
         {
           allocator_->free (pers_value);
           allocator_->free (pers_name);
@@ -2024,16 +2049,20 @@ ACE_Configuration_Heap::get_string_value (ACE_Configuration_Section_Key const & 
     }
 
   // Find this section
-  ACE_Configuration_ExtId ExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const ExtId (section.fast_rep ());
   ACE_Configuration_Section_IntId IntId;
-  if (index_->find (ExtId, IntId, allocator_))
-    return -1;    // section does not exist
+  if (index_->find (ExtId, IntId, allocator_.get ()))
+    {
+      return -1;    // section does not exist
+    }
 
   // See if it exists first
-  ACE_Configuration_ExtId VExtId (t_name);
+  ACE_Configuration_ExtId const VExtId (t_name);
   ACE_Configuration_Value_IntId VIntId;
-  if (IntId.value_hash_map_->find (VExtId, VIntId, allocator_))
-    return -1;    // unknown value
+  if (IntId.value_hash_map_->find (VExtId, VIntId, allocator_.get ()))
+    {
+      return -1;    // unknown value
+    }
 
   // Check type
   if (VIntId.type_ != ACE_Configuration::STRING)
@@ -2069,19 +2098,19 @@ ACE_Configuration_Heap::get_integer_value (ACE_Configuration_Section_Key const &
     }
 
   // Find this section
-  ACE_Configuration_ExtId ExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const ExtId (section.fast_rep ());
   ACE_Configuration_Section_IntId IntId;
 
-  if (index_->find (ExtId, IntId, allocator_) != 0)
+  if (index_->find (ExtId, IntId, allocator_.get ()) != 0)
     {
       return -1;    // section does not exist
     }
 
   // See if it exists first
-  ACE_Configuration_ExtId VExtId (t_name);
+  ACE_Configuration_ExtId const VExtId (t_name);
   ACE_Configuration_Value_IntId VIntId;
 
-  if (IntId.value_hash_map_->find (VExtId, VIntId, allocator_) != 0)
+  if (IntId.value_hash_map_->find (VExtId, VIntId, allocator_.get ()) != 0)
     {
       return -1;    // unknown value
     }
@@ -2120,16 +2149,20 @@ ACE_Configuration_Heap::get_binary_value (
     }
 
   // Find this section
-  ACE_Configuration_ExtId ExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const ExtId (section.fast_rep ());
   ACE_Configuration_Section_IntId IntId;
-  if (index_->find (ExtId, IntId, allocator_))
-    return -1;    // section does not exist
+  if (index_->find (ExtId, IntId, allocator_.get ()))
+    {
+      return -1;    // section does not exist
+    }
 
-  ACE_Configuration_ExtId VExtId (t_name);
+  ACE_Configuration_ExtId const VExtId (t_name);
   ACE_Configuration_Value_IntId VIntId;
   // See if it exists first
-  if (IntId.value_hash_map_->find (VExtId, VIntId, allocator_))
-    return -1;    // unknown value
+  if (IntId.value_hash_map_->find (VExtId, VIntId, allocator_.get ()))
+    {
+      return -1;    // unknown value
+    }
 
   // Check type
   if (VIntId.type_ != ACE_Configuration::BINARY)
@@ -2169,16 +2202,20 @@ ACE_Configuration_Heap::find_value (ACE_Configuration_Section_Key const & key,
     }
 
   // Find this section
-  ACE_Configuration_ExtId ExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const ExtId (section.fast_rep ());
   ACE_Configuration_Section_IntId IntId;
-  if (index_->find (ExtId, IntId, allocator_))
-    return -1;    // section does not exist
+  if (index_->find (ExtId, IntId, allocator_.get ()))
+    {
+      return -1;    // section does not exist
+    }
 
   // Find it
-  ACE_Configuration_ExtId ValueExtId (t_name);
+  ACE_Configuration_ExtId const ValueExtId (t_name);
   VALUE_HASH::ENTRY* value_entry {};
-  if ((static_cast<VALUE_HASH *> (IntId.value_hash_map_))->find (ValueExtId, value_entry))
-    return -1;  // value does not exist
+  if (static_cast<VALUE_HASH *> (IntId.value_hash_map_)->find (ValueExtId, value_entry))
+    {
+      return -1;  // value does not exist
+    }
 
   type_out = value_entry->int_id_.type_;
   return 0;
@@ -2202,25 +2239,27 @@ ACE_Configuration_Heap::remove_value (ACE_Configuration_Section_Key const & key,
     }
 
   // Find this section
-  ACE_Configuration_ExtId ExtId (section.fast_rep ());
+  ACE_Configuration_ExtId const ExtId (section.fast_rep ());
   ACE_Configuration_Section_IntId IntId;
-  if (index_->find (ExtId, IntId, allocator_))
-    return -1;    // section does not exist
+  if (index_->find (ExtId, IntId, allocator_.get ()))
+    {
+      return -1;    // section does not exist
+    }
 
   // Find it
-  ACE_Configuration_ExtId ValueExtId (t_name);
+  ACE_Configuration_ExtId const ValueExtId (t_name);
   VALUE_HASH::ENTRY* value_entry {};
-  if ((static_cast<VALUE_HASH *> (IntId.value_hash_map_))->find (ValueExtId, value_entry))
+  if (static_cast<VALUE_HASH *> (IntId.value_hash_map_)->find (ValueExtId, value_entry))
     {
       return -1;
     }
 
   // free it
-  value_entry->ext_id_.free (allocator_);
-  value_entry->int_id_.free (allocator_);
+  value_entry->ext_id_.free (allocator_.get ());
+  value_entry->int_id_.free (allocator_.get ());
 
   // Unbind it
-  if (IntId.value_hash_map_->unbind (ValueExtId, allocator_))
+  if (IntId.value_hash_map_->unbind (ValueExtId, allocator_.get ()))
     {
       return -1;
     }

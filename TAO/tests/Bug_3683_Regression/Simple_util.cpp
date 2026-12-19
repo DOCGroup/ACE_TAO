@@ -5,9 +5,9 @@
 #include "tao/IORTable/IORTable.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_fcntl.h"
+#include <memory>
 
 template <class Servant>
 Server<Servant>::Server ()
@@ -19,11 +19,6 @@ Server<Servant>::Server ()
   this->servant_ = tmp;
 }
 
-template <class Servant>
-Server<Servant>::~Server ()
-{
-}
-
 // Parse the command-line arguments and set options.
 template <class Servant> int
 Server<Servant>::parse_args ()
@@ -31,13 +26,13 @@ Server<Servant>::parse_args ()
   ACE_Get_Opt get_opts (this->argc_, this->argv_,
                         ACE_TEXT ("do:i:"), 1, 0,
                         ACE_Get_Opt::REQUIRE_ORDER);
-  int c {};
+  int option {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o':  // output the IOR to a file.
         this->ior_output_file_ = get_opts.opt_arg ();
@@ -57,20 +52,19 @@ Server<Servant>::parse_args ()
 template <class Servant> int
 Server<Servant>::test_for_ins (char const *ior)
 {
-  CORBA::ORB_var orb = this->orb_manager_.orb ();
+  CORBA::ORB_var const orb = this->orb_manager_.orb ();
 
   if (TAO_debug_level > 0)
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("Adding (KEY:IOR) %s:%C\n"),
-                this->ins_,
+                this->ins_.c_str (),
                 ior));
 
   try
     {
-      CORBA::Object_var table_object =
-        orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const table_object = orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var adapter =
+      IORTable::Table_var const adapter =
         IORTable::Table::_narrow (table_object.in ());
       if (CORBA::is_nil (adapter.in ()))
         {
@@ -79,7 +73,7 @@ Server<Servant>::test_for_ins (char const *ior)
                             -1);
         }
 
-      adapter->bind (ACE_TEXT_ALWAYS_CHAR (this->ins_), ior);
+      adapter->bind (ACE_TEXT_ALWAYS_CHAR (this->ins_.c_str ()), ior);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -126,7 +120,7 @@ Server<Servant>::init (char const *servant_name,
   // Make sure that you check for failures here via the try?!
   try
     {
-      CORBA::String_var str  =
+      CORBA::String_var const str =
         this->orb_manager_.activate_under_child_poa (servant_name,
                                                      this->servant_.in ());
 
@@ -134,22 +128,22 @@ Server<Servant>::init (char const *servant_name,
                   ACE_TEXT ("The IOR is: <%C>\n"),
                   str.in ()));
 
-      if (this->ins_ && this->test_for_ins (str.in ()) != 0)
+      if (!this->ins_.empty () && this->test_for_ins (str.in ()) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("test_for_ins (): failed\n")),
                           -1);
 
-      if (this->ior_output_file_)
+      if (!this->ior_output_file_.empty ())
         {
-          FILE *fh = ACE_OS::fopen (this->ior_output_file_, "w");
-          if (fh == nullptr)
+          std::unique_ptr<FILE, int (*) (FILE *)> const file (
+            ACE_OS::fopen (this->ior_output_file_.c_str (), "w"), ACE_OS::fclose);
+          if (!file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Unable to open %s for writing (%p)\n"),
-                               this->ior_output_file_,
+                               this->ior_output_file_.c_str (),
                                ACE_TEXT ("fopen")),
                               -1);
-          ACE_OS::fprintf (fh, "%s", str.in ());
-          ACE_OS::fclose (fh);
+          ACE_OS::fprintf (file.get (), "%s", str.in ());
         }
     }
   catch (CORBA::Exception const &ex)
@@ -173,16 +167,9 @@ Server<Servant>::run ()
   return 0;
 }
 
-template <class ServerInterface>
-Client<ServerInterface>::Client ()
-  : ior_ ("")
-{
-  //no-op
-}
-
 // Reads the Server ior from a file
 template <class ServerInterface> int
-Client<ServerInterface>::read_ior (ACE_TCHAR *filename)
+Client<ServerInterface>::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
@@ -194,8 +181,9 @@ Client<ServerInterface>::read_ior (ACE_TCHAR *filename)
                        ACE_TEXT ("open")),
                       -1);
 
-  ACE_Read_Buffer ior_buffer (f_handle);
-  char *data = ior_buffer.read ();
+  ACE_Read_Buffer ior_buffer (f_handle, true);
+  ACE_Read_Buffer_Unique_Ptr const data (
+    ior_buffer.read (), {ior_buffer.alloc ()});
 
   if (data == nullptr)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -203,10 +191,7 @@ Client<ServerInterface>::read_ior (ACE_TCHAR *filename)
                        ACE_TEXT ("read")),
                       -1);
 
-  this->ior_ = data;
-  ior_buffer.alloc ()->free (data);
-
-  ACE_OS::close (f_handle);
+  this->ior_ = data.get ();
 
   return 0;
 }
@@ -218,14 +203,14 @@ Client<ServerInterface>::parse_args ()
   ACE_Get_Opt get_opts (argc_, argv_,
                         ACE_TEXT ("df:nk:x"), 1, 0,
                         ACE_Get_Opt::REQUIRE_ORDER);
-  int c {};
+  int option {};
   int result {};
 
-  while ((c = get_opts ()) != -1)
-    switch (c)
+  while ((option = get_opts ()) != -1)
+    switch (option)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'k':  // ior provide on command line
         this->ior_ = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
@@ -240,7 +225,7 @@ Client<ServerInterface>::parse_args ()
                             -1);
         break;
       case 'x': // read the flag for shutting down
-        this->do_shutdown_ = 1;
+        this->do_shutdown_ = true;
         break;
       case 'h':  // display help for use of the client.
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -262,7 +247,10 @@ Client<ServerInterface>::parse_args ()
 template <class ServerInterface>
 Client<ServerInterface>::~Client ()
 {
-  this->orb_->destroy ();
+  if (!CORBA::is_nil (this->orb_.in ()))
+    {
+      this->orb_->destroy ();
+    }
 }
 
 template <class ServerInterface> int
@@ -284,9 +272,9 @@ Client<ServerInterface>::init (char const *,
           return -1;
         }
 
-      if (this->ior_.length () != 0)
+      if (!this->ior_.empty ())
         {
-          CORBA::Object_var server_object =
+          CORBA::Object_var const server_object =
             this->orb_->string_to_object (this->ior_.c_str ());
 
           if (CORBA::is_nil (server_object.in ()))
@@ -316,18 +304,11 @@ Client<ServerInterface>::init (char const *,
   return 0;
 }
 
-template <class ServerInterface> int
-Client<ServerInterface>::do_shutdown ()
+template <class ServerInterface> bool
+Client<ServerInterface>::do_shutdown () const
 {
   // Returns the shutdwon flag
   return this->do_shutdown_;
-}
-
-template <class ServerInterface> void
-Client<ServerInterface>::do_shutdown (int flag)
-{
-  // Fills the flag
-  this->do_shutdown_ = flag;
 }
 
 #endif /* SIMPLE_UTIL_C */

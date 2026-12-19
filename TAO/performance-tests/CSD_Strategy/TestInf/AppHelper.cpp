@@ -1,13 +1,15 @@
 #include "AppHelper.h"
+#include <memory>
 
 void
 AppHelper::ref_to_file (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR const *filename)
 {
   CORBA::String_var ior = orb->object_to_string (obj);
 
-  FILE* ior_file = ACE_OS::fopen(filename, "w");
+  std::unique_ptr<FILE, int (*) (FILE *)> ior_file (
+    ACE_OS::fopen (filename, "w"), ACE_OS::fclose);
 
-  if (ior_file == 0)
+  if (!ior_file)
     {
       ACE_ERROR ((LM_ERROR,
                  "(%P|%t) Cannot open output file [%s] to write IOR.",
@@ -15,8 +17,7 @@ AppHelper::ref_to_file (CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_TCHAR con
       throw TestAppException ();
     }
 
-  ACE_OS::fprintf(ior_file, "%s", ior.in());
-  ACE_OS::fclose(ior_file);
+  ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
 }
 
 PortableServer::POA_ptr

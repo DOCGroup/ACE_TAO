@@ -38,8 +38,10 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/CORBA_macros.h"
+#include <cstdlib>
 #include <cstring>
 #include <memory>
+#include <string>
 
 static const char ior_prefix[] = "IOR:";
 
@@ -113,7 +115,6 @@ void CORBA::ORB::InvalidName::_tao_decode (TAO_InputCDR &)
 CORBA::ORB::ORB (TAO_ORB_Core *orb_core)
   : refcount_ (1)
   , orb_core_ (orb_core)
-  , use_omg_ior_format_ (1)
   , timeout_ (nullptr)
 {
 }
@@ -404,7 +405,7 @@ CORBA::TypeCode_ptr
 CORBA::ORB::create_struct_tc (
     char const *id,
     char const *name,
-    CORBA::StructMemberSeq const & members)
+    CORBA::StructMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -423,7 +424,7 @@ CORBA::ORB::create_union_tc (
     char const *id,
     char const *name,
     CORBA::TypeCode_ptr discriminator_type,
-    CORBA::UnionMemberSeq const & members)
+    CORBA::UnionMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -444,7 +445,7 @@ CORBA::TypeCode_ptr
 CORBA::ORB::create_enum_tc (
     char const *id,
     char const *name,
-    CORBA::EnumMemberSeq const & members)
+    CORBA::EnumMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -480,7 +481,7 @@ CORBA::TypeCode_ptr
 CORBA::ORB::create_exception_tc (
     char const *id,
     char const *name,
-    CORBA::StructMemberSeq const & members)
+    CORBA::StructMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -600,7 +601,7 @@ CORBA::ORB::create_value_tc (
     char const *name,
     CORBA::ValueModifier type_modifier,
     CORBA::TypeCode_ptr concrete_base,
-    CORBA::ValueMemberSeq const & members)
+    CORBA::ValueMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -813,14 +814,13 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
   // checked.  We only get here if the table didn't contain an initial
   // reference for the requested Service.
 
-  CORBA::String_var default_init_ref =
+  CORBA::String_var const default_init_ref =
         this->orb_core_->orb_params ()->default_init_ref ();
 
   static char const mcast_prefix[] = "mcast://:::";
 
-  if ((ACE_OS::strncmp (default_init_ref.in (),
-                        mcast_prefix,
-                        sizeof (mcast_prefix) - 1) == 0))
+  if ((std::strncmp (default_init_ref.in (),
+                     mcast_prefix, sizeof (mcast_prefix) - 1) == 0))
     {
       // First, determine if the port was supplied on the command line
       unsigned short port =
@@ -834,7 +834,7 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
 
           if (port_number != nullptr)
             {
-              port = static_cast<unsigned short> (ACE_OS::atoi (port_number));
+              port = static_cast<unsigned short> (std::atoi (port_number));
             }
           else
           {
@@ -957,18 +957,14 @@ CORBA::ORB::resolve_initial_references (char const *name,
   //
   static const char ior_string[] = "IOR";
 
-  CORBA::String_var ior_env_var_name =
-    CORBA::string_alloc (
-      static_cast<CORBA::ULong> (std::strlen (name) + sizeof (ior_string)));
+  std::string ior_env_var_name (name);
+  ior_env_var_name += ior_string;
 
-  ACE_OS::strcpy (ior_env_var_name.inout (), name);
+  char const *service_ior_value = ACE_OS::getenv (ior_env_var_name.c_str ());
 
-  ACE_OS::strcat (ior_env_var_name.inout (), ior_string);
-
-  ACE_CString service_ior = ACE_OS::getenv (ior_env_var_name.in ());
-
-  if (ACE_OS::strcmp (service_ior.c_str (), "") != 0)
+  if (service_ior_value != nullptr && *service_ior_value != '\0')
     {
+      std::string const service_ior (service_ior_value);
       result = this->string_to_object (service_ior.c_str());
 
       return result._retn ();
@@ -1007,14 +1003,13 @@ CORBA::ORB::resolve_initial_references (char const *name,
     {
       return result._retn ();
     }
-  // -----------------------------------------------------------------
 
   throw ::CORBA::ORB::InvalidName ();
 }
 
 #if !defined(CORBA_E_MICRO)
 void
-CORBA::ORB::register_initial_reference (char const * id, CORBA::Object_ptr obj)
+CORBA::ORB::register_initial_reference (char const *id, CORBA::Object_ptr obj)
 {
   if (id == nullptr || std::strlen (id) == 0)
     {
@@ -1035,7 +1030,7 @@ CORBA::ORB::register_initial_reference (char const * id, CORBA::Object_ptr obj)
 }
 
 CORBA::Object_ptr
-CORBA::ORB::unregister_initial_reference (char const * id)
+CORBA::ORB::unregister_initial_reference (char const *id)
 {
   if (id == nullptr || std::strlen (id) == 0)
     {
@@ -1100,7 +1095,7 @@ namespace TAO
 {
   bool
   parse_orb_opt (ACE_Argv_Type_Converter& command_line,
-                 ACE_TCHAR const* orb_opt,
+                 ACE_TCHAR const *orb_opt,
                  ACE_TString& opt_arg)
   {
     if (opt_arg.length () > 0)
@@ -1153,13 +1148,13 @@ namespace TAO
   }
 
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt>
-  find_orb_context (ACE_TString const& orbconfig_string)
+  find_orb_context (ACE_TString const & orbconfig_string)
     {
       ACE_TCHAR const *arg = orbconfig_string.c_str ();
 
       // Need a local repo? Make one which typically should not be as
       // big as the default repository
-      if  (ACE_OS::strcasecmp (arg, ACE_TEXT("LOCAL")) == 0)
+      if (ACE_OS::strcasecmp (arg, ACE_TEXT ("LOCAL")) == 0)
         {
           ACE_Service_Gestalt* gestalt {};
           ACE_NEW_THROW_EX (gestalt,
@@ -1172,15 +1167,17 @@ namespace TAO
           return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> (gestalt);
         }
 
-      if  (ACE_OS::strcasecmp (arg, ACE_TEXT("CURRENT")) == 0)
+      if (ACE_OS::strcasecmp (arg, ACE_TEXT ("CURRENT")) == 0)
         {
-          return ACE_Service_Config::current ();
+          return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
+            ACE_Service_Config::current ()};
         }
 
       // Explicit global case?
-      if  (orbconfig_string.is_empty () || ACE_OS::strcasecmp (arg, ACE_TEXT("GLOBAL")) == 0)
+      if (orbconfig_string.is_empty () || ACE_OS::strcasecmp (arg, ACE_TEXT ("GLOBAL")) == 0)
         {
-          return ACE_Service_Config::global ();
+          return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
+            ACE_Service_Config::global ()};
         }
 
       // Someone else's context?
@@ -1194,7 +1191,10 @@ namespace TAO
           TAO_ORB_Core_Auto_Ptr oc (TAO::ORB_Table::instance ()->find (
             ACE_TEXT_ALWAYS_CHAR(orbid.c_str ())));
           if (oc.get () != nullptr)
-              return oc->configuration ();
+            {
+              return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
+                oc->configuration ()};
+            }
 
           if (TAO_debug_level > 0)
             {
@@ -1214,7 +1214,7 @@ namespace TAO
       // Unknown value
       if (TAO_debug_level > 0)
         {
-            TAOLIB_ERROR ((LM_ERROR,
+          TAOLIB_ERROR ((LM_ERROR,
                         ACE_TEXT ("ERROR: -ORBGestalt unknown value <%s>\n"),
                         orbconfig_string.c_str()));
         }
@@ -1349,7 +1349,9 @@ CORBA::ORB_init (int &argc, ACE_TCHAR *argv[], char const *orbid)
   // Initialize the Service Configurator.  This must occur before the
   // ORBInitializer::pre_init() method is invoked on each registered
   // ORB initializer.
-  int result = TAO::ORB::open_services (oc->configuration (),
+  int result = TAO::ORB::open_services (
+                                        ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> {
+                                          oc->configuration ()},
                                         command_line.get_argc (),
                                         command_line.get_TCHAR_argv ());
 
@@ -1370,7 +1372,7 @@ CORBA::ORB_init (int &argc, ACE_TCHAR *argv[], char const *orbid)
   TAO::ORBInitializer_Registry_Adapter * orbinitializer_registry =
     oc.get ()->orbinitializer_registry ();
 
-  PortableInterceptor::SlotId slotid = 0;
+  PortableInterceptor::SlotId slotid {};
   size_t pre_init_count {};
 
   if (orbinitializer_registry != nullptr)
@@ -1473,7 +1475,7 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       // pair.
 
       // support limited oref ACE_OS::strcmp.
-      (void) ACE_OS::memset (buf, 0, sizeof (buf));
+      (void) std::memset (buf, 0, sizeof (buf));
 
       // Marshal the objref into an encapsulation bytestream.
       (void) cdr.write_octet (TAO_ENCAP_BYTE_ORDER);
@@ -1496,7 +1498,7 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
 
       CORBA::String_var string = cp;
 
-      ACE_OS::strcpy (cp, ior_prefix);
+      std::strcpy (cp, ior_prefix);
       cp += sizeof (ior_prefix) - 1;
 
       for (ACE_Message_Block const *i = cdr.begin (); i != nullptr; i = i->cont ())
@@ -1526,9 +1528,9 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("Nil object reference or TAO_Stub ")
-                          ACE_TEXT ("pointer is zero when converting\n")
-                          ACE_TEXT ("object reference to URL IOR.\n")));
+                        ACE_TEXT ("Nil object reference or TAO_Stub ")
+                        ACE_TEXT ("pointer is zero when converting\n")
+                        ACE_TEXT ("object reference to URL IOR.\n")));
             }
 
           throw ::CORBA::MARSHAL (
@@ -1541,7 +1543,7 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       TAO_MProfile &mp = obj->_stubobj ()->base_profiles ();
 
       // Try the profiles until one returns a string
-      for (CORBA::ULong index = 0; index < mp.profile_count(); ++index)
+      for (CORBA::ULong index {}; index < mp.profile_count(); ++index)
         {
           char * result = mp.get_profile (index)->to_string();
           if (result)
@@ -1553,8 +1555,8 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - Cannot stringify given ")
-                      ACE_TEXT ("object. No or only unknown profiles.\n")));
+                    ACE_TEXT ("TAO (%P|%t) - Cannot stringify given ")
+                    ACE_TEXT ("object. No or only unknown profiles.\n")));
         }
 
       throw ::CORBA::MARSHAL (
@@ -1591,7 +1593,7 @@ CORBA::ORB::string_to_object (char const *str)
       return ior_parser->parse_string (str, this);
     }
 
-  if (ACE_OS::strncmp (str, ior_prefix, sizeof ior_prefix - 1) == 0)
+  if (std::strncmp (str, ior_prefix, sizeof ior_prefix - 1) == 0)
     {
       return this->ior_string_to_object (str + sizeof ior_prefix - 1);
     }
@@ -1621,7 +1623,7 @@ CORBA::ORB::id ()
 
 #if !defined(CORBA_E_MICRO)
 CORBA::Policy_ptr
-CORBA::ORB::create_policy (CORBA::PolicyType type, CORBA::Any const& val)
+CORBA::ORB::create_policy (CORBA::PolicyType type, CORBA::Any const &val)
 {
   this->check_shutdown ();
 
@@ -1695,9 +1697,9 @@ CORBA::ORB::ior_string_to_object (char const *str)
     }
 
     if (tmp [0] && !ACE_OS::ace_isspace (tmp [0]))
-    {
-      throw ::CORBA::BAD_PARAM ();
-    }
+      {
+        throw ::CORBA::BAD_PARAM ();
+      }
 
   // Create deencapsulation stream ... then unmarshal objref from that
   // stream.
@@ -1720,7 +1722,7 @@ CORBA::ORB::ior_string_to_object (char const *str)
 
 // Convert an URL style IOR in an object
 CORBA::Object_ptr
-CORBA::ORB::url_ior_string_to_object (char const* str)
+CORBA::ORB::url_ior_string_to_object (char const *str)
 {
   TAO_MProfile mprofile;
   // It is safe to declare this on the stack since the contents of
@@ -1741,7 +1743,7 @@ CORBA::ORB::url_ior_string_to_object (char const* str)
     }
 
   // Now make the TAO_Stub.
-  TAO_Stub *data = this->orb_core_->create_stub ((char *) nullptr, mprofile);
+  TAO_Stub *data = this->orb_core_->create_stub (nullptr, mprofile);
 
   TAO_Stub_Auto_Ptr safe_objdata (data);
 

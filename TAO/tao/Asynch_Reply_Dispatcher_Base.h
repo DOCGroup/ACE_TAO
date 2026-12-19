@@ -11,6 +11,9 @@
 
 #include "tao/Reply_Dispatcher.h"
 #include "tao/CDR.h"
+#include "tao/Transport.h"
+
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -28,7 +31,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Pluggable_Reply_Params;
 class TAO_ORB_Core;
-class TAO_Transport;
 /**
  * @class TAO_Asynch_Reply_Dispatcher_Base
  *
@@ -95,11 +97,11 @@ protected:
   TAO_InputCDR reply_cdr_;
 
   /// This invocation is using this transport, may change...
-  TAO_Transport *transport_;
+  TAO_Transport_Auto_Ptr transport_ {};
 
 private:
   /// Lock to protect @c is_reply_dispatched_ flag.
-  ACE_Lock *lock_;
+  std::unique_ptr<ACE_Lock> lock_ {};
 
   /// Has the reply been dispatched?
   bool is_reply_dispatched_ {};

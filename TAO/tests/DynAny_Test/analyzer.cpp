@@ -45,10 +45,9 @@
 
 DynAnyAnalyzer::DynAnyAnalyzer (CORBA::ORB_ptr orb,
                                 DynamicAny::DynAnyFactory_ptr dynany_factory,
-                                int debug)
+                                bool debug)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     dynany_factory_ (DynamicAny::DynAnyFactory::_duplicate (dynany_factory)),
-    level_ (0),
     debug_ (debug)
 {
 }
@@ -62,10 +61,6 @@ void DynAnyAnalyzer::tab (int t)
           ACE_DEBUG ((LM_DEBUG, "\t"));
         }
     }
-}
-
-DynAnyAnalyzer::~DynAnyAnalyzer ()
-{
 }
 
 void DynAnyAnalyzer::resetTab ()
@@ -106,7 +101,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
         if (da->seek (0) )
           {
-            level_++;
+            ++level_;
 
             do
               {
@@ -131,7 +126,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
               } while (da->next ());
 
-            level_--;
+            --level_;
           }
       }
       break; // end tk_struct
@@ -147,7 +142,6 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
             DynamicAny::DynSequence_var ds =
               DynamicAny::DynSequence::_narrow (da);
 
-            int i = 0;
             tab(level_);
 
             if (debug_)
@@ -158,7 +152,8 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
             if (ds->seek (0UL))
               {
-                level_++;
+                int i = 0;
+                ++level_;
 
                 do
                   {
@@ -177,10 +172,10 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
                         analyze (cc.in ());
                       }
 
-                    i++;
+                    ++i;
                   } while (da->next ());
 
-                level_--;
+                --level_;
               }
           }
       }
@@ -196,7 +191,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
                         "ARRAY\n"));
           }
 
-        level_++;
+        ++level_;
 
         CORBA::ULong const len =
           dup->length ();
@@ -219,7 +214,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
             da->next ();
           }
-        level_--;
+        --level_;
       }
       break;
 
@@ -302,12 +297,12 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
         if (debug_)
           {
-            CORBA::TCKind const kind =
+            CORBA::TCKind const value_typecode_kind =
               da->get_typecode ()->kind ();
 
             ACE_DEBUG ((LM_DEBUG,
                         "  Value (TypeCode) = %d\n",
-                        static_cast<int> (kind)));
+                        static_cast<int> (value_typecode_kind)));
           }
       }
       break;
@@ -318,12 +313,12 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
         if (debug_)
           {
-            CORBA::TCKind const kind =
+            CORBA::TCKind const unhandled_typecode_kind =
               tc->kind ();
 
             ACE_DEBUG ((LM_DEBUG,
                         "  unhandled typecode = %d\n",
-                        static_cast<int> (kind)));
+                        static_cast<int> (unhandled_typecode_kind)));
           }
       }
       break;

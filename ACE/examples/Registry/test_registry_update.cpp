@@ -81,7 +81,10 @@ update_counter (HKEY predefined,
                                                     predefined);
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Predefined_Naming_Contexts::connect failed"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Predefined_Naming_Contexts::connect failed"),
+                        -1);
     }
 
   // Find application context name
@@ -89,13 +92,18 @@ update_counter (HKEY predefined,
                                            application_context);
 
   if (result != 0)
-    // Failed to find: create a new context
-    result = parent_context.bind_new_context (application_context_name,
-                                              application_context);
+    {
+      // Failed to find: create a new context
+      result = parent_context.bind_new_context (application_context_name,
+                                                application_context);
+    }
 
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve_context failed"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Registry::Naming_Contexts::bind/resolve_context failed"),
+                        -1);
     }
 
   // Counter
@@ -119,7 +127,7 @@ update_counter (HKEY predefined,
     // Counter was found
     {
       // increment counter
-      counter++;
+      ++counter;
       // Update
       result = application_context.rebind (counter_name,
                                            object);
@@ -127,7 +135,10 @@ update_counter (HKEY predefined,
 
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve failed"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "ACE_Registry::Naming_Contexts::bind/resolve failed"),
+                        -1);
     }
   else
     {
@@ -154,12 +165,17 @@ setup_names ()
 
   ACE_Registry::Name_Component component;
 
-  component.id_ = ACE_TEXT ("Software"),         ::application_context_name.insert (component);
-  component.id_ = ACE_TEXT ("AcmeSoft"),         ::application_context_name.insert (component);
-  component.id_ = ACE_TEXT ("AcmeApplication"),  ::application_context_name.insert (component);
-  component.id_ = ACE_TEXT ("1.0"),              ::application_context_name.insert (component);
+  component.id_ = ACE_TEXT ("Software");
+  ::application_context_name.insert (component);
+  component.id_ = ACE_TEXT ("AcmeSoft");
+  ::application_context_name.insert (component);
+  component.id_ = ACE_TEXT ("AcmeApplication");
+  ::application_context_name.insert (component);
+  component.id_ = ACE_TEXT ("1.0");
+  ::application_context_name.insert (component);
 
-  component.id_ = ACE_TEXT ("Instance Counter"), ::counter_name.insert (component);
+  component.id_ = ACE_TEXT ("Instance Counter");
+  ::counter_name.insert (component);
 }
 #else /* !ACE_WIN32 || ACE_LACKS_WIN32_REGISTRY */
 int

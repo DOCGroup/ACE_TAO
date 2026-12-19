@@ -1,7 +1,9 @@
 #include "ClientInterceptor.h"
 #include "tao/OctetSeqC.h"
 #include "tao/PI/ClientRequestInfo.h"
+
 #include <iostream>
+#include <utility>
 
 constexpr CORBA::ULong service_ctx_id = 0xdeed;
 
@@ -20,10 +22,6 @@ ClientInterceptor (IOP::CodecFactory_var cf)
 
   // Obtain the CDR encapsulation Codec.
   this->codec = cf->create_codec (encoding);
-}
-
-ClientInterceptor::~ClientInterceptor ()
-{
 }
 
 char *
@@ -61,7 +59,8 @@ ClientInterceptor::send_request (
   CORBA::Any gid_as_any;
   gid_as_any <<= gid;
 
-  sc.context_data = *codec->encode(gid_as_any);
+  CORBA::OctetSeq_var encoded {this->codec->encode (gid_as_any)};
+  sc.context_data = std::move (encoded.inout ());
 
   // Add this context to the service context list.
   ri->add_request_service_context (sc, false);

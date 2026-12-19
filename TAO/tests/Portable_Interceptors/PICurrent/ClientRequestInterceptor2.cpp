@@ -1,8 +1,8 @@
 #include "ClientRequestInterceptor2.h"
-#include <cstring>
 #include "tao/CORBA_String.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 ClientRequestInterceptor2::ClientRequestInterceptor2 (
   PortableInterceptor::SlotId id)
@@ -27,7 +27,9 @@ ClientRequestInterceptor2::send_request (PortableInterceptor::ClientRequestInfo_
   CORBA::String_var op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_you") != 0)
+  {
     return; // Don't mess with PICurrent if not invoking test method.
+  }
 
   try
     {

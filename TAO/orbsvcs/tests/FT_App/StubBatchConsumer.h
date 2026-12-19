@@ -60,30 +60,28 @@ public:
   void fini ();
 
 public:
-    ////////////////
-    // CORBA methods
+  /// @name CORBA methods
+  /// @{
 
-    void push_structured_events (
-        const CosNotification::EventBatch & notifications) override;
+  void push_structured_events (
+    CosNotification::EventBatch const &notifications) override;
 
   void disconnect_sequence_push_consumer () override;
 
-   void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed) override;
+  void offer_change (
+    CosNotification::EventTypeSeq const &added,
+    CosNotification::EventTypeSeq const &removed) override;
+  /// @}
 
-  ////////////////////
-  // Forbidden methods
 private:
-  StubBatchConsumer (const StubBatchConsumer & rhs);
-  StubBatchConsumer & operator = (const StubBatchConsumer & rhs);
+  /// @name Disabled operations
+  /// @{
+  StubBatchConsumer (StubBatchConsumer const & rhs);
+  StubBatchConsumer & operator = (StubBatchConsumer const & rhs);
+  /// @}
 
-  /////////////////////////
-  // Implementation methods
-private:
-  ///////////////
-  // Data Members
-private:
+  /// @name Data members
+  /// @{
   /**
    * The orb
    */
@@ -118,6 +116,7 @@ private:
    * consumer id assigned by the notifier
    */
   ::FT::FaultNotifier::ConsumerId consumer_id_;
+  /// @}
 };
 
 #include /**/ <ace/post.h>

@@ -14,23 +14,12 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_fcntl.h"
 
-Supplier::Supplier ()
-  : ior_ (0),
-    use_naming_service_ (1),
-    notifier_ (),
-    f_ptr_ (0),
-    loop_count_ (10),
-    period_value_ (1)
-{
-}
-
 Supplier::~Supplier ()
 {
-  // Release the memory allocated for ior_.
-  ACE_OS::free (this->ior_);
-
-  // Close the stream.
-  ACE_OS::fclose (f_ptr_);
+  if (this->timer_id_ != -1)
+  {
+    this->reactor_used ()->cancel_timer (this->timer_id_);
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "Market Status Supplier daemon exiting!\n"));
@@ -38,7 +27,7 @@ Supplier::~Supplier ()
 
 // Reads the Server factory IOR from a file.
 int
-Supplier::read_ior (ACE_TCHAR *filename)
+Supplier::read_ior (ACE_TCHAR const *filename)
 {
   // Open the file for reading.
   ACE_HANDLE f_handle = ACE_OS::open (filename, 0);
@@ -51,8 +40,9 @@ Supplier::read_ior (ACE_TCHAR *filename)
                           -1);
     }
 
-  ACE_Read_Buffer ior_buffer (f_handle);
-  char *data = ior_buffer.read ();
+  ACE_Read_Buffer ior_buffer (f_handle, true);
+  ACE_Read_Buffer_Unique_Ptr data (
+    ior_buffer.read (), {ior_buffer.alloc ()});
 
   if (data == nullptr)
     {
@@ -61,10 +51,7 @@ Supplier::read_ior (ACE_TCHAR *filename)
                         -1);
     }
 
-  this->ior_ = ACE_OS::strdup (ACE_TEXT_CHAR_TO_TCHAR(data));
-  ior_buffer.alloc ()->free (data);
-
-  ACE_OS::close (f_handle);
+  this->ior_ = ACE_TEXT_CHAR_TO_TCHAR (data.get ());
 
   return 0;
 }
@@ -73,67 +60,69 @@ Supplier::read_ior (ACE_TCHAR *filename)
 int
 Supplier::parse_args ()
 {
-  ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("dn:f:i:xk:xs"));
+  ACE_Get_Opt get_opts (this->argc_, this->argv_.get (), ACE_TEXT("dn:f:i:xk:xs"));
 
   int c;
   int result;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'd':  // Debug flag
-        TAO_debug_level++; //****
-        break;
+    {
+      switch (c)
+        {
+        case 'd':  // Debug flag
+          ++TAO_debug_level; //****
+          break;
 
-      case 'n':  // Period_value: time between two successive stockfeeds.
-        this->period_value_ = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
+        case 'n':  // Period_value: time between two successive stockfeeds.
+          this->period_value_ = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
 
-      case 'i':  // Stock market information is got from a file.
-        result = this->read_file (get_opts.opt_arg ());
-        if (result < 0)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read stock information from %s : %p\n",
-                               get_opts.opt_arg ()),
-                              -1);
-          }
-        break;
+        case 'i':  // Stock market information is got from a file.
+          result = this->read_file (get_opts.opt_arg ());
+          if (result < 0)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to read stock information from %s : %p\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
+          break;
 
-      case 'k':  // Ior provide on command line
-        this->ior_ = ACE_OS::strdup (get_opts.opt_arg ());
-        break;
+        case 'k':  // Ior provide on command line
+          this->ior_ = get_opts.opt_arg ();
+          break;
 
-      case 'f': // Read the IOR from the file.
-        result = this->read_ior (get_opts.opt_arg ());
-        if (result < 0)
-          {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to read ior from %s : %p\n",
-                               get_opts.opt_arg ()),
-                              -1);
-          }
-        break;
+        case 'f': // Read the IOR from the file.
+          result = this->read_ior (get_opts.opt_arg ());
+          if (result < 0)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "Unable to read ior from %s : %p\n",
+                                 get_opts.opt_arg ()),
+                                -1);
+            }
+          break;
 
-      case 's': // Don't use the naming service
-        this->use_naming_service_ = 0;
-        break;
+        case 's': // Don't use the naming service
+          this->use_naming_service_ = false;
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s"
-                           " [-d]"
-                           " [-n period]"
-                           " [-f ior-file]"
-                           " [-i input_filename]"
-                           " [-k ior]"
-                           " [-x]"
-                           " [-s]"
-                           "\n",
-                           this->argv_ [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s"
+                             " [-d]"
+                             " [-n period]"
+                             " [-f ior-file]"
+                             " [-i input_filename]"
+                             " [-k ior]"
+                             " [-x]"
+                             " [-s]"
+                             "\n",
+                             this->argv_ [0]),
+                            -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -168,8 +157,6 @@ Supplier::send_market_status (char const *stock_name, long value)
 int
 Supplier::run ()
 {
-  long timer_id = 0;
-
   ACE_DEBUG ((LM_DEBUG,
               "Market Status Supplier Daemon is running...\n"));
 
@@ -177,11 +164,12 @@ Supplier::run ()
   ACE_Time_Value period (period_value_);
 
   // "Your time starts now!" ;) the timer is scheduled to begin work.
-  timer_id = reactor_used ()->schedule_timer (supplier_timer_handler_,
-                                              "Periodic stockfeed",
-                                              period,
-                                              period);
-  if (timer_id == -1)
+  this->timer_id_ = this->reactor_used ()->schedule_timer (
+    this->supplier_timer_handler_.get (),
+    "Periodic stockfeed",
+    period,
+    period);
+  if (this->timer_id_ == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
@@ -239,12 +227,18 @@ int
 Supplier::init (int argc, ACE_TCHAR **argv)
 {
   this->argc_ = argc;
-  this->argv_ = argv;
+  ACE_TCHAR **argv_copy {};
+  ACE_NEW_RETURN (argv_copy, ACE_TCHAR *[argc], -1);
+  this->argv_.reset (argv_copy);
+  for (int i = 0; i < argc; ++i)
+        {
+      this->argv_[i] = argv[i];
+        }
 
   try
     {
       // Retrieve the ORB.
-      this->orb_ = CORBA::ORB_init (this->argc_, this->argv_);
+      this->orb_ = CORBA::ORB_init (this->argc_, this->argv_.get ());
 
       // Parse command line and verify parameters.
       if (this->parse_args () == -1)
@@ -253,18 +247,20 @@ Supplier::init (int argc, ACE_TCHAR **argv)
       }
 
       // Create the Timer_Handler.
-      ACE_NEW_RETURN (supplier_timer_handler_,
+      Supplier_Timer_Handler *timer_handler {};
+      ACE_NEW_RETURN (timer_handler,
                       Supplier_Timer_Handler (this,
                                               this->reactor_used (),
-                                              this->f_ptr_),
+                                              this->f_ptr_.get ()),
                       -1);
+      this->supplier_timer_handler_.reset (timer_handler);
 
       if (this->use_naming_service_)
       {
         return via_naming_service ();
       }
 
-      if (this->ior_ == 0)
+      if (this->ior_.empty ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%s: no ior specified\n",
@@ -272,13 +268,13 @@ Supplier::init (int argc, ACE_TCHAR **argv)
                             -1);
         }
       CORBA::Object_var notifier_object =
-        this->orb_->string_to_object (this->ior_);
+        this->orb_->string_to_object (this->ior_.c_str ());
 
       if (CORBA::is_nil (notifier_object.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "invalid ior <%s>\n",
-                             this->ior_),
+                             this->ior_.c_str ()),
                             -1);
         }
       // The downcasting from CORBA::Object_var to Notifier_var is
@@ -307,19 +303,21 @@ Supplier::reactor_used () const
 
 // The stock market information is read from a file.
 int
-Supplier::read_file (ACE_TCHAR *filename)
+Supplier::read_file (ACE_TCHAR const *filename)
 {
-  f_ptr_ = ACE_OS::fopen (filename, "r");
+  this->f_ptr_.reset (ACE_OS::fopen (filename, "r"));
 
   ACE_DEBUG ((LM_DEBUG,
               "filename = %s\n",
               filename));
 
   // the stock values are to be read from a file.
-  if (f_ptr_ == 0)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "Unable to open %s for writing: %p\n",
-                       filename),
-                      -1);
+  if (!this->f_ptr_)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "Unable to open %s for writing: %p\n",
+                         filename, ACE_TEXT ("fopen")),
+                        -1);
+    }
   return 0;
 }

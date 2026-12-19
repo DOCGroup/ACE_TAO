@@ -11,9 +11,8 @@
 #include "orbsvcs/Sched/Reconfig_Sched_Utils.h"
 
 #include "orbsvcs/Time_Utilities.h"
+
 #include <memory>
-
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -60,14 +59,6 @@ TAO_RT_Info_Ex::TAO_RT_Info_Ex (RtecScheduler::RT_Info const &info)
   this->volatile_token = info.volatile_token;
 }
 
-
-TAO_RT_Info_Ex::~TAO_RT_Info_Ex ()
-{
-}
-
-
-// Assignment operator with an RT_Info on the RHS.
-
 void
 TAO_RT_Info_Ex::operator = (RtecScheduler::RT_Info const &info)
 {
@@ -109,8 +100,7 @@ TAO_RT_Info_Ex::reset (u_long reset_flags)
       ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
                            volatile_token);
 
-  //ORBSVCS_DEBUG((LM_DEBUG, "Removing Entries for RT_Info: %d, entry_ptr: %x\n", handle, entry_ptr));
-  if (entry_ptr)
+  if (entry_ptr != nullptr)
     {
       entry_ptr->remove_tuples (reset_flags);
     }
@@ -126,7 +116,7 @@ TAO_RT_Info_Ex::enabled_state (RtecScheduler::RT_Info_Enabled_Type_t enabled_in)
   TAO_Reconfig_Scheduler_Entry * entry_ptr =
       ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
                            volatile_token);
-  if (entry_ptr)
+  if (entry_ptr != nullptr)
     {
       this->enabled = enabled_in;
       entry_ptr->enabled_state (enabled_in);
@@ -138,35 +128,20 @@ TAO_RT_Info_Ex::enabled_state (RtecScheduler::RT_Info_Enabled_Type_t enabled_in)
 }
 
 RtecScheduler::RT_Info_Enabled_Type_t
-TAO_RT_Info_Ex::enabled_state ()
+TAO_RT_Info_Ex::enabled_state () const
 {
   return this->enabled;
 }
 
-
-//////////////////////////////
-// struct TAO_RT_Info_Tuple //
-//////////////////////////////
-
-TAO_RT_Info_Tuple::TAO_RT_Info_Tuple ()
-  : rate_index (0)
-{
-}
-
-
-// Constructor from an RT_Info.
-// (Also serves as a copy constructor)
+/// Constructor from an RT_Info.
+/// (Also serves as a copy constructor)
 
 TAO_RT_Info_Tuple::TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &info)
-  : TAO_RT_Info_Ex (info),
-    rate_index (0)
+  : TAO_RT_Info_Ex (info)
 {
 }
 
 TAO_RT_Info_Tuple::~TAO_RT_Info_Tuple () = default;
-
-
-// Assignment operator with an RT_Info on the RHS.
 
 void
 TAO_RT_Info_Tuple::operator = (RtecScheduler::RT_Info const &info)
@@ -177,32 +152,15 @@ TAO_RT_Info_Tuple::operator = (RtecScheduler::RT_Info const &info)
 /// Less-than comparison operator: orders tuples by ascending rate (descending period).
 
 bool
-TAO_RT_Info_Tuple::operator < (TAO_RT_Info_Tuple const &t)
+TAO_RT_Info_Tuple::operator < (TAO_RT_Info_Tuple const &t) const
 {
-  return (this->period > t.period) ? true : false;
+  return this->period > t.period;
 }
 
 TAO_Reconfig_Scheduler_Entry::
 TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info)
   : actual_rt_info_ (std::addressof (rt_info)),
-    fwd_dfs_status_ (NOT_VISITED),
-    rev_dfs_status_ (NOT_VISITED),
-    fwd_discovered_ (-1),
-    rev_discovered_ (-1),
-    fwd_finished_ (-1),
-    rev_finished_ (-1),
-    is_thread_delineator_ (0),
-    has_unresolved_remote_dependencies_ (0),
-    has_unresolved_local_dependencies_ (0),
-    aggregate_exec_time_ (0),
-    orig_tuple_period_sum_ (0),
-    prop_tuple_period_sum_ (0),
-    orig_tuple_count_ (0),
-    prop_tuple_count_ (0),
-    current_admitted_tuple_ (0),
     enabled_ (rt_info.enabled)
-  //    effective_exec_multiplier_ (0),  //WSOA merge commented out
-  //  effective_period_ (0)              //WSOA merge commented out
 {
   // Store the RT_Info fields.
   this->orig_rt_info_data (*actual_rt_info_);
@@ -539,11 +497,10 @@ rev_dfs_status (TAO_Reconfig_Scheduler_Entry::DFS_Status ds)
   this->rev_dfs_status_ = ds;
 }
 
+/// Accessor for flag indicating whether node is a thread
+/// delineator.
 
-// Accessor for flag indicating whether node is a thread
-// delineator.
-
-int
+bool
 TAO_Reconfig_Scheduler_Entry::is_thread_delineator () const
 {
   return this->is_thread_delineator_;
@@ -553,16 +510,15 @@ TAO_Reconfig_Scheduler_Entry::is_thread_delineator () const
 /// delineator.
 
 void
-TAO_Reconfig_Scheduler_Entry::is_thread_delineator (int i)
+TAO_Reconfig_Scheduler_Entry::is_thread_delineator (bool value)
 {
-  this->is_thread_delineator_ = i;
+  this->is_thread_delineator_ = value;
 }
 
+/// Accessor for flag indicating whether node has unresolved remote
+/// dependencies.
 
-// Accessor for flag indicating whether node has unresolved remote
-// dependencies.
-
-int
+bool
 TAO_Reconfig_Scheduler_Entry::
 has_unresolved_remote_dependencies () const
 {
@@ -573,16 +529,15 @@ has_unresolved_remote_dependencies () const
 /// dependencies.
 
 void
-TAO_Reconfig_Scheduler_Entry::has_unresolved_remote_dependencies (int i)
+TAO_Reconfig_Scheduler_Entry::has_unresolved_remote_dependencies (bool value)
 {
-  this->has_unresolved_remote_dependencies_ = i;
+  this->has_unresolved_remote_dependencies_ = value;
 }
 
+/// Accessor for flag indicating whether node has unresolved local
+/// dependencies.
 
-// Accessor for flag indicating whether node has unresolved local
-// dependencies.
-
-int
+bool
 TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies () const
 {
   return this->has_unresolved_local_dependencies_;
@@ -592,9 +547,9 @@ TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies () const
 /// dependencies.
 
 void
-TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies (int i)
+TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies (bool value)
 {
-  this->has_unresolved_local_dependencies_ = i;
+  this->has_unresolved_local_dependencies_ = value;
 }
 
 /* WSOA merge - commented out
@@ -637,17 +592,8 @@ effective_exec_multiplier (CORBA::Long l)
 
 TAO_Reconfig_Sched_Entry_Visitor::~TAO_Reconfig_Sched_Entry_Visitor () = default;
 
-///////////////////////////
-// TAO_RSE_Reset_Visitor //
-///////////////////////////
-
-TAO_RSE_Reset_Visitor::TAO_RSE_Reset_Visitor ()
-{
-}
-
-
-// Resets the fields in the entry to pre-DFS traversal states.
-// Returns 0 on success and -1 on error.
+/// Resets the fields in the entry to pre-DFS traversal states.
+/// Returns 0 on success and -1 on error.
 
 int
 TAO_RSE_Reset_Visitor::visit (TAO_Reconfig_Scheduler_Entry &rse)
@@ -660,7 +606,7 @@ TAO_RSE_Reset_Visitor::visit (TAO_Reconfig_Scheduler_Entry &rse)
 
   if (rse.actual_rt_info ()->enabled != RtecScheduler::RT_INFO_NON_VOLATILE)
   {
-     rse.is_thread_delineator (1);
+     rse.is_thread_delineator (true);
 
      // Only reset the period for entries that are not root nodes.  Added by BRM.
      if (rse.actual_rt_info ()->threads == 0)
@@ -678,8 +624,8 @@ TAO_RSE_Reset_Visitor::visit (TAO_Reconfig_Scheduler_Entry &rse)
   rse.rev_discovered (-1);
   rse.fwd_finished (-1);
   rse.rev_finished (-1);
-  rse.has_unresolved_remote_dependencies (0);
-  rse.has_unresolved_local_dependencies (0);
+  rse.has_unresolved_remote_dependencies (false);
+  rse.has_unresolved_local_dependencies (false);
   rse.aggregate_exec_time (rse.actual_rt_info ()->worst_case_execution_time);
   rse.current_admitted_tuple (0);
 
@@ -855,11 +801,11 @@ TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (void const *first, vo
     * reinterpret_cast<TAO_Reconfig_Scheduler_Entry const * const *> (second);
 
   // sort blank entries to the end
-  if (! first_entry)
+  if (first_entry == nullptr)
   {
-    return (second_entry) ? 1 : 0;
+    return second_entry != nullptr ? 1 : 0;
   }
-  else if (! second_entry)
+  else if (second_entry == nullptr)
   {
     return -1;
   }
@@ -893,25 +839,23 @@ TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (void const *first, vo
 /// Determines whether or not an entry is critical, based on operation characteristics.
 /// Returns 1 if critical, 0 otherwise.
 
-int
+bool
 TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_Reconfig_Scheduler_Entry &rse)
 {
   // Look at the underlying RT_Info's criticality field.
-  return (rse.actual_rt_info ()->criticality == RtecScheduler::HIGH_CRITICALITY ||
-          rse.actual_rt_info ()->criticality == RtecScheduler::VERY_HIGH_CRITICALITY)
-         ? 1 : 0;
+  return rse.actual_rt_info ()->criticality == RtecScheduler::HIGH_CRITICALITY ||
+         rse.actual_rt_info ()->criticality == RtecScheduler::VERY_HIGH_CRITICALITY;
 }
 
 /// Determines whether or not a tuple is critical, based on operation
 /// characteristics. Returns 1 if critical, 0 otherwise.
 
-int
+bool
 TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_RT_Info_Tuple &t)
 {
   // Look at the underlying RT_Info's criticality field.
-  return (t.criticality == RtecScheduler::HIGH_CRITICALITY ||
-          t.criticality == RtecScheduler::VERY_HIGH_CRITICALITY)
-         ? 1 : 0;
+  return t.criticality == RtecScheduler::HIGH_CRITICALITY ||
+         t.criticality == RtecScheduler::VERY_HIGH_CRITICALITY;
 }
 
 /// Compares two entries by subpriority alone.  Returns -1 if the first
@@ -1023,17 +967,8 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
   // make Sun C++ 4.2 happy.
   TAO_RT_Info_Tuple **first =
     reinterpret_cast<TAO_RT_Info_Tuple **> (const_cast<void *> (s));
-
-  TAO_Reconfig_Scheduler_Entry * first_entry =
-      ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
-                           (*first)->volatile_token);
-
   TAO_RT_Info_Tuple **second =
     reinterpret_cast<TAO_RT_Info_Tuple **> (const_cast<void *> (t));
-
-  TAO_Reconfig_Scheduler_Entry * second_entry =
-      ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
-                           (*second)->volatile_token);
 
   // Check the converted pointers.
   if (first == nullptr || *first == nullptr)
@@ -1076,6 +1011,14 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
     }
 
   // Then compare by subpriority.
+
+  TAO_Reconfig_Scheduler_Entry * first_entry =
+    ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
+                         (*first)->volatile_token);
+
+  TAO_Reconfig_Scheduler_Entry * second_entry =
+    ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
+                         (*second)->volatile_token);
 
   result = TAO_Reconfig_Sched_Strategy_Base::compare_subpriority (*first_entry,
                                                                   *second_entry);
@@ -1215,17 +1158,8 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
   // make Sun C++ 4.2 happy.
   TAO_RT_Info_Tuple **first =
     reinterpret_cast<TAO_RT_Info_Tuple **> (const_cast<void *> (s));
-
-  TAO_Reconfig_Scheduler_Entry * first_entry =
-      ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
-                           (*first)->volatile_token);
-
   TAO_RT_Info_Tuple **second =
     reinterpret_cast<TAO_RT_Info_Tuple **> (const_cast<void *> (t));
-
-  TAO_Reconfig_Scheduler_Entry * second_entry =
-      ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
-                           (*second)->volatile_token);
 
   // Check the converted pointers.
   if (first == nullptr || *first == nullptr)
@@ -1269,6 +1203,14 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
     }
 
   // Then compare by subpriority.
+
+  TAO_Reconfig_Scheduler_Entry * first_entry =
+    ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
+                         (*first)->volatile_token);
+
+  TAO_Reconfig_Scheduler_Entry * second_entry =
+    ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
+                         (*second)->volatile_token);
 
   result = TAO_Reconfig_Sched_Strategy_Base::compare_subpriority (*first_entry,
                                                                   *second_entry);
@@ -1429,17 +1371,8 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
   // make Sun C++ 4.2 happy.
   TAO_RT_Info_Tuple **first =
     reinterpret_cast<TAO_RT_Info_Tuple **> (const_cast<void *> (s));
-
-  TAO_Reconfig_Scheduler_Entry * first_entry =
-    ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
-                         (*first)->volatile_token);
-
   TAO_RT_Info_Tuple **second =
     reinterpret_cast<TAO_RT_Info_Tuple **> (const_cast<void *> (t));
-
-  TAO_Reconfig_Scheduler_Entry * second_entry =
-    ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
-                         (*second)->volatile_token);
 
   // Check the converted pointers.
   if (first == nullptr || *first == nullptr)
@@ -1483,6 +1416,14 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
     }
 
   // Then compare by subpriority.
+
+  TAO_Reconfig_Scheduler_Entry * first_entry =
+    ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
+                         (*first)->volatile_token);
+
+  TAO_Reconfig_Scheduler_Entry * second_entry =
+    ACE_LONGLONG_TO_PTR (TAO_Reconfig_Scheduler_Entry *,
+                         (*second)->volatile_token);
 
   result = TAO_Reconfig_Sched_Strategy_Base::compare_subpriority (*first_entry,
                                                                   *second_entry);

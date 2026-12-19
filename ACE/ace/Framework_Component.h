@@ -40,6 +40,7 @@
 #include "ace/os_include/os_signal.h"
 #include "ace/Thread_Mutex.h"
 #include "ace/Synch_Traits.h"
+#include <memory>
 
 #define ACE_DEFAULT_FRAMEWORK_REPOSITORY_SIZE 1024
 
@@ -129,7 +130,8 @@ public:
   /// @{
 
   /// Insert a new component.  Returns -1 when the repository is full
-  /// and 0 on success.
+  /// and 0 on success. Ownership transfers to the repository only when
+  /// this method succeeds.
   int register_component (ACE_Framework_Component *fc);
 
   /// Remove a component.  Returns -1 on error or if component not found
@@ -157,6 +159,11 @@ protected:
   ACE_Framework_Repository (int size = ACE_Framework_Repository::DEFAULT_SIZE);
 
 private:
+  struct Component_Array_Deleter
+  {
+    void operator() (ACE_Framework_Component **components) const;
+  };
+
   /// Actually removes the dll components, must be called with locks held.
   int remove_dll_components_i (ACE_TCHAR const *dll_name);
 
@@ -164,8 +171,11 @@ private:
   void compact ();
 
 private:
-  /// Contains all the framework components.
-  ACE_Framework_Component **component_vector_ {};
+  /// The component pointer array uses ACE allocator hooks when enabled,
+  /// otherwise it uses new[]. The repository manually owns its entries
+  /// because ACE_Framework_Component's destructor is protected and this
+  /// class is its friend.
+  std::unique_ptr<ACE_Framework_Component *[], Component_Array_Deleter> component_vector_ {};
 
   /// Current number of components.
   int current_size_ {};

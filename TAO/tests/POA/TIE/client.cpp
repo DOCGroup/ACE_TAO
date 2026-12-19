@@ -5,57 +5,63 @@
  */
 #include "ace/streams.h"
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_stdlib.h"
 #include "ace/Profile_Timer.h"
 #include "testC.h"
-#include "ace/OS_NS_string.h"
+#include <array>
 
-static ACE_TCHAR *IOR[7] = { 0, 0, 0, 0, 0, 0, 0 };
-static int iterations = 1;
+struct Options
+{
+  std::array<ACE_TCHAR const *, 6> iors {};
+  int iterations {1};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:c:d:e:f:i:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'a':
-        IOR[1] = ACE_OS::strdup (get_opts.opt_arg ());
-        break;
-      case 'b':
-        IOR[2] = ACE_OS::strdup (get_opts.opt_arg ());
-        break;
-      case 'c':
-        IOR[3] = ACE_OS::strdup (get_opts.opt_arg ());
-        break;
-      case 'd':
-        IOR[4] = ACE_OS::strdup (get_opts.opt_arg ());
-        break;
-      case 'e':
-        IOR[5] = ACE_OS::strdup (get_opts.opt_arg ());
-        break;
-      case 'f':
-        IOR[6] = ACE_OS::strdup (get_opts.opt_arg ());
-        break;
-      case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
-        break;
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-a IOR 1 "
-                           "-b IOR 2 "
-                           "-c IOR 3 "
-                           "-d IOR 4 "
-                           "-e IOR 5 "
-                           "-f IOR 6 "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+    {
+      switch (c)
+        {
+        case 'a':
+          options.iors[0] = get_opts.opt_arg ();
+          break;
+        case 'b':
+          options.iors[1] = get_opts.opt_arg ();
+          break;
+        case 'c':
+          options.iors[2] = get_opts.opt_arg ();
+          break;
+        case 'd':
+          options.iors[3] = get_opts.opt_arg ();
+          break;
+        case 'e':
+          options.iors[4] = get_opts.opt_arg ();
+          break;
+        case 'f':
+          options.iors[5] = get_opts.opt_arg ();
+          break;
+        case 'i':
+          options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
+          break;
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-a IOR 1 "
+                             "-b IOR 2 "
+                             "-c IOR 3 "
+                             "-d IOR 4 "
+                             "-e IOR 5 "
+                             "-f IOR 6 "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
 
   // Indicates successful parsing of command line.
   return 0;
@@ -99,12 +105,13 @@ class Test
 {
 public:
   static void run (CORBA::ORB_ptr orb,
-                   ACE_TCHAR *IOR)
+                   ACE_TCHAR const *ior,
+                   int iterations)
   {
-    if (IOR != 0)
+    if (ior != nullptr)
       {
         // Get an object reference from the argument string.
-        CORBA::Object_var object = orb->string_to_object (IOR);
+        CORBA::Object_var const object = orb->string_to_object (ior);
 
         // Try to narrow the object reference to a reference.
         T_var const test = T::_narrow (object.in ());
@@ -117,7 +124,7 @@ public:
 
         CORBA::Long result {};
         int i {};
-        for (i = 0; i < iterations ; i++)
+        for (; i < iterations; ++i)
           {
             // Invoke the doit() method on the reference.
             result = test->doit ();
@@ -143,35 +150,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-        // Initialize the ORB
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      // Initialize the ORB.
+      Options options;
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int const parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
       {
         return parse_args_result;
       }
 
-      int i = 1;
-
-      Test<A, A_var>::run (orb.in (),
-                           IOR[i++]);
-
-      Test<Outer::B, Outer::B_var>::run (orb.in (),
-                                         IOR[i++]);
-
-      Test<Outer::Inner::C, Outer::Inner::C_var>::run (orb.in (),
-                                                       IOR[i++]);
-
-      Test<A, A_var>::run (orb.in (),
-                           IOR[i++]);
-
-      Test<Outer::B, Outer::B_var>::run (orb.in (),
-                                         IOR[i++]);
-
-      Test<Outer::Inner::C, Outer::Inner::C_var>::run (orb.in (),
-                                                       IOR[i++]);
+      Test<A, A_var>::run (orb.in (), options.iors[0], options.iterations);
+      Test<Outer::B, Outer::B_var>::run (orb.in (), options.iors[1], options.iterations);
+      Test<Outer::Inner::C, Outer::Inner::C_var>::run (orb.in (), options.iors[2], options.iterations);
+      Test<A, A_var>::run (orb.in (), options.iors[3], options.iterations);
+      Test<Outer::B, Outer::B_var>::run (orb.in (), options.iors[4], options.iterations);
+      Test<Outer::Inner::C, Outer::Inner::C_var>::run (orb.in (), options.iors[5], options.iterations);
 
       orb->destroy ();
     }

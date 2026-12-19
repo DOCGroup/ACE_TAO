@@ -1,4 +1,5 @@
 #include <memory>
+
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # undef ACE_INLINE
 # define ACE_INLINE
@@ -8,9 +9,7 @@ ACE_INLINE
 HTTP_Request::HTTP_Request () = default;
 
 ACE_INLINE
-HTTP_Request::~HTTP_Request ()
-{
-}
+HTTP_Request::~HTTP_Request () = default;
 
 ACE_INLINE Parse_HTTP_Request *
 HTTP_Request::request_line ()

@@ -13,16 +13,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-EC_Connect::EC_Connect ()
-  : order_ (0)
-{
-}
 
 void
 EC_Connect::execute_test ()
-{
-  // this->EC_Driver::execute_test ();
-}
+{}
 
 int
 EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
@@ -47,15 +41,15 @@ EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
               ACE_TCHAR const* opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("consumers")) == 0)
                 {
-                  this->order_ = 0;
+                  this->order_ = Order::consumers;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("suppliers")) == 0)
                 {
-                  this->order_ = 1;
+                  this->order_ = Order::suppliers;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("interleaved")) == 0)
                 {
-                  this->order_ = 2;
+                  this->order_ = Order::interleaved;
                 }
               else
                 {
@@ -96,13 +90,13 @@ EC_Connect::print_args () const
   ACE_DEBUG ((LM_DEBUG,
               "EC_Connect parameters:\n"
               "  order = <%d>\n",
-              this->order_));
+              static_cast<int> (this->order_)));
 }
 
 void
 EC_Connect::dump_results ()
 {
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
+  ACE_High_Res_Timer::global_scale_factor_type const gsf =
     ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "\nConnect time:\n"));
   this->consumer_connect_.dump_results (ACE_TEXT("Consumer/connect"), gsf);
@@ -146,7 +140,7 @@ EC_Connect::allocate_consumer (int i)
 EC_Supplier*
 EC_Connect::allocate_supplier (int i)
 {
-  return new ECC_Supplier (this, this->consumers_ + i);
+  return new ECC_Supplier (this, this->suppliers_ + i);
 }
 
 void
@@ -155,24 +149,22 @@ EC_Connect::connect_clients ()
   this->start_time_ = ACE_OS::gethrtime ();
   switch (this->order_)
     {
-    default:
-    case 0:
+    case Order::consumers:
       this->connect_consumers ();
       this->connect_suppliers ();
       return;
 
-    case 1:
+    case Order::suppliers:
       this->connect_suppliers ();
       this->connect_consumers ();
       return;
 
-    case 2:
+    case Order::interleaved:
       break;
     }
 
-  int max = this->n_consumers_;
-  if (max < this->n_suppliers_)
-    max = this->n_suppliers_;
+  int const max = this->n_consumers_ > this->n_suppliers_
+                    ? this->n_consumers_ : this->n_suppliers_;
 
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     this->event_channel_->for_consumers ();
@@ -180,7 +172,7 @@ EC_Connect::connect_clients ()
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
     this->event_channel_->for_suppliers ();
 
-  for (int i = 0; i != max; ++i)
+  for (int i {}; i != max; ++i)
     {
       if (i < this->n_consumers_)
         {
@@ -191,7 +183,6 @@ EC_Connect::connect_clients ()
           this->connect_supplier (supplier_admin.in (), i);
         }
     }
-
 }
 
 void
@@ -199,24 +190,22 @@ EC_Connect::disconnect_clients ()
 {
   switch (this->order_)
     {
-    default:
-    case 0:
+    case Order::consumers:
       this->disconnect_suppliers ();
       this->disconnect_consumers ();
       return;
 
-    case 1:
+    case Order::suppliers:
       this->disconnect_consumers ();
       this->disconnect_suppliers ();
       return;
 
-    case 2:
+    case Order::interleaved:
       break;
     }
 
-  int max = this->n_consumers_;
-  if (max < this->n_suppliers_)
-    max = this->n_suppliers_;
+  int const max = this->n_consumers_ > this->n_suppliers_
+                    ? this->n_consumers_ : this->n_suppliers_;
 
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     this->event_channel_->for_consumers ();
@@ -225,7 +214,7 @@ EC_Connect::disconnect_clients ()
     this->event_channel_->for_suppliers ();
 
   ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
-  for (int i = 0; i != max; ++i)
+  for (int i {}; i != max; ++i)
     {
       if (i < this->n_suppliers_)
         {
@@ -248,7 +237,7 @@ EC_Connect::disconnect_clients ()
                                              now - start);
         }
     }
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
+  ACE_High_Res_Timer::global_scale_factor_type const gsf =
     ACE_High_Res_Timer::global_scale_factor ();
   this->consumer_disconnect_.dump_results (ACE_TEXT("Consumer/disconnect"), gsf);
   this->supplier_disconnect_.dump_results (ACE_TEXT("Supplier/disconnect"), gsf);
@@ -258,7 +247,7 @@ void
 EC_Connect::disconnect_consumers ()
 {
   ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
@@ -268,7 +257,7 @@ EC_Connect::disconnect_consumers ()
       this->consumer_disconnect_.sample (now - start_time,
                                          now - start);
     }
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
+  ACE_High_Res_Timer::global_scale_factor_type const gsf =
     ACE_High_Res_Timer::global_scale_factor ();
   this->consumer_disconnect_.dump_results (ACE_TEXT("Consumer/disconnect"),
                                            gsf);
@@ -282,7 +271,7 @@ void
 EC_Connect::disconnect_suppliers ()
 {
   ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
@@ -292,7 +281,7 @@ EC_Connect::disconnect_suppliers ()
       this->supplier_disconnect_.sample (now - start_time,
                                          now - start);
     }
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
+  ACE_High_Res_Timer::global_scale_factor_type const gsf =
     ACE_High_Res_Timer::global_scale_factor ();
   this->supplier_disconnect_.dump_results (ACE_TEXT("Supplier/disconnect"),
                                            gsf);

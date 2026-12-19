@@ -14,12 +14,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       try
         {
-           CORBA::Object_var naming =
-              orb->resolve_initial_references ("NameService");
-           if (CORBA::is_nil (naming.in ()))
-             {
-                return 1;
-             }
+          CORBA::Object_var const naming =
+            orb->resolve_initial_references ("NameService");
+          if (CORBA::is_nil (naming.in ()))
+          {
+            return 1;
+          }
         }
       catch (CORBA::Exception const &)
         {

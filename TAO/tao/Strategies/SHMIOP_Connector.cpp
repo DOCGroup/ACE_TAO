@@ -33,9 +33,11 @@ TAO_SHMIOP_Connector::open (TAO_ORB_Core *orb_core)
   // The SHMIOP always uses a blocked connect strategy
   // @todo: There are better ways of doing this. Let it be like this
   // for the  present.
-  ACE_NEW_RETURN (this->active_connect_strategy_,
+  TAO_Connect_Strategy *connect_strategy {};
+  ACE_NEW_RETURN (connect_strategy,
                   TAO_Blocked_Connect_Strategy (orb_core),
                   -1);
+  this->active_connect_strategy_.reset (connect_strategy);
 
   // Our connect creation strategy
   TAO_SHMIOP_CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
@@ -45,6 +47,8 @@ TAO_SHMIOP_Connector::open (TAO_ORB_Core *orb_core)
                       (orb_core->thr_mgr (),
                        orb_core),
                   -1);
+  std::unique_ptr<TAO_SHMIOP_CONNECT_CREATION_STRATEGY> creation_strategy_owner (
+    connect_creation_strategy);
 
   /// Our activation strategy
   TAO_SHMIOP_CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
@@ -52,12 +56,20 @@ TAO_SHMIOP_Connector::open (TAO_ORB_Core *orb_core)
   ACE_NEW_RETURN (concurrency_strategy,
                   TAO_SHMIOP_CONNECT_CONCURRENCY_STRATEGY (orb_core),
                   -1);
+  std::unique_ptr<TAO_SHMIOP_CONNECT_CONCURRENCY_STRATEGY> concurrency_strategy_owner (
+    concurrency_strategy);
 
-  if (this->base_connector_.open (this->orb_core ()->reactor (),
-                                  connect_creation_strategy,
-                                  std::addressof (this->connect_strategy_),
-                                  concurrency_strategy) == -1)
-    return -1;
+  int const result = this->base_connector_.open (this->orb_core ()->reactor (),
+                                                 creation_strategy_owner.get (),
+                                                 std::addressof (this->connect_strategy_),
+                                                 concurrency_strategy_owner.get ());
+  this->creation_strategy_.reset (creation_strategy_owner.release ());
+  this->concurrency_strategy_.reset (concurrency_strategy_owner.release ());
+
+  if (result == -1)
+    {
+      return -1;
+    }
   // We can take advantage of the multithreaded shared-memory transport
   // if the client will block on read (i.e., will not allow callback.)
   else if (orb_core->client_factory ()->allow_callback () == 0)
@@ -72,8 +84,8 @@ TAO_SHMIOP_Connector::open (TAO_ORB_Core *orb_core)
 int
 TAO_SHMIOP_Connector::close ()
 {
-  delete this->base_connector_.concurrency_strategy ();
-  delete this->base_connector_.creation_strategy ();
+  this->concurrency_strategy_.reset ();
+  this->creation_strategy_.reset ();
   return this->base_connector_.close ();
 }
 
@@ -147,10 +159,10 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
-                  "making a new connection to <%C:%d>\n",
-                  shmiop_endpoint->host (),
-                  shmiop_endpoint->port ()));
+                "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
+                "making a new connection to <%C:%d>\n",
+                shmiop_endpoint->host (),
+                shmiop_endpoint->port ()));
     }
 
   // Get the right synch options
@@ -162,7 +174,9 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   TAO_SHMIOP_Connection_Handler *svc_handler {};
 
   // Connect.
-  int const result = this->base_connector_.connect (svc_handler, remote_address, synch_options);
+  int const result = this->base_connector_.connect (svc_handler,
+                                              remote_address,
+                                              synch_options);
 
   // Make sure that we always do a remove_reference
   ACE_Event_Handler_var svc_handler_auto_ptr (svc_handler);
@@ -203,12 +217,12 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
-                  "new %C connection to <%C:%d> on Transport[%H]\n",
-                  transport->is_connected() ? "connected" : "not connected",
-                  shmiop_endpoint->host (),
-                  shmiop_endpoint->port (),
-                  svc_handler->peer ().get_handle ()));
+                "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
+                "new %C connection to <%C:%d> on handle [%H]\n",
+                transport->is_connected() ? "connected" : "not connected",
+                shmiop_endpoint->host (),
+                shmiop_endpoint->port (),
+                svc_handler->peer ().get_handle ()));
     }
 
   // Add the handler to Cache
@@ -254,9 +268,9 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "TAO (%P|%t) - SHMIOP_Connector [%B]::make_connection, "
-                      "could not register the transport in the reactor.\n",
-                      transport->id ()));
+                    "TAO (%P|%t) - SHMIOP_Connector [%B]::make_connection, "
+                    "could not register the transport in the reactor.\n",
+                    transport->id ()));
         }
 
       return nullptr;
@@ -309,7 +323,9 @@ TAO_SHMIOP_Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
+  {
     return -1;  // Failure
+  }
 
   char const *protocol[] = { "shmiop", "shmioploc" };
 
@@ -368,8 +384,10 @@ TAO_SHMIOP_Connector::cancel_svc_handler (
     dynamic_cast<TAO_SHMIOP_Connection_Handler*>(svc_handler);
 
   if (handler)
-    // Cancel from the connector
-    return this->base_connector_.cancel (handler);
+    {
+      // Cancel from the connector
+      return this->base_connector_.cancel (handler);
+    }
 
   return -1;
 }

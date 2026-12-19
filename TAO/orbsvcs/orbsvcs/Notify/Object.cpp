@@ -11,23 +11,16 @@
 
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/Notify/Object.inl"
+#include <memory>
 #endif /* __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Object::TAO_Notify_Object ()
-: poa_ (0)
-, proxy_poa_ (0)
-, own_proxy_poa_ (false)
-, object_poa_ (0)
-, own_object_poa_ (false)
-, id_ (0)
-, own_worker_task_ (false)
-, shutdown_ (false)
 {
   if (TAO_debug_level > 2 )
   {
-    ORBSVCS_DEBUG ((LM_DEBUG,"object:%x  created\n", this ));
+    ORBSVCS_DEBUG ((LM_DEBUG,"object:%@  created\n", this ));
   }
 }
 
@@ -35,7 +28,7 @@ TAO_Notify_Object::~TAO_Notify_Object ()
 {
   if (TAO_debug_level > 2 )
   {
-    ORBSVCS_DEBUG ((LM_DEBUG,"object:%x  destroyed\n", this ));
+    ORBSVCS_DEBUG ((LM_DEBUG,"object:%@  destroyed\n", this ));
   }
 
   this->destroy_proxy_poa ();
@@ -108,10 +101,12 @@ TAO_Notify_Object::shutdown ()
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 1);
 
-    if (this->shutdown_ == 1)
+    if (this->shutdown_)
+    {
       return 1; // Another thread has already run shutdown.
+    }
 
-    this->shutdown_ = 1;
+    this->shutdown_ = true;
   }
 
   this->deactivate ();
@@ -158,10 +153,10 @@ TAO_Notify_Object::destroy_proxy_poa ()
         this->poa_ = nullptr;
       }
 
-      if ( this->own_proxy_poa_ == true )
+      if (this->own_proxy_poa_)
       {
         this->own_proxy_poa_ = false;
-        std::unique_ptr<TAO_Notify_POA_Helper> app (proxy_poa_);
+        std::unique_ptr<TAO_Notify_POA_Helper> app( proxy_poa_ );
         this->proxy_poa_->destroy ();
       }
       this->proxy_poa_ = nullptr;
@@ -192,7 +187,7 @@ TAO_Notify_Object::destroy_object_poa ()
         this->poa_ = nullptr;
       }
 
-      if (this->own_object_poa_ == true)
+      if (this->own_object_poa_)
       {
         this->own_object_poa_ = false;
         std::unique_ptr<TAO_Notify_POA_Helper> aop (object_poa_);

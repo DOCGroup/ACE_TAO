@@ -28,16 +28,15 @@
 #include "ace/Reactor.h"
 #include "ace/Task.h"
 #include "ace/Reactor_Notification_Strategy.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
 #include "ace/Barrier.h"
 #include "ace/Synch_Traits.h"
 #include "ace/Null_Condition.h"
 #include "ace/Null_Mutex.h"
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_unistd.h"
-#include <memory>
 
+#include <cstring>
+#include <memory>
 
 static int iterations = 10;
 
@@ -94,7 +93,7 @@ private:
   size_t const len_;
   size_t const hwm_;
   size_t const lwm_;
-  ACE_Atomic_Op <ACE_SYNCH_MUTEX, int> role_;
+  std::atomic<int> role_;
 #if defined (ACE_HAS_THREADS)
   ACE_Barrier mq_full_;
   ACE_Barrier mq_low_water_mark_hit_;
@@ -216,7 +215,7 @@ Watermark_Test::producer ()
     {
       this->put_message ();
       this->print_producer_debug_message ();
-      i--;
+      --i;
       if (this->msg_queue ()->is_full ())
       {
         break;
@@ -235,7 +234,7 @@ Watermark_Test::producer ()
 
   this->print_producer_debug_message ();
 
-  for (i--; i >= 0 ; i--)
+  for (--i; i >= 0 ; --i)
     {
       this->put_message ();
       this->print_producer_debug_message ();
@@ -253,7 +252,7 @@ Watermark_Test::consumer ()
 
   // Let producer proceed and block in putq.
 
-  for (int i = watermark_iterations; i >= 0; i--)
+  for (int i = watermark_iterations; i >= 0; --i)
     {
       this->get_message ();
       ACE_OS::sleep (0);
@@ -351,8 +350,8 @@ run_main (int, ACE_TCHAR *[])
               ACE_TEXT ("Starting message queue watermark test...\n")));
   Watermark_Test watermark_test;
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("High water mark is %d\n")
-              ACE_TEXT ("Low water mark is %d\n"),
+              ACE_TEXT ("High water mark is %B\n")
+              ACE_TEXT ("Low water mark is %B\n"),
               default_high_water_mark,
               default_low_water_mark));
 

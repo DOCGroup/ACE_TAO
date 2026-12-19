@@ -131,13 +131,14 @@ void CNamingTreeCtrl::ClearChildren(HTREEITEM hItem)
     return;
   }
 
-  HTREEITEM hChild;
-  while(hChild = GetNextItem(hItem, TVGN_CHILD))
+  HTREEITEM hChild = GetNextItem(hItem, TVGN_CHILD);
+  while(hChild != nullptr)
   {
     // Remove our reference count on the object reference
     ClearChildren(hChild);
     delete GetTreeObject(hChild);
     DeleteItem(hChild);
+    hChild = GetNextItem(hItem, TVGN_CHILD);
   }
 }
 
@@ -467,7 +468,7 @@ void CNamingTreeCtrl::ListBindingList(HTREEITEM hItem, CosNaming::NamingContext_
 {
   try
   {
-    for(unsigned int i=0; i < bl->length(); i++)
+    for(unsigned int i=0; i < bl->length(); ++i)
     {
       // Add each entry into the tree control
       CORBA::Object_var Object = pContext->resolve(bl[i].binding_name);

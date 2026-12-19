@@ -8,7 +8,8 @@
 #include "ace/Guard_T.h"
 #include "ace/Recursive_Thread_Mutex.h"
 #include "ace/Log_Category.h"  // for ACE_ASSERT
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -45,7 +46,8 @@ ACE_Allocator::instance ()
           // first to avoid stupid compiler warnings that the
           // condition may always be true/false.
 #         if !defined (ACE_NDEBUG)
-          int const assertion = (sizeof allocator_instance == sizeof (ACE_New_Allocator));
+          int const assertion = (sizeof allocator_instance ==
+                                 sizeof (ACE_New_Allocator));
           ACE_ASSERT (assertion);
 #         endif /* !ACE_NDEBUG */
 
@@ -96,7 +98,7 @@ ACE_New_Allocator::malloc (size_t nbytes)
   {
     ACE_NEW_RETURN (ptr, char[nbytes], nullptr);
   }
-  return (void *) ptr;
+  return ptr;
 }
 
 void *
@@ -107,8 +109,8 @@ ACE_New_Allocator::calloc (size_t nbytes,
 
   ACE_NEW_RETURN (ptr, char[nbytes], nullptr);
 
-  ACE_OS::memset (ptr, initial_value, nbytes);
-  return (void *) ptr;
+  std::memset (ptr, initial_value, nbytes);
+  return ptr;
 }
 
 void *
@@ -221,7 +223,7 @@ ACE_Static_Allocator_Base::malloc (size_t nbytes)
       // of bytes requested, and return the original offset.
       char *ptr = &this->buffer_[this->offset_];
       this->offset_ += nbytes;
-      return (void *) ptr;
+      return ptr;
     }
 }
 
@@ -231,8 +233,8 @@ ACE_Static_Allocator_Base::calloc (size_t nbytes,
 {
   void *ptr = this->malloc (nbytes);
 
-  ACE_OS::memset (ptr, initial_value, nbytes);
-  return (void *) ptr;
+  std::memset (ptr, initial_value, nbytes);
+  return ptr;
 }
 
 void *
@@ -331,8 +333,8 @@ ACE_Static_Allocator_Base::dump () const
   ACE_TRACE ("ACE_Static_Allocator_Base::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\noffset_ = %d"), this->offset_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nsize_ = %d\n"), this->size_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\noffset_ = %B"), this->offset_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nsize_ = %B\n"), this->size_));
   ACELIB_HEX_DUMP ((LM_DEBUG, this->buffer_, this->size_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 

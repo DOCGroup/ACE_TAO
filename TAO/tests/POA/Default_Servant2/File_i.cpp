@@ -13,6 +13,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Truncate.h"
 #include "tao/PortableServer/PortableServer.h"
+
 #include <memory>
 
 // IDL File::System constructor
@@ -26,10 +27,6 @@ FileImpl::System::System (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
   poa->set_servant (std::addressof (this->fd_servant_));
 }
 
-FileImpl::System::~System ()
-{
-}
-
 PortableServer::POA_ptr
 FileImpl::System::_default_POA ()
 {
@@ -41,7 +38,9 @@ FileImpl::System::open (char const *file_name,
                         CORBA::Long flags)
 {
   // Do an ACE_OS::open
-  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name, flags, ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name,
+                                                   flags,
+                                                   ACE_DEFAULT_FILE_PERMS);
 
   if (file_descriptor == ACE_INVALID_HANDLE)
     {
@@ -81,10 +80,6 @@ FileImpl::System::shutdown ()
 // IDL File::Descriptor constructor
 FileImpl::Descriptor::Descriptor (PortableServer::POA_ptr poa)
   : poa_ (PortableServer::POA::_duplicate (poa))
-{
-}
-
-FileImpl::Descriptor::~Descriptor ()
 {
 }
 
@@ -151,9 +146,9 @@ FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  const CORBA::Octet *data = &buffer[0];
-
-  ssize_t const len = ACE_OS::write (file_descriptor, data, buffer.length ());
+  ssize_t const len = ACE_OS::write (file_descriptor,
+                                     buffer.get_buffer (),
+                                     buffer.length ());
   if (len > 0)
   {
     return len;
@@ -172,10 +167,7 @@ FileImpl::Descriptor::read (CORBA::Long num_bytes)
 
   if (length > 0)
     {
-      return new File::Descriptor::DataBuffer (length,
-                                               length,
-                                               buffer,
-                                               1);
+      return new File::Descriptor::DataBuffer (length, length, buffer, true);
     }
 
   File::Descriptor::DataBuffer::freebuf (buffer);
@@ -188,7 +180,7 @@ FileImpl::Descriptor::lseek (CORBA::ULong offset,
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  CORBA::Long result = (CORBA::Long) ACE_OS::lseek (file_descriptor,
+  CORBA::Long const result = (CORBA::Long) ACE_OS::lseek (file_descriptor,
                                                     offset,
                                                     whence);
   if (result == -1)

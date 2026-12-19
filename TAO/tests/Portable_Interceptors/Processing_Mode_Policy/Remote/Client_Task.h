@@ -2,6 +2,7 @@
 #define TEST_CLIENT_TASK_H
 #include /**/ "ace/pre.h"
 #include "ace/Task.h"
+#include "ace/SString.h"
 #include "testS.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -26,15 +27,10 @@ public:
 
   void run_test (Test_Interceptors::Visual_ptr server);
 
-  /// The status of the svc loop
-  int status () const;
-
 private:
-  const ACE_TCHAR *input_;
+  ACE_TString input_;
 
   CORBA::ORB_var corb_;
-
-  int status_;
 };
 
 #include /**/ "ace/post.h"

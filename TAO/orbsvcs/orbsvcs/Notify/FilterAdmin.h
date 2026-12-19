@@ -35,13 +35,19 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
   TAO_Notify_FilterAdmin ();
   ~TAO_Notify_FilterAdmin () override;
 
-  // = match operation on all the filters
+  TAO_Notify_FilterAdmin (TAO_Notify_FilterAdmin const &) = delete;
+  TAO_Notify_FilterAdmin (TAO_Notify_FilterAdmin &&) = delete;
+  TAO_Notify_FilterAdmin &operator= (TAO_Notify_FilterAdmin const &) = delete;
+  TAO_Notify_FilterAdmin &operator= (TAO_Notify_FilterAdmin &&) = delete;
+
+  /// @name Matching operations
+  /// @{
   /// See if any of the filters match.
   CORBA::Boolean match (TAO_Notify_Event::Ptr const &event);
 
-  // = match operation on all the filters
   /// See if any of the filters match.
   CORBA::Boolean match (TAO_Notify_Event const* event);
+  /// @}
 
   virtual CosNotifyFilter::FilterID add_filter (CosNotifyFilter::Filter_ptr new_filter);
 

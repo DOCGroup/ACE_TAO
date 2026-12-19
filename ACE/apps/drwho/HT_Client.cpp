@@ -1,7 +1,7 @@
 #include "HT_Client.h"
 #include "ace/ACE.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
+#include <cstring>
 #include <memory>
 
 // Insert a KEY_NAME into the hash table, if it doesn't already exist
@@ -15,12 +15,14 @@ HT_Client::insert (char const *key_name, int max_len)
 
   // This is tricky...
 
-  for (prpp = &this->hash_table[ACE::hash_pjw (key_name) % this->hash_table_size];
-       *prpp != 0
-         && ACE_OS::strncmp ((*prpp)->get_login (),
-                             key_name, max_len) != 0;
+  for (prpp = std::addressof (
+         this->hash_table[ACE::hash_pjw (key_name) % HASH_TABLE_SIZE]);
+       *prpp != nullptr
+         && std::strncmp ((*prpp)->get_login (),
+                          key_name, max_len) != 0;
        prpp = std::addressof ((*prpp)->next_))
-    continue;
+    {
+    }
 
   if (*prpp == nullptr)
     {
@@ -28,7 +30,7 @@ HT_Client::insert (char const *key_name, int max_len)
                       Protocol_Record (ACE::strnew (key_name),
                                        *prpp),
                       nullptr);
-      this->count_++;
+      ++this->count_;
     }
 
   return *prpp;

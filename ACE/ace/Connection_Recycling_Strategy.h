@@ -26,6 +26,11 @@ public:
 
   virtual ~ACE_Connection_Recycling_Strategy () = default;
 
+  ACE_Connection_Recycling_Strategy (ACE_Connection_Recycling_Strategy const &) = default;
+  ACE_Connection_Recycling_Strategy (ACE_Connection_Recycling_Strategy &&) = default;
+  ACE_Connection_Recycling_Strategy &operator= (ACE_Connection_Recycling_Strategy const &) = default;
+  ACE_Connection_Recycling_Strategy &operator= (ACE_Connection_Recycling_Strategy &&) = default;
+
   /// Remove from cache.
   virtual int purge (void const *recycling_act) = 0;
 

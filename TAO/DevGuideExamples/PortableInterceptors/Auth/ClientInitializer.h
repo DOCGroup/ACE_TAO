@@ -10,13 +10,14 @@ class ClientInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  ClientInitializer ();
+  ClientInitializer () = default;
   ClientInitializer (ClientInitializer const &) = delete;
   ClientInitializer (ClientInitializer &&) = delete;
   ClientInitializer &operator= (ClientInitializer const &) = delete;
   ClientInitializer &operator= (ClientInitializer &&) = delete;
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+
 };
 
 #endif

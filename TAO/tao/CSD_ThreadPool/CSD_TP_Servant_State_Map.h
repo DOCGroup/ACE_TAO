@@ -43,10 +43,10 @@ namespace TAO
       TP_Servant_State_Map (TP_Servant_State_Map &&) = delete;
       TP_Servant_State_Map &operator= (TP_Servant_State_Map &&) = delete;
       TP_Servant_State_Map() = default;
-      ~TP_Servant_State_Map();
 
+      ~TP_Servant_State_Map() = default;
       /// Accessor for the servant busy flag.
-      TP_Servant_State* find(PortableServer::Servant servant);
+      TP_Servant_State::HandleType find(PortableServer::Servant servant);
 
       /// Insert the servant to map.
       void insert(PortableServer::Servant servant);

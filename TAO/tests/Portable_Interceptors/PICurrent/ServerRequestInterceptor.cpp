@@ -1,8 +1,8 @@
 #include "ServerRequestInterceptor.h"
-#include <cstring>
 #include "tao/CORBA_String.h"
 #include "ace/Log_Msg.h"
-#include "ace/OS_NS_string.h"
+
+#include <cstring>
 
 ServerRequestInterceptor::ServerRequestInterceptor (
   PortableInterceptor::SlotId id,
@@ -30,13 +30,15 @@ ServerRequestInterceptor::receive_request_service_contexts (
   CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_me") != 0)
+  {
     return; // Don't mess with PICurrent if not invoking test method.
+  }
 
   try
     {
       // Insert data into the RSC (request scope current).
 
-      CORBA::Long number = 62;
+      CORBA::Long const number (62);
 
       CORBA::Any data {};
       data <<= number;
@@ -67,7 +69,7 @@ ServerRequestInterceptor::receive_request (
   try
     {
       CORBA::Any new_data {};
-      CORBA::Long number = 19;
+      CORBA::Long const number (19);
       new_data <<= number;
 
       // Set a value in RSC, this should not effect TSC anymore
@@ -76,7 +78,7 @@ ServerRequestInterceptor::receive_request (
 
       // Now retrieve the data from the TSC again.  It should not have
       // changed to the new value
-      CORBA::Any_var data2 =
+      CORBA::Any_var const data2 =
         this->pi_current_->get_slot (this->slot_id_);
 
       CORBA::Long number2 {};
@@ -113,7 +115,9 @@ ServerRequestInterceptor::send_reply (
   CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_me") != 0)
+  {
     return; // Don't mess with PICurrent if not invoking test method.
+  }
 
   try
     {
@@ -149,7 +153,7 @@ ServerRequestInterceptor::send_reply (
       // particular, modifying the TSC at this point should not cause
       // the RSC to be modified.
       CORBA::Any new_data {};
-      CORBA::Long number = 19;
+      CORBA::Long const number (19);
 
       new_data <<= number;
 
@@ -160,7 +164,7 @@ ServerRequestInterceptor::send_reply (
 
       // Now retrieve the data from the RSC again.  It should not have
       // changed!
-      CORBA::Any_var data2 =
+      CORBA::Any_var const data2 =
         ri->get_slot (this->slot_id_);
 
       char const *str2 {};

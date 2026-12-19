@@ -23,14 +23,13 @@ ServantLocator_i::preinvoke (PortableServer::ObjectId const &oid,
                              PortableServer::ServantLocator::Cookie &cookie)
 {
   // Convert ObjectID to String.
-
   CORBA::String_var s =
     PortableServer::ObjectId_to_string (oid);
 
   // If ObjectID string has a test substring create and return a
   // test_i.
 
-  PortableServer::Servant servant =
+  PortableServer::Servant const servant =
     this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()),
                                            poa);
   if (servant != nullptr)
@@ -41,8 +40,7 @@ ServantLocator_i::preinvoke (PortableServer::ObjectId const &oid,
       cookie = servant;
       return servant;
     }
-  else
-    throw CORBA::OBJECT_NOT_EXIST ();
+  throw CORBA::OBJECT_NOT_EXIST ();
 }
 
 // Since the servant gets invoked per operation, the servant has to be
@@ -58,7 +56,7 @@ ServantLocator_i::postinvoke (PortableServer::ObjectId const &oid,
 {
   // Check the passed servant with the cookie.
 
-  PortableServer::Servant my_servant =
+  PortableServer::Servant const my_servant =
     reinterpret_cast<PortableServer::Servant> (cookie);
 
   ACE_ASSERT (servant == my_servant);

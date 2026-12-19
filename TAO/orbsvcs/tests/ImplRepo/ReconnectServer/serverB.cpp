@@ -16,8 +16,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
+    {
+      switch (c)
+        {
         case 'o':
           ior_output_file = get_opts.opt_arg ();
           break;
@@ -27,12 +28,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
         case '?':
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-o <iorfile> -l <server_notify_delay>"
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+                             "usage:  %s "
+                             "-o <iorfile> -l <server_notify_delay>"
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
 
   return 0;
 }
@@ -118,16 +120,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     if (output_file == 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-        "Cannot open output file for writing IOR: %s",
-        ior_output_file),
-        1);
+                           "Cannot open output file for writing IOR: %s",
+                           ior_output_file),
+                          1);
       }
     ACE_OS::fprintf (output_file, "%s", ior.in ());
     ACE_OS::fclose (output_file);
 
     worker.wait ();
 
-    rootPOA->destroy (1, 1);
+    rootPOA->destroy (true, true);
     orb->destroy ();
   }
   catch (CORBA::Exception const &ex)

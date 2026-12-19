@@ -5,8 +5,8 @@
 #include "orbsvcs/Event/EC_QOS_Info.h"
 #include "orbsvcs/Event/EC_Scheduling_Strategy.h"
 #include "orbsvcs/Event/EC_ProxyConsumer.h" // @@ MSVC 6 bug
-#include <memory>
 
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -57,7 +57,7 @@ TAO_EC_Trivial_Supplier_Filter::push (RtecEventComm::EventSet const &event, TAO_
 }
 
 void
-TAO_EC_Trivial_Supplier_Filter::push_scheduled_event (RtecEventComm::EventSet &event,
+TAO_EC_Trivial_Supplier_Filter::push_scheduled_event (RtecEventComm::EventSet const &event,
                                                       TAO_EC_QOS_Info const &event_info)
 {
   TAO_EC_Filter_Worker worker (event, event_info);

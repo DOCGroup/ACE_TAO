@@ -1,8 +1,9 @@
 #include "orbsvcs/PortableGroup/Portable_Group_Map.h"
-#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/TAO_Server_Request.h"
 #include "tao/CDR.h"
+
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -67,7 +68,8 @@ TAO_Portable_Group_Map::add_groupid_objectkey_pair (
       new_entry->next = nullptr;
 
       // Add the
-      int const result = this->map_.bind (group_id, new_entry);
+      int const result =
+        this->map_.bind (group_id, new_entry);
 
       if (result != 0)
         {
@@ -81,7 +83,8 @@ TAO_Portable_Group_Map::add_groupid_objectkey_pair (
 }
 
 void
-TAO_Portable_Group_Map::remove_groupid_objectkey_pair (PortableGroup::TagGroupTaggedComponent const * /*group_id*/,
+TAO_Portable_Group_Map::remove_groupid_objectkey_pair (
+  PortableGroup::TagGroupTaggedComponent const * /*group_id*/,
   TAO::ObjectKey const & /*key*/)
 {
 }
@@ -104,7 +107,8 @@ TAO_Portable_Group_Map::dispatch (PortableGroup::TagGroupTaggedComponent* group_
       // every time we dispatch the request, we need to
       // reset it so that the request demarshals correctly.
       TAO_InputCDR * const tao_in = request.incoming ();
-      ACE_Message_Block * const msgblk = const_cast<ACE_Message_Block *> (tao_in->start ());
+      ACE_Message_Block * const msgblk =
+          const_cast<ACE_Message_Block *> (tao_in->start ());
       char * const read_ptr = msgblk->rd_ptr ();
 
       // Iterate through the list of ObjectKeys.
@@ -128,8 +132,8 @@ TAO_GroupId_Hash::operator () (PortableGroup::TagGroupTaggedComponent const *id)
     ACE::hash_pjw (static_cast<char const *> (id->group_domain_id),
                    std::strlen (static_cast<char const *> (id->group_domain_id)));
 
-  // Truncate the object_group_id in half for the has.
-  hash += static_cast<u_long> (id->object_group_id / 1);
+  // Mix the object_group_id into the hash.
+  hash += static_cast<u_long> (id->object_group_id);
   hash += id->object_group_ref_version;
 
   return hash;

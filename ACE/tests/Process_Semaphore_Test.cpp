@@ -48,18 +48,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 'i':
-      iterations = ACE_OS::atoi (get_opt.opt_arg ());
-      break;
-    case 'c':
-      child_process = 1;
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 'i':
+          iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'c':
+          child_process = 1;
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 static void
@@ -112,7 +114,7 @@ acquire_release ()
 
     if (sema_pong.acquire (wait))
       {
-        ACE_TEST_ASSERT(errno == ETIME);
+        ACE_TEST_ASSERT (errno == ETIME);
       }
     else
       {
@@ -210,7 +212,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_Process child;
 
       // Spawn the child process.
-      int result = child.spawn (options);
+      const int result = child.spawn (options);
       ACE_TEST_ASSERT (result != -1);
       ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("Parent spawned child process with pid = %d.\n"),

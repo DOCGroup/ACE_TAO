@@ -13,11 +13,11 @@
 #include "tao/debug.h"
 #include "tao/Resume_Handle.h"
 #include "tao/GIOP_Message_Base.h"
+
+#include <cstring>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-TAO_SHMIOP_Transport::~TAO_SHMIOP_Transport () = default;
 
 TAO_SHMIOP_Transport::TAO_SHMIOP_Transport (TAO_SHMIOP_Connection_Handler *handler,
                                             TAO_ORB_Core *orb_core)
@@ -45,9 +45,12 @@ TAO_SHMIOP_Transport::send (iovec *iov, int iovcnt,
                             ACE_Time_Value const *max_wait_time)
 {
   bytes_transferred = 0;
-  for (int i = 0; i < iovcnt; ++i)
+  for (int i {}; i < iovcnt; ++i)
     {
-      ssize_t const retval = this->connection_handler_->peer ().send (iov[i].iov_base, iov[i].iov_len, max_wait_time);
+      ssize_t const retval =
+        this->connection_handler_->peer ().send (iov[i].iov_base,
+                                                 iov[i].iov_len,
+                                                 max_wait_time);
       if (retval > 0)
       {
         bytes_transferred += retval;
@@ -119,9 +122,9 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   char buf [TAO_MAXBUFSIZE + ACE_CDR::MAX_ALIGNMENT];
 
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-  (void) ACE_OS::memset (buf,
-                         '\0',
-                         sizeof buf);
+  (void) std::memset (buf,
+                      '\0',
+                      sizeof buf);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
 
   // Create a data block
@@ -307,16 +310,19 @@ TAO_SHMIOP_Transport::send_message (TAO_OutputCDR &stream,
   // versions seem to need it though.  Leaving it costs little.
 
   // This guarantees to send all data (bytes) or return an error.
-  ssize_t const n = this->send_message_shared (stub, message_semantics, stream.begin (), max_wait_time);
+  ssize_t const n = this->send_message_shared (stub,
+                                         message_semantics,
+                                         stream.begin (),
+                                         max_wait_time);
 
   if (n == -1)
     {
       if (TAO_debug_level)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) closing transport %B after fault %p\n"),
-                      this->id (),
-                      ACE_TEXT ("send_message ()\n")));
+                    ACE_TEXT ("TAO (%P|%t) closing transport %B after fault %p\n"),
+                    this->id (),
+                    ACE_TEXT ("send_message ()\n")));
         }
 
       return -1;

@@ -8,17 +8,19 @@ class AMI_Manager
   : public virtual POA_Test::Manager
 {
 public:
-  AMI_Manager (CORBA::ORB_ptr orb);
   AMI_Manager (AMI_Manager const &) = delete;
   AMI_Manager (AMI_Manager &&) = delete;
   AMI_Manager &operator= (AMI_Manager const &) = delete;
   AMI_Manager &operator= (AMI_Manager &&) = delete;
+  explicit AMI_Manager (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void start_workers (CORBA::Short worker_count,
                       CORBA::Long milliseconds,
                       Test::Controller_ptr controller) override;
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB used to shut down the application.
@@ -39,7 +41,6 @@ public:
 
   /// Run the worker thread.
   int svc () override;
-  // The service method
 
 private:
   /// Controller to report worker progress.
@@ -64,16 +65,18 @@ public:
   Controller_Handler &operator= (Controller_Handler &&) = delete;
 
   void worker_started () override;
-  void worker_started_excep (::Messaging::ExceptionHolder*) override;
+  void worker_started_excep (::Messaging::ExceptionHolder *holder) override;
   void worker_finished () override;
-  void worker_finished_excep (::Messaging::ExceptionHolder*) override;
+  void worker_finished_excep (::Messaging::ExceptionHolder *holder) override;
 
 private:
-  TAO_SYNCH_MUTEX *mutex_;
-  int *pending_replies_;
-  // The pending replies is decremented each time a reply is
-  // received.
-  // The mutex is used to protect the access to the flag.
+  /// Non-owning pointer to the mutex owned by the worker.
+  TAO_SYNCH_MUTEX * const mutex_;
+
+  /// Non-owning pointer to the worker's pending-reply counter.
+  /// The worker decrements it after each reply and uses the mutex to
+  /// protect access to the counter.
+  int * const pending_replies_;
 };
 
 #endif /* LONGUPCALLS_AMI_MANAGER_H */

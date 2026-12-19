@@ -20,9 +20,10 @@
 #include "orbsvcs/Notify/notify_serv_export.h"
 #include "orbsvcs/Notify/Random_File.h"
 #include "orbsvcs/Notify/Bit_Vector.h"
-#include "ace/Containers_T.h"
-#include "ace/Unbounded_Queue.h"
 #include "ace/Thread_Manager.h"
+
+#include <deque>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -55,6 +56,7 @@ public:
     size_t const block_size);
   /// The copy constructor.  Makes a deep copy of the passed in PSB.
   Persistent_Storage_Block(Persistent_Storage_Block const& psb);
+  Persistent_Storage_Block& operator= (Persistent_Storage_Block const &psb);
   ~Persistent_Storage_Block();
 
   /// Set our block to not have any data at all - a no-op.  This can be
@@ -90,8 +92,8 @@ public:
   bool get_allocator_owns() const;
 
 private:
-  /// Our raw data.
-  unsigned char* data_;
+  /// Our owned data buffer.
+  std::unique_ptr<unsigned char[]> data_;
   /// The block number corresponding to our data.
   size_t block_number_;
   /// Are we a no-op with just a callback?
@@ -184,7 +186,7 @@ private:
   ACE_Thread_Manager thread_manager_;
   Random_File pstore_;
   Bit_Vector free_blocks_;
-  ACE_Unbounded_Queue<Persistent_Storage_Block*> block_queue_;
+  std::deque<Persistent_Storage_Block*> block_queue_;
   TAO_SYNCH_MUTEX lock_;
   TAO_SYNCH_MUTEX free_blocks_lock_;
   TAO_SYNCH_MUTEX queue_lock_;

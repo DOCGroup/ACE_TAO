@@ -2,15 +2,8 @@
 #include "Event_CommC.h"
 #include "tao/debug.h"
 #include "tao/ORB_Core.h"
+
 #include <memory>
-
-Notifier_Server::Notifier_Server ()
-{
-}
-
-Notifier_Server::~Notifier_Server ()
-{
-}
 
 int
 Notifier_Server::close ()
@@ -91,11 +84,12 @@ Notifier_Server::init (int argc,
  if (this->orb_manager_.init_child_poa (argc,
                                         argv,
                                         "child_poa") == -1)
-
-   ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                      "init_child_poa"),
-                      -1);
+   {
+     ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                        ACE_TEXT ("init_child_poa")),
+                        -1);
+   }
 
  this->orb_manager_.activate_poa_manager ();
 
@@ -120,7 +114,7 @@ Notifier_Server::run ()
 }
 
 ACE_Reactor *
-Notifier_Server::reactor ()
+Notifier_Server::reactor () const
 {
   return TAO_ORB_Core_instance ()->reactor ();
 }

@@ -1,13 +1,13 @@
 #include "Consumer.h"
-#include <cstring>
 #include "orbsvcs/RtecEventChannelAdminS.h"
 #include "orbsvcs/Event_Service_Constants.h"
 
 #include "TestC.h"
 
+#include <cstring>
+
 Consumer::Consumer (bool valuetype)
-  : event_count_ (0),
-    valuetype_ (valuetype)
+  : valuetype_ (valuetype)
 {
 }
 
@@ -29,7 +29,7 @@ Consumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin)
   // Simple subscription, but usually the helper classes in
   // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
   RtecEventChannelAdmin::ConsumerQOS qos;
-  qos.is_gateway = 0;
+  qos.is_gateway = false;
 
   qos.dependencies.length (2);
   RtecEventComm::EventHeader &h0 =
@@ -79,7 +79,7 @@ Consumer::push (RtecEventComm::EventSet const &events)
       return;
     }
 
-  for (size_t i = 0; i < events.length (); ++i)
+  for (size_t i {}; i < events.length (); ++i)
     {
       ++this->event_count_;
 
@@ -102,7 +102,7 @@ Consumer::push (RtecEventComm::EventSet const &events)
         }
       else
         {
-          char const* mystring {};
+          char const *mystring {};
           if (events[i].data.any_value >>= mystring)
             {
               ACE_DEBUG ((LM_DEBUG, "Consumer (%P|%t): Received message <%d>: %C\n",

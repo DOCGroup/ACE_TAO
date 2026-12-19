@@ -5,10 +5,12 @@
 
 #include "ace/Synch_Traits.h"
 
+#include <memory>
+
 class DC_Singleton
 {
 public:
-  DC_Singleton () {}
+  DC_Singleton () = default;
   DC_Singleton (DC_Singleton const&) = delete;
   DC_Singleton& operator= (DC_Singleton const&) = delete;
   DC_Singleton (DC_Singleton&&) = delete;
@@ -18,7 +20,7 @@ public:
 
 private:
   static ACE_SYNCH_MUTEX lock_;
-  static DC_Singleton *instance_;
+  static std::unique_ptr<DC_Singleton> instance_;
 };
 
 #endif /* __TEST_SINGLETON_H */

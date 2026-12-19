@@ -1,13 +1,6 @@
 #include "ServerORBInitializer2.h"
 #include "ServerRequest_Interceptor2.h"
-#include "tao/ORB_Constants.h"
 #include "tao/Exception.h"
-
-
-Server_ORBInitializer2::Server_ORBInitializer2 ()
-  : sri_ (0)
-{
-}
 
 void
 Server_ORBInitializer2::pre_init (
@@ -33,6 +26,7 @@ Server_ORBInitializer2::register_server_request_interceptors (
 
   PortableInterceptor::ServerRequestInterceptor_var
     server_interceptor = sri;
+  // The ORB initializer retains a non-owning pointer to the registered interceptor.
   this->sri_ = sri;
 
   info->add_server_request_interceptor (server_interceptor.in ());
@@ -41,6 +35,8 @@ Server_ORBInitializer2::register_server_request_interceptors (
 void
 Server_ORBInitializer2::set_server_iogr (CORBA::Object_ptr obj)
 {
-  if (this->sri_)
-    this->sri_->server_iogr_ = CORBA::Object::_duplicate (obj);
+  if (this->sri_ != nullptr)
+  {
+    this->sri_->set_server_iogr (obj);
+  }
 }

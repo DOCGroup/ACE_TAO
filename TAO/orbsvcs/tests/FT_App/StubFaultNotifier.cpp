@@ -6,8 +6,8 @@
 #include "ace/streams.h"
 
 StubFaultNotifier::StubFaultNotifier ()
-  : ior_output_file_(nullptr)
-  , detector_ior_(nullptr)
+  : ior_output_file_ (nullptr)
+  , detector_ior_ (nullptr)
   , ns_name_("")
 {
 }
@@ -65,14 +65,14 @@ int StubFaultNotifier::parse_args (int argc, ACE_TCHAR * argv[])
 
   if(! optionError)
   {
-    if (iorReplicaFiles_.size() == 0)
+    if (iorReplicaFiles_.empty ())
     {
       ACE_ERROR ((LM_ERROR,
         "-r option is required.\n"
         ));
       optionError = -1;
     }
-    if (0 == this->detector_ior_)
+    if (this->detector_ior_ == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
         "-d option is required.\n"
@@ -186,8 +186,8 @@ int StubFaultNotifier::init (CORBA::ORB_ptr orb)
     for(size_t nRep = 0; result == 0 && nRep < replicaCount; ++nRep)
     {
       char const *iorName = this->iorReplicaFiles_[nRep];
-      CORBA::Object_var obj = this->orb_->string_to_object(iorName);
-      FT::PullMonitorable_var replica = FT::PullMonitorable::_narrow(obj.in ());
+      CORBA::Object_var replica_object = this->orb_->string_to_object(iorName);
+      FT::PullMonitorable_var replica = FT::PullMonitorable::_narrow(replica_object.in ());
       if (CORBA::is_nil(replica.in ()))
       {
         ACE_OS::fprintf (stderr, "Can't resolve Replica IOR %s\n", iorName);
@@ -358,7 +358,6 @@ void StubFaultNotifier::push_sequence_fault (CosNotification::EventBatch const &
 {
   ACE_UNUSED_ARG (constraint_grammar);
   throw CORBA::NO_IMPLEMENT();
-  return 0;
 }
 
 FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_structured_fault_consumer (
@@ -369,7 +368,6 @@ FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_structured_fault_consum
   ACE_UNUSED_ARG(filter);
 
   throw CORBA::NO_IMPLEMENT();
-  return 0;
 }
 
 FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_sequence_fault_consumer (
@@ -380,7 +378,6 @@ FT::FaultNotifier::ConsumerId StubFaultNotifier::connect_sequence_fault_consumer
   ACE_UNUSED_ARG(filter);
 
   throw CORBA::NO_IMPLEMENT();
-  return 0;
 }
 
 void StubFaultNotifier::disconnect_consumer (FT::FaultNotifier::ConsumerId connection)
@@ -392,7 +389,7 @@ void StubFaultNotifier::disconnect_consumer (FT::FaultNotifier::ConsumerId conne
 
 CORBA::Boolean StubFaultNotifier::is_alive ()
 {
-  return 1;
+  return true;
 }
 
 int StubFaultNotifier::idle(int & result)

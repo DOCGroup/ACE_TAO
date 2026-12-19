@@ -41,13 +41,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_CEC_Default_Factory::~TAO_CEC_Default_Factory ()
-{
-  if (orbid_dupped_ != 0)
-    {
-      ACE_OS::free (orbid_);
-    }
-}
+TAO_CEC_Default_Factory::~TAO_CEC_Default_Factory () = default;
 
 int
 TAO_CEC_Default_Factory::init_svcs ()
@@ -58,14 +52,15 @@ TAO_CEC_Default_Factory::init_svcs ()
 }
 
 int
-TAO_CEC_Default_Factory::parse_collection_arg (ACE_TCHAR* opt)
+TAO_CEC_Default_Factory::parse_collection_arg (ACE_TCHAR const *opt)
 {
+  std::basic_string<ACE_TCHAR> options (opt);
   int collection_type {};
   int synch_type {};
   int iteration_type {};
 
   ACE_TCHAR* aux {};
-  for (ACE_TCHAR* arg = ACE_OS::strtok_r (opt, ACE_TEXT(":"), &aux);
+  for (ACE_TCHAR* arg = ACE_OS::strtok_r (options.data (), ACE_TEXT(":"), &aux);
        arg != nullptr;
        arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux))
     {
@@ -135,11 +130,11 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("reactive")) == 0)
                 {
-                  this->dispatching_ = 0;
+                  this->dispatching_ = false;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("mt")) == 0)
                 {
-                  this->dispatching_ = 1;
+                  this->dispatching_ = true;
                 }
               else
                 {
@@ -171,9 +166,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
           if (arg_shifter.is_parameter_next ())
             {
               ACE_TCHAR const *current_arg = arg_shifter.get_current ();
-              ACE_TCHAR *opt = ACE_OS::strdup (current_arg);
-              this->consumer_collection_ = this->parse_collection_arg (opt);
-              ACE_OS::free (opt);
+              this->consumer_collection_ = this->parse_collection_arg (current_arg);
               arg_shifter.consume_arg ();
             }
         }
@@ -185,10 +178,8 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
           if (arg_shifter.is_parameter_next ())
             {
               ACE_TCHAR const *current_arg = arg_shifter.get_current();
-              ACE_TCHAR* opt = ACE_OS::strdup(current_arg);
               this->supplier_collection_ =
-                this->parse_collection_arg (opt);
-              ACE_OS::free(opt);
+                this->parse_collection_arg (current_arg);
               arg_shifter.consume_arg ();
             }
         }
@@ -272,8 +263,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
           if (arg_shifter.is_parameter_next ())
             {
               // Copy argument for later use
-              this->orbid_ = ACE_OS::strdup(ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ()));
-              orbid_dupped_ = 1;
+              this->orbid_ = ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ());
               arg_shifter.consume_arg ();
             }
         }
@@ -287,11 +277,11 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("null")) == 0)
                 {
-                  this->consumer_control_ = 0;
+                  this->consumer_control_ = false;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("reactive")) == 0)
                 {
-                  this->consumer_control_ = 1;
+                  this->consumer_control_ = true;
                 }
               else
                 {
@@ -313,11 +303,11 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR const *opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("null")) == 0)
                 {
-                  this->supplier_control_ = 0;
+                  this->supplier_control_ = false;
                 }
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("reactive")) == 0)
                 {
-                  this->supplier_control_ = 1;
+                  this->supplier_control_ = true;
                 }
               else
                 {
@@ -475,16 +465,18 @@ TAO_CEC_Default_Factory::fini ()
 TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_EventChannel *)
 {
-  if (this->dispatching_ == 0)
+  if (!this->dispatching_)
     {
       return new TAO_CEC_Reactive_Dispatching ();
     }
-  else if (this->dispatching_ == 1)
-    return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
-                                      this->dispatching_threads_flags_,
-                                      this->dispatching_threads_priority_,
-                                      this->dispatching_threads_force_active_,
-                                      this->wait_for_shutdown_thread_completion_);
+  else
+    {
+      return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
+                                        this->dispatching_threads_flags_,
+                                        this->dispatching_threads_priority_,
+                                        this->dispatching_threads_force_active_,
+                                        this->wait_for_shutdown_thread_completion_);
+    }
   return nullptr;
 }
 
@@ -492,16 +484,18 @@ TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_EventChannel *)
 TAO_CEC_Dispatching*
 TAO_CEC_Default_Factory::create_dispatching (TAO_CEC_TypedEventChannel *)
 {
-  if (this->dispatching_ == 0)
+  if (!this->dispatching_)
     {
       return new TAO_CEC_Reactive_Dispatching ();
     }
-  else if (this->dispatching_ == 1)
-    return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
-                                      this->dispatching_threads_flags_,
-                                      this->dispatching_threads_priority_,
-                                      this->dispatching_threads_force_active_,
-                                      this->wait_for_shutdown_thread_completion_);
+  else
+    {
+      return new TAO_CEC_MT_Dispatching (this->dispatching_threads_,
+                                         this->dispatching_threads_flags_,
+                                         this->dispatching_threads_priority_,
+                                         this->dispatching_threads_force_active_,
+                                         this->wait_for_shutdown_thread_completion_);
+    }
   return nullptr;
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
@@ -519,8 +513,8 @@ TAO_CEC_Default_Factory::create_pulling_strategy (TAO_CEC_EventChannel *ec)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb =
+        CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->reactive_pulling_period_);
       return new TAO_CEC_Reactive_Pulling_Strategy (
@@ -596,7 +590,8 @@ TAO_CEC_ProxyPushSupplier*
 TAO_CEC_Default_Factory::create_proxy_push_supplier (TAO_CEC_EventChannel *ec)
 {
   TAO_CEC_ProxyPushSupplier *created {};
-  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_ : ACE_Time_Value::zero;
+  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_
+    : ACE_Time_Value::zero;
   ACE_NEW_RETURN (created, TAO_CEC_ProxyPushSupplier (ec, timeout), nullptr);
   return created;
 }
@@ -606,7 +601,8 @@ TAO_CEC_ProxyPushSupplier*
 TAO_CEC_Default_Factory::create_proxy_push_supplier (TAO_CEC_TypedEventChannel *ec)
 {
   TAO_CEC_ProxyPushSupplier *created {};
-  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_ : ACE_Time_Value::zero;
+  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_
+    : ACE_Time_Value::zero;
   ACE_NEW_RETURN (created, TAO_CEC_ProxyPushSupplier (ec, timeout), nullptr);
   return created;
 }
@@ -622,7 +618,8 @@ TAO_CEC_ProxyPullSupplier*
 TAO_CEC_Default_Factory::create_proxy_pull_supplier (TAO_CEC_EventChannel *ec)
 {
   TAO_CEC_ProxyPullSupplier *created {};
-  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_ : ACE_Time_Value::zero;
+  ACE_Time_Value const timeout = this->consumer_control_ ? this->consumer_timeout_
+    : ACE_Time_Value::zero;
   ACE_NEW_RETURN (created, TAO_CEC_ProxyPullSupplier (ec, timeout), nullptr);
   return created;
 }
@@ -637,7 +634,8 @@ TAO_CEC_ProxyPushConsumer*
 TAO_CEC_Default_Factory::create_proxy_push_consumer (TAO_CEC_EventChannel *ec)
 {
   TAO_CEC_ProxyPushConsumer *created {};
-  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_ : ACE_Time_Value::zero;
+  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_
+    : ACE_Time_Value::zero;
   ACE_NEW_RETURN (created, TAO_CEC_ProxyPushConsumer (ec, timeout), nullptr);
   return created;
 }
@@ -647,7 +645,8 @@ TAO_CEC_TypedProxyPushConsumer*
 TAO_CEC_Default_Factory::create_proxy_push_consumer (TAO_CEC_TypedEventChannel *ec)
 {
   TAO_CEC_TypedProxyPushConsumer *created {};
-  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_ : ACE_Time_Value::zero;
+  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_
+    : ACE_Time_Value::zero;
   ACE_NEW_RETURN (created, TAO_CEC_TypedProxyPushConsumer (ec, timeout), nullptr);
   return created;
 }
@@ -671,7 +670,8 @@ TAO_CEC_ProxyPullConsumer*
 TAO_CEC_Default_Factory::create_proxy_pull_consumer (TAO_CEC_EventChannel *ec)
 {
   TAO_CEC_ProxyPullConsumer *created {};
-  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_ : ACE_Time_Value::zero;
+  ACE_Time_Value const timeout = this->supplier_control_ ? this->supplier_timeout_
+    : ACE_Time_Value::zero;
   ACE_NEW_RETURN (created, TAO_CEC_ProxyPullConsumer (ec, timeout), nullptr);
   return created;
 }
@@ -1507,16 +1507,16 @@ TAO_CEC_Default_Factory::destroy_supplier_lock (ACE_Lock* x)
 TAO_CEC_ConsumerControl*
 TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_EventChannel* ec)
 {
-  if (this->consumer_control_ == 0)
+  if (!this->consumer_control_)
     {
       return new TAO_CEC_ConsumerControl ();
     }
-  else if (this->consumer_control_ == 1)
+  else
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb =
+        CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->consumer_control_period_);
       return new TAO_CEC_Reactive_ConsumerControl (
@@ -1531,14 +1531,16 @@ TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_EventChannel* ec)
 TAO_CEC_ConsumerControl*
 TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_TypedEventChannel* ec)
 {
-  if (this->consumer_control_ == 0)
-    return new TAO_CEC_ConsumerControl ();
-  else if (this->consumer_control_ == 1)
+  if (!this->consumer_control_)
+    {
+      return new TAO_CEC_ConsumerControl ();
+    }
+  else
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb =
+        CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->consumer_control_period_);
       return new TAO_CEC_Reactive_ConsumerControl (
@@ -1559,16 +1561,16 @@ TAO_CEC_Default_Factory::destroy_consumer_control (TAO_CEC_ConsumerControl* x)
 TAO_CEC_SupplierControl*
 TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_EventChannel* ec)
 {
-  if (this->supplier_control_ == 0)
+  if (!this->supplier_control_)
     {
       return new TAO_CEC_SupplierControl ();
     }
-  else if (this->supplier_control_ == 1)
+  else
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb =
+        CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->supplier_control_period_);
       return new TAO_CEC_Reactive_SupplierControl (
@@ -1583,16 +1585,16 @@ TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_EventChannel* ec)
 TAO_CEC_SupplierControl*
 TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_TypedEventChannel* ec)
 {
-  if (this->supplier_control_ == 0)
+  if (!this->supplier_control_)
     {
       return new TAO_CEC_SupplierControl ();
     }
-  else if (this->supplier_control_ == 1)
+  else
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb =
+        CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->supplier_control_period_);
       return new TAO_CEC_Reactive_SupplierControl (
@@ -1616,7 +1618,7 @@ CORBA::Policy_ptr TAO_CEC_Default_Factory::create_roundtrip_timeout_policy
   //get the existing orb
   int fake_argc {};
   ACE_TCHAR **fake_argv {};
-  CORBA::ORB_var orb = CORBA::ORB_init (fake_argc, fake_argv, this->orbid_);
+  CORBA::ORB_var const orb = CORBA::ORB_init (fake_argc, fake_argv, this->orbid_.c_str ());
 
   CORBA::Any value;
   TimeBase::TimeT timet;

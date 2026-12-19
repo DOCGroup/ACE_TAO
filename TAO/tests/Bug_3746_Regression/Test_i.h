@@ -9,7 +9,7 @@ class BoundSequences
   : public virtual POA_Test::BoundSequences
 {
 public:
-  BoundSequences (CORBA::ORB_ptr orb);
+  explicit BoundSequences (CORBA::ORB_ptr const orb);
   BoundSequences (BoundSequences const &) = delete;
   BoundSequences (BoundSequences &&) = delete;
   BoundSequences &operator= (BoundSequences const &) = delete;
@@ -18,8 +18,8 @@ public:
   /// @name Skeleton methods
   /// @{
   ::CORBA::ULong SendSequenceOf10Long (
-    ::CORBA::ULong LengthSent,
-    ::Test::BoundSequences::SequenceOf10Long const &inSeq) override;
+    ::CORBA::ULong length_sent,
+    ::Test::BoundSequences::SequenceOf10Long const &in_seq) override;
 
   void shutdown () override;
   /// @}

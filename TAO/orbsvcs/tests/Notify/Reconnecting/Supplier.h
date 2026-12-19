@@ -4,9 +4,8 @@
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 
-
-#ifndef RECONNECTNG_SUPPLIER_H
-#define RECONNECTNG_SUPPLIER_H
+#ifndef RECONNECTING_SUPPLIER_H
+#define RECONNECTING_SUPPLIER_H
 
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNamingC.h"
@@ -17,6 +16,14 @@ class Supplier_Main;
 
 class StructuredPushSupplier_i : public virtual POA_CosNotifyComm::StructuredPushSupplier
 {
+public:
+  StructuredPushSupplier_i () = default;
+  StructuredPushSupplier_i (StructuredPushSupplier_i const&) = delete;
+  StructuredPushSupplier_i (StructuredPushSupplier_i&&) = delete;
+  StructuredPushSupplier_i& operator= (StructuredPushSupplier_i const&) = delete;
+  StructuredPushSupplier_i& operator= (StructuredPushSupplier_i&&) = delete;
+
+private:
   void subscription_change (
       CosNotification::EventTypeSeq const& added,
       CosNotification::EventTypeSeq const& removed) override;
@@ -26,6 +33,14 @@ class StructuredPushSupplier_i : public virtual POA_CosNotifyComm::StructuredPus
 
 class SequencePushSupplier_i : public virtual POA_CosNotifyComm::SequencePushSupplier
 {
+public:
+  SequencePushSupplier_i () = default;
+  SequencePushSupplier_i (SequencePushSupplier_i const&) = delete;
+  SequencePushSupplier_i (SequencePushSupplier_i&&) = delete;
+  SequencePushSupplier_i& operator= (SequencePushSupplier_i const&) = delete;
+  SequencePushSupplier_i& operator= (SequencePushSupplier_i&&) = delete;
+
+private:
   void subscription_change (
       CosNotification::EventTypeSeq const& added,
       CosNotification::EventTypeSeq const& removed) override;
@@ -35,9 +50,17 @@ class SequencePushSupplier_i : public virtual POA_CosNotifyComm::SequencePushSup
 
 class AnyPushSupplier_i : public virtual POA_CosNotifyComm::PushSupplier
 {
+public:
+  AnyPushSupplier_i () = default;
+  AnyPushSupplier_i (AnyPushSupplier_i const&) = delete;
+  AnyPushSupplier_i (AnyPushSupplier_i&&) = delete;
+  AnyPushSupplier_i& operator= (AnyPushSupplier_i const&) = delete;
+  AnyPushSupplier_i& operator= (AnyPushSupplier_i&&) = delete;
+
+private:
   void subscription_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed) override;
+      CosNotification::EventTypeSeq const& added,
+      CosNotification::EventTypeSeq const& removed) override;
 
   void disconnect_push_supplier () override;
 };
@@ -45,7 +68,8 @@ class AnyPushSupplier_i : public virtual POA_CosNotifyComm::PushSupplier
 class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallback
 {
 public:
-  ReconnectionCallback_i (Supplier_Main & supplier_main);
+  explicit ReconnectionCallback_i (Supplier_Main& supplier_main);
+
   ~ReconnectionCallback_i () override;
   ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;
@@ -76,7 +100,10 @@ class Supplier_Main
 {
  public:
   Supplier_Main ();
-  ~Supplier_Main ();
+  ~Supplier_Main () = default;
+
+  Supplier_Main (Supplier_Main const&) = delete;
+  Supplier_Main& operator= (Supplier_Main const&) = delete;
   Supplier_Main (Supplier_Main&&) = delete;
   Supplier_Main& operator= (Supplier_Main&&) = delete;
 
@@ -115,28 +142,29 @@ class Supplier_Main
   void save_ids();
   bool load_ids();
 
-  ////////////////////
-  // forbidden methods
+  /// @name Data members
+  /// @{
  private:
-    Supplier_Main (const Supplier_Main & rhs);
-    Supplier_Main & operator = (const Supplier_Main & rhs);
-
-  ////////////////
-  // Data members
- private:
-  // set by command line parameters
-  bool verbose_ {};             // -v make a glorious noise
+  /// Set by -v to enable verbose output.
+  bool verbose_ {};
   enum Mode_T {
     MODE_ANY,
     MODE_STRUCTURED,
-    MODE_SEQUENCE} mode_;    // -any, -structured, or -sequence
-  ACE_TString channel_file_ {}; // -channel filename
-  size_t send_;              // -send n
-  bool use_naming_service_;  // -nonamesvc
-  size_t serial_number_ {};     // -serial_number
-  bool disconnect_on_exit_ {};  // -disconnect
-  ACE_TString id_file_;      // -ids
-  size_t pause_ {};             // -pause n (pause after sending n messages)
+    MODE_SEQUENCE} mode_ {MODE_ANY};
+  /// Channel file specified by -channel.
+  ACE_TString channel_file_ {};
+  /// Number of events specified by -send.
+  size_t send_ {10};
+  /// Whether to use the naming service, controlled by -nonamesvc.
+  bool use_naming_service_ {true};
+  /// Serial number specified by -serial_number.
+  size_t serial_number_ {};
+  /// Disconnect on exit, controlled by -disconnect.
+  bool disconnect_on_exit_ {};
+  /// ID file specified by -ids.
+  ACE_TString id_file_ {ACE_TEXT ("supplier.ids")};
+  /// Pause after sending this many messages, specified by -pause.
+  size_t pause_ {};
   CORBA::ORB_var orb_;
   PortableServer::POA_var root_poa_;
   CosNaming::NamingContext_var naming_context_;
@@ -166,7 +194,7 @@ class Supplier_Main
   ReconnectionCallback_i reconnection_callback_;
 
   bool reconnecting_ {};
+  /// @}
 };
 
-
-#endif /* RECONNECTNG_SUPPLIER_H */
+#endif /* RECONNECTING_SUPPLIER_H */

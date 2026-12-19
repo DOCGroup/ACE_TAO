@@ -38,6 +38,8 @@
 
 #include /**/ "ace/config-all.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
@@ -181,7 +183,7 @@ private:
   ACE_TCHAR client_id_[ACE_MAXCLIENTIDLEN] {};
 
   /// Sleep hook.
-  void (*sleep_hook_)(void *);
+  void (*sleep_hook_)(void *) {};
 };
 
 // b..
@@ -201,8 +203,8 @@ using ACE_TPQ_ENTRY = ACE_TSS<ACE_TPQ_Entry>;
 class ACE_Export ACE_TSS_TPQ_Entry : public ACE_TPQ_ENTRY
 {
 public:
-  ACE_TSS_TPQ_Entry (const ACE_TSS_TPQ_Entry &) = delete;
-  void operator= (const ACE_TSS_TPQ_Entry &) = delete;
+  ACE_TSS_TPQ_Entry (ACE_TSS_TPQ_Entry const &) = delete;
+  ACE_TSS_TPQ_Entry &operator= (ACE_TSS_TPQ_Entry const &) = delete;
   /// These are passed to the constructor of ACE_TPQ_Entry in
   /// make_TSS_TYPE
   ACE_TSS_TPQ_Entry (ACE_Token_Proxy const *proxy,
@@ -384,11 +386,11 @@ public:
   /// success.  If @a id is non-zero, returns 1 if id is an owner.
   virtual int owners (OWNER_STACK &o, ACE_TCHAR const *id) = 0;
 
-  /// Returns 1 if @a id is waiting for this token.  0 otherwise.
-  virtual int is_waiting_for (ACE_TCHAR const *id) = 0;
+  /// Returns true if @a id is waiting for this token.
+  virtual bool is_waiting_for (ACE_TCHAR const *id) = 0;
 
-  /// Returns 1 if @a id is an owner of this token.  0 otherwise.
-  virtual int is_owner (ACE_TCHAR const *id) = 0;
+  /// Returns true if @a id is an owner of this token.
+  virtual bool is_owner (ACE_TCHAR const *id) = 0;
 
   /// Return the queue of waiters.
   virtual ACE_Token_Proxy_Queue *waiters ();
@@ -480,10 +482,9 @@ public:
   explicit ACE_Mutex_Token (ACE_TCHAR const* name);
   virtual ~ACE_Mutex_Token ();
 
-  // = Synchronization operations.
-  // With acquire, renew, and release, the caller must be specified so
-  // that multiple proxies (e.g. ACE_Local_Mutex) can use the same
-  // token.
+  /// @name Synchronization operations
+  /// Callers must be specified so multiple proxies can share this token.
+  /// @{
 
   /**
    * Returns 0 on success, -1 on failure with @c ACE_Log_Msg::errnum as
@@ -528,6 +529,7 @@ public:
    * removed from the waiter list.
    */
   int release (ACE_TPQ_Entry *caller) override;
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;
@@ -539,11 +541,11 @@ public:
   /// success.  If @a id is non-zero, returns 1 if id is an owner.
   int owners (OWNER_STACK &o, ACE_TCHAR const *id) override;
 
-  /// Returns 1 if @a id is waiting for this token.  0 otherwise.
-  int is_waiting_for (ACE_TCHAR const *id) override;
+  /// Returns true if @a id is waiting for this token.
+  bool is_waiting_for (ACE_TCHAR const *id) override;
 
-  /// Returns 1 if @a id is an owner of this token.  0 otherwise.
-  int is_owner (ACE_TCHAR const *id) override;
+  /// Returns true if @a id is an owner of this token.
+  bool is_owner (ACE_TCHAR const *id) override;
 
 private:
   /// ACE_Mutex_Token used to lock internal data structures.
@@ -572,10 +574,9 @@ public:
   explicit ACE_RW_Token (ACE_TCHAR const* name);
   virtual ~ACE_RW_Token ();
 
-  // = Synchronization operations.
-  // With acquire, renew, and release, the caller must be specified so
-  // that multiple proxies (e.g. ACE_Local_Mutex) can use the same
-  // token.
+  /// @name Synchronization operations
+  /// Callers must be specified so multiple proxies can share this token.
+  /// @{
 
   /**
    * Returns 0 on success, -1 on failure with @c ACE_Log_Msg::errnum as
@@ -620,6 +621,7 @@ public:
    * removed from the waiter list.
    */
   int release (ACE_TPQ_Entry *caller) override;
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;
@@ -634,11 +636,11 @@ public:
   /// success.  If @a id is non-zero, returns 1 if id is an owner.
   int owners (OWNER_STACK &o, ACE_TCHAR const *id) override;
 
-  /// Returns 1 if @a id is waiting for this token.  0 otherwise.
-  int is_waiting_for (ACE_TCHAR const *id) override;
+  /// Returns true if @a id is waiting for this token.
+  bool is_waiting_for (ACE_TCHAR const *id) override;
 
-  /// Returns 1 if @a id is an owner of this token.  0 otherwise.
-  int is_owner (ACE_TCHAR const *id) override;
+  /// Returns true if @a id is an owner of this token.
+  bool is_owner (ACE_TCHAR const *id) override;
 
 protected:
   /// The number of waiting writers.

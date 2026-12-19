@@ -100,7 +100,7 @@ TAO_COIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   TAO_COIOP_Profile *coiop_profile {};
 
   // First see if <mprofile> already contains a COIOP profile.
-  for (TAO_PHandle i = 0; i != mprofile.profile_count (); ++i)
+  for (TAO_PHandle i {}; i != mprofile.profile_count (); ++i)
     {
       pfile = mprofile.get_profile (i);
       if (pfile->tag () == TAO_TAG_COIOP_PROFILE)
@@ -151,7 +151,7 @@ TAO_COIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
+bool
 TAO_COIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
   TAO_COIOP_Endpoint const *endp =
@@ -286,7 +286,9 @@ int
 TAO_COIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    return 0;  // No options to parse.  Not a problem.
+    {
+      return 0;  // No options to parse.  Not a problem.
+    }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -305,10 +307,10 @@ TAO_COIOP_Acceptor::parse_options (char const *str)
 
   // Only check for endpoints after the protocol specification and
   // before the object key.
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     if (options[i] == option_delimiter)
       {
-        option_count++;
+        ++option_count;
       }
 
   // The idea behind the following loop is to split the options into
@@ -319,10 +321,10 @@ TAO_COIOP_Acceptor::parse_options (char const *str)
   //    `option1=foo'
   //    `option2=bar'
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
 
-  for (CORBA::ULong j = 0; j < option_count; ++j)
+  for (CORBA::ULong j {}; j < option_count; ++j)
     {
       if (j < option_count - 1)
         {

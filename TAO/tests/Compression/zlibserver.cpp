@@ -1,11 +1,10 @@
-#include "ace/Get_Opt.h"
-#include "ace/OS_NS_stdio.h"
+#include "ace/Log_Msg.h"
 #include "tao/ORB.h"
 #include "tao/Compression/Compression.h"
 #include "tao/Compression/zlib/ZlibCompressor_Factory.h"
 
 bool
-test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
+test_invalid_compression_factory (Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
   try
@@ -24,7 +23,7 @@ test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
   if (!succeed)
   {
     ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, get invalid compression factory failed\n"));
+                ACE_TEXT ("(%t) ERROR, get invalid compression factory failed\n")));
   }
 
   return succeed;
@@ -32,8 +31,8 @@ test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
 
 bool
 test_duplicate_compression_factory (
-  Compression::CompressionManager_ptr cm,
-  Compression::CompressorFactory_ptr cf)
+  Compression::CompressionManager_ptr const cm,
+  Compression::CompressorFactory_ptr const cf)
 {
   bool succeed {};
   try
@@ -52,7 +51,7 @@ test_duplicate_compression_factory (
   if (!succeed)
   {
     ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, register duplicate factory failed\n"));
+                ACE_TEXT ("(%t) ERROR, register duplicate factory failed\n")));
   }
 
   return succeed;
@@ -60,7 +59,7 @@ test_duplicate_compression_factory (
 
 bool
 test_register_nil_compression_factory (
-  Compression::CompressionManager_ptr cm)
+  Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
   try
@@ -82,15 +81,42 @@ test_register_nil_compression_factory (
   if (!succeed)
   {
     ACE_ERROR ((LM_ERROR,
-                "(%t) ERROR, register nill factory failed\n"));
+                ACE_TEXT ("(%t) ERROR, register nill factory failed\n")));
   }
 
   return succeed;
 }
 
 bool
-test_compression (CORBA::ULong nelements,
-              Compression::CompressionManager_ptr cm)
+test_compressor_factories (Compression::CompressionManager_ptr const cm,
+                           CORBA::ULong const expected_count)
+{
+  Compression::CompressorFactorySeq_var const factories = cm->get_factories ();
+  if (factories->length () != expected_count)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%t) ERROR, unexpected compressor factory count\n")));
+      return false;
+    }
+
+  if (expected_count == 1)
+    {
+      Compression::CompressorFactory_ptr const factory = factories.in ()[0];
+      if (CORBA::is_nil (factory)
+          || factory->compressor_id () != Compression::COMPRESSORID_ZLIB)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%t) ERROR, registered compressor factory is incorrect\n")));
+          return false;
+        }
+    }
+
+  return true;
+}
+
+bool
+test_compression (CORBA::ULong const nelements,
+                  Compression::CompressionManager_ptr const cm)
 {
   bool succeed {};
 
@@ -104,7 +130,7 @@ test_compression (CORBA::ULong nelements,
   Compression::Compressor_var const compressor = cm->get_compressor (::Compression::COMPRESSORID_ZLIB, 6);
 
   CORBA::OctetSeq myout;
-  myout.length (static_cast<CORBA::ULong> (mytest.length() * 1.1));
+  myout.length (static_cast<CORBA::ULong> (mytest.length () * 1.1));
 
   compressor->compress (mytest, myout);
 
@@ -115,14 +141,14 @@ test_compression (CORBA::ULong nelements,
 
   if (decompress != mytest)
     {
-      ACE_ERROR ((LM_ERROR, "Error, decompress not working\n"));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error, decompress not working\n")));
     }
   else
     {
       succeed = true;
-      ACE_DEBUG ((LM_DEBUG, "Compression worked with zlib, original "
-                            "size %d, compressed size %d\n",
-                            mytest.length(), myout.length ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Compression worked with zlib, original "
+                                      "size %u, compressed size %u\n"),
+                  mytest.length (), myout.length ()));
     }
   return succeed;
 }
@@ -133,30 +159,37 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int retval {};
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var compression_manager =
+      CORBA::Object_var const compression_manager =
         orb->resolve_initial_references ("CompressionManager");
 
-      Compression::CompressionManager_var manager =
+      Compression::CompressionManager_var const manager =
         Compression::CompressionManager::_narrow (compression_manager.in ());
 
       if (CORBA::is_nil (manager.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Panic: nil compression manager\n"),
+                             ACE_TEXT (" (%P|%t) Panic: nil compression manager\n")),
                             1);
         }
 
-      Compression::CompressorFactory_ptr compressor_factory;
+      if (!test_compressor_factories (manager.in (), 0))
+      {
+        retval = 1;
+      }
 
-      ACE_NEW_RETURN (compressor_factory, TAO::Zlib_CompressorFactory (), 1);
-
-      Compression::CompressorFactory_var compr_fact = compressor_factory;
+      Compression::CompressorFactory_var const compr_fact =
+        new TAO::Zlib_CompressorFactory ();
       manager->register_factory (compr_fact.in ());
 
       if (!test_duplicate_compression_factory (manager.in (), compr_fact.in ()))
+      {
+        retval = 1;
+      }
+
+      if (!test_compressor_factories (manager.in (), 1))
       {
         retval = 1;
       }
@@ -175,7 +208,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         retval = 1;
       }
-
 
       if (!test_invalid_compression_factory (manager.in ()))
       {

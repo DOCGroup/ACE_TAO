@@ -1,5 +1,4 @@
 #include "orbsvcs/Notify/Admin.h"
-#include <cstring>
 #include "orbsvcs/Notify/Validate_Worker_T.h"
 
 #if ! defined (__ACE_INLINE__)
@@ -13,11 +12,15 @@
 #include "orbsvcs/Notify/EventChannel.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
 #include "orbsvcs/Notify/Save_Persist_Worker_T.h"
+
+#include <cstring>
+#include <cstdlib>
 #include "orbsvcs/Notify/Reconnect_Worker_T.h"
 #include "orbsvcs/Notify/Consumer_Map.h"
 #include "orbsvcs/Notify/Supplier_Map.h"
 #include "orbsvcs/Notify/ConsumerAdmin.h"
 #include "orbsvcs/Notify/SupplierAdmin.h"
+
 #include <memory>
 
 #include "tao/debug.h"
@@ -30,14 +33,11 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Admin::TAO_Notify_Admin ()
-  : ec_ (0)
-  , filter_operator_ (CosNotifyChannelAdmin::OR_OP)
-  , is_default_ (false)
 {
   // Initialize all Admin objects to initially be subscribed for all
   // events.  This is a reasonable default and is required to allow
   // Cos Event consumers/suppliers to send/receive events,
-  this->subscribed_types_.insert (TAO_Notify_EventType::special ());
+  this->subscribed_types_.add (TAO_Notify_EventType::special ());
 }
 
 TAO_Notify_Admin::~TAO_Notify_Admin () = default;
@@ -52,8 +52,7 @@ TAO_Notify_Admin::init (TAO_Notify::Topology_Parent* parent)
 
   filter_admin_.event_channel (this->ec_.get ());
 
-  // this-> on the following line confuses VC6
-  initialize (parent);
+  this->initialize (parent);
 
   TAO_Notify_Proxy_Container* proxy_container {};
   ACE_NEW_THROW_EX (proxy_container,
@@ -166,10 +165,10 @@ void
 TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
-  char const* value {};
+  char const *value {};
   if (attrs.find ("InterFilterGroupOperator", value))
     {
-      this->filter_operator_ = static_cast <CosNotifyChannelAdmin::InterFilterGroupOperator> (ACE_OS::atoi (value));
+      this->filter_operator_ = static_cast <CosNotifyChannelAdmin::InterFilterGroupOperator> (std::atoi (value));
     }
 
   if (attrs.find ("default", value))
@@ -188,13 +187,13 @@ TAO_Notify_Admin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notif
       if (DEBUG_LEVEL)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) Admin reload subscription %d\n"),
-                      static_cast<int> (id)
-                      ));
+                          ACE_TEXT ("(%P|%t) Admin reload subscription %d\n"),
+                          static_cast<int> (id)
+                          ));
         }
       // since we initialized our subscribed types to everything
       // in the constructor. we have to clear it out first.
-      this->subscribed_types_.reset();
+      this->subscribed_types_.clear ();
       result = std::addressof (this->subscribed_types_);
     }
   else if (type == "filter_admin")
@@ -202,9 +201,9 @@ TAO_Notify_Admin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notif
       if (DEBUG_LEVEL)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) Admin reload filter_admin %d\n"),
-                      static_cast<int> (id)
-                      ));
+                          ACE_TEXT ("(%P|%t) Admin reload filter_admin %d\n"),
+                          static_cast<int> (id)
+                          ));
         }
       result = std::addressof (this->filter_admin_);
     }

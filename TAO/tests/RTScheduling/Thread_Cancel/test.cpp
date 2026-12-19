@@ -3,6 +3,7 @@
 #include "../Scheduler.h"
 #include "tao/RTScheduling/RTScheduler_Manager.h"
 #include "tao/ORB_Core.h"
+
 #include <memory>
 
 int
@@ -39,7 +40,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       RTScheduling::Current_var current = RTScheduling::Current::_narrow (current_obj.in ());
 
-      for (int i = 0; i < 4; i++)
+      for (int i = 0; i < 4; ++i)
         {
           RTScheduling::DistributableThread_var DT = current->lookup ((task.guids ())[i]);
 

@@ -12,6 +12,7 @@
 #include "ace/OS_NS_string.h"
 #include <memory>
 #include "ace/SString.h"
+#include "ace/Local_Name_Space.h"
 
 static int testConcatenation() {
 #ifdef ACE_HAS_WCHAR
@@ -89,10 +90,10 @@ int testIterator()
   count = 0;
 
   for (ACE_CString::iterator iter = s1.begin (), iter_end = s1.end ();
-       iter != iter_end; iter ++)
-  {
-    ++ count;
-  }
+       iter != iter_end; ++iter)
+    {
+      ++ count;
+    }
 
   if (count != s1.length ())
     {
@@ -148,10 +149,10 @@ int testConstIterator()
   count = 0;
 
   for (ACE_CString::const_iterator iter = s1.begin (), iter_end = s1.end ();
-       iter != iter_end; iter ++)
-  {
-    ++ count;
-  }
+       iter != iter_end; ++iter)
+    {
+      ++ count;
+    }
 
   if (count != s1.length ())
     {
@@ -213,9 +214,20 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("SString_Test"));
 
   {
+    ACE_NS_String const empty;
+    ACE_NS_String const empty_copy (nullptr, nullptr, 0);
+    ACE_NS_String const nonempty (ACE_NS_WString ("value"));
+    if (!(empty == empty_copy) || empty != empty_copy
+        || empty == nonempty || !(empty != nonempty))
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Empty namespace string comparison failed\n")), 1);
+      }
+  }
+
+  {
     /* Set #1 */
     ACE_CString const s0 ("hello");
-    ACE_CString s1 ("hello");
+    ACE_CString const s1 ("hello");
     ACE_CString const s2 ("world");
     ACE_CString const s3 ("ll");
     ACE_CString const s4 ("ello");
@@ -224,7 +236,7 @@ run_main (int, ACE_TCHAR *[])
     char const single_character = 'z';
     ACE_CString const single_character_string (single_character);
 
-    ACE_CString empty_string;
+    ACE_CString const empty_string;
     ACE_CString const zero_size_string (s1.c_str (), 0, nullptr, true);
 
     if (ACE_CString::npos == 0)
@@ -374,7 +386,7 @@ run_main (int, ACE_TCHAR *[])
   {
     /* Set #2 */
     ACE_CString s0 = "hello";
-    ACE_CString s1 ("hello", nullptr, false);
+    ACE_CString const s1 ("hello", nullptr, false);
     ACE_CString const s2 ("world", nullptr, false);
     ACE_CString const s3 ("ll", nullptr, false);
     ACE_CString const s4 ("ello", nullptr, false);
@@ -528,20 +540,24 @@ run_main (int, ACE_TCHAR *[])
       }
 
     // Rep. Error if they are not equal
-    std::unique_ptr<char[]> s (s1.rep ());
+    std::unique_ptr<char[]> const s (s1.rep ());
     if (ACE_OS::strlen (s.get ()) != s1.length ())
       {
         ACE_ERROR((LM_ERROR,"Auto_ptr s:\n"));
       };
 
-    ACE_CString s7 (s.get ());
-    if (s1 != s7){ACE_ERROR((LM_ERROR,"Set #2:\n"));return 1;}
+    ACE_CString const s7 (s.get ());
+    if (s1 != s7)
+      {
+        ACE_ERROR((LM_ERROR,"Set #2:\n"));
+        return 1;
+      }
   }
 
   {
     /* Set #3 */
     ACE_NS_WString s0 ("hello");
-    ACE_NS_WString s1 ("hello");
+    ACE_NS_WString const s1 ("hello");
     ACE_NS_WString const s2 ("world");
     ACE_NS_WString const s3 ("ll");
     ACE_NS_WString const s4 ("ello");
@@ -551,7 +567,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_WCHAR_T const single_character = 'z';
     ACE_NS_WString const single_character_string (single_character);
 
-    ACE_NS_WString empty_string;
+    ACE_NS_WString const empty_string;
     ACE_NS_WString const zero_size_string (s1.c_str (), 0, nullptr);
 
     // Not equal comparisons. Error if they are equal
@@ -703,7 +719,7 @@ run_main (int, ACE_TCHAR *[])
 
   {
     /* Set #4 */
-    ACE_CString s1("dog");
+    ACE_CString const s1("dog");
     ACE_CString const s2("d");
 
     if (s1 == s2)
@@ -741,77 +757,77 @@ run_main (int, ACE_TCHAR *[])
         return 1;
       }
 
-    ACE_CString s5 ("dogbert",3);
-    ACE_CString s6 ("dogbert",5);
+    ACE_CString const s5 ("dogbert",3);
+    ACE_CString const s6 ("dogbert",5);
 
-    if (s5 == s6)
+    if(s5 == s6)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if (!(s5 < s6))
+    if(!(s5 < s6))
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if (s5 > s6)
-      {
-        ACE_ERROR((LM_ERROR,"Set #4:\n"));
-        return 1;
-      }
-
-    ACE_CString s7 ("dogbert",4);
-    ACE_CString s8 ("dogbert",2);
-
-    if (s7 == s8)
-      {
-        ACE_ERROR((LM_ERROR,"Set #4:\n"));
-        return 1;
-      }
-    if (!(s7 > s8))
-      {
-        ACE_ERROR((LM_ERROR,"Set #4:\n"));
-        return 1;
-      }
-    if (s7 < s8)
+    if(s5 > s6)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
 
-    ACE_CString s9 ("dogbert",3);
-    ACE_CString s10 ("dogbert");
+    ACE_CString const s7 ("dogbert",4);
+    ACE_CString const s8 ("dogbert",2);
 
-    if (s9 == s10)
+    if(s7 == s8)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if (!(s9 < s10))
+    if(!(s7 > s8))
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if (s9 > s10)
+    if(s7 < s8)
+      {
+        ACE_ERROR((LM_ERROR,"Set #4:\n"));
+        return 1;
+      }
+
+    ACE_CString const s9 ("dogbert",3);
+    ACE_CString const s10 ("dogbert");
+
+    if(s9 == s10)
+      {
+        ACE_ERROR((LM_ERROR,"Set #4:\n"));
+        return 1;
+      }
+    if(!(s9 < s10))
+      {
+        ACE_ERROR((LM_ERROR,"Set #4:\n"));
+        return 1;
+      }
+    if(s9 > s10)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
 
     ACE_CString s11 ("dogbert",5);
-    ACE_CString s12 ("dog");
+    ACE_CString const s12 ("dog");
 
-    if (s11 == s12)
+    if(s11 == s12)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if (!(s11 > s12))
+    if(!(s11 > s12))
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
       }
-    if (s11 < s12)
+    if(s11 < s12)
       {
         ACE_ERROR((LM_ERROR,"Set #4:\n"));
         return 1;
@@ -833,7 +849,8 @@ run_main (int, ACE_TCHAR *[])
 
     sstr.rep (const_cast<char *>(str));
 
-    ACE_SString const tmp = sstr.substring (2, 300);
+    ACE_SString const tmp =
+      sstr.substring (2, 300);
 
     if (tmp.length () == 300)
     {

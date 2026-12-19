@@ -10,6 +10,8 @@
 #include "Servant_Activator.h"
 #include "Servant_Locator.h"
 
+#include <memory>
+
 /**
  * @class Server_i
  *
@@ -46,24 +48,24 @@ public:
   PortableServer::POA_ptr create_poa (char const *name, int servant_retention_policy);
 
   /// A ServantActivator object is created and initialised.
-  int create_activator (PortableServer::POA_var first_poa);
+  int create_activator (PortableServer::POA_var const &first_poa);
 
   /// A ServantActivator object is created and initialised.
-  int create_locator (PortableServer::POA_var second_poa);
+  int create_locator (PortableServer::POA_var const &second_poa);
 
   /// The server is executed.
   int run ();
 
 private:
   /// Parses the input arguments.
-  int parse_args (int argc, ACE_TCHAR **argv);
+  int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// The IORs are written to a file for future use.
   int write_iors_to_file (char const *first_ior,
                           char const *second_ior);
 
   /// Default ior file.
-  ACE_TCHAR *ior_output_file_ {};
+  ACE_TCHAR const *ior_output_file_ {};
 
   /// The orb pointer.
   CORBA::ORB_var orb_;
@@ -84,10 +86,10 @@ private:
   CORBA::Object_var second_test_;
 
   /// The servant activator object.
-  ServantActivator *servant_activator_;
+  std::unique_ptr<ServantActivator> servant_activator_;
 
   /// The servant locator object.
-  ServantLocator *servant_locator_;
+  std::unique_ptr<ServantLocator> servant_locator_;
 };
 
 #endif /* SERVER_MANAGER_H */

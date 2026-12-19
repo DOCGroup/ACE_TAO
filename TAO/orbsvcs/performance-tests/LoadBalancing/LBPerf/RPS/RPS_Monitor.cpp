@@ -21,14 +21,10 @@ RPS_Monitor::RPS_Monitor (ServerRequestInterceptor * interceptor)
   this->location_[0].kind = CORBA::string_dup ("UUID");
 }
 
-RPS_Monitor::~RPS_Monitor ()
-{
-}
-
 CosLoadBalancing::Location *
 RPS_Monitor::the_location ()
 {
-  CosLoadBalancing::Location * location {};
+  CosLoadBalancing::Location *location {};
   ACE_NEW_THROW_EX (location,
                     CosLoadBalancing::Location (this->location_),
                     CORBA::NO_MEMORY (
@@ -57,7 +53,7 @@ RPS_Monitor::loads ()
   CORBA::Float const request_count =
     static_cast<CORBA::Float> (this->interceptor_->request_count ());
 
-  CosLoadBalancing::LoadList * tmp {};
+  CosLoadBalancing::LoadList *tmp {};
   ACE_NEW_THROW_EX (tmp,
                     CosLoadBalancing::LoadList (1),
                     CORBA::NO_MEMORY (

@@ -1,5 +1,7 @@
 #include "ACEXML/common/SAXExceptions.h"
+
 #include <memory>
+
 #include "ace/Log_Msg.h"
 #include "ace/ACE.h"
 #include "ace/OS_Memory.h"
@@ -17,10 +19,7 @@ ACEXML_Char const ACEXML_SAXParseException::exception_name_[] = ACE_TEXT ("ACEXM
 # include "ACEXML/common/SAXExceptions.inl"
 #endif /* __ACEXML_INLINE__ */
 
-ACEXML_SAXException::ACEXML_SAXException ()
-  : message_ (0)
-{
-}
+ACEXML_SAXException::ACEXML_SAXException () = default;
 
 ACEXML_SAXException::ACEXML_SAXException (ACEXML_Char const *msg)
   : message_ (ACE::strnew (msg))
@@ -29,8 +28,7 @@ ACEXML_SAXException::ACEXML_SAXException (ACEXML_Char const *msg)
 
 ACEXML_SAXException::ACEXML_SAXException (ACEXML_SAXException const &ex)
   : ACEXML_Exception (ex),
-    message_ (ACE::strnew (ex.message_))
-
+    message_ (ACE::strnew (ex.message_.get ()))
 {
 }
 
@@ -39,8 +37,7 @@ ACEXML_SAXException::operator= (ACEXML_SAXException const& src)
 {
   if (this != std::addressof (src))
     {
-      ACE::strdelete (this->message_);
-      this->message_ = ACE::strnew (src.message_);
+      this->message_.reset (ACE::strnew (src.message_.get ()));
     }
 
   return *this;
@@ -52,10 +49,7 @@ ACEXML_SAXException::_downcast (ACEXML_Exception* ex)
   return dynamic_cast<ACEXML_SAXException*> (ex);
 }
 
-ACEXML_SAXException::~ACEXML_SAXException ()
-{
-  ACE::strdelete (this->message_);
-}
+ACEXML_SAXException::~ACEXML_SAXException () = default;
 
 ACEXML_Exception *
 ACEXML_SAXException::duplicate () const
@@ -65,7 +59,7 @@ ACEXML_SAXException::duplicate () const
   return tmp;
 }
 
-int
+bool
 ACEXML_SAXException::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_SAXException::exception_name_, name) == 0
@@ -81,21 +75,12 @@ ACEXML_SAXException::print () const
 }
 
 ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException ()
-{
-}
+= default;
 
-ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_SAXNotSupportedException const &ex)
-  : ACEXML_SAXException (ex)
-{
-}
+ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_SAXNotSupportedException const &) = default;
 
 ACEXML_SAXNotSupportedException&
-ACEXML_SAXNotSupportedException::operator= (const
-                                            ACEXML_SAXNotSupportedException &ex)
-{
-  this->ACEXML_SAXException::operator= (ex);
-  return *this;
-}
+ACEXML_SAXNotSupportedException::operator= (ACEXML_SAXNotSupportedException const &) = default;
 
 ACEXML_SAXNotSupportedException*
 ACEXML_SAXNotSupportedException::_downcast (ACEXML_Exception* ex)
@@ -118,7 +103,7 @@ ACEXML_SAXNotSupportedException::duplicate () const
   return tmp;
 }
 
-int
+bool
 ACEXML_SAXNotSupportedException::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_SAXNotSupportedException::exception_name_,
@@ -135,25 +120,17 @@ ACEXML_SAXNotSupportedException::print () const
 }
 
 ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException ()
-{
-}
+= default;
 
 ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException (ACEXML_Char const *msg)
   : ACEXML_SAXException (msg)
 {
 }
 
-ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &ex)
-  : ACEXML_SAXException (ex)
-{
-}
+ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &) = default;
 
 ACEXML_SAXNotRecognizedException&
-ACEXML_SAXNotRecognizedException::operator= (ACEXML_SAXNotRecognizedException const &ex)
-{
-  this->ACEXML_SAXException::operator= (ex);
-  return *this;
-}
+ACEXML_SAXNotRecognizedException::operator= (ACEXML_SAXNotRecognizedException const &) = default;
 
 ACEXML_SAXNotRecognizedException*
 ACEXML_SAXNotRecognizedException::_downcast (ACEXML_Exception* ex)
@@ -171,7 +148,7 @@ ACEXML_SAXNotRecognizedException::duplicate () const
   return tmp;
 }
 
-int
+bool
 ACEXML_SAXNotRecognizedException::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_SAXNotRecognizedException::exception_name_,
@@ -188,25 +165,17 @@ ACEXML_SAXNotRecognizedException::print () const
 }
 
 ACEXML_SAXParseException::ACEXML_SAXParseException ()
-{
-}
+= default;
 
 ACEXML_SAXParseException::ACEXML_SAXParseException (ACEXML_Char const *msg)
   : ACEXML_SAXException (msg)
 {
 }
 
-ACEXML_SAXParseException::ACEXML_SAXParseException (ACEXML_SAXParseException const &ex)
-  : ACEXML_SAXException (ex)
-{
-}
+ACEXML_SAXParseException::ACEXML_SAXParseException (ACEXML_SAXParseException const &) = default;
 
 ACEXML_SAXParseException&
-ACEXML_SAXParseException::operator= (ACEXML_SAXParseException const &ex)
-{
-  this->ACEXML_SAXException::operator= (ex);
-  return *this;
-}
+ACEXML_SAXParseException::operator= (ACEXML_SAXParseException const &) = default;
 
 ACEXML_SAXParseException*
 ACEXML_SAXParseException::_downcast (ACEXML_Exception* ex)
@@ -224,7 +193,7 @@ ACEXML_SAXParseException::duplicate () const
   return tmp;
 }
 
-int
+bool
 ACEXML_SAXParseException::is_a (ACEXML_Char const *name)
 {
   return ACE_OS::strcmp (ACEXML_SAXParseException::exception_name_,

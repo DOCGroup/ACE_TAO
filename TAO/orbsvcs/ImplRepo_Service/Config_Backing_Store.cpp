@@ -5,23 +5,25 @@
 #include "utils.h"
 #include "ace/OS_NS_unistd.h"
 
-static ACE_TCHAR const* STARTUP_COMMAND = ACE_TEXT("StartupCommand");
-static ACE_TCHAR const* WORKING_DIR = ACE_TEXT("WorkingDir");
-static ACE_TCHAR const* ENVIRONMENT = ACE_TEXT("Environment");
-static ACE_TCHAR const* ACTIVATION = ACE_TEXT("Activation");
-static ACE_TCHAR const* PARTIAL_IOR = ACE_TEXT("Location");
-static ACE_TCHAR const* IOR = ACE_TEXT("IOR");
-static ACE_TCHAR const* START_LIMIT = ACE_TEXT("StartLimit");
-static ACE_TCHAR const* ACTIVATOR = ACE_TEXT("Activator");
-static ACE_TCHAR const* SERVERS_ROOT_KEY = ACE_TEXT("Servers");
-static ACE_TCHAR const* ACTIVATORS_ROOT_KEY = ACE_TEXT("Activators");
-static ACE_TCHAR const* TOKEN = ACE_TEXT("Token");
-static ACE_TCHAR const* SERVER_ID = ACE_TEXT("ServerId");
-static ACE_TCHAR const* JACORB_SERVER = ACE_TEXT("JacORBServer");
-static ACE_TCHAR const* ALTKEY = ACE_TEXT("AltKey");
-static ACE_TCHAR const* POA = ACE_TEXT("POA");
-static ACE_TCHAR const* PEERS = ACE_TEXT("Peers");
-static ACE_TCHAR const* CONFIG_PID = ACE_TEXT("Pid");
+#include <memory>
+
+static ACE_TCHAR const *STARTUP_COMMAND = ACE_TEXT("StartupCommand");
+static ACE_TCHAR const *WORKING_DIR = ACE_TEXT("WorkingDir");
+static ACE_TCHAR const *ENVIRONMENT = ACE_TEXT("Environment");
+static ACE_TCHAR const *ACTIVATION = ACE_TEXT("Activation");
+static ACE_TCHAR const *PARTIAL_IOR = ACE_TEXT("Location");
+static ACE_TCHAR const *IOR = ACE_TEXT("IOR");
+static ACE_TCHAR const *START_LIMIT = ACE_TEXT("StartLimit");
+static ACE_TCHAR const *ACTIVATOR = ACE_TEXT("Activator");
+static ACE_TCHAR const *SERVERS_ROOT_KEY = ACE_TEXT("Servers");
+static ACE_TCHAR const *ACTIVATORS_ROOT_KEY = ACE_TEXT("Activators");
+static ACE_TCHAR const *TOKEN = ACE_TEXT("Token");
+static ACE_TCHAR const *SERVER_ID = ACE_TEXT("ServerId");
+static ACE_TCHAR const *JACORB_SERVER = ACE_TEXT("JacORBServer");
+static ACE_TCHAR const *ALTKEY = ACE_TEXT("AltKey");
+static ACE_TCHAR const *POA = ACE_TEXT("POA");
+static ACE_TCHAR const *PEERS = ACE_TEXT("Peers");
+static ACE_TCHAR const *CONFIG_PID = ACE_TEXT("Pid");
 #if defined (ACE_WIN32) && !defined (ACE_LACKS_WIN32_REGISTRY)
 static ACE_TCHAR const WIN32_REG_KEY[] = ACE_TEXT ("Software\\TAO\\ImplementationRepository");
 #endif
@@ -65,7 +67,7 @@ void Config_Backing_Store::loadActivators ()
 {
   ACE_Configuration_Section_Key root;
   int err =
-    config_.open_section (config_.root_section (), ACTIVATORS_ROOT_KEY, 0, root);
+    config_.open_section (config_.root_section (), ACTIVATORS_ROOT_KEY, false, root);
   if (err == 0)
     {
       int index = 0;
@@ -78,7 +80,7 @@ void Config_Backing_Store::loadActivators ()
           ACE_Configuration_Section_Key key;
 
           // Can't fail, because we're enumerating
-          config_.open_section (root, name.c_str(), 0, key);
+          config_.open_section (root, name.c_str(), false, key);
 
           get_cstring_value (this->config_, key, IOR, ior);
           config_.get_integer_value (key, TOKEN, token);
@@ -100,7 +102,7 @@ Config_Backing_Store::loadServers ()
 {
   ACE_Configuration_Section_Key root;
   int err =
-    config_.open_section (config_.root_section (), SERVERS_ROOT_KEY, 0, root);
+    config_.open_section (config_.root_section (), SERVERS_ROOT_KEY, false, root);
   if (err == 0)
     {
       int index = 0;
@@ -123,7 +125,7 @@ Config_Backing_Store::loadServers ()
           ACE_Configuration_Section_Key key;
 
           // Can't fail, because we're enumerating
-          config_.open_section (root, name.c_str(), 0, key);
+          config_.open_section (root, name.c_str(), false, key);
           if (!get_cstring_value (this->config_, key, POA, si->poa_name))
             {
               si->poa_name = si->key_name_;
@@ -154,8 +156,9 @@ Config_Backing_Store::loadServers ()
                 {
                   Server_Info *base_si {};
                   ACE_NEW (base_si, Server_Info);
+                  std::unique_ptr<Server_Info> base_si_owner (base_si);
                   base_si->key_name_ = tmp;
-                  si->alt_info_.reset (base_si);
+                  si->alt_info_.reset (base_si_owner.release ());
                   this->servers ().bind (tmp, si->alt_info_);
                 }
             }
@@ -172,16 +175,16 @@ int
 Config_Backing_Store::persistent_remove (ACE_CString const& name,
                                          bool activator)
 {
-  ACE_TCHAR const* const key =
+  ACE_TCHAR const *const key =
     (activator ? ACTIVATORS_ROOT_KEY : SERVERS_ROOT_KEY);
   return remove (name, key);
 }
 
 int
-Config_Backing_Store::remove (ACE_CString const& name, ACE_TCHAR const* key)
+Config_Backing_Store::remove (ACE_CString const& name, ACE_TCHAR const *key)
 {
   ACE_Configuration_Section_Key root;
-  int err = config_.open_section (config_.root_section (), key, 0, root);
+  int err = config_.open_section (config_.root_section (), key, false, root);
   if (err != 0)
     {
       if (this->opts_.debug () > 9)
@@ -191,22 +194,22 @@ Config_Backing_Store::remove (ACE_CString const& name, ACE_TCHAR const* key)
         }
       return 0; // Already gone.
     }
-  return config_.remove_section (root, ACE_TEXT_CHAR_TO_TCHAR (name.c_str ()), 1);
+  return config_.remove_section (root, ACE_TEXT_CHAR_TO_TCHAR (name.c_str ()), true);
 }
 
 static int get_key (ACE_Configuration& cfg, ACE_CString const& name,
-                    ACE_TCHAR const* const sub_section,
+                    ACE_TCHAR const *const sub_section,
                     ACE_Configuration_Section_Key& key)
 {
   ACE_Configuration_Section_Key root;
-  int err = cfg.open_section (cfg.root_section(), sub_section, 1, root);
+  int err = cfg.open_section (cfg.root_section(), sub_section, true, root);
   if (err != 0)
     {
       ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Unable to open config section:%s\n"),
         sub_section));
       return err;
     }
-  err = cfg.open_section (root, ACE_TEXT_CHAR_TO_TCHAR (name.c_str ()), 1, key);
+  err = cfg.open_section (root, ACE_TEXT_CHAR_TO_TCHAR (name.c_str ()), true, key);
   if (err != 0)
     {
       ORBSVCS_ERROR((LM_ERROR, ACE_TEXT ("Unable to open config section:%C\n"),
@@ -314,7 +317,7 @@ Heap_Backing_Store::Heap_Backing_Store (const Options& opts,
 
 Heap_Backing_Store::~Heap_Backing_Store () = default;
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 Heap_Backing_Store::repo_mode() const
 {
   return this->filename_.c_str();
@@ -327,8 +330,8 @@ static HKEY setup_registry (bool const start_clean)
     {
       ACE_Configuration_Win32Registry config ( HKEY_LOCAL_MACHINE );
       ACE_Configuration_Section_Key root;
-      config.open_section (config.root_section(), ACE_TEXT ("Software\\TAO"), 0, root);
-      config.remove_section (root, ACE_TEXT ("ImplementationRepository"), 1);
+      config.open_section (config.root_section(), ACE_TEXT ("Software\\TAO"), false, root);
+      config.remove_section (root, ACE_TEXT ("ImplementationRepository"), true);
     }
 
   return ACE_Configuration_Win32Registry::
@@ -356,7 +359,7 @@ Registry_Backing_Store::Registry_Backing_Store(const Options& opts,
 
 Registry_Backing_Store::~Registry_Backing_Store () = default;
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 Registry_Backing_Store::repo_mode () const
 {
   return ACE_TEXT("Registry");

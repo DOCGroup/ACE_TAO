@@ -18,7 +18,8 @@
 #include "ace/Acceptor.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Singleton.h"
-#include "ace/Atomic_Op.h"
+#include <atomic>
+#include <memory>
 
 #if (defined (ACE_HAS_THREADS) || defined (ACE_HAS_PROCESS_SPAWN)) && \
     (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
@@ -44,21 +45,9 @@
 
 #define NUMBER_OF_ITERATIONS 100
 
-// If we don't have winsock2 we can't use WFMO_Reactor.
-#if defined (ACE_WIN32) \
-    && defined (ACE_HAS_WINSOCK2) \
-    && ACE_HAS_WINSOCK2 != 0
-# define TEST_CAN_USE_WFMO_REACTOR
-#endif
-
-#if defined (TEST_CAN_USE_WFMO_REACTOR)
-static constexpr int opt_wfmo_reactor = 1;
-#endif /* TEST_CAN_USE_WFMO_REACTOR */
-
-static int opt_select_reactor = 1;
 static ACE_MEM_IO::Signal_Strategy client_strategy = ACE_MEM_IO::Reactive;
 
-using WaitingCounter = ACE_Atomic_Op<ACE_MT_SYNCH::MUTEX, u_short>;
+using WaitingCounter = std::atomic<u_short>;
 using Waiting = ACE_Singleton<WaitingCounter, ACE_MT_SYNCH::RECURSIVE_MUTEX>;
 
 // Number of connections that are currently open
@@ -186,7 +175,7 @@ run_client (u_short port,
 
   ACE_TCHAR buf[MAXPATHLEN];
 
-  for (size_t cntr = 0; cntr < NUMBER_OF_ITERATIONS; cntr ++)
+  for (size_t cntr = 0; cntr < NUMBER_OF_ITERATIONS; ++cntr)
     {
       ACE_OS::snprintf (buf, MAXPATHLEN,
                         ACE_TEXT ("Iteration ") ACE_SIZE_T_FORMAT_SPECIFIER,
@@ -232,22 +221,14 @@ connect_client (void *arg)
 void
 create_reactor ()
 {
-  ACE_Reactor_Impl *impl {};
-
-#if defined (TEST_CAN_USE_WFMO_REACTOR)
-  if (opt_wfmo_reactor)
-    ACE_NEW (impl,
-             ACE_WFMO_Reactor);
-#endif /* TEST_CAN_USE_WFMO_REACTOR */
-
-  if (impl == nullptr && opt_select_reactor)
-    ACE_NEW (impl,
-             ACE_Select_Reactor);
-
-  ACE_Reactor *reactor {};
-  ACE_NEW (reactor,
-           ACE_Reactor (impl));
-  ACE_Reactor::instance (reactor);
+#if defined (ACE_WIN32) && defined (ACE_HAS_WINSOCK2) && ACE_HAS_WINSOCK2 != 0
+  std::unique_ptr<ACE_Reactor_Impl> impl = std::make_unique<ACE_WFMO_Reactor> ();
+#else
+  std::unique_ptr<ACE_Reactor_Impl> impl = std::make_unique<ACE_Select_Reactor> ();
+#endif
+  std::unique_ptr<ACE_Reactor> reactor = std::make_unique<ACE_Reactor> (impl.get (), true);
+  impl.release ();
+  ACE_Reactor::instance (reactor.release (), true);
 }
 
 int
@@ -434,6 +415,59 @@ test_concurrent (ACE_TCHAR const *prog,
   return status;
 }
 
+static void
+test_mmap_prefix ()
+{
+  ACE_MEM_Acceptor acceptor;
+  ACE_TEST_ASSERT (acceptor.mmap_prefix () == nullptr);
+
+  ACE_TCHAR prefix[] = ACE_TEXT ("prefix");
+  acceptor.mmap_prefix (prefix);
+  prefix[0] = ACE_TEXT ('X');
+  ACE_TEST_ASSERT (ACE_OS::strcmp (acceptor.mmap_prefix (), ACE_TEXT ("prefix")) == 0);
+
+  acceptor.mmap_prefix (acceptor.mmap_prefix () + 3);
+  ACE_TEST_ASSERT (ACE_OS::strcmp (acceptor.mmap_prefix (), ACE_TEXT ("fix")) == 0);
+  acceptor.mmap_prefix (ACE_TEXT (""));
+  ACE_TEST_ASSERT (acceptor.mmap_prefix () != nullptr && *acceptor.mmap_prefix () == 0);
+  acceptor.mmap_prefix (nullptr);
+  ACE_TEST_ASSERT (acceptor.mmap_prefix () == nullptr);
+}
+
+static void
+test_address_constructors ()
+{
+  ACE_MEM_Addr const ephemeral;
+  ACE_TEST_ASSERT (ephemeral.get_local_addr ().get_port_number () == 0);
+  ACE_TEST_ASSERT (ephemeral.get_remote_addr ().get_port_number () == 0);
+
+  ACE_MEM_Addr const numeric (1234);
+  ACE_MEM_Addr const text (ACE_TEXT ("1234"));
+  ACE_TEST_ASSERT (numeric.get_port_number () == 1234);
+  ACE_TEST_ASSERT (text.get_local_addr ().get_port_number () == numeric.get_local_addr ().get_port_number ());
+  ACE_TEST_ASSERT (text.get_remote_addr ().get_port_number () == numeric.get_remote_addr ().get_port_number ());
+
+  ACE_MEM_Addr copy (text);
+  ACE_TEST_ASSERT (copy == text);
+  copy.set_port_number (5678);
+  ACE_TEST_ASSERT (copy != text && text.get_port_number () == 1234);
+}
+
+static void
+test_same_host ()
+{
+  ACE_MEM_Addr address;
+  ACE_INET_Addr advertised (1234, "192.0.2.1");
+  address.set_addr (advertised.get_addr (), advertised.get_size ());
+
+  ACE_INET_Addr local (address.get_local_addr ());
+  local.set_port_number (5678);
+  advertised.set_port_number (5678);
+  ACE_TEST_ASSERT (address.same_host (local));
+  ACE_TEST_ASSERT (address.same_host (advertised));
+  ACE_TEST_ASSERT (!address.same_host (ACE_INET_Addr (5678, "192.0.2.2")));
+}
+
 int
 run_main (int argc, ACE_TCHAR *argv[])
 {
@@ -441,16 +475,28 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   if (argc == 1)
     {
-      // This is the "master" process.
+      int status {};
 
       ACE_START_TEST (ACE_TEXT ("MEM_Stream_Test"));
+      test_mmap_prefix ();
+      test_address_constructors ();
+      test_same_host ();
 #ifndef ACE_LACKS_ACCEPT
+      ACE_MEM_Acceptor unopened;
+      ACE_MEM_Addr address (1234);
+      ACE_TEST_ASSERT (unopened.get_local_addr (address) == -1);
+      ACE_TEST_ASSERT (address.get_port_number () == 1234);
+
+      ACE_MEM_Stream stream;
+      ACE_TEST_ASSERT (unopened.accept (stream, &address) == -1);
+      ACE_TEST_ASSERT (address.get_port_number () == 1234);
+
       create_reactor ();
       ACE_MEM_Addr server_addr (port);
 
       reset_handler (NUMBER_OF_REACTIVE_CONNECTIONS);
 
-      test_reactive (argc > 0 ? argv[0] : ACE_TEXT ("MEM_Stream_Test"), server_addr);
+      status = test_reactive (argv[0], server_addr);
 
       ACE_Reactor::instance ()->reset_reactor_event_loop ();
 
@@ -460,11 +506,11 @@ run_main (int argc, ACE_TCHAR *argv[])
 #endif /* !ACE_WIN32 && _ACE_USE_SV_SEM */
       reset_handler (NUMBER_OF_MT_CONNECTIONS);
 
-      test_concurrent (argc > 0 ? argv[0] : ACE_TEXT ("MEM_Stream_Test"), server_addr);
+      status |= test_concurrent (argv[0], server_addr);
 
 #endif // ACE_LACKS_ACCEPT
       ACE_END_TEST;
-      return 0;
+      return status;
     }
   else
     {
@@ -511,9 +557,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 }
 
-#define ACE_Atomic_Op_type \
-    ACE_Atomic_Op< ACE_SYNCH_MUTEX, u_short>
-ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, ACE_Atomic_Op_type, ACE_SYNCH_RECURSIVE_MUTEX);
+ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, WaitingCounter, ACE_SYNCH_RECURSIVE_MUTEX);
 
 #else
 int

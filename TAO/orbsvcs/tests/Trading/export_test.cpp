@@ -2,43 +2,44 @@
 #include "Offer_Exporter.h"
 #include "Offer_Importer.h"
 #include "Service_Type_Exporter.h"
-#include <memory>
 #include "orbsvcs/Trader/Trader.h"
 #include "orbsvcs/Trader/Service_Type_Repository.h"
 #include "ace/Get_Opt.h"
 
+#include <memory>
+
 ACE_TCHAR const *done_file = ACE_TEXT("export_test_ready");
 
 int
-parse_args_spec (int argc, ACE_TCHAR *argv[], int help)
+parse_args_spec (int argc, ACE_TCHAR *argv[], bool help)
 {
-  if (help!=0)
-  {
-    ACE_DEBUG ((LM_INFO,
-                "\nUsage: export_test <options>\n"
-                "Test the trader's exporter role, the options are:\n"
-                "-ORBInitRef <orb_options> E.g. '-ORBInitRef TradingService=iiop://localhost:8901/TradingService'\n"
-                "-quiet or -q              (optional) Run the tests in quiet mode, don't show the query and list results.\n"
-                "-federate or -f           (optional) Setup for federated trader tests.\n"
-                "-iorfile or -i            (optional) Get TradingService reference through IOR instead of resolve.\n"
-                "-d <done_file>            (optional) Filename for signalling that we are ready for serving dynamic properties (for import_test).\n"
-                "\n"
-                "This test needs an external TradingServer running, example:\n"
-                "   Trading_Service -ORBEndpoint iiop://:8901 -TSdumpior trading.ior\n"
-                "See also TAO/docs/releasenotes/trader.html.\n\n"));
-    return -1;
-  }
-  else
-  {
-    ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("d:"));
-    for (int opt; (opt = get_opts()) != -1;)
+  if (help)
     {
-      if (opt == 'd')
-      {
-        done_file = get_opts.opt_arg ();
-      };
-    };
-  };
+      ACE_DEBUG ((LM_INFO,
+                  "\nUsage: export_test <options>\n"
+                  "Test the trader's exporter role, the options are:\n"
+                  "-ORBInitRef <orb_options> E.g. '-ORBInitRef TradingService=iiop://localhost:8901/TradingService'\n"
+                  "-quiet or -q              (optional) Run the tests in quiet mode, don't show the query and list results.\n"
+                  "-federate or -f           (optional) Setup for federated trader tests.\n"
+                  "-iorfile or -i            (optional) Get TradingService reference through IOR instead of resolve.\n"
+                  "-d <done_file>            (optional) Filename for signalling that we are ready for serving dynamic properties (for import_test).\n"
+                  "\n"
+                  "This test needs an external TradingServer running, example:\n"
+                  "   Trading_Service -ORBEndpoint iiop://:8901 -TSdumpior trading.ior\n"
+                  "See also TAO/docs/releasenotes/trader.html.\n\n"));
+      return -1;
+    }
+  else
+    {
+      ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("d:"));
+      for (int opt; (opt = get_opts()) != -1;)
+        {
+          if (opt == 'd')
+            {
+              done_file = get_opts.opt_arg ();
+            }
+        }
+    }
   return 0;
 }
 
@@ -49,7 +50,7 @@ int failure = 0;
 
   try
     {
-      int help=(argc<=1);
+      bool const help = argc <= 1;
 
       TAO_ORB_Manager orb_manager;
       orb_manager.init (argc, argv);
@@ -67,16 +68,16 @@ int failure = 0;
       CORBA::ORB_var orb = orb_manager.orb ();
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("*** Bootstrap to the Lookup interface.\n")));
 
-      char* ior = parse_args.ior ();
-      CORBA::Object_var trading_obj = (ior == 0) ?
+      char *service_ior = parse_args.ior ();
+      CORBA::Object_var trading_obj = (service_ior == nullptr) ?
         orb->resolve_initial_references ("TradingService") :
-        orb->string_to_object (ior);
+        orb->string_to_object (service_ior);
 
       if (CORBA::is_nil (trading_obj.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT("ERROR, Unable to bootstrap to the Trading Service!\n")),
-                             1);
+                            1);
         }
 
       // Narrow the lookup interface.
@@ -141,17 +142,19 @@ int failure = 0;
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("*** Offer Exporter tests complete.\n")));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("*** Now serving dynamic properties.\n")));
 
-      FILE *ready_file = ACE_OS::fopen (done_file, ACE_TEXT("w"));
-      if (ready_file != nullptr)
         {
-          ACE_OS::fprintf (ready_file, "The export test is ready\n");
-          ACE_OS::fclose (ready_file);
-        }
-      else
-        {
-          ACE_DEBUG ((LM_WARNING,
-                      ACE_TEXT("Unable to open %s for output.\n"),
-                      done_file));
+          std::unique_ptr<FILE, int (*) (FILE *)> ready_file {
+            ACE_OS::fopen (done_file, ACE_TEXT("w")), ACE_OS::fclose};
+          if (ready_file != nullptr)
+            {
+              ACE_OS::fprintf (ready_file.get (), "The export test is ready\n");
+            }
+          else
+            {
+              ACE_DEBUG ((LM_WARNING,
+                          ACE_TEXT("Unable to open %s for output.\n"),
+                          done_file));
+            }
         }
 
       orb_manager.run ();

@@ -20,16 +20,17 @@
 class Consumer : public EC_Counting_Consumer
 {
 public:
-  Consumer (char const* name,
+  Consumer (char const *name,
             int event_count);
   Consumer (Consumer const &) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer &&) = delete;
 
-  // = The RtecEventComm::PushConsumer methods
-
+  /// @name RtecEventComm::PushConsumer operations
+  /// @{
   void push (RtecEventComm::EventSet const & events) override;
+  /// @}
 
 private:
   /// After this number of events the consumer disconnects from the

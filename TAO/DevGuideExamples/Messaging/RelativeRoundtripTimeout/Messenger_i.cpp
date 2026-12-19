@@ -9,17 +9,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <iostream>
 
-// Implementation skeleton constructor
-Messenger_i::Messenger_i ()
-{
-}
-
-// Implementation skeleton destructor
-Messenger_i::~Messenger_i ()
-{
-}
-
-CORBA::Boolean Messenger_i::send_message (char const * user_name, char const *subject, char *&message)
+CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   // Force a delay in the reply in order to test the Relative Roundtrip Timeout Policy
   ACE_OS::sleep (ACE_Time_Value (0, 100 * 1000));

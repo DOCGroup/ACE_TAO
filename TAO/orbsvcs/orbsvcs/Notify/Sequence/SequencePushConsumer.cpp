@@ -26,10 +26,6 @@ TAO_Notify_SequencePushConsumer::TAO_Notify_SequencePushConsumer (TAO_Notify_Pro
 {
 }
 
-TAO_Notify_SequencePushConsumer::~TAO_Notify_SequencePushConsumer ()
-{
-}
-
 void
 TAO_Notify_SequencePushConsumer::init (CosNotifyComm::SequencePushConsumer_ptr push_consumer)
 {
@@ -101,16 +97,14 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
   if (DEBUG_LEVEL > 0)
   {
     ORBSVCS_DEBUG ( (LM_DEBUG,
-      ACE_TEXT ("(%P|%t) SequencePushConsumer dispatch queued requests. queue size:%u\n"),
+      ACE_TEXT ("(%P|%t) SequencePushConsumer dispatch queued requests. queue size:%B\n"),
       requests.size ()));
   }
 
-  CORBA::ULong queue_size = ACE_Utils::truncate_cast<CORBA::ULong> (requests.size ());
-  CORBA::Long max_batch_size = queue_size;
-  if (this->max_batch_size_.is_valid () )
-  {
-    max_batch_size = this->max_batch_size_.value ();
-  }
+  CORBA::ULong const queue_size = ACE_Utils::truncate_cast<CORBA::ULong> (requests.size ());
+  CORBA::Long const max_batch_size = this->max_batch_size_.is_valid ()
+    ? this->max_batch_size_.value ()
+    : queue_size;
   CORBA::Long batch_size = queue_size;
   if (batch_size > max_batch_size)
     {
@@ -153,11 +147,11 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
     {
     case DISPATCH_SUCCESS:
       {
-        TAO_Notify_Method_Request_Event_Queueable * request = nullptr;
-        while (completed.dequeue_head (request) == 0)
+        TAO_Notify_Method_Request_Event_Queueable * completed_request {};
+        while (completed.dequeue_head (completed_request) == 0)
         {
-          request->complete ();
-          request->release ();
+          completed_request->complete ();
+          completed_request->release ();
         }
         result = true;
         break;
@@ -167,18 +161,18 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
       // Fall through
     case DISPATCH_FAIL:
       {
-        TAO_Notify_Method_Request_Event_Queueable * request = nullptr;
-        while (completed.dequeue_head (request) == 0)
+        TAO_Notify_Method_Request_Event_Queueable * completed_request {};
+        while (completed.dequeue_head (completed_request) == 0)
         {
-          if (request->should_retry ())
+          if (completed_request->should_retry ())
           {
             if (DEBUG_LEVEL > 0)
               {
                 ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
-                            static_cast <int> (this->proxy ()->id ()),
-                            request->sequence ()));
+                                static_cast <int> (this->proxy ()->id ()),
+                                completed_request->sequence ()));
               }
-            requests.enqueue_head (request);
+            requests.enqueue_head (completed_request);
             result = false;
           }
           else
@@ -186,11 +180,11 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
             if (DEBUG_LEVEL > 0)
               {
                 ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
-                            static_cast<int> (this->proxy ()->id ()),
-                            request->sequence ()));
+                                static_cast<int> (this->proxy ()->id ()),
+                                completed_request->sequence ()));
               }
-            request->complete ();
-            request->release ();
+            completed_request->complete ();
+            completed_request->release ();
           }
         }
         while (requests.dequeue_head (request) == 0)
@@ -200,8 +194,8 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
             if (DEBUG_LEVEL > 0)
               {
                 ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
-                            static_cast<int> (this->proxy ()->id ()),
-                            request->sequence ()));
+                                static_cast<int> (this->proxy ()->id ()),
+                                request->sequence ()));
               }
             requests.enqueue_head (request);
             result = false;
@@ -211,8 +205,8 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
             if (DEBUG_LEVEL > 0)
               {
                 ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
-                            static_cast<int> (this->proxy ()->id ()),
-                            request->sequence ()));
+                                static_cast<int> (this->proxy ()->id ()),
+                                request->sequence ()));
               }
             request->complete ();
             request->release ();
@@ -234,18 +228,18 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
     case DISPATCH_RETRY:
     case DISPATCH_DISCARD:
       {
-        TAO_Notify_Method_Request_Event_Queueable * request = nullptr;
-        while (completed.dequeue_head (request) == 0)
+        TAO_Notify_Method_Request_Event_Queueable * completed_request {};
+        while (completed.dequeue_head (completed_request) == 0)
         {
-          if (request->should_retry ())
+          if (completed_request->should_retry ())
           {
             if (DEBUG_LEVEL > 0)
               {
                 ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Will retry %d\n"),
-                            static_cast<int> (this->proxy ()->id ()),
-                            request->sequence ()));
+                                static_cast<int> (this->proxy ()->id ()),
+                                completed_request->sequence ()));
               }
-            requests.enqueue_head (request);
+            requests.enqueue_head (completed_request);
             result = false;
           }
           else
@@ -253,11 +247,11 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
             if (DEBUG_LEVEL > 0)
               {
                 ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Consumer %d: Discarding %d\n"),
-                            static_cast<int> (this->proxy ()->id ()),
-                            request->sequence ()));
+                                static_cast<int> (this->proxy ()->id ()),
+                                completed_request->sequence ()));
               }
-            request->complete ();
-            request->release ();
+            completed_request->complete ();
+            completed_request->release ();
           }
         }
         break;
@@ -282,9 +276,9 @@ TAO_Notify_SequencePushConsumer::enqueue_if_necessary (
   }
   this->enqueue_request (request);
 
-  size_t const mbs = static_cast<size_t>(this->max_batch_size_.value());
+  size_t const mbs = static_cast<size_t> (this->max_batch_size_.value ());
 
-  if (this->pending_events().size() >= mbs || this->pacing_.is_valid () == 0)
+  if (this->pending_events().size() >= mbs || !this->pacing_.is_valid ())
   {
     this->dispatch_pending ();
   }
@@ -302,7 +296,8 @@ TAO_Notify_SequencePushConsumer::push (CORBA::Any const &/*event*/)
 }
 
 void
-TAO_Notify_SequencePushConsumer::push (CosNotification::StructuredEvent const &/*notification*/)
+TAO_Notify_SequencePushConsumer::push (
+  CosNotification::StructuredEvent const &/*notification*/)
 {
   //NOP
 }
@@ -316,7 +311,7 @@ TAO_Notify_SequencePushConsumer::push (CosNotification::EventBatch const &event_
                 this->push_consumer_->_stubobj()->orb_core()->orbid()));
   }
   //--cj end
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
   this->push_consumer_->push_structured_events (event_batch);
 }
 
@@ -340,7 +335,7 @@ TAO_Notify_SequencePushConsumer::get_ior () const
 void
 TAO_Notify_SequencePushConsumer::reconnect_from_consumer (TAO_Notify_Consumer* old_consumer)
 {
-  TAO_Notify_SequencePushConsumer* const tmp = dynamic_cast<TAO_Notify_SequencePushConsumer *> (old_consumer);
+  TAO_Notify_SequencePushConsumer * const tmp = dynamic_cast<TAO_Notify_SequencePushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
   this->init(tmp->push_consumer_.in());
   this->schedule_timer(false);

@@ -9,6 +9,7 @@
 #include /**/ "ace/pre.h"
 
 #include "ace/Message_Block.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -31,8 +32,11 @@ template <class ACE_LOCK>
 class ACE_Locked_Data_Block : public ACE_Data_Block
 {
 public:
-  ACE_Locked_Data_Block<ACE_LOCK> &operator= (const ACE_Locked_Data_Block<ACE_LOCK> &) = delete;
-  ACE_Locked_Data_Block (const ACE_Locked_Data_Block<ACE_LOCK> &) = delete;
+  ACE_Locked_Data_Block &operator= (ACE_Locked_Data_Block const &) = delete;
+  ACE_Locked_Data_Block (ACE_Locked_Data_Block const &) = delete;
+  ACE_Locked_Data_Block (ACE_Locked_Data_Block &&) = delete;
+  ACE_Locked_Data_Block &operator= (ACE_Locked_Data_Block &&) = delete;
+
   /// Default "do-nothing" constructor.
   ACE_Locked_Data_Block ();
 

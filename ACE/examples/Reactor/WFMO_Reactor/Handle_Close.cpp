@@ -10,35 +10,37 @@
  */
 
 #include "ace/Get_Opt.h"
-#include <cstring>
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Select_Reactor.h"
 #include "ace/Pipe.h"
 #include "ace/OS_main.h"
 #include <memory>
+#include <cstring>
 
 // Use the WFMO_Reactor
-static int opt_wfmo_reactor = 0;
+static bool opt_wfmo_reactor {};
 
 // Use the Select_Reactor
-static int opt_select_reactor = 0;
+static bool opt_select_reactor {};
 
 // Make pipe readable in main()
-static int write_to_pipe_in_main = 0;
+static bool write_to_pipe_in_main {};
 
 // Cancel reads
-static int cancel_reads = 0;
+static bool cancel_reads {};
 
 // Write some data to the pipe.  This will cause handle_input to get
 // called.
-void
+static void
 write_to_pipe (ACE_Pipe &pipe)
 {
   char const *data = "hello";
   size_t const len = std::strlen (data);
 
-  ssize_t const result = ACE::send (pipe.write_handle (), data, len);
+  ssize_t const result = ACE::send (pipe.write_handle (),
+                                   data,
+                                   len);
   ACE_TEST_ASSERT (static_cast<size_t> (result) == len);
 }
 
@@ -46,7 +48,7 @@ write_to_pipe (ACE_Pipe &pipe)
 class Handler : public ACE_Event_Handler
 {
 public:
-  Handler (ACE_Pipe &pipe)
+  explicit Handler (ACE_Pipe &pipe)
     : pipe_ (pipe)
   {
   }
@@ -68,7 +70,7 @@ public:
                     ACE_Reactor_Mask close_mask) override
   {
     ACE_DEBUG ((LM_DEBUG,
-                "Handler::handle_close called with mask = %d\n",
+                "Handler::handle_close called with mask = %Lu\n",
                 close_mask));
     return 0;
   }
@@ -111,7 +113,7 @@ protected:
 class Different_Handler : public ACE_Event_Handler
 {
 public:
-  Different_Handler (ACE_Pipe &pipe)
+  explicit Different_Handler (ACE_Pipe &pipe)
     : pipe_ (pipe)
   {
   }
@@ -134,7 +136,7 @@ public:
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG,
-                "Different_Handler::handle_close called with mask = %d\n",
+                "Different_Handler::handle_close called with mask = %Lu\n",
                 close_mask));
     return 0;
   }
@@ -163,7 +165,9 @@ public:
                                              ACE_Reactor::ADD_MASK);
     ACE_TEST_ASSERT (result != -1);
 
-    ACE_Reactor_Mask const old_masks = ACE_Event_Handler::WRITE_MASK | ACE_Event_Handler::EXCEPT_MASK;
+    ACE_Reactor_Mask const old_masks =
+      ACE_Event_Handler::WRITE_MASK |
+      ACE_Event_Handler::EXCEPT_MASK;
 
     ACE_TEST_ASSERT (old_masks ==
                 static_cast<ACE_Reactor_Mask> (result));
@@ -207,19 +211,19 @@ protected:
 ACE_Reactor *
 create_reactor ()
 {
-  ACE_Reactor_Impl *impl = 0;
+  ACE_Reactor_Impl *impl_raw {};
 
   if (opt_wfmo_reactor)
     {
 #if defined (ACE_WIN32)
-      ACE_NEW_RETURN (impl,
+      ACE_NEW_RETURN (impl_raw,
                       ACE_WFMO_Reactor,
                       nullptr);
 #endif /* ACE_WIN32 */
     }
   else if (opt_select_reactor)
     {
-      ACE_NEW_RETURN (impl,
+      ACE_NEW_RETURN (impl_raw,
                       ACE_Select_Reactor,
                       nullptr);
     }
@@ -231,13 +235,15 @@ create_reactor ()
       return singleton_reactor;
     }
 
-  ACE_Reactor *reactor = 0;
-  ACE_NEW_RETURN (reactor,
-                  ACE_Reactor (impl,
-                               1),
-                  0);
+  std::unique_ptr<ACE_Reactor_Impl> impl (impl_raw);
+  ACE_Reactor *reactor_raw {};
+  ACE_NEW_RETURN (reactor_raw,
+                  ACE_Reactor (impl.get (),
+                               true),
+                  nullptr);
+  impl.release ();
 
-  return reactor;
+  return reactor_raw;
 }
 
 int
@@ -251,21 +257,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (int c; (c = getopt ()) != -1; )
   //FUZZ: enable check_for_lack_ACE_OS
-    switch (c)
+    {
+      switch (c)
       {
       case 's':
-        opt_select_reactor = 1;
+        opt_select_reactor = true;
         break;
       case 'w':
-        opt_wfmo_reactor = 1;
+        opt_wfmo_reactor = true;
         break;
       case 'm':
-        write_to_pipe_in_main = 1;
+        write_to_pipe_in_main = true;
         break;
       case 'c':
-        cancel_reads = 1;
+        cancel_reads = true;
         break;
       }
+    }
 
   // Create pipes
   ACE_Pipe pipe1, pipe2;

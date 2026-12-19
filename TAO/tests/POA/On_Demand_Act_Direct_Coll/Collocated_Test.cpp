@@ -5,14 +5,17 @@
 #include "ace/SString.h"
 #include "ace/Manual_Event.h"
 
-ACE_TCHAR const *output = ACE_TEXT("test.ior");
-ACE_TCHAR const *input = ACE_TEXT("file://test.ior");
-CORBA::Boolean exception_occurred {};
-ACE_CString server_orb;
-ACE_CString client_orb;
+struct Options
+{
+  ACE_TCHAR const *output {ACE_TEXT("test.ior")};
+  ACE_TCHAR const *input {ACE_TEXT("file://test.ior")};
+  CORBA::Boolean exception_occurred {};
+  ACE_CString server_orb;
+  ACE_CString client_orb;
+};
 
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:o:td:"));
   int c;
@@ -21,18 +24,18 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        output = get_opts.opt_arg ();
+        options.output = get_opts.opt_arg ();
         break;
       case 'k':
-        input = get_opts.opt_arg ();
+        options.input = get_opts.opt_arg ();
         break;
       case 't':
         // no exception expected
-        exception_occurred = false;
+        options.exception_occurred = false;
         break;
       case 'd':
         // exception expected
-        exception_occurred = true;
+        options.exception_occurred = true;
         break;
       case '?':
       default:
@@ -46,8 +49,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  if (parse_args (argc,
-                  argv) == -1)
+  Options options;
+  if (parse_args (argc, argv, options) == -1)
   {
     return -1;
   }
@@ -55,13 +58,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       ACE_Argv_Type_Converter satc (argc, argv);
-      CORBA::ORB_var sorb =
+      CORBA::ORB_var const sorb =
         CORBA::ORB_init (satc.get_argc (),
                          satc.get_TCHAR_argv (),
-                         server_orb.c_str());
+                         options.server_orb.c_str ());
 
       ACE_Manual_Event me;
-      Server_Task server_task (output,
+      Server_Task server_task (options.output,
                                sorb.in (),
                                me,
                                ACE_Thread_Manager::instance ());
@@ -76,15 +79,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Wait for the server thread to do some processing
       me.wait ();
       ACE_Argv_Type_Converter catc (argc, argv);
-      CORBA::ORB_var corb =
+      CORBA::ORB_var const corb =
         CORBA::ORB_init (catc.get_argc (),
                          catc.get_TCHAR_argv (),
-                         client_orb.c_str());
+                         options.client_orb.c_str ());
 
-      Client_Task client_task (input,
+      Client_Task client_task (options.input,
                                corb.in (),
                                ACE_Thread_Manager::instance (),
-                               exception_occurred);
+                               options.exception_occurred);
 
       if (client_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 1,
@@ -98,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Now that all threads have completed we can destroy the ORB
       sorb->destroy ();
-      if (server_orb != client_orb)
+      if (options.server_orb != options.client_orb)
         {
       corb->destroy ();
         }

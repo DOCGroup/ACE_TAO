@@ -42,6 +42,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/Sched_Params.h"
+
 #include <cstring>
 
 #if defined (VXWORKS) || defined (INTEGRITY)
@@ -69,7 +70,7 @@ public:
   ACE_Message_Block **array_;
 
   /// expected message count
-  u_int expected_count_;
+  size_t expected_count_;
 };
 
 // Order in which messages are sent.
@@ -140,7 +141,7 @@ order_consumer (void *args)
   ACE_TEST_ASSERT (receipt_order != 0);
   ACE_TEST_ASSERT (msg_queue != 0);
 
-  u_int local_count = 0;
+  size_t local_count = 0;
 
   // Keep looping, reading a message out of the queue, until we reach
   // the end of the receipt order string, which signals us to quit.
@@ -158,7 +159,7 @@ order_consumer (void *args)
         break;
       }
 
-    local_count++;
+    ++local_count;
 
     ACE_TEST_ASSERT (*expected == *mb->rd_ptr ());
   }
@@ -193,7 +194,7 @@ order_producer (void *args)
   // Iterate through the send order string and the message block
   // array, setting the current message block's read pointer to the
   // current position in the send order string.
-  int local_count = 0;
+  size_t local_count = 0;
   char const *c;
 
   for (local_count = 0, c = send_order; *c != '\0'; ++local_count, ++c)
@@ -224,8 +225,8 @@ run_order_test (ACE_Message_Queue<ACE_SYNCH>* msg_queue,
                 char const *send_order,
                 char const *receipt_order)
 {
-  u_int i;
-  u_int array_size = std::strlen (send_order);
+  size_t i;
+  size_t const array_size = std::strlen (send_order);
 
   ACE_TEST_ASSERT (msg_queue != 0);
   ACE_TEST_ASSERT (send_order != 0);
@@ -362,7 +363,7 @@ performance_consumer (void * args)
   timer.stop ();
   ACE_Time_Value tv;
   timer.elapsed_time (tv);
-  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%6u, %6u, %f"),
+  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%6u, %6Lu, %f"),
               local_count,
               tv.msec (),
               (ACE_timer_t) tv.msec () / local_count));
@@ -426,7 +427,7 @@ performance_producer (void *args)
   timer.stop ();
   ACE_Time_Value tv;
   timer.elapsed_time (tv);
-  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%6u, %6u, %f, "),
+  ACE_DEBUG ((LM_INFO, ACE_TEXT ("%6d, %6Lu, %f, "),
               local_count,
               tv.msec (),
               (ACE_timer_t) tv.msec () / local_count));

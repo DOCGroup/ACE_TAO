@@ -9,5 +9,5 @@ SL_Client::SL_Client (char const *usr_name)
 Protocol_Record *
 SL_Client::insert (char const *, int)
 {
-  return this->prp_;
+  return this->prp_.get ();
 }

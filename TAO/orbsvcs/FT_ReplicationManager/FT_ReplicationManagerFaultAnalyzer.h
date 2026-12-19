@@ -49,8 +49,9 @@ namespace TAO
     * Constructor.
     * @param replication_manager Pointer to TAO::FT_ReplicationManager.
     */
-    FT_ReplicationManagerFaultAnalyzer (
-      TAO::FT_ReplicationManager const * replication_manager);
+    explicit FT_ReplicationManagerFaultAnalyzer (
+      TAO::FT_ReplicationManager * replication_manager);
+
     ~FT_ReplicationManagerFaultAnalyzer () override;
 
   public:
@@ -136,7 +137,7 @@ namespace TAO
     int is_primary_member (
       PortableGroup::ObjectGroup_ptr const iogr,
       PortableGroup::Location const & location,
-      int & object_is_primary);
+      bool & object_is_primary);
 
     /// remove a failed member from a group
     int remove_failed_member (

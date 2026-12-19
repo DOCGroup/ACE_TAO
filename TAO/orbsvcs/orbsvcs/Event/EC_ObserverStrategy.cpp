@@ -13,9 +13,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_ObserverStrategy::~TAO_EC_ObserverStrategy ()
-{
-}
 
 RtecEventChannelAdmin::Observer_Handle
 TAO_EC_Null_ObserverStrategy::append_observer (
@@ -51,11 +48,7 @@ TAO_EC_Null_ObserverStrategy::disconnected (TAO_EC_ProxyPushSupplier*)
 {
 }
 
-TAO_EC_Basic_ObserverStrategy::~TAO_EC_Basic_ObserverStrategy ()
-{
-  delete this->lock_;
-  this->lock_ = nullptr;
-}
+TAO_EC_Basic_ObserverStrategy::~TAO_EC_Basic_ObserverStrategy () = default;
 
 RtecEventChannelAdmin::Observer_Handle
 TAO_EC_Basic_ObserverStrategy::append_observer (
@@ -66,7 +59,7 @@ TAO_EC_Basic_ObserverStrategy::append_observer (
         ACE_Lock, ace_mon, *this->lock_,
         RtecEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR());
 
-    this->handle_generator_++;
+    ++this->handle_generator_;
     Observer_Entry entry (this->handle_generator_,
                           RtecEventChannelAdmin::Observer::_duplicate (obs));
 
@@ -159,7 +152,7 @@ TAO_EC_Basic_ObserverStrategy::supplier_qos_update (
   int const size = this->create_observer_list (tmp);
   std::unique_ptr<RtecEventChannelAdmin::Observer_var[]> copy (tmp);
 
-  for (int i = 0; i != size; ++i)
+  for (int i {}; i != size; ++i)
     {
       try
         {
@@ -203,7 +196,7 @@ TAO_EC_Basic_ObserverStrategy::consumer_qos_update (
   int const size = this->create_observer_list (tmp);
   std::unique_ptr<RtecEventChannelAdmin::Observer_var[]> copy (tmp);
 
-  for (int i = 0; i != size; ++i)
+  for (int i {}; i != size; ++i)
     {
       try
         {
@@ -260,9 +253,6 @@ TAO_EC_Basic_ObserverStrategy::fill_qos (
     }
 }
 
-TAO_EC_Reactive_ObserverStrategy::~TAO_EC_Reactive_ObserverStrategy ()
-{
-}
 
 void
 TAO_EC_Reactive_ObserverStrategy::supplier_qos_update (
@@ -398,7 +388,7 @@ TAO_EC_Accumulate_Supplier_Headers::work (TAO_EC_ProxyPushSupplier *supplier)
   {
     return;
   }
-  for (CORBA::ULong j = 0; j < sub.dependencies.length (); ++j)
+  for (CORBA::ULong j {}; j < sub.dependencies.length (); ++j)
     {
       RtecEventComm::Event const & event =
         sub.dependencies[j].event;
@@ -421,7 +411,7 @@ TAO_EC_Accumulate_Consumer_Headers::work (TAO_EC_ProxyPushConsumer *consumer)
   {
     return;
   }
-  for (CORBA::ULong j = 0; j < pub.publications.length (); ++j)
+  for (CORBA::ULong j {}; j < pub.publications.length (); ++j)
     {
       RtecEventComm::Event const & event =
         pub.publications[j].event;

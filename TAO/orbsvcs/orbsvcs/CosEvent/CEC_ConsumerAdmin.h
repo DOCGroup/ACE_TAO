@@ -48,7 +48,7 @@ public:
    * the @a event_channel argument.
    * In any case it assumes ownership.
    */
-  TAO_CEC_ConsumerAdmin (TAO_CEC_EventChannel* event_channel);
+  explicit TAO_CEC_ConsumerAdmin (TAO_CEC_EventChannel* event_channel);
 
   ~TAO_CEC_ConsumerAdmin () override = default;
 
@@ -109,7 +109,7 @@ private:
 class TAO_CEC_Propagate_Event_Push : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
 public:
-  TAO_CEC_Propagate_Event_Push (CORBA::Any const& event);
+  explicit TAO_CEC_Propagate_Event_Push (CORBA::Any const &event);
 
   TAO_CEC_Propagate_Event_Push (TAO_CEC_Propagate_Event_Push const &) = delete;
   TAO_CEC_Propagate_Event_Push (TAO_CEC_Propagate_Event_Push &&) = delete;
@@ -126,7 +126,7 @@ private:
 class TAO_CEC_Propagate_Event_Pull : public TAO_ESF_Worker<TAO_CEC_ProxyPullSupplier>
 {
 public:
-  TAO_CEC_Propagate_Event_Pull (CORBA::Any const& event);
+  explicit TAO_CEC_Propagate_Event_Pull (CORBA::Any const &event);
 
   TAO_CEC_Propagate_Event_Pull (TAO_CEC_Propagate_Event_Pull const &) = delete;
   TAO_CEC_Propagate_Event_Pull (TAO_CEC_Propagate_Event_Pull &&) = delete;

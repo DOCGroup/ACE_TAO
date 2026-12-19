@@ -15,8 +15,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_UIOP_Transport::~TAO_UIOP_Transport () = default;
-
 TAO_UIOP_Transport::TAO_UIOP_Transport (TAO_UIOP_Connection_Handler *handler,
                                         TAO_ORB_Core *orb_core)
   : TAO_Transport (TAO_TAG_UIOP_PROFILE,
@@ -69,9 +67,8 @@ TAO_UIOP_Transport::recv (char *buf,
       errno != ETIME)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - UIOP_Transport::recv, %p %p\n"),
-                  ACE_TEXT ("TAO - read message failure ")
-                  ACE_TEXT ("recv ()\n")));
+                  ACE_TEXT ("TAO (%P|%t) - UIOP_Transport::recv, %p\n"),
+                  ACE_TEXT ("TAO - read message failure recv ()")));
     }
 
   // Error handling
@@ -143,9 +140,9 @@ TAO_UIOP_Transport::send_message (TAO_OutputCDR &stream,
       if (TAO_debug_level)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) closing transport %B after fault %p\n"),
-                      this->id (),
-                      ACE_TEXT ("send_message ()\n")));
+                    ACE_TEXT ("TAO (%P|%t) closing transport %B after fault %p\n"),
+                    this->id (),
+                    ACE_TEXT ("send_message ()\n")));
         }
 
       return -1;

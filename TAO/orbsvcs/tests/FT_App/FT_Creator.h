@@ -13,6 +13,7 @@
 #include /**/ "ace/pre.h"
 
 #include <ace/ACE.h>
+#include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -25,7 +26,7 @@ namespace FTAPP
 {
   class FT_Creator
   {
-    using StringVec = ACE_Vector<ACE_CString>;
+    using StringVec = std::vector<ACE_CString>;
    public:
     ///////////////////////////
     // construction/destruction

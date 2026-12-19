@@ -7,20 +7,13 @@
 #include "tao/Timeprobe.h"
 #include "tao/debug.h"
 
-#include "ace/Get_Opt.h"
-#include <memory>
-#include "ace/Sched_Params.h"
 #include "ace/OS_NS_unistd.h"
 
-Test_Consumer::Test_Consumer (ECT_Driver *driver,
-                              void *cookie,
+Test_Consumer::Test_Consumer (ECT_Driver& driver,
                               int n_suppliers,
                               int stall_length)
   : driver_ (driver),
-    cookie_ (cookie),
     n_suppliers_ (n_suppliers),
-    recv_count_ (0),
-    shutdown_count_ (0),
     stall_length_ (stall_length)
 {
 }
@@ -120,13 +113,13 @@ Test_Consumer::push (RtecEventComm::EventSet const& events)
     {
       this->first_event_ = ACE_OS::gethrtime ();
       ACE_DEBUG ((LM_DEBUG,
-                  "ECT_Consumer (%P|%t) stalling for %d seconds\n", this->stall_length_));
+                  "ECT_Consumer (%P|%t) stalling for %d seconds\n",
+                  this->stall_length_));
       ACE_OS::sleep (this->stall_length_);
       ACE_DEBUG ((LM_DEBUG, "ECT_Consumer (%P|%t) finished stalling\n"));
     }
 
-
-  this->recv_count_ += events.length ();
+  this->recv_count_ += static_cast<int> (events.length ());
 
   if (TAO_debug_level > 0
       && this->recv_count_ % 100 == 0)
@@ -138,18 +131,18 @@ Test_Consumer::push (RtecEventComm::EventSet const& events)
 
   // ACE_DEBUG ((LM_DEBUG, "%u event(s)\n", events.length ()));
 
-  for (u_int i = 0; i < events.length (); ++i)
+  for (CORBA::ULong i {}; i < events.length (); ++i)
     {
       RtecEventComm::Event const& e = events[i];
 
       if (e.header.type == ACE_ES_EVENT_SHUTDOWN)
         {
-          this->shutdown_count_++;
+          ++this->shutdown_count_;
           if (this->shutdown_count_ >= this->n_suppliers_)
             {
               // We stop the timer as soon as we realize it is time to
               // do so.
-              this->driver_->shutdown_consumer (this->cookie_);
+              this->driver_.shutdown_consumer ();
             }
         }
       else

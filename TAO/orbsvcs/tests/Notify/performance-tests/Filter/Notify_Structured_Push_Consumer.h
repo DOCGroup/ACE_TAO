@@ -15,10 +15,11 @@ class Notify_Structured_Push_Consumer : public TAO_Notify_Tests_StructuredPushCo
 {
 public:
   Notify_Structured_Push_Consumer (
-                        char const* name,
-                        unsigned int expected,
-                        Notify_Test_Client& client);
-  ~Notify_Structured_Push_Consumer () override;
+    char const* name,
+    unsigned int expected,
+    Notify_Test_Client& client);
+  ~Notify_Structured_Push_Consumer () override = default;
+
   Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer const&) = delete;
   Notify_Structured_Push_Consumer (Notify_Structured_Push_Consumer&&) = delete;
   Notify_Structured_Push_Consumer& operator= (Notify_Structured_Push_Consumer const&) = delete;
@@ -27,7 +28,7 @@ public:
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 private:
-  void push_structured_event(CosNotification::StructuredEvent const&) override;
+  void push_structured_event (CosNotification::StructuredEvent const& event) override;
 
   ACE_CString name_;
   unsigned int expected_ {};

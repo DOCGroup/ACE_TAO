@@ -549,16 +549,18 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
               // number) watch if we reached max_file_number_.
               int max_num;
               if (fixed_number_ && count_ > max_file_number_)
-                // count_ will always be bigger than max_file_number_,
-                // so do nothing so to always reorder files from
-                // max_file_number_.
-                max_num = max_file_number_;
+                {
+                  // count_ will always be bigger than max_file_number_,
+                  // so do nothing so to always reorder files from
+                  // max_file_number_.
+                  max_num = max_file_number_;
+                }
               else
               {
                 max_num = count_;
               }
 
-              for (int i = max_num ; i > 1 ;i--)
+              for (int i = max_num ; i > 1 ;--i)
                 {
                   ACE_OS::snprintf (backup, MAXPATHLEN + 1, ACE_TEXT ("%s.%d"), this->filename_, i);
                   ACE_OS::snprintf (to_backup, MAXPATHLEN + 1, ACE_TEXT ("%s.%d"), this->filename_, i - 1);
@@ -594,8 +596,8 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
       else
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ACE_Logging_Strategy::handle_timeout, Backup file name too long; ")
-                      ACE_TEXT ("backup logfile not saved.\n")));
+                         ACE_TEXT ("ACE_Logging_Strategy::handle_timeout, Backup file name too long; ")
+                         ACE_TEXT ("backup logfile not saved.\n")));
         }
 
       // Open a new log file by the same name

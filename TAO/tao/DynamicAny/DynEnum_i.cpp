@@ -1,12 +1,11 @@
 #include "tao/AnyTypeCode/TypeCode.h"
-#include <cstring>
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 #include "tao/DynamicAny/DynEnum_i.h"
 #include "tao/DynamicAny/DynAnyFactory.h"
 #include "tao/CDR.h"
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -106,16 +105,15 @@ TAO_DynEnum_i::get_as_string ()
 void
 TAO_DynEnum_i::set_as_string (char const* value_as_string)
 {
-  CORBA::TypeCode_var ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  CORBA::ULong count = ct.in ()->member_count ();
+  CORBA::ULong const count = ct.in ()->member_count ();
 
   CORBA::ULong i {};
-  char const* temp = nullptr;
 
-  for (i = 0; i < count; ++i)
+  for (; i < count; ++i)
     {
-      temp = ct.in ()->member_name (i);
+      char const* temp = ct.in ()->member_name (i);
 
       if (!std::strcmp (value_as_string, temp))
         {

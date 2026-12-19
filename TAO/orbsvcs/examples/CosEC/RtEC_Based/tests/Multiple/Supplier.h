@@ -18,8 +18,7 @@ class Supplier : public POA_CosEventComm::PushSupplier,
                  public Multiple
 {
 public:
-  // = Initializatiopn and termination methods.
-  Supplier ();
+  Supplier () = default;
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
@@ -55,7 +54,7 @@ private:
   CosEventChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 
   /// The number of Events to send to the EC.
-  int event_count_;
+  int event_count_ {1};
 };
 
 #endif /* COSECSUPPLIER_H_ */

@@ -4,6 +4,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "Content_Iterator_i.h"
 
+#include <memory>
 
 Content_Iterator_i::Content_Iterator_i (char const *pathname,
                                         CORBA::ULongLong file_size)
@@ -28,19 +29,23 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
   chunk = new Web_Server::Chunk_Type;
 
   if (offset >= this->file_size_)
+  {
     return false;  // Applications shouldn't throw system exceptions.
+  }
 
-  ACE_OFF_T real_offset =
+  ACE_OFF_T const real_offset =
     ACE_OS::lseek (this->file_io_.get_handle (),
                    static_cast<ACE_OFF_T> (offset),
                    SEEK_SET);
 
   if (real_offset == static_cast<ACE_OFF_T> (-1))
-    // Invalid supplied offset?
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("Error during lseek")),
-                      false);
+    {
+      // Invalid supplied offset?
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Error during lseek")),
+                        false);
+    }
   else if (offset != static_cast<CORBA::ULongLong> (real_offset))
     {
       // Didn't get the desired offset.
@@ -59,8 +64,9 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
     }
 
   // Allocate a buffer for the file being read.
-  CORBA::Octet *buf =
-    Web_Server::Chunk_Type::allocbuf (BUFSIZ);
+  std::unique_ptr<CORBA::Octet, decltype (&Web_Server::Chunk_Type::freebuf)> buf (
+    Web_Server::Chunk_Type::allocbuf (BUFSIZ),
+    &Web_Server::Chunk_Type::freebuf);
 
   if (buf == nullptr)
     {
@@ -69,20 +75,18 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
                         false);
     }
 
-  ssize_t const bytes_read = this->file_io_.recv (buf,
+  ssize_t const bytes_read = this->file_io_.recv (buf.get (),
                                                   BUFSIZ);
   if (bytes_read == -1)
     {
-      Web_Server::Chunk_Type::freebuf (buf);
-
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("Error during read")),
-                        0);
+                        false);
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Sending chunk %d at offset <%u> of size <%u>\n"),
+              ACE_TEXT ("Sending chunk %d at offset <%Q> of size <%b>\n"),
               this->chunk_index_,
               offset,
               bytes_read));
@@ -91,10 +95,10 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
   // sequence.  Only replace the amount of data actually read.
   chunk->replace (bytes_read,
                   bytes_read,
-                  buf,
-                  1);  // The sequence releases memory for us.
+                  buf.release (),
+                  true);  // The sequence releases memory for us.
 
-  this->chunk_index_++;
+  ++this->chunk_index_;
 
   return true;
 }

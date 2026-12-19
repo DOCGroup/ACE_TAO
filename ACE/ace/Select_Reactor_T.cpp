@@ -10,6 +10,7 @@
 #include "ace/ACE.h"
 #include "ace/Guard_T.h"
 #include "ace/Log_Category.h"
+#include "ace/OS_Errno.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
 #include "ace/Thread.h"
@@ -17,6 +18,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_sys_stat.h"
+
 #include <memory>
 
 // For timer_queue_
@@ -437,11 +439,15 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::open
     }
 
   if (result != -1)
+  {
     // We're all set to go.
     this->initialized_ = true;
+  }
   else
+  {
     // This will close down all the allocated resources properly.
     this->close ();
+  }
 
   return result;
 }
@@ -490,14 +496,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
     : ACE_Select_Reactor_Impl (mask_signals)
     , token_ (s_queue)
     , lock_adapter_ (token_)
-    , deactivated_ (0)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::ACE_Select_Reactor_T");
 
   this->token_.reactor (*this);
   // First try to open the Reactor with the hard-coded default.
   if (this->open (ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::DEFAULT_SIZE,
-                  0,
+                  false,
                   sh,
                   tq,
                   disable_notify_pipe,
@@ -518,7 +523,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
       // number of file descriptors available to the process.  This
       // size is not necessarily the maximum limit.
       if (this->open (static_cast<size_t> (ACE::max_handles ()),
-                      0,
+                      false,
                       sh,
                       tq,
                       disable_notify_pipe,
@@ -548,7 +553,6 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::ACE_Select_Reactor_T
     : ACE_Select_Reactor_Impl (mask_signals)
     , token_ (s_queue)
     , lock_adapter_ (token_)
-    , deactivated_ (0)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::ACE_Select_Reactor_T");
 
@@ -640,10 +644,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler_i
   ACE_Handle_Set_Iterator handle_iter (handles);
 
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
+  {
     if (this->remove_handler_i (h, mask) == -1)
       {
         return -1;
       }
+  }
 
   return 0;
 }
@@ -659,10 +665,12 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler_i
 
   ACE_Handle_Set_Iterator handle_iter (handles);
   while ((h = handle_iter ()) != ACE_INVALID_HANDLE)
+  {
     if (this->register_handler_i (h, handler, mask) == -1)
       {
         return -1;
       }
+  }
 
   return 0;
 }
@@ -679,6 +687,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
+  {
     if ((sigset.is_member (s) == 1)
         && this->signal_handler_->register_handler (s,
                                                     new_sh,
@@ -686,6 +695,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
     {
       result = -1;
     }
+  }
 #else  /* ACE_NSIG <= 0 */
   ACE_UNUSED_ARG (sigset);
   ACE_UNUSED_ARG (new_sh);
@@ -703,11 +713,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
+  {
     if ((sigset.is_member (s) == 1)
         && this->signal_handler_->remove_handler (s) == -1)
     {
       result = -1;
     }
+  }
 #else  /* ACE_NSIG <= 0 */
   ACE_UNUSED_ARG (sigset);
 #endif /* ACE_NSIG <= 0 */
@@ -874,7 +886,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::notify_handle
     }
   else if (status > 0)
     {
-      ready_mask.set_bit (handle);
+      (void) ready_mask.set_bit_checked (handle);
     }
 
   // Call remove_reference() if needed.
@@ -943,6 +955,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
    ACE_Event_Handler **eh)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::handler_i");
+  ACE_Errno_Guard error (errno);
   ACE_Event_Handler *event_handler = this->handler_rep_.find (handle);
 
   if (event_handler == nullptr)
@@ -953,17 +966,17 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
     {
       if ((ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK)
            || ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-          && this->wait_set_.rd_mask_.is_set (handle) == 0)
+          && this->wait_set_.rd_mask_.is_set_checked (handle) != 1)
         {
           return -1;
         }
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK)
-          && this->wait_set_.wr_mask_.is_set (handle) == 0)
+          && this->wait_set_.wr_mask_.is_set_checked (handle) != 1)
         {
           return -1;
         }
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK)
-          && this->wait_set_.ex_mask_.is_set (handle) == 0)
+          && this->wait_set_.ex_mask_.is_set_checked (handle) != 1)
         {
           return -1;
         }
@@ -989,20 +1002,29 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_i (ACE_HANDLE handle)
       return -1;
     }
 
-  if (this->suspend_set_.rd_mask_.is_set (handle))
+  if (this->suspend_set_.rd_mask_.is_set_checked (handle) == 1)
     {
-      this->wait_set_.rd_mask_.set_bit (handle);
-      this->suspend_set_.rd_mask_.clr_bit (handle);
+      if (this->wait_set_.rd_mask_.set_bit_checked (handle) == -1
+          || this->suspend_set_.rd_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
-  if (this->suspend_set_.wr_mask_.is_set (handle))
+  if (this->suspend_set_.wr_mask_.is_set_checked (handle) == 1)
     {
-      this->wait_set_.wr_mask_.set_bit (handle);
-      this->suspend_set_.wr_mask_.clr_bit (handle);
+      if (this->wait_set_.wr_mask_.set_bit_checked (handle) == -1
+          || this->suspend_set_.wr_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
-  if (this->suspend_set_.ex_mask_.is_set (handle))
+  if (this->suspend_set_.ex_mask_.is_set_checked (handle) == 1)
     {
-      this->wait_set_.ex_mask_.set_bit (handle);
-      this->suspend_set_.ex_mask_.clr_bit (handle);
+      if (this->wait_set_.ex_mask_.set_bit_checked (handle) == -1
+          || this->suspend_set_.ex_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -1018,20 +1040,29 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_i (ACE_HANDLE handle)
       return -1;
     }
 
-  if (this->wait_set_.rd_mask_.is_set (handle))
+  if (this->wait_set_.rd_mask_.is_set_checked (handle) == 1)
     {
-      this->suspend_set_.rd_mask_.set_bit (handle);
-      this->wait_set_.rd_mask_.clr_bit (handle);
+      if (this->suspend_set_.rd_mask_.set_bit_checked (handle) == -1
+          || this->wait_set_.rd_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
-  if (this->wait_set_.wr_mask_.is_set (handle))
+  if (this->wait_set_.wr_mask_.is_set_checked (handle) == 1)
     {
-      this->suspend_set_.wr_mask_.set_bit (handle);
-      this->wait_set_.wr_mask_.clr_bit (handle);
+      if (this->suspend_set_.wr_mask_.set_bit_checked (handle) == -1
+          || this->wait_set_.wr_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
-  if (this->wait_set_.ex_mask_.is_set (handle))
+  if (this->wait_set_.ex_mask_.is_set_checked (handle) == 1)
     {
-      this->suspend_set_.ex_mask_.set_bit (handle);
-      this->wait_set_.ex_mask_.clr_bit (handle);
+      if (this->suspend_set_.ex_mask_.set_bit_checked (handle) == -1
+          || this->wait_set_.ex_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
 
   // Kobi: we need to remove that handle from the
@@ -1043,18 +1074,19 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_i (ACE_HANDLE handle)
 
 // Must be called with locks held
 
-template <class ACE_SELECT_REACTOR_TOKEN> int
+template <class ACE_SELECT_REACTOR_TOKEN> bool
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::is_suspended_i");
+  ACE_Errno_Guard error (errno);
   if (this->handler_rep_.find (handle) == nullptr)
     {
-      return 0;
+      return false;
     }
 
-  return this->suspend_set_.rd_mask_.is_set (handle) ||
-         this->suspend_set_.wr_mask_.is_set (handle) ||
-         this->suspend_set_.ex_mask_.is_set (handle);
+  return this->suspend_set_.rd_mask_.is_set_checked (handle) == 1 ||
+         this->suspend_set_.wr_mask_.is_set_checked (handle) == 1 ||
+         this->suspend_set_.ex_mask_.is_set_checked (handle) == 1;
 }
 
 // Must be called with locks held
@@ -1111,7 +1143,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::work_pending
 
   // Check if we have timers to fire.
   bool const timers_pending =
-    (this_timeout != nullptr && *this_timeout != mwt ? true : false);
+    this_timeout != nullptr && *this_timeout != mwt;
 
   int const width = this->wait_set_.select_width ();
 
@@ -1149,7 +1181,6 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
 
   if (number_of_active_handles == 0)
     {
-      // Width of the last select(), reused to resynchronize the sets.
       int width {};
       do
         {
@@ -1161,11 +1192,10 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
           this_timeout =
             this->timer_queue_->calculate_timeout (max_wait_time,
                                                    &timer_buf);
-          width = this->wait_set_.select_width ();
-
           dispatch_set.rd_mask_ = this->wait_set_.rd_mask_;
           dispatch_set.wr_mask_ = this->wait_set_.wr_mask_;
           dispatch_set.ex_mask_ = this->wait_set_.ex_mask_;
+          width = dispatch_set.select_width ();
           number_of_active_handles = ACE_OS::select (width,
                                                      dispatch_set.rd_mask_,
                                                      dispatch_set.wr_mask_,
@@ -1409,8 +1439,10 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
       // constraints than I/O handlers.  Ideally, the order of
       // dispatching should be a strategy...
       else if (this->dispatch_timer_handlers (other_handlers_dispatched) == -1)
+      {
         // State has changed or timer queue has failed, exit loop.
         break;
+      }
 
       // Check to see if there are no more I/O handles left to
       // dispatch AFTER we've handled the timers...
@@ -1424,22 +1456,25 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
       // Next dispatch the notification handlers (if there are any to
       // dispatch).  These are required to handle multi-threads that
       // are trying to update the <Reactor>.
-
       else if (this->dispatch_notification_handlers
                (dispatch_set,
                 active_handle_count,
                 other_handlers_dispatched) == -1)
+      {
         // State has changed or a serious failure has occurred, so exit
         // loop.
         break;
+      }
 
       // Finally, dispatch the I/O handlers.
       else if (this->dispatch_io_handlers
                (dispatch_set,
                 active_handle_count,
                 io_handlers_dispatched) == -1)
+      {
         // State has changed, so exit loop.
         break;
+      }
 
       // if state changed, we need to re-eval active_handle_count,
       // so we will not end with an endless loop
@@ -1561,10 +1596,20 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
   ACE_Handle_Set check_set (this->wait_set_.rd_mask_);
   ACE_Handle_Set_Iterator wr_iter (this->wait_set_.wr_mask_);
   while ((h = wr_iter ()) != ACE_INVALID_HANDLE)
-    check_set.set_bit (h);
+    {
+      if (check_set.set_bit_checked (h) == -1)
+        {
+          return -1;
+        }
+    }
   ACE_Handle_Set_Iterator ex_iter (this->wait_set_.ex_mask_);
   while ((h = ex_iter ()) != ACE_INVALID_HANDLE)
-    check_set.set_bit (h);
+    {
+      if (check_set.set_bit_checked (h) == -1)
+        {
+          return -1;
+        }
+    }
 
   ACE_Handle_Set_Iterator check_iter (check_set);
   while ((h = check_iter ()) != ACE_INVALID_HANDLE)
@@ -1577,19 +1622,24 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
       // pSOS needs to do it this way because file handles and socket handles
       // are maintained by separate pieces of the system.  VxWorks needs the select
       // variant since fstat always returns an error on socket FDs.
-      rd_mask.set_bit (h);
+      if (rd_mask.set_bit_checked (h) == -1)
+        {
+          return -1;
+        }
 
-      if (ACE_OS::select (rd_mask.select_width (),
-                          rd_mask, nullptr, nullptr,
+      int const select_width = rd_mask.select_width ();
+
+      if (ACE_OS::select (select_width,
+                          rd_mask, 0, 0,
                           &time_poll) < 0)
         {
           result = 1;
           this->remove_handler_i (h, ACE_Event_Handler::ALL_EVENTS_MASK);
-          this->wait_set_.rd_mask_.clr_bit (h);
-          this->wait_set_.wr_mask_.clr_bit (h);
-          this->wait_set_.ex_mask_.clr_bit (h);
+          (void) this->wait_set_.rd_mask_.clr_bit_checked (h);
+          (void) this->wait_set_.wr_mask_.clr_bit_checked (h);
+          (void) this->wait_set_.ex_mask_.clr_bit_checked (h);
         }
-      rd_mask.clr_bit (h);
+      (void) rd_mask.clr_bit_checked (h);
 #else /* !ACE_WIN32 && !MVS && !VXWORKS */
       struct stat temp;
 

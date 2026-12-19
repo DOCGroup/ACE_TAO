@@ -13,8 +13,7 @@ TAO_PG_Group_Guard::TAO_PG_Group_Guard (
   : generic_factory_ (generic_factory),
     factory_set_ (factory_set),
     group_manager_ (group_manager),
-    oid_ (oid),
-    released_ (false)
+    oid_ (oid)
 {
 }
 
@@ -25,7 +24,7 @@ TAO_PG_Group_Guard::~TAO_PG_Group_Guard ()
       try
         {
           this->generic_factory_.delete_object_i (this->factory_set_,
-                                                  1  // Ignore exceptions
+                                                  true  // Ignore exceptions
                                                   );
 
           // This should never throw an exception if this Guard is

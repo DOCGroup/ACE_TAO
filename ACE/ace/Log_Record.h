@@ -31,10 +31,10 @@ class ACE_Log_Category_TSS;
 class ACE_Export ACE_Log_Record
 {
 public:
-  ACE_Log_Record (ACE_Log_Record const&) = delete;
-  ACE_Log_Record& operator= (ACE_Log_Record const&) = delete;
-  ACE_Log_Record (ACE_Log_Record&&) = delete;
-  ACE_Log_Record& operator= (ACE_Log_Record&& rhs) = delete;
+  ACE_Log_Record (ACE_Log_Record const &) = delete;
+  ACE_Log_Record &operator= (ACE_Log_Record const &) = delete;
+  ACE_Log_Record (ACE_Log_Record &&) = delete;
+  ACE_Log_Record &operator= (ACE_Log_Record &&) = delete;
   /// Maximum size of a logging message.
   static constexpr int MAXLOGMSGLEN = ACE_MAXLOGMSGLEN+1;
 
@@ -180,13 +180,12 @@ private:
   /// Id of process that generated the logging record.
   ACE_UINT32 pid_ {};
 
-  /// Logging record data
-  ACE_TCHAR *msg_data_ {};   // Heap-allocated text message area
+  /// Heap-allocated logging record data.
+  ACE_TCHAR *msg_data_ {};
 
   /// Allocated size of msg_data_ in ACE_TCHARs
   size_t msg_data_size_ {};
 
-  ///
   ACE_Log_Category_TSS* category_ {};
 };
 

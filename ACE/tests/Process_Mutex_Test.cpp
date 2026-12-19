@@ -8,6 +8,7 @@
 #include "ace/Mutex.h"
 #include "ace/Process.h"
 #include "ace/Process_Mutex.h"
+#include "ace/SString.h"
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_stdio.h"
@@ -43,21 +44,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
     {
-    case 'd':
-      release_mutex = 0;
-      break;
-    case 'c':
-      child_process = 1;
-      break;
-    case 'n':
-      mutex_name = get_opt.opt_arg ();
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 'd':
+          release_mutex = 0;
+          break;
+        case 'c':
+          child_process = 1;
+          break;
+        case 'n':
+          mutex_name = get_opt.opt_arg ();
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 static void
@@ -71,9 +74,8 @@ acquire_release ()
   // To see if we really are the only holder of the mutex below,
   // we'll try to create a file with exclusive access. If the file
   // already exists, we're not the only one holding the mutex.
-  ACE_TCHAR mutex_check[MAXPATHLEN+1];
-  ACE_OS::strncpy (mutex_check, mutex_name, MAXPATHLEN);
-  ACE_OS::strncat (mutex_check, ACE_TEXT ("_checker"), MAXPATHLEN);
+  ACE_TString mutex_check (mutex_name);
+  mutex_check += ACE_TEXT ("_checker");
 
   // Grab the lock
   int const mutex_acq = mutex.acquire ();
@@ -83,7 +85,7 @@ acquire_release ()
               ACE_TEXT ("(%P) Mutex acquired %s\n"),
               mutex_name));
 
-  ACE_HANDLE checker_handle = ACE_OS::open (mutex_check, O_CREAT | O_EXCL);
+  ACE_HANDLE checker_handle = ACE_OS::open (mutex_check.c_str (), O_CREAT | O_EXCL);
   if (checker_handle == ACE_INVALID_HANDLE)
     {
       ACE_DEBUG ((LM_WARNING, ACE_TEXT ("(%P): %p\n"),
@@ -102,7 +104,7 @@ acquire_release ()
   ACE_OS::sleep (2);
 
   // Free up the check file for the next acquirer.
-  ACE_OS::unlink (mutex_check);
+  ACE_OS::unlink (mutex_check.c_str ());
 
   // Check if we need to release the mutex
   if (release_mutex == 1)
@@ -162,13 +164,13 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       for (i = 0;
            i < n_processes;
-           i++)
+           ++i)
         {
           // Spawn the child process.
           if (children[i].spawn (options) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("spawn of client %d failed\n"),
+                                 ACE_TEXT ("spawn of client %B failed\n"),
                                  i),
                                  -1);
             }
@@ -187,7 +189,7 @@ run_main (int argc, ACE_TCHAR *argv[])
           ACE_OS::sleep (1);
         }
 
-      for (i = 0; i < n_processes; i++)
+      for (i = 0; i < n_processes; ++i)
         {
           ACE_exitcode child_status;
           // Wait for the child processes we created to exit.

@@ -112,7 +112,9 @@ ACE_SOCK_CODgram::open (ACE_Addr const &remote, ACE_Addr const &local,
                || protocol_family == PF_INET6
 #endif /* ACE_HAS_IPV6 */
               ) && ACE::bind_port (this->get_handle ()) == -1)
+          {
             error = true;
+          }
         }
       // We are binding just the local address.
       else if (local != ACE_Addr::sap_any && remote == ACE_Addr::sap_any)

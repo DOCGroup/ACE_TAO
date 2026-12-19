@@ -9,7 +9,7 @@
 
 #include "ace/OS_NS_stdio.h"
 
-#define ACE_ESC ((ACE_TCHAR)0x1b)
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -33,7 +33,7 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
           ++buf;
           if (*buf == ACE_TEXT ('E') || *buf == ACE_TEXT ('e'))
             {
-              cap += ACE_ESC;
+              cap += ACE_TEXT ('\033');
               ++buf;
               continue;
             }
@@ -64,9 +64,9 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
             {
               // @@ UNICODE Does this work with unicode?
               int oc {};
-              for (int i = 0;
+              for (int i {};
                    i < 3 && *buf && ACE_OS::ace_isdigit (*buf);
-                   i++)
+                   ++i)
                 {
                   oc = oc * 8 + (*buf++ - ACE_TEXT ('0'));
                 }
@@ -107,8 +107,7 @@ ACE_Capabilities::resetcaps ()
       delete entry->int_id_;
     }
 
-  this->caps_.close ();
-  this->caps_.open ();
+  this->caps_.unbind_all ();
 }
 
 int
@@ -123,7 +122,10 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
       ACE_CapEntry *ce;
 
       // Skip blanks
-      while (*buf && ACE_OS::ace_isspace(*buf)) buf++;
+      while (*buf && ACE_OS::ace_isspace(*buf))
+        {
+          ++buf;
+        }
       // If we get end of line return
 
       if (*buf == ACE_TEXT ('\0'))
@@ -135,11 +137,11 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
         {
           while (*buf && *buf != ACE_TEXT ('\n'))
             {
-              buf++;
+              ++buf;
             }
           if (*buf == ACE_TEXT ('\n'))
             {
-              buf++;
+              ++buf;
             }
           continue;
         }
@@ -159,11 +161,6 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
           ACE_NEW_RETURN (ce,
                           ACE_StringCapEntry (s),
                           -1);
-          if (this->caps_.bind (name, ce) == -1)
-            {
-              delete ce;
-              return -1;
-            }
           break;
         case ACE_TEXT ('#'):
           // Integer property
@@ -171,25 +168,26 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
           ACE_NEW_RETURN (ce,
                           ACE_IntCapEntry (n),
                           -1);
-          if (this->caps_.bind (name, ce) == -1)
-            {
-              delete ce;
-              return -1;
-            }
           break;
         case ACE_TEXT (','):
           // Boolean
           ACE_NEW_RETURN (ce,
                           ACE_BoolCapEntry (1),
                           -1);
-          if (this->caps_.bind (name, ce) == -1)
-            {
-              delete ce;
-              return -1;
-            }
           break;
         default:
           return 0;
+        }
+
+      std::unique_ptr<ACE_CapEntry> entry (ce);
+      int const bind_result = this->caps_.bind (name, entry.get ());
+      if (bind_result == -1)
+        {
+          return -1;
+        }
+      if (bind_result == 0)
+        {
+          entry.release ();
         }
 
       if (*buf++ != ACE_TEXT (','))
@@ -201,7 +199,7 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
   return 0;
 }
 
-int
+bool
 ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
 {
   for (;;)
@@ -228,7 +226,7 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
       // We have found the required entry?
       if (ACE_OS::strcmp (nextname.c_str (), name) == 0)
         {
-          return 1;
+          return true;
         }
 
       // Skip puntuaction char if neccesary.
@@ -243,7 +241,7 @@ ACE_Capabilities::is_entry (ACE_TCHAR const *name, ACE_TCHAR const *line)
           break;
         }
     }
-  return 0;
+  return false;
 }
 
 int
@@ -251,7 +249,7 @@ ACE_Capabilities::getline (FILE *fp, ACE_TString &line)
 {
   int ch;
 
-  line.set (nullptr, 0);
+  line.set (nullptr, false);
 
   while ((ch = ACE_OS::fgetc (fp)) != EOF && ch != ACE_TEXT ('\n'))
     {
@@ -314,7 +312,7 @@ ACE_Capabilities::getval (ACE_TCHAR const *keyname, int &val)
   return 0;
 }
 
-static int
+static bool
 is_empty (ACE_TCHAR const *line)
 {
   while (*line && ACE_OS::ace_isspace (*line))
@@ -325,7 +323,7 @@ is_empty (ACE_TCHAR const *line)
   return *line == ACE_TEXT ('\0') || *line == ACE_TEXT ('#');
 }
 
-static int
+static bool
 is_line (ACE_TCHAR const *line)
 {
   while (*line && ACE_OS::ace_isspace (*line))
@@ -339,20 +337,21 @@ is_line (ACE_TCHAR const *line)
 int
 ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
 {
-  FILE *fp = ACE_OS::fopen (fname, ACE_TEXT ("r"));
+  std::unique_ptr<FILE, int (*) (FILE *)> fp {
+    ACE_OS::fopen (fname, ACE_TEXT ("r")), ACE_OS::fclose};
 
   if (fp == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Can't open %s file\n"),
-                         fname),
-                        -1);
+                            ACE_TEXT ("Can't open %s file\n"),
+                            fname),
+                           -1);
     }
 
-  int done;
+  bool done {};
   ACE_TString line;
 
-  while (0 == (done = (this->getline (fp, line) == -1))
+  while (!(done = (this->getline (fp.get (), line) == -1))
          && is_empty (line.c_str ()))
     {
       continue;
@@ -363,30 +362,31 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
       ACE_TString newline;
       ACE_TString description;
 
-      while (0 == (done = (this->getline (fp, newline) == -1)))
-        if (is_line (newline.c_str ()))
-          {
-            description += newline;
-          }
-        else
-          {
-            break;
-          }
+      while (!(done = (this->getline (fp.get (), newline) == -1)))
+        {
+          if (is_line (newline.c_str ()))
+            {
+              description += newline;
+            }
+          else
+            {
+              break;
+            }
+        }
 
       if (this->is_entry (name, line.c_str()))
         {
-          ACE_OS::fclose (fp);
+          fp.reset ();
           return this->fillent (description.c_str ());
         }
 
       line = newline;
       while (!done && is_empty (line.c_str ()))
         {
-          done = this->getline (fp, line) == -1;
+          done = this->getline (fp.get (), line) == -1;
         }
     }
 
-  ACE_OS::fclose (fp);
   return -1;
 }
 

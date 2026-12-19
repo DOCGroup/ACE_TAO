@@ -26,12 +26,11 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
               new_args.argc ()));
 
   // Print the contents of the combined <ACE_ARGV>.
-  for (int i = 0; i < new_args.argc (); i++)
+  for (int i = 0; i < new_args.argc (); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%d) %s\n"),
-                  i,
-                  new_args.argv ()[i]));
+                  i, new_args.argv ()[i]));
     }
 
   if (daemon.open (new_args.argc (),
@@ -48,7 +47,8 @@ ACE_TMAIN (int, ACE_TCHAR *argv[])
 
           args.add (argv[0]);
           args.add (ACE_TEXT ("-p10011")); // Port number.
-          ACE_Service_Object * const so = ACE_SVC_INVOKE (ACE_Naming_Context);
+          ACE_Service_Object * const so =
+            ACE_SVC_INVOKE (ACE_Naming_Context);
 
           if (so->init (args.argc (),
                         args.argv ()) == -1)

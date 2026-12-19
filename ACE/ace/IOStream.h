@@ -54,7 +54,8 @@ public:
     return static_cast<ACE_Quoted_String &> (ACE_IOStream_String::operator= (c));
   }
   inline bool operator < (ACE_Quoted_String const &s) const {
-    return *(ACE_IOStream_String *) this < (ACE_IOStream_String) s;
+    return static_cast<ACE_IOStream_String const &> (*this)
+      < static_cast<ACE_IOStream_String const &> (s);
   }
 #    if defined (ACE_WIN32) && defined (_MSC_VER)
   inline int length () { return this->GetLength (); }

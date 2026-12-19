@@ -6,22 +6,21 @@
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
 
+#include "server.h"
 
-#include    "server.h"
-#include    <algorithm>
-#include    "icp.h"
-//#include    <iostream.h>
-//#include    <assert.h>
-//----------------------------------------------------------------
+#include <algorithm>
+#include <cassert>
+#include <iostream>
 
+#include "icp.h"
 
 // Generic ostream inserter for exceptions. Inserts the exception
 // name, if available, and the repository ID otherwise.
 
 #if 0    //This inserter may or may not be needed for your ORB.
 
-static ostream &
-operator<< (ostream & os, CORBA::Exception const & e)
+static std::ostream &
+operator<< (std::ostream& os, CORBA::Exception const& e)
 {
     CORBA::Any tmp;
     tmp <<= e;
@@ -29,20 +28,18 @@ operator<< (ostream & os, CORBA::Exception const & e)
     char const *p = tc->name ();
     if (*p != '\0')
     {
-        os << p;
+      os << p;
     }
     else
     {
-        os << tc->id ();
+      os << tc->id ();
     }
     return os;
 }
 
 #endif
 
-//----------------------------------------------------------------
-
-Controller_impl * Thermometer_impl::m_ctrl; // static member
+Controller_impl * Thermometer_impl::m_ctrl {}; // static member
 
 // Helper function to read the model string from a device.
 
@@ -84,8 +81,7 @@ get_loc ()
 void
 Thermometer_impl::set_loc (char const *loc)
 {
-    long result = 0;
-    result = ICP_set (m_anum, "location", loc);
+    long const result = ICP_set (m_anum, "location", loc);
     assert (result == 0);
 }
 
@@ -105,7 +101,7 @@ Thermometer_impl::
         ICP_offline (m_anum);         // Mark device as off-line
     }
     catch (...) {
-        assert (0);      // Prevent exceptions from escaping
+        assert (false);  // Prevent exceptions from escaping
     }
 }
 
@@ -264,8 +260,9 @@ Controller_impl::list ()
     // Loop over the m_assets map and create a
     // reference for each device.
     CORBA::ULong count {};
-    AssetMap::iterator i;
-    for (i = m_assets.begin (); i != m_assets.end (); i++)
+    for (AssetMap::const_iterator i = m_assets.begin ();
+         i != m_assets.end ();
+         ++i)
         listv[count++] = i->second->_this ();
     return listv._retn ();
 }
@@ -276,15 +273,17 @@ void
 Controller_impl::
 change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
-    CCS::Controller::EChange ec {};    // Just in case we need it
+    CCS::Controller::EChange ec {}; // Just in case we need it
 
     // We cannot add a delta value to a thermostat's temperature
     // directly, so for each thermostat, we read the nominal
     // temperature, add the delta value to it, and write
     // it back again.
-    for (CORBA::ULong i = 0; i < tlist.length (); i++) {
+    for (CORBA::ULong i {}; i < tlist.length (); ++i) {
         if (CORBA::is_nil (tlist[i]))
-            continue;                       // Skip nil references
+            {
+                continue;                       // Skip nil references
+            }
 
         // Read nominal temp and update it.
         CCS::TempType tnom = tlist[i]->get_nominal ();
@@ -306,9 +305,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // If we encountered errors in the above loop,
     // we will have added elements to the errors sequence.
     if (ec.errors.length () != 0)
-      {
-        throw ec;
-      }
+        {
+            throw ec;
+        }
 }
 
 // IDL find operation
@@ -318,40 +317,38 @@ Controller_impl::
 find (CCS::Controller::SearchSeq & slist)
 {
     // Loop over input list and look up each device.
-    CORBA::ULong listlen = slist.length ();
-    for (CORBA::ULong i = 0; i < listlen; i++) {
-        AssetMap::iterator where;   // Iterator for asset map
-        int num_found = 0;          // Num matched per iteration
+    CORBA::ULong const listlen = slist.length ();
+    for (CORBA::ULong i {}; i < listlen; ++i) {
+        AssetMap::const_iterator where;  // Iterator for asset map
 
         // Assume we will not find a matching device.
         slist[i].device = CCS::Thermometer::_nil ();
 
         // Work out whether we are searching by asset,
         // model, or location.
-        CCS::Controller::SearchCriterion sc = slist[i].key._d ();
+        CCS::Controller::SearchCriterion const sc = slist[i].key._d ();
         if (sc == CCS::Controller::ASSET) {
             // Search for matching asset number.
             where = m_assets.find (slist[i].key.asset_num ());
             if (where != m_assets.end ())
-              {
-                slist[i].device = where->second->_this ();
-              }
+                {
+                    slist[i].device = where->second->_this ();
+                }
         } else {
             // Search for model or location string.
-            char const * search_str;
-            if (sc == CCS::Controller::LOCATION)
-                search_str = slist[i].key.loc ();
-            else
-                search_str = slist[i].key.model_desc ();
+            int num_found {};                // Num matched per iteration
+            char const *const search_str = sc == CCS::Controller::LOCATION
+                ? slist[i].key.loc ()
+                : slist[i].key.model_desc ();
 
             // Find first matching device (if any).
             where = std::find_if (
-                        m_assets.begin (), m_assets.end (),
+                        m_assets.cbegin (), m_assets.cend (),
                         StrFinder (sc, search_str)
                     );
 
             // While there are matches...
-            while (where != m_assets.end ()) {
+            while (where != m_assets.cend ()) {
                 if (num_found == 0) {
                     // First match overwrites reference
                     // in search record.
@@ -364,13 +361,12 @@ find (CCS::Controller::SearchSeq & slist)
                     slist[len].key = slist[i].key;
                     slist[len].device = where->second->_this ();
                 }
-                num_found++;
+                ++num_found;
 
                 // Find next matching device with this key.
-                where = std::find_if (
-                            ++where, m_assets.end (),
-                            StrFinder (sc, search_str)
-                        );
+                where = std::find_if (++where,
+                                      m_assets.cend (),
+                                      StrFinder (sc, search_str));
             }
         }
     }
@@ -426,7 +422,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
     }
     catch (...) {
-        assert (0);  // Unexpected exception, dump core
+        assert (false);  // Unexpected exception, dump core
     }
     return 0;
 }

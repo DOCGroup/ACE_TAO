@@ -12,9 +12,9 @@
 #include "Upgradable_RW_Test.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_time.h"
-#include "ace/Atomic_Op.h"
-#include <memory>
+#include <atomic>
 
+#include <memory>
 
 #if defined (ACE_HAS_THREADS)
 
@@ -59,8 +59,8 @@ static ACE_Thread_Mutex mutex;
 #endif /* RW_MUTEX */
 
 // Count of the number of readers and writers.
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> current_readers;
-static ACE_Atomic_Op<ACE_Thread_Mutex, int> current_writers;
+static std::atomic<int> current_readers;
+static std::atomic<int> current_writers;
 
 static Linked_List *linked_list_ptr;
 
@@ -70,7 +70,7 @@ static Linked_List *linked_list_ptr;
 static int
 find_last ()
 {
-  find_called++;
+  ++find_called;
 
   char search_string[MAX_STRING_SIZE];
   ACE_OS::snprintf (search_string, MAX_STRING_SIZE, "%d", n_entries - 1);
@@ -83,10 +83,12 @@ find_last ()
     {
       element_ptr = iterator.next ();
       if (element_ptr)
-        if (*element_ptr->value () == cString)
-          {
-            return 1;
-          }
+        {
+          if (*element_ptr->value () == cString)
+            {
+              return 1;
+            }
+        }
     }
 
   return 0;
@@ -111,29 +113,31 @@ parse_args (int argc, ACE_TCHAR *argv[])
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
       {
-      case 'e':
-        n_entries = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'f':
-        thr_flags = THR_BOUND | THR_SCHED_FIFO;
-        break;
-      case 'r':
-        n_readers = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'w':
-        n_writers = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'n':
-        n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
-        break;
-      case 'u':
-        use_try_upgrade = 1;
-        break;
-      default:
-        print_usage_and_die ();
-        break;
+      switch (c)
+        {
+        case 'e':
+          n_entries = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'f':
+          thr_flags = THR_BOUND | THR_SCHED_FIFO;
+          break;
+        case 'r':
+          n_readers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'w':
+          n_writers = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'n':
+          n_iterations = ACE_OS::atoi (get_opt.opt_arg ());
+          break;
+        case 'u':
+          use_try_upgrade = 1;
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
       }
 }
 
@@ -154,11 +158,11 @@ Reader_Task::svc ()
 
   for (int iterations = 1;
        iterations <= n_iterations;
-       iterations++)
+       ++iterations)
     {
       ACE_Thread::yield ();
 
-      int result = 0;
+      const int result = 0;
 
       {
 #if defined (RW_MUTEX)
@@ -178,7 +182,7 @@ Reader_Task::svc ()
           {
             //find_last (); try to find something which is not in
             //there
-            upgraded++;
+            ++upgraded;
             continue;
           }
       }
@@ -192,7 +196,7 @@ Reader_Task::svc ()
           ACE_GUARD_RETURN (ACE_Thread_Mutex, g, mutex, 1);
 #endif /* RW_MUTEX */
 
-          not_upgraded++;
+          ++not_upgraded;
           find_last ();
         }
       else if (result == -1 && errno != EBUSY)
@@ -229,7 +233,7 @@ Writer_Task::svc ()
 
   for (int iterations = 1;
        iterations <= n_iterations;
-       iterations++)
+       ++iterations)
     {
       ACE_Thread::yield ();
 
@@ -241,7 +245,7 @@ Writer_Task::svc ()
 
       find_last ();
 
-      current_writers--;
+      --current_writers;
     }
 
   // Stop the timer.
@@ -262,7 +266,7 @@ Time_Calculation::report_time (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time
   this->times_.user_time += elapsed_time.user_time;
   this->times_.system_time += elapsed_time.system_time;
 
-  this->reported_times_++;
+  ++this->reported_times_;
 }
 
 void
@@ -321,7 +325,7 @@ init ()
                   Linked_List,
                   -1);
 
-  for (u_int i = 0; i < n_entries; i++)
+  for (u_int i = 0; i < n_entries; ++i)
     {
       ACE_OS::snprintf (entry, MAX_STRING_SIZE, "%d", i);
       ACE_NEW_RETURN (cString_ptr,
@@ -376,7 +380,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_readers;
-       i++)
+       ++i)
     {
       ACE_NEW_RETURN (reader_tasks[i],
                       Reader_Task (time_Calculation,
@@ -398,7 +402,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_writers;
-       i++)
+       ++i)
     {
       ACE_NEW_RETURN (writer_tasks[i],
                       Writer_Task (time_Calculation,
@@ -419,8 +423,8 @@ run_main (int argc, ACE_TCHAR *argv[])
       if (errno == ETIME)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("maximum wait time of %d msec exceeded\n"),
-                                 max_wait.msec ()));
+                      ACE_TEXT ("maximum wait time of %Lu msec exceeded\n"),
+                      max_wait.msec ()));
         }
       else
         {
@@ -453,7 +457,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_entries;
-       i++)
+       ++i)
     {
       if (nullptr != (element_ptr = linked_list_ptr->delete_head ()))
         {
@@ -467,7 +471,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_writers;
-       i++)
+       ++i)
     {
       delete writer_tasks[i];
     }
@@ -476,7 +480,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   for (i = 0;
        i < n_readers;
-       i++)
+       ++i)
     {
       delete reader_tasks [i];
     }

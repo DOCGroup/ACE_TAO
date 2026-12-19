@@ -70,12 +70,12 @@ public:
   friend class TAO::CSD::FW_Server_Request_Wrapper;
 
   TAO_Operation_Details (char const *name,
-                         const CORBA::ULong len,
+                         CORBA::ULong len,
                          TAO::Argument **args = nullptr,
-                         const CORBA::ULong num_args = 0,
-                         const CORBA::Boolean has_in_args = true,
+                         CORBA::ULong num_args = 0,
+                         CORBA::Boolean has_in_args = true,
                          TAO::Exception_Data const *ex_data = nullptr,
-                         const CORBA::ULong ex_count = 0);
+                         CORBA::ULong ex_count = 0);
 
   /// Operation name
   char const *opname () const;
@@ -196,12 +196,10 @@ private:
   TAO_Service_Context reply_service_info_;
 
   /// Addressing mode for this request.
-  TAO_Target_Specification::TAO_Target_Address addressing_mode_;
+  TAO_Target_Specification::TAO_Target_Address addressing_mode_ {TAO_Target_Specification::Key_Addr};
 
-  /**
-   * The arguments of this operation. Note that the return value is also
-   * an argument
-   */
+  /// The arguments of this operation.
+  /// @note The return value is also an argument.
   TAO::Argument **args_ {};
 
   /// Number of arguments including the return value

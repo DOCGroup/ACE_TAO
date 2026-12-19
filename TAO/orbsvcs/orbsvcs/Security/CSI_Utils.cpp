@@ -1,8 +1,8 @@
 #include "orbsvcs/Security/CSI_Utils.h"
 #include "orbsvcs/CSIC.h"
 #include "tao/CDR.h"
+
 #include <cstring>
-#include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -48,7 +48,7 @@ TAO::CSI_Utils::extract_sas_service_context (
                       sc.context_data.get_buffer ()),
                     sc.context_data.length ());
 
-  ACE_CDR::Boolean byte_order;
+  ACE_CDR::Boolean byte_order {};
 
   if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
   {

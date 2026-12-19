@@ -1,16 +1,9 @@
 #include "LookupManager.h"
-#include <cstring>
-#include "ace/OS_NS_string.h"
-
-
 #include "Name.h"
 
-TAO_Notify_Tests_LookupManager::TAO_Notify_Tests_LookupManager ()
-  : app_ (0)
-    , activation_manager_ (0)
-    , priority_mapping_ (0)
-{
-}
+#include <cstring>
+
+TAO_Notify_Tests_LookupManager::TAO_Notify_Tests_LookupManager () = default;
 
 TAO_Notify_Tests_LookupManager::~TAO_Notify_Tests_LookupManager () = default;
 
@@ -111,7 +104,7 @@ TAO_Notify_Tests_LookupManager::resolve (PortableServer::POA_var& poa, char cons
     }
   else
     {
-      poa = root_poa_->find_POA (poa_name, 0);
+      poa = root_poa_->find_POA (poa_name, false);
     }
 }
 

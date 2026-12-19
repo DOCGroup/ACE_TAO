@@ -42,9 +42,8 @@ template <class ACE_SELECT_REACTOR_TOKEN>
 class ACE_Select_Reactor_T : public ACE_Select_Reactor_Impl
 {
 public:
-  ACE_Select_Reactor_T (const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
-  ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &operator= (
-    const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
+  ACE_Select_Reactor_T (ACE_Select_Reactor_T const &) = delete;
+  ACE_Select_Reactor_T &operator= (ACE_Select_Reactor_T const &) = delete;
   /// If @a disable_notify_pipe is non-0 then the reactor will
   /// not create a notification pipe, which will save two I/O handles
   /// but will elide the notify() feature.  If @a mask_signals is
@@ -507,7 +506,9 @@ public:
   /// Wake up all threads in waiting in the event loop
   void wakeup_all_threads () override;
 
-  // = Only the owner thread can perform a <handle_events>.
+  /// @name Thread ownership
+  /// @brief Only the owner thread can perform handle_events().
+  /// @{
 
   /// Set the new owner of the thread and return the old owner.
   int owner (ACE_thread_t n_id, ACE_thread_t *o_id = nullptr) override;
@@ -597,7 +598,7 @@ protected:
 
   /// Check to see if the @c ACE_Event_Handler associated with @a handle is
   /// suspended. Returns 0 if not, 1 if so.
-  int is_suspended_i (ACE_HANDLE handle) override;
+  bool is_suspended_i (ACE_HANDLE handle) override;
 
   /// Resume the @c ACE_Event_Handler associated with @a handle
   virtual int resume_i (ACE_HANDLE handle);

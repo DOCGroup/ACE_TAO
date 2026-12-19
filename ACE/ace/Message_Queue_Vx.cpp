@@ -38,13 +38,13 @@ ACE_Message_Queue_Vx::dump () const
       break;
     }
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("low_water_mark = %d\n")
-              ACE_TEXT ("high_water_mark = %d\n")
-              ACE_TEXT ("cur_bytes = %d\n")
-              ACE_TEXT ("cur_length = %d\n")
-              ACE_TEXT ("cur_count = %d\n")
-              ACE_TEXT ("head_ = %u\n")
-              ACE_TEXT ("MSG_Q_ID = %u\n"),
+              ACE_TEXT ("low_water_mark = %B\n")
+              ACE_TEXT ("high_water_mark = %B\n")
+              ACE_TEXT ("cur_bytes = %B\n")
+              ACE_TEXT ("cur_length = %B\n")
+              ACE_TEXT ("cur_count = %B\n")
+              ACE_TEXT ("head_ = %@\n")
+              ACE_TEXT ("tail_ = %@\n"),
               this->low_water_mark_,
               this->high_water_mark_,
               this->cur_bytes_,
@@ -75,7 +75,7 @@ ACE_Message_Queue_Vx::~ACE_Message_Queue_Vx ()
 {
   ACE_TRACE ("ACE_Message_Queue_Vx::~ACE_Message_Queue_Vx");
 
-  if (this->tail_ != nullptr  &&  this->close () == -1)
+  if (this->tail_ != nullptr && this->close () == -1)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("close")));
     }
@@ -277,8 +277,10 @@ ACE_Message_Queue_Vx::enqueue_i (ACE_Message_Block *new_item)
     }
 
   if (this->head_ == nullptr)
-    // Should always take this branch.
-    return this->enqueue_head_i (new_item);
+    {
+      // Should always take this branch.
+      return this->enqueue_head_i (new_item);
+    }
   else
     {
       ACE_NOTSUP_RETURN (-1);
@@ -306,7 +308,7 @@ ACE_Message_Queue_Vx::dequeue_head_i (ACE_Message_Block *&first_item)
   // We don't allocate a new Message_Block:  the caller must provide
   // it, and must ensure that it is big enough (without chaining).
 
-  if (first_item == nullptr  ||  first_item->wr_ptr () == nullptr)
+  if (first_item == nullptr || first_item->wr_ptr () == nullptr)
     {
       return -1;
     }

@@ -6,6 +6,7 @@
 #endif /* __ACE_INLINE__ */
 
 #include "orbsvcs/ESF/ESF_Shutdown_Proxy.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -25,7 +26,7 @@ TAO_ESF_Proxy_Admin<EVENT_CHANNEL,PROXY,INTERFACE>::
   this->event_channel_->destroy_proxy_collection (this->collection_);
 }
 
-template<class EVENT_CHANNEL, class PROXY, class INTERFACE> INTERFACE*
+template<class EVENT_CHANNEL, class PROXY, class INTERFACE> typename INTERFACE::_ptr_type
 TAO_ESF_Proxy_Admin<EVENT_CHANNEL,PROXY,INTERFACE>::
     obtain ()
 {

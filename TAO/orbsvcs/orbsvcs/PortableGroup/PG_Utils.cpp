@@ -7,7 +7,7 @@
 #include "tao/CDR.h"
 #include <cstring>
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -20,7 +20,7 @@ namespace TAO
   {
     if (ior->_stubobj () == nullptr)
     {
-      return 0;
+      return false;
     }
 
     // We need to apply the property for every profile in the IOR
@@ -38,7 +38,7 @@ namespace TAO
       PG_Utils::encode_properties (cdr,
                                    tg);
 
-    if (retval == 0)
+    if (!retval)
     {
       return retval;
     }
@@ -67,7 +67,7 @@ namespace TAO
       ior->_stubobj ()->base_profiles ().profile_count ();
 
     // Go through every profile and set the TaggedComponent field
-    for (CORBA::ULong p_idx = 0; p_idx < count ; ++p_idx)
+    for (CORBA::ULong p_idx {}; p_idx < count ; ++p_idx)
       {
         // Get the tagged components in the profile
         TAO_Tagged_Components &tag_comp =
@@ -79,7 +79,7 @@ namespace TAO
       }
 
     // Success
-    return 1;
+    return true;
   }
 
   /*static*/ CORBA::Boolean
@@ -102,9 +102,9 @@ namespace TAO
     CORBA::ULong count =
       mprofile.profile_count ();
 
-    for (CORBA::ULong i = 0;
+    for (CORBA::ULong i {};
          i < count;
-         i++)
+         ++i)
       {
         // Get the Tagged Components
         TAO_Tagged_Components const &pfile_tagged =
@@ -113,7 +113,8 @@ namespace TAO
         // Look for the primary
         if (pfile_tagged.get_component (tc) == 1)
           {
-            TAO_InputCDR cdr (reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
+            TAO_InputCDR cdr (
+              reinterpret_cast<char const *> (tc.component_data.get_buffer ()),
               tc.component_data.length ());
 
             CORBA::Boolean byte_order {};

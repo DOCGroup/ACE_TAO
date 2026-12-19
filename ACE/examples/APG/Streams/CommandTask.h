@@ -14,7 +14,7 @@ public:
 
   virtual ~CommandTask () = default;
 
-  int open (void * = nullptr ) override;
+  int open (void * = nullptr) override;
 
   int put (ACE_Message_Block *message,
            ACE_Time_Value *timeout) override;
@@ -24,7 +24,7 @@ public:
   int close (u_long flags) override;
 
 protected:
-  CommandTask (int command);
+  explicit CommandTask (int command);
 
   virtual int process (Command *message);
 

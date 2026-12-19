@@ -12,13 +12,13 @@
 
 #if defined (ACE_HAS_MSG) && !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 // Name of the program.
-static ACE_TCHAR *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // Name of rendezvous point.
-static ACE_TCHAR const *rendezvous = ACE_TEXT ("/tmp/foo_pipe");
+static ACE_TCHAR const *rendezvous { ACE_TEXT ("/tmp/foo_pipe") };
 
 // Name of file to send.
-static ACE_TCHAR const *file_name = ACE_TEXT ("local_data");
+static ACE_TCHAR const *file_name { ACE_TEXT ("local_data") };
 
 static void
 print_usage_and_die ()
@@ -37,18 +37,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("f:r:"));
 
   for (int c; (c = get_opt ()) != -1; )
-    switch (c)
     {
-    case 'f':
-      file_name = get_opt.opt_arg ();
-      break;
-    case 'r':
-      rendezvous = get_opt.opt_arg ();
-      break;
-    default:
-      print_usage_and_die ();
-      break;
-  }
+      switch (c)
+        {
+        case 'f':
+          file_name = get_opt.opt_arg ();
+          break;
+        case 'r':
+          rendezvous = get_opt.opt_arg ();
+          break;
+        default:
+          print_usage_and_die ();
+          break;
+        }
+    }
 }
 
 static int

@@ -24,6 +24,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "ace/Reactor.h"
+
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)
@@ -119,7 +120,7 @@ TAO_CEC_Reactive_ConsumerControl::need_to_disconnect (PortableServer::ServantBas
   if (this->typed_event_channel_)
     {
       // Typed EC
-      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY* entry {};
+      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY *entry {};
       if (this->typed_event_channel_->
           get_servant_retry_map ().find (proxy, entry) == 0)
         {
@@ -135,7 +136,7 @@ TAO_CEC_Reactive_ConsumerControl::need_to_disconnect (PortableServer::ServantBas
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   // Un-typed EC
-  TAO_CEC_EventChannel::ServantRetryMap::ENTRY* entry {};
+  TAO_CEC_EventChannel::ServantRetryMap::ENTRY *entry {};
   if (this->event_channel_->
       get_servant_retry_map ().find (proxy, entry) == 0)
     {
@@ -160,7 +161,7 @@ TAO_CEC_Reactive_ConsumerControl::successful_transmission (PortableServer::Serva
   if (this->typed_event_channel_)
     {
       // Typed EC
-      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY* entry {};
+      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY *entry {};
       if (this->typed_event_channel_->
           get_servant_retry_map ().find (proxy, entry) == 0)
         {
@@ -172,7 +173,7 @@ TAO_CEC_Reactive_ConsumerControl::successful_transmission (PortableServer::Serva
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   // Un-typed EC
-  TAO_CEC_EventChannel::ServantRetryMap::ENTRY* entry {};
+  TAO_CEC_EventChannel::ServantRetryMap::ENTRY *entry {};
   if (this->event_channel_->
       get_servant_retry_map ().find (proxy, entry) == 0)
     {
@@ -194,7 +195,7 @@ TAO_CEC_Reactive_ConsumerControl::handle_timeout (
     {
       // Query the state of the Current object *before* we initiate
       // the iteration...
-      CORBA::PolicyTypeSeq types;
+      CORBA::PolicyTypeSeq const types;
       CORBA::PolicyList_var policies =
         this->policy_current_->get_policy_overrides (types);
 
@@ -214,7 +215,7 @@ TAO_CEC_Reactive_ConsumerControl::handle_timeout (
 
       this->policy_current_->set_policy_overrides (policies.in (),
                                                    CORBA::SET_OVERRIDE);
-      for (CORBA::ULong i = 0; i != policies->length (); ++i)
+      for (CORBA::ULong i {}; i != policies->length (); ++i)
         {
           policies[i]->destroy ();
         }
@@ -232,7 +233,7 @@ TAO_CEC_Reactive_ConsumerControl::activate ()
   try
     {
       // Get the PolicyCurrent object
-      CORBA::Object_var tmp =
+      CORBA::Object_var const tmp =
         this->orb_->resolve_initial_references ("PolicyCurrent");
 
       this->policy_current_ =
@@ -373,7 +374,7 @@ TAO_CEC_Ping_Push_Consumer::work (TAO_CEC_ProxyPushSupplier *supplier)
   try
     {
       CORBA::Boolean disconnected;
-      CORBA::Boolean non_existent =
+      CORBA::Boolean const non_existent =
         supplier->consumer_non_existent (disconnected);
       if (non_existent && !disconnected)
         {
@@ -403,7 +404,7 @@ TAO_CEC_Ping_Pull_Consumer::work (TAO_CEC_ProxyPullSupplier *supplier)
   try
     {
       CORBA::Boolean disconnected;
-      CORBA::Boolean non_existent =
+      CORBA::Boolean const non_existent =
         supplier->consumer_non_existent (disconnected);
       if (non_existent && !disconnected)
         {

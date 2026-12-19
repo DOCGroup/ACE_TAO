@@ -14,10 +14,6 @@ TAO_Notify_PushConsumer::TAO_Notify_PushConsumer (TAO_Notify_ProxySupplier *prox
 {
 }
 
-TAO_Notify_PushConsumer::~TAO_Notify_PushConsumer ()
-{
-}
-
 void
 TAO_Notify_PushConsumer::init (CosEventComm::PushConsumer_ptr push_consumer)
 {
@@ -42,13 +38,13 @@ TAO_Notify_PushConsumer::init (CosEventComm::PushConsumer_ptr push_consumer)
     else
       {
         // "Port" consumer's object reference from receiving ORB to dispatching ORB.
-        CORBA::String_var temp =
+        CORBA::String_var const temp =
           TAO_Notify_PROPERTIES::instance ()->orb ()->object_to_string (push_consumer);
 
-        CORBA::Object_var obj =
+        CORBA::Object_var const obj =
           TAO_Notify_PROPERTIES::instance ()->dispatching_orb ()->string_to_object (temp.in ());
 
-        CosEventComm::PushConsumer_var new_cos_comm_pc =
+        CosEventComm::PushConsumer_var const new_cos_comm_pc =
           CosEventComm::PushConsumer::_unchecked_narrow (obj.in ());
 
         this->push_consumer_ =
@@ -103,7 +99,7 @@ TAO_Notify_PushConsumer::push (CORBA::Any const &payload)
   }
   //--cj end
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
   this->push_consumer_->push (payload);
 }
 
@@ -114,7 +110,7 @@ TAO_Notify_PushConsumer::push (CosNotification::StructuredEvent const &event)
 
   TAO_Notify_Event::translate (event, any);
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
   this->push_consumer_->push (any);
 }
 
@@ -131,10 +127,10 @@ ACE_CString
 TAO_Notify_PushConsumer::get_ior () const
 {
   ACE_CString result;
-  CORBA::ORB_var orb = TAO_Notify_PROPERTIES::instance()->orb();
+  CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
   try
     {
-      CORBA::String_var ior = orb->object_to_string(this->push_consumer_.in());
+      CORBA::String_var const ior = orb->object_to_string (this->push_consumer_.in ());
       result = static_cast<char const *> (ior.in ());
     }
   catch (CORBA::Exception const &)
@@ -147,7 +143,8 @@ TAO_Notify_PushConsumer::get_ior () const
 void
 TAO_Notify_PushConsumer::reconnect_from_consumer (TAO_Notify_Consumer *old_consumer)
 {
-  TAO_Notify_PushConsumer* const tmp = dynamic_cast<TAO_Notify_PushConsumer *> (old_consumer);
+  TAO_Notify_PushConsumer * const tmp =
+    dynamic_cast<TAO_Notify_PushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
   this->init(tmp->push_consumer_.in());
   this->schedule_timer(false);

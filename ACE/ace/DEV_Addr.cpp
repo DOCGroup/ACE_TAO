@@ -6,6 +6,9 @@
 
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_string.h"
+
+#include <cstring>
+
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -32,7 +35,7 @@ ACE_DEV_Addr::get_addr () const
 {
   ACE_TRACE ("ACE_DEV_Addr::get_addr");
 
-  return (void *) &this->devname_;
+  return const_cast<ACE_TCHAR *> (this->devname_);
 }
 
 void
@@ -51,9 +54,6 @@ ACE_DEV_Addr::ACE_DEV_Addr ()
   : ACE_Addr (AF_DEV, sizeof this->devname_)
 {
   ACE_TRACE ("ACE_DEV_Addr::ACE_DEV_Addr");
-
-  (void) ACE_OS::memset ((void *) &this->devname_,
-                         0, sizeof this->devname_);
 }
 
 int
@@ -63,9 +63,9 @@ ACE_DEV_Addr::set (ACE_DEV_Addr const &sa)
 
   if (sa.get_type () == AF_ANY)
     {
-      (void) ACE_OS::memset ((void *) &this->devname_,
-                             0,
-                             sizeof this->devname_);
+      (void) std::memset (&this->devname_,
+                          0,
+                          sizeof this->devname_);
     }
   else
     {

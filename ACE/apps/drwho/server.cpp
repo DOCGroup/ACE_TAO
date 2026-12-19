@@ -17,6 +17,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_sys_socket.h"
+
 #include <memory>
 
 static char *
@@ -45,7 +46,7 @@ exit_server (int sig)
 
 // Returns TRUE if the program was started by INETD.
 
-static int
+static bool
 started_by_inetd ()
 {
   sockaddr_in sin;
@@ -90,7 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Options::set_options (argc, argv);
   Options::set_opt (Options::STAND_ALONE_SERVER);
 
-  int inetd_controlled = started_by_inetd ();
+  bool const inetd_controlled = started_by_inetd ();
 
   if (!inetd_controlled && Options::get_opt (Options::BE_A_DAEMON))
   {

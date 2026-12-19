@@ -15,6 +15,8 @@
 
 #include "ace/Thread_Control.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -97,7 +99,7 @@ public:
 
 private:
   /// Holds the underlying instance.
-  ACE_Thread_Exit *instance_;
+  std::unique_ptr<ACE_Thread_Exit> instance_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

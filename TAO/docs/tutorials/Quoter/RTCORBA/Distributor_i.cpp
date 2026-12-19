@@ -19,7 +19,6 @@
 
 StockDistributor_i::StockDistributor_i (RTPortableServer::POA_ptr poa)
   : rate_ (3), // Default is 3 seconds (3000 milliseconds).
-    active_ (false),
     rt_poa_ (RTPortableServer::POA::_duplicate (poa)),
     orb_ (CORBA::ORB::_duplicate (poa->_get_orb ()))
 {
@@ -101,15 +100,14 @@ StockDistributor_i::provide_quoter_info (::Stock::Cookie *ck)
           throw ::Stock::Invalid_Subscription ();
         }
 
-
-      StockQuoter_i * const quoter = new StockQuoter_i;
+      StockQuoter_i *const quoter = new StockQuoter_i;
       PortableServer::ServantBase_var owner_transfer (quoter);
-      PortableServer::ObjectId *oid =
+      PortableServer::ObjectId_var oid (
         this->rt_poa_->activate_object_with_priority (quoter,
-                                                      iter->second.second);
+                                                      iter->second.second));
 
-      CORBA::Object_var obj = rt_poa_->id_to_reference (*oid);
-      ::Stock::StockQuoter_var quoter_var = ::Stock::StockQuoter::_narrow (obj.in ());
+      CORBA::Object_var obj (this->rt_poa_->id_to_reference (oid.in ()));
+      ::Stock::StockQuoter_var quoter_var (::Stock::StockQuoter::_narrow (obj.in ()));
 
       if (CORBA::is_nil (quoter_var.in ()))
         {
@@ -167,25 +165,6 @@ StockDistributor_i::shutdown ()
   this->rt_poa_->deactivate_object (oid.in ());
 }
 
-// @@Todo: It would be cool to be able to use boost::Lambda, so we wouldn't
-// have to create stupid functors like this!
-struct StrSeq_Converter
-{
-  StrSeq_Converter (CORBA::StringSeq &seq)
-    : seq_ (seq),
-      pos_ (0)
-  {
-  }
-
-  void operator () (const std::string &str)
-  {
-    this->seq_[pos_++] = str.c_str ();
-  }
-
-  CORBA::StringSeq &seq_;
-  CORBA::ULong pos_;
-};
-
 struct Stock_Publisher
 {
   Stock_Publisher (CORBA::ORB_ptr orb,
@@ -223,33 +202,25 @@ void
 StockDistributor_i::operator () (std::vector <std::string> &stocks)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "*** message: transmitting data to the StockNameConsumer, got %i stocks\n",
+              "*** message: transmitting data to the StockNameConsumer, got %B stocks\n",
               stocks.size ()));
 
   // Convert the stocks into a stringseq
-  CORBA::StringSeq_var corba_stocks = new CORBA::StringSeq ();
+  CORBA::StringSeq_var corba_stocks (new CORBA::StringSeq ());
   corba_stocks->length (stocks.size ());
 
-  std::for_each (stocks.begin (),
-                 stocks.end (),
-                 StrSeq_Converter (corba_stocks));
-
+  std::for_each (stocks.cbegin (),
+                 stocks.cend (),
+                 [&corba_stocks, pos = CORBA::ULong {}] (std::string const &str) mutable
+                 {
+                   corba_stocks[pos++] = str.c_str ();
+                 });
 
   ACE_READ_GUARD (ACE_RW_Thread_Mutex, g, lock_);
   std::for_each (this->subscribers_list_.begin (),
                  this->subscribers_list_.end (),
                  Stock_Publisher (this->orb_.in (),
                                   corba_stocks));
-}
-
-// Implementation skeleton constructor
-StockQuoter_i::StockQuoter_i ()
-{
-}
-
-// Implementation skeleton destructor
-StockQuoter_i::~StockQuoter_i ()
-{
 }
 
 ::Stock::StockInfo *
@@ -260,10 +231,10 @@ StockQuoter_i::get_stock_info (char const * stock_name)
 
   try
     {
-      Stock_Database<StockDistributor_i>::StockInfo si
-        (STOCK_DATABASE->get_stock_info (stock_name));
+      Stock_Database<StockDistributor_i>::StockInfo const si (
+        STOCK_DATABASE->get_stock_info (std::string (stock_name)));
 
-      Stock::StockInfo_var stock_info = new Stock::StockInfo;
+      Stock::StockInfo_var stock_info (new Stock::StockInfo);
       stock_info->name = si.name_.c_str ();
       stock_info->high = si.high_;
       stock_info->low = si.low_;
@@ -271,7 +242,7 @@ StockQuoter_i::get_stock_info (char const * stock_name)
 
       return stock_info._retn ();
     }
-  catch (Stock_Database<StockDistributor_i>::Invalid_Stock &ex)
+  catch (Stock_Database<StockDistributor_i>::Invalid_Stock const &)
     {
       throw Stock::Invalid_Stock ();
     }
@@ -280,8 +251,8 @@ StockQuoter_i::get_stock_info (char const * stock_name)
 
 StockDistributorHome_i::StockDistributorHome_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-        rt_poa_ (RTPortableServer::POA::_nil ()),
-        dist_id_ (nullptr)
+    rt_poa_ (RTPortableServer::POA::_nil ()),
+    dist_id_ (nullptr)
 {
   // Register this class as a signal handler to catch keyboard interrupts.
   if (orb_->orb_core ()->reactor ()->register_handler (SIGINT, this) == -1)
@@ -412,8 +383,8 @@ StockDistributorHome_i::create_distributor ()
   // Create a new instance of the <StockDistributor_i>. Then
   // activate the <distributor> under the located POA. This will cause
   // the object to have the <CLIENT_PROPAGATED> policies.
-  StockDistributor_i * const servant = new StockDistributor_i (this->rt_poa_.in ());
-  PortableServer::ServantBase_var distributor_owner_transfer = servant;
+  StockDistributor_i *const servant = new StockDistributor_i (this->rt_poa_.in ());
+  PortableServer::ServantBase_var distributor_owner_transfer (servant);
   this->dist_id_ = this->rt_poa_->activate_object (servant);
 
   // Register the distributor with the database as a callback.

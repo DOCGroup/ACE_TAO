@@ -16,11 +16,10 @@ void
 siglistset (sigset_t x, int *sigset, int can_miss = 0)
 {
   bool empty = true;
-  int result = 0;
 
-  for (int i = 1; i < ACE_NSIG; i++)
+  for (int i = 1; i < ACE_NSIG; ++i)
     {
-      result = ACE_OS::sigismember (&x, i);
+      int result = ACE_OS::sigismember (&x, i);
 
       if (result > 0)
         {
@@ -72,7 +71,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_OS::sigfillset (&x) ;
 
   // fill the comparison set
-  for (i = 0 ; i < ACE_NSIG ; i++)
+  for (i = 0 ; i < ACE_NSIG ; ++i)
     {
       sigset [i] = 1 ;
     }
@@ -89,7 +88,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_OS::sigemptyset (&x) ;
 
   // empty the comparison set
-  for (i = 0 ; i < ACE_NSIG ; i++)
+  for (i = 0 ; i < ACE_NSIG ; ++i)
     {
       sigset [i] = 0 ;
     }

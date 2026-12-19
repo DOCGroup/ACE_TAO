@@ -10,6 +10,8 @@
 #include <ace/Event_Handler.h>
 #include <ace/SOCK_Stream.h>
 
+#include <memory>
+
 /**
  * This read handler is created by the accept handler and handles all the data
  * exchange between client and server. The client makes two requests to the
@@ -31,7 +33,7 @@ class ReadHandler : public ACE_Event_Handler {
         /**
          * The array containing the client's data.
          */
-        char *mData;
+        std::unique_ptr<char[]> mData {};
 
         /**
          * The call counter to distinguish between first and second call.
@@ -83,7 +85,7 @@ class ReadHandler : public ACE_Event_Handler {
          * Deletes this instance of the read handler.
          */
         int handle_close(ACE_HANDLE, ACE_Reactor_Mask) override;
-        // @}
+        /// @}
 };
 
 #endif /* __READHANDLER_H__ */

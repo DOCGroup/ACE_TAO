@@ -13,10 +13,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::SSLIOP::Current_Impl::~Current_Impl ()
-{
-}
-
 SecurityLevel3::ClientCredentials_ptr
 TAO::SSLIOP::Current_Impl::client_credentials ()
 {
@@ -105,7 +101,7 @@ TAO::SSLIOP::Current_Impl::get_peer_certificate_chain (
 
   // Copy the peer certificate chain to the SSLIOP::SSL_Cert
   // sequence.
-  for (int i = 0; i < chain_length; ++i)
+  for (int i {}; i < chain_length; ++i)
     {
       // Extract the certificate from the OpenSSL X509 stack.
       ::X509 *x = sk_X509_value (certs, i);
@@ -113,7 +109,9 @@ TAO::SSLIOP::Current_Impl::get_peer_certificate_chain (
       // Get the size of the ASN.1 encoding.
       int const cert_length = ::i2d_X509 (x, nullptr);
       if (cert_length <= 0)
+      {
         continue;  // @@ What do we do if there is an error?
+      }
 
       ::SSLIOP::ASN_1_Cert &certificate = (*cert_chain)[i];
       certificate.length (cert_length);

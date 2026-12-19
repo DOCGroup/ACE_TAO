@@ -45,13 +45,14 @@ public:
   /// Updates internal database.
   void releasing ();
 
-  // = Map_Manager operations.
-
+  /// @name Copy operations
+  /// @{
   /// Copy construction.
   ACE_Mutex_Invariants (ACE_Mutex_Invariants const &rhs) = default;
 
   /// Copy.
   ACE_Mutex_Invariants &operator= (ACE_Mutex_Invariants const &rhs) = default;
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;
@@ -87,13 +88,14 @@ public:
   /// Updates internal database.
   void releasing ();
 
-  // = Map_Manager operations.
-
+  /// @name Copy operations
+  /// @{
   /// Copy construction.
   ACE_RWLock_Invariants (ACE_RWLock_Invariants const &rhs) = default;
 
   /// Copy.
   ACE_RWLock_Invariants &operator= (ACE_RWLock_Invariants const &rhs) = default;
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;
@@ -124,19 +126,20 @@ public:
   /// Singleton access point.
   static ACE_Token_Invariant_Manager *instance ();
 
-  // = Polymorphic methods.  Just pass in the proxy and the method
-  // figures out the type of the token.
-
+  /// @name Proxy-based operations
+  /// Just pass in the proxy; the operation determines the token type.
+  /// @{
   /// Returns 1 on success, 0 when an invariant has been violated and
   /// -1 on error.
   int acquired (ACE_Token_Proxy const *proxy);
 
   /// Updates internal database.
   void releasing (ACE_Token_Proxy const *proxy);
+  /// @}
 
-  // = Explicit methods.  These to not require actual proxies in order
-  // to test a scenario.
-
+  /// @name Explicit operations
+  /// These operations do not require proxies and allow testing a scenario.
+  /// @{
   /// Returns 1 on success, 0 when an invariant has been violated and
   /// -1 on error.
   int mutex_acquired (ACE_TCHAR const *token_name);
@@ -154,6 +157,7 @@ public:
 
   /// Updates internal database.
   void rwlock_releasing (ACE_TCHAR const *token_name);
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;

@@ -10,24 +10,26 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c = 0;
 
   while ((c = get_opts ()) != -1)
-    switch (c)
-      {
-      case 'k':
-        ior_file = get_opts.opt_arg ();
-        break;
+    {
+      switch (c)
+        {
+        case 'k':
+          ior_file = get_opts.opt_arg ();
+          break;
 
-      case '?':
-      default:
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "usage:  %s "
-                           "-k <ior> "
-                           "\n",
-                           argv [0]),
-                          -1);
-      }
+        case '?':
+        default:
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "usage:  %s "
+                             "-k <ior> "
+                             "\n",
+                             argv [0]),
+                            -1);
+        }
+    }
   // Indicates successful parsing of the command line
   return 0;
 }
@@ -41,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (parse_args (argc, argv) != 0)
     {
-        return 1;
+      return 1;
     }
 
     // Get the RTORB
@@ -99,10 +101,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-    static CORBA::Short const increment = get_increment();
-    for(CORBA::ULong i = 0; i < get_total_lanes(); i++) {
+    CORBA::Short const increment = get_increment ();
+    CORBA::ULong const total_lanes = get_total_lanes ();
+    for (CORBA::ULong i = 0; i < total_lanes; ++i)
+    {
       // Set the priority to one that matches one of the lanes
-      CORBA::Short priority = i * increment;
+      CORBA::Short const priority = static_cast<CORBA::Short> (i * increment);
       current->the_priority (priority);
 
       // Send the message

@@ -1,12 +1,6 @@
 #ifndef MESSENGERI_H_
 #define MESSENGERI_H_
 
-// This is needed on LynxOS 4.0 with GCC 2.95
-#include "ace/OS_NS_stdio.h"
-
-#include <openssl/ssl.h>
-#include <openssl/x509.h>
-#include "orbsvcs/SecurityC.h"
 #include "orbsvcs/SSLIOPC.h"
 
 #include "MessengerS.h"
@@ -14,12 +8,8 @@
 class Messenger_i : public virtual POA_Messenger
 {
 public:
-  Messenger_i (
-      CORBA::ORB_ptr orb,
-      SSLIOP::Current_ptr ssliop_current
-    );
-
-  ~Messenger_i () override;
+  Messenger_i (CORBA::ORB_ptr orb, SSLIOP::Current_ptr ssliop_current);
+  ~Messenger_i () override = default;
 
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;

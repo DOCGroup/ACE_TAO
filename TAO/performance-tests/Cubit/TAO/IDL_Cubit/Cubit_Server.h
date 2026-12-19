@@ -20,6 +20,8 @@
 #include "tao/Utils/ORB_Manager.h"
 #include "Cubit_Client.h"
 #include "Cubit_i.h"
+#include <cstdio>
+#include <memory>
 
 /**
  * @class Cubit_Server
@@ -34,8 +36,10 @@
 class Cubit_Server
 {
 public:
-  Cubit_Server ();
-  ~Cubit_Server ();
+  Cubit_Server () = default;
+
+  ~Cubit_Server () = default;
+
   Cubit_Server (Cubit_Server const &) = delete;
   Cubit_Server (Cubit_Server &&) = delete;
   Cubit_Server &operator= (Cubit_Server const &) = delete;
@@ -53,13 +57,14 @@ private:
   int parse_args ();
 
   /// File to output the cubit factory IOR.
-  FILE* ior_output_file_;
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr ior_output_file_ {nullptr, &std::fclose};
 
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
   /// Implementation object of the cubit factory.
-  Cubit_Factory_i *factory_impl_;
+  std::unique_ptr<Cubit_Factory_i> factory_impl_ {};
 
   /// Id of the factory.
   CORBA::String_var factory_id_;

@@ -25,7 +25,7 @@ ACE_Mutex::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 # ifdef ACE_MUTEX_USE_PROCESS_LOCK
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("lockname_ = %s\n"), this->lockname_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("process_lock_ = %x\n"), this->process_lock_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("process_lock_ = %@\n"), this->process_lock_));
 # endif /* ACE_MUTEX_USE_PROCESS_LOCK */
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -45,12 +45,6 @@ ACE_Mutex::unlink (ACE_TCHAR const *name)
 
 ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
                       ACE_mutexattr_t *arg, mode_t mode)
-  :
-#ifdef ACE_MUTEX_USE_PROCESS_LOCK
-    process_lock_ (nullptr),
-    lockname_ (nullptr),
-#endif /* ACE_MUTEX_USE_PROCESS_LOCK */
-    removed_ (false)
 {
   // ACE_TRACE ("ACE_Mutex::ACE_Mutex");
 
@@ -90,11 +84,11 @@ ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
 
       this->process_lock_ =
         static_cast<ACE_mutex_t *> (ACE_OS::mmap (nullptr,
-                                      sizeof (ACE_mutex_t),
-                                      PROT_RDWR,
-                                      MAP_SHARED,
-                                      fd,
-                                      0));
+                                                 sizeof (ACE_mutex_t),
+                                                 PROT_RDWR,
+                                                 MAP_SHARED,
+                                                 fd,
+                                                 0));
       ACE_OS::close (fd);
       if (this->process_lock_ == MAP_FAILED)
       {

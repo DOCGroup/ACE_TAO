@@ -16,8 +16,12 @@
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
 #include "ace/SString.h"
+
+#include <string>
+#include <unordered_set>
 #if defined (ACE_WIN32)
 # include "ace/Task.h"
+# include <atomic>
 #endif /* ACE_WIN32 */
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -26,42 +30,18 @@
 
 class Activator_Options;
 
-// ace/Functor.h doesn't provide functors for every built in integer type.
-// Depending on the platform and what pid_t maps to, the functors may be missing.
-struct ACE_Hash_pid_t
-{
-  unsigned long operator () (pid_t t) const
-  {
-    return t;
-  }
-};
-
-struct ACE_Equal_To_pid_t
-{
-  int operator () (pid_t const lhs, pid_t const rhs) const
-  {
-    return lhs == rhs;
-  }
-};
-
-#if (ACE_SIZEOF_VOID_P == 8)
-using Act_token_type = ACE_INT64;
-#else
-using Act_token_type = ACE_INT32;
-#endif
-
 #if defined (ACE_WIN32)
 class Active_Pid_Setter;
 
 class Activator_Export Watchdog : public ACE_Task_Base
 {
 public:
-  Watchdog (ACE_Process_Manager& procman);
+  explicit Watchdog (ACE_Process_Manager& procman);
   int svc () override;
   bool start ();
   void stop ();
 private:
-  bool stop_;
+  std::atomic<bool> stop_ {false};
   ACE_Process_Manager &procman_;
 };
 #endif /* ACE_WIN32 */
@@ -127,13 +107,9 @@ private:
   bool in_upcall ();
 
 private:
-  using UniqueServerList = ACE_Unbounded_Set<ACE_CString>;
+  using UniqueServerList = std::unordered_set<std::string>;
 
-  using ProcessMap = ACE_Hash_Map_Manager_Ex<pid_t,
-                                              ACE_CString,
-                                              ACE_Hash_pid_t,
-                                              ACE_Equal_To_pid_t,
-                                              ACE_Null_Mutex>;
+  using ProcessMap = ACE_Hash_Map_Manager<pid_t, ACE_CString, ACE_Null_Mutex>;
 
   ACE_Process_Manager process_mgr_;
 
@@ -160,7 +136,6 @@ private:
   ProcessMap process_map_;
 
   UniqueServerList running_server_list_;
-  UniqueServerList dying_server_list_;
 
   /// The default environment buffer length
   int env_buf_len_;

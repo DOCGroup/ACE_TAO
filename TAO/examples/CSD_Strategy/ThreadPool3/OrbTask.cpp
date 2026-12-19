@@ -5,7 +5,7 @@
 
 #include "OrbTask.h"
 
-namespace { enum { MAX_ORB_TASK_WORKER_THREADS = 20 }; }
+constexpr unsigned MAX_ORB_TASK_WORKER_THREADS = 20;
 
 OrbTask::OrbTask (CORBA::ORB_ptr orb, unsigned num_threads)
   : orb_ (CORBA::ORB::_duplicate (orb)),
@@ -16,22 +16,22 @@ OrbTask::OrbTask (CORBA::ORB_ptr orb, unsigned num_threads)
 int
 OrbTask::open (void *)
 {
-  if (this->num_threads_ < 1)
+  if (this->num_threads_ == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        "(%P|%t) OrbTask failed to open.  "
-                        "num_threads_ (%d) is less-than 1.\n",
-                        this->num_threads_),
-                       -1);
+                         "(%P|%t) OrbTask failed to open.  "
+                         "num_threads_ (%u) is less-than 1.\n",
+                         this->num_threads_),
+                        -1);
     }
 
   if (this->num_threads_ > MAX_ORB_TASK_WORKER_THREADS)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        "(%P|%t) OrbTask failed to open.  "
-                        "num_threads_ (%d) is too large.  Max is %d.\n",
-                        this->num_threads_, MAX_ORB_TASK_WORKER_THREADS),
-                       -1);
+                         "(%P|%t) OrbTask failed to open.  "
+                         "num_threads_ (%u) is too large.  Max is %u.\n",
+                         this->num_threads_, MAX_ORB_TASK_WORKER_THREADS),
+                        -1);
     }
 
   if (CORBA::is_nil (this->orb_.in ()))
@@ -47,10 +47,10 @@ OrbTask::open (void *)
       // Assumes that when activate returns non-zero return code that
       // no threads were activated.
       ACE_ERROR_RETURN ((LM_ERROR,
-                        "(%P|%t) OrbTask failed to activate "
-                        "(%d) worker threads.\n",
-                        this->num_threads_),
-                       -1);
+                         "(%P|%t) OrbTask failed to activate "
+                         "(%u) worker threads.\n",
+                         this->num_threads_),
+                        -1);
     }
 
   return 0;

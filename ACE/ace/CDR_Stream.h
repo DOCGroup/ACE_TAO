@@ -82,10 +82,10 @@ class ACE_InputCDR;
 class ACE_Export ACE_OutputCDR
 {
 public:
-  ACE_OutputCDR (ACE_OutputCDR const&) = delete;
-  ACE_OutputCDR& operator= (ACE_OutputCDR const&) = delete;
-  ACE_OutputCDR (ACE_OutputCDR&&) = delete;
-  ACE_OutputCDR& operator= (ACE_OutputCDR&&) = delete;
+  ACE_OutputCDR (ACE_OutputCDR const &) = delete;
+  ACE_OutputCDR &operator= (ACE_OutputCDR const &) = delete;
+  ACE_OutputCDR (ACE_OutputCDR &&) = delete;
+  ACE_OutputCDR &operator= (ACE_OutputCDR &&) = delete;
   /**
    * The Codeset translators need access to some private members to
    * efficiently marshal arrays
@@ -223,8 +223,8 @@ public:
   {
     from_string (ACE_CDR::Char* s,
                  ACE_CDR::ULong b,
-                 ACE_CDR::Boolean nocopy = 0);
-    from_string (ACE_CDR::Char const * s, ACE_CDR::ULong b, ACE_CDR::Boolean nocopy = 0);
+                 ACE_CDR::Boolean nocopy = false);
+    from_string (ACE_CDR::Char const * s, ACE_CDR::ULong b, ACE_CDR::Boolean nocopy = false);
     ACE_CDR::Char *val_;
     ACE_CDR::ULong bound_;
     ACE_CDR::Boolean nocopy_;
@@ -234,8 +234,8 @@ public:
   {
     from_wstring (ACE_CDR::WChar* ws,
                   ACE_CDR::ULong b,
-                  ACE_CDR::Boolean nocopy = 0);
-    from_wstring (ACE_CDR::WChar const * ws, ACE_CDR::ULong b, ACE_CDR::Boolean nocopy = 0);
+                  ACE_CDR::Boolean nocopy = false);
+    from_wstring (ACE_CDR::WChar const * ws, ACE_CDR::ULong b, ACE_CDR::Boolean nocopy = false);
     ACE_CDR::WChar *val_;
     ACE_CDR::ULong bound_;
     ACE_CDR::Boolean nocopy_;
@@ -611,7 +611,7 @@ private:
    * to write on it, even if it is past the start and end of the
    * buffer.
    */
-  bool current_is_writable_;
+  bool current_is_writable_ {true};
 
   /**
    * If not zero swap bytes at writing so the created CDR stream byte
@@ -626,7 +626,7 @@ private:
   bool do_byte_swap_;
 
   /// Set to false when an error ocurrs.
-  bool good_bit_;
+  bool good_bit_ {true};
 
   /// Break-even point for copying.
   size_t const memcpy_tradeoff_;
@@ -762,12 +762,13 @@ public:
   /// copies or too many temporaries.
   struct ACE_Export Transfer_Contents
   {
-    Transfer_Contents (ACE_InputCDR &rhs);
+    explicit Transfer_Contents (ACE_InputCDR &rhs);
 
     ACE_InputCDR &rhs_;
   };
   /// Transfer the contents from @a rhs to a new CDR
-  ACE_InputCDR (Transfer_Contents rhs);
+  explicit ACE_InputCDR (Transfer_Contents rhs);
+
   virtual ~ACE_InputCDR ();
 
   /// Disambiguate overloading when extracting octets, chars,
@@ -1095,7 +1096,7 @@ protected:
   bool do_byte_swap_;
 
   /// set to @c false when an error occurs.
-  bool good_bit_;
+  bool good_bit_ {true};
 
   /// The GIOP versions for this stream
   ACE_CDR::Octet major_version_;

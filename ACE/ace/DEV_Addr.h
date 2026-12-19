@@ -48,10 +48,10 @@ public:
   virtual int addr_to_string (ACE_TCHAR *addr, size_t) const;
 
   /// Compare two addresses for equality.
-  bool operator == (ACE_DEV_Addr const &SAP) const;
+  bool operator == (ACE_DEV_Addr const &sap) const;
 
   /// Compare two addresses for inequality.
-  bool operator != (ACE_DEV_Addr const &SAP) const;
+  bool operator != (ACE_DEV_Addr const &sap) const;
 
   /// Return the path name used for the rendezvous point.
   ACE_TCHAR const *get_path_name () const;

@@ -20,7 +20,8 @@ Bzip2Compressor::compress (::Compression::Buffer const & source, ::Compression::
 
   unsigned int max_length = static_cast<unsigned int> (target.maximum ());
 
-  int const retval = ::BZ2_bzBuffToBuffCompress (reinterpret_cast<char *> (target.get_buffer ()),
+  int const retval = ::BZ2_bzBuffToBuffCompress (
+    reinterpret_cast<char *> (target.get_buffer ()),
     &max_length,
     reinterpret_cast<char *> (const_cast<CORBA::Octet *> (source.get_buffer ())),
     source.length (),
@@ -32,10 +33,8 @@ Bzip2Compressor::compress (::Compression::Buffer const & source, ::Compression::
     {
       throw ::Compression::CompressionException (retval, "");
     }
-  else
-    {
-      target.length (static_cast<CORBA::ULong> (max_length));
-    }
+
+  target.length (static_cast<CORBA::ULong> (max_length));
 
   // Update statistics for this compressor
   this->update_stats (source.length (), target.length ());
@@ -47,22 +46,18 @@ Bzip2Compressor::decompress (
   ::Compression::Buffer & target)
 {
   unsigned int max_length = static_cast<unsigned int> (target.maximum ());
-  // todo, check 0,1 values
-  int const retval = ::BZ2_bzBuffToBuffDecompress (reinterpret_cast <char*>(target.get_buffer ()),
-                                 &max_length,
-                                 reinterpret_cast<char *> (const_cast<CORBA::Octet *> (source.get_buffer ())),
-                                 source.length (),
-                                 0,
-                                 1);
+  int const retval = ::BZ2_bzBuffToBuffDecompress (
+    reinterpret_cast<char *> (target.get_buffer ()),
+    &max_length, reinterpret_cast<char *> (const_cast<CORBA::Octet *> (source.get_buffer ())), source.length (),
+    false,
+    1);
 
   if (retval != BZ_OK)
     {
       throw ::Compression::CompressionException (retval, "");
     }
-  else
-    {
-      target.length (static_cast<CORBA::ULong> (max_length));
-    }
+
+  target.length (static_cast<CORBA::ULong> (max_length));
 }
 }
 

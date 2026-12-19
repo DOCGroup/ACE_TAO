@@ -27,23 +27,22 @@
 class Supplier_Router : public Peer_Router
 {
 public:
-  Supplier_Router (Peer_Router_Context *prc);
   Supplier_Router (Supplier_Router const &) = delete;
   Supplier_Router (Supplier_Router &&) = delete;
   Supplier_Router &operator= (Supplier_Router const &) = delete;
   Supplier_Router &operator= (Supplier_Router &&) = delete;
-  // Initialization method.
+  /// Construct a router using the shared peer-router context.
+  explicit Supplier_Router (Peer_Router_Context *prc);
 
 protected:
-  // = ACE_Task hooks.
+  /// @name ACE_Task hooks
+  /// @{
 
   /// Initialize the router when it is added to the stream.
   int open (void *a = nullptr) override;
-  // Called by the Stream to initialize the router.
 
   /// Shut down the router when it is removed from the stream.
   int close (u_long flags = 0) override;
-  // Called by the Stream to shutdown the router.
 
   /// Forward reader messages up the stream and queue writer messages for broadcast.
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
@@ -51,8 +50,10 @@ protected:
   /// Dequeue writer messages and broadcast them to suppliers.
   int svc () override;
 
+  /// @}
+
+  /// Dynamic linking hook.
   int info (ACE_TCHAR **info_string, size_t length) const override;
-  // Dynamic linking hook.
 };
 
 #endif /* _SUPPLIER_ROUTER_H */

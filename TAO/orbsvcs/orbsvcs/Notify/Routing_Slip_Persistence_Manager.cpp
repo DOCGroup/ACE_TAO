@@ -3,8 +3,10 @@
 #include "orbsvcs/Notify/Standard_Event_Persistence.h"
 #include "orbsvcs/Notify/Persistent_File_Allocator.h"
 #include "ace/Truncate.h"
+
 #include <cstring>
 #include <memory>
+#include <new>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -12,15 +14,8 @@ namespace TAO_Notify
 {
 Routing_Slip_Persistence_Manager::Routing_Slip_Persistence_Manager(
   Standard_Event_Persistence_Factory* factory)
-  : removed_(false)
-  , serial_number_(0)
-  , allocator_(factory->allocator())
+  : allocator_(factory->allocator())
   , factory_(factory)
-  , first_event_block_(0)
-  , first_routing_slip_block_(0)
-  , callback_(0)
-  , event_mb_ (0)
-  , routing_slip_mb_(0)
 {
   this->prev_manager_ = this;
   this->next_manager_ = this;
@@ -34,10 +29,6 @@ Routing_Slip_Persistence_Manager::~Routing_Slip_Persistence_Manager()
   this->first_event_block_ = nullptr;
   delete this->first_routing_slip_block_;
   this->first_routing_slip_block_ = nullptr;
-  delete this->event_mb_;
-  this->event_mb_ = 0;
-  delete this->routing_slip_mb_;
-  this->routing_slip_mb_ = 0;
 }
 
 void
@@ -93,10 +84,8 @@ Routing_Slip_Persistence_Manager::reload(
   bool result {};
   if (this->event_mb_ != nullptr && this->routing_slip_mb_ != nullptr)
   {
-    event = this->event_mb_;
-    this->event_mb_ = 0;
-    routing_slip = this->routing_slip_mb_;
-    this->routing_slip_mb_ = 0;
+    event = this->event_mb_.release ();
+    routing_slip = this->routing_slip_mb_.release ();
     result = true;
   }
   else
@@ -126,15 +115,16 @@ Routing_Slip_Persistence_Manager::load(
 
   this->serial_number_ = expected_serial_number;
 
-  ACE_NEW_NORETURN(this->routing_slip_mb_, ACE_Message_Block(block_size));
-  ACE_NEW_NORETURN(this->event_mb_, ACE_Message_Block(block_size));
+  this->routing_slip_mb_.reset (
+    new (std::nothrow) ACE_Message_Block (block_size));
+  this->event_mb_.reset (new (std::nothrow) ACE_Message_Block (block_size));
   if (this->event_mb_ != nullptr && this->routing_slip_mb_ != nullptr)
   {
     if (this->reload_chain(
           this->first_routing_slip_block_,
           this->routing_slip_header_,
           this->allocated_routing_slip_blocks_,
-          this->routing_slip_mb_,
+          this->routing_slip_mb_.get (),
           expected_serial_number))
     {
       if (this->routing_slip_header_.event_block != 0)
@@ -145,7 +135,7 @@ Routing_Slip_Persistence_Manager::load(
           this->first_event_block_,
           this->event_header_,
           this->allocated_event_blocks_,
-          this->event_mb_,
+          this->event_mb_.get (),
           0);
       }
       else if (block_number == ROUTING_SLIP_ROOT_BLOCK_NUMBER)
@@ -164,10 +154,8 @@ Routing_Slip_Persistence_Manager::load(
   }
   if (! result)
   {
-    delete this->routing_slip_mb_;
-    this->routing_slip_mb_ = 0;
-    delete this->event_mb_;
-    this->event_mb_ = 0;
+    this->routing_slip_mb_.reset ();
+    this->event_mb_.reset ();
   }
   return result;
 }
@@ -544,7 +532,7 @@ Routing_Slip_Persistence_Manager::fill_block(Persistent_Storage_Block& psb,
     {
       result = 0;
     }
-    std::memcpy(psb.data() + offset_into_block, data, size_to_copy);
+    std::memcpy (psb.data () + offset_into_block, data, size_to_copy);
   }
   return result;
 }
@@ -665,7 +653,7 @@ Routing_Slip_Persistence_Manager::reload_chain(
     if (first_header.serial_number == expected_serial_number)
     {
       // We have to copy the first block because we cache it.
-      std::memcpy(mbptr->wr_ptr(), first_block->data(), block_size);
+      std::memcpy (mbptr->wr_ptr(), first_block->data(), block_size);
       mbptr->rd_ptr(pos);
       mbptr->wr_ptr(pos + first_header.data_size);
       nextptr = first_header.next_overflow;

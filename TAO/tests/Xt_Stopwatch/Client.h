@@ -13,10 +13,10 @@ class Control;
 class Client
 {
 public:
-  /// ctor
-  Client (CORBA::ORB_ptr orb);
-  ///Dtor..
-  ~Client ();
+  explicit Client (CORBA::ORB_ptr orb);
+
+  ~Client () = default;
+
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;
@@ -35,9 +35,10 @@ public:
   void stop_hook ();
 
   /// Adds the callbacks to the GUI underneath.....
-  void add_callback (Control &);
+  void add_callback (Control const &ctrl);
 
   void parse_args (int argc, ACE_TCHAR *argv[]);
+
 private:
   /// The ORB
   CORBA::ORB_var orb_ {};

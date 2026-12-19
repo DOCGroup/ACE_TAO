@@ -5,23 +5,17 @@ ACE_INLINE ACE_Service_Object_Ptr::ACE_Service_Object_Ptr (ACE_Service_Object *s
 {
 }
 
-ACE_INLINE ACE_Service_Object_Ptr::~ACE_Service_Object_Ptr ()
-{
-  this->service_object_->fini ();
-  delete this->service_object_;
-}
-
 ACE_INLINE ACE_Service_Object *
-ACE_Service_Object_Ptr::operator-> ()
+ACE_Service_Object_Ptr::operator-> () const
 {
-  return this->service_object_;
+  return this->service_object_.get ();
 }
 
 ACE_INLINE ACE_TCHAR const *
 ACE_Service_Type::name () const
 {
   ACE_TRACE ("ACE_Service_Type::name");
-  return this->name_;
+  return this->name_.get ();
 }
 
 ACE_INLINE ACE_Service_Type_Impl const *
@@ -36,7 +30,7 @@ ACE_Service_Type::type (ACE_Service_Type_Impl const *o, bool enabled)
 {
   ACE_TRACE ("ACE_Service_Type::type");
   this->type_ = o;
-  ((ACE_Service_Type *) this)->active_ = enabled;
+  this->active_ = enabled;
 }
 
 ACE_INLINE bool

@@ -14,17 +14,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-template <class SERVANT_TYPE>
-TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::TAO_Notify_ProxySupplier_T ()
-  : is_suspended_ (0)
-{
-}
-
-template <class SERVANT_TYPE>
-TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::~TAO_Notify_ProxySupplier_T ()
-{
-}
-
 template <class SERVANT_TYPE> void
 TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::admin_types_changed (CosNotification::EventTypeSeq const &added,
                                                            CosNotification::EventTypeSeq const &removed)
@@ -36,18 +25,20 @@ template <class SERVANT_TYPE> void
 TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::forward_structured (CosNotification::StructuredEvent const &notification)
 {
   TAO_Notify_StructuredEvent_No_Copy event (notification);
+  TAO_Notify_Method_Request_Event event_request (&event);
 
-  TAO_Notify_Method_Request_Dispatch_No_Copy request (&event, this, 1);
+  TAO_Notify_Method_Request_Dispatch_No_Copy request (event_request, this, true);
 
   this->execute_task (request);
 }
 
 template <class SERVANT_TYPE> void
-TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::forward_structured_no_filtering (CosNotification::StructuredEvent const& notification)
+TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::forward_structured_no_filtering (CosNotification::StructuredEvent const &notification)
 {
   TAO_Notify_StructuredEvent_No_Copy event(notification);
+  TAO_Notify_Method_Request_Event event_request (&event);
 
-  TAO_Notify_Method_Request_Dispatch_No_Copy request (&event, this, 0);
+  TAO_Notify_Method_Request_Dispatch_No_Copy request (event_request, this, false);
 
   this->execute_task (request);
 }
@@ -56,8 +47,9 @@ template <class SERVANT_TYPE> void
 TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::forward_any (CORBA::Any const &any)
 {
   TAO_Notify_AnyEvent_No_Copy event (any);
+  TAO_Notify_Method_Request_Event event_request (&event);
 
-  TAO_Notify_Method_Request_Dispatch_No_Copy request (&event, this, 1);
+  TAO_Notify_Method_Request_Dispatch_No_Copy request (event_request, this, true);
 
   this->execute_task (request);
 }
@@ -66,8 +58,9 @@ template <class SERVANT_TYPE> void
 TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::forward_any_no_filtering (CORBA::Any const &any)
 {
   TAO_Notify_AnyEvent_No_Copy event(any);
+  TAO_Notify_Method_Request_Event event_request (&event);
 
-  TAO_Notify_Method_Request_Dispatch_No_Copy request (&event, this, 0);
+  TAO_Notify_Method_Request_Dispatch_No_Copy request (event_request, this, false);
 
   this->execute_task (request);
 }
@@ -101,12 +94,12 @@ TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::suspend_connection ()
   {
     ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->lock_, CORBA::INTERNAL ());
 
-    if (this->is_connected () == 0)
+    if (!this->is_connected ())
       {
         throw CosNotifyChannelAdmin::NotConnected ();
       }
 
-    if (this->consumer()->is_suspended () == 1)
+    if (this->consumer()->is_suspended ())
       {
         throw CosNotifyChannelAdmin::ConnectionAlreadyInactive ();
       }
@@ -122,12 +115,12 @@ TAO_Notify_ProxySupplier_T<SERVANT_TYPE>::resume_connection ()
   {
     ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->lock_, CORBA::INTERNAL ());
 
-    if (this->is_connected () == 0)
+    if (!this->is_connected ())
       {
         throw CosNotifyChannelAdmin::NotConnected ();
       }
 
-    if (this->consumer()->is_suspended () == 0)
+    if (!this->consumer()->is_suspended ())
       {
         throw CosNotifyChannelAdmin::ConnectionAlreadyActive ();
       }

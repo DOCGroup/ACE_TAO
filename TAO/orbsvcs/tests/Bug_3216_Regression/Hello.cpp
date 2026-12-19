@@ -1,10 +1,10 @@
 #include "Hello.h"
 
 CORBA::Boolean
-Hello::normal_context_ok_ = false;
+Hello::normal_context_ok_ {};
 
 CORBA::Boolean
-Hello::extended_context_ok_ = false;
+Hello::extended_context_ok_ {};
 
 Hello::Hello (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
@@ -20,7 +20,7 @@ Hello::shutdown ()
 void
 Hello::check_normal_context ()
 {
-  if (! normal_context_ok_)
+  if (!normal_context_ok_)
   {
     throw Test::MyException ();
   }
@@ -29,7 +29,7 @@ Hello::check_normal_context ()
 void
 Hello::check_extended_context ()
 {
-  if (! extended_context_ok_)
+  if (!extended_context_ok_)
   {
     throw Test::MyException ();
   }

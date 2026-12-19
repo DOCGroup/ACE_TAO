@@ -1,7 +1,8 @@
 #include "ace/OS_NS_macros.h"
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_errno.h"
+
+#include <cstring>
 
 #if defined (ACE_LACKS_NETDB_REENTRANT_FUNCTIONS)
 # if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
@@ -9,13 +10,16 @@
   do \
   { \
     if (ACE_OS::netdb_acquire ())  \
-      return FAILVALUE; \
+      { \
+        return FAILVALUE; \
+      } \
     else \
       { \
-        TYPE ace_result_; \
-        ACE_OSCALL (OP, TYPE, ace_result_); \
+        TYPE const ace_result_ = (OP); \
         if (ace_result_ != FAILVALUE) \
-          std::memcpy (TARGET, ace_result_, SIZE < sizeof (*ace_result_) ? SIZE : sizeof (*ace_result_)); \
+          { \
+            std::memcpy (TARGET, ace_result_, SIZE < sizeof (*ace_result_) ? SIZE : sizeof (*ace_result_)); \
+          } \
         ACE_OS::netdb_release (); \
         return ace_result_; \
       } \
@@ -24,10 +28,11 @@
 #   define ACE_NETDBCALL_RETURN(OP,TYPE,FAILVALUE,TARGET,SIZE) \
   do \
   { \
-        TYPE ace_result_; \
-        ACE_OSCALL(OP,TYPE,ace_result_); \
+        TYPE const ace_result_ = (OP); \
         if (ace_result_ != FAILVALUE) \
-          std::memcpy (TARGET, ace_result_, SIZE < sizeof (*ace_result_) ? SIZE : sizeof (*ace_result_)); \
+          { \
+            std::memcpy (TARGET, ace_result_, SIZE < sizeof (*ace_result_) ? SIZE : sizeof (*ace_result_)); \
+          } \
         return ace_result_; \
   } while(0)
 # endif /* ACE_MT_SAFE && ACE_MT_SAFE != 0 */
@@ -46,8 +51,10 @@ ACE_OS::gethostbyaddr (char const *addr, int length, int type)
   ACE_NOTSUP_RETURN (0);
 # else
 
-  if (0 == addr || '\0' == addr[0])
-      return 0;
+  if (addr == nullptr || '\0' == addr[0])
+    {
+      return nullptr;
+    }
 
 #   if defined (ACE_VXWORKS_HAS_GETHOSTBYADDR_REENTRANT)
   // VxWorks 6.x has a gethostbyaddr() that is threadsafe and
@@ -93,12 +100,16 @@ ACE_OS::gethostbyaddr_r (char const *addr,
   ACE_UNUSED_ARG (result);
   ACE_UNUSED_ARG (buffer);
   if (h_errnop)
-    *h_errnop = ENOTSUP;
+    {
+      *h_errnop = ENOTSUP;
+    }
   ACE_NOTSUP_RETURN (0);
 # elif defined (ACE_HAS_REENTRANT_FUNCTIONS)
 
-  if (0 == addr || '\0' == addr[0])
-      return 0;
+  if (addr == nullptr || '\0' == addr[0])
+    {
+      return nullptr;
+    }
 
 #   if defined (__GLIBC__)
   // GNU C library has a different signature
@@ -153,7 +164,7 @@ ACE_OS::gethostbyaddr_r (char const *addr,
     if (((2*sizeof(char*))+hp->h_length+std::strlen (hp->h_name)+1) <= sizeof (ACE_HOSTENT_DATA))
     {
       result->h_name = (char *) result->h_addr_list[0] + hp->h_length;
-      ACE_OS::strcpy (result->h_name, hp->h_name);
+      std::strcpy (result->h_name, hp->h_name);
     }
     else
     {
@@ -222,8 +233,10 @@ ACE_OS::gethostbyname (char const *name)
   ACE_NOTSUP_RETURN (0);
 # else
 
-  if (0 == name || '\0' == name[0])
-      return 0;
+  if (name == nullptr || '\0' == name[0])
+    {
+      return nullptr;
+    }
 
 #   if defined (ACE_VXWORKS_HAS_GETHOSTBYNAME_REENTRANT)
   // VxWorks 6.x has a gethostbyname() that is threadsafe and
@@ -263,7 +276,9 @@ ACE_OS::gethostbyname_r (char const *name,
   ACE_UNUSED_ARG (result);
   ACE_UNUSED_ARG (buffer);
   if (h_errnop)
-    *h_errnop = ENOTSUP;
+    {
+      *h_errnop = ENOTSUP;
+    }
   ACE_NOTSUP_RETURN (0);
 # elif defined (ACE_HAS_REENTRANT_FUNCTIONS)
 
@@ -323,7 +338,7 @@ ACE_OS::gethostbyname_r (char const *name,
     if (((2*sizeof(char*))+hp->h_length+std::strlen (hp->h_name)+1) <= sizeof (ACE_HOSTENT_DATA))
     {
       result->h_name = (char *) result->h_addr_list[0] + hp->h_length;
-      ACE_OS::strcpy (result->h_name, hp->h_name);
+      std::strcpy (result->h_name, hp->h_name);
     }
     else
     {
@@ -378,7 +393,9 @@ ACE_OS::gethostbyname_r (char const *name,
                 0,
                 result2);
   if (result2 == 0 && h_errnop)
-    *h_errnop = errno;
+    {
+      *h_errnop = errno;
+    }
   return result2;
   //FUZZ: enable check_for_lack_ACE_OS
 # endif /* defined (ACE_HAS_REENTRANT_FUNCTIONS) */
@@ -397,7 +414,8 @@ ACE_OS::getipnodebyaddr (void const *src, size_t len, int family)
   struct hostent *hptr {};
   int errnum;
   //FUZZ: disable check_for_lack_ACE_OS
-  if ((hptr = ::getipnodebyaddr (src, len, family, &errnum)) == nullptr)
+  hptr = ::getipnodebyaddr (src, len, family, &errnum);
+  if (hptr == nullptr)
     {
       errno = errnum;
     }
@@ -436,7 +454,8 @@ ACE_OS::getipnodebyname (char const *name, int family, int flags)
   struct hostent *hptr {};
   int errnum;
   //FUZZ: disable check_for_lack_ACE_OS
-  if ((hptr = ::getipnodebyname (name, family, flags, &errnum)) == nullptr)
+  hptr = ::getipnodebyname (name, family, flags, &errnum);
+  if (hptr == nullptr)
     {
       errno = errnum;
     }
@@ -496,7 +515,9 @@ ACE_OS::getprotobyname_r (char const *name,
                           sizeof (ACE_PROTOENT_DATA),
                           &result) == 0)
   //FUZZ: enable check_for_lack_ACE_OS
-    return result;
+    {
+      return result;
+    }
   else
     {
       return nullptr;
@@ -572,7 +593,9 @@ ACE_OS::getprotobynumber_r (int proto,
                             sizeof (ACE_PROTOENT_DATA),
                             &result) == 0)
   //FUZZ: enable check_for_lack_ACE_OS
-    return result;
+    {
+      return result;
+    }
   else
     {
       return nullptr;

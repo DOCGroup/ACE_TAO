@@ -1,10 +1,11 @@
 #include "orbsvcs/Log_Macros.h"
-#include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMonitor_i.h"
 
 #include "tao/Monitor/Monitor_Impl.h"
 #include "ace/Monitor_Point_Registry.h"
 #include "ace/Monitor_Base.h"
+
+#include <memory>
 
 #if defined (TAO_HAS_MONITOR_FRAMEWORK) && (TAO_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -66,8 +67,9 @@ NotificationServiceMonitor_i::get_statistic (char const *name)
   ACE_NEW_THROW_EX (data,
                     Monitor::Data,
                     CORBA::NO_MEMORY ());
-  this->get_data (registry, name, *data);
-  return data;
+  std::unique_ptr<Monitor::Data> safe_data (data);
+  this->get_data (registry, name, *safe_data);
+  return safe_data.release ();
 }
 
 Monitor::DataList*
@@ -93,7 +95,7 @@ NotificationServiceMonitor_i::get_statistics (Monitor::NameList const& names)
 
   data->length (length);
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       this->get_data (registry, names[i], (*data)[i]);
     }
@@ -112,10 +114,11 @@ NotificationServiceMonitor_i::get_and_clear_statistics (
   // It is technically possible for the list of statistics names
   // to change at this point.  So, I'm bypassing the call to
   // clear_statistics() to avoid a possible exception.
-  CORBA::ULong length = names.length();
+  CORBA::ULong const length = names.length ();
+  std::unique_ptr<Monitor::DataList> safe_data (data);
   Monitor_Point_Registry* registry = Monitor_Point_Registry::instance ();
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       Monitor_Base* const statistic = registry->get (names[i].in ());
 
@@ -125,7 +128,7 @@ NotificationServiceMonitor_i::get_and_clear_statistics (
         }
     }
 
-  return data;
+  return safe_data.release ();
 }
 
 void
@@ -144,7 +147,7 @@ NotificationServiceMonitor_i::clear_statistics (
 
   CORBA::ULong const length = names.length ();
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       Monitor_Base* const statistic = registry->get (names[i].in ());
 
@@ -227,12 +230,7 @@ NotificationServiceMonitor_i::get_data (Monitor_Point_Registry* registry, char c
       // retrieve it.  The only reason that could happen is if
       // some one removed the statistic from the registry.
       Monitor::Numeric num {};
-      num.count = 0;
-      num.average = 0;
-      num.sum_of_squares = 0;
-      num.minimum = 0;
-      num.maximum = 0;
-      num.last = 0;
+      data.data_union.num (num);
     }
   else
     {
@@ -251,14 +249,14 @@ NotificationServiceMonitor_i::get_invalid_names (
   CORBA::ULong ilength {};
   CORBA::ULong const length  = names.length ();
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       if (registry->get (names[i].in ()) == nullptr)
         {
           if (TAO_debug_level > 7)
             {
               ORBSVCS_DEBUG((LM_INFO,
-                ACE_TEXT("(%P|%t) TAO_NotificationServiceMonitor: Client requested invalid statistic name: %s"),
+                ACE_TEXT("(%P|%t) TAO_NotificationServiceMonitor: Client requested invalid statistic name: %C"),
                   names[i].in ()));
             }
           invalid.length (ilength + 1);

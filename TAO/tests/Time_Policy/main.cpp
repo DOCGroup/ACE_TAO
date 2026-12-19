@@ -22,7 +22,6 @@
      ((defined (__GNUG__) || defined (__INTEL_COMPILER)) && !defined(ACE_VXWORKS) && defined (ACE_HAS_PENTIUM)) || \
      (defined (ACE_HAS_POWERPC_TIMER) && (defined (ghs) || defined (__GNUG__))) || \
      (defined (ACE_HAS_CLOCK_GETTIME) && defined (ACE_HAS_CLOCK_GETTIME_MONOTONIC)))
-
 #if defined(TAO_USE_HR_TIME_POLICY_STRATEGY)
   bool uses_hr_time = true;
 #else
@@ -33,9 +32,8 @@ class TestHandler
   : public ACE_Event_Handler
 {
 public:
-  TestHandler (CORBA::ORB_ptr orb)
-    : orb_ (CORBA::ORB::_duplicate (orb)),
-      timeout_triggered_ (false)
+  explicit TestHandler (CORBA::ORB_ptr orb)
+    : orb_ (CORBA::ORB::_duplicate (orb))
   {}
   TestHandler (TestHandler const &) = delete;
   TestHandler &operator= (TestHandler const &) = delete;
@@ -45,9 +43,9 @@ public:
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg) override;
 
-  bool trigger_in(const ACE_Time_Value &delay);
+  bool trigger_in (ACE_Time_Value const &delay);
 
-  bool timeout_triggered () { return this->timeout_triggered_; }
+  bool timeout_triggered () const { return this->timeout_triggered_; }
 
 private:
   CORBA::ORB_var orb_;
@@ -65,7 +63,7 @@ int TestHandler::handle_timeout (ACE_Time_Value const &,
 
 bool TestHandler::trigger_in (ACE_Time_Value const &delay)
 {
-  return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, nullptr, delay, ACE_Time_Value (0));
+  return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, nullptr, delay, ACE_Time_Value::zero);
 }
 
 int

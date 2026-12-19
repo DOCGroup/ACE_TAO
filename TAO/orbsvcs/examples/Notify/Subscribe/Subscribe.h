@@ -7,6 +7,9 @@
 #ifndef NOTIFY_SUBSCRIBE_CLIENT_H
 #define NOTIFY_SUBSCRIBE_CLIENT_H
 
+#include <atomic>
+#include <memory>
+
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
@@ -24,7 +27,7 @@ class Subscribe_StructuredPushSupplier;
 class Subscribe
 {
 public:
-  Subscribe ();
+  Subscribe () = default;
   ~Subscribe ();
   Subscribe (Subscribe const &) = delete;
   Subscribe &operator= (Subscribe const &) = delete;
@@ -84,7 +87,7 @@ public:
   CosNotifyChannelAdmin::EventChannel_var ec_ {};
 
   /// The group operator between admin-proxy's.
-  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop_;
+  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop_ {CosNotifyChannelAdmin::OR_OP};
 
   /// Initial qos specified to the factory when creating the EC.
   CosNotification::QoSProperties initial_qos_ {};
@@ -98,14 +101,14 @@ public:
   /// The supplier admin used by suppliers.
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_ {};
 
-  Subscribe_StructuredPushConsumer* consumer_1_;
-  Subscribe_StructuredPushConsumer* consumer_2_;
+  std::unique_ptr<Subscribe_StructuredPushConsumer> consumer_1_ {};
+  std::unique_ptr<Subscribe_StructuredPushConsumer> consumer_2_ {};
 
-  Subscribe_StructuredPushSupplier* supplier_1_;
-  Subscribe_StructuredPushSupplier* supplier_2_;
+  std::unique_ptr<Subscribe_StructuredPushSupplier> supplier_1_ {};
+  std::unique_ptr<Subscribe_StructuredPushSupplier> supplier_2_ {};
 
   /// Set this flag to exit the run loop.
-  CORBA::Boolean done_;
+  std::atomic_bool done_ {};
 };
 
 /**
@@ -115,7 +118,8 @@ class Subscribe_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  Subscribe_StructuredPushConsumer (Subscribe* subscribe);
+  explicit Subscribe_StructuredPushConsumer (Subscribe *subscribe);
+  ~Subscribe_StructuredPushConsumer () override = default;
   Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer const &) = delete;
   Subscribe_StructuredPushConsumer &operator= (Subscribe_StructuredPushConsumer const &) = delete;
   Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer &&) = delete;
@@ -126,7 +130,7 @@ public:
   void connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
   /// Disconnect from the supplier.
-  virtual void disconnect ();
+  void disconnect ();
 
   /// Accessor for the Proxy that we're connected to.
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr get_proxy_supplier ();
@@ -140,20 +144,13 @@ protected:
   /// The proxy_supplier id.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
-  /// callback <done>
-  Subscribe* subscribe_ {};
+  /// Callback for @c done().
+  Subscribe *subscribe_ {};
 
-  // = Methods
-  ~Subscribe_StructuredPushConsumer () override;
+  void offer_change (CosNotification::EventTypeSeq const &added,
+                     CosNotification::EventTypeSeq const &removed) override;
 
-  // = NotifyPublish method
-    void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed) override;
-
-  // = StructuredPushSupplier methods
-  void push_structured_event (
-        const CosNotification::StructuredEvent & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
   void disconnect_structured_push_consumer () override;
 };
@@ -165,7 +162,8 @@ class Subscribe_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  Subscribe_StructuredPushSupplier ();
+  Subscribe_StructuredPushSupplier () = default;
+  ~Subscribe_StructuredPushSupplier () override = default;
   Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier const &) = delete;
   Subscribe_StructuredPushSupplier &operator= (Subscribe_StructuredPushSupplier const &) = delete;
   Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier &&) = delete;
@@ -179,7 +177,7 @@ public:
   void disconnect ();
 
   /// Send one event.
-  virtual void send_event (CosNotification::StructuredEvent const& event);
+  void send_event (CosNotification::StructuredEvent const &event);
 
 protected:
   /// The proxy that we are connected to.
@@ -188,15 +186,9 @@ protected:
   /// This supplier's id.
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
-  // = Protected Methods
-  ~Subscribe_StructuredPushSupplier () override;
+  void subscription_change (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed) override;
 
-  // = NotifySubscribe
-  void subscription_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const &removed) override;
-
-  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
 

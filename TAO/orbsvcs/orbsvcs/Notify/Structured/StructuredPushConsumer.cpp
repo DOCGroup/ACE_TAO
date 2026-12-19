@@ -9,11 +9,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_StructuredPushConsumer::TAO_Notify_StructuredPushConsumer (TAO_Notify_ProxySupplier* proxy)
-  :TAO_Notify_Consumer (proxy), connection_valid(0)
-{
-}
-
-TAO_Notify_StructuredPushConsumer::~TAO_Notify_StructuredPushConsumer ()
+  : TAO_Notify_Consumer (proxy)
 {
 }
 
@@ -36,15 +32,15 @@ TAO_Notify_StructuredPushConsumer::init (CosNotifyComm::StructuredPushConsumer_p
   else
     {
       // "Port" consumer's object reference from receiving ORB to dispatching ORB.
-      CORBA::String_var temp =
+      CORBA::String_var const temp =
         TAO_Notify_PROPERTIES::instance ()->orb ()->object_to_string (push_consumer);
 
-      CORBA::Object_var obj =
+      CORBA::Object_var const obj =
         TAO_Notify_PROPERTIES::instance ()->dispatching_orb ()->string_to_object (temp.in ());
 
       try
         {
-          CosNotifyComm::StructuredPushConsumer_var new_push_consumer =
+          CosNotifyComm::StructuredPushConsumer_var const new_push_consumer =
             CosNotifyComm::StructuredPushConsumer::_unchecked_narrow (obj.in ());
 
           this->push_consumer_ = CosNotifyComm::StructuredPushConsumer::_duplicate (new_push_consumer.in());
@@ -87,7 +83,7 @@ TAO_Notify_StructuredPushConsumer::push (CORBA::Any const &event)
   TAO_Notify_Event::translate (event, notification);
 
   // Check if we have to validate connection
-  if ( !connection_valid ) {
+  if (!this->connection_valid_) {
     try
       {
         CORBA::PolicyList_var inconsistent_policies;
@@ -101,10 +97,10 @@ TAO_Notify_StructuredPushConsumer::push (CORBA::Any const &event)
             ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) Found bad connection.\n"));
           }
       }
-    connection_valid = 1;
+    this->connection_valid_ = true;
   }
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
 
   this->push_consumer_->push_structured_event (notification);
 }
@@ -120,7 +116,7 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const 
   //--cj end
 
   // Check if we have to validate connection
-  if ( !connection_valid ) {
+  if (!this->connection_valid_) {
     try
       {
         CORBA::PolicyList_var inconsistent_policies;
@@ -134,10 +130,10 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const 
             ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) Found bad connection.\n"));
           }
       }
-    connection_valid = 1;
+    this->connection_valid_ = true;
   }
 
-  last_ping_ = ACE_OS::gettimeofday ();
+  this->last_ping (ACE_OS::gettimeofday ());
 
   this->push_consumer_->push_structured_event (event);
 }
@@ -154,7 +150,7 @@ TAO_Notify_StructuredPushConsumer::push (CosNotification::EventBatch const &even
 void
 TAO_Notify_StructuredPushConsumer::reconnect_from_consumer (TAO_Notify_Consumer *old_consumer)
 {
-  TAO_Notify_StructuredPushConsumer* const tmp = dynamic_cast<TAO_Notify_StructuredPushConsumer *> (old_consumer);
+  TAO_Notify_StructuredPushConsumer * const tmp = dynamic_cast<TAO_Notify_StructuredPushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
   this->init(tmp->push_consumer_.in());
   this->schedule_timer(false);
@@ -164,10 +160,10 @@ ACE_CString
 TAO_Notify_StructuredPushConsumer::get_ior () const
 {
   ACE_CString result;
-  CORBA::ORB_var orb = TAO_Notify_PROPERTIES::instance()->orb();
+  CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
   try
   {
-    CORBA::String_var ior = orb->object_to_string(this->push_consumer_.in());
+    CORBA::String_var const ior = orb->object_to_string (this->push_consumer_.in ());
     result = static_cast<char const *> (ior.in ());
   }
   catch (CORBA::Exception const &)

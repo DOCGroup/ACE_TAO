@@ -1,8 +1,9 @@
 #include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Log_Msg.h"
 #include "HTTPU/parse_url.h"
+#include <cstdlib>
+#include <cstring>
 
 HTTP_Parse_URL::HTTP_Parse_URL (char const *url)
   : url_ {},
@@ -13,24 +14,17 @@ HTTP_Parse_URL::HTTP_Parse_URL (char const *url)
     port_ (-1),
     url_path_ {},
     error_ (URL_ERROR_NONE),
-    is_cgi_ (0)
+    is_cgi_ (false)
 {
   this->init (url);
 }
 
 HTTP_Parse_URL::~HTTP_Parse_URL ()
 {
-  if (this->url_)
+  if (this->url_ != nullptr)
   {
     ACE_OS::free (this->url_);
   }
-  this->url_ = 0;
-  this->scheme_ = 0;
-  this->user_ = 0;
-  this->passwd_ = 0;
-  this->host_ = 0;
-  this->port_ = -1;
-  this->url_path_ = 0;
 }
 
 void
@@ -38,24 +32,24 @@ HTTP_Parse_URL::init( char const *url )
 {
    // Should really reset completely and cleanly here before
    // doing anything else!
-   if ( url == nullptr )
+   if (url == nullptr)
    {
-      return;
+     return;
    }
 
-   if ( url_ )
+   if (url_ != nullptr)
    {
-      ACE_OS::free( url_ );
+     ACE_OS::free( url_ );
    }
 
    url_ = ACE_OS::strdup( url );
-   if ( url_ == nullptr )
+   if (url_ == nullptr)
    {
       error_ = URL_ERROR_STRDUP;
       return;
    }
 
-  if (std::strlen (this->url_) > 3 && ACE_OS::strstr ("://", this->url_))
+  if (std::strlen (this->url_) > 3 && std::strstr (this->url_, "://"))
     {
       // Parse it out completely.  Figure out what it is later.
       parse_url();
@@ -72,10 +66,15 @@ HTTP_Parse_URL::parse_url ()
 {
   char *p = this->url_;
 
-  char *q;
-  if ((q = ACE_OS::strchr (this->url_, '\r'))
-      || (q = ACE_OS::strchr (this->url_, '\n')))
-    *q = '\0';
+  char *q = std::strchr (this->url_, '\r');
+  if (q == nullptr)
+    {
+      q = std::strchr (this->url_, '\n');
+    }
+  if (q != nullptr)
+    {
+      *q = '\0';
+    }
 
   this->parse_scheme (p);
   if (*p == '\0')
@@ -96,7 +95,7 @@ HTTP_Parse_URL::parse_url ()
 
   while (*p == '/')
     {
-      p++;
+      ++p;
     }
 
   if (*p == '\0')
@@ -125,7 +124,7 @@ HTTP_Parse_URL::parse_scheme (char *&p)
               *p++ = '\0';
               break;
             default:
-              p++;
+              ++p;
               continue;
             }
           break;
@@ -152,7 +151,7 @@ HTTP_Parse_URL::parse_host (char *&p)
       if (*q == '/')
         {
           *q = '\0';
-          q++;
+          ++q;
           break;
         }
       if (*q == ':')
@@ -183,7 +182,7 @@ HTTP_Parse_URL::parse_host (char *&p)
             at = q;
           }
         }
-      q++;
+      ++q;
     }
 
   // no user, no port
@@ -203,7 +202,7 @@ HTTP_Parse_URL::parse_host (char *&p)
         this->host_ = p;
       }
       *colon1++ = '\0';
-      this->port_ = ACE_OS::atoi (colon1);
+      this->port_ = std::atoi (colon1);
     }
 
   // user, no passwd, no port
@@ -227,7 +226,7 @@ HTTP_Parse_URL::parse_host (char *&p)
         this->host_ = at;
       }
       *colon2++ = '\0';
-      this->port_ = ACE_OS::atoi (colon2);
+      this->port_ = std::atoi (colon2);
     }
 
   // user, passwd, no port
@@ -255,7 +254,7 @@ HTTP_Parse_URL::parse_host (char *&p)
         this->host_ = at;
       }
       *colon2++ = '\0';
-      this->port_ = ACE_OS::atoi (colon2);
+      this->port_ = std::atoi (colon2);
     }
 
   // impossible!
@@ -329,28 +328,28 @@ HTTP_Parse_URL::port () const
 char const *
 HTTP_Parse_URL::url_path () const
 {
-  return this->url_path_ ? this->url_path_ : "";
+  return this->url_path_ != nullptr ? this->url_path_ : "";
 }
 
 void
 HTTP_Parse_URL::is_cgi (char const *path)
 {
-  int yes;
+  bool yes;
 
-  yes = (ACE_OS::strchr (path, '?') != nullptr);
+  yes = (std::strchr (path, '?') != nullptr);
   if (!yes && (std::strlen (path) >= 3))
   {
-    yes = (ACE_OS::strstr (path, "cgi") != nullptr);
+    yes = (std::strstr (path, "cgi") != nullptr);
   }
   if (!yes)
   {
-    yes = (ACE_OS::strstr (path, "asp") != nullptr);
+    yes = (std::strstr (path, "asp") != nullptr);
   }
 
   this->is_cgi_ = yes;
 }
 
-int
+bool
 HTTP_Parse_URL::is_cgi () const
 {
   return this->is_cgi_;

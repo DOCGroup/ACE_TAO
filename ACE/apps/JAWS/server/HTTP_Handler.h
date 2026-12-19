@@ -10,6 +10,7 @@ class Message_Block;
 class HTTP_Handler_Factory;
 
 #include "ace/Asynch_IO.h"
+#include "ace/Message_Block.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -75,8 +76,6 @@ protected:
   HTTP_Handler_Factory &factory_;
 
 protected:
-  // = Completion methods inherited from <JAWS_IO_Handler>.
-
   void read_complete (ACE_Message_Block &data) override;
   void read_error () override;
   void transmit_file_complete () override;
@@ -102,7 +101,7 @@ public:
 
 private:
   /// This points to the request sent by the client
-  ACE_Message_Block *request_data_;
+  ACE_Message_Block_Unique_Ptr request_data_;
 
   /// I/O handle to the client
   ACE_HANDLE handle_;
@@ -124,7 +123,12 @@ private:
 class HTTP_Handler_Factory
 {
 public:
-  virtual ~HTTP_Handler_Factory ();
+  virtual ~HTTP_Handler_Factory () = default;
+  HTTP_Handler_Factory () = default;
+  HTTP_Handler_Factory (HTTP_Handler_Factory const &) = delete;
+  HTTP_Handler_Factory (HTTP_Handler_Factory &&) = delete;
+  HTTP_Handler_Factory &operator= (HTTP_Handler_Factory const &) = delete;
+  HTTP_Handler_Factory &operator= (HTTP_Handler_Factory &&) = delete;
 
   /// This creates a new HTTP_Handler
   virtual HTTP_Handler *create_http_handler () = 0;

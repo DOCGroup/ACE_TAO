@@ -3,6 +3,7 @@
 #include "tao/CSD_Framework/CSD_Strategy_Base.h"
 
 #include "ace/Dynamic_Service.h"
+#include <memory>
 
 #if !defined (__ACE_INLINE__)
 # include "tao/CSD_Framework/CSD_POA.inl"
@@ -27,17 +28,14 @@ TAO_CSD_POA::TAO_CSD_POA (String const &name,
                    orb_core,
                    object_adapter)
 {
-  ACE_NEW_THROW_EX (this->sds_proxy_,
+  TAO::CSD::Strategy_Proxy *sds_proxy {};
+  ACE_NEW_THROW_EX (sds_proxy,
                     TAO::CSD::Strategy_Proxy (),
                     CORBA::NO_MEMORY ());
+  this->sds_proxy_.reset (sds_proxy);
 }
 
-
-// Implementation skeleton destructor
-TAO_CSD_POA::~TAO_CSD_POA ()
-{
-  delete this->sds_proxy_;
-}
+TAO_CSD_POA::~TAO_CSD_POA () = default;
 
 void TAO_CSD_POA::set_csd_strategy (::CSD_Framework::Strategy_ptr strategy)
 {
@@ -70,21 +68,22 @@ TAO_CSD_POA::new_POA (String const &name,
                              orb_core,
                              object_adapter),
                     CORBA::NO_MEMORY ());
+  std::unique_ptr<TAO_CSD_POA> poa_owner {poa};
 
   TAO_CSD_Strategy_Repository * const repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance ("TAO_CSD_Strategy_Repository");
 
-  if (repo)
+  if (repo != nullptr)
     {
-      CSD_Framework::Strategy_var strategy = repo->find (name);
+      CSD_Framework::Strategy_var const strategy = repo->find (std::string (name.c_str ()));
 
       if (! ::CORBA::is_nil (strategy.in ()))
         {
-          poa->set_csd_strategy (strategy.in ());
+          poa_owner->set_csd_strategy (strategy.in ());
         }
     }
 
-  return poa;
+  return poa_owner.release ();
 }
 
 void TAO_CSD_POA::poa_activated_hook ()

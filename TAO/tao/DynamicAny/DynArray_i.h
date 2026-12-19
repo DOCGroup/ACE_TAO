@@ -14,7 +14,8 @@
 
 #include "tao/DynamicAny/DynCommon.h"
 #include "tao/LocalObject.h"
-#include "ace/Containers.h"
+
+#include "ace/Array_Base.h"
 
 #if defined (_MSC_VER)
 # pragma warning(push)
@@ -34,13 +35,15 @@ class TAO_DynamicAny_Export TAO_DynArray_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  // Use copy() or assign() instead of these.
   TAO_DynArray_i (TAO_DynArray_i const &src) = delete;
   TAO_DynArray_i &operator= (TAO_DynArray_i const &src) = delete;
   TAO_DynArray_i (TAO_DynArray_i &&) = delete;
   TAO_DynArray_i &operator= (TAO_DynArray_i &&) = delete;
-  explicit TAO_DynArray_i (CORBA::Boolean allow_truncation=true);
-  ~TAO_DynArray_i () override;
+  explicit TAO_DynArray_i (CORBA::Boolean allow_truncation = true);
+
+  ~TAO_DynArray_i () override = default;
+
+  /// Use copy() or assign() instead of these.
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);
@@ -93,7 +96,6 @@ private:
   /// Called by both versions of init().
   void init_common ();
 
-private:
   /// Each component is also a DynAny.
   ACE_Array_Base<DynamicAny::DynAny_var> da_members_;
 };

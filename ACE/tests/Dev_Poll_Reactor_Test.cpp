@@ -32,8 +32,8 @@
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_netdb.h"
-#include <memory>
 
+#include <memory>
 
 using SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_Stream, ACE_NULL_SYNCH>;
 
@@ -108,7 +108,8 @@ Client::handle_output (ACE_HANDLE)
 
       ACE_OS::snprintf (buffer, BUFSIZ, "test message %d.\n", i);
 
-      ssize_t const bytes_sent = this->peer ().send (buffer, ACE_OS::strlen (buffer));
+      ssize_t const bytes_sent =
+        this->peer ().send (buffer, ACE_OS::strlen (buffer));
 
       if (bytes_sent == -1)
         {
@@ -151,7 +152,7 @@ Client::handle_timeout (ACE_Time_Value const &, void const *)
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%t) Expected client timeout occurred at: %T\n")));
 
-  this->call_count_++;
+  ++this->call_count_;
 
   int const status = this->handle_output (this->get_handle ());
   if (status == -1 || this->call_count_ > 10)
@@ -181,7 +182,7 @@ Client::handle_close (ACE_HANDLE handle,
 {
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%t) Client Svc_Handler closed ")
-              ACE_TEXT ("handle <%H> with reactor mask <0x%x>.\n"),
+              ACE_TEXT ("handle <%H> with reactor mask <%Lu>.\n"),
               handle,
               mask));
 
@@ -226,7 +227,7 @@ Server::handle_input (ACE_HANDLE /* handle */)
       bytes_read = this->peer ().recv (buf, end - buf);
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("****** bytes_read = %d\n"),
+                  ACE_TEXT ("****** bytes_read = %b\n"),
                   bytes_read));
 
       if (bytes_read == -1)
@@ -281,8 +282,7 @@ Server::handle_timeout (ACE_Time_Value const &,
 //               "SERVER HANDLE = %H\n",
 //               this->get_handle ()));
 
-
-  this->call_count_++;
+  ++this->call_count_;
 
   if (this->call_count_ > 10)
     {
@@ -313,7 +313,7 @@ Server::handle_close (ACE_HANDLE handle,
     {
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("(%t) Server Svc_Handler closing ")
-                  ACE_TEXT ("handle <%H,%H> with reactor mask <0x%x>.\n"),
+                  ACE_TEXT ("handle <%H,%H> with reactor mask <%Lu>.\n"),
                   handle,
                   this->get_handle (),
                   mask));
@@ -460,7 +460,7 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT ("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
+  for (int i = sigmin; i <= sigmax; ++i)
     {
       ACE_OS::sigaddset (&signal_set, i);
     }
@@ -473,10 +473,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);

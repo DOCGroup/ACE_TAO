@@ -20,6 +20,7 @@
  */
 
 #include "../test_config.h"
+#include <cstring>
 #include "ace/Default_Constants.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_string.h"
@@ -33,6 +34,7 @@
 #include "ace/SSL/SSL_SOCK_Connector.h"
 #include "ace/SSL/SSL_SOCK_Acceptor.h"
 #include "ace/SSL/SSL_SOCK_Stream.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_THREADS) && (defined (ACE_WIN32) || (defined (ACE_HAS_AIO_CALLS)))
@@ -133,11 +135,10 @@ disable_signal (int sigmin, int sigmax)
   if (ACE_OS::sigemptyset (&signal_set) == - 1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Error: (%P|%t):%p\n"),
-                  ACE_TEXT ("sigemptyset failed")));
+                  ACE_TEXT ("Error: (%P|%t): sigemptyset failed: %m\n")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
+  for (int i = sigmin; i <= sigmax; ++i)
     {
       ACE_OS::sigaddset (&signal_set, i);
     }
@@ -150,10 +151,11 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): SIG_BLOCK failed: %m\n")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);
@@ -205,14 +207,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
 Client_Handler::~Client_Handler ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %H down\n"),
-              this, this->stream_.handle ()));
+              static_cast<void *> (this), this->stream_.handle ()));
   if (this->stream_.handle () != ACE_INVALID_HANDLE)
     {
       if (this->msgs_sent_ != cli_req_no)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
-                      ACE_TEXT ("expected %d\n"),
+                      ACE_TEXT ("(%t) Client handle %H sent %B messages; ")
+                      ACE_TEXT ("expected %B\n"),
                       this->stream_.handle (),
                       this->msgs_sent_,
                       cli_req_no));
@@ -220,7 +222,7 @@ Client_Handler::~Client_Handler ()
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
+                      ACE_TEXT ("(%t) Client handle %H sent %B messages; ")
                       ACE_TEXT ("closing connection\n"),
                       this->stream_.handle (),
                       cli_req_no));
@@ -233,20 +235,18 @@ int
 Client_Handler::open (ACE_HANDLE handle)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %H up\n"),
-              this, handle));
+              static_cast<void *> (this), handle));
   if (this->stream_.open (*this, handle) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%t) Client_Handler: %p\n"),
-                         ACE_TEXT ("open")),
+                         ACE_TEXT ("(%t) Client_Handler::open failed: %m\n")),
                         -1);
     }
   this->block_.copy (test_string);
   if (this->stream_.write (this->block_, this->block_.length ()) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%t) Client_Handler: %p\n"),
-                         ACE_TEXT ("initiate write")),
+                         ACE_TEXT ("(%t) Client_Handler::write failed: %m\n")),
                         -1);
     }
   return 0;
@@ -260,14 +260,13 @@ Client_Handler::handle_write_stream
     {
       errno = result.error ();
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%t) Client handle %H: %p\n"),
-                  this->stream_.handle (),
-                  ACE_TEXT ("write")));
+                  ACE_TEXT ("(%t) Client handle %H write failed: %p\n"),
+                  this->stream_.handle ()));
       delete this;
       return;
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %H sent %B of %B bytes\n"),
-              this, this->stream_.handle (),
+              static_cast<void *> (this), this->stream_.handle (),
               result.bytes_transferred (), result.bytes_to_write ()));
   ACE_Message_Block &b = result.message_block ();
   bool send_again = true;
@@ -291,8 +290,7 @@ Client_Handler::handle_write_stream
       if (this->stream_.write (this->block_, this->block_.length ()) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%t) Client_Handler: %p\n"),
-                      ACE_TEXT ("initiate write")));
+                      ACE_TEXT ("(%t) Client_Handler::write failed: %m\n")));
           delete this;
         }
     }
@@ -309,14 +307,14 @@ Client_Handler::handle_write_stream
 Server_Handler::~Server_Handler ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %H down\n"),
-              this, this->stream_.handle ()));
+              static_cast<void *> (this), this->stream_.handle ()));
   if (this->stream_.handle () != ACE_INVALID_HANDLE)
     {
       if (this->msgs_rcvd_ != cli_req_no)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%t) Server handle %H received %d messages; ")
-                      ACE_TEXT ("expected %d\n"),
+                      ACE_TEXT ("(%t) Server handle %H received %B messages; ")
+                      ACE_TEXT ("expected %B\n"),
                       this->stream_.handle (),
                       this->msgs_rcvd_,
                       cli_req_no));
@@ -324,7 +322,7 @@ Server_Handler::~Server_Handler ()
       else
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) Server handle %H received %d messages; ")
+                      ACE_TEXT ("(%t) Server handle %H received %B messages; ")
                       ACE_TEXT ("closing connection\n"),
                       this->stream_.handle (),
                       cli_req_no));
@@ -337,19 +335,17 @@ int
 Server_Handler::open (ACE_HANDLE handle)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %H up\n"),
-              this, handle));
+              static_cast<void *> (this), handle));
   if (this->stream_.open (*this, handle) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%t) Server_Handler: %p\n"),
-                         ACE_TEXT ("open")),
+                         ACE_TEXT ("(%t) Server_Handler::open failed: %m\n")),
                         -1);
     }
   if (this->stream_.read (this->block_, this->block_.space () - 1) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%t) Server_Handler: %p\n"),
-                         ACE_TEXT ("read")),
+                         ACE_TEXT ("(%t) Server_Handler::read failed: %m\n")),
                         -1);
     }
   return 0;
@@ -363,14 +359,13 @@ Server_Handler::handle_read_stream
     {
       errno = result.error ();
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%t) Server handle %H: %p\n"),
-                  this->stream_.handle (),
-                  ACE_TEXT ("read")));
+                  ACE_TEXT ("(%t) Server handle %H read failed: %p\n"),
+                  this->stream_.handle ()));
       delete this;
       return;
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %H recv %B of %B bytes\n"),
-              this, this->stream_.handle (),
+              static_cast<void *> (this), this->stream_.handle (),
               result.bytes_transferred (), result.bytes_to_read ()));
   if (result.bytes_transferred () == 0)
     {
@@ -390,10 +385,10 @@ Server_Handler::handle_read_stream
   // initiated, we left the last byte empty to facilitate this.
   ACE_Message_Block &b = result.message_block ();
   *(b.wr_ptr ()) = '\0';
-  size_t const test_string_len = ACE_OS::strlen (test_string);
+  const size_t test_string_len = ACE_OS::strlen (test_string);
   while (b.length () >= test_string_len)
     {
-      if (0 != ACE_OS::strncmp (b.rd_ptr (), test_string, test_string_len))
+      if (0 != std::strncmp (b.rd_ptr (), test_string, test_string_len))
         {
           ACE_ERROR_BREAK ((LM_ERROR,
                             ACE_TEXT ("(%t) Read string: %C; expected: %C\n"),
@@ -412,8 +407,7 @@ Server_Handler::handle_read_stream
   if (this->stream_.read (b, b.space () - 1) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%t) Server_Handler: %p\n"),
-                  ACE_TEXT ("read")));
+                  ACE_TEXT ("(%t) Server_Handler::read failed: %m\n")));
       delete this;
     }
   return;
@@ -425,8 +419,7 @@ Server_Acceptor::open (const ACE_INET_Addr &listen_addr)
   if (this->acceptor_.open (listen_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("listen")),
+                         ACE_TEXT ("listen: %m\n")),
                         -1);
     }
   return 0;
@@ -445,8 +438,7 @@ Server_Acceptor::handle_input (ACE_HANDLE)
   if (this->acceptor_.accept (new_stream) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%t) %p\n"),
-                         ACE_TEXT ("accept")),
+                         ACE_TEXT ("(%t) accept: %m\n")),
                         -1);
     }
   Server_Handler *new_handler {};
@@ -479,8 +471,7 @@ proactor_loop (void *)
   if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%t) %p\n"),
-                         ACE_TEXT ("Error handling events")),
+                         ACE_TEXT ("(%t) Error handling events: %m\n")),
                         0);
     }
 
@@ -499,14 +490,13 @@ start_clients (void *)
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
   disable_signal (SIGPIPE, SIGPIPE);
 
-  for (size_t i = 0 ; i < cli_conn_no; i++)
+  for (size_t i = 0 ; i < cli_conn_no; ++i)
     {
       ACE_SSL_SOCK_Stream stream;
       if (connect.connect (stream, addr) < 0)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%t) %p\n"),
-                      ACE_TEXT ("connect")));
+                      ACE_TEXT ("(%t) connect: %m\n")));
           continue;
         }
 
@@ -558,14 +548,13 @@ run_main (int argc, ACE_TCHAR *argv[])
                                                         ACE_Event_Handler::ACCEPT_MASK))
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%t) %p; aborting\n"),
-                  ACE_TEXT ("register_handler")));
+                  ACE_TEXT ("(%t) register_handler: %m; aborting\n")));
       return 1;
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Listening at %s\n"), rendezvous));
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Spawning %d proactor threads\n"),
+              ACE_TEXT ("(%t) Spawning %B proactor threads\n"),
               num_threads));
   ACE_Thread_Manager::instance ()->spawn_n (num_threads, proactor_loop);
   ACE_Thread_Manager::instance ()->spawn (start_clients);

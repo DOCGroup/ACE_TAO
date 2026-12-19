@@ -14,7 +14,6 @@ Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
                                             Notify_Test_Client& client)
  : name_ (name),
    expected_ (expected),
-   count_ (0),
    client_ (client)
 {
   this->client_.consumer_start (this);
@@ -60,7 +59,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
 {
   ACE_DEBUG ((LM_DEBUG, "-"));
 
-  this->count_++;
+  ++this->count_;
   if (this->count_ > this->expected_)
     {
       ACE_ERROR ((LM_ERROR,
@@ -69,8 +68,8 @@ Notify_Structured_Push_Consumer::push_structured_event (
     }
 
   if (this->count_ >= this->expected_)
-  {
-    ACE_DEBUG ((LM_DEBUG, "\nConsumer received %u events.\n", count_));
-    this->client_.consumer_done (this);
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, "\nConsumer received %u events.\n", this->count_));
+      this->client_.consumer_done (this);
+    }
 }

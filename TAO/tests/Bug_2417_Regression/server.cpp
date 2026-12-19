@@ -5,13 +5,11 @@
 #include "ace/Task.h"
 #include <memory>
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior.out");
-
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -36,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class ThreadPool : public ACE_Task_Base
 {
 public:
-  ThreadPool (CORBA::ORB_ptr orb);
+  explicit ThreadPool (CORBA::ORB_ptr orb);
   ThreadPool (ThreadPool const &) = delete;
   ThreadPool &operator= (ThreadPool const &) = delete;
   ThreadPool (ThreadPool &&) = delete;
@@ -44,17 +42,18 @@ public:
 
   int svc () override;
 private:
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior.out");
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, ior_output_file) != 0)
       {
         return 1;
       }
@@ -68,9 +67,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());
-      PortableServer::POAManager_var poa_manager =
-      root_poa->the_POAManager();
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Publisher_impl publisher (orb.in ());
       PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (publisher));
@@ -79,20 +77,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Publisher_var const publisher_var = Publisher::_narrow (object.in ());
 
-      CORBA::String_var ior = orb->object_to_string (publisher_var.in ());
+      CORBA::String_var const ior = orb->object_to_string (publisher_var.in ());
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 
       // output the ior
-      FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == nullptr)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s\n",
-                             ior_output_file),
-                             1);
-        }
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, int (*) (FILE *)> output_file (
+          ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                              1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
 

@@ -37,6 +37,12 @@ class FOO_Client_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
+  FOO_Client_ORBInitializer () = default;
+  FOO_Client_ORBInitializer (FOO_Client_ORBInitializer const &) = delete;
+  FOO_Client_ORBInitializer (FOO_Client_ORBInitializer &&) = delete;
+  FOO_Client_ORBInitializer &operator= (FOO_Client_ORBInitializer const &) = delete;
+  FOO_Client_ORBInitializer &operator= (FOO_Client_ORBInitializer &&) = delete;
+
   /**
    * @name Methods Required by the ORBInitializer Interface
    *
@@ -49,9 +55,8 @@ public:
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   /// The post-initialization hook.
-  void post_init (
-      PortableInterceptor::ORBInitInfo_ptr info) override;
-  //@}
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+  /// @}
 };
 
 #if defined(_MSC_VER)

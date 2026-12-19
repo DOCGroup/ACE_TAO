@@ -1,5 +1,4 @@
 #include "tao/AnyTypeCode/TypeCode.h"
-#include <cstring>
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 
@@ -13,9 +12,9 @@
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_string.h"
 
-TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+#include <cstring>
 
-TAO_DynAny_i::~TAO_DynAny_i () = default;
+TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_DynAny_i::TAO_DynAny_i (CORBA::Boolean allow_truncation)
   : TAO_DynCommon (allow_truncation)
@@ -106,7 +105,7 @@ TAO_DynAny_i::set_to_default_value (CORBA::TypeCode_ptr tc)
       this->any_ <<= static_cast<CORBA::ULongLong> (0);
       break;
     case CORBA::tk_boolean:
-      this->any_ <<= CORBA::Any::from_boolean (0);
+      this->any_ <<= CORBA::Any::from_boolean (false);
       break;
     case CORBA::tk_octet:
       this->any_ <<= CORBA::Any::from_octet (0);
@@ -151,8 +150,7 @@ TAO_DynAny_i::set_to_default_value (CORBA::TypeCode_ptr tc)
       break;
     case CORBA::tk_wstring:
       {
-        CORBA::WChar wstr[1];
-        wstr[0] = 0;
+        CORBA::WChar wstr[1] {};
         this->any_ <<= wstr;
         break;
       }
@@ -378,17 +376,19 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
     case CORBA::tk_any:
       {
         CORBA::Any const* rhs_v {};
-        rhs_n->any_ >>= rhs_v;
         CORBA::Any const* lhs_v {};
-        this->any_ >>= lhs_v;
+        if (!(rhs_n->any_ >>= rhs_v) || !(this->any_ >>= lhs_v))
+          {
+            return false;
+          }
 
-        DynamicAny::DynAny_var rhs_dyn =
+        DynamicAny::DynAny_var const rhs_dyn =
           TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
             rhs_v->_tao_get_typecode (),
             *rhs_v,
             this->allow_truncation_ );
 
-        DynamicAny::DynAny_var lhs_dyn =
+        DynamicAny::DynAny_var const lhs_dyn =
           TAO::MakeDynAnyUtils::make_dyn_any_t<CORBA::Any const&> (
             lhs_v->_tao_get_typecode (),
             *lhs_v,
@@ -409,7 +409,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
         CORBA::TypeCode_ptr lhs_v;
         this->any_ >>= lhs_v;
         // See CORBA 2.4.2 - must use equal() here.
-        return lhs_v->equal (lhs_v);
+        return lhs_v->equal (rhs_v);
       }
     case CORBA::tk_objref:
       {
@@ -417,17 +417,17 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
         rhs_n->any_ >>= CORBA::Any::to_object (rhs_v);
         CORBA::Object_ptr lhs_v;
         this->any_ >>= CORBA::Any::to_object (lhs_v);
-        return lhs_v->_is_equivalent (lhs_v);
+        return lhs_v->_is_equivalent (rhs_v);
       }
     case CORBA::tk_string:
       {
-        CORBA::TypeCode_var unaliased_tc =
+        CORBA::TypeCode_var const unaliased_tc =
           TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-        CORBA::ULong bound =
+        CORBA::ULong const bound =
           unaliased_tc->length ();
 
-        char const* rhs_v, *lhs_v;
+        char const* rhs_v {}, *lhs_v {};
         CORBA::Boolean rstatus, lstatus;
 
         if (bound == 0)
@@ -435,9 +435,9 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
             rstatus = rhs_n->any_ >>= rhs_v;
             lstatus = this->any_ >>= lhs_v;
 
-            if ((rstatus && lstatus) == 0)
+            if (!(rstatus && lstatus))
               {
-                return 0;
+                return false;
               }
           }
         else
@@ -445,9 +445,9 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
             rstatus = rhs_n->any_ >>= CORBA::Any::to_string (rhs_v, bound);
             lstatus = this->any_ >>= CORBA::Any::to_string (lhs_v, bound);
 
-            if ((rstatus && lstatus) == 0)
+            if (!(rstatus && lstatus))
               {
-                return 0;
+                return false;
               }
           }
 
@@ -455,13 +455,13 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
       }
     case CORBA::tk_wstring:
       {
-        CORBA::TypeCode_var unaliased_tc =
+        CORBA::TypeCode_var const unaliased_tc =
           TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-        CORBA::ULong bound =
+        CORBA::ULong const bound =
           unaliased_tc->length ();
 
-        CORBA::WChar const* rhs_v, *lhs_v;
+        CORBA::WChar const* rhs_v {}, *lhs_v {};
         CORBA::Boolean rstatus, lstatus;
 
         if (bound == 0)
@@ -469,9 +469,9 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
             rstatus = rhs_n->any_ >>= rhs_v;
             lstatus = this->any_ >>= lhs_v;
 
-            if ((rstatus && lstatus) == 0)
+            if (!(rstatus && lstatus))
               {
-                return 0;
+                return false;
               }
           }
         else
@@ -481,9 +481,9 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
             lstatus = this->any_ >>= CORBA::Any::to_wstring (lhs_v,
                                                              bound);
 
-            if ((rstatus && lstatus) == 0)
+            if (!(rstatus && lstatus))
               {
-                return 0;
+                return false;
               }
           }
 
@@ -492,7 +492,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
     case CORBA::tk_sequence:
       {
         // The only way we can get here is if we have a basic sequence (see check_typecode)
-        CORBA::TypeCode_var unaliased_tc =
+        CORBA::TypeCode_var const unaliased_tc =
           TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
         CORBA::TCKind const tk_content = TAO_DynAnyFactory::unalias (unaliased_tc->content_type());
@@ -501,274 +501,274 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
           {
             case CORBA::tk_short:
               {
-                CORBA::ShortSeq_var lvalues(this->get_short_seq());
+                CORBA::ShortSeq_var const lvalues(this->get_short_seq());
                 CORBA::ShortSeq_var const rvalues(rhs_n->get_short_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                     {
-                      return 0;
+                      return false;
                     }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_long:
               {
-                CORBA::LongSeq_var lvalues(this->get_long_seq());
+                CORBA::LongSeq_var const lvalues(this->get_long_seq());
                 CORBA::LongSeq_var const rvalues(rhs_n->get_long_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_ushort:
               {
-                CORBA::UShortSeq_var lvalues(this->get_ushort_seq());
+                CORBA::UShortSeq_var const lvalues(this->get_ushort_seq());
                 CORBA::UShortSeq_var const rvalues(rhs_n->get_ushort_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_ulong:
               {
-                CORBA::ULongSeq_var lvalues(this->get_ulong_seq());
+                CORBA::ULongSeq_var const lvalues(this->get_ulong_seq());
                 CORBA::ULongSeq_var const rvalues(rhs_n->get_ulong_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_float:
               {
-                CORBA::FloatSeq_var lvalues(this->get_float_seq());
+                CORBA::FloatSeq_var const lvalues(this->get_float_seq());
                 CORBA::FloatSeq_var const rvalues(rhs_n->get_float_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (ACE::is_inequal (lvalues[i], rvalues[i]))
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_double:
               {
-                CORBA::DoubleSeq_var lvalues(this->get_double_seq());
+                CORBA::DoubleSeq_var const lvalues(this->get_double_seq());
                 CORBA::DoubleSeq_var const rvalues(rhs_n->get_double_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (ACE::is_inequal (lvalues[i], rvalues[i]))
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_longlong:
               {
-                CORBA::LongLongSeq_var lvalues(this->get_longlong_seq());
+                CORBA::LongLongSeq_var const lvalues(this->get_longlong_seq());
                 CORBA::LongLongSeq_var const rvalues(rhs_n->get_longlong_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_ulonglong:
               {
-                CORBA::ULongLongSeq_var lvalues(this->get_ulonglong_seq());
+                CORBA::ULongLongSeq_var const lvalues(this->get_ulonglong_seq());
                 CORBA::ULongLongSeq_var const rvalues(rhs_n->get_ulonglong_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_boolean:
               {
-                CORBA::BooleanSeq_var lvalues(this->get_boolean_seq());
+                CORBA::BooleanSeq_var const lvalues(this->get_boolean_seq());
                 CORBA::BooleanSeq_var const rvalues(rhs_n->get_boolean_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_char:
               {
-                CORBA::CharSeq_var lvalues(this->get_char_seq());
+                CORBA::CharSeq_var const lvalues(this->get_char_seq());
                 CORBA::CharSeq_var const rvalues(rhs_n->get_char_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_wchar:
               {
-                CORBA::WCharSeq_var lvalues(this->get_wchar_seq());
+                CORBA::WCharSeq_var const lvalues(this->get_wchar_seq());
                 CORBA::WCharSeq_var const rvalues(rhs_n->get_wchar_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_octet:
               {
-                CORBA::OctetSeq_var lvalues(this->get_octet_seq());
+                CORBA::OctetSeq_var const lvalues(this->get_octet_seq());
                 CORBA::OctetSeq_var const rvalues(rhs_n->get_octet_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
             case CORBA::tk_longdouble:
               {
-                CORBA::LongDoubleSeq_var lvalues(this->get_longdouble_seq());
+                CORBA::LongDoubleSeq_var const lvalues(this->get_longdouble_seq());
                 CORBA::LongDoubleSeq_var const rvalues(rhs_n->get_longdouble_seq());
 
                 if (lvalues->length() != rvalues->length())
                   {
-                    return 0;
+                    return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
-                        return 0;
+                        return false;
                       }
                   }
-                return 1; // If we get to here, all was equal
+                return true;
               }
               break;
 
@@ -783,7 +783,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
       break; // Cannot happen...
     }
 
-  return 0;
+  return false;
 }
 
 void

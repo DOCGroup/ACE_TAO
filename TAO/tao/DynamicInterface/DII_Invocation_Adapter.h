@@ -92,7 +92,8 @@ namespace TAO
                             CORBA::ExceptionList *exception,
                             CORBA::Request *r,
                             Invocation_Mode mode = TAO_DII_INVOCATION);
-    ~DII_Invocation_Adapter () override;
+
+    ~DII_Invocation_Adapter () override = default;
 
     /// Invoke the target
     void invoke (TAO::Exception_Data const* ex, unsigned long ex_count) override;
@@ -115,8 +116,6 @@ namespace TAO
     CORBA::ExceptionList *exception_list_ {};
 
     CORBA::Request *request_ {};
-
-    TAO::Exception_Data *ex_data_ {};
   };
 
   /**

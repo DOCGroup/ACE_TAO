@@ -129,6 +129,8 @@
 #include "orbsvcs/AV/FlowSpec_Entry.h"
 #include "orbsvcs/AV/MCast.h"
 
+#include <array>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // TAO_AV_RTP
@@ -246,14 +248,14 @@ public:
   /// Constructor for outgoing RTP packets
   RTP_Packet(unsigned char padding,
              unsigned char marker,
-             unsigned char payloadType,
-             ACE_UINT32 sequenceNumber,
-             ACE_UINT32 timeStamp,
-             ACE_UINT32 syncSource,
-             unsigned char contribSourcCount,
-             ACE_UINT32 contribSourceList[],
+             unsigned char payload_type,
+             ACE_UINT32 seq_num,
+             ACE_UINT32 timestamp,
+             ACE_UINT32 ssrc,
+             unsigned char csrc_count,
+             ACE_UINT32 *csrc_list,
              char *data,
-             ACE_UINT16 dataSize);
+             ACE_UINT16 data_size);
 
   ~RTP_Packet();
 
@@ -266,8 +268,8 @@ public:
   /// Populates the passed in frame_info.
   void get_frame_info (TAO_AV_frame_info *frame_info);
 
-  /// Returns 1 if packet is valid and 0 if not.
-  int is_valid ();
+  /// Returns true if the packet is valid, otherwise returns false.
+  bool is_valid ();
 
   /// Returns the RTP version of the packet.
   unsigned int ver ();
@@ -316,14 +318,14 @@ public:
 
 private:
   /// Local buffer to hold the RTP packet.
-  char packet_[RTP_MTU];
+  std::array<char, RTP_MTU> packet_;
 
   /// Local buffer to hold the contributing source list with the values stored
   /// in host byte order.
-  ACE_UINT32 host_byte_order_csrc_list_[15];
+  std::array<ACE_UINT32, 15> host_byte_order_csrc_list_;
 
   /// Local buffer to hold the payload with the values stored in host byte order.
-  char host_byte_order_payload_[RTP_MTU];
+  std::array<char, RTP_MTU> host_byte_order_payload_;
 
   /// The number of bytes in the header extension - 0 if no extension.
   unsigned int extension_bytes_ {};
@@ -374,7 +376,7 @@ protected:
   /// Pre-allocated memory to receive the data...
   ACE_Message_Block frame_;
 
-  int connection_gone_;
+  bool connection_gone_ {};
 };
 
 /**

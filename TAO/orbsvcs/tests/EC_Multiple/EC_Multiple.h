@@ -9,6 +9,8 @@
 #ifndef EC_MULTIPLE_H
 #define EC_MULTIPLE_H
 
+#include <array>
+#include <atomic>
 #include "ace/SString.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -22,7 +24,7 @@
 #include "orbsvcs/Channel_Clients_T.h"
 #include "orbsvcs/Event/EC_Gateway_Sched.h"
 #include "orbsvcs/CosNamingC.h"
-#include <atomic>
+#include "tao/PortableServer/Servant_var.h"
 
 class Test_ECG;
 
@@ -69,6 +71,7 @@ public:
   RtecEventComm::EventSourceID supplier_id () const;
 
 private:
+  /// Test coordinator; borrowed for the lifetime of this servant.
   Test_ECG* test_;
 
   /// Stable slot address used to identify this supplier in callbacks.
@@ -124,6 +127,7 @@ public:
   void disconnect_push_consumer () override;
 
 private:
+  /// Test coordinator; borrowed for the lifetime of this servant.
   Test_ECG* test_;
 
   /// Stable slot address used to identify this consumer in callbacks.
@@ -202,11 +206,6 @@ private:
   /// Connect and disconnect all configured consumers.
   void connect_consumers (RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_consumers ();
-  // Connect and disconnect the consumers.
-
-  int shutdown ();
-  // Called when the main thread (i.e. not the scavenger thread) is
-  // shutting down.
 
   /// Parse test-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
@@ -216,7 +215,6 @@ private:
 
   /// Wait until event delivery is enabled.
   void wait_until_ready ();
-  // Block event delivery until all the consumers are ready.
 
   struct Stats;
   /// Print results for one consumer.
@@ -251,20 +249,15 @@ private:
   /// Number of disconnect/reconnect cycles for consumers and suppliers.
   int consumer_disconnects_;
   int supplier_disconnects_;
-  // How many times to disconnect the consumers (and suppliers) before
-  // the final connection. This is useful to test the disconnection in
-  // the EC.
 
-  int short_circuit_;
-  // Don't send the messages through the EC. This is needed to measure
-  // the overhead introduced by the EC.
+  /// Whether events bypass the event channel for the overhead measurement.
+  bool short_circuit_;
 
-  Test_Supplier* suppliers_[Test_ECG::MAX_SUPPLIERS];
-  Test_Consumer* consumers_[Test_ECG::MAX_CONSUMERS];
-  // The suppliers and consumer arrays, the sizes are controlled using
-  // {lp,hp}_{suppliers,consumers}_
-
-  // @@ TODO it looks like the HP and LP data could be encapsulated.
+  /// Servant owners; each cookie points to its stable slot in these arrays.
+  std::array<PortableServer::Servant_var<Test_Supplier>,
+             Test_ECG::MAX_SUPPLIERS> suppliers_;
+  std::array<PortableServer::Servant_var<Test_Consumer>,
+             Test_ECG::MAX_CONSUMERS> consumers_;
 
   /// @todo Group the high- and low-priority configuration into named structs.
   /// Number of high-priority suppliers.
@@ -298,33 +291,35 @@ private:
   int lps_event_b_;
   int lpc_event_a_;
   int lpc_event_b_;
-  // Each supplier send two types of events, each consumer receives
-  // two other types. The types for high-priority clients can be
-  // different from the types to low priority clients.
 
-  const ACE_TCHAR* schedule_file_;
-  // Ask the schedule to compute and dump its schedule after the test
-  // execution.
-
+  /// Optional schedule output path borrowed from the command line.
+  ACE_TCHAR const* schedule_file_;
+  /// Optional process ID output path borrowed from the command line.
   ACE_TCHAR const* pid_file_name_;
 
   /// Timing and latency results for one consumer.
   struct Stats {
     /// Total time spent processing local events.
     ACE_hrtime_t total_time_;
-    float laxity_[MAX_EVENTS];
-    ACE_hrtime_t lcl_latency_[MAX_EVENTS];
-    ACE_hrtime_t end_[MAX_EVENTS];
+    /// Laxity values for local events.
+    std::array<float, MAX_EVENTS> laxity_;
+    /// Local event latencies.
+    std::array<ACE_hrtime_t, MAX_EVENTS> lcl_latency_;
+    /// Local event completion timestamps.
+    std::array<ACE_hrtime_t, MAX_EVENTS> end_;
+    /// Number of local events recorded.
     int lcl_count_;
-    // We keep laxity and total_time stats only for the local events.
-
-    ACE_hrtime_t rmt_latency_[MAX_EVENTS];
+    /// Remote event latencies.
+    std::array<ACE_hrtime_t, MAX_EVENTS> rmt_latency_;
+    /// Number of remote events recorded.
     int rmt_count_;
   };
-  Stats stats_[Test_ECG::MAX_CONSUMERS];
-  // Store the measurements for local and remote events..
 
-  int ready_;
+  /// Results indexed by consumer slot.
+  std::array<Stats, Test_ECG::MAX_CONSUMERS> stats_;
+
+  /// Whether suppliers may proceed with event delivery.
+  bool ready_;
   TAO_SYNCH_MUTEX ready_mtx_;
   TAO_SYNCH_CONDITION ready_cnd_;
 

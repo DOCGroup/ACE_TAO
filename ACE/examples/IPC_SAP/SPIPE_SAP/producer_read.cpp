@@ -3,8 +3,7 @@
 #include "ace/SPIPE_Connector.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdlib.h"
-
-
+#include <memory>
 
 #if defined (ACE_HAS_STREAM_PIPES)
 
@@ -18,7 +17,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int  size = argc > 1 ? ACE_OS::atoi (argv[1]) : DEFAULT_SIZE;
   int  iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : DEFAULT_COUNT;
-  char *buf = new char[size];
+  std::unique_ptr<char[]> buf = std::make_unique<char[]> (size);
 
   if (argc > 3)
     {
@@ -34,16 +33,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", rendezvous), -1);
     }
 
-  for (i = 0; i < size; i++)
+  for (i = 0; i < size; ++i)
     {
       buf[i] = 'a';
     }
 
-  for (i = 0; i < iterations; i++)
-    if (cli_stream.send (buf, size) != size)
-      {
-        ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "putmsg"), -1);
-      }
+  for (i = 0; i < iterations; ++i)
+    {
+      if (cli_stream.send (buf.get (), size) != size)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "putmsg"), -1);
+        }
+    }
 
   if (cli_stream.close () == -1)
     {

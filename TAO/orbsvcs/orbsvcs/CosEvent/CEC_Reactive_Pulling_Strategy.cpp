@@ -13,6 +13,7 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/Reactor.h"
+
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)
@@ -50,7 +51,7 @@ TAO_CEC_Reactive_Pulling_Strategy::handle_timeout (
     {
       // Query the state of the Current object *before* we initiate
       // the iteration...
-      CORBA::PolicyTypeSeq types;
+      CORBA::PolicyTypeSeq const types;
       CORBA::PolicyList_var policies =
         this->policy_current_->get_policy_overrides (types);
 
@@ -72,7 +73,7 @@ TAO_CEC_Reactive_Pulling_Strategy::handle_timeout (
 
       this->policy_current_->set_policy_overrides (policies.in (),
                                                    CORBA::SET_OVERRIDE);
-      for (CORBA::ULong i = 0; i != policies->length (); ++i)
+      for (CORBA::ULong i {}; i != policies->length (); ++i)
         {
           policies[i]->destroy ();
         }
@@ -99,7 +100,7 @@ TAO_CEC_Reactive_Pulling_Strategy::activate ()
   try
     {
       // Get the PolicyCurrent object
-      CORBA::Object_var tmp =
+      CORBA::Object_var const tmp =
         this->orb_->resolve_initial_references ("PolicyCurrent");
 
       this->policy_current_ =

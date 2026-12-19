@@ -1,4 +1,5 @@
 #include "ace/UUID.h"
+#include "ace/Malloc_Base.h"
 #include "ace/Guard_T.h"
 
 #if !defined (__ACE_INLINE__)
@@ -7,12 +8,13 @@
 
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_stdio.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/ACE.h"
+
 #include <cstring>
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -25,7 +27,6 @@ namespace ACE_Utils
 #ifndef ACE_LACKS_SSCANF
   UUID::UUID (ACE_CString const& uuid_string)
   {
-    this->init ();
     this->from_string_i (uuid_string);
   }
 #endif /* ACE_LACKS_SSCANF */
@@ -37,18 +38,13 @@ namespace ACE_Utils
   {
     if (this != std::addressof (rhs))
       {
-        // Reset the string version of the UUID a string version
-        // exist, and the UUID is not equal to the old UUID.
-        if (nullptr != this->as_string_.get ())
+        if (this->as_string_ &&
+            (!rhs.as_string_ || *this != rhs || this->thr_id_ != rhs.thr_id_ || this->pid_ != rhs.pid_))
           {
-            if (nullptr == rhs.as_string_.get () || *this != rhs)
-              {
-                this->as_string_.reset ();
-              }
+            this->as_string_.reset ();
           }
 
-        // Copy the contents of the UUID.
-        ACE_OS::memcpy (std::addressof (this->uuid_), std::addressof (rhs.uuid_), BINARY_SIZE);
+        this->uuid_ = rhs.uuid_;
 
         /// @todo We should create an UUID_Ex class for UUIDs that
         ///       contain the thread id and process id.
@@ -62,33 +58,25 @@ namespace ACE_Utils
   ACE_CString const * UUID::to_string () const
   {
     // Compute the string representation only once.
-    if (nullptr != this->as_string_.get ())
+    if (this->as_string_)
       {
         return this->as_string_.get ();
       }
 
-    // Get a buffer exactly the correct size. Use the nil UUID as a
-    // gauge.  Don't forget the trailing nul.
-    std::unique_ptr <char[]> auto_clean;
-    size_t UUID_STRING_LENGTH = 36 + thr_id_.length () + pid_.length ();
+    size_t const id_length = this->thr_id_.length () + this->pid_.length ();
+    // The extended form adds two hyphens before the thread and process IDs.
+    size_t const string_length = 36 + (id_length == 0 ? 0 : id_length + 2);
     char *buf {};
-
-    if (36 == UUID_STRING_LENGTH)
-      {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-        ACE_ALLOCATOR_RETURN (buf,
-                              static_cast<char*> (ACE_Allocator::instance()->malloc(sizeof (char) * (UUID_STRING_LENGTH + 1))),
-                              nullptr);
+    ACE_ALLOCATOR_RETURN (buf, static_cast<char *> (ACE_Allocator::instance ()->malloc (string_length + 1)), nullptr);
 #else
-        ACE_NEW_RETURN (buf,
-                        char[UUID_STRING_LENGTH + 1],
-                        nullptr);
-#endif /* ACE_HAS_ALLOC_HOOKS */
+    ACE_NEW_RETURN (buf, char[string_length + 1], nullptr);
+#endif
+    std::unique_ptr<char[], ACE_Array_Deleter<char>> const buffer_owner (buf);
 
-        // Let the auto array pointer manage the buffer.
-        auto_clean.reset (buf);
-
-        ACE_OS::snprintf (buf, UUID_STRING_LENGTH + 1,
+    if (id_length == 0)
+      {
+        ACE_OS::snprintf (buf, string_length + 1,
                           "%8.8x-%4.4x-%4.4x-%2.2x%2.2x-%2.2x%2.2x%2.2x%2.2x%2.2x%2.2x",
                           this->uuid_.time_low_,
                           this->uuid_.time_mid_,
@@ -104,22 +92,7 @@ namespace ACE_Utils
       }
     else
       {
-        UUID_STRING_LENGTH += 2; //for '-'
-
-#if defined (ACE_HAS_ALLOC_HOOKS)
-        ACE_ALLOCATOR_RETURN (buf,
-                              static_cast<char*> (ACE_Allocator::instance()->malloc(sizeof (char) * (UUID_STRING_LENGTH + 1))),
-                              nullptr);
-#else
-        ACE_NEW_RETURN (buf,
-                        char[UUID_STRING_LENGTH + 1],
-                        nullptr);
-#endif /* ACE_HAS_ALLOC_HOOKS */
-
-        // Let the auto array pointer manage the buffer.
-        auto_clean.reset (buf);
-
-        ACE_OS::snprintf (buf, UUID_STRING_LENGTH + 1,
+        ACE_OS::snprintf (buf, string_length + 1,
                           "%8.8x-%4.4x-%4.4x-%2.2x%2.2x-%2.2x%2.2x%2.2x%2.2x%2.2x%2.2x-%s-%s",
                           this->uuid_.time_low_,
                           this->uuid_.time_mid_,
@@ -140,7 +113,7 @@ namespace ACE_Utils
     ACE_CString * as_string {};
 
     ACE_NEW_RETURN (as_string,
-                    ACE_CString (buf, UUID_STRING_LENGTH),
+                    ACE_CString (buf, string_length),
                     nullptr);
 
     this->as_string_.reset (as_string);
@@ -172,103 +145,84 @@ namespace ACE_Utils
     unsigned int clock_seq_hi_and_reserved;
     unsigned int clock_seq_low;
     unsigned int node [UUID_Node::NODE_ID_SIZE];
-    char thr_pid_buf [BUFSIZ];
+    size_t const uuid_length = NIL_UUID.to_string ()->length ();
 
-    if (uuid_string.length () == NIL_UUID.to_string ()->length ())
+    if (uuid_string.length () > uuid_length &&
+        (uuid_string.length () <= uuid_length + 1 ||
+         uuid_string.c_str ()[uuid_length] != '-'))
       {
-        // This might seem quite strange this being in ACE, but it
-        // seems to be a bit difficult to write a facade for ::sscanf
-        // because some compilers dont support vsscanf, including
-        // MSVC. It appears that most platforms support sscanf though
-        // so we need to use it directly.
-        int const nScanned =
-#if defined (ACE_HAS_TR24731_2005_CRT)
-          sscanf_s (
-                   uuid_string.c_str (),
-                   "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x",
-                   &time_low,
-                   &time_mid,
-                   &time_hi_and_version,
-                   &clock_seq_hi_and_reserved,
-                   &clock_seq_low,
-                   std::addressof (node[0]),
-                   std::addressof (node[1]),
-                   std::addressof (node[2]),
-                   std::addressof (node[3]),
-                   std::addressof (node[4]),
-                   std::addressof (node[5])
-                   );
-#else
-          ::sscanf (
-                   uuid_string.c_str (),
-                   "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x",
-                   &time_low,
-                   &time_mid,
-                   &time_hi_and_version,
-                   &clock_seq_hi_and_reserved,
-                   &clock_seq_low,
-                   std::addressof (node[0]),
-                   std::addressof (node[1]),
-                   std::addressof (node[2]),
-                   std::addressof (node[3]),
-                   std::addressof (node[4]),
-                   std::addressof (node[5])
-                   );
-#endif /* ACE_HAS_TR24731_2005_CRT */
+        ACELIB_DEBUG ((LM_DEBUG,
+                    "ACE_UUID::from_string_i - "
+                    "IllegalArgument (invalid thread/process suffix)\n"));
+        return;
+      }
 
-        if (nScanned != 11)
+    int const nScanned =
+#if defined (ACE_HAS_TR24731_2005_CRT)
+      ::sscanf_s
+#else
+      ::sscanf
+#endif
+        (uuid_string.c_str (), "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x",
+         &time_low, &time_mid, &time_hi_and_version, &clock_seq_hi_and_reserved, &clock_seq_low,
+         &node[0], &node[1], &node[2], &node[3], &node[4], &node[5]);
+
+    if (nScanned != 11)
+      {
+        ACELIB_DEBUG ((LM_DEBUG,
+                       "ACE_UUID::from_string_i - "
+                       "IllegalArgument (invalid string representation)\n"));
+        return;
+      }
+
+    unsigned int const variant = clock_seq_hi_and_reserved & 0xc0;
+    if (variant != 0x80 &&
+        variant != 0xc0)
+      {
+        ACELIB_DEBUG ((LM_DEBUG,
+                    "ACE_UUID::from_string_i - "
+                    "IllegalArgument (unsupported variant)\n"));
+        return;
+      }
+
+    unsigned int const version = time_hi_and_version & 0xf000;
+
+    if (version != 0x1000 &&
+        version != 0x3000 &&
+        version != 0x4000)
+      {
+        ACELIB_DEBUG ((LM_DEBUG,
+                    "ACE_UUID::from_string_i - "
+                    "IllegalArgument (unsupported version)\n"));
+        return;
+      }
+
+    if (variant == 0xc0)
+      {
+        if (uuid_string.length () == uuid_length)
           {
             ACELIB_DEBUG ((LM_DEBUG,
-                        "UUID::from_string_i - "
-                        "IllegalArgument (invalid string representation)\n"));
+                      "ACE_UUID::from_string_i - "
+                        "IllegalArgument (Missing Thread and Process Id)\n"));
             return;
           }
-      }
-    else
-      {
-        int const nScanned =
-#if defined (ACE_HAS_TR24731_2005_CRT)
-          sscanf_s (uuid_string.c_str (),
-                    "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x-%s",
-                    &time_low,
-                    &time_mid,
-                    &time_hi_and_version,
-                    &clock_seq_hi_and_reserved,
-                    &clock_seq_low,
-                    std::addressof (node[0]),
-                    std::addressof (node[1]),
-                    std::addressof (node[2]),
-                    std::addressof (node[3]),
-                    std::addressof (node[4]),
-                    std::addressof (node[5]),
-                    thr_pid_buf,
-                    BUFSIZ
-                    );
-#else
-          ::sscanf (uuid_string.c_str (),
-                    "%8x-%4x-%4x-%2x%2x-%2x%2x%2x%2x%2x%2x-%s",
-                    &time_low,
-                    &time_mid,
-                    &time_hi_and_version,
-                    &clock_seq_hi_and_reserved,
-                    &clock_seq_low,
-                    std::addressof (node[0]),
-                    std::addressof (node[1]),
-                    std::addressof (node[2]),
-                    std::addressof (node[3]),
-                    std::addressof (node[4]),
-                    std::addressof (node[5]),
-                    thr_pid_buf
-                    );
-#endif /* ACE_HAS_TR24731_2005_CRT */
-
-        if (nScanned != 12)
+        ACE_CString const thr_pid_str (uuid_string.c_str () + uuid_length + 1);
+        ssize_t const pos = static_cast<ssize_t> (thr_pid_str.find ('-'));
+        if (pos <= 0 || static_cast<size_t> (pos) + 1 >= thr_pid_str.length ())
           {
             ACELIB_DEBUG ((LM_DEBUG,
                         "ACE_UUID::from_string_i - "
-                        "IllegalArgument (invalid string representation)\n"));
+                        "IllegalArgument (Thread and Process Id format incorrect)\n"));
             return;
           }
+
+        this->thr_id_ = thr_pid_str.substr (0, pos);
+        this->pid_ = thr_pid_str.substr (pos+1, thr_pid_str.length ()-pos-1);
+      }
+    else
+      {
+        this->thr_id_.clear ();
+        this->pid_.clear ();
       }
 
     this->uuid_.time_low_ = static_cast<ACE_UINT32> (time_low);
@@ -282,65 +236,20 @@ namespace ACE_Utils
         this->uuid_.node_.node_ID ()[i] = static_cast <u_char> (node[i]);
       }
 
-    // Support varient 10- only
-    if ((this->uuid_.clock_seq_hi_and_reserved_ & 0xc0) != 0x80 &&
-        (this->uuid_.clock_seq_hi_and_reserved_ & 0xc0) != 0xc0)
-      {
-        ACELIB_DEBUG ((LM_DEBUG,
-                    "ACE_UUID::from_string_i - "
-                    "IllegalArgument (unsupported variant)\n"));
-        return;
-      }
-
-    /// Support versions 1, 3, and 4 only
-    ACE_UINT16 const V1 = this->uuid_.time_hi_and_version_;
-
-    if ((V1 & 0xF000) != 0x1000 &&
-        (V1 & 0xF000) != 0x3000 &&
-        (V1 & 0xF000) != 0x4000)
-      {
-        ACELIB_DEBUG ((LM_DEBUG,
-                    "ACE_UUID::from_string_i - "
-                    "IllegalArgument (unsupported version)\n"));
-        return;
-      }
-
-    if ((this->uuid_.clock_seq_hi_and_reserved_ & 0xc0) == 0xc0)
-      {
-        if (uuid_string.length () == NIL_UUID.to_string ()->length ())
-          {
-            ACELIB_DEBUG ((LM_DEBUG,
-                      "ACE_UUID::from_string_i - "
-                        "IllegalArgument (Missing Thread and Process Id)\n"));
-            return;
-          }
-        ACE_CString thr_pid_str (thr_pid_buf);
-        ssize_t const pos = static_cast<ssize_t> (thr_pid_str.find ('-'));
-        if (pos == -1)
-          ACELIB_DEBUG ((LM_DEBUG,
-                      "ACE_UUID::from_string_i - "
-                      "IllegalArgument (Thread and Process Id format incorrect)\n"));
-
-        this->thr_id_ = thr_pid_str.substr (0, pos);
-        this->pid_ = thr_pid_str.substr (pos+1, thr_pid_str.length ()-pos-1);
-      }
+    this->as_string_.reset ();
   }
 #endif // ACE_LACKS_SSCANF
 
   UUID_Generator::UUID_Generator ()
-    : time_last_ (0),
-      destroy_lock_ (true),
-      is_init_ (false)
   {
-    ACE_NEW (lock_, ACE_SYNCH_MUTEX);
+    ACE_SYNCH_MUTEX* lock {};
+    ACE_NEW (lock, ACE_SYNCH_MUTEX);
+    this->owned_lock_.reset (lock);
+    this->lock_ = this->owned_lock_.get ();
     this->init ();
   }
 
-  UUID_Generator::~UUID_Generator ()
-  {
-    if (destroy_lock_)
-      delete lock_;
-  }
+  UUID_Generator::~UUID_Generator () = default;
 
   void
   UUID_Generator::init ()
@@ -410,7 +319,7 @@ namespace ACE_Utils
 
     if (variant == 0xc0)
       {
-        ACE_Thread_ID thread_id;
+        ACE_Thread_ID const thread_id;
         char buf [BUFSIZ];
         thread_id.to_string (buf, BUFSIZ);
         uuid.thr_id (buf);
@@ -519,11 +428,23 @@ namespace ACE_Utils
   void
   UUID_Generator::lock (ACE_SYNCH_MUTEX* lock, bool release_lock)
   {
-    if (this->destroy_lock_)
-      delete this->lock_;
+    if (this->owned_lock_.get () == lock)
+      {
+        if (!release_lock)
+          {
+            this->owned_lock_.release ();
+          }
+      }
+    else if (release_lock)
+      {
+        this->owned_lock_.reset (lock);
+      }
+    else
+    {
+      this->owned_lock_.reset ();
+    }
 
     this->lock_ = lock;
-    this->destroy_lock_ = release_lock;
   }
 }
 

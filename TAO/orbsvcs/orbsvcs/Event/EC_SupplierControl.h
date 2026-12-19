@@ -43,8 +43,9 @@ namespace CORBA
 class TAO_RTEvent_Serv_Export TAO_EC_SupplierControl
 {
 public:
-  TAO_EC_SupplierControl ();
-  virtual ~TAO_EC_SupplierControl ();
+  TAO_EC_SupplierControl () = default;
+
+  virtual ~TAO_EC_SupplierControl () = default;
 
   /// Activate any internal threads or timers used to poll the state of
   /// the suppliers

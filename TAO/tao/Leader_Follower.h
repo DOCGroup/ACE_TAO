@@ -229,7 +229,7 @@ private:
   void resume_events ();
 
 private:
-  /// The orb core
+  /// Non-owning ORB core, which outlives this leader/follower object.
   TAO_ORB_Core *orb_core_;
 
   /// To synchronize access to the members.
@@ -278,8 +278,7 @@ private:
   /// leader to complete.
   TAO_SYNCH_CONDITION event_loop_threads_condition_;
 
-  /// Leader/Follower class uses this method to notify the system that
-  /// we are out of leaders.
+  /// Non-owning generator, used to notify the system when no leaders remain.
   TAO_New_Leader_Generator *new_leader_generator_;
 
   /// Class used to register deferred event handlers.
@@ -292,9 +291,10 @@ private:
     Deferred_Event (Deferred_Event &&) = delete;
     Deferred_Event &operator= (Deferred_Event &&) = delete;
     Deferred_Event () = delete;
-    Deferred_Event (ACE_Event_Handler* h);
+    explicit Deferred_Event (ACE_Event_Handler *h);
 
-    ACE_Event_Handler* handler () const;
+    ACE_Event_Handler *handler () const;
+
   private:
     ACE_Event_Handler_var eh_;
   };
@@ -312,7 +312,8 @@ public:
   TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper const &) = delete;
   TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper &&) = delete;
   TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper &&) = delete;
-  TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
+  explicit TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
+
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
@@ -328,7 +329,8 @@ public:
   TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
   TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
   TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
-  TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
+  explicit TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
+
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:

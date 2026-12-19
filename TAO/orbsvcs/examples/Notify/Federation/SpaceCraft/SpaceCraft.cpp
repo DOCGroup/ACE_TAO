@@ -3,9 +3,8 @@
 #include "tao/corba.h"
 
 #include "orbsvcs/CosNotificationC.h"
+#include "orbsvcs/CosNotifyFilterC.h"
 #include "orbsvcs/CosNotifyChannelAdminC.h"
-#include "orbsvcs/CosNotifyCommC.h"
-#include "orbsvcs/CosNotifyCommS.h"
 
 // For in-process Notification Service.
 #include "orbsvcs/Notify/Service.h"
@@ -13,14 +12,7 @@
 
 #include "Gate/Gate.h"
 
-#include <iostream>
-#include <sstream>
-
-using std::cerr;
-using std::endl;
-
 using namespace CORBA;
-using namespace CosNotifyComm;
 using namespace CosNotifyFilter;
 using namespace CosNotification;
 using namespace CosNotifyChannelAdmin;
@@ -35,14 +27,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     if (argc < 2)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Usage: %s <space-craft-name>={a, b, c}\n",
+                  ACE_TEXT ("Usage: %s <space-craft-name>={a, b, c}\n"),
                   argv[0]));
       return 1;
     }
 
     // Activate the root POA.
     //
-    CORBA::Object_var obj (
+    CORBA::Object_var const obj (
       orb->resolve_initial_references ("RootPOA"));
 
     PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (obj.in ()));
@@ -50,38 +42,36 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     PortableServer::POAManager_var const poa_manager (root_poa->the_POAManager ());
 
     poa_manager->activate ();
-
     // Initialize Notification Service.
     //
-    TAO_Notify_Service* const ns = TAO_Notify_Service::load_default ();
+    TAO_Notify_Service *const ns = TAO_Notify_Service::load_default ();
 
     if (ns == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
-                  "Notification Service not found! check svc.conf\n"));
+                  ACE_TEXT ("Notification Service not found! check svc.conf\n")));
       return -1;
     }
-
     ns->init_service (orb.in ());
 
     // Create the channel factory.
     //
-    EventChannelFactory_var factory (ns->create (root_poa.in ()));
+    EventChannelFactory_var const factory (ns->create (root_poa.in ()));
 
     if (is_nil (factory.in ()))
     {
       ACE_ERROR ((LM_ERROR,
-                  "Unable to create channel factory\n"));
+                  ACE_TEXT ("Unable to create channel factory\n")));
       return 1;
     }
 
     // Create the channel.
     //
-    QoSProperties qosp;
-    AdminProperties ap;
-    ChannelID id;
+    QoSProperties const qosp {};
+    AdminProperties const ap {};
+    ChannelID id {};
 
-    EventChannel_var channel (factory->create_channel (qosp, ap, id));
+    EventChannel_var const channel (factory->create_channel (qosp, ap, id));
 
     // Create and install the filter. We want to reduce the amount
     // of discovery messages that are propagated between space crafts.
@@ -100,8 +90,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     filter->add_constraints (constraints);
 
-    AdminID admin_id = 0;
-    ConsumerAdmin_var consumer_admin (
+    AdminID admin_id {};
+    ConsumerAdmin_var const consumer_admin (
       channel->new_for_consumers (AND_OP, admin_id));
 
     consumer_admin->add_filter (filter.in ());
@@ -109,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     // Find which space craft we are.
     //
     ACE_INET_Addr space_craft_addr;
-    ACE_TCHAR const * const space_craft_name = argv[1];
+    ACE_TCHAR const *const space_craft_name = argv[1];
 
     // Do a quick mapping to mcast addresses.
     //
@@ -133,7 +123,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     default:
       {
         ACE_ERROR ((LM_ERROR,
-                    "Space craft name should be either 'a', 'b', or 'c'.\n"));
+                    ACE_TEXT ("Space craft name should be either 'a', 'b', or 'c'.\n")));
         return 1;
       }
     }

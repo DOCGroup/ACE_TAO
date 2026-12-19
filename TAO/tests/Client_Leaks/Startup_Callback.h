@@ -9,7 +9,7 @@ class Startup_Callback
   : public virtual POA_Test::Startup_Callback
 {
 public:
-  Startup_Callback ();
+  Startup_Callback () = default;
   Startup_Callback (Startup_Callback const &) = delete;
   Startup_Callback (Startup_Callback &&) = delete;
   Startup_Callback &operator= (Startup_Callback const &) = delete;
@@ -20,10 +20,12 @@ public:
    * If the process has started then @c the_process returns the object
    * reference for the new process
    */
-  int process_has_started (Test::Process_out the_process);
+  bool process_has_started (Test::Process_out the_process);
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void started (Test::Process_ptr the_process) override;
+  /// @}
 
 private:
   /// Synchronize changes to the internal data

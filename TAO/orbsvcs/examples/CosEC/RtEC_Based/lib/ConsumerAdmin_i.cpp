@@ -1,11 +1,7 @@
 #include "ConsumerAdmin_i.h"
 #include <memory>
 
-TAO_CosEC_ConsumerAdmin_i::TAO_CosEC_ConsumerAdmin_i ()
-  : qos_ (),
-    rtec_consumeradmin_ (RtecEventChannelAdmin::ConsumerAdmin::_nil ())
-{
-}
+TAO_CosEC_ConsumerAdmin_i::TAO_CosEC_ConsumerAdmin_i () = default;
 
 int
 TAO_CosEC_ConsumerAdmin_i::init (RtecEventChannelAdmin::ConsumerQOS const &consumerqos,
@@ -20,10 +16,10 @@ TAO_CosEC_ConsumerAdmin_i::init (RtecEventChannelAdmin::ConsumerQOS const &consu
 CosEventChannelAdmin::ProxyPushSupplier_ptr
 TAO_CosEC_ConsumerAdmin_i::obtain_push_supplier ()
 {
-  CosEventChannelAdmin::ProxyPushSupplier_ptr proxysupplier_nil =
+  CosEventChannelAdmin::ProxyPushSupplier_ptr const proxysupplier_nil =
     CosEventChannelAdmin::ProxyPushSupplier::_nil ();
 
-  RtecEventChannelAdmin::ProxyPushSupplier_var rtecproxypushsupplier =
+  RtecEventChannelAdmin::ProxyPushSupplier_var const rtecproxypushsupplier =
     this->rtec_consumeradmin_->obtain_push_supplier ();
 
   TAO_CosEC_ProxyPushSupplier_i *proxypushsupplier {};

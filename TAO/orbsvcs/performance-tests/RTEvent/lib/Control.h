@@ -7,6 +7,7 @@
 #include /**/ "ace/pre.h"
 
 #include "Federated_TestS.h"
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -34,7 +35,7 @@ public:
   void join (Federated_Test::Peer_ptr peer) override;
 
   PortableServer::POA_ptr _default_POA () override;
-  //@}
+  /// @}
 
 private:
   /// Synchronize access to the internal data
@@ -63,7 +64,7 @@ private:
    * @todo I would like to use ACE_Array<> but the interface is too
    * confusing.  std::vector<> would be better, but I'm not allowed to
    */
-  Federated_Test::Peer_var *peers_;
+  std::unique_ptr<Federated_Test::Peer_var[]> peers_;
 };
 
 #include /**/ "ace/post.h"

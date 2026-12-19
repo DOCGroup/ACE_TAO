@@ -27,11 +27,10 @@
 #include "ace/OS_NS_netdb.h"
 
 #include <queue>
+
 #include <memory>
 
 using SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_Stream, ACE_NULL_SYNCH>;
-
-// ----------------------------------------------------
 
 class Client : public SVC_HANDLER
 {
@@ -121,7 +120,7 @@ Client::handle_output (ACE_HANDLE handle)
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Client::handle_output; handle = %H")
-              ACE_TEXT (" bytes sent %d\n"),
+              ACE_TEXT (" bytes sent %b\n"),
               handle,
               bytes_sent));
 
@@ -203,7 +202,7 @@ Client::handle_timeout (ACE_Time_Value const &, void const *)
                              ACE_TEXT ("in ACE_Dev_Poll_Reactor")),
                             -1);
         }
-      this->call_count_++;
+      ++this->call_count_;
       return 0;
     }
   else
@@ -313,7 +312,7 @@ Server::handle_output (ACE_HANDLE handle)
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) Server::handle_output; handle = %H")
-                  ACE_TEXT (" bytes sent %d\n"),
+                  ACE_TEXT (" bytes sent %b\n"),
                   handle, bytes_sent));
 
       if (bytes_sent == -1)
@@ -473,7 +472,7 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT ("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
+  for (int i = sigmin; i <= sigmax; ++i)
     {
       ACE_OS::sigaddset (&signal_set, i);
     }
@@ -486,10 +485,12 @@ disable_signal (int sigmin, int sigmax)
 # else
   if (ACE_OS::thr_sigsetmask (SIG_BLOCK, &signal_set, nullptr) != 0)
 # endif /* ACE_LACKS_PTHREAD_THR_SIGSETMASK */
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Error: (%P|%t): %p\n"),
-                       ACE_TEXT ("SIG_BLOCK failed")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Error: (%P|%t): %p\n"),
+                         ACE_TEXT ("SIG_BLOCK failed")),
+                        -1);
+    }
 #else
   ACE_UNUSED_ARG (sigmin);
   ACE_UNUSED_ARG (sigmax);

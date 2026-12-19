@@ -15,7 +15,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Initialize the static naming manager
-TAO_FT_Naming_Manager *TAO_FT_Storable_Naming_Context::naming_manager_ = nullptr;
+TAO_FT_Naming_Manager *TAO_FT_Storable_Naming_Context::naming_manager_ {};
 
 TAO_FT_Storable_Naming_Context::TAO_FT_Storable_Naming_Context (CORBA::ORB_ptr orb,
                                PortableServer::POA_ptr poa,
@@ -33,7 +33,7 @@ TAO_FT_Storable_Naming_Context::TAO_FT_Storable_Naming_Context (CORBA::ORB_ptr o
 }
 
 CORBA::Boolean
-TAO_FT_Storable_Naming_Context::is_object_group (CORBA::Object_ptr obj) const
+TAO_FT_Storable_Naming_Context::is_object_group (CORBA::Object_ptr const obj) const
 {
   // Ensure the object is not nil first. If so, it cannot be an ObjectGroup.
   if (CORBA::is_nil (obj))
@@ -146,7 +146,7 @@ TAO_FT_Storable_Naming_Context::is_obsolete (time_t stored_time)
 {
   // If data has never been loaded, then the context_ object will
   // be a null pointer.
-  return ((this->context_ == nullptr) ||              // Has not been loaded
+  return ((this->context_ == nullptr) ||        // Has not been loaded
           this->stale () ||                     // Explicitly marked stale by peer
           (stored_time > this->last_changed_)); // File has been updated
 }

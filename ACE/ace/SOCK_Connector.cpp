@@ -226,14 +226,14 @@ ACE_SOCK_Connector::connect (ACE_SOCK_Stream &new_stream,
     ACE_OS::setsockopt(new_stream.get_handle(),
       IPPROTO_IPV6,
       IPV6_V6ONLY,
-      (char *)&zero,
+      reinterpret_cast<char const *> (&zero),
       sizeof(zero));
   }
 #endif
 
   int const result = ACE_OS::connect (new_stream.get_handle (),
-                                      reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
-                                      remote_sap.get_size ());
+                                reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
+                                remote_sap.get_size ());
 
   return this->shared_connect_finish (new_stream, timeout, result);
 }
@@ -277,15 +277,15 @@ ACE_SOCK_Connector::connect (ACE_SOCK_Stream &new_stream,
     ACE_OS::setsockopt(new_stream.get_handle(),
       IPPROTO_IPV6,
       IPV6_V6ONLY,
-      (char *)&zero,
+      reinterpret_cast<char const *> (&zero),
       sizeof(zero));
   }
 #endif
 
   int const result = ACE_OS::connect (new_stream.get_handle (),
-                                      reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
-                                      remote_sap.get_size (),
-                                      qos_params);
+                                reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
+                                remote_sap.get_size (),
+                                qos_params);
 
   return this->shared_connect_finish (new_stream, timeout, result);
 }
@@ -364,8 +364,8 @@ ACE_SOCK_Connector::ACE_SOCK_Connector (ACE_SOCK_Stream &new_stream,
       && !(errno == EWOULDBLOCK || errno == ETIME || errno == ETIMEDOUT))
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Connector::ACE_SOCK_Connector")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Connector::ACE_SOCK_Connector")));
     }
 }
 
@@ -396,8 +396,8 @@ ACE_SOCK_Connector::ACE_SOCK_Connector (ACE_SOCK_Stream &new_stream,
       && !(errno == EWOULDBLOCK || errno == ETIME || errno == ETIMEDOUT))
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Connector::ACE_SOCK_Connector")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Connector::ACE_SOCK_Connector")));
     }
 }
 

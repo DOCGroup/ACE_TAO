@@ -13,6 +13,8 @@
 #include "ace/streams.h"
 #include "ace/OS_NS_stdio.h"
 
+#include <array>
+
 //////////////////
 // TestReplica_i
 
@@ -255,10 +257,10 @@ CORBA::Boolean FT_TestReplica_i::is_alive ()
 FT::State * FT_TestReplica_i::get_update ()
 {
   KEVORKIAN_RETURN(DURING_GET_UPDATE, get_update, 0)
-  long counter = load();
+  long counter_value = load();
   ::FT::State_var vState = new ::FT::State;
-  vState->length(sizeof(counter));
-  storeLong(vState, 0, counter);
+  vState->length(sizeof(counter_value));
+  storeLong(vState, 0, counter_value);
   return vState._retn();
 }
 
@@ -268,8 +270,8 @@ void FT_TestReplica_i::set_update (FT::State const & s)
   throw FT::InvalidUpdate ();
 #else // FT_TEST_LACKS_UPDATE
   KEVORKIAN(BEFORE_SET_UPDATE, set_update)
-  long counter = loadLong<FT::State>(s, 0);
-  store(counter);
+  long counter_value = loadLong<FT::State>(s, 0);
+  store(counter_value);
   KEVORKIAN(AFTER_SET_UPDATE, set_update)
 #endif // FT_TEST_LACKS_UPDATE
 }
@@ -282,10 +284,10 @@ void FT_TestReplica_i::set_update (FT::State const & s)
   throw FT::NoStateAvailable ();
 #else // FT_TEST_LACKS_STATE
   KEVORKIAN_RETURN(DURING_GET_STATE, get_state, 0)
-  long counter = load();
+  long counter_value = load();
   ::FT::State_var vState = new ::FT::State;
-  vState->length(sizeof(counter));
-  storeLong(vState, 0, counter);
+  vState->length(sizeof(counter_value));
+  storeLong(vState, 0, counter_value);
   return vState._retn();
 #endif // FT_TEST_LACKS_STATE
 }
@@ -296,8 +298,8 @@ void FT_TestReplica_i::set_state (FT::State const & s)
   throw FT::InvalidState ();
 #else // FT_TEST_LACKS_STATE
   KEVORKIAN(BEFORE_SET_STATE, set_state)
-  long counter = loadLong<FT::State>(s, 0);
-  store(counter);
+  long counter_value = loadLong<FT::State>(s, 0);
+  store(counter_value);
   KEVORKIAN(AFTER_SET_STATE, set_state)
 #endif // FT_TEST_LACKS_STATE
 }
@@ -320,33 +322,33 @@ void FT_TestReplica_i::tao_update_object_group (
 void FT_TestReplica_i::set (CORBA::Long value)
 {
   KEVORKIAN(BEFORE_STATE_CHANGE, set)
-  long counter = value;
-  store(counter);
+  long counter_value = value;
+  store(counter_value);
   KEVORKIAN(BEFORE_REPLY, set)
 }
 
 CORBA::Long FT_TestReplica_i::increment (CORBA::Long delta)
 {
   KEVORKIAN_RETURN(BEFORE_STATE_CHANGE, increment, 0)
-  long counter = load ();
-  counter += delta;
-  store (counter);
+  long counter_value = load ();
+  counter_value += delta;
+  store (counter_value);
   KEVORKIAN_RETURN(BEFORE_REPLY, increment, 0)
-  return counter;
+  return counter_value;
 }
 
 CORBA::Long FT_TestReplica_i::get ()
 {
   KEVORKIAN_DURING_RETURN(get, 0)
-  long counter = load ();
-  return counter;
+  long counter_value = load ();
+  return counter_value;
 }
 
 CORBA::Long FT_TestReplica_i::counter ()
 {
   KEVORKIAN_DURING_RETURN([get]counter, 0)
-  long counter = load ();
-  return counter;
+  long counter_value = load ();
+  return counter_value;
 }
 
 void FT_TestReplica_i::counter (CORBA::Long counter)
@@ -406,33 +408,30 @@ void FT_TestReplica_i::request_quit()
 void FT_TestReplica_i::store(long counter)
 {
   FILE *f = ACE_OS::fopen(this->name_persistent_storage, "w");
-  if(f != nullptr)
+  if (f != nullptr)
   {
-    unsigned char* buffer = 0;
-    ACE_NEW (buffer, unsigned char [sizeof(long)]);
+    std::array<unsigned char, sizeof (long)> buffer {};
     storeLong(buffer, 0, counter);
-    ACE_OS::fwrite(buffer, 1, sizeof(long), f);
+    ACE_OS::fwrite(buffer.data (), 1, sizeof (long), f);
     ACE_OS::fclose(f);
     if (this->verbose_)
     {
       ACE_OS::fprintf (stdout, "%s@%s#%lu :%ld\n",
                        name_.c_str(), this->factory_->location(), this->factory_id_, counter);
     }
-    delete[] buffer;
-    buffer = 0;
   }
 }
 
 long FT_TestReplica_i::load ()
 {
-  long counter = 0;
+  long loaded_value = 0;
   FILE *f = ACE_OS::fopen(this->name_persistent_storage, "r");
-  if(f != nullptr)
+  if (f != nullptr)
   {
-    unsigned char buffer[sizeof(long)];
-    ACE_OS::fread(buffer, 1, sizeof(long), f);
+    std::array<unsigned char, sizeof (long)> buffer {};
+    ACE_OS::fread(buffer.data (), 1, sizeof (long), f);
     ACE_OS::fclose(f);
-    counter = loadLong<unsigned char *>(buffer, 0);
+    loaded_value = loadLong (buffer, 0);
   }
-  return counter;
+  return loaded_value;
 }

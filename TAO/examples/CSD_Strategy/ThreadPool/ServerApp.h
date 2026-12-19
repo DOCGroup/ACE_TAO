@@ -8,23 +8,22 @@
 class ServerApp
 {
   public:
-    ServerApp();
-    ~ServerApp();
     ServerApp (ServerApp const &) = delete;
     ServerApp (ServerApp &&) = delete;
     ServerApp & operator= (ServerApp const &) = delete;
     ServerApp & operator= (ServerApp &&) = delete;
+    ServerApp () = default;
+    ~ServerApp () = default;
 
-    int run(int argc, ACE_TCHAR* argv[]);
-
+    int run (int argc, ACE_TCHAR *argv[]);
 
   private:
     int parse_args (int argc, ACE_TCHAR *argv[]);
-    void usage_statement();
+    void usage_statement () const;
 
     ACE_TString exe_name_;
     ACE_TString ior_filename_;
-    unsigned    num_clients_;
+    unsigned num_clients_ {1};
 };
 
 #endif

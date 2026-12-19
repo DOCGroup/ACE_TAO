@@ -7,13 +7,12 @@
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/ORB.h"
 #include "ace/Log_Msg.h"
-#include "ace/SString.h"
 #include "Adapter_Activator.h"
 
 void
 find_non_existant_POA (PortableServer::POA_ptr parent,
                        char const *child_poa_name,
-                       int activate)
+                       bool activate)
 {
   bool expected_exception_raised {};
 
@@ -66,7 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // has not been installed yet, this call should fail.
       find_non_existant_POA (root_poa.in (),
                              "firstPOA",
-                             1);
+                             true);
 
       // Get a TAO_Adapter_Activator reference
       Adapter_Activator activator (poa_manager.in ());
@@ -76,22 +75,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       root_poa->the_activator (&activator);
 
       // Try to find a childPOA of RootPOA named firstPOA
-      ACE_CString name = "firstPOA";
       PortableServer::POA_var first_poa =
-        root_poa->find_POA (name.c_str (),
-                            1);
+        root_poa->find_POA ("firstPOA",
+                            true);
 
-      name = "secondPOA";
       PortableServer::POA_var second_poa =
-        first_poa->find_POA (name.c_str (),
-                             1);
+        first_poa->find_POA ("secondPOA",
+                             true);
 
       // Try to find a non-existent POA.  Even though the Adapter
       // Activator has been installed, this call should fail because
       // the activate (if not found) flag is 0.
       find_non_existant_POA (root_poa.in (),
                              "thirdPOA",
-                             0);
+                             false);
 
       // Get the names of all the POAs
       CORBA::String_var root_poa_name =

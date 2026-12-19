@@ -1,10 +1,12 @@
 #ifndef ACE_ARGV_CPP
 #define ACE_ARGV_CPP
 
+#include "ace/ARGV.h"
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
+
 #include <cstring>
 
 #if !defined (__ACE_INLINE__)
@@ -26,7 +28,7 @@ ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("arg_ = %s"), this->arg_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("quote_arg_ = %d"), (int)this->quote_arg_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("quote_arg_ = %d"), this->quote_arg_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -41,14 +43,14 @@ ACE_ARGV_T<CHAR_TYPE>::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("argc_ = %d"), this->argc_));
 
-  ACE_ARGV *this_obj = const_cast<ACE_ARGV *> (this);
+  ACE_ARGV_T<CHAR_TYPE> * const this_obj =
+    const_cast<ACE_ARGV_T<CHAR_TYPE> *> (this);
 
-  for (int i = 0; i < this->argc_; i++)
+  for (int i {}; i < this->argc_; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nargv_[%i] = %s"),
-                  i,
-                  this_obj->argv ()[i]));
+                     ACE_TEXT ("\nargv_[%i] = %s"),
+                     i, this_obj->argv ()[i]));
     }
 
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nbuf = %s\n"), this->buf_));
@@ -77,17 +79,11 @@ ACE_ARGV_T<CHAR_TYPE>::string_to_argv ()
 template <typename CHAR_TYPE>
 ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
                                    bool substitute_env_args)
-  : substitute_env_args_ (substitute_env_args),
-    iterative_ (false),
-    argc_ (0),
-    argv_ (0),
-    buf_ (0),
-    length_ (0),
-    queue_ ()
+  : substitute_env_args_ (substitute_env_args)
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE[] to CHAR_TYPE *[]");
 
-  if (buf == nullptr || buf[0] == 0)
+  if (buf == nullptr || buf[0] == '\0')
     {
       return;
     }
@@ -95,7 +91,8 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
   // Make an internal copy of the string.
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR (this->buf_,
-                          static_cast<char*> (ACE_Allocator::instance()->malloc(sizeof (CHAR_TYPE) * (ACE_OS::strlen (buf) + 1))));
+                 static_cast<CHAR_TYPE *> (
+                   ACE_Allocator::instance()->malloc (sizeof (CHAR_TYPE) * (ACE_OS::strlen (buf) + 1))));
 #else
   ACE_NEW (this->buf_,
            CHAR_TYPE[ACE_OS::strlen (buf) + 1]);
@@ -107,8 +104,8 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
   if (this->string_to_argv () == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("string_to_argv")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("string_to_argv")));
     }
 }
 
@@ -116,13 +113,7 @@ template <typename CHAR_TYPE>
 ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *argv[],
                                    bool substitute_env_args,
                                    bool quote_arg)
-  : substitute_env_args_ (substitute_env_args),
-    iterative_ (false),
-    argc_ (0),
-    argv_ (0),
-    buf_ (0),
-    length_ (0),
-    queue_ ()
+  : substitute_env_args_ (substitute_env_args)
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE*[] to CHAR_TYPE[]");
 
@@ -142,13 +133,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (int argc,
                                    CHAR_TYPE *argv[],
                                    bool substitute_env_args,
                                    bool quote_arg)
-  : substitute_env_args_ (substitute_env_args),
-    iterative_ (false),
-    argc_ (0),
-    argv_ (0),
-    buf_ (0),
-    length_ (0),
-    queue_ ()
+  : substitute_env_args_ (substitute_env_args)
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T int,CHAR_TYPE*[] to CHAR_TYPE[]");
 
@@ -164,13 +149,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
                                    CHAR_TYPE *second_argv[],
                                    bool substitute_env_args,
                                    bool quote_args)
-  : substitute_env_args_ (substitute_env_args),
-    iterative_ (false),
-    argc_ (0),
-    argv_ (0),
-    buf_ (0),
-    length_ (0),
-    queue_ ()
+  : substitute_env_args_ (substitute_env_args)
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T CHAR_TYPE*[] + CHAR_TYPE *[] to CHAR_TYPE[]");
 
@@ -179,7 +158,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
 
   CHAR_TYPE *first_buf {};
   CHAR_TYPE *second_buf {};
-  size_t buf_len = 1;
+  size_t buf_len {1};
 
   // convert the first argv to a string
   if (first_argv != nullptr && first_argv[0] != nullptr)
@@ -208,16 +187,32 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
   ACE_NEW (this->buf_,
            CHAR_TYPE[buf_len + 1]);
 
-  // copy the first argv string to the buffer
-  ACE_OS::strcpy (this->buf_, first_buf);
+  // Copy the first argv string to the buffer.
+  if (first_buf != nullptr)
+    {
+      ACE_OS::strcpy (this->buf_, first_buf);
+    }
+  else
+    {
+      this->buf_[0] = CHAR_TYPE {};
+    }
 
-  // concatenate the second argv string to the buffer
-  ACE_OS::strcat (this->buf_, second_buf);
+  // Concatenate the second argv string to the buffer.
+  if (second_buf != nullptr)
+    {
+      ACE_OS::strcat (this->buf_, second_buf);
+    }
 
   // Delete the first and second buffers.
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_Allocator::instance ()->free (first_buf);
-  ACE_Allocator::instance ()->free (second_buf);
+  if (first_buf != nullptr)
+    {
+      ACE_Allocator::instance ()->free (first_buf);
+    }
+  if (second_buf != nullptr)
+    {
+      ACE_Allocator::instance ()->free (second_buf);
+    }
 #else
   delete [] first_buf;
   delete [] second_buf;
@@ -227,12 +222,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
 template <typename CHAR_TYPE>
 ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (bool substitute_env_args)
   : substitute_env_args_ (substitute_env_args),
-    iterative_ (true),
-    argc_ (0),
-    argv_ (0),
-    buf_ (0),
-    length_ (0),
-    queue_ ()
+    iterative_ (true)
 {
   ACE_TRACE ("ACE_ARGV_T::ACE_ARGV_T Iterative");
 
@@ -256,11 +246,15 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
     {
       this->length_ += 2;
       if (ACE_OS::strchr (next_arg, '"') != nullptr)
-        for (CHAR_TYPE const *p = next_arg; *p != '\0'; ++p)
-          if (*p == '"')
+        {
+          for (CHAR_TYPE const *p = next_arg; *p != '\0'; ++p)
             {
-              ++this->length_;
+              if (*p == '"')
+                {
+                  ++this->length_;
+                }
             }
+        }
     }
   else
     {
@@ -271,8 +265,8 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
   if (this->queue_.enqueue_tail (ACE_ARGV_Queue_Entry_T<CHAR_TYPE> (next_arg, quote_arg)) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Can't add more to ARGV queue")),
-                        -1);
+                            ACE_TEXT ("Can't add more to ARGV queue")),
+                           -1);
     }
 
   ++this->argc_;
@@ -281,8 +275,10 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
   // user calls argv () or buf ().
   if (this->argv_ != nullptr)
     {
-      for (int i = 0; this->argv_[i] != nullptr; i++)
-        ACE_OS::free ((void *) this->argv_[i]);
+      for (int i {}; this->argv_[i] != nullptr; ++i)
+        {
+          ACE_OS::free (this->argv_[i]);
+        }
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_Allocator::instance()->free (this->argv_);
@@ -306,11 +302,13 @@ template <typename CHAR_TYPE>
 int
 ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE *argv[], bool quote_args)
 {
-  for (int i = 0; argv[i] != nullptr; i++)
-    if (this->add (argv[i], quote_args) == -1)
-      {
-        return -1;
-      }
+  for (int i {}; argv[i] != nullptr; ++i)
+    {
+      if (this->add (argv[i], quote_args) == -1)
+        {
+          return -1;
+        }
+    }
 
   return 0;
 }
@@ -322,13 +320,16 @@ ACE_ARGV_T<CHAR_TYPE>::~ACE_ARGV_T ()
   ACE_TRACE ("ACE_ARGV_T::~ACE_ARGV_T");
 
   if (this->argv_ != nullptr)
-    for (int i = 0; this->argv_[i] != nullptr; i++)
+    {
+      for (int i {}; this->argv_[i] != nullptr; ++i)
+        {
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free ((void *) this->argv_[i]);
+          ACE_Allocator::instance()->free (this->argv_[i]);
 #else
-      ACE_OS::free ((void *) this->argv_[i]);
+          ACE_OS::free (this->argv_[i]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-
+        }
+    }
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free (this->argv_);
@@ -362,7 +363,8 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (this->buf_,
-                        static_cast<char*> (ACE_Allocator::instance()->malloc(sizeof (CHAR_TYPE) * (this->length_ + this->argc_))),
+                        static_cast<CHAR_TYPE *> (
+                          ACE_Allocator::instance()->malloc (sizeof (CHAR_TYPE) * (this->length_ + this->argc_))),
                         -1);
 #else
   ACE_NEW_RETURN (this->buf_,
@@ -371,7 +373,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
   // Get an iterator over the queue
-  ACE_Unbounded_Queue_Iterator<ACE_ARGV_Queue_Entry_T<CHAR_TYPE> > iter (this->queue_);
+  ACE_Unbounded_Queue_Iterator<ACE_ARGV_Queue_Entry_T<CHAR_TYPE>> iter (this->queue_);
 
   ACE_ARGV_Queue_Entry_T<CHAR_TYPE> *arg {};
   CHAR_TYPE *ptr = this->buf_;
@@ -388,10 +390,13 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
           *ptr++ = '"';
           if (ACE_OS::strchr (arg->arg_, '"') != nullptr)
             {
-              CHAR_TYPE prev = 0;
+              CHAR_TYPE prev {};
               for (CHAR_TYPE const *p = arg->arg_; *p != '\0'; ++p)
                 {
-                  if (*p == '"' && prev != '\\') *ptr++ = '\\';
+                  if (*p == '"' && prev != '\\')
+                    {
+                      *ptr++ = '\\';
+                    }
                   prev = *ptr++ = *p;
                 }
             }
@@ -399,7 +404,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
             {
               len = ACE_OS::strlen (arg->arg_);
               // Copy the argument into buf_
-              std::memcpy (ptr, (arg->arg_), len * sizeof (CHAR_TYPE));
+              std::memcpy (ptr, arg->arg_, len * sizeof (CHAR_TYPE));
               // Move the pointer down.
               ptr += len;
             }
@@ -409,7 +414,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
         {
           len = ACE_OS::strlen (arg->arg_);
           // Copy the argument into buf_
-          std::memcpy (ptr, (arg->arg_), len * sizeof (CHAR_TYPE));
+          std::memcpy (ptr, arg->arg_, len * sizeof (CHAR_TYPE));
           // Move the pointer down.
           ptr += len;
         }

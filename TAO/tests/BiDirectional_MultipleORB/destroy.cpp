@@ -11,9 +11,9 @@
 
 int
 test_with_bidir_poa (int argc,
-                     ACE_TCHAR **argv,
+                     ACE_TCHAR *argv[],
                      char const *orb_name,
-                     int destroy_orb)
+                     bool destroy_orb)
 {
   try
     {
@@ -76,14 +76,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   int result {};
 
-  for (int i=0; i<10; i++)
-  {
-    result = test_with_bidir_poa (argc, argv, "poa_1", 1);
-    ACE_ASSERT (result == 0);
+  for (int i {}; i < 10; ++i)
+    {
+      result = test_with_bidir_poa (argc, argv, "poa_1", true);
+      ACE_ASSERT (result == 0);
 
-    result = test_with_bidir_poa (argc, argv, "poa_2", 1);
-    ACE_ASSERT (result == 0);
-  }
+      result = test_with_bidir_poa (argc, argv, "poa_2", true);
+      ACE_ASSERT (result == 0);
+    }
   ACE_DEBUG ((LM_DEBUG, "Completed OK\n"));
   return result;
 }

@@ -15,6 +15,7 @@
 #include "tests/RTCORBA/common_args.cpp"
 #include "tests/RTCORBA/check_supported_priorities.cpp"
 #include "ace/Event.h"
+
 #include <memory>
 
 enum Priority_Setting
@@ -444,7 +445,7 @@ public:
   CORBA::ULong missed_start_deadlines_;
   CORBA::ULong missed_end_deadlines_;
 
-  typedef ACE_Array_Base<CORBA::ULong> Missed_Invocations;
+  using Missed_Invocations = ACE_Array_Base<CORBA::ULong>;
   Missed_Invocations missed_start_invocations_;
   Missed_Invocations missed_end_invocations_;
 };
@@ -493,14 +494,14 @@ Paced_Worker::reset_priority ()
 ACE_hrtime_t
 Paced_Worker::deadline_for_current_call (CORBA::ULong i)
 {
-  ACE_hrtime_t deadline_for_current_call =
+  ACE_hrtime_t deadline =
     this->interval_between_calls_;
 
-  deadline_for_current_call *= i;
+  deadline *= i;
 
-  deadline_for_current_call += test_start;
+  deadline += test_start;
 
-  return deadline_for_current_call;
+  return deadline;
 }
 
 void
@@ -533,8 +534,7 @@ Paced_Worker::print_stats (ACE_hrtime_t test_end)
                   made_total_deadlines,
                   missed_total_deadlines,
                   this->missed_start_deadlines_,
-                  this->missed_end_deadlines_,
-                  made_total_deadlines * 100 / (double) this->history_.max_samples (),
+                  this->missed_end_deadlines_, made_total_deadlines * 100 / (double) this->history_.max_samples (),
                   made_total_deadlines / to_seconds (test_end - test_start, gsf)));
     }
   else
@@ -546,7 +546,6 @@ Paced_Worker::print_stats (ACE_hrtime_t test_end)
                   made_total_deadlines * 100 / (double) this->history_.max_samples (),
                   made_total_deadlines / to_seconds (test_end - test_start, gsf)));
     }
-
 
   if (do_dump_history)
     {
@@ -655,13 +654,13 @@ Paced_Worker::svc ()
            i != this->history_.max_samples ();
            ++i)
         {
-          ACE_hrtime_t deadline_for_current_call =
+          ACE_hrtime_t call_deadline =
             this->deadline_for_current_call (i);
 
           ACE_hrtime_t time_before_call =
             ACE_OS::gethrtime ();
 
-          if (time_before_call > deadline_for_current_call)
+          if (time_before_call > call_deadline)
             {
               this->missed_start_deadline (i + 1);
               continue;
@@ -674,14 +673,14 @@ Paced_Worker::svc ()
             ACE_OS::gethrtime ();
           this->history_.sample (time_after_call - time_before_call);
 
-          if (time_after_call > deadline_for_current_call)
+          if (time_after_call > call_deadline)
             {
               this->missed_end_deadline (i + 1);
               continue;
             }
 
           ACE_hrtime_t sleep_time =
-            deadline_for_current_call - time_after_call;
+            call_deadline - time_after_call;
 
           ACE_OS::sleep (ACE_Time_Value (0,
                                          long (to_seconds (sleep_time, gsf) *
@@ -969,7 +968,7 @@ Task::svc ()
           invocation_priorities.size () != rates.size ())
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "Number of invocation priorities (%d) != Number of rates (%d)\n",
+                             "Number of invocation priorities (%B) != Number of rates (%B)\n",
                              invocation_priorities.size (),
                              rates.size ()),
                             -1);

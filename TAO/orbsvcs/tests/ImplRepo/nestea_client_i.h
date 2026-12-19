@@ -11,6 +11,7 @@
 #define NESTEA_CLIENT_I_H
 
 #include "NesteaC.h"
+#include "ace/SString.h"
 
 /**
  * @class Nestea_Client_i
@@ -23,8 +24,9 @@
 class Nestea_Client_i
 {
 public:
-  Nestea_Client_i ();
-  ~Nestea_Client_i ();
+  Nestea_Client_i () = default;
+  ~Nestea_Client_i () = default;
+
   Nestea_Client_i (Nestea_Client_i const &) = delete;
   Nestea_Client_i &operator= (Nestea_Client_i const &) = delete;
   Nestea_Client_i (Nestea_Client_i &&) = delete;
@@ -47,10 +49,10 @@ private:
   ACE_TCHAR **argv_ {};
 
   /// Key of the obj ref of the server.
-  ACE_TCHAR *server_key_;
+  ACE_TString server_key_ {ACE_TEXT ("key0")};
 
   /// Server object ptr.
-  Nestea_Bookshelf_ptr server_;
+  Nestea_Bookshelf_var server_ {};
 
   /// Remember our orb.
   CORBA::ORB_var orb_ {};

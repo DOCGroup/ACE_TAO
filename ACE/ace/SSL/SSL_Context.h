@@ -78,7 +78,7 @@ private:
 // inside an extern "C" block, thus:
 
 extern "C" {
-  typedef int (*extern_C_CallBackVerify_t) (int, X509_STORE_CTX *);
+  using extern_C_CallBackVerify_t = int (*) (int, X509_STORE_CTX *);
 }
 
 /**

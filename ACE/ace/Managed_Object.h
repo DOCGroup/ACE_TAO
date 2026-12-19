@@ -16,6 +16,7 @@
 
 #include "ace/Object_Manager.h"
 #include "ace/Global_Macros.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -36,6 +37,8 @@ template <class TYPE>
 class ACE_Cleanup_Adapter : public ACE_Cleanup
 {
 public:
+  ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> &&) = delete;
+  ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter<TYPE> &&) = delete;
   ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   ACE_Cleanup_Adapter ();
@@ -92,6 +95,8 @@ template <class TYPE>
 class ACE_Managed_Object
 {
 public:
+  ACE_Managed_Object (ACE_Managed_Object<TYPE> &&) = delete;
+  ACE_Managed_Object &operator= (ACE_Managed_Object<TYPE> &&) = delete;
   ACE_Managed_Object () = delete;
   ACE_Managed_Object (ACE_Managed_Object<TYPE> const &) = delete;
   ACE_Managed_Object &operator= (ACE_Managed_Object<TYPE> const &) = delete;
@@ -107,7 +112,8 @@ public:
 
     // Cast the return type of the the object pointer based
     // on the type of the function template parameter.
-    return &(static_cast<ACE_Cleanup_Adapter<TYPE> *> (ACE_Object_Manager::preallocated_object[identifier]))->object ();
+    return std::addressof (
+      static_cast<ACE_Cleanup_Adapter<TYPE> *> (ACE_Object_Manager::preallocated_object[identifier])->object ());
   }
   /// Get the preallocated array identified by "id".  Returns a
   /// pointer to the array.  Beware: no error indication is provided,
@@ -121,8 +127,10 @@ public:
 
     // Cast the return type of the the object pointer based
     // on the type of the function template parameter.
-    return &(static_cast<ACE_Cleanup_Adapter<TYPE> *> (ACE_Object_Manager::preallocated_array[identifier]))->object ();
+    return std::addressof (
+      static_cast<ACE_Cleanup_Adapter<TYPE> *> (ACE_Object_Manager::preallocated_array[identifier])->object ());
   }
+
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

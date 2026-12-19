@@ -36,6 +36,7 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "asnmp/smival.h"                // derived class for all values
+#include <memory>
 
 /**
  * @class Oid
@@ -45,13 +46,11 @@
 class ASNMP_Export Oid : public  SnmpSyntax
 {
 public:
-  /// constructor using a dotted string
   Oid (char const * dotted_oid_string = "", size_t size = unsigned(-1));
 
-  /// constructor using another oid object
   Oid ( Oid const &oid);
+  Oid (Oid &&oid) noexcept;
 
-  /// constructor from raw form
   Oid(unsigned long const *raw_oid, size_t oid_len);
 
   ~Oid();
@@ -61,6 +60,10 @@ public:
 
   /// assignment to another oid object overloaded
   Oid& operator=( Oid const &oid);
+  Oid &operator= (Oid &&oid) noexcept;
+
+  /// assignment from a dotted string
+  Oid& operator= (char const *dotted_oid_string);
 
   /// equal operator overloaded
   friend ASNMP_Export bool operator==( Oid const &lhs,Oid const &rhs);
@@ -107,8 +110,11 @@ public:
   /// trim off the n rightmost values of an oid
   void trim( size_t const how_many = 1);
 
-  /// the equivalent of a substr(new_str, 0, 1)
-  int suboid(Oid& oid, size_t start = 0, size_t how_many = size_t (-1));
+  /// Copy components from @a start up to, but excluding, @a end.
+  /// An end beyond the OID selects the remaining components. An end of zero
+  /// leaves the destination unchanged. Equal nonzero indices select one component.
+  /// Return 0 on success or -1 on an invalid range or allocation failure.
+  int suboid (Oid &oid, size_t start = 0, size_t end = size_t (-1));
 
   /**
    * compare the n leftmost bytes (left-to-right)
@@ -141,7 +147,7 @@ public:
 
 protected:
   /// used for returning oid string
-  char *iv_str;
+  std::unique_ptr<char[]> iv_str {};
 
   /// convert a string to an smi oid
   int StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many_bytes);
@@ -158,8 +164,7 @@ protected:
 
     /// initialize object data members
     void set_null();
-    void init_value( const SmiLPOID srcOid, size_t len);
-    void init_value(unsigned long const *raw_oid, size_t oid_len);
+    Oid& append (SmiUINT32 const *components, SmiUINT32 count);
 };
 
 #endif //OID_CLS_

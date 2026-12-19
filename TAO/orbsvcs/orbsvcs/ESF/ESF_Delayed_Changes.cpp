@@ -14,8 +14,27 @@
 
 #include "ace/Functor.h"
 #include "ace/Guard_T.h"
+#include <new>
+#include <utility>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+
+namespace
+{
+  template <typename COMMAND, typename... ARGS>
+  std::unique_ptr<ACE_Command_Base> make_esf_command (ARGS &&... args)
+  {
+    try
+      {
+        return std::make_unique<COMMAND> (std::forward<ARGS> (args)...);
+      }
+    catch (std::bad_alloc const &)
+      {
+        throw CORBA::NO_MEMORY ();
+      }
+  }
+}
 
 template<class PROXY, class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
@@ -92,12 +111,10 @@ TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
 {
   while (!this->command_queue_.is_empty ())
     {
-      ACE_Command_Base* command {};
+      ACE_Command_Base *command {};
       this->command_queue_.dequeue_head (command);
-
-      command->execute ();
-
-      delete command;
+      std::unique_ptr<ACE_Command_Base> command_guard (command);
+      command_guard->execute ();
     }
   return 0;
 }
@@ -109,20 +126,24 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
   ACE_GUARD_THROW_EX (ACE_SYNCH_MUTEX_T, ace_mon, this->busy_lock_,
       CORBA::INTERNAL ());
 
-  proxy->_incr_refcnt ();
   if (this->busy_count_ == 0)
     {
       // We can add the object immediately
+      proxy->_incr_refcnt ();
       this->connected_i (proxy);
     }
   else
     {
-      ACE_Command_Base* command = nullptr;
-      ACE_NEW (command,
-               Connected_Command (this,
-                                  proxy));
-      this->command_queue_.enqueue_tail (command);
-      this->write_delay_count_++;
+      std::unique_ptr<ACE_Command_Base> command =
+        make_esf_command<Connected_Command> (this, proxy);
+      proxy->_incr_refcnt ();
+      if (this->command_queue_.enqueue_tail (command.get ()) == -1)
+        {
+          proxy->_decr_refcnt ();
+          throw CORBA::NO_MEMORY ();
+        }
+      command.release ();
+      ++this->write_delay_count_;
     }
 }
 
@@ -133,20 +154,24 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
   ACE_GUARD_THROW_EX (ACE_SYNCH_MUTEX_T, ace_mon, this->busy_lock_,
       CORBA::INTERNAL ());
 
-  proxy->_incr_refcnt ();
   if (this->busy_count_ == 0)
     {
       // We can reconnect the object immediately
+      proxy->_incr_refcnt ();
       this->reconnected_i (proxy);
     }
   else
     {
-      ACE_Command_Base* command;
-      ACE_NEW (command,
-               Reconnected_Command (this,
-                                    proxy));
-      this->command_queue_.enqueue_tail (command);
-      this->write_delay_count_++;
+      std::unique_ptr<ACE_Command_Base> command =
+        make_esf_command<Reconnected_Command> (this, proxy);
+      proxy->_incr_refcnt ();
+      if (this->command_queue_.enqueue_tail (command.get ()) == -1)
+        {
+          proxy->_decr_refcnt ();
+          throw CORBA::NO_MEMORY ();
+        }
+      command.release ();
+      ++this->write_delay_count_;
     }
 }
 
@@ -164,12 +189,14 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
     }
   else
     {
-      ACE_Command_Base* command;
-      ACE_NEW (command,
-               Disconnected_Command (this,
-                                     proxy));
-      this->command_queue_.enqueue_tail (command);
-      this->write_delay_count_++;
+      std::unique_ptr<ACE_Command_Base> command =
+        make_esf_command<Disconnected_Command> (this, proxy);
+      if (this->command_queue_.enqueue_tail (command.get ()) == -1)
+        {
+          throw CORBA::NO_MEMORY ();
+        }
+      command.release ();
+      ++this->write_delay_count_;
     }
 }
 
@@ -186,11 +213,14 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::shutdown ()
     }
   else
     {
-      ACE_Command_Base* command;
-      ACE_NEW (command,
-               Shutdown_Command (this));
-      this->command_queue_.enqueue_tail (command);
-      this->write_delay_count_++;
+      std::unique_ptr<ACE_Command_Base> command =
+        make_esf_command<Shutdown_Command> (this);
+      if (this->command_queue_.enqueue_tail (command.get ()) == -1)
+        {
+          throw CORBA::NO_MEMORY ();
+        }
+      command.release ();
+      ++this->write_delay_count_;
     }
 }
 

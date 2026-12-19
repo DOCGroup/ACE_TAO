@@ -7,6 +7,7 @@
 #define _HASH_TABLE_H
 
 #include "Search_Struct.h"
+#include <array>
 
 /**
  * @class Hash_Table
@@ -28,14 +29,12 @@ public:
   Protocol_Record *get_each_entry () override;
 
 protected:
-  enum
-  {
-    HASH_TABLE_SIZE = 500
-  };
+  static constexpr int HASH_TABLE_SIZE = 500;
 
-  Protocol_Record **hash_table;
+  /// Each bucket owns its linked Protocol_Record chain.
+  std::array<Protocol_Record *, HASH_TABLE_SIZE> hash_table {};
+  /// Non-owning iterator into one of the bucket chains.
   Protocol_Record *current_ptr {};
   int current_index {};
-  int hash_table_size;
 };
 #endif /* _HASH_TABLE_H */

@@ -17,6 +17,7 @@
 #include "tao/PortableServer/Servant_var.h"
 #include "tao/Abstract_Servant_Base.h"
 #include <atomic>
+#include <cstdint>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -168,7 +169,7 @@ public:
    * Returns the current reference count value.
    */
   CORBA::ULong _refcount_value () const override;
-  //@}
+  /// @}
 
   void _collocated_dispatch (::CORBA::Object_ptr obj,
                                      ::CORBA::Object_out forward_obj,
@@ -199,10 +200,10 @@ protected:
 
 protected:
   /// Reference counter.
-  std::atomic<uint32_t> ref_count_ {1};
+  std::atomic<std::uint32_t> ref_count_ {1};
 
-  /// The operation table for this servant.  It is initialized by the
-  /// most derived class.
+  /// Non-owning operation-table pointer supplied by the most-derived class;
+  /// its lifetime must exceed the servant's.
   TAO_Operation_Table * optable_;
 };
 

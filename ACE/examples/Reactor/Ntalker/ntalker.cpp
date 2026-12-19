@@ -15,14 +15,14 @@
 // netstat(1M) to find whether your interface is le0 or ie0
 
 static ACE_TCHAR const *INTERFACE {};
-static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
+static constexpr char MCAST_ADDR[] = ACE_DEFAULT_MULTICAST_ADDR;
 static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
 /// Handles both multicast and stdin events.
 class Handler : public ACE_Event_Handler
 {
 public:
-  Handler (u_short udp_port,
+  Handler (u_short const udp_port,
            char const *ip_addr,
            ACE_TCHAR const *a_interface,
            ACE_Reactor & );
@@ -32,10 +32,12 @@ public:
   Handler &operator= (Handler const &) = delete;
   Handler &operator= (Handler &&) = delete;
 
-  // Event demuxer hooks.
+  /// @name Event demultiplexer hooks
+  /// @{
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   ACE_HANDLE get_handle () const override;
+  /// @}
 
 private:
   /// Multicast wrapper.
@@ -52,7 +54,7 @@ Handler::get_handle () const
 }
 
 int
-Handler::handle_input (ACE_HANDLE h)
+Handler::handle_input (ACE_HANDLE const h)
 {
   char buf[BUFSIZ];
 
@@ -73,10 +75,10 @@ Handler::handle_input (ACE_HANDLE h)
         }
       else if (result == -1)
         {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%p\n",
-                               "can't read from STDIN"),
-                              -1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "can't read from STDIN"),
+                            -1);
         }
       else // result == 0
         {
@@ -94,7 +96,7 @@ Handler::handle_input (ACE_HANDLE h)
       if (result != -1)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "received datagram from host %s on port %d bytes = %d\n",
+                      "received datagram from host %C on port %d bytes = %b\n",
                       remote_addr.get_host_name (),
                       remote_addr.get_port_number (),
                       result));
@@ -112,7 +114,7 @@ Handler::handle_input (ACE_HANDLE h)
 }
 
 int
-Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask)
+Handler::handle_close (ACE_HANDLE const h, ACE_Reactor_Mask)
 {
   if (h == ACE_STDIN)
     {
@@ -124,7 +126,7 @@ Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask)
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n",
                              "remove_handler"),
-                             -1);
+                            -1);
         }
     }
   else
@@ -145,7 +147,7 @@ Handler::~Handler ()
     }
 }
 
-Handler::Handler (u_short udp_port,
+Handler::Handler (u_short const udp_port,
                   char const *ip_addr,
                   ACE_TCHAR const *a_interface,
                   ACE_Reactor &reactor)
@@ -164,9 +166,6 @@ Handler::Handler (u_short udp_port,
     }
 
   // Disable loopbacks.
-  // if (this->mcast_.set_option (IP_MULTICAST_LOOP, 0) == -1 )
-  //   ACE_OS::perror (" can't disable loopbacks " ), ACE_OS::exit (1);
-
   // Register callbacks with the ACE_Reactor.
   else if (reactor.register_handler (this->mcast_.get_handle (),
                                      this,
@@ -188,27 +187,29 @@ Handler::Handler (u_short udp_port,
 }
 
 static void
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int const argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("i:u"));
 
   int c;
 
   while ((c = get_opt ()) != -1)
-    switch (c)
-      {
-      case 'i':
-        INTERFACE = get_opt.opt_arg ();
-        break;
-      case 'u':
-        // usage same as unknown.
-        ACE_FALLTHROUGH;
-      default:
-        ACE_DEBUG ((LM_DEBUG,
-                    "%s -i interface\n",
-                    argv[0]));
-        ACE_OS::exit (1);
-      }
+    {
+      switch (c)
+        {
+        case 'i':
+          INTERFACE = get_opt.opt_arg ();
+          break;
+        case 'u':
+          // usage same as unknown.
+          ACE_FALLTHROUGH;
+        default:
+          ACE_DEBUG ((LM_DEBUG,
+                      "%s -i interface\n",
+                      argv[0]));
+          ACE_OS::exit (1);
+        }
+    }
 }
 
 int

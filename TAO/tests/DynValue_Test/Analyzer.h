@@ -5,12 +5,15 @@
 #include "tao/DynamicAny/DynAnyFactory.h"
 #include "ace/Array_Base.h"
 
-//============= class DynAnyAnalyzer ============
+#include <cstddef>
+#include <vector>
+
+/// DynAnyAnalyzer class.
 
 class DynAnyAnalyzer
 {
 private:
-  unsigned int level_;
+  size_t level_ {1};
   CORBA::ORB_var orb_;
   DynamicAny::DynAnyFactory_var dany_fact_ {};
 
@@ -26,19 +29,19 @@ public:
   DynamicAny::DynAny_ptr DynAny (CORBA::Any const &);
   DynamicAny::DynAny_ptr DynAny (CORBA::TypeCode_ptr const &);
 
-  void register_factory (CORBA::ValueFactoryBase_var factory);
+  void register_factory (CORBA::ValueFactoryBase_var const &factory);
 
   void analyze (
     DynamicAny::DynAny_ptr da,
-    CORBA::Boolean newline = false);
+    bool newline = false);
 
 private:
   /// List of base types.
-  using BaseTypesList_t = ACE_Array_Base<CORBA::TypeCode_var>;
+  using BaseTypesList_t = std::vector<CORBA::TypeCode_var>;
 
-  void tab (char const p[])
+  void tab (char const *p)
   {
-    for (unsigned int i = 0u; i < level_ ; ++i)
+    for (size_t i = 0; i < level_; ++i)
       ACE_DEBUG ((LM_DEBUG, ".."));
     ACE_DEBUG ((LM_DEBUG, "%C", p));
   }

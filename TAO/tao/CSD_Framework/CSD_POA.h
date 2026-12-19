@@ -16,6 +16,7 @@
 
 #include "tao/PortableServer/Regular_POA.h"
 #include "tao/CSD_Framework/CSD_Strategy_Proxy.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -41,6 +42,10 @@ public:
                TAO_ORB_Core &orb_core,
                TAO_Object_Adapter *object_adapter);
   ~TAO_CSD_POA () override;
+  TAO_CSD_POA (TAO_CSD_POA const &) = delete;
+  TAO_CSD_POA &operator= (TAO_CSD_POA const &) = delete;
+  TAO_CSD_POA (TAO_CSD_POA &&) = delete;
+  TAO_CSD_POA &operator= (TAO_CSD_POA &&) = delete;
 
   /// Pass the Strategy object reference to the CSD poa.
   void set_csd_strategy (::CSD_Framework::Strategy_ptr s) override;
@@ -72,7 +77,7 @@ public:
     servant_dispatching_strategy_proxy () const;
 
 private:
-  TAO::CSD::Strategy_Proxy* sds_proxy_ {};
+  std::unique_ptr<TAO::CSD::Strategy_Proxy> sds_proxy_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

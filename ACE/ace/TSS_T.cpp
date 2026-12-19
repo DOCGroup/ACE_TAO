@@ -126,7 +126,9 @@ ACE_TSS<TYPE>::ts_init ()
                                  &ACE_TSS<TYPE>::cleanup
 #endif /* ACE_HAS_THR_C_DEST */
                                  ) != 0)
-        return -1; // Major problems, this should *never* happen!
+        {
+          return -1; // Major problems, this should *never* happen!
+        }
       else
         {
           // This *must* come last to avoid race conditions!
@@ -140,8 +142,7 @@ ACE_TSS<TYPE>::ts_init ()
 
 template <class TYPE>
 ACE_TSS<TYPE>::ACE_TSS (TYPE *ts_obj)
-  : once_ (false),
-    key_ (ACE_OS::NULL_key)
+  : key_ (ACE_OS::NULL_key)
 {
   // If caller has passed us a non-NULL TYPE *, then we'll just use
   // this to initialize the thread-specific value.  Thus, subsequent
@@ -168,7 +169,7 @@ ACE_TSS<TYPE>::ACE_TSS (TYPE *ts_obj)
       // ACE_TSS_Adapter.
       ACE_TSS_Adapter *tss_adapter {};
       ACE_NEW (tss_adapter,
-               ACE_TSS_Adapter ((void *) ts_obj,
+               ACE_TSS_Adapter (ts_obj,
                                 ACE_TSS<TYPE>::cleanup));
 
       // Put the adapter in thread specific storage
@@ -189,8 +190,10 @@ ACE_TSS<TYPE>::ts_get () const
     {
       // Create and initialize thread-specific ts_obj.
       if (const_cast<ACE_TSS < TYPE> * >(this)->ts_init () == -1)
-        // Seriously wrong..
-        return nullptr;
+        {
+          // Seriously wrong..
+          return nullptr;
+        }
     }
 
   TYPE *ts_obj {};
@@ -319,7 +322,7 @@ ACE_TSS<TYPE>::ts_object (TYPE *new_ts_obj)
 
   ACE_TSS_Adapter *new_tss_adapter {};
   ACE_NEW_RETURN (new_tss_adapter,
-                  ACE_TSS_Adapter ((void *) new_ts_obj,
+                  ACE_TSS_Adapter (new_ts_obj,
                                    ACE_TSS<TYPE>::cleanup),
                   nullptr);
 
@@ -453,13 +456,13 @@ ACE_TSS_Guard<ACE_LOCK>::ACE_TSS_Guard (ACE_LOCK &lock, bool block)
 #if defined (ACE_HAS_THR_C_DEST)
   ACE_TSS_Adapter *tss_adapter {};
   ACE_NEW (tss_adapter,
-           ACE_TSS_Adapter ((void *) guard,
+           ACE_TSS_Adapter (guard,
                             ACE_TSS_Guard<ACE_LOCK>::cleanup));
   ACE_Thread::setspecific (this->key_,
-                           (void *) tss_adapter);
+                           tss_adapter);
 #else
   ACE_Thread::setspecific (this->key_,
-                           (void *) guard);
+                           guard);
 #endif /* ACE_HAS_THR_C_DEST */
 }
 
@@ -515,11 +518,11 @@ ACE_TSS_Write_Guard<ACE_LOCK>::ACE_TSS_Write_Guard (ACE_LOCK &lock,
 #if defined (ACE_HAS_THR_C_DEST)
   ACE_TSS_Adapter *tss_adapter {};
   ACE_NEW (tss_adapter,
-           ACE_TSS_Adapter ((void *) guard,
+           ACE_TSS_Adapter (guard,
                             ACE_TSS_Guard<ACE_LOCK>::cleanup));
-  ACE_Thread::setspecific (this->key_, (void *) tss_adapter);
+  ACE_Thread::setspecific (this->key_, tss_adapter);
 #else
-  ACE_Thread::setspecific (this->key_, (void *) guard);
+  ACE_Thread::setspecific (this->key_, guard);
 #endif /* ACE_HAS_THR_C_DEST */
 }
 
@@ -593,13 +596,13 @@ ACE_TSS_Read_Guard<ACE_LOCK>::ACE_TSS_Read_Guard (ACE_LOCK &lock, bool block)
 #if defined (ACE_HAS_THR_C_DEST)
   ACE_TSS_Adapter *tss_adapter;
   ACE_NEW (tss_adapter,
-           ACE_TSS_Adapter ((void *)guard,
+           ACE_TSS_Adapter (guard,
                             ACE_TSS_Guard<ACE_LOCK>::cleanup));
   ACE_Thread::setspecific (this->key_,
-                           (void *) tss_adapter);
+                           tss_adapter);
 #else
   ACE_Thread::setspecific (this->key_,
-                           (void *) guard);
+                           guard);
 #endif /* ACE_HAS_THR_C_DEST */
 }
 

@@ -138,7 +138,7 @@ run_service_command (Activator_Options& opts)
         if (opts.service_command () == Activator_Options::SC_INSTALL)
           {
             // Must match Locator_NT_Service.h
-            ACE_TCHAR const* DEPENDS_ON = ACE_TEXT("TAOImR");
+            ACE_TCHAR const *DEPENDS_ON = ACE_TEXT("TAOImR");
 
             ret =  SERVICE::instance ()->insert (SERVICE_DEMAND_START,
                                                  SERVICE_ERROR_NORMAL,
@@ -172,7 +172,9 @@ run_service_command (Activator_Options& opts)
       int ret = SERVICE::instance ()->remove ();
       ORBSVCS_DEBUG ((LM_DEBUG, "ImR Activator: Service removed\n"));
       if (ret == 0)
-        return 1; // If successful, then we don't want to continue.
+        {
+          return 1; // If successful, then we don't want to continue.
+        }
     }
   else
     {
@@ -196,15 +198,23 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   int result = opts.init (argc, argv);
   if (result < 0)
-    return 1;  // Error
+    {
+      return 1;  // Error
+    }
   else if (result > 0)
-    return 0;  // No error, but we should exit anyway.
+    {
+      return 0;  // No error, but we should exit anyway.
+    }
 
   result = run_service_command (opts);
   if (result < 0)
-    return 1;  // Error
+    {
+      return 1;  // Error
+    }
   else if (result > 0)
-    return 0;  // No error, but we should exit anyway.
+    {
+      return 0;  // No error, but we should exit anyway.
+    }
 
   if (opts.service ())
   {

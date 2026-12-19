@@ -15,6 +15,8 @@
 #include "Notify_SequencePushConsumer.h"
 #include "Notify_SequencePushSupplier.h"
 
+#include <atomic>
+
 #if defined(_MSC_VER)
 #pragma warning(push)
 #pragma warning(disable:4250)
@@ -58,6 +60,7 @@ public:
   /// @{
   ConnectDisconnect ();
   ~ConnectDisconnect () override;
+  /// @}
 
   /// Keeps track of how many objects were destroyed.
   void on_entity_destroyed ();
@@ -101,14 +104,15 @@ protected:
   TAO_Notify_Tests_StructuredPushSupplier** structured_supplier_;
   TAO_Notify_Tests_SequencePushSupplier** sequence_supplier_;
 
-  /// Count of clients destroyed. for c consumers, s suppliers and for t times.
-  /// this should be (s+c)*t.
-  ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> result_count_;
+  /// Count of clients destroyed for c consumers, s suppliers, and t iterations.
+  /// This should be (s + c) * t.
+  std::atomic<int> result_count_ {0};
 
-  int expected_count_ {}; // (s+c)*t
+  /// Expected count, (s + c) * t.
+  int expected_count_ {};
 
-  // = command line params
-
+  /// @name Command-line parameters
+  /// @{
   /// The number of iterations to connect disconnect.
   int count_;
 

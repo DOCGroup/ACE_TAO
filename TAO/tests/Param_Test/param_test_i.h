@@ -10,10 +10,9 @@
 
 /// Implements the Coffee interface.
 class Coffee_i : public POA_Coffee
-
 {
 public:
-  Coffee_i (char const *name);
+  explicit Coffee_i (char const *name);
   ~Coffee_i () override;
   Coffee_i (Coffee_i const &) = delete;
   Coffee_i (Coffee_i &&) = delete;

@@ -7,59 +7,44 @@
 #include "ace/Sched_Params.h"
 #include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/Sched/Scheduler.h"
-#include "ace/OS_NS_stdio.h"
-
 #include "ace/Lock_Adapter_T.h"
 
+#include <cstdio>
+#include <memory>
 
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-// class Scheduler static members
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-
-const ACE_Scheduler::mode_t ACE_Scheduler::CURRENT_MODE = 0xFFFFFFFF;
-
-ACE_Scheduler *ACE_Scheduler::instance_ = nullptr;
-
-
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-// class ACE_Scheduler static functions
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
+ACE_Scheduler *ACE_Scheduler::instance_ {};
 
 void
-ACE_Scheduler::output (FILE *file, const status_t status)
+ACE_Scheduler::output (FILE *file, status_t status)
 {
   switch (status)
   {
     case NOT_SCHEDULED :
-      ACE_OS::fprintf (file, "NOT_SCHEDULED");
+      std::fprintf (file, "NOT_SCHEDULED");
       break;
     case SUCCEEDED :
-      ACE_OS::fprintf (file, "SUCCEEDED");
+      std::fprintf (file, "SUCCEEDED");
       break;
     case ST_TASK_ALREADY_REGISTERED :
-      ACE_OS::fprintf (file, "TASK_ALREADY_REGISTERED");
+      std::fprintf (file, "TASK_ALREADY_REGISTERED");
       break;
     case ST_VIRTUAL_MEMORY_EXHAUSTED :
-      ACE_OS::fprintf (file, "VIRTUAL_MEMORY_EXHAUSTED");
+      std::fprintf (file, "VIRTUAL_MEMORY_EXHAUSTED");
       break;
     case ST_UNKNOWN_TASK :
-      ACE_OS::fprintf (file, "UNKNOWN_TASK");
+      std::fprintf (file, "UNKNOWN_TASK");
       break;
     case INVALID_MODE :
-      ACE_OS::fprintf (file, "INVALID_MODE");
+      std::fprintf (file, "INVALID_MODE");
       break;
     case MODE_COUNT_MISMATCH :
-      ACE_OS::fprintf (file, "MODE_COUNT_MISMATCH");
+      std::fprintf (file, "MODE_COUNT_MISMATCH");
       break;
     case TASK_COUNT_MISMATCH :
-      ACE_OS::fprintf (file, "TASK_COUNT_MISMATCH");
+      std::fprintf (file, "TASK_COUNT_MISMATCH");
       break;
     case INVALID_PRIORITY :
-      ACE_OS::fprintf (file, "INVALID_PRIORITY");
+      std::fprintf (file, "INVALID_PRIORITY");
       break;
 
     // The following are only used during scheduling (in the case of
@@ -68,51 +53,25 @@ ACE_Scheduler::output (FILE *file, const status_t status)
     // we could conditionally compile them so that they're not in the
     // runtime version.
     case ST_UTILIZATION_BOUND_EXCEEDED :
-      ACE_OS::fprintf (file, "UTILIZATION_BOUND_EXCEEDED");
+      std::fprintf (file, "UTILIZATION_BOUND_EXCEEDED");
       break;
     case ST_INSUFFICIENT_THREAD_PRIORITY_LEVELS :
-      ACE_OS::fprintf (file, "INSUFFICIENT_THREAD_PRIORITY_LEVELS");
+      std::fprintf (file, "INSUFFICIENT_THREAD_PRIORITY_LEVELS");
       break;
     case ST_CYCLE_IN_DEPENDENCIES :
-      ACE_OS::fprintf (file, "CYCLE_IN_DEPENDENCIES");
+      std::fprintf (file, "CYCLE_IN_DEPENDENCIES");
       break;
     case UNABLE_TO_OPEN_SCHEDULE_FILE :
-      ACE_OS::fprintf (file, "UNABLE_TO_OPEN_SCHEDULE_FILE");
+      std::fprintf (file, "UNABLE_TO_OPEN_SCHEDULE_FILE");
       break;
     case UNABLE_TO_WRITE_SCHEDULE_FILE :
-      ACE_OS::fprintf (file, "UNABLE_TO_WRITE_SCHEDULE_FILE");
+      std::fprintf (file, "UNABLE_TO_WRITE_SCHEDULE_FILE");
       break;
     // End of config-only status values.
 
     default:
-      ACE_OS::fprintf (file, "UNKNOWN STATUS: %d", status);
+      std::fprintf (file, "UNKNOWN STATUS: %d", status);
   }
-}
-
-
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-// class ACE_Scheduler member functions
-///////////////////////////////////////////////////////////////////////////////
-///////////////////////////////////////////////////////////////////////////////
-
-ACE_Scheduler::ACE_Scheduler () :
-  minimum_priority_queue_ (0),  // Could initialize this to -1, but it's
-                                // unsigned and we don't really need to
-                                // distinguish between no queues and one
-                                // queue.
-  modes_ (0),
-  tasks_ (0),
-  threads_ (0),
-  mode_ (0),
-  status_ (NOT_SCHEDULED),
-  output_level_ (0)
-{
-}
-
-
-ACE_Scheduler::~ACE_Scheduler ()
-{
 }
 
 
@@ -124,7 +83,7 @@ ACE_Scheduler::get_rt_info (Object_Name name,
 
   // This makes a copy.  We can optimize this with our own string
   // class.
-  ACE_CString lookup (name);
+  ACE_CString const lookup (name);
   // Search the map for the <name>.  If found, return the RT_Info.
   RT_Info **info_array {};
   if (info_collection_.find (lookup, info_array) >= 0)
@@ -136,34 +95,34 @@ ACE_Scheduler::get_rt_info (Object_Name name,
   else
     // Otherwise, make one, bind it, and register it.
     {
-      rtinfo = new RT_Info;
+      std::unique_ptr<RT_Info> rtinfo_owner = std::make_unique<RT_Info> ();
+      rtinfo = rtinfo_owner.get ();
       rtinfo->entry_point = name;
       // Create and array (size one) of RT_Info*
-      info_array = new RT_Info*[1];
+      std::unique_ptr<RT_Info*[]> info_array_owner =
+        std::make_unique<RT_Info*[]> (1);
+      info_array = info_array_owner.get ();
       info_array[0] = rtinfo;
       // Bind the rtinfo to the name.
       if (info_collection_.bind (lookup, info_array) != 0)
         {
-          delete rtinfo;
-          delete [] info_array;
           rtinfo = nullptr;
           return FAILED; // Error!
         }
-      else
+
+      status_t const result = this->register_task (info_array, 1, handle);
+      if (result == SUCCEEDED)
         {
-          // Register the array.
-          status_t const result = this->register_task (info_array, 1, handle);
-          if (result == SUCCEEDED)
-            {
-              rtinfo->handle = handle;
-              return ST_UNKNOWN_TASK; // Didn't find it, but made one!
-            }
-          else
-            {
-              rtinfo->handle = 0;
-              return FAILED;
-            }
+          // The task registry accepted ownership; the name map indexes it.
+          rtinfo_owner.release ();
+          info_array_owner.release ();
+          rtinfo->handle = handle;
+          return ST_UNKNOWN_TASK; // Didn't find it, but made one!
         }
+
+      info_collection_.unbind (lookup);
+      rtinfo = nullptr;
+      return FAILED;
     }
 }
 
@@ -193,14 +152,14 @@ void ACE_Scheduler::export_to_file (RT_Info* info, FILE* file)
 
 void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
 {
-  (void) ACE_OS::fprintf (file,
-                          ACE_TEXT("%s\n%d\n")
-                          ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
-                          ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
-                          ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
-                          ACE_TEXT("%d\n%d\n")
-                          ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
-                          ACE_TEXT("%u\n# begin dependencies\n%d\n"),
+  (void) std::fprintf (file,
+                          "%s\n%d\n"
+                          ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n"
+                          ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n"
+                          ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n"
+                          "%d\n%d\n"
+                          ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n"
+                          "%u\n# begin dependencies\n%d\n",
                           static_cast<char const *> (info.entry_point),
                           info.handle,
                           ORBSVCS_Time::to_hrtime (info.worst_case_execution_time) / 1,
@@ -212,16 +171,16 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
                           info.threads,
                           number_of_dependencies(info));
 
-  for (int i = 0; i < number_of_dependencies(info); ++i)
+  for (int i {}; i < number_of_dependencies(info); ++i)
     {
       RT_Info tmp;
       // TODO: info.dependencies [i].rt_info >>= &tmp;
-      (void) ACE_OS::fprintf (file, "%s, %d\n",
+      (void) std::fprintf (file, "%s, %d\n",
                               static_cast<char const *> (tmp.entry_point),
                               info.dependencies[i].number_of_calls);
     }
 
-  (void) ACE_OS::fprintf (file, "# end dependencies\n%d\n%d\n\n",
+  (void) std::fprintf (file, "# end dependencies\n%d\n%d\n\n",
                           info.priority,
                           info.preemption_subpriority);
 
@@ -238,7 +197,7 @@ ACE_Scheduler::dispatch_configuration (Preemption_Priority const &p_priority,
   if (lookup_config_info (p_priority, config_info) != SUCCEEDED)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       "Config info for priority %lu could not be found\n",
+                       "Config info for priority %d could not be found\n",
                        p_priority),
                       -1);
   }

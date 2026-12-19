@@ -19,7 +19,7 @@ namespace TAO
 
     CORBA::ULong const plen = policies.length ();
 
-    for (CORBA::ULong i = 0; i < plen; ++i)
+    for (CORBA::ULong i {}; i < plen; ++i)
       {
         CORBA::Policy_var const policy = CORBA::Policy::_duplicate (policies[i]);
 
@@ -46,9 +46,9 @@ namespace TAO
             processing_mode_applied = true;
 
             // Narrow the Policy to the ProcessingModePolicy interface.
-            PortableInterceptor::ProcessingModePolicy_var pm_policy =
-                    PortableInterceptor::ProcessingModePolicy::_narrow (
-                                                 policy.in ());
+            PortableInterceptor::ProcessingModePolicy_var const pm_policy =
+              PortableInterceptor::ProcessingModePolicy::_narrow (
+                policy.in ());
 
             // Save the value of the ProcessingModePolicy in our data member.
             this->processing_mode_ = pm_policy->processing_mode ();

@@ -38,26 +38,31 @@ class TAO_Notify_Serv_Export TAO_Notify_StructuredProxyPushConsumer
 
 public:
   TAO_Notify_StructuredProxyPushConsumer ();
-  ~TAO_Notify_StructuredProxyPushConsumer () override;
 
+  ~TAO_Notify_StructuredProxyPushConsumer () override = default;
+
+  TAO_Notify_StructuredProxyPushConsumer (TAO_Notify_StructuredProxyPushConsumer const &) = delete;
+  TAO_Notify_StructuredProxyPushConsumer (TAO_Notify_StructuredProxyPushConsumer &&) = delete;
+  TAO_Notify_StructuredProxyPushConsumer &operator= (TAO_Notify_StructuredProxyPushConsumer const &) = delete;
+  TAO_Notify_StructuredProxyPushConsumer &operator= (TAO_Notify_StructuredProxyPushConsumer &&) = delete;
 
   void load_attrs (TAO_Notify::NVPList const &attrs) override;
   void validate () override;
   virtual void configure(TAO_Notify_SupplierAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
 protected:
-  // = interface methods
+  /// @name Interface methods
+  /// @{
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
   void connect_structured_push_supplier (CosNotifyComm::StructuredPushSupplier_ptr push_supplier) override;
 
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
-  void disconnect_structured_push_consumer (
-  ) override;
+  void disconnect_structured_push_consumer () override;
 
-  const char * get_proxy_type_name () const override;
-
+  char const * get_proxy_type_name () const override;
+  /// @}
 
 private:
   /// Release

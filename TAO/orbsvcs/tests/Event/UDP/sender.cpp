@@ -9,14 +9,15 @@
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
-ACE_TCHAR const *udp_mcast_address =
+static ACE_TCHAR const* udp_mcast_address =
     ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
 
-bool valuetype = false;
+static bool valuetype {};
 
-int parse_args (int argc, ACE_TCHAR *argv[]);
+static int parse_args (int argc, ACE_TCHAR *argv[]);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -148,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // receive any event from any source and send it to the "right"
       // multicast group, as defined by the address server set above:
       RtecEventChannelAdmin::ConsumerQOS sub;
-      sub.is_gateway = 1;
+      sub.is_gateway = true;
 
       sub.dependencies.length (1);
       sub.dependencies[0].event.header.type =
@@ -175,10 +176,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Wait for events, including incoming multicast data.
       // We could also use orb->run(), but that will not let us
       // terminate the application in a nice way.
-      for (int i = 0; i != 25; ++i)
+      for (int i {}; i != 25; ++i)
         {
-          CORBA::Boolean there_is_work =
-            orb->work_pending ();
+          CORBA::Boolean const there_is_work {
+            orb->work_pending ()};
           if (there_is_work)
             {
               // We use a TAO extension. The CORBA mechanism does not
@@ -245,10 +246,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int parse_args (int argc, ACE_TCHAR *argv[])
+static int parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("vm:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

@@ -4,23 +4,22 @@
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-
-void do_nothing ()
+struct Options
 {
-}
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -79,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               policies);
 
       // Creation of childPOA is over. Destroy the Policy objects.
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {
@@ -88,45 +87,49 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object =
+        orb->string_to_object (options.ior);
 
-      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server =
+        Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
       Callback_i *callback_impl {};
+      // ServantBase_var takes ownership through the servant reference count.
       ACE_NEW_THROW_EX (callback_impl,
                         Callback_i (orb.in ()),
                         CORBA::NO_MEMORY ());
 
       PortableServer::ServantBase_var owner_transfer (callback_impl);
 
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
         root_poa->activate_object (callback_impl);
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Callback_var const callback = Callback::_narrow (object_act.in ());
+      Callback_var const callback =
+        Callback::_narrow (object_act.in ());
 
       // Send the callback object to the server
       server->callback_object (callback.in ());
 
       // Call the client that will make remote calls
 
-      CORBA::Long r =
-        server->test_method (1);
+      CORBA::Long const r =
+        server->test_method (true);
 
       if (r != 0)
         {

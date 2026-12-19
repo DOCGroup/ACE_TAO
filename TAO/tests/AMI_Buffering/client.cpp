@@ -6,14 +6,16 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *server_ior = ACE_TEXT("file://server.ior");
-ACE_TCHAR const *admin_ior = ACE_TEXT("file://admin.ior");
-int iterations = 20;
-
-int run_message_count_test = 0;
-int run_timeout_test = 0;
-int run_timeout_reactive_test = 0;
-int run_buffer_size_test = 0;
+struct Options
+{
+  ACE_TCHAR const *server_ior {ACE_TEXT ("file://server.ior")};
+  ACE_TCHAR const *admin_ior {ACE_TEXT ("file://admin.ior")};
+  int iterations {20};
+  bool run_message_count_test {};
+  bool run_timeout_test {};
+  bool run_timeout_reactive_test {};
+  bool run_buffer_size_test {};
+};
 
 constexpr int PAYLOAD_LENGTH = 1024;
 constexpr int BUFFERED_MESSAGES_COUNT = 10;
@@ -34,40 +36,40 @@ constexpr int LIVENESS_MAX_DEPTH = 256;
 constexpr double GIOP_OVERHEAD = 0.9;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:a:i:ctbr"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        server_ior = get_opts.opt_arg ();
+        options.server_ior = get_opts.opt_arg ();
         break;
 
       case 'a':
-        admin_ior = get_opts.opt_arg ();
+        options.admin_ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'c':
-        run_message_count_test = 1;
+        options.run_message_count_test = true;
         break;
 
       case 't':
-        run_timeout_test = 1;
+        options.run_timeout_test = true;
         break;
 
       case 'b':
-        run_buffer_size_test = 1;
+        options.run_buffer_size_test = true;
         break;
 
       case 'r':
-        run_timeout_reactive_test = 1;
+        options.run_timeout_reactive_test = true;
         break;
 
       case '?':
@@ -90,24 +92,28 @@ int
 run_message_count (CORBA::ORB_ptr orb,
                    PortableServer::POA_ptr root_poa,
                    Test::AMI_Buffering_ptr ami_buffering,
-                   Test::AMI_Buffering_Admin_ptr ami_buffering_admin);
+                   Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+                   Options const &options);
 int
 run_timeout (CORBA::ORB_ptr orb,
              PortableServer::POA_ptr root_poa,
              Test::AMI_Buffering_ptr ami_buffering,
-             Test::AMI_Buffering_Admin_ptr ami_buffering_admin);
+             Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+             Options const &options);
 
 int
 run_timeout_reactive (CORBA::ORB_ptr orb,
                       PortableServer::POA_ptr root_poa,
-                      Test::AMI_Buffering_ptr oneway_buffering,
-                      Test::AMI_Buffering_Admin_ptr oneway_buffering_admin);
+                      Test::AMI_Buffering_ptr ami_buffering,
+                      Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+                      Options const &options);
 
 int
 run_buffer_size (CORBA::ORB_ptr orb,
                  PortableServer::POA_ptr root_poa,
                  Test::AMI_Buffering_ptr ami_buffering,
-                 Test::AMI_Buffering_Admin_ptr ami_buffering_admin);
+                 Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+                 Options const &options);
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -115,13 +121,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int test_failed {};
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
+      CORBA::Object_var const poa_object =
         orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
@@ -131,41 +137,42 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
+      PortableServer::POAManager_var const poa_manager =
         root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      Options options;
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(server_ior);
+      CORBA::Object_var const server_object =
+        orb->string_to_object (options.server_ior);
 
-      Test::AMI_Buffering_var ami_buffering =
-        Test::AMI_Buffering::_narrow(tmp.in ());
+      Test::AMI_Buffering_var const ami_buffering =
+        Test::AMI_Buffering::_narrow (server_object.in ());
 
       if (CORBA::is_nil (ami_buffering.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::AMI_Buffering reference <%s>\n",
-                             server_ior),
+                             options.server_ior),
                             1);
         }
 
-      tmp =
-        orb->string_to_object(admin_ior);
+      CORBA::Object_var const admin_object =
+        orb->string_to_object (options.admin_ior);
 
-      Test::AMI_Buffering_Admin_var ami_buffering_admin =
-        Test::AMI_Buffering_Admin::_narrow(tmp.in ());
+      Test::AMI_Buffering_Admin_var const ami_buffering_admin =
+        Test::AMI_Buffering_Admin::_narrow (admin_object.in ());
 
       if (CORBA::is_nil (ami_buffering_admin.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil Test::AMI_Buffering_Admin reference <%s>\n",
-                             admin_ior),
+                             options.admin_ior),
                             1);
         }
 
@@ -175,7 +182,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR, "Error activating client task\n"));
         }
 
-      if (run_message_count_test)
+      if (options.run_message_count_test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Running message count flushing test\n"));
@@ -183,9 +190,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             run_message_count (orb.in (),
                                root_poa.in (),
                                ami_buffering.in (),
-                               ami_buffering_admin.in ());
+                               ami_buffering_admin.in (),
+                               options);
         }
-      else if (run_timeout_test)
+      else if (options.run_timeout_test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Running timeout flushing test\n"));
@@ -193,9 +201,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             run_timeout (orb.in (),
                          root_poa.in (),
                          ami_buffering.in (),
-                         ami_buffering_admin.in ());
+                         ami_buffering_admin.in (),
+                         options);
         }
-      else if (run_timeout_reactive_test)
+      else if (options.run_timeout_reactive_test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Running timeout (reactive) flushing test\n"));
@@ -203,9 +212,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             run_timeout_reactive (orb.in (),
                                   root_poa.in (),
                                   ami_buffering.in (),
-                                  ami_buffering_admin.in ());
+                                  ami_buffering_admin.in (),
+                                  options);
         }
-      else if (run_buffer_size_test)
+      else if (options.run_buffer_size_test)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Running buffer size flushing test\n"));
@@ -213,7 +223,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             run_buffer_size (orb.in (),
                              root_poa.in (),
                              ami_buffering.in (),
-                             ami_buffering_admin.in ());
+                             ami_buffering_admin.in (),
+                             options);
         }
       else
         {
@@ -329,23 +340,23 @@ run_liveness_test (CORBA::ORB_ptr orb,
   CORBA::ULong send_count =
     ami_buffering_admin->request_count ();
 
-  int const liveness_test_iterations = int(send_count);
+  int const liveness_test_iterations = static_cast<int> (send_count);
   ACE_DEBUG ((LM_DEBUG, " liveness_test_iterations = %d\n",
               liveness_test_iterations));
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
-    payload[j] = CORBA::Octet(j % 256);
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   int depth {};
   for (int i = 0; i != liveness_test_iterations; ++i)
     {
       ami_buffering->sendc_receive_data (reply_handler,
                                          payload);
-      send_count++;
+      ++send_count;
 
-      CORBA::ULong receive_count =
+      CORBA::ULong const receive_count =
         ami_buffering_admin->request_count ();
 
       ACE_Time_Value tv (0, 10 * 1000);
@@ -354,8 +365,8 @@ run_liveness_test (CORBA::ORB_ptr orb,
       // Once the system has sent enough messages we don't
       // expect it to fall too far behind, i.e. at least 90% of the
       // messages should be delivered....
-      CORBA::ULong expected =
-        CORBA::ULong (LIVENESS_TOLERANCE * send_count);
+      CORBA::ULong const expected =
+        static_cast<CORBA::ULong> (LIVENESS_TOLERANCE * send_count);
 
       if (receive_count < expected)
         {
@@ -384,7 +395,8 @@ int
 run_message_count (CORBA::ORB_ptr orb,
                    PortableServer::POA_ptr root_poa,
                    Test::AMI_Buffering_ptr ami_buffering,
-                   Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
+                   Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+                   Options const &options)
 {
   TAO::BufferingConstraint buffering_constraint;
   buffering_constraint.mode = TAO::BUFFER_MESSAGE_COUNT;
@@ -393,17 +405,21 @@ run_message_count (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = 0;
 
   Test::AMI_Buffering_var flusher;
-  int test_failed =
+  int const policy_setup_failed =
     configure_policies (orb, buffering_constraint,
                         ami_buffering, flusher.out ());
 
-  if (test_failed != 0)
-    return test_failed;
+  if (policy_setup_failed != 0)
+  {
+    return policy_setup_failed;
+  }
+
+  int test_failed {};
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
-    payload[j] = CORBA::Octet(j % 256);
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
@@ -412,20 +428,20 @@ run_message_count (CORBA::ORB_ptr orb,
                   1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
-  PortableServer::ObjectId_var id =
+  PortableServer::ObjectId_var const id =
     root_poa->activate_object (reply_handler_impl);
 
   CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-  Test::AMI_AMI_BufferingHandler_var reply_handler =
+  Test::AMI_AMI_BufferingHandler_var const reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong send_count {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i = 0; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
-      CORBA::ULong initial_receive_count =
+      CORBA::ULong const initial_receive_count =
         ami_buffering_admin->request_count ();
 
       if (initial_receive_count != send_count)
@@ -436,23 +452,23 @@ run_message_count (CORBA::ORB_ptr orb,
                       i, initial_receive_count, send_count));
         }
 
-      while (1)
+      while (true)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
                                              payload);
-          send_count++;
+          ++send_count;
 
-          CORBA::ULong receive_count =
+          CORBA::ULong const receive_count =
             ami_buffering_admin->request_count ();
 
           ACE_Time_Value tv (0, 10 * 1000);
           orb->run (tv);
 
-          CORBA::ULong iteration_count =
+          CORBA::ULong const iteration_count =
             send_count - initial_receive_count;
           if (receive_count != initial_receive_count)
             {
-              if (iteration_count < CORBA::ULong(BUFFERED_MESSAGES_COUNT))
+              if (iteration_count < static_cast<CORBA::ULong> (BUFFERED_MESSAGES_COUNT))
                 {
                   test_failed = 1;
                   ACE_DEBUG ((LM_DEBUG,
@@ -498,7 +514,8 @@ int
 run_timeout (CORBA::ORB_ptr orb,
              PortableServer::POA_ptr root_poa,
              Test::AMI_Buffering_ptr ami_buffering,
-             Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
+             Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+             Options const &options)
 {
   TAO::BufferingConstraint buffering_constraint;
   buffering_constraint.mode = TAO::BUFFER_TIMEOUT;
@@ -507,17 +524,21 @@ run_timeout (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = TIMEOUT_MILLISECONDS * 10000;
 
   Test::AMI_Buffering_var flusher;
-  int test_failed =
+  int const policy_setup_failed =
     configure_policies (orb, buffering_constraint,
                         ami_buffering, flusher.out ());
 
-  if (test_failed != 0)
-    return test_failed;
+  if (policy_setup_failed != 0)
+  {
+    return policy_setup_failed;
+  }
+
+  int test_failed {};
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
-    payload[j] = CORBA::Octet(j % 256);
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
@@ -526,21 +547,21 @@ run_timeout (CORBA::ORB_ptr orb,
                   1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
-  PortableServer::ObjectId_var id =
+  PortableServer::ObjectId_var const id =
     root_poa->activate_object (reply_handler_impl);
 
   CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-  Test::AMI_AMI_BufferingHandler_var reply_handler =
+  Test::AMI_AMI_BufferingHandler_var const reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong send_count {};
   int retry_attempt {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i = 0; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
-      CORBA::ULong initial_receive_count =
+      CORBA::ULong const initial_receive_count =
         ami_buffering_admin->request_count ();
 
       if (initial_receive_count != send_count)
@@ -552,13 +573,13 @@ run_timeout (CORBA::ORB_ptr orb,
         }
 
       ACE_Time_Value const start = ACE_OS::gettimeofday ();
-      while (1)
+      while (true)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
                                              payload);
           ++send_count;
 
-          CORBA::ULong receive_count =
+          CORBA::ULong const receive_count =
             ami_buffering_admin->request_count ();
 
           ACE_Time_Value tv (0, 10 * 1000);
@@ -573,7 +594,7 @@ run_timeout (CORBA::ORB_ptr orb,
                   ACE_DEBUG ((LM_DEBUG,
                               "DEBUG: Iteration %d flush before "
                               "timeout expired. "
-                              "Elapsed = %d, Timeout = %d msecs\n",
+                              "Elapsed = %Lu, Timeout = %u msecs\n",
                               i,
                               elapsed.msec (), TIMEOUT_MILLISECONDS));
                 }
@@ -585,7 +606,8 @@ run_timeout (CORBA::ORB_ptr orb,
             {
               if (retry_attempt++ < 10)
                 {
-                  ACE_DEBUG ((LM_DEBUG, "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
+                  ACE_DEBUG ((LM_DEBUG,
+                              "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
                               retry_attempt));
                   continue;
                 }
@@ -594,7 +616,7 @@ run_timeout (CORBA::ORB_ptr orb,
               ACE_DEBUG ((LM_DEBUG,
                           "DEBUG: Iteration %d no flush past "
                           "timeout threshold. "
-                          "Elapsed = %d, Timeout = %d msecs\n",
+                          "Elapsed = %Lu, Timeout = %u msecs\n",
                            i,
                           elapsed.msec (), TIMEOUT_TOLERANCE));
               break;
@@ -621,7 +643,8 @@ int
 run_timeout_reactive (CORBA::ORB_ptr orb,
                       PortableServer::POA_ptr root_poa,
                       Test::AMI_Buffering_ptr ami_buffering,
-                      Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
+                      Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+                      Options const &options)
 {
   TAO::BufferingConstraint buffering_constraint;
   buffering_constraint.mode = TAO::BUFFER_TIMEOUT;
@@ -630,17 +653,21 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = TIMEOUT_MILLISECONDS * 10000;
 
   Test::AMI_Buffering_var flusher;
-  int test_failed =
+  int const policy_setup_failed =
     configure_policies (orb, buffering_constraint,
                         ami_buffering, flusher.out ());
 
-  if (test_failed != 0)
-    return test_failed;
+  if (policy_setup_failed != 0)
+  {
+    return policy_setup_failed;
+  }
+
+  int test_failed {};
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
-    payload[j] = CORBA::Octet(j % 256);
+    payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   // ACE_NEW_RETURN allocates the servant; owner_transfer adopts its reference.
   Reply_Handler *reply_handler_impl {};
@@ -649,21 +676,21 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
                   1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
-  PortableServer::ObjectId_var id =
+  PortableServer::ObjectId_var const id =
     root_poa->activate_object (reply_handler_impl);
 
   CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-  Test::AMI_AMI_BufferingHandler_var reply_handler =
+  Test::AMI_AMI_BufferingHandler_var const reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong send_count {};
   int retry_attempt {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i = 0; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
-      CORBA::ULong initial_receive_count =
+      CORBA::ULong const initial_receive_count =
         ami_buffering_admin->request_count ();
 
       if (initial_receive_count != send_count)
@@ -678,11 +705,11 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
                                              payload);
-          send_count++;
+          ++send_count;
         }
-      while (1)
+      while (true)
         {
-          CORBA::ULong receive_count =
+          CORBA::ULong const receive_count =
             ami_buffering_admin->request_count ();
 
           ACE_Time_Value tv (0, 10 * 1000);
@@ -697,7 +724,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
                   ACE_DEBUG ((LM_DEBUG,
                               "DEBUG: Iteration %d flush before "
                               "timeout expired. "
-                              "Elapsed = %d, Timeout = %d msecs\n",
+                              "Elapsed = %Lu, Timeout = %u msecs\n",
                               i,
                               elapsed.msec (), TIMEOUT_MILLISECONDS));
                 }
@@ -709,7 +736,8 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
             {
               if (retry_attempt++ < 10)
                 {
-                  ACE_DEBUG ((LM_DEBUG, "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
+                  ACE_DEBUG ((LM_DEBUG,
+                              "DEBUG: Retry attempt %d beyond TIMEOUT_TOLERANCE.\n",
                               retry_attempt));
                   continue;
                 }
@@ -718,7 +746,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
               ACE_DEBUG ((LM_DEBUG,
                           "DEBUG: Iteration %d no flush past "
                           "timeout threshold. "
-                          "Elapsed = %d, Timeout = %d msecs\n",
+                          "Elapsed = %Lu, Timeout = %u msecs\n",
                           i,
                           elapsed.msec (), TIMEOUT_TOLERANCE));
               break;
@@ -727,7 +755,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
     }
 
 #if 0
-  int liveness_test_failed =
+  int const liveness_test_failed =
     run_liveness_test (orb,
                        reply_handler.in (),
                        ami_buffering,
@@ -745,7 +773,8 @@ int
 run_buffer_size (CORBA::ORB_ptr orb,
                  PortableServer::POA_ptr root_poa,
                  Test::AMI_Buffering_ptr ami_buffering,
-                 Test::AMI_Buffering_Admin_ptr ami_buffering_admin)
+                 Test::AMI_Buffering_Admin_ptr ami_buffering_admin,
+                 Options const &options)
 {
   TAO::BufferingConstraint buffering_constraint;
   buffering_constraint.mode = TAO::BUFFER_MESSAGE_BYTES;
@@ -754,12 +783,16 @@ run_buffer_size (CORBA::ORB_ptr orb,
   buffering_constraint.timeout = 0;
 
   Test::AMI_Buffering_var flusher;
-  int test_failed =
+  int const policy_setup_failed =
     configure_policies (orb, buffering_constraint,
                         ami_buffering, flusher.out ());
 
-  if (test_failed != 0)
-    return test_failed;
+  if (policy_setup_failed != 0)
+  {
+    return policy_setup_failed;
+  }
+
+  int test_failed {};
 
   Test::Payload payload (PAYLOAD_LENGTH);
   payload.length (PAYLOAD_LENGTH);
@@ -771,20 +804,20 @@ run_buffer_size (CORBA::ORB_ptr orb,
                   1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
-  PortableServer::ObjectId_var id =
+  PortableServer::ObjectId_var const id =
     root_poa->activate_object (reply_handler_impl);
 
   CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-  Test::AMI_AMI_BufferingHandler_var reply_handler =
+  Test::AMI_AMI_BufferingHandler_var const reply_handler =
     Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong bytes_sent {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i = 0; i != options.iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
-      CORBA::ULong initial_bytes_received =
+      CORBA::ULong const initial_bytes_received =
         ami_buffering_admin->bytes_received_count ();
 
       if (initial_bytes_received != bytes_sent)
@@ -795,19 +828,19 @@ run_buffer_size (CORBA::ORB_ptr orb,
                       i, initial_bytes_received, bytes_sent));
         }
 
-      while (1)
+      while (true)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
                                              payload);
           bytes_sent += PAYLOAD_LENGTH;
 
-          CORBA::ULong bytes_received =
+          CORBA::ULong const bytes_received =
             ami_buffering_admin->bytes_received_count ();
 
           ACE_Time_Value tv (0, 10 * 1000);
           orb->run (tv);
 
-          CORBA::ULong payload_delta =
+          CORBA::ULong const payload_delta =
             bytes_sent - initial_bytes_received;
           if (bytes_received != initial_bytes_received)
             {
@@ -816,7 +849,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
               // the ORB counts the GIOP message overhead, in this
               // test we assume the overhead to be less than 10%
 
-              if (payload_delta < CORBA::ULong (GIOP_OVERHEAD * BUFFER_SIZE))
+              if (payload_delta < static_cast<CORBA::ULong> (GIOP_OVERHEAD * BUFFER_SIZE))
                 {
                   test_failed = 1;
                   ACE_DEBUG ((LM_DEBUG,

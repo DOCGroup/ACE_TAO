@@ -35,16 +35,15 @@ extern IBM1047_ISO8859_Export ACE_CDR::WChar Wchar_from_IBM1047[257];
 class IBM1047_ISO8859_Export WIBM1047_ISO8859 : public ACE_WChar_Codeset_Translator
 {
 public:
-  /// A do nothing constructor.
-  WIBM1047_ISO8859 ();
-  /// Virtual destruction
+  WIBM1047_ISO8859 () = default;
   ~WIBM1047_ISO8859 () override;
   WIBM1047_ISO8859 (WIBM1047_ISO8859 const &) = delete;
   WIBM1047_ISO8859 (WIBM1047_ISO8859 &&) = delete;
   WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 const &) = delete;
   WIBM1047_ISO8859 &operator= (WIBM1047_ISO8859 &&) = delete;
 
-  // = Documented in $ACE_ROOT/ace/CDR_Stream.h
+  /// @name Methods documented in $ACE_ROOT/ace/CDR_Stream.h
+  /// @{
   ACE_CDR::Boolean read_wchar (ACE_InputCDR &, ACE_CDR::WChar &) override;
   ACE_CDR::Boolean read_wstring (ACE_InputCDR &, ACE_CDR::WChar *&) override;
   ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &, ACE_CDR::WChar *, ACE_CDR::ULong) override;
@@ -53,6 +52,7 @@ public:
   ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &, ACE_CDR::WChar const *, ACE_CDR::ULong) override;
   ACE_CDR::ULong ncs () override {return 0x10020417;}
   ACE_CDR::ULong tcs () override {return 0x00010001;}
+  /// @}
 };
 
 #include /**/ "ace/post.h"

@@ -8,14 +8,12 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/OS_NS_errno.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_ThreadPool_Task::TAO_Notify_ThreadPool_Task ()
-: shutdown_ (false)
-{
-}
+TAO_Notify_ThreadPool_Task::TAO_Notify_ThreadPool_Task () = default;
 
 TAO_Notify_ThreadPool_Task::~TAO_Notify_ThreadPool_Task () = default;
 
@@ -65,7 +63,7 @@ TAO_Notify_ThreadPool_Task::init (NotifyExt::ThreadPoolParams const& tp_params,
   // Guards the thread for auto-deletion; paired with close.
   // This is done in the originating thread before the spawn to
   // avoid any race conditions.
-  for ( CORBA::ULong i = 0; i < tp_params.static_threads; ++i )
+  for ( CORBA::ULong i {}; i < tp_params.static_threads; ++i )
     {
       this->_incr_refcnt();
     }
@@ -77,7 +75,7 @@ TAO_Notify_ThreadPool_Task::init (NotifyExt::ThreadPoolParams const& tp_params,
                                                  ACE_THR_PRI_OTHER_DEF) == -1)
     {
       // Undo the ref counts on error
-      for ( CORBA::ULong i = 0; i < tp_params.static_threads; ++i )
+      for ( CORBA::ULong i {}; i < tp_params.static_threads; ++i )
         {
           this->_decr_refcnt();
         }
@@ -112,7 +110,7 @@ TAO_Notify_ThreadPool_Task::execute (TAO_Notify_Method_Request& method_request)
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG, "NS_ThreadPool_Task (%P|%t) - "
-                          "failed to enqueue\n"));
+                                      "failed to enqueue\n"));
             }
         }
     }

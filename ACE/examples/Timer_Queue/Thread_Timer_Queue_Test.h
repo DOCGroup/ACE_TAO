@@ -11,6 +11,8 @@
 #define _THREAD_TIMER_QUEUE_TEST_H_
 
 #include "ace/Task.h"
+#include <atomic>
+#include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -26,7 +28,14 @@
 
 // These aliases ensure that we use the minimal amount of locking
 // necessary.
-using Upcall = ACE_Event_Handler_Handle_Timeout_Upcall;
+class Upcall : public ACE_Event_Handler_Handle_Timeout_Upcall
+{
+public:
+  int deletion (ACE_Timer_Queue &timer_queue,
+                ACE_Event_Handler *handler,
+                void const *arg);
+};
+
 using Timer_Heap = ACE_Timer_Heap_T<ACE_Event_Handler *, Upcall, ACE_Null_Mutex>;
 using Timer_Heap_Iterator = ACE_Timer_Heap_Iterator_T<ACE_Event_Handler *, Upcall, ACE_Null_Mutex>;
 using Thread_Timer_Queue = ACE_Thread_Timer_Queue_Adapter<Timer_Heap>;
@@ -104,7 +113,7 @@ class ACE_Svc_Export Thread_Timer_Queue_Test_Driver
 {
 public:
   Thread_Timer_Queue_Test_Driver ();
-  ~Thread_Timer_Queue_Test_Driver () override;
+  ~Thread_Timer_Queue_Test_Driver () override = default;
 
   int display_menu () override;
   int init () override;
@@ -126,16 +135,13 @@ private:
 class Handler : public ACE_Event_Handler
 {
 public:
-  Handler (ACE_Time_Value const &expiration_time);
-  ~Handler () override;
+  Handler (ACE_Time_Value const &expiration_time,
+           std::shared_ptr<std::atomic<long>> const &id);
+  ~Handler () override = default;
   Handler (Handler const &) = delete;
   Handler (Handler &&) = delete;
   Handler &operator= (Handler const &) = delete;
   Handler &operator= (Handler &&) = delete;
-
-  /// Store an "id" for the Handler, which is only use to print better
-  /// messages.
-  void set_id (int id);
 
   /// Call back hook.
   int handle_timeout (ACE_Time_Value const &current_time,
@@ -148,7 +154,7 @@ private:
 
   /// Store an "id" for the Handler, which is only use to print better
   /// messages.
-  int id_;
+  std::shared_ptr<std::atomic<long>> id_;
 };
 
 #endif /* _THREAD_TIMER_QUEUE_TEST_H_ */

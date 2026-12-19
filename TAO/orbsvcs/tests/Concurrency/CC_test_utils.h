@@ -16,7 +16,7 @@ class CC_TestUtils
 {
  public:
   /// Return a human-readable name for a lock mode.
-  static char *get_lock_mode_name (CosConcurrencyControl::lock_mode mode);
+  static char const *get_lock_mode_name (CosConcurrencyControl::lock_mode mode);
 
   /// Creates a lock set by means of th lock set factory in the concurrency
   /// service server.

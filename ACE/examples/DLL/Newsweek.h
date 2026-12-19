@@ -11,8 +11,8 @@
 #define NEWSWEEK_H
 
 #include "ace/os_include/os_stddef.h"
-#include "ace/OS_Memory.h"
 #include "Magazine.h"
+#include <new>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -29,7 +29,14 @@
 class Newsweek : public Magazine
 {
 public:
-  // This is the abstract class method which describes the magazine.
+  Newsweek () = default;
+
+  Newsweek (Newsweek const &) = delete;
+  Newsweek (Newsweek &&) = delete;
+  Newsweek &operator= (Newsweek const &) = delete;
+  Newsweek &operator= (Newsweek &&) = delete;
+
+  /// This is the abstract class method which describes the magazine.
   void title () override;
 
   /// Overload new and delete so the object uses the memory allocator
@@ -41,4 +48,4 @@ public:
   void operator delete (void *ptr);
 };
 
-# endif /* NEWSWEEK_H */
+#endif /* NEWSWEEK_H */

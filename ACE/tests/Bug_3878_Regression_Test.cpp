@@ -11,6 +11,7 @@
 #include "ace/Activation_Queue.h"
 #include "ace/Condition_T.h"
 #include "test_config.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)
@@ -29,7 +30,7 @@ public:
 class Worker : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  Worker (IManager *manager) : manager_(manager) { }
+  explicit Worker (IManager *manager) : manager_(manager) { }
 
   int svc () override
   {
@@ -163,7 +164,7 @@ private:
                       worker_mon,
                       this->workers_lock_,
                       -1);
-    for (int i = 0; i < POOL_SIZE; i++)
+    for (int i = 0; i < POOL_SIZE; ++i)
       {
         Worker *worker;
         ACE_NEW_RETURN (worker, Worker (this), -1);
@@ -253,7 +254,7 @@ run_main (int, ACE_TCHAR *[])
   tv.msec (100);
 
   ACE_Message_Block *mb {};
-  for (int i = 0; i < 3; i++)
+  for (int i = 0; i < 3; ++i)
     {
       ACE_NEW_RETURN
         (mb, ACE_Message_Block(sizeof(int)), -1);

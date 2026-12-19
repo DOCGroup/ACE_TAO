@@ -1,5 +1,5 @@
-//
 #include <memory>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /*static*/
@@ -46,7 +46,8 @@ TAO_Queued_Data::TAO_Queued_Data (ACE_Message_Block *mb,
 
 ACE_INLINE
 TAO_Queued_Data::TAO_Queued_Data (TAO_Queued_Data const &qd)
-  : msg_block_ (qd.msg_block_->duplicate ()),
+  : msg_block_owner_ (qd.msg_block_->duplicate ()),
+    msg_block_ (msg_block_owner_.get ()),
     missing_data_ (qd.missing_data_),
     state_ (qd.state_),
     allocator_ (qd.allocator_)
@@ -110,7 +111,16 @@ TAO_Queued_Data::msg_block () const
 ACE_INLINE void
 TAO_Queued_Data::msg_block (ACE_Message_Block *mb)
 {
-  this->msg_block_ = mb;
+  if (mb == nullptr)
+    {
+      this->msg_block_owner_.release ();
+      this->msg_block_ = nullptr;
+    }
+  else if (mb != this->msg_block_ || !this->msg_block_owner_)
+    {
+      this->msg_block_owner_.reset (mb);
+      this->msg_block_ = mb;
+    }
 }
 
 ACE_INLINE void

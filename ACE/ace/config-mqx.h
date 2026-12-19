@@ -58,7 +58,7 @@ extern "C" {
 #define ACE_PAGE_SIZE 4096
 #define ACE_SOCKET_LEN uint16_t
 #define ACE_SOCKOPT_LEN socklen_t
-typedef int SOCKET;
+using SOCKET = int;
 
 #define ACE_UNUSED_ARG(X)
 
@@ -130,8 +130,8 @@ typedef int SOCKET;
 #define ACE_DEFAULT_SEM_KEY { 1234 }
 // MQX POSIX has this, but it doesn't appear to work
 #define ACE_LACKS_SETINHERITSCHED
-typedef pthread_mutex_t ACE_mutex_t;
-typedef pthread_mutexattr_t ACE_mutexattr_t;
+using ACE_mutex_t = pthread_mutex_t;
+using ACE_mutexattr_t = pthread_mutexattr_t;
 
 #if !defined(ACE_MQX_DLIB_FULL)
 #define ACE_LACKS_FGETWC
@@ -427,7 +427,7 @@ inline int puts(char const* str) {
 #define FD_ZERO RTCS_FD_ZERO
 #define FD_ISSET RTCS_FD_ISSET
 #define NFDBITS (sizeof (fd_mask) * 8)
-typedef long fd_mask;
+using fd_mask = long;
 struct fd_set: public rtcs_fd_set {
   fd_set()
    : fds_bits(fd_array) {
@@ -471,12 +471,12 @@ struct stat
   long st_nlink;
 };
 
-typedef unsigned int uid_t;
-typedef unsigned int gid_t;
-typedef long off_t;
-typedef long loff_t;
-typedef unsigned int mode_t;
-typedef struct timespec timespec_t;
+using uid_t = unsigned int;
+using gid_t = unsigned int;
+using off_t = long;
+using loff_t = long;
+using mode_t = unsigned int;
+using timespec_t = struct timespec;
 
 struct timeval
 {

@@ -12,6 +12,7 @@
 #include "ace/Service_Types.h"
 #include "ace/Thread_Manager.h"
 #include "ace/WFMO_Reactor.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -33,8 +34,8 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   if (this->open (cre_s, con_s, rec_s) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>\n")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>\n")));
     }
 }
 
@@ -53,7 +54,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
  bool reuse_addr,
  int flags,
  int perms,
- ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+ ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
  int &found)
 {
   ACE_UNUSED_ARG (remote_addr);
@@ -147,7 +148,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
  bool reuse_addr,
  int flags,
  int perms,
- ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+ ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
  int &found)
 {
   REFCOUNTED_HASH_RECYCLABLE_ADDRESS search_addr (remote_addr);
@@ -161,44 +162,44 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       sh = entry->int_id_.first;
 
       // Is the connection clean?
-    int const state_result =
-      ACE::handle_ready (sh->peer ().get_handle (),
-                         &ACE_Time_Value::zero,
-                         true, // read ready
-                         false, // write ready
-                         true);// exception ready
+      int const state_result =
+        ACE::handle_ready (sh->peer ().get_handle (),
+                           &ACE_Time_Value::zero,
+                           true, // read ready
+                           false, // write ready
+                           true);// exception ready
 
-    if (state_result == 1)
-    {
-      if (sh->close () == -1)
+      if (state_result == 1)
         {
-          return -1;
+          if (sh->close () == -1)
+            {
+              return -1;
+            }
+
+          sh = nullptr;
+
+          // Cycle it once again..
         }
-
-      sh = nullptr;
-
-      // Cycle it once again..
-    }
-    else if ((state_result == -1) && (errno == ETIME))
-    {
-      // Found!!!
-      // Set the flag
-      found = 1;
+      else if ((state_result == -1) && (errno == ETIME))
+        {
+          // Found!!!
+          // Set the flag
+          found = 1;
 
           // Tell the <svc_handler> that it should prepare itself for
           // being recycled.
-      if (this->prepare_for_recycling (sh) == -1)
+          if (this->prepare_for_recycling (sh) == -1)
+            {
+              return -1;
+            }
+
+          return 0;
+        }
+      else
         {
           return -1;
         }
-
-      return 0;
     }
-    else
-    {
-      return -1;
-    }
-  }
 
   // Not found...
 
@@ -491,7 +492,7 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
 
 template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class ATTRIBUTES, class MUTEX> int
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::find (ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR> &search_addr,
-                                              ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry)
+                                              ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry)
 {
   using CONNECTION_CACHE_BUCKET_ITERATOR =
     ACE_Hash_Map_Bucket_Iterator<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
@@ -578,10 +579,10 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           // assign next iter
           iter  = next_iter;
         }
-     else
-       {
-         ++iter;
-       }
+      else
+        {
+          ++iter;
+        }
     }
 }
 
@@ -612,7 +613,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
  int flags,
  int perms,
  ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
- std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+ std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
  int &found)
 {
   REFCOUNTED_HASH_RECYCLABLE_ADDRESS search_addr (remote_addr);
@@ -638,7 +639,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
           // close the svc_handler down.
           if (sh->close () == -1)
             {
-              ACE_ASSERT (0);
+              ACE_ASSERT (false);
               return -1;
             }
           sh = nullptr;
@@ -654,7 +655,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
           // being recycled.
           if (this->prepare_for_recycling (sh) == -1)
             {
-              ACE_ASSERT (0);
+              ACE_ASSERT (false);
               return -1;
             }
 
@@ -662,7 +663,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
         }
       else  // some other return value or error...
         {
-          ACE_ASSERT (0); // just to see it coming
+          ACE_ASSERT (false); // just to see it coming
 
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t)ACE_Bounded_Cached_Connect_Strategy<>::")
@@ -690,8 +691,10 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
 
       // Check limit again.
       if (this->connection_cache_.current_size () >= this->max_size_)
-        // still too much!
-        return -1;
+        {
+          // still too much!
+          return -1;
+        }
 
       // OK, we have room now...
     }

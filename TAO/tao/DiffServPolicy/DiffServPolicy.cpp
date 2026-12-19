@@ -26,9 +26,8 @@ TAO_DiffServPolicy_Initializer::init (int, ACE_TCHAR* [])
 
   try
     {
-      PortableInterceptor::ORBInitializer_ptr temp_orb_initializer =
-        PortableInterceptor::ORBInitializer::_nil ();
-      /// Register the EndpointPolicy ORBInitializer.
+      PortableInterceptor::ORBInitializer_ptr temp_orb_initializer {};
+      // Register the DiffServ ORB initializer.
       ACE_NEW_THROW_EX (temp_orb_initializer,
                         TAO_DiffServPolicy_ORBInitializer,
                         CORBA::NO_MEMORY (

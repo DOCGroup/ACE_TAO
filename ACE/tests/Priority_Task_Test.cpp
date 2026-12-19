@@ -81,16 +81,18 @@ Priority_Task::open (void *arg)
       // let the superuser run an interesting test, but for other
       // users use the minimum ACE_SCHED_OTHER thread priority.
 
-      long const fallback_priority = ACE_Sched_Params::priority_min (ACE_SCHED_OTHER, ACE_SCOPE_THREAD);
+      long const fallback_priority =
+        ACE_Sched_Params::priority_min (ACE_SCHED_OTHER,
+                                        ACE_SCOPE_THREAD);
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) task activation at priority %d with ")
-                  ACE_TEXT ("flags 0x%X failed; retry at priority %d with ")
-                  ACE_TEXT ("flags 0x%X (errno is %d%p)\n"),
+                  ACE_TEXT ("flags %Q failed; retry at priority %Ld with ")
+                  ACE_TEXT ("flags %Q (errno is %d%p)\n"),
                   this->priority_,
-                  flags,
+                  static_cast<ACE_UINT64> (flags),
                   fallback_priority,
-                  THR_NEW_LWP,
+                  static_cast<ACE_UINT64> (THR_NEW_LWP),
                   ACE_ERRNO_GET,
                   ACE_TEXT ("")));
 
@@ -169,9 +171,11 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Priority_Task_Test"));
 
   if (argc <= 1)
-    // Disable LM_DEBUG messages.
-    ACE_Log_Msg::instance ()->priority_mask
-      (ACE_Log_Msg::instance ()->priority_mask () &~ LM_DEBUG);
+    {
+      // Disable LM_DEBUG messages.
+      ACE_Log_Msg::instance ()->priority_mask
+        (ACE_Log_Msg::instance ()->priority_mask () &~ LM_DEBUG);
+    }
   else if (argc == 2)
     {
       if (ACE_OS::strcmp (argv[1],
@@ -205,11 +209,13 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_Sched_Priority_Iterator priority (ACE_SCHED_FIFO,
                                         ACE_SCOPE_THREAD);
 
-  for (i = 0; i < ACE_MAX_ITERATIONS; i++)
+  for (i = 0; i < ACE_MAX_ITERATIONS; ++i)
     {
       int p = priority.priority ();
       if (tasks[i].open ((void *) &p) == -1)
+      {
         break; // Out of enclosing loop.
+      }
 
       // If there are more priorities get the next one...
       if (priority.more ())
@@ -225,12 +231,14 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Wait for all tasks to exit.
   ACE_Thread_Manager::instance ()->wait ();
 
-  for (i = 0; i < ACE_MAX_ITERATIONS; i++)
-    if (!tasks[i].succeeded ())
-      {
-        ++status;
-        break;
-      }
+  for (i = 0; i < ACE_MAX_ITERATIONS; ++i)
+    {
+      if (!tasks[i].succeeded ())
+        {
+          ++status;
+          break;
+        }
+    }
 
 #else
   ACE_ERROR ((LM_DEBUG,

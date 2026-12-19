@@ -4,13 +4,12 @@
 ///
 /// @author Don Hinton <dhinton@dresystems.com>
 
-#include "test_config.h"
 #include "ace/Get_Opt.h"
+#include "test_config.h"
 #include "ace/ARGV.h"
 #include "ace/SString.h"
-#include "ace/OS_NS_stdlib.h"
-#include "test_config.h"
 
+#include <string>
 
 /*
  * This is the heart of the test. It sets up the optstring, instantiates
@@ -38,8 +37,8 @@ parse_args (int test_number,
   if (skip_argv > 0)
     {
       test = ACE_TEXT ("Test_");
-      ACE_TCHAR s[20];
-      test += ACE_OS::itoa (test_number, s, 10);
+      std::string const test_number_string = std::to_string (test_number);
+      test += ACE_TEXT_CHAR_TO_TCHAR (test_number_string.c_str ());
       test += ACE_TEXT (" ");
     }
 
@@ -217,16 +216,18 @@ parse_args (int test_number,
 
   // Print out the rest of the arguments left in the command line (if any).
   int index = 0;
-  for (index = get_opt.opt_ind (); index < args.argc (); index++)
+  for (index = get_opt.opt_ind (); index < args.argc (); ++index)
     {
       ACE_DEBUG ((LM_INFO, "   Found non-option argument \"%s\"\n",
                   args.argv ()[index]));
     }
 
   // Now print them all so we can examine the permuted cmd line.
-  for (index = 0; index < args.argc (); index++)
-    ACE_DEBUG ((LM_INFO, "   argv[%u] \"%s\"\n",
-                index, args.argv ()[index]));
+  for (index = 0; index < args.argc (); ++index)
+    {
+      ACE_DEBUG ((LM_INFO, "   argv[%d] \"%s\"\n",
+                  index, args.argv ()[index]));
+    }
   return 0;
 }
 
