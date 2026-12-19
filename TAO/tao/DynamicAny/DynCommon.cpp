@@ -834,8 +834,7 @@ TAO_DynCommon::insert_abstract (CORBA::AbstractBase_ptr value)
       else if (!CORBA::is_nil (value))
         {
           char const *value_id = value->_interface_repository_id ();
-          int cmp =
-            std::strcmp (value_id, "IDL:omg.org/CORBA/AbstractBase:1.0");
+          int const cmp = std::strcmp (value_id, "IDL:omg.org/CORBA/AbstractBase:1.0");
 
           if (cmp != 0)
             {

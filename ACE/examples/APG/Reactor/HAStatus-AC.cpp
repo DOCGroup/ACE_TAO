@@ -70,8 +70,7 @@ ClientService::handle_input (ACE_HANDLE)
     send_cnt = 0;
   }
   ACE_Message_Block *mb = nullptr;
-  size_t remaining =
-    static_cast<size_t> ((recv_cnt - send_cnt));
+  size_t const remaining = static_cast<size_t> ((recv_cnt - send_cnt));
   ACE_NEW_RETURN (mb, ACE_Message_Block (remaining), -1);
   mb->copy (&buffer[send_cnt], remaining);
   int const output_off = this->msg_queue ()->is_empty ();
@@ -101,8 +100,7 @@ ClientService::handle_output (ACE_HANDLE)
   ACE_Time_Value nowait (ACE_OS::gettimeofday ());
   while (-1 != this->getq (mb, &nowait))
     {
-      ssize_t send_cnt =
-        this->peer ().send (mb->rd_ptr (), mb->length ());
+      ssize_t const send_cnt = this->peer ().send (mb->rd_ptr (), mb->length ());
       if (send_cnt == -1)
         {
           ACE_ERROR ((LM_ERROR,

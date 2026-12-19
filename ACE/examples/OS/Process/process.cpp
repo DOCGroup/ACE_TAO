@@ -302,7 +302,7 @@ win32_test_ls ()
 
   ACE_TCHAR cmd_line[8] {};
   ACE_OS::strncpy (cmd_line, ACE_TEXT ("-a"), sizeof (cmd_line));
-  BOOL fork_result =
+  BOOL const fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("c:\\Utils\\bin\\ls.exe"),
                             cmd_line,
                             nullptr, // No process attributes.
@@ -417,7 +417,7 @@ win32_spawn_environment_process ()
 
   ACE_TCHAR cmd_line[16] {};
   ACE_OS::strncpy (cmd_line, ACE_TEXT ("process -g"), sizeof (cmd_line));
-  BOOL fork_result =
+  BOOL const fork_result =
     ACE_TEXT_CreateProcess (ACE_TEXT ("d:\\harrison\\ACE_wrappers\\examples\\OS\\Process\\process.exe"),
                             cmd_line,
                             nullptr, // No process attributes.

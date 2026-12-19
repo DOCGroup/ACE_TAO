@@ -196,7 +196,7 @@ Peer_Router<PH, PK>::send_peers (ACE_Message_Block *mb)
   ACE_Map_Iterator<PK, PH *, ACE_RW_Mutex> map_iter = this->peer_map_;
   int bytes {};
   int iterations {};
-  ACE_Message_Block *data_block = mb->cont ();
+  ACE_Message_Block * const data_block = mb->cont ();
   for (ACE_Map_Entry<PK, PH *> *ss = 0;
        map_iter.next (ss) != 0;
        map_iter.advance ())
@@ -228,7 +228,7 @@ Peer_Router<PH, PK>::fini ()
 template <class PH, class PK> int
 Peer_Router<PH, PK>::control (ACE_Message_Block *mb)
 {
-  ACE_IO_Cntl_Msg *ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
+  ACE_IO_Cntl_Msg * const ioc = reinterpret_cast<ACE_IO_Cntl_Msg *> (mb->rd_ptr ());
   ACE_IO_Cntl_Msg::ACE_IO_Cntl_Cmds command;
 
   switch (command = ioc->cmd ())

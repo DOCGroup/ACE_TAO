@@ -486,8 +486,7 @@ TAO_UIOP_Acceptor::parse_options (char const *str)
         }
       else if (end != ACE_CString::npos)
         {
-          ACE_CString opt =
-            options.substring (begin, end - begin);
+          ACE_CString const opt = options.substring (begin, end - begin);
 
           ACE_CString::size_type const slot = opt.find ("=");
 

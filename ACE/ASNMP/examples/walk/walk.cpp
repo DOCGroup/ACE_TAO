@@ -236,7 +236,7 @@ int walkapp::run ()
        " WALK SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
    int rc {};
-   char const *name = address_.resolve_hostname(rc);
+   char const * const name = address_.resolve_hostname(rc);
 
   cout << "Device: " << address_ << " ";
 

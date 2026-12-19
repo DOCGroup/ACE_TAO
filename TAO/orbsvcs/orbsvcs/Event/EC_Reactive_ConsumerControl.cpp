@@ -100,7 +100,7 @@ TAO_EC_Reactive_ConsumerControl::activate ()
         CORBA::PolicyCurrent::_narrow (tmp.in ());
 
       // Timeout for polling state (default = 10 msec)
-      TimeBase::TimeT timeout = timeout_.usec() * 10;
+      TimeBase::TimeT const timeout = timeout_.usec() * 10;
       CORBA::Any any;
       any <<= timeout;
 

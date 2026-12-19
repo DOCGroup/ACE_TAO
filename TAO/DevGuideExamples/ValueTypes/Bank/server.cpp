@@ -66,7 +66,7 @@ class PersonFactory
 {
   Person *create (char const *name) override
   {
-    Person_i* p = new Person_i;
+    Person_i* const p = new Person_i;
     p->name (name);
     return p;
   }

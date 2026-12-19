@@ -371,7 +371,7 @@ TAO_IIOP_Transport::get_listen_point (
   // Get the array of endpoints serviced by TAO_IIOP_Acceptor
   ACE_INET_Addr const *endpoint_addr =
     iiop_acceptor->endpoints ();
-  size_t count = iiop_acceptor->endpoint_count ();
+  size_t const count = iiop_acceptor->endpoint_count ();
 
 #if defined (TAO_USE_BROKEN_BIDIR)
 

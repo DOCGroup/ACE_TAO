@@ -74,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Initialise the Country Impl
       Country_i country (orb.in ());
-      Country_var typed_consumer = country._this();
+      Country_var const typed_consumer = country._this();
 
       // Connect to the typed channel
       CosTypedEventChannelAdmin::TypedConsumerAdmin_var typed_consumer_admin =

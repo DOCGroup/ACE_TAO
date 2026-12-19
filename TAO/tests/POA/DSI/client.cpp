@@ -63,8 +63,7 @@ int
 read_IOR_from_file ()
 {
   // Open the file for reading.
-  ACE_HANDLE f_handle =
-    ACE_OS::open (IOR_file, 0);
+  ACE_HANDLE const f_handle = ACE_OS::open (IOR_file, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
     {
@@ -110,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (IOR == 0)
         {
-          int result = read_IOR_from_file ();
+          int const result = read_IOR_from_file ();
           if (result != 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,

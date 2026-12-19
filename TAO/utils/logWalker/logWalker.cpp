@@ -34,7 +34,7 @@ parse_filename (Session &session, char * buffer)
     {
       ACE_Tokenizer_T<char> tokens(buffer);
       tokens.delimiter_replace('=', 0);
-      char *alias = tokens.next();
+      char * const alias = tokens.next();
       ACE_TString filename = ACE_TEXT_CHAR_TO_TCHAR(tokens.next());
       log.process_file (filename.c_str(), alias);
     }

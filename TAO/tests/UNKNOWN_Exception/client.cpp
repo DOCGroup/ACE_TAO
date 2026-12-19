@@ -55,11 +55,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      test_factory_var test_factory =
-        test_factory::_narrow (object.in ());
+      test_factory_var const test_factory = test_factory::_narrow (object.in ());
 
-      test_var test =
-        test_factory->create_test ();
+      test_var const test = test_factory->create_test ();
 
       test->normal_method ();
 

@@ -104,7 +104,7 @@ Checkpoint_Client_i::~Checkpoint_Client_i ()
 // A random number in the range of min to max.
 CORBA::Float random_number (double min, double max)
 {
-  double range = max - min;
+  double const range = max - min;
   return static_cast<CORBA::Float> ((min + (range * ACE_OS::rand () / (RAND_MAX + 1.0))));
 }
 

@@ -189,7 +189,7 @@ run_main (int, ACE_TCHAR *[])
         ACE_DEBUG((LM_DEBUG,
             ACE_TEXT("%I(%t) Scheduling timer...\n")));
 
-        long lTimerHandle =
+        long const lTimerHandle =
             TimerWheelThreadAdapter.schedule(p_TestEventHandler,
                 reinterpret_cast<void *> (1),
                 ACE_OS::gettimeofday() + ACE_Time_Value(1, 0));
@@ -216,7 +216,7 @@ run_main (int, ACE_TCHAR *[])
         ACE_DEBUG((LM_DEBUG,
                    ACE_TEXT("%I(%t) Scheduling timer...\n")));
 
-        long lTimerHandle =
+        long const lTimerHandle =
             TimerWheelThreadAdapter.schedule
                 (p_TestEventHandler,
                  reinterpret_cast<void *> (1),

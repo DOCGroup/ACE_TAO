@@ -25,7 +25,7 @@ ACE_Condition_Thread_Mutex Cond_Signal_Test::notempty (Cond_Signal_Test::mutex);
 int
 Cond_Signal_Test::svc ()
 {
-  int ni = this->thr_id ();
+  int const ni = this->thr_id ();
   synch_count = 2;
 
   // This is a horrible hack and only works for Solaris threads.  This

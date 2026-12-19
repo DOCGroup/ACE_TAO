@@ -118,7 +118,7 @@ Thread_Pool::svc ()
           break;
         }
 
-      size_t length = mb->length ();
+      size_t const length = mb->length ();
 
       if (length > 0)
         {

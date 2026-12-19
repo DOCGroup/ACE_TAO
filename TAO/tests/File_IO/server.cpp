@@ -65,9 +65,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_HANDLE handle = ACE_OS::open ("big.txt",
-                                    O_RDWR | O_CREAT,
-                                    ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const handle = ACE_OS::open ("big.txt", O_RDWR | O_CREAT, ACE_DEFAULT_FILE_PERMS);
 
   ACE_OS::lseek (handle, 1024*1024*10, SEEK_SET);
   ACE_OS::write (handle, "", 1);
@@ -78,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
       {
         return result;

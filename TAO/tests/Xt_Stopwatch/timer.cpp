@@ -58,7 +58,7 @@ Timer_imp::tick_callback (XtPointer client_data,
                           XtIntervalId * )
 {
   // Get the object pointer and call the corresponding tick function
-  Timer_imp *obj = static_cast<Timer_imp *> (client_data);
+  Timer_imp * const obj = static_cast<Timer_imp *> (client_data);
   obj->tick ();
 }
 

@@ -68,7 +68,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  int priority =
+  int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO) +
      ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
   this->dispatching_threads_priority_ =
@@ -120,7 +120,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               ACE_TCHAR* arg = ACE_OS::strtok_r (nullptr, ACE_TEXT(":"), &aux);
               if (arg)
                 {
-                  long prio = ACE_OS::strtol (arg, nullptr, 0);
+                  long const prio = ACE_OS::strtol (arg, nullptr, 0);
 
                   this->dispatching_threads_priority_ = prio;
                 }

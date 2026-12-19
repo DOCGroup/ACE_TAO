@@ -38,8 +38,7 @@ Servant_Locator::preinvoke (const PortableServer::ObjectId &oid,
     }
 
   // Combined IOR stuff
-  Simple_Server_var server =
-    Simple_Server::_narrow (this->objref_.in ());
+  Simple_Server_var const server = Simple_Server::_narrow (this->objref_.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               "Got the narrowed secondary server too...\n"));

@@ -320,7 +320,7 @@ run_main (int, ACE_TCHAR *[])
     }
 #endif /* ACE_HAS_VXTHREADS */
 
-  int grp_id = thr_mgr->spawn_n
+  int const grp_id = thr_mgr->spawn_n
                  (
                   n_threads,
                   worker,

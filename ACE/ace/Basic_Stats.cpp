@@ -54,7 +54,7 @@ ACE_Basic_Stats::dump_results (
       return;
     }
 
-  ACE_UINT64 avg = this->sum_ / this->samples_count_;
+  ACE_UINT64 const avg = this->sum_ / this->samples_count_;
 
   ACE_UINT64 const l_min = this->min_ / sf;
   ACE_UINT64 const l_max = this->max_ / sf;

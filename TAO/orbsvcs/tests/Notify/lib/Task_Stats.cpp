@@ -135,7 +135,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
 
       for (i = 0; i != this->samples_count_; ++i)
         {
-          ACE_UINT32 val_1 = Task_Stats::diff_usec (base_time_, time_inv_[i]);
+          ACE_UINT32 const val_1 = Task_Stats::diff_usec (base_time_, time_inv_[i]);
 
           ACE_OS::fprintf (output_file, "%u \t %u\n",val_1,
                            ACE_CU64_TO_CU32 (time_exec_[i]));

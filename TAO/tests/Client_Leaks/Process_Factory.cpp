@@ -53,8 +53,7 @@ Process_Factory::create_new_process ()
   options.command_line (argv);
 
   ACE_Process child_process;
-  pid_t pid =
-    child_process.spawn (options);
+  pid_t const pid = child_process.spawn (options);
 
   if (pid == -1)
     {

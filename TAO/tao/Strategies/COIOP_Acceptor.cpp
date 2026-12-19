@@ -294,7 +294,7 @@ TAO_COIOP_Acceptor::parse_options (char const *str)
 
   ACE_CString const options (str);
 
-  size_t len = options.length ();
+  size_t const len = options.length ();
 
   char const option_delimiter = '&';
 

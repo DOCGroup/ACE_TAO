@@ -62,9 +62,7 @@ namespace ACE
 
     ACE_CString const URL_Base::empty_;
 
-    URL_Base::URL_Base ()
-      {
-      }
+    URL_Base::URL_Base () = default;
 
     URL_Base::~URL_Base () = default;
 
@@ -234,8 +232,7 @@ namespace ACE
 
     URL_Base::TURLFactoryMap* URL_Base::factories_ = 0;
 
-    URL_Base::Factory::Factory ()
-      {}
+    URL_Base::Factory::Factory () = default;
 
     URL_Base::Factory::~Factory () = default;
 

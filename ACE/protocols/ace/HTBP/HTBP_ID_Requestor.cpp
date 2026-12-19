@@ -34,7 +34,7 @@ ACE::HTBP::ID_Requestor::connect_to_server (ACE_SOCK_Stream *cli_stream)
 {
   if (port_ == 0 || host_.length() == 0)
     {
-      int host_start = url_.find (ACE_TEXT("http://")) + 7;
+      int const host_start = url_.find (ACE_TEXT("http://")) + 7;
       int port_sep = 0;
       int sep = 0;
       if (host_start == -1)
@@ -88,7 +88,7 @@ ACE::HTBP::ID_Requestor::send_request (ACE_SOCK_Stream *cli_stream)
   std::unique_ptr<char[]> guard (buffer);
   ACE_OS::sprintf (buffer,"GET %s HTTP/1.0\n\n",
                    ACE_TEXT_ALWAYS_CHAR(url_.c_str()));
-  int result = cli_stream->send_n (buffer,ACE_OS::strlen(buffer));
+  int const result = cli_stream->send_n (buffer,ACE_OS::strlen(buffer));
   if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

@@ -267,7 +267,7 @@ csdb_generator::init_output (char const *srcfile)
     {
       ACE_OS::strcpy (tempfilename_, "csdbXXXXXX");
     }
-  ACE_HANDLE fd = ACE_OS::mkstemp (tempfilename_);
+  ACE_HANDLE const fd = ACE_OS::mkstemp (tempfilename_);
   if (fd == ACE_INVALID_HANDLE)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

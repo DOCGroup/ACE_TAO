@@ -78,7 +78,7 @@ CC_LockSet::lock (CosConcurrencyControl::lock_mode mode)
 {
   ORBSVCS_DEBUG ((LM_DEBUG, "CC_LockSet::lock\n"));
 
-  CC_LockModeEnum lm = lmconvert (mode);
+  CC_LockModeEnum const lm = lmconvert (mode);
 
   // Check to see if the requested mode is compatible with the modes
   // held so far. If not put the request on hold.
@@ -97,7 +97,7 @@ CC_LockSet::lock (CosConcurrencyControl::lock_mode mode)
 CORBA::Boolean
 CC_LockSet::try_lock (CosConcurrencyControl::lock_mode mode)
 {
-  CC_LockModeEnum lm = lmconvert (mode);
+  CC_LockModeEnum const lm = lmconvert (mode);
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_LockSet::try_lock\n"));
@@ -139,7 +139,7 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_LockSet::unlock\n"));
 
-  CC_LockModeEnum lm = lmconvert (mode);
+  CC_LockModeEnum const lm = lmconvert (mode);
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mlock_);
 
@@ -186,8 +186,8 @@ CC_LockSet::change_mode (CosConcurrencyControl::lock_mode held_mode,
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_LockSet::change_mode\n"));
-  CC_LockModeEnum lm_held = lmconvert (held_mode);
-  CC_LockModeEnum lm_new = lmconvert (new_mode);
+  CC_LockModeEnum const lm_held = lmconvert (held_mode);
+  CC_LockModeEnum const lm_new = lmconvert (new_mode);
 
   if (this->lock_held (lm_held) == 0) // This lock is not held
     throw CosConcurrencyControl::LockNotHeld();

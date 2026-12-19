@@ -5,9 +5,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i ()
-{
-}
+TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i () = default;
 
 TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (
   CosNotifyChannelAdmin::EventChannelFactory_ptr event_channel_factory)

@@ -307,7 +307,7 @@ Ping_Send_Callback::handle_timeout (void *)
       return 0;
     }
 
-  ACE_hrtime_t stamp = ACE_OS::gethrtime ();
+  ACE_hrtime_t const stamp = ACE_OS::gethrtime ();
   std::memcpy (this->frame_.rd_ptr (), std::addressof (stamp), sizeof(stamp));
 
   int const result = this->protocol_object_->send_frame (std::addressof (this->frame_));

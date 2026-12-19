@@ -249,7 +249,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       barrier = std::make_unique<ACE_Barrier> (n_threads);
 
-      ACE_Thread_Manager *thr_mgr = ACE_Thread_Manager::instance ();
+      ACE_Thread_Manager * const thr_mgr = ACE_Thread_Manager::instance ();
 
       for (int i = 0; i < n_threads; ++i)
         {

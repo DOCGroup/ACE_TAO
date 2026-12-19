@@ -71,7 +71,7 @@ TAO_CSD_POA::new_POA (String const &name,
                              object_adapter),
                     CORBA::NO_MEMORY ());
 
-  TAO_CSD_Strategy_Repository *repo =
+  TAO_CSD_Strategy_Repository * const repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance ("TAO_CSD_Strategy_Repository");
 
   if (repo)

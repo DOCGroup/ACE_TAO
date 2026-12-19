@@ -46,8 +46,8 @@ TAO::CSD::TP_Queue::accept_visitor(TP_Queue_Visitor& visitor)
 
   while (cur != nullptr)
     {
-      TP_Request *prev = cur->prev_;
-      TP_Request *next = cur->next_;
+      TP_Request * const prev = cur->prev_;
+      TP_Request * const next = cur->next_;
 
       // Pass the current request to the visitor.  Also pass-in a reference
       // to the remove_from_queue flag.  The visitor may decide that it

@@ -85,7 +85,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Test object.
       object = orb->string_to_object (ior);
-      Test_var server = Test::_narrow (object.in ());
+      Test_var const server = Test::_narrow (object.in ());
       if (check_for_nil (server.in (), "server") == -1)
       {
         return -1;

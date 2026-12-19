@@ -98,7 +98,3 @@ PMC_All::process ()
               "remote users logged on\n"));
   PM_Client::process ();
 }
-
-PMC_All::PMC_All ()
-{
-}
