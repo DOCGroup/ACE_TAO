@@ -14,9 +14,8 @@ public:
   void log (ACE_Log_Record &log_record) override
     {
       cerr << "Log Message Received:" << endl;
-      unsigned long msg_severity = log_record.type ();
-      ACE_Log_Priority prio =
-        static_cast<ACE_Log_Priority> (msg_severity);
+      unsigned long const msg_severity = log_record.type ();
+      ACE_Log_Priority const prio = static_cast<ACE_Log_Priority> (msg_severity);
       ACE_TCHAR const *prio_name =
         ACE_Log_Record::priority_name (prio);
       cerr << "\tType:        "

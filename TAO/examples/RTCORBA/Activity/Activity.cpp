@@ -183,7 +183,7 @@ void
 Activity::activate_schedule ()
 {
   TASK_LIST list;
-  int count = builder_->task_list (list);
+  int const count = builder_->task_list (list);
 
   if (TAO_debug_level > 0)
     {

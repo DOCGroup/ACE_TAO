@@ -109,7 +109,7 @@ static const ExpectedValues DEFAULTS(0, 0, 0);
 void
 print_results (int how, ExpectedValues expected, ExpectedValues actuals)
 {
-  char const* op =
+  char const* const op =
     (how == ThreadFlagsTest::INIT) ? "INIT" :
     (how == ThreadFlagsTest::ASSIGN) ? "ASSIGN" :
     (how == ThreadFlagsTest::BOTH) ? "BOTH" :

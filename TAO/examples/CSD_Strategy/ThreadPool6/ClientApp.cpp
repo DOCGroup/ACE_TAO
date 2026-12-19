@@ -40,7 +40,7 @@ ClientApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  Foo_var foo = Foo::_narrow(obj.in());
+  Foo_var const foo = Foo::_narrow(obj.in());
 
   if (CORBA::is_nil (foo.in ()))
     {

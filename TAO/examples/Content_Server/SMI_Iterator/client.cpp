@@ -89,8 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   metadata->modification_date.in (),
                   metadata->content_type.in ()));
 
-      int result = ::retrieve_data (metadata->content_type.in (),
-                                    contents.in ());
+      int const result = ::retrieve_data (metadata->content_type.in (), contents.in ());
 
       if (result != 0)
       {

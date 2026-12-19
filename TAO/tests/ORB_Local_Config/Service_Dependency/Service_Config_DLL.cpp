@@ -6,7 +6,7 @@
 static ACE_THR_FUNC_RETURN
 invoke_service_config (void *arg)
 {
-  ACE_TCHAR const *directive = reinterpret_cast<ACE_TCHAR const *> (arg);
+  ACE_TCHAR const * const directive = reinterpret_cast<ACE_TCHAR const *> (arg);
 
 
   // Process a Service Configurator directive in the current thread.

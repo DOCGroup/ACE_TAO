@@ -19,7 +19,7 @@ TAO_Async_IOR_Table_Impl::async_find (::IORTable::Locate_ResponseHandler handler
   {
     ACE_CString key (object_key);
     ACE_CString ior;
-    TAO_AMH_Locate_ResponseHandler_var rh = handler;
+    TAO_AMH_Locate_ResponseHandler_var const rh = handler;
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
     if (this->map_.find (key, ior) == 0)
       {

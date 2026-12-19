@@ -84,8 +84,7 @@ TAO_Async_Table_Adapter::find_object (IORTable::Locate_ResponseHandler rh,
 {
   CORBA::String_var object_key;
   TAO::ObjectKey::encode_sequence_to_string (object_key.out (), key);
-  TAO_Async_IOR_Table_Impl * aroot =
-    dynamic_cast<TAO_Async_IOR_Table_Impl *>(this->root_.ptr());
+  TAO_Async_IOR_Table_Impl * const aroot = dynamic_cast<TAO_Async_IOR_Table_Impl *>(this->root_.ptr());
   if (aroot != nullptr)
     {
       aroot->async_find (rh, object_key.in ());

@@ -34,12 +34,12 @@ TAO_Leader_Follower::~TAO_Leader_Follower ()
 {
   while (!this->deferred_event_set_.is_empty ())
     {
-      Deferred_Event *event = this->deferred_event_set_.pop_front ();
+      Deferred_Event * const event = this->deferred_event_set_.pop_front ();
       delete event;
     }
   while (!this->follower_free_list_.is_empty ())
     {
-      TAO_LF_Follower *follower = this->follower_free_list_.pop_front ();
+      TAO_LF_Follower * const follower = this->follower_free_list_.pop_front ();
       delete follower;
     }
   // Hand the reactor back to the resource factory.
@@ -170,7 +170,7 @@ TAO_Leader_Follower::set_client_thread ()
 {
   // If we were a leader thread or an event loop thread, give up
   // leadership.
-  TAO_ORB_Core_TSS_Resources *tss = this->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources * const tss = this->get_tss_resources ();
   if (tss->event_loop_thread_ ||
       tss->client_leader_thread_)
     {
@@ -194,7 +194,7 @@ TAO_Leader_Follower::reset_client_thread ()
 {
   // If we were a leader thread or an event loop thread, take back
   // leadership.
-  TAO_ORB_Core_TSS_Resources *tss = this->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources * const tss = this->get_tss_resources ();
   if (tss->event_loop_thread_ ||
       tss->client_leader_thread_)
     {
@@ -242,7 +242,7 @@ TAO_Leader_Follower::resume_events ()
       std::unique_ptr<Deferred_Event> event (this->deferred_event_set_.pop_front ());
       // Send a notification to the reactor to cause the awakening of a new
       // follower, if there is one already available.
-      ACE_Reactor *reactor = this->orb_core_->reactor ();
+      ACE_Reactor * const reactor = this->orb_core_->reactor ();
       int const retval = reactor->notify (event->handler (), ACE_Event_Handler::READ_MASK);
       if (TAO_debug_level > 2)
         {
@@ -512,7 +512,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
                             this->reverse_lock (), -1);
 
           // Become owner of the reactor.
-          ACE_Reactor *reactor = this->reactor_;
+          ACE_Reactor * const reactor = this->reactor_;
           reactor->owner (ACE_Thread::self ());
 
           // Run the reactor event loop.

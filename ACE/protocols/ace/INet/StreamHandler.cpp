@@ -190,8 +190,7 @@ namespace ACE
           {
             ACE_thread_t tid;
             this->reactor ()->owner (&tid);
-            bool reactor_thread =
-              ACE_OS::thr_equal (ACE_Thread::self (), tid) ? true : false;
+            bool const reactor_thread = ACE_OS::thr_equal (ACE_Thread::self (), tid) ? true : false;
 
             if (this->connected_)
               {
@@ -391,9 +390,7 @@ namespace ACE
             // normalize to total nr of char_size elements available in mb [+ mb_remain]
             size_t const total_char_len = ((mb->length () + copy_len)/ char_size) * char_size;
             // what was the max we could copy?
-            size_t max_copy_len = (total_char_len > char_length) ?
-                                        char_length :
-                                        total_char_len;
+            size_t const max_copy_len = (total_char_len > char_length) ? char_length : total_char_len;
             // subtract what we possibly already copied from mb_remain
             copy_len = max_copy_len - copy_len;
 
@@ -459,7 +456,7 @@ namespace ACE
                                              use_reactor ?
                                                 std::addressof (this->notification_strategy_) : 0);
 
-        size_t datasz = length * char_size;
+        size_t const datasz = length * char_size;
         ACE_Message_Block *mb = 0;
         ACE_NEW_RETURN (mb, ACE_Message_Block (datasz), -1);
         mb->copy (static_cast<char const *> (buf), datasz);

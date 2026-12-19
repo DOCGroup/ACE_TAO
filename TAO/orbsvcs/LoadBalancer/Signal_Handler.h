@@ -38,8 +38,8 @@ class TAO_LB_Signal_Handler : public ACE_Task_Base
 public:
   TAO_LB_Signal_Handler (TAO_LB_Signal_Handler const &) = delete;
   TAO_LB_Signal_Handler (TAO_LB_Signal_Handler &&) = delete;
-  TAO_LB_Signal_Handler & operator= (TAO_LB_Signal_Handler const &) = delete;
-  TAO_LB_Signal_Handler & operator= (TAO_LB_Signal_Handler &&) = delete;
+  TAO_LB_Signal_Handler &operator= (TAO_LB_Signal_Handler const &) = delete;
+  TAO_LB_Signal_Handler &operator= (TAO_LB_Signal_Handler &&) = delete;
   TAO_LB_Signal_Handler (CORBA::ORB_ptr orb,
                          PortableServer::POA_ptr poa);
 

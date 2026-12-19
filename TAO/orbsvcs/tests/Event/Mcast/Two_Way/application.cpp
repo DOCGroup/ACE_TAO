@@ -222,7 +222,7 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
     }
 
   // Get hostname & process id, i.e., identity of this application.
-  pid_t pid = ACE_OS::getpid ();
+  pid_t const pid = ACE_OS::getpid ();
   std::memcpy (this->hostname_and_pid_, &pid, sizeof (pid));
 
   if (gethostname (this->hostname_and_pid_ + sizeof (pid),
@@ -266,7 +266,7 @@ Heartbeat_Application::register_for_timeouts ()
 {
   // Schedule timeout every 0.5 seconds, for sending heartbeat events.
   ACE_Time_Value const timeout_interval (0, 500000);
-  ACE_Reactor *reactor = this->orb_->orb_core ()->reactor ();
+  ACE_Reactor * const reactor = this->orb_->orb_core ()->reactor ();
   if (!reactor
       || reactor->schedule_timer (std::addressof (this->timeout_handler_), 0,
                                   timeout_interval,
@@ -284,7 +284,7 @@ Heartbeat_Application::register_for_timeouts ()
 void
 Heartbeat_Application::stop_timeouts ()
 {
-  ACE_Reactor *reactor = this->orb_->orb_core ()->reactor ();
+  ACE_Reactor * const reactor = this->orb_->orb_core ()->reactor ();
   if (!reactor
       || reactor->cancel_timer (std::addressof (this->timeout_handler_)) == -1)
     {
@@ -402,7 +402,7 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
 
       // Update heartbeat database.
       int found = 0;
-      size_t size = this->heartbeats_.size ();
+      size_t const size = this->heartbeats_.size ();
       for (size_t j = 0; j < size; ++j)
         {
           if (this->heartbeats_[j].pid == pid
@@ -484,7 +484,7 @@ Heartbeat_Application::shutdown ()
   this->deactivator_.deactivate ();
 
   // Print out heartbeats report.
-  pid_t pid = ACE_OS::getpid ();
+  pid_t const pid = ACE_OS::getpid ();
   char hostname[MAXHOSTNAMELEN + 1];
   if (gethostname (hostname, MAXHOSTNAMELEN) != 0)
     {

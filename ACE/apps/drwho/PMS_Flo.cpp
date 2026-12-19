@@ -74,7 +74,3 @@ PMS_Flo::decode (char *packet, int &packet_length)
                   -1);
   return 1;
 }
-
-PMS_Flo::PMS_Flo ()
-{
-}

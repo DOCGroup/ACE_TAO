@@ -45,7 +45,7 @@ Foo_i::op5 ()
 void
 Foo_i::done ()
 {
-  unsigned num_left = --this->num_clients_;
+  unsigned const num_left = --this->num_clients_;
 
   if (num_left == 0)
     {

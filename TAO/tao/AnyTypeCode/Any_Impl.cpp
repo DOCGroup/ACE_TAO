@@ -86,7 +86,7 @@ TAO::Any_Impl::_tao_byte_order () const
 void
 TAO::Any_Impl::_tao_any_string_destructor (void *x)
 {
-  char *tmp = static_cast<char *> (x);
+  char * const tmp = static_cast<char *> (x);
   CORBA::string_free (tmp);
 }
 

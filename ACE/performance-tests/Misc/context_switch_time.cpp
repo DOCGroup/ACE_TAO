@@ -1195,7 +1195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   ACE_OS::thr_setprio (ACE_Sched_Params::next_priority (ACE_SCHED_FIFO,
                                                         HIGH_PRIORITY));
 
-  bool forever = counter == 0;
+  bool const forever = counter == 0;
 
   ACE_Stats context_switch_test_stats;
   ACE_Stats yield_test_stats;

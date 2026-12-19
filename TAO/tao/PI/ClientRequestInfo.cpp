@@ -227,7 +227,7 @@ TAO_ClientRequestInfo::get_effective_components (IOP::ComponentId id)
 {
   this->check_validity ();
 
-  TAO_Stub *stub = this->invocation_->target ()->_stubobj ();
+  TAO_Stub * const stub = this->invocation_->target ()->_stubobj ();
 
   TAO_Tagged_Components &ecs = stub->profile_in_use ()->tagged_components ();
 

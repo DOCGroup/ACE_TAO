@@ -107,7 +107,7 @@ size_t
 ACE_URL_Offer::decode (void *buf)
 {
   size_t len = sizeof (ACE_UINT32);
-  size_t a_size = static_cast<size_t> (ntohl (*(ACE_UINT32 *) buf));
+  size_t const a_size = static_cast<size_t> (ntohl (*(ACE_UINT32 *) buf));
   len += ACE_WString_Helper::decode ((void *) (static_cast<char *> (buf) + len));
   this->url ((ACE_UINT16 *) (static_cast<char *> (buf) + len));
 

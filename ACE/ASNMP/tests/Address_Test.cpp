@@ -61,7 +61,7 @@ static void TestGenAddr()
   GenAddress ga8(ip); // Address conversion
   ACE_ASSERT(ga8.valid() == 1);
 
-  char const *ptr = static_cast<char const *> (ga8);
+  char const * const ptr = static_cast<char const *> (ga8);
 
   ACE_ASSERT(ga1 != 0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) GenAddress:ga1(\"1.2.3.4\") [%s]\n",
@@ -142,7 +142,7 @@ static void TestIpAddress()
   ACE_ASSERT(!ia4.is_multicast());
   IpAddress ia5(ga);
   ACE_ASSERT(ia5.is_broadcast());
-  IpAddress ia6 = IpAddress("10.0.0.2");
+  IpAddress const ia6 = IpAddress("10.0.0.2");
   ACE_ASSERT(ia6.is_private());
   ACE_ASSERT(!ia6.is_multicast());
   ACE_ASSERT(!ia6.is_loopback());
@@ -407,7 +407,7 @@ static void TestIpxAddress()
   ACE_ASSERT(mac.valid() == 1);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa4:get_hostid(\"01:23:45:67:89:ab\") [%s]\n", mac.to_string()));
 
-  char const *ptr = static_cast<char const *> (xa7);
+  char const * const ptr = static_cast<char const *> (xa7);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa7-ptr(\"01234567-012345-6789AB\") [%s]\n", ptr));
 }
 
@@ -474,7 +474,7 @@ static void TestMacAddress()
     ma4.to_string()));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma5(\"\") [%s]\n",
     ma5.to_string()));
-  char const * ptr = static_cast<char const *> (ma5);
+  char const * const ptr = static_cast<char const *> (ma5);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma5(\"\") [%s]\n",
     ptr));
 

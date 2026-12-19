@@ -43,7 +43,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
     {
       ACE_TCHAR buf[32];
       ACE_OS::sprintf(buf, ACE_TEXT("%02d"), i + 1);
-      ACE_TString servant_name = this->prefix_ + ACE_TEXT("_") + buf;
+      ACE_TString const servant_name = this->prefix_ + ACE_TEXT("_") + buf;
 
       this->servants_[i] = new Foo_i(ACE_TEXT_ALWAYS_CHAR(servant_name.c_str()),this);
       this->safe_servants_[i] = this->servants_[i];
@@ -107,7 +107,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
       CORBA::String_var ior
         = this->orb_->object_to_string(obj.in());
 
-      ACE_TString filename = servant_name + ACE_TEXT(".ior");
+      ACE_TString const filename = servant_name + ACE_TEXT(".ior");
       FILE* ior_file = ACE_OS::fopen(filename.c_str(), "w");
 
       if (ior_file == 0)

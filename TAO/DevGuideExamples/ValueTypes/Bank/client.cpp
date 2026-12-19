@@ -83,16 +83,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
     }
 
     CORBA::Object_var obj = orb->string_to_object(ior);
-    Transaction_var trans = Transaction::_narrow(obj.in());
+    Transaction_var const trans = Transaction::_narrow(obj.in());
     if (CORBA::is_nil(trans.in()))
     {
       throw std::runtime_error("failed to find a valid Transaction IOR");
     }
 
-    Person_var p = new Person_i("TAOUser", 1000);
+    Person_var const p = new Person_i("TAOUser", 1000);
 
-    char const* n = p->name();
-    double bal = p->balance() / 100.0;
+    char const* const n = p->name();
+    double const bal = p->balance() / 100.0;
     std::cout << "Client: Sending person:" << n
               << " starting_balance:$" << bal
               << std::endl;

@@ -92,7 +92,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
     }
 
   // Create the servant object.
-  Foo_i* servant = new Foo_i(this->num_clients_);
+  Foo_i* const servant = new Foo_i(this->num_clients_);
 
   // local smart pointer variable to deal with releasing the reference
   // to the servant object when the smart pointer object falls out of scope.

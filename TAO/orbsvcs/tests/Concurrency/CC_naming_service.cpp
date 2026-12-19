@@ -34,7 +34,7 @@ CC_naming_service::Init(CORBA::ORB_var orb)
 {
   this->orb_ = orb;
 
-  int success = init_naming_service ();
+  int const success = init_naming_service ();
   if (success < 0)
   {
     throw CORBA::INTERNAL ();

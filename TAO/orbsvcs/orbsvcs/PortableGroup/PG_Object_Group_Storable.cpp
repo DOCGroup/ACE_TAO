@@ -446,7 +446,7 @@ TAO::Storable_Base *
 TAO::PG_Object_Group_Storable::create_stream (char const *mode)
 {
   char file_name[BUFSIZ];
-  int id =  static_cast<int> (this->get_object_group_id ());
+  int const id =  static_cast<int> (this->get_object_group_id ());
   ACE_OS::sprintf (file_name, "ObjectGroup_%d", id);
   return this->storable_factory_.create_stream (file_name, mode);
 }

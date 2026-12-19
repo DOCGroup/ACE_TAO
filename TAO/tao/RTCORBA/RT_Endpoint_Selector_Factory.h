@@ -46,9 +46,9 @@ class TAO_RTCORBA_Export RT_Endpoint_Selector_Factory
 {
 public:
   RT_Endpoint_Selector_Factory (RT_Endpoint_Selector_Factory const &) = delete;
-  void operator= (RT_Endpoint_Selector_Factory const &) = delete;
+  RT_Endpoint_Selector_Factory &operator= (RT_Endpoint_Selector_Factory const &) = delete;
   RT_Endpoint_Selector_Factory (RT_Endpoint_Selector_Factory &&) = delete;
-  void operator= (RT_Endpoint_Selector_Factory &&) = delete;
+  RT_Endpoint_Selector_Factory &operator= (RT_Endpoint_Selector_Factory &&) = delete;
   RT_Endpoint_Selector_Factory ();
   ~RT_Endpoint_Selector_Factory () override;
 

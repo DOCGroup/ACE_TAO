@@ -606,7 +606,7 @@ TAO_IIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
       (pos = std::strchr (host = this->endpoint_.host (), '%')) != nullptr)
     {
       ACE_CString tmp;
-      size_t len = pos - host;
+      size_t const len = pos - host;
       tmp.set (this->endpoint_.host (), len, 1);
       encap.write_string (tmp.c_str ());
     }
@@ -699,7 +699,7 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
                  iterator != nullptr;
            iterator = iterator->cont ())
         {
-          size_t i_length = iterator->length ();
+          size_t const i_length = iterator->length ();
           std::memcpy (buf, iterator->rd_ptr (), i_length);
 
           buf += i_length;
