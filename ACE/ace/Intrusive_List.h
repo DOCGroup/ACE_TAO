@@ -50,8 +50,10 @@ template <class T>
 class ACE_Intrusive_List
 {
 public:
+  ACE_Intrusive_List (ACE_Intrusive_List const &) = delete;
   ACE_Intrusive_List (ACE_Intrusive_List &&) = delete;
-  ACE_Intrusive_List<T> &operator= (ACE_Intrusive_List &&) = delete;
+  ACE_Intrusive_List &operator= (ACE_Intrusive_List const &) = delete;
+  ACE_Intrusive_List &operator= (ACE_Intrusive_List &&) = delete;
   ACE_Intrusive_List () = default;
   ~ACE_Intrusive_List () = default;
 
@@ -95,9 +97,6 @@ public:
    * list.  The effects of removing an invalid element are unspecified
    */
   void unsafe_remove (T *node);
-
-  ACE_Intrusive_List (const ACE_Intrusive_List<T> &) = delete;
-  ACE_Intrusive_List<T>& operator= (const ACE_Intrusive_List<T> &) = delete;
 
 private:
   /// Head of the list

@@ -20,10 +20,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Condition_Attributes
 {
 public:
+  ACE_Condition_Attributes (ACE_Condition_Attributes const &) = delete;
   ACE_Condition_Attributes (ACE_Condition_Attributes &&) = delete;
+  ACE_Condition_Attributes &operator= (ACE_Condition_Attributes const &) = delete;
   ACE_Condition_Attributes &operator= (ACE_Condition_Attributes &&) = delete;
-  void operator= (const ACE_Condition_Attributes &) = delete;
-  ACE_Condition_Attributes (const ACE_Condition_Attributes &) = delete;
   ACE_Condition_Attributes (int type = ACE_DEFAULT_SYNCH_TYPE);
   ~ACE_Condition_Attributes ();
 

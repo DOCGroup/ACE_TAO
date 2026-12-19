@@ -36,10 +36,10 @@ template <class MUTEX>
 class TAO_Condition
 {
 public:
-  TAO_Condition (TAO_Condition<MUTEX> &&) = delete;
-  TAO_Condition &operator= (TAO_Condition<MUTEX> &&) = delete;
-  TAO_Condition (TAO_Condition<MUTEX> const &) = delete;
-  TAO_Condition &operator= (TAO_Condition<MUTEX> const &) = delete;
+  TAO_Condition (TAO_Condition const &) = delete;
+  TAO_Condition (TAO_Condition &&) = delete;
+  TAO_Condition &operator= (TAO_Condition const &) = delete;
+  TAO_Condition &operator= (TAO_Condition &&) = delete;
   using LOCK = MUTEX;
 
   /// @name Initialization and termination
