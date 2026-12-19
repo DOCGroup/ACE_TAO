@@ -102,7 +102,7 @@ ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
       // Just make sure we have enough space.
       ACE_TCHAR host_name[MAXHOSTNAMELEN];
       ACE_TCHAR name[std::size (host_name) + 256];
-      ACE_OS::hostname (host_name, sizeof host_name);
+      ACE_OS::hostname (host_name, std::size (host_name));
 
       ACE_thread_t thread_id = ACE_Thread::self ();
 

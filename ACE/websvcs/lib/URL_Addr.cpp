@@ -11,11 +11,11 @@
 #include "ace/OS_NS_stdio.h"
 
 static ACE_TCHAR http[] = ACE_TEXT ("http:");
-static size_t http_size = sizeof(http)/sizeof(http[0]) - 1;
+static size_t http_size = std::size (http) - 1;
 static ACE_TCHAR ftp[] = ACE_TEXT ("ftp:");
-static size_t ftp_size = sizeof(ftp)/sizeof(ftp[0]) - 1;
+static size_t ftp_size = std::size (ftp) - 1;
 static ACE_TCHAR mailto[] = ACE_TEXT ("mailto:");
-static size_t mailto_size = sizeof(mailto)/sizeof(mailto[0]) - 1;
+static size_t mailto_size = std::size (mailto) - 1;
 
 static ACE_TCHAR file[] = ACE_TEXT ("file:");
 static size_t file_size = std::size (file) - 1;

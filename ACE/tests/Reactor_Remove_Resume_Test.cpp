@@ -375,9 +375,7 @@ struct Run_Test
       };
 
     bool const * const begin = suspension_test;
-    bool const * const end =
-      suspension_test
-      + std::size (suspension_test);
+    bool const * const end = suspension_test + std::size (suspension_test);
 
     for (bool const * i = begin; i != end; ++i)
       {
