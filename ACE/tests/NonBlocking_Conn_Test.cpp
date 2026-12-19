@@ -12,6 +12,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "NonBlocking_Conn_Test.h"
 #include "ace/Connector.h"
 #include "ace/SOCK_Connector.h"
@@ -151,7 +152,7 @@ test_connect (ACE_Reactor &reactor,
     {
       ACE_TCHAR buffer[1024];
       addresses[i].addr_to_string (buffer,
-                                   sizeof buffer / sizeof (ACE_TCHAR),
+                                   std::size (buffer),
                                    1);
 
       ACE_DEBUG ((LM_DEBUG,

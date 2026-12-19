@@ -33,6 +33,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <iterator>
 #include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/ntp-time.h"
@@ -693,7 +694,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
 
       ACE_NEW_RETURN (bye_packet,
                       RTCP_BYE_Packet(ssrc_list,
-                                      sizeof(ssrc_list)/sizeof(ssrc_list[0]),
+                                      std::size (ssrc_list),
                                       "Got bored."),
                       -1);
     }

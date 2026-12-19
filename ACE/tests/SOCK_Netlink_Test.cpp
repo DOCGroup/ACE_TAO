@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 
 #ifdef ACE_HAS_NETLINK
 
@@ -400,11 +401,11 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
 
   ACE_OS::strncpy (this->ip_buff_,
                    ip_slash_mask,
-                   sizeof this->ip_buff_);
+                   std::size (this->ip_buff_));
 
   ACE_OS::strncpy (this->if_buff_,
                    if_name,
-                   sizeof this->if_buff_);
+                   std::size (this->if_buff_));
 
   return 0;
 }
@@ -642,7 +643,7 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
   inet_prefix.bitlen = -1;
 
   char ip_buff[32];
-  ACE_OS::strncpy (ip_buff, ip_slash_netmask, sizeof (ip_buff));
+  ACE_OS::strncpy (ip_buff, ip_slash_netmask, std::size (ip_buff));
 
   char* to_search = ip_buff, *dot = nullptr;
 

@@ -1,4 +1,5 @@
 #include "tao/ORB_Core.h"
+#include <iterator>
 #include "tao/ORB_Core_TSS_Resources.h"
 #include "tao/ORB_Table.h"
 #include "tao/TAO_Internal.h"
@@ -2972,7 +2973,7 @@ TAO_ORB_Core::list_initial_references ()
   // that there is a stop condition when iterating through the list.
 
   static size_t const initial_services_size =
-    sizeof (initial_services) / sizeof (initial_services[0]);
+    std::size (initial_services);
 
   size_t const total_size =
     initial_services_size
