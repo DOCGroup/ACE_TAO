@@ -438,11 +438,9 @@ RedGreen_Test_StructuredPushConsumer::push_structured_event (CosNotification::St
   ACE_GUARD (TAO_SYNCH_MUTEX,
              ace_mon,
              this->lock_);
-  char const* domain_name =
-    notification.header.fixed_header.event_type.domain_name;
+  char const* const domain_name = notification.header.fixed_header.event_type.domain_name;
 
-  char const* type_name =
-    notification.header.fixed_header.event_type.type_name;
+  char const* const type_name = notification.header.fixed_header.event_type.type_name;
 
   if (TAO_debug_level)
     {
@@ -464,7 +462,7 @@ RedGreen_Test_StructuredPushConsumer::push_structured_event (CosNotification::St
   ++this->push_count_;
 
   // Grab timestamp again.
-  ACE_hrtime_t now = ACE_OS::gethrtime ();
+  ACE_hrtime_t const now = ACE_OS::gethrtime ();
 
   // Record statistics.
   this->throughput_.sample (now - g_throughput_start_,
@@ -581,7 +579,7 @@ RedGreen_Test_StructuredPushSupplier::send_event (
   event.filterable_data[0].value <<= latency_base;
   proxy_consumer_->push_structured_event (event);
 
-  ACE_hrtime_t end = ACE_OS::gethrtime ();
+  ACE_hrtime_t const end = ACE_OS::gethrtime ();
 
   this->throughput_.sample (end - g_throughput_start_,
                             end - start);

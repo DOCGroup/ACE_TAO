@@ -283,7 +283,7 @@ TAO_Stub::get_profile_ior_info (TAO_MProfile &profiles, IOP::IOR *&ior_info)
   // profile and make the sequence
   for (CORBA::ULong index = 0; index < count; ++index)
     {
-      TAO_Profile *prof = profiles.get_profile (index);
+      TAO_Profile * const prof = profiles.get_profile (index);
 
       IOP::TaggedProfile *tp = prof->create_tagged_profile ();
 
@@ -385,7 +385,7 @@ TAO_Stub::set_profile_in_use_i (TAO_Profile *pfile)
 void
 TAO_Stub::forward_back_one ()
 {
-  TAO_MProfile *from = forward_profiles_->forward_from ();
+  TAO_MProfile * const from = forward_profiles_->forward_from ();
 
   // Only delete the forward location if it is not permanent
   if (this->forward_profiles_ != this->forward_profiles_perm_)
@@ -496,8 +496,7 @@ TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOve
       policy_manager->set_policy_overrides (policies, set_add);
     }
 
-  TAO_Stub* stub = this->orb_core_->create_stub (this->type_id.in (),
-                                                 this->base_profiles_);
+  TAO_Stub* const stub = this->orb_core_->create_stub (this->type_id.in (), this->base_profiles_);
 
   stub->policies_ = policy_manager.release ();
 
@@ -547,7 +546,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
     // anyway to achieve that?
     for (CORBA::ULong i = 0; i < profile_count; ++i)
       {
-        TAO_Profile const* p = mprofile.get_profile (i);
+        TAO_Profile const* const p = mprofile.get_profile (i);
         if (p->encode (cdr) == 0)
           return 0;
       }
@@ -583,7 +582,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
       // anyway to achieve that?
       for (CORBA::ULong i = 0; i < profile_count; ++i)
         {
-          TAO_Profile const* p = mprofile.get_profile (i);
+          TAO_Profile const* const p = mprofile.get_profile (i);
           if (p->encode (cdr) == 0)
             return 0;
         }

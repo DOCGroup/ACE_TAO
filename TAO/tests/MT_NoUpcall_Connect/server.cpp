@@ -44,7 +44,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_INFO,"(%P|%t) ORB initialized\n"));
 
-      Test_Idl_SharedIntf_i* intf_i = new Test_Idl_SharedIntf_i(orb_.in());
+      Test_Idl_SharedIntf_i* const intf_i = new Test_Idl_SharedIntf_i(orb_.in());
 
       PortableServer::ServantBase_var const base_var = intf_i;
       PortableServer::ObjectId_var intfId_var =

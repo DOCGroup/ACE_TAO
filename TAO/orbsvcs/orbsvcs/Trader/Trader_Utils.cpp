@@ -515,7 +515,7 @@ TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
 
   for (CORBA::ULong j = 0; j < policies.length (); j++)
     {
-      char const* pol_name = static_cast<char const*> (policies[j].name);
+      char const* const pol_name = static_cast<char const*> (policies[j].name);
       size_t const length = (pol_name == nullptr) ? 0 : std::strlen (pol_name);
       int index = -1;
 

@@ -360,14 +360,14 @@ Random_Object_Group::resolve ()
 {
   CORBA::Object_var obj;
 
-  size_t group_size = members_.current_size ();
+  size_t const group_size = members_.current_size ();
   if (group_size == 0)
   {
     throw Load_Balancer::no_such_member ();
   }
 
   // Generate random number in the range [0, group_size - 1]
-  size_t member = ACE_OS::rand() % group_size;
+  size_t const member = ACE_OS::rand() % group_size;
 
   // Get the id of the member to return to the client.
   ACE_CString *id = 0;

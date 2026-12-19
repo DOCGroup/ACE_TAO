@@ -19,7 +19,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                       ACE_TEXT ("http://www.purl.org/dc#"));
 
   ACEXML_Char const *lName, *uri;
-  ACEXML_Char const *n1 = ACE_TEXT ("p");
+  ACEXML_Char const * const n1 = ACE_TEXT ("p");
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("*** Checking processName:\n")));
   if (xmlns.processName (n1, uri, lName, 0) != 0)
@@ -33,7 +33,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                   uri, lName, n1));
     }
 
-  ACEXML_Char const *n2 = ACE_TEXT ("dc:title");
+  ACEXML_Char const * const n2 = ACE_TEXT ("dc:title");
   if (xmlns.processName(n2, uri, lName, 0) != 0)
     ACE_DEBUG ((LM_ERROR,
                 ACE_TEXT ("Fail to resolve namespace name %S\n"),
@@ -45,7 +45,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                   uri, lName, n2));
     }
 
-  ACEXML_Char const *n3 = ACE_TEXT ("xml:title");
+  ACEXML_Char const * const n3 = ACE_TEXT ("xml:title");
   if (xmlns.processName(n3, uri, lName, 0) != 0)
     ACE_DEBUG ((LM_ERROR,
                 ACE_TEXT ("Fail to resolve namespace name %S\n"),

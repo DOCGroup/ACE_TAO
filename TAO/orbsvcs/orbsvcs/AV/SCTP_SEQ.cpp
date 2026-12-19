@@ -224,9 +224,7 @@ TAO_AV_SCTP_SEQ_Base_Acceptor::make_svc_handler (TAO_AV_SCTP_SEQ_Flow_Handler *&
 
 // TAO_AV_SCTP_SEQ_Acceptor
 
-TAO_AV_SCTP_SEQ_Acceptor::TAO_AV_SCTP_SEQ_Acceptor ()
-{
-}
+TAO_AV_SCTP_SEQ_Acceptor::TAO_AV_SCTP_SEQ_Acceptor () = default;
 
 TAO_AV_SCTP_SEQ_Acceptor::~TAO_AV_SCTP_SEQ_Acceptor () = default;
 
@@ -602,9 +600,7 @@ TAO_AV_SCTP_SEQ_Connector::close ()
 
 // TAO_AV_SCTP_SEQ_Protocol_Factory
 
-TAO_AV_SCTP_SEQ_Factory::TAO_AV_SCTP_SEQ_Factory ()
-{
-}
+TAO_AV_SCTP_SEQ_Factory::TAO_AV_SCTP_SEQ_Factory () = default;
 
 TAO_AV_SCTP_SEQ_Factory::~TAO_AV_SCTP_SEQ_Factory () = default;
 

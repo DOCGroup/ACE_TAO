@@ -115,7 +115,7 @@ Supplier_Router::info (ACE_TCHAR **strp, size_t length) const
 {
   ACE_TCHAR       buf[BUFSIZ];
   ACE_UPIPE_Addr  addr;
-  ACE_TCHAR const *module_name = this->name ();
+  ACE_TCHAR const * const module_name = this->name ();
   ACE_UPIPE_Acceptor &sa = (ACE_UPIPE_Acceptor &) *this->acceptor_;
 
   if (sa.get_local_addr (addr) == -1)

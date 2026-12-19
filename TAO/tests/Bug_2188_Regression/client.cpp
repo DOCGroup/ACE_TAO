@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ArrayTest_var atobj = saobj->target();
+      ArrayTest_var const atobj = saobj->target();
 
       CharArray_var char_array = CharArray_alloc ();
       for (int i = 0; i < 10; i++)

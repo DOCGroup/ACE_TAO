@@ -20,7 +20,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
   {
-    int ret = app.run(argc,argv);
+    int const ret = app.run(argc,argv);
     return ret == 1 ? 0 : ret;
   }
   catch (CORBA::Exception const &ex)

@@ -13,7 +13,7 @@ public:
 int
 Context_Test::svc ()
 {
-  int ni = this->thr_id ();
+  int const ni = this->thr_id ();
 
   synch_count = 1;
 

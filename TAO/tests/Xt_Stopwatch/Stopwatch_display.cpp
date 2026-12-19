@@ -38,7 +38,7 @@ Stopwatch_display::set_time (CORBA::Float time)
   ACE_OS::sprintf (buf, "%6.3f", time);
 
   // Convert to compound string
-  XmString xmstr = XmStringCreateSimple (buf);
+  XmString const xmstr = XmStringCreateSimple (buf);
 
   // Display the string in the Label widget
   XtVaSetValues (this->label_, XmNlabelString, xmstr, static_cast<void *>(nullptr));

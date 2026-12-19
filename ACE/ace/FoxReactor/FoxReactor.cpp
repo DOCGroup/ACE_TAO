@@ -103,7 +103,7 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
 
 
 long ACE_FoxReactor::onFileEvents(FXObject* /* ob */, FXSelector se, void* handle){
-  FXSelector sel=FXSELTYPE(se);
+  FXSelector const sel=FXSELTYPE(se);
   ACE_Select_Reactor_Handle_Set dispatch_set;
   bool f=false;
   if(sel==SEL_IO_READ){
@@ -247,8 +247,7 @@ ACE_FoxReactor::reset_timeout ()
 
   if (max_wait_time != nullptr)
     {
-      float t = max_wait_time->sec () +
-        max_wait_time->usec () / 1000000.0F;
+      float const t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
       fxapp->addTimeout (this, 0, t*1000);
     }
 }
@@ -285,10 +284,7 @@ ACE_FoxReactor::schedule_timer (ACE_Event_Handler *event_handler,
   ACE_TRACE ("ACE_FoxReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  long result = ACE_Select_Reactor::schedule_timer (event_handler,
-                                                    arg,
-                                                    delay,
-                                                    interval);
+  long const result = ACE_Select_Reactor::schedule_timer (event_handler, arg, delay, interval);
   if (result == -1)
     {
       return -1;

@@ -53,9 +53,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_OS::read (ACE_STDIN, &writeto, 1) != -1;
        )
     {
-      ssize_t bytes_written =
-        write_dev.send_n ((void *) &writeto,
-                          1);
+      ssize_t const bytes_written = write_dev.send_n ((void *) &writeto, 1);
 
       if (bytes_written != 1)
       {

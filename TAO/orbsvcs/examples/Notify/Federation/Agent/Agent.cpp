@@ -83,7 +83,7 @@ private:
   static ACE_THR_FUNC_RETURN
   tracker_thunk (void* arg)
   {
-    Agent* a = reinterpret_cast<Agent*> (arg);
+    Agent* const a = reinterpret_cast<Agent*> (arg);
     a->tracker ();
     return ACE_THR_FUNC_RETURN_NULL;
   }
@@ -223,7 +223,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Initialize Notification Service.
     //
-    TAO_Notify_Service* ns = TAO_Notify_Service::load_default ();
+    TAO_Notify_Service* const ns = TAO_Notify_Service::load_default ();
 
     if (ns == nullptr)
     {

@@ -210,10 +210,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       stats.dump_results (ACE_TEXT("Latency"), gsf);
 
       ACE_hrtime_t const elapsed_microseconds = (end - start) / gsf;
-      double elapsed_seconds =
-        ACE_CU64_TO_CU32(elapsed_microseconds) / 1000000.0;
-      double throughput =
-        double(iterations) / elapsed_seconds;
+      double const elapsed_seconds = ACE_CU64_TO_CU32(elapsed_microseconds) / 1000000.0;
+      double const throughput = double(iterations) / elapsed_seconds;
 
       ACE_DEBUG ((LM_DEBUG, "Throughtput: %f\n", throughput));
 

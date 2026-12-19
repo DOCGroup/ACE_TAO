@@ -76,8 +76,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       ending_time_of_day = ACE_OS::gettimeofday ();
 
       // Expected ending time
-      ACE_Time_Value const expected_ending_time_of_day =
-        starting_time_of_day + timeout;
+      ACE_Time_Value const expected_ending_time_of_day = starting_time_of_day + timeout;
 
       // If the timer expired early
       if (ending_time_of_day < expected_ending_time_of_day)

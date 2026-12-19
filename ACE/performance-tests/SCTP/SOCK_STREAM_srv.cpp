@@ -41,7 +41,7 @@ struct ArgStruct {
 static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
   // unbundle the arguments
   ArgStruct * args = reinterpret_cast<ArgStruct *> (arg);
-  ACE_SOCK_Stream * dataModeStream = args->stream;
+  ACE_SOCK_Stream * const dataModeStream = args->stream;
   ACE_CDR::ULong numIterations = args->numIters;
   delete args;
 

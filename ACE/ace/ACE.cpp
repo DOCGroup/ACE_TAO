@@ -301,10 +301,7 @@ ACE::execname (ACE_TCHAR const *old_name)
     {
       ACE_TCHAR *new_name {};
 
-      size_t size =
-        ACE_OS::strlen (old_name)
-        + ACE_OS::strlen (ACE_TEXT (".exe"))
-        + 1;
+      size_t const size = ACE_OS::strlen (old_name) + ACE_OS::strlen (ACE_TEXT (".exe")) + 1;
 
       ACE_NEW_RETURN (new_name,
                       ACE_TCHAR[size],
@@ -477,8 +474,7 @@ ACE::recv (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t bytes_transferred =
-            ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
+          ssize_t const bytes_transferred = ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -591,8 +587,7 @@ ACE::recvfrom (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t bytes_transferred =
-            ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
+          ssize_t const bytes_transferred = ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -1798,7 +1793,7 @@ ssize_t
 ACE::send (ACE_HANDLE handle, size_t n, ...)
 {
   va_list argp;
-  int total_tuples = static_cast<int> (n / 2);
+  int const total_tuples = static_cast<int> (n / 2);
   iovec *iovp;
 #if defined (ACE_HAS_ALLOCA)
   iovp = static_cast<iovec *> (alloca (total_tuples * sizeof (iovec)));
@@ -2546,7 +2541,7 @@ ACE::timestamp (ACE_Time_Value const& time_value,
       return nullptr;
     }
 
-  ACE_Time_Value cur_time =
+  ACE_Time_Value const cur_time =
     (time_value == ACE_Time_Value::zero) ?
         ACE_Time_Value (ACE_OS::gettimeofday ()) : time_value;
   time_t const secs = cur_time.sec ();
@@ -2719,8 +2714,8 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 #if defined (SOL_SOCKET) && defined (SO_ERROR)
       int sock_err = 0;
       int sock_err_len = sizeof (sock_err);
-      int sockopt_ret = ACE_OS::getsockopt (h, SOL_SOCKET, SO_ERROR,
-                                            reinterpret_cast<char *> (&sock_err), &sock_err_len);
+      int const sockopt_ret = ACE_OS::getsockopt (h, SOL_SOCKET, SO_ERROR,
+                                                  reinterpret_cast<char *> (&sock_err), &sock_err_len);
       if (sockopt_ret < 0)
         {
           h = ACE_INVALID_HANDLE;

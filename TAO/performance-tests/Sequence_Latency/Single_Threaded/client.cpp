@@ -304,7 +304,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
   ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i < niterations; ++i)
     {
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       (void) roundtrip->test_double_method (dl,
                                             start);
@@ -339,7 +339,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int priority =
+  int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
 

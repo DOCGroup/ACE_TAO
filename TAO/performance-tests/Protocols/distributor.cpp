@@ -334,8 +334,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::PolicyManager_var policy_manager =
         CORBA::PolicyManager::_narrow (object.in ());
 
-      int parse_args_result =
-        parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv);
       if (parse_args_result != 0)
       {
         return parse_args_result;
@@ -375,10 +374,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fopen (ior_file, "w");
       ACE_ASSERT (output_file != nullptr);
 
-      u_int result =
-        ACE_OS::fprintf (output_file,
-                         "%s",
-                         ior.in ());
+      u_int const result = ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_ASSERT (result == std::strlen (ior.in ()));
       ACE_UNUSED_ARG (result);
 

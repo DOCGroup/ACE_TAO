@@ -63,9 +63,7 @@ ACEXML_Transcoder::ucs42utf8 (ACEXML_UCS4 src,
 {
   if (src < 0x10000)
     {
-      int retv = ACEXML_Transcoder::utf162utf8
-                 (static_cast<ACEXML_UTF16> (src),
-                  dst, len);
+      int const retv = ACEXML_Transcoder::utf162utf8 (static_cast<ACEXML_UTF16> (src), dst, len);
       return (retv == ACEXML_IS_SURROGATE ? ACEXML_NON_UNICODE : retv);
     }
   else if (src >= 0x100000 && src < 0x110000)
@@ -144,7 +142,7 @@ ACEXML_Transcoder::surrogate2utf8 (ACEXML_UTF16 high,
     return ACEXML_INVALID_ARGS;
   }
 
-  ACEXML_UCS4 src = (high - 0xD800) * 0x400 + (low - 0xDC00) + 0x10000;
+  ACEXML_UCS4 const src = (high - 0xD800) * 0x400 + (low - 0xDC00) + 0x10000;
   *dst = static_cast<ACEXML_UTF8> (0xD800 | (src / 0x400));
   *(dst+1) = static_cast<ACEXML_UTF8> (0xDC00 | (src % 0x400));
   return 2;

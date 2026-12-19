@@ -35,8 +35,8 @@ inline RefHolder<T> ByRef (T &t)
 class ScopeGuardImplBase
 {
 public:
-  ScopeGuardImplBase& operator= (ScopeGuardImplBase const&) = delete;
-  ScopeGuardImplBase& operator= (ScopeGuardImplBase&&) = delete;
+  ScopeGuardImplBase &operator= (ScopeGuardImplBase const &) = delete;
+  ScopeGuardImplBase &operator= (ScopeGuardImplBase &&) = delete;
 protected:
   ~ScopeGuardImplBase () = default;
   ScopeGuardImplBase (ScopeGuardImplBase const &other) noexcept

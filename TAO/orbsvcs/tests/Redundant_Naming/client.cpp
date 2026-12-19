@@ -190,7 +190,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     for (i=0; i<o_breath; i++)
     {
       // Instantiate a dummy object and bind it under the new context.
-      My_Test_Object *impl1 = new My_Test_Object (i+1);
+      My_Test_Object * const impl1 = new My_Test_Object (i+1);
       Test_Object_var const obj1 = impl1->_this ();
       impl1->_remove_ref ();
 
@@ -320,7 +320,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_OS::sprintf(wide_name, "obj_%d", o_breath-1);
     wide[1].id = CORBA::string_dup (wide_name);
     CORBA::Object_var result_obj_ref = root_context_2->resolve (wide);
-    Test_Object_var result_object = Test_Object::_narrow (result_obj_ref.in ());
+    Test_Object_var const result_object = Test_Object::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -468,7 +468,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     perf_context = root_context_1->bind_new_context (level1);
 
     // Instantiate a dummy object and bind it under the new context.
-    My_Test_Object *impl1 = new My_Test_Object (i+1);
+    My_Test_Object * const impl1 = new My_Test_Object (i+1);
     Test_Object_var const obj1 = impl1->_this ();
     impl1->_remove_ref ();
 

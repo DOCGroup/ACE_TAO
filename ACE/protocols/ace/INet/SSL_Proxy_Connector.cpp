@@ -16,7 +16,7 @@ namespace ACE
 {
   namespace INet
   {
-    SSL_Proxy_Connector::SSL_Proxy_Connector () {}
+    SSL_Proxy_Connector::SSL_Proxy_Connector () = default;
 
     SSL_Proxy_Connector::~SSL_Proxy_Connector () = default;
 
@@ -41,7 +41,7 @@ namespace ACE
           ::SSL_set_connect_state (ssl);
         }
 
-        ACE_HANDLE handle = new_stream.get_handle ();
+        ACE_HANDLE const handle = new_stream.get_handle ();
 
         // We're going to call SSL_connect, optionally doing ACE::select and
         // retrying the SSL_connect, until the SSL handshake is done or

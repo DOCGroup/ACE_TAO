@@ -389,7 +389,7 @@ TAO_DIOP_Profile::to_string () const
        1 /* colon separator */ +
        1 /* object key separator */ +
        std::strlen (key.in ()));
-  size_t pfx_len = (
+  size_t const pfx_len = (
        std::strlen (::the_prefix) /* "diop" */ +
        1 /* colon separator */);
 
@@ -485,7 +485,7 @@ TAO_DIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
       (pos = std::strchr (host = this->endpoint_.host (), '%')) != nullptr)
     {
       ACE_CString tmp;
-      size_t len = pos - host;
+      size_t const len = pos - host;
       tmp.set (this->endpoint_.host (), len, 1);
       encap.write_string (tmp.c_str ());
     }

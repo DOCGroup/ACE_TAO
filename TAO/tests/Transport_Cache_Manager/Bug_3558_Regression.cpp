@@ -34,7 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       size_t const transport_max = 10;
       size_t const cache_maximum = 5;
-      int purging_percentage = 20;
+      int const purging_percentage = 20;
       size_t i = 0;
       mock_transport mytransport[transport_max];
       mock_tdi mytdi[transport_max];

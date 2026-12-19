@@ -15,8 +15,8 @@ public:
 int
 Memory_Test::svc ()
 {
-  int ni = this->thr_id ();
-  size_t length = performance_test_options.msg_size ();
+  int const ni = this->thr_id ();
+  size_t const length = performance_test_options.msg_size ();
   char *from  = new char[length];
   char *to    = new char[length];
 

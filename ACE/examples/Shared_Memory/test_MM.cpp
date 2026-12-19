@@ -24,7 +24,7 @@ static void
 server ()
 {
   ACE_Shared_Memory *shm_server = new ACE_Shared_Memory_MM (shm_key, SHMSZ);
-  char *shm = static_cast<char *> (shm_server->malloc ());
+  char * const shm = static_cast<char *> (shm_server->malloc ());
   char *s   = shm;
 
   for (char c = 'a'; c <= 'z'; c++)

@@ -120,7 +120,7 @@ Thread_Pool::svc ()
     {
       ACE_Message_Block *mb {};
 
-      int result = this->getq (mb);
+      int const result = this->getq (mb);
 
       ACE_TEST_ASSERT (result != -1 || errno == ESHUTDOWN);
 
@@ -136,7 +136,7 @@ Thread_Pool::svc ()
           break;
         }
 
-      size_t length = mb->length ();
+      size_t const length = mb->length ();
 
       if (length > 0)
         {
@@ -416,7 +416,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("Thread_Pool_Test"));
 
 #if defined (ACE_HAS_THREADS)
-  int n_threads = ACE_MAX_THREADS;
+  int const n_threads = ACE_MAX_THREADS;
 
   // Create the worker tasks.
   Thread_Pool thread_pool (n_threads);

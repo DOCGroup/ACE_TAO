@@ -35,7 +35,7 @@ public:
         ACE_Time_Value tv (0, 1000);
         tv += ACE_OS::time (nullptr);
 
-        int result = this->getq(mb, std::addressof (tv));
+        int const result = this->getq(mb, std::addressof (tv));
 
         if (result == -1 && errno == EWOULDBLOCK)
           {

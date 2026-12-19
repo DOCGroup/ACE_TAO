@@ -312,7 +312,7 @@ ACE_POSIX_Asynch_Read_Stream::read (ACE_Message_Block &message_block,
                                                        signal_number),
                   -1);
 
-  int return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
+  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
   if (return_val == -1)
     delete result;
 
@@ -428,7 +428,7 @@ ACE_POSIX_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
                                                         signal_number),
                   -1);
 
-  int return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
+  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
   if (return_val == -1)
     delete result;
 
@@ -539,7 +539,7 @@ ACE_POSIX_Asynch_Read_File::read (ACE_Message_Block &message_block,
                                                      signal_number),
                   -1);
 
-  int return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
+  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
   if (return_val == -1)
     delete result;
 
@@ -664,7 +664,7 @@ ACE_POSIX_Asynch_Write_File::write (ACE_Message_Block &message_block,
                                                       signal_number),
                   -1);
 
-  int return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
+  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
   if (return_val == -1)
     delete result;
 
@@ -1103,7 +1103,7 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
   // @@ We shouldnt block here since we have already done poll/select
   // thru reactor. But are we sure?
 
-  ACE_HANDLE new_handle = ACE_OS::accept (this->handle_, nullptr, nullptr);
+  ACE_HANDLE const new_handle = ACE_OS::accept (this->handle_, nullptr, nullptr);
 
   if (result == nullptr) // there is nobody to notify
     {
@@ -1434,7 +1434,7 @@ ACE_POSIX_Asynch_Connect::connect_i (ACE_POSIX_Asynch_Connect_Result *result,
 
   for (;;)
     {
-      int rc = ACE_OS::connect
+      int const rc = ACE_OS::connect
         (handle,
          reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
          remote_sap.get_size ());
@@ -1909,7 +1909,7 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
   // Not a partial write. A full write.
 
   // Check ACT to see what was sent.
-  ACT act = * (ACT *) result.act ();
+  ACT const act = * (ACT *) result.act ();
 
   switch (act)
     {
@@ -2331,7 +2331,7 @@ ACE_POSIX_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
                                                       signal_number),
                   -1);
 
-  int return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
+  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_READ);
   if (return_val == -1)
     delete result;
 
@@ -2378,7 +2378,7 @@ ACE_POSIX_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
                                                        signal_number),
                   -1);
 
-  int return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
+  int const return_val = proactor->start_aio (result, ACE_POSIX_Proactor::ACE_OPCODE_WRITE);
   if (return_val == -1)
     delete result;
 

@@ -81,8 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::ServantBase_var const owner_transfer (roly_poly_impl);
 
-      RolyPoly_var t =
-        roly_poly_impl->_this ();
+      RolyPoly_var const t = roly_poly_impl->_this ();
 
       CORBA::PolicyList policies;  // Empty policy list.
 

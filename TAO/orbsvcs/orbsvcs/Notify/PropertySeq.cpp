@@ -6,9 +6,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_PropertySeq::TAO_Notify_PropertySeq ()
-{
-}
+TAO_Notify_PropertySeq::TAO_Notify_PropertySeq () = default;
 
 TAO_Notify_PropertySeq::~TAO_Notify_PropertySeq () = default;
 

@@ -57,8 +57,7 @@ TAO_DiffServ_Network_Priority_Hook::set_dscp_codepoint (
   TAO_Service_Context &request_service_context =
     req.request_service_context ();
 
-  TAO_Network_Priority_Protocols_Hooks *nph =
-   poa.orb_core ().get_network_priority_protocols_hooks ();
+  TAO_Network_Priority_Protocols_Hooks * const nph = poa.orb_core ().get_network_priority_protocols_hooks ();
 
   TAO::Portable_Server::Cached_Policies::NetworkPriorityModel npm =
     poa.cached_policies ().network_priority_model ();
@@ -77,8 +76,7 @@ TAO_DiffServ_Network_Priority_Hook::set_dscp_codepoint (
       dscp_codepoint = poa.cached_policies ().reply_diffserv_codepoint ();
     }
 
-  TAO_Connection_Handler *connection_handler =
-    req.transport ()->connection_handler ();
+  TAO_Connection_Handler * const connection_handler = req.transport ()->connection_handler ();
   connection_handler->set_dscp_codepoint (dscp_codepoint);
 }
 

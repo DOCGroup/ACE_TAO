@@ -26,7 +26,7 @@ class TAO_RTSched_Export Scheduler_Generic : public ACE_Scheduler
 public:
   Scheduler_Generic (const Scheduler_Generic &) = delete;
   Scheduler_Generic (Scheduler_Generic &&) = delete;
-  Scheduler_Generic &operator= (const Scheduler_Generic &) = delete;
+  Scheduler_Generic &operator= (Scheduler_Generic const &) = delete;
   Scheduler_Generic &operator= (Scheduler_Generic &&) = delete;
   Scheduler_Generic ();
   ~Scheduler_Generic () override;

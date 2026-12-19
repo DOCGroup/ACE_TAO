@@ -43,7 +43,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
           RTScheduling::Current::IdType guid;
           guid.length (sizeof(size_t));
 
-          size_t temp = ++TAO_RTScheduler_Current::guid_counter;
+          size_t const temp = ++TAO_RTScheduler_Current::guid_counter;
           std::memcpy (guid.get_buffer (), &temp, sizeof(size_t));
 
           size_t id;

@@ -1341,7 +1341,7 @@ TAO_IIOP_Acceptor::parse_options_i (int &argc,
         }
 
       ACE_CString const name = argv[i]->substring (0, slot);
-      ACE_CString value = argv[i]->substring (slot + 1);
+      ACE_CString const value = argv[i]->substring (slot + 1);
 
       if (name.length () == 0)
         {

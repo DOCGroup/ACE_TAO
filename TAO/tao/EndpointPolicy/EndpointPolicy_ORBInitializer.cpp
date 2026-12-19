@@ -24,7 +24,7 @@ void
 TAO_EndpointPolicy_ORBInitializer::register_policy_factories (
   PortableInterceptor::ORBInitInfo_ptr info)
 {
-  TAO_ORBInitInfo * local_info = dynamic_cast <TAO_ORBInitInfo *> (info);
+  TAO_ORBInitInfo * const local_info = dynamic_cast <TAO_ORBInitInfo *> (info);
 
   if (!local_info)
   {

@@ -90,7 +90,7 @@ namespace CORBA
     Object (Object &&) = delete;
     Object &operator= (Object &&) = delete;
     Object (Object const &) = delete;
-    Object &operator = (Object const &) = delete;
+    Object &operator= (Object const &) = delete;
     virtual ~Object ();
 
     /**

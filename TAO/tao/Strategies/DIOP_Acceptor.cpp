@@ -1163,7 +1163,7 @@ TAO_DIOP_Acceptor::parse_options (char const *str)
             }
 
           ACE_CString const name = opt.substring (0, slot);
-          ACE_CString value = opt.substring (slot + 1);
+          ACE_CString const value = opt.substring (slot + 1);
 
           begin = end + 1;
 

@@ -87,11 +87,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (ior);
 
       // Get the server
-      simple_var server = simple::_narrow (object.in ());
+      simple_var const server = simple::_narrow (object.in ());
 
-      char const *bare_string = "Hello World";
+      char const * const bare_string = "Hello World";
 
-      char const *any_string = "Any World";
+      char const * const any_string = "Any World";
       CORBA::Any inarg;
       inarg <<= any_string;
       CORBA::Any_var outarg;
