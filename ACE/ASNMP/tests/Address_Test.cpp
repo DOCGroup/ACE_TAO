@@ -164,12 +164,13 @@ static void TestIpAddress()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia5(\"255.255.255.255\") [%s]\n",
     ia5.to_string()));
 
-  // other routines
+  // Reverse lookup of the numeric loopback address.
+  IpAddress numeric_loopback ("127.0.0.1");
   int status = 1;
-  char const *ptr = ia5.resolve_hostname(status);
+  char const *ptr = numeric_loopback.resolve_hostname (status);
   ACE_ASSERT(status == 0);
   ACE_ASSERT(ptr != 0);
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia5.resolve_hostname():(\"\") [%s]\n",
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:numeric_loopback.resolve_hostname() [%s]\n",
     ptr));
 
   // now lets try one we setup with a hostname
@@ -199,6 +200,68 @@ static void TestIpAddress()
    ACE_ASSERT(ia4.valid() == 1);
    ACE_ASSERT(ia5.get_type() == type_ip);
    ACE_ASSERT(ia5.valid() == 1);
+}
+
+static int
+TestIpAddressClassification ()
+{
+  struct Classification
+  {
+    char const *address;
+    bool loopback;
+    bool multicast;
+    bool broadcast;
+    bool private_address;
+  };
+
+  Classification const cases[] =
+    {
+      {"0.0.0.0", false, false, false, false},
+      {"10.0.0.2", false, false, false, true},
+      {"10.255.255.255", false, false, false, true},
+      {"126.255.255.255", false, false, false, false},
+      {"127.0.0.1", true, false, false, false},
+      {"127.255.255.255", true, false, false, false},
+      {"128.0.0.0", false, false, false, false},
+      {"172.15.255.255", false, false, false, false},
+      {"172.16.0.0", false, false, false, true},
+      {"172.31.255.255", false, false, false, true},
+      {"172.32.0.0", false, false, false, false},
+      {"192.167.255.255", false, false, false, false},
+      {"192.168.0.0", false, false, false, true},
+      {"192.168.255.255", false, false, false, true},
+      {"192.169.0.0", false, false, false, false},
+      {"223.255.255.255", false, false, false, false},
+      {"224.0.0.0", false, true, false, false},
+      {"239.255.255.255", false, true, false, false},
+      {"240.0.0.0", false, false, false, false},
+      {"255.255.255.254", false, false, false, false},
+      {"255.255.255.255", false, false, true, false}
+    };
+
+  for (Classification const &entry : cases)
+    {
+      IpAddress const address (entry.address);
+      if (!address.valid ()
+          || address.is_loopback () != entry.loopback
+          || address.is_multicast () != entry.multicast
+          || address.is_broadcast () != entry.broadcast
+          || address.is_private () != entry.private_address)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("Incorrect address classification for %C\n"),
+                             entry.address),
+                            1);
+        }
+    }
+
+  IpAddress const invalid;
+  if (invalid.is_loopback () || invalid.is_multicast () || invalid.is_broadcast () || invalid.is_private ())
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Invalid address was classified\n")), 1);
+    }
+
+  return 0;
 }
 
 // --------------- Netbios ---------------
@@ -519,6 +582,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Address_Test"));
 
+  int const classification_result = TestIpAddressClassification ();
   TestGenAddr();
   TestIpAddress();
   TestUdpAddress();
@@ -527,5 +591,5 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   TestIpxAddress();
 
   ACE_END_TEST;
-  return 0;
+  return classification_result;
 }
