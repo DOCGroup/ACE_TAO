@@ -17,7 +17,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_AMH_Response_Handler::~TAO_AMH_Response_Handler ()
 {
-  this->transport_->remove_reference ();
+  TAO_Transport_Auto_Ptr const transport (
+    this->transport_);
 
   // Since we are destroying the object we put a huge lock around the
   // whole destruction process (just paranoid).
@@ -221,9 +222,9 @@ TAO_AMH_Response_Handler::_tao_rh_send_exception (CORBA::Exception const &ex)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO: (%P|%t|%N|%l):  ")
-                      ACE_TEXT ("TAO_AMH_Response_Handler:")
-                      ACE_TEXT (" could not send exception reply\n")));
+                        ACE_TEXT ("TAO: (%P|%t|%N|%l):  ")
+                        ACE_TEXT ("TAO_AMH_Response_Handler:")
+                        ACE_TEXT (" could not send exception reply\n")));
         }
     }
 
@@ -275,8 +276,8 @@ TAO_AMH_Response_Handler::_tao_rh_send_location_forward (CORBA::Object_ptr fwd,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) ERROR: Unable to marshal ")
-                      ACE_TEXT ("forward reference.\n")));
+                        ACE_TEXT ("TAO (%P|%t) ERROR: Unable to marshal ")
+                        ACE_TEXT ("forward reference.\n")));
         }
       return;
     }
@@ -290,9 +291,9 @@ TAO_AMH_Response_Handler::_tao_rh_send_location_forward (CORBA::Object_ptr fwd,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO: (%P|%t|%N|%l):  ")
-                      ACE_TEXT ("TAO_AMH_Response_Handler: could not send ")
-                      ACE_TEXT ("location forward reply\n")));
+                        ACE_TEXT ("TAO: (%P|%t|%N|%l):  ")
+                        ACE_TEXT ("TAO_AMH_Response_Handler: could not send ")
+                        ACE_TEXT ("location forward reply\n")));
         }
     }
 

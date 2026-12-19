@@ -2,7 +2,6 @@
 #include "tao/Pluggable_Messaging_Utils.h"
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
-#include "tao/ORB_Core.h"
 #include "tao/Transport.h"
 #include "tao/Transport_Mux_Strategy.h"
 
@@ -28,9 +27,7 @@ TAO_Asynch_Reply_Dispatcher::dispatch_reply (TAO_Pluggable_Reply_Params &params)
     {
       // If we had registered timeout handlers just cancel them and
       // loose ownership of the handlers
-      this->timeout_handler_->cancel ();
-      this->timeout_handler_->remove_reference ();
-      this->timeout_handler_ = nullptr;
+      this->timeout_handler_.reset ();
       // AMI Timeout Handling End
     }
 
@@ -43,7 +40,7 @@ TAO_Asynch_Reply_Dispatcher::dispatch_reply (TAO_Pluggable_Reply_Params &params)
       this->transport_->tms ()->idle_after_reply ();
     }
 
-  if (!params.input_cdr_)
+  if (params.input_cdr_ == nullptr)
     {
       return -1;
     }
@@ -87,7 +84,7 @@ TAO_Asynch_Reply_Dispatcher::dispatch_reply (TAO_Pluggable_Reply_Params &params)
       // this data.
       CORBA::ULong const max = params.svc_ctx_.maximum ();
       CORBA::ULong const len = params.svc_ctx_.length ();
-      IOP::ServiceContext *context_list = params.svc_ctx_.get_buffer (true);
+      IOP::ServiceContext * const context_list = params.svc_ctx_.get_buffer (true);
       this->reply_service_info_.replace (max, len, context_list, true);
 
       if (TAO_debug_level >= 4)
@@ -156,9 +153,7 @@ TAO_Asynch_Reply_Dispatcher::connection_closed ()
         {
           // If we had registered timeout handlers just cancel them and
           // loose ownership of the handlers
-          this->timeout_handler_->cancel ();
-          this->timeout_handler_->remove_reference ();
-          this->timeout_handler_ = nullptr;
+          this->timeout_handler_.reset ();
         }
 
       if (!this->try_dispatch_reply ())
@@ -203,13 +198,11 @@ TAO_Asynch_Reply_Dispatcher::reply_timed_out ()
 {
   try
     {
-      // @@ This check probably is unnecessary..
-      if (this->timeout_handler_)
+      // The reactor has already removed the expired timer from its queue.
+      TAO_Asynch_Timeout_Handler * const handler = this->timeout_handler_.release ();
+      if (handler != nullptr)
         {
-          // If we had registered timeout handlers just cancel them and
-          // loose ownership of the handlers
-          this->timeout_handler_->remove_reference ();
-          this->timeout_handler_ = nullptr;
+          handler->remove_reference ();
         }
 
       // With Asynch requests the invocation handler can't call idle_after_reply ()
@@ -265,13 +258,15 @@ long
 TAO_Asynch_Reply_Dispatcher::schedule_timer (CORBA::ULong request_id,
                                              ACE_Time_Value const &max_wait_time)
 {
-  if (this->timeout_handler_ == nullptr)
+  if (!this->timeout_handler_)
     {
       // @@ Need to use the pool for this..
-      ACE_NEW_THROW_EX (this->timeout_handler_,
+      TAO_Asynch_Timeout_Handler *timeout_handler {};
+      ACE_NEW_THROW_EX (timeout_handler,
                         TAO_Asynch_Timeout_Handler (
                           this->transport_->orb_core ()->reactor ()),
                         CORBA::NO_MEMORY ());
+      this->timeout_handler_.reset (timeout_handler);
     }
 
   return this->timeout_handler_->schedule_timer (
