@@ -28,7 +28,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_var test = test::_narrow (obj.in ());
       assertTrue (!is_nil (test.in ()));
 
-      Long n = test->get ();
+      Long const n = test->get ();
       Long const m = test->get ();
       assertTrue (m == (n + 1));
 

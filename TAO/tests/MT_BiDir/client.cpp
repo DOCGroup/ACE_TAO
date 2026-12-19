@@ -92,8 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Sender_var sender =
-        Sender::_narrow (object.in ());
+      Sender_var const sender = Sender::_narrow (object.in ());
 
       if (CORBA::is_nil (sender.in ()))
         {
@@ -116,8 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Receiver_var receiver_obj =
-        Receiver::_narrow (object_act.in ());
+      Receiver_var const receiver_obj = Receiver::_narrow (object_act.in ());
 
       // Send the callback object to the server
       sender->receiver_object (receiver_obj.in ());

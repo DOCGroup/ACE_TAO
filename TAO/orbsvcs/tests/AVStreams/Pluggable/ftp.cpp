@@ -289,7 +289,7 @@ Client::pace_data ()
   this->frame_rate_ = CLIENT::instance ()->frame_rate ();
 
   // Time within which a frame should be sent.
-  double frame_time = 1/ (double) this->frame_rate_;
+  double const frame_time = 1/ (double) this->frame_rate_;
 
   if (TAO_debug_level > 0)
     {

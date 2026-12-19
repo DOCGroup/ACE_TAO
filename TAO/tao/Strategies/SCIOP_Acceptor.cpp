@@ -983,7 +983,7 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
   // e.g.:  option1=foo&option2=bar
   ACE_CString const options (str);
 
-  size_t len = options.length ();
+  size_t const len = options.length ();
 
   char const option_delimiter = '&';
 

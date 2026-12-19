@@ -205,7 +205,7 @@ Manager::shut_down ()
   do
     {
       iter.next (worker_ptr);
-      Worker *worker = (*worker_ptr);
+      Worker * const worker = (*worker_ptr);
       ACE_Thread_ID id = thread_id (worker);
       char buf [65];
       id.to_string (buf);

@@ -304,7 +304,7 @@ TAO_Offer_Database<LOCK_TYPE>::
 generate_offer_id (char const* service_type_name, CORBA::ULong id)
 {
   // holds final id string.
-  size_t total_size = 16 + std::strlen (service_type_name);
+  size_t const total_size = 16 + std::strlen (service_type_name);
 
   // hold portions of id string.
   CosTrading::OfferId offer_id =

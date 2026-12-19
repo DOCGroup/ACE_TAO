@@ -120,7 +120,7 @@ ACE_OS::argv_to_string (int argc,
               ACE_OS::memcpy (argv_p, argv, argc * sizeof (ACE_TCHAR *));
             }
           int quotes = 0;
-          ACE_TCHAR *temp = argv_p[i];
+          ACE_TCHAR * const temp = argv_p[i];
           if (ACE_OS::strchr (temp, ACE_TEXT ('"')) != nullptr)
             {
               for (int j = 0; temp[j] != 0; ++j)
@@ -831,7 +831,7 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
           // Grok quotes....
           if (*cp == ACE_TEXT ('\'') || *cp == ACE_TEXT ('"'))
             {
-              ACE_TCHAR quote = *cp;
+              ACE_TCHAR const quote = *cp;
 
               // Scan past the string..
               for (++cp; *cp != ACE_TEXT ('\0')
@@ -899,7 +899,7 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
       while (*ptr != ACE_TEXT ('\0') && !ACE_OS::ace_isspace (*ptr))
         if (*ptr == ACE_TEXT ('\'') || *ptr == ACE_TEXT ('"'))
           {
-            ACE_TCHAR quote = *ptr++;
+            ACE_TCHAR const quote = *ptr++;
 
             while (*ptr != ACE_TEXT ('\0')
                    && (*ptr != quote || ptr[-1] == ACE_TEXT ('\\')))

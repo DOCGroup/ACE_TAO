@@ -30,7 +30,7 @@ create_and_activate_server () const
 
   CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-  Test_var ref = Test::_narrow (object.in ());
+  Test_var const ref = Test::_narrow (object.in ());
 
   return this->orb_->object_to_string (ref.in ());
 }

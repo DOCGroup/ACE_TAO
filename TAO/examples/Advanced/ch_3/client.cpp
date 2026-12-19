@@ -51,7 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        cout << "Succesfull " <<endl;
        }
       // Get time
-      TimeOfDay tod = tm->get_gmt ();
+      TimeOfDay const tod = tm->get_gmt ();
       cout << "Time in Greenwich is "
            << setw (2) << setfill ('0') << tod.hour << ":"
            << setw (2) << setfill ('0') << tod.minute << ":"

@@ -164,7 +164,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 
-      ACE_Thread_Manager *tm = ort.thr_mgr ();
+      ACE_Thread_Manager * const tm = ort.thr_mgr ();
       tm->wait ();
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
 

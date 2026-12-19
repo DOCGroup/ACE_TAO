@@ -1763,7 +1763,7 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
                 if (member_tc_kind == CORBA::tk_value
                     || member_tc_kind == CORBA::tk_event)
                   {
-                    char const * member_tc_id = member_tc->id ();
+                    char const * const member_tc_id = member_tc->id ();
 
                     if (working_id != nullptr
                         && std::strcmp (working_id, member_tc_id) == 0)

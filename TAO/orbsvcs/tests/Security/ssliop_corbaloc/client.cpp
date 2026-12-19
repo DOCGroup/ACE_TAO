@@ -170,7 +170,7 @@ int
 CosNaming_Client::run ()
 {
   this->activate();
-  int rv = test_->execute (naming_client_);
+  int const rv = test_->execute (naming_client_);
   {
     CORBA::ORB_var orb = this->orbmgr_.orb();
     orb->shutdown();

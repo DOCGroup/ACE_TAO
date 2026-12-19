@@ -48,7 +48,7 @@ ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *outpu
   ACE_Byte* result {};
 
   size_t length = ((input_len + 2) / 3) * 4;
-  size_t num_lines = length / max_columns + 1;
+  size_t const num_lines = length / max_columns + 1;
   length += num_lines + 1;
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (result, static_cast<ACE_Byte*> (ACE_Allocator::instance()->malloc(sizeof (ACE_Byte) * length)), nullptr);
@@ -148,7 +148,7 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
     return nullptr;
   }
 
-  size_t result_len = ACE_Base64::length (input);
+  size_t const result_len = ACE_Base64::length (input);
   ACE_Byte* result {};
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -164,7 +164,7 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
     {
       ++ptr;
     }
-  size_t input_len = ptr - input;
+  size_t const input_len = ptr - input;
 
   int char_count {};
   int bits {};

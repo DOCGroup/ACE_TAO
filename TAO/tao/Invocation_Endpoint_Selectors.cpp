@@ -32,7 +32,7 @@ void
           if (r->profile ()->endpoint_count () > 1 &&
               r->use_parallel_connect ())
             {
-              TAO_Endpoint *ep = r->profile ()->endpoint ();
+              TAO_Endpoint * const ep = r->profile ()->endpoint ();
 
               TAO_Base_Transport_Property desc (ep);
 

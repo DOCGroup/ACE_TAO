@@ -201,7 +201,7 @@ Worker_Task::svc ()
         {
           // Eat a little CPU
           /* takes about 40.2 usecs on a 167 MHz Ultra2 */
-          u_long n = 11UL;
+          u_long const n = 11UL;
           ACE::is_prime (n, 2, n / 2);
         }
 
@@ -270,7 +270,7 @@ Input_Task::svc ()
                       ACE_Message_Block (data_block),
                       -1);
 
-      int result = this->putq (message_block);
+      int const result = this->putq (message_block);
 
       if (result == -1)
         {
@@ -308,7 +308,7 @@ Input_Task::svc ()
       // Set the stop flag in the message block and not in the datablock
       message_block->set_self_flags (Synchronisers::MB_STOP_FLAG);
 
-      int result = this->putq (message_block);
+      int const result = this->putq (message_block);
 
       if (result == -1)
         {
@@ -535,8 +535,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   test_timer.elapsed_time (elapsed_time);
 
 # if !defined (ACE_WIN32)
-  double elapsed_time_per_invocation =
-    static_cast<double> (elapsed_time) / number_of_messages;
+  double const elapsed_time_per_invocation = static_cast<double> (elapsed_time) / number_of_messages;
 
   ACE_DEBUG ((LM_DEBUG,
      "(%P|%t) Throughput is [%f]\n",

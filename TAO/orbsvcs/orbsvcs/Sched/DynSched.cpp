@@ -324,7 +324,7 @@ ACE_DynScheduler::get_rt_info (Object_Name name,
       else
         {
           // Register the task
-          status_t result = this->register_task (rtinfo, handle);
+          status_t const result = this->register_task (rtinfo, handle);
           if (result == SUCCEEDED)
             {
               rtinfo->handle = handle;

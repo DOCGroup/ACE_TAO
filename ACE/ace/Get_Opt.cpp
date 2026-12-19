@@ -259,7 +259,7 @@ ACE_Get_Opt::long_option_i ()
   // set last_option_ to nextchar_, up to the '='.
   this->last_option (ACE_TString (this->nextchar_, len));
 
-  size_t size = this->long_opts_.size ();
+  size_t const size = this->long_opts_.size ();
   u_int option_index {};
   for (option_index = 0; option_index < size ; option_index++)
     {

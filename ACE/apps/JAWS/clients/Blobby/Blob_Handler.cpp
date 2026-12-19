@@ -102,10 +102,10 @@ ACE_Blob_Reader::send_request ()
     }
 
   // Create a message to send to the server requesting retrieval of the file
-  int len = ACE_OS::sprintf (mesg, "%s %s %s",
-                             request_prefix_,
-                             ACE_TEXT_ALWAYS_CHAR (filename_),
-                             request_suffix_);
+  int const len = ACE_OS::sprintf (mesg, "%s %s %s",
+                                   request_prefix_,
+                                   ACE_TEXT_ALWAYS_CHAR (filename_),
+                                   request_suffix_);
 
   // Send the message to server
   if (peer ().send_n (mesg, len) != len)
@@ -323,7 +323,8 @@ ACE_Blob_Writer::receive_reply ()
 
   // Receive the reply from the server
   size_t num_recvd {};
-  ssize_t len = peer ().recv_n (buf, sizeof buf - 1, nullptr, std::addressof (num_recvd)); // reserve one byte to store the \0
+  ssize_t const len = peer ().recv_n (buf, sizeof buf - 1, nullptr,
+                                     std::addressof (num_recvd)); // reserve one byte to store the \0
   if (len == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Error reading header"), -1);
@@ -335,7 +336,7 @@ ACE_Blob_Writer::receive_reply ()
   char *lasts {};
 
   // First check if this was a valid header -- HTTP/1.0
-  char *token = ACE_OS::strtok_r (buf, " \t", std::addressof (lasts));
+  char * const token = ACE_OS::strtok_r (buf, " \t", std::addressof (lasts));
 
   if ( (token == nullptr) || (ACE_OS::strcasecmp (token, "HTTP/1.0") != 0))
     {
@@ -355,7 +356,7 @@ ACE_Blob_Writer::receive_reply ()
     {
       // Something went wrong!
       // Get the description from the header message of what went wrong.
-      char *description = ACE_OS::strtok_r (nullptr, "\n\r", std::addressof (lasts));
+      char * const description = ACE_OS::strtok_r (nullptr, "\n\r", std::addressof (lasts));
       ACE_ERROR_RETURN((LM_ERROR, "%p\n", description), -1);
     }
   ACE_NOTREACHED(return 0);

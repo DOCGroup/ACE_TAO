@@ -89,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ChildModule::AMI_ChildInterfaceHandler_var the_child_handler_var =
         ChildModule::AMI_ChildInterfaceHandler::_narrow (object.in ());
 
-      char const *expectedid = "IDL:child.pragma.prefix/ChildModule/AMI_ChildInterfaceHandler:1.0";
+      char const * const expectedid = "IDL:child.pragma.prefix/ChildModule/AMI_ChildInterfaceHandler:1.0";
       if (std::strcmp (the_child_handler_var->_interface_repository_id (), expectedid) != 0)
         {
           ACE_ERROR ((LM_ERROR, "Error: REGRESSION - ChildModule::repository id is "
@@ -103,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       object = poa_var->id_to_reference (id.in ());
 
-      AMI_ChildInterfaceHandler_var the_non_related_child_handler_var =
+      AMI_ChildInterfaceHandler_var const the_non_related_child_handler_var =
         AMI_ChildInterfaceHandler::_narrow (object.in ());
 
       // Check that both handler objects narrow successfully to their parent

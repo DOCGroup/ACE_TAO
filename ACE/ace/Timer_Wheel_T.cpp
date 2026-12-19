@@ -219,7 +219,7 @@ ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_spoke_node
   (u_int spoke, long timer_id) const
 {
-  ACE_Timer_Node_T<TYPE>* root = this->spokes_[spoke];
+  ACE_Timer_Node_T<TYPE>* const root = this->spokes_[spoke];
   for (ACE_Timer_Node_T<TYPE> *n = root->get_next ();
        n != root;
        n = n->get_next ())
@@ -358,7 +358,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
       // start over like new. So, when an empty spot is found, don't reset the
       // root node's timer_id - it stays at max until the spoke clears out and
       // starts over.
-      long id = (cnt << this->spoke_bits_) | spoke;
+      long const id = (cnt << this->spoke_bits_) | spoke;
       if (0 == this->find_spoke_node (spoke, id))
         {
           return id;
@@ -443,8 +443,8 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::schedule_i
       this->earliest_spoke_ = spoke;
     }
 
-  ACE_Timer_Node_T<TYPE>* root = this->spokes_[spoke];
-  ACE_Timer_Node_T<TYPE>* last = root->get_prev ();
+  ACE_Timer_Node_T<TYPE>* const root = this->spokes_[spoke];
+  ACE_Timer_Node_T<TYPE>* const last = root->get_prev ();
 
   ++timer_count_;
 
@@ -783,8 +783,8 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Node_T<TYPE>*
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::get_first_i () const
 {
-  ACE_Timer_Node_T<TYPE>* root = this->spokes_[this->earliest_spoke_];
-  ACE_Timer_Node_T<TYPE>* first = root->get_next ();
+  ACE_Timer_Node_T<TYPE>* const root = this->spokes_[this->earliest_spoke_];
+  ACE_Timer_Node_T<TYPE>* const first = root->get_next ();
   if (first != root)
     {
       return first;

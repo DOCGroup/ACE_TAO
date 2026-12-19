@@ -81,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (IOR);
 
       // Try to narrow the object reference to a <test> reference.
-      test_var test_object = test::_narrow (object.in ());
+      test_var const test_object = test::_narrow (object.in ());
 
       test::data the_data0 (data_bytes);
       the_data0.length (data_bytes);

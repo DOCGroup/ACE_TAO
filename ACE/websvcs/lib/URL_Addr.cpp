@@ -416,9 +416,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
     {
       const ACE_TCHAR *path = this->get_path ();
       ACE_TCHAR *buf;
-      size_t n = ACE_OS::strlen (url)
-        + ACE_OS::strlen (path)
-        + 2;
+      size_t const n = ACE_OS::strlen (url) + ACE_OS::strlen (path) + 2;
       ACE_NEW_RETURN (buf,
                       ACE_TCHAR [n],
                       nullptr);
@@ -666,7 +664,7 @@ ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
   else
     this->password_ = 0;
 
-  size_t size = this->url_size (1);
+  size_t const size = this->url_size (1);
 
   ACE_TCHAR *buffer;
   ACE_ALLOCATOR_RETURN (buffer,
@@ -910,7 +908,7 @@ ACE_Mailto_Addr::set (const ACE_TCHAR *user,
     ACE_ALLOCATOR_RETURN (this->headers_, ACE_OS::strdup (headers), -1);
   else
     this->headers_ = 0;
-  size_t size = this->url_size (1);
+  size_t const size = this->url_size (1);
   ACE_TCHAR *buffer;
   ACE_ALLOCATOR_RETURN (buffer,
                         reinterpret_cast<ACE_TCHAR *> (ACE_OS::malloc (size)),
@@ -961,7 +959,7 @@ ACE_Mailto_Addr::url_size (int) const
   size_t size = sizeof (ACE_TEXT ("mailto:"))
     + sizeof (ACE_TEXT ("@?")); // separators
 
-  size_t chars =
+  size_t const chars =
     + (this->user_?ACE_OS::strlen (this->user_):0)
     + (this->hostname_?ACE_OS::strlen (this->hostname_):0)
     + (this->headers_?ACE_OS::strlen (this->headers_):0);

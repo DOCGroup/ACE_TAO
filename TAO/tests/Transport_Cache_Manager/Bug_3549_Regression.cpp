@@ -33,8 +33,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // We create 10 transports and have a max of 10 tran
 
       size_t const transport_max = 10;
-      int cache_maximum = 10;
-      int purging_percentage = 20;
+      int const cache_maximum = 10;
+      int const purging_percentage = 20;
       size_t i = 0;
       mock_transport mytransport[transport_max];
       mock_tdi mytdi[transport_max];

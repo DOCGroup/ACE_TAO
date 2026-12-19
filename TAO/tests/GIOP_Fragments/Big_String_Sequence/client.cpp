@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Object_var tmp = orb->string_to_object(ior);
 
-    Echo_var echo = Echo::_narrow(tmp.in ());
+    Echo_var const echo = Echo::_narrow(tmp.in ());
 
     if (CORBA::is_nil (echo.in ()))
     {

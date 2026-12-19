@@ -345,7 +345,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
         {
           // The total number of addresses is the number of secondary
           // addresses plus one.
-          size_t num_addresses = local_sap.get_num_secondary_addresses() + 1;
+          size_t const num_addresses = local_sap.get_num_secondary_addresses() + 1;
 
           // Create an array of sockaddr_in to hold the underlying
           // representations of the primary and secondary

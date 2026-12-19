@@ -129,9 +129,7 @@ JAWS_Synch_IO::receive_file (JAWS_IO_Handler *ioh,
 
       int const bytes_to_read = entire_length - bytes_to_memcpy;
 
-      int bytes = stream.recv_n ((char *)
-                                 handle.address () + initial_data_length,
-                                 bytes_to_read);
+      int const bytes = stream.recv_n ((char *) handle.address () + initial_data_length, bytes_to_read);
       if (bytes == bytes_to_read)
         {
           ioh->receive_file_complete ();

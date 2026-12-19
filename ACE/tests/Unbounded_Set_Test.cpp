@@ -152,7 +152,7 @@ run_main (int, ACE_TCHAR *[])
     int deleted = 0;
     while (! it.done ())
       {
-        MyNode n = *it;
+        MyNode const n = *it;
         it.advance ();  /* Being friendly here: Move the iterator on
                            so that element removal does not interfere
                            with the current iterator position.

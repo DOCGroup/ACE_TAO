@@ -91,7 +91,7 @@ namespace ACE
             this->in_stream_ = 0;
           }
 
-        bool keep_alive = this->keep_alive ();
+        bool const keep_alive = this->keep_alive ();
         if ((this->is_connected () && !keep_alive) || this->reconnect_needed ())
         {
           close();

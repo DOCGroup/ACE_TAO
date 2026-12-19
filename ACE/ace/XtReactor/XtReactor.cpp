@@ -84,7 +84,7 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_XtReactor::TimerCallbackProc (XtPointer closure, XtIntervalId * /* id */)
 {
-  ACE_XtReactor *self = static_cast<ACE_XtReactor *> (closure);
+  ACE_XtReactor * const self = static_cast<ACE_XtReactor *> (closure);
   self->timeout_ = 0;
 
   // Deal with any timer events
@@ -102,7 +102,7 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
                                   int *source,
                                   XtInputId *)
 {
-  ACE_XtReactor *self = static_cast<ACE_XtReactor *> (closure);
+  ACE_XtReactor * const self = static_cast<ACE_XtReactor *> (closure);
   ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (*source);
 
   ACE_Select_Reactor_Handle_Set wait_set;
@@ -301,7 +301,7 @@ ACE_XtReactor::synchronize_XtInput (ACE_HANDLE handle)
   if (*XtID)
     ::XtRemoveInput ((*XtID)->id_);
 
-  int condition = compute_Xt_condition (handle);
+  int const condition = compute_Xt_condition (handle);
 
   if (condition == 0) // No input handler needed.
     {
@@ -341,10 +341,7 @@ ACE_XtReactor::compute_Xt_condition (ACE_HANDLE handle)
   // Retrieve current wait mask from base class.
   // The returned value is either a combination of READ/WRITE/EXCEPT_MASK
   // or -1.
-  int mask =this->bit_ops(handle,
-                          0,
-                          this->wait_set_,
-                          ACE_Reactor::GET_MASK);
+  int const mask =this->bit_ops(handle, 0, this->wait_set_, ACE_Reactor::GET_MASK);
 
   if (mask == -1) // No active mask.
     return 0;

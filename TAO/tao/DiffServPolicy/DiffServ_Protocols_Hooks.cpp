@@ -60,7 +60,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (TAO_Stub *stub, COR
 
   if (CORBA::is_nil (client_nw_priority_policy.in ()))
     {
-      TAO_Stub *server_stub = object->_stubobj ();
+      TAO_Stub * const server_stub = object->_stubobj ();
       TAO_MProfile server_profiles = server_stub->base_profiles ();
       CORBA::PolicyList_var policy_list =
         server_profiles.policy_list ();

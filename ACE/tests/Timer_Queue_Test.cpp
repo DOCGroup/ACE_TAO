@@ -100,12 +100,11 @@ test_interval_timer (ACE_Timer_Queue *tq)
   Interval_Handler ih;
   ACE_Time_Value interval (0, 50 * 1000 /* number of usec in millisecond */);
   const unsigned NUM_INTERVAL_FIRINGS = 50;
-  ACE_Time_Value loop_stop_time =
-    tq->gettimeofday () + (NUM_INTERVAL_FIRINGS * interval);
+  ACE_Time_Value const loop_stop_time = tq->gettimeofday () + (NUM_INTERVAL_FIRINGS * interval);
   const unsigned EXPECTED_TRIP_COUNT =
     NUM_INTERVAL_FIRINGS + 1 /* for the first immediate firing */;
 
-  long id = tq->schedule (&ih, nullptr /* no act */, ACE_Time_Value::zero, interval);
+  long const id = tq->schedule (&ih, nullptr /* no act */, ACE_Time_Value::zero, interval);
   ACE_TEST_ASSERT (id != -1);
 
   do

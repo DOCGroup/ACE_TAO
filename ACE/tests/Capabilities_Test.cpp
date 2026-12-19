@@ -64,9 +64,7 @@ run_main (int, ACE_TCHAR *[])
     "   integer#2,\n"
     "   string=000030,\n\n";
 
-  ACE_HANDLE fd = ACE_OS::open (config,
-                                O_RDWR | O_CREAT | O_TRUNC,
-                                ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const fd = ACE_OS::open (config, O_RDWR | O_CREAT | O_TRUNC, ACE_DEFAULT_FILE_PERMS);
 
   if (fd == ACE_INVALID_HANDLE)
     {

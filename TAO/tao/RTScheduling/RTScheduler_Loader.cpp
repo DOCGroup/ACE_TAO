@@ -33,7 +33,7 @@ TAO_RTScheduler_Loader::init (int, ACE_TCHAR* [])
 
   this->initialized_ = true;
 
-  ACE_Service_Gestalt *gestalt = ACE_Service_Config::current ();
+  ACE_Service_Gestalt * const gestalt = ACE_Service_Config::current ();
 
   ACE_Service_Object * const rts_loader =
     ACE_Dynamic_Service<ACE_Service_Object>::instance (

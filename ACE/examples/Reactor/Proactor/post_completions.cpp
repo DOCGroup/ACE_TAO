@@ -273,7 +273,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager::instance ()->wait ();
 
   int status = 0;
-  size_t to_go = Completions_To_Go.value ();
+  size_t const to_go = Completions_To_Go.value ();
   if (size_t (0) != to_go)
     {
       ACE_ERROR ((LM_ERROR,

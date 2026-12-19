@@ -172,7 +172,7 @@ run_test (int write_file,
 {
   if (write_file)
     {
-      char byte_order = ACE_CDR_BYTE_ORDER;
+      char const byte_order = ACE_CDR_BYTE_ORDER;
       size_t n = file.send (&byte_order, 1);
       if (n != 1)
         ACE_ERROR_RETURN ((LM_ERROR,

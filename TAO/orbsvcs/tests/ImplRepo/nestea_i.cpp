@@ -167,7 +167,7 @@ Nestea_i::load_data ()
 
   char str[MAX_UINT32_STR_LEN];
 
-  int len = file.recv (str, MAX_UINT32_STR_LEN);
+  int const len = file.recv (str, MAX_UINT32_STR_LEN);
   str[len] = 0;
 
   if (len > 0)

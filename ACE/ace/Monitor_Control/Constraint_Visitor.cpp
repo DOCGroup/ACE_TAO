@@ -66,7 +66,7 @@ namespace ACE
     int
     Constraint_Visitor::visit_unary_expr (ETCL_Unary_Expr *unary_expr)
     {
-      ETCL_Constraint *subexpression = unary_expr->subexpr ();
+      ETCL_Constraint * const subexpression = unary_expr->subexpr ();
 
       /// Call to accept() puts the subexpression's evaluation on our queue.
       if (subexpression->accept (this) == 0)
@@ -138,7 +138,7 @@ namespace ACE
     {
       int return_value = -1;
       ACE_CDR::Boolean result {};
-      ETCL_Constraint *lhs = binary->lhs ();
+      ETCL_Constraint * const lhs = binary->lhs ();
 
       /// Call to accept() puts the lhs (or its evaluation) on our queue.
       if (lhs->accept (this) == 0)
@@ -150,7 +150,7 @@ namespace ACE
           /// Short-circuiting OR.
           if (!result)
             {
-              ETCL_Constraint *rhs = binary->rhs ();
+              ETCL_Constraint * const rhs = binary->rhs ();
 
               if (rhs->accept (this) == 0)
               {
@@ -179,7 +179,7 @@ namespace ACE
     {
       int return_value = -1;
       ACE_CDR::Boolean result {};
-      ETCL_Constraint *lhs = binary->lhs ();
+      ETCL_Constraint * const lhs = binary->lhs ();
 
       /// Call to accept() puts the lhs (or its evaluation) on our queue.
       if (lhs->accept (this) == 0)
@@ -191,7 +191,7 @@ namespace ACE
           /// Short-circuiting AND.
           if (result == true)
             {
-              ETCL_Constraint *rhs = binary->rhs ();
+              ETCL_Constraint * const rhs = binary->rhs ();
 
               if (rhs->accept (this) == 0)
               {
@@ -220,7 +220,7 @@ namespace ACE
                                          int op_type)
     {
       int return_value = -1;
-      ETCL_Constraint *lhs = binary->lhs ();
+      ETCL_Constraint * const lhs = binary->lhs ();
       ACE_CDR::Boolean result {};
 
       /// Perform an operation on the results of evaluating the left and
@@ -229,7 +229,7 @@ namespace ACE
         {
           ETCL_Literal_Constraint left_operand;
           this->queue_.dequeue_head (left_operand);
-          ETCL_Constraint *rhs = binary->rhs ();
+          ETCL_Constraint * const rhs = binary->rhs ();
 
           if (rhs->accept (this) == 0)
             {
