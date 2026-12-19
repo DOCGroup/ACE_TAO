@@ -65,8 +65,8 @@ CORBA::Boolean CC_LockSet::compatible (CC_LockModeEnum mr)
 {
   for (size_t i = CC_IR; i <= CC_W; i++)
     if (this->lock_[i] > 0)
-      if (this->compatible_[i][mr] == 0)
-        return 0;
+      if (!this->compatible_[i][mr])
+        return false;
 
   return true;
 }
@@ -85,7 +85,7 @@ CC_LockSet::lock (CosConcurrencyControl::lock_mode mode)
 
   // @@ It's important to document somewhere that this code relies on
   // the FIFO properties of ACE_Token!
-  if (this->lock_i (lm) == 1)
+  if (this->lock_i (lm))
     if (semaphore_.acquire () == -1)
       {
         throw CORBA::INTERNAL ();
@@ -102,10 +102,7 @@ CC_LockSet::try_lock (CosConcurrencyControl::lock_mode mode)
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_LockSet::try_lock\n"));
 
-  if (this->try_lock_i (lm) == 0)
-    return 0;
-  else
-    return 1;
+  return this->try_lock_i (lm);
 }
 
 // Converts the enum from the spec to the internally (ordered)
@@ -141,7 +138,7 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
 
   CC_LockModeEnum lm = lmconvert (mode);
 
-  ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mlock_);
+  ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, CORBA::INTERNAL ());
 
   if (lock_[lm] == 0) // This lock is not held.
     {
@@ -149,7 +146,7 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
     }
   else
     {
-      lock_[lm]--;
+      --lock_[lm];
     }
 
   // If we do not have a lock held in a weaker mode than the
@@ -161,13 +158,13 @@ CC_LockSet::unlock (CosConcurrencyControl::lock_mode mode)
 
       lock_queue_.dequeue_head (lock_on_queue);
 
-      if (compatible (lock_on_queue) == 1)
+      if (compatible (lock_on_queue))
         {
           if (semaphore_.release () == -1)
           {
             throw CORBA::INTERNAL ();
           }
-          lock_[lock_on_queue]++;
+          ++lock_[lock_on_queue];
         }
       else
         {
@@ -189,9 +186,9 @@ CC_LockSet::change_mode (CosConcurrencyControl::lock_mode held_mode,
   CC_LockModeEnum lm_held = lmconvert (held_mode);
   CC_LockModeEnum lm_new = lmconvert (new_mode);
 
-  if (this->lock_held (lm_held) == 0) // This lock is not held
+  if (!this->lock_held (lm_held)) // This lock is not held
     throw CosConcurrencyControl::LockNotHeld();
-  else if (this->change_mode_i (lm_held, lm_new)==1)
+  else if (this->change_mode_i (lm_held, lm_new))
     {
       this->unlock (held_mode);
 
@@ -210,7 +207,7 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
   // If the lock is not compatible with the locks we hold allready or
   // there is lock requests in the queue we cannot grant the lock and
   // thus we queue the request. Otherwise update the lock count.
-  if (compatible (lm) == 0 || lock_queue_.size () > 0)
+  if (!compatible (lm) || lock_queue_.size () > 0)
     {
       // Put the lock mode in the queue
       lock_queue_.enqueue_tail (lm);
@@ -219,7 +216,7 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
     }
   else
   {
-    lock_[lm]++;
+    ++lock_[lm];
   }
 
   this->dump ();
@@ -229,17 +226,17 @@ CC_LockSet::lock_i (CC_LockModeEnum lm)
 bool
 CC_LockSet::try_lock_i (CC_LockModeEnum lm)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, false);
+  ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, CORBA::INTERNAL ());
   // If the lock we try is compatible with the locks we hold we just
   // opdates the count. Otherwise we return false.
-  if (compatible (lm) == 0)
+  if (!compatible (lm))
     {
       this->dump ();
       return false;
     }
   else
   {
-    lock_[lm]++;
+    ++lock_[lm];
   }
 
   this->dump ();
@@ -257,17 +254,17 @@ CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
   // signalling the semaphore because we know we only check modes
   // granted this far.
 
-  lock_[lm_held]--;
+  --lock_[lm_held];
 
-  if (compatible (lm_new) == 1)
+  if (compatible (lm_new))
     {
-      lock_[lm_new]++;
+      ++lock_[lm_new];
       this->dump ();
       return false;
     }
   else
     {
-      lock_[lm_held]++;
+      ++lock_[lm_held];
       lock_queue_.enqueue_tail (lm_new);
       this->dump ();
       return true;
@@ -277,7 +274,7 @@ CC_LockSet::change_mode_i (CC_LockModeEnum lm_held,
 bool
 CC_LockSet::lock_held (CC_LockModeEnum lm)
 {
-  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, false);
+  ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->mlock_, CORBA::INTERNAL ());
   if (lock_[lm] > 0)
     return true;
   else

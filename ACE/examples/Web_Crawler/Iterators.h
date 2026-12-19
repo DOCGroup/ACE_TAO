@@ -85,7 +85,7 @@ private:
 
   /// We've found the end of the header, which means this iterator is
   /// finished.
-  int end_of_header_;
+  bool end_of_header_;
 };
 
 /**

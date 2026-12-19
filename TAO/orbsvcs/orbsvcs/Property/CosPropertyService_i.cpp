@@ -5,7 +5,7 @@
 
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
-#include "orbsvcs/Log_Macros.h"
+#include "ace/CORBA_macros.h"
 #include "orbsvcs/Property/CosPropertyService_i.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
@@ -491,8 +491,8 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
         {
           ret_val = this->allowed_property_types_[ti]->equal (type);
 
-          if (ret_val == 1)
-            return 1;
+          if (ret_val)
+            return true;
         }
       catch (CORBA::Exception const &ex)
         {
@@ -521,7 +521,7 @@ TAO_PropertySet::is_property_allowed (char const *property_name)
        ni < this->allowed_property_names_.length ();
        ni++)
     if (std::strcmp ((const char *) this->allowed_property_names_[ni], property_name) == 0)
-      return 1;
+      return true;
 
   // Name not found in the sequence.
   return false;
@@ -748,9 +748,7 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
                                  CosPropertyService::Properties_out nproperties)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (nproperties,
-                  CosPropertyService::Properties,
-                  false);
+  ACE_NEW_THROW_EX (nproperties, CosPropertyService::Properties, CORBA::NO_MEMORY ());
 
   // Validate the length.
   CORBA::ULong n = property_names.length ();
@@ -1323,19 +1321,15 @@ TAO_PropertySetDef::get_property_mode (char const *property_name)
 
 // Batch operation for getting the property. Invoke get_property_mode
 // for each name.
-// Return value False indicates that properties with *undefined* modes
-// have failed due to PropertyNotFound or InvalidPropertyName exception.
-// Returning False in case of *Nothing to retun* or New is
-// failing. The caller has  to check the out parameter whether it is
-// Nil or no, before doing something with it.
+// A false return value indicates that properties with undefined modes
+// failed due to PropertyNotFound or InvalidPropertyName.
+// Failure to allocate the out parameter raises CORBA::NO_MEMORY.
 CORBA::Boolean
 TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const &property_names,
                                         CosPropertyService::PropertyModes_out property_modes)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (property_modes,
-                  CosPropertyService::PropertyModes,
-                  false);
+  ACE_NEW_THROW_EX (property_modes, CosPropertyService::PropertyModes, CORBA::NO_MEMORY ());
 
   // Validate the length of names sequence.
   CORBA::ULong sequence_length = property_names.length ();
@@ -1591,9 +1585,7 @@ TAO_PropertyNamesIterator::next_n (CORBA::ULong how_many,
                                    CosPropertyService::PropertyNames_out property_names)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (property_names,
-                  CosPropertyService::PropertyNames,
-                  false);
+  ACE_NEW_THROW_EX (property_names, CosPropertyService::PropertyNames, CORBA::NO_MEMORY ());
 
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
@@ -1675,9 +1667,7 @@ TAO_PropertiesIterator::next_n (CORBA::ULong how_many,
                                 CosPropertyService::Properties_out nproperties)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (nproperties,
-                  CosPropertyService::Properties,
-                  false);
+  ACE_NEW_THROW_EX (nproperties, CosPropertyService::Properties, CORBA::NO_MEMORY ());
 
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
