@@ -53,9 +53,9 @@ namespace CORBA
   public:
     TypeCode () = delete;
     TypeCode (TypeCode const &) = delete;
-    void operator= (TypeCode const &) = delete;
+    TypeCode &operator= (TypeCode const &) = delete;
     TypeCode (TypeCode &&) = delete;
-    void operator= (TypeCode &&) = delete;
+    TypeCode &operator= (TypeCode &&) = delete;
     /**
      * @class Bounds
      *

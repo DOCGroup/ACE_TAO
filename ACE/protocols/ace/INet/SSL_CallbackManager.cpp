@@ -18,9 +18,7 @@ namespace ACE
   {
     int SSL_CallbackManager::ssl_ctx_mngr_index_ = (-2);
 
-    SSL_CallbackManager::SSL_CallbackManager ()
-      {
-      }
+    SSL_CallbackManager::SSL_CallbackManager () = default;
 
     SSL_CallbackManager::~SSL_CallbackManager () = default;
 

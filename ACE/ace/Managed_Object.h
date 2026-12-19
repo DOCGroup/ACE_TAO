@@ -37,7 +37,7 @@ class ACE_Cleanup_Adapter : public ACE_Cleanup
 {
 public:
   ACE_Cleanup_Adapter (ACE_Cleanup_Adapter<TYPE> const &) = delete;
-  void operator= (ACE_Cleanup_Adapter<TYPE> const &) = delete;
+  ACE_Cleanup_Adapter &operator= (ACE_Cleanup_Adapter<TYPE> const &) = delete;
   ACE_Cleanup_Adapter ();
   /// Virtual destructor, needed by some compilers for vtable placement.
   ~ACE_Cleanup_Adapter () override;
@@ -94,7 +94,7 @@ class ACE_Managed_Object
 public:
   ACE_Managed_Object () = delete;
   ACE_Managed_Object (ACE_Managed_Object<TYPE> const &) = delete;
-  void operator= (ACE_Managed_Object<TYPE> const &) = delete;
+  ACE_Managed_Object &operator= (ACE_Managed_Object<TYPE> const &) = delete;
   /// Get the preallocated object identified by "id".  Returns a
   /// pointer to the object.  Beware: no error indication is provided,
   /// because it can _only_ be used for accessing preallocated objects.

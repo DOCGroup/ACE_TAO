@@ -25,9 +25,7 @@ namespace ACE
 
     ClientRequestHandler::SessionHolder::~SessionHolder() = default;
 
-    ClientRequestHandler::SessionFactory::SessionFactory ()
-      {
-      }
+    ClientRequestHandler::SessionFactory::SessionFactory () = default;
 
     ClientRequestHandler::SessionFactory::~SessionFactory () = default;
 

@@ -1,10 +1,6 @@
 #include "Server_ORBInitializer.h"
 #include "server_interceptor.h"
 
-Server_ORBInitializer::Server_ORBInitializer ()
-{
-}
-
 void
 Server_ORBInitializer::pre_init (
     PortableInterceptor::ORBInitInfo_ptr)
@@ -28,4 +24,3 @@ Server_ORBInitializer::post_init (
 
   info->add_server_request_interceptor (server_interceptor.in ());
 }
-
