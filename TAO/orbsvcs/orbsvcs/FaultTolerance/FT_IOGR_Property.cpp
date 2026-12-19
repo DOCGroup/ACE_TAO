@@ -29,8 +29,7 @@ TAO_FT_IOGR_Property::set_property (
     ior->_stubobj ()->base_profiles ();
 
   // Get the profile count.
-  CORBA::ULong count =
-    ior->_stubobj ()->base_profiles ().profile_count ();
+  CORBA::ULong const count = ior->_stubobj ()->base_profiles ().profile_count ();
 
   // Make the output CDR stream
   TAO_OutputCDR cdr;
@@ -176,8 +175,7 @@ TAO_FT_IOGR_Property::set_primary (
   TAO_Profile *prim_profile =
     ior1->_stubobj ()->base_profiles ().get_profile (0);
 
-  CORBA::ULong count =
-    ior2->_stubobj ()->base_profiles ().profile_count ();
+  CORBA::ULong const count = ior2->_stubobj ()->base_profiles ().profile_count ();
 
 
   for (CORBA::ULong ctr = 0;
@@ -208,7 +206,7 @@ TAO_FT_IOGR_Property::set_primary (
   cdr << ACE_OutputCDR::from_boolean (val);
 
   // Get the length of the CDR stream
-  CORBA::ULong length = static_cast<CORBA::ULong> (cdr.total_length ());
+  CORBA::ULong const length = static_cast<CORBA::ULong> (cdr.total_length ());
 
   // Set the length
   tagged_components.component_data.length (length);
@@ -267,7 +265,7 @@ TAO_FT_IOGR_Property::encode_properties (
     cdr << this->ft_group_tagged_component_->object_group_ref_version;
 
   // Get the length of the CDR stream
-  CORBA::ULong length = static_cast<CORBA::ULong> (cdr.total_length ());
+  CORBA::ULong const length = static_cast<CORBA::ULong> (cdr.total_length ());
 
   // Set the length
   tagged_components.component_data.length (length);

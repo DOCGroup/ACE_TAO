@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -68,8 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int const timeout_secs {5};
 
       CORBA::Object_var const obj = orb->resolve_initial_references ("ORBPolicyManager");
-      CORBA::PolicyManager_var policy_manager =
-        CORBA::PolicyManager::_narrow (obj.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (obj.in ());
 
       CORBA::PolicyList policy_list;
       policy_list.length (0);
@@ -84,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       policy_manager->set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
-      CORBA::Object_var tmp = orb->string_to_object (ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
       Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 

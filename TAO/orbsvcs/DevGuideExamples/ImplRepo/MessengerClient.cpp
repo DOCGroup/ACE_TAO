@@ -35,7 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
 
     if (parse_args (argc, argv) != 0)
       {
@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     // Destringify ior
-    CORBA::Object_var obj = orb->string_to_object( ior );
+    CORBA::Object_var const obj = orb->string_to_object( ior );
     if (CORBA::is_nil(obj.in())) {
       std::cerr << "Nil Messenger reference" << std::endl;
       return 1;

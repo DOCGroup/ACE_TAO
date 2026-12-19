@@ -64,10 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB first.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv,
-                         "POAManagerFactoryTest");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "POAManagerFactoryTest");
 
       if (parse_args (argc, argv) != 0)
       {
@@ -75,12 +72,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Obtain the RootPOA.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       // Narrow to POA.
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       if (verbose)
         {
@@ -90,7 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       pretest = fail;
 
       // Obtain the POAManagerFactory.
-      PortableServer::POAManagerFactory_var poa_manager_factory
+      PortableServer::POAManagerFactory_var const poa_manager_factory
         = root_poa->the_POAManagerFactory ();
 
       VERIFY_CONDITION (!CORBA::is_nil(poa_manager_factory.in()));
@@ -115,7 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       pretest = fail;
 
       // Explicitly create a POAManager - "POAManager1" .
-      PortableServer::POAManager_var poa_manager_1
+      PortableServer::POAManager_var const poa_manager_1
         = poa_manager_factory->create_POAManager ("POAManager1",
                                                   policies);
 
@@ -175,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               PortableServer::POAManager::_nil (),
                               policies);
 
-        PortableServer::POAManager_var poa_manager_2
+        PortableServer::POAManager_var const poa_manager_2
           = child_poa->the_POAManager ();
 
         VERIFY_CONDITION (!CORBA::is_nil(poa_manager_2.in()));
@@ -190,7 +185,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-        CORBA::String_var poa_manager_2_name
+        CORBA::String_var const poa_manager_2_name
           = poa_manager_2->get_id ();
         if (verbose)
           {
@@ -220,7 +215,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
           }
 
-        PortableServer::POAManager_var root_poa_manager
+        PortableServer::POAManager_var const root_poa_manager
           = root_poa->the_POAManager ();
 
         for (CORBA::ULong i = 0; i < managers->length(); ++i)
@@ -264,7 +259,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
         pretest = fail;
 
-        PortableServer::POAManager_var manager
+        PortableServer::POAManager_var const manager
           = poa_manager_factory->find ("POAManager1");
 
         CORBA::String_var const name = manager->get_id ();
@@ -287,10 +282,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT("Create A POA with explicit  POAManager: ")));
         }
       pretest = fail;
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("childPOA",
-                              poa_manager_1.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager_1.in (), policies);
 
       poa_manager_1->activate ();
 

@@ -33,7 +33,7 @@ Simple_Server_i::test_method (Simple_Server_ptr objref)
           }
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)  Calling test_method() on client, "
                       "which will sleep for 3 seconds\n"));
-          CORBA::String_var str = objref->test_method (_this());
+          CORBA::String_var const str = objref->test_method (_this());
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) Received \"%C\"\n", str.in ()));
         }
       catch (...)

@@ -52,7 +52,7 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
 
   char const user_name[] = "Ron Klein";
   std::cout << "User's Name: " << user_name << std::endl;
-  CORBA::ULong string_len = sizeof (user_name) + 1;
+  CORBA::ULong const string_len = sizeof (user_name) + 1;
   CORBA::Octet * buf = nullptr;
   buf = new CORBA::Octet [string_len];
 
@@ -61,7 +61,7 @@ ClientInterceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
   sc.context_data.replace (string_len, string_len, buf, 1);
 
   // recursive call setup
-  CORBA::Any *recurse = ri->get_slot(slot);
+  CORBA::Any * const recurse = ri->get_slot(slot);
   CORBA::Long x {};
   *recurse >>= x;
 

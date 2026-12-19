@@ -553,7 +553,7 @@ Handler_Factory::handle_events ()
 
   for (;;)
     {
-      ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
+      ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handles;
 
       int const result = ACE_OS::select (temp.select_width (),

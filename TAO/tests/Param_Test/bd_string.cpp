@@ -126,7 +126,7 @@ Test_Bounded_String::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Bounded_String::check_validity ()
 {
-  CORBA::ULong len = std::strlen (this->in_);
+  CORBA::ULong const len = std::strlen (this->in_);
 
   if (!std::strcmp (this->in_, this->out_) &&
       !std::strcmp (this->in_, this->ret_) &&

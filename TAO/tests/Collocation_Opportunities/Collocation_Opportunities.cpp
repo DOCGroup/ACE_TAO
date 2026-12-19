@@ -71,11 +71,9 @@ test_i::method ()
       else
         upcall = "remote";
 
-      PortableServer::ObjectId_var id =
-        this->poa_current_->get_object_id ();
+      PortableServer::ObjectId_var const id = this->poa_current_->get_object_id ();
 
-      CORBA::String_var id_string =
-        PortableServer::ObjectId_to_string (id.in ());
+      CORBA::String_var const id_string = PortableServer::ObjectId_to_string (id.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "%C method() invoked for <%C> servant in thread %t\n",
@@ -128,17 +126,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -155,64 +150,53 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[0] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("child_poa",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("child_poa", poa_manager.in (), policies);
 
       test_i * const base_servant = new test_i (orb.in (), child_poa.in ());
 
-      PortableServer::ServantBase_var safe_base_servant (base_servant);
+      PortableServer::ServantBase_var const safe_base_servant (base_servant);
 
-      PortableServer::ObjectId_var base_oid =
-        PortableServer::string_to_ObjectId ("base");
+      PortableServer::ObjectId_var const base_oid = PortableServer::string_to_ObjectId ("base");
 
       child_poa->activate_object_with_id (base_oid.in (),
                                           base_servant);
 
-      PortableServer::ObjectId_var id_act =
-        root_poa->activate_object (base_servant);
+      PortableServer::ObjectId_var const id_act = root_poa->activate_object (base_servant);
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id_act.in ());
 
-      test_var base_test =
-        test::_narrow (object_act.in ());
+      test_var const base_test = test::_narrow (object_act.in ());
 
       test_i * const first_servant = new test_i (orb.in (), child_poa.in ());
 
-      PortableServer::ServantBase_var safe_first_servant (first_servant);
+      PortableServer::ServantBase_var const safe_first_servant (first_servant);
 
-      PortableServer::ObjectId_var first_oid =
-        PortableServer::string_to_ObjectId ("first");
+      PortableServer::ObjectId_var const first_oid = PortableServer::string_to_ObjectId ("first");
 
       child_poa->activate_object_with_id (first_oid.in (),
                                           first_servant);
 
-      PortableServer::ObjectId_var id_actu =
-        root_poa->activate_object (first_servant);
+      PortableServer::ObjectId_var const id_actu = root_poa->activate_object (first_servant);
 
       object_act = root_poa->id_to_reference (id_actu.in ());
 
-      test_var first_test =
-        test::_narrow (object_act.in ());
+      test_var const first_test = test::_narrow (object_act.in ());
 
       base_servant->set_other (first_test.in ());
 
       base_test->method ();
 
-      PortableServer::ObjectId_var second_oid =
-        PortableServer::string_to_ObjectId ("second");
+      PortableServer::ObjectId_var const second_oid = PortableServer::string_to_ObjectId ("second");
 
       object =
         child_poa->create_reference_with_id (second_oid.in (),
                                              "IDL:test:1.0");
 
-      test_var second_test =
-        test::_narrow (object.in ());
+      test_var const second_test = test::_narrow (object.in ());
 
       test_i * const second_servant = new test_i (orb.in (), child_poa.in ());
 
-      PortableServer::ServantBase_var safe_second_servant (second_servant);
+      PortableServer::ServantBase_var const safe_second_servant (second_servant);
 
       child_poa->activate_object_with_id (second_oid.in (),
                                           second_servant);
@@ -221,25 +205,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       base_test->method ();
 
-      PortableServer::ObjectId_var third_oid =
-        PortableServer::string_to_ObjectId ("third");
+      PortableServer::ObjectId_var const third_oid = PortableServer::string_to_ObjectId ("third");
 
       object =
         child_poa->create_reference_with_id (third_oid.in (),
                                              "IDL:test:1.0");
 
-      CORBA::String_var third_ior =
-        orb->object_to_string (object.in ());
+      CORBA::String_var const third_ior = orb->object_to_string (object.in ());
 
       object =
         orb->string_to_object (third_ior.in ());
 
-      test_var third_test =
-        test::_narrow (object.in ());
+      test_var const third_test = test::_narrow (object.in ());
 
       test_i * const third_servant = new test_i (orb.in (), child_poa.in ());
 
-      PortableServer::ServantBase_var safe_third_servant (third_servant);
+      PortableServer::ServantBase_var const safe_third_servant (third_servant);
 
       child_poa->activate_object_with_id (third_oid.in (),
                                           third_servant);

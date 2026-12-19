@@ -98,7 +98,7 @@ test_interval_timer (ACE_Timer_Queue *tq)
     Set up a timer to fire on a 50ms interval.
   */
   Interval_Handler ih;
-  ACE_Time_Value interval (0, 50 * 1000 /* number of usec in millisecond */);
+  ACE_Time_Value const interval (0, 50 * 1000 /* number of usec in millisecond */);
   const unsigned NUM_INTERVAL_FIRINGS = 50;
   ACE_Time_Value const loop_stop_time = tq->gettimeofday () + (NUM_INTERVAL_FIRINGS * interval);
   const unsigned EXPECTED_TRIP_COUNT =

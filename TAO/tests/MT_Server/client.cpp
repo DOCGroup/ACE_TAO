@@ -46,16 +46,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -69,8 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int i = 0; i != niterations; ++i)
         {
-          CORBA::Long r =
-            server->test_method (i);
+          CORBA::Long const r = server->test_method (i);
 
           if (r != i)
             {

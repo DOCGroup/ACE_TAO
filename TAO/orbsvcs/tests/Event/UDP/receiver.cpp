@@ -216,8 +216,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // terminate the application in a nice way.
       for (int i = 0; i != 100; ++i)
         {
-          CORBA::Boolean there_is_work =
-            orb->work_pending ();
+          CORBA::Boolean const there_is_work = orb->work_pending ();
           if (there_is_work)
             {
               // We use a TAO extension. The CORBA mechanism does not

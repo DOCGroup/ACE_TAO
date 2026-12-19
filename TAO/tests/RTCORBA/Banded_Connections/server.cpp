@@ -48,8 +48,7 @@ Test_i::test_method (CORBA::Boolean client_propagated,
                      CORBA::Short client_priority)
 {
   // Get the upcall thread's priority.
-  CORBA::Short server_priority =
-    this->rt_current_->the_priority ();
+  CORBA::Short const server_priority = this->rt_current_->the_priority ();
 
   // Check which policy we are dealing with.
   if (!client_propagated)
@@ -185,8 +184,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands)
     return -1;
   }
 
-  CORBA::ULong bands_length =
-    (reader.replaced () + 1) / 2;
+  CORBA::ULong const bands_length = (reader.replaced () + 1) / 2;
   bands.length (bands_length);
 
   int result = 1;
@@ -366,19 +364,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Get the RootPOA.
       object =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       // Get the POA Manager.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Obtain priority bands to be used in this test from the file
       // specified by the user.
@@ -392,13 +387,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       // Create a thread-pool.
-      CORBA::ULong stacksize {};
-      CORBA::Boolean allow_request_buffering {};
-      CORBA::ULong max_buffered_requests {};
-      CORBA::ULong max_request_buffer_size {};
-      CORBA::Boolean allow_borrowing {};
-      CORBA::ULong static_threads = 1;
-      CORBA::ULong dynamic_threads {};
+      CORBA::ULong const stacksize {};
+      CORBA::Boolean const allow_request_buffering {};
+      CORBA::ULong const max_buffered_requests {};
+      CORBA::ULong const max_request_buffer_size {};
+      CORBA::Boolean const allow_borrowing {};
+      CORBA::ULong const static_threads = 1;
+      CORBA::ULong const dynamic_threads {};
 
       // The lanes in the pool should match the bands.
       RTCORBA::ThreadpoolLanes lanes;
@@ -418,7 +413,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       // Create the thread-pool.
-      RTCORBA::ThreadpoolId threadpool_id =
+      RTCORBA::ThreadpoolId const threadpool_id =
         rt_orb->create_threadpool_with_lanes (stacksize,
                                               lanes,
                                               allow_borrowing,
@@ -467,7 +462,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create POA with CLIENT_PROPAGATED priority model, with lanes
       // but no bands.
-      PortableServer::POA_var client_propagated_poa =
+      PortableServer::POA_var const client_propagated_poa =
         root_poa->create_POA ("client_propagated_poa",
                               poa_manager.in (),
                               poa_policy_list);
@@ -476,8 +471,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_policy_list.length (3);
 
       // Default POA priority comes from the 'middle' lane's priority.
-      CORBA::Short poa_priority =
-        lanes[lanes.length () / 2].lane_priority;
+      CORBA::Short const poa_priority = lanes[lanes.length () / 2].lane_priority;
 
       // Create a priority model policy.
       poa_policy_list[0] =
@@ -494,7 +488,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create POA with SERVER_DECLARED priority model, with bands
       // and lanes.
-      PortableServer::POA_var server_declared_poa =
+      PortableServer::POA_var const server_declared_poa =
         root_poa->create_POA ("server_declared_poa",
                               poa_manager.in (),
                               poa_policy_list);
@@ -504,11 +498,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "\n<---Test--->: Servant priority does not match lanes\n\n"));
 
-      RTPortableServer::POA_var rt_server_declared_poa =
+      RTPortableServer::POA_var const rt_server_declared_poa =
         RTPortableServer::POA::_narrow (server_declared_poa.in ());
 
       // Activation with incorrect priority should fail.
-      CORBA::Short wrong_priority = 10000;
+      CORBA::Short const wrong_priority = 10000;
       object_activation_exception_test (rt_server_declared_poa.in (),
                                         nullptr,
                                         wrong_priority);
@@ -548,8 +542,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::INTERNAL const& exception)
     {
-      int minor_code =
-        exception.minor ();
+      int const minor_code = exception.minor ();
 
       if (errno == EPERM)
         {

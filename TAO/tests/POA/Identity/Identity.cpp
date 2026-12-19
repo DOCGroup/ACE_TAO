@@ -451,8 +451,7 @@ test_poas (CORBA::ORB_ptr orb,
     PortableServer::ServantBase_var servant_from_reference =
       forth_poa->reference_to_servant (obj.in ());
 
-    PortableServer::ServantBase_var servant_from_id =
-      forth_poa->id_to_servant (id.in ());
+    PortableServer::ServantBase_var const servant_from_id = forth_poa->id_to_servant (id.in ());
 
     if (servant_from_reference.in () != servant_from_id.in ()
         || servant_from_reference.in () != std::addressof (servant))
@@ -486,8 +485,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 

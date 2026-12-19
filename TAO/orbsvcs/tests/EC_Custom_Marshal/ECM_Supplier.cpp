@@ -180,7 +180,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
     {
       ACE_Time_Value tv (0, this->event_period_);
 
-      CORBA::ULong n = this->event_size_;
+      CORBA::ULong const n = this->event_size_;
 
       ECM_IDLData::Info info {};
       info.mobile_name = CORBA::string_dup ("test");
@@ -228,7 +228,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
       ACE_Message_Block const* const mb = cdr.begin ();
       // NOTE: total_length () return the length of the complete
       // chain.
-      CORBA::ULong mblen = cdr.total_length ();
+      CORBA::ULong const mblen = cdr.total_length ();
 
       for (CORBA::Long i = 0; i < this->event_count_; ++i)
         {

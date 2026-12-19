@@ -347,7 +347,7 @@ TAO_PG_ObjectGroupManager::groups_at_location (
   TAO_PG_ObjectGroup_Array * groups {};
   if (this->location_map_.find (the_location, groups) == 0)
     {
-      CORBA::ULong len = static_cast<CORBA::ULong> (groups->size ());
+      CORBA::ULong const len = static_cast<CORBA::ULong> (groups->size ());
 
       ogs->length (len);
 

@@ -37,11 +37,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -50,8 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
       {
@@ -62,18 +59,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (ping_service_impl,
                       Ping_Service (orb.in ()),
                       1);
-      PortableServer::ServantBase_var owner_transfer(ping_service_impl);
+      PortableServer::ServantBase_var const owner_transfer(ping_service_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (ping_service_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (ping_service_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Ping_Service_var ping_service =
-        Test::Ping_Service::_narrow (object.in ());
+      Test::Ping_Service_var const ping_service = Test::Ping_Service::_narrow (object.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (ping_service.in ());
+      CORBA::String_var const ior = orb->object_to_string (ping_service.in ());
 
       // If the ior_output_file exists, output the ior to it
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");

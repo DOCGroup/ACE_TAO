@@ -447,7 +447,7 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
             }
           else
             {
-              ACE_UTF16_T s = 0;
+              ACE_UTF16_T const s = 0;
               return this->write_2 (cdr, &s);
             }
         }

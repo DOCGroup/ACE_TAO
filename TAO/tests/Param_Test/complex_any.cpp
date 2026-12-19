@@ -117,7 +117,7 @@ Test_Complex_Any::reset_parameters ()
 
           level8_struct.level9_string = l9_str;
 
-          CORBA::Short l9_bool = ACE_OS::rand () % 2;
+          CORBA::Short const l9_bool = ACE_OS::rand () % 2;
 
           if (TAO_debug_level > 0)
             {

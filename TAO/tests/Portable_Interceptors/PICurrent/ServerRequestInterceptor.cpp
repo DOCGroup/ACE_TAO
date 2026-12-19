@@ -36,7 +36,7 @@ ServerRequestInterceptor::receive_request_service_contexts (
     {
       // Insert data into the RSC (request scope current).
 
-      CORBA::Long number = 62;
+      CORBA::Long const number = 62;
 
       CORBA::Any data {};
       data <<= number;
@@ -67,7 +67,7 @@ ServerRequestInterceptor::receive_request (
   try
     {
       CORBA::Any new_data {};
-      CORBA::Long number = 19;
+      CORBA::Long const number = 19;
       new_data <<= number;
 
       // Set a value in RSC, this should not effect TSC anymore
@@ -76,8 +76,7 @@ ServerRequestInterceptor::receive_request (
 
       // Now retrieve the data from the TSC again.  It should not have
       // changed to the new value
-      CORBA::Any_var data2 =
-        this->pi_current_->get_slot (this->slot_id_);
+      CORBA::Any_var const data2 = this->pi_current_->get_slot (this->slot_id_);
 
       CORBA::Long number2 {};
       if ((data2.in () >>= number2)
@@ -149,7 +148,7 @@ ServerRequestInterceptor::send_reply (
       // particular, modifying the TSC at this point should not cause
       // the RSC to be modified.
       CORBA::Any new_data {};
-      CORBA::Long number = 19;
+      CORBA::Long const number = 19;
 
       new_data <<= number;
 
@@ -160,8 +159,7 @@ ServerRequestInterceptor::send_reply (
 
       // Now retrieve the data from the RSC again.  It should not have
       // changed!
-      CORBA::Any_var data2 =
-        ri->get_slot (this->slot_id_);
+      CORBA::Any_var const data2 = ri->get_slot (this->slot_id_);
 
       char const *str2 {};
       if (!(data2.in () >>= str2)

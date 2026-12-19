@@ -155,7 +155,7 @@ query (char const *type,
   returned_limits_applied = offer_filter.limits_applied ();
 
   // Fill the return sequence and iterator with the bountiful results.
-  CORBA::ULong offers_returned =
+  CORBA::ULong const offers_returned =
     this->fill_receptacles (type,
                             how_many,
                             desired_props,
@@ -292,7 +292,7 @@ lookup_all_subtypes (char const *type,
 
       CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq&
         super_types = type_struct->super_types;
-      CORBA::ULong num_super_types = super_types.length ();
+      CORBA::ULong const num_super_types = super_types.length ();
 
       for (CORBA::ULong j = 0; j < num_super_types; j++)
         {

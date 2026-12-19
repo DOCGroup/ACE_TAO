@@ -44,15 +44,15 @@ private:
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
   TAO_ORB_Core *const orb_core = orb->orb_core ();
 
   // 1. Construct a profile with at least 2 *alternate* endpoints
 
   ACE_INET_Addr addr (9238, "localhost"), addr2 (9239, "localhost"),
     addr3 (9240, "localhost");
-  TAO::ObjectKey okey {};
-  TAO_GIOP_Message_Version version {};
+  TAO::ObjectKey const okey {};
+  TAO_GIOP_Message_Version const version {};
   IIOP_Profile_var test_profile (
     new TAO_IIOP_Profile ("localhost", 9238, okey,
                           addr, version, orb_core));

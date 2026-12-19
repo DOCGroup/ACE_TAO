@@ -52,8 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -61,12 +60,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Primary server
-      CORBA::Object_var object_primary =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object_primary = orb->string_to_object (ior);
 
       //Secondary server
-      CORBA::Object_var object_secondary =
-        orb->string_to_object (name);
+      CORBA::Object_var const object_secondary = orb->string_to_object (name);
 
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_ptr IORM =
@@ -81,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iors [0] = object_primary;
       iors [1] = object_secondary;
 
-      CORBA::Object_var merged = iorm->merge_iors (iors);
+      CORBA::Object_var const merged = iorm->merge_iors (iors);
 
       // Combined IOR stuff
       Simple_Server_var const server = Simple_Server::_narrow (merged.in ());

@@ -88,8 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              argv[0]), 1);
         }
       ACE_DEBUG ((LM_DEBUG,"(%P|%t) server started\n"));
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -99,8 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -111,8 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       obj = orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var iortable =
-        IORTable::Table::_narrow (obj.in ());
+      IORTable::Table_var const iortable = IORTable::Table::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -128,16 +125,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner_transfer (servant);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (servant);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (servant);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::IORTable_Shutdown_Race_var target =
-        Test::IORTable_Shutdown_Race::_narrow (object.in ());
+      Test::IORTable_Shutdown_Race_var const target = Test::IORTable_Shutdown_Race::_narrow (object.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (target.in ());
+      CORBA::String_var const ior = orb->object_to_string (target.in ());
 
       iortable->bind ("Racer", ior.in ());
 

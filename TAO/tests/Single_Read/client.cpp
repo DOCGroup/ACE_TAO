@@ -68,8 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
       int parse_args_result = parse_args (argc, argv);
@@ -77,8 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return parse_args_result;
 
       // Get an object reference from the argument string.
-      CORBA::Object_var object =
-        orb->string_to_object (IOR);
+      CORBA::Object_var const object = orb->string_to_object (IOR);
 
       // Try to narrow the object reference to a <test> reference.
       test_var const test_object = test::_narrow (object.in ());

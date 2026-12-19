@@ -44,16 +44,13 @@ CORBA::Short
 get_server_priority (Test_ptr server)
 {
   // Get the Priority Model Policy from the stub.
-  CORBA::Policy_var policy =
-    server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
+  CORBA::Policy_var const policy = server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
   // Narrow down to correct type.
-  RTCORBA::PriorityModelPolicy_var priority_policy =
-    RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+  RTCORBA::PriorityModelPolicy_var const priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
   // Make sure that we have the SERVER_DECLARED priority model.
-  RTCORBA::PriorityModel priority_model =
-    priority_policy->priority_model ();
+  RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
   if (priority_model != RTCORBA::SERVER_DECLARED)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -121,15 +118,13 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Get the RTCurrent.
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       // We need to set the client thread CORBA priority
       current->the_priority (get_implicit_thread_CORBA_priority (this->orb_.in ()));
@@ -183,11 +178,10 @@ Task::svc ()
       policies[0] =
         server_declared_obj->_get_policy (RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE);
 
-      RTCORBA::PriorityBandedConnectionPolicy_var bands_policy =
+      RTCORBA::PriorityBandedConnectionPolicy_var const bands_policy =
         RTCORBA::PriorityBandedConnectionPolicy::_narrow (policies[0]);
 
-      RTCORBA::PriorityBands_var bands =
-        bands_policy->priority_bands ();
+      RTCORBA::PriorityBands_var const bands = bands_policy->priority_bands ();
 
       // Set the proper bands at the object level.  Note that a new
       // object is returned.
@@ -245,8 +239,7 @@ Task::svc ()
                   "\n<---Test--->: Invoking on server declared object\n\n"));
 
       // Get the <server_priority> from the stub.
-      CORBA::Short server_priority =
-        get_server_priority (server_declared_obj.in ());
+      CORBA::Short const server_priority = get_server_priority (server_declared_obj.in ());
 
       // Invoke test method on server.
       server_declared_obj->test_method (0, // SERVER_DECLARED

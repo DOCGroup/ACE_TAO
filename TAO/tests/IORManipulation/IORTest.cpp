@@ -30,21 +30,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var IORM =
         orb_->resolve_initial_references ("IORManipulation");
 
-      TAO_IOP::TAO_IOR_Manipulation_var iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
 
       // Create a few fictitious IORs
-      CORBA::Object_var name1 =
-        orb_->string_to_object ("corbaloc:iiop:macarena.cs.wustl.edu:6060/xyz");
-      CORBA::Object_var name2 =
-        orb_->string_to_object ("corbaloc:iiop:tango.cs.wustl.edu:7070/xyz");
+      CORBA::Object_var const name1 = orb_->string_to_object ("corbaloc:iiop:macarena.cs.wustl.edu:6060/xyz");
+      CORBA::Object_var const name2 = orb_->string_to_object ("corbaloc:iiop:tango.cs.wustl.edu:7070/xyz");
 
-      CORBA::String_var name1_ior =
-        orb_->object_to_string (name1.in ());
+      CORBA::String_var const name1_ior = orb_->object_to_string (name1.in ());
       ACE_DEBUG ((LM_DEBUG, "\tFirst made up IOR = %C\n", name1_ior.in ()));
 
-      CORBA::String_var name2_ior =
-        orb_->object_to_string (name2.in ());
+      CORBA::String_var const name2_ior = orb_->object_to_string (name2.in ());
       ACE_DEBUG ((LM_DEBUG, "\tSecond made up IOR = %C\n", name2_ior.in ()));
 
       // Create IOR list for use with merge_iors.
@@ -53,10 +48,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iors [0] = name1;
       iors [1] = name2;
 
-      CORBA::Object_var merged = iorm->merge_iors (iors);
+      CORBA::Object_var const merged = iorm->merge_iors (iors);
 
-      CORBA::String_var merged_ior =
-        orb_->object_to_string (merged.in ());
+      CORBA::String_var const merged_ior = orb_->object_to_string (merged.in ());
 
       CORBA::ULong const count1 = iorm->get_profile_count (iors [0]);
 
@@ -100,11 +94,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Verify ability to remove profiles from an IOR
       // First remove the second IOR from the merged IOR
-      CORBA::Object_var just1 =
-        iorm->remove_profiles (merged.in (), name2.in ());
+      CORBA::Object_var const just1 = iorm->remove_profiles (merged.in (), name2.in ());
 
-      CORBA::String_var just1_ior =
-        orb_->object_to_string (just1.in ());
+      CORBA::String_var const just1_ior = orb_->object_to_string (just1.in ());
 
       count = iorm->get_profile_count (just1.in ());
 
@@ -132,8 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Now try the add_profiles interface.
-      CORBA::Object_var merged2 =
-        iorm->add_profiles (just1.in (), name2.in ());
+      CORBA::Object_var const merged2 = iorm->add_profiles (just1.in (), name2.in ());
 
       count = iorm->get_profile_count (merged2.in ());
 
@@ -143,8 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "**ERROR: add_profile failed profile count test!\n"));
         }
 
-      CORBA::String_var merged2_ior =
-        orb_->object_to_string (merged2.in ());
+      CORBA::String_var const merged2_ior = orb_->object_to_string (merged2.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "\tAdding 2 back in IOR(%d) = %C\n",
@@ -172,11 +162,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "profile count bad!\n"));
         }
 
-      CORBA::Object_var just2 =
-        iorm->remove_profiles (merged2.in (), name1.in ());
+      CORBA::Object_var const just2 = iorm->remove_profiles (merged2.in (), name1.in ());
 
-      CORBA::String_var just2_ior =
-        orb_->object_to_string (just2.in ());
+      CORBA::String_var const just2_ior = orb_->object_to_string (just2.in ());
 
       count = iorm->get_profile_count (just2.in ());
 

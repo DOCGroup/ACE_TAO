@@ -188,9 +188,7 @@ FileImpl::Descriptor::lseek (CORBA::ULong offset,
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  CORBA::Long result = (CORBA::Long) ACE_OS::lseek (file_descriptor,
-                                                    offset,
-                                                    whence);
+  CORBA::Long const result = (CORBA::Long) ACE_OS::lseek (file_descriptor, offset, whence);
   if (result == -1)
   {
     throw File::IOError ();

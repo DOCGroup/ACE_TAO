@@ -39,8 +39,7 @@ namespace TAO
       size_t const tss_slot = tao_info->allocate_tss_slot_id (nullptr);
 
       // Create the Current
-      Current_var current (this->make_current_instance (tao_info->orb_core (),
-                                                        tss_slot));
+      Current_var const current (this->make_current_instance (tao_info->orb_core (), tss_slot));
 
       info->register_initial_reference (ACE_TEXT_ALWAYS_CHAR (this->id_.fast_rep ()),
                                         current.in ());

@@ -125,8 +125,7 @@ write_iors_to_file (CORBA::Object_ptr object,
     ACE_OS::fopen (filename, "w");
   ACE_ASSERT (file != nullptr);
 
-  CORBA::String_var ior =
-    orb->object_to_string (object);
+  CORBA::String_var const ior = orb->object_to_string (object);
 
   u_int result = 0;
   result =
@@ -170,17 +169,14 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies;
 
@@ -213,12 +209,12 @@ Task::svc ()
         return result;
       }
 
-      CORBA::Policy_var priority_model_policy =
+      CORBA::Policy_var const priority_model_policy =
         rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
                                               0);
 
       // Implicit_activation policy.
-      CORBA::Policy_var implicit_activation_policy =
+      CORBA::Policy_var const implicit_activation_policy =
         root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
       policies.length (policies.length () + 1);
@@ -242,8 +238,7 @@ Task::svc ()
 
       PortableServer::ServantBase_var safe_servant (servant);
 
-      PortableServer::ObjectId_var id =
-        poa->activate_object (servant);
+      PortableServer::ObjectId_var const id = poa->activate_object (servant);
 
       CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
@@ -273,8 +268,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int result =
         parse_args (argc, argv);

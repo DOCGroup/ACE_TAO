@@ -68,7 +68,7 @@ int agent_impl::get_response (Vb &vb)
   Oid oid {};
   vb.get_oid (oid);
   if (oid == sysDescr) {
-    OctetStr desc("ASNMP Prototype Agent 1.0");
+    OctetStr const desc("ASNMP Prototype Agent 1.0");
     vb.set_value (desc);
   }
   else if (oid == sysObjectID) { // the IANA gives assigns Enterprise Numbers
@@ -135,7 +135,7 @@ int agent_impl::process_requests ()
   ACE_TRACE ("agent_impl::process_requests");
   ACE_Reactor reactor;
 
-  ACE_Sig_Action sa ((ACE_SignalHandler) sig_handler, SIGINT);
+  ACE_Sig_Action const sa ((ACE_SignalHandler) sig_handler, SIGINT);
   ACE_UNUSED_ARG (sa);
 
   // Read data from other side.

@@ -572,8 +572,7 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
   // services must be registered *after* the dynamic service that
   // loads them, so that their finalization is complete *before*
   // finalizing the dynamic service.
-  ACE_Service_Type_Dynamic_Guard dummy (*this->repo_,
-                                        stf->name ());
+  ACE_Service_Type_Dynamic_Guard const dummy (*this->repo_, stf->name ());
 
   // make_service_type() is doing the dynamic loading and also runs
   // any static initializers
@@ -905,8 +904,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
 
   // Register a dummy service as a forward decl, using the file name as name.
   // The entry will be automaticaly removed once the thread exits this block.
-  ACE_Service_Type_Dynamic_Guard recursion_guard (*this->repo_,
-                                                  file);
+  ACE_Service_Type_Dynamic_Guard const recursion_guard (*this->repo_, file);
 
   /*
    * @TODO: Test with ACE_USES_CLASSIC_SVC_CONF turned off!

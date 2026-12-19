@@ -110,7 +110,7 @@ TAO::TypeCode::Alias<char const *,
       throw ::CORBA::INITIALIZE ();
     }
 
-  CORBA::TypeCode_var compact_content_type =
+  CORBA::TypeCode_var const compact_content_type =
     Traits<char const *>::get_typecode (
       this->content_type_)->get_compact_typecode ();
 

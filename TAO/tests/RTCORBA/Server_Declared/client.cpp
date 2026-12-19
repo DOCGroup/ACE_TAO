@@ -49,19 +49,16 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
 CORBA::Short
 check_policy (Test_ptr server)
 {
-  CORBA::Policy_var policy =
-    server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
+  CORBA::Policy_var const policy = server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
-  RTCORBA::PriorityModelPolicy_var priority_policy =
-    RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+  RTCORBA::PriorityModelPolicy_var const priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
   if (check_for_nil (priority_policy.in (), "PriorityModelPolicy") == -1)
   {
     return -1;
   }
 
-  RTCORBA::PriorityModel priority_model =
-    priority_policy->priority_model ();
+  RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
   if (priority_model != RTCORBA::SERVER_DECLARED)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -81,8 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB, resolve references and parse arguments.
 
       // ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
       if (parse_args (argc, argv) != 0)
@@ -113,8 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // PriorityModelPolicy, and get their server priorities.
 
       // Test object 1.
-      CORBA::Short server1_priority =
-        check_policy (server1.in ());
+      CORBA::Short const server1_priority = check_policy (server1.in ());
 
       if (server1_priority == -1)
       {
@@ -122,8 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Test object 2.
-      CORBA::Short server2_priority =
-        check_policy (server2.in ());
+      CORBA::Short const server2_priority = check_policy (server2.in ());
       if (server2_priority == -1)
       {
         return -1;

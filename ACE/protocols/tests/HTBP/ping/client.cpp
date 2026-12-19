@@ -177,7 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   buffer));
     }
 
-  ACE::HTBP::Channel *ob = session.outbound ();
+  ACE::HTBP::Channel * const ob = session.outbound ();
   n = stream.send ("goodbye", 7);
   if (n == -1)
   {

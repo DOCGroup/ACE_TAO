@@ -138,14 +138,12 @@ Policy_Verifier::verify_reference (Counter_ptr object,
 
       if (Policy_Verifier::check_reference (policy_var.in (), "Unable to get Priority Policy.\n"))
         {
-          RTCORBA::PriorityModelPolicy_var priority_policy =
+          RTCORBA::PriorityModelPolicy_var const priority_policy =
             RTCORBA::PriorityModelPolicy::_narrow (policy_var.in ());
 
-          RTCORBA::PriorityModel priority_model =
-            priority_policy->priority_model ();
+          RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
 
-          RTCORBA::Priority priority =
-            priority_policy->server_priority ();
+          RTCORBA::Priority const priority = priority_policy->server_priority ();
 
           if (priority_model == RTCORBA::SERVER_DECLARED)
             {
@@ -173,7 +171,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
       if (Policy_Verifier::check_reference (policy_var.in (),
                                           "Unable to get Priority Banded Policy\n"))
         {
-          RTCORBA::PriorityBandedConnectionPolicy_var priority_banded_policy =
+          RTCORBA::PriorityBandedConnectionPolicy_var const priority_banded_policy =
             RTCORBA::PriorityBandedConnectionPolicy::_narrow (policy_var.in ());
 
           if (Policy_Verifier::check_reference (priority_banded_policy.in (),
@@ -181,8 +179,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
             {
               // Here we have a priority banded connection policy.
 
-              RTCORBA::PriorityBands_var pb =
-                priority_banded_policy->priority_bands ();
+              RTCORBA::PriorityBands_var const pb = priority_banded_policy->priority_bands ();
               unsigned int band_num = pb->length ();
               if (band_num != this->priority_bands_)
                 {
@@ -213,11 +210,10 @@ Policy_Verifier::verify_reference (Counter_ptr object,
       if (Policy_Verifier::check_reference (policy_var.in (),
                                             "Unable to get Client Protocol Policy\n"))
         {
-          RTCORBA::ClientProtocolPolicy_var client_protocol_policy =
+          RTCORBA::ClientProtocolPolicy_var const client_protocol_policy =
             RTCORBA::ClientProtocolPolicy::_narrow (policy_var.in ());
 
-          RTCORBA::ProtocolList_var protocol_list =
-            client_protocol_policy->protocols ();
+          RTCORBA::ProtocolList_var const protocol_list = client_protocol_policy->protocols ();
 
           for (unsigned int  i = 0; i < protocol_list->length (); i++)
             ACE_DEBUG ((LM_DEBUG,

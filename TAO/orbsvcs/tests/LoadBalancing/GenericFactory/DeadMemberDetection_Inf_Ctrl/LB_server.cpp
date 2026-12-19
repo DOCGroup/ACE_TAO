@@ -214,8 +214,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
       property_one.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue msv =
-        PortableGroup::MEMB_INF_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_INF_CTRL;
       property_one.val <<= msv;
 
       factory_infos[0].the_factory = factory1_obj._retn ();

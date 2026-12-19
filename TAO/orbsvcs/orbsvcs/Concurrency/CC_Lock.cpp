@@ -46,7 +46,7 @@ CC_Lock::try_lock ()
               "lock_held_: %i, ",
               lock_held_));
 
-  int success {}; // semaphore_.tryacquire ();
+  int const success {}; // semaphore_.tryacquire ();
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "success: %i\n", success));
@@ -80,7 +80,7 @@ CC_Lock::unlock ()
     throw CosConcurrencyControl::LockNotHeld ();
   }
 
-  int success {}; //semaphore_.release ();
+  int const success {}; //semaphore_.release ();
 
   if (success == -1)
   {

@@ -43,8 +43,7 @@ Echo_Client_Request_Interceptor::send_request (
 {
   client_interceptor_check_++;
 
-  CORBA::String_var op =
-    ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
 #if 0
   ACE_DEBUG ((LM_DEBUG,
@@ -63,7 +62,7 @@ Echo_Client_Request_Interceptor::send_request (
         ri->arguments ();
 
       CORBA::Long param {};
-      CORBA::ULong i {};  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
@@ -149,8 +148,7 @@ Echo_Client_Request_Interceptor::receive_exception (
 
   CORBA::String_var const op = ri->operation ();
 
-  CORBA::String_var exception_id =
-    ri->received_exception_id ();
+  CORBA::String_var const exception_id = ri->received_exception_id ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Echo_Client_Request_Interceptor::received_exception "
@@ -196,8 +194,7 @@ Echo_Server_Request_Interceptor::receive_request (
 
   CORBA::String_var const op = ri->operation ();
 
-  PortableInterceptor::ObjectId_var test_oid =
-    ri->object_id ();
+  PortableInterceptor::ObjectId_var const test_oid = ri->object_id ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Echo_Server_Request_Interceptor::receive_request from \"%C\"\n",
@@ -209,7 +206,7 @@ Echo_Server_Request_Interceptor::receive_request (
         ri->arguments ();
 
       CORBA::Long param {};
-      CORBA::ULong i {};  // index -- explicitly used to avoid
+      CORBA::ULong const i {};  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= param;
 
@@ -218,8 +215,7 @@ Echo_Server_Request_Interceptor::receive_request (
                   param));
      }
 
-  CORBA::String_var tmdi =
-    ri->target_most_derived_interface ();
+  CORBA::String_var const tmdi = ri->target_most_derived_interface ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Target most derived interface: %C\n",
@@ -291,7 +287,7 @@ Echo_Server_Request_Interceptor::send_exception (
   CORBA::Any_var any =
     ri->sending_exception ();
 
-  CORBA::TypeCode_var type = any->type ();
+  CORBA::TypeCode_var const type = any->type ();
 
   char const * const exception_id = type->id ();
 

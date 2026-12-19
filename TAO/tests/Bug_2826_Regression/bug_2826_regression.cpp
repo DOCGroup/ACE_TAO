@@ -64,11 +64,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var root_poa_o =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const root_poa_o = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var rootPOA =
-        PortableServer::POA::_narrow (root_poa_o.in ());
+      PortableServer::POA_var const rootPOA = PortableServer::POA::_narrow (root_poa_o.in ());
 
       if (CORBA::is_nil (rootPOA.in ()))
         {
@@ -90,8 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[2] = rootPOA->create_lifespan_policy (
         PortableServer::TRANSIENT);
 
-      PortableServer::POA_var fooPoa = rootPOA->create_POA (
-        "FOO_POA", poaMgr.in (), policies);
+      PortableServer::POA_var const fooPoa = rootPOA->create_POA ("FOO_POA", poaMgr.in (), policies);
 
       for (CORBA::ULong i = 0; i < policies.length (); ++i)
         {

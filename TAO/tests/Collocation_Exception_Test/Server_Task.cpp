@@ -20,11 +20,9 @@ Server_Task::svc ()
 {
  try
    {
-     CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references("RootPOA");
+     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references("RootPOA");
 
-     PortableServer::POA_var root_poa =
-       PortableServer::POA::_narrow (poa_object.in ());
+     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
        {
@@ -33,8 +31,7 @@ Server_Task::svc ()
                            1);
        }
 
-     PortableServer::POAManager_var poa_manager =
-       root_poa->the_POAManager ();
+     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
      Hello *hello_impl {};
      ACE_NEW_RETURN (hello_impl,
@@ -42,18 +39,15 @@ Server_Task::svc ()
                             ACE_Thread::self ()),
                      1);
 
-     PortableServer::ServantBase_var owner_transfer(hello_impl);
+     PortableServer::ServantBase_var const owner_transfer(hello_impl);
 
-     PortableServer::ObjectId_var id =
-       root_poa->activate_object (hello_impl);
+     PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
 
-     CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+     CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-     Test::Hello_var hello =
-       Test::Hello::_narrow (object.in ());
+     Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
-     CORBA::String_var ior =
-       this->sorb_->object_to_string (hello.in ());
+     CORBA::String_var const ior = this->sorb_->object_to_string (hello.in ());
 
      // Output the IOR to the <this->output_>
      FILE *output_file= ACE_OS::fopen (this->output_,

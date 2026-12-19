@@ -640,10 +640,7 @@ ACE_Process::wait (ACE_Time_Value const &tv,
 #else /* !ACE_WIN32 && !ACE_LACKS_UNIX_SIGNALS */
   if (tv == ACE_Time_Value::zero)
     {
-      pid_t retv =
-        ACE_OS::waitpid (this->child_id_,
-                         &this->exit_code_,
-                         WNOHANG);
+      pid_t const retv = ACE_OS::waitpid (this->child_id_, &this->exit_code_, WNOHANG);
       if (status != nullptr)
         *status = this->exit_code_;
 
@@ -1011,7 +1008,7 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
   size_t const buflen = ACE_OS::strlen (variable_name) + ACE_OS::strlen (format) + 2;
   ACE_TCHAR *newformat {};
   ACE_NEW_RETURN (newformat, ACE_TCHAR[buflen], -1);
-  std::unique_ptr<ACE_TCHAR[]> safe_newformat (newformat);
+  std::unique_ptr<ACE_TCHAR[]> const safe_newformat (newformat);
 
   // Add in the variable name.
   ACE_OS::snprintf (safe_newformat.get (), buflen,

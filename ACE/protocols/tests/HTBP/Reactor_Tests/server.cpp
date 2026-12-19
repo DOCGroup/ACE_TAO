@@ -130,7 +130,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
                                       ACE_Event_Handler::DONT_CALL);
 
       (*ch)->register_notifier(this->reactor());
-      ACE::HTBP::Session *session = (*ch)->session();
+      ACE::HTBP::Session * const session = (*ch)->session();
 
       ACE::HTBP::Stream *stream = new ACE::HTBP::Stream(session);
       ACE_Event_Handler * const handler = session->handler();
@@ -196,7 +196,7 @@ Stream_Handler::handle_input (ACE_HANDLE h)
     }
   else
     {
-      ACE::HTBP::Channel *ch = stream_.session()->outbound();
+      ACE::HTBP::Channel * const ch = stream_.session()->outbound();
       if (ch != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,

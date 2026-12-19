@@ -40,11 +40,9 @@ Client_Task::svc ()
 
       ACE_TString const infile = ACE_TString (ACE_TEXT("file://")) + this->input_;
 
-      CORBA::Object_var object =
-        this->corb_->string_to_object (infile.c_str ());
+      CORBA::Object_var const object = this->corb_->string_to_object (infile.c_str ());
 
-      Bug1495_Regression::Bug1495_var server =
-        Bug1495_Regression::Bug1495::_narrow (object.in ());
+      Bug1495_Regression::Bug1495_var const server = Bug1495_Regression::Bug1495::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

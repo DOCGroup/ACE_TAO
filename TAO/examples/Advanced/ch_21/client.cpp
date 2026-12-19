@@ -111,7 +111,7 @@ set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
     if (CORBA::is_nil(tmstat))  // Don't call via nil reference
         return;
 
-    CCS::AssetType anum = tmstat->asset_num();
+    CCS::AssetType const anum = tmstat->asset_num();
     try {
         std::cout << "Setting thermostat " << anum
              << " to " << new_temp << " degrees." << std::endl;
@@ -196,7 +196,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::cout << std::endl;
 
         // Change the location of first device in the list
-        CCS::AssetType anum = list[0U]->asset_num();
+        CCS::AssetType const anum = list[0U]->asset_num();
         std::cout << "Changing location of device "
              << anum << "." << std::endl;
         list[0U]->location("Earth");
