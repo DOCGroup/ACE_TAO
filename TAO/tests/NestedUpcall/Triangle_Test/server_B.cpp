@@ -68,7 +68,7 @@ Object_B_Server::init (int argc,
   this->parse_args ();
   // ~~ check for the return value here
 
-  CORBA::String_var str  =
+  CORBA::String_var const str  =
     this->orb_manager_.activate_under_child_poa ("object_B",
                                                  std::addressof (this->object_B_i_));
 

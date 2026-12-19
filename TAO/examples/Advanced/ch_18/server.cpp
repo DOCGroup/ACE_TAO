@@ -495,7 +495,7 @@ void
 Controller_impl::find (CCS::Controller::SearchSeq& slist)
 {
     // Loop over input list and lookup each device.
-    CORBA::ULong listlen = slist.length ();
+    CORBA::ULong const listlen = slist.length ();
     for (CORBA::ULong i = 0; i < listlen; i++) {
         AssetMap::iterator where;   // Iterator for asset set
         int num_found = 0;          // Num matched per iteration
@@ -505,7 +505,7 @@ Controller_impl::find (CCS::Controller::SearchSeq& slist)
 
         // Work out whether we are searching by asset,
         // model, or location.
-        CCS::Controller::SearchCriterion sc = slist[i].key._d ();
+        CCS::Controller::SearchCriterion const sc = slist[i].key._d ();
         if (sc == CCS::Controller::ASSET) {
             // Search for matching asset number.
             where = m_assets.find (slist[i].key.asset_num ());

@@ -316,8 +316,7 @@ TAO_GIOP_Message_Base::format_message (TAO_OutputCDR &stream, TAO_Stub *stub, TA
 
   char *buf = const_cast <char*> (stream.buffer ());
 
-  CORBA::ULong bodylen = static_cast <CORBA::ULong>
-                           (total_len - TAO_GIOP_MESSAGE_HEADER_LEN);
+  CORBA::ULong const bodylen = static_cast <CORBA::ULong> (total_len - TAO_GIOP_MESSAGE_HEADER_LEN);
 
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
   *(reinterpret_cast <CORBA::ULong *> (buf +
@@ -1128,7 +1127,7 @@ TAO_GIOP_Message_Base::process_request (
       // we have native exceptions but no support for them in the ORB
       // we should still be able to catch it.  If we don't have native
       // exceptions it couldn't have been raised in the first place!
-      int result {};
+      int const result {};
 
       if (response_required)
         {

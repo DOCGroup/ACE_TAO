@@ -105,7 +105,7 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
       requests.size ()));
   }
 
-  CORBA::ULong queue_size = ACE_Utils::truncate_cast<CORBA::ULong> (requests.size ());
+  CORBA::ULong const queue_size = ACE_Utils::truncate_cast<CORBA::ULong> (requests.size ());
   CORBA::Long max_batch_size = queue_size;
   if (this->max_batch_size_.is_valid () )
   {

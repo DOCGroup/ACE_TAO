@@ -229,7 +229,7 @@ visit_not (TAO_Unary_Constraint* unary_not)
 
   if (operand->accept (this) == 0)
     {
-      CORBA::Boolean result = ! static_cast<CORBA::Boolean> (this->queue_.get_operand ());
+      CORBA::Boolean const result = ! static_cast<CORBA::Boolean> (this->queue_.get_operand ());
       this->queue_.dequeue_operand ();
       this->queue_.enqueue_head (TAO_Literal_Constraint (result));
 

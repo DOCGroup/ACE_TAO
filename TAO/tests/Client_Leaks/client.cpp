@@ -46,19 +46,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-      Test::Process_Factory_var process_factory =
-        Test::Process_Factory::_narrow(tmp.in ());
+      Test::Process_Factory_var const process_factory = Test::Process_Factory::_narrow(tmp.in ());
 
       if (CORBA::is_nil (process_factory.in ()))
         {

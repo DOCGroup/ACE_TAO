@@ -37,7 +37,7 @@ DsLogAdmin::Log_ptr
 TAO_EventLog_i::copy (DsLogAdmin::LogId &id)
 {
   // Duplicate the log.
-  DsEventLogAdmin::EventLogFactory_var eventLogFactory =
+  DsEventLogAdmin::EventLogFactory_var const eventLogFactory =
     DsEventLogAdmin::EventLogFactory::_narrow (factory_.in ());
 
   DsEventLogAdmin::EventLog_var log =
@@ -52,7 +52,7 @@ DsLogAdmin::Log_ptr
 TAO_EventLog_i::copy_with_id (DsLogAdmin::LogId id)
 {
   // Duplicate the log supplying the log id.
-  DsEventLogAdmin::EventLogFactory_var eventLogFactory =
+  DsEventLogAdmin::EventLogFactory_var const eventLogFactory =
     DsEventLogAdmin::EventLogFactory::_narrow (factory_.in ());
 
   DsEventLogAdmin::EventLog_var log =
@@ -73,8 +73,7 @@ TAO_EventLog_i::destroy ()
   this->logmgr_i_.remove (this->logid_);
 
   // Deregister with POA.
-  PortableServer::ObjectId_var id =
-    this->log_poa_->servant_to_id (this);
+  PortableServer::ObjectId_var const id = this->log_poa_->servant_to_id (this);
 
   this->log_poa_->deactivate_object (id.in ());
 }
@@ -82,8 +81,7 @@ TAO_EventLog_i::destroy ()
 void
 TAO_EventLog_i::activate ()
 {
-  CosEventChannelAdmin::ConsumerAdmin_var consumer_admin =
-  this->event_channel_->for_consumers ();
+  CosEventChannelAdmin::ConsumerAdmin_var const consumer_admin = this->event_channel_->for_consumers ();
 
   // Create the PushConsumer that will log the events.
   this->my_log_consumer_ = new TAO_Event_LogConsumer (this);

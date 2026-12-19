@@ -53,9 +53,7 @@ DynAnyAnalyzer::register_factory (
     {
       tab("Registering factory for ValueType ");
       ACE_DEBUG ((LM_DEBUG, "%C\n", new_fact->id ()));
-      CORBA::ValueFactoryBase_var old_fact (
-        orb_->register_value_factory (
-          new_fact->id (), factory.in () ));
+      CORBA::ValueFactoryBase_var const old_fact (orb_->register_value_factory (new_fact->id (), factory.in () ));
     }
 }
 
@@ -505,7 +503,7 @@ DynAnyAnalyzer::analyze (
   ++level_; CORBA::ULong len = seq->length ();\
   tab ("length = "); ACE_DEBUG ((LM_DEBUG, "%u\n", len));\
   for (CORBA::ULong i = 0; i < len; ++i) {\
-    CORBA::CT b = seq[i];\
+    CORBA::CT const b = seq[i];\
     tab (""); ACE_DEBUG ((LM_DEBUG, "[%3d] ", i));\
     ACE_DEBUG ((LM_DEBUG, str, b)); }\
   --level_;\

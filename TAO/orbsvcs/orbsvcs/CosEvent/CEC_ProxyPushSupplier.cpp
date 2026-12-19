@@ -107,10 +107,8 @@ TAO_CEC_ProxyPushSupplier::deactivate ()
 {
   try
     {
-      PortableServer::POA_var poa =
-        this->_default_POA ();
-      PortableServer::ObjectId_var id =
-        poa->servant_to_id (this);
+      PortableServer::POA_var const poa = this->_default_POA ();
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
     }
   catch (CORBA::Exception const &)
@@ -200,9 +198,7 @@ using Destroy_Guard = TAO_ESF_Proxy_RefCount_Guard<TAO_CEC_EventChannel, TAO_CEC
 void
 TAO_CEC_ProxyPushSupplier::push (CORBA::Any const &event)
 {
-  Destroy_Guard auto_destroy (this->refcount_,
-                              this->event_channel_,
-                              this);
+  Destroy_Guard const auto_destroy (this->refcount_, this->event_channel_, this);
 
   {
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);
@@ -212,7 +208,7 @@ TAO_CEC_ProxyPushSupplier::push (CORBA::Any const &event)
       return;
     }
 
-    TAO_ESF_RefCount_Guard<CORBA::ULong> cnt_mon (this->refcount_);
+    TAO_ESF_RefCount_Guard<CORBA::ULong> const cnt_mon (this->refcount_);
 
     {
       TAO_CEC_Unlock reverse_lock (*this->lock_);
@@ -265,7 +261,7 @@ TAO_CEC_ProxyPushSupplier::push_nocopy (CORBA::Any &event)
       return;
     }
 
-    TAO_ESF_RefCount_Guard<CORBA::ULong> cnt_mon (this->refcount_);
+    TAO_ESF_RefCount_Guard<CORBA::ULong> const cnt_mon (this->refcount_);
 
     {
       TAO_CEC_Unlock reverse_lock (*this->lock_);
@@ -348,11 +344,11 @@ TAO_CEC_ProxyPushSupplier::connect_push_consumer (
         // declared and obtained before the Guard to avoid deadlock during the
         // _is_a (during _narrow) and get_typed_consumer invocations.
         // They are eventually assigned onto this object inside the Guard.
-        CosTypedEventComm::TypedPushConsumer_var local_typed_consumer =
+        CosTypedEventComm::TypedPushConsumer_var const local_typed_consumer =
           CosTypedEventComm::TypedPushConsumer::_narrow (push_consumer);
 
         // Obtain the typed object interface from the consumer
-        CORBA::Object_var local_typed_consumer_obj =
+        CORBA::Object_var const local_typed_consumer_obj =
           CORBA::Object::_duplicate (local_typed_consumer->get_typed_consumer () );
 
         {

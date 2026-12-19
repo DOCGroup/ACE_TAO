@@ -62,8 +62,7 @@ Airplane_Client_i::get_planes (size_t count)
     {
       try
         {
-          CORBA::String_var response =
-            this->server_->get_plane ();
+          CORBA::String_var const response = this->server_->get_plane ();
 
           ACE_DEBUG ((LM_DEBUG, "Plane %d is %C\n", i, response.in ()));
         }
@@ -119,8 +118,7 @@ Airplane_Client_i::init (int argc, ACE_TCHAR **argv)
                            this->argv_[0]),
                           -1);
 
-      CORBA::Object_var server_object =
-        this->orb_->string_to_object (this->server_key_);
+      CORBA::Object_var const server_object = this->orb_->string_to_object (this->server_key_);
 
       this->server_ = Paper_Airplane_Server::_narrow (server_object.in ());
 

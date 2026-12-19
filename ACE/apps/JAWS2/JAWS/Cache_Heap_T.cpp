@@ -16,7 +16,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::JAWS_Cache_Heap (ACE_Allocator *alloc,
       this->allocator_ = ACE_Allocator::instance ();
     }
 
-  size_t memsize
+  size_t const memsize
     = this->maxsize_ * sizeof (Cache_Heap_Item *);
 
   this->heap_ = static_cast<Cache_Heap_Item **> (this->allocator_->malloc (memsize));
@@ -85,7 +85,7 @@ JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::maxsize (Cache_Manager *cm,
 {
   int result = -1;
 
-  size_t memsize
+  size_t const memsize
     = new_maxsize * sizeof (Cache_Heap_Item *);
 
   Cache_Heap_Item **new_heap

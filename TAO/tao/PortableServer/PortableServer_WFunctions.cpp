@@ -20,7 +20,7 @@ namespace PortableServer
     CORBA::ULong buffer_size = string_length * sizeof (CORBA::WChar);
 
     // Create the buffer for the Id
-    CORBA::Octet *buffer = PortableServer::ObjectId::allocbuf (buffer_size);
+    CORBA::Octet * const buffer = PortableServer::ObjectId::allocbuf (buffer_size);
 
     // Copy contents
     std::memcpy (buffer, string, buffer_size);

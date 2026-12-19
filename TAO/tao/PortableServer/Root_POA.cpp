@@ -446,7 +446,7 @@ TAO_Root_POA::create_POA_i (char const *adapter_name,
       }
 
       // Get the POAManagerFactory instance owned by RootPOA.
-      PortableServer::POAManagerFactory_var tao_poa_manager_factory
+      PortableServer::POAManagerFactory_var const tao_poa_manager_factory
         = root_poa->the_POAManagerFactory ();
 
       CORBA::PolicyList empty_policies;
@@ -1674,7 +1674,7 @@ TAO_Root_POA::parse_key (TAO::ObjectKey const &key,
     }
 
   // The rest is the system id.
-  CORBA::ULong system_id_size = key.length () - starting_at;
+  CORBA::ULong const system_id_size = key.length () - starting_at;
 
   // Reset <system_id>.
   system_id.length (system_id_size);
@@ -1889,8 +1889,7 @@ TAO_Root_POA::invoke_key_to_object ()
     *this->key_to_object_params_.system_id_;
 
   // Create object key.
-  TAO::ObjectKey_var key =
-    this->create_object_key (system_id.in ());
+  TAO::ObjectKey_var const key = this->create_object_key (system_id.in ());
 
   return this->key_to_object (key.in (),
                               this->key_to_object_params_.type_id_,
@@ -1998,7 +1997,7 @@ TAO_Root_POA::key_to_stub_i (TAO::ObjectKey const &key,
     }
 
   // Give ownership to the unique pointer.
-  std::unique_ptr<TAO_Acceptor_Filter> new_filter (filter);
+  std::unique_ptr<TAO_Acceptor_Filter> const new_filter (filter);
 
   TAO_Stub *data =
     this->create_stub_object (

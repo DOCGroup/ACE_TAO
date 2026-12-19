@@ -2316,7 +2316,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                   // Stack trace up to this point
                   {
                     // skip the frame that we're currently in
-                    ACE_Stack_Trace t(2);
+                    ACE_Stack_Trace const t(2);
 #if defined (ACE_WIN32) && defined (ACE_USES_WCHAR)
                     ACE_OS::strcpy (fp, ACE_TEXT ("S"));
 #else /* ACE_WIN32 && ACE_USES_WCHAR */

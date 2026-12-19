@@ -448,7 +448,7 @@ namespace TAO
         (this->active_object_map_->current_size ());
 
       size_t counter = 0;
-      TAO_Active_Object_Map::user_id_map::iterator end
+      TAO_Active_Object_Map::user_id_map::iterator const end
         = this->active_object_map_->user_id_map_->end ();
 
       for (TAO_Active_Object_Map::user_id_map::iterator iter

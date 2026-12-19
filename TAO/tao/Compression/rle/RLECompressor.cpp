@@ -45,7 +45,7 @@ RLECompressor::compress(::Compression::Buffer const &source, ::Compression::Buff
     // Ensure maximum is at least X 1.1 input length.
     target.length(static_cast<CORBA::ULong>((source.length() * 1.1) + 32U));
 
-    ACE_UINT64 out_len = ACE_RLECompression::instance()->compress( source.get_buffer(),
+    ACE_UINT64 const out_len = ACE_RLECompression::instance()->compress( source.get_buffer(),
                                                                    source.length(),
                                                                    target.get_buffer(),
                                                                    target.maximum() );
@@ -62,7 +62,7 @@ RLECompressor::compress(::Compression::Buffer const &source, ::Compression::Buff
 void
 RLECompressor::decompress(const ::Compression::Buffer &source, ::Compression::Buffer &target)
 {
-    ACE_UINT64 out_len = ACE_RLECompression::instance()->decompress(source.get_buffer(),
+    ACE_UINT64 const out_len = ACE_RLECompression::instance()->decompress(source.get_buffer(),
                                                                     source.length(),
                                                                     target.get_buffer(),
                                                                     target.maximum() );

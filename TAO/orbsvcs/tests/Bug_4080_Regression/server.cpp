@@ -89,11 +89,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableGroup::GOA_var root_goa =
-        PortableGroup::GOA::_narrow (poa_object.in ());
+      PortableGroup::GOA_var const root_goa = PortableGroup::GOA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_goa.in ()))
         {
@@ -105,11 +103,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = root_goa->the_POAManager ();
 
       // Create UIPMC reference.
-      CORBA::Object_var obj = orb->string_to_object (uipmc_url);
+      CORBA::Object_var const obj = orb->string_to_object (uipmc_url);
 
       // Create id.
-      PortableServer::ObjectId_var id =
-        root_goa->create_id_for_reference (obj.in ());
+      PortableServer::ObjectId_var const id = root_goa->create_id_for_reference (obj.in ());
 
       // Activate UIPMC Object.
       UIPMC_Object_Impl* uipmc_impl {};
@@ -119,8 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var owner_transfer1 (uipmc_impl);
       root_goa->activate_object_with_id (id.in (), uipmc_impl);
 
-      Test::UIPMC_Object_var uipmc_obj =
-        Test::UIPMC_Object::_unchecked_narrow (obj.in ());
+      Test::UIPMC_Object_var const uipmc_obj = Test::UIPMC_Object::_unchecked_narrow (obj.in ());
 
       if (CORBA::is_nil (uipmc_obj.in ()))
         {
@@ -128,7 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              ACE_TEXT ("ERROR: nil Hello object\n")),
                             -1);
         }
-      CORBA::String_var ior = orb->object_to_string (obj.in ());
+      CORBA::String_var const ior = orb->object_to_string (obj.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("MIOP object is <%C>\n"), ior.in ()));
 

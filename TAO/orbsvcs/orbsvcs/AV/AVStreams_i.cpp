@@ -4637,7 +4637,7 @@ TAO_Tokenizer::parse (char const *string, char delimiter)
           substring = new_string.substring (pos);
           pos = static_cast<int> (new_string.length ());
         }
-      char *token = CORBA::string_dup (substring.c_str ());
+      char * const token = CORBA::string_dup (substring.c_str ());
       result = this->token_array_.set (token, count);
       if (result == -1)
         {

@@ -490,8 +490,7 @@ TAO_Unique_Id_Strategy::bind_using_user_id (
   if (result == 0 && TAO_debug_level > 7)
     {
       CORBA::String_var const idstr (PortableServer::ObjectId_to_string (user_id));
-      CORBA::String_var repository_id (
-          servant ? servant->_repository_id () : nullptr);
+      CORBA::String_var const repository_id (servant ? servant->_repository_id () : nullptr);
       ACE_CString hex_idstr;
       hexstring (hex_idstr, idstr.in (), user_id.length ());
 
@@ -516,8 +515,7 @@ TAO_Unique_Id_Strategy::unbind_using_user_id (
     {
       if (TAO_debug_level > 7)
         {
-          CORBA::String_var idstr (
-              PortableServer::ObjectId_to_string (entry->user_id_));
+          CORBA::String_var const idstr (PortableServer::ObjectId_to_string (entry->user_id_));
           ACE_CString hex_idstr;
           hexstring (hex_idstr, idstr.in (), entry->user_id_.length ());
 
@@ -683,8 +681,7 @@ TAO_Multiple_Id_Strategy::bind_using_user_id (
   if (result == 0 && TAO_debug_level > 7)
     {
       CORBA::String_var const idstr (PortableServer::ObjectId_to_string (user_id));
-      CORBA::String_var repository_id (
-          servant ? servant->_repository_id () : nullptr);
+      CORBA::String_var const repository_id (servant ? servant->_repository_id () : nullptr);
       ACE_CString hex_idstr;
       hexstring (hex_idstr, idstr.in (), user_id.length ());
 
@@ -711,8 +708,7 @@ TAO_Multiple_Id_Strategy::unbind_using_user_id (
     {
       if (TAO_debug_level > 7)
         {
-          CORBA::String_var idstr (
-              PortableServer::ObjectId_to_string (entry->user_id_));
+          CORBA::String_var const idstr (PortableServer::ObjectId_to_string (entry->user_id_));
           ACE_CString hex_idstr;
           hexstring (hex_idstr, idstr.in (), entry->user_id_.length ());
 
@@ -758,8 +754,7 @@ CORBA::Boolean
 TAO_Multiple_Id_Strategy::remaining_activations (
   PortableServer::Servant servant)
 {
-  TAO_Active_Object_Map::user_id_map::iterator end =
-    this->active_object_map_->user_id_map_->end ();
+  TAO_Active_Object_Map::user_id_map::iterator const end = this->active_object_map_->user_id_map_->end ();
 
   for (TAO_Active_Object_Map::user_id_map::iterator iter =
          this->active_object_map_->user_id_map_->begin ();
@@ -972,10 +967,8 @@ TAO_System_Id_With_Unique_Id_Strategy::bind_using_system_id (
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   if (result == 0 && TAO_debug_level > 7)
     {
-      CORBA::String_var idstr (
-          PortableServer::ObjectId_to_string (entry->user_id_));
-      CORBA::String_var repository_id (
-          servant ? servant->_repository_id () : nullptr);
+      CORBA::String_var const idstr (PortableServer::ObjectId_to_string (entry->user_id_));
+      CORBA::String_var const repository_id (servant ? servant->_repository_id () : nullptr);
       ACE_CString hex_idstr;
       hexstring (hex_idstr, idstr.in (), entry->user_id_.length ());
 
@@ -1030,10 +1023,8 @@ TAO_System_Id_With_Multiple_Id_Strategy::bind_using_system_id (
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   if (result == 0 && TAO_debug_level > 7)
     {
-      CORBA::String_var idstr (
-          PortableServer::ObjectId_to_string (entry->user_id_));
-      CORBA::String_var repository_id (
-          servant ? servant->_repository_id () : nullptr);
+      CORBA::String_var const idstr (PortableServer::ObjectId_to_string (entry->user_id_));
+      CORBA::String_var const repository_id (servant ? servant->_repository_id () : nullptr);
       ACE_CString hex_idstr;
       hexstring (hex_idstr, idstr.in (), entry->user_id_.length ());
 

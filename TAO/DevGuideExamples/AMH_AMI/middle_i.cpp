@@ -23,8 +23,7 @@ Asynch_Middle_i::get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh, char con
   // The callback handler servant instance holds on to a reference to the
   // AMH response handler. That way, it can forward the reply back to the
   // originial client after getting the reply from the inner server.
-  PortableServer::ServantBase_var servant = new Inner_callback_i(this->poa_.in(),
-                                                                 _tao_rh);
+  PortableServer::ServantBase_var const servant = new Inner_callback_i(this->poa_.in(), _tao_rh);
   PortableServer::ObjectId_var objid =
     this->poa_->activate_object(servant.in());
   CORBA::Object_var obj = this->poa_->id_to_reference (objid.in());

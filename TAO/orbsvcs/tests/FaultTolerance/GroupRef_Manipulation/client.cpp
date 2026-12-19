@@ -38,9 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv,
-                                            "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
       {
@@ -50,18 +48,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Start out with the first IOR.  Interaction with the second
       // IOR occurs during the various interceptions executed during
       // this test.
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      ForwardRequestTest::test_var server =
-        ForwardRequestTest::test::_narrow (object.in ());
+      ForwardRequestTest::test_var const server = ForwardRequestTest::test::_narrow (object.in ());
 
       // Before and after the LOCATION_FORWARD_PERM the marshaled
       // object reference must differ.
 
       // Create a stringified/marshaled snapshot of Object reference
-      CORBA::String_var marshaled_obj_snapshot1 =
-          orb->object_to_string (server.in ());
+      CORBA::String_var const marshaled_obj_snapshot1 = orb->object_to_string (server.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -95,8 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // One of the request triggerd a LOCATION_FORWARD_PERM, in
       // consequence the marshaled representation of "server" should
       // look different now, compare to snapshot1.
-      CORBA::String_var marshaled_obj_snapshot2 =
-          orb->object_to_string (server.in ());
+      CORBA::String_var const marshaled_obj_snapshot2 = orb->object_to_string (server.in ());
 
       if (std::strcmp (marshaled_obj_snapshot1.in (), marshaled_obj_snapshot2.in ()) == 0)
         {

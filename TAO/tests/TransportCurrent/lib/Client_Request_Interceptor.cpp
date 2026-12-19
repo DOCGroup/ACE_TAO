@@ -89,7 +89,7 @@ namespace Test
       ++this->requestID_;
     }
 
-    CORBA::ULong string_len = std::strlen (temp) + 1;
+    CORBA::ULong const string_len = std::strlen (temp) + 1;
     CORBA::Octet *buf = CORBA::OctetSeq::allocbuf (string_len);
     ACE_OS::strcpy (reinterpret_cast <char *> (buf), temp);
 

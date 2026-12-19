@@ -73,8 +73,7 @@ Persistent_Client_i::run (char const *name,
         {
           for (CORBA::Short ctr = 0; ctr < width_; ctr++)
             {
-              CORBA::Long ret_val = grid->get (index_,
-                                               ctr);
+              CORBA::Long const ret_val = grid->get (index_, ctr);
 
               ACE_DEBUG ((LM_DEBUG,
                           "Grid value [%d][%d] =  %d\n",index_, ctr,ret_val));

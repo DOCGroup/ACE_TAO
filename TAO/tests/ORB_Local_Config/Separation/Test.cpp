@@ -15,10 +15,10 @@ testSeparation (int, ACE_TCHAR *[])
 {
   ACE_TRACE ("testSeparation");
 
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> one (new ACE_Service_Gestalt_Test (10));
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> const one (new ACE_Service_Gestalt_Test (10));
   one->process_directive (ace_svc_desc_TAO_CORBANAME_Parser);
 
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> two (new ACE_Service_Gestalt_Test (10));
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> const two (new ACE_Service_Gestalt_Test (10));
   two->process_directive (ace_svc_desc_TAO_CORBALOC_Parser);
 
   ACE_TCHAR const *svcname = ACE_TEXT ("IIOP_Factory");

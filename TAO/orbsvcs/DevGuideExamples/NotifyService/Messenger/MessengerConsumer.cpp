@@ -10,7 +10,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
       CORBA::Object_var naming_obj =
         orb->resolve_initial_references ("NameService");
@@ -37,22 +37,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var poa_object =
         orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var poa =
-         PortableServer::POA::_narrow (poa_object.in());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in());
 
-      PortableServer::Servant_var<StructuredEventConsumer_i> servant =
-        new StructuredEventConsumer_i (orb.in ());
+      PortableServer::Servant_var<StructuredEventConsumer_i> const servant = new StructuredEventConsumer_i (orb.in ());
 
       PortableServer::ObjectId_var objectId = poa->activate_object (servant.in());
 
-      CORBA::Object_var consumer_obj = poa->id_to_reference (objectId.in ());
+      CORBA::Object_var const consumer_obj = poa->id_to_reference (objectId.in ());
 
-      CosNotifyComm::StructuredPushConsumer_var consumer =
+      CosNotifyComm::StructuredPushConsumer_var const consumer =
         CosNotifyComm::StructuredPushConsumer::_narrow (consumer_obj.in ());
 
       CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
 
-      CosNotifyChannelAdmin::ProxySupplier_var proxy_supplier =
+      CosNotifyChannelAdmin::ProxySupplier_var const proxy_supplier =
         consumer_admin->obtain_notification_push_supplier (
           CosNotifyChannelAdmin::STRUCTURED_EVENT,
           consumeradmin_proxy_id);

@@ -81,8 +81,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
 
   attrs.sched_policy (sched_policy);
 
-  Kokyu::Priority_t min_prio =
-    ACE_Sched_Params::priority_min (sched_policy);
+  Kokyu::Priority_t const min_prio = ACE_Sched_Params::priority_min (sched_policy);
 
   config_info[0].preemption_priority_ = 1;
   config_info[0].thread_priority_ = min_prio;
@@ -101,7 +100,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
   Kokyu::QoSDescriptor qos1, qos2, qos3;
 
   // Get the current time.
-  ACE_Time_Value current_time = ACE_OS::gettimeofday ();
+  ACE_Time_Value const current_time = ACE_OS::gettimeofday ();
 
   ACE_Time_Value deadline1, deadline2, deadline3;
 

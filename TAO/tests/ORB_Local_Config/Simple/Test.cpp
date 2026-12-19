@@ -11,7 +11,7 @@
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> one (new ACE_Service_Gestalt());
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> const one (new ACE_Service_Gestalt());
 
   one->process_directive (ace_svc_desc_TAO_CORBANAME_Parser);
   one->process_directive (ace_svc_desc_TAO_CORBALOC_Parser);

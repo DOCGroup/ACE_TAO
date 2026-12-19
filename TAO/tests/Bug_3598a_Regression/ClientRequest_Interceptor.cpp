@@ -28,8 +28,7 @@
   ClientRequest_Interceptor::send_poll (PortableInterceptor::ClientRequestInfo_ptr ri)
   {
     // Print debug
-    CORBA::String_var op =
-      ri->operation ();
+    CORBA::String_var const op = ri->operation ();
 
     ACE_DEBUG ((LM_DEBUG,
                "TAO_FT (%P|%t): ClientRequest_Interceptor::send_poll called for operation: %C\n",
@@ -41,8 +40,7 @@
     PortableInterceptor::ClientRequestInfo_ptr ri)
   {
     // Print debug
-    CORBA::String_var op =
-      ri->operation ();
+    CORBA::String_var const op = ri->operation ();
 
     ACE_DEBUG ((LM_DEBUG,
                "ClientRequest_Interceptor::send_request called for operation: %C - things are going well...\n",
@@ -68,8 +66,7 @@
     PortableInterceptor::ClientRequestInfo_ptr ri)
   {
     // Print debug
-    CORBA::String_var op =
-      ri->operation ();
+    CORBA::String_var const op = ri->operation ();
 
     ACE_DEBUG ((LM_DEBUG,
                "ClientRequest_Interceptor::receive_exception called for operation: %C - test has succeeded...\n",

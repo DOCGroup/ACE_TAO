@@ -182,8 +182,7 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEndpoint
   if (comps.get_component (tagged_component))
     {
       // Prepare the CDR for endpoint extraction
-      CORBA::Octet const *buf =
-        tagged_component.component_data.get_buffer ();
+      CORBA::Octet const * const buf = tagged_component.component_data.get_buffer ();
 
       TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                           tagged_component.component_data.length ());

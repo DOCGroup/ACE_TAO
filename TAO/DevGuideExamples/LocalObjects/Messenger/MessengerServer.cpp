@@ -6,7 +6,7 @@ int ACE_TMAIN (int, ACE_TCHAR **)
     // Construct a Messenger object and use it "as if" it's a corba object.
     // Put it into CORBA object reference
     // comparable to activation, narrow, etc.
-    Messenger_var messenger(new Messenger_i);
+    Messenger_var const messenger(new Messenger_i);
 
       // Send a message to the Messenger object.
       CORBA::String_var message = CORBA::string_dup ("Hello!");

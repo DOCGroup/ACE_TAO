@@ -20,8 +20,8 @@ test_i::destroy_poa ()
 {
   PortableServer::POA_var const poa = this->_default_POA ();
 
-  CORBA::Boolean etherealize_objects = 1;
-  CORBA::Boolean wait_for_completion {};
+  CORBA::Boolean const etherealize_objects = 1;
+  CORBA::Boolean const wait_for_completion {};
   poa->destroy (etherealize_objects,
                 wait_for_completion);
 }
@@ -35,23 +35,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       // Get the POA_var object from Object_var.
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       test_i servant;
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 

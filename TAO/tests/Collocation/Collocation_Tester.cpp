@@ -31,8 +31,7 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   }
 
   // Get an Object reference to RootPOA.
-  CORBA::Object_var obj =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj = this->orb_->resolve_initial_references ("RootPOA");
 
   // Narrow the Object reference to a POA reference
   this->root_poa_ =
@@ -61,8 +60,7 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   id =
     this->root_poa_->activate_object (std::addressof (this->right_servant_));
 
-  CORBA::String_var str =
-    this->orb_->object_to_string (this->diamond_obj_.in ());
+  CORBA::String_var const str = this->orb_->object_to_string (this->diamond_obj_.in ());
 
   ACE_DEBUG ((LM_DEBUG, "Diamond Servant activated:\n %C\n",
               str.in()));
@@ -81,17 +79,13 @@ Collocation_Test::parse_args (int /*argc*/,
 int
 Collocation_Test::test_narrow ()
 {
-  Diamond::Top_var top =
-    Diamond::Top::_narrow (this->diamond_obj_.in ());
+  Diamond::Top_var const top = Diamond::Top::_narrow (this->diamond_obj_.in ());
 
-  Diamond::Left_var left =
-    Diamond::Left::_narrow (this->diamond_obj_.in ());
+  Diamond::Left_var const left = Diamond::Left::_narrow (this->diamond_obj_.in ());
 
-  Diamond::Right_var right =
-    Diamond::Right::_narrow (this->diamond_obj_.in ());
+  Diamond::Right_var const right = Diamond::Right::_narrow (this->diamond_obj_.in ());
 
-  Diamond::Buttom_var buttom =
-    Diamond::Buttom::_narrow (this->diamond_obj_.in ());
+  Diamond::Buttom_var const buttom = Diamond::Buttom::_narrow (this->diamond_obj_.in ());
 
   CORBA::String_var str = top->shape ();
   ACE_DEBUG ((LM_DEBUG, "Calling top->shape: %C\n", str.in ()));

@@ -700,8 +700,7 @@ TAO_Policies::boolean_prop (POLICY_TYPE pol) const
       CosTrading::PolicyValue const& value = policy->value;
       CORBA::TypeCode_var type = value.type ();
 
-      CORBA::Boolean equal_boolean =
-        type->equal (CORBA::_tc_boolean);
+      CORBA::Boolean const equal_boolean = type->equal (CORBA::_tc_boolean);
 
       if (!equal_boolean)
         {
@@ -761,11 +760,9 @@ TAO_Policies::starting_trader () const
       CosTrading::PolicyValue& value = policy->value;
       CORBA::TypeCode_var type = value.type ();
 
-      CORBA::Boolean equal_tradername =
-        type->equal (CosTrading::_tc_TraderName);
+      CORBA::Boolean const equal_tradername = type->equal (CosTrading::_tc_TraderName);
 
-      CORBA::Boolean equal_linknameseq =
-        type->equal (CosTrading::_tc_LinkNameSeq);
+      CORBA::Boolean const equal_linknameseq = type->equal (CosTrading::_tc_LinkNameSeq);
 
       if (!equal_tradername ||
           !equal_linknameseq)
@@ -789,16 +786,14 @@ TAO_Policies::link_follow_rule () const
 
   if (this->policies_[LINK_FOLLOW_RULE] != nullptr)
     {
-      CosTrading::FollowOption max_follow_policy =
-        this->trader_.import_attributes ().max_follow_policy ();
+      CosTrading::FollowOption const max_follow_policy = this->trader_.import_attributes ().max_follow_policy ();
 
       CosTrading::Policy* policy = this->policies_[LINK_FOLLOW_RULE];
       CosTrading::PolicyValue& value = policy->value;
       CORBA::TypeCode_var type = value.type ();
 
       // Extract the link follow rule
-      CORBA::Boolean type_equal =
-        type->equal (CosTrading::_tc_FollowOption);
+      CORBA::Boolean const type_equal = type->equal (CosTrading::_tc_FollowOption);
 
       if (!type_equal)
         {
@@ -856,8 +851,7 @@ TAO_Policies::request_id () const
       CosTrading::PolicyValue& value = policy->value;
       CORBA::TypeCode_var type = value.type ();
 
-      CORBA::Boolean equal_octetseq =
-        type->equal (CosTrading::Admin::_tc_OctetSeq);
+      CORBA::Boolean const equal_octetseq = type->equal (CosTrading::Admin::_tc_OctetSeq);
 
       if (!equal_octetseq)
         {
@@ -1006,7 +1000,7 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
               // The any will sieze control of this memory.
               // Allocating here avoids copying in the policy
               // any.
-              CORBA::ULong length = trader_name.length ();
+              CORBA::ULong const length = trader_name.length ();
               CosTrading::LinkName* buf =
                 CosTrading::TraderName::allocbuf (length - 1);
 

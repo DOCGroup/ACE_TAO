@@ -119,8 +119,7 @@ gen_objref (int argc, ACE_TCHAR *argv[])
 
   CORBA::Object_var o = root_poa->create_reference ("IDL:JustATest:1.0");
 
-  CORBA::String_var ior =
-    orb->object_to_string (o.in ());
+  CORBA::String_var const ior = orb->object_to_string (o.in ());
 
   FILE *output_file = ACE_OS::fopen (ior_file, "w");
   if (output_file == 0)

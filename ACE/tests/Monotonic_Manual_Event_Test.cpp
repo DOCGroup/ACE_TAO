@@ -141,7 +141,7 @@ worker (void *)
       ACE_Time_Value tm_sys;
 
       //FUZZ: disable check_for_lack_ACE_OS
-      ACE_Time_Value wait (1, 0);   // Wait 1 sec
+      ACE_Time_Value const wait (1, 0);   // Wait 1 sec
       //FUZZ: enable check_for_lack_ACE_OS
 
       if (use_monotonic)
@@ -232,7 +232,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
   parse_args (argc, argv);
 
   //FUZZ: disable check_for_lack_ACE_OS
-  ACE_Time_Value wait (7, 0);   // Wait 7 sec
+  ACE_Time_Value const wait (7, 0);   // Wait 7 sec
   //FUZZ: enable check_for_lack_ACE_OS
 
   if (use_monotonic)

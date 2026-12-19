@@ -135,8 +135,7 @@ ACE_SizeCDR::write_wstring (ACE_CDR::WChar const *x)
 {
   if (x != nullptr)
     {
-      ACE_CDR::ULong len =
-        static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x));
+      ACE_CDR::ULong const len = static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x));
       return this->write_wstring (len, x);
     }
   return this->write_wstring (0, nullptr);

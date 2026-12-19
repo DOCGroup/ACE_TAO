@@ -46,8 +46,7 @@ Client_Request_Interceptor::receive_reply (
     {
       // Try to get the RTCorbaPriority context.  If its not there,
       // report the fact via an exception.
-      IOP::ServiceContext_var sc =
-        ri->get_reply_service_context (IOP::RTCorbaPriority);
+      IOP::ServiceContext_var const sc = ri->get_reply_service_context (IOP::RTCorbaPriority);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -82,8 +81,7 @@ Client_Request_Interceptor::receive_exception (
 
   CORBA::Object_var const target = ri->target ();
 
-  CORBA::String_var ior =
-    this->orb_->object_to_string (target.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (target.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               "%s.received_exception "
@@ -94,6 +92,5 @@ Client_Request_Interceptor::receive_exception (
 
   // Try to get the RTCorbaPriority context.  If its not there,
   // report the fact via an exception.
-  IOP::ServiceContext_var sc =
-    ri->get_reply_service_context (IOP::RTCorbaPriority);
+  IOP::ServiceContext_var const sc = ri->get_reply_service_context (IOP::RTCorbaPriority);
 }

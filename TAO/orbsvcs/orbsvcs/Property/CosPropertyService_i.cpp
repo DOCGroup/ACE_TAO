@@ -86,7 +86,7 @@ TAO_PropertySetFactory::create_propertyset ()
   ACE_NEW_RETURN (new_set, TAO_PropertySet, nullptr);
 
   // Successful, store this in the products sequence and return.
-  CORBA::ULong cur_len = this->propertyset_products_.length ();
+  CORBA::ULong const cur_len = this->propertyset_products_.length ();
   this->propertyset_products_.length (cur_len + 1);
   this->propertyset_products_[cur_len] = new_set;
   return new_set->_this ();
@@ -111,7 +111,7 @@ TAO_PropertySetFactory::create_constrained_propertyset (
                                        allowed_properties), nullptr);
 
       // Successful, store this in the products sequence.
-      CORBA::ULong products_len = this->propertyset_products_.length ();
+      CORBA::ULong const products_len = this->propertyset_products_.length ();
       this->propertyset_products_.length (products_len + 1);
       this->propertyset_products_[products_len] = new_set;
 
@@ -155,7 +155,7 @@ TAO_PropertySetFactory::create_initial_propertyset (
                       TAO_PropertySet (initial_properties), nullptr);
 
       // Successful, store this in the products sequence.
-      CORBA::ULong products_len = this->propertyset_products_.length ();
+      CORBA::ULong const products_len = this->propertyset_products_.length ();
       this->propertyset_products_.length (products_len + 1);
       this->propertyset_products_[products_len] = new_set;
 
@@ -207,7 +207,7 @@ TAO_PropertySetDefFactory::create_propertysetdef ()
   ACE_NEW_RETURN (new_set, TAO_PropertySetDef, nullptr);
 
   // Successful, store this in the products sequence and return.
-  CORBA::ULong cur_len = this->propertysetdef_products_.length ();
+  CORBA::ULong const cur_len = this->propertysetdef_products_.length ();
   this->propertysetdef_products_.length (cur_len + 1);
   this->propertysetdef_products_[cur_len] = new_set;
 
@@ -233,7 +233,7 @@ TAO_PropertySetDefFactory::create_constrained_propertysetdef (
                                           allowed_property_defs), nullptr);
 
       // Successful, store this in the products sequence.
-      CORBA::ULong products_len = this->propertysetdef_products_.length ();
+      CORBA::ULong const products_len = this->propertysetdef_products_.length ();
       this->propertysetdef_products_.length (products_len + 1);
       this->propertysetdef_products_[products_len] = new_set;
 
@@ -277,7 +277,7 @@ TAO_PropertySetDefFactory::create_initial_propertysetdef (
                       TAO_PropertySetDef (initial_property_defs), nullptr);
 
       // Successful, store this in the products sequence.
-      CORBA::ULong products_len = this->propertysetdef_products_.length ();
+      CORBA::ULong const products_len = this->propertysetdef_products_.length ();
       this->propertysetdef_products_.length (products_len + 1);
       this->propertysetdef_products_[products_len] = new_set;
 
@@ -534,7 +534,7 @@ void
 TAO_PropertySet::define_properties (CosPropertyService::Properties const &nproperties)
 {
   // Get the length.
-  CORBA::ULong sequence_length = nproperties.length ();
+  CORBA::ULong const sequence_length = nproperties.length ();
 
   // Define multiple exceptions object.
   CosPropertyService::MultipleExceptions multi_ex;
@@ -628,8 +628,7 @@ TAO_PropertySet::get_all_property_names (CORBA::ULong how_many,
   ACE_NEW (property_names,
            CosPropertyService::PropertyNames);
 
-  CORBA::ULong num_of_properties =
-    this->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = this->get_number_of_properties ();
 
   if (num_of_properties == 0)
     // Nothing to do.
@@ -751,7 +750,7 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
                   false);
 
   // Validate the length.
-  CORBA::ULong n = property_names.length ();
+  CORBA::ULong const n = property_names.length ();
   if (n == 0)
   {
     return 0;
@@ -804,8 +803,7 @@ TAO_PropertySet::get_all_properties (CORBA::ULong how_many,
            CosPropertyService::Properties);
 
   // Validate the length.
-  CORBA::ULong num_of_properties =
-          this->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = this->get_number_of_properties ();
 
   if (num_of_properties == 0)
   {
@@ -937,7 +935,7 @@ void
 TAO_PropertySet::delete_properties (CosPropertyService::PropertyNames const &property_names)
 {
   // Get the length.
-  CORBA::ULong sequence_length = property_names.length ();
+  CORBA::ULong const sequence_length = property_names.length ();
 
   // Declare multiple exceptions' object.
   CosPropertyService::MultipleExceptions multi_ex;
@@ -1209,7 +1207,7 @@ void
 TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDefs const &property_defs)
 {
   // Get the length.
-  CORBA::ULong sequence_length = property_defs.length ();
+  CORBA::ULong const sequence_length = property_defs.length ();
 
   // Define multiple exceptions object.
   CosPropertyService::MultipleExceptions multi_ex;
@@ -1336,7 +1334,7 @@ TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const 
                   1);
 
   // Validate the length of names sequence.
-  CORBA::ULong sequence_length = property_names.length ();
+  CORBA::ULong const sequence_length = property_names.length ();
 
   if (sequence_length == 0)
   {
@@ -1486,7 +1484,7 @@ void
 TAO_PropertySetDef::set_property_modes (CosPropertyService::PropertyModes const &property_modes)
 {
   // Get the length of the sequence.
-  CORBA::ULong sequence_length = property_modes.length ();
+  CORBA::ULong const sequence_length = property_modes.length ();
 
   // Multiple exception variable to keep track of exceptions.
   CosPropertyService::MultipleExceptions multi_ex;
@@ -1600,7 +1598,7 @@ TAO_PropertyNamesIterator::next_n (CORBA::ULong how_many,
     return 0;
   }
 
-  CORBA::ULong size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
+  CORBA::ULong const size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
 
   CORBA::ULong len = 0;
   if (how_many <= size)
@@ -1684,7 +1682,7 @@ TAO_PropertiesIterator::next_n (CORBA::ULong how_many,
     return 0;
   }
 
-  CORBA::ULong size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
+  CORBA::ULong const size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
 
   CORBA::ULong len;
   if (how_many <= size)

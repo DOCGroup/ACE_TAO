@@ -227,8 +227,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // If the ior_file exists, output the ior to it
     if (ior_output_file != 0)
     {
-      CORBA::String_var ior =
-        client.orb ()->object_to_string (sig.in ());
+      CORBA::String_var const ior = client.orb ()->object_to_string (sig.in ());
 
       FILE * const output_file= ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), "w");
       ACE_ASSERT (output_file != nullptr);
