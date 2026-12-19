@@ -108,8 +108,7 @@ Dispatcher_Task::svc ()
 
       //ACE_DEBUG ((LM_DEBUG, "(%t) : next command got from queue\n"));
 
-      Dispatch_Queue_Item *qitem =
-        dynamic_cast<Dispatch_Queue_Item*> (mb);
+      Dispatch_Queue_Item * const qitem = dynamic_cast<Dispatch_Queue_Item*> (mb);
 
       if (qitem == nullptr)
         {
@@ -117,7 +116,7 @@ Dispatcher_Task::svc ()
           continue;
         }
 
-      Dispatch_Command* command = qitem->command ();
+      Dispatch_Command* const command = qitem->command ();
 
       ACE_ASSERT(command != 0);
       int const result = command->execute ();
@@ -140,14 +139,14 @@ Dispatcher_Task::svc ()
 int
 Dispatcher_Task::enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info)
 {
-  void* buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
+  void* const buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
 
   if (buf == nullptr)
   {
     return -1;
   }
 
-  ACE_Message_Block *mb =
+  ACE_Message_Block * const mb =
     new (buf) Dispatch_Queue_Item (cmd,
                                    qos_info,
                                    &(this->data_block_),

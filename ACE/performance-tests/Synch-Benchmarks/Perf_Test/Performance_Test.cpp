@@ -31,7 +31,7 @@ Performance_Test::pre_run_test (Benchmark_Base *bb)
 {
   this->orig_n_lwps_ = ACE_Thread::getconcurrency ();
   this->n_lwps_ = performance_test_options.n_lwps ();
-  Benchmark_Performance *bp = static_cast<Benchmark_Performance *> (bb);
+  Benchmark_Performance * const bp = static_cast<Benchmark_Performance *> (bb);
 
   if (this->n_lwps_ > 0)
   {
@@ -91,7 +91,7 @@ Performance_Test::post_run_test ()
               (performance_test_options.t_flags () & THR_NEW_LWP)  ? "THR_NEW_LWP"  : "No New_LWP",
               this->orig_n_lwps_, this->n_lwps_, ACE_Thread::getconcurrency ()));
   int count = performance_test_options.count ();
-  float rate  = count / (float (performance_test_options.sleep_time ()));
+  float const rate  = count / (float (performance_test_options.sleep_time ()));
 
   ACE_DEBUG ((LM_DEBUG,
               "to count = %d\nrate = %.3f ops/sec, per operation = %.2f usec\n",

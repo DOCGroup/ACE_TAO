@@ -43,7 +43,7 @@ int
 Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
 {
   ACE_TCHAR buffer[BUFSIZ];
-  int result = ACE_OS::read (ACE_STDIN, buffer, sizeof buffer);
+  int const result = ACE_OS::read (ACE_STDIN, buffer, sizeof buffer);
   buffer[result] = '\0';
 
   if (result <= 0)

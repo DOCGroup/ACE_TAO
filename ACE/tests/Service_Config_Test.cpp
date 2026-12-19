@@ -383,7 +383,7 @@ testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])
 
   // Ensure no errors are logged while searching for a valid ACE lib name;
   // these skew the scoreboard results.
-  u_long mask = ACE_LOG_MSG->priority_mask (ACE_Log_Msg::PROCESS);
+  u_long const mask = ACE_LOG_MSG->priority_mask (ACE_Log_Msg::PROCESS);
   ACE_LOG_MSG->priority_mask (mask & ~LM_ERROR, ACE_Log_Msg::PROCESS);
   ACE_DEBUG ((LM_DEBUG, "Was %x, now %x\n", mask, mask & ~LM_ERROR));
   int const error_count = ACE_Service_Config::process_directive (load_logger);

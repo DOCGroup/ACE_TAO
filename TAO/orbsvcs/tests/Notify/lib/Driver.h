@@ -54,7 +54,7 @@ private:
 class TAO_Notify_Tests_ORB_Run_Worker : public ACE_Task_Base
 {
 public:
-  TAO_Notify_Tests_ORB_Run_Worker ();
+  TAO_Notify_Tests_ORB_Run_Worker () = default;
 
   void orb (CORBA::ORB_ptr orb);
 

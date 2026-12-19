@@ -47,7 +47,7 @@ Generator::gen_string (int max_length)
 
   while (i < len)
     {
-      int c = ACE_OS::rand () % 128;
+      int const c = ACE_OS::rand () % 128;
       if (ACE_OS::ace_isprint (c) && !ACE_OS::ace_isspace (c))
         {
           buf [i] = c;

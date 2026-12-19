@@ -16,7 +16,7 @@ TAO_Service_Context_Registry::process_service_contexts (
   {
     IOP::ServiceContext const &context = sc[index];
 
-    iterator handler_iter = this->registry_.find (context.context_id);
+    iterator const handler_iter = this->registry_.find (context.context_id);
 
     if (handler_iter != registry_.end ())
       {

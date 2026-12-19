@@ -190,7 +190,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
     }
 
   ACE_CString name_str = ACE_TEXT_ALWAYS_CHAR (name);
-  ACE_Service_Gestalt *current = ACE_Service_Config::current();
+  ACE_Service_Gestalt * const current = ACE_Service_Config::current();
   TAO_DTP_Config_Registry* registry =
     ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
     (current, "DTP_Config_Registry", true);

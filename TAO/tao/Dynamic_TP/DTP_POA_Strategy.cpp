@@ -67,7 +67,7 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
   // Activates the worker threads, and waits until all have been started.
   if (!this->config_initialized_)
     {
-      TAO_DTP_Config_Registry * config_repo =
+      TAO_DTP_Config_Registry * const config_repo =
       ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
         ("DTP_Config_Registry");
 

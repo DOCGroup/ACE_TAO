@@ -238,7 +238,7 @@ Persistent_File_Allocator::read(Persistent_Storage_Block* psb)
     Persistent_Storage_Block** psbtemp = nullptr;
     {
       ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_, false);
-      size_t queue_size = this->block_queue_.size();
+      size_t const queue_size = this->block_queue_.size();
       for (size_t idx = 0; !cached && (idx < queue_size); ++idx)
       {
         // We want to start at the end of the queue and work backwards...

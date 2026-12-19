@@ -141,7 +141,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var object =
       orb->string_to_object (ior);
 
-    sig_var sig = sig::_narrow (object.in ());
+    sig_var const sig = sig::_narrow (object.in ());
 
     ACE_ASSERT(! CORBA::is_nil (sig.in ()));
 

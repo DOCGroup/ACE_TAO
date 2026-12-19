@@ -45,8 +45,8 @@ Pipe_Proc_Test::init (int, ACE_TCHAR **)
 void
 Pipe_Proc_Test::reader (ACE_HANDLE handle)
 {
-  int  ni = this->thr_id ();
-  int length = performance_test_options.msg_size ();
+  int  const ni = this->thr_id ();
+  int const length = performance_test_options.msg_size ();
   char *to;
 
   ACE_NEW (to, char[length]);
@@ -58,9 +58,9 @@ Pipe_Proc_Test::reader (ACE_HANDLE handle)
 int
 Pipe_Proc_Test::svc ()
 {
-  ssize_t length = performance_test_options.msg_size ();
-  int ni = this->thr_id ();
-  ACE_HANDLE handle = this->pipe_handles[1];
+  ssize_t const length = performance_test_options.msg_size ();
+  int const ni = this->thr_id ();
+  ACE_HANDLE const handle = this->pipe_handles[1];
   char *from;
 
   ACE_NEW_RETURN (from, char[length], -1);

@@ -44,7 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // narrow the reference to the particular type we wish to deal with
-      Simple_var simple = Simple::_narrow(obj.in ());
+      Simple_var const simple = Simple::_narrow(obj.in ());
       if (CORBA::is_nil(simple.in ()))
         {
           ACE_ERROR ((LM_ERROR, "could not get reference\n"));
@@ -83,7 +83,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
-      Callee_var callee = Callee::_narrow (object_act.in ());
+      Callee_var const callee = Callee::_narrow (object_act.in ());
 
       if (CORBA::is_nil (callee.in ()))
         {

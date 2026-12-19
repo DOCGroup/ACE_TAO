@@ -152,7 +152,7 @@ ACE_Scheduler::get_rt_info (Object_Name name,
       else
         {
           // Register the array.
-          status_t result = this->register_task (info_array, 1, handle);
+          status_t const result = this->register_task (info_array, 1, handle);
           if (result == SUCCEEDED)
             {
               rtinfo->handle = handle;

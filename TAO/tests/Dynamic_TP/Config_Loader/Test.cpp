@@ -23,8 +23,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Service_Config::open (argc, argv);
 
-  ACE_Service_Gestalt *current = ACE_Service_Config::current();
-  TAO_DTP_Config_Registry* registry =
+  ACE_Service_Gestalt * const current = ACE_Service_Config::current();
+  TAO_DTP_Config_Registry* const registry =
     ACE_Dynamic_Service<TAO_DTP_Config_Registry>::instance
     (current, "DTP_Config_Registry", true);
 
@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (int i = 0; name_list[i] != 0; i++)
     {
-      bool found = registry->find (ACE_TEXT_ALWAYS_CHAR (name_list[i]), entry);
+      bool const found = registry->find (ACE_TEXT_ALWAYS_CHAR (name_list[i]), entry);
       if (!found && (i != 1))
         {
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Cannot find TP Config definition for %C\n"), name_list[i]));

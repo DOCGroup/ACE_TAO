@@ -130,8 +130,8 @@ CORBA::Environment::exception_type () const
   //    the IDL compiler vs. the ones hard-coded in
   //    $TAO_ROOT/tao/Typecode_Constants.cpp
 
-  static char sysex_prefix [] = "IDL:omg.org/CORBA/";
-  static char typecode_extra [] = "TypeCode/";
+  static char const sysex_prefix [] = "IDL:omg.org/CORBA/";
+  static char const typecode_extra [] = "TypeCode/";
 
   if (!this->exception_)
     {
@@ -142,7 +142,7 @@ CORBA::Environment::exception_type () const
   // are system exceptions ... except for a couple that are related to
   // TypeCodes.
 
-  char const *id = this->exception_->_rep_id ();
+  char const * const id = this->exception_->_rep_id ();
 
   if ((ACE_OS::strncmp (id,
                         sysex_prefix,
@@ -179,7 +179,7 @@ CORBA::Environment::print_exception (char const *info,
 {
   if (this->exception_)
     {
-      char const *id = this->exception_->_rep_id ();
+      char const * const id = this->exception_->_rep_id ();
 
       TAOLIB_ERROR ((LM_ERROR,
                   ACE_TEXT ("TAO: (%P|%t) EXCEPTION, %C\n"),

@@ -336,7 +336,7 @@ Notifier_i::push (Event_Comm::Event const &event)
       ACE_ASSERT (consumer_ref != nullptr);
 
 #if defined (ACE_HAS_REGEX)
-      char *regexp = const_cast<char *> (me->int_id_->regexp ());
+      char * const regexp = const_cast<char *> (me->int_id_->regexp ());
       ACE_ASSERT (regexp);
 
       const char *criteria = me->int_id_->criteria ();

@@ -77,7 +77,7 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
 
   // MS C++ knows nothing about reset!
   // tmp_pfiles.reset (0); // get rid of last MProfile
-  TAO_ORB_Core *orb_core = TAO_ORB_Core_instance ();
+  TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
   TAO_Stub *stub = orb_core->create_stub (id.in (), // give the id string
                                           Merged_Profiles);
@@ -162,7 +162,7 @@ TAO_IOR_Manipulation_impl::remove_profiles (
   // Instead, we create the Object Reference right here, which is
   // earlier than before.(Actually, I just moved some code
   // from below up to here).
-  TAO_ORB_Core *orb_core = TAO_ORB_Core_instance ();
+  TAO_ORB_Core * const orb_core = TAO_ORB_Core_instance ();
 
   TAO_Stub *stub = orb_core->create_stub (id.in (), // give the id string
                                           Diff_Profiles);

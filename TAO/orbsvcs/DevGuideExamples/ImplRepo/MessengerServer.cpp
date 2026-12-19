@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Use a TAO extension to get the non imrified poa
     // to avoid forwarding requests back to the ImR.
 
-    TAO_Root_POA * tpoa = dynamic_cast<TAO_Root_POA *>(messenger_poa.in());
+    TAO_Root_POA * const tpoa = dynamic_cast<TAO_Root_POA *>(messenger_poa.in());
     obj = tpoa->id_to_reference_i (object_id.in (), false);
     CORBA::String_var messenger_ior = orb->object_to_string(obj.in());
     obj = orb->resolve_initial_references ("IORTable");

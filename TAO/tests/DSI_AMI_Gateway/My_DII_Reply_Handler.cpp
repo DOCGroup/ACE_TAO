@@ -24,7 +24,7 @@ My_DII_Reply_Handler::handle_response (TAO_InputCDR &incoming)
 
   if (!CORBA::is_nil (this->response_handler_.in ()))
   {
-    int org_byte_order = this->response_handler_->_tao_byte_order ();
+    int const org_byte_order = this->response_handler_->_tao_byte_order ();
     try
     {
       this->orb_->create_list (0, opList.out ());

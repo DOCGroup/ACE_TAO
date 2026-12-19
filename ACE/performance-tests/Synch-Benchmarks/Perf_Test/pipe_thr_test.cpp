@@ -22,9 +22,9 @@ private:
 void *
 Pipe_Thr_Test::reader (Pipe_Thr_Test *t)
 {
-  ACE_HANDLE handle = t->pipe_handles[0];
-  int ni = t->thr_id ();
-  size_t length = performance_test_options.msg_size ();
+  ACE_HANDLE const handle = t->pipe_handles[0];
+  int const ni = t->thr_id ();
+  size_t const length = performance_test_options.msg_size ();
   char *to;
   ACE_NEW_RETURN (to, char[length], 0);
 
@@ -57,8 +57,8 @@ Pipe_Thr_Test::init (int, ACE_TCHAR **)
 int
 Pipe_Thr_Test::svc ()
 {
-  ssize_t length = performance_test_options.msg_size ();
-  ACE_HANDLE handle = this->pipe_handles[1];
+  ssize_t const length = performance_test_options.msg_size ();
+  ACE_HANDLE const handle = this->pipe_handles[1];
   char *from;
   ACE_NEW_RETURN (from, char[length], -1);
 

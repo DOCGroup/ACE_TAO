@@ -252,7 +252,7 @@ ACE_TS_Clerk_Handler::recv_reply (ACE_Time_Request &reply)
 
   // Since Time_Request messages are fixed size, read the entire
   // message in one go.
-  ssize_t n = this->peer ().recv ((void *) std::addressof (reply), bytes_expected);
+  ssize_t const n = this->peer ().recv ((void *) std::addressof (reply), bytes_expected);
 
   if (n != bytes_expected)
     {

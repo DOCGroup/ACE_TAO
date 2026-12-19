@@ -1,9 +1,5 @@
 #include "Diamond_i.h"
 
-Top_i::Top_i ()
-{
-}
-
 Top_i::~Top_i () = default;
 
 char *
@@ -34,10 +30,6 @@ Left_i::color ()
   return CORBA::string_dup ("black");
 }
 
-Right_i::Right_i ()
-{
-}
-
 Right_i::~Right_i () = default;
 
 char *
@@ -57,10 +49,6 @@ CORBA::Long
 Right_i::width ()
 {
   return 0;
-}
-
-Buttom_i::Buttom_i ()
-{
 }
 
 Buttom_i::~Buttom_i () = default;

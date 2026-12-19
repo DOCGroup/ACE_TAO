@@ -45,15 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   XtAppContext app {};
-  Widget toplevel = XtAppInitialize (&app,
-                                     "Stopwatch",
-                                     0,
-                                     nullptr,
-                                     &argc,
-                                     argv,
-                                     nullptr,
-                                     nullptr,
-                                     0);
+  Widget const toplevel = XtAppInitialize (&app, "Stopwatch", 0, nullptr, &argc, argv, nullptr, nullptr, 0);
 
   TAO::XtResource_Loader xt_loader (app);
 
@@ -90,8 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Stopwatch_var server =
-        Stopwatch::_narrow (object.in ());
+      Stopwatch_var const server = Stopwatch::_narrow (object.in ());
 
       CORBA::String_var ior =
         orb->object_to_string (server.in ());

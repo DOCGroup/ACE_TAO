@@ -112,7 +112,7 @@ void
 test_state (base_ptr abs)
 {
   CORBA::ValueBase_var vbase = abs->_to_value ();
-  TreeController *tc = TreeController::_downcast (vbase.in ());
+  TreeController * const tc = TreeController::_downcast (vbase.in ());
   dump_tree (tc);
 }
 

@@ -40,7 +40,7 @@ SYSVSema_Test::fini ()
 int
 SYSVSema_Test::svc ()
 {
-  int ni      = this->thr_id ();
+  int const ni      = this->thr_id ();
   synch_count = 2;
 
   while (!this->done ())

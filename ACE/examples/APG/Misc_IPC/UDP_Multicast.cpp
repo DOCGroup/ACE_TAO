@@ -19,8 +19,7 @@ int send_multicast (ACE_INET_Addr const &mcast_addr)
                          ACE_TEXT ("join")), -1);
     }
 
-  ssize_t sent = udp.send (message,
-                           ACE_OS::strlen (message) + 1);
+  ssize_t const sent = udp.send (message, ACE_OS::strlen (message) + 1);
   udp.close ();
   if (sent == -1)
     {

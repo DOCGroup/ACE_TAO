@@ -30,7 +30,7 @@ static int run_tests(ACEXML_String test_strings[NUM_TEST_STRS], int iterations)
   int i = 0;
   for (i = 0; i < iterations; ++i)
   {
-    ACEXML_String tmp = ACEXML_escape_string(test_strings[i % NUM_TEST_STRS]);
+    ACEXML_String const tmp = ACEXML_escape_string(test_strings[i % NUM_TEST_STRS]);
     if (! is_escaped(tmp))
     {
       ACE_ERROR ((LM_ERROR, "Error: Failed to escape string\n"));

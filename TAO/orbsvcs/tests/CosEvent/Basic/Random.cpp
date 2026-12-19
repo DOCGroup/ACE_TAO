@@ -42,7 +42,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       while (arg_shifter.is_anything_left ())
         {
-          ACE_TCHAR const *arg = arg_shifter.get_current ();
+          ACE_TCHAR const * const arg = arg_shifter.get_current ();
 
           if (ACE_OS::strcasecmp (arg, ACE_TEXT("-suppliers")) == 0)
             {
@@ -50,7 +50,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  ACE_TCHAR const* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* const opt = arg_shifter.get_current ();
                   int const n = ACE_OS::atoi (opt);
                   if (n >= 1)
                   {
@@ -65,7 +65,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  ACE_TCHAR const* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* const opt = arg_shifter.get_current ();
                   int const n = ACE_OS::atoi (opt);
                   if (n >= 1)
                   {
@@ -80,7 +80,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  ACE_TCHAR const* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* const opt = arg_shifter.get_current ();
                   int const n = ACE_OS::atoi (opt);
                   if (n >= 0)
                   {

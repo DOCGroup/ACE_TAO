@@ -61,8 +61,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      int w = 320;
-      int h = 30 * n_peers + 20;
+      int const w = 320;
+      int const h = 30 * n_peers + 20;
       Fl_Window window(w, h);
 
       Progress_Window sw (n_peers, n_iterations,

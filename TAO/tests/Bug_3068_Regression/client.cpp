@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Simple_Server_var server = Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -103,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var callback_object =
         child_poa->id_to_reference (id.in ());
 
-      Callback_var callback = Callback::_narrow (callback_object.in ());
+      Callback_var const callback = Callback::_narrow (callback_object.in ());
 
       CORBA::String_var ior = orb->object_to_string (callback.in ());
 
@@ -113,8 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Send the callback object to the server
       server->callback_object (callback.in ());
 
-      int pre_call_connections =
-        orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
+      int const pre_call_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       // A method to kickstart callbacks from the server
       CORBA::Long r = server->test_method (1);
@@ -128,8 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      int cur_connections =
-        orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
+      int const cur_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       if (cur_connections > pre_call_connections)
         {

@@ -76,8 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //
       // Downcast the IOR to the appropriate object type.
       //
-      server_var server_obj =
-        server::_narrow (obj.in ());
+      server_var const server_obj = server::_narrow (obj.in ());
 
       if (CORBA::is_nil (server_obj.in ()))
         {
@@ -95,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       -1);
       PortableServer::ServantBase_var theClient = servant;
 
-      client_var client_ref = servant->_this ();
+      client_var const client_ref = servant->_this ();
 
       //
       // Activate the POA manager.

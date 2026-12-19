@@ -48,7 +48,7 @@ ACE_URL_Addr::addr_to_string (int ipaddr_format) const
 {
   ACE_URL_Addr *this_ptr = const_cast<ACE_URL_Addr *> (this);
 
-  size_t size =
+  size_t const size =
     ACE_OS::strlen (ipaddr_format == 0 ?
                     this->get_host_name () :
                     this->get_host_addr ())
