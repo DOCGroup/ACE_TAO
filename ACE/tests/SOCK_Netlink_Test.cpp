@@ -399,13 +399,9 @@ Secondary_Ipaddr_Handler::open (ACE_Reactor *const reactor,
 
   this->seq_ = ACE_OS::time (nullptr);
 
-  ACE_OS::strncpy (this->ip_buff_,
-                   ip_slash_mask,
-                   std::size (this->ip_buff_));
+  ACE_OS::strncpy (this->ip_buff_, ip_slash_mask, std::size (this->ip_buff_));
 
-  ACE_OS::strncpy (this->if_buff_,
-                   if_name,
-                   std::size (this->if_buff_));
+  ACE_OS::strncpy (this->if_buff_, if_name, std::size (this->if_buff_));
 
   return 0;
 }

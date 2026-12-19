@@ -42,8 +42,7 @@ insertion_removal_test ()
 
   ACE_TEST_ASSERT (phonetic[0] == phonetic[1]);  // Sanity check.
 
-  static size_t const phonetic_len =
-    std::size (phonetic);
+  static size_t const phonetic_len = std::size (phonetic);
 
   unsigned int count = 1;
 

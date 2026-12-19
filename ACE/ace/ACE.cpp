@@ -3277,9 +3277,7 @@ ACE::sock_error (int error)
       return ACE_TEXT ("destination address required");
       /* NOTREACHED */
     default:
-      ACE_OS::snprintf (unknown_msg,
-                        std::size (unknown_msg),
-                        ACE_TEXT ("unknown error: %d"), error);
+      ACE_OS::snprintf (unknown_msg, std::size (unknown_msg), ACE_TEXT ("unknown error: %d"), error);
       return unknown_msg;
       /* NOTREACHED */
     }

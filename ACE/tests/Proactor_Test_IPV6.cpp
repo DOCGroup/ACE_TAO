@@ -1334,8 +1334,7 @@ Client::addresses (ACE_INET_Addr const & peer, ACE_INET_Addr const & local)
       return;
     }
 
-  if (0 == local.addr_to_string (local_str,
-                                 std::size (local_str)))
+  if (0 == local.addr_to_string (local_str, std::size (local_str)))
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) Client %d connected on %s\n"),

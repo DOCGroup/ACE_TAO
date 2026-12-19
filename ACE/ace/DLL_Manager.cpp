@@ -116,9 +116,7 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
 
           // Transform the pathname into the appropriate dynamic link library
           // by searching the ACE_LD_SEARCH_PATH.
-          ACE::ldfind (dll_name,
-                       dll_pathname,
-                       std::size (dll_pathname));
+          ACE::ldfind (dll_name, dll_pathname, std::size (dll_pathname));
           ACE_TString dll_str (dll_pathname);
           dll_names.size (1);
           dll_names.set (dll_str, 0);

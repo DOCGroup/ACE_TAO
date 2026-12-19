@@ -249,8 +249,7 @@ TAO_RT_ORBInitializer::register_policy_factories (
     RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE
   };
 
-  CORBA::PolicyType const *end =
-    type + std::size (type);
+  CORBA::PolicyType const *end = type + std::size (type);
 
   for (CORBA::PolicyType const * i = type;
        i != end;
