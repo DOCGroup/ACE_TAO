@@ -1007,7 +1007,6 @@ CORBA::ORB::resolve_initial_references (char const *name,
     {
       return result._retn ();
     }
-  // -----------------------------------------------------------------
 
   throw ::CORBA::ORB::InvalidName ();
 }

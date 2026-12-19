@@ -17,9 +17,8 @@ Client_i::Client_i ()
 {
 }
 
-// The following test throws an exception that the operation
-// <secure_universal_time> has not been currently implemented in the
-// given server.
+/// This test expects the server to report that secure universal time is not
+/// implemented.
 
 void
 Client_i::test_for_secure_universal_time ()

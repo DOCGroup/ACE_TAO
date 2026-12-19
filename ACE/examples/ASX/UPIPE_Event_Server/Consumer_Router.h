@@ -52,7 +52,11 @@ protected:
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
   int svc () override;
 
-  // Dynamic linking hooks.
+  /// @}
+
+  /// @name Dynamic linking hooks
+  /// @{
+
   int info (ACE_TCHAR **info_string, size_t length) const override;
 };
 #endif /* ACE_HAS_THREADS */

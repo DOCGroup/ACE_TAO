@@ -51,8 +51,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   int arg1 = 1;
   int arg2 = 2;
 
-  // Schedule timers to go off 3 & 4 seconds from now
-  // and then with an interval of 1.1 seconds.
+  // Schedule both timers before starting the dispatch thread.
   ACE_Time_Value const curr_tv = ACE_OS::gettimeofday ();
   ACE_Time_Value interval = ACE_Time_Value (1, 100000);
 

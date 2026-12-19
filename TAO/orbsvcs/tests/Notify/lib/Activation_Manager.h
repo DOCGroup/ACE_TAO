@@ -74,7 +74,6 @@ public:
   /// Wait till active suppliers and consumers are done.
   void wait_for_completion ();
 
-  /// TAO_Notify_Tests_Task_Callback methods
   void done (TAO_Notify_Tests_Periodic_Supplier* supplier) override;
   void done (TAO_Notify_Tests_Periodic_Consumer* consumer) override;
 

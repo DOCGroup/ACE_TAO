@@ -84,11 +84,7 @@ int Vb::valid () const
      return 0;
 }
 
-
-//---------------[ Vb& Vb::operator=( const Vb &vb) ]--------------------
-// overloaded assignment allows assigning one Vb to another
-// this involves deep memory thus target vb needs to be freed
-// before assigning source
+/// Assign another variable binding, cloning its value.
 Vb &Vb::operator= (Vb const &vb)
 {
    free_vb();    // free up target to begin with
