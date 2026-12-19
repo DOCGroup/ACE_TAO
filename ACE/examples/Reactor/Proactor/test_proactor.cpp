@@ -604,7 +604,7 @@ Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
   if (result.success ())
     {
       // Partial write to socket
-      int const unsent_data = ACE_Utils::truncate_cast<int> ( result.bytes_to_write () - result.bytes_transferred ());
+      int const unsent_data = ACE_Utils::truncate_cast<int> (result.bytes_to_write () - result.bytes_transferred ());
 
       if (unsent_data != 0)
         {
