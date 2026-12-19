@@ -32,6 +32,16 @@ FOO_ClientRequestInterceptor::send_request (
   IOP::TaggedComponent_var component =
     ri->get_effective_component (FOO::COMPONENT_ID);
 
+  IOP::TaggedProfile_var profile = ri->effective_profile ();
+  if (profile->tag == IOP::TAG_INTERNET_IOP)
+    {
+      IOP::TaggedComponent_var iiop_component = ri->get_effective_component (FOO::IIOP_COMPONENT_ID);
+      if (iiop_component->component_data != component->component_data)
+        {
+          throw CORBA::INTERNAL ();
+        }
+    }
+
   // The correct tagged component appears to exist.  Display the
   // contents of the component data, which should be a NULL terminated
   // string.  In the case of this test, that string should be the name
