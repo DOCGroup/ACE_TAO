@@ -127,4 +127,3 @@ PMC_Flo::process ()
               "remote friends logged on\n"));
   PM_Client::process ();
 }
-

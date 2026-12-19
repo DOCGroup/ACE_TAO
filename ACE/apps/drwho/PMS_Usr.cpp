@@ -77,4 +77,3 @@ PMS_Usr::decode (char *packet, int &packet_length)
   this->ss.reset (lookup);
   return 1;
 }
-
