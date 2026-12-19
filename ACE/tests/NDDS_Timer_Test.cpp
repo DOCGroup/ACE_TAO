@@ -5,6 +5,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/Log_Msg.h"
 #include "ace/Sched_Params.h"
 #include "ace/Get_Opt.h"
@@ -128,7 +129,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   // value because the OS has a finite resolution anyway.
   static u_int const TIMER_RESOLUTION = 10000;
 
-  for (u_int i = 0; i < sizeof intervals / sizeof (u_int); ++i)
+  for (u_int i = 0; i < std::size (intervals); ++i)
     {
       for (u_int j = 0; j < iterations; ++j)
         {

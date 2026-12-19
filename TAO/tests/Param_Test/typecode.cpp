@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+#include <iterator>
 #include "typecode.h"
 
 //               Test_TypeCode
@@ -79,7 +80,7 @@ Test_TypeCode::init_parameters (Param_Test_ptr)
   this->ret_ = CORBA::TypeCode::_nil ();
 
   index++;
-  if (index >= sizeof(tc_table)/sizeof(tc_table[0]))
+  if (index >= std::size (tc_table))
   {
     index = 0;
   }
