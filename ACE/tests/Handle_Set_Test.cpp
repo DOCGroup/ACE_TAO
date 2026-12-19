@@ -13,9 +13,12 @@
 
 #include "test_config.h"
 #include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_sys_select.h"
 #include "ace/Profile_Timer.h"
 #include "ace/Handle_Set.h"
 #include "ace/ACE.h"
+#include "ace/INET_Addr.h"
+#include "ace/SOCK_Dgram.h"
 #include "ace/Containers.h"
 
 #include <algorithm>
@@ -465,6 +468,139 @@ test_checked_operations ()
 #endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
+#if !defined (ACE_LACKS_SELECT)
+static void
+test_select_timeout ()
+{
+  ACE_SOCK_Dgram socket;
+  ACE_INET_Addr const address (u_short {}, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+  if (socket.open (address) != 0)
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("No loopback UDP socket (%p), skipping the select timeout test\n"),
+                  ACE_TEXT ("open")));
+      return;
+    }
+  ACE_HANDLE const handle = socket.get_handle ();
+  ACE_Handle_Set original;
+  ACE_TEST_ASSERT (original.set_bit_checked (handle) == 0);
+
+  // A writable socket lets the default (indefinite) wait complete immediately.
+  ACE_Handle_Set writable (original);
+  ACE_TEST_ASSERT (ACE_OS::select (writable.select_width (), nullptr, writable.fdset ()) == 1);
+
+  ACE_Handle_Set read_set (*original.fdset ());
+  fd_set *native = read_set;
+  ACE_TEST_ASSERT (native != nullptr && native == read_set.fdset ());
+  ACE_TEST_ASSERT (read_set.num_set () == 1 && read_set.is_set (handle));
+  ACE_TEST_ASSERT (ACE::select (read_set.select_width (), read_set,
+                                &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (!read_set.is_set (handle) && read_set.num_set () == 0);
+  ACE_TEST_ASSERT (read_set.select_width () == 0 && read_set.fdset () == nullptr);
+
+  ACE_Handle_Set except_set (original);
+  read_set = original;
+  ACE_TEST_ASSERT (ACE::select (read_set.select_width (), &read_set, nullptr,
+                                &except_set, &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 0 && read_set.select_width () == 0);
+  ACE_TEST_ASSERT (except_set.num_set () == 0 && except_set.select_width () == 0);
+
+  // A populated set passed with a width of 0: POSIX select() leaves the
+  // sets untouched, so ACE::select() must still clear them on the
+  // timeout.  Cover both overloads.
+  read_set = original;
+  ACE_TEST_ASSERT (ACE::select (0, read_set, &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 0 && !read_set.is_set (handle));
+  ACE_TEST_ASSERT (read_set.select_width () == 0);
+
+  read_set = original;
+  except_set = original;
+  ACE_TEST_ASSERT (ACE::select (0, &read_set, nullptr, &except_set,
+                                &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 0 && !read_set.is_set (handle));
+  ACE_TEST_ASSERT (read_set.select_width () == 0);
+  ACE_TEST_ASSERT (except_set.num_set () == 0 && !except_set.is_set (handle));
+  ACE_TEST_ASSERT (except_set.select_width () == 0);
+  ACE_TEST_ASSERT (socket.close () == 0);
+}
+#endif /* !ACE_LACKS_SELECT */
+
+static void
+test_handle_ready ()
+{
+  // An invalid handle fails at once with EBADF on every platform, also
+  // without a timeout (which would otherwise block forever).
+  ACE_Time_Value zero = ACE_Time_Value::zero;
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (ACE_INVALID_HANDLE, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_write_ready (ACE_INVALID_HANDLE, nullptr) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_exception_ready (ACE_INVALID_HANDLE, nullptr) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+#if !defined (ACE_WIN32)
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (-2, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+#endif
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_accept (ACE_INVALID_HANDLE, &zero, false) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+#if !defined (ACE_WIN32)
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_accept (-2, &zero, false) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_complete (-2, &zero) == ACE_INVALID_HANDLE);
+  ACE_TEST_ASSERT (errno == EBADF);
+#endif
+  // A finite timeout makes a regression fail promptly instead of hanging.
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_complete (ACE_INVALID_HANDLE, &zero) == ACE_INVALID_HANDLE);
+  ACE_TEST_ASSERT (errno == EBADF);
+
+#if !defined (ACE_HAS_POLL) && !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  // select() based builds cannot represent a handle past the fd_set and
+  // must reject it instead of writing outside the set.
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (ACE_Handle_Set::MAXSIZE, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EINVAL);
+#endif /* !ACE_HAS_POLL && !ACE_HANDLE_SET_USES_FD_ARRAY */
+
+#if defined (ACE_HAS_POLL) || !defined (ACE_LACKS_SELECT)
+  // A valid handle behaves as before: an idle UDP socket is writable and
+  // times out for reading.
+  ACE_SOCK_Dgram socket;
+  ACE_INET_Addr const address (u_short {}, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+  if (socket.open (address) != 0)
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("No loopback UDP socket (%p), skipping the valid handle_ready checks\n"),
+                  ACE_TEXT ("open")));
+      return;
+    }
+  ACE_HANDLE const handle = socket.get_handle ();
+  ACE_TEST_ASSERT (ACE::handle_write_ready (handle, &zero) == 1);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (handle, &zero) == -1);
+  ACE_TEST_ASSERT (errno == ETIME);
+  ACE_TEST_ASSERT (socket.close () == 0);
+#if defined (ACE_HAS_POLL)
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (handle, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_complete (handle, &zero) == ACE_INVALID_HANDLE);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_accept (handle, &zero, false) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+#endif
+#endif /* ACE_HAS_POLL || !ACE_LACKS_SELECT */
+}
+
 static void
 test_duplicates (size_t count)
 {
@@ -646,6 +782,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   test_partial_sync ();
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   test_checked_operations ();
+#if !defined (ACE_LACKS_SELECT)
+  test_select_timeout ();
+#endif /* !ACE_LACKS_SELECT */
+  test_handle_ready ();
 
   int const count = argc > 1
     ? ACE_OS::atoi (argv[1])

@@ -1,6 +1,39 @@
 USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 ====================================================
 
+. On POSIX, both `ACE::select()` overloads clear the supplied handle sets
+  on timeout. Restore the interest sets before using them for another wait.
+
+. `ACE::handle_ready()`, `handle_read_ready()`, `handle_write_ready()`, and
+  `handle_exception_ready()` return -1 with `errno` set to `EBADF` for
+  `ACE_INVALID_HANDLE` on all platforms instead of waiting for the timeout.
+  POSIX builds also report `EBADF` for other negative descriptors and
+  for descriptors that `poll()` reports as invalid.
+  On builds without `poll()` a handle that does not fit in an `fd_set`
+  returns -1 with `errno` set to `EINVAL`.
+
+. `ACE::handle_timed_accept()` and `ACE::handle_timed_complete()` also set
+  `errno` to `EBADF` for invalid handles. They return -1 and
+  `ACE_INVALID_HANDLE`, respectively.
+
+. With no timeout or pending timer, `ACE_FlReactor::handle_events()` now
+  waits for an event. Pass a zero timeout to poll. Change descriptor
+  interests and timers on the FLTK event-loop thread. Worker threads can
+  request these changes through a reactor notification.
+
+. Removed `ACE_Select_Reactor_Handler_Repository::max_handlep1()`. On
+  hash-map builds (Windows, MQX) it returned the number of registered
+  handlers rather than a handle bound. The select-based reactors (including
+  the Fl, Fox, Qt, Tk, and Xt reactors) now pass the width of their wait set,
+  from the new `ACE_Select_Reactor_Handle_Set::select_width()`, to `select()`
+  and `sync()`.
+
+. The select-based handler repository keeps a handler registered without
+  any mask bits (e.g. with `NULL_MASK`) within range when a higher handle is
+  removed. Before, `find()`, `remove_handler()`, and `close()` could no
+  longer reach such a handler. Bitmap-based select reactors reject a
+  descriptor at or above `FD_SETSIZE` even with a larger repository.
+
 . Added the checked `ACE_Handle_Set::set_bit_checked()`,
   `clr_bit_checked()`, and `is_set_checked()` operations. Also added
   `ACE_Handle_Set::select_width()` to centralize the platform-specific width
