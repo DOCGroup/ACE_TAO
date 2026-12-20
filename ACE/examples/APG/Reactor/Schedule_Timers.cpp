@@ -44,8 +44,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Listing 2 code/ch07
   MyTimerHandler * timer = new MyTimerHandler ();
-  ACE_Time_Value initialDelay (3);
-  ACE_Time_Value interval (5);
+  ACE_Time_Value const initialDelay (3);
+  ACE_Time_Value const interval (5);
   ACE_Reactor::instance()->schedule_timer (timer,
                                            nullptr,
                                            initialDelay,

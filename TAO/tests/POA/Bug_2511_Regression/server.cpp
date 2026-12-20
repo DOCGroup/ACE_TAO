@@ -143,17 +143,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -172,20 +168,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[current_length++] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("child",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 
       Servant_Locator servant_locator (child_poa.in ());
       child_poa->set_servant_manager (&servant_locator);
 
-      PortableServer::ObjectId_var objectID =
-        PortableServer::string_to_ObjectId ("object");
+      PortableServer::ObjectId_var const objectID = PortableServer::string_to_ObjectId ("object");
 
-      CORBA::Object_var objectREF =
-        child_poa->create_reference_with_id (objectID.in (),
-                                             "IDL:test:1.0");
+      CORBA::Object_var const objectREF = child_poa->create_reference_with_id (objectID.in (), "IDL:test:1.0");
 
       test_var const testObject = test::_narrow (objectREF.in ());
 

@@ -436,7 +436,7 @@ TAO_Object_Adapter::activate_poa (poa_name const &folded_name,
 
       try
         {
-          current = parent->find_POA_i (*iterator, 1);
+          current = parent->find_POA_i (*iterator, true);
         }
       catch (PortableServer::POA::AdapterNonExistent const&)
         {
@@ -678,7 +678,7 @@ TAO_Object_Adapter::close (int wait_for_completion)
     this->poa_manager_factory_ = nullptr;
 #endif
   }
-  CORBA::Boolean etherealize_objects = true;
+  CORBA::Boolean const etherealize_objects = true;
   root->destroy (etherealize_objects, wait_for_completion);
   ::CORBA::release (root);
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
@@ -858,7 +858,7 @@ TAO_Object_Adapter::create_collocated_object (TAO_Stub *stub,
   CORBA::Object_ptr x;
   ACE_NEW_RETURN (x,
                   CORBA::Object (stub,
-                                 1,
+                                 true,
                                  sb),
                   CORBA::Object::_nil ());
 
@@ -1097,14 +1097,9 @@ TAO_Object_Adapter::poa_name_iterator::operator!= (poa_name_iterator const &rhs)
 ACE_CString
 TAO_Object_Adapter::poa_name_iterator::operator* () const
 {
-  CORBA::ULong start_at =
-    this->last_separator_ +
-    TAO_Root_POA::name_separator_length ();
+  CORBA::ULong const start_at = this->last_separator_ + TAO_Root_POA::name_separator_length ();
 
-  CORBA::ULong how_many =
-    this->position_
-    - this->last_separator_
-    - TAO_Root_POA::name_separator_length ();
+  CORBA::ULong const how_many = this->position_ - this->last_separator_ - TAO_Root_POA::name_separator_length ();
 
   return ACE_CString (reinterpret_cast <char const *>
                                        (&this->folded_buffer_[start_at]),
@@ -1152,7 +1147,7 @@ TAO_Object_Adapter::iteratable_poa_name::begin () const
 TAO_Object_Adapter::iteratable_poa_name::iterator
 TAO_Object_Adapter::iteratable_poa_name::end () const
 {
-  return iterator (0,
+  return iterator (false,
                    this->folded_name_.length (),
                    this->folded_name_.get_buffer ());
 }

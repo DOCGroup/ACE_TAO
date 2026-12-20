@@ -75,7 +75,7 @@ TAO_ComponentContainer_i::create_component_i (
                                   this->repo_->root_key (),
                                   base_path,
                                   TAO_IFR_Service_Utils::tmp_key_,
-                                  0
+                                  false
                                 );
       TAO_IFR_Service_Utils::name_exists (&TAO_ComponentDef_i::name_clash,
                                           new_key,
@@ -326,7 +326,7 @@ TAO_ComponentContainer_i::create_event_i (
                                   this->repo_->root_key (),
                                   base_path,
                                   TAO_IFR_Service_Utils::tmp_key_,
-                                  0
+                                  false
                                 );
       TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash,
                                           new_key,
@@ -412,7 +412,7 @@ TAO_ComponentContainer_i::create_event_i (
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (initializers_key,
                                                 stringified,
-                                                1,
+                                                true,
                                                 initializer_key);
           this->repo_->config ()->set_string_value (
                                       initializer_key,
@@ -438,7 +438,7 @@ TAO_ComponentContainer_i::create_event_i (
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
                   this->repo_->config ()->open_section (outer_key,
                                                         stringified,
-                                                        1,
+                                                        true,
                                                         inner_key);
 
                   this->repo_->config ()->set_string_value (

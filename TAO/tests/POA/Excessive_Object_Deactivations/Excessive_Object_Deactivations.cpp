@@ -65,8 +65,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
   test_i servant;
   int expected_exception_raised = 0;
 
-  PortableServer::ObjectId_var invalid_id =
-    PortableServer::string_to_ObjectId ("invalid id");
+  PortableServer::ObjectId_var const invalid_id = PortableServer::string_to_ObjectId ("invalid id");
 
   try
     {
@@ -147,18 +146,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       // Get the POA_var object from Object_var.
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList empty_policies;
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("child",
-                              poa_manager.in (),
-                              empty_policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("child", poa_manager.in (), empty_policies);
 
       poa_manager->activate ();
 

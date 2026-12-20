@@ -78,8 +78,7 @@ Test_Recursive_Union::reset_parameters ()
   Generator *gen = GENERATOR::instance ();
 
   // Set the depth of recursion.
-  CORBA::ULong depth =
-    (CORBA::ULong) (gen->gen_long () % MAX_DEPTH) + 1;
+  CORBA::ULong const depth = (CORBA::ULong) (gen->gen_long () % MAX_DEPTH) + 1;
 
   // Create a nested union to put in inout_.
   Param_Test::nested_rec_union nru;
@@ -127,7 +126,7 @@ Test_Recursive_Union::check_validity ()
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of inout arg\n"));
 
-      return 0;
+      return false;
     }
 
   if (this->deep_check (this->in_, this->out_.in ()) == 0)
@@ -135,7 +134,7 @@ Test_Recursive_Union::check_validity ()
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of out arg\n"));
 
-      return 0;
+      return false;
     }
 
   if (this->deep_check (this->in_, this->ret_.in ()) == 0)
@@ -143,11 +142,11 @@ Test_Recursive_Union::check_validity ()
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of ret value\n"));
 
-      return 0;
+      return false;
     }
 
   // If we get this far, all is correct.
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -170,8 +169,7 @@ Test_Recursive_Union::deep_init (Param_Test::Recursive_Union &ru,
   if (level == 1)
   // No more recursion, just insert a nested_rec_union.
     {
-      CORBA::ULong nested_depth =
-        (CORBA::ULong) (gen->gen_long () % MAX_DEPTH) + 1;
+      CORBA::ULong const nested_depth = (CORBA::ULong) (gen->gen_long () % MAX_DEPTH) + 1;
 
       Param_Test::nested_rec_union nru;
 
@@ -190,8 +188,7 @@ Test_Recursive_Union::deep_init (Param_Test::Recursive_Union &ru,
   else
     {
       // Generate a member sequence.
-      CORBA::ULong len =
-        (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
+      CORBA::ULong const len = (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
 
       // This line is TAO-specific, but some compilers we support
       // are broken in their handling of the portable scoped typedef
@@ -228,8 +225,7 @@ Test_Recursive_Union::deep_init_nested (Param_Test::nested_rec_union &nu,
   else
     {
       // Generate a sequence length.
-      CORBA::ULong len =
-        (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
+      CORBA::ULong const len = (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
 
       // This line is TAO-specific, but some compilers we support
       // are broken in their handling of the portable scoped typedef
@@ -261,7 +257,7 @@ Test_Recursive_Union::deep_check (const Param_Test::Recursive_Union &in_union,
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of Recursive_Union discriminators\n"));
 
-      return 0;
+      return false;
     }
 
   switch (in_union._d ())
@@ -276,7 +272,7 @@ Test_Recursive_Union::deep_check (const Param_Test::Recursive_Union &in_union,
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of Recursive_Union member sequence lengths\n"));
 
-              return 0;
+              return false;
             }
 
           for (CORBA::ULong i = 0; i < in_union.rec_member ().length (); i++)
@@ -287,7 +283,7 @@ Test_Recursive_Union::deep_check (const Param_Test::Recursive_Union &in_union,
                   ACE_DEBUG ((LM_DEBUG,
                               "mismatch of contained Recursive_Unions\n"));
 
-                  return 0;
+                  return false;
                 }
             }
 
@@ -306,7 +302,7 @@ Test_Recursive_Union::deep_check (const Param_Test::Recursive_Union &in_union,
         break;
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -318,7 +314,7 @@ Test_Recursive_Union::deep_check_nested (const Param_Test::nested_rec_union &in,
       ACE_DEBUG ((LM_DEBUG,
                   "mismatch of nested union discriminators\n"));
 
-      return 0;
+      return false;
     }
 
   switch (in._d ())
@@ -331,7 +327,7 @@ Test_Recursive_Union::deep_check_nested (const Param_Test::nested_rec_union &in,
             ACE_DEBUG ((LM_DEBUG,
                         "mismatch of nested_rec_union member values\n"));
 
-            return 0;
+            return false;
           }
 
         break;
@@ -346,7 +342,7 @@ Test_Recursive_Union::deep_check_nested (const Param_Test::nested_rec_union &in,
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of nested_rec_union member sequence lengths\n"));
 
-              return 0;
+              return false;
             }
 
           for (CORBA::ULong i = 0; i < in.nested_rec_member ().length (); i++)
@@ -357,11 +353,11 @@ Test_Recursive_Union::deep_check_nested (const Param_Test::nested_rec_union &in,
                   ACE_DEBUG ((LM_DEBUG,
                               "mismatch of contained nested_rec_unions\n"));
 
-                  return 0;
+                  return false;
                 }
             }
         }
     }
 
-  return 1;
+  return true;
 }

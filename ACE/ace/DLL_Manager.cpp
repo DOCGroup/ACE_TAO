@@ -1,4 +1,5 @@
 #include "ace/DLL_Manager.h"
+#include <iterator>
 
 #include "ace/Log_Category.h"
 #include "ace/ACE.h"
@@ -28,7 +29,7 @@ ACE_DLL_Handle::ACE_DLL_Handle ()
 ACE_DLL_Handle::~ACE_DLL_Handle ()
 {
   ACE_TRACE ("ACE_DLL_Handle::~ACE_DLL_Handle");
-  this->close (1);
+  this->close (true);
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free(this->dll_name_);
 #else
@@ -115,9 +116,7 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
 
           // Transform the pathname into the appropriate dynamic link library
           // by searching the ACE_LD_SEARCH_PATH.
-          ACE::ldfind (dll_name,
-                       dll_pathname,
-                       (sizeof dll_pathname / sizeof (ACE_TCHAR)));
+          ACE::ldfind (dll_name, dll_pathname, std::size (dll_pathname));
           ACE_TString dll_str (dll_pathname);
           dll_names.size (1);
           dll_names.set (dll_str, 0);
@@ -262,7 +261,7 @@ ACE_DLL_Handle::symbol (ACE_TCHAR const *sym_name, bool ignore_errors, ACE_TStri
   ACE_TRACE ("ACE_DLL_Handle::symbol");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, nullptr));
 
-  std::unique_ptr <ACE_TCHAR[]> auto_name (ACE::ldname (sym_name));
+  std::unique_ptr <ACE_TCHAR[]> const auto_name (ACE::ldname (sym_name));
   // handle_ can be invalid especially when ACE_DLL_Handle resigned ownership
   // BTW. Handle lifecycle management is a little crazy in ACE
   if (this->handle_ != ACE_SHLIB_INVALID_HANDLE)
@@ -694,7 +693,7 @@ ACE_DLL_Manager::close ()
   if (this->handle_vector_ != nullptr)
     {
       // Delete components in reverse order.
-      for (int i = this->current_size_ - 1; i >= 0; i--)
+      for (int i = this->current_size_ - 1; i >= 0; --i)
         {
           if (this->handle_vector_[i])
             {
@@ -756,7 +755,7 @@ ACE_DLL_Manager::unload_dll (ACE_DLL_Handle *dll_handle, int force_unload)
               using dll_unload_policy = int (*)();
 
               void * const unload_policy_ptr =
-                dll_handle->symbol (ACE_TEXT ("_get_dll_unload_policy"), 1);
+                dll_handle->symbol (ACE_TEXT ("_get_dll_unload_policy"), true);
               intptr_t const temp_p = reinterpret_cast<intptr_t> (unload_policy_ptr);
 
               dll_unload_policy const the_policy =

@@ -83,8 +83,7 @@ Task::svc ()
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       // We need to set the client thread CORBA priority
       current->the_priority (get_implicit_thread_CORBA_priority (this->orb_.in ()));
@@ -93,9 +92,7 @@ Task::svc ()
 
       for (int i = 0; i != iterations; ++i)
         {
-          CORBA::Long r =
-            test->method (pid,
-                          i);
+          CORBA::Long const r = test->method (pid, i);
 
           ACE_ASSERT (r == i);
           // Assert disappears on with optimizations on.
@@ -121,8 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int result =
         parse_args (argc, argv);

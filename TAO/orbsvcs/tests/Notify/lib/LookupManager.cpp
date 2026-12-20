@@ -111,7 +111,7 @@ TAO_Notify_Tests_LookupManager::resolve (PortableServer::POA_var& poa, char cons
     }
   else
     {
-      poa = root_poa_->find_POA (poa_name, 0);
+      poa = root_poa_->find_POA (poa_name, false);
     }
 }
 

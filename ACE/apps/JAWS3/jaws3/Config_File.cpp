@@ -199,7 +199,7 @@ JAWS_Config_File_Impl::parse_file ()
                   line.rd_ptr (p + 1);
                   while (p != name && (p[-1] == ' ' || p[-1] == '\t'))
                     {
-                      p--;
+                      --p;
                     }
                   *p = '\0';
                 }
@@ -215,7 +215,7 @@ JAWS_Config_File_Impl::parse_file ()
               p = line.wr_ptr ();
               while (p != value && (p[-1] == ' ' || p[-1] == '\t'))
                 {
-                  p--;
+                  --p;
                 }
               *p = '\0';
 
@@ -250,7 +250,7 @@ JAWS_Config_File_Impl::parse_file ()
       p = line.wr_ptr ();
       while (p != line.rd_ptr () && (p[-1] == ' ' || p[-1] == '\t'))
         {
-          p--;
+          --p;
         }
       line.wr_ptr (p);
       line.wr_ptr ()[0] = '\0';

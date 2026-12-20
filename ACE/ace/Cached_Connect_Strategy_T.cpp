@@ -638,7 +638,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
           // close the svc_handler down.
           if (sh->close () == -1)
             {
-              ACE_ASSERT (0);
+              ACE_ASSERT (false);
               return -1;
             }
           sh = nullptr;
@@ -654,7 +654,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
           // being recycled.
           if (this->prepare_for_recycling (sh) == -1)
             {
-              ACE_ASSERT (0);
+              ACE_ASSERT (false);
               return -1;
             }
 
@@ -662,7 +662,7 @@ ACE_Bounded_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_S
         }
       else  // some other return value or error...
         {
-          ACE_ASSERT (0); // just to see it coming
+          ACE_ASSERT (false); // just to see it coming
 
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t)ACE_Bounded_Cached_Connect_Strategy<>::")

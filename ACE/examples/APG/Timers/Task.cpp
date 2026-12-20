@@ -48,12 +48,12 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   CB cb1 (1);
   CB cb2 (2);
-  int arg1 = 1;
-  int arg2 = 2;
+  int const arg1 = 1;
+  int const arg2 = 2;
 
   // Schedule both timers before starting the dispatch thread.
   ACE_Time_Value const curr_tv = ACE_OS::gettimeofday ();
-  ACE_Time_Value interval = ACE_Time_Value (1, 100000);
+  ACE_Time_Value const interval = ACE_Time_Value (1, 100000);
 
   atimer.schedule (&cb1,
                    &arg1,

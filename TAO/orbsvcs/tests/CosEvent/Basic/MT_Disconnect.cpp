@@ -16,20 +16,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
-      run_test (poa.in (), 0);
+      run_test (poa.in (), false);
 
-      run_test (poa.in (), 1);
+      run_test (poa.in (), true);
 
       poa->destroy (true, true);
 
@@ -46,10 +42,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 void
 deactivate_servant (PortableServer::Servant servant)
 {
-  PortableServer::POA_var poa =
-    servant->_default_POA ();
-  PortableServer::ObjectId_var id =
-    poa->servant_to_id (servant);
+  PortableServer::POA_var const poa = servant->_default_POA ();
+  PortableServer::ObjectId_var const id = poa->servant_to_id (servant);
   poa->deactivate_object (id.in ());
 }
 
@@ -63,8 +57,7 @@ run_test (PortableServer::POA_ptr poa,
   TAO_CEC_EventChannel ec_impl (attributes);
   ec_impl.activate ();
 
-  CosEventChannelAdmin::EventChannel_var event_channel =
-    ec_impl._this ();
+  CosEventChannelAdmin::EventChannel_var const event_channel = ec_impl._this ();
 
   MTD_Task task (event_channel.in (), use_callbacks);
 

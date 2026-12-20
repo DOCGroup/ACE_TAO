@@ -88,7 +88,7 @@ public:
    * group from being included in lists returned from @c random_groups
    * and @c round_robin_groups methods.
    */
-  void remove_group (const ACE_CString &id, int random);
+  void remove_group (const ACE_CString &id, bool random);
 
 private:
   // = Helper methods.
@@ -98,7 +98,7 @@ private:
    * @c make_random.  Creates a random @c Object_Group if @c random parameter is
    * set to true and round robin @c Object_Group if it is false.
    */
-  Load_Balancer::Object_Group_ptr make_group (int random,
+  Load_Balancer::Object_Group_ptr make_group (bool random,
                                               char const * id);
 
   /**
@@ -107,7 +107,7 @@ private:
    * groups if @c random parameter is set to true and a sequence of its
    * round robin groups if it is false.
    */
-  Load_Balancer::Group_List * list_groups (int random);
+  Load_Balancer::Group_List * list_groups (bool random);
 
   /// Typedef for ease of use: hash map associating group ids to
   /// <Object_Group> references.

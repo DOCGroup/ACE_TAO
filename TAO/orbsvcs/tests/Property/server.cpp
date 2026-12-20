@@ -11,12 +11,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object = orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -39,8 +38,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (propsetdef_impl,
                       TAO_PropertySetDef,
                       -1);
-      CosPropertyService::PropertySetDef_var propsetdef =
-        propsetdef_impl->_this ();
+      CosPropertyService::PropertySetDef_var const propsetdef = propsetdef_impl->_this ();
 
       CosNaming::Name propsetdef_name (1);
       propsetdef_name.length (1);
@@ -52,7 +50,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Make this IOR as one of the properties in there.
       any_val <<= propsetdef.in ();
 
-      CORBA::Object_var ior = CosPropertyService::PropertySetDef::_duplicate (propsetdef.in());
+      CORBA::Object_var const ior = CosPropertyService::PropertySetDef::_duplicate (propsetdef.in());
       CORBA::Object_ptr const ior_ptr = ior.in ();
       any_val <<= ior_ptr;
 
@@ -65,8 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (propset_factory_impl,
                       TAO_PropertySetFactory,
                       -1);
-      CosPropertyService::PropertySetFactory_var propset_factory =
-        propset_factory_impl->_this ();
+      CosPropertyService::PropertySetFactory_var const propset_factory = propset_factory_impl->_this ();
 
       CosNaming::Name propset_factory_name (1);
       propset_factory_name.length (1);

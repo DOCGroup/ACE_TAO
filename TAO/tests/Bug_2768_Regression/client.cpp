@@ -35,18 +35,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     //init the orb
-    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
     {
       return 1;
     }
 
-    CORBA::Object_var object_temp =
-      orb->string_to_object (ior);
+    CORBA::Object_var const object_temp = orb->string_to_object (ior);
 
-    SimpleMessenger::Messenger_var messenger =
-      SimpleMessenger::Messenger::_unchecked_narrow (object_temp.in ());
+    SimpleMessenger::Messenger_var const messenger = SimpleMessenger::Messenger::_unchecked_narrow (object_temp.in ());
 
     CORBA::PolicyList_var unused {};
     messenger->_validate_connection (unused);

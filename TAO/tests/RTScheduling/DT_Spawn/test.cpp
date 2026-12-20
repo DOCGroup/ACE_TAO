@@ -12,7 +12,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   CORBA::ORB_var orb;
   RTScheduling::Current_var current;
 
-  char const * name {};
+  char const * const name {};
   CORBA::Policy_ptr const sched_param {};
   CORBA::Policy_ptr const implicit_sched_param {};
 
@@ -72,7 +72,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                          implicit_sched_param);
 
       size_t count {};
-      RTScheduling::Current::IdType_var id = current->id ();
+      RTScheduling::Current::IdType_var const id = current->id ();
       std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,

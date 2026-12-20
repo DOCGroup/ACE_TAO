@@ -42,8 +42,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Activate the root POA.
     //
-    CORBA::Object_var obj (
-      orb->resolve_initial_references ("RootPOA"));
+    CORBA::Object_var const obj (orb->resolve_initial_references ("RootPOA"));
 
     PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (obj.in ()));
 
@@ -66,7 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Create the channel factory.
     //
-    EventChannelFactory_var factory (ns->create (root_poa.in ()));
+    EventChannelFactory_var const factory (ns->create (root_poa.in ()));
 
     if (is_nil (factory.in ()))
     {
@@ -81,7 +80,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     AdminProperties ap;
     ChannelID id;
 
-    EventChannel_var channel (factory->create_channel (qosp, ap, id));
+    EventChannel_var const channel (factory->create_channel (qosp, ap, id));
 
     // Create and install the filter. We want to reduce the amount
     // of discovery messages that are propagated between space crafts.
@@ -101,8 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     filter->add_constraints (constraints);
 
     AdminID admin_id = 0;
-    ConsumerAdmin_var consumer_admin (
-      channel->new_for_consumers (AND_OP, admin_id));
+    ConsumerAdmin_var const consumer_admin (channel->new_for_consumers (AND_OP, admin_id));
 
     consumer_admin->add_filter (filter.in ());
 

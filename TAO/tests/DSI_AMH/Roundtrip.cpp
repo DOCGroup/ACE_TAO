@@ -73,7 +73,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
 
       request->arguments (list);
 
-      CORBA::NamedValue_ptr nv = list->item (0);
+      CORBA::NamedValue_ptr const nv = list->item (0);
 
       // AMH way of replying
       rh->invoke_reply (list, nv);

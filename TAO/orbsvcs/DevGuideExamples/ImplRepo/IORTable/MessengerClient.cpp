@@ -12,9 +12,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
     ACE_TString ior = ACE_TEXT("file://");
     ior += argv[1];
 
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
-    CORBA::Object_var obj = orb->string_to_object(ior.c_str());
+    CORBA::Object_var const obj = orb->string_to_object(ior.c_str());
 
     Messenger_var const messenger = Messenger::_narrow(obj.in());
     if (CORBA::is_nil(messenger.in())) {

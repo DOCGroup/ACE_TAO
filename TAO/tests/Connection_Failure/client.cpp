@@ -14,8 +14,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
       // First connection happens here..
       test::_narrow (tmp.in ());

@@ -9,14 +9,13 @@
 CORBA::WChar *
 gen_wstring (CORBA::ULong max_length)
 {
-  CORBA::ULong len = max_length;
+  CORBA::ULong const len = max_length;
   CORBA::WChar *buf = CORBA::wstring_alloc (len);
   CORBA::ULong i {};
-  CORBA::WChar limit =
-    ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
+  CORBA::WChar const limit = ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
   while (i < len)
     {
-      CORBA::WChar wc = ACE_OS::rand () % limit;
+      CORBA::WChar const wc = ACE_OS::rand () % limit;
       if (wc)
         {
           buf[i] = wc;
@@ -189,17 +188,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int retval {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv,
-                         "my_orb");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "my_orb");
 
       // Obtain a reference to the CodecFactory.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("CodecFactory");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("CodecFactory");
 
-      IOP::CodecFactory_var codec_factory =
-        IOP::CodecFactory::_narrow (obj.in ());
+      IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (obj.in ());
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.1 CDR encapsulation Codec.
@@ -211,8 +205,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       encoding_1_2.wchar_codeset = 0x00010109U;
 
       // Obtain the CDR encapsulation Codec.
-      IOP::Codec_var codec_1_2 =
-        codec_factory->create_codec_with_codesets (encoding_1_2);
+      IOP::Codec_var const codec_1_2 = codec_factory->create_codec_with_codesets (encoding_1_2);
 
       retval = test_codec (codec_1_2.in ());
 
@@ -224,8 +217,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       encoding.minor_version = 1;
 
       // Obtain the CDR encapsulation Codec.
-      IOP::Codec_var codec =
-        codec_factory->create_codec (encoding);
+      IOP::Codec_var const codec = codec_factory->create_codec (encoding);
 
       retval = test_codec (codec.in ());
     }

@@ -41,9 +41,8 @@ Collocation_Tester::test_top ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
   int failure {};
-  int call_num = 1;
-  Multiple::Top_var top =
-    Multiple::Top::_narrow (this->object_.in ());
+  int const call_num = 1;
+  Multiple::Top_var const top = Multiple::Top::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (top.in ()))
     {
@@ -77,9 +76,8 @@ Collocation_Tester::test_right ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
   int failure {};
-  int call_num = 2;
-  Multiple::Right_var right =
-    Multiple::Right::_narrow (this->object_.in ());
+  int const call_num = 2;
+  Multiple::Right_var const right = Multiple::Right::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (right.in ()))
     {
@@ -117,10 +115,9 @@ Collocation_Tester::test_left ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n------------------------<LEFT>-------------------------------\n")));
   int failure {};
-  int call_num = 2;
+  int const call_num = 2;
 
-  Multiple::Left_var left =
-    Multiple::Left::_narrow (this->object_.in ());
+  Multiple::Left_var const left = Multiple::Left::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (left.in ()))
     {
@@ -158,10 +155,9 @@ Collocation_Tester::test_bottom ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("\n-----------------------<BOTTOM>-------------------------------\n")));
   int failure {};
-  int call_num = 4;
+  int const call_num = 4;
 
-  Multiple::Bottom_var bottom =
-    Multiple::Bottom::_narrow (this->object_.in ());
+  Multiple::Bottom_var const bottom = Multiple::Bottom::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (bottom.in ()))
     {
@@ -204,8 +200,7 @@ Collocation_Tester::test_bottom ()
 void
 Collocation_Tester::shutdown ()
 {
-  Multiple::Top_var top =
-    Multiple::Top::_narrow (this->object_.in ());
+  Multiple::Top_var const top = Multiple::Top::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (top.in ()))
     {

@@ -55,7 +55,7 @@ int test_year_month (ACE_Time_Value const &time, long year, long month)
 {
   int ret = 0;
 
-  ACE_Date_Time dt (time);
+  ACE_Date_Time const dt (time);
   if (dt.year () != year)
     {
       ACE_ERROR ((LM_ERROR,

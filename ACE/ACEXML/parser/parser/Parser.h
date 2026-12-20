@@ -157,14 +157,14 @@ protected:
    * of validator or allow the function to return the element name so it
    * can be used in a validator.
    */
-  void parse_element (int is_root);
+  void parse_element (bool is_root);
 
   /**
    *  Parse a content declaration.
    *
    */
   int parse_content (ACEXML_Char const *startname, ACEXML_Char const *&ns_uri,
-                     ACEXML_Char const*& ns_lname, int ns_flag);
+                     ACEXML_Char const*& ns_lname, bool ns_flag);
 
   /**
    * Parse a character reference, i.e., "&#x20;" or "&#30;".   The first
@@ -354,7 +354,7 @@ protected:
    *
    * @retval 0 on success, -1 otherwise.
    */
-  int parse_child (int skip_open_paren);
+  int parse_child (bool skip_open_paren);
 
   /**
    *  Parse a name from the input CharStream. If @a ch @!= 0, then we have
@@ -562,7 +562,7 @@ private:
    * @param uri Namespace URI
    * @param start true => startPrefixMapping, false => endPrefixMapping
    */
-  void prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, int start);
+  void prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri, bool start);
   /**
    *  Parse a keyword.
    */
@@ -577,7 +577,7 @@ private:
   /**
    *  Pop the top element in the stack and replace current context with that.
    */
-  size_t pop_context (int GE_ref);
+  size_t pop_context (bool GE_ref);
 
   /**
    *  Create a new ACEXML_CharStream from @a systemId and @a publicId and

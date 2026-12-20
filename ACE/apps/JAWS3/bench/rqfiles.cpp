@@ -88,7 +88,7 @@ public:
   {
     if (this->number_of_requests_ > 0)
       {
-        this->number_of_requests_--;
+        --this->number_of_requests_;
       }
 
     int tries {};

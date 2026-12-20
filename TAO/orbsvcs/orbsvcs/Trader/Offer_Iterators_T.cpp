@@ -49,7 +49,7 @@ next_n (CORBA::ULong n,
 {
   CORBA::ULong ret_offers {};
 
-  CORBA::ULong max_possible_offers_in_sequence =
+  CORBA::ULong const max_possible_offers_in_sequence =
     (n <  this->offer_ids_.size ()) ? n :
        static_cast<CORBA::ULong> (this->offer_ids_.size ());
 

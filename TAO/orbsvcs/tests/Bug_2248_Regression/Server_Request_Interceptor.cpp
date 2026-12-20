@@ -67,10 +67,10 @@ Server_Request_Interceptor::receive_request (
         {
           int argc = 0;
           ACE_TCHAR** argv {};
-          CORBA::String_var orb_id = ri->orb_id ();
-          CORBA::ORB_var orb = CORBA::ORB_init(argc,argv,orb_id.in ());
+          CORBA::String_var const orb_id = ri->orb_id ();
+          CORBA::ORB_var const orb = CORBA::ORB_init(argc,argv,orb_id.in ());
 
-          CORBA::Object_var obj = orb->string_to_object (iorstr_.in());
+          CORBA::Object_var const obj = orb->string_to_object (iorstr_.in());
 
           ACE_DEBUG ((LM_DEBUG,
                     "SERVER (%P|%t) Request will be forwarded "

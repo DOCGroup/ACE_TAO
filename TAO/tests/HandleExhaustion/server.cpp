@@ -167,11 +167,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -189,7 +187,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (test_i,
                       Test_i (orb.in ()),
                       1);
-      PortableServer::ServantBase_var owner_transfer(test_i);
+      PortableServer::ServantBase_var const owner_transfer(test_i);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (test_i);
 
@@ -197,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Test_var const test = Test::_narrow (object.in ());
 
-      CORBA::String_var ior = orb->object_to_string (test.in ());
+      CORBA::String_var const ior = orb->object_to_string (test.in ());
 
       // Output the IOR to the <ior_output_file>
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
@@ -210,8 +208,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
       poa_manager->activate ();
 
       Descriptors descriptors;

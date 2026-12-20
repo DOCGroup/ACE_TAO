@@ -115,14 +115,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int test_failed {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -131,8 +128,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -144,8 +140,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object(server_ior);
 
-      Test::AMI_Buffering_var ami_buffering =
-        Test::AMI_Buffering::_narrow(tmp.in ());
+      Test::AMI_Buffering_var const ami_buffering = Test::AMI_Buffering::_narrow(tmp.in ());
 
       if (CORBA::is_nil (ami_buffering.in ()))
         {
@@ -158,8 +153,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       tmp =
         orb->string_to_object(admin_ior);
 
-      Test::AMI_Buffering_Admin_var ami_buffering_admin =
-        Test::AMI_Buffering_Admin::_narrow(tmp.in ());
+      Test::AMI_Buffering_Admin_var const ami_buffering_admin = Test::AMI_Buffering_Admin::_narrow(tmp.in ());
 
       if (CORBA::is_nil (ami_buffering_admin.in ()))
         {
@@ -345,8 +339,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
                                          payload);
       send_count++;
 
-      CORBA::ULong receive_count =
-        ami_buffering_admin->request_count ();
+      CORBA::ULong const receive_count = ami_buffering_admin->request_count ();
 
       ACE_Time_Value tv (0, 10 * 1000);
       orb->run (tv);
@@ -354,8 +347,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
       // Once the system has sent enough messages we don't
       // expect it to fall too far behind, i.e. at least 90% of the
       // messages should be delivered....
-      CORBA::ULong expected =
-        CORBA::ULong (LIVENESS_TOLERANCE * send_count);
+      CORBA::ULong const expected = CORBA::ULong (LIVENESS_TOLERANCE * send_count);
 
       if (receive_count < expected)
         {
@@ -412,21 +404,18 @@ run_message_count (CORBA::ORB_ptr orb,
                   1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
-  PortableServer::ObjectId_var id =
-    root_poa->activate_object (reply_handler_impl);
+  PortableServer::ObjectId_var const id = root_poa->activate_object (reply_handler_impl);
 
   CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-  Test::AMI_AMI_BufferingHandler_var reply_handler =
-    Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
+  Test::AMI_AMI_BufferingHandler_var const reply_handler = Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong send_count {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
-      CORBA::ULong initial_receive_count =
-        ami_buffering_admin->request_count ();
+      CORBA::ULong const initial_receive_count = ami_buffering_admin->request_count ();
 
       if (initial_receive_count != send_count)
         {
@@ -436,20 +425,18 @@ run_message_count (CORBA::ORB_ptr orb,
                       i, initial_receive_count, send_count));
         }
 
-      while (1)
+      while (true)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
                                              payload);
           send_count++;
 
-          CORBA::ULong receive_count =
-            ami_buffering_admin->request_count ();
+          CORBA::ULong const receive_count = ami_buffering_admin->request_count ();
 
           ACE_Time_Value tv (0, 10 * 1000);
           orb->run (tv);
 
-          CORBA::ULong iteration_count =
-            send_count - initial_receive_count;
+          CORBA::ULong const iteration_count = send_count - initial_receive_count;
           if (receive_count != initial_receive_count)
             {
               if (iteration_count < CORBA::ULong(BUFFERED_MESSAGES_COUNT))
@@ -526,13 +513,11 @@ run_timeout (CORBA::ORB_ptr orb,
                   1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
-  PortableServer::ObjectId_var id =
-    root_poa->activate_object (reply_handler_impl);
+  PortableServer::ObjectId_var const id = root_poa->activate_object (reply_handler_impl);
 
   CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-  Test::AMI_AMI_BufferingHandler_var reply_handler =
-    Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
+  Test::AMI_AMI_BufferingHandler_var const reply_handler = Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong send_count {};
   int retry_attempt {};
@@ -540,8 +525,7 @@ run_timeout (CORBA::ORB_ptr orb,
     {
       sync_server (orb, flusher.in ());
 
-      CORBA::ULong initial_receive_count =
-        ami_buffering_admin->request_count ();
+      CORBA::ULong const initial_receive_count = ami_buffering_admin->request_count ();
 
       if (initial_receive_count != send_count)
         {
@@ -552,14 +536,13 @@ run_timeout (CORBA::ORB_ptr orb,
         }
 
       ACE_Time_Value const start = ACE_OS::gettimeofday ();
-      while (1)
+      while (true)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
                                              payload);
           ++send_count;
 
-          CORBA::ULong receive_count =
-            ami_buffering_admin->request_count ();
+          CORBA::ULong const receive_count = ami_buffering_admin->request_count ();
 
           ACE_Time_Value tv (0, 10 * 1000);
           orb->run (tv);
@@ -649,13 +632,11 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
                   1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
-  PortableServer::ObjectId_var id =
-    root_poa->activate_object (reply_handler_impl);
+  PortableServer::ObjectId_var const id = root_poa->activate_object (reply_handler_impl);
 
   CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-  Test::AMI_AMI_BufferingHandler_var reply_handler =
-    Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
+  Test::AMI_AMI_BufferingHandler_var const reply_handler = Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong send_count {};
   int retry_attempt {};
@@ -663,8 +644,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
     {
       sync_server (orb, flusher.in ());
 
-      CORBA::ULong initial_receive_count =
-        ami_buffering_admin->request_count ();
+      CORBA::ULong const initial_receive_count = ami_buffering_admin->request_count ();
 
       if (initial_receive_count != send_count)
         {
@@ -680,10 +660,9 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
                                              payload);
           send_count++;
         }
-      while (1)
+      while (true)
         {
-          CORBA::ULong receive_count =
-            ami_buffering_admin->request_count ();
+          CORBA::ULong const receive_count = ami_buffering_admin->request_count ();
 
           ACE_Time_Value tv (0, 10 * 1000);
           orb->run (tv);
@@ -727,7 +706,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
     }
 
 #if 0
-  int liveness_test_failed =
+  int const liveness_test_failed =
     run_liveness_test (orb,
                        reply_handler.in (),
                        ami_buffering,
@@ -771,21 +750,18 @@ run_buffer_size (CORBA::ORB_ptr orb,
                   1);
   PortableServer::ServantBase_var owner_transfer(reply_handler_impl);
 
-  PortableServer::ObjectId_var id =
-    root_poa->activate_object (reply_handler_impl);
+  PortableServer::ObjectId_var const id = root_poa->activate_object (reply_handler_impl);
 
   CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-  Test::AMI_AMI_BufferingHandler_var reply_handler =
-    Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
+  Test::AMI_AMI_BufferingHandler_var const reply_handler = Test::AMI_AMI_BufferingHandler::_narrow (object_act.in ());
 
   CORBA::ULong bytes_sent {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (orb, flusher.in ());
 
-      CORBA::ULong initial_bytes_received =
-        ami_buffering_admin->bytes_received_count ();
+      CORBA::ULong const initial_bytes_received = ami_buffering_admin->bytes_received_count ();
 
       if (initial_bytes_received != bytes_sent)
         {
@@ -795,20 +771,18 @@ run_buffer_size (CORBA::ORB_ptr orb,
                       i, initial_bytes_received, bytes_sent));
         }
 
-      while (1)
+      while (true)
         {
           ami_buffering->sendc_receive_data (reply_handler.in (),
                                              payload);
           bytes_sent += PAYLOAD_LENGTH;
 
-          CORBA::ULong bytes_received =
-            ami_buffering_admin->bytes_received_count ();
+          CORBA::ULong const bytes_received = ami_buffering_admin->bytes_received_count ();
 
           ACE_Time_Value tv (0, 10 * 1000);
           orb->run (tv);
 
-          CORBA::ULong payload_delta =
-            bytes_sent - initial_bytes_received;
+          CORBA::ULong const payload_delta = bytes_sent - initial_bytes_received;
           if (bytes_received != initial_bytes_received)
             {
               // The queue has been flushed, check that enough data

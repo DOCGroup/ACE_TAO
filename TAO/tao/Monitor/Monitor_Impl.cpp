@@ -153,7 +153,7 @@ TAO_Monitor::get_monitor_data (
   if (monitor->type () == Monitor_Control_Types::MC_LIST)
     {
       Monitor_Control_Types::NameList slist (monitor->get_list ());
-      CORBA::ULong size = static_cast<CORBA::ULong> (slist.size ());
+      CORBA::ULong const size = static_cast<CORBA::ULong> (slist.size ());
       Monitor::NameList list (size);
       list.length (size);
 
@@ -256,7 +256,7 @@ Monitor_Impl::register_constraint (
       if (monitor != nullptr)
         {
           TAO_Control_Action* ca = new TAO_Control_Action (sub);
-          long id = monitor->add_constraint (cs, ca);
+          long const id = monitor->add_constraint (cs, ca);
           CORBA::ULong const length = constraintlist->length ();
           constraintlist->length (length + 1);
           (*constraintlist)[length].id = id;

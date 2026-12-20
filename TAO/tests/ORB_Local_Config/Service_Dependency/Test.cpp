@@ -102,9 +102,9 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
   ACE_TRACE ("testORBInitializer_Registry");
 
   // for global service registrations
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> glob (new ACE_Service_Gestalt_Test ());
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const glob (new ACE_Service_Gestalt_Test ());
 
-  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> one (new ACE_Service_Gestalt_Test (10));
+  ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const one (new ACE_Service_Gestalt_Test (10));
 
   size_t const glob_size = glob->services_count ();
   size_t const loca_size = one->services_count ();
@@ -185,7 +185,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               " on ORBInitializer_Registry ...\n"));
 
   // Try to instantiate the dynamic service from the global repository ...
-  TAO::ORBInitializer_Registry_Adapter* oir1 =
+  TAO::ORBInitializer_Registry_Adapter* const oir1 =
     ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
       ("ORBInitializer_Registry");
 
@@ -202,7 +202,7 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               " on ORBInitializer_Registry ...\n"));
 
   // Try to instantiate the dynamic service from the local repository ...
-  TAO::ORBInitializer_Registry_Adapter* oir2 =
+  TAO::ORBInitializer_Registry_Adapter* const oir2 =
     ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
     (one.get (), "ORBInitializer_Registry");
 
@@ -281,7 +281,7 @@ testServiceDependency (int, ACE_TCHAR *[])
 
   {
     // Start a block to limit the lifespan of a gestalt
-    ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> one (new ACE_Service_Gestalt_Test (10));
+    ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt_Test> const one (new ACE_Service_Gestalt_Test (10));
 
     int const result = one->process_directive
       (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE("TAO_Codeset",

@@ -145,8 +145,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
                                                     this->server_impl_);
 
       obj = this->airplane_poa_->id_to_reference (server_id.in ());
-      CORBA::String_var ior =
-        this->orb_->object_to_string (obj.in ());
+      CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
       {
         ACE_DEBUG ((LM_DEBUG, "The ImRified IOR is: <%C>\n", ior.in ()));
@@ -154,8 +153,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
 
       TAO_Root_POA* const tmp_poa = dynamic_cast<TAO_Root_POA*>(airplane_poa_.in());
       obj = tmp_poa->id_to_reference_i (server_id.in (), false);
-      CORBA::String_var plain_ior =
-        this->orb_->object_to_string (obj.in ());
+      CORBA::String_var const plain_ior = this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
       {
         ACE_DEBUG ((LM_DEBUG, "The plain IOR is: <%C>\n", plain_ior.in ()));
@@ -166,8 +164,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
       // like "corbaloc::localhost:8888/airplane_server".
       obj = this->orb_->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var adapter =
-        IORTable::Table::_narrow (obj.in ());
+      IORTable::Table_var const adapter = IORTable::Table::_narrow (obj.in ());
       ACE_ASSERT(! CORBA::is_nil (adapter.in ()));
       adapter->bind (this->server_name_.c_str (), plain_ior.in ());
 

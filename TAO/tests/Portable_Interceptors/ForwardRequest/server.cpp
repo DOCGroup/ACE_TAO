@@ -63,17 +63,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 #endif /* TAO_HAS_INTERCEPTORS == 1 */
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, "Server ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -82,11 +79,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (::parse_args (argc, argv) != 0)
       {
@@ -98,19 +93,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Servant 1
       test_i servant1 (1, orb.in ());
 
-      PortableServer::POA_var first_poa =
-        root_poa->create_POA ("first POA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const first_poa = root_poa->create_POA ("first POA", poa_manager.in (), policies);
 
-      PortableServer::ObjectId_var oid1 =
-        first_poa->activate_object (std::addressof (servant1));
+      PortableServer::ObjectId_var const oid1 = first_poa->activate_object (std::addressof (servant1));
 
-      CORBA::Object_var obj1 =
-        first_poa->servant_to_reference (&servant1);
+      CORBA::Object_var const obj1 = first_poa->servant_to_reference (&servant1);
 
-      CORBA::String_var ior1 =
-        orb->object_to_string (obj1.in ());
+      CORBA::String_var const ior1 = orb->object_to_string (obj1.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "ForwardRequestTest::test servant 1: <%C>\n",
@@ -119,19 +108,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Servant 2
       test_i servant2 (2, orb.in ());
 
-      PortableServer::POA_var second_poa =
-        root_poa->create_POA ("second POA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const second_poa = root_poa->create_POA ("second POA", poa_manager.in (), policies);
 
-      PortableServer::ObjectId_var oid2 =
-        second_poa->activate_object (std::addressof (servant2));
+      PortableServer::ObjectId_var const oid2 = second_poa->activate_object (std::addressof (servant2));
 
-      CORBA::Object_var obj2 =
-        second_poa->servant_to_reference (&servant2);
+      CORBA::Object_var const obj2 = second_poa->servant_to_reference (&servant2);
 
-      CORBA::String_var ior2 =
-        orb->object_to_string (obj2.in ());
+      CORBA::String_var const ior2 = orb->object_to_string (obj2.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "ForwardRequestTest::test servant 2: <%C>\n",
@@ -144,7 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableInterceptor::ServerRequestInterceptor_var
         server_interceptor = temp_initializer->server_interceptor ();
 
-      ForwardRequestTest::ServerRequestInterceptor_var interceptor =
+      ForwardRequestTest::ServerRequestInterceptor_var const interceptor =
         ForwardRequestTest::ServerRequestInterceptor::_narrow (
            server_interceptor.in ());
 

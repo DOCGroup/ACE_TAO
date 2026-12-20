@@ -72,8 +72,7 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
         }
 
       // Locate the naming service.
-      CORBA::Object_var naming_obj =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
         {
@@ -81,14 +80,11 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
                              " (%P|%t) Unable to locate the Naming Service.\n"),
                             -1);
         }
-      CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
-      RtecScheduler::Scheduler_var scheduler =
-        this->scheduler_impl_->_this ();
+      RtecScheduler::Scheduler_var const scheduler = this->scheduler_impl_->_this ();
 
-      CORBA::String_var scheduler_ior_string =
-        orb->object_to_string (scheduler.in ());
+      CORBA::String_var const scheduler_ior_string = orb->object_to_string (scheduler.in ());
 
       ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT("The scheduler IOR is <%C>\n"),
                             scheduler_ior_string.in ()));

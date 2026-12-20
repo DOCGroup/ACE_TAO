@@ -29,8 +29,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
 
 /*
@@ -46,12 +45,9 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       // the run() method.
      // this->orb_ = orb.in ();
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Obtain the event channel, we could use a naming service, a
@@ -64,8 +60,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
         RtecEventChannelAdmin::EventChannel::_narrow (object.in ());
 */
 
-      CORBA::Object_var naming_obj =
-        orb->resolve_initial_references (NAMING_SERVICE_NAME);
+      CORBA::Object_var const naming_obj = orb->resolve_initial_references (NAMING_SERVICE_NAME);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
@@ -80,8 +75,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       name.length (1);
       name[0].id = CORBA::string_dup (EVENT_TLS_LOG_FACTORY_NAME);
 
-      CORBA::Object_var obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
       this->event_log_factory_ =
         RTEventLogAdmin::EventLogFactory::_narrow (obj.in ());
@@ -95,11 +89,11 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       DsLogAdmin::LogFullActionType const logfullaction = DsLogAdmin::halt;
       DsLogAdmin::CapacityAlarmThresholdList threshold {};
-      CORBA::ULongLong max_size {}; // 0 means "infinite"
+      CORBA::ULongLong const max_size {}; // 0 means "infinite"
 
       DsLogAdmin::LogId logid = 0;
 
-      RTEventLogAdmin::EventLog_var event_log =
+      RTEventLogAdmin::EventLog_var const event_log =
       // DsLogAdmin::Log_var event_log =
         this->event_log_factory_->create (logfullaction,
                                           max_size,
@@ -110,14 +104,12 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                   "Create returned logid = %d\n",logid));
 
       // The canonical protocol to connect to the EC
-      RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
-        event_log->for_suppliers ();
+      RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_log->for_suppliers ();
 
       this->consumer_ =
         supplier_admin->obtain_push_consumer ();
 
-      RtecEventComm::PushSupplier_var supplier =
-        this->_this ();
+      RtecEventComm::PushSupplier_var const supplier = this->_this ();
 
       // Simple publication, but usually the helper classes in
       // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
@@ -196,8 +188,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
      event_log->destroy ();
 
      // Deactivate this object...
-     PortableServer::ObjectId_var id =
-       poa->servant_to_id (this);
+     PortableServer::ObjectId_var const id = poa->servant_to_id (this);
      poa->deactivate_object (id.in ());
 
      // Destroy the POA

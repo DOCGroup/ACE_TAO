@@ -1,4 +1,5 @@
 #include "ace/ACE.h"
+#include <iterator>
 #include "ace/ace_wchar.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
@@ -348,7 +349,7 @@ ACEXML_HttpCharStream::determine_encoding ()
   }
 
   char input[] = {0, 0, 0, 0};
-  size_t const len = sizeof (input) / sizeof (input[0]);
+  size_t const len = std::size (input);
 
   size_t i {};
   for (; i < len && input[i] != static_cast<char> (EOF); ++i)

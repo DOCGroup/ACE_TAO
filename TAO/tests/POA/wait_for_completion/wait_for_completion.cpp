@@ -25,8 +25,8 @@ test_i::test_poa (PortableServer::POA_ptr poa)
 void
 test_i::destroy_poa ()
 {
-  CORBA::Boolean etherealize_objects = 1;
-  CORBA::Boolean wait_for_completion = 1;
+  CORBA::Boolean const etherealize_objects = 1;
+  CORBA::Boolean const wait_for_completion = 1;
   this->poa_->destroy (etherealize_objects,
                        wait_for_completion);
 }
@@ -43,16 +43,14 @@ init_orb (int argc,
                                         orb_name);
 
   // Obtain the RootPOA.
-  CORBA::Object_var obj =
-    orb->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
   PortableServer::POA_var root_poa =
     PortableServer::POA::_narrow (obj.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var poa_manager =
-    root_poa->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
   poa_manager->activate ();
 
@@ -66,22 +64,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var orb1;
-      PortableServer::POA_var first_poa =
-        init_orb (argc,
-                  argv,
-                  "first ORB",
-                  orb1.inout ());
+      PortableServer::POA_var const first_poa = init_orb (argc, argv, "first ORB", orb1.inout ());
 
       CORBA::ORB_var orb2;
-      PortableServer::POA_var second_poa =
-        init_orb (argc,
-                  argv,
-                  "second ORB",
-                  orb2.inout ());
+      PortableServer::POA_var const second_poa = init_orb (argc, argv, "second ORB", orb2.inout ());
 
       test_i servant;
-      PortableServer::ObjectId_var id =
-        first_poa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var const id = first_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var const object_act = first_poa->id_to_reference (id.in ());
 

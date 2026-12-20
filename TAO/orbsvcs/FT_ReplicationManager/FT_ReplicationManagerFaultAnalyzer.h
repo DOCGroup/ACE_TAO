@@ -136,7 +136,7 @@ namespace TAO
     int is_primary_member (
       PortableGroup::ObjectGroup_ptr const iogr,
       PortableGroup::Location const & location,
-      int & object_is_primary);
+      bool & object_is_primary);
 
     /// remove a failed member from a group
     int remove_failed_member (

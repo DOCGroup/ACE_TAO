@@ -202,7 +202,7 @@ int sendRecord (int recordId,  ALLOCATOR *shmem_allocator)
 int handle_parent (ACE_TCHAR *cmdLine)
 {
   ALLOCATOR *shmem_allocator {};
-  ACE_MMAP_Memory_Pool_Options options
+  ACE_MMAP_Memory_Pool_Options const options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
 
@@ -243,7 +243,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
 int handle_child ()
 {
   ALLOCATOR *shmem_allocator {};
-  ACE_MMAP_Memory_Pool_Options options
+  ACE_MMAP_Memory_Pool_Options const options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
   ACE_NEW_RETURN (shmem_allocator,

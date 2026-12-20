@@ -36,8 +36,8 @@ public:
   /**
    * Set/Get active status.
    */
-  int active (int a);
-  int active ();
+  int active (bool a);
+  bool active ();
 
   /**
    * Set/get initializer path.
@@ -65,7 +65,7 @@ public:
 protected:
   ACEXML_Char *name_;
   int service_type_;
-  int active_;
+  bool active_;
   ACEXML_Char *path_;
   ACEXML_Char *init_func_;
   ACEXML_Char *init_params_;

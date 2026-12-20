@@ -82,7 +82,7 @@ public:
         if (parse_args (argc, argv) != 0)
           return 1;
 
-        CORBA::Object_var obj = m_ORB_p->string_to_object (ior);
+        CORBA::Object_var const obj = m_ORB_p->string_to_object (ior);
         if (CORBA::is_nil (obj.in ()))
           {
             ACE_ERROR_RETURN ((LM_DEBUG,

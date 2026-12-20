@@ -289,7 +289,7 @@ STDIN_Token::get_proxy (const char *_tid, const char *token, char type)
 {
   ACE_Token_Collection *proxy_collection;
 
-  TID tid (_tid);
+  TID const tid (_tid);
 
   if (collections_.find (tid, proxy_collection) == -1)
     // We did not find a proxy_collection.

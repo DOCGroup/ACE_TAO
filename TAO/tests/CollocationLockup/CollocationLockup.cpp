@@ -41,8 +41,8 @@ public:
   makeA () override
   {
     PortableServer::ServantBase_var servant = new A_i;
-    PortableServer::ObjectId_var tmp = this->poa_->activate_object (servant.in());
-    CORBA::Object_var obj = this->poa_->servant_to_reference (servant.in());
+    PortableServer::ObjectId_var const tmp = this->poa_->activate_object (servant.in());
+    CORBA::Object_var const obj = this->poa_->servant_to_reference (servant.in());
     return A::_narrow (obj.in ());
   }
 
@@ -86,9 +86,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb_thread.spawn (OrbRunThread, Orb.in (), THR_NEW_LWP | THR_DETACHED);
 
       // Setup
-      PortableServer::ServantBase_var servant = new B_i (Poa.in ());
+      PortableServer::ServantBase_var const servant = new B_i (Poa.in ());
       PortableServer::ObjectId_var tmp = Poa->activate_object (servant.in());
-      CORBA::Object_var b = Poa->servant_to_reference (servant.in());
+      CORBA::Object_var const b = Poa->servant_to_reference (servant.in());
 
       NameService->bind (b.in ());
 
@@ -141,8 +141,8 @@ TestThread (void *arg)
     {
       for (size_t i (0); i < N_ITERATIONS; ++i)
         {
-          CORBA::Object_var obj = NameService->resolve ();
-          C_var b = C::_narrow (obj.in ());
+          CORBA::Object_var const obj = NameService->resolve ();
+          C_var const b = C::_narrow (obj.in ());
           A_var tmp = b->makeA ();
           if (i % 50 == 0)
           {

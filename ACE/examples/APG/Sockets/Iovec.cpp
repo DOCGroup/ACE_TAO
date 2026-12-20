@@ -13,7 +13,7 @@ void addCommand (iovec [], char const *)
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_INET_Addr srvr (50000, ACE_LOCALHOST);
+  ACE_INET_Addr const srvr (50000, ACE_LOCALHOST);
   ACE_SOCK_Connector connector;
   ACE_SOCK_Stream peer;
 

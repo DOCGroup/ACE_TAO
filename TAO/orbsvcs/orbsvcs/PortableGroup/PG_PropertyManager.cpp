@@ -29,7 +29,7 @@ TAO_PG_PropertyManager::set_default_properties (
   factories.length (1);
   factories[0].id = CORBA::string_dup ("org.omg.PortableGroup.Factories");
 
-  CORBA::ULong len = props.length ();
+  CORBA::ULong const len = props.length ();
   for (CORBA::ULong i = 0; i < len; ++i)
     {
       PortableGroup::Property const property = props[i];

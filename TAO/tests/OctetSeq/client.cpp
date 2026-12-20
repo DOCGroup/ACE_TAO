@@ -105,14 +105,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int i = 0; i != niterations; ++i)
         {
           CORBA::ULong r = ACE_OS::rand_r (&seed);
-          Test::Index idx = (r % nelements);
+          Test::Index const idx = (r % nelements);
 
           if (i % 100 == 0)
             {
               for (int j = 0; j != nelements; ++j)
                 {
                   CORBA::ULong r = ACE_OS::rand_r (&seed);
-                  CORBA::ULong l = r % maxsize;
+                  CORBA::ULong const l = r % maxsize;
                   elements[j].length (l);
                   CORBA::Double token {};
                   for (CORBA::ULong k = 0; k != l; ++k)
@@ -137,12 +137,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 }
             }
 
-          CORBA::ULong crc_remote =
-            server->get_crc (idx);
+          CORBA::ULong const crc_remote = server->get_crc (idx);
 
-          CORBA::ULong crc_local =
-            ACE::crc32 (elements[idx].get_buffer (),
-                        elements[idx].length ());
+          CORBA::ULong const crc_local = ACE::crc32 (elements[idx].get_buffer (), elements[idx].length ());
 
           if (crc_local != crc_remote)
             {

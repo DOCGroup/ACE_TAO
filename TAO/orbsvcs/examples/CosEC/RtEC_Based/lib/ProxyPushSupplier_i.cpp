@@ -72,11 +72,9 @@ TAO_CosEC_PushConsumerWrapper::disconnect_push_consumer ()
   // Deactivate the supplier proxy.
   this->consumer_->disconnect_push_consumer ();
 
-  PortableServer::POA_var poa =
-    this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 
@@ -99,11 +97,9 @@ TAO_CosEC_ProxyPushSupplier_i::disconnect_push_supplier ()
   this->pps_->disconnect_push_supplier ();
 
   // Deactivate the supplier proxy
-  PortableServer::POA_var poa =
-    this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 
@@ -132,8 +128,7 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
   std::unique_ptr<TAO_CosEC_PushConsumerWrapper> auto_wrapper (wrapper);
 
   // @@ This code is not exception safe.
-  RtecEventComm::PushConsumer_ptr  rtecpushconsumer =
-    auto_wrapper.get ()->_this ();
+  RtecEventComm::PushConsumer_ptr  const rtecpushconsumer = auto_wrapper.get ()->_this ();
 
   // give the ownership to the POA.
   auto_wrapper.get ()->_remove_ref ();

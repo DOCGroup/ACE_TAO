@@ -18,7 +18,7 @@ Checkpoint_Client_i::run (char const *name,
   }
 
   // Set random seed
-  ACE_Time_Value now (ACE_OS::gettimeofday ());
+  ACE_Time_Value const now (ACE_OS::gettimeofday ());
   ACE_OS::srand (static_cast<unsigned int> (now.sec ()) );
 
 
