@@ -22,7 +22,7 @@ protected:
   int suspend () override;
   int resume () override;
 
-  // Reactor hook methods.
+  /// Reactor hook methods.
   int handle_input (ACE_HANDLE) override;
   ACE_HANDLE get_handle () const override
   { return acceptor_.get_handle (); }

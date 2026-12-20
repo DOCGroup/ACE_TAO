@@ -1786,8 +1786,6 @@ ImR_Locator_i::create_aam (UpdateableServerInfo &info, bool running)
   return aam._retn ();
 }
 
-//-------------------------------------------------------------------------
-
 SyncListener::SyncListener (char const *server,
                             CORBA::ORB_ptr orb,
                             LiveCheck &pinger)
@@ -1831,8 +1829,6 @@ SyncListener::status_changed (LiveStatus status)
   this->got_it_ = (status != LS_TRANSIENT);
   return true;
 }
-
-//---------------------------------------------------------------------------
 
 ImR_SyncResponseHandler::ImR_SyncResponseHandler (char const *objkey, CORBA::ORB_ptr orb)
   :excep_ (nullptr),

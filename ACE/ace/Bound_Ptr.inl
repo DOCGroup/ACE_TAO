@@ -170,8 +170,7 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::~ACE_Strong_Bound_Ptr ()
 template <class X, class ACE_LOCK> inline void
 ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &rhs)
 {
-  // This will work if &r == this, by first increasing the ref count, but
-  // why go through all that?
+  // Avoid refcount changes on self-assignment.
   if (std::addressof (rhs) == this)
     {
       return;

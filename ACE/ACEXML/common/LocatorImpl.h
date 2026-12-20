@@ -75,29 +75,18 @@ public:
   ACEXML_LocatorImpl &operator= (ACEXML_LocatorImpl const &) = delete;
   ACEXML_LocatorImpl &operator= (ACEXML_LocatorImpl &&) = delete;
 
-  /*
-   * Destructor.
-   */
   ~ACEXML_LocatorImpl () override;
 
-  /*
-   * Return the column number where the current document event ends.
-   */
+  /// Return the column number where the current document event ends.
   int getColumnNumber () const override;
 
-  /*
-   * Return the line number where the current document event ends.
-   */
+  /// Return the line number where the current document event ends.
   int getLineNumber () const override;
 
-  /*
-   * Return the public identifier for the current document event.
-   */
+  /// Return the public identifier for the current document event.
   ACEXML_Char const *getPublicId () const override;
 
-  /*
-   * Return the system identifier for the current document event.
-   */
+  /// Return the system identifier for the current document event.
   ACEXML_Char const *getSystemId () const override;
 
   /// Set the column number of this locator.

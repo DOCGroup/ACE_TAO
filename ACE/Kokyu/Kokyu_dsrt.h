@@ -102,7 +102,7 @@ namespace Kokyu
       * This will be used to dynamic scheduling of distributable threads for
       * DSRTCORBA. The caller is responsible for freeing the memory.
       *
-      * @param config Configuration information for the DSRT dispatcher.
+      * The argument provides configuration information for the DSRT dispatcher.
       *
       * @return pointer to the DSRT dispatcher.
       */
@@ -110,7 +110,7 @@ namespace Kokyu
   };
 
   /**
-   * @class MIF_Sched_Strategy
+   * @class MIF_Comparator
    *
    * @brief Strategy class implementing Maximum Importance First
    * reordering strategy.
@@ -126,7 +126,7 @@ namespace Kokyu
   };
 
   /**
-   * @class Fixed_Priority_Sched_Strategy
+   * @class Fixed_Priority_Comparator
    *
    * @brief Strategy class implementing Fixed Priority reordering
    * strategy.
@@ -142,7 +142,7 @@ namespace Kokyu
   };
 
   /**
-   * @class MUF_Sched_Strategy
+   * @class MUF_Comparator
    *
    * @brief Strategy class implementing Maximum Urgency First
    * reordering strategy.

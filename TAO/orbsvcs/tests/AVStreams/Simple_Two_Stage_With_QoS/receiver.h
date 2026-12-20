@@ -1,7 +1,7 @@
 /**
  *  @file receiver.h
  *
- *  @brief This application receives data from a AV sender and writes it to
+ *  @brief This application receives data from an AV sender and writes it to
  *  a file.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>

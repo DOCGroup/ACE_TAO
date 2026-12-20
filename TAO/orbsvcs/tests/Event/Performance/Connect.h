@@ -38,7 +38,6 @@ public:
   EC_Connect& operator= (EC_Connect const &) = delete;
   EC_Connect& operator= (EC_Connect&&) = delete;
 
-  // = The EC_Driver methods
   int parse_args (int& argc, ACE_TCHAR* argv[]) override;
   void print_usage () override;
   void print_args () const override;

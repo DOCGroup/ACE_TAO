@@ -125,9 +125,7 @@ protected:
   int compute_size_type () override;
   // Compute the size type if it is unknown.
 
-  /**
-   * Cache of Recursively acquired annotations from typedefs.
-   */
+  /// @name Cache of recursively acquired typedef annotations
   /// @{
   AST_Annotation_Appls cached_annotations_;
   bool has_cached_annotations_ {};
