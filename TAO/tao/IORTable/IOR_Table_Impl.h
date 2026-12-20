@@ -65,7 +65,7 @@ public:
   void unbind (char const *object_key) override;
 
   void set_locator (IORTable::Locator_ptr the_locator) override;
-  //@}
+  /// @}
 
 protected:
   using Map = ACE_Hash_Map_Manager_Ex <ACE_CString, ACE_CString,
