@@ -83,7 +83,7 @@ class ReadHandler : public ACE_Event_Handler {
          * Deletes this instance of the read handler.
          */
         int handle_close(ACE_HANDLE, ACE_Reactor_Mask) override;
-        // @}
+        /// @}
 };
 
 #endif /* __READHANDLER_H__ */

@@ -45,7 +45,6 @@ private:
 
   /// Server object reference.
   CORBA::Object_var server_ {};
-  //
 };
 
 #endif /*_MANAGER_H_ */

@@ -57,7 +57,7 @@ public:
   char * name () override;
 
   void destroy () override;
-  //@}
+  /// @}
 
 protected:
   /// The name of this interceptor.

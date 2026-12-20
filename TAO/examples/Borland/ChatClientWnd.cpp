@@ -93,7 +93,6 @@ void __fastcall TChatClientWindow::FormClose (TObject *, TCloseAction&)
       ShowMessage ("CORBA Exception in FormClose: " + String (e._rep_id ()));
     }
 }
-//---------------------------------------------------------------------------
 void __fastcall TChatClientWindow::InputMemoKeyPress (TObject *, char& Key)
 {
   if (Key == '\n' || Key == '\r')

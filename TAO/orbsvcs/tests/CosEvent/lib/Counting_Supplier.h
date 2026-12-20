@@ -115,7 +115,6 @@ public:
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
   void disconnect ();
 
-  // The PullSupplier methods.
   CORBA::Any* pull () override;
   CORBA::Any* try_pull (CORBA::Boolean_out has_event) override;
   void disconnect_pull_supplier () override;
