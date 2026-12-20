@@ -63,7 +63,6 @@ public:
   /// Add the given tagged component to all profiles matching the given
   /// ProfileId.
   void add_ior_component_to_profile (IOP::TaggedComponent const &component, IOP::ProfileId profile_id) override;
-  /// @}
 
   char * manager_id () override;
 
@@ -74,6 +73,7 @@ public:
   PortableInterceptor::ObjectReferenceFactory *current_factory () override;
 
   void current_factory (PortableInterceptor::ObjectReferenceFactory *current_factory) override;
+  /// @}
 
   /// Invalidate this IORInfo instance.
   /**
