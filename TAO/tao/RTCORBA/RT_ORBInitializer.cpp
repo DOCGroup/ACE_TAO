@@ -1,4 +1,5 @@
 #include "tao/RTCORBA/RT_ORBInitializer.h"
+#include <iterator>
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
 
@@ -248,8 +249,7 @@ TAO_RT_ORBInitializer::register_policy_factories (
     RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE
   };
 
-  CORBA::PolicyType const *end =
-    type + sizeof (type) / sizeof (type[0]);
+  CORBA::PolicyType const *end = type + std::size (type);
 
   for (CORBA::PolicyType const * i = type;
        i != end;

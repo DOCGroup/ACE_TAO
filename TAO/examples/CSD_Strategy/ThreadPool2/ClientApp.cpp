@@ -17,7 +17,7 @@ ClientApp::~ClientApp()
 int
 ClientApp::run (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
   // Parse the command-line args for this application.
   // * Raises -1 if problems are encountered.
@@ -29,7 +29,7 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
       return result;
     }
 
-  CORBA::Object_var obj
+  CORBA::Object_var const obj
     = orb->string_to_object (this->ior_.c_str ());
 
   if (CORBA::is_nil (obj.in ()))
@@ -52,7 +52,7 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
     {
       foo->op1 ();
       foo->op2 (i);
-      CORBA::Long value = foo->op3();
+      CORBA::Long const value = foo->op3();
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) ===> Value retrieved from op3() == %d\n",

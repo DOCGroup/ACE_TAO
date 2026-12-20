@@ -222,7 +222,7 @@ int
 ACEXML_NamespaceSupport::processName (ACEXML_Char const *qName,
                                       ACEXML_Char const *&uri,
                                       ACEXML_Char const *&name,
-                                      int is_attribute) const
+                                      bool is_attribute) const
 {
   int qlen = static_cast<int> (ACE_OS::strlen (qName));
   int len = -1;

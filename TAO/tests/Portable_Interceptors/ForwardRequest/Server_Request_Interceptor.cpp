@@ -52,8 +52,7 @@ Server_Request_Interceptor::receive_request_service_contexts (
 {
   this->request_count_++;
 
-  CORBA::Boolean response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
   if (!response_expected)
     {
@@ -86,8 +85,7 @@ void
 Server_Request_Interceptor::receive_request (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
   if (!response_expected)
     {
@@ -169,8 +167,7 @@ void
 Server_Request_Interceptor::send_other (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
   if (!response_expected)
     {
@@ -184,7 +181,7 @@ Server_Request_Interceptor::send_other (
   // This will throw an exception if a location forward has not
   // occurred.  If an exception is thrown then something is wrong with
   // the PortableInterceptor::ForwardRequest support.
-  CORBA::Object_var forward = ri->forward_reference ();
+  CORBA::Object_var const forward = ri->forward_reference ();
 
   if (CORBA::is_nil (forward.in ()))
   {

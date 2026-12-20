@@ -34,8 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
@@ -47,11 +46,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
       {
@@ -60,18 +57,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Controller controller_impl;
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (controller_impl));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (controller_impl));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Test::Controller_var controller =
-        Test::Controller::_narrow (object_act.in ());
+      Test::Controller_var const controller = Test::Controller::_narrow (object_act.in ());
 
       object = orb->string_to_object (ior);
 
-      Test::Manager_var manager =
-        Test::Manager::_narrow (object.in ());
+      Test::Manager_var const manager = Test::Manager::_narrow (object.in ());
 
       if (CORBA::is_nil (manager.in ()))
         {

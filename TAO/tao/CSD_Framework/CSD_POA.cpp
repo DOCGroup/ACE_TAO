@@ -76,7 +76,7 @@ TAO_CSD_POA::new_POA (String const &name,
 
   if (repo)
     {
-      CSD_Framework::Strategy_var strategy = repo->find (name);
+      CSD_Framework::Strategy_var const strategy = repo->find (name);
 
       if (! ::CORBA::is_nil (strategy.in ()))
         {

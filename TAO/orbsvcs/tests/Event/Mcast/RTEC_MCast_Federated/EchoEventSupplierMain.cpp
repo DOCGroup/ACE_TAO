@@ -269,7 +269,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     const int EVENT_DELAY_MS = 1000;
 
-    while (1) {
+    while (true) {
       consumer->push (event);
 
       ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);

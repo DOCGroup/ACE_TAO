@@ -87,10 +87,10 @@ test_octet_seq (Test::Roundtrip_ptr roundtrip)
   Test::octet_load ol (sz);
   ol.length (sz);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i < niterations; ++i)
     {
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       (void) roundtrip->test_octet_method (ol, start);
 
@@ -98,13 +98,12 @@ test_octet_seq (Test::Roundtrip_ptr roundtrip)
       history.sample (now - start);
     }
 
-  ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
   ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 
   ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   if (do_dump_history)

@@ -29,8 +29,7 @@ Server_Task::svc ()
 {
   try
     {
-      CORBA::Object_var poa_object =
-        sorb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = sorb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -39,11 +38,9 @@ Server_Task::svc ()
           return 1;
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -53,15 +50,13 @@ Server_Task::svc ()
                       0);
       PortableServer::ServantBase_var owner_transfer (server_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (server_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Bug1495_Regression::Bug1495_var bug1495 =
-        Bug1495_Regression::Bug1495::_narrow (object.in ());
+      Bug1495_Regression::Bug1495_var const bug1495 = Bug1495_Regression::Bug1495::_narrow (object.in ());
 
-      CORBA::String_var ior = sorb_->object_to_string (bug1495.in ());
+      CORBA::String_var const ior = sorb_->object_to_string (bug1495.in ());
 
       if (output_ != nullptr)
         {

@@ -35,15 +35,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         ACE_ERROR_RETURN ((LM_ERROR, "Wrong arguments\n"), -1);
 
       CORBA::Object_var tmp = orb->string_to_object (ior_server);
 
-      Test::Server_var server =
-        Test::Server::_unchecked_narrow (tmp.in ());
+      Test::Server_var const server = Test::Server::_unchecked_narrow (tmp.in ());
 
       if (CORBA::is_nil (server.in ()))
       {

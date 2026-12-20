@@ -310,7 +310,7 @@ Controller_impl::
   if  (!afile)
     {
       std::cerr << "Cannot open " << m_asset_file.in () << std::endl;
-      assert (0);
+      assert (false);
     }
   AssetMap::iterator i;
 
@@ -320,7 +320,7 @@ Controller_impl::
       if  (!afile)
         {
           std::cerr << "Cannot update " << m_asset_file.in () << std::endl;
-          assert (0);
+          assert (false);
         }
       delete i->second;
     }
@@ -328,7 +328,7 @@ Controller_impl::
   if  (!afile)
     {
       std::cerr << "Cannot close " << m_asset_file.in () << std::endl;
-      assert (0);
+      assert (false);
     }
 }
 
@@ -378,7 +378,7 @@ create_thermostat (CCS::AssetType anum,
     }
 
   add_impl (anum, nullptr);
-  CORBA::Object_var obj = make_dref (m_poa.in (), anum);
+  CORBA::Object_var const obj = make_dref (m_poa.in (), anum);
   return CCS::Thermostat::_narrow (obj.in ());
 }
 
@@ -434,7 +434,7 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
           // If the update failed because the temperature
           // is out of range, we add the thermostat's info
           // to the errors sequence.
-          CORBA::ULong len = ec.errors.length ();
+          CORBA::ULong const len = ec.errors.length ();
           ec.errors.length (len + 1);
           ec.errors[len].tmstat_ref = tlist[i].in ();
           ec.errors[len].info = bt.details;
@@ -456,7 +456,7 @@ Controller_impl::
 find (CCS::Controller::SearchSeq & slist)
 {
   // Loop over input list and lookup each device.
-  CORBA::ULong listlen = slist.length ();
+  CORBA::ULong const listlen = slist.length ();
   for  (CORBA::ULong i = 0; i < listlen; i++)
     {
       AssetMap::iterator where;   // Iterator for asset set
@@ -467,7 +467,7 @@ find (CCS::Controller::SearchSeq & slist)
 
       // Work out whether we are searching by asset,
       // model, or location.
-      CCS::Controller::SearchCriterion sc = slist[i].key._d ();
+      CCS::Controller::SearchCriterion const sc = slist[i].key._d ();
       if  (sc == CCS::Controller::ASSET)
         {
           // Search for matching asset number.

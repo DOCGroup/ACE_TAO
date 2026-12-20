@@ -24,9 +24,7 @@ ServantActivator_i::incarnate (PortableServer::ObjectId const &oid,
   CORBA::String_var s = PortableServer::ObjectId_to_string (oid);
 
   // Activate and return the servant else exception.
-  PortableServer::Servant servant =
-    this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()),
-                                           poa);
+  PortableServer::Servant const servant = this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()), poa);
   if (servant != nullptr)
   {
     return servant;

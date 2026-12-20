@@ -95,7 +95,7 @@ TAO_HomeDef_i::describe_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            tmp_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (tmp_key,
                                                 "id",
                                                 holder);
@@ -117,7 +117,7 @@ TAO_HomeDef_i::describe_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            tmp_key,
-                                           0);
+                                           false);
       TAO_ValueDef_i impl (this->repo_);
       impl.section_key (tmp_key);
       impl.fill_value_description (home_desc.primary_key);
@@ -557,7 +557,7 @@ TAO_HomeDef_i::create_common (CORBA::DefinitionKind created_kind,
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (params_key,
                                                 stringified,
-                                                1,
+                                                true,
                                                 param_key);
 
           this->repo_->config ()->set_string_value (param_key,
@@ -819,7 +819,7 @@ TAO_HomeDef_i::fill_exc_desc (ACE_Configuration_Section_Key &key,
   this->repo_->config ()->expand_path (this->repo_->root_key (),
                                        path,
                                        except_def_key,
-                                       0);
+                                       false);
   TAO_IFR_Desc_Utils<CORBA::ExceptionDescription,
                      TAO_ExceptionDef_i>::fill_desc_begin (
                                               ed,

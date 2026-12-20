@@ -23,13 +23,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var IORM =
         orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
-      TAO_IOP::TAO_IOR_Manipulation_var iorm =
-               TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
 
       // Create a few fictitious IORs
-      CORBA::Object_var name1 =
+      CORBA::Object_var const name1 =
         orb_->string_to_object ("iiop://acme.cs.wustl.edu:6060/xyz");
-      CORBA::Object_var name2 =
+      CORBA::Object_var const name2 =
         orb_->string_to_object ("iiop://tango.cs.wustl.edu:7070/xyz");
 
       // Create IOR list for use with merge_iors.

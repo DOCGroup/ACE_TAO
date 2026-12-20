@@ -197,8 +197,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Calibrating high res timer ...."));
       ACE_High_Res_Timer::calibrate ();
 
-      ACE_High_Res_Timer::global_scale_factor_type gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
       ACE_DEBUG ((LM_DEBUG, "Done (%d)\n", gsf));
       if (do_dump_history)
         {
@@ -303,7 +302,7 @@ EC_Latency_Consumer::push (RtecEventComm::EventSet const & events)
                   this->remaining_messages_));
     }
 
-  this->remaining_messages_--;
+  --this->remaining_messages_;
 }
 
 void
@@ -363,7 +362,7 @@ Task::svc ()
                           this->remaining_messages_));
             }
 
-          this->remaining_messages_--;
+          --this->remaining_messages_;
           if (this->remaining_messages_ == 0)
           {
             return 0;

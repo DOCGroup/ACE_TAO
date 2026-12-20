@@ -189,7 +189,7 @@ int
 ACE_Service_Manager::list_services ()
 {
   ACE_TRACE ("ACE_Service_Manager::list_services");
-  ACE_Service_Repository_Iterator sri (*ACE_Service_Repository::instance (), 0);
+  ACE_Service_Repository_Iterator sri (*ACE_Service_Repository::instance (), false);
 
   for (ACE_Service_Type const *sr;
        sri.next (sr) != 0;
@@ -313,7 +313,7 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   if (this->acceptor_.accept (this->client_stream_, // stream
                               nullptr, // remote address
                               nullptr, // timeout
-                              1, // restart
+                              true, // restart
                               reset_new_handle  // reset new handler
                               ) == -1)
     {

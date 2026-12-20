@@ -69,9 +69,7 @@ Server_i::add_IOR_to_table (CORBA::String_var ior)
                       ior.in ()));
         }
 
-      CORBA::Object_var table_object =
-        this->orb_manager_.orb ()->resolve_initial_references (
-            "IORTable");
+      CORBA::Object_var const table_object = this->orb_manager_.orb ()->resolve_initial_references ("IORTable");
 
       IORTable::Table_var adapter =
         IORTable::Table::_narrow (table_object.in ());

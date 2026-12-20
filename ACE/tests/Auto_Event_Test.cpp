@@ -142,7 +142,7 @@ worker (void *)
        iterations++)
     {
       //FUZZ: disable check_for_lack_ACE_OS
-      ACE_Time_Value wait (0,
+      ACE_Time_Value const wait (0,
                            iterations * 1000 * 100);  // Wait 'iter' msec
       //FUZZ: enable check_for_lack_ACE_OS
 

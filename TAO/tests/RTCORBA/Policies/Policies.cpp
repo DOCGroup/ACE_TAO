@@ -23,11 +23,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RTORB");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rtorb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rtorb = RTCORBA::RTORB::_narrow (object.in ());
 
       /*
        * The following code should be reenabled once the OMG spec has
@@ -57,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       */
 
       {
-        RTCORBA::ThreadpoolId poolid = 0;
+        RTCORBA::ThreadpoolId const poolid = 0;
 
         RTCORBA::ThreadpoolPolicy_var policy1 =
           rtorb->create_threadpool_policy (poolid);
@@ -115,10 +113,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         RTCORBA::ClientProtocolPolicy_var policy2 =
           RTCORBA::ClientProtocolPolicy::_narrow (policy.in ());
 
-        RTCORBA::ProtocolList_var protocols1 =
-          policy1->protocols ();
-        RTCORBA::ProtocolList_var protocols2 =
-          policy2->protocols ();
+        RTCORBA::ProtocolList_var const protocols1 = policy1->protocols ();
+        RTCORBA::ProtocolList_var const protocols2 = policy2->protocols ();
 
         ACE_ASSERT (protocols1->length () == protocols2->length ());
       }
@@ -140,23 +136,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         RTCORBA::PriorityBands empty_priority_bands;
 
-        RTCORBA::PriorityBandedConnectionPolicy_var policy1 =
+        RTCORBA::PriorityBandedConnectionPolicy_var const policy1 =
           rtorb->create_priority_banded_connection_policy (empty_priority_bands);
 
         CORBA::Any policy_value;
         policy_value <<= empty_priority_bands;
 
-        CORBA::Policy_var policy =
+        CORBA::Policy_var const policy =
           orb->create_policy (RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE,
                               policy_value);
 
-        RTCORBA::PriorityBandedConnectionPolicy_var policy2 =
+        RTCORBA::PriorityBandedConnectionPolicy_var const policy2 =
           RTCORBA::PriorityBandedConnectionPolicy::_narrow (policy.in ());
 
-        RTCORBA::PriorityBands_var priority_bands1 =
-          policy1->priority_bands ();
-        RTCORBA::PriorityBands_var priority_bands2 =
-          policy2->priority_bands ();
+        RTCORBA::PriorityBands_var const priority_bands1 = policy1->priority_bands ();
+        RTCORBA::PriorityBands_var const priority_bands2 = policy2->priority_bands ();
 
         ACE_ASSERT (priority_bands1->length () == priority_bands2->length ());
       }

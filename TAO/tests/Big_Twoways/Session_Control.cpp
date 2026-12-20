@@ -48,17 +48,15 @@ Session_Control::session_finished (CORBA::Boolean success)
   if (success == 0)
     this->success_ = 0;
 
-  this->session_count_--;
+  --this->session_count_;
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Session_Control::session_finished, "
               "%d sessions to go\n",
               this->session_count_));
   if (session_count_ == 0)
     {
-      PortableServer::POA_var poa =
-        this->_default_POA ();
-      PortableServer::ObjectId_var oid =
-        poa->servant_to_id (this);
+      PortableServer::POA_var const poa = this->_default_POA ();
+      PortableServer::ObjectId_var const oid = poa->servant_to_id (this);
       poa->deactivate_object (oid.in ());
     }
 

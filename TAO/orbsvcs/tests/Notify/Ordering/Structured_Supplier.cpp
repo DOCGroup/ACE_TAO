@@ -195,8 +195,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_UNUSED_ARG(status);
     ACE_ASSERT(status == 0);
 
-    CosNotifyChannelAdmin::EventChannel_var ec =
-      client.create_event_channel ("MyEventChannel", 0);
+    CosNotifyChannelAdmin::EventChannel_var const ec = client.create_event_channel ("MyEventChannel", 0);
 
     CosNotification::QoSProperties qos (1);
     qos.length (1);

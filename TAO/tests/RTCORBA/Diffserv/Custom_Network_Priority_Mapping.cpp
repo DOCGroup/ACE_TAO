@@ -118,7 +118,7 @@ Custom_Network_Priority_Mapping::to_network (RTCORBA::Priority, RTCORBA::Network
                   network_priority));
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -127,5 +127,5 @@ Custom_Network_Priority_Mapping::to_CORBA (RTCORBA::NetworkPriority, RTCORBA::Pr
   // This method should not be called.
   ACE_ASSERT (0);
 
-  return 0;
+  return false;
 }

@@ -201,7 +201,7 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
   } // end of while
 
   // At this point, ior points at the start of the object key
-  ACE_CString obj_key (*ior ? ior : (const char *)"NameService");
+  ACE_CString const obj_key (*ior ? ior : (const char *)"NameService");
 
   // now take the collection of endpoints along with the decoded key and
   // mix them together to get the mprofile.
@@ -308,8 +308,8 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
   if (separator != nullptr && separator < addr_tail)
     {
       // we have a port number
-      raw_host.set (addr_base, (separator - addr_base), 1);
-      raw_port.set (separator, (addr_tail - separator), 1);
+      raw_host.set (addr_base, (separator - addr_base), true);
+      raw_port.set (separator, (addr_tail - separator), true);
     }
   else
     {

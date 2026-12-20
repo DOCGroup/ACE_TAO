@@ -165,8 +165,7 @@ setup_buffering_constraints (CORBA::ORB_ptr orb)
   CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
   // Narrow down to correct type.
-  CORBA::PolicyCurrent_var policy_current =
-    CORBA::PolicyCurrent::_narrow (object.in ());
+  CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
   // Start off with no constraints.
   TAO::BufferingConstraint buffering_constraint;
@@ -226,8 +225,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
       int const parse_args_result = parse_args (argc, argv);
@@ -239,14 +237,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var base =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (base.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (base.in ());
 
       // Get an object reference from the argument string.
       base = orb->string_to_object (IOR);
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 

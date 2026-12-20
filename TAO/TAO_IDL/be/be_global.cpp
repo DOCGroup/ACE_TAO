@@ -5,6 +5,7 @@
  */
 
 #include "be_global.h"
+#include <iterator>
 #include "be_codegen.h"
 #include "be_generator.h"
 #include "be_module.h"
@@ -98,7 +99,7 @@ be_change_idl_file_extension (std::string const& idl_file,
     ".PIDL"
   };
 
-  constexpr size_t nextensions = sizeof (extensions) / sizeof (extensions[0]);
+  constexpr size_t nextensions = std::size (extensions);
 
   for (size_t k = 0; k < nextensions; ++k)
     {
@@ -1882,7 +1883,7 @@ BE_GlobalData::ccmobject ()
 {
   if (nullptr == this->ccmobject_)
     {
-      FE_Utils::Scoped_Name_Owner scoped_name_owner =
+      FE_Utils::Scoped_Name_Owner const scoped_name_owner =
         FE_Utils::string_to_scoped_name_owner ("Components::CCMObject");
 
       if (scoped_name_owner == nullptr)
@@ -1985,9 +1986,9 @@ BE_GlobalData::messaging_exceptionholder ()
                                     AST_Type_List {},
                                     0,
                                     nullptr,
-                                    0,
-                                    0,
-                                    0),
+                                    false,
+                                    false,
+                                    false),
                       nullptr);
       this->messaging_exceptionholder_.reset (exceptionholder);
 

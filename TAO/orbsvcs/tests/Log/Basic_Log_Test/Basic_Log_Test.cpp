@@ -201,8 +201,7 @@ BasicLog_Test::test_LogAction ()
                   "The number of records written was %d\n",
                   ACE_U64_TO_U32 (nrecords)));
 
-      DsLogAdmin::AvailabilityStatus logStatus =
-        basicLog_->get_availability_status ();
+      DsLogAdmin::AvailabilityStatus const logStatus = basicLog_->get_availability_status ();
 
       if (!logStatus.log_full)
         {
@@ -215,8 +214,7 @@ BasicLog_Test::test_LogAction ()
                  "Log's availability status correctly set to log_full\n"));
 
       basicLog_->set_log_full_action (DsLogAdmin::wrap);
-      DsLogAdmin::LogFullActionType logFullAction =
-        basicLog_->get_log_full_action();
+      DsLogAdmin::LogFullActionType const logFullAction = basicLog_->get_log_full_action();
 
       if (logFullAction != DsLogAdmin::wrap)
         {
@@ -318,7 +316,7 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
                basicLog_->get_current_size()));
 
 //dhanvey
-  CORBA::ULongLong nrecords = basicLog_->get_n_records();
+  CORBA::ULongLong const nrecords = basicLog_->get_n_records();
 
   ACE_DEBUG ((LM_ERROR,"The number of records in log is %d\n", ACE_U64_TO_U32(nrecords)));
 
@@ -405,7 +403,7 @@ BasicLog_Test::test_logSize ()
 int
 BasicLog_Test::test_logCompaction(CORBA::ULong lifeExpectancy)
 {
-  CORBA::ULongLong old_n_records = basicLog_->get_n_records ();
+  CORBA::ULongLong const old_n_records = basicLog_->get_n_records ();
   if (old_n_records <= 0)
     {
       try
@@ -625,8 +623,7 @@ int BasicLog_Test::delete_records (CORBA::ULongLong /* numberOfRecords */)
               "The number of records was %d\n",
               ACE_U64_TO_U32 (nrecords)));
 
-  CORBA::Long retVal =
-    basicLog_->delete_records ("EXTENDED_TCL", "id >= 0");
+  CORBA::Long const retVal = basicLog_->delete_records ("EXTENDED_TCL", "id >= 0");
 
   ACE_DEBUG ((LM_DEBUG,
               "Number of records in Log after delete = %d\n",
@@ -699,7 +696,7 @@ BasicLog_Test::test_capacity_alarm_threshold ()
 
   basicLog_->set_capacity_alarm_thresholds (list);
 
-  CORBA::ULongLong nrecords = basicLog_->get_n_records();
+  CORBA::ULongLong const nrecords = basicLog_->get_n_records();
 
   ACE_DEBUG ((LM_ERROR,
               "The number of records is %d\n",

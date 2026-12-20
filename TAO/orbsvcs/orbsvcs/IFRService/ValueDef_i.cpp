@@ -214,7 +214,7 @@ TAO_ValueDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &supported_
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            supported_path,
                                            TAO_IFR_Service_Utils::tmp_key_,
-                                           0);
+                                           false);
       this->repo_->config ()->get_integer_value (
                                   TAO_IFR_Service_Utils::tmp_key_,
                                   "def_kind",
@@ -298,7 +298,7 @@ TAO_ValueDef_i::initializers_i ()
       stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (initializers_key,
                                             stringified,
-                                            0,
+                                            false,
                                             initializer_key);
       this->repo_->config ()->get_string_value (initializer_key,
                                                 "name",
@@ -327,7 +327,7 @@ TAO_ValueDef_i::initializers_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (j);
           this->repo_->config ()->open_section (params_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 arg_key);
           this->repo_->config ()->get_string_value (arg_key,
                                                     "arg_name",
@@ -438,7 +438,7 @@ TAO_ValueDef_i::base_value_i (CORBA::ValueDef_ptr base_value)
                               this->repo_->root_key (),
                               base_path,
                               TAO_IFR_Service_Utils::tmp_key_,
-                              0
+                              false
                             );
   TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash,
                                       this->section_key_,
@@ -558,7 +558,7 @@ TAO_ValueDef_i::abstract_base_values_i (CORBA::ValueDefSeq const &abstract_base_
                                   this->repo_->root_key (),
                                   base_path,
                                   TAO_IFR_Service_Utils::tmp_key_,
-                                  0
+                                  false
                                 );
       TAO_IFR_Service_Utils::name_exists (&TAO_ValueDef_i::name_clash,
                                           this->section_key_,
@@ -731,7 +731,7 @@ TAO_ValueDef_i::is_a_i (char const *id)
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 "id",
                                             holder);
@@ -775,7 +775,7 @@ TAO_ValueDef_i::is_a_i (char const *id)
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            base_key,
-                                           0);
+                                           false);
       TAO_ValueDef_i impl (this->repo_);
       impl.section_key (base_key);
       success = impl.is_a_i (id);
@@ -869,7 +869,7 @@ TAO_ValueDef_i::describe_value_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (ops_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 op_key);
           this->repo_->config ()->get_string_value (op_key,
                                                     "name",
@@ -937,7 +937,7 @@ TAO_ValueDef_i::describe_value_i ()
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
                   this->repo_->config ()->open_section (params_key,
                                                         stringified,
-                                                        0,
+                                                        false,
                                                         param_key);
                   this->repo_->config ()->get_string_value (param_key,
                                                             "name",
@@ -1002,7 +1002,7 @@ TAO_ValueDef_i::describe_value_i ()
                                               this->repo_->root_key (),
                                               holder,
                                               except_def_key,
-                                              0
+                                              false
                                             );
                   this->repo_->config ()->get_string_value (except_def_key,
                                                             "name",
@@ -1056,7 +1056,7 @@ TAO_ValueDef_i::describe_value_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (attrs_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 attr_key);
           this->repo_->config ()->get_string_value (attr_key,
                                                     "name",
@@ -1090,7 +1090,7 @@ TAO_ValueDef_i::describe_value_i ()
           this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                holder,
                                                attr_def_key,
-                                               0);
+                                               false);
           this->repo_->config ()->get_string_value (attr_def_key,
                                                     "container_id",
                                                     holder);
@@ -1121,7 +1121,7 @@ TAO_ValueDef_i::describe_value_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (members_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 member_key);
           this->repo_->config ()->get_string_value (member_key,
                                                     "name",
@@ -1190,7 +1190,7 @@ TAO_ValueDef_i::describe_value_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (initializers_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 initializer_key);
           this->repo_->config ()->get_string_value (initializer_key,
                                                     "name",
@@ -1201,7 +1201,7 @@ TAO_ValueDef_i::describe_value_i ()
           status =
             this->repo_->config ()->open_section (initializer_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   params_key);
 
           if (status == 0)
@@ -1216,7 +1216,7 @@ TAO_ValueDef_i::describe_value_i ()
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
                   this->repo_->config ()->open_section (params_key,
                                                         stringified,
-                                                        0,
+                                                        false,
                                                         arg_key);
                   this->repo_->config ()->get_string_value (arg_key,
                                                             "arg_name",
@@ -1266,7 +1266,7 @@ TAO_ValueDef_i::describe_value_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 "id",
                                             holder);
@@ -1521,7 +1521,7 @@ TAO_ValueDef_i::create_operation_i (
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (params_key,
                                                 stringified,
-                                                1,
+                                                true,
                                                 param_key);
 
           this->repo_->config ()->set_string_value (param_key,
@@ -1678,7 +1678,7 @@ TAO_ValueDef_i::fill_value_description (CORBA::ValueDescription &desc)
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 "id",
                                                 holder);
@@ -1767,7 +1767,7 @@ TAO_ValueDef_i::value_contents (
               this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                    base_path,
                                                    base_key,
-                                                   0);
+                                                   false);
 
               TAO_ValueDef_i base_value (this->repo_);
               base_value.section_key (base_key);

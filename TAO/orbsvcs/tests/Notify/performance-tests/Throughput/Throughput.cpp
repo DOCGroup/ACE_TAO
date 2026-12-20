@@ -112,7 +112,7 @@ int
 Throughput_StructuredPushSupplier::svc ()
 {
   // Initialize a time value to pace the test.
-  ACE_Time_Value tv (0, test_client_->burst_pause_);
+  ACE_Time_Value const tv (0, test_client_->burst_pause_);
 
   // Operations.
   CosNotification::StructuredEvent event;

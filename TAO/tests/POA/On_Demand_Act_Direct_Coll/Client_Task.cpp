@@ -20,8 +20,7 @@ Client_Task::svc ()
   try
     {
       // Get an object reference from the argument string.
-      CORBA::Object_var tmp =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
       // Try to narrow the object reference to a test reference.
       test_var const test = test::_narrow (tmp.in ());
@@ -33,8 +32,7 @@ Client_Task::svc ()
                                1);
          }
 
-      CORBA::String_var ior =
-        this->corb_->object_to_string (test.in ());
+      CORBA::String_var const ior = this->corb_->object_to_string (test.in ());
 
       ACE_DEBUG ((LM_DEBUG, "\nConnecting to: %C\n\n", ior.in ()));
       try

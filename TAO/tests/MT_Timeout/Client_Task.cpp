@@ -48,10 +48,8 @@ Client_Task::svc ()
     {
       this->validate_connection ();
 
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::Object_var const object = this->orb_->resolve_initial_references ("PolicyCurrent");
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       TimeBase::TimeT const timeout_period = 10 * this->timeout_;
 
@@ -136,8 +134,7 @@ Client_Task::one_iteration ()
           // request, but the server cannot process it until the
           // previous sleep completes. The sleep times for multiple
           // requests accumulate, and the client always fails.
-          CORBA::ULong remainder =
-            this->sleep_time_ - this->timeout_;
+          CORBA::ULong const remainder = this->sleep_time_ - this->timeout_;
           ACE_Time_Value const tv (0, remainder);
           ACE_OS::sleep (tv);
         }
@@ -151,8 +148,7 @@ Client_Task::one_iteration ()
 
           if (elapsed_milliseconds > max_milliseconds)
             {
-              CORBA::ULong difference =
-                elapsed_milliseconds - max_milliseconds;
+              CORBA::ULong const difference = elapsed_milliseconds - max_milliseconds;
 
               // If the different is more than 10 milliseconds we are
               // *way* off, this is an error.

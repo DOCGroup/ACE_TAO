@@ -53,7 +53,7 @@ LB_server::destroy ()
     {
       this->lm_->delete_object (this->fcid_.in ());
 
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
 
       this->orb_->destroy ();
     }
@@ -214,8 +214,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
       property_one.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue msv =
-        PortableGroup::MEMB_INF_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_INF_CTRL;
       property_one.val <<= msv;
 
       factory_infos[0].the_factory = factory1_obj._retn ();

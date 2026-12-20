@@ -28,19 +28,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Test::Roundtrip_var roundtrip =
-        Test::Roundtrip::_narrow (object.in ());
+      Test::Roundtrip_var const roundtrip = Test::Roundtrip::_narrow (object.in ());
 
       if (CORBA::is_nil (roundtrip.in ()))
         {
@@ -53,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Do a couple of calls on the server. If the sever is trying to
       // do something stupid like sending an exception to us, then it
       // won't be able to handle more than 1 request from us.
-      Test::Timestamp time = 10;
+      Test::Timestamp const time = 10;
       for (int i = 0; i < num_calls; i++)
         {
           roundtrip->test_method (time);

@@ -56,11 +56,9 @@ do_main (int argc, ACE_TCHAR *argv[], orbs_check_callback check)
       ACE_DEBUG ((LM_DEBUG,
                   "Initialize ORB instances...\n"));
 
-      CORBA::ORB_var orb1 =
-        CORBA::ORB_init (orb1_argc, orb1_argv.argv (), FIRST_ORB_NAME);
+      CORBA::ORB_var const orb1 = CORBA::ORB_init (orb1_argc, orb1_argv.argv (), FIRST_ORB_NAME);
 
-      CORBA::ORB_var orb2 =
-        CORBA::ORB_init (orb2_argc, orb2_argv.argv (), SECOND_ORB_NAME);
+      CORBA::ORB_var const orb2 = CORBA::ORB_init (orb2_argc, orb2_argv.argv (), SECOND_ORB_NAME);
 
       ACE_DEBUG ((LM_DEBUG,
                   "After ORB_init...\n"));

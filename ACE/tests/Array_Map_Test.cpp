@@ -5,6 +5,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 
 #include "ace/SString.h"
 #include "ace/Array_Map.h"
@@ -29,8 +30,8 @@ static ACE_TString const words[] =
     ACE_TEXT ("!")         // !
   };
 
-static size_t const letters_len = sizeof (letters) / sizeof (letters[0]);
-static size_t const words_len   = sizeof (words)   / sizeof (words[0]);
+static size_t const letters_len = std::size (letters);
+static size_t const words_len   = std::size (words);
 
 bool
 insertion_removal_test ()
@@ -41,8 +42,7 @@ insertion_removal_test ()
 
   ACE_TEST_ASSERT (phonetic[0] == phonetic[1]);  // Sanity check.
 
-  static size_t const phonetic_len =
-    sizeof (phonetic) / sizeof (phonetic[0]);
+  static size_t const phonetic_len = std::size (phonetic);
 
   unsigned int count = 1;
 
@@ -97,7 +97,7 @@ insertion_removal_test ()
 
   ACE_TEST_ASSERT (!phonetic[0].is_empty ()); // Sanity check.
 
-  Map foo (phonetic[0]);  // Copy construction
+  Map const foo (phonetic[0]);  // Copy construction
   Map const bar = foo;          // Assignment
 
   if (!(foo == bar))
@@ -109,7 +109,7 @@ insertion_removal_test ()
     }
 
   Map::value_type values[letters_len];
-  size_t const values_len = sizeof (values) / sizeof (values[0]);
+  size_t const values_len = std::size (values);
 
   ACE_TString const * word = words;
   char const * letter = letters;

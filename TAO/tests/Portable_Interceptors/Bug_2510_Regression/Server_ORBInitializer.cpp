@@ -23,8 +23,7 @@ Server_ORBInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
                     Echo_Server_Request_Interceptor,
                     CORBA::NO_MEMORY ());
 
-  PortableInterceptor::ServerRequestInterceptor_var interceptor =
-    this->server_interceptor_;
+  PortableInterceptor::ServerRequestInterceptor_var const interceptor = this->server_interceptor_;
 
   info->add_server_request_interceptor (interceptor.in ());
 }

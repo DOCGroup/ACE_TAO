@@ -57,7 +57,7 @@ Foo_B_i::op6(TimeOfDay const & t, char*& message)
   CORBA::string_free (message);
   message = CORBA::string_dup (buf);
 
-  return 1;
+  return true;
 }
 
 void

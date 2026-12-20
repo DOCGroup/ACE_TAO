@@ -7,6 +7,7 @@
 // variables, as compared with the bounded_buffer.C example.
 
 #include "ace/OS_main.h"
+#include <iterator>
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 #include "ace/OS_NS_string.h"

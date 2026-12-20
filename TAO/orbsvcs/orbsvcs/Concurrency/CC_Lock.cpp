@@ -46,7 +46,7 @@ CC_Lock::try_lock ()
               "lock_held_: %i, ",
               lock_held_));
 
-  int success {}; // semaphore_.tryacquire ();
+  int const success {}; // semaphore_.tryacquire ();
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "success: %i\n", success));
@@ -67,7 +67,7 @@ CC_Lock::try_lock ()
               "lock_held_: %i, ",
               lock_held_));
 
-  return 1;
+  return true;
 }
 
 void
@@ -80,14 +80,14 @@ CC_Lock::unlock ()
     throw CosConcurrencyControl::LockNotHeld ();
   }
 
-  int success {}; //semaphore_.release ();
+  int const success {}; //semaphore_.release ();
 
   if (success == -1)
   {
     throw CORBA::INTERNAL ();
   }
 
-  lock_held_--;
+  --lock_held_;
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "lock_held_: %i, ",
@@ -145,7 +145,7 @@ CC_Lock::GetLocksHeld ()
 void
 CC_Lock::DecLocksHeld ()
 {
-  this->lock_held_--;
+  --this->lock_held_;
 }
 
 void

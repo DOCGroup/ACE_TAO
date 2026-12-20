@@ -58,17 +58,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object_var =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const object_var = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var poa_var =
-        PortableServer::POA::_narrow (object_var.in ());
+      PortableServer::POA_var const poa_var = PortableServer::POA::_narrow (object_var.in ());
 
-      PortableServer::POAManager_var poa_manager_var =
-        poa_var->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager_var = poa_var->the_POAManager ();
 
       poa_manager_var->activate ();
 
@@ -86,7 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object = poa_var->id_to_reference (id.in ());
 
-      ChildModule::AMI_ChildInterfaceHandler_var the_child_handler_var =
+      ChildModule::AMI_ChildInterfaceHandler_var const the_child_handler_var =
         ChildModule::AMI_ChildInterfaceHandler::_narrow (object.in ());
 
       char const * const expectedid = "IDL:child.pragma.prefix/ChildModule/AMI_ChildInterfaceHandler:1.0";

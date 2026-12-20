@@ -95,7 +95,7 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
         return 1;
       }
 
-      PortableServer::POA_var poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
       PortableServer::POAManager_var const mgr = poa->the_POAManager ();
       mgr->activate ();
@@ -104,8 +104,7 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
 
       PortableServer::ServantBase_var owner_transfer (servant);
 
-      PortableServer::ObjectId_var id =
-        poa->activate_object (servant);
+      PortableServer::ObjectId_var const id = poa->activate_object (servant);
 
       CORBA::Object_var const object = poa->id_to_reference (id.in ());
 

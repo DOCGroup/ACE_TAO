@@ -21,8 +21,7 @@ test_i::method (CORBA::ULong request_number, test::data const&)
       if (input_file == 0)
         {
           // Time required to process this request.
-          ACE_Time_Value work_time (0,
-                                    3000 * 1000);
+          ACE_Time_Value const work_time (0, 3000 * 1000);
 
           ACE_OS::sleep (work_time);
         }

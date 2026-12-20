@@ -93,14 +93,14 @@ int ClientTask::svc ()
     ndx = client_num++;
   }
 
-  for (int i = 5; i > 0; i--)
+  for (int i = 5; i > 0; --i)
     {
       try
         {
           ACE_DEBUG ((LM_DEBUG,
                      ACE_TEXT("Client %d calling server\n"),
                      ndx));
-          CORBA::String_var the_string = target_->get_string (ndx);
+          CORBA::String_var const the_string = target_->get_string (ndx);
           ACE_DEBUG ((LM_DEBUG,
                      ACE_TEXT("Client %d received return text of: [%s %d].\n"),
                      ndx, the_string.in(), ndx));
@@ -149,19 +149,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int result {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow (tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -171,7 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      for (int i = 3; i > 0; i--)
+      for (int i = 3; i > 0; --i)
         {
           try
             {

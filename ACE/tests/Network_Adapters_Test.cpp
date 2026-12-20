@@ -6,6 +6,7 @@
 
 // We need this to be able to check for ACE_HAS_ICMP_SUPPORT
 #include "ace/config-all.h"
+#include <iterator>
 #include <cstring>
 #include <iterator>
 #include "test_config.h"

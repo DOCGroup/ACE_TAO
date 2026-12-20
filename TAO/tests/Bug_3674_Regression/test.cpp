@@ -244,7 +244,7 @@ namespace
         {
           // Insert some data into the allocated PICurrent slot BEFORE we start.
           CORBA::Any data {};
-          CORBA::Long number = 2;  // Different from the client's data
+          CORBA::Long const number = 2;  // Different from the client's data
           data <<= number;
           PICurrent.in()->set_slot (slot_id, data);
           ACE_DEBUG ((LM_DEBUG,
@@ -253,14 +253,14 @@ namespace
           // Perform the next nested collocated call.
           server->secondCalling();
           // Check that the data in the PICurrent slot has not been corrupted.
-          CORBA::Any_var data2= PICurrent.in()->get_slot (slot_id);
+          CORBA::Any_var const data2= PICurrent.in()->get_slot (slot_id);
           isCorrect (data2.in (), 2, ACE_TEXT ("SERVER firstCalling()"));
         }
       void secondCalling () override
         {
           // Insert some data into the allocated PICurrent slot.
           CORBA::Any data {};
-          CORBA::Long number = 3;  // Different from other server's data
+          CORBA::Long const number = 3;  // Different from other server's data
           data <<= number;
           PICurrent.in()->set_slot (slot_id, data);
           ACE_DEBUG ((LM_DEBUG,
@@ -339,7 +339,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Start of actual regression test...\n"));
       // Insert some data into the allocated PICurrent slot BEFORE we start.
       CORBA::Any data {};
-      CORBA::Long number = 1;
+      CORBA::Long const number = 1;
       data <<= number;
       PICurrent.in ()->set_slot (slot_id, data);
       ACE_DEBUG ((LM_DEBUG,
@@ -348,7 +348,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Perform the collocated call.
       server->firstCalling();
       // Check that the data in the PICurrent slot has not been corrupted.
-      CORBA::Any_var data2= PICurrent.in ()->get_slot (slot_id);
+      CORBA::Any_var const data2= PICurrent.in ()->get_slot (slot_id);
       isCorrect (data2.in (), 1, ACE_TEXT ("CLIENT"));
       ACE_DEBUG ((LM_DEBUG, "End of actual regression test...\n"));
 

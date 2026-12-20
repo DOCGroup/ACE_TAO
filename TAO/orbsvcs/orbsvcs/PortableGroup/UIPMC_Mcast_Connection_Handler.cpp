@@ -39,7 +39,7 @@ TAO_UIPMC_Mcast_Connection_Handler::TAO_UIPMC_Mcast_Connection_Handler (
                   ACE_TEXT("TAO (%P|%t) - UIPMC_Mcast_Connection_Handler, ")
                   ACE_TEXT("this constructor should never be called.\n")
                   ACE_TEXT("  Check svc.conf configuration.\n") ));
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
 }
 
 TAO_UIPMC_Mcast_Connection_Handler::TAO_UIPMC_Mcast_Connection_Handler (

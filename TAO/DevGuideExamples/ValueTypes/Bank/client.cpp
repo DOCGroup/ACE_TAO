@@ -75,14 +75,14 @@ private:
 
 int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
   try {
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     if (parse_args (argc, argv) != 0)
     {
       return 1;
     }
 
-    CORBA::Object_var obj = orb->string_to_object(ior);
+    CORBA::Object_var const obj = orb->string_to_object(ior);
     Transaction_var const trans = Transaction::_narrow(obj.in());
     if (CORBA::is_nil(trans.in()))
     {
@@ -97,7 +97,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
               << " starting_balance:$" << bal
               << std::endl;
 
-    CORBA::Long b = trans->update(p.in());
+    CORBA::Long const b = trans->update(p.in());
 
     while (orb->work_pending()) {
       orb->perform_work();

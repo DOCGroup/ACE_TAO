@@ -59,15 +59,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv,
-                                            "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
       if (::parse_args (argc, argv) != 0)
       {
@@ -77,11 +74,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Start out with the first IOR.  Interaction with the second
       // IOR occurs during the various interceptions executed during
       // this test.
-      CORBA::Object_var object =
-        orb->string_to_object (ior1);
+      CORBA::Object_var const object = orb->string_to_object (ior1);
 
-      ForwardRequestTest::test_var server =
-        ForwardRequestTest::test::_narrow (object.in ());
+      ForwardRequestTest::test_var const server = ForwardRequestTest::test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

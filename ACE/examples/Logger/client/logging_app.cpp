@@ -24,7 +24,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_SOCK_Stream logger;
   ACE_SOCK_Connector connector;
-  ACE_INET_Addr addr (logger_port, logger_host);
+  ACE_INET_Addr const addr (logger_port, logger_host);
 
   if (connector.connect (logger, addr) == -1)
   {
@@ -54,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       payload << log_record;
 
       // Get the number of bytes used by the CDR stream.
-      ACE_CDR::ULong length =
-        ACE_Utils::truncate_cast<ACE_CDR::ULong> (payload.total_length ());
+      ACE_CDR::ULong const length = ACE_Utils::truncate_cast<ACE_CDR::ULong> (payload.total_length ());
 
       // Send a header so the receiver can determine the byte order and
       // size of the incoming CDR stream.

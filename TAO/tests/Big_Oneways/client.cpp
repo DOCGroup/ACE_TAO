@@ -59,11 +59,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Coordinator_var coordinator =
-        Test::Coordinator::_narrow (tmp.in ());
+      Test::Coordinator_var const coordinator = Test::Coordinator::_narrow (tmp.in ());
 
       if (CORBA::is_nil (coordinator.in ()))
         {

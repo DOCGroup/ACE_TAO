@@ -119,8 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_NEW_RETURN (temp_initializer,
                     Client_ORBInitializer(),
                     -1);
-    PortableInterceptor::ORBInitializer_var initializer =
-      temp_initializer;
+    PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
 
     PortableInterceptor::register_orb_initializer (initializer.in ());
 
