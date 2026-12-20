@@ -99,9 +99,7 @@ client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
 
-  ACE_INET_Addr server_addr (remote_addr->get_port_number (),
-                             ACE_LOCALHOST,
-                             AF_INET);
+  ACE_INET_Addr const server_addr (remote_addr->get_port_number (), ACE_LOCALHOST, AF_INET);
 
   ACE_SOCK_Stream cli_stream;
   ACE_SOCK_Connector con;

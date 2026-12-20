@@ -47,7 +47,7 @@ parse_args (int argc, ACE_TCHAR* argv[])
 int
 ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
 {
-  ACE_Argv_Type_Converter command_line(argc, argv);
+  ACE_Argv_Type_Converter const command_line(argc, argv);
 
 #if (!defined ACE_HAS_WCHAR) && (!defined ACE_HAS_XPG4_MULTIBYTE_CHAR)
   // the run_test script looks for the ior file. By touching it here, the
@@ -69,8 +69,7 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
   try
     {
         // Initialize orb
-        CORBA::ORB_var orb =
-          CORBA::ORB_init(argc, argv);
+        CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
         if (parse_args(argc, argv))
           {
             ACE_ERROR_RETURN ((LM_ERROR,

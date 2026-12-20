@@ -31,12 +31,12 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
 
       this->servants_[i] = new Foo_i (servant_name.c_str (), this);
 
-      PortableServer::ObjectId_var id =
+      PortableServer::ObjectId_var const id =
                     PortableServer::string_to_ObjectId(ACE_TEXT_ALWAYS_CHAR(servant_name.c_str()));
 
       poa->activate_object_with_id (id.in (), this->servants_[i].in ());
 
-      CORBA::Object_var obj = poa->id_to_reference(id.in());
+      CORBA::Object_var const obj = poa->id_to_reference(id.in());
 
       if (CORBA::is_nil (obj.in ()))
         {
@@ -46,7 +46,7 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
           throw TestException ();
         }
 
-      CORBA::String_var ior
+      CORBA::String_var const ior
         = this->orb_->object_to_string(obj.in());
 
       ACE_TString const filename = servant_name + ACE_TEXT(".ior");

@@ -64,10 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_Argv_Type_Converter satc (argc, argv);
       // This eats all orb-specific options!
-      CORBA::ORB_var sorb =
-        CORBA::ORB_init (satc.get_argc (),
-                         satc.get_TCHAR_argv (),
-                         server_orb.c_str ());
+      CORBA::ORB_var const sorb = CORBA::ORB_init (satc.get_argc (), satc.get_TCHAR_argv (), server_orb.c_str ());
 
       ACE_Manual_Event me;
       Server_Task server_task (output,
@@ -92,10 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           argv[i] = const_cast<ACE_TCHAR*> (orb_args[i]);
         }
       ACE_Argv_Type_Converter catc (argc, argv);
-      CORBA::ORB_var corb =
-        CORBA::ORB_init (catc.get_argc(),
-                         catc.get_TCHAR_argv(),
-                         client_orb.c_str ());
+      CORBA::ORB_var const corb = CORBA::ORB_init (catc.get_argc(), catc.get_TCHAR_argv(), client_orb.c_str ());
 
       Client_Task client_task (input,
                                corb.in (),

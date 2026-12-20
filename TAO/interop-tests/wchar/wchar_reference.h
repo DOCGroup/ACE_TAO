@@ -27,10 +27,10 @@ class wchar_reference
 
   ACE_OS::WChar const *get_except (short key);
 
-  int match_wchar (short key, ACE_OS::WChar test);
-  int match_wstring (short key, ACE_OS::WChar const* test);
-  int match_warray (short key, ACE_OS::WChar const *test);
-  int match_except (short key, ACE_OS::WChar const *test);
+  bool match_wchar (short key, ACE_OS::WChar test);
+  bool match_wstring (short key, ACE_OS::WChar const* test);
+  bool match_warray (short key, ACE_OS::WChar const *test);
+  bool match_except (short key, ACE_OS::WChar const *test);
 
  private:
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)

@@ -257,10 +257,8 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
     }
   else if (tph != nullptr)
     {
-      CORBA::Policy_var policy =
-        poa.policies ().get_cached_policy (
-          TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
-      CORBA::Boolean set_server_network_priority =
+      CORBA::Policy_var const policy = poa.policies ().get_cached_policy (TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
+      CORBA::Boolean const set_server_network_priority =
         tph->set_server_network_priority (
           req.transport ()->tag (), policy.in ());
       TAO_Connection_Handler * const connection_handler = req.transport ()->connection_handler ();

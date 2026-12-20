@@ -184,7 +184,7 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            except_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (except_key,
                                                 "name",
                                                 holder);

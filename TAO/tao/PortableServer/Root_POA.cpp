@@ -446,7 +446,7 @@ TAO_Root_POA::create_POA_i (char const *adapter_name,
       }
 
       // Get the POAManagerFactory instance owned by RootPOA.
-      PortableServer::POAManagerFactory_var tao_poa_manager_factory
+      PortableServer::POAManagerFactory_var const tao_poa_manager_factory
         = root_poa->the_POAManagerFactory ();
 
       CORBA::PolicyList empty_policies;
@@ -1108,7 +1108,7 @@ TAO_Root_POA::activate_object_i (PortableServer::Servant servant,
 PortableServer::ObjectId *
 TAO_Root_POA::activate_object (PortableServer::Servant servant)
 {
-  while (1)
+  while (true)
     {
       bool wait_occurred_restart_call {};
 
@@ -1138,7 +1138,7 @@ void
 TAO_Root_POA::activate_object_with_id (PortableServer::ObjectId const &id,
                                        PortableServer::Servant servant)
 {
-  while (1)
+  while (true)
     {
       bool wait_occurred_restart_call {};
 
@@ -1213,7 +1213,7 @@ TAO_Root_POA::check_for_valid_wait_for_completions (TAO_ORB_Core const &orb_core
         static_cast <TAO::Portable_Server::POA_Current_Impl *>
                     (TAO_TSS_Resources::instance ()->poa_current_impl_);
 
-      while (1)
+      while (true)
         {
           // If wait_for_completion is TRUE and the current thread is
           // in an invocation context dispatched from some POA
@@ -1668,13 +1668,13 @@ TAO_Root_POA::parse_key (TAO::ObjectKey const &key,
       poa_system_name.replace (poa_name_size,
                                poa_name_size,
                                (CORBA::Octet *) key_data + starting_at,
-                               0);
+                               false);
 
       starting_at += poa_name_size;
     }
 
   // The rest is the system id.
-  CORBA::ULong system_id_size = key.length () - starting_at;
+  CORBA::ULong const system_id_size = key.length () - starting_at;
 
   // Reset <system_id>.
   system_id.length (system_id_size);
@@ -1709,7 +1709,7 @@ TAO_Root_POA::create_object_key (PortableServer::ObjectId const &id)
                   TAO::ObjectKey (buffer_size,
                                   buffer_size,
                                   buffer,
-                                  1),
+                                  true),
                   nullptr);
 
   return key;
@@ -1889,8 +1889,7 @@ TAO_Root_POA::invoke_key_to_object ()
     *this->key_to_object_params_.system_id_;
 
   // Create object key.
-  TAO::ObjectKey_var key =
-    this->create_object_key (system_id.in ());
+  TAO::ObjectKey_var const key = this->create_object_key (system_id.in ());
 
   return this->key_to_object (key.in (),
                               this->key_to_object_params_.type_id_,
@@ -1998,7 +1997,7 @@ TAO_Root_POA::key_to_stub_i (TAO::ObjectKey const &key,
     }
 
   // Give ownership to the unique pointer.
-  std::unique_ptr<TAO_Acceptor_Filter> new_filter (filter);
+  std::unique_ptr<TAO_Acceptor_Filter> const new_filter (filter);
 
   TAO_Stub *data =
     this->create_stub_object (

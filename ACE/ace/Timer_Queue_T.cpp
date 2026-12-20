@@ -363,7 +363,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recompute_next_abs_inte
 
       // Compute the absolute time in the future when this
       // interval timer should expire.
-      ACE_Time_Value new_timer_value
+      ACE_Time_Value const new_timer_value
         (cur_time.sec ()
          + static_cast<time_t>(new_timer_usec / ACE_ONE_SECOND_IN_USECS),
          cur_time.usec ()

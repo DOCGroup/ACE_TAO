@@ -106,9 +106,9 @@ TAO_DynEnum_i::get_as_string ()
 void
 TAO_DynEnum_i::set_as_string (char const* value_as_string)
 {
-  CORBA::TypeCode_var ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const ct = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  CORBA::ULong count = ct.in ()->member_count ();
+  CORBA::ULong const count = ct.in ()->member_count ();
 
   CORBA::ULong i {};
   char const* temp = nullptr;

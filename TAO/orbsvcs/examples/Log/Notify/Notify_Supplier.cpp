@@ -38,8 +38,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
 
-      CORBA::Object_var naming_obj =
-      this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
@@ -54,8 +53,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       name.length (1);
       name[0].id = CORBA::string_dup (NOTIFY_TLS_LOG_FACTORY_NAME);
 
-      CORBA::Object_var obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
       this->notify_log_factory_ =
         DsNotifyLogAdmin::NotifyLogFactory::_narrow (obj.in ());
@@ -104,12 +102,10 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
         notify_log_->new_for_suppliers (CosNotifyChannelAdmin::OR_OP, adminID);
       ACE_ASSERT (!CORBA::is_nil (supplier_admin_.in ()));
 
-      CosNotifyFilter::FilterFactory_var ffact =
-        notify_log_->default_filter_factory ();
+      CosNotifyFilter::FilterFactory_var const ffact = notify_log_->default_filter_factory ();
 
       // setup a filter at the consumer admin
-      CosNotifyFilter::Filter_var sa_filter =
-        ffact->create_filter (TCL_GRAMMAR);
+      CosNotifyFilter::Filter_var const sa_filter = ffact->create_filter (TCL_GRAMMAR);
 
       ACE_ASSERT (!CORBA::is_nil (sa_filter.in ()));
 
@@ -191,8 +187,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Querying the Log: %s\n", QUERY_1));
       DsLogAdmin::Iterator_var iter_out;
-      DsLogAdmin::RecordList_var rec_list =
-        notify_log_->query (QUERY_LANG, QUERY_1, iter_out);
+      DsLogAdmin::RecordList_var const rec_list = notify_log_->query (QUERY_LANG, QUERY_1, iter_out);
 
       CORBA::ULong j = 0;
       for (; j < rec_list->length();++j)

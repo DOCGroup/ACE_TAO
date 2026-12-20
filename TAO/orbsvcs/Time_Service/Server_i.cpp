@@ -82,8 +82,7 @@ Server_i::create_server ()
       PortableServer::ObjectId_var id =
         PortableServer::string_to_ObjectId ("server");
 
-      CORBA::Object_var server_ref =
-        this->orb_manager_.child_poa ()->id_to_reference (id.in ());
+      CORBA::Object_var const server_ref = this->orb_manager_.child_poa ()->id_to_reference (id.in ());
 
       this->time_service_server_ = CosTime::TimeService::_narrow (server_ref.in ());
 
@@ -92,8 +91,7 @@ Server_i::create_server ()
 
       //Convert the server reference to a string.
 
-      CORBA::String_var objref_server =
-        this->orb_->object_to_string (server_ref.in ());
+      CORBA::String_var const objref_server = this->orb_->object_to_string (server_ref.in ());
 
       // Print the server IOR on the console.
       ORBSVCS_DEBUG ((LM_DEBUG,

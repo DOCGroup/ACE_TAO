@@ -37,15 +37,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Orb Initialization
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv, "TAO");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "TAO");
 
       CORBA::Object_var object;
       object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var poa = PortableServer::POA::_narrow(object.in());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow(object.in());
 
       // Get the POAManager
-      PortableServer::POAManager_var poa_manager = poa->the_POAManager();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager();
 
       if (parse_args (argc, argv) != 0)
         return 1;
@@ -66,12 +66,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       id = poa->activate_object (std::addressof (delegated_servant));
       object_act = poa->id_to_reference (id.in ());
 
-      Multiple::Bottom_var bottom =
-        Multiple::Bottom::_narrow (object_act.in ());
+      Multiple::Bottom_var const bottom = Multiple::Bottom::_narrow (object_act.in ());
 
       // Now we stringify the object reference.
-      CORBA::String_var ior =
-        orb->object_to_string (bottom.in ());
+      CORBA::String_var const ior = orb->object_to_string (bottom.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

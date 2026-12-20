@@ -151,7 +151,7 @@ MyTask::create_reactor ()
   ACE_NEW_RETURN (pImpl,ACE_TP_Reactor, -1);
 
   ACE_NEW_RETURN (my_reactor_,
-                   ACE_Reactor (pImpl ,1),
+                   ACE_Reactor (pImpl ,true),
                    -1);
 
   ACE_DEBUG ((LM_DEBUG,
@@ -202,7 +202,7 @@ MyTask::start (int num_threads)
                         -1);
     }
 
-  for (; num_threads > 0 ; num_threads--)
+  for (; num_threads > 0 ; --num_threads)
     {
       sem_.acquire ();
     }
@@ -308,7 +308,7 @@ Acceptor::on_delete_receiver (Receiver &rcvr)
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  this->sessions_--;
+  --this->sessions_;
 
   this->total_snd_ += rcvr.get_total_snd ();
   this->total_rcv_ += rcvr.get_total_rcv ();
@@ -709,7 +709,7 @@ Connector::on_delete_sender (Sender & sndr)
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
 
-  this->sessions_--;
+  --this->sessions_;
   this->total_snd_ += sndr.get_total_snd();
   this->total_rcv_ += sndr.get_total_rcv();
   this->total_w_   += sndr.get_total_w();

@@ -24,7 +24,7 @@ TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (TAO_ETCL_Literal_Const
 TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (CORBA::Any * any)
 {
   CORBA::Any& any_ref = *any;
-  CORBA::TypeCode_var type = any_ref.type ();
+  CORBA::TypeCode_var const type = any_ref.type ();
   CORBA::TCKind corba_type = CORBA::tk_null;
 
   try
@@ -69,12 +69,11 @@ TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (CORBA::Any * any)
         }
       else if (corba_type == CORBA::tk_enum)
         {
-          TAO::Any_Impl *impl = any->impl ();
+          TAO::Any_Impl * const impl = any->impl ();
 
           if (impl->encoded ())
             {
-              TAO::Unknown_IDL_Type *unk =
-                dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
+              TAO::Unknown_IDL_Type * const unk = dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
               if (unk == nullptr)
                 {
@@ -115,7 +114,7 @@ TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (CORBA::Any * any)
       break;
     case ACE_ETCL_BOOLEAN:
       {
-        CORBA::Any::to_boolean tmp (this->op_.bool_);
+        CORBA::Any::to_boolean const tmp (this->op_.bool_);
         (*any) >>= tmp;
       }
       break;
@@ -305,7 +304,7 @@ TAO_ETCL_Literal_Constraint::operator+ (TAO_ETCL_Literal_Constraint const &rhs)
       }
     case ACE_ETCL_UNSIGNED:
       {
-        CORBA::ULong result = static_cast<CORBA::ULong> (*this) + static_cast<CORBA::ULong> (rhs);
+        CORBA::ULong const result = static_cast<CORBA::ULong> (*this) + static_cast<CORBA::ULong> (rhs);
         return TAO_ETCL_Literal_Constraint ((CORBA::ULong) result);
       }
     default:
@@ -333,7 +332,7 @@ TAO_ETCL_Literal_Constraint::operator- (TAO_ETCL_Literal_Constraint const &rhs)
       }
     case ACE_ETCL_UNSIGNED:
       {
-        CORBA::ULong result = static_cast<CORBA::ULong> (*this) - static_cast<CORBA::ULong> (rhs);
+        CORBA::ULong const result = static_cast<CORBA::ULong> (*this) - static_cast<CORBA::ULong> (rhs);
         return TAO_ETCL_Literal_Constraint ((CORBA::ULong) result);
       }
     default:
@@ -361,7 +360,7 @@ TAO_ETCL_Literal_Constraint::operator* (TAO_ETCL_Literal_Constraint const &rhs)
       }
     case ACE_ETCL_UNSIGNED:
       {
-        CORBA::ULong result = static_cast<CORBA::ULong> (*this) * static_cast<CORBA::ULong> (rhs);
+        CORBA::ULong const result = static_cast<CORBA::ULong> (*this) * static_cast<CORBA::ULong> (rhs);
         return TAO_ETCL_Literal_Constraint ((CORBA::ULong) result);
       }
     default:
@@ -398,7 +397,7 @@ TAO_ETCL_Literal_Constraint::operator/ (TAO_ETCL_Literal_Constraint const &rhs)
         if (static_cast<ACE_CDR::ULong> (rhs) == 0)
           return TAO_ETCL_Literal_Constraint ((ACE_CDR::ULong) 0);
 
-        CORBA::ULong result = static_cast<CORBA::ULong> (*this) / static_cast<CORBA::ULong> (rhs);
+        CORBA::ULong const result = static_cast<CORBA::ULong> (*this) / static_cast<CORBA::ULong> (rhs);
         return TAO_ETCL_Literal_Constraint ((CORBA::ULong) result);
       }
     default:

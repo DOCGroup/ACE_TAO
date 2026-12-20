@@ -36,7 +36,7 @@ void
 Echo_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
   if (std::strcmp (operation.in (), "shutdown") == 0) {
     return;
   }
@@ -53,7 +53,7 @@ Echo_Client_Request_Interceptor::send_request (
 
     CORBA::Object_var helloObj = orb->string_to_object(server2_ior);
 
-    Demo::HelloWorld_var hello = Demo::HelloWorld::_narrow(helloObj.in ());
+    Demo::HelloWorld_var const hello = Demo::HelloWorld::_narrow(helloObj.in ());
 
     if (CORBA::is_nil(hello.in ())) {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t)Echo_Client_Request_Interceptor::send_request(%d) ")

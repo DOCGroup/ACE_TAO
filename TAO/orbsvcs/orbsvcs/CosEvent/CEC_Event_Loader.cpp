@@ -42,8 +42,7 @@ TAO_CEC_Event_Loader::init (int argc, ACE_TCHAR *argv[])
       this->orb_ =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var obj =
-        this->create_object (this->orb_.in (), argc, argv);
+      CORBA::Object_var const obj = this->create_object (this->orb_.in (), argc, argv);
 
       if (CORBA::is_nil (obj.in() ))
       {
@@ -162,12 +161,9 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
         }
 
       // POA initialization and activation ...
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Control the event loop
@@ -261,8 +257,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
           CORBA::Repository_var interface_repository;
 
-          CORBA::Object_var ifr_obj_var =
-            orb->resolve_initial_references ("InterfaceRepository");
+          CORBA::Object_var const ifr_obj_var = orb->resolve_initial_references ("InterfaceRepository");
 
           if (CORBA::is_nil(ifr_obj_var.in () ))
             {
@@ -316,8 +311,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
           this->typed_ec_impl_->activate ();
 
-          CosTypedEventChannelAdmin::TypedEventChannel_var event_channel =
-            this->typed_ec_impl_->_this ();
+          CosTypedEventChannelAdmin::TypedEventChannel_var const event_channel = this->typed_ec_impl_->_this ();
 
           if (ior_file != nullptr)
             {
@@ -348,8 +342,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 
           if (this->bind_to_naming_service_)
             {
-              CORBA::Object_var obj =
-                orb->resolve_initial_references ("NameService");
+              CORBA::Object_var const obj = orb->resolve_initial_references ("NameService");
 
               this->naming_context_ =
                 CosNaming::NamingContext::_narrow (obj.in ());
@@ -396,11 +389,9 @@ TAO_CEC_Event_Loader::fini ()
 
           // Deactivate the Typed EC
           // This will raise an exception if destroy == 1
-          PortableServer::POA_var t_poa =
-          this->typed_ec_impl_->_default_POA ();
+          PortableServer::POA_var const t_poa = this->typed_ec_impl_->_default_POA ();
 
-          PortableServer::ObjectId_var t_id =
-          t_poa->servant_to_id (this->typed_ec_impl_);
+          PortableServer::ObjectId_var const t_id = t_poa->servant_to_id (this->typed_ec_impl_);
 
           t_poa->deactivate_object (t_id.in ());
         }
@@ -411,11 +402,9 @@ TAO_CEC_Event_Loader::fini ()
           this->ec_impl_->destroy ();
 
           // Deactivate the EC
-          PortableServer::POA_var poa =
-            this->ec_impl_->_default_POA ();
+          PortableServer::POA_var const poa = this->ec_impl_->_default_POA ();
 
-          PortableServer::ObjectId_var id =
-            poa->servant_to_id (this->ec_impl_);
+          PortableServer::ObjectId_var const id = poa->servant_to_id (this->ec_impl_);
 
           poa->deactivate_object (id.in ());
         }

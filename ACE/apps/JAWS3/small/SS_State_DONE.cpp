@@ -15,7 +15,7 @@ TeraSS_State_DONE::transition (JAWS_Event_Result const &, void *, void *)
 {
   // In the DONE state, this won't get called.
 
-  ACE_ASSERT (0);
+  ACE_ASSERT (false);
   return nullptr;
 }
 

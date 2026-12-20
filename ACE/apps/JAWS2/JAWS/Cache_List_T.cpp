@@ -102,7 +102,7 @@ template <class EXT_ID, class FACT, class H_FN, class E_FN> void
 JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::remove_i ()
 {
   /* ASSERT: this->size_ > 0 */
-  this->size_--;
+  --this->size_;
   this->item_ = this->head_;
   if (this->head_ == this->tail_)
     {
@@ -118,7 +118,7 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::remove_i ()
 template <class EXT_ID, class FACT, class H_FN, class E_FN> void
 JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::remove_i (Cache_List_Item *item)
 {
-  this->size_--;
+  --this->size_;
   this->item_ = item;
 
   if (item->next_ == nullptr && item->prev_ == nullptr)

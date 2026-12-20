@@ -64,7 +64,7 @@ Network_Handler::handle_input (ACE_HANDLE handle)
 {
   ACE_DEBUG ((LM_DEBUG, "Network_Handler::handle_input handle = %H\n", handle));
 
-  while (1)
+  while (true)
     {
       char message[BUFSIZ];
       int result = this->stream_.recv (message, sizeof message);

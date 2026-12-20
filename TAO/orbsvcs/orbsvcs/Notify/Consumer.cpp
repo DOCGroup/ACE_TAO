@@ -85,7 +85,7 @@ TAO_Notify_Consumer::qos_changed (TAO_Notify_QoSProperties const &qos_properties
 void
 TAO_Notify_Consumer::resume ()
 {
-  this->is_suspended_ = 0;
+  this->is_suspended_ = false;
 
   this->dispatch_pending ();
 }

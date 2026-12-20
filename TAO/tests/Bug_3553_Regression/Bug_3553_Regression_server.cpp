@@ -40,11 +40,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
           return 1;
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -58,18 +56,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       Hello (orb.in ()),
                       1);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (hello_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
 
-      CORBA::Object_var object = root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       CORBA::Object_var const table_obj = orb->resolve_initial_references ("IORTable");
-      IORTable::Table_var table = IORTable::Table::_narrow (table_obj.in ());
+      IORTable::Table_var const table = IORTable::Table::_narrow (table_obj.in ());
       for (int i = 1; i <= cache_size; ++i)
         {
-          CORBA::String_var ior_string = orb->object_to_string (object.in ());
+          CORBA::String_var const ior_string = orb->object_to_string (object.in ());
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Registering object %d with IOR string: %C\n"),
             i, ior_string.in ()));
           char identifier[256];

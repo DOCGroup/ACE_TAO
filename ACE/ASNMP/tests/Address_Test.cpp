@@ -56,7 +56,7 @@ static void TestGenAddr()
   ACE_ASSERT(ga6.valid() == 1);
   GenAddress ga7("01234567.89ABcDeF0123"); // ipx address
   ACE_ASSERT(ga7.valid() == 1);
-  IpAddress ip("1.2.3.4");
+  IpAddress const ip("1.2.3.4");
   ACE_ASSERT(ip.valid() == 1);
   GenAddress ga8(ip); // Address conversion
   ACE_ASSERT(ga8.valid() == 1);
@@ -120,9 +120,9 @@ static void TestGenAddr()
   void mask( const IpAddress& ipaddr);
   virtual addr_type get_type() const;
   virtual SmiUINT32 get_syntax();
-  int is_loopback() const;
-  int is_multicast() const;
-  int is_broadcast() const;
+  bool is_loopback() const;
+  bool is_multicast() const;
+  bool is_broadcast() const;
   int is_arpanet() const;
  */
 static void TestIpAddress()
@@ -147,10 +147,10 @@ static void TestIpAddress()
   ACE_ASSERT(!ia6.is_multicast());
   ACE_ASSERT(!ia6.is_loopback());
 
-  IpAddress ia7("172.16.0.1");
+  IpAddress const ia7("172.16.0.1");
   ACE_ASSERT(ia7.is_private());
 
-  IpAddress ia8("192.168.0.1");
+  IpAddress const ia8("192.168.0.1");
   ACE_ASSERT(ia8.is_private());
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia1(\"\") [%s]\n",
@@ -354,7 +354,7 @@ static void TestIpxAddress()
   IpxAddress xa1;
   ACE_ASSERT(xa1.valid() == 0);
   ACE_ASSERT(xa1.get_type() == type_ipx);
-  GenAddress gen("01234567.0123456789AB");
+  GenAddress const gen("01234567.0123456789AB");
   ACE_ASSERT(gen.valid() == 1);
   IpxAddress xa2("01234567.0123456789AB");
   ACE_ASSERT(xa2.get_type() == type_ipx);
@@ -374,10 +374,10 @@ static void TestIpxAddress()
   IpxAddress xa7("01234567-012345-6789AB");
   ACE_ASSERT(xa7.get_type() == type_ipx);
   ACE_ASSERT(xa7.valid() == 1);
-  IpxAddress xa8("01234567.");
+  IpxAddress const xa8("01234567.");
   ACE_ASSERT(xa8.get_type() == type_ipx);
   ACE_ASSERT(xa8.valid() == 0);
-  IpxAddress xa9(gen);
+  IpxAddress const xa9(gen);
   ACE_ASSERT(xa9.valid() == 1);
   IpxAddress *xa10 = new IpxAddress(xa9);
   ACE_ASSERT(xa10->get_type() == type_ipx);
@@ -454,7 +454,7 @@ static void TestMacAddress()
   MacAddress ma3("0123456789ABCEFGHI"); // invalid string
   ACE_ASSERT(ma3.valid() == 0);
   ACE_ASSERT(ma3.get_type() == type_mac);
-  GenAddress ga("01:23:45:67:89:AB"); // mac address
+  GenAddress const ga("01:23:45:67:89:AB"); // mac address
   MacAddress ma4(ma2);
   ACE_ASSERT(ma4.valid() == 1);
   ACE_ASSERT(ma4.get_type() == type_mac);

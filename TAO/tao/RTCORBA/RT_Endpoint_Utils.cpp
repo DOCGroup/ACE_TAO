@@ -34,7 +34,7 @@ TAO_RT_Endpoint_Utils::policy (TAO_Cached_Policy_Type type,
     {
       if (r.inconsistent_policies ())
         {
-          CORBA::PolicyList *p = r.inconsistent_policies ();
+          CORBA::PolicyList * const p = r.inconsistent_policies ();
           p->length (1);
           (*p)[0u] = rt_stub->TAO_Stub::get_cached_policy (type);
         }

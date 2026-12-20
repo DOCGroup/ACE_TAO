@@ -62,8 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return parse_args_result;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (IOR);
+      CORBA::Object_var const object = orb->string_to_object (IOR);
 
       test_var const test1 = test::_narrow (object.in ());
 

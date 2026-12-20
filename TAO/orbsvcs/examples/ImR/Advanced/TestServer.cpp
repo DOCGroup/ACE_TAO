@@ -1,4 +1,5 @@
 #include "TestServer.h"
+#include <iterator>
 
 #include "ManagerC.h"
 
@@ -81,7 +82,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy( buffer, curDir.c_str (), sizeof (buffer));
+                  ACE_OS::strncpy( buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
               else
@@ -95,7 +96,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy (buffer, curDir.c_str (), sizeof( buffer));
+                  ACE_OS::strncpy (buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
 
@@ -106,7 +107,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
                   // No action.
                 }
 
-              k--;
+              --k;
 
               for (; buffer[k] != delim; k--)
                 {
@@ -148,7 +149,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   if (buffer[j - 1] == delim)
     {
-      j--;
+      --j;
     }
 
   buffer[j] ='\0';
@@ -210,7 +211,7 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
     case 'e':
       {
         string name = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg());
-        string::size_type i = name.find_first_of("=");
+        string::size_type const i = name.find_first_of("=");
         string const value = name.substr(i +  1, name.length() - 1);
         name.resize(i);
         expectedEnv_.push_back(std::make_pair(name, value));

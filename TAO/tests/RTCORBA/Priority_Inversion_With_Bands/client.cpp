@@ -93,23 +93,18 @@ Task::svc ()
       object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var rt_current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const rt_current = RTCORBA::Current::_narrow (object.in ());
 
-      RTCORBA::Priority default_thread_priority =
-        get_implicit_thread_CORBA_priority (this->orb_.in ());
+      RTCORBA::Priority const default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
-      RTCORBA::Priority low_priority =
-        default_thread_priority;
+      RTCORBA::Priority const low_priority = default_thread_priority;
 
-      RTCORBA::Priority high_priority =
-        default_thread_priority + 1;
+      RTCORBA::Priority const high_priority = default_thread_priority + 1;
 
       if (make_banded_invocations)
         {

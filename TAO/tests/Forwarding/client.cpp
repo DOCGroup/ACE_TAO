@@ -67,8 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -95,8 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (do_shutdown)
         {
-          CORBA::Object_var object =
-            orb->string_to_object (ior);
+          CORBA::Object_var const object = orb->string_to_object (ior);
 
           Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -142,8 +140,7 @@ Worker::run_test ()
       CORBA::Object_var object =
         this->orb_->string_to_object (ior);
 
-      CORBA::Boolean is_simple_server =
-        object->_is_a ("IDL:Simple_Server:1.0");
+      CORBA::Boolean const is_simple_server = object->_is_a ("IDL:Simple_Server:1.0");
       if (!is_simple_server)
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -151,8 +148,7 @@ Worker::run_test ()
         }
     }
 
-  CORBA::Object_var object =
-    this->orb_->string_to_object (ior);
+  CORBA::Object_var const object = this->orb_->string_to_object (ior);
 
   Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -166,8 +162,7 @@ Worker::run_test ()
 
   for (int i = 0; i != niterations; ++i)
     {
-      CORBA::Boolean r =
-        server->test_is_a ("IDL:Foo:1.0");
+      CORBA::Boolean const r = server->test_is_a ("IDL:Foo:1.0");
 
       if (r != 0)
         {

@@ -58,9 +58,11 @@ template <class ACE_LOCK>
 class ACE_Guard
 {
 public:
+  ACE_Guard (ACE_Guard const &) = delete;
+  ACE_Guard (ACE_Guard &&) = delete;
+  ACE_Guard &operator= (ACE_Guard const &) = delete;
+  ACE_Guard &operator= (ACE_Guard &&) = delete;
   ACE_Guard () = delete;
-  void operator= (const ACE_Guard<ACE_LOCK> &) = delete;
-  ACE_Guard (const ACE_Guard<ACE_LOCK> &) = delete;
   ACE_Guard (ACE_LOCK &l);
 
   /// Implicitly and automatically acquire (or try to acquire) the

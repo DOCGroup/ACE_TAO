@@ -185,7 +185,7 @@ sender (void *arg)
   ACE_NEW_RETURN (temp_socks,
                   ACE_SOCK_Stream [opt_nconnections],
                   ACE_THR_FUNC_RETURN_NULL);
-  std::unique_ptr <ACE_SOCK_Stream[]> socks (temp_socks);
+  std::unique_ptr <ACE_SOCK_Stream[]> const socks (temp_socks);
 
   // Connection all <opt_nconnections> connections before sending data.
   ACE_SOCK_Connector c;
@@ -296,7 +296,7 @@ run (ACE_Reactor_Impl &ri, ACE_TCHAR const *what, bool tp = true)
 
   // Bind acceptor to any port and then find out what the port was.
   ACE_INET_Addr server_addr;
-  ACE_INET_Addr local_addr (ACE_sap_any_cast (ACE_INET_Addr const &));
+  ACE_INET_Addr const local_addr (ACE_sap_any_cast (ACE_INET_Addr const &));
   if (acceptor.open (local_addr, std::addressof (r)) == -1
       || acceptor.acceptor ().get_local_addr (server_addr) == -1)
     {

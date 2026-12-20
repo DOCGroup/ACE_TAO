@@ -263,7 +263,7 @@ IpAddress::IpAddress( GenAddress const &genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the IP address data
-      IpAddress temp_ip( static_cast<char const *> (genaddr));
+      IpAddress const temp_ip( static_cast<char const *> (genaddr));
       *this = temp_ip;
     }
   }
@@ -272,7 +272,7 @@ IpAddress::IpAddress( GenAddress const &genaddr)
       valid_flag = genaddr.valid();
       if ( valid_flag) {
         // copy in the IP address data
-        UdpAddress temp_udp( static_cast<char const *> (genaddr));
+        UdpAddress const temp_udp( static_cast<char const *> (genaddr));
         *this = temp_udp;
       }
     }
@@ -282,19 +282,19 @@ IpAddress::IpAddress( GenAddress const &genaddr)
 //-----[ destructor ]--------------------------------------------------
 IpAddress::~IpAddress() = default;
 
-int IpAddress::is_loopback() const
+bool IpAddress::is_loopback() const
 {
   return this->valid () && this->address_buffer[0] == 127;
 }
 
-int IpAddress::is_multicast() const
+bool IpAddress::is_multicast() const
 {
   return this->valid ()
     && this->address_buffer[0] >= 224
     && this->address_buffer[0] <= 239;
 }
 
-int IpAddress::is_private() const
+bool IpAddress::is_private() const
 {
   return this->valid ()
     && (this->address_buffer[0] == 10
@@ -311,7 +311,7 @@ void IpAddress::to_octet(OctetStr& octet) const
 }
 
 
-int IpAddress::is_broadcast() const
+bool IpAddress::is_broadcast() const
 {
   return this->valid ()
     && this->address_buffer[0] == 255
@@ -762,7 +762,7 @@ UdpAddress::UdpAddress( GenAddress const &genaddr):IpAddress()
     if ( valid_flag)
     {
       // copy in the IP address data
-      UdpAddress temp_udp( static_cast<char const *> (genaddr));
+      UdpAddress const temp_udp( static_cast<char const *> (genaddr));
       *this = temp_udp;
 
       //  port info since are making an UpAddress
@@ -1038,7 +1038,7 @@ NetbiosAddress::NetbiosAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      NetbiosAddress temp_nb( static_cast<char const *> (genaddr));
+      NetbiosAddress const temp_nb( static_cast<char const *> (genaddr));
       *this = temp_nb;
     }
   }
@@ -1194,7 +1194,7 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      IpxAddress temp_ipx( static_cast<char const *> (genaddr));
+      IpxAddress const temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }
@@ -1203,7 +1203,7 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
       valid_flag = genaddr.valid();
       if ( valid_flag) {
         // copy in the Ipx address data
-        IpxSockAddress temp_ipxsock( static_cast<char const *> (genaddr));
+        IpxSockAddress const temp_ipxsock( static_cast<char const *> (genaddr));
         *this = temp_ipxsock;
       }
     }
@@ -1557,7 +1557,7 @@ IpxSockAddress::IpxSockAddress( GenAddress const &genaddr):IpxAddress()
     if ( valid_flag)
     {
       // copy in the Ipx address data
-      IpxSockAddress temp_ipxsock( static_cast<char const *> (genaddr));
+      IpxSockAddress const temp_ipxsock( static_cast<char const *> (genaddr));
       *this = temp_ipxsock;
       //  socketid info since are making an IpxSockAddress
       socketid = temp_ipxsock.get_socket();
@@ -1774,7 +1774,7 @@ MacAddress::MacAddress( GenAddress const &genaddr)
     if ( valid_flag)
     {
       // copy in the Mac address data
-      MacAddress temp_mac( static_cast<char const *> (genaddr));
+      MacAddress const temp_mac( static_cast<char const *> (genaddr));
       *this = temp_mac;
     }
   }
@@ -2447,7 +2447,7 @@ DecNetAddress::DecNetAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      DecNetAddress temp_ipx( static_cast<char const *> (genaddr));
+      DecNetAddress const temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }
@@ -2590,7 +2590,7 @@ AppleTalkAddress::AppleTalkAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      AppleTalkAddress temp_ipx( static_cast<char const *> (genaddr));
+      AppleTalkAddress const temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }

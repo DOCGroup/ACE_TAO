@@ -37,8 +37,7 @@ TAO_Notify_Tests_RT_Test_FilterFactory::destroy ()
   PortableServer::ServantBase_var guard(this);
   try
     {
-      PortableServer::ObjectId_var id =
-        this->filter_poa_->servant_to_id (this);
+      PortableServer::ObjectId_var const id = this->filter_poa_->servant_to_id (this);
       this->filter_poa_->deactivate_object (id.in ());
     }
   catch (CORBA::Exception const&)
@@ -72,11 +71,9 @@ TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (char const* constraint_gr
 
   PortableServer::ServantBase_var filter_var (filter);
 
-  PortableServer::ObjectId_var oid =
-    this->filter_poa_->activate_object (filter);
+  PortableServer::ObjectId_var const oid = this->filter_poa_->activate_object (filter);
 
-  CORBA::Object_var obj =
-    this->filter_poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->filter_poa_->id_to_reference (oid.in ());
 
   return CosNotifyFilter::Filter::_narrow (obj.in ());
 }

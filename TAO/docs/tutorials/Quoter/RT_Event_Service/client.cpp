@@ -44,7 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         continue;
       }
 
-      CORBA::ULong type =
+      CORBA::ULong const type =
         ((int(argv[i][0]) << 24)
          | (int(argv[i][1]) << 16)
          | (int(argv[i][2]) << 8)

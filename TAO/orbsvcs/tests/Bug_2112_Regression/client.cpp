@@ -16,8 +16,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int const timeout_secs = 5;
 
       CORBA::Object_var obj = Orb->resolve_initial_references ("ORBPolicyManager");
-      CORBA::PolicyManager_var policy_manager =
-        CORBA::PolicyManager::_narrow (obj.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (obj.in ());
 
       CORBA::PolicyList policy_list {};
       policy_list.length(0);

@@ -7,5 +7,5 @@ MCast_Server_i::MCast_Server_i ()
 CORBA::Boolean
 MCast_Server_i::connect_server ()
 {
-  return 0;
+  return false;
 }

@@ -75,7 +75,7 @@ Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_HANDL
   int const result = this->acceptor ().accept (svc_handler->peer (), // stream
                                                nullptr, // remote address
                                                nullptr, // timeout
-                                               1, // restart
+                                               true, // restart
                                                reset_new_handle  // reset new handler
                                                );
   if (result == 0)

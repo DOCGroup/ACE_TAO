@@ -90,16 +90,13 @@ Manager::init (int argc, ACE_TCHAR *argv[])
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 
@@ -173,12 +170,10 @@ int
 Manager::make_iors_register ()
 {
   // First  server
-  CORBA::Object_var object_primary =
-    this->orb_->string_to_object (first_ior);
+  CORBA::Object_var const object_primary = this->orb_->string_to_object (first_ior);
 
   //Second server
-  CORBA::Object_var object_secondary =
-    this->orb_->string_to_object (second_ior);
+  CORBA::Object_var const object_secondary = this->orb_->string_to_object (second_ior);
 
   if (third_ior == 0)
     {
@@ -186,8 +181,7 @@ Manager::make_iors_register ()
                   "Here is the culprit\n"));
     }
   // Third Server
-  CORBA::Object_var object_tertiary =
-    this->orb_->string_to_object (third_ior);
+  CORBA::Object_var const object_tertiary = this->orb_->string_to_object (third_ior);
 
   // Get an object reference for the ORBs IORManipultion object!
   CORBA::Object_ptr IORM =
@@ -206,8 +200,7 @@ Manager::make_iors_register ()
   iors [2] = CORBA::Object::_duplicate (this->new_manager_ior_.in ());
 
   // Create a merged set 1;
-  CORBA::Object_var merged_set1 =
-    iorm->merge_iors (iors);
+  CORBA::Object_var const merged_set1 = iorm->merge_iors (iors);
 
   if (object_secondary.in () == nullptr)
     {
@@ -228,11 +221,9 @@ Manager::make_iors_register ()
   iors_again [2] = CORBA::Object::_duplicate (this->new_manager_ior_.in ());
 
   // Create merged set 2
-  CORBA::Object_var merged_set2 =
-    iorm->merge_iors (iors_again);
+  CORBA::Object_var const merged_set2 = iorm->merge_iors (iors_again);
 
-  CORBA::String_var iorref1 =
-    this->orb_->object_to_string (merged_set1.in ());
+  CORBA::String_var const iorref1 = this->orb_->object_to_string (merged_set1.in ());
 
   if (ior_output_file != 0)
     {

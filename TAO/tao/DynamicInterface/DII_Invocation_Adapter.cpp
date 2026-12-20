@@ -59,7 +59,7 @@ namespace TAO
                       CORBA::NO_MEMORY ());
     for (unsigned long l=0; l<ex_count ;++l)
     {
-      CORBA::TypeCode_var xtc = this->exception_list_->item (l);
+      CORBA::TypeCode_var const xtc = this->exception_list_->item (l);
       this->ex_data_[l].id = xtc->id ();
       this->ex_data_[l].alloc = nullptr;
 #if TAO_HAS_INTERCEPTORS == 1

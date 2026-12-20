@@ -32,10 +32,9 @@ public:
       {
         try
           {
-            CORBA::Object_var tmp = this->orb_->string_to_object (this->ior_);
+            CORBA::Object_var const tmp = this->orb_->string_to_object (this->ior_);
 
-            Test::IORTable_Shutdown_Race_var target =
-              Test::IORTable_Shutdown_Race::_narrow (tmp.in ());
+            Test::IORTable_Shutdown_Race_var const target = Test::IORTable_Shutdown_Race::_narrow (tmp.in ());
             if (CORBA::is_nil (target.in ()))
               {
                 ACE_ERROR_RETURN ((LM_DEBUG,

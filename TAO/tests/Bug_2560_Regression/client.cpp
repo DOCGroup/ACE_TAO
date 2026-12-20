@@ -28,7 +28,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     for (int i = 2; i != argc; ++i) {
       try {
         // Get the stock object
-        Quoter::Stock_var stock = factory->get_stock (ACE_TEXT_ALWAYS_CHAR (argv[i]));
+        Quoter::Stock_var const stock = factory->get_stock (ACE_TEXT_ALWAYS_CHAR (argv[i]));
 
         // Get its name, put it on a _var so it is automatically
         // released!
@@ -37,7 +37,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Now get the price
         CORBA::Double const price = stock->price ();
 
-        Quoter::Stock::StockHistory_var history = stock->history();
+        Quoter::Stock::StockHistory_var const history = stock->history();
 
         cout << "The price of a stock in \"" << full_name.in () << "\" is $" << price << endl;
         cout << "  history: " << history[0] << " " << history[1] << " ... " << history[history->length()-1] << endl;

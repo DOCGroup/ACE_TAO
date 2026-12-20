@@ -618,11 +618,11 @@ ACEXML_Svcconf_Handler::get_dynamic_attrs (ACEXML_Attributes *alist)
             {
               if (ACE_OS::strcmp (alist->getValue (i), ACE_TEXT ("inactive")) == 0)
                 {
-                  info->active (0);
+                  info->active (false);
                 }
               else if (ACE_OS::strcmp (alist->getValue (i), ACE_TEXT ("active")) == 0)
                 {
-                  info->active (1);
+                  info->active (true);
                 }
               else
                 {

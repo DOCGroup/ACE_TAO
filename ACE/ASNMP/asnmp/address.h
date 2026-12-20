@@ -230,16 +230,16 @@ public:
   SmiUINT32 get_syntax() override;
 
   /// Is this an IPv4 loopback address (127.0.0.0/8)?
-  int is_loopback() const;
+  bool is_loopback() const;
 
   /// Is this an IPv4 multicast address (224.0.0.0/4)?
-  int is_multicast() const;
+  bool is_multicast() const;
 
   /// Is this the IPv4 limited broadcast address (255.255.255.255)?
-  int is_broadcast() const;
+  bool is_broadcast() const;
 
   /// Is this an RFC 1918 private address (10/8, 172.16/12, or 192.168/16)?
-  int is_private() const;
+  bool is_private() const;
 
   /// convert address into octet string format in network byte order
   void to_octet(OctetStr& octet) const override;

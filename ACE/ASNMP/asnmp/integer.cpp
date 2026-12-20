@@ -30,7 +30,7 @@ SnmpUInt32::SnmpUInt32 (unsigned long const i)
 {
   smival.value.uNumber = i;
   smival.syntax = sNMP_SYNTAX_UINT32;
-  valid_flag = 1;
+  valid_flag = true;
 }
 
 SnmpUInt32::SnmpUInt32 (SnmpUInt32 const &c)
@@ -38,7 +38,7 @@ SnmpUInt32::SnmpUInt32 (SnmpUInt32 const &c)
 {
   smival.value.uNumber = c.smival.value.uNumber;
   smival.syntax = sNMP_SYNTAX_UINT32;
-  valid_flag = 1;
+  valid_flag = true;
 }
 
 // destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
@@ -62,7 +62,7 @@ int SnmpUInt32::valid() const
 SnmpUInt32& SnmpUInt32::operator=( const unsigned long int i)
 {
   smival.value.uNumber = i;
-  valid_flag = 1;
+  valid_flag = true;
   return *this;
 }
 
@@ -74,7 +74,7 @@ SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = 0;               // will get set true if really valid
+  valid_flag = false;               // will get set true if really valid
   if (in_val.valid())
   {
     switch (in_val.get_syntax())
@@ -86,7 +86,7 @@ SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
       case sNMP_SYNTAX_INT32:           // implied cast int -> uint
           this->smival.value.uNumber =
               ((SnmpUInt32 &)in_val).smival.value.uNumber;
-          valid_flag = 1;
+          valid_flag = true;
           break;
     }
   }
@@ -125,7 +125,7 @@ SnmpInt32::SnmpInt32 (long const i)
 {
   smival.value.sNumber = i;
   smival.syntax = sNMP_SYNTAX_INT32;
-  valid_flag = 1;
+  valid_flag = true;
 }
 
 // constructor with value
@@ -134,7 +134,7 @@ SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
 {
   smival.value.sNumber = c.smival.value.sNumber;
   smival.syntax = sNMP_SYNTAX_INT32;
-  valid_flag = 1;
+  valid_flag = true;
 }
 
 SnmpInt32::~SnmpInt32()
@@ -157,7 +157,7 @@ int SnmpInt32::valid() const
 SnmpInt32 &SnmpInt32::operator= (long const i)
 {
   this->smival.value.sNumber = (unsigned long) i;
-  valid_flag = 1;
+  valid_flag = true;
   return *this;
 }
 
@@ -165,7 +165,7 @@ SnmpInt32 &SnmpInt32::operator= (long const i)
 SnmpInt32 &SnmpInt32::operator= (SnmpInt32 const &uli)
 {
   this->smival.value.sNumber = uli.smival.value.sNumber;
-  valid_flag = 1;
+  valid_flag = true;
   return *this;
 }
 
@@ -177,7 +177,7 @@ SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = 0;               // will get set true if really valid
+  valid_flag = false;               // will get set true if really valid
   if (in_val.valid())
   {
     switch (in_val.get_syntax())
@@ -189,7 +189,7 @@ SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
       case sNMP_SYNTAX_TIMETICKS:       // implied cast uint -> int
           this->smival.value.sNumber =
                 ((SnmpInt32 &)in_val).smival.value.sNumber;
-          valid_flag = 1;
+          valid_flag = true;
           break;
     }
   }

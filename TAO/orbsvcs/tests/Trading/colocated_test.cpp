@@ -11,14 +11,14 @@ int
 parse_args (int argc, ACE_TCHAR *argv[],
             CORBA::Boolean& verbose)
 {
-  verbose = 1;
+  verbose = true;
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("qh"));
   for (int opt; (opt = get_opts()) != -1;)
   {
     switch (opt)
     {
       case 'q':
-        verbose = 0;
+        verbose = false;
         break;
 
       case 'h':

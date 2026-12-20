@@ -16,17 +16,13 @@ char *
 test_i::
 create_and_activate_server () const
 {
-  PortableServer::Servant_var<test_i> impl (
-      new test_i (this->orb_.in ()));
+  PortableServer::Servant_var<test_i> const impl (new test_i (this->orb_.in ()));
 
-  CORBA::Object_var poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
-  PortableServer::POA_var root_poa =
-    PortableServer::POA::_narrow (poa_object.in ());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::ObjectId_var id =
-    root_poa->activate_object (impl.in ());
+  PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in ());
 
   CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

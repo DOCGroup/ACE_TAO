@@ -195,7 +195,7 @@ Mem_Map_Stream::grow_file_and_remap ()
 
   // Copy the next chunk of bytes from the socket into the temporary
   // file.
-  ACE_Time_Value tv (*OPTIONS::instance ()->timeout ());
+  ACE_Time_Value const tv (*OPTIONS::instance ()->timeout ());
 
   ssize_t const n = this->svc_handler_->peer ().recv_n (buf, sizeof buf, 0, std::addressof (tv));
   if (n == -1)

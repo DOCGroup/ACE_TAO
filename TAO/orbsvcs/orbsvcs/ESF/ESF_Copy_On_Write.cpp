@@ -153,7 +153,7 @@ TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE>::
     while (this->writing_flag != 0)
       this->cond.wait ();
 
-    this->writing_flag = 1;
+    this->writing_flag = true;
   }
 
   // Copy outside the mutex, because it may take a long time.
