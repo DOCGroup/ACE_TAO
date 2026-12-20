@@ -10,10 +10,6 @@ Server_i::Server_i ()
 {
 }
 
-Server_i::~Server_i ()
-{
-}
-
 // Parse the command-line arguments and set options.
 int
 Server_i::parse_args ()

@@ -17,9 +17,7 @@ Messenger_i::Messenger_i (unsigned int seconds_to_wait,
 }
 
 // Implementation skeleton destructor
-Messenger_i::~Messenger_i ()
-{
-}
+Messenger_i::~Messenger_i () = default;
 
 CORBA::Boolean Messenger_i::send_message (
   char const * user_name,

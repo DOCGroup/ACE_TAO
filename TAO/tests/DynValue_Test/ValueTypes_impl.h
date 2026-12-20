@@ -17,7 +17,7 @@ class BaseValue_impl : public virtual OBV_DynValue_Test::BaseValue,
                        public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  BaseValue_impl () {}
+  BaseValue_impl () = default;
   BaseValue_impl (CORBA::UShort us1, CORBA::UShort us2)
   : OBV_DynValue_Test::BaseValue (us1, us2) {}
   ~BaseValue_impl () override;
@@ -42,7 +42,7 @@ class NestedValue_impl : public virtual OBV_DynValue_Test::NestedValue,
                          public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  NestedValue_impl () {}
+  NestedValue_impl () = default;
   NestedValue_impl (CORBA::Short s1, CORBA::Short s2)
   : OBV_DynValue_Test::NestedValue (s1, s2) {}
   ~NestedValue_impl () override;
@@ -66,7 +66,7 @@ class NullValue_impl : public virtual OBV_DynValue_Test::NullValue,
                        public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  NullValue_impl () {}
+  NullValue_impl () = default;
   ~NullValue_impl () override;
   NullValue_impl (NullValue_impl const &) = delete;
   NullValue_impl (NullValue_impl &&) = delete;
@@ -88,7 +88,7 @@ class Trunc_impl : public virtual OBV_DynValue_Test::Trunc,
                    public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  Trunc_impl () {}
+  Trunc_impl () = default;
   Trunc_impl (
     CORBA::UShort us1,
     CORBA::UShort us2,

@@ -140,10 +140,7 @@ ACE_Asynch_Operation::get_proactor (ACE_Proactor *user_proactor,
   return user_proactor;
 }
 
-ACE_Asynch_Read_Stream::ACE_Asynch_Read_Stream ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Read_Stream::ACE_Asynch_Read_Stream () = default;
 
 ACE_Asynch_Read_Stream::~ACE_Asynch_Read_Stream ()
 {
@@ -256,10 +253,7 @@ ACE_Asynch_Read_Stream::Result::implementation () const
   return this->implementation_;
 }
 
-ACE_Asynch_Write_Stream::ACE_Asynch_Write_Stream ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Write_Stream::ACE_Asynch_Write_Stream () = default;
 
 ACE_Asynch_Write_Stream::~ACE_Asynch_Write_Stream ()
 {
@@ -372,10 +366,7 @@ ACE_Asynch_Write_Stream::Result::implementation () const
   return this->implementation_;
 }
 
-ACE_Asynch_Read_File::ACE_Asynch_Read_File ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Read_File::ACE_Asynch_Read_File () = default;
 
 ACE_Asynch_Read_File::~ACE_Asynch_Read_File ()
 {
@@ -478,10 +469,7 @@ ACE_Asynch_Read_File::Result::implementation () const
   return this->implementation_;
 }
 
-ACE_Asynch_Write_File::ACE_Asynch_Write_File ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Write_File::ACE_Asynch_Write_File () = default;
 
 ACE_Asynch_Write_File::~ACE_Asynch_Write_File ()
 {
@@ -584,10 +572,7 @@ ACE_Asynch_Write_File::Result::implementation () const
   return this->implementation_;
 }
 
-ACE_Asynch_Accept::ACE_Asynch_Accept ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Accept::ACE_Asynch_Accept () = default;
 
 ACE_Asynch_Accept::~ACE_Asynch_Accept ()
 {
@@ -689,10 +674,7 @@ ACE_Asynch_Accept::Result::implementation () const
   return this->implementation_;
 }
 
-ACE_Asynch_Connect::ACE_Asynch_Connect ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Connect::ACE_Asynch_Connect () = default;
 
 ACE_Asynch_Connect::~ACE_Asynch_Connect ()
 {
@@ -776,10 +758,7 @@ ACE_Asynch_Connect::Result::implementation () const
   return this->implementation_;
 }
 
-ACE_Asynch_Transmit_File::ACE_Asynch_Transmit_File ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Transmit_File::ACE_Asynch_Transmit_File () = default;
 
 ACE_Asynch_Transmit_File::~ACE_Asynch_Transmit_File ()
 {
@@ -1151,10 +1130,7 @@ ACE_Service_Handler::open (ACE_HANDLE,
 {
 }
 
-ACE_Asynch_Read_Dgram::ACE_Asynch_Read_Dgram ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Read_Dgram::ACE_Asynch_Read_Dgram () = default;
 
 ACE_Asynch_Read_Dgram::~ACE_Asynch_Read_Dgram ()
 {
@@ -1258,10 +1234,7 @@ ACE_Asynch_Read_Dgram::Result::implementation () const
   return this->implementation_;
 }
 
-ACE_Asynch_Write_Dgram::ACE_Asynch_Write_Dgram ()
-  : implementation_ (nullptr)
-{
-}
+ACE_Asynch_Write_Dgram::ACE_Asynch_Write_Dgram () = default;
 
 ACE_Asynch_Write_Dgram::~ACE_Asynch_Write_Dgram ()
 {

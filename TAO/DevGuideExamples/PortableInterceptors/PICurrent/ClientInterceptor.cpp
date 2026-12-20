@@ -19,10 +19,6 @@ ClientInterceptor (Messenger_var theMessenger,
   this->slot = theSlot;
 }
 
-ClientInterceptor::~ClientInterceptor ()
-{
-}
-
 char *
 ClientInterceptor::name ()
 {

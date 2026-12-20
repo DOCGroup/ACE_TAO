@@ -1,11 +1,6 @@
 #include "ftp.h"
 #include <memory>
 
-FTP_Client_Callback::FTP_Client_Callback ()
-  : count_ (0)
-{
-}
-
 int
 FTP_Client_Callback::handle_end_stream ()
 {

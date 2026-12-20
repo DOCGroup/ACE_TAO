@@ -7,9 +7,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<class PROXY>
-TAO_ESF_Proxy_Collection<PROXY>::~TAO_ESF_Proxy_Collection ()
-{
-}
+TAO_ESF_Proxy_Collection<PROXY>::~TAO_ESF_Proxy_Collection () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

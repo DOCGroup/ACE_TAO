@@ -21,7 +21,7 @@ class PP_Test_i : public POA_Pluggable_Test
 {
 public:
   PP_Test_i (CORBA::ORB_ptr orb);
-  ~PP_Test_i ();
+  ~PP_Test_i () = default;
   PP_Test_i (PP_Test_i const &) = delete;
   PP_Test_i (PP_Test_i &&) = delete;
   PP_Test_i &operator= (PP_Test_i const &) = delete;

@@ -18,9 +18,7 @@ Server<Servant>::Server ()
 }
 
 template <class Servant>
-Server<Servant>::~Server ()
-{
-}
+Server<Servant>::~Server () = default;
 
 // Parses command-line arguments and sets the options.
 template <class Servant> int

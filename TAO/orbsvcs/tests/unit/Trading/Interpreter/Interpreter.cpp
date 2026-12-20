@@ -61,9 +61,7 @@ Literal_Visitor<T>::Literal_Visitor (Literal_Interpreter<T>* interp)
 }
 
 template<class T>
-Literal_Visitor<T>::~Literal_Visitor ()
-{
-}
+Literal_Visitor<T>::~Literal_Visitor () = default;
 
 template<class T> int
 Literal_Visitor<T>::visit_constraint (TAO_Unary_Constraint *c)
@@ -100,14 +98,10 @@ private:
 };
 
 template<class T>
-Literal_Interpreter<T>::Literal_Interpreter ()
-{
-}
+Literal_Interpreter<T>::Literal_Interpreter () = default;
 
 template<class T>
-Literal_Interpreter<T>::~Literal_Interpreter ()
-{
-}
+Literal_Interpreter<T>::~Literal_Interpreter () = default;
 
 template<class T> bool
 Literal_Interpreter<T>::test (char const *str, T expected)

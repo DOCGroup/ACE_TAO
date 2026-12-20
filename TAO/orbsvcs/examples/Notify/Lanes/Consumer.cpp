@@ -6,10 +6,6 @@ TAO_Notify_Lanes_Consumer::TAO_Notify_Lanes_Consumer (TAO_Notify_ORB_Objects& or
 {
 }
 
-TAO_Notify_Lanes_Consumer::~TAO_Notify_Lanes_Consumer ()
-{
-}
-
 void
 TAO_Notify_Lanes_Consumer::init (PortableServer::POA_var& poa, CosNotifyChannelAdmin::ConsumerAdmin_var& admin, ACE_CString& event_type)
 {

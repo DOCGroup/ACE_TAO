@@ -20,7 +20,7 @@ protected:
   ACE_SOCK_Acceptor acceptor_;
 
 protected:
-  ~Logging_Acceptor () override {}; // No-op destructor.
+  ~Logging_Acceptor () override = default;; // No-op destructor.
 
 public:
   using PEER_ADDR = ACE_INET_Addr;

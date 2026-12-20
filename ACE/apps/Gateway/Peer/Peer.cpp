@@ -722,10 +722,7 @@ Peer_Acceptor::start (u_short port)
   return 0;
 }
 
-Peer_Acceptor::Peer_Acceptor ()
-  : peer_handler_ (0)
-{
-}
+Peer_Acceptor::Peer_Acceptor () = default;
 
 int
 Peer_Acceptor::close ()

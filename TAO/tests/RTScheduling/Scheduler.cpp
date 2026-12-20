@@ -12,10 +12,6 @@ TAO_Scheduler::TAO_Scheduler (CORBA::ORB_ptr orb)
   current_ = RTScheduling::Current::_narrow (current_obj.in ());
 }
 
-TAO_Scheduler::~TAO_Scheduler ()
-{
-}
-
 CORBA::PolicyList*
 TAO_Scheduler::scheduling_policies ()
 {

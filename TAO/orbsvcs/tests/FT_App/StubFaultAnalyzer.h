@@ -34,7 +34,7 @@ public:
   /**
    * destructor.
    */
-  ~StubFaultAnalyzer ();
+  ~StubFaultAnalyzer () = default;
   StubFaultAnalyzer (StubFaultAnalyzer const &) = delete;
   StubFaultAnalyzer &operator= (StubFaultAnalyzer const &) = delete;
   StubFaultAnalyzer (StubFaultAnalyzer &&) = delete;

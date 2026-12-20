@@ -17,7 +17,7 @@ public:
               Foo_ptr foo,
               Callback_ptr callback,
               bool         collocated = false);
-  ~ClientTask() override;
+  ~ClientTask() override = default;
   ClientTask (ClientTask const &) = delete;
   ClientTask (ClientTask &&) = delete;
   ClientTask &operator= (ClientTask const &) = delete;

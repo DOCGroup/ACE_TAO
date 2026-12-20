@@ -22,7 +22,7 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class ECT_Driver
 {
 public:
-  virtual ~ECT_Driver ();
+  virtual ~ECT_Driver () = default;
 
   virtual void shutdown_consumer (void* consumer_cookie) = 0;
   // Callback method for consumers, each consumer will call this

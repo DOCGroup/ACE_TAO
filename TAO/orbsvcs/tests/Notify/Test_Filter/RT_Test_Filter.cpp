@@ -6,15 +6,9 @@
 #include "tao/RTCORBA/Thread_Pool.h"
 #include "tao/PortableServer/Root_POA.h"
 
-TAO_Notify_Tests_RT_Test_Filter::TAO_Notify_Tests_RT_Test_Filter ()
-  : expected_pool_id_ (0)
-    , expected_lane_id_ (0)
-{
-}
+TAO_Notify_Tests_RT_Test_Filter::TAO_Notify_Tests_RT_Test_Filter () = default;
 
-TAO_Notify_Tests_RT_Test_Filter::~TAO_Notify_Tests_RT_Test_Filter ()
-{
-}
+TAO_Notify_Tests_RT_Test_Filter::~TAO_Notify_Tests_RT_Test_Filter () = default;
 
 char*
 TAO_Notify_Tests_RT_Test_Filter::constraint_grammar ()

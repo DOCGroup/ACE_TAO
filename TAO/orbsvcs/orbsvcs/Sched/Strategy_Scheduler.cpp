@@ -29,9 +29,7 @@ ACE_Strategy_Scheduler::ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy
 {
 }
 
-ACE_Strategy_Scheduler::~ACE_Strategy_Scheduler ()
-{
-}
+ACE_Strategy_Scheduler::~ACE_Strategy_Scheduler () = default;
 
 /// Sets up the schedule in the order generated
 /// by the strategy's comparison operators.
@@ -583,9 +581,7 @@ ACE_Scheduler_Strategy::ACE_Scheduler_Strategy (
 {
 }
 
-ACE_Scheduler_Strategy::~ACE_Scheduler_Strategy ()
-{
-}
+ACE_Scheduler_Strategy::~ACE_Scheduler_Strategy () = default;
 
 /// Compares two dispatch entries using the specific priority, dynamic
 /// subpriority, and static subpriority method definitions provided by
@@ -732,9 +728,7 @@ ACE_MUF_Scheduler_Strategy::ACE_MUF_Scheduler_Strategy (
 {
 }
 
-ACE_MUF_Scheduler_Strategy::~ACE_MUF_Scheduler_Strategy ()
-{
-}
+ACE_MUF_Scheduler_Strategy::~ACE_MUF_Scheduler_Strategy () = default;
 
 /// Returns a dynamic subpriority value for the given entry and the
 /// current time: if the operation has non-negative laxity, then the
@@ -882,9 +876,7 @@ ACE_RMS_Scheduler_Strategy::ACE_RMS_Scheduler_Strategy (
 {
 }
 
-ACE_RMS_Scheduler_Strategy::~ACE_RMS_Scheduler_Strategy ()
-{
-}
+ACE_RMS_Scheduler_Strategy::~ACE_RMS_Scheduler_Strategy () = default;
 
 /// All entries have the same dynamic subpriority value.
 
@@ -988,9 +980,7 @@ ACE_MLF_Scheduler_Strategy::ACE_MLF_Scheduler_Strategy (
 {
 }
 
-ACE_MLF_Scheduler_Strategy::~ACE_MLF_Scheduler_Strategy ()
-{
-}
+ACE_MLF_Scheduler_Strategy::~ACE_MLF_Scheduler_Strategy () = default;
 
 /// Returns a dynamic subpriority value for the given entry and the
 /// current time relative to its arrival.
@@ -1111,9 +1101,7 @@ ACE_EDF_Scheduler_Strategy::ACE_EDF_Scheduler_Strategy (
 {
 }
 
-ACE_EDF_Scheduler_Strategy::~ACE_EDF_Scheduler_Strategy ()
-{
-}
+ACE_EDF_Scheduler_Strategy::~ACE_EDF_Scheduler_Strategy () = default;
 
 /// Returns a dynamic subpriority value for the given entry and the
 /// current time relative to its arrival.
@@ -1245,9 +1233,7 @@ ACE_Criticality_Scheduler_Strategy::ACE_Criticality_Scheduler_Strategy (
 {
 }
 
-ACE_Criticality_Scheduler_Strategy::~ACE_Criticality_Scheduler_Strategy ()
-{
-}
+ACE_Criticality_Scheduler_Strategy::~ACE_Criticality_Scheduler_Strategy () = default;
 
 /// All entries have the same dynamic subpriority value.
 

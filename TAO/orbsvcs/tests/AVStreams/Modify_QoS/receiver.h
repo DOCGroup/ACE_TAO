@@ -57,7 +57,7 @@ private:
 class Receiver
 {
 public:
-  Receiver ();
+  Receiver () = default;
   ~Receiver ();
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;

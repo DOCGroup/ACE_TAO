@@ -11,10 +11,6 @@ TAO_Notify_Lanes_Supplier::TAO_Notify_Lanes_Supplier  (TAO_Notify_ORB_Objects& o
 {
 }
 
-TAO_Notify_Lanes_Supplier::~TAO_Notify_Lanes_Supplier ()
-{
-}
-
 void
 TAO_Notify_Lanes_Supplier::init (CosNotifyChannelAdmin::SupplierAdmin_var& admin, int expected_consumer_count)
 {

@@ -1,9 +1,5 @@
 #include "Crashed_Callback.h"
 
-Crashed_Callback::Crashed_Callback ()
-{
-}
-
 CORBA::Boolean
 Crashed_Callback::are_you_there ()
 {

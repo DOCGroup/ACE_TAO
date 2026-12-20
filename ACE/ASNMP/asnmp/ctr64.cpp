@@ -56,9 +56,7 @@ Counter64::Counter64 (Counter64 const &ctr64)
 }
 
 //------------------[ destructor ]---------------------------------
-Counter64::~Counter64()
-{
-}
+Counter64::~Counter64() = default;
 
 /// Return the high part.
 unsigned long Counter64::high() const

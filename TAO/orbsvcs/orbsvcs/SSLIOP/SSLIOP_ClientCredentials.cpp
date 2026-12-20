@@ -12,9 +12,7 @@ TAO::SSLIOP::ClientCredentials::ClientCredentials (
 {
 }
 
-TAO::SSLIOP::ClientCredentials::~ClientCredentials ()
-{
-}
+TAO::SSLIOP::ClientCredentials::~ClientCredentials () = default;
 
 SecurityLevel3::CredentialsType
 TAO::SSLIOP::ClientCredentials::creds_type ()

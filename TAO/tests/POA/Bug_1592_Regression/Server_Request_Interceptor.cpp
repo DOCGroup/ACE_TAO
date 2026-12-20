@@ -6,13 +6,7 @@ CORBA::Boolean receive_request_called = 0;
 CORBA::Boolean ending_interception_point_called = 0;
 
 
-Server_Request_Interceptor::Server_Request_Interceptor ()
-{
-}
-
-Server_Request_Interceptor::~Server_Request_Interceptor ()
-{
-}
+Server_Request_Interceptor::Server_Request_Interceptor () = default;
 
 char *
 Server_Request_Interceptor::name ()

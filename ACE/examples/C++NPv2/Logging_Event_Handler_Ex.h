@@ -34,7 +34,7 @@ public:
       time_of_last_log_record_ (0),
       max_client_timeout_ (max_client_timeout) {}
 
-  ~Logging_Event_Handler_Ex () override {}
+  ~Logging_Event_Handler_Ex () override = default;
 
   int open () override; // Activate the event handler.
 
