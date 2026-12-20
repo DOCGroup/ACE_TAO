@@ -77,7 +77,7 @@ namespace Test
     void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
     void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
-    //@}
+    /// @}
 
   protected:
     /// The number of requests intercepted by this interceptor.

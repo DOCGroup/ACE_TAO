@@ -25,7 +25,6 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // TAO_AV_Transport_Item
-//------------------------------------------------------------
 TAO_AV_Transport_Item::TAO_AV_Transport_Item (ACE_CString const &name)
   : name_ (name)
   , factory_ (nullptr)
@@ -33,7 +32,6 @@ TAO_AV_Transport_Item::TAO_AV_Transport_Item (ACE_CString const &name)
 }
 
 // TAO_AV_Transport_Item
-//------------------------------------------------------------
 TAO_AV_Flow_Protocol_Item::TAO_AV_Flow_Protocol_Item (ACE_CString const &name)
   : name_ (name)
   , factory_ (nullptr)

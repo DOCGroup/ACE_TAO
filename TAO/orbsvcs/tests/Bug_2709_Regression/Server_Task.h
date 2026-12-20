@@ -2,9 +2,7 @@
 #include "ace/Manual_Event.h"
 #include "tao/ORB.h"
 
-//////////////////////////////////////////////////////////////////////////
-
-// This task should be run to start Test object implementation
+/// Task that starts the Test object implementation.
 class Server_Task : public ACE_Task_Base
 {
 public:
