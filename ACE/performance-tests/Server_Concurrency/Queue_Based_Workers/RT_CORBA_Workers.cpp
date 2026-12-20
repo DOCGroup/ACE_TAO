@@ -161,8 +161,7 @@ Worker_Task::svc ()
         }
 
       // Get the flag in the message blok
-      ACE_Message_Block::Message_Flags flag =
-        mb->self_flags ();
+      ACE_Message_Block::Message_Flags const flag = mb->self_flags ();
 
       // The stop flag
       int stop_flag = 0;

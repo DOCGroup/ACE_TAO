@@ -65,11 +65,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Set the tcp protocol properties
-      RTCORBA::TCPProtocolProperties_var tcp_properties =
+      RTCORBA::TCPProtocolProperties_var const tcp_properties =
         rt_orb->create_tcp_protocol_properties (ACE_DEFAULT_MAX_SOCKET_BUFSIZ,
                                                 ACE_DEFAULT_MAX_SOCKET_BUFSIZ,
                                                 1, 0, 1, 0);
@@ -88,8 +87,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         rt_orb->create_client_protocol_policy (protocols);
       object = orb->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
       policy_manager->set_policy_overrides (policy_list,
                                             CORBA::SET_OVERRIDE);

@@ -30,17 +30,13 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       this->orb_ =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = this->orb_->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
 
-      CORBA::Object_var naming_obj =
-      this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
@@ -55,8 +51,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       name.length (1);
       name[0].id = CORBA::string_dup (EVENT_TLS_LOG_FACTORY_NAME);
 
-      CORBA::Object_var obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
       this->event_log_factory_ =
         DsEventLogAdmin::EventLogFactory::_narrow (obj.in ());
@@ -70,11 +65,11 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       DsLogAdmin::LogFullActionType const logfullaction = DsLogAdmin::halt;
       DsLogAdmin::CapacityAlarmThresholdList threshold {};
-      CORBA::ULongLong max_size {}; // 0 means "infinite"
+      CORBA::ULongLong const max_size {}; // 0 means "infinite"
 
       DsLogAdmin::LogId logid = 0;
 
-      DsEventLogAdmin::EventLog_var event_log =
+      DsEventLogAdmin::EventLog_var const event_log =
       // DsLogAdmin::Log_var event_log =
         this->event_log_factory_->create (logfullaction,
                                           max_size,
@@ -85,14 +80,12 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "Create returned logid = %d\n",logid));
 
-      CosEventChannelAdmin::SupplierAdmin_var supplier_admin =
-        event_log->for_suppliers ();
+      CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_log->for_suppliers ();
 
       this->consumer_ =
         supplier_admin->obtain_push_consumer ();
 
-      CosEventComm::PushSupplier_var supplier =
-        this->_this ();
+      CosEventComm::PushSupplier_var const supplier = this->_this ();
 
       this->consumer_->connect_push_supplier (supplier.in ());
 
@@ -155,8 +148,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       event_log->destroy ();
 
       // Deactivate this object...
-      PortableServer::ObjectId_var id =
-        poa->servant_to_id (this);
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
       poa->deactivate_object (id.in ());
 

@@ -82,7 +82,7 @@ ACE_Time_Value::set (double d)
     }
   else
     {
-      time_t l = static_cast<time_t> (d);
+      time_t const l = static_cast<time_t> (d);
       this->tv_.tv_sec = l;
       this->tv_.tv_usec = static_cast<suseconds_t> ((d - static_cast<double> (l)) * ACE_ONE_SECOND_IN_USECS + (d < 0 ? -0.5 : 0.5));
     }

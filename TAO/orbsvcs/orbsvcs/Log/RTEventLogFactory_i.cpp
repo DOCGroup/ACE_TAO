@@ -32,8 +32,7 @@ TAO_RTEventLogFactory_i::init (CORBA::ORB_ptr orb,
   TAO_LogMgr_i::init (orb, poa);
 
 
-  PortableServer::POA_var defPOA =
-    this->_default_POA ();
+  PortableServer::POA_var const defPOA = this->_default_POA ();
 
   TAO_EC_Event_Channel_Attributes const attr (defPOA.in (), defPOA.in ());
 
@@ -50,8 +49,7 @@ TAO_RTEventLogFactory_i::init (CORBA::ORB_ptr orb,
 
   ec.release ();
 
-  CORBA::Object_var objec =
-    poa_->id_to_reference (oidec.in ());
+  CORBA::Object_var const objec = poa_->id_to_reference (oidec.in ());
 
   this->event_channel_ = RtecEventChannelAdmin::EventChannel::_narrow (objec.in ());
 
@@ -68,11 +66,9 @@ TAO_RTEventLogFactory_i::activate ()
 {
   RTEventLogAdmin::EventLogFactory_var v_return;
 
-  PortableServer::ObjectId_var oid =
-    this->factory_poa_->activate_object (this);
+  PortableServer::ObjectId_var const oid = this->factory_poa_->activate_object (this);
 
-  CORBA::Object_var obj =
-    this->factory_poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->factory_poa_->id_to_reference (oid.in ());
 
   // narrow and store the result..
   this->log_mgr_ =
@@ -101,8 +97,7 @@ TAO_RTEventLogFactory_i::create (
   DsLogAdmin::Log_var log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var log =
-    this->create_log_object (id);
+  DsLogAdmin::Log_var const log = this->create_log_object (id);
 #endif
 
   // narrow to EventLog

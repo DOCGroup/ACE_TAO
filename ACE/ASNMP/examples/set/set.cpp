@@ -185,7 +185,7 @@ set::set(int argc, char *argv[]): valid_(0)
 
   // if user didn't set anything use defaults
   if (pdu_.get_vb_count() == 0) {
-   Oid def_oid("1.3.6.1.2.1.1.4.0");      // defualt is sysName
+   Oid const def_oid("1.3.6.1.2.1.1.4.0");      // defualt is sysName
    OctetStr def_value("sysName.0 updated by ASNMP set command");
    vb.set_oid(def_oid);
    vb.set_value(def_value);

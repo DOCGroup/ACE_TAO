@@ -49,8 +49,7 @@ DllOrb::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-    CORBA::Object_var v_poa =
-      mv_orb_->resolve_initial_references ("RootPOA");
+    CORBA::Object_var const v_poa = mv_orb_->resolve_initial_references ("RootPOA");
 
     mv_rootPOA_ = PortableServer::POA::_narrow (v_poa.in ());
     if (CORBA::is_nil (mv_rootPOA_.in ()))

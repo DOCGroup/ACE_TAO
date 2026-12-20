@@ -39,8 +39,7 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
       this->orb_ =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -49,11 +48,9 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (this->parse_args (argc, argv))
       {
@@ -421,7 +418,7 @@ ECM_Driver::parse_config_file ()
                              "problem reading federation port number\n"), -1);
         }
 
-      CORBA::UShort mcast_port = static_cast<CORBA::UShort> (port);
+      CORBA::UShort const mcast_port = static_cast<CORBA::UShort> (port);
 
       int ns, nc;
       if (this->skip_blanks (cfg, "reading supplier count"))

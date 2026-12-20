@@ -44,8 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       char CLIENT[] = "client"; // Copy const into non-const storage.
       char *argv1[] = { CLIENT, nullptr };
 
-      CORBA::ORB_var orb1 =
-      CORBA::ORB_init (one, argv1, "orb1");
+      CORBA::ORB_var const orb1 = CORBA::ORB_init (one, argv1, "orb1");
 
       int three = 3;
       char OPTION[] = "-ORBFTSendFullGroupTC"; // Copy const into non-const storage.

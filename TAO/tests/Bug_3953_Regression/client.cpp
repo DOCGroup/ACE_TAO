@@ -119,7 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
   int result {};
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       result = parse_args (argc, argv);
       if (result != 0)
@@ -129,11 +129,9 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
       CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -145,8 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
       client_i client_servant (quiet,
                                server.in ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (client_servant));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (client_servant));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 

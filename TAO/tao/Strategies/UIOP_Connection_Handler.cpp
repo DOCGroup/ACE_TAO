@@ -189,7 +189,7 @@ TAO_UIOP_Connection_Handler::handle_timeout (ACE_Time_Value const &,
   // will delete this. At that point this->reset_state() is in no
   // man's territory and that causes SEGV on some platforms (Windows!)
 
-  TAO_Auto_Reference<TAO_UIOP_Connection_Handler> safeguard (*this);
+  TAO_Auto_Reference<TAO_UIOP_Connection_Handler> const safeguard (*this);
 
   // NOTE: Perhaps not the best solution, as it feels like the upper
   // layers should be responsible for this?

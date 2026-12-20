@@ -178,7 +178,7 @@ Test_Recursive_Struct::deep_init (Param_Test::Recursive_Struct &rs,
   else
     {
       // Generate a sequence length.
-      CORBA::ULong len = (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
+      CORBA::ULong const len = (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
 
       rs.children.length (len);
 

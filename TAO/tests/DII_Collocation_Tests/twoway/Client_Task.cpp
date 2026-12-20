@@ -30,8 +30,7 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var obj =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const obj = this->corb_->string_to_object (input_);
 
       if (CORBA::is_nil (obj.in ()))
       {
@@ -41,8 +40,7 @@ Client_Task::svc ()
           1);
       }
 
-      CORBA::Object_var simple_test_obj =
-        this->corb_->string_to_object (simple_test_input_);
+      CORBA::Object_var const simple_test_obj = this->corb_->string_to_object (simple_test_input_);
 
       if (CORBA::is_nil (simple_test_obj.in ()))
       {
@@ -52,9 +50,9 @@ Client_Task::svc ()
           1);
       }
 
-      Test::Simple_Test_var simple_test
+      Test::Simple_Test_var const simple_test
         = Test::Simple_Test::_narrow (simple_test_obj.in ());
-      CORBA::Long l = 200;
+      CORBA::Long const l = 200;
       CORBA::Request_var req (obj->_request ("test_basic_arg"));
       req->add_in_arg ("basic") <<= TEST_BASIC_VALUE;
       req->add_out_arg ("x") <<= l;

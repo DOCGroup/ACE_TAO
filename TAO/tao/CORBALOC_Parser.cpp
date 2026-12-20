@@ -201,7 +201,7 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
   } // end of while
 
   // At this point, ior points at the start of the object key
-  ACE_CString obj_key (*ior ? ior : (const char *)"NameService");
+  ACE_CString const obj_key (*ior ? ior : (const char *)"NameService");
 
   // now take the collection of endpoints along with the decoded key and
   // mix them together to get the mprofile.

@@ -61,16 +61,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "Initialize ORB instances...\n"));
 
-      CORBA::ORB_var orb1 =
-        CORBA::ORB_init (orb1_argc, orb1_argv.argv (), "AAA");
+      CORBA::ORB_var const orb1 = CORBA::ORB_init (orb1_argc, orb1_argv.argv (), "AAA");
 
-      CORBA::ORB_var orb2 =
-        CORBA::ORB_init (orb2_argc, orb2_argv.argv (), "BBB");
+      CORBA::ORB_var const orb2 = CORBA::ORB_init (orb2_argc, orb2_argv.argv (), "BBB");
 
       ACE_DEBUG ((LM_DEBUG,
                   "After ORB_init...\n"));
 
-      TAO_Resource_Factory *trf1 = orb1->orb_core ()->resource_factory ();
+      TAO_Resource_Factory * const trf1 = orb1->orb_core ()->resource_factory ();
 
       if (trf1 == nullptr)
         {
@@ -80,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      TAO_Resource_Factory *trf2 = orb2->orb_core ()->resource_factory ();
+      TAO_Resource_Factory * const trf2 = orb2->orb_core ()->resource_factory ();
 
       if (trf2 == nullptr)
         {

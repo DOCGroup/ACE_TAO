@@ -295,11 +295,7 @@ public:
     mblk->reset ();
     timestamp[19] = '\0'; // NUL-terminate after the time.
     timestamp[24] = '\0'; // NUL-terminate after the date.
-    size_t fmt_len (ACE_OS::sprintf (mblk->wr_ptr (),
-                                     "%s.%03d %s",
-                                     timestamp + 4,
-                                     usecs / 1000,
-                                     timestamp + 20));
+    size_t const fmt_len (ACE_OS::sprintf (mblk->wr_ptr (), "%s.%03d %s", timestamp + 4, usecs / 1000, timestamp + 20));
     mblk->wr_ptr (fmt_len);
   }
 

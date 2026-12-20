@@ -76,19 +76,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
           return 1;
       // Obtain the RootPOA.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       ACE_OS::strcpy (str, "PortableServer::POA::_narrow");
 
       // Get the POA_var object from Object_var.
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       ACE_OS::strcpy (str, "PortableServer::POA::the_POAManager");
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Policies for the firstPOA to be created.
       CORBA::PolicyList policies (2);
@@ -107,10 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::strcpy (str, "PortableServer::POA::create_POA");
       // Create the firstPOA under the RootPOA.
       ACE_CString name = "firstPOA";
-      PortableServer::POA_var first_poa =
-        root_poa->create_POA (name.c_str (),
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const first_poa = root_poa->create_POA (name.c_str (), poa_manager.in (), policies);
 
       ACE_OS::strcpy (str,"PortableServer::POA::create_POA");
 
@@ -170,19 +164,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_OS::strcpy (str, "CORBA::ORB::object_to_string");
       // Stringyfy all the object references and print them out.
-      CORBA::String_var first_ior =
-        orb->object_to_string (a.in ());
+      CORBA::String_var const first_ior = orb->object_to_string (a.in ());
 
       // Stringyfy all the object references and print them out.
-      CORBA::String_var second_ior =
-        orb->object_to_string (b.in ());
+      CORBA::String_var const second_ior = orb->object_to_string (b.in ());
 
-      CORBA::String_var third_ior =
-        orb->object_to_string (c.in ());
+      CORBA::String_var const third_ior = orb->object_to_string (c.in ());
 
       // Stringyfy all the object references and print them out.
-      CORBA::String_var forth_ior =
-        orb->object_to_string (a_tie.in ());
+      CORBA::String_var const forth_ior = orb->object_to_string (a_tie.in ());
 
       FILE *output_file_1 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_1), "w");
       FILE *output_file_2 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_2), "w");
@@ -222,12 +212,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Stringyfy all the object references and print them out.
-      CORBA::String_var fifth_ior =
-        orb->object_to_string (b_tie.in ());
+      CORBA::String_var const fifth_ior = orb->object_to_string (b_tie.in ());
 
       // Stringyfy all the object references and print them out.
-      CORBA::String_var sixth_ior =
-        orb->object_to_string (c_tie.in ());
+      CORBA::String_var const sixth_ior = orb->object_to_string (c_tie.in ());
 
       FILE *output_file_5 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_5), "w");
       FILE *output_file_6 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_6), "w");

@@ -56,8 +56,7 @@ TAO_UIPMC_Mcast_Transport::cleanup_packets (bool expired_only)
           this->orb_core_->configuration(),
           ACE_TEXT ("MIOP_Resource_Factory"));
 
-      TAO_PG::Fragments_Cleanup_Strategy *cleanup_strategy =
-        factory->fragments_cleanup_strategy ();
+      TAO_PG::Fragments_Cleanup_Strategy * const cleanup_strategy = factory->fragments_cleanup_strategy ();
 
       cleanup_strategy->cleanup (this->incomplete_);
     }

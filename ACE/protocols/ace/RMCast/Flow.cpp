@@ -93,7 +93,7 @@ namespace ACE_RMCast
   {
     if (NAK const* nak = static_cast<NAK const*> (m->find (NAK::id)))
     {
-      Address to (static_cast<To const*> (m->find (To::id))->address ());
+      Address const to (static_cast<To const*> (m->find (To::id))->address ());
 
       if (nak->address () == to)
       {

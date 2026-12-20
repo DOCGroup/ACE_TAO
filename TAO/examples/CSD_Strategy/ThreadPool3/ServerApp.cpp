@@ -26,7 +26,7 @@ ServerApp::~ServerApp()
 int
 ServerApp::run (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   // Parse the command-line args for this application.
   // * Raises -1 if problems are encountered.
@@ -49,7 +49,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var root_poa
+  PortableServer::POA_var const root_poa
     = PortableServer::POA::_narrow(obj.in());
 
   if (CORBA::is_nil (root_poa.in ()))
@@ -59,14 +59,14 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POAManager_var poa_manager
+  PortableServer::POAManager_var const poa_manager
     = root_poa->the_POAManager();
 
   // Create the child POA.
   CORBA::PolicyList policies(0);
   policies.length(0);
 
-  PortableServer::POA_var child_poa
+  PortableServer::POA_var const child_poa
     = root_poa->create_POA("ChildPoa",
                            poa_manager.in (),
                            policies);
@@ -80,8 +80,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> csd_tp_strategy =
-                                                 new TAO::CSD::TP_Strategy();
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy = new TAO::CSD::TP_Strategy();
 
   // Tell the strategy to apply itself to the child poa.
   if (csd_tp_strategy->apply_to(child_poa.in()) == false)
@@ -96,10 +95,10 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   // local smart pointer variable to deal with releasing the reference
   // to the servant object when the smart pointer object falls out of scope.
-  PortableServer::ServantBase_var owner_transfer(servant);
+  PortableServer::ServantBase_var const owner_transfer(servant);
 
   // Activate the servant using the Child POA.
-  PortableServer::ObjectId_var oid
+  PortableServer::ObjectId_var const oid
     = child_poa->activate_object(servant);
 
   // Obtain the object reference.
@@ -113,7 +112,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
     }
 
   // Stringify the object reference
-  CORBA::String_var ior
+  CORBA::String_var const ior
     = orb->object_to_string(obj.in());
 
   // Write the stringified object reference to the ior file.

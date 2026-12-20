@@ -37,8 +37,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         return 1;
@@ -99,8 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
         try {
-          CORBA::String_var the_string =
-            basic->get_string ();
+          CORBA::String_var const the_string = basic->get_string ();
 
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) - Client request handled ")

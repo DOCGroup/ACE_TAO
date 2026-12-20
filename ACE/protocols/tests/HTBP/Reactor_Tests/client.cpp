@@ -169,7 +169,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT("Got: \"%s\"\n"),
                   buffer));
     }
-  ACE::HTBP::Channel *ch = session.outbound();
+  ACE::HTBP::Channel * const ch = session.outbound();
   if (ch == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

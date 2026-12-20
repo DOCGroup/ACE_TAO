@@ -142,7 +142,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
       for (u_int i = 0; i < factories_ptr->length (); i++)
       {
         // Get the first object reference to a factory.
-        CORBA::Object_ptr generic_FactoryObj_ptr = (*factories_ptr)[i];
+        CORBA::Object_ptr const generic_FactoryObj_ptr = (*factories_ptr)[i];
 
         // Narrow it to a Quoter Factory.
         exception_message = "While narrowing.\n";

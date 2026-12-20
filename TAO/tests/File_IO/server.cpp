@@ -83,15 +83,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Obtain the RootPOA.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       // Narrow the object reference to a POA reference
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies (5);
       policies.length (5);
@@ -117,10 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
       ACE_CString name = "firstPOA";
-      PortableServer::POA_var first_poa =
-        root_poa->create_POA (name.c_str (),
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const first_poa = root_poa->create_POA (name.c_str (), poa_manager.in (), policies);
 
       for (CORBA::ULong i = 0;
            i < policies.length ();
@@ -133,18 +127,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create a File System Implementation object in first_poa
       FileImpl::System file_system_impl (first_poa.in ());
 
-      PortableServer::ObjectId_var file_system_oid =
-        PortableServer::string_to_ObjectId ("FileSystem");
+      PortableServer::ObjectId_var const file_system_oid = PortableServer::string_to_ObjectId ("FileSystem");
 
       first_poa->activate_object_with_id (file_system_oid.in (),
                                           &file_system_impl);
 
-      CORBA::Object_var file_system =
-        first_poa->id_to_reference (file_system_oid.in ());
+      CORBA::Object_var const file_system = first_poa->id_to_reference (file_system_oid.in ());
 
       // Get the IOR for the "FileSystem" object
-      CORBA::String_var file_system_ior =
-        orb->object_to_string (file_system.in ());
+      CORBA::String_var const file_system_ior = orb->object_to_string (file_system.in ());
 
       ACE_DEBUG ((LM_DEBUG,"%C\n",
                   file_system_ior.in ()));

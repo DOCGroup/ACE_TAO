@@ -8,7 +8,7 @@ const char* IOR = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
 
 int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
   try {
-    CORBA::ORB_var orb = CORBA::ORB_init(ac, av);
+    CORBA::ORB_var const orb = CORBA::ORB_init(ac, av);
 
     NodeFactory::register_new_factory(* orb.in());
     BoxedValueFactory::register_new_factory(* orb.in());
@@ -16,7 +16,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     TValueFactory::register_new_factory(* orb.in());
     ConfigValueFactory::register_new_factory(* orb.in());
 
-    CORBA::Object_var obj = orb->string_to_object(server_ior);
+    CORBA::Object_var const obj = orb->string_to_object(server_ior);
     ValueServer_var const tst = ValueServer::_narrow(obj.in());
     ACE_ASSERT(! CORBA::is_nil(tst.in()));
 

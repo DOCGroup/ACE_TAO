@@ -92,8 +92,7 @@ int
 Input_Task::add_timer (void *argument)
 {
   u_long useconds = *reinterpret_cast<int *> (argument);
-  ACE_Time_Value interval (useconds / usecs_,
-                           useconds % usecs_);
+  ACE_Time_Value const interval (useconds / usecs_, useconds % usecs_);
   ACE_Time_Value const expire_at = ACE_OS::gettimeofday () + interval;
 
   Handler *h;

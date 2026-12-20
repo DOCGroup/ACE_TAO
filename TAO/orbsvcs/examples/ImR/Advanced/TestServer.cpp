@@ -211,7 +211,7 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
     case 'e':
       {
         string name = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg());
-        string::size_type i = name.find_first_of("=");
+        string::size_type const i = name.find_first_of("=");
         string const value = name.substr(i +  1, name.length() - 1);
         name.resize(i);
         expectedEnv_.push_back(std::make_pair(name, value));

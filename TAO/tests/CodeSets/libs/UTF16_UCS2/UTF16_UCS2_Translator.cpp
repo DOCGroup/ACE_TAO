@@ -220,7 +220,7 @@ UTF16_UCS2_Translator::write_wchar_i (ACE_OutputCDR &cdr, ACE_CDR::WChar x)
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
-      int len = 1;
+      int const len = 1;
       ACE_CDR::UShort buffer[2] {};
 
       buffer[0] = static_cast<ACE_CDR::Short> (x);

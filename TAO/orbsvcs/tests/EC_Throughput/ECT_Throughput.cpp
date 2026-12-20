@@ -404,8 +404,7 @@ ECT_Throughput::disconnect_consumers ()
 void
 ECT_Throughput::dump_results ()
 {
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   ACE_Throughput_Stats consumers;
   for (int j = 0; j < this->n_consumers_; ++j)

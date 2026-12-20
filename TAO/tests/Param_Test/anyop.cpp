@@ -76,8 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
 
           {
-            CORBA::Object_var obj =
-              orb->string_to_object ("corbaloc:iiop:localhost:1234/Foo/Bar");
+            CORBA::Object_var const obj = orb->string_to_object ("corbaloc:iiop:localhost:1234/Foo/Bar");
 
             Param_Test_var const param_test = TAO::Narrow_Utils<Param_Test>::unchecked_narrow (obj.in ());
             TAO_Stub *stub = param_test->_stubobj ();
@@ -92,8 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_DEBUG ((LM_DEBUG,
                             "Cannot extract Param_Test (oh the horror)\n"));
               }
-            CORBA::Boolean equiv =
-              param_test->_is_equivalent (o);
+            CORBA::Boolean const equiv = param_test->_is_equivalent (o);
 
             if (!equiv)
               {

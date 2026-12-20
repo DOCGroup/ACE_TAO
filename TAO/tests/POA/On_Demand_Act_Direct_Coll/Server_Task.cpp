@@ -15,9 +15,7 @@ write_iors_to_file (char const *first_ior)
                        ior_output_file),
                       -1);
 
-  int result = ACE_OS::fprintf (output_file,
-                                "%s",
-                                first_ior);
+  int const result = ACE_OS::fprintf (output_file, "%s", first_ior);
 
   ACE_OS::fclose (output_file);
 
@@ -48,19 +46,16 @@ Server_Task::svc ()
 {
  try
    {
-     CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references ("RootPOA");
+     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
-     PortableServer::POA_var root_poa =
-       PortableServer::POA::_narrow (poa_object.in ());
+     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
        ACE_ERROR_RETURN ((LM_ERROR,
                           " (%P|%t) Panic: nil RootPOA\n"),
                          1);
 
-     PortableServer::POAManager_var poa_manager =
-       root_poa->the_POAManager ();
+     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
 
      CORBA::PolicyList policies (4);
@@ -106,15 +101,12 @@ Server_Task::svc ()
      ServantActivator activator (this->sorb_.in (), ACE_Thread::self ());
      first_poa->set_servant_manager (&activator);
 
-     PortableServer::ObjectId_var first_test_oid =
-         PortableServer::string_to_ObjectId ("first test");
+     PortableServer::ObjectId_var const first_test_oid = PortableServer::string_to_ObjectId ("first test");
 
-     CORBA::Object_var first_test =
-         first_poa->create_reference_with_id (first_test_oid.in (), "IDL:test:1.0");
+     CORBA::Object_var const first_test = first_poa->create_reference_with_id (first_test_oid.in (), "IDL:test:1.0");
         // Invoke object_to_string on the references created in firstPOA
 
-     CORBA::String_var first_test_ior =
-         this->sorb_->object_to_string (first_test.in ());
+     CORBA::String_var const first_test_ior = this->sorb_->object_to_string (first_test.in ());
 
      // Print the ior's of first_test.
      ACE_DEBUG((LM_DEBUG,"<%C>\n",

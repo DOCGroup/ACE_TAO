@@ -35,8 +35,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_Arg_Shifter arg_shifter (argc, argv);
 
@@ -95,12 +94,9 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
           }
         }
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       TAO_CEC_EventChannel_Attributes attributes (poa.in (),
@@ -111,8 +107,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       TAO_CEC_EventChannel ec_impl (attributes);
       ec_impl.activate ();
 
-      CosEventChannelAdmin::EventChannel_var event_channel =
-        ec_impl._this ();
+      CosEventChannelAdmin::EventChannel_var const event_channel = ec_impl._this ();
 
       // Obtain the consumer admin..
       this->consumer_admin_ =
@@ -147,8 +142,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
                           1);
           this->suppliers_[j]->activate ();
 
-          CORBA::Object_var obj =
-            this->suppliers_[j]->_this ();
+          CORBA::Object_var const obj = this->suppliers_[j]->_this ();
         }
 
       for (int event_count = 0; event_count != 500; ++event_count)

@@ -361,7 +361,7 @@ Connection_Manager::connect_to_sender ()
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
   // Connect the sender and receiver devices.
-  CORBA::Boolean result =
+  CORBA::Boolean const result =
     streamctrl->bind_devs (this->sender_.in (),
                            this->receiver_.in (),
                            the_qos.inout (),

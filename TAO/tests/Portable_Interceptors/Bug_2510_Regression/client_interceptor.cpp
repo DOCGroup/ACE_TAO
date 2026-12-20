@@ -39,8 +39,7 @@ void
 Echo_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var operation =
-    ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   CORBA::Object_var target =
     ri->target ();
@@ -51,7 +50,7 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext sc;
   sc.context_id = ::service_id;
 
-  CORBA::ULong string_len = ACE_OS::strlen (request_msg) + 1;
+  CORBA::ULong const string_len = ACE_OS::strlen (request_msg) + 1;
   CORBA::Octet *buf = CORBA::OctetSeq::allocbuf (string_len);
   ACE_OS::strcpy (reinterpret_cast<char *> (buf), request_msg);
 
@@ -65,8 +64,7 @@ void
 Echo_Client_Request_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var operation =
-    ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   CORBA::Object_var target =
     ri->target ();
@@ -78,7 +76,7 @@ void
 Echo_Client_Request_Interceptor::receive_other (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   CORBA::Object_var target = ri->target ();
 
@@ -89,7 +87,7 @@ void
 Echo_Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var operation = ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
   CORBA::Object_var target = ri->target ();
 

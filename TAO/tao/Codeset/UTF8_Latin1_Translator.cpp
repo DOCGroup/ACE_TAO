@@ -238,7 +238,7 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
           if (this->write_char_i (cdr,x[i]) == 0)
             return 0;
         }
-      ACE_CDR::Octet s {};
+      ACE_CDR::Octet const s {};
       return this->write_1 (cdr, &s);
     }
   return 0;

@@ -31,7 +31,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (input_task_mgr,
                   ACE_Thread_Manager,
                   -1);
-  std::unique_ptr <ACE_Thread_Manager> mgr (input_task_mgr);
+  std::unique_ptr <ACE_Thread_Manager> const mgr (input_task_mgr);
 
   // Construct a new input device wrapper.  Auto ptr ensures memory is
   // freed when we exit this scope.
@@ -49,7 +49,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (output_device,
                   Text_Output_Device_Wrapper,
                   -1);
-  std::unique_ptr <Text_Output_Device_Wrapper> output (output_device);
+  std::unique_ptr <Text_Output_Device_Wrapper> const output (output_device);
 
   // Construct a new bounded packet relay.  Auto ptr ensures memory is
   // freed when we exit this scope.
@@ -69,7 +69,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                   INPUT_CALLBACK (*packet_relay,
                                   &Bounded_Packet_Relay::receive_input),
                   -1);
-  std::unique_ptr <INPUT_CALLBACK> callback (input_callback);
+  std::unique_ptr <INPUT_CALLBACK> const callback (input_callback);
   if (input_device->set_send_input_msg_cmd (input_callback) < 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

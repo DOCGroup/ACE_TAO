@@ -139,7 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Database::NamedValue &second = employee_attributes[1];
 
       char const *name = "irfan";
-      CORBA::Long id = 555;
+      CORBA::Long const id = 555;
 
       first.name = CORBA::string_dup ("name");
       first.value <<= name;

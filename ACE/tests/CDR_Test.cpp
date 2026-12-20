@@ -251,7 +251,7 @@ short_stream ()
   is >> twstr;
   // @todo Lose the std::unique_ptr.  We should be using a
   //       std::string, or the like.
-  std::unique_ptr<ACE_CDR::WChar[]> safe_wstr (wstr1);
+  std::unique_ptr<ACE_CDR::WChar[]> const safe_wstr (wstr1);
   is >> std_str1;
   is >> std_stringview1;
 #if !defined(ACE_LACKS_STD_WSTRING)
@@ -588,7 +588,7 @@ CDR_Test_Types::test_get (ACE_InputCDR &cdr) const
                            i),
                           1);
       }
-      std::unique_ptr<ACE_CDR::Char[]> auto_xstr (xstr);
+      std::unique_ptr<ACE_CDR::Char[]> const auto_xstr (xstr);
       if (std::strcmp (auto_xstr.get (), this->str) != 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -606,7 +606,7 @@ CDR_Test_Types::test_get (ACE_InputCDR &cdr) const
                            1);
       }
       // zero length
-      std::unique_ptr<ACE_CDR::WChar[]> auto_xwstr (wstr1);
+      std::unique_ptr<ACE_CDR::WChar[]> const auto_xwstr (wstr1);
        if (ACE_OS::wslen(auto_xwstr.get () ))
        {
          ACE_ERROR_RETURN ((LM_ERROR,

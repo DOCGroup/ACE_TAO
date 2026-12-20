@@ -35,7 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     // Destringify ior
-    CORBA::Object_var obj = orb->string_to_object(ior);
+    CORBA::Object_var const obj = orb->string_to_object(ior);
 
     // Narrow
     Messenger_var const messenger = Messenger::_narrow( obj.in());
@@ -54,11 +54,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Obtain a reference to the CodecFactory.
-    CORBA::Object_var obj2 =
-      orb->resolve_initial_references ("CodecFactory");
+    CORBA::Object_var const obj2 = orb->resolve_initial_references ("CodecFactory");
 
-    IOP::CodecFactory_var codec_factory =
-      IOP::CodecFactory::_narrow (obj2.in ());
+    IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (obj2.in ());
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.2 CDR encapsulation Codec.
@@ -68,8 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       encoding.minor_version = 2;
 
     // Obtain the CDR encapsulation Codec.
-    IOP::Codec_var codec =
-       codec_factory->create_codec (encoding);
+    IOP::Codec_var const codec = codec_factory->create_codec (encoding);
 
     CORBA::String_var const user_name = CORBA::string_dup ("Ru");
 

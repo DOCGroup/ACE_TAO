@@ -64,7 +64,7 @@ TAO_EndpointPolicy_Factory::create_policy (
       bool found_one {};
       for (CORBA::ULong idx = 0; !found_one && idx < num_eps; ++idx)
         {
-          CORBA::ULong prot_tag = (*endpoint_list)[idx]->protocol_tag();
+          CORBA::ULong const prot_tag = (*endpoint_list)[idx]->protocol_tag();
 
           TAO_Endpoint_Value_Impl const * const evi =
             dynamic_cast <TAO_Endpoint_Value_Impl const *> (

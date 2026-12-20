@@ -56,10 +56,8 @@ TAO_CEC_ProxyPushConsumer::deactivate ()
 {
   try
     {
-      PortableServer::POA_var poa =
-        this->_default_POA ();
-      PortableServer::ObjectId_var id =
-        poa->servant_to_id (this);
+      PortableServer::POA_var const poa = this->_default_POA ();
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
     }
   catch (CORBA::Exception const &)
@@ -232,8 +230,7 @@ TAO_CEC_ProxyPushConsumer::apply_policy (CosEventComm::PushSupplier_ptr pre)
       policy_list[0] = this->event_channel_->
         create_roundtrip_timeout_policy (this->timeout_);
 
-      CORBA::Object_var post_obj = pre->_set_policy_overrides
-        (policy_list, CORBA::ADD_OVERRIDE);
+      CORBA::Object_var const post_obj = pre->_set_policy_overrides (policy_list, CORBA::ADD_OVERRIDE);
       post = CosEventComm::PushSupplier::_narrow(post_obj.in ());
 
       policy_list[0]->destroy ();
@@ -248,10 +245,7 @@ TAO_CEC_ProxyPushConsumer::apply_policy (CosEventComm::PushSupplier_ptr pre)
 void
 TAO_CEC_ProxyPushConsumer::push (CORBA::Any const &event)
 {
-  TAO_CEC_ProxyPushConsumer_Guard ace_mon (this->lock_,
-                                           this->refcount_,
-                                           this->event_channel_,
-                                           this);
+  TAO_CEC_ProxyPushConsumer_Guard const ace_mon (this->lock_, this->refcount_, this->event_channel_, this);
   if (!ace_mon.locked ())
   {
     return;

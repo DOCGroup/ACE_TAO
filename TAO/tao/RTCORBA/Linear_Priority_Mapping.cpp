@@ -152,8 +152,7 @@ TAO_Linear_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
   int const delta = this->max_ - this->min_;
   if (delta != 0)
     {
-      int numerator = (RTCORBA::maxPriority - RTCORBA::minPriority)
-                            * (native_priority - this->min_);
+      int const numerator = (RTCORBA::maxPriority - RTCORBA::minPriority) * (native_priority - this->min_);
 
       div_t const corba_offset = div (numerator, delta);
 
