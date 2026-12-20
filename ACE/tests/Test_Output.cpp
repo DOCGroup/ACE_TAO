@@ -70,7 +70,7 @@ ACE_Test_Output::output_file ()
 }
 
 int
-ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
+ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)
 {
   ACE_TString test_dir;
   bool test_dir_set {};

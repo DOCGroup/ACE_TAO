@@ -1,4 +1,5 @@
 #include "ace/OS_NS_macros.h"
+#include <iterator>
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_string.h"

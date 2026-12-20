@@ -1,4 +1,5 @@
 #include "tao/GIOP_Message_Base.h"
+#include <iterator>
 #include "tao/operation_details.h"
 #include "tao/debug.h"
 #include "tao/ORB_Core.h"
@@ -17,7 +18,6 @@
 #include <cstring>
 #include <memory>
 #include <string>
-#include <iterator>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -332,8 +332,7 @@ TAO_GIOP_Message_Base::format_message (TAO_OutputCDR &stream, TAO_Stub *stub, TA
     }
   else
     {
-      ACE_CDR::swap_4 (reinterpret_cast <char *> (&bodylen),
-                       buf + TAO_GIOP_MESSAGE_SIZE_OFFSET);
+      ACE_CDR::swap_4 (reinterpret_cast<char const *> (std::addressof (bodylen)), buf + TAO_GIOP_MESSAGE_SIZE_OFFSET);
     }
 #endif /* ACE_ENABLE_SWAP_ON_WRITE */
 

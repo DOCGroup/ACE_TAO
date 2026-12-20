@@ -696,9 +696,7 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
                                  CosPropertyService::Properties_out nproperties)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (nproperties,
-                  CosPropertyService::Properties,
-                  false);
+  ACE_NEW_THROW_EX (nproperties, CosPropertyService::Properties, CORBA::NO_MEMORY ());
 
   // Validate the length.
   CORBA::ULong const n = property_names.length ();
@@ -1268,19 +1266,15 @@ TAO_PropertySetDef::get_property_mode (char const *property_name)
 
 // Batch operation for getting the property. Invoke get_property_mode
 // for each name.
-// Return value False indicates that properties with *undefined* modes
-// have failed due to PropertyNotFound or InvalidPropertyName exception.
-// Returning False in case of *Nothing to retun* or New is
-// failing. The caller has  to check the out parameter whether it is
-// Nil or no, before doing something with it.
+// A false return value indicates that properties with undefined modes
+// failed due to PropertyNotFound or InvalidPropertyName.
+// Failure to allocate the out parameter raises CORBA::NO_MEMORY.
 CORBA::Boolean
 TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const &property_names,
                                         CosPropertyService::PropertyModes_out property_modes)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (property_modes,
-                  CosPropertyService::PropertyModes,
-                  true);
+  ACE_NEW_THROW_EX (property_modes, CosPropertyService::PropertyModes, CORBA::NO_MEMORY ());
 
   // Validate the length of names sequence.
   CORBA::ULong const sequence_length = property_names.length ();
@@ -1312,7 +1306,7 @@ TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const 
       catch (CORBA::Exception const &)
         {
           // Return value becomes false.
-          ret = true;
+          ret = false;
 
           // Assign this property to the out parameter with undefined
           // mode.
@@ -1540,9 +1534,7 @@ TAO_PropertyNamesIterator::next_n (CORBA::ULong how_many,
                                    CosPropertyService::PropertyNames_out property_names)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (property_names,
-                  CosPropertyService::PropertyNames,
-                  false);
+  ACE_NEW_THROW_EX (property_names, CosPropertyService::PropertyNames, CORBA::NO_MEMORY ());
 
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
@@ -1619,9 +1611,7 @@ TAO_PropertiesIterator::next_n (CORBA::ULong how_many,
                                 CosPropertyService::Properties_out nproperties)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (nproperties,
-                  CosPropertyService::Properties,
-                  false);
+  ACE_NEW_THROW_EX (nproperties, CosPropertyService::Properties, CORBA::NO_MEMORY ());
 
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 

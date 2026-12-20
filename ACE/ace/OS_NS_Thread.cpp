@@ -5132,7 +5132,7 @@ spa (FUNCPTR entry, ...)
 static void
 add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
 {
-  size_t const length = std::strlen (string);
+  size_t length = std::strlen (string);
 
   if (length > 0)
     {
