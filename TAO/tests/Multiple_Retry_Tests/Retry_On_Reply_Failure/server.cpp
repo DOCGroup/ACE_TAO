@@ -73,7 +73,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      Simple_Server_i server_impl (orb.in (), options.num_exceptions_to_throw);
+      Simple_Server_i server_impl (orb.in (), options.num_exceptions_to_throw, options.raise_exception);
 
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (server_impl));
