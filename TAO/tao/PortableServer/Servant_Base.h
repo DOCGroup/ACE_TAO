@@ -168,7 +168,7 @@ public:
    * Returns the current reference count value.
    */
   CORBA::ULong _refcount_value () const override;
-  //@}
+  /// @}
 
   void _collocated_dispatch (::CORBA::Object_ptr obj,
                                      ::CORBA::Object_out forward_obj,
