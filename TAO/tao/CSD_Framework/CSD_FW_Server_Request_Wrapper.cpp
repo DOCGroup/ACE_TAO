@@ -165,7 +165,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
   // ACTION: Method performs deep-copy of string contents.
   clone_obj->operation (CORBA::string_dup (request->operation ()),
                         request->operation_length (),
-                        1);
+                        true);
 
   // TYPE: CORBA::Object_var
   // ACTION: Assignment performs reference-counted copy of object ref.

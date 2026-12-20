@@ -8,6 +8,6 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
             << "Subject:      " << subject << std::endl
             << "Message:      " << message << std::endl;
   message = CORBA::string_dup ("A reply.");
-  return 1;
+  return true;
 }
 

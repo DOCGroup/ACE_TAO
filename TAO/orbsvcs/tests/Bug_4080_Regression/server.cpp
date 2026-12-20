@@ -159,7 +159,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Stopping thread pool\n")));
       }
 
-      root_goa->destroy (1, 1);
+      root_goa->destroy (true, true);
 
       orb->destroy ();
     }

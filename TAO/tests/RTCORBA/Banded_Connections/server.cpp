@@ -174,7 +174,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands)
     return -1;
   }
 
-  ACE_Read_Buffer reader (file, 1);
+  ACE_Read_Buffer reader (file, true);
 
   char *string =
     reader.read (EOF, ' ', '\0');

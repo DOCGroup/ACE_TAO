@@ -302,7 +302,7 @@ EC_Latency_Consumer::push (RtecEventComm::EventSet const & events)
                   this->remaining_messages_));
     }
 
-  this->remaining_messages_--;
+  --this->remaining_messages_;
 }
 
 void
@@ -362,7 +362,7 @@ Task::svc ()
                           this->remaining_messages_));
             }
 
-          this->remaining_messages_--;
+          --this->remaining_messages_;
           if (this->remaining_messages_ == 0)
           {
             return 0;

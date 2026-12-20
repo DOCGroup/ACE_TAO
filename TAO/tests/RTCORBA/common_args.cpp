@@ -26,7 +26,7 @@ get_priority_bands (char const *test_type,
                        bands_file),
                       -1);
 
-  ACE_Read_Buffer reader (file, 1);
+  ACE_Read_Buffer reader (file, true);
 
   char *string =
     reader.read (EOF, ' ', '\0');
@@ -127,7 +127,7 @@ get_values (char const *test_type,
                        file_name),
                       -1);
 
-  ACE_Read_Buffer reader (file, 1);
+  ACE_Read_Buffer reader (file, true);
 
   char *string =
     reader.read (EOF, ' ', '\0');

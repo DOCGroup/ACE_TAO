@@ -641,7 +641,7 @@ ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (ACE_Sig_Handler *sh,
   ACE_TRACE ("ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor");
 
   if (this->open (ACE::max_handles (),
-                  0,
+                  false,
                   sh,
                   tq,
                   disable_notify_pipe,

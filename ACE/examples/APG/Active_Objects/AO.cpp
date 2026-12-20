@@ -101,7 +101,7 @@ public:
   {
     ACE_TRACE ("Scheduler::svc");
 
-    while (1)
+    while (true)
       {
         // Dequeue the next method object
         std::unique_ptr<ACE_Method_Request> request (this->activation_queue_.dequeue ());

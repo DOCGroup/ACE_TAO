@@ -120,9 +120,9 @@ static void TestGenAddr()
   void mask( const IpAddress& ipaddr);
   virtual addr_type get_type() const;
   virtual SmiUINT32 get_syntax();
-  int is_loopback() const;
-  int is_multicast() const;
-  int is_broadcast() const;
+  bool is_loopback() const;
+  bool is_multicast() const;
+  bool is_broadcast() const;
   int is_arpanet() const;
  */
 static void TestIpAddress()

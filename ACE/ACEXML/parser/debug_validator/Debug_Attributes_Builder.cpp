@@ -21,7 +21,7 @@ ACEXML_Debug_Attribute_Builder::~ACEXML_Debug_Attribute_Builder () = default;
 int
 ACEXML_Debug_Attribute_Builder::setName (ACEXML_Char const *n)
 {
-  this->name_.set (n, 0);
+  this->name_.set (n, false);
   return 0;
 }
 
@@ -45,7 +45,7 @@ ACEXML_Debug_Attribute_Builder::setAttType (const ATT_TYPE type)
 int
 ACEXML_Debug_Attribute_Builder::insertList (ACEXML_Char const *n)
 {
-  ACEXML_String str (n, nullptr, 0);
+  ACEXML_String str (n, nullptr, false);
 
   this->att_value_queue_.enqueue_tail (str);
   return 0;
@@ -56,7 +56,7 @@ ACEXML_Debug_Attribute_Builder::setDefault (const DEFAULT_DECL def,
                                             ACEXML_Char const *value)
 {
   this->default_decl_ = def;
-  this->default_value_.set (value, 0);
+  this->default_value_.set (value, false);
   return 0;
 }
 
@@ -153,7 +153,7 @@ ACEXML_Debug_Attributes_Builder::setElement (ACEXML_Char const *,
                                              ACEXML_Char const *,
                                              ACEXML_Char const *qName)
 {
-  this->element_name_.set (qName, 0);
+  this->element_name_.set (qName, false);
   return 0;
 }
 

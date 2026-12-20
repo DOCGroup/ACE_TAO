@@ -514,7 +514,7 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
-    this->busy_count_--;
+    --this->busy_count_;
 
     if (this->busy_count_ == 0 && this->cleanup_posted_ != 0)
       {

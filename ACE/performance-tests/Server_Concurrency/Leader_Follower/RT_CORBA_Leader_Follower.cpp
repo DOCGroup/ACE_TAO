@@ -20,7 +20,7 @@ static size_t number_of_messages_left {};
 static size_t number_of_threads = 2;
 
 // Global variable for the availability of the leader
-static size_t leader_available = 0;
+static bool leader_available {};
 
 // Number of threads that are ready to go/dispatch
 static size_t ready_threads {};
@@ -162,7 +162,7 @@ Leader_Follower_Task::svc ()
           }
 
         // I am the leader.
-        leader_available = 1;
+        leader_available = true;
 
         //
         // We are letting go of the leader follower lock before going
@@ -199,7 +199,7 @@ Leader_Follower_Task::svc ()
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->synch_.mutex_, -1);
 
         // I am no longer the leader.
-        leader_available = 0;
+        leader_available = false;
 
         // Wake up a follower.
         this->synch_.condition_.signal ();

@@ -72,7 +72,7 @@ TAO::TypeCode::Sequence<TypeCodeType,
 
   if (this->length_ != tc_length)
     {
-      return 0;
+      return false;
     }
 
   CORBA::TypeCode_var const rhs_content_type = tc->content_type ();
@@ -93,7 +93,7 @@ TAO::TypeCode::Sequence<TypeCodeType,
 
   if (this->length_ != tc_length)
     {
-      return 0;
+      return false;
     }
 
   CORBA::TypeCode_var const rhs_content_type = tc->content_type ();

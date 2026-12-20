@@ -67,7 +67,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
   ACE_CDR::ULong len;
   if (!cdr.read_ulong (len))
   {
-    return 0;
+    return false;
   }
 
   // A check for the length being too great is done later in the
@@ -101,7 +101,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
       return 1;
     }
   x = nullptr;
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -120,7 +120,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
   if (len > 0 && len <= cdr.length())
     {
       // detract terminating '\0' from length
-      len--;
+      --len;
       try
         {
           x.resize (len);
@@ -158,7 +158,7 @@ TAO_UTF8_Latin1_Translator::read_char_array (ACE_InputCDR & cdr,
 {
   if (length == 0)
   {
-    return 1;
+    return true;
   }
 
   for (size_t i = 0; i < length; ++i)
@@ -167,7 +167,7 @@ TAO_UTF8_Latin1_Translator::read_char_array (ACE_InputCDR & cdr,
         return 0;
       }
 
-  return 1;
+  return true;
 }
 
 ACE_CDR::Boolean
@@ -182,7 +182,7 @@ TAO_UTF8_Latin1_Translator::write_char (ACE_OutputCDR &cdr,
   else
     { // character cannot be represented in a single octet
       errno = EINVAL;
-      return 0;
+      return false;
     }
 }
 
@@ -210,7 +210,7 @@ TAO_UTF8_Latin1_Translator::write_char_i (ACE_OutputCDR &cdr,
         return this->write_1(cdr, &lower);
       }
     }
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean
@@ -221,7 +221,7 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
   // we'll accept a null pointer but only for an empty string
   if (x == nullptr && len != 0)
   {
-    return 0;
+    return false;
   }
 
   ACE_CDR::ULong l = len;
@@ -241,7 +241,7 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
       ACE_CDR::Octet const s {};
       return this->write_1 (cdr, &s);
     }
-  return 0;
+  return false;
 }
 
 ACE_CDR::Boolean

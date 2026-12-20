@@ -2868,7 +2868,7 @@ ACE::daemonize (ACE_TCHAR const pathname[],
   // Close down the I/O handles.
   if (close_all_handles)
     {
-      for (int i = ACE::max_handles () - 1; i >= 0; i--)
+      for (int i = ACE::max_handles () - 1; i >= 0; --i)
         {
           ACE_OS::close (i);
         }

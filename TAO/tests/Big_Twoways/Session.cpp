@@ -61,13 +61,13 @@ Session::svc ()
 
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
-        this->active_thread_count_--;
+        --this->active_thread_count_;
         if (this->more_work ())
           {
             return 0;
           }
       }
-      this->terminate (1);
+      this->terminate (true);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -141,7 +141,7 @@ Session::start (Test::Session_List const &other_sessions)
 
   /// None of the threads are running, this session is useless at
   /// this point, report the problem and destroy the local objects
-  this->terminate (0);
+  this->terminate (false);
 }
 
 Test::Payload *
@@ -160,7 +160,7 @@ Session::echo_payload (Test::Payload const &the_payload)
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_,
                       retval._retn ());
-    this->expected_messages_--;
+    --this->expected_messages_;
 
     int verbose = 0;
 #if 0
@@ -187,7 +187,7 @@ Session::echo_payload (Test::Payload const &the_payload)
       return retval._retn ();
     }
   }
-  this->terminate (1);
+  this->terminate (true);
 
   return retval._retn ();
 }

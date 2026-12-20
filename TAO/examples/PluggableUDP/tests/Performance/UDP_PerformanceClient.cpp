@@ -48,7 +48,7 @@ UDP_PerformanceClient::svc ()
       udp_->setResponseHandler (udpHandler_var.in ());
 
       ACE_High_Res_Timer timer;
-      while (1)
+      while (true)
         {
           //FUZZ: disable check_for_lack_ACE_OS
           ACE_DEBUG ((LM_DEBUG,

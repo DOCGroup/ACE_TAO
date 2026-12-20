@@ -436,7 +436,7 @@ TAO_Object_Adapter::activate_poa (poa_name const &folded_name,
 
       try
         {
-          current = parent->find_POA_i (*iterator, 1);
+          current = parent->find_POA_i (*iterator, true);
         }
       catch (PortableServer::POA::AdapterNonExistent const&)
         {
@@ -858,7 +858,7 @@ TAO_Object_Adapter::create_collocated_object (TAO_Stub *stub,
   CORBA::Object_ptr x;
   ACE_NEW_RETURN (x,
                   CORBA::Object (stub,
-                                 1,
+                                 true,
                                  sb),
                   CORBA::Object::_nil ());
 
@@ -1147,7 +1147,7 @@ TAO_Object_Adapter::iteratable_poa_name::begin () const
 TAO_Object_Adapter::iteratable_poa_name::iterator
 TAO_Object_Adapter::iteratable_poa_name::end () const
 {
-  return iterator (0,
+  return iterator (false,
                    this->folded_name_.length (),
                    this->folded_name_.get_buffer ());
 }

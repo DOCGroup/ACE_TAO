@@ -84,7 +84,7 @@ Distributer_Receiver_Callback::handle_destroy ()
       DISTRIBUTER::instance ()->receiver_streamctrl ()->destroy (stop_spec);
 
       // We can close down now.
-      DISTRIBUTER::instance ()->done (1);
+      DISTRIBUTER::instance ()->done (true);
     }
   catch (CORBA::Exception const &ex)
     {

@@ -17,7 +17,7 @@ TAO::Less_Than_ObjectKey::operator () (TAO::ObjectKey const &lhs,
   CORBA::ULong const llen = lhs.length ();
   if (llen < rlen)
     {
-      return 1;
+      return true;
     }
   else if (llen > rlen)
     {

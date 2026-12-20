@@ -2,7 +2,7 @@ ACE_INLINE
 ACE_Parsed_Info::ACE_Parsed_Info ()
   : name_ (0),
     service_type_ (ACE_Service_Type::INVALID_TYPE),
-    active_ (1),
+    active_ (true),
     path_ (0),
     init_func_ (0),
     init_params_ (0)
@@ -53,13 +53,13 @@ ACE_Parsed_Info::service_type ()
 }
 
 ACE_INLINE int
-ACE_Parsed_Info::active (int a)
+ACE_Parsed_Info::active (bool a)
 {
   this->active_ = a;
   return 0;
 }
 
-ACE_INLINE int
+ACE_INLINE bool
 ACE_Parsed_Info::active ()
 {
   return this->active_;

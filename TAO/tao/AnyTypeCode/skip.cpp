@@ -991,7 +991,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
           while (num_types > 0)
             {
               stream->skip_string();
-              num_types--;
+              --num_types;
             }
         }
       else if (!adapter->is_type_info_implied (value_tag))

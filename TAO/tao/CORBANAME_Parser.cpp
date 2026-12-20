@@ -84,7 +84,7 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
       // CORBALOC assumes "NameService" for the object key if none
       // is provided, so just pass everything between "corbaname:"
       // and "#" as the address
-      ACE_CString corbaloc_addr ("corbaloc:", nullptr, 1);
+      ACE_CString corbaloc_addr ("corbaloc:", nullptr, true);
       corbaloc_addr += corbaname_str.substring (0, pos_seperator);
 
       // Obtain a reference to the naming context

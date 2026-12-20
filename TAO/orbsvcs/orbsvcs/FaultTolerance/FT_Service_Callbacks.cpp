@@ -209,7 +209,7 @@ TAO_FT_Service_Callbacks::is_permanent_forward_condition (CORBA::Object_ptr cons
       ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                                 guard,
                                 const_cast <TAO_SYNCH_MUTEX&>(stub->profile_lock ()),
-                                0));
+                                false));
 
       // even now, the forward profiles might have been deleted in the meanwhile
       TAO_MProfile const& mprofile = stub->forward_profiles()
@@ -328,7 +328,7 @@ TAO_FT_Service_Callbacks::restart_policy_check (
     }
 
   // Failure
-  return 0;
+  return false;
 }
 
 TimeBase::TimeT

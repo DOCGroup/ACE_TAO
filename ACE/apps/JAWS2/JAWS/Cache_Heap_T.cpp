@@ -161,7 +161,7 @@ template <class EXT_ID, class FACT, class H_FN, class E_FN> void
 JAWS_Cache_Heap<EXT_ID,FACT,H_FN,E_FN>::remove_i ()
 {
   /* ASSERT: this->size_ > 0 */
-  this->size_--;
+  --this->size_;
   Cache_Heap_Item *temp = this->heap_[this->size_];
   this->heap_[this->size_] = nullptr;
 
