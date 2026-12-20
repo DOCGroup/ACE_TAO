@@ -6,7 +6,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       CORBA::StringSeq foo;
       foo.length (1);
       foo[0] = "Hello World";

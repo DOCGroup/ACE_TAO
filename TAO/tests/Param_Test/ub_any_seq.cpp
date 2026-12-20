@@ -72,8 +72,7 @@ Test_AnySeq::init_parameters (Param_Test_ptr objref)
 
   for (CORBA::ULong i=0; i < this->in_->length (); i++)
     {
-      CORBA::ULong index =
-        (CORBA::ULong) (gen->gen_short () % NUM_TEST_TYPES);
+      CORBA::ULong const index = (CORBA::ULong) (gen->gen_short () % NUM_TEST_TYPES);
       switch (index)
         {
         case 0:
@@ -145,8 +144,7 @@ Test_AnySeq::reset_parameters ()
 
   for (CORBA::ULong i=0; i < this->in_->length (); i++)
     {
-      CORBA::ULong index =
-        (CORBA::ULong) (gen->gen_long () % NUM_TEST_TYPES);
+      CORBA::ULong const index = (CORBA::ULong) (gen->gen_long () % NUM_TEST_TYPES);
 
       switch (index)
         {
@@ -234,7 +232,7 @@ Test_AnySeq::check_validity ()
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of short values\n"));
-              return 0;
+              return false;
             }
           else
           {
@@ -252,7 +250,7 @@ Test_AnySeq::check_validity ()
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of string values\n"));
-              return 0;
+              return false;
             }
           else
           {
@@ -270,7 +268,7 @@ Test_AnySeq::check_validity ()
             {
               ACE_DEBUG ((LM_DEBUG,
                           "mismatch of Coffee values\n"));
-              return 0;
+              return false;
             }
         }
       else
@@ -280,7 +278,7 @@ Test_AnySeq::check_validity ()
     }
 
   // Everything checks out.
-  return 1;
+  return true;
 }
 
 CORBA::Boolean

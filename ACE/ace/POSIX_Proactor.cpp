@@ -1192,7 +1192,7 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio (int &error_status,
 
   aiocb_list_[index] = nullptr;
   result_list_[index] = nullptr;
-  aiocb_list_cur_size_--;
+  --aiocb_list_cur_size_;
 
   num_started_aio_--;  // decrement count active aios
   index++;             // for next iteration
@@ -1273,7 +1273,7 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
     }
 
   result_list_[index] = nullptr;
-  aiocb_list_cur_size_--;
+  --aiocb_list_cur_size_;
   return -1;
 }
 
@@ -1483,7 +1483,7 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
 
             this->aiocb_list_[ai] = nullptr;
             this->result_list_[ai] = nullptr;
-            this->aiocb_list_cur_size_--;
+            --this->aiocb_list_cur_size_;
 
             asynch_result->set_error (ECANCELED);
             asynch_result->set_bytes_transferred (0);

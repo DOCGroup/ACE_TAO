@@ -37,7 +37,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
    */
   //FUZZ: enable check_for_lack_ACE_OS
 
-  while (1)
+  while (true)
     {
       ACE_SOCK_Stream peer;
       ACE_INET_Addr peer_addr;
@@ -57,7 +57,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 #endif /* 0 */
 
       // Listing 4 code/ch06
-      if (acceptor.accept (peer, &peer_addr, std::addressof (timeout), 0) == -1)
+      if (acceptor.accept (peer, &peer_addr, std::addressof (timeout), false) == -1)
         {
           if (ACE_OS::last_error () == EINTR)
             {

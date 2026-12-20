@@ -60,8 +60,7 @@ TAO_Notify_Lanes_Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 void
 TAO_Notify_Lanes_Supplier_Client::initialize ()
 {
-  PortableServer::POAManager_var poa_manager =
-    this->orb_objects_.root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->orb_objects_.root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 
@@ -91,7 +90,7 @@ TAO_Notify_Lanes_Supplier_Client::create_ec ()
 
   // Create an EventChannel
   CosNotification::QoSProperties qos {};
-  CosNotification::AdminProperties admin {};
+  CosNotification::AdminProperties const admin {};
 
   // Create an event channel
   CosNotifyChannelAdmin::ChannelID id {};
@@ -162,8 +161,7 @@ TAO_Notify_Lanes_Supplier_Client::write_ior ()
 
   if (ior_output_file != 0)
     {
-      CORBA::String_var str =
-        this->orb_objects_.orb_->object_to_string (objref.in ());
+      CORBA::String_var const str = this->orb_objects_.orb_->object_to_string (objref.in ());
 
       ACE_OS::fprintf (ior_output_file,
                        "%s",

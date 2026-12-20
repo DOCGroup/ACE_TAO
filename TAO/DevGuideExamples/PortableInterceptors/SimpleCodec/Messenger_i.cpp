@@ -23,8 +23,7 @@ void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain a reference to the CodecFactory.
-      CORBA::Object_var obj =
-      orb->resolve_initial_references ("CodecFactory");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("CodecFactory");
 
       IOP::CodecFactory_var codec_factory;
 

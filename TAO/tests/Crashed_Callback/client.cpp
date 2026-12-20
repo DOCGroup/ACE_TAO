@@ -39,8 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -57,10 +56,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Make all oneways "reliable."
       {
-        CORBA::Object_var manager_object =
-          orb->resolve_initial_references("ORBPolicyManager");
-        CORBA::PolicyManager_var policy_manager =
-          CORBA::PolicyManager::_narrow(manager_object.in());
+        CORBA::Object_var const manager_object = orb->resolve_initial_references("ORBPolicyManager");
+        CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow(manager_object.in());
 
         if (CORBA::is_nil (policy_manager.in ()))
           {
@@ -87,11 +84,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Service_var service =
-        Test::Service::_narrow(tmp.in ());
+      Test::Service_var const service = Test::Service::_narrow(tmp.in ());
 
       if (CORBA::is_nil (service.in ()))
         {
@@ -112,8 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Crashed_Callback_var crashed_callback =
-        Test::Crashed_Callback::_narrow (object.in ());
+      Test::Crashed_Callback_var const crashed_callback = Test::Crashed_Callback::_narrow (object.in ());
 
       poa_manager->activate ();
 

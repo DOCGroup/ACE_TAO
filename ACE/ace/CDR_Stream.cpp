@@ -268,8 +268,7 @@ ACE_OutputCDR::write_wchar (ACE_CDR::WChar x)
   if (static_cast<ACE_CDR::Short> (major_version_) == 1
       && static_cast<ACE_CDR::Short> (minor_version_) == 2)
     {
-      ACE_CDR::Octet len =
-        static_cast<ACE_CDR::Octet> (ACE_OutputCDR::wchar_maxbytes_);
+      ACE_CDR::Octet const len = static_cast<ACE_CDR::Octet> (ACE_OutputCDR::wchar_maxbytes_);
       if (this->write_1 (&len))
         {
           if (ACE_OutputCDR::wchar_maxbytes_ == sizeof(ACE_CDR::WChar))
@@ -387,7 +386,7 @@ ACE_OutputCDR::write_wstring (ACE_CDR::ULong len,
           //In GIOP 1.2 the length field contains the number of bytes
           //the wstring occupies rather than number of wchars
           //Taking sizeof might not be a good way! This is a temporary fix.
-          ACE_CDR::Boolean good_ulong =
+          ACE_CDR::Boolean const good_ulong =
             this->write_ulong (
               ACE_Utils::truncate_cast<ACE_CDR::ULong> (
                 ACE_OutputCDR::wchar_maxbytes_ * len));
@@ -585,7 +584,7 @@ ACE_OutputCDR::write_16 (ACE_CDR::LongDouble const *x)
     {
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
       *reinterpret_cast<ACE_CDR::LongDouble*> (buf) = *x;
-      return 1;
+      return true;
 #else
       if (!this->do_byte_swap_)
         {

@@ -191,9 +191,9 @@ TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info)
     rev_discovered_ (-1),
     fwd_finished_ (-1),
     rev_finished_ (-1),
-    is_thread_delineator_ (0),
-    has_unresolved_remote_dependencies_ (0),
-    has_unresolved_local_dependencies_ (0),
+    is_thread_delineator_ (false),
+    has_unresolved_remote_dependencies_ (false),
+    has_unresolved_local_dependencies_ (false),
     aggregate_exec_time_ (0),
     orig_tuple_period_sum_ (0),
     prop_tuple_period_sum_ (0),
@@ -543,7 +543,7 @@ rev_dfs_status (TAO_Reconfig_Scheduler_Entry::DFS_Status ds)
 // Accessor for flag indicating whether node is a thread
 // delineator.
 
-int
+bool
 TAO_Reconfig_Scheduler_Entry::is_thread_delineator () const
 {
   return this->is_thread_delineator_;
@@ -553,7 +553,7 @@ TAO_Reconfig_Scheduler_Entry::is_thread_delineator () const
 /// delineator.
 
 void
-TAO_Reconfig_Scheduler_Entry::is_thread_delineator (int i)
+TAO_Reconfig_Scheduler_Entry::is_thread_delineator (bool i)
 {
   this->is_thread_delineator_ = i;
 }
@@ -562,7 +562,7 @@ TAO_Reconfig_Scheduler_Entry::is_thread_delineator (int i)
 // Accessor for flag indicating whether node has unresolved remote
 // dependencies.
 
-int
+bool
 TAO_Reconfig_Scheduler_Entry::
 has_unresolved_remote_dependencies () const
 {
@@ -573,7 +573,7 @@ has_unresolved_remote_dependencies () const
 /// dependencies.
 
 void
-TAO_Reconfig_Scheduler_Entry::has_unresolved_remote_dependencies (int i)
+TAO_Reconfig_Scheduler_Entry::has_unresolved_remote_dependencies (bool i)
 {
   this->has_unresolved_remote_dependencies_ = i;
 }
@@ -582,7 +582,7 @@ TAO_Reconfig_Scheduler_Entry::has_unresolved_remote_dependencies (int i)
 // Accessor for flag indicating whether node has unresolved local
 // dependencies.
 
-int
+bool
 TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies () const
 {
   return this->has_unresolved_local_dependencies_;
@@ -592,7 +592,7 @@ TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies () const
 /// dependencies.
 
 void
-TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies (int i)
+TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies (bool i)
 {
   this->has_unresolved_local_dependencies_ = i;
 }
@@ -660,7 +660,7 @@ TAO_RSE_Reset_Visitor::visit (TAO_Reconfig_Scheduler_Entry &rse)
 
   if (rse.actual_rt_info ()->enabled != RtecScheduler::RT_INFO_NON_VOLATILE)
   {
-     rse.is_thread_delineator (1);
+     rse.is_thread_delineator (true);
 
      // Only reset the period for entries that are not root nodes.  Added by BRM.
      if (rse.actual_rt_info ()->threads == 0)
@@ -678,8 +678,8 @@ TAO_RSE_Reset_Visitor::visit (TAO_Reconfig_Scheduler_Entry &rse)
   rse.rev_discovered (-1);
   rse.fwd_finished (-1);
   rse.rev_finished (-1);
-  rse.has_unresolved_remote_dependencies (0);
-  rse.has_unresolved_local_dependencies (0);
+  rse.has_unresolved_remote_dependencies (false);
+  rse.has_unresolved_local_dependencies (false);
   rse.aggregate_exec_time (rse.actual_rt_info ()->worst_case_execution_time);
   rse.current_admitted_tuple (0);
 

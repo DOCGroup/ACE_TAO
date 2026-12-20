@@ -113,7 +113,7 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
       // we have native exceptions but no support for them in the ORB
       // we should still be able to catch it.  If we don't have native
       // exceptions it couldn't have been raised in the first place!
-      CORBA::UNKNOWN exception (CORBA::SystemException::_tao_minor_code
+      CORBA::UNKNOWN const exception (CORBA::SystemException::_tao_minor_code
                                  (TAO_UNHANDLED_SERVER_CXX_EXCEPTION, 0),
                                   CORBA::COMPLETED_MAYBE);
 
@@ -165,7 +165,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_ServerRequest*& request)
   // ACTION: Method performs deep-copy of string contents.
   clone_obj->operation (CORBA::string_dup (request->operation ()),
                         request->operation_length (),
-                        1);
+                        true);
 
   // TYPE: CORBA::Object_var
   // ACTION: Assignment performs reference-counted copy of object ref.

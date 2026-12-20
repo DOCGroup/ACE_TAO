@@ -79,8 +79,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
   this->root_poa_ =
     PortableServer::POA::_narrow (poa_object);
 
-  PortableServer::POAManager_var poa_manager =
-    root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
@@ -88,8 +87,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
 void
 Subscribe::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
@@ -108,8 +106,7 @@ Subscribe::resolve_Notify_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup (NOTIFY_FACTORY_NAME);
 
-  CORBA::Object_var obj =
-    this->naming_context_->resolve (name);
+  CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
   this->notify_factory_ =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
@@ -271,10 +268,9 @@ void
 Subscribe_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_
-  CosNotifyComm::StructuredPushConsumer_var objref =
-    this->_this ();
+  CosNotifyComm::StructuredPushConsumer_var const objref = this->_this ();
 
-  CosNotifyChannelAdmin::ProxySupplier_var proxysupplier =
+  CosNotifyChannelAdmin::ProxySupplier_var const proxysupplier =
     consumer_admin->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_supplier_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxysupplier.in ()));
@@ -356,10 +352,9 @@ Subscribe_StructuredPushSupplier::~Subscribe_StructuredPushSupplier ()
 void
 Subscribe_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
-  CosNotifyComm::StructuredPushSupplier_var objref =
-    this->_this ();
+  CosNotifyComm::StructuredPushSupplier_var const objref = this->_this ();
 
-  CosNotifyChannelAdmin::ProxyConsumer_var proxyconsumer =
+  CosNotifyChannelAdmin::ProxyConsumer_var const proxyconsumer =
     supplier_admin->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_consumer_id_);
 
   ACE_ASSERT (!CORBA::is_nil (proxyconsumer.in ()));

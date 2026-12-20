@@ -67,7 +67,7 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
         }
     }
 
-  RTCORBA::ServerProtocolPolicy_var server_protocol_policy =
+  RTCORBA::ServerProtocolPolicy_var const server_protocol_policy =
     RTCORBA::ServerProtocolPolicy::_narrow (protocol.in ());
 
   TAO_ServerProtocolPolicy * const server_protocol =
@@ -151,8 +151,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
   CORBA::Policy_var policy =
     policies.get_cached_policy (TAO_CACHED_POLICY_PRIORITY_MODEL);
 
-  RTCORBA::PriorityModelPolicy_var priority_model =
-    RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+  RTCORBA::PriorityModelPolicy_var const priority_model = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
   if (!CORBA::is_nil (priority_model.in ()))
     {
@@ -187,7 +186,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
   policy =
     policies.get_cached_policy (TAO_CACHED_POLICY_RT_PRIORITY_BANDED_CONNECTION);
 
-  RTCORBA::PriorityBandedConnectionPolicy_var priority_bands
+  RTCORBA::PriorityBandedConnectionPolicy_var const priority_bands
     = RTCORBA::PriorityBandedConnectionPolicy::_narrow (policy.in ());
 
   TAO_PriorityBandedConnectionPolicy * const bands_policy =
@@ -521,11 +520,9 @@ TAO_Thread_Pool *
 TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
                                                   TAO_Policy_Set &policies)
 {
-  CORBA::Policy_var policy =
-    policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
+  CORBA::Policy_var const policy = policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
 
-  RTCORBA::ThreadpoolPolicy_var thread_pool_policy =
-    RTCORBA::ThreadpoolPolicy::_narrow (policy.in ());
+  RTCORBA::ThreadpoolPolicy_var const thread_pool_policy = RTCORBA::ThreadpoolPolicy::_narrow (policy.in ());
 
   if (CORBA::is_nil (thread_pool_policy.in ()))
     {

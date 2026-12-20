@@ -135,7 +135,7 @@ unsigned int
 JAWS_Referenced_Cache_Object::priority_i () const
 {
   unsigned int priority = ~(0U);
-  double delta
+  double const delta
     = ACE_OS::difftime (this->last_access (), this->first_access ());
 
   if (delta >= 0.0 && delta < ~(0U))

@@ -143,8 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_Throughput_Stats throughput;
        int i=0;
        ACE_DEBUG ((LM_DEBUG, "High res. timer calibration...."));
-       ACE_High_Res_Timer::global_scale_factor_type gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+       ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
        ACE_DEBUG ((LM_DEBUG, "done\n"));
 
        marker.accumulate_into (throughput);

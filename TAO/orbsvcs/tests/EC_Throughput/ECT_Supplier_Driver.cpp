@@ -267,8 +267,7 @@ ECT_Supplier_Driver::disconnect_suppliers ()
 void
 ECT_Supplier_Driver::dump_results ()
 {
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   ACE_Throughput_Stats throughput;
   for (int i = 0; i < this->n_suppliers_; ++i)

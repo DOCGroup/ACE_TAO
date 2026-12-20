@@ -1,4 +1,5 @@
 #include "ace/Parse_Node.h"
+#include <iterator>
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
 
@@ -651,8 +652,7 @@ ACE_Function_Node::make_func_name (ACE_TCHAR const * func_name)
   // name as is.
 
   static ACE_TCHAR const make_prefix[] = ACE_TEXT ("_make_");
-  static size_t const make_prefix_len =
-    sizeof (make_prefix) / sizeof (make_prefix[0]) - 1;
+  static size_t const make_prefix_len = std::size (make_prefix) - 1;
 
   if (ACE_OS::strncmp (make_prefix, func_name, make_prefix_len) == 0)
     {

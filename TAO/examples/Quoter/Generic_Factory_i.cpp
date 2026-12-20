@@ -26,7 +26,7 @@ Quoter_Generic_Factory_i::~Quoter_Generic_Factory_i ()
 CORBA::Boolean
 Quoter_Generic_Factory_i::supports (CosLifeCycle::Key const &)
 {
-  return 0;
+  return false;
 }
 
 CosNaming::NamingContext_ptr

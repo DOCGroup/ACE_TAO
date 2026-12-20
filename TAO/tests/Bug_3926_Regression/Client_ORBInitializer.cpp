@@ -19,12 +19,12 @@ Client_ORBInitializer::post_init (
 {
   CORBA::String_var const orb_id = info->orb_id ();
 
-  CORBA::StringSeq_var args = info->arguments ();
+  CORBA::StringSeq_var const args = info->arguments ();
 
   CORBA::String_var forward_str;
 
   // Extract the last forward reference from the argument list.
-  CORBA::ULong args_len = args->length ();
+  CORBA::ULong const args_len = args->length ();
   for (CORBA::ULong i = 0; i < args_len; ++i)
     if (std::strcmp ("-k", args[i]) == 0
         && i < (args_len - 1))

@@ -77,7 +77,7 @@ void
 Peer_Router_Context::release ()
 {
   ACE_ASSERT (this->reference_count_ > 0);
-  this->reference_count_--;
+  --this->reference_count_;
 
   if (this->reference_count_ == 0)
     {

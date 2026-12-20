@@ -94,8 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   CORBA::Boolean result {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -124,8 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_CString ior_file ("file://n");
           const char *ior = ((ior_file += number) += ".ior").c_str ();
 
-          CORBA::Object_var tmp =
-            orb->string_to_object(ior);
+          CORBA::Object_var const tmp = orb->string_to_object(ior);
 
           servers[i] =
             Test::Hello::_narrow (tmp.in ());
@@ -139,9 +137,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      CORBA::Object_var iogr = make_iogr ("Domain_1", 1, 1, servers);
+      CORBA::Object_var const iogr = make_iogr ("Domain_1", 1, 1, servers);
 
-      Test::Hello_var hello_iogr = Test::Hello::_narrow(iogr.in ());
+      Test::Hello_var const hello_iogr = Test::Hello::_narrow(iogr.in ());
 
       CORBA::ULong last_server {};
 

@@ -127,16 +127,13 @@ Manager::init (int& argc,
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 }
@@ -153,8 +150,7 @@ Manager::make_merged_iors ()
     return -1;
   }
 
-  TAO_IOP::TAO_IOR_Manipulation_var iorm =
-    TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
+  TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
   if (CORBA::is_nil (iorm.in()))
   {
@@ -194,7 +190,7 @@ Manager::make_merged_iors ()
       return -1;
     }
 
-  CORBA::Object_var second = orb_->string_to_object (second_ior);
+  CORBA::Object_var const second = orb_->string_to_object (second_ior);
 
   if (CORBA::is_nil (second.in ()))
     {
@@ -296,8 +292,7 @@ int Manager::write_to_files ()
 int
 Manager::write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file)
 {
-  CORBA::String_var iorref =
-    this->orb_->object_to_string (ior);
+  CORBA::String_var const iorref = this->orb_->object_to_string (ior);
 
   if (ior_output_file != nullptr)
     {
@@ -341,8 +336,7 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
   try
     {
       // Make a remote call
-      CORBA::String_var s =
-        server->remote_call ();
+      CORBA::String_var const s = server->remote_call ();
 
       if (!s.in())
         {
@@ -394,7 +388,7 @@ int run_abort_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_
 
   try
     {
-      CORBA::String_var s = server->abort (ACE_TEXT_ALWAYS_CHAR (request_key));
+      CORBA::String_var const s = server->abort (ACE_TEXT_ALWAYS_CHAR (request_key));
 
       if (!s.in())
         {

@@ -5,6 +5,7 @@
  */
 
 #include "be_global.h"
+#include <iterator>
 #include "be_codegen.h"
 #include "be_generator.h"
 #include "be_module.h"
@@ -98,7 +99,7 @@ be_change_idl_file_extension (std::string const& idl_file,
     ".PIDL"
   };
 
-  constexpr size_t nextensions = sizeof (extensions) / sizeof (extensions[0]);
+  constexpr size_t nextensions = std::size (extensions);
 
   for (size_t k = 0; k < nextensions; ++k)
     {

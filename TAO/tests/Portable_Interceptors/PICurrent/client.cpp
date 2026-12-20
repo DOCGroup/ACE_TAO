@@ -75,7 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Insert some data into the allocated PICurrent slot.
       CORBA::Any data {};
-      CORBA::Long number = 46;
+      CORBA::Long const number = 46;
 
       data <<= number;
 

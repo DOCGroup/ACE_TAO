@@ -21,7 +21,7 @@ public:
 
   int svc () override
   {
-    while (1)
+    while (true)
       {
         ACE_Message_Block *mb = nullptr;
         if (this->getq (mb) == -1)

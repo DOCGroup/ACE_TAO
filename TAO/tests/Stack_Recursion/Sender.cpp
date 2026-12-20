@@ -32,7 +32,7 @@ Sender::get_data (CORBA::ULong size,
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     ace_mon,
                     this->mutex_,
-                    0);
+                    false);
 
   ++this->message_count_;
   payload =
@@ -40,7 +40,7 @@ Sender::get_data (CORBA::ULong size,
   payload->length (size);
   this->byte_count_ += size;
 
-  return 1;
+  return true;
 }
 
 CORBA::Long

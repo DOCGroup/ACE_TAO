@@ -37,7 +37,7 @@ namespace TAO
       char const *operation,
       CORBA::Object_out forward_to)
     {
-      while (1)
+      while (true)
         {
           bool wait_occurred_restart_call {};
 
@@ -365,8 +365,7 @@ namespace TAO
       //
       // Note that the object adapter lock is acquired before
       // <POA::outstanding_requests_> is decreased.
-      CORBA::ULong outstanding_requests =
-        this->poa_->decrement_outstanding_requests ();
+      CORBA::ULong const outstanding_requests = this->poa_->decrement_outstanding_requests ();
 
       // Check if all pending requests are over.
       if (outstanding_requests == 0)

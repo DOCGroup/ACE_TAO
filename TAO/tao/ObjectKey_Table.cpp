@@ -17,15 +17,15 @@ TAO::Less_Than_ObjectKey::operator () (TAO::ObjectKey const &lhs,
   CORBA::ULong const llen = lhs.length ();
   if (llen < rlen)
     {
-      return 1;
+      return true;
     }
   else if (llen > rlen)
     {
       return 0;
     }
 
-  CORBA::Octet const * rhs_buff = rhs.get_buffer ();
-  CORBA::Octet const * lhs_buff = lhs.get_buffer ();
+  CORBA::Octet const * const rhs_buff = rhs.get_buffer ();
+  CORBA::Octet const * const lhs_buff = lhs.get_buffer ();
   bool const result = (ACE_OS::memcmp (lhs_buff, rhs_buff, rlen) < 0);
 
   return result;
@@ -48,7 +48,7 @@ TAO::ObjectKey_Table::destroy ()
                         this->lock_,
                         0);
 
-      TABLE::ITERATOR end_iter = this->table_.end ();
+      TABLE::ITERATOR const end_iter = this->table_.end ();
       TABLE::ITERATOR start;
 
       while ((start = this->table_.begin ()) != end_iter)

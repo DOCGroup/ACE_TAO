@@ -88,8 +88,7 @@ FactoryClient::init_ORB (int argc, ACE_TCHAR *argv [])
 void
 FactoryClient::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references ("NameService");
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
@@ -112,8 +111,7 @@ FactoryClient::resolve_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup (this->factory_name_);
 
-  CORBA::Object_var obj =
-    this->naming_context_->resolve (name);
+  CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
   this->factory_ =
     CosEventChannelFactory::ChannelFactory::_narrow (obj.in ());
@@ -180,12 +178,10 @@ FactoryClient::find_channel (char const *channel_id)
                   "trying to find the Channel \"%s \"\n",
                   channel_id));
 
-      CosEventChannelAdmin::EventChannel_var channel =
-        this->factory_->find (channel_id);
+      CosEventChannelAdmin::EventChannel_var const channel = this->factory_->find (channel_id);
 
 
-      CORBA::String_var str =
-        orb_->object_to_string (channel.in ());
+      CORBA::String_var const str = orb_->object_to_string (channel.in ());
 
       ACE_DEBUG ((LM_DEBUG,
               "Find returned - %s\n",
@@ -206,8 +202,7 @@ FactoryClient::find_channel (char const *channel_id)
 void
 FactoryClient::find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel)
 {
-  CORBA::String_var str =
-    orb_->object_to_string (channel);
+  CORBA::String_var const str = orb_->object_to_string (channel);
 
   ACE_DEBUG ((LM_DEBUG,
               "trying to find the Channel %s\n",

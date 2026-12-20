@@ -74,7 +74,7 @@ int trapapp::valid() const
 }
 trapapp::trapapp(int argc, char *argv[]): valid_(0)
 {
-   Oid def_ent_oid("1.3.6.1.2.1.1.1.2.0.1");      // def enterprise oid
+   Oid const def_ent_oid("1.3.6.1.2.1.1.1.2.0.1");      // def enterprise oid
    Oid ent, trap; // user specified values
 
    if ( argc < 2)  // hostname mandatory
@@ -123,8 +123,8 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
   else
      pdu_.set_notify_id (coldStart); // set the id of the trap
 
-  Oid detail_oid("1.3.6.1.4.1.11.2.16.2");
-  OctetStr detail_value("SNMP++ Trap Send Test");
+  Oid const detail_oid("1.3.6.1.4.1.11.2.16.2");
+  OctetStr const detail_value("SNMP++ Trap Send Test");
   Vb vb (detail_oid, detail_value);
   pdu_ += vb;
 

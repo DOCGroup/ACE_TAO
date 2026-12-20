@@ -71,9 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (!parse_args (argc, argv))
         {
@@ -82,14 +80,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ///////////////////////////////
       // Prepare to be a CORBA server
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       ///////////////////////////////
       // Prepare to be a CORBA client
@@ -128,15 +123,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           /////////////////////////////////
           // Activate server side mechanism
-          PortableServer::ObjectId_var id =
-            root_poa->activate_object (std::addressof (middle));
+          PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (middle));
 
           CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 
           ThreeTier_var const server = ThreeTier::_narrow (object.in ());
 
-          CORBA::String_var ior =
-            orb->object_to_string (server.in ());
+          CORBA::String_var const ior = orb->object_to_string (server.in ());
 
           FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
           if (output_file == nullptr)

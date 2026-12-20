@@ -39,11 +39,9 @@ Server_Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = this->orb_->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       TimeBase::TimeT const timeout_period = 100 * 100000;
 
@@ -142,7 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       result = parse_args (argc, argv);
       if (result != 0)
@@ -150,21 +148,18 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
         return result;
       }
 
-      CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       server_i server_servant (quiet,
                                orb.in ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (server_servant));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (server_servant));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 

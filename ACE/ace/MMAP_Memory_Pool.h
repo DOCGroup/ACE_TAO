@@ -34,7 +34,9 @@ class ACE_Export ACE_MMAP_Memory_Pool_Options
 {
 public:
   ACE_MMAP_Memory_Pool_Options (ACE_MMAP_Memory_Pool_Options const &) = delete;
+  ACE_MMAP_Memory_Pool_Options (ACE_MMAP_Memory_Pool_Options &&) = delete;
   ACE_MMAP_Memory_Pool_Options &operator= (ACE_MMAP_Memory_Pool_Options const &) = delete;
+  ACE_MMAP_Memory_Pool_Options &operator= (ACE_MMAP_Memory_Pool_Options &&) = delete;
   enum
   {
     /**

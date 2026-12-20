@@ -77,7 +77,7 @@ test_server (void *arg)
                   ACE_TEXT ("%D Starting connection with server %d\n"),
                   server_nr));
 
-      CORBA::Object_var server = orb->string_to_object(ior);
+      CORBA::Object_var const server = orb->string_to_object(ior);
 
       hello = Test::Hello::_narrow (server.in ());
 

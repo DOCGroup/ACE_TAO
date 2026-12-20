@@ -26,7 +26,7 @@ TAO_FT_Round_Robin::next_location (
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     monitor,
                     this->lock_,
-                    0);
+                    false);
 
   PortableGroup::Locations_var locations =
     naming_manager->locations_of_members (object_group);

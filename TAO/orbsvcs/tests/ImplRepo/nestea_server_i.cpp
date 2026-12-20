@@ -157,8 +157,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
                                                   this->server_impl_);
 
       obj = this->nestea_poa_->id_to_reference (server_id.in ());
-      CORBA::String_var ior =
-        this->orb_->object_to_string (obj.in ());
+      CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)
       {
         ACE_DEBUG ((LM_DEBUG, "The IOR is: <%s>\n", ior.in ()));
@@ -166,13 +165,11 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
 
       TAO_Root_POA* const tmp_poa = dynamic_cast<TAO_Root_POA*>(nestea_poa_.in());
       obj = tmp_poa->id_to_reference_i (server_id.in (), false);
-      CORBA::String_var rawior =
-        this->orb_->object_to_string (obj.in ());
+      CORBA::String_var const rawior = this->orb_->object_to_string (obj.in ());
 
       obj = this->orb_->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var adapter =
-        IORTable::Table::_narrow (obj.in ());
+      IORTable::Table_var const adapter = IORTable::Table::_narrow (obj.in ());
       ACE_ASSERT(! CORBA::is_nil (adapter.in ()));
 
       adapter->bind (poa_name, rawior.in());

@@ -118,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::sleep (1);
     }
 
-  ACE::HTBP::Session *session = channels[0]->session();
+  ACE::HTBP::Session * const session = channels[0]->session();
   ACE::HTBP::Stream stream (session);
 
   ACE_DEBUG ((LM_DEBUG,

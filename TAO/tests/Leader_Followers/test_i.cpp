@@ -21,8 +21,7 @@ test_i::method (CORBA::ULong work)
 
   // Time required to process this request. <work> is time units in
   // milli seconds.
-  ACE_Time_Value work_time (0,
-                            work * 1000);
+  ACE_Time_Value const work_time (0, work * 1000);
 
   ACE_OS::sleep (work_time);
 

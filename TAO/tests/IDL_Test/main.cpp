@@ -8,6 +8,7 @@
  */
 
 #include "pragmaS.h"
+#include <iterator>
 #include "unionC.h"
 #include "repo_id_modC.h"
 #include "constantsC.h"
@@ -1282,7 +1283,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           "IDL:omg.org/CORBA/Object:1.0"
         };
 
-        for (size_t i = 0; i != sizeof (base)/sizeof (base[0]); ++i)
+        for (size_t i = 0; i != std::size (base); ++i)
           {
             if (!x._is_a (base[i]))
               {

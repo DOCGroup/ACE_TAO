@@ -30,7 +30,7 @@ transaction::transaction (Pdu const &pdu, UdpTarget const &target,
   UdpAddress udp;
   target.get_address (udp);
   // via string conversion "dotted-quad:port"
-  ACE_INET_Addr tmp(udp);
+  ACE_INET_Addr const tmp(udp);
   addr_ = tmp;
   reset_receive_buffer(receive_iovec_);
 }
@@ -104,7 +104,7 @@ int transaction::run (transaction_result *r)
     retry_counter_ = 0;
 
     // register a time handler and a socket with this
-    ACE_Time_Value to (params_.get_timeout());
+    ACE_Time_Value const to (params_.get_timeout());
     if (reactor->schedule_timer(this, nullptr, to, to) == -1)
     {
         return SNMP_CLASS_INTERNAL_ERROR;

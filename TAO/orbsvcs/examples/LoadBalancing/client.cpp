@@ -77,7 +77,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::String_var full_name = stock->full_name ();
 
-          CORBA::Double price = stock->price ();
+          CORBA::Double const price = stock->price ();
 
           ACE_DEBUG ((LM_DEBUG, "The price of a stock in \"%s\" is $%f\n",
                       full_name.in (),
