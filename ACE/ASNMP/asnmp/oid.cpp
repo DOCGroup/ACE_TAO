@@ -643,44 +643,33 @@ int Oid::left_comparison( const unsigned long n, Oid const &o) const
 }
 
 
-//===============[Oid::left_comparison( n, Oid) ]=================================
-// compare the n rightmost bytes (right-to-left)
-// returns 0, equal
-// returns -1, <
-// returns 1 , >
-int Oid::right_comparison( const unsigned long n, Oid const &o) const
+/// Compare the requested number of rightmost sub-identifiers, right to left.
+/// Returns -1 if either OID is shorter than n.
+/// Otherwise, returns 0 when equal, -1 when this OID is less, and 1 when greater.
+int Oid::right_comparison (unsigned long const n, Oid const &o) const
 {
-   // oid to compare must have at least the same number
-   // of sub-ids to comparison else the argument Oid is
-   // less than THIS
-   if ( o.length() < n)
-   {
+  size_t const this_length = this->length ();
+  size_t const other_length = o.length ();
+  if (this_length < n || other_length < n)
+    {
       return -1;
-   }
+    }
 
-   // also can't compare argument oid for sub-ids which
-   // THIS does not have
-   if ( this->length() < n)
-   {
-      return -1;
-   }
-
-   int start = (int) this->length();
-   int end = (int) start - (int) n;
-   for ( int z=start;z< end;z--)
-   {
-       if ( o.smival.value.oid.ptr[z] < this->smival.value.oid.ptr[z])
-       {
+  for (size_t offset {}; offset < n; ++offset)
+    {
+      size_t const this_index = this_length - offset - 1;
+      size_t const other_index = other_length - offset - 1;
+      if (this->smival.value.oid.ptr[this_index] < o.smival.value.oid.ptr[other_index])
+        {
           return -1;
-       }
-       if ( o.smival.value.oid.ptr[z] > this->smival.value.oid.ptr[z])
-       {
+        }
+      if (this->smival.value.oid.ptr[this_index] > o.smival.value.oid.ptr[other_index])
+        {
           return 1;
-       }
-   }
+        }
+    }
 
-   return 0;   // they are equal
-
+  return 0;
 }
 
 /// Return whether this OID has valid storage.

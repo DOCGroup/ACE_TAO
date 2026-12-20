@@ -158,11 +158,51 @@ static void OidTest()
   ACE_ASSERT(d2 <= d2);
 }
 
+static int
+right_comparison_test ()
+{
+  struct Test_Case
+  {
+    char const *lhs;
+    char const *rhs;
+    unsigned long count;
+    int expected;
+  };
+  Test_Case const cases[] =
+    {
+      {"1.2.3", "1.2.4", 1, -1},
+      {"1.2.4", "1.2.3", 1, 1},
+      {"1.2.3", "9.2.3", 2, 0},
+      {"1.2.3", "9.1.2.3", 3, 0},
+      {"1.2.3", "9.1.2.3", 4, -1},
+      {"9.1.2.3", "1.2.3", 4, -1},
+      {"1.2.3", "1.4.3", 2, -1},
+      {"1.9.3", "1.4.5", 2, -1},
+      {"1.2.3", "1.2.3", 3, 0},
+      {"1.2.3", "9.8.7", 0, 0},
+      {"", "", 0, 0}
+    };
+  for (Test_Case const &test : cases)
+    {
+      Oid const lhs (test.lhs);
+      Oid const rhs (test.rhs);
+      int const result = lhs.right_comparison (test.count, rhs);
+      if (result != test.expected)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("right_comparison(%C, %C, %B): expected %d, got %d\n"),
+                             test.lhs, test.rhs, static_cast<size_t> (test.count), test.expected, result), -1);
+        }
+    }
+  return 0;
+}
+
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Oid_Test"));
   OidTest();
+  int const result = right_comparison_test ();
   ACE_END_TEST;
-  return 0;
+  return result;
 }
