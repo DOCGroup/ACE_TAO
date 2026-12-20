@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           targv[2] = server_strat;
           break;
         }
-      CORBA::ORB_var orb = CORBA::ORB_init (targc, const_cast<ACE_TCHAR**> (targv));
+      CORBA::ORB_var const orb = CORBA::ORB_init (targc, const_cast<ACE_TCHAR**> (targv));
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

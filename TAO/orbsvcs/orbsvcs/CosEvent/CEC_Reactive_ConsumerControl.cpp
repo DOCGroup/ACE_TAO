@@ -232,8 +232,7 @@ TAO_CEC_Reactive_ConsumerControl::activate ()
   try
     {
       // Get the PolicyCurrent object
-      CORBA::Object_var tmp =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const tmp = this->orb_->resolve_initial_references ("PolicyCurrent");
 
       this->policy_current_ =
         CORBA::PolicyCurrent::_narrow (tmp.in ());
@@ -373,8 +372,7 @@ TAO_CEC_Ping_Push_Consumer::work (TAO_CEC_ProxyPushSupplier *supplier)
   try
     {
       CORBA::Boolean disconnected;
-      CORBA::Boolean non_existent =
-        supplier->consumer_non_existent (disconnected);
+      CORBA::Boolean const non_existent = supplier->consumer_non_existent (disconnected);
       if (non_existent && !disconnected)
         {
           this->control_->consumer_not_exist (supplier);
@@ -403,8 +401,7 @@ TAO_CEC_Ping_Pull_Consumer::work (TAO_CEC_ProxyPullSupplier *supplier)
   try
     {
       CORBA::Boolean disconnected;
-      CORBA::Boolean non_existent =
-        supplier->consumer_non_existent (disconnected);
+      CORBA::Boolean const non_existent = supplier->consumer_non_existent (disconnected);
       if (non_existent && !disconnected)
         {
           this->control_->consumer_not_exist (supplier);

@@ -51,7 +51,7 @@ do_primary_test (CORBA::Object_var &server,
 {
   try
     {
-      CORBA::Request_var req = server->_request("do_forward");
+      CORBA::Request_var const req = server->_request("do_forward");
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -79,7 +79,7 @@ int do_shutdown_test (CORBA::Object_var &server)
               "[client] invoking shutdown on the server \n"));
   try
     {
-      CORBA::Request_var req = server->_request("shutdown");
+      CORBA::Request_var const req = server->_request("shutdown");
       req->invoke ();
     }
   catch (CORBA::Exception const &ex)
@@ -97,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -108,8 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var server = orb->string_to_object (ior);
 
       CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var root =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root = PortableServer::POA::_narrow (obj.in ());
 
       PortableServer::POAManager_var pm = root->the_POAManager();
       pm->activate();

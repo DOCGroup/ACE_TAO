@@ -292,7 +292,7 @@ Routing_Slip::forward (TAO_Notify_ProxySupplier* ps, bool filter)
 
   enter_state_transient (guard);
   guard.acquire();
-  size_t request_id = delivery_requests_.size ();
+  size_t const request_id = delivery_requests_.size ();
 
   if (DEBUG_LEVEL > 8) ORBSVCS_DEBUG ((LM_DEBUG,
       ACE_TEXT ("(%P|%t) Routing Slip #%d: add Delivery_Request #%d: Forward %s; completed %d of %d\n"),

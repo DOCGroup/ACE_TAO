@@ -894,8 +894,7 @@ int TAO::FT_ReplicationManager::write_ior ()
   FILE* out = ACE_OS::fopen (this->ior_output_file_, "w");
   if (out)
   {
-    CORBA::String_var ior_str = this->orb_->object_to_string (
-      this->replication_manager_ref_.in ());
+    CORBA::String_var const ior_str = this->orb_->object_to_string (this->replication_manager_ref_.in ());
     ACE_OS::fprintf (out, "%s", ior_str.in ());
     ACE_OS::fclose (out);
     result = 0;

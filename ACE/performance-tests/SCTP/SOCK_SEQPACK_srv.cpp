@@ -148,7 +148,7 @@ static void run_server (ACE_HANDLE handle)
 
   // hdr bufSize is hardcoded to 8 bytes
   // (4 for a CDR-encoded boolean and 4 for a CDR-encoded ULong)
-  ACE_CDR::ULong hdrBufSize = 8;
+  ACE_CDR::ULong const hdrBufSize = 8;
   // allocate a raw buffer large enough to receive the header and be
   // properly aligned for the CDR decoding.
   ACE_CDR::Char * hdrBuf= new ACE_CDR::Char[hdrBufSize+ACE_CDR::MAX_ALIGNMENT];

@@ -147,7 +147,7 @@ order_offer (TAO_Constraint_Evaluator& evaluator,
 
       pref_info.offer_ = offer;
       pref_info.offer_id_ = offer_id;
-      pref_info.evaluated_ = 1;
+      pref_info.evaluated_ = true;
 
       if (evaluator.evaluate_preference (this->root_, pref_info.value_) == 0)
         {

@@ -46,7 +46,7 @@ namespace TAO
             processing_mode_applied = true;
 
             // Narrow the Policy to the ProcessingModePolicy interface.
-            PortableInterceptor::ProcessingModePolicy_var pm_policy =
+            PortableInterceptor::ProcessingModePolicy_var const pm_policy =
                     PortableInterceptor::ProcessingModePolicy::_narrow (
                                                  policy.in ());
 

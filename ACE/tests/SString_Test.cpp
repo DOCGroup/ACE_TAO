@@ -215,7 +215,7 @@ run_main (int, ACE_TCHAR *[])
   {
     /* Set #1 */
     ACE_CString const s0 ("hello");
-    ACE_CString s1 ("hello");
+    ACE_CString const s1 ("hello");
     ACE_CString const s2 ("world");
     ACE_CString const s3 ("ll");
     ACE_CString const s4 ("ello");
@@ -374,7 +374,7 @@ run_main (int, ACE_TCHAR *[])
   {
     /* Set #2 */
     ACE_CString s0 = "hello";
-    ACE_CString s1 ("hello", nullptr, false);
+    ACE_CString const s1 ("hello", nullptr, false);
     ACE_CString const s2 ("world", nullptr, false);
     ACE_CString const s3 ("ll", nullptr, false);
     ACE_CString const s4 ("ello", nullptr, false);
@@ -528,7 +528,7 @@ run_main (int, ACE_TCHAR *[])
       }
 
     // Rep. Error if they are not equal
-    std::unique_ptr<char[]> s (s1.rep ());
+    std::unique_ptr<char[]> const s (s1.rep ());
     if (ACE_OS::strlen (s.get ()) != s1.length ())
       {
         ACE_ERROR((LM_ERROR,"Auto_ptr s:\n"));
@@ -541,7 +541,7 @@ run_main (int, ACE_TCHAR *[])
   {
     /* Set #3 */
     ACE_NS_WString s0 ("hello");
-    ACE_NS_WString s1 ("hello");
+    ACE_NS_WString const s1 ("hello");
     ACE_NS_WString const s2 ("world");
     ACE_NS_WString const s3 ("ll");
     ACE_NS_WString const s4 ("ello");
@@ -703,7 +703,7 @@ run_main (int, ACE_TCHAR *[])
 
   {
     /* Set #4 */
-    ACE_CString s1("dog");
+    ACE_CString const s1("dog");
     ACE_CString const s2("d");
 
     if (s1 == s2)
@@ -741,8 +741,8 @@ run_main (int, ACE_TCHAR *[])
         return 1;
       }
 
-    ACE_CString s5 ("dogbert",3);
-    ACE_CString s6 ("dogbert",5);
+    ACE_CString const s5 ("dogbert",3);
+    ACE_CString const s6 ("dogbert",5);
 
     if (s5 == s6)
       {
@@ -760,8 +760,8 @@ run_main (int, ACE_TCHAR *[])
         return 1;
       }
 
-    ACE_CString s7 ("dogbert",4);
-    ACE_CString s8 ("dogbert",2);
+    ACE_CString const s7 ("dogbert",4);
+    ACE_CString const s8 ("dogbert",2);
 
     if (s7 == s8)
       {
@@ -779,8 +779,8 @@ run_main (int, ACE_TCHAR *[])
         return 1;
       }
 
-    ACE_CString s9 ("dogbert",3);
-    ACE_CString s10 ("dogbert");
+    ACE_CString const s9 ("dogbert",3);
+    ACE_CString const s10 ("dogbert");
 
     if (s9 == s10)
       {
@@ -799,7 +799,7 @@ run_main (int, ACE_TCHAR *[])
       }
 
     ACE_CString s11 ("dogbert",5);
-    ACE_CString s12 ("dog");
+    ACE_CString const s12 ("dog");
 
     if (s11 == s12)
       {

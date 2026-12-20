@@ -7,6 +7,7 @@
 // variables, as compared with the bounded_buffer.C example.
 
 #include "ace/OS_main.h"
+#include <iterator>
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 #include "ace/OS_NS_string.h"
@@ -273,7 +274,7 @@ Filter::put (ACE_Message_Block *mb,
       char buf[BUFSIZ];
 
       // Stash a copy of the buffer away.
-      ACE_OS::strncpy (buf, mb->rd_ptr (), sizeof buf);
+      ACE_OS::strncpy (buf, mb->rd_ptr (), std::size (buf));
 
       // Increase the size of the buffer large enough that it will be
       // reallocated (in order to test the reallocation mechanisms).

@@ -14,6 +14,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
 #include "ace/Pipe.h"
@@ -374,9 +375,7 @@ struct Run_Test
       };
 
     bool const * const begin = suspension_test;
-    bool const * const end =
-      suspension_test
-      + sizeof (suspension_test) / sizeof (suspension_test[0]);
+    bool const * const end = suspension_test + std::size (suspension_test);
 
     for (bool const * i = begin; i != end; ++i)
       {
@@ -393,7 +392,7 @@ struct Run_Test
                         ACE_TEXT ("** Running removal test **\n")));
           }
 
-        std::unique_ptr<ACE_Reactor_Impl> the_factory (factory ());
+        std::unique_ptr<ACE_Reactor_Impl> const the_factory (factory ());
         ACE_Reactor reactor (the_factory.get ());
 
         // In this test, it's only okay to close the Bogus_Handler
@@ -429,7 +428,7 @@ run_main (int, ACE_TCHAR *[])
       tp_reactor_factory
     };
 
-  static size_t const factory_count = sizeof (factories) / sizeof (factories[0]);
+  static size_t const factory_count = std::size (factories);
 
   std::for_each (factories, factories + factory_count, Run_Test ());
 

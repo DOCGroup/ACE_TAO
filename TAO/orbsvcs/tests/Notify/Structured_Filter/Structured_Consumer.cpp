@@ -79,7 +79,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_ASSERT(status == 0);
 
     CosNotifyChannelAdmin::EventChannel_var ec =
-      client.create_event_channel ("MyEventChannel", 1);
+      client.create_event_channel ("MyEventChannel", true);
 
     CosNotifyChannelAdmin::AdminID adminid = 0;
     CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
@@ -116,7 +116,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         consumer_admin->add_filter (filter.in ());
       }
 
-    CORBA::ORB_ptr orb = client.orb ();
+    CORBA::ORB_ptr const orb = client.orb ();
 
     CORBA::Object_var object =
       orb->string_to_object (ior);

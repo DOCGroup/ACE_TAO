@@ -65,7 +65,7 @@ TAO_ExtValueDef_i::ext_initializers_i ()
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (initializers_key,
                                             stringified,
-                                            0,
+                                            false,
                                             initializer_key);
       this->repo_->config ()->get_string_value (initializer_key,
                                                 "name",
@@ -94,7 +94,7 @@ TAO_ExtValueDef_i::ext_initializers_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (j);
           this->repo_->config ()->open_section (params_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 arg_key);
           this->repo_->config ()->get_string_value (arg_key,
                                                     "arg_name",
@@ -167,7 +167,7 @@ TAO_ExtValueDef_i::ext_initializers_i (CORBA::ExtInitializerSeq const &ext_initi
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (initializers_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 initializer_key);
 
           this->exceptions (initializer_key,
@@ -257,7 +257,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (ops_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 op_key);
           this->repo_->config ()->get_string_value (op_key,
                                                     "name",
@@ -325,7 +325,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
                   this->repo_->config ()->open_section (params_key,
                                                         stringified,
-                                                        0,
+                                                        false,
                                                         param_key);
                   this->repo_->config ()->get_string_value (param_key,
                                                             "name",
@@ -387,7 +387,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
                                               this->repo_->root_key (),
                                               holder,
                                               except_def_key,
-                                              0
+                                              false
                                             );
                   this->repo_->config ()->get_string_value (except_def_key,
                                                             "name",
@@ -442,7 +442,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (attrs_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 attr_key);
           this->repo_->config ()->get_string_value (attr_key,
                                                     "name",
@@ -476,7 +476,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
           this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                holder,
                                                attr_def_key,
-                                               0);
+                                               false);
           this->repo_->config ()->get_string_value (attr_def_key,
                                                     "container_id",
                                                     holder);
@@ -516,7 +516,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (members_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 member_key);
           this->repo_->config ()->get_string_value (member_key,
                                                     "name",
@@ -588,7 +588,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
           stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (initializers_key,
                                                 stringified,
-                                                0,
+                                                false,
                                                 initializer_key);
           this->repo_->config ()->get_string_value (initializer_key,
                                                     "name",
@@ -615,7 +615,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
                   stringified = TAO_IFR_Service_Utils::int_to_string (j);
                   this->repo_->config ()->open_section (params_key,
                                                         stringified,
-                                                        0,
+                                                        false,
                                                         arg_key);
                   this->repo_->config ()->get_string_value (arg_key,
                                                             "arg_name",
@@ -677,7 +677,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 "id",
                                                 holder);
@@ -807,7 +807,7 @@ TAO_ExtValueDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            holder,
                                            except_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (except_key,
                                                 "name",
                                                 holder);

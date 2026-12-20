@@ -500,8 +500,7 @@ server (void *arg)
                                      &cli_addr,
                                      options);
 #else  /* ! ACE_LACKS_FORK */
-      int result = acceptor->accept (svc_handler,
-                                     &cli_addr);
+      int const result = acceptor->accept (svc_handler, &cli_addr);
       ACE_UNUSED_ARG (options);
 #endif /* ! ACE_LACKS_FORK */
 
@@ -559,7 +558,7 @@ spawn_processes (ACCEPTOR *acceptor,
   ACE_NEW_RETURN (children_ptr,
                   pid_t[n_servers],
                   -1);
-  std::unique_ptr<pid_t[]> children (children_ptr);
+  std::unique_ptr<pid_t[]> const children (children_ptr);
   int i;
 
   // Spawn off a number of server processes all of which will listen

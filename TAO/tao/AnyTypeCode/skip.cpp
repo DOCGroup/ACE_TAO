@@ -345,8 +345,7 @@ TAO_Marshal_Struct::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *stream)
 TAO::traverse_status
 TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
 {
-  CORBA::TypeCode_var discrim_tc =
-    tc->discriminator_type ();
+  CORBA::TypeCode_var const discrim_tc = tc->discriminator_type ();
 
   CORBA::ULong const kind =
     discrim_tc->kind ();
@@ -456,8 +455,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
       CORBA::Octet o;
       if ((any >>= CORBA::Any::to_octet (o)) && o == 0)
         {
-          CORBA::ULong default_index =
-            tc->default_index ();
+          CORBA::ULong const default_index = tc->default_index ();
 
           if (i != default_index)
             {
@@ -602,8 +600,7 @@ TAO_Marshal_Union::skip (CORBA::TypeCode_ptr  tc, TAO_InputCDR *src)
     }
 
   // If we found the member successfully then just use that one...
-  CORBA::TypeCode_var member_tc =
-    tc->member_type (current_member);
+  CORBA::TypeCode_var const member_tc = tc->member_type (current_member);
 
   return TAO_Marshal_Object::perform_skip (member_tc.in (), src);
 }
@@ -664,8 +661,7 @@ TAO_Marshal_Sequence::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
     }
 
   // Get element typecode.
-  CORBA::TypeCode_var tc2 =
-    tc->content_type ();
+  CORBA::TypeCode_var const tc2 = tc->content_type ();
 
   // For CORBA basic types, the skip can be optimized
   CORBA::TCKind const kind = tc2->kind ();
@@ -995,7 +991,7 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
           while (num_types > 0)
             {
               stream->skip_string();
-              num_types--;
+              --num_types;
             }
         }
       else if (!adapter->is_type_info_implied (value_tag))

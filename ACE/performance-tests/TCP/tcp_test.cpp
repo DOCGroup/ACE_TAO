@@ -159,7 +159,7 @@ Client::handle_input (ACE_HANDLE)
 {
   char buf[BUFSIZ];
 
-  ssize_t n = this->endpoint_.recv (buf, sizeof buf);
+  ssize_t const n = this->endpoint_.recv (buf, sizeof buf);
 
   if (n == -1)
     {
@@ -221,16 +221,16 @@ Client::run ()
 
   ACE_Sample_History history (nsamples);
 
-  ACE_hrtime_t test_start = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
   for (int i = 0; i != nsamples; ++i)
     {
       if (usecs != 0)
         {
-          ACE_Time_Value tv (0, usecs);
+          ACE_Time_Value const tv (0, usecs);
           ACE_OS::sleep (tv);
         }
 
-      ACE_hrtime_t start = ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
       if (this->send (sbuf, bufsz) <= 0)
       {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "send"), -1);
@@ -242,7 +242,7 @@ Client::run ()
         ACE_ERROR_RETURN ((LM_ERROR, "(%P) %p\n", "get_response"), -1);
       }
 
-      ACE_hrtime_t end = ACE_OS::gethrtime ();
+      ACE_hrtime_t const end = ACE_OS::gethrtime ();
 
       history.sample (end - start);
 
@@ -252,10 +252,9 @@ Client::run ()
                       "Send %d / %d events\n", i, nsamples));
         }
     }
-  ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   if (dump_history)
     {
@@ -277,7 +276,7 @@ int
 Client::shutdown ()
 {
   char const buf = 'S';
-  int n = this->endpoint_.send (std::addressof (buf), 1u);
+  int const n = this->endpoint_.send (std::addressof (buf), 1u);
 
   if (use_reactor)
     {
@@ -395,7 +394,7 @@ Server::handle_input (ACE_HANDLE)
 {
   char buf[BUFSIZ];
 
-  ssize_t n = this->endpoint_.recv (buf, bufsz);
+  ssize_t const n = this->endpoint_.recv (buf, bufsz);
 
   if (n == -1)
     {

@@ -167,7 +167,7 @@ TAO_OperationDef_i::params_i ()
           status =
             this->repo_->config ()->open_section (params_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   param_key);
 
           if (status == 0)
@@ -284,7 +284,7 @@ TAO_OperationDef_i::params_i (CORBA::ParDescriptionSeq const &params)
       char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
       this->repo_->config ()->open_section (params_key,
                                             stringified,
-                                            1,
+                                            true,
                                             param_key);
 
       this->repo_->config ()->set_string_value (param_key,
@@ -624,7 +624,7 @@ TAO_OperationDef_i::make_description (
           this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                type_path,
                                                type_key,
-                                               0);
+                                               false);
 
           ACE_TString name;
           this->repo_->config ()->get_string_value (type_key,

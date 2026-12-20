@@ -119,7 +119,7 @@ ACE_WIN32_Asynch_Result::ACE_WIN32_Asynch_Result
     handler_proxy_ (handler_proxy),
     act_ (act),
     bytes_transferred_ (0),
-    success_ (0),
+    success_ (false),
     completion_key_ (0),
     error_ (0)
 {

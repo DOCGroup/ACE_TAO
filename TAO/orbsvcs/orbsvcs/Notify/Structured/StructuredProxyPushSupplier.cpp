@@ -84,13 +84,13 @@ TAO_Notify_StructuredProxyPushSupplier::load_attrs (TAO_Notify::NVPList const& a
   ACE_CString ior;
   if (attrs.load("PeerIOR", ior))
   {
-    CORBA::ORB_var orb = TAO_Notify_PROPERTIES::instance()->orb();
+    CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance()->orb();
     try
     {
       CosNotifyComm::StructuredPushConsumer_var pc = CosNotifyComm::StructuredPushConsumer::_nil();
       if (ior.length() > 0)
       {
-        CORBA::Object_var obj = orb->string_to_object(ior.c_str());
+        CORBA::Object_var const obj = orb->string_to_object(ior.c_str());
         pc = CosNotifyComm::StructuredPushConsumer::_unchecked_narrow(obj.in());
       }
       this->connect_structured_push_consumer(pc.in());

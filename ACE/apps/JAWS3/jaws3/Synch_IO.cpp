@@ -22,18 +22,12 @@ JAWS_synch_send ( ACE_HANDLE handle
     {
       if (errno == ETIME)
         {
-          JAWS_Event_Result tmp_io_result ( 0
-                                          , JAWS_Event_Result::JE_ERROR
-                                          , JAWS_Event_Result::JE_SEND_TIMEOUT
-                                          );
+          JAWS_Event_Result const tmp_io_result ( 0, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_TIMEOUT);
           io_result = tmp_io_result;
         }
       else
         {
-          JAWS_Event_Result tmp_io_result ( 0
-                                          , JAWS_Event_Result::JE_ERROR
-                                          , JAWS_Event_Result::JE_SEND_FAIL
-                                          );
+          JAWS_Event_Result const tmp_io_result ( 0, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_FAIL);
           io_result = tmp_io_result;
         }
     }
@@ -44,10 +38,7 @@ JAWS_synch_send ( ACE_HANDLE handle
         mb->rd_ptr (result);
       }
 
-      JAWS_Event_Result tmp_io_result ( result
-                                      , JAWS_Event_Result::JE_ERROR
-                                      , JAWS_Event_Result::JE_SEND_SHORT
-                                      );
+      JAWS_Event_Result const tmp_io_result ( result, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_SHORT);
       io_result = tmp_io_result;
     }
   else
@@ -57,10 +48,7 @@ JAWS_synch_send ( ACE_HANDLE handle
         mb->rd_ptr (result);
       }
 
-      JAWS_Event_Result tmp_io_result ( result
-                                      , JAWS_Event_Result::JE_OK
-                                      , JAWS_Event_Result::JE_SEND_OK
-                                      );
+      JAWS_Event_Result const tmp_io_result ( result, JAWS_Event_Result::JE_OK, JAWS_Event_Result::JE_SEND_OK);
       io_result = tmp_io_result;
     }
 
@@ -114,10 +102,7 @@ JAWS_Synch_IO::recv ( ACE_HANDLE handle
   ssize_t const result = ACE::recv (handle, mb->wr_ptr (), mb->space (), tvp);
   if (result < 0)
     {
-      JAWS_Event_Result tmp_io_result ( 0
-                                      , JAWS_Event_Result::JE_ERROR
-                                      , JAWS_Event_Result::JE_RECV_FAIL
-                                      );
+      JAWS_Event_Result const tmp_io_result ( 0, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_RECV_FAIL);
       io_result = tmp_io_result;
     }
   else
@@ -127,10 +112,7 @@ JAWS_Synch_IO::recv ( ACE_HANDLE handle
         mb->wr_ptr (result);
       }
 
-      JAWS_Event_Result tmp_io_result ( result
-                                      , JAWS_Event_Result::JE_OK
-                                      , JAWS_Event_Result::JE_RECV_OK
-                                      );
+      JAWS_Event_Result const tmp_io_result ( result, JAWS_Event_Result::JE_OK, JAWS_Event_Result::JE_RECV_OK);
       io_result = tmp_io_result;
     }
 
@@ -194,10 +176,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
       bytes += io_result.bytes ();
       if (io_result.status () != JAWS_Event_Result::JE_OK)
         {
-          JAWS_Event_Result tmp_io_result ( bytes
-                                          , JAWS_Event_Result::JE_ERROR
-                                          , JAWS_Event_Result::JE_SEND_SHORT
-                                          );
+          JAWS_Event_Result const tmp_io_result ( bytes, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_SHORT);
 
           if (completer)
           {
@@ -216,10 +195,7 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
       bytes += io_result.bytes ();
       if (io_result.status () != JAWS_Event_Result::JE_OK)
         {
-          JAWS_Event_Result tmp_io_result ( bytes
-                                          , JAWS_Event_Result::JE_ERROR
-                                          , JAWS_Event_Result::JE_SEND_SHORT
-                                          );
+          JAWS_Event_Result const tmp_io_result ( bytes, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_SHORT);
 
           if (completer)
           {
@@ -232,18 +208,12 @@ JAWS_Synch_IO::transmit ( ACE_HANDLE handle
 
   if (len == 0)
     {
-      JAWS_Event_Result tmp_io_result ( bytes
-                                      , JAWS_Event_Result::JE_OK
-                                      , JAWS_Event_Result::JE_SEND_OK
-                                      );
+      JAWS_Event_Result const tmp_io_result ( bytes, JAWS_Event_Result::JE_OK, JAWS_Event_Result::JE_SEND_OK);
       io_result = tmp_io_result;
     }
   else
     {
-      JAWS_Event_Result tmp_io_result ( bytes
-                                      , JAWS_Event_Result::JE_ERROR
-                                      , JAWS_Event_Result::JE_SEND_SHORT
-                                      );
+      JAWS_Event_Result const tmp_io_result ( bytes, JAWS_Event_Result::JE_ERROR, JAWS_Event_Result::JE_SEND_SHORT);
       io_result = tmp_io_result;
     }
 

@@ -137,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Setup the none sync scope policy, i.e., the ORB will buffer
       // oneways.
-      Messaging::SyncScope sync_none = Messaging::SYNC_NONE;
+      Messaging::SyncScope const sync_none = Messaging::SYNC_NONE;
 
       // Setup the none sync scope any.
       CORBA::Any sync_none_any;

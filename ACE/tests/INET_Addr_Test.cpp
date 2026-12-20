@@ -206,9 +206,9 @@ int run_main (int, ACE_TCHAR *[])
   int status = 0;     // Innocent until proven guilty
 
   // Try to set up known IP and port.
-  u_short port (80);
+  u_short const port (80);
   ACE_UINT32 const ia_any = INADDR_ANY;
-  ACE_INET_Addr local_addr(port, ia_any);
+  ACE_INET_Addr const local_addr(port, ia_any);
   status |= check_type_consistency (local_addr);
   if (local_addr.get_port_number () != 80)
     {
@@ -492,7 +492,7 @@ int run_main (int, ACE_TCHAR *[])
 
       for (int i=0; ipv6_addresses[i] != nullptr; i++)
         {
-          ACE_INET_Addr addr (80, ipv6_addresses[i]);
+          ACE_INET_Addr const addr (80, ipv6_addresses[i]);
           status |= check_type_consistency (addr);
 
           if (0 != std::strcmp (addr.get_host_addr (), ipv6_addresses[i]))

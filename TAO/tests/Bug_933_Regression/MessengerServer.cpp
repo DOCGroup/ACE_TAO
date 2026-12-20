@@ -35,7 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     if (parse_args (argc, argv) != 0)
     {
@@ -43,11 +43,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     //Get reference to Root POA
-    CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow( obj.in());
+    CORBA::Object_var const obj = orb->resolve_initial_references( "RootPOA");
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow( obj.in());
 
     // Activate POA Manager
-    PortableServer::POAManager_var mgr = poa->the_POAManager();
+    PortableServer::POAManager_var const mgr = poa->the_POAManager();
     mgr->activate ();
 
       // Create an object
@@ -55,10 +55,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
-    PortableServer::ObjectId_var oid =
-      poa->activate_object( std::addressof (messenger_servant));
-    CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in());
-    CORBA::String_var str = orb->object_to_string( messenger_obj.in());
+    PortableServer::ObjectId_var const oid = poa->activate_object( std::addressof (messenger_servant));
+    CORBA::Object_var const messenger_obj = poa->id_to_reference( oid.in());
+    CORBA::String_var const str = orb->object_to_string( messenger_obj.in());
     FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
     if (output_file == 0)
       ACE_ERROR_RETURN ((LM_ERROR,

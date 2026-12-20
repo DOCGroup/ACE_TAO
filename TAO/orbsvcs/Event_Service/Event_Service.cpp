@@ -72,8 +72,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var root_poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const root_poa_object = this->orb_->resolve_initial_references ("RootPOA");
       if (CORBA::is_nil (root_poa_object.in ()))
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -81,11 +80,9 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (root_poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (root_poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -141,8 +138,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
       else if (this->scheduler_type_ == ES_SCHED_GLOBAL)
         {
           // Get reference to a scheduler from naming service
-          CORBA::Object_var tmp =
-            naming_context->resolve (schedule_name);
+          CORBA::Object_var const tmp = naming_context->resolve (schedule_name);
 
           scheduler = RtecScheduler::Scheduler::_narrow (tmp.in ());
 
@@ -212,7 +208,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
             }
 
           ACE_CString child_poa_name = "childPOA";
-          PortableServer::POA_var child_poa =
+          PortableServer::POA_var const child_poa =
             root_poa->create_POA (child_poa_name.c_str (),
                                   poa_manager.in (),
                                   policies);
@@ -232,20 +228,18 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          PortableServer::ObjectId_var ec_object_id =
+          PortableServer::ObjectId_var const ec_object_id =
             PortableServer::string_to_ObjectId (this->object_id_.c_str ());
 
           child_poa->activate_object_with_id (ec_object_id.in (), this);
 
-          CORBA::Object_var ec_obj =
-            child_poa->id_to_reference (ec_object_id.in ());
+          CORBA::Object_var const ec_obj = child_poa->id_to_reference (ec_object_id.in ());
 
           ec =
             RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
         }
 
-      CORBA::String_var str =
-         this->orb_->object_to_string (ec.in ());
+      CORBA::String_var const str = this->orb_->object_to_string (ec.in ());
 
       if (ACE_OS::strcmp (this->ior_file_name_.c_str (), ACE_TEXT("")) != 0)
         {

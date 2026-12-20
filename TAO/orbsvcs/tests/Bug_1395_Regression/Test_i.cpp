@@ -9,8 +9,7 @@ Test_i::Test_i (CORBA::ORB_ptr orb)
 {
   try
     {
-      CORBA::Object_var obj =
-        orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb_->resolve_initial_references ("RootPOA");
       this->root_poa_ =
         PortableServer::POA::_narrow (obj.in ());
       policies_.length (1);
@@ -37,10 +36,7 @@ Test_i::try_and_create_POA ()
 {
   try
     {
-      PortableServer::POA_var persistent_poa =
-        root_poa_->create_POA ("MyPoa",
-                               poa_mgr_.in (),
-                               this->policies_);
+      PortableServer::POA_var const persistent_poa = root_poa_->create_POA ("MyPoa", poa_mgr_.in (), this->policies_);
     }
   catch (CORBA::TRANSIENT const &)
     {

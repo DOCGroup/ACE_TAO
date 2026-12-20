@@ -37,8 +37,7 @@ TLS_Client::init_ORB (int argc,
 void
 TLS_Client::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
@@ -57,8 +56,7 @@ TLS_Client::resolve_TLS_Basic_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup (BASIC_TLS_LOG_FACTORY_NAME);
 
-  CORBA::Object_var obj =
-    this->naming_context_->resolve (name);
+  CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
   this->basic_log_factory_ =
     DsLogAdmin::BasicLogFactory::_narrow (obj.in ());
@@ -75,14 +73,11 @@ TLS_Client::run_tests ()
               "\nCalling BasicLogFactory::create...\n"));
 
   DsLogAdmin::LogFullActionType const logfullaction = DsLogAdmin::halt;
-  CORBA::ULongLong max_size {}; // 0 means "infinite"
+  CORBA::ULongLong const max_size {}; // 0 means "infinite"
 
   DsLogAdmin::LogId logid = 0;
 
-  DsLogAdmin::BasicLog_var basic_log =
-    this->basic_log_factory_->create (logfullaction,
-                                      max_size,
-                                      logid);
+  DsLogAdmin::BasicLog_var const basic_log = this->basic_log_factory_->create (logfullaction, max_size, logid);
 
   ACE_DEBUG ((LM_DEBUG,
               "Create returned logid = %d\n",logid));

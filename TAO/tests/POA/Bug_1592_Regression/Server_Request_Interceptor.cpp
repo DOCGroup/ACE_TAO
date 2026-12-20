@@ -38,7 +38,7 @@ Server_Request_Interceptor::receive_request_service_contexts (
           throw CORBA::INTERNAL ();
         }
 
-      ::receive_request_service_contexts_called = 1;
+      ::receive_request_service_contexts_called = true;
     }
 }
 
@@ -55,7 +55,7 @@ Server_Request_Interceptor::receive_request (
           throw CORBA::INTERNAL ();
         }
 
-      ::receive_request_called = 1;
+      ::receive_request_called = true;
     }
 }
 
@@ -72,7 +72,7 @@ Server_Request_Interceptor::send_reply (
           throw CORBA::INTERNAL ();
         }
 
-      ::ending_interception_point_called = 1;
+      ::ending_interception_point_called = true;
     }
 }
 
@@ -89,7 +89,7 @@ Server_Request_Interceptor::send_exception (
           throw CORBA::INTERNAL ();
         }
 
-      ::ending_interception_point_called = 1;
+      ::ending_interception_point_called = true;
     }
 }
 
@@ -106,6 +106,6 @@ Server_Request_Interceptor::send_other (
           throw CORBA::INTERNAL ();
         }
 
-      ::ending_interception_point_called = 1;
+      ::ending_interception_point_called = true;
     }
 }

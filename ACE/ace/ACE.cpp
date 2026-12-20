@@ -1,4 +1,5 @@
 #include "ace/ACE.h"
+#include <iterator>
 
 #include "ace/Basic_Types.h"
 #include "ace/Handle_Set.h"
@@ -442,9 +443,9 @@ ACE::dirname (ACE_TCHAR const *pathname, ACE_TCHAR delim)
       // When the len is truncated, there are problems!  This should
       // not happen in normal circomstances
       size_t len = temp - pathname + 1;
-      if (len > (sizeof return_dirname / sizeof (ACE_TCHAR)))
+      if (len > std::size (return_dirname))
         {
-          len = sizeof return_dirname / sizeof (ACE_TCHAR);
+          len = std::size (return_dirname);
         }
 
       ACE_OS::strsncpy (return_dirname,
@@ -2876,7 +2877,7 @@ ACE::daemonize (ACE_TCHAR const pathname[],
   // Close down the I/O handles.
   if (close_all_handles)
     {
-      for (int i = ACE::max_handles () - 1; i >= 0; i--)
+      for (int i = ACE::max_handles () - 1; i >= 0; --i)
         {
           ACE_OS::close (i);
         }
@@ -3285,9 +3286,7 @@ ACE::sock_error (int error)
       return ACE_TEXT ("destination address required");
       /* NOTREACHED */
     default:
-      ACE_OS::snprintf (unknown_msg,
-                        sizeof unknown_msg / sizeof unknown_msg[0],
-                        ACE_TEXT ("unknown error: %d"), error);
+      ACE_OS::snprintf (unknown_msg, std::size (unknown_msg), ACE_TEXT ("unknown error: %d"), error);
       return unknown_msg;
       /* NOTREACHED */
     }

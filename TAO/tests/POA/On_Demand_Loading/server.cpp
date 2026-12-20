@@ -21,7 +21,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // This POA is used to test the Servant Activator interface and
   // hence has an RETAIN policy.
   PortableServer::POA_var first_poa =
-    server.create_poa ("firstPOA", 1);
+    server.create_poa ("firstPOA", true);
 
   if (first_poa.in () == nullptr)
     {
@@ -33,7 +33,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // This poa is used to test the Servant Activator interface and
   // hence has an NONRETAIN policy.
   PortableServer::POA_var second_poa =
-    server.create_poa ("secondPOA", 0);
+    server.create_poa ("secondPOA", false);
 
   if (second_poa.in () == nullptr)
     {

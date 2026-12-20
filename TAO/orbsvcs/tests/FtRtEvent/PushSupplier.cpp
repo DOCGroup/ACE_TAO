@@ -60,7 +60,7 @@ int PushSupplier_impl::init(RtecEventChannelAdmin::EventChannel_ptr channel)
     h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
     h0.source = 1;                      // first free event source
 
-  RtecEventComm::PushSupplier_var supplier = _this();
+  RtecEventComm::PushSupplier_var const supplier = _this();
 
     ACE_DEBUG((LM_DEBUG, "connect_push_supplier\n"));
   consumer_->connect_push_supplier(supplier.in(),
@@ -84,12 +84,11 @@ void PushSupplier_impl::disconnect_push_supplier ()
 {
   reactor_task_.reactor_->end_reactor_event_loop ();
 
-  PortableServer::Current_var current =
-    resolve_init<PortableServer::Current>(orb_.in(), "POACurrent");
+  PortableServer::Current_var const current = resolve_init<PortableServer::Current>(orb_.in(), "POACurrent");
 
-  PortableServer::POA_var poa = current->get_POA();
+  PortableServer::POA_var const poa = current->get_POA();
 
-  PortableServer::ObjectId_var oid = current->get_object_id();
+  PortableServer::ObjectId_var const oid = current->get_object_id();
 
   poa->deactivate_object (oid.in ());
 }

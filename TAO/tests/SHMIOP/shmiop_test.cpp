@@ -63,7 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_Get_Opt opts (argc, argv, ACE_TEXT ("s:c:"));
       const ACE_TCHAR *server = 0, *client = 0;
@@ -103,7 +103,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_CString ior ("file://");
           ior += ACE_TEXT_ALWAYS_CHAR (client);
           CORBA::Object_var obj = orb->string_to_object (ior.c_str ());
-          Test::Hello_var hello = Test::Hello::_narrow (obj);
+          Test::Hello_var const hello = Test::Hello::_narrow (obj);
           CORBA::String_var str = hello->get_string ();
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) - returned <%C>\n"),
                       str.in ()));

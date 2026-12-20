@@ -155,7 +155,7 @@ namespace TAO
         }
       else
         {
-          CORBA::Boolean cleanup_in_progress {};
+          CORBA::Boolean const cleanup_in_progress {};
           this->etherealize_servant (poa_current_impl.object_id (),
                                      servant,
                                      cleanup_in_progress);

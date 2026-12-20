@@ -50,7 +50,7 @@ Consumer::handle_signal (int signum,
               signum));
 
   // Indicate that the consumer initiated the shutdown.
-  this->ih_.consumer_initiated_shutdown (1);
+  this->ih_.consumer_initiated_shutdown (true);
 
   this->close ();
 

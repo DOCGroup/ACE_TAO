@@ -84,7 +84,7 @@ int box_test1 (BoxT *valuebox, UT val1, UT val2)
     OBV_VERITY (ACE::is_equal (valuebox_clone->_value (), val1));
 
     // Test _copy_value
-    CORBA::ValueBase *copy = valuebox->_copy_value ();
+    CORBA::ValueBase * const copy = valuebox->_copy_value ();
     OBV_VERITY (copy != nullptr);
     // check add_ref, remove_ref
     copy->_add_ref ();

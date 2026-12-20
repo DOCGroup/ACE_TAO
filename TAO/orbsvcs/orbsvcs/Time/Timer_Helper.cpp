@@ -43,8 +43,7 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
            server_iterator.advance ())
         {
           // This is a remote call.
-          CosTime::UTO_var UTO_server =
-            (*value)->universal_time ();
+          CosTime::UTO_var const UTO_server = (*value)->universal_time ();
 
           if (TAO_debug_level > 0)
             {
@@ -60,8 +59,7 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
                           (UTO_server->utc_time ()).tdf));
             }
 
-          CORBA::ULongLong curr_server_time =
-            UTO_server->time ();
+          CORBA::ULongLong const curr_server_time = UTO_server->time ();
 
           sum += curr_server_time;
 

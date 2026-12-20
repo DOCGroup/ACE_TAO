@@ -5,7 +5,7 @@
 
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
-#include "orbsvcs/Log_Macros.h"
+#include "ace/CORBA_macros.h"
 #include "orbsvcs/Property/CosPropertyService_i.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
@@ -86,7 +86,7 @@ TAO_PropertySetFactory::create_propertyset ()
   ACE_NEW_RETURN (new_set, TAO_PropertySet, nullptr);
 
   // Successful, store this in the products sequence and return.
-  CORBA::ULong cur_len = this->propertyset_products_.length ();
+  CORBA::ULong const cur_len = this->propertyset_products_.length ();
   this->propertyset_products_.length (cur_len + 1);
   this->propertyset_products_[cur_len] = new_set;
   return new_set->_this ();
@@ -111,7 +111,7 @@ TAO_PropertySetFactory::create_constrained_propertyset (
                                        allowed_properties), nullptr);
 
       // Successful, store this in the products sequence.
-      CORBA::ULong products_len = this->propertyset_products_.length ();
+      CORBA::ULong const products_len = this->propertyset_products_.length ();
       this->propertyset_products_.length (products_len + 1);
       this->propertyset_products_[products_len] = new_set;
 
@@ -155,7 +155,7 @@ TAO_PropertySetFactory::create_initial_propertyset (
                       TAO_PropertySet (initial_properties), nullptr);
 
       // Successful, store this in the products sequence.
-      CORBA::ULong products_len = this->propertyset_products_.length ();
+      CORBA::ULong const products_len = this->propertyset_products_.length ();
       this->propertyset_products_.length (products_len + 1);
       this->propertyset_products_[products_len] = new_set;
 
@@ -207,7 +207,7 @@ TAO_PropertySetDefFactory::create_propertysetdef ()
   ACE_NEW_RETURN (new_set, TAO_PropertySetDef, nullptr);
 
   // Successful, store this in the products sequence and return.
-  CORBA::ULong cur_len = this->propertysetdef_products_.length ();
+  CORBA::ULong const cur_len = this->propertysetdef_products_.length ();
   this->propertysetdef_products_.length (cur_len + 1);
   this->propertysetdef_products_[cur_len] = new_set;
 
@@ -233,7 +233,7 @@ TAO_PropertySetDefFactory::create_constrained_propertysetdef (
                                           allowed_property_defs), nullptr);
 
       // Successful, store this in the products sequence.
-      CORBA::ULong products_len = this->propertysetdef_products_.length ();
+      CORBA::ULong const products_len = this->propertysetdef_products_.length ();
       this->propertysetdef_products_.length (products_len + 1);
       this->propertysetdef_products_[products_len] = new_set;
 
@@ -277,7 +277,7 @@ TAO_PropertySetDefFactory::create_initial_propertysetdef (
                       TAO_PropertySetDef (initial_property_defs), nullptr);
 
       // Successful, store this in the products sequence.
-      CORBA::ULong products_len = this->propertysetdef_products_.length ();
+      CORBA::ULong const products_len = this->propertysetdef_products_.length ();
       this->propertysetdef_products_.length (products_len + 1);
       this->propertysetdef_products_[products_len] = new_set;
 
@@ -476,7 +476,7 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
   // If the sequence is empty, no constraints.
   if (this->allowed_property_types_.length () == 0)
   {
-    return 1;
+    return true;
   }
 
   // Check in the allowed_property_types sequence.
@@ -489,8 +489,8 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
         {
           ret_val = this->allowed_property_types_[ti]->equal (type);
 
-          if (ret_val == 1)
-            return 1;
+          if (ret_val)
+            return true;
         }
       catch (CORBA::Exception const &ex)
         {
@@ -511,7 +511,7 @@ TAO_PropertySet::is_property_allowed (char const *property_name)
   // If  the sequence is empty, no constraints.
   if (this->allowed_property_names_.length() == 0)
   {
-    return 1;
+    return true;
   }
 
   // Check in the allowed_property_names.
@@ -519,10 +519,10 @@ TAO_PropertySet::is_property_allowed (char const *property_name)
        ni < this->allowed_property_names_.length ();
        ni++)
     if (std::strcmp ((const char *) this->allowed_property_names_[ni], property_name) == 0)
-      return 1;
+      return true;
 
   // Name not found in the sequence.
-  return 0;
+  return false;
 }
 
 // Defining a sequence of properties
@@ -534,7 +534,7 @@ void
 TAO_PropertySet::define_properties (CosPropertyService::Properties const &nproperties)
 {
   // Get the length.
-  CORBA::ULong sequence_length = nproperties.length ();
+  CORBA::ULong const sequence_length = nproperties.length ();
 
   // Define multiple exceptions object.
   CosPropertyService::MultipleExceptions multi_ex;
@@ -628,8 +628,7 @@ TAO_PropertySet::get_all_property_names (CORBA::ULong how_many,
   ACE_NEW (property_names,
            CosPropertyService::PropertyNames);
 
-  CORBA::ULong num_of_properties =
-    this->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = this->get_number_of_properties ();
 
   if (num_of_properties == 0)
     // Nothing to do.
@@ -746,15 +745,13 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
                                  CosPropertyService::Properties_out nproperties)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (nproperties,
-                  CosPropertyService::Properties,
-                  false);
+  ACE_NEW_THROW_EX (nproperties, CosPropertyService::Properties, CORBA::NO_MEMORY ());
 
   // Validate the length.
-  CORBA::ULong n = property_names.length ();
+  CORBA::ULong const n = property_names.length ();
   if (n == 0)
   {
-    return 0;
+    return false;
   }
 
   // Set the length for the out parameter.
@@ -763,7 +760,7 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
   // Get values for all the names.
 
   CORBA::Any_var any_ptr = nullptr;
-  CORBA::Boolean ret_val = 1;
+  CORBA::Boolean ret_val = true;
 
   for (CORBA::ULong i = 0; i < n; i++)
     {
@@ -778,7 +775,7 @@ TAO_PropertySet::get_properties (CosPropertyService::PropertyNames const &proper
       else
         {
           // Invalid name. Ret value is False.
-          ret_val = 0;
+          ret_val = false;
 
           // Assign void type to this name in the out parameter.
           nproperties [i].property_name =
@@ -804,8 +801,7 @@ TAO_PropertySet::get_all_properties (CORBA::ULong how_many,
            CosPropertyService::Properties);
 
   // Validate the length.
-  CORBA::ULong num_of_properties =
-          this->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = this->get_number_of_properties ();
 
   if (num_of_properties == 0)
   {
@@ -937,7 +933,7 @@ void
 TAO_PropertySet::delete_properties (CosPropertyService::PropertyNames const &property_names)
 {
   // Get the length.
-  CORBA::ULong sequence_length = property_names.length ();
+  CORBA::ULong const sequence_length = property_names.length ();
 
   // Declare multiple exceptions' object.
   CosPropertyService::MultipleExceptions multi_ex;
@@ -1022,7 +1018,7 @@ TAO_PropertySet::delete_all_properties ()
   this->delete_properties (names.in ());
 
   // All properties deleted.
-  return 1;
+  return true;
 }
 
 // Returns TRUE if the property is defined in the PropertySet.
@@ -1034,11 +1030,11 @@ TAO_PropertySet::is_property_defined (char const *property_name)
 
   if (this->hash_table_.find (hash_key) == 0)
     {
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 
@@ -1209,7 +1205,7 @@ void
 TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDefs const &property_defs)
 {
   // Get the length.
-  CORBA::ULong sequence_length = property_defs.length ();
+  CORBA::ULong const sequence_length = property_defs.length ();
 
   // Define multiple exceptions object.
   CosPropertyService::MultipleExceptions multi_ex;
@@ -1321,33 +1317,29 @@ TAO_PropertySetDef::get_property_mode (char const *property_name)
 
 // Batch operation for getting the property. Invoke get_property_mode
 // for each name.
-// Return value False indicates that properties with *undefined* modes
-// have failed due to PropertyNotFound or InvalidPropertyName exception.
-// Returning False in case of *Nothing to retun* or New is
-// failing. The caller has  to check the out parameter whether it is
-// Nil or no, before doing something with it.
+// A false return value indicates that properties with undefined modes
+// failed due to PropertyNotFound or InvalidPropertyName.
+// Failure to allocate the out parameter raises CORBA::NO_MEMORY.
 CORBA::Boolean
 TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const &property_names,
                                         CosPropertyService::PropertyModes_out property_modes)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (property_modes,
-                  CosPropertyService::PropertyModes,
-                  1);
+  ACE_NEW_THROW_EX (property_modes, CosPropertyService::PropertyModes, CORBA::NO_MEMORY ());
 
   // Validate the length of names sequence.
-  CORBA::ULong sequence_length = property_names.length ();
+  CORBA::ULong const sequence_length = property_names.length ();
 
   if (sequence_length == 0)
   {
-    return 1;
+    return true;
   }
 
   // Set the length of the sequence.
   property_modes->length (sequence_length);
 
   // Intialize thre return value.
-  CORBA::Boolean ret = 1;
+  CORBA::Boolean ret = true;
 
   // Invoking get_property_mode for each name.
   CosPropertyService::PropertyModeType mode;
@@ -1365,7 +1357,7 @@ TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const 
       catch (CORBA::Exception const &)
         {
           // Return value becomes false.
-          ret = 1;
+          ret = false;
 
           // Assign this property to the out parameter with undefined
           // mode.
@@ -1486,7 +1478,7 @@ void
 TAO_PropertySetDef::set_property_modes (CosPropertyService::PropertyModes const &property_modes)
 {
   // Get the length of the sequence.
-  CORBA::ULong sequence_length = property_modes.length ();
+  CORBA::ULong const sequence_length = property_modes.length ();
 
   // Multiple exception variable to keep track of exceptions.
   CosPropertyService::MultipleExceptions multi_ex;
@@ -1576,11 +1568,11 @@ TAO_PropertyNamesIterator::next_one (CORBA::String_out property_name)
       property_name =
         CORBA::string_dup (entry_ptr->ext_id_.pname_.in ());
       this->iterator_.advance ();
-      return 1;
+      return true;
     }
   else
   {
-    return 0;
+    return false;
   }
 }
 
@@ -1589,18 +1581,16 @@ TAO_PropertyNamesIterator::next_n (CORBA::ULong how_many,
                                    CosPropertyService::PropertyNames_out property_names)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (property_names,
-                  CosPropertyService::PropertyNames,
-                  0);
+  ACE_NEW_THROW_EX (property_names, CosPropertyService::PropertyNames, CORBA::NO_MEMORY ());
 
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
   if (this->iterator_.next (entry_ptr) == 0 || how_many == 0)
   {
-    return 0;
+    return false;
   }
 
-  CORBA::ULong size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
+  CORBA::ULong const size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
 
   CORBA::ULong len = 0;
   if (how_many <= size)
@@ -1618,7 +1608,7 @@ TAO_PropertyNamesIterator::next_n (CORBA::ULong how_many,
           CORBA::string_dup (entry_ptr->ext_id_.pname_.in ());
       }
 
-  return 1;
+  return true;
 }
 
 void
@@ -1659,12 +1649,12 @@ TAO_PropertiesIterator::next_one (CosPropertyService::Property_out aproperty)
       aproperty->property_name = entry_ptr->ext_id_.pname_;
       aproperty->property_value = entry_ptr->int_id_.pvalue_;
       this->iterator_.advance ();
-      return 1;
+      return true;
     }
   else
     {
       aproperty = new CosPropertyService::Property;
-      return 0;
+      return false;
     }
 }
 
@@ -1673,18 +1663,16 @@ TAO_PropertiesIterator::next_n (CORBA::ULong how_many,
                                 CosPropertyService::Properties_out nproperties)
 {
   // Allocate memory for the out parameter.
-  ACE_NEW_RETURN (nproperties,
-                  CosPropertyService::Properties,
-                  0);
+  ACE_NEW_THROW_EX (nproperties, CosPropertyService::Properties, CORBA::NO_MEMORY ());
 
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
   if (this->iterator_.next (entry_ptr) == 0 || how_many == 0)
   {
-    return 0;
+    return false;
   }
 
-  CORBA::ULong size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
+  CORBA::ULong const size = static_cast<CORBA::ULong> (this->iterator_.map ().current_size ());
 
   CORBA::ULong len;
   if (how_many <= size)
@@ -1710,7 +1698,7 @@ TAO_PropertiesIterator::next_n (CORBA::ULong how_many,
       }
     }
 
-  return 1;
+  return true;
 }
 
 void

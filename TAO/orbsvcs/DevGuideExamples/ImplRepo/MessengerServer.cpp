@@ -34,21 +34,20 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow(obj.in());
+    PortableServer::POA_var const root_poa = PortableServer::POA::_narrow(obj.in());
 
     PortableServer::POAManager_var mgr = root_poa->the_POAManager();
 
     char const * poa_name = "MessengerService";
 
-    PortableServer::POA_var messenger_poa = createPOA(root_poa.in(), poa_name);
+    PortableServer::POA_var const messenger_poa = createPOA(root_poa.in(), poa_name);
 
-    PortableServer::Servant_var<Messenger_i> messenger_servant = new Messenger_i;
+    PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i;
 
-    PortableServer::ObjectId_var object_id =
-      PortableServer::string_to_ObjectId ("messenger_object");
+    PortableServer::ObjectId_var const object_id = PortableServer::string_to_ObjectId ("messenger_object");
 
     //
     // Activate the servant with the messenger POA,
@@ -65,9 +64,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     TAO_Root_POA * const tpoa = dynamic_cast<TAO_Root_POA *>(messenger_poa.in());
     obj = tpoa->id_to_reference_i (object_id.in (), false);
-    CORBA::String_var messenger_ior = orb->object_to_string(obj.in());
+    CORBA::String_var const messenger_ior = orb->object_to_string(obj.in());
     obj = orb->resolve_initial_references ("IORTable");
-    IORTable::Table_var table = IORTable::Table::_narrow(obj.in());
+    IORTable::Table_var const table = IORTable::Table::_narrow(obj.in());
     table->bind (poa_name, messenger_ior.in ());
 
     //

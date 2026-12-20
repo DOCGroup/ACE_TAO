@@ -166,8 +166,7 @@ ACE_Remote_Name_Space::list_names (ACE_WSTRING_SET &set,
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
-          ACE_NS_WString name (reply.name (),
-                               reply.name_len () / sizeof (ACE_WCHAR_T));
+          ACE_NS_WString const name (reply.name (), reply.name_len () / sizeof (ACE_WCHAR_T));
           set.insert (name);
         }
     }
@@ -203,8 +202,7 @@ ACE_Remote_Name_Space::list_values (ACE_WSTRING_SET &set,
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
-          ACE_NS_WString value (reply.value (),
-                                reply.value_len () / sizeof (ACE_WCHAR_T));
+          ACE_NS_WString const value (reply.value (), reply.value_len () / sizeof (ACE_WCHAR_T));
           set.insert (value);
         }
     }
@@ -280,13 +278,9 @@ ACE_Remote_Name_Space::list_name_entries (ACE_BINDING_SET &set,
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
-          ACE_NS_WString name (reply.name (),
-                               reply.name_len () / sizeof (ACE_WCHAR_T));
-          ACE_NS_WString value (reply.value (),
-                                reply.value_len () / sizeof (ACE_WCHAR_T));
-          ACE_Name_Binding entry (name,
-                                  value,
-                                  reply.type ());
+          ACE_NS_WString const name (reply.name (), reply.name_len () / sizeof (ACE_WCHAR_T));
+          ACE_NS_WString const value (reply.value (), reply.value_len () / sizeof (ACE_WCHAR_T));
+          ACE_Name_Binding const entry (name, value, reply.type ());
           if (set.insert (entry) == -1)
           {
             return -1;
@@ -326,13 +320,9 @@ ACE_Remote_Name_Space::list_value_entries (ACE_BINDING_SET &set,
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
-          ACE_NS_WString name (reply.name (),
-                               reply.name_len () / sizeof (ACE_WCHAR_T));
-          ACE_NS_WString value (reply.value (),
-                                reply.value_len () / sizeof (ACE_WCHAR_T));
-          ACE_Name_Binding entry (name,
-                                  value,
-                                  reply.type());
+          ACE_NS_WString const name (reply.name (), reply.name_len () / sizeof (ACE_WCHAR_T));
+          ACE_NS_WString const value (reply.value (), reply.value_len () / sizeof (ACE_WCHAR_T));
+          ACE_Name_Binding const entry (name, value, reply.type());
           if (set.insert (entry) == -1)
           {
             return -1;
@@ -372,13 +362,9 @@ ACE_Remote_Name_Space::list_type_entries (ACE_BINDING_SET &set,
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
-          ACE_NS_WString name (reply.name (),
-                               reply.name_len () / sizeof (ACE_WCHAR_T));
-          ACE_NS_WString value (reply.value (),
-                                reply.value_len () / sizeof (ACE_WCHAR_T));
-          ACE_Name_Binding entry (name,
-                                  value,
-                                  reply.type ());
+          ACE_NS_WString const name (reply.name (), reply.name_len () / sizeof (ACE_WCHAR_T));
+          ACE_NS_WString const value (reply.value (), reply.value_len () / sizeof (ACE_WCHAR_T));
+          ACE_Name_Binding const entry (name, value, reply.type ());
           if (set.insert (entry) == -1)
           {
               return -1;

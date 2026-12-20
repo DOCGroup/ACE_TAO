@@ -63,19 +63,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
       CORBA::ORB_var s_orb {};
 
       // Find the Naming Service.
       CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-      CosNaming::NamingContextExt_var root_context =
-        CosNaming::NamingContextExt::_narrow (obj.in ());
+      CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
       obj = root_context->resolve_str ("CosEventService");
 
       // Downcast the object reference to an EventChannel reference.
-      CosEventChannelAdmin::EventChannel_var ec =
-        CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
+      CosEventChannelAdmin::EventChannel_var const ec = CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
       if (CORBA::is_nil (ec.in ()))
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -103,20 +101,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           // Register it with the RootPOA.
           obj = orb->resolve_initial_references ("RootPOA");
-          PortableServer::POA_var poa =
-            PortableServer::POA::_narrow (obj.in ());
+          PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
           PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (servant));
           CORBA::Object_var const consumer_obj = poa->id_to_reference (oid.in ());
           CosEventComm::PushConsumer_var consumer =
             CosEventComm::PushConsumer::_narrow (consumer_obj.in ());
 
           // Get a ConsumerAdmin object from the EventChannel.
-          CosEventChannelAdmin::ConsumerAdmin_var consumerAdmin =
-            ec->for_consumers ();
+          CosEventChannelAdmin::ConsumerAdmin_var const consumerAdmin = ec->for_consumers ();
 
           // Get a ProxyPushSupplier from the ConsumerAdmin.
-          CosEventChannelAdmin::ProxyPushSupplier_var supplier =
-            consumerAdmin->obtain_push_supplier ();
+          CosEventChannelAdmin::ProxyPushSupplier_var const supplier = consumerAdmin->obtain_push_supplier ();
 
           // Connect to the ProxyPushSupplier, passing our PushConsumer object
           // reference to it.
@@ -142,12 +137,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           CORBA::Object_var const s_ec_obj = s_orb->string_to_object (ec_str.in ());
 
-          CosEventChannelAdmin::EventChannel_var s_ec =
+          CosEventChannelAdmin::EventChannel_var const s_ec =
             CosEventChannelAdmin::EventChannel::_narrow (s_ec_obj.in ());
 
           // Get a SupplierAdmin object from the EventChannel.
-          CosEventChannelAdmin::SupplierAdmin_var supplierAdmin =
-            s_ec->for_suppliers ();
+          CosEventChannelAdmin::SupplierAdmin_var const supplierAdmin = s_ec->for_suppliers ();
 
           // Get a ProxyPushConsumer from the SupplierAdmin.
           CosEventChannelAdmin::ProxyPushConsumer_var consumer =

@@ -74,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         {
@@ -82,8 +82,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       /// Get the MC object reference that the client has exposed.
-      CORBA::Object_var obj =
-        orb->string_to_object (monitor_ior);
+      CORBA::Object_var const obj = orb->string_to_object (monitor_ior);
 
       if (CORBA::is_nil (obj.in ()))
         {
@@ -92,7 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              -1);
         }
 
-      Monitor::MC_var monitor = Monitor::MC::_narrow (obj.in ());
+      Monitor::MC_var const monitor = Monitor::MC::_narrow (obj.in ());
 
       if (CORBA::is_nil (monitor.in ()))
         {

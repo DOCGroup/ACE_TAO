@@ -20,8 +20,7 @@ create_persistent_POA (PortableServer::POA_ptr parent,
     parent->create_implicit_activation_policy (
       PortableServer::NO_IMPLICIT_ACTIVATION);
 
-  PortableServer::POAManager_var mgr =
-    parent->the_POAManager ();
+  PortableServer::POAManager_var const mgr = parent->the_POAManager ();
 
   return parent->create_POA (name,
                              mgr.in (),
@@ -39,8 +38,7 @@ test_create_object_before_servant_reactivation (
                           "T1");
 
 
-  PortableServer::ObjectId_var oid =
-    PortableServer::string_to_ObjectId ("TestServant");
+  PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId ("TestServant");
 
   char const * const id = _tc_Test->id ();
 
@@ -57,8 +55,7 @@ test_create_object_before_servant_reactivation (
       return;
     }
 
-  CORBA::String_var ior =
-    orb->object_to_string (object.in ());
+  CORBA::String_var const ior = orb->object_to_string (object.in ());
 
   // Now destroy the POA...
   persistent_poa->destroy (true,
@@ -94,8 +91,7 @@ test_create_object_before_POA_reactivation (
     create_persistent_POA (root_poa,
                            "T2");
 
-  PortableServer::ObjectId_var oid =
-    PortableServer::string_to_ObjectId ("TestServant");
+  PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId ("TestServant");
 
   char const * const id = _tc_Test->id ();
 
@@ -110,8 +106,7 @@ test_create_object_before_POA_reactivation (
       return;
     }
 
-  CORBA::String_var ior =
-    orb->object_to_string (object.in ());
+  CORBA::String_var const ior = orb->object_to_string (object.in ());
 
   // Now destroy the POA...
   persistent_poa->destroy (true,
@@ -179,18 +174,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       TAO::Utils::ORB_Destroyer orb_destroyer (orb.in ());
 
-      PortableServer::POA_var root_poa =
+      PortableServer::POA_var const root_poa =
         TAO::Utils::RIR_Narrow<PortableServer::POA>::narrow (orb.in (),
                                                              "RootPOA");
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
