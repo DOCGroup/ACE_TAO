@@ -50,8 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       char const * const orb_name = "";
-      CORBA::ORB_var orb_ptr =
-        CORBA::ORB_init (argc, argv, orb_name);
+      CORBA::ORB_var const orb_ptr = CORBA::ORB_init (argc, argv, orb_name);
 
       CORBA::Object_var temp; // holder for the myriad of times we get
                               // an object which we then have to narrow.
@@ -66,10 +65,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var oa_ptr = PortableServer::POA::_narrow (temp.in());
+      PortableServer::POA_var const oa_ptr = PortableServer::POA::_narrow (temp.in());
 
-      PortableServer::POAManager_var poa_manager =
-        oa_ptr->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = oa_ptr->the_POAManager ();
 
       CORBA::PolicyList policies (2);
       policies.length (2);
@@ -81,10 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // We use a different POA, otherwise the user would have to
       // change the object key each time it invokes the server.
-      PortableServer::POA_var good_poa =
-        oa_ptr->create_POA ("child_poa",
-                            poa_manager.in (),
-                            policies);
+      PortableServer::POA_var const good_poa = oa_ptr->create_POA ("child_poa", poa_manager.in (), policies);
 
       // Parse remaining command line and verify parameters.
       parse_args (argc, argv);
@@ -98,8 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                     orb_ptr.in ()), 1);
 
       // Register with GoodPOA with a specific name
-      PortableServer::ObjectId_var id =
-        PortableServer::string_to_ObjectId ("param_test");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("param_test");
       good_poa->activate_object_with_id (id.in (),
                                          param_test);
 
@@ -109,8 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       temp = good_poa->id_to_reference (id.in ());
 
-      CORBA::String_var str =
-        orb_ptr->object_to_string (temp.in ());
+      CORBA::String_var const str = orb_ptr->object_to_string (temp.in ());
 
       if (TAO_debug_level > 0)
         {
@@ -142,7 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       good_poa->destroy (true, true);
 
-      oa_ptr->destroy (1, 1);
+      oa_ptr->destroy (true, true);
     }
   catch (CORBA::SystemException const& sysex)
     {

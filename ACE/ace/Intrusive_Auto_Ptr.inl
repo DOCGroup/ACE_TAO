@@ -65,7 +65,7 @@ ACE_Intrusive_Auto_Ptr<X>::reset (X *p)
       return;
     }
 
-  X *old_rep = this->rep_;
+  X * const old_rep = this->rep_;
   this->rep_ = p;
 
   if (this->rep_ != nullptr)
@@ -99,7 +99,7 @@ ACE_Intrusive_Auto_Ptr<X>::operator = (ACE_Intrusive_Auto_Ptr<X> const &rhs)
     }
 
   //  bind <this> to the same <ACE_Intrusive_Auto_Ptr_Rep> as <rhs>.
-  X *old_rep = this->rep_;
+  X * const old_rep = this->rep_;
   this->rep_ = rhs.rep_;
   X::intrusive_add_ref (this->rep_);
   X::intrusive_remove_ref (old_rep);

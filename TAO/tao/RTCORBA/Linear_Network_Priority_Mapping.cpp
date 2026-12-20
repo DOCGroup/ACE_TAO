@@ -121,7 +121,7 @@ TAO_Linear_Network_Priority_Mapping::to_network (
                   network_priority));
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -135,7 +135,7 @@ TAO_Linear_Network_Priority_Mapping::to_CORBA (RTCORBA::NetworkPriority network_
                   network_priority));
     }
 
-  return 0;
+  return false;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

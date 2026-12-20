@@ -192,7 +192,7 @@ int ACE_TMAIN (int , ACE_TCHAR **)
     ACE_TEXT ("(%P|%t) main - cycle ...\n")
   ));
 
-  int result = loadunloadcycle();
+  int const result = loadunloadcycle();
 
   ACE_DEBUG((
     LM_DEBUG,

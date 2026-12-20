@@ -19,7 +19,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::ORB_ObjectIdList_var listsrv = orb->list_initial_services ();
+      CORBA::ORB_ObjectIdList_var const listsrv = orb->list_initial_services ();
       for (CORBA::ULong index = 0; index < listsrv->length (); ++index)
         if (std::strcmp (listsrv[index], "MyObjectId") == 0)
         {

@@ -63,7 +63,7 @@ Client_Task::accumulate_and_dump (
 void
 Client_Task::validate_connection ()
 {
-  CORBA::ULongLong dummy = 0;
+  CORBA::ULongLong const dummy = 0;
   Test::octet_load oc;
 
   for (int i = 0; i != 100; ++i)

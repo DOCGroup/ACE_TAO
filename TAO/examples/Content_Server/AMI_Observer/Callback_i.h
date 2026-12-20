@@ -56,12 +56,11 @@ private:
   /// allocated on the heap.
   ~Callback_i () override;
 
-  /// Returns one if the metadata was received, and zero otherwise.
-  int metadata_received ();
+  /// Returns true if the metadata was received.
+  bool metadata_received ();
 
-  /// Returns one if the entire content was received, and zero
-  /// otherwise.
-  int content_received ();
+  /// Returns true if the entire content was received.
+  bool content_received ();
 
   /// Get the name of the viewer associated with the file being
   /// retrieved.
@@ -90,7 +89,7 @@ private:
   Web_Server::Metadata_Type metadata_;
 
   /// Flag that indicates entire data content has been received.
-  int last_chunk_;
+  bool last_chunk_;
 
   /// Lock used to prevent race conditions when checking to see if
   /// metadata or entire content has been received.

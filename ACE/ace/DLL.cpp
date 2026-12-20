@@ -134,7 +134,7 @@ ACE_DLL::open_i (ACE_TCHAR const *dll_filename,
 {
   ACE_TRACE ("ACE_DLL::open_i");
 
-  this->error_ = 0;
+  this->error_ = false;
   this->errmsg_.clear (true);
 
   if (!dll_filename)
@@ -188,7 +188,7 @@ ACE_DLL::open_i (ACE_TCHAR const *dll_filename,
           }
           this->errmsg_ += errtmp;
         }
-      this->error_ = 1;
+      this->error_ = true;
     }
 
   return this->error_ ? -1 : 0;
@@ -201,7 +201,7 @@ ACE_DLL::symbol (ACE_TCHAR const *sym_name, int ignore_errors)
 {
   ACE_TRACE ("ACE_DLL::symbol");
 
-  this->error_ = 0;
+  this->error_ = false;
   this->errmsg_.clear (true);
 
   void *sym {};
@@ -212,7 +212,7 @@ ACE_DLL::symbol (ACE_TCHAR const *sym_name, int ignore_errors)
 
   if (!sym)
   {
-    this->error_ = 1;
+    this->error_ = true;
   }
 
   return sym;
@@ -233,7 +233,7 @@ ACE_DLL::close ()
       && this->dll_name_
       && (retval = ACE_DLL_Manager::instance ()->close_dll (this->dll_name_)) != 0)
   {
-    this->error_ = 1;
+    this->error_ = true;
   }
 
   // Even if close_dll() failed, go ahead and cleanup.

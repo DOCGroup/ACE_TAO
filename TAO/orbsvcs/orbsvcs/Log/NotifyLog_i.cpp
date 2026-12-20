@@ -37,7 +37,7 @@ TAO_NotifyLog_i::~TAO_NotifyLog_i ()
 DsLogAdmin::Log_ptr
 TAO_NotifyLog_i::copy (DsLogAdmin::LogId &id)
 {
-  DsNotifyLogAdmin::NotifyLogFactory_var notifyLogFactory =
+  DsNotifyLogAdmin::NotifyLogFactory_var const notifyLogFactory =
     DsNotifyLogAdmin::NotifyLogFactory::_narrow (factory_.in ());
 
   CosNotification::QoSProperties* qos = get_qos ();
@@ -56,7 +56,7 @@ TAO_NotifyLog_i::copy (DsLogAdmin::LogId &id)
 DsLogAdmin::Log_ptr
 TAO_NotifyLog_i::copy_with_id (DsLogAdmin::LogId id)
 {
-  DsNotifyLogAdmin::NotifyLogFactory_var notifyLogFactory =
+  DsNotifyLogAdmin::NotifyLogFactory_var const notifyLogFactory =
     DsNotifyLogAdmin::NotifyLogFactory::_narrow (factory_.in ());
 
   CosNotification::QoSProperties* qos = get_qos ();
@@ -81,8 +81,7 @@ TAO_NotifyLog_i::destroy ()
   this->logmgr_i_.remove (this->logid_);
 
   // Deregister with POA.
-  PortableServer::ObjectId_var id =
-    this->poa_->servant_to_id (this);
+  PortableServer::ObjectId_var const id = this->poa_->servant_to_id (this);
 
   this->poa_->deactivate_object (id.in ());
 }
@@ -91,8 +90,7 @@ void
 TAO_NotifyLog_i::activate ()
 {
   CosNotifyChannelAdmin::AdminID adminid = 0;
-  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
-    CosNotifyChannelAdmin::OR_OP;
+  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::OR_OP;
 
   this->consumer_admin_ =
     this->event_channel_->new_for_consumers (ifgop, adminid);

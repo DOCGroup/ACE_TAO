@@ -11,7 +11,7 @@
 #include "ace/Reactor.h"
 
 Object_A_i::Object_A_i ()
-  : finish_two_way_call_ (0)
+  : finish_two_way_call_ (false)
 {
 }
 
@@ -40,7 +40,7 @@ Object_A_i::foo (Initiator_ptr theInitiator_ptr)
 void
 Object_A_i::finish ()
 {
-  this->finish_two_way_call_ = 1;
+  this->finish_two_way_call_ = true;
 }
 
 void

@@ -16,7 +16,7 @@ Server_ORBInitializer::pre_init (
            test_i);
   PortableServer::ServantBase_var safe (test);
 
-  CORBA::Object_var object = test->_this ();
+  CORBA::Object_var const object = test->_this ();
 
   orbinitinfo->register_initial_reference ("MyService",
                                            object.in ());

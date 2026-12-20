@@ -195,7 +195,7 @@ u_char * asn1::build_int( u_char *data,
   /* mask is 0xFF800000 on a big-endian machine */
   while((((integer & mask) == 0) || ((integer & mask) == mask))
         && intsize > 1){
-    intsize--;
+    --intsize;
     integer <<= 8;
   }
   data = asn1::build_header(data, datalength, type, intsize);
@@ -262,7 +262,7 @@ u_char * asn1::build_unsigned_int( u_char *data,
   mask = u_long (0x1FF) << ((8 * (sizeof(u_long) - 1)) - 1);
   /* mask is 0xFF800000 on a big-endian machine */
   while((((integer & mask) == 0) || ((integer & mask) == mask)) && intsize > 1){
-    intsize--;
+    --intsize;
     integer <<= 8;
   }
   data = asn1::build_header(data, datalength, type, intsize);
@@ -277,7 +277,7 @@ u_char * asn1::build_unsigned_int( u_char *data,
   *datalength -= intsize;
   if (add_null_byte == 1){
     *data++ = '\0';
-    intsize--;
+    --intsize;
   }
   mask = u_long (0xFF) << (8 * (sizeof(u_long) - 1));
   /* mask is 0xFF000000 on a big-endian machine */
@@ -965,7 +965,7 @@ u_char * asn1::build_unsigned_int64( u_char *data,
   /* mask2 is 0xFF800000 on a big-endian machine */
   while((((high & mask2) == 0) || ((high & mask2) == mask2))
         && intsize > 1){
-    intsize--;
+    --intsize;
     high = (high << 8)
       | ((low & mask) >> (8 * (sizeof(long) - 1)));
     low <<= 8;
@@ -982,7 +982,7 @@ u_char * asn1::build_unsigned_int64( u_char *data,
   *datalength -= intsize;
   if (add_null_byte == 1){
     *data++ = '\0';
-    intsize--;
+    --intsize;
   }
   while(intsize--){
     *data++ = (u_char)((high & mask) >> (8 * (sizeof(long) - 1)));

@@ -101,11 +101,10 @@ void test_octet_seq (Test::Roundtrip_ptr roundtrip,
            orb->perform_work (tv);
          }
 
-  ACE_hrtime_t test_end = ACE_OS::gethrtime ();
+  ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
 
   ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   roundtrip_handler_impl->dump_results (gsf);

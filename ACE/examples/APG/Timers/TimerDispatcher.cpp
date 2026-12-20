@@ -4,7 +4,7 @@ void Timer_Dispatcher::wait_for_event ()
 {
   ACE_TRACE ("Timer_Dispatcher::wait_for_event");
 
-  while (1)
+  while (true)
     {
       ACE_Time_Value max_tv = timer_queue_->gettimeofday ();
 

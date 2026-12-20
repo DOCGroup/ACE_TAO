@@ -122,7 +122,7 @@ TAO_EC_Conjunction_Filter::push (RtecEventComm::EventSet const &event, TAO_EC_QO
     return;
   }
   ACE_SET_BITS (this->bitvec_[w], 1<<b);
-  CORBA::ULong n = event.length ();
+  CORBA::ULong const n = event.length ();
   CORBA::ULong const l = this->event_.length ();
   this->event_.length (l + n);
   for (CORBA::ULong i = 0; i != n; ++i)

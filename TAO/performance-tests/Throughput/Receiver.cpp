@@ -47,8 +47,7 @@ Receiver::done ()
     }
   else
     {
-      ACE_High_Res_Timer::global_scale_factor_type gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
       ACE_hrtime_t const elapsed_time = this->last_message_time_ - this->start_time_;
 

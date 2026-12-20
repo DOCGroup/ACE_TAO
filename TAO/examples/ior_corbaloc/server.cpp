@@ -8,8 +8,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   try
     {
       // First initialize the ORB, that will remove some arguments...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (argc < 2)
         {
@@ -17,16 +16,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           return -1;
         }
       // Get a reference to the RootPOA
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       // narrow down to the correct reference
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       // Set a POA Manager
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
       // Activate the POA Manager
       poa_manager->activate ();
@@ -35,20 +31,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       corbaloc_Status_i status_i;
       status_i.set_name (ACE_TEXT_ALWAYS_CHAR (argv[1]));
       // Activate it to obtain the reference
-      PortableServer::ObjectId_var id =
-        poa->activate_object (std::addressof (status_i));
+      PortableServer::ObjectId_var const id = poa->activate_object (std::addressof (status_i));
 
       CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-      corbaloc::Status_var status =
-        corbaloc::Status::_narrow (object.in ());
+      corbaloc::Status_var const status = corbaloc::Status::_narrow (object.in ());
 
       // Get a reference to Naming Context
-      CORBA::Object_var naming_context_object =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_context_object = orb->resolve_initial_references ("NameService");
 
       // Narrow down the reference
-      CosNaming::NamingContext_var naming_context =
+      CosNaming::NamingContext_var const naming_context =
         CosNaming::NamingContext::_narrow (naming_context_object.in ());
 
       // Bind Iterator_Factory to the Naming Context

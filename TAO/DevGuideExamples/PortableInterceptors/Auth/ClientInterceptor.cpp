@@ -47,7 +47,7 @@ ClientInterceptor::send_request (
 
   char const user_name[] = "Ron Klein";
   std::cout << "User's Name: " << user_name << std::endl;
-  CORBA::ULong string_len = sizeof (user_name) + 1;
+  CORBA::ULong const string_len = sizeof (user_name) + 1;
   CORBA::Octet *buf = 0;
 
   buf = new CORBA::Octet [string_len];

@@ -24,7 +24,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get the "RootPOA"
       CORBA::Object_var obj = _orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in ());
 
       // activate its managers so it can handle incoming requests
       poa->the_POAManager ()->activate ();
@@ -54,8 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // create an object reference that has a bogus value for the first
       // profile
       obj = _orb->resolve_initial_references("IORManipulation");
-      TAO_IOP::TAO_IOR_Manipulation_var iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (obj.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (obj.in ());
 
       // Status: The following scenarios appear to work:
       // - first profile invalid host name, second profile valid.
@@ -68,10 +67,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Note that he iormanip is being used since it is not practical
       // to have a test case that depends on a VPN being present.
       //
-      CORBA::Object_var name1 =
-        _orb->string_to_object ("c_orbaloc:iiop:10.0.2.3:6060/xyz");
-      CORBA::Object_var name2 =
-        _orb->string_to_object ("c_orbaloc:iiop:daisnot:7070/xyz");
+      CORBA::Object_var const name1 = _orb->string_to_object ("c_orbaloc:iiop:10.0.2.3:6060/xyz");
+      CORBA::Object_var const name2 = _orb->string_to_object ("c_orbaloc:iiop:daisnot:7070/xyz");
       CORBA::String_var name1_ior = _orb->object_to_string(name1.in());
       CORBA::String_var name2_ior = _orb->object_to_string(name2.in());
 
@@ -92,7 +89,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          CORBA::String_var str = _orb->object_to_string(callee.in ());
+          CORBA::String_var const str = _orb->object_to_string(callee.in ());
           FILE *output_file= ACE_OS::fopen ("ior", "w");
           if (output_file == 0)
             {
@@ -112,7 +109,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iors [0] = name1;
       iors [1] = name2;
 
-      CORBA::Object_var merged = iorm->merge_iors(iors);
+      CORBA::Object_var const merged = iorm->merge_iors(iors);
         Callee_var doubleCallee = Callee::_unchecked_narrow(merged.in());
 
       ACE_DEBUG ((LM_DEBUG, "Profile count is %d\n",

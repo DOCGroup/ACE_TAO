@@ -47,7 +47,7 @@ public:
                     ACE_TEXT ("%d to %d\n"),
                     this->timerId_,
                     ++this->currentInterval_));
-        ACE_Time_Value newInterval (this->currentInterval_);
+        ACE_Time_Value const newInterval (this->currentInterval_);
         ACE_Reactor::instance ()->
           reset_timer_interval (this->timerId_, newInterval);
       }
@@ -72,8 +72,8 @@ private:
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  ACE_Time_Value initialDelay (3);
-  ACE_Time_Value interval (5);
+  ACE_Time_Value const initialDelay (3);
+  ACE_Time_Value const interval (5);
 
   // Listing 2 code/ch07
   MyTimerHandler *handler = new MyTimerHandler ();

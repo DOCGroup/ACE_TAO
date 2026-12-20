@@ -99,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   RTScheduling::Current_var current;
   int prio {};
   int max_prio;
-  ACE_Sched_Params::Policy  sched_policy = ACE_SCHED_RR;
+  ACE_Sched_Params::Policy  const sched_policy = ACE_SCHED_RR;
   int const sched_scope = ACE_SCOPE_THREAD;
   long flags {};
 

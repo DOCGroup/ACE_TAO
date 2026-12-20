@@ -102,8 +102,7 @@ EC_Connect::print_args () const
 void
 EC_Connect::dump_results ()
 {
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "\nConnect time:\n"));
   this->consumer_connect_.dump_results (ACE_TEXT("Consumer/connect"), gsf);
   this->supplier_connect_.dump_results (ACE_TEXT("Supplier/connect"), gsf);
@@ -248,8 +247,7 @@ EC_Connect::disconnect_clients ()
                                              now - start);
         }
     }
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   this->consumer_disconnect_.dump_results (ACE_TEXT("Consumer/disconnect"), gsf);
   this->supplier_disconnect_.dump_results (ACE_TEXT("Supplier/disconnect"), gsf);
 }
@@ -268,8 +266,7 @@ EC_Connect::disconnect_consumers ()
       this->consumer_disconnect_.sample (now - start_time,
                                          now - start);
     }
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   this->consumer_disconnect_.dump_results (ACE_TEXT("Consumer/disconnect"),
                                            gsf);
   if (this->verbose ())
@@ -292,8 +289,7 @@ EC_Connect::disconnect_suppliers ()
       this->supplier_disconnect_.sample (now - start_time,
                                          now - start);
     }
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   this->supplier_disconnect_.dump_results (ACE_TEXT("Supplier/disconnect"),
                                            gsf);
   if (this->verbose ())

@@ -107,7 +107,7 @@ private:
    * @c make_random.  Creates a random @c Object_Group if @c random parameter is
    * true and round robin @c Object_Group otherwise.
    */
-  Load_Balancer::Object_Group_ptr make_group (int random, char const *id);
+  Load_Balancer::Object_Group_ptr make_group (bool random, char const *id);
 
   /**
    * This function factors out common code in @c random_groups and
@@ -115,10 +115,10 @@ private:
    * groups if @c random is true and a sequence of its round robin
    * groups otherwise.
    */
-  Load_Balancer::Group_List * list_groups (int random);
+  Load_Balancer::Group_List * list_groups (bool random);
 
   /// The helper that updates the vlaue of the variable flags_
-  void update_flags (int random);
+  void update_flags (bool random);
 
   /// This rolls back the status of the objects in the POA if the
   /// service had failed..

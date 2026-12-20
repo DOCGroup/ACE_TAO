@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include <memory>
 
 #if defined (ACE_HAS_THREADS) && (defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS))
@@ -301,7 +302,7 @@ MyTask::start (int num_threads,
                       -1);
   }
 
-  for (; num_threads > 0; num_threads--)
+  for (; num_threads > 0; --num_threads)
     {
       sem_.acquire ();
     }
@@ -752,7 +753,7 @@ void
 Server::addresses (ACE_INET_Addr const & peer, ACE_INET_Addr const &)
 {
   ACE_TCHAR str[256];
-  if (0 == peer.addr_to_string (str, sizeof (str) / sizeof (ACE_TCHAR)))
+  if (0 == peer.addr_to_string (str, std::size (str)))
   {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Server %d connection from %s\n"),
@@ -1290,7 +1291,7 @@ void
 Client::addresses (ACE_INET_Addr const & /* peer */, ACE_INET_Addr const & local)
 {
   ACE_TCHAR str[256];
-  if (0 == local.addr_to_string (str, sizeof (str) / sizeof (ACE_TCHAR)))
+  if (0 == local.addr_to_string (str, std::size (str)))
   {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Client %d connected on %s\n"),

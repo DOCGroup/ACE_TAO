@@ -38,16 +38,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) == -1)
       {
         return -1;
       }
 
-      CORBA::Object_var objref =
-        orb->string_to_object (ior_input_file);
+      CORBA::Object_var const objref = orb->string_to_object (ior_input_file);
 
       if (objref.in () == nullptr)
         {

@@ -19,11 +19,9 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var poa_object =
-        this->corb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->corb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -32,8 +30,7 @@ Client_Task::svc ()
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Hello *hello_impl = 0;
       ACE_NEW_RETURN (hello_impl,
@@ -42,20 +39,18 @@ Client_Task::svc ()
 
       PortableServer::ServantBase_var owner_transfer(hello_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (hello_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Hello_var hello_servant = Test::Hello::_narrow (object.in ());
+      Test::Hello_var const hello_servant = Test::Hello::_narrow (object.in ());
       poa_manager->activate ();
 
       ACE_DEBUG((LM_DEBUG,"Client (%t) optimize_collocation_objects=%d use_global_collocation=%d\n",
                            corb_->orb_core()->optimize_collocation_objects(),
                            corb_->orb_core()->use_global_collocation ()));
 
-      CORBA::Object_var tmp =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
       Test::EventNode_var evNode=
         Test::EventNode::_narrow (tmp.in ());

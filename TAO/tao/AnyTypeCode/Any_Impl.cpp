@@ -93,7 +93,7 @@ TAO::Any_Impl::_tao_any_string_destructor (void *x)
 void
 TAO::Any_Impl::_tao_any_wstring_destructor (void *x)
 {
-  CORBA::WChar *tmp = static_cast<CORBA::WChar *> (x);
+  CORBA::WChar * const tmp = static_cast<CORBA::WChar *> (x);
   CORBA::wstring_free (tmp);
 }
 

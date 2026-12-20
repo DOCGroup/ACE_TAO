@@ -44,7 +44,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   // Schedule a timer to go off 2 seconds later and then
   // after every 4 seconds.
   CB cb (1);
-  int arg = 1;
+  int const arg = 1;
   ACE_Time_Value initial (2);
   ACE_Time_Value repeat (4);
   initial += ACE_OS::gettimeofday ();

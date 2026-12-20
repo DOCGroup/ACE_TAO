@@ -88,7 +88,7 @@ ClientTask::svc()
 
       // Two-Way calls with inout parameters.
       CORBA::String_var message = CORBA::string_dup( "Hello! " );
-      CORBA::Boolean result
+      CORBA::Boolean const result
         = this->foo_->op6( "TAO User", message.inout());
 
       if (result)
@@ -153,7 +153,7 @@ ClientTask::svc()
 
       this->foo_->test_fixed_size_arg_two_way (t);
 
-      CORBA::Boolean special_value = 1;
+      CORBA::Boolean const special_value = 1;
       this->foo_->test_special_basic_arg (special_value);
 
       this->foo_->test_objref_arg (this->callback_.in ());

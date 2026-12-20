@@ -23,7 +23,7 @@ constexpr int EVENT_DELAY_MS = 10;
 
 ACE_THR_FUNC_RETURN orb_thread (void *orb_ptr)
 {
-  CORBA::ORB_var orb = CORBA::ORB::_duplicate(static_cast<CORBA::ORB_ptr> (orb_ptr));
+  CORBA::ORB_var const orb = CORBA::ORB::_duplicate(static_cast<CORBA::ORB_ptr> (orb_ptr));
   orb->run();
   return ACE_THR_FUNC_RETURN_NULL;
 }
@@ -36,7 +36,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     TAO_EC_Default_Factory::init_svcs ();
 
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     ACE_TCHAR const * ecname = ACE_TEXT ("EventService");
     ACE_TCHAR const * remote_ecname = nullptr;
@@ -68,7 +68,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Get the POA
     CORBA::Object_var object = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow (object.in ());
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
     PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
     poa_manager->activate ();
 
@@ -78,36 +78,31 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create a local event channel and register it with the RootPOA.
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
-    PortableServer::Servant_var<TAO_EC_Event_Channel> ec_impl =
-      new TAO_EC_Event_Channel (attributes);
+    PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl = new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
     PortableServer::ObjectId_var oid = poa->activate_object(ec_impl.in());
-    CORBA::Object_var ec_obj = poa->id_to_reference(oid.in());
-    RtecEventChannelAdmin::EventChannel_var ec =
-      RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+    CORBA::Object_var const ec_obj = poa->id_to_reference(oid.in());
+    RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Find the Naming Service.
     object = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var root_context = CosNaming::NamingContextExt::_narrow(object.in());
-    CosNaming::Name_var name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow(object.in());
+    CosNaming::Name_var const name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
     root_context->rebind (name.in (), ec.in ());
 
     // Get a SupplierAdmin object from the EventChannel.
-    RtecEventChannelAdmin::SupplierAdmin_var admin = ec->for_suppliers();
+    RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
-    RtecEventChannelAdmin::ProxyPushConsumer_var consumer =
-                                        admin->obtain_push_consumer ();
+    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();
 
     // Instantiate an EchoEventSupplier_i servant.
-    PortableServer::Servant_var<EchoEventSupplier_i> servant =
-      new EchoEventSupplier_i (orb.in ());
+    PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
     oid = poa->activate_object(servant.in());
-    CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
-    RtecEventComm::PushSupplier_var supplier =
-      RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
+    CORBA::Object_var const supplier_obj = poa->id_to_reference(oid.in());
+    RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Publish the events the supplier provides.
     ACE_SupplierQOS_Factory qos;
@@ -133,8 +128,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize data fields in event.
     event[0].data.any_value <<= eventData;
 
-    PortableServer::Servant_var<TAO_EC_Gateway_IIOP> gateway =
-      new TAO_EC_Gateway_IIOP;
+    PortableServer::Servant_var<TAO_EC_Gateway_IIOP> const gateway = new TAO_EC_Gateway_IIOP;
     bool gateway_initialized {};
 
     std::cout << "Supplier starting sending of events.\n";
@@ -148,7 +142,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         try {
           // Get the remote event channel object
           CORBA::Object_var obj = root_context->resolve_str (ACE_TEXT_ALWAYS_CHAR (remote_ecname));
-          RtecEventChannelAdmin::EventChannel_var remote_ec =
+          RtecEventChannelAdmin::EventChannel_var const remote_ec =
             RtecEventChannelAdmin::EventChannel::_narrow(obj.in());
 
           bool ok = false;

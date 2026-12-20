@@ -14,12 +14,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       ClientInitializer* const temp_initializer = new ClientInitializer;
 
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv, "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
       // Now that the ORB is initialized (and subsequently the
       // PICurrent), we can set the slot data on the PICurrent for our
@@ -28,8 +27,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var naming_obj =
         orb->resolve_initial_references( "NameService" );
-      CosNaming::NamingContext_var root =
-        CosNaming::NamingContext::_narrow( naming_obj.in() );
+      CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow( naming_obj.in() );
       if ( CORBA::is_nil(root.in() ) ) {
         std::cerr << "Couldn't find Naming Service." << std::endl;
         return 1;

@@ -545,7 +545,7 @@ test_ostream ()
                   char[info.size_ + 1],
                   -1);
   // Make sure <buffer> is released automagically.
-  std::unique_ptr<char[]> b (buffer);
+  std::unique_ptr<char[]> const b (buffer);
 
   // Read the file into the buffer.
   ssize_t const size = file.recv (buffer, info.size_);

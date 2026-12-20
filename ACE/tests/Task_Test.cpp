@@ -124,9 +124,7 @@ run_main (int, ACE_TCHAR *[])
   int const n_threads = ACE_MAX_THREADS;
   int const n_iterations = ACE_MAX_ITERATIONS;
 
-  Barrier_Task barrier_task (ACE_Thread_Manager::instance (),
-                             n_threads,
-                             n_iterations);
+  Barrier_Task const barrier_task (ACE_Thread_Manager::instance (), n_threads, n_iterations);
 
   ACE_Thread_Manager::instance ()->wait ();
 

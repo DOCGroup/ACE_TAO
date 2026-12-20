@@ -1,4 +1,5 @@
 #include "Hello.h"
+#include <iterator>
 #include "tao/PolicyC.h"
 #include "tao/EndpointPolicy/EndpointPolicy.h"
 #include "tao/EndpointPolicy/IIOPEndpointValue_i.h"
@@ -160,7 +161,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   switch (host_form)
     {
     case from_hostname:
-      ACE_OS::hostname (hostname, sizeof(hostname) / sizeof (ACE_TCHAR));
+      ACE_OS::hostname (hostname, std::size (hostname));
       break;
 
     case use_localhost:

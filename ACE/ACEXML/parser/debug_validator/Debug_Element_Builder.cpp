@@ -17,7 +17,7 @@ ACEXML_Debug_Element_Builder::setElementName (ACEXML_Char const *,
                                               ACEXML_Char const *,
                                               ACEXML_Char const *qName)
 {
-  this->element_.set (qName, 0);
+  this->element_.set (qName, false);
   return 0;
 }
 

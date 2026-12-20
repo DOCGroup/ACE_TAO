@@ -113,7 +113,7 @@ Connection_Manager::find_receivers ()
 
   if (!CORBA::is_nil (iterator.in ()))
     {
-      CORBA::Boolean more = 1;
+      CORBA::Boolean more = true;
 
       // Check to see if there are more receivers listed.
       while (more)
@@ -361,7 +361,7 @@ Connection_Manager::connect_to_sender ()
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
   // Connect the sender and receiver devices.
-  CORBA::Boolean result =
+  CORBA::Boolean const result =
     streamctrl->bind_devs (this->sender_.in (),
                            this->receiver_.in (),
                            the_qos.inout (),

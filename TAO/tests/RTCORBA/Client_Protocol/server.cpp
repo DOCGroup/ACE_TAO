@@ -175,16 +175,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // RootPOA.
       object =
         orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
       {
         return -1;
       }
 
       // POAManager.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Create child POA with RTCORBA::ClientProtocolPolicy set.
       RTCORBA::ProtocolList protocols;
@@ -202,10 +200,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_policy_list[0] =
         rt_orb->create_client_protocol_policy (protocols);
 
-      PortableServer::POA_var poa =
-        root_poa->create_POA ("Child_POA",
-                              poa_manager.in (),
-                              poa_policy_list);
+      PortableServer::POA_var const poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
 
       // Servant.
       Test_i server_impl (orb.in ());

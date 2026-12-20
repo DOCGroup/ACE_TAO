@@ -19,7 +19,7 @@ public:
     {
       this->logger_ = new ACE_SOCK_Stream;
       ACE_SOCK_Connector connector;
-      ACE_INET_Addr addr (LOGGER_PORT, ACE_DEFAULT_SERVER_HOST);
+      ACE_INET_Addr const addr (LOGGER_PORT, ACE_DEFAULT_SERVER_HOST);
 
       if (connector.connect (*(this->logger_), addr) == -1)
         {

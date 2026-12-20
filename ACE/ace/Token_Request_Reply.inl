@@ -125,8 +125,8 @@ ACE_INLINE void
 ACE_Token_Request::token_name (ACE_TCHAR const *token_name,
                                ACE_TCHAR const *client_id)
 {
-  size_t token_name_length = ACE_OS::strlen (token_name) + 1; // Add 1 for '\0'.
-  size_t client_id_length = ACE_OS::strlen (client_id) + 1; // Add 1 for '\0'.
+  size_t const token_name_length = ACE_OS::strlen (token_name) + 1; // Add 1 for '\0'.
+  size_t const client_id_length = ACE_OS::strlen (client_id) + 1; // Add 1 for '\0'.
 
   // Set up pointers and copy token_name and client_id into request.
   token_name_ = this->transfer_.data_;

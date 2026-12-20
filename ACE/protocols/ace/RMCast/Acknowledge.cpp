@@ -112,8 +112,7 @@ namespace ACE_RMCast
 
           // Send NRTM.
           //
-          unsigned short max_payload_size (
-            params_.max_packet_size () - max_service_size);
+          unsigned short const max_payload_size (params_.max_packet_size () - max_service_size);
 
           u32 const max_elem (NRTM::max_count (max_payload_size));
 
@@ -175,8 +174,7 @@ namespace ACE_RMCast
   void Acknowledge::
   track_queue (Address const& addr, Queue& q, Messages& msgs)
   {
-    unsigned short max_payload_size (
-      params_.max_packet_size () - max_service_size);
+    unsigned short const max_payload_size (params_.max_packet_size () - max_service_size);
 
     u32 const max_elem (NAK::max_count (max_payload_size));
     u32 count (0);
@@ -193,7 +191,7 @@ namespace ACE_RMCast
       //
       for (; i != e && nak->count () < max_elem; ++i)
       {
-        u64 sn ((*i).ext_id_);
+        u64 const sn ((*i).ext_id_);
         Descr& d = (*i).int_id_;
 
         if (d.lost ())
@@ -256,7 +254,7 @@ namespace ACE_RMCast
     {
       for (Map::iterator i (hold_.begin ()), e (hold_.end ()); i != e; ++i)
       {
-        u64 sn (nrtm->find ((*i).ext_id_));
+        u64 const sn (nrtm->find ((*i).ext_id_));
 
         if (sn != 0)
         {
@@ -276,10 +274,9 @@ namespace ACE_RMCast
 
     if (m->find (Data::id) || m->find (NoData::id))
     {
-      Address from (
-        static_cast<From const*> (m->find (From::id))->address ());
+      Address const from (static_cast<From const*> (m->find (From::id))->address ());
 
-      u64 sn (static_cast<SN const*> (m->find (SN::id))->num ());
+      u64 const sn (static_cast<SN const*> (m->find (SN::id))->num ());
 
       Map::ENTRY* e {};
 
@@ -331,8 +328,7 @@ namespace ACE_RMCast
   {
     if (Data const* data = static_cast<Data const*> (m->find (Data::id)))
     {
-      size_t max_payload_size (
-        params_.max_packet_size () - max_service_size);
+      size_t const max_payload_size (params_.max_packet_size () - max_service_size);
 
       if (max_payload_size > data->size ())
       {
@@ -370,7 +366,7 @@ namespace ACE_RMCast
     {
       for (Map::iterator i (hold_.begin ()), e (hold_.end ()); i != e; ++i)
       {
-        Address addr ((*i).ext_id_);
+        Address const addr ((*i).ext_id_);
         Queue& q = (*i).int_id_;
 
         //@@ Should look for the highest known number.

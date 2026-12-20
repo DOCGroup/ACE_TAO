@@ -152,13 +152,13 @@ test_i::start_test (CORBA::Long session_id,
   this->inter_arrival_times_ =
     new ACE_Sample_History (iterations);
 
-  this->first_invocation_ = 1;
+  this->first_invocation_ = true;
 
   this->invocations_received_.size (iterations);
   for (CORBA::ULong i = 0;
        i < iterations;
        ++i)
-    this->invocations_received_[i] = 0;
+    this->invocations_received_[i] = false;
 
   // Record start time.
   this->test_start_ =
@@ -261,14 +261,14 @@ test_i::oneway_method (CORBA::Long session_id,
                   payload.length ()));
     }
 
-  this->invocations_received_[iteration] = 1;
+  this->invocations_received_[iteration] = true;
   ++this->number_of_invocations_received_;
 
   ACE_hrtime_t const time_of_current_call = ACE_OS::gethrtime ();
 
   if (this->first_invocation_)
     {
-      this->first_invocation_ = 0;
+      this->first_invocation_ = false;
     }
   else
   {
@@ -300,14 +300,14 @@ test_i::twoway_method (CORBA::Long &session_id,
                   payload.length ()));
     }
 
-  this->invocations_received_[iteration] = 1;
+  this->invocations_received_[iteration] = true;
   ++this->number_of_invocations_received_;
 
   ACE_hrtime_t const time_of_current_call = ACE_OS::gethrtime ();
 
   if (this->first_invocation_)
     {
-      this->first_invocation_ = 0;
+      this->first_invocation_ = false;
     }
   else
   {

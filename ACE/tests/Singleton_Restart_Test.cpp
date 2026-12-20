@@ -13,7 +13,7 @@ int restart_test_logging (ACE_TCHAR const *program)
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("open log_msg failed")), -1);
     }
-  if (ace_file_stream::instance()->set_output (program, 1) != 0)
+  if (ace_file_stream::instance()->set_output (program, true) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("set_output failed")), -1);

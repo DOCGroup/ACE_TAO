@@ -143,7 +143,7 @@ TAO_Connector::make_mprofile (char const *string, TAO_MProfile &mprofile)
 
   ACE_CString ior;
 
-  ior.set (string, std::strlen (string), 1);
+  ior.set (string, std::strlen (string), true);
 
   // Find out where the protocol ends
   ACE_CString::size_type ior_index = ior.find ("://");
@@ -506,10 +506,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
       // If transport found, reference count is incremented on assignment
       TAO_Transport *base_transport {};
       size_t busy_count {};
-      TAO::Transport_Cache_Manager::Find_Result found =
-          tcm.find_transport (desc,
-                              base_transport,
-                              busy_count);
+      TAO::Transport_Cache_Manager::Find_Result const found = tcm.find_transport (desc, base_transport, busy_count);
 
       if (found == TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE)
         {

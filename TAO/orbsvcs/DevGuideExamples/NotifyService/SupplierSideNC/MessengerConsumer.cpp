@@ -14,10 +14,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
-    CORBA::Object_var naming_obj =
-      orb->resolve_initial_references ("NameService");
+    CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
 
     if (CORBA::is_nil(naming_obj.in())) {
       std::cerr << "Unable to find naming service" << std::endl;
