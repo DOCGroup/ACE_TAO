@@ -69,8 +69,6 @@ public:
   FooImpl & operator= (FooImpl const &) = delete;
   FooImpl & operator= (FooImpl &&) = delete;
 
-  //-----------------------------------------------------------
-
   CORBA::Long TestLong(CORBA::Long a, CORBA::Long_out b, CORBA::Long & c) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestLong\n"));

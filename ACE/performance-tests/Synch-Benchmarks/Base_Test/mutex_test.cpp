@@ -37,7 +37,6 @@ public:
 
 private:
   LOCK lock_ {};
-  //
 };
 
 template<class LOCK>
