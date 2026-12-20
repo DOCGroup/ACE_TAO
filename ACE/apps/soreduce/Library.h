@@ -112,11 +112,11 @@ public:
   Library &operator= (Library const &) = delete;
   Library &operator= (Library &&) = delete;
 
-  // Resolve interates over the supplied list of undefined signatures to locate
-  // modules that contain definitions. Any symbol defined in a module marked as
-  // exported is simply removed from the undef list. Any symbol defined in a
-  // module not yet exported removed from the undef list, the module is marked
-  // as exported, and its unresolved symbols are added to the undef list.
+  /**
+   * Resolves undefined signatures against modules in this library. Symbols
+   * found in a module mark it as exported and add its unresolved imports to
+   * the list being resolved.
+   */
   void resolve (Sig_List &undefs);
 
   // Outputs a list of files suitable for inclusion in an mpc file to produce

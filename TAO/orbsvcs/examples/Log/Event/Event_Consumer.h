@@ -40,7 +40,6 @@ public:
   void push (CORBA::Any const &event) override;
 
   void disconnect_push_consumer () override;
-  // The skeleton methods.
 
 private:
   /// Number of events received.

@@ -507,9 +507,7 @@ int Oid::suboid(Oid& new_oid, size_t start, size_t how_many)
   return 0;
 }
 
-
-//=============[Oid::StrToOid( char *string, SmiLPOID dst) ]==============
-// convert a string to an oid
+/// Convert a dotted string to an OID value.
 int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
 {
   size_t index = 0;

@@ -6,9 +6,7 @@
 using namespace StructTest;
 using namespace DynamicAny;
 
-//--------------------------------------------------------------------
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
-//--------------------------------------------------------------------
 {
   // Generic catch handler
   try {

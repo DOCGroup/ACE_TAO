@@ -31,8 +31,6 @@
 
 using SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_Stream, ACE_NULL_SYNCH>;
 
-// ----------------------------------------------------
-
 class Client : public SVC_HANDLER
 {
 public:
