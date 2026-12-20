@@ -1,4 +1,5 @@
 #include "ace/Log_Record.h"
+#include <iterator>
 
 #include "ace/Log_Msg.h"
 #include "ace/ACE.h"
@@ -241,9 +242,7 @@ ACE_Log_Record::format_msg (ACE_TCHAR const host_name[],
                           ACE_Log_Msg::VERBOSE_LITE))
     {
       ACE_Time_Value const reftime (this->secs_, this->usecs_);
-      if (nullptr == ACE::timestamp (reftime,
-                               timestamp,
-                               sizeof (timestamp) / sizeof (ACE_TCHAR)))
+      if (nullptr == ACE::timestamp (reftime, timestamp, std::size (timestamp)))
       {
         return -1;
       }

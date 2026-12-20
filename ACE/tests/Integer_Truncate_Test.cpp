@@ -5,6 +5,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 
 #include <ace/Truncate.h>
 #include <ace/Numeric_Limits.h>
@@ -343,7 +344,7 @@ run_main (int, ACE_TCHAR *[])
       , sizeof_from_gt_sizeof_to
     };
 
-  static size_t const test_count = sizeof (tests) / sizeof (tests[0]);
+  static size_t const test_count = std::size (tests);
 
   // Have some fun with the STL.  :-)
   Caller<test_func> const c = std::for_each (tests, tests + test_count, Caller<test_func> ());

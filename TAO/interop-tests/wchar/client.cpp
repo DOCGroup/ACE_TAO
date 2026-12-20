@@ -5,6 +5,7 @@
  */
 
 #include "interop_wcharC.h"
+#include <iterator>
 #include "wchar_reference.h"
 
 #include "ace/Get_Opt.h"
@@ -65,7 +66,7 @@ char const * test_name[] =
     "nul_wstring_to_server"
   };
 
-constexpr int LAST_TEST = sizeof (test_name) / sizeof (test_name[0]);
+constexpr int LAST_TEST = std::size (test_name);
 ACE_TCHAR const *ior = ACE_TEXT("file://IOR");
 int tests_to_run {};
 int verbose = 0;

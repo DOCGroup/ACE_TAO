@@ -1,4 +1,5 @@
 #include "TestServer.h"
+#include <iterator>
 
 #include "ManagerC.h"
 
@@ -81,7 +82,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy( buffer, curDir.c_str (), sizeof (buffer));
+                  ACE_OS::strncpy( buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
               else
@@ -95,7 +96,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
               if (i == begin) // relative start
                 {
                   string const curDir = getWorkingPath ();
-                  ACE_OS::strncpy (buffer, curDir.c_str (), sizeof( buffer));
+                  ACE_OS::strncpy (buffer, curDir.c_str (), std::size (buffer));
                   j = curDir.length();
                 }
 
