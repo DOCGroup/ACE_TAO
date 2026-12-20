@@ -27,7 +27,7 @@ ServantActivator::incarnate (PortableServer::ObjectId const &oid,
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("ServantActivator::incarnate\n")));
   // Convert ObjectId to String.
-  CORBA::String_var s = PortableServer::ObjectId_to_string (oid);
+  CORBA::String_var const s = PortableServer::ObjectId_to_string (oid);
 
   // If ObjectId string has a test substring, create and return a
   // test_i.

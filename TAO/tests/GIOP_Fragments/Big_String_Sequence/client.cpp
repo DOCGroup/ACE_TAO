@@ -38,14 +38,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Client_Options options {};
   try
   {
-    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
-    CORBA::Object_var tmp = orb->string_to_object(options.ior);
+    CORBA::Object_var const tmp = orb->string_to_object(options.ior);
 
     Echo_var const echo = Echo::_narrow(tmp.in ());
 
@@ -90,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);
     }
 
-    Echo::WList_var wlist = echo->return_wlist();
+    Echo::WList_var const wlist = echo->return_wlist();
 
       ACE_DEBUG ((LM_DEBUG,
                   "Received wide list of length %u\n",

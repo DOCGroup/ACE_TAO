@@ -360,7 +360,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         i.s = 5;
         i.o = 255;
         i.f = 2.3f;
-        i.b = 0;
+        i.b = false;
         i.d = 3.1416;
 
         ACE_Sample_History history (n);
@@ -445,7 +445,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             i->s = 5;
             i->o = 255;
             i->f = 2.3f;
-            i->b = 0;
+            i->b = false;
             i->d = 3.1416;
 
             if (insertion == 1)
@@ -912,8 +912,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     "Copy test finished\n"));
         ACE_DEBUG ((LM_DEBUG,
                     "High resolution timer calibration...."));
-        ACE_High_Res_Timer::global_scale_factor_type gsf =
-          ACE_High_Res_Timer::global_scale_factor ();
+        ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
         ACE_DEBUG ((LM_DEBUG,
                     "done\n"));
 

@@ -43,7 +43,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         {
@@ -72,8 +72,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
                 }
               CORBA::Object_var tmp (co);
 
-              Test::Hello_var hello =
-                Test::Hello::_narrow(tmp.in ());
+              Test::Hello_var const hello = Test::Hello::_narrow(tmp.in ());
 
               if (CORBA::is_nil (hello.in ()))
                 {
@@ -86,8 +85,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) Successfuly narrowed the Hello interface\n")));
 
-              CORBA::String_var the_string =
-                hello->get_string ();
+              CORBA::String_var const the_string = hello->get_string ();
 
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) String returned from the server <%C>\n"),

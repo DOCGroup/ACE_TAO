@@ -60,9 +60,8 @@ ServerServant::CreateExtra (CORBA::ULong len,
                                        this->orb_.in ()),
                         CORBA::NO_MEMORY ());
 
-      PortableServer::ObjectId_var id =
-        this->root_poa_->activate_object (servant);
-      CORBA::Object_var object = this->root_poa_->id_to_reference (id.in ());
+      PortableServer::ObjectId_var const id = this->root_poa_->activate_object (servant);
+      CORBA::Object_var const object = this->root_poa_->id_to_reference (id.in ());
       (*seq)[cnt] = Server::_narrow (object.in ());
     }
 

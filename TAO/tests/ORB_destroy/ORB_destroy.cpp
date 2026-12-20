@@ -26,8 +26,7 @@ test_with_regular_poa_manager (int argc,
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, options.orb_name);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, options.orb_name);
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");

@@ -54,8 +54,7 @@ Echo_Client_i::run (char const *name,
       policyList[0] = client_.orb ()->create_policy (
         Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
         objectTimeout);
-      CORBA::Object_var object =
-        client_->_set_policy_overrides (policyList, CORBA::ADD_OVERRIDE);
+      CORBA::Object_var const object = client_->_set_policy_overrides (policyList, CORBA::ADD_OVERRIDE);
 
       Echo_var const srv (Echo::_narrow (object.in ()));
 

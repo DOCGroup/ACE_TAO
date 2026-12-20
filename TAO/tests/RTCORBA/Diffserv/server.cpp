@@ -85,14 +85,11 @@ create_object (PortableServer::POA_ptr poa,
                ACE_TCHAR const *filename)
 {
   // Register with poa.
-  PortableServer::ObjectId_var id =
-    poa->activate_object (servant);
+  PortableServer::ObjectId_var const id = poa->activate_object (servant);
 
-  CORBA::Object_var object =
-    poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-  CORBA::String_var ior =
-    orb->object_to_string (object.in ());
+  CORBA::String_var const ior = orb->object_to_string (object.in ());
 
   FILE *output_file= ACE_OS::fopen (filename, "w");
   ACE_OS::fprintf (output_file, "%s", ior.in ());
@@ -108,8 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object;
 
       // ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
       if (parse_args (argc, argv, options) != 0)
@@ -121,12 +117,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       object =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       // POAManager.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Servant.
       Test_i servant (orb.in ());
@@ -140,7 +134,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       object =
         orb->resolve_initial_references ("NetworkPriorityMappingManager");
 
-      RTCORBA::NetworkPriorityMappingManager_var mapping_manager =
+      RTCORBA::NetworkPriorityMappingManager_var const mapping_manager =
         RTCORBA::NetworkPriorityMappingManager::_narrow (object.in ());
 
       Custom_Network_Priority_Mapping *cnpm = 0;
@@ -156,17 +150,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Set transport protocol properties
-      RTCORBA::TCPProtocolProperties_var tcp_properties =
+      RTCORBA::TCPProtocolProperties_var const tcp_properties =
         rt_orb->create_tcp_protocol_properties (ACE_DEFAULT_MAX_SOCKET_BUFSIZ,
                                                 ACE_DEFAULT_MAX_SOCKET_BUFSIZ,
-                                                1,
-                                                0,
-                                                1,
-                                                1);
+                                                true,
+                                                false,
+                                                true,
+                                                true);
 
       RTCORBA::ProtocolList protocols;
       protocols.length (1);

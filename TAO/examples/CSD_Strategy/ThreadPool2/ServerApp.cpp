@@ -26,7 +26,7 @@ ServerApp::~ServerApp()
 int
 ServerApp::run (int argc, ACE_TCHAR *argv[])
 {
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   // Parse the command-line args for this application.
   // * Raises -1 if problems are encountered.
@@ -40,7 +40,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   TheOrbShutdownTask::instance ()->orb (orb.in ());
 
-  CORBA::Object_var obj
+  CORBA::Object_var const obj
     = orb->resolve_initial_references("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
@@ -50,7 +50,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var root_poa
+  PortableServer::POA_var const root_poa
     = PortableServer::POA::_narrow(obj.in());
 
   if (CORBA::is_nil (root_poa.in ()))
@@ -60,7 +60,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POAManager_var poa_manager
+  PortableServer::POAManager_var const poa_manager
     = root_poa->the_POAManager();
 
   // Create the child POA.
@@ -69,7 +69,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-  PortableServer::POA_var child_poa
+  PortableServer::POA_var const child_poa
     = root_poa->create_POA("ChildPoa",
                            poa_manager.in (),
                            policies);
@@ -85,8 +85,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> csd_tp_strategy =
-                                                 new TAO::CSD::TP_Strategy();
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy = new TAO::CSD::TP_Strategy();
 
   csd_tp_strategy->set_num_threads(this->num_servants_);
 

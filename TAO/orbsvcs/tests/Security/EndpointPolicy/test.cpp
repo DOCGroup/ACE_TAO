@@ -160,17 +160,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create poas assiciated with the each the good poa manager and the
       // bad poa manager.
       policies.length (0);
-      PortableServer::POA_var good_poa =
-        root_poa->create_POA ("goodPOA",
-                              good_pm.in (),
-                              policies);
+      PortableServer::POA_var const good_poa = root_poa->create_POA ("goodPOA", good_pm.in (), policies);
 
       ACE_DEBUG ((LM_DEBUG, "Creating IOR from good poa\n"));
 
       o = good_poa->create_reference ("IDL:JustATest:1.0");
 
-      CORBA::String_var good_ior =
-        orb->object_to_string (o.in ());
+      CORBA::String_var const good_ior = orb->object_to_string (o.in ());
 
       output_file= ACE_OS::fopen (ior_file, "w");
       if (output_file == 0)

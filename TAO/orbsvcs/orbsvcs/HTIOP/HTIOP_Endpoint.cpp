@@ -211,7 +211,7 @@ TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
     dynamic_cast<TAO::HTIOP::Endpoint *> (endpt);
   if (endpoint == nullptr)
   {
-    return 0;
+    return false;
   }
 
   if (this->htid_.in() && std::strlen (this->htid_.in()))

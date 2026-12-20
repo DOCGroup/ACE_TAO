@@ -55,8 +55,7 @@ Client_Request_Interceptor::receive_exception (
                                   this->orb_id_.in ());
   }
 
-  CORBA::Object_var forward =
-  this->orb_->string_to_object (this->forward_str_.in ());
+  CORBA::Object_var const forward = this->orb_->string_to_object (this->forward_str_.in ());
 
   // Notice that this is not a permanent forward.
   throw PortableInterceptor::ForwardRequest (forward.in ());

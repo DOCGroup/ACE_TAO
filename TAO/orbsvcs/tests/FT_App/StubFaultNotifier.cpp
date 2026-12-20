@@ -392,7 +392,7 @@ void StubFaultNotifier::disconnect_consumer (FT::FaultNotifier::ConsumerId conne
 
 CORBA::Boolean StubFaultNotifier::is_alive ()
 {
-  return 1;
+  return true;
 }
 
 int StubFaultNotifier::idle(int & result)

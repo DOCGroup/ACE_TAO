@@ -125,7 +125,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("Read_Handler::handle_input")));
         }
-      waiting_--;
+      --waiting_;
 
       if (waiting_ == 0)
         {

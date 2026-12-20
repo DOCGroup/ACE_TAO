@@ -44,7 +44,7 @@ create_os_monitor (char const* name = nullptr,
 {
   Monitor_Base* retval = nullptr;
 
-  ACE_VERSIONED_NAMESPACE_NAME::MC_ADMINMANAGER *mgr =
+  ACE_VERSIONED_NAMESPACE_NAME::MC_ADMINMANAGER * const mgr =
     ACE_VERSIONED_NAMESPACE_NAME::ACE_Dynamic_Service<
       ACE_VERSIONED_NAMESPACE_NAME::MC_ADMINMANAGER>::instance (
         "MC_ADMINMANAGER");

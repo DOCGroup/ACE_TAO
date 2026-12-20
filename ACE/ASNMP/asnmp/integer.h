@@ -70,7 +70,7 @@ public:
 
 protected:
   /// contain string representation of object
-  int valid_flag;
+  bool valid_flag {};
   char output_buffer[INTOUTBUF] {};
 };
 
@@ -119,7 +119,7 @@ public:
 
 protected:
   /// contain string representation of object
-  int valid_flag;
+  bool valid_flag {};
   char output_buffer[INTOUTBUF] {};
 };
 

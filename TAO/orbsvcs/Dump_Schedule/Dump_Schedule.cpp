@@ -17,11 +17,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       ACE_Argv_Type_Converter command_line (argc, argv);
 
       // Initialize ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, "internet");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "internet");
 
-      CORBA::Object_var naming_obj =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
         {
@@ -30,8 +28,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                             1);
         }
 
-      CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       char const *name = "ScheduleService";
       if (command_line.get_argc() > 1)

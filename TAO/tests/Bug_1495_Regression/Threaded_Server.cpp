@@ -54,17 +54,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       Server_ORBInitializer,
                       -1);
 
-      PortableInterceptor::ORBInitializer_var initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
       // Now initialize the ORB.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv,
-                                            "Remote_Server_ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Remote_Server_ORB");
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -73,11 +70,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -98,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Pull in the ior from the remote server to use as the forward location.
-      CORBA::Object_var forward_location = orb->string_to_object (options.ior_input_file);
+      CORBA::Object_var const forward_location = orb->string_to_object (options.ior_input_file);
 
       if (CORBA::is_nil (forward_location.in ()))
         {
@@ -112,17 +107,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Bug1495_i server_impl (orb.in ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (server_impl));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var test_obj =
-        root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const test_obj = root_poa->id_to_reference (id.in ());
 
-      Bug1495_Regression::Bug1495_var server =
-        Bug1495_Regression::Bug1495::_narrow (test_obj.in ());
+      Bug1495_Regression::Bug1495_var const server = Bug1495_Regression::Bug1495::_narrow (test_obj.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       // Output the server IOR to a file
       if (options.ior_output_file != nullptr)

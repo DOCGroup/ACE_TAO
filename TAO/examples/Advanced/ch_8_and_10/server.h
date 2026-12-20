@@ -126,7 +126,7 @@ private:
             default:
               assert(0);  // Precondition violation
             }
-            return 0;       // Stops compiler warning
+            return false;       // Stops compiler warning
         }
     private:
         CCS::Controller::SearchCriterion    m_sc;

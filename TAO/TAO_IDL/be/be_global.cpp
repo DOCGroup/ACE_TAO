@@ -1883,7 +1883,7 @@ BE_GlobalData::ccmobject ()
 {
   if (nullptr == this->ccmobject_)
     {
-      FE_Utils::Scoped_Name_Owner scoped_name_owner =
+      FE_Utils::Scoped_Name_Owner const scoped_name_owner =
         FE_Utils::string_to_scoped_name_owner ("Components::CCMObject");
 
       if (scoped_name_owner == nullptr)
@@ -1986,9 +1986,9 @@ BE_GlobalData::messaging_exceptionholder ()
                                     AST_Type_List {},
                                     0,
                                     nullptr,
-                                    0,
-                                    0,
-                                    0),
+                                    false,
+                                    false,
+                                    false),
                       nullptr);
       this->messaging_exceptionholder_.reset (exceptionholder);
 

@@ -53,11 +53,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Server_Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -66,11 +64,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Install a persistent POA in order to achieve a persistent IOR
       // for our object.
@@ -82,10 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
 
-      PortableServer::POA_var persistent_poa =
-        root_poa->create_POA ("persistent",
-                             poa_manager.in (),
-                             policies);
+      PortableServer::POA_var const persistent_poa = root_poa->create_POA ("persistent", poa_manager.in (), policies);
 
       policies[0]->destroy ();
 
@@ -98,14 +91,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       UDP_i udp_i (orb.in ());
 
-      PortableServer::ObjectId_var id =
-        PortableServer::string_to_ObjectId ("UDP_Object");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("UDP_Object");
 
       persistent_poa->activate_object_with_id (id.in (),
                                                &udp_i);
 
-      CORBA::Object_var obj =
-        persistent_poa->id_to_reference (id.in ());
+      CORBA::Object_var const obj = persistent_poa->id_to_reference (id.in ());
 
 
       UDP_var const udp_var = UDP::_narrow (obj.in ());
@@ -117,8 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "Failed to narrow correct object reference.\n"));
         }
 
-      CORBA::String_var ior =
-        orb->object_to_string (udp_var.in ());
+      CORBA::String_var const ior = orb->object_to_string (udp_var.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

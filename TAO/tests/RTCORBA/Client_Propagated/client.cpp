@@ -81,11 +81,9 @@ Task::svc ()
 
       // Check that the object is configured with CLIENT_PROPAGATED
       // PriorityModelPolicy.
-      CORBA::Policy_var policy =
-        server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
+      CORBA::Policy_var const policy = server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
-      RTCORBA::PriorityModelPolicy_var priority_policy =
-        RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+      RTCORBA::PriorityModelPolicy_var const priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
       if (CORBA::is_nil (priority_policy.in ()))
         {
@@ -94,8 +92,7 @@ Task::svc ()
                             -1);
         }
 
-      RTCORBA::PriorityModel priority_model =
-        priority_policy->priority_model ();
+      RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
 
       if (priority_model != RTCORBA::CLIENT_PROPAGATED)
         {
@@ -109,11 +106,10 @@ Task::svc ()
       // for each.
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       object = this->orb_->resolve_initial_references ("PriorityMappingManager");
-      RTCORBA::PriorityMappingManager_var mapping_manager =
+      RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
       RTCORBA::PriorityMapping *pm =
@@ -124,8 +120,7 @@ Task::svc ()
       int const max_priority = ACE_Sched_Params::priority_max (sched_policy);
       int const min_priority = ACE_Sched_Params::priority_min (sched_policy);
 
-      CORBA::Short native_priority =
-        (max_priority + min_priority) / 2;
+      CORBA::Short const native_priority = (max_priority + min_priority) / 2;
 
       CORBA::Short desired_priority {};
 
@@ -141,8 +136,7 @@ Task::svc ()
         {
           current->the_priority (desired_priority);
 
-          CORBA::Short priority =
-            current->the_priority ();
+          CORBA::Short const priority = current->the_priority ();
 
           if (desired_priority != priority)
             {

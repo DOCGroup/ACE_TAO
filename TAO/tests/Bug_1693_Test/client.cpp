@@ -7,17 +7,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv,
-                         "my_orb");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "my_orb");
 
       // Obtain a reference to the CodecFactory.
       CORBA::Object_var obj =
         orb->resolve_initial_references ("CodecFactory");
 
-      IOP::CodecFactory_var codec_factory =
-        IOP::CodecFactory::_narrow (obj.in ());
+      IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (obj.in ());
 
       // ----------------------------------------------------------
 
@@ -29,8 +25,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       encoding.minor_version = 1;
 
       // Obtain the CDR encapsulation Codec.
-      IOP::Codec_var codec =
-        codec_factory->create_codec (encoding);
+      IOP::Codec_var const codec = codec_factory->create_codec (encoding);
 
       {
         CORBA::OctetSeq_var encoded_data;

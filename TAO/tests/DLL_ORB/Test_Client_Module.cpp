@@ -43,7 +43,7 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
   // (dangling) references to instances of objects created by this
   // module and destroyed by this object when it is dynamically
   // unloaded.
-  int register_with_object_manager {};
+  int const register_with_object_manager {};
 
   if (TAO_Singleton_Manager::instance ()->init (
         register_with_object_manager) == -1)
@@ -91,8 +91,7 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var obj =
-        this->orb_->string_to_object (ior);
+      CORBA::Object_var const obj = this->orb_->string_to_object (ior);
 
       this->test_ =
         Test::_narrow (obj.in ());

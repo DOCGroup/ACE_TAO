@@ -258,7 +258,7 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry & /* entry */,
       && successor.actual_rt_info ()->period == 0
       && successor.actual_rt_info ()->threads == 0)
     {
-      successor.is_thread_delineator (0);
+      successor.is_thread_delineator (false);
     }
 
   return 0;
@@ -391,7 +391,7 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
     {
       if (this->in_a_cycle () == 0)
         {
-          this->in_a_cycle (1);
+          this->in_a_cycle (true);
           ++this->number_of_cycles_;
         }
 

@@ -18,7 +18,7 @@ Client::init (int argc,
 {
   // Init the ORB.
   manager_.init (argc, argv);
-  CORBA::ORB_var orb = manager_.orb();
+  CORBA::ORB_var const orb = manager_.orb();
   // Initialize the naming services
   if (my_name_client_.init (orb.in ()) != 0)
     {
@@ -158,8 +158,7 @@ int
 Client::test_get_all_property_names ()
 {
   // Get the size.
-  CORBA::ULong num_of_properties =
-    propsetdef_->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = propsetdef_->get_number_of_properties ();
 
   // Get half on the names and half of on the iterator.
   CORBA::ULong const how_many = num_of_properties / 2;
@@ -187,7 +186,7 @@ Client::test_get_all_property_names ()
     {
       if (names_var.ptr () != nullptr)
         {
-          CORBA::ULong len = names_var->length ();
+          CORBA::ULong const len = names_var->length ();
 
           for (CORBA::ULong ni = 0; ni < len; ni++)
             ACE_DEBUG ((LM_DEBUG,
@@ -254,8 +253,7 @@ Client::test_get_properties ()
   CosPropertyService::Properties_out properties_out (properties_ptr);
 
   // Get the properties.
-  CORBA::Boolean return_val = propsetdef_->get_properties (names.in (),
-                                                           properties_out);
+  CORBA::Boolean const return_val = propsetdef_->get_properties (names.in (), properties_out);
   ACE_UNUSED_ARG (return_val);
 
   // Get the value to the _var.
@@ -267,7 +265,7 @@ Client::test_get_properties ()
         {
           // Go thru the properties and print them out, if they are not
           // _tc_void typed values.
-          CORBA::ULong len = properties->length ();
+          CORBA::ULong const len = properties->length ();
 
           for (CORBA::ULong pi = 0; pi < len; pi++)
             {
@@ -428,8 +426,7 @@ int
 Client::test_get_all_properties ()
 {
   // Get the number of current properties.
-  CORBA::ULong num_of_properties =
-    this->propsetdef_->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = this->propsetdef_->get_number_of_properties ();
   ACE_UNUSED_ARG (num_of_properties);
 
   // Get half on the properties and half of on the iterator.
@@ -454,7 +451,7 @@ Client::test_get_all_properties ()
     {
       if (properties.ptr () != nullptr)
         {
-          CORBA::ULong len = properties->length ();
+          CORBA::ULong const len = properties->length ();
 
           for (CORBA::ULong pi = 0; pi < len; pi++)
             {

@@ -80,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 0;
 
       // Read the file, and get the IOR
-      ACE_HANDLE input_file = ACE_OS::open (options.ior_file, 0);
+      ACE_HANDLE const input_file = ACE_OS::open (options.ior_file, 0);
       if (input_file == ACE_INVALID_HANDLE)
         {
           ACE_ERROR_RETURN ((LM_ERROR,

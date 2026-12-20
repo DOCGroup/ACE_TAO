@@ -15,7 +15,7 @@ Messenger_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
                                 void *&cookie)
 {
   // Get the ObjectId in string format.
-  CORBA::String_var oid_str = PortableServer::ObjectId_to_string (oid);
+  CORBA::String_var const oid_str = PortableServer::ObjectId_to_string (oid);
 
   std::cout << "preinvoke called..." << oid_str << std::endl;
 

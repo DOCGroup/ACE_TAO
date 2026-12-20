@@ -39,7 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
         options.client_orb.set ("client_orb");
         break;
       case 'd':
-        debug = 1;
+        debug = true;
         break;
       case '?':
       default:
@@ -61,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       ACE_Argv_Type_Converter satc (argc, argv);
-      CORBA::ORB_var sorb =
+      CORBA::ORB_var const sorb =
         CORBA::ORB_init (satc.get_argc (),
                          satc.get_TCHAR_argv (),
                          options.server_orb.c_str ());
@@ -84,7 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       me.wait ();
 
       ACE_Argv_Type_Converter catc (argc, argv);
-      CORBA::ORB_var corb =
+      CORBA::ORB_var const corb =
         CORBA::ORB_init (catc.get_argc (),
                          catc.get_TCHAR_argv (),
                          options.client_orb.c_str ());

@@ -87,8 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Client_Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
       {
@@ -103,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            "(%P|%t) Cannot activate worker threads\n"),
                           1);
 
-      int timeout = 30;
+      int const timeout = 30;
       int now {};
       while (now < timeout && worker.got_object_not_exist () != options.expected_object_not_exist)
       {
@@ -114,8 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (options.shutdown)
         {
-          CORBA::Object_var object =
-            orb->string_to_object (options.ior);
+          CORBA::Object_var const object = orb->string_to_object (options.ior);
 
           Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -176,8 +174,7 @@ Worker::svc ()
 void
 Worker::run_test ()
 {
-  CORBA::Object_var object =
-    this->orb_->string_to_object (this->options_.ior);
+  CORBA::Object_var const object = this->orb_->string_to_object (this->options_.ior);
 
   Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -189,8 +186,7 @@ Worker::run_test ()
       return;
     }
 
-  CORBA::Boolean r =
-    server->test_is_a ("IDL:Foo:1.0");
+  CORBA::Boolean const r = server->test_is_a ("IDL:Foo:1.0");
 
   if (r != 0)
     {

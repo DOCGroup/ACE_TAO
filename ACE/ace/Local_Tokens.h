@@ -384,11 +384,11 @@ public:
   /// success.  If @a id is non-zero, returns 1 if id is an owner.
   virtual int owners (OWNER_STACK &o, ACE_TCHAR const *id) = 0;
 
-  /// Returns 1 if @a id is waiting for this token.  0 otherwise.
-  virtual int is_waiting_for (ACE_TCHAR const *id) = 0;
+  /// Returns true if @a id is waiting for this token.
+  virtual bool is_waiting_for (ACE_TCHAR const *id) = 0;
 
-  /// Returns 1 if @a id is an owner of this token.  0 otherwise.
-  virtual int is_owner (ACE_TCHAR const *id) = 0;
+  /// Returns true if @a id is an owner of this token.
+  virtual bool is_owner (ACE_TCHAR const *id) = 0;
 
   /// Return the queue of waiters.
   virtual ACE_Token_Proxy_Queue *waiters ();
@@ -539,11 +539,11 @@ public:
   /// success.  If @a id is non-zero, returns 1 if id is an owner.
   int owners (OWNER_STACK &o, ACE_TCHAR const *id) override;
 
-  /// Returns 1 if @a id is waiting for this token.  0 otherwise.
-  int is_waiting_for (ACE_TCHAR const *id) override;
+  /// Returns true if @a id is waiting for this token.
+  bool is_waiting_for (ACE_TCHAR const *id) override;
 
-  /// Returns 1 if @a id is an owner of this token.  0 otherwise.
-  int is_owner (ACE_TCHAR const *id) override;
+  /// Returns true if @a id is an owner of this token.
+  bool is_owner (ACE_TCHAR const *id) override;
 
 private:
   /// ACE_Mutex_Token used to lock internal data structures.
@@ -634,11 +634,11 @@ public:
   /// success.  If @a id is non-zero, returns 1 if id is an owner.
   int owners (OWNER_STACK &o, ACE_TCHAR const *id) override;
 
-  /// Returns 1 if @a id is waiting for this token.  0 otherwise.
-  int is_waiting_for (ACE_TCHAR const *id) override;
+  /// Returns true if @a id is waiting for this token.
+  bool is_waiting_for (ACE_TCHAR const *id) override;
 
-  /// Returns 1 if @a id is an owner of this token.  0 otherwise.
-  int is_owner (ACE_TCHAR const *id) override;
+  /// Returns true if @a id is an owner of this token.
+  bool is_owner (ACE_TCHAR const *id) override;
 
 protected:
   /// The number of waiting writers.

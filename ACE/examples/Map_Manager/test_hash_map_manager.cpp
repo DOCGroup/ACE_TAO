@@ -33,7 +33,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       while (ACE_OS::fgets (key, sizeof key, stdin))
         // stream ops are just too slow!!
         {
-          ACE_TString string (key);
+          ACE_TString const string (key);
           hash.bind (string, string);
         }
 

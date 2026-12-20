@@ -92,7 +92,7 @@ ACE_Locked_Free_List<T, ACE_LOCK>::remove ()
   if (temp != nullptr)
     {
       this->free_list_ = this->free_list_->get_next ();
-      this->size_--;
+      --this->size_;
     }
 
   return temp;
@@ -133,7 +133,7 @@ ACE_Locked_Free_List<T, ACE_LOCK>::resize (size_t newsize)
 template <class T, class ACE_LOCK> void
 ACE_Locked_Free_List<T, ACE_LOCK>::alloc (size_t n)
 {
-  for (; n > 0; n--)
+  for (; n > 0; --n)
     {
       T *temp {};
       ACE_NEW (temp, T);
@@ -154,7 +154,7 @@ ACE_Locked_Free_List<T, ACE_LOCK>::dealloc (size_t n)
       T *temp = this->free_list_;
       this->free_list_ = this->free_list_->get_next ();
       delete temp;
-      this->size_--;
+      --this->size_;
     }
 }
 

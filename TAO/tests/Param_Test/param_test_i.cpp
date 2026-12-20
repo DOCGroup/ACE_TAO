@@ -119,7 +119,7 @@ Param_Test_i::test_unbounded_wstring (CORBA::WChar const *ws1,
 {
   CORBA::WChar *retwstr = CORBA::wstring_dup (ws1);
   ws3 = CORBA::wstring_dup (ws1);
-  CORBA::ULong len = ACE_OS::wslen (ws2);
+  CORBA::ULong const len = ACE_OS::wslen (ws2);
   CORBA::WChar *tmp = CORBA::wstring_alloc (2*len);
   for (CORBA::ULong i = 0; i < 2; i++)
     for (CORBA::ULong j = 0; j < len; j++)
@@ -142,7 +142,7 @@ Param_Test_i::test_bounded_wstring (CORBA::WChar const *ws1,
 {
   CORBA::WChar *retwstr = CORBA::wstring_dup (ws1);
   ws3 = CORBA::wstring_dup (ws1);
-  CORBA::ULong len = ACE_OS::wslen (ws2);
+  CORBA::ULong const len = ACE_OS::wslen (ws2);
   CORBA::WChar *tmp = CORBA::wstring_alloc (2*len);
   for (CORBA::ULong i = 0; i < 2; i++)
     for (CORBA::ULong j = 0; j < len; j++)
@@ -377,11 +377,11 @@ Param_Test_i::test_unbounded_struct_sequence (const Param_Test::PathSpec & s1,
 
   rPathSpec[0u].name.id = CORBA::string_dup("staff");
   rPathSpec[0u].name.kind = CORBA::string_dup("staff");
-  rPathSpec[0u].process = 1;
+  rPathSpec[0u].process = true;
 
   rPathSpec[1u].name.id = CORBA::string_dup("john");
   rPathSpec[1u].name.kind = CORBA::string_dup("john");
-  rPathSpec[1u].process = 1;
+  rPathSpec[1u].process = true;
 
   s2 = s1;
   *out = s1;

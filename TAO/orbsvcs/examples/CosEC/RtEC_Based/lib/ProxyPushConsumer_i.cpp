@@ -90,8 +90,7 @@ TAO_CosEC_ProxyPushConsumer_i::push (CORBA::Any const &data)
   events.length (1);
 
   RtecEventComm::Event &e = events[0];
-  RtecEventComm::Event eqos =
-    qos_.publications[0].event;
+  RtecEventComm::Event const eqos = qos_.publications[0].event;
 
   // @@ what if i initialize the entire <EventSet> with corresponding
   // publications entries.
@@ -123,11 +122,9 @@ TAO_CosEC_ProxyPushConsumer_i::disconnect_push_consumer ()
   this->proxypushconsumer_->disconnect_push_consumer ();
 
   // Deactivate the ProxyPushConsumer
-  PortableServer::POA_var poa =
-    this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 }
@@ -148,7 +145,7 @@ TAO_CosEC_ProxyPushConsumer_i::connect_push_supplier (CosEventComm::PushSupplier
 
   std::unique_ptr<TAO_CosEC_PushSupplierWrapper> auto_wrapper (wrapper);
 
-  RtecEventComm::PushSupplier_ptr rtecpushsupplier
+  RtecEventComm::PushSupplier_ptr const rtecpushsupplier
     = auto_wrapper.get ()->_this ();
 
   // give the ownership to the POA.

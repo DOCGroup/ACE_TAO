@@ -64,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
        // The application adds the flow specs that it wants into the
        // Fill_ACE_QoS. The Fill_ACE_QoS indexes the flow specs by the
        // flow spec names. Here the new flowspec being added is g_711.
-       ACE_CString g_711 ("g_711");
+       ACE_CString const g_711 ("g_711");
 
        switch (fill_ace_qos.map ().bind (g_711,
                                          new ACE_Flow_Spec (9200,
@@ -115,7 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       // Multicast Session Address specified by user at command line.
       // If this address is not specified,
       // <localhost:ACE_DEFAULT_MULTICAST_PORT> is assumed.
-      ACE_INET_Addr mult_addr (*(qos_util.mult_session_addr ()));
+      ACE_INET_Addr const mult_addr (*(qos_util.mult_session_addr ()));
 
       // Fill the ACE_QoS_Params to be passed to the <ACE_OS::join_leaf>
       // through subscribe.

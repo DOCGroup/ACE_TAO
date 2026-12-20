@@ -97,8 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -124,7 +123,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // A method to kickstart callbacks from the server
       CORBA::Long r =
-        server->test_method (1);
+        server->test_method (true);
 
       if (r != 0)
         {

@@ -77,8 +77,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CORBA::Object_var object = orb->string_to_object (options.ior);
-      Transport_Idle_Timeout_Long_Request_Test::Test_var test =
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
+      Transport_Idle_Timeout_Long_Request_Test::Test_var const test =
         Transport_Idle_Timeout_Long_Request_Test::Test::_narrow (object.in ());
 
       if (CORBA::is_nil (test.in ()))

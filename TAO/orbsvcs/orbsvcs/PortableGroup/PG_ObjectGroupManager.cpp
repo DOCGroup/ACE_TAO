@@ -70,7 +70,7 @@ TAO_PG_ObjectGroupManager::add_member (
 
   // Verify that the member's RepositoryId matches the object group's
   // type ID.
-  CORBA::Boolean const check_type_id = 1;
+  CORBA::Boolean const check_type_id = true;
 
   return this->add_member_i (object_group,
                              the_location,
@@ -101,7 +101,7 @@ TAO_PG_ObjectGroupManager::_tao_add_member (
   try
     {
       // TypeId already checked by GenericFactory.
-      CORBA::Boolean const check_type_id = 0;
+      CORBA::Boolean const check_type_id = false;
 
       new_group = this->add_member_i (object_group,
                                       the_location,
@@ -347,7 +347,7 @@ TAO_PG_ObjectGroupManager::groups_at_location (
   TAO_PG_ObjectGroup_Array * groups {};
   if (this->location_map_.find (the_location, groups) == 0)
     {
-      CORBA::ULong len = static_cast<CORBA::ULong> (groups->size ());
+      CORBA::ULong const len = static_cast<CORBA::ULong> (groups->size ());
 
       ogs->length (len);
 
@@ -715,12 +715,12 @@ TAO_PG_ObjectGroupManager::member_already_present (
         {
           // Member with given type ID exists at the given
           // location.
-          return 1;
+          return true;
         }
     }
 
   // No member with given type ID present at the given location.
-  return 0;
+  return false;
 }
 
 int

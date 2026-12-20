@@ -24,8 +24,7 @@ compare_string_sequence_elements(
 
     ACE_DEBUG ((LM_DEBUG, "elem[%d] = %C\n", i, lhs_string.in()));
 
-    CORBA::Boolean match =
-        lhs[i]->equal (rhs[i]);
+    CORBA::Boolean const match = lhs[i]->equal (rhs[i]);
 
     if (!match)
     {

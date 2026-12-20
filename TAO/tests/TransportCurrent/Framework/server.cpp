@@ -112,15 +112,12 @@ server_main (int argc,
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                            argv,
-                                            "test_orb");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "test_orb");
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -130,8 +127,7 @@ server_main (int argc,
                             -1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -146,8 +142,7 @@ server_main (int argc,
 
       obj = server_impl._this ();
 
-      Test::Transport::CurrentTest_var server =
-        Test::Transport::CurrentTest::_narrow (obj.in ());
+      Test::Transport::CurrentTest_var const server = Test::Transport::CurrentTest::_narrow (obj.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -157,8 +152,7 @@ server_main (int argc,
                             -1);
         }
 
-      CORBA::String_var ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       // If the ior_output_file exists, output the IOR to it.
       if (options.ior_output_file != 0)

@@ -14,8 +14,7 @@ void
 FOO_Client_ORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
-  IOP::CodecFactory_var codec_factory =
-    info->codec_factory ();
+  IOP::CodecFactory_var const codec_factory = info->codec_factory ();
 
   // Set up a structure that contains information necessary to
   // create a GIOP 1.2 CDR encapsulation Codec.
@@ -37,8 +36,7 @@ FOO_Client_ORBInitializer::post_init (
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  PortableInterceptor::ClientRequestInterceptor_var interceptor =
-    foo;
+  PortableInterceptor::ClientRequestInterceptor_var const interceptor = foo;
 
   info->add_client_request_interceptor (interceptor.in ());
 }

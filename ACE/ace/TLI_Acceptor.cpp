@@ -118,7 +118,7 @@ ACE_TLI_Request_Queue::dequeue (ACE_TLI_Request *&ptr)
   ACE_TRACE ("ACE_TLI_Request_Queue::dequeue");
   ptr = this->tail_->next_;
   this->tail_->next_ = ptr->next_;
-  this->current_count_--;
+  --this->current_count_;
   return 0;
 }
 
@@ -299,7 +299,7 @@ ACE_TLI_Request_Queue::remove (int sequence_number)
     {
       prev->next_ = temp->next_;
       ACE_OS::t_close (temp->handle_);
-      this->current_count_--;
+      --this->current_count_;
       this->free (temp);
       return 0;
     }

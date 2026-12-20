@@ -133,16 +133,14 @@ Task::svc ()
       // RootPOA.
       object =
         this->orb_->resolve_initial_references("RootPOA");
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
       if (check_for_nil (root_poa.in (), "RootPOA") == -1)
       {
         return -1;
       }
 
       // POAManager.
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Create POA with CLIENT_PROPAGATED PriorityModelPolicy.
       CORBA::PolicyList poa_policy_list;
@@ -151,23 +149,17 @@ Task::svc ()
         rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
                                               0);
 
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("Child_POA",
-                              poa_manager.in (),
-                              poa_policy_list);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
 
       // Create object.
       Test_i server_impl (this->orb_.in ());
 
-      PortableServer::ObjectId_var id =
-        child_poa->activate_object (std::addressof (server_impl));
+      PortableServer::ObjectId_var const id = child_poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var server =
-        child_poa->id_to_reference (id.in ());
+      CORBA::Object_var const server = child_poa->id_to_reference (id.in ());
 
       // Print Object IOR.
-      CORBA::String_var ior =
-        this->orb_->object_to_string (server.in ());
+      CORBA::String_var const ior = this->orb_->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%s>\n\n", ior.in ()));
 
@@ -208,8 +200,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
       if (parse_args (argc, argv, options) != 0)

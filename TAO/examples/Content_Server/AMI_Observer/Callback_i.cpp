@@ -12,7 +12,7 @@ Callback_i::Callback_i (int *request_count)
     file_io_ (),
     ami_handler_ (),
     metadata_ (),
-    last_chunk_ (0),
+    last_chunk_ (false),
     lock_ (),
     request_count_ (request_count)
 {
@@ -71,7 +71,7 @@ Callback_i::next_chunk (Web_Server::Chunk_Type const& chunk_data, CORBA::Boolean
                            guard,
                            this->lock_));
 
-        this->last_chunk_ = 1;  // Received entire content.
+        this->last_chunk_ = true;  // Received entire content.
       }
 
       ACE_DEBUG ((LM_INFO,
@@ -132,24 +132,24 @@ Callback_i::metadata (Web_Server::Metadata_Type const& metadata)
     }
 }
 
-int
+bool
 Callback_i::metadata_received ()
 {
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                             guard,
                             this->lock_,
-                            0));
+                            false));
 
   return (this->metadata_.content_type.in () != 0);
 }
 
-int
+bool
 Callback_i::content_received ()
 {
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                             guard,
                             this->lock_,
-                            0));
+                            false));
 
   return this->last_chunk_;
 }

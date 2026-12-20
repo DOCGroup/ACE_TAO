@@ -91,7 +91,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (ior_file_name.length())
     {
-      CORBA::String_var str = orb->object_to_string(gateway.in());
+      CORBA::String_var const str = orb->object_to_string(gateway.in());
 
       FILE *output_file=
         ACE_OS::fopen (ior_file_name.c_str(), "w");

@@ -10,11 +10,9 @@
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
-  CORBA::Object_var naming_obj =
-    orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
 
-  CosNaming::NamingContext_var naming_context =
-    CosNaming::NamingContext::_narrow (naming_obj.in ());
+  CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
   CosNaming::Name name;
   name.length (1);
@@ -22,32 +20,27 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CORBA::Object_var const obj = naming_context->resolve (name);
 
-  CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
+  CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
   CosNotifyChannelAdmin::ChannelID id;
   CosNotification::QoSProperties initial_qos;
   CosNotification::AdminProperties initial_admin;
 
-  CosNotifyChannelAdmin::EventChannel_var ec =
-    notify_factory->create_channel (initial_qos,
-                                    initial_admin,
-                                    id);
+  CosNotifyChannelAdmin::EventChannel_var const ec = notify_factory->create_channel (initial_qos, initial_admin, id);
 
   name[0].id = CORBA::string_dup ("MyEventChannel");
 
   naming_context->rebind (name, ec.in ());
 
   CosNotifyChannelAdmin::AdminID adminid;
-  CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
-    CosNotifyChannelAdmin::OR_OP;
+  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::OR_OP;
 
-  CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
-    ec->new_for_suppliers (ifgop, adminid);
+  CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin = ec->new_for_suppliers (ifgop, adminid);
 
   CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
 
-  CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
+  CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
     supplier_admin->obtain_notification_push_consumer (
                                  CosNotifyChannelAdmin::STRUCTURED_EVENT,
                                  supplieradmin_proxy_id);
@@ -56,15 +49,15 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     new StructuredEventSupplier_i(orb_.in());
 
   CORBA::Object_var const poa_obj = orb_->resolve_initial_references ("RootPOA");
-  PortableServer::POA_var poa = PortableServer::POA::_narrow (poa_obj.in ());
+  PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
   PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
   mgr->activate ();
   PortableServer::ObjectId_var objectId = poa->activate_object (servant);
 
-  CORBA::Object_var supplier_obj = poa->id_to_reference (objectId.in ());
+  CORBA::Object_var const supplier_obj = poa->id_to_reference (objectId.in ());
 
-  CosNotifyComm::StructuredPushSupplier_var supplier =
+  CosNotifyComm::StructuredPushSupplier_var const supplier =
     CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
 
   consumer_proxy_ =

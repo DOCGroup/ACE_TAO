@@ -39,19 +39,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   bool received_expected_exception {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      Test::Roundtrip_var roundtrip =
-        Test::Roundtrip::_narrow (object.in ());
+      Test::Roundtrip_var const roundtrip = Test::Roundtrip::_narrow (object.in ());
 
       if (CORBA::is_nil (roundtrip.in ()))
         {
@@ -62,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       try{
-          Test::Timestamp time = 10;
+          Test::Timestamp const time = 10;
           roundtrip->test_method (time);
         }
       catch (const Test::ServerOverload& )

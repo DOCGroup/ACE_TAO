@@ -20,8 +20,7 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var tmp =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
       Test::Hello_var hello =
         Test::Hello::_narrow(tmp.in ());
@@ -76,8 +75,7 @@ Client_Task::svc ()
                              1);
         }
 
-      CORBA::String_var the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string.in ()));

@@ -52,7 +52,7 @@ Snmp::Snmp(unsigned short port): result_(0), construct_status_(SNMP_CLASS_ERROR)
 {
   ACE_TRACE("Snmp::Snmp");
 
-  ACE_INET_Addr addr(port); // any port,address is ok
+  ACE_INET_Addr const addr(port); // any port,address is ok
   if (iv_snmp_session_.open(addr) < 0) {
      last_transaction_status_ = errno; // open udp/ipv4 socket
      ACE_DEBUG((LM_DEBUG, "Snmp::snmp::open port %d failed", port));

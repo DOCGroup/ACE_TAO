@@ -97,8 +97,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -117,8 +116,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::ServantBase_var owner_transfer (callback_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (callback_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (callback_impl);
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
@@ -129,8 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Call the client that will make remote calls to us again, but
       // not directly, but delayed for a second or so.
-      CORBA::Long r =
-        server->test_method (1);
+      CORBA::Long const r = server->test_method (1);
 
       if (r != 0)
         {

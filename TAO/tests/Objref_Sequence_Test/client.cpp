@@ -38,9 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Options options {};
   try
     {
-      CORBA::ORB_var orb  =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb  = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) == -1)
       {
@@ -48,8 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Connect to the server
-      CORBA::Object_var tmp =
-        orb->string_to_object(options.ior);
+      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
 
       Server_var const server = Server::_narrow (tmp.in ());
 

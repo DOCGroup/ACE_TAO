@@ -44,13 +44,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Server_Options options {};
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var rp =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const rp = PortableServer::POA::_narrow (poa_object.in ());
       if (CORBA::is_nil (rp.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) panic: nil root poa\n"), 1);
@@ -62,15 +60,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       bogus* bogus_impl = new bogus();
-      PortableServer::ServantBase_var owner_transfer(bogus_impl);
-      PortableServer::ObjectId_var id =
-        rp->activate_object (bogus_impl);
+      PortableServer::ServantBase_var const owner_transfer(bogus_impl);
+      PortableServer::ObjectId_var const id = rp->activate_object (bogus_impl);
 
       CORBA::Object_var const object = rp->id_to_reference (id.in ());
 
-      Test::bogus_var b = Test::bogus::_narrow (object.in ());
-      CORBA::String_var ior =
-        orb->object_to_string (b.in());
+      Test::bogus_var const b = Test::bogus::_narrow (object.in ());
+      CORBA::String_var const ior = orb->object_to_string (b.in());
 
       // Output the IOR to the <ior_output_file>
       FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");

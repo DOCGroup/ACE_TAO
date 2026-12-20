@@ -27,8 +27,7 @@ TAO_Log_Constraint_Interpreter::~TAO_Log_Constraint_Interpreter () = default;
 CORBA::Boolean
 TAO_Log_Constraint_Interpreter::evaluate (TAO_Log_Constraint_Visitor &evaluator)
 {
-  CORBA::Boolean retval =
-    evaluator.evaluate_constraint (this->root_);
+  CORBA::Boolean const retval = evaluator.evaluate_constraint (this->root_);
 
   return retval;
 }

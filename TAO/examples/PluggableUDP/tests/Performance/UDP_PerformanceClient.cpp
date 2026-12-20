@@ -48,7 +48,7 @@ UDP_PerformanceClient::svc ()
       udp_->setResponseHandler (udpHandler_var.in ());
 
       ACE_High_Res_Timer timer;
-      while (1)
+      while (true)
         {
           //FUZZ: disable check_for_lack_ACE_OS
           ACE_DEBUG ((LM_DEBUG,
@@ -57,7 +57,7 @@ UDP_PerformanceClient::svc ()
                       delta_micro_seconds));
           //FUZZ: enable check_for_lack_ACE_OS
 
-          ACE_Time_Value tv (0, micro_seconds);
+          ACE_Time_Value const tv (0, micro_seconds);
           timer.start ();
           for (ACE_UINT32 j = 1;
                j <= burst_messages_;
@@ -73,7 +73,7 @@ UDP_PerformanceClient::svc ()
             }
           timer.stop ();
 
-          ACE_Time_Value tv1 (1, 0); // 1 s
+          ACE_Time_Value const tv1 (1, 0); // 1 s
           ACE_OS::sleep (tv1);
 
           ACE_UINT32 const current_wrong_messages = udpHandler_->getWrongMessagesCount ();

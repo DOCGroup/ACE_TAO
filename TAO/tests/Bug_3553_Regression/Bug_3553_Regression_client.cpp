@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -61,8 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const pol_current_object = orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (pol_current_object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (pol_current_object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
         {
@@ -83,10 +82,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::sprintf (object_string, "corbaloc:iiop:localhost:%d/", port_nr);
           ACE_OS::strcat (object_string, reference_string);
 
-          CORBA::Object_var hello_obj = orb->string_to_object (object_string);
+          CORBA::Object_var const hello_obj = orb->string_to_object (object_string);
           orb->register_initial_reference (reference_string, hello_obj.in ());
 
-          CORBA::String_var ior_string = orb->object_to_string (hello_obj.in ());
+          CORBA::String_var const ior_string = orb->object_to_string (hello_obj.in ());
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT("IOR string for reference %d : %C\n"),
             iter, ior_string.in ()));
           hello_array[iter - 1] = Test::Hello::_narrow (hello_obj.in ());
@@ -102,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  1);
             }
 
-          CORBA::String_var the_string = hello->get_string ();
+          CORBA::String_var const the_string = hello->get_string ();
 
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C> from reference %d\n",
                       the_string.in (), iter + 1));

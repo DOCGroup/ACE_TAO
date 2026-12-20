@@ -79,8 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Client about to make method call that is doomed to failure...\n"));
 
-      CORBA::String_var the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       ACE_ERROR_RETURN ((LM_DEBUG,
                             "Error - the remote call succeeded which is bloody miraculous given that no server is running !!\n"),

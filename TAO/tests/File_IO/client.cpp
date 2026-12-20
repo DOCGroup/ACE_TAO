@@ -100,15 +100,15 @@ MTTEST (void *args, Client_Options const &options)
   ACE_CString &ior = *(ACE_CString*)args;
   try
     {
-      CORBA::Object_var object = orb->string_to_object (ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (ior.c_str ());
 
       validate_connection (object.in ());
 
       // Narrow the object reference to a File::System
-      File::System_var file_system = File::System::_narrow (object.in ());
+      File::System_var const file_system = File::System::_narrow (object.in ());
 
       // Create the file filename i.e "test"
-      File::Descriptor_var fd = file_system->open (ACE_TEXT_ALWAYS_CHAR(options.file_name),
+      File::Descriptor_var const fd = file_system->open (ACE_TEXT_ALWAYS_CHAR(options.file_name),
                                                    O_RDONLY);
 
       for( int i = 0; i < options.iterations; ++i)
@@ -122,7 +122,7 @@ MTTEST (void *args, Client_Options const &options)
 
           // Read back the written message
           // Twice the size of the socket buffer
-          File::Descriptor::DataBuffer_var data_received = fd->read (128*1024);
+          File::Descriptor::DataBuffer_var const data_received = fd->read (128*1024);
         }
 
       // close the file
@@ -154,7 +154,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 0;
 
       // Read the file, and get the IOR
-      ACE_HANDLE input_file = ACE_OS::open (options.ior_file, 0);
+      ACE_HANDLE const input_file = ACE_OS::open (options.ior_file, 0);
       if (input_file == ACE_INVALID_HANDLE)
       {
         ACE_ERROR_RETURN ((LM_ERROR,

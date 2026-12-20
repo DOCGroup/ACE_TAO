@@ -44,7 +44,7 @@ Waiter_Task::svc()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t|grp_id=%d) thread cancelled.\n"), this->grp_id ()));
 
-  run_count--;
+  --run_count;
 
   return 0;
 }

@@ -130,16 +130,13 @@ Manager::init (int argc,
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 }
@@ -245,8 +242,7 @@ int
 Manager::write_to_file ()
 {
   //
-  CORBA::String_var iorref =
-    this->orb_->object_to_string (this->merged_set_.in ());
+  CORBA::String_var const iorref = this->orb_->object_to_string (this->merged_set_.in ());
 
   if (ior_output_file != 0)
     {
@@ -294,8 +290,7 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
   try
     {
       // Make a remote call
-      CORBA::String_var s =
-          server->remote_call ();
+      CORBA::String_var const s = server->remote_call ();
 
       if (!s.in())
         {
@@ -353,7 +348,7 @@ int run_abort_test (Simple_Server_ptr server,
 
   try
     {
-      CORBA::String_var s = server->abort (ACE_TEXT_ALWAYS_CHAR (request_key));
+      CORBA::String_var const s = server->abort (ACE_TEXT_ALWAYS_CHAR (request_key));
 
       if (!s.in())
         {
@@ -405,7 +400,7 @@ int run_shutdown_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, A
 
   try
     {
-      CORBA::String_var s = server->shutdown (ACE_TEXT_ALWAYS_CHAR (request_key));
+      CORBA::String_var const s = server->shutdown (ACE_TEXT_ALWAYS_CHAR (request_key));
 
       if (!s.in())
         {
@@ -533,8 +528,7 @@ Client_i::init ()
   ACE_TCHAR **argv = 0;
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var object =
-    this->orb_->string_to_object (data);
+  CORBA::Object_var const object = this->orb_->string_to_object (data);
 
   // Combined IOR stuff
   Simple_Server_var const server = Simple_Server::_narrow (object.in ());

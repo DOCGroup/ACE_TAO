@@ -52,7 +52,7 @@ test_assignments ()
     ACE_Time_Value const tv = ACE_Time_Value { std::chrono::microseconds {10005} };
     errors += tv_test_case(tv, "microseconds (10005)", 0, 10005);
 
-    std::chrono::milliseconds ms_test { tv.msec () };
+    std::chrono::milliseconds const ms_test { tv.msec () };
     if (ms_test.count () != 10)
     {
       ACE_ERROR ((LM_ERROR,

@@ -115,7 +115,7 @@ dump_tree (TreeController *tc, Options const &options)
 void
 test_state (base_ptr abs, Options const &options)
 {
-  CORBA::ValueBase_var vbase = abs->_to_value ();
+  CORBA::ValueBase_var const vbase = abs->_to_value ();
   TreeController * const tc = TreeController::_downcast (vbase.in ());
   dump_tree (tc, options);
 }
@@ -188,15 +188,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
 
-      CORBA::Object_var obj =
-        orb->string_to_object (options.ior_input_file);
+      CORBA::Object_var const obj = orb->string_to_object (options.ior_input_file);
 
       if (CORBA::is_nil (obj.in ()))
         {

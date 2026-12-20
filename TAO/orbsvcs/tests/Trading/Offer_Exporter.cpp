@@ -105,7 +105,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
                   " linked to the root trader.\n"));
     }
 
-  CosTrading::LinkNameSeq_var link_name_seq = link_if->list_links ();
+  CosTrading::LinkNameSeq_var const link_name_seq = link_if->list_links ();
 
   if (this->verbose_)
       {
@@ -113,7 +113,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
                     " traders.\n"));
       }
 
-  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; i--)
+  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; --i)
     {
       try
         {
@@ -123,8 +123,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
                           static_cast<char const*> (link_name_seq[i])));
             }
 
-          CosTrading::Link::LinkInfo_var link_info =
-            link_if->describe_link (link_name_seq[i]);
+          CosTrading::Link::LinkInfo_var const link_info = link_if->describe_link (link_name_seq[i]);
 
           // Set the PROPERTY_NAMES - TRADER_NAME.
           for (int j = 0; j < NUM_OFFERS; j++)
@@ -159,7 +158,7 @@ TAO_Offer_Exporter::withdraw_offers ()
     {
       CORBA::ULong length;
 
-      CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
+      CosTrading::OfferIdSeq_var const offer_id_seq = this->grab_offerids ();
 
       if (offer_id_seq.ptr () != nullptr)
         {
@@ -185,7 +184,7 @@ TAO_Offer_Exporter::describe_offers ()
   try
     {
       CORBA::ULong length;
-      CosTrading::OfferIdSeq_var offer_id_seq = this->grab_offerids ();
+      CosTrading::OfferIdSeq_var const offer_id_seq = this->grab_offerids ();
 
       if (offer_id_seq.ptr () != nullptr)
         {
@@ -205,7 +204,7 @@ TAO_Offer_Exporter::describe_offers ()
                 {
                   ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", static_cast<char const *> (offer_id_seq[i])));
                   ACE_DEBUG ((LM_DEBUG, "Service Type: %C\n", offer_info->type.in ()));
-                  TT_Info::dump_properties (offer_info->properties, 0);
+                  TT_Info::dump_properties (offer_info->properties, false);
                   ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
                 }
             }
@@ -229,7 +228,7 @@ TAO_Offer_Exporter::modify_offers ()
 
       if (offer_id_seq.ptr () != nullptr)
         {
-          CORBA::ULong length = offer_id_seq->length ();
+          CORBA::ULong const length = offer_id_seq->length ();
           CosTrading::PropertyNameSeq del_list;
           CosTrading::PropertySeq modify_list;
 
@@ -301,7 +300,7 @@ TAO_Offer_Exporter::grab_offerids ()
   CosTrading::OfferIdSeq_var offer_id_seq_result;
   try
     {
-      CORBA::ULong length = NUM_OFFERS;
+      CORBA::ULong const length = NUM_OFFERS;
       CosTrading::OfferIdIterator_var offer_id_iter;
 
       this->admin_->list_offers (NUM_OFFERS,
@@ -321,7 +320,7 @@ TAO_Offer_Exporter::grab_offerids ()
                                        offer_id_seq_remaining.out());
 
               // Grow our result sequence with the remaining fragments.
-              CORBA::ULong offers = offer_id_seq_remaining->length ();
+              CORBA::ULong const offers = offer_id_seq_remaining->length ();
               CORBA::ULong const old_length = offer_id_seq_result->length ();
               offer_id_seq_result->length (old_length + offers);
 

@@ -50,7 +50,7 @@ private:
     , act_ (act)
     , mask_ (mask)
     , timer_id_ (-1)
-    , was_active_ (0)
+    , was_active_ (false)
   {
     if (ACE_Time_Value::zero < this->tv_)
       this->timer_id_ =

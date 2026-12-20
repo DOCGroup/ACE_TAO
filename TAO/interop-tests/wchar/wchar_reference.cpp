@@ -73,7 +73,7 @@ wchar_reference::get_except (short key)
   return wchar_reference::ref_except[key];
 }
 
-int
+bool
 wchar_reference::match_wchar (short key, ACE_OS::WChar test)
 {
   if (verbose_)
@@ -85,7 +85,7 @@ wchar_reference::match_wchar (short key, ACE_OS::WChar test)
   return wchar_reference::ref_wchar[key] == test;
 }
 
-int
+bool
 wchar_reference::match_wstring (short key, ACE_OS::WChar const *test)
 {
   if (key == -1)
@@ -108,7 +108,7 @@ wchar_reference::match_wstring (short key, ACE_OS::WChar const *test)
   return ACE_OS::strcmp(wchar_reference::ref_wstring[key],test) == 0;
 }
 
-int
+bool
 wchar_reference::match_warray (short key, ACE_OS::WChar const *test)
 {
   if (verbose_)
@@ -127,13 +127,13 @@ wchar_reference::match_warray (short key, ACE_OS::WChar const *test)
         }
       if (wchar_reference::ref_warray[key][i] != test[i])
         {
-          return 0;
+          return false;
         }
     }
-  return 1;
+  return true;
 }
 
-int
+bool
 wchar_reference::match_except(short key, ACE_OS::WChar const *test)
 {
   if (verbose_)
@@ -183,25 +183,31 @@ wchar_reference::assign_warray (short ,
 const ACE_OS::WChar *
 wchar_reference::get_except (short )
 {
-  return 0;
+  return nullptr;
 }
 
-int
+bool
 wchar_reference::match_wchar (short , ACE_OS::WChar )
 {
-  return 0;
+  return false;
 }
 
-int
+bool
 wchar_reference::match_wstring (short , ACE_OS::WChar const *)
 {
-  return 0;
+  return false;
 }
 
-int
+bool
 wchar_reference::match_warray (short , ACE_OS::WChar const *)
 {
-  return 0;
+  return false;
+}
+
+bool
+wchar_reference::match_except (short, ACE_OS::WChar const *)
+{
+  return false;
 }
 
 #endif // ACE_HAS_WCHAR

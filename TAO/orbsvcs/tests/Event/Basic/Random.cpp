@@ -28,11 +28,11 @@ deactivate_servant (PortableServer::Servant servant)
 
 RND_Driver::RND_Driver ()
   : timer_ (this),
-     supplier_ (0),
+     supplier_ (false),
      nsuppliers_ (4),
      nconsumers_ (4),
      max_recursion_ (1),
-     verbose_ (0)
+     verbose_ (false)
 {
   TAO_EC_Default_Factory::init_svcs ();
 }
@@ -118,8 +118,8 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
-      attributes.consumer_reconnect = 1;
-      attributes.supplier_reconnect = 1;
+      attributes.consumer_reconnect = true;
+      attributes.supplier_reconnect = true;
 
       TAO_EC_Event_Channel ec_impl (attributes);
       ec_impl.activate ();

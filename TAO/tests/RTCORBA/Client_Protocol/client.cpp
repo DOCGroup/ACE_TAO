@@ -120,8 +120,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // PolicyManager.
       object = orb->resolve_initial_references ("ORBPolicyManager");
-      CORBA::PolicyManager_var policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
       if (check_for_nil (policy_manager.in (), "PolicyManager")
           == -1)
       {
@@ -130,8 +129,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // PolicyCurrent.
       object = orb->resolve_initial_references ("PolicyCurrent");
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
       if (check_for_nil (policy_current.in (), "PolicyCurrent")
           == -1)
       {

@@ -136,11 +136,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -157,8 +155,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (test_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -183,7 +180,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           SyncLocatorTask (orb.in ()),
                           1);
         }
-      IORTable::Locator_var iorloc = iorloc_ptr;
+      IORTable::Locator_var const iorloc = iorloc_ptr;
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Server - using ior table object: %C\n"),

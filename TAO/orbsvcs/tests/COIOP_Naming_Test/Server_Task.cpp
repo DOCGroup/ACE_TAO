@@ -20,11 +20,9 @@ Server_Task::svc ()
 {
  try
    {
-     CORBA::Object_var poa_object =
-       this->sorb_->resolve_initial_references ("RootPOA");
+     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
-     PortableServer::POA_var root_poa =
-       PortableServer::POA::_narrow (poa_object.in ());
+     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
        {
@@ -33,8 +31,7 @@ Server_Task::svc ()
                            1);
        }
 
-     PortableServer::POAManager_var poa_manager =
-       root_poa->the_POAManager ();
+     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
      Hello *hello_impl {};
      ACE_NEW_RETURN (hello_impl,
@@ -44,8 +41,7 @@ Server_Task::svc ()
 
      PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
-     Test::Hello_var hello =
-       hello_impl->_this ();
+     Test::Hello_var const hello = hello_impl->_this ();
 
      CosNaming::NamingContext_var example_nc;
      CosNaming::Name name {};

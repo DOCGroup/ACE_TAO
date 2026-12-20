@@ -75,32 +75,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR, "nil RootPOA\n"), 1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Test_i *servant {};
       ACE_NEW_RETURN (servant, Test_i (orb.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (servant);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (servant);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (servant);
 
-      CORBA::Object_var object =
-        root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (object.in ());
+      CORBA::String_var const ior = orb->object_to_string (object.in ());
 
       FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == 0)

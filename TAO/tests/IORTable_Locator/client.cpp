@@ -39,8 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Client_Options options {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, "MY_TEST_ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "MY_TEST_ORB");
 
       if (parse_args (argc, argv, options) != 0)
       {

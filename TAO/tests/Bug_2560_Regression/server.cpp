@@ -43,8 +43,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow (poa_object.in ());
-    PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
+    PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
+    PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
     poa_manager->activate ();
 
     // Make policies for child POA
@@ -53,7 +53,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     policies[0] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
     policies[1] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-    PortableServer::POA_var poa = root_poa->create_POA ("MyPOA", poa_manager.in(), policies);
+    PortableServer::POA_var const poa = root_poa->create_POA ("MyPOA", poa_manager.in(), policies);
 
     // Creation of the new POAs over, so destroy the Policy_ptr's.
     for (CORBA::ULong i = 0; i < policies.length (); ++i) {
@@ -72,16 +72,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::ServantBase_var safe (stock_factory_i);
 
     // Activate it to obtain the object reference
-    PortableServer::ObjectId_var id =
-      root_poa->activate_object (stock_factory_i);
+    PortableServer::ObjectId_var const id = root_poa->activate_object (stock_factory_i);
 
     CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-    Quoter::Stock_Factory_var stock_factory =
-      Quoter::Stock_Factory::_narrow (object_act.in ());
+    Quoter::Stock_Factory_var const stock_factory = Quoter::Stock_Factory::_narrow (object_act.in ());
 
     // Put the object reference as an IOR string
-    CORBA::String_var ior = orb->object_to_string (stock_factory.in ());
+    CORBA::String_var const ior = orb->object_to_string (stock_factory.in ());
 
     // Output the IOR to the <ior_output_file>
     FILE *output_file = ACE_OS::fopen (ior_output_file, "w");

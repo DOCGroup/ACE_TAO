@@ -42,11 +42,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -55,8 +53,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv, options) != 0)
       {
@@ -69,16 +66,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner_transfer(AMI_buffering_admin_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (AMI_buffering_admin_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (AMI_buffering_admin_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       Test::AMI_Buffering_Admin_var AMI_buffering_admin =
         Test::AMI_Buffering_Admin::_narrow (object.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (AMI_buffering_admin.in ());
+      CORBA::String_var const ior = orb->object_to_string (AMI_buffering_admin.in ());
 
       // If the ior_output_file exists, output the ior to it
       FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");

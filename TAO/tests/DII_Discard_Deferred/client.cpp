@@ -41,14 +41,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Client_Options options {};
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var obj = orb->string_to_object(options.ior);
+      CORBA::Object_var const obj = orb->string_to_object(options.ior);
 
       char const* the_string {};
 

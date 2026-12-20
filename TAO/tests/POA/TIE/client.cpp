@@ -104,7 +104,7 @@ public:
     if (IOR != 0)
       {
         // Get an object reference from the argument string.
-        CORBA::Object_var object = orb->string_to_object (IOR);
+        CORBA::Object_var const object = orb->string_to_object (IOR);
 
         // Try to narrow the object reference to a reference.
         T_var const test = T::_narrow (object.in ());
@@ -144,7 +144,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
         // Initialize the ORB
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
       int const parse_args_result = parse_args (argc, argv);

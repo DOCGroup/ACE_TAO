@@ -765,8 +765,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                   0),
                 CORBA::COMPLETED_NO);
             }
-          ACE_CString object_id (ACE_TEXT_ALWAYS_CHAR(current_arg),
-                                 pos - current_arg);
+          ACE_CString const object_id (ACE_TEXT_ALWAYS_CHAR(current_arg), pos - current_arg);
           ACE_CString const IOR (ACE_TEXT_ALWAYS_CHAR(pos + 1));
           if (!this->init_ref_map_.insert (
                  std::make_pair (InitRefMap::key_type (object_id),
@@ -834,7 +833,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
           FILE* output_stream = ACE_OS::fopen (file_name, ACE_TEXT ("a"));
 
-          ACE_LOG_MSG->msg_ostream (output_stream, 1);
+          ACE_LOG_MSG->msg_ostream (output_stream, true);
 
 #else /* ! ACE_LACKS_IOSTREAM_TOTALLY */
 
@@ -858,7 +857,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
           if (!output_stream->bad ())
             {
-              ACE_LOG_MSG->msg_ostream (output_stream, 1);
+              ACE_LOG_MSG->msg_ostream (output_stream, true);
             }
 
 #endif /* ACE_LACKS_IOSTREAM_TOTALLY */
@@ -1024,8 +1023,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
               return -1;
             }
 
-          ACE_CString endpoints (ACE_TEXT_ALWAYS_CHAR
-                                  (arg_shifter.get_current ()));
+          ACE_CString const endpoints (ACE_TEXT_ALWAYS_CHAR (arg_shifter.get_current ()));
           arg_shifter.consume_arg ();
 
           this->set_endpoint_helper (lane, endpoints);
@@ -1549,7 +1547,7 @@ TAO_ORB_Core::fini ()
   try
     {
       // Shutdown the ORB and block until the shutdown is complete.
-      this->shutdown (1);
+      this->shutdown (true);
     }
   catch (const ::CORBA::Exception& ex)
     {
@@ -2158,7 +2156,7 @@ TAO_ORB_Core::create_object (TAO_Stub *stub)
       // The constructor sets the proxy broker as the
       // Remote one.
       ACE_NEW_RETURN (x,
-                      CORBA::Object (stub, 0),
+                      CORBA::Object (stub, false),
                       nullptr);
     }
 
@@ -2911,12 +2909,11 @@ TAO_ORB_Core::resolve_rir (char const *name)
   // Get the table of initial references specified through
   // -ORBInitRef.
   ACE_CString ior;
-  ACE_CString object_id ((const char *) name);
+  ACE_CString const object_id ((const char *) name);
 
   // Get the list of initial reference prefixes specified through
   // -ORBDefaultInitRef.
-  CORBA::String_var default_init_ref =
-    this->orb_params ()->default_init_ref ();
+  CORBA::String_var const default_init_ref = this->orb_params ()->default_init_ref ();
 
   // Check if a DefaultInitRef was specified.
   if (std::strlen (default_init_ref.in ()) != 0)
@@ -3768,8 +3765,7 @@ TAO_ORB_Core_instance ()
             {
               int argc {};
               ACE_TCHAR **const argv {};
-              CORBA::ORB_var orb =
-                CORBA::ORB_init (argc, argv);
+              CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
             }
           catch (const ::CORBA::Exception&)
             {

@@ -171,7 +171,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Options options {};
 
@@ -226,7 +226,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Create a "big" buffer and fill it up.
       char* buf = new char[options.high];
-      CORBA::Long l = 0xdeadbeef;
+      CORBA::Long const l = 0xdeadbeef;
       for (int i = 0; i < options.high / static_cast<int> (sizeof (l)); ++i)
         {
           std::memcpy (buf + sizeof (l) * i, &l, sizeof (l));
