@@ -1,4 +1,5 @@
 #include "ace/DLL_Manager.h"
+#include <iterator>
 
 #include "ace/Log_Category.h"
 #include "ace/ACE.h"
@@ -115,9 +116,7 @@ ACE_DLL_Handle::open (ACE_TCHAR const *dll_name,
 
           // Transform the pathname into the appropriate dynamic link library
           // by searching the ACE_LD_SEARCH_PATH.
-          ACE::ldfind (dll_name,
-                       dll_pathname,
-                       (sizeof dll_pathname / sizeof (ACE_TCHAR)));
+          ACE::ldfind (dll_name, dll_pathname, std::size (dll_pathname));
           ACE_TString dll_str (dll_pathname);
           dll_names.size (1);
           dll_names.set (dll_str, 0);
