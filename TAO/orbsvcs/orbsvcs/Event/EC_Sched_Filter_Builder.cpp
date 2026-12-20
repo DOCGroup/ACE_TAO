@@ -238,7 +238,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
   else if (e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
       for (CORBA::ULong i = 0; i != n; ++i)
         {

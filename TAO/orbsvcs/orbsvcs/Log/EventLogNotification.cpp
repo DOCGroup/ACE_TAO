@@ -27,13 +27,11 @@ TAO_EventLogNotification::disconnect_push_supplier ()
 void
 TAO_EventLogNotification::obtain_proxy_consumer()
 {
-  CosEventChannelAdmin::SupplierAdmin_var supplier_admin =
-    event_channel_->for_suppliers ();
+  CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel_->for_suppliers ();
 
   consumer_ = supplier_admin->obtain_push_consumer ();
 
-  CosEventComm::PushSupplier_var supplier =
-    this->_this ();
+  CosEventComm::PushSupplier_var const supplier = this->_this ();
 
   consumer_->connect_push_supplier (supplier.in());
 }

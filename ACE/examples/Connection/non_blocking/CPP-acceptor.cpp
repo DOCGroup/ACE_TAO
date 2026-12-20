@@ -111,9 +111,7 @@ template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
 IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_TCHAR const * const local_addr = argc > 1 ? argv[1] : ACE_DEFAULT_SERVER_PORT_STR;
-  ACE_Time_Value timeout (argc > 2
-                          ? ACE_OS::atoi (argv[2])
-                          : ACE_DEFAULT_TIMEOUT);
+  ACE_Time_Value const timeout (argc > 2 ? ACE_OS::atoi (argv[2]) : ACE_DEFAULT_TIMEOUT);
   int const use_reactor = argc > 3 ? ACE_Synch_Options::USE_REACTOR : 0;
 
   this->options_.set (ACE_Synch_Options::USE_TIMEOUT | use_reactor,
@@ -228,7 +226,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
       if (this->accept (&sh,
                         nullptr,
                         this->options_,
-                        0) == -1)
+                        false) == -1)
         {
           if (errno == EWOULDBLOCK
               && this->reactor ())

@@ -164,10 +164,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv,
-                         CLIENT_ORB_ID);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, CLIENT_ORB_ID);
 
       if (parse_args (argc, argv) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -196,10 +193,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Resolve the target object
-      CORBA::Object_var obj = orb->string_to_object (ior);
+      CORBA::Object_var const obj = orb->string_to_object (ior);
 
-      Test::Transport::CurrentTest_var server =
-        Test::Transport::CurrentTest::_narrow (obj.in ());
+      Test::Transport::CurrentTest_var const server = Test::Transport::CurrentTest::_narrow (obj.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

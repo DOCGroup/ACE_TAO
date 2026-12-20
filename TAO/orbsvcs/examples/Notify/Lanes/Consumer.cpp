@@ -38,7 +38,7 @@ TAO_Notify_Lanes_Consumer::connect ()
   // Activate the consumer with the default_POA_
   CosNotifyComm::StructuredPushConsumer_var const objref = this->_this ();
 
-  CosNotifyChannelAdmin::ProxySupplier_var proxysupplier =
+  CosNotifyChannelAdmin::ProxySupplier_var const proxysupplier =
     this->admin_->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT
                                                      , proxy_supplier_id_);
 
@@ -82,8 +82,7 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
   try
     {
       // Check the current threads priority.
-      RTCORBA::Priority thread_priority =
-        this->orb_objects_.current_->the_priority ();
+      RTCORBA::Priority const thread_priority = this->orb_objects_.current_->the_priority ();
 
       CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
 

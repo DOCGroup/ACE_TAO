@@ -65,7 +65,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Collection_Test"));
 
-  deletion_func NO_DFUNC = (deletion_func)nullptr;
+  deletion_func const NO_DFUNC = (deletion_func)nullptr;
   DummyFunctor dummyfunc;
 
   {

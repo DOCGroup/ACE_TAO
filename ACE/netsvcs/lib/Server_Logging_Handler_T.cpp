@@ -197,7 +197,7 @@ ACE_Server_Logging_Handler_T<ACE_PEER_STREAM_2, COUNTER, ACE_SYNCH_USE, LMR>::ha
 
         ++this->request_count_;
 
-        u_long count = this->request_count_;
+        u_long const count = this->request_count_;
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("request count = %d, length = %d\n"),
                     count,

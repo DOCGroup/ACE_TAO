@@ -83,7 +83,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
       lp_handler.putq (mb_lp);
     }
 
-  ACE_Message_Block stop (0, ACE_Message_Block::MB_BREAK);
+  ACE_Message_Block const stop (0, ACE_Message_Block::MB_BREAK);
   hp_handler.putq (stop.clone ());
   lp_handler.putq (stop.clone ());
   hp_handler.wait ();

@@ -81,8 +81,7 @@ TAO_RT_Collocation_Resolver::is_collocated (CORBA::Object_ptr object) const
   // Grab the priority model used by the POA.  Note that this cannot
   // be NOT_SPECIFIED because NOT_SPECIFIED is not allowed with thread
   // pool with lanes.
-  TAO::Portable_Server::Cached_Policies::PriorityModel priority_model =
-    poa->priority_model ();
+  TAO::Portable_Server::Cached_Policies::PriorityModel const priority_model = poa->priority_model ();
 
   // If the policy is CLIENT_PROPAGATED, then we are collocated
   // because the current thread is of the correct priority :-) and

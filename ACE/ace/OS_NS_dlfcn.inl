@@ -1,4 +1,5 @@
 #include "ace/OS_NS_macros.h"
+#include <iterator>
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_string.h"
@@ -67,13 +68,7 @@ ACE_OS::dlerror ()
   //FUZZ: enable check_for_lack_ACE_OS
 # elif defined (ACE_WIN32)
   static ACE_TCHAR buf[128];
-  ACE_TEXT_FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM,
-                          nullptr,
-                          ::GetLastError (),
-                          0,
-                          buf,
-                          sizeof buf / sizeof buf[0],
-                          nullptr);
+  ACE_TEXT_FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM, nullptr, ::GetLastError (), 0, buf, std::size (buf), nullptr);
   return buf;
 # else
   ACE_NOTSUP_RETURN (nullptr);

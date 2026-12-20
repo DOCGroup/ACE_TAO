@@ -153,11 +153,11 @@ ACE_Unbounded_Stack<T>::top (T &item) const
     }
 }
 
-template <class T> ACE_INLINE int
+template <class T> ACE_INLINE bool
 ACE_Unbounded_Stack<T>::is_full () const
 {
   ACE_TRACE ("ACE_Unbounded_Stack<T>::is_full");
-  return 0; // ???
+  return false;
 }
 
 template <class T> ACE_INLINE size_t

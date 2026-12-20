@@ -95,8 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -104,8 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Initialize and obtain reference to the Test object.
-      CORBA::Object_var client_object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const client_object = orb->string_to_object (ior);
 
       Test_var server =
         Test::_narrow (client_object.in ());
@@ -122,10 +120,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::PolicyList policy_list;
       policy_list.length (1);
 
-      CORBA::Policy_var client_network_policy =
-        orb->_create_policy (TAO::CLIENT_NETWORK_PRIORITY_TYPE);
+      CORBA::Policy_var const client_network_policy = orb->_create_policy (TAO::CLIENT_NETWORK_PRIORITY_TYPE);
 
-      TAO::NetworkPriorityPolicy_var nw_priority =
+      TAO::NetworkPriorityPolicy_var const nw_priority =
         TAO::NetworkPriorityPolicy::_narrow (client_network_policy.in ());
 
       nw_priority->request_diffserv_codepoint (
@@ -139,8 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       policy_list[0] = TAO::NetworkPriorityPolicy::_duplicate (nw_priority.in ());
 
-      CORBA::Object_var over_ridden_object = server->_set_policy_overrides (
-         policy_list, CORBA::SET_OVERRIDE);
+      CORBA::Object_var const over_ridden_object = server->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
       policy_list[0]->destroy ();
 

@@ -41,17 +41,14 @@ TAO_IFR_Client_Adapter_Impl::get_interface (
     CORBA::ORB_ptr orb,
     char const *repo_id)
 {
-  CORBA::Object_var obj =
-    orb->resolve_initial_references ("InterfaceRepository");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("InterfaceRepository");
 
   if (CORBA::is_nil (obj.in ()))
     {
       throw ::CORBA::INTF_REPOS ();
     }
 
-  CORBA::Repository_var repo =
-    CORBA::Repository::_narrow (obj.in ()
-                               );
+  CORBA::Repository_var const repo = CORBA::Repository::_narrow (obj.in ());
 
   if (CORBA::is_nil (repo.in ()))
     {
@@ -115,7 +112,7 @@ TAO_IFR_Client_Adapter_Impl::create_operation_list (
   // parameter add a corresponding entry to the result.
   CORBA::ParDescriptionSeq_var const params = opDef->params ();
 
-  CORBA::ULong paramCount = params->length ();
+  CORBA::ULong const paramCount = params->length ();
 
   for (CORBA::ULong i = 0; i < paramCount; ++i)
     {

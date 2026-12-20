@@ -1022,13 +1022,13 @@ Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr)
   buffer_ += buf;
   trace_depth_++;
   cat_security_association(target_supports);
-  trace_depth_--;
+  --trace_depth_;
   indent ();
   ACE_OS::snprintf (buf, bufsize, "target_requires = 0x%x\n", target_requires);
   buffer_ += buf;
   trace_depth_++;
   cat_security_association(target_requires);
-  trace_depth_--;
+  --trace_depth_;
 
   return true;
 }

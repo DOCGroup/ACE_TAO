@@ -70,5 +70,5 @@ ServerORBInitializer::post_init (
   TAO_ORBInitInfo_var tao_info =
     TAO_ORBInitInfo::_narrow (info);
 
-  tao_info->orb_core ()->optimize_collocation_objects (0);
+  tao_info->orb_core ()->optimize_collocation_objects (false);
 }

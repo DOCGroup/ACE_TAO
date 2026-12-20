@@ -37,8 +37,7 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
       throw CORBA::INTERNAL ();
     }
 
-  CORBA::ULong max_fragment_payload = this->mtu () -
-    TAO_ECG_CDR_Message_Sender::ECG_HEADER_SIZE;
+  CORBA::ULong const max_fragment_payload = this->mtu () - TAO_ECG_CDR_Message_Sender::ECG_HEADER_SIZE;
   // ACE_ASSERT (max_fragment_payload != 0);
 
 #if defined (ACE_HAS_BROKEN_DGRAM_SENDV)
@@ -49,7 +48,7 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
   iovec iov[TAO_WRITEV_MAX];
 
   CORBA::ULong total_length;
-  CORBA::ULong fragment_count =
+  CORBA::ULong const fragment_count =
     this->compute_fragment_count (cdr.begin (),
                                   cdr.end (),
                                   TAO_WRITEV_MAX,
@@ -80,8 +79,7 @@ TAO_ECG_CDR_Message_Sender::send_message  (TAO_OutputCDR const &cdr,
           // This fragment is full, we have to send it...
 
           // First adjust the last iov entry:
-          CORBA::ULong last_mb_length =
-            max_fragment_payload - (fragment_size - l);
+          CORBA::ULong const last_mb_length = max_fragment_payload - (fragment_size - l);
           iov[iovcnt - 1].iov_len = last_mb_length;
 
           this->send_fragment (addr,

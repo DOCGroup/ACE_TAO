@@ -11,6 +11,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/Lib_Find.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_wait.h"
@@ -34,8 +35,7 @@ static ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
-  ACE_INET_Addr server_addr (remote_addr->get_port_number (),
-                             ACE_LOCALHOST);
+  ACE_INET_Addr const server_addr (remote_addr->get_port_number (), ACE_LOCALHOST);
   ACE_SOCK_Stream cli_stream;
   ACE_SOCK_Connector con;
   ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
@@ -80,7 +80,7 @@ client (void *arg)
     }
 
   ACE_TCHAR const file[] = ACE_TEXT ("Sendfile_Test_File");
-  static size_t const file_sz = sizeof (file) / sizeof (file[0]);
+  static size_t const file_sz = std::size (file);
   ACE_TCHAR test_file[MAXPATHLEN + 1];
   ACE_HANDLE in_fd = ACE_INVALID_HANDLE;
   if (ACE::get_temp_dir (test_file, MAXPATHLEN - file_sz) == -1

@@ -131,7 +131,7 @@ ACE_SOCK_SEQPACK_Connector::shared_connect_start (ACE_SOCK_SEQPACK_Association &
     {
       // The total number of addresses is the number of secondary
       // addresses plus one.
-      size_t num_addresses = local_sap.get_num_secondary_addresses() + 1;
+      size_t const num_addresses = local_sap.get_num_secondary_addresses() + 1;
 
       // Create an array of sockaddr_in to hold the underlying
       // representations of the primary and secondary
@@ -316,7 +316,7 @@ ACE_SOCK_SEQPACK_Connector::connect (ACE_SOCK_SEQPACK_Association &new_associati
       return -1;
     }
 
-  int result = ACE_OS::connect (new_association.get_handle (),
+  int const result = ACE_OS::connect (new_association.get_handle (),
                                 reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
                                 remote_sap.get_size ());
 
@@ -352,7 +352,7 @@ ACE_SOCK_SEQPACK_Connector::connect (ACE_SOCK_SEQPACK_Association &new_associati
       return -1;
     }
 
-  int result = ACE_OS::connect (new_association.get_handle (),
+  int const result = ACE_OS::connect (new_association.get_handle (),
                                 reinterpret_cast<sockaddr *> (remote_sap.get_addr ()),
                                 remote_sap.get_size ());
 

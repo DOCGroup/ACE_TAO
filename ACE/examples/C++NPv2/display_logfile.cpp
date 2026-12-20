@@ -3,6 +3,7 @@
 */
 
 #include "ace/ACE.h"
+#include <iterator>
 #include "ace/CDR_Stream.h"
 #include "ace/FILE_Addr.h"
 #include "ace/FILE_Connector.h"
@@ -288,19 +289,13 @@ public:
     ACE_TCHAR timestamp_t[26];
     char timestamp[26]; // Max size of ctime_r() string.
     time_t time_secs (secs);
-    ACE_OS::ctime_r (&time_secs,
-                     timestamp_t,
-                     sizeof timestamp_t / sizeof (ACE_TCHAR));
+    ACE_OS::ctime_r (&time_secs, timestamp_t, std::size (timestamp_t));
     ACE_OS::strcpy (timestamp, ACE_TEXT_ALWAYS_CHAR (timestamp_t));
     mblk->size (26); // Max size of ctime_r() string.
     mblk->reset ();
     timestamp[19] = '\0'; // NUL-terminate after the time.
     timestamp[24] = '\0'; // NUL-terminate after the date.
-    size_t fmt_len (ACE_OS::sprintf (mblk->wr_ptr (),
-                                     "%s.%03d %s",
-                                     timestamp + 4,
-                                     usecs / 1000,
-                                     timestamp + 20));
+    size_t const fmt_len (ACE_OS::sprintf (mblk->wr_ptr (), "%s.%03d %s", timestamp + 4, usecs / 1000, timestamp + 20));
     mblk->wr_ptr (fmt_len);
   }
 

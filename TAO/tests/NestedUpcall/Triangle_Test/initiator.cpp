@@ -139,11 +139,10 @@ Initiator_Server::init (int argc,
 
   try
     {
-      CORBA::ORB_var orb = this->orb_manager_.orb();
+      CORBA::ORB_var const orb = this->orb_manager_.orb();
       // Get Object A
 
-      CORBA::Object_var object_A_obj_var =
-        orb->string_to_object (this->object_A_key_);
+      CORBA::Object_var const object_A_obj_var = orb->string_to_object (this->object_A_key_);
 
       this->object_A_var_ = Object_A::_narrow (object_A_obj_var.in ());
 
@@ -165,8 +164,7 @@ Initiator_Server::init (int argc,
 
       // Get Object B
 
-      CORBA::Object_var object_B_obj_var =
-        orb->string_to_object (this->object_B_key_);
+      CORBA::Object_var const object_B_obj_var = orb->string_to_object (this->object_B_key_);
 
       this->object_B_var_ = Object_B::_narrow (object_B_obj_var.in ());
 

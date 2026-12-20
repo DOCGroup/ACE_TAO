@@ -98,11 +98,11 @@ TAO_Notify_Proxy::obtain_types (CosNotifyChannelAdmin::ObtainInfoMode mode, TAO_
   if (mode == CosNotifyChannelAdmin::NONE_NOW_UPDATES_ON ||
       mode == CosNotifyChannelAdmin::ALL_NOW_UPDATES_ON)
     {
-      this->updates_off_ = 0;
+      this->updates_off_ = false;
     }
   else
     {
-      this->updates_off_ = 1;
+      this->updates_off_ = true;
     }
 
   return event_type_seq._retn ();

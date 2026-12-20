@@ -100,7 +100,7 @@ Server<Servant>::init (char const *servant_name,
   // macros?!
   try
     {
-      CORBA::String_var str  =
+      CORBA::String_var const str  =
         this->orb_manager_.activate_under_child_poa (servant_name,
                                                      std::addressof (this->servant_));
 
@@ -243,8 +243,7 @@ Client<InterfaceObj, Var>::init (char const * /*name*/,
 
       if(this->ior_ != 0)
         {
-          CORBA::Object_var server_object =
-            this->orb_->string_to_object (this->ior_);
+          CORBA::Object_var const server_object = this->orb_->string_to_object (this->ior_);
 
           if (CORBA::is_nil (server_object.in ()))
             ACE_ERROR_RETURN ((LM_ERROR,

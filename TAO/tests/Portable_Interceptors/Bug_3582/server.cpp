@@ -40,8 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, "Server ORB");
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -50,11 +49,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (::parse_args (argc, argv) != 0)
       {
@@ -65,16 +62,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (test_impl, test_i (number, orb.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (test_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      RTTest::test_var test =
-        RTTest::test::_narrow (object.in ());
+      RTTest::test_var const test = RTTest::test::_narrow (object.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (test.in ());
+      CORBA::String_var const ior = orb->object_to_string (test.in ());
 
       FILE *output_file= ACE_OS::fopen (ior_file, "w");
       if (output_file == 0)

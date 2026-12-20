@@ -17,9 +17,9 @@ Quoter_Stock_Factory_i::Quoter_Stock_Factory_i ()
   CORBA::Object_var obj = poa1->id_to_reference (oid1.in ());
   ref1_ = Quoter::Stock::_narrow (obj.in ());
 
-  PortableServer::POA_var poa2 = servant2->_default_POA ();
+  PortableServer::POA_var const poa2 = servant2->_default_POA ();
   str = servant2->symbol ();
-  PortableServer::ObjectId_var oid2 = PortableServer::string_to_ObjectId (str.in ());
+  PortableServer::ObjectId_var const oid2 = PortableServer::string_to_ObjectId (str.in ());
   poa2->activate_object_with_id (oid2.in (), servant2.in ());
   obj = poa2->id_to_reference (oid2.in ());
   ref2_ = Quoter::Stock::_narrow (obj.in ());

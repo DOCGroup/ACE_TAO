@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp =
+      CORBA::Object_var const tmp =
         orb->string_to_object ("iiop://1\"/2$/$3211:2500/EndPoint");
     }
   catch (CORBA::INV_OBJREF const &)

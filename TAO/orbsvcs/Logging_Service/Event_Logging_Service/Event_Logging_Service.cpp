@@ -25,14 +25,12 @@ Event_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv[])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var poa_manager =
-    this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
@@ -101,13 +99,12 @@ Event_Logging_Service::init (int argc, ACE_TCHAR * argv[])
                     TAO_EventLogFactory_i (),
                     CORBA::NO_MEMORY ());
 
-  DsEventLogAdmin::EventLogFactory_var obj =
+  DsEventLogAdmin::EventLogFactory_var const obj =
     this->event_log_factory_->activate (this->orb_.in (),
                                         this->poa_.in ());
   ACE_ASSERT (!CORBA::is_nil (obj.in ()));
 
-  CORBA::String_var ior =
-    this->orb_->object_to_string (obj.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
   if (true)
     {
@@ -165,8 +162,7 @@ Event_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 void
 Event_Logging_Service::resolve_naming_service ()
 {
-  CORBA::Object_var naming_obj =
-    this->orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references ("NameService");
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))

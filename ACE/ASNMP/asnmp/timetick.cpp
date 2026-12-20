@@ -75,7 +75,7 @@ SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
       return *this;
     }
 
-  valid_flag = 0;               // will get set true if really valid
+  valid_flag = false;               // will get set true if really valid
   if (in_val.valid()) {
     switch (in_val.get_syntax()) {
       case sNMP_SYNTAX_UINT32:
@@ -85,7 +85,7 @@ SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
       case sNMP_SYNTAX_INT32:           // implied cast int -> uint
           this->smival.value.uNumber =
                 ((TimeTicks &)in_val).smival.value.uNumber;
-          valid_flag = 1;
+          valid_flag = true;
           break;
     }
   }

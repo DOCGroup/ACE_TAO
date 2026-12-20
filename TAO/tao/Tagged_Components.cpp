@@ -189,8 +189,8 @@ TAO_Tagged_Components::set_component_i (IOP::TaggedComponent& component)
     {
       if (component.tag == this->components_[i].tag)
         {
-          CORBA::ULong max = component.component_data.maximum ();
-          CORBA::ULong len = component.component_data.length ();
+          CORBA::ULong const max = component.component_data.maximum ();
+          CORBA::ULong const len = component.component_data.length ();
           CORBA::Octet* buf = component.component_data.get_buffer (1);
           this->components_[i].component_data.replace (max, len, buf, 1);
           return;
@@ -205,11 +205,11 @@ TAO_Tagged_Components::add_component_i (IOP::TaggedComponent& component)
 {
   // @@ TODO Some components can show up multiple times, others
   //    can't find out and take appropriate action.
-  CORBA::ULong l = this->components_.length ();
+  CORBA::ULong const l = this->components_.length ();
   this->components_.length (l + 1);
   this->components_[l].tag = component.tag;
-  CORBA::ULong max = component.component_data.maximum ();
-  CORBA::ULong len = component.component_data.length ();
+  CORBA::ULong const max = component.component_data.maximum ();
+  CORBA::ULong const len = component.component_data.length ();
   CORBA::Octet* buf = component.component_data.get_buffer (1);
   this->components_[l].component_data.replace (max, len, buf, 1);
 }

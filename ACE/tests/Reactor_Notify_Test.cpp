@@ -364,11 +364,11 @@ run_test (int disable_notify_pipe,
 
   ACE_Reactor *reactor;
   ACE_NEW_RETURN (reactor,
-                  ACE_Reactor (reactor_impl, 1),    // Delete implementation
+                  ACE_Reactor (reactor_impl, true),    // Delete implementation
                   -1);
 
   // Make sure this stuff gets cleaned up when this function exits.
-  std::unique_ptr<ACE_Reactor> r (reactor);
+  std::unique_ptr<ACE_Reactor> const r (reactor);
 
   // Set the Singleton Reactor.
   ACE_Reactor *orig_reactor = ACE_Reactor::instance (reactor);
@@ -470,7 +470,7 @@ run_notify_purge_test ()
     Purged_Notify *n2;
 
     ACE_NEW_RETURN (n2, Purged_Notify, -1);
-    std::unique_ptr<Purged_Notify> ap (n2);
+    std::unique_ptr<Purged_Notify> const ap (n2);
 
     // First test:
     // Notify EXCEPT, and purge ALL

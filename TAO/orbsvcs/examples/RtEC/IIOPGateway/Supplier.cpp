@@ -91,7 +91,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       consumer->connect_push_supplier (supplier.in (), qos);
 
       // Push the events...
-      ACE_Time_Value sleep_time (0, 10000); // 10 milliseconds
+      ACE_Time_Value const sleep_time (0, 10000); // 10 milliseconds
 
       RtecEventComm::EventSet event (1);
       event.length (1);
@@ -126,7 +126,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       poa->deactivate_object (id.in ());
 
       // Destroy the POA
-      poa->destroy (1, 0);
+      poa->destroy (true, false);
     }
   catch (CORBA::Exception const &ex)
     {

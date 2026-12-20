@@ -58,9 +58,7 @@ init (ConsumerAdmin_ptr consumer_admin,
 
   // Obtain proxy consumer.
   //
-  ProxyConsumer_var pc (
-    supplier_admin->obtain_notification_push_consumer (
-      STRUCTURED_EVENT, consumer_id_));
+  ProxyConsumer_var const pc (supplier_admin->obtain_notification_push_consumer (STRUCTURED_EVENT, consumer_id_));
 
   consumer_ = StructuredProxyPushConsumer::_narrow (pc.in ());
 
@@ -70,9 +68,7 @@ init (ConsumerAdmin_ptr consumer_admin,
   // Register as consumer.
   StructuredPushConsumer_var ref (_this ()); // Activate on default POA.
 
-  ProxySupplier_var ps (
-    consumer_admin->obtain_notification_push_supplier (
-      STRUCTURED_EVENT, supplier_id_));
+  ProxySupplier_var const ps (consumer_admin->obtain_notification_push_supplier (STRUCTURED_EVENT, supplier_id_));
 
   supplier_ = StructuredProxyPushSupplier::_narrow (ps.in ());
 
@@ -130,7 +126,7 @@ tracker ()
       }
     }
 
-    CORBA::ULong seqn = ACE_Utils::truncate_cast<CORBA::ULong> (n);
+    CORBA::ULong const seqn = ACE_Utils::truncate_cast<CORBA::ULong> (n);
     OctetSeq seq (seqn);
     seq.length (seqn);
 
@@ -205,7 +201,7 @@ push_structured_event (StructuredEvent const& e)
 
   cdr << e;
 
-  CORBA::ULong size (ACE_Utils::truncate_cast<CORBA::ULong> (cdr.total_length ()));
+  CORBA::ULong const size (ACE_Utils::truncate_cast<CORBA::ULong> (cdr.total_length ()));
 
   OctetSeq seq (size);
   seq.length (size);

@@ -54,7 +54,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (TAO_Stub *stub, COR
   TAO::DiffservCodepoint diffserv_codepoint;
   CORBA::Policy_var server_nw_priority_policy;
 
-  CORBA::Policy_var client_nw_priority_policy =
+  CORBA::Policy_var const client_nw_priority_policy =
     stub->get_cached_policy (
         TAO_CACHED_POLICY_CLIENT_NETWORK_PRIORITY);
 
@@ -65,7 +65,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (TAO_Stub *stub, COR
       CORBA::PolicyList_var policy_list =
         server_profiles.policy_list ();
 
-      CORBA::ULong length = policy_list->length ();
+      CORBA::ULong const length = policy_list->length ();
 
       for (CORBA::ULong i = 0; i < length; ++i)
         {
@@ -104,7 +104,7 @@ TAO_DS_Network_Priority_Protocols_Hooks::get_dscp_codepoint (TAO_Stub *stub, COR
     }
   else
     {
-      TAO::NetworkPriorityPolicy_var client_nw_priority =
+      TAO::NetworkPriorityPolicy_var const client_nw_priority =
         TAO::NetworkPriorityPolicy::_narrow (client_nw_priority_policy.in ());
 
       if (!CORBA::is_nil (client_nw_priority.in ()))

@@ -68,8 +68,7 @@ public:
     state <<= number;
 
     Object_var const obj (orb_->resolve_initial_references ("PICurrent"));
-    PortableInterceptor::Current_var pic (
-      PortableInterceptor::Current::_narrow (obj.in ()));
+    PortableInterceptor::Current_var const pic (PortableInterceptor::Current::_narrow (obj.in ()));
 
     pic->set_slot (slot_id, state);
 
@@ -171,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ORBInitializer_var const orb_initializer (new ORB_Initializer ());
       register_orb_initializer (orb_initializer.in ());
 
-      ORB_var orb (ORB_init (argc, argv));
+      ORB_var const orb (ORB_init (argc, argv));
 
       if (parse_args (argc, argv) != 0)
       {
@@ -186,13 +185,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       StateTransferImpl* const impl = new StateTransferImpl (orb.in ());
       ServantBase_var const impl_var (impl);
 
-      PortableServer::ObjectId_var id_act =
-        root_poa->activate_object (impl);
+      PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
       StateTransfer_var const ref = StateTransfer::_narrow (object.in ());
-      String_var ior (orb->object_to_string (ref.in ()));
+      String_var const ior (orb->object_to_string (ref.in ()));
 
       poa_manager->activate ();
 

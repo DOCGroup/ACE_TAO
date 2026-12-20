@@ -27,7 +27,7 @@ ACEXML_Svcconf_Parser::ACEXML_Svcconf_Parser ()
   try
     {
       this->parser_.setFeature (ACE_TEXT ("http://xml.org/sax/features/validation"),
-                                0);
+                                false);
     }
   catch (ACEXML_SAXException const& ex)
     {

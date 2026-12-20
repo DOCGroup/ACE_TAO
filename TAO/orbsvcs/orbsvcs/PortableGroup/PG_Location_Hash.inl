@@ -7,7 +7,7 @@ TAO_PG_Location_Hash::operator() (
   // @todo Interim implementation until we figure out what to do when a
   //       location has multiple components.
 
-  CORBA::ULong len = location.length ();
+  CORBA::ULong const len = location.length ();
   CORBA::ULong hash {};
 
   for (CORBA::ULong i = 0; i < len; ++i)
