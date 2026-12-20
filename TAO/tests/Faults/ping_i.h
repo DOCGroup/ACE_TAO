@@ -28,7 +28,6 @@ public:
   PingObject_i &operator= (PingObject_i const &) = delete;
   PingObject_i &operator= (PingObject_i &&) = delete;
 
-  // = The PingObject interface methods
   void ping (PingObject_ptr callback) override;
   void pong () override;
   void shutdown () override;

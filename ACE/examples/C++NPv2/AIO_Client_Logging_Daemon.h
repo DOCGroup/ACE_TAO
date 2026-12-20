@@ -100,7 +100,8 @@ public:
   AIO_CLD_Connector ()
     : retry_delay_ (INITIAL_RETRY_DELAY), ssl_ctx_ (nullptr), ssl_ (nullptr)
   { open (); }
-  // Destructor frees the SSL resources.
+
+  /// Destructor frees the SSL resources.
   ~AIO_CLD_Connector () override {
     SSL_free (ssl_);
     SSL_CTX_free (ssl_ctx_);

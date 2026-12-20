@@ -62,10 +62,8 @@ Sender_Callback::handle_destroy ()
 int
 Sender_StreamEndPoint::get_callback (char const *flowname, TAO_AV_Callback *&callback)
 {
-  //SENDER::instance ()->add_stream ();
-
-  /// Create and return the client application callback and return to the AVStreams
-  /// for further upcalls.
+  // Create and return the client application callback and return to the AVStreams
+  // for further upcalls.
   callback = std::addressof (this->callback_);
 
   ACE_CString const flow_name (flowname);

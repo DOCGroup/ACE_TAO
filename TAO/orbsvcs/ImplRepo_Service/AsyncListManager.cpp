@@ -6,9 +6,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include <memory>
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
 AsyncListManager::AsyncListManager (Locator_Repository const *repo,
                                     PortableServer::POA_ptr poa,
                                     LiveCheck *pinger)
