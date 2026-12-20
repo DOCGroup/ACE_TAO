@@ -87,7 +87,7 @@ nested_recursive_struct_test (CORBA::ORB_ptr /* orb */,
 
   CORBA::Any the_any;
 
-  Test::NestedRecursiveStruct5 foo5 {};
+  Test::NestedRecursiveStruct5 const foo5 {};
 
   the_any <<= foo5;
 
@@ -137,19 +137,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object (ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow (tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {

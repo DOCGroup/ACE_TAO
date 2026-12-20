@@ -42,25 +42,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       FOO_Client_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 #endif /* TAO_HAS_INTERCEPTORS == 1 */
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, "client_orb");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "client_orb");
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var obj =
-        orb->string_to_object (ior);
+      CORBA::Object_var const obj = orb->string_to_object (ior);
 
-      FOO::test_var server =
-        FOO::test::_narrow (obj.in ());
+      FOO::test_var const server = FOO::test::_narrow (obj.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

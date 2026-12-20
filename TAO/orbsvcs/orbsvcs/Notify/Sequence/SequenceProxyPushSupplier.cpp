@@ -81,13 +81,13 @@ TAO_Notify_SequenceProxyPushSupplier::load_attrs (TAO_Notify::NVPList const& att
   ACE_CString ior;
   if (attrs.load("PeerIOR", ior))
   {
-    CORBA::ORB_var orb = TAO_Notify_PROPERTIES::instance()->orb();
+    CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance()->orb();
     try
     {
       CosNotifyComm::SequencePushConsumer_var pc = CosNotifyComm::SequencePushConsumer::_nil();
       if (ior.length() > 0)
       {
-        CORBA::Object_var obj = orb->string_to_object(ior.c_str());
+        CORBA::Object_var const obj = orb->string_to_object(ior.c_str());
         pc = CosNotifyComm::SequencePushConsumer::_unchecked_narrow(obj.in());
       }
       this->connect_sequence_push_consumer(pc.in());

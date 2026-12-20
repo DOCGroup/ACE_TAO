@@ -68,18 +68,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get reference to Root POA.
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
       PortableServer::POAManager_var const mgr = root_poa->the_POAManager ();
 
-      PortableServer::LifespanPolicy_var lifespan =
-        root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+      PortableServer::LifespanPolicy_var const lifespan = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
       CORBA::PolicyList policy_list;
       policy_list.length (1);
       policy_list[0] = PortableServer::LifespanPolicy::_duplicate (
                                                          lifespan.in ());
-      PortableServer::POA_var persistent_poa =
-        root_poa->create_POA ("PersistentPOA", mgr.in (),
-                              policy_list);
+      PortableServer::POA_var const persistent_poa = root_poa->create_POA ("PersistentPOA", mgr.in (), policy_list);
       lifespan->destroy ();
 
       Test_impl *test_servant {};
@@ -88,13 +85,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var receiver_owner_transfer (test_servant);
 
-      PortableServer::ObjectId_var id =
-        persistent_poa->activate_object (test_servant);
+      PortableServer::ObjectId_var const id = persistent_poa->activate_object (test_servant);
 
       obj =
         persistent_poa->id_to_reference (id.in ());
 
-      CORBA::String_var ior = orb->object_to_string (obj.in ());
+      CORBA::String_var const ior = orb->object_to_string (obj.in ());
 
       // Output the IOR to the <ior_output_file>
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");

@@ -50,11 +50,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var naming_obj =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
 
-      CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name;
       name.length (1);
@@ -65,18 +63,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CosNotifyChannelAdmin::EventChannel::_narrow(ecObj.in());
 
       CosNotifyChannelAdmin::AdminID adminid;
-      CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
-        CosNotifyChannelAdmin::OR_OP;
+      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::OR_OP;
 
-      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
-        ec->new_for_consumers(ifgop,
-                              adminid);
+      CosNotifyChannelAdmin::ConsumerAdmin_var const consumer_admin = ec->new_for_consumers(ifgop, adminid);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       StructuredEventConsumer_i  servant (orb);
 
@@ -84,12 +77,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var consumer_obj = poa->id_to_reference (objectId.in ());
 
-      CosNotifyComm::StructuredPushConsumer_var consumer =
+      CosNotifyComm::StructuredPushConsumer_var const consumer =
         CosNotifyComm::StructuredPushConsumer::_narrow (consumer_obj.in ());
 
       CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
 
-      CosNotifyChannelAdmin::ProxySupplier_var proxy_supplier =
+      CosNotifyChannelAdmin::ProxySupplier_var const proxy_supplier =
         consumer_admin->obtain_notification_push_supplier (
                                   CosNotifyChannelAdmin::STRUCTURED_EVENT,
                                   consumeradmin_proxy_id);

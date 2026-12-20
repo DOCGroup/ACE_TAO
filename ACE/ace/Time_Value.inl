@@ -82,7 +82,7 @@ ACE_Time_Value::set (double d)
     }
   else
     {
-      time_t l = static_cast<time_t> (d);
+      time_t const l = static_cast<time_t> (d);
       this->tv_.tv_sec = l;
       this->tv_.tv_usec = static_cast<suseconds_t> ((d - static_cast<double> (l)) * ACE_ONE_SECOND_IN_USECS + (d < 0 ? -0.5 : 0.5));
     }
@@ -244,16 +244,16 @@ operator > (ACE_Time_Value const &tv1,
   // ACE_OS_TRACE ("operator >");
   if (tv1.sec () > tv2.sec ())
     {
-      return 1;
+      return true;
     }
   else if (tv1.sec () == tv2.sec ()
            && tv1.usec () > tv2.usec ())
     {
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 
@@ -265,16 +265,16 @@ operator >= (ACE_Time_Value const &tv1,
   // ACE_OS_TRACE ("operator >=");
   if (tv1.sec () > tv2.sec ())
     {
-      return 1;
+      return true;
     }
   else if (tv1.sec () == tv2.sec ()
            && tv1.usec () >= tv2.usec ())
     {
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 

@@ -131,7 +131,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
               } while (da->next ());
 
-            level_--;
+            --level_;
           }
       }
       break; // end tk_struct
@@ -180,7 +180,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
                     i++;
                   } while (da->next ());
 
-                level_--;
+                --level_;
               }
           }
       }
@@ -219,7 +219,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
             da->next ();
           }
-        level_--;
+        --level_;
       }
       break;
 

@@ -354,14 +354,14 @@ Controller_impl::
     std::ofstream afile (m_asset_file.in ());
     if (!afile) {
         std::cerr << "Cannot open " << m_asset_file.in () << std::endl;
-        assert (0);
+        assert (false);
     }
     AssetMap::iterator i;
     for (i = m_assets.begin (); i != m_assets.end (); i++) {
         afile << i->first << std::endl;
         if (!afile) {
             std::cerr << "Cannot update " << m_asset_file.in () << std::endl;
-            assert (0);
+            assert (false);
         }
         delete i->second;
     }
@@ -495,7 +495,7 @@ void
 Controller_impl::find (CCS::Controller::SearchSeq& slist)
 {
     // Loop over input list and lookup each device.
-    CORBA::ULong listlen = slist.length ();
+    CORBA::ULong const listlen = slist.length ();
     for (CORBA::ULong i = 0; i < listlen; i++) {
         AssetMap::iterator where;   // Iterator for asset set
         int num_found = 0;          // Num matched per iteration
@@ -505,7 +505,7 @@ Controller_impl::find (CCS::Controller::SearchSeq& slist)
 
         // Work out whether we are searching by asset,
         // model, or location.
-        CCS::Controller::SearchCriterion sc = slist[i].key._d ();
+        CCS::Controller::SearchCriterion const sc = slist[i].key._d ();
         if (sc == CCS::Controller::ASSET) {
             // Search for matching asset number.
             where = m_assets.find (slist[i].key.asset_num ());
@@ -745,7 +745,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
     }
     catch (...) {
-        assert (0);  // Uncaught exception, dump core
+        assert (false);  // Uncaught exception, dump core
     }
     return 0;
 }

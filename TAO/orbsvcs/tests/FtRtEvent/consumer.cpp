@@ -30,7 +30,7 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       {
       case 'i':
         {
-          CORBA::Object_var obj = orb->string_to_object(get_opt.opt_arg ());
+          CORBA::Object_var const obj = orb->string_to_object(get_opt.opt_arg ());
           channel = FtRtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
         }
         break;
@@ -55,7 +55,7 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       name.length (1);
       name[0].id = CORBA::string_dup ("FT_EventService");
 
-      CosNaming::NamingContext_var naming_context =
+      CosNaming::NamingContext_var const naming_context =
         resolve_init<CosNaming::NamingContext> (orb.in (), "NameService");
 
       channel = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
@@ -75,7 +75,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try{
     orb = CORBA::ORB_init (argc, argv);
 
-    RtecEventChannelAdmin::EventChannel_var channel
+    RtecEventChannelAdmin::EventChannel_var const channel
       = get_event_channel (argc, argv);
 
 
@@ -87,16 +87,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var poa =
       resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
-    PortableServer::POAManager_var mgr = poa->the_POAManager();
+    PortableServer::POAManager_var const mgr = poa->the_POAManager();
 
       mgr->activate ();
 
     PushConsumer_impl push_consumer_impl (orb.in ());
-    RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
-      channel->for_consumers();
+    RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin = channel->for_consumers();
 
-    RtecEventChannelAdmin::ProxyPushSupplier_var supplier =
-      consumer_admin->obtain_push_supplier ();
+    RtecEventChannelAdmin::ProxyPushSupplier_var const supplier = consumer_admin->obtain_push_supplier ();
 
     RtecEventChannelAdmin::ConsumerQOS qos;
     qos.is_gateway = 1;
@@ -107,8 +105,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
     h0.source = ACE_ES_EVENT_SOURCE_ANY;
 
-    RtecEventComm::PushConsumer_var push_consumer =
-      push_consumer_impl._this();
+    RtecEventComm::PushConsumer_var const push_consumer = push_consumer_impl._this();
 
       supplier->connect_push_consumer (push_consumer.in (), qos);
 

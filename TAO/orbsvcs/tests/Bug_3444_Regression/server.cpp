@@ -46,8 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         ACE_ERROR_RETURN ((LM_ERROR, "Wrong arguments\n"), -1);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       Server_impl *server_obj {};
       ACE_NEW_RETURN (server_obj,
@@ -76,8 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             orb->string_to_object (uipmc_url);
 
           // create id
-          PortableServer::ObjectId_var id =
-            root_poa->create_id_for_reference (ref.in ());
+          PortableServer::ObjectId_var const id = root_poa->create_id_for_reference (ref.in ());
 
           root_poa->activate_object_with_id (id.in (),
                                              server_obj);
@@ -89,8 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          PortableServer::POA_var root_poa =
-            PortableServer::POA::_narrow (poa_object.in ());
+          PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
           if (CORBA::is_nil (root_poa.in ()))
             {
@@ -99,11 +96,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          PortableServer::POAManager_var poa_manager =
-            root_poa->the_POAManager ();
+          PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-          CORBA::Object_var ref =
-            server_obj->_this ();
+          CORBA::Object_var const ref = server_obj->_this ();
 
           ior =
             orb->object_to_string (ref.in ());

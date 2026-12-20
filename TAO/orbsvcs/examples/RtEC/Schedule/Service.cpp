@@ -208,7 +208,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1,
                       RtecScheduler::OPERATION);
 
-      RtecEventComm::EventSourceID supplier_id = 1;
+      RtecEventComm::EventSourceID const supplier_id = 1;
       ACE_SupplierQOS_Factory supplier_qos;
       supplier_qos.insert (supplier_id,
                            ACE_ES_EVENT_UNDEFINED,

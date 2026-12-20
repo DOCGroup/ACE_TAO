@@ -66,7 +66,7 @@ ID_Check_i::check_servant_id (CORBA::Short index)
                   ACE_TEXT ("check_servant_id: requested index outside of range\n")));
       return false;
     }
-  PortableServer::ObjectId_var oid = this->current_->get_object_id();
+  PortableServer::ObjectId_var const oid = this->current_->get_object_id();
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("check_servant_id: index = %d current objectid ")

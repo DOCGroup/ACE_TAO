@@ -46,7 +46,7 @@ TAO_RTEventLog_i::~TAO_RTEventLog_i ()
 DsLogAdmin::Log_ptr
 TAO_RTEventLog_i::copy (DsLogAdmin::LogId &id)
 {
-  RTEventLogAdmin::EventLogFactory_var eventLogFactory =
+  RTEventLogAdmin::EventLogFactory_var const eventLogFactory =
     RTEventLogAdmin::EventLogFactory::_narrow (factory_.in ());
 
   RTEventLogAdmin::EventLog_var log =
@@ -60,7 +60,7 @@ TAO_RTEventLog_i::copy (DsLogAdmin::LogId &id)
 DsLogAdmin::Log_ptr
 TAO_RTEventLog_i::copy_with_id (DsLogAdmin::LogId id)
 {
-  RTEventLogAdmin::EventLogFactory_var eventLogFactory =
+  RTEventLogAdmin::EventLogFactory_var const eventLogFactory =
     RTEventLogAdmin::EventLogFactory::_narrow (factory_.in ());
 
   RTEventLogAdmin::EventLog_var log =
@@ -88,8 +88,7 @@ TAO_RTEventLog_i::destroy ()
 void
 TAO_RTEventLog_i::activate ()
 {
-  RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
-    this->event_channel_->for_consumers ();
+  RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin = this->event_channel_->for_consumers ();
 
   this->my_log_consumer_ = new TAO_Rtec_LogConsumer (this);
   this->my_log_consumer_->connect (consumer_admin.in ());

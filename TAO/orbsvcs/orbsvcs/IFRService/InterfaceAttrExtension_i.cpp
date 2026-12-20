@@ -99,7 +99,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
           status =
             this->repo_->config ()->open_section (ops_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   op_key);
 
           if (status == 0)
@@ -158,7 +158,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
           status =
             this->repo_->config ()->open_section (attrs_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   attr_key);
 
           if (status == 0)
@@ -205,7 +205,7 @@ TAO_InterfaceAttrExtension_i::describe_ext_interface_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            base_path,
                                            base_key,
-                                           0);
+                                           false);
       this->repo_->config ()->get_string_value (base_key,
                                                 "id",
                                                 holder);

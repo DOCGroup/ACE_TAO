@@ -24,10 +24,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb1 =
-                    CORBA::ORB_init (argc, argv, "orb1");
-      CORBA::ORB_var orb2 =
-                    CORBA::ORB_init (argc, argv, "orb2");
+      CORBA::ORB_var const orb1 = CORBA::ORB_init (argc, argv, "orb1");
+      CORBA::ORB_var const orb2 = CORBA::ORB_init (argc, argv, "orb2");
 
       CORBA::Object_var poaObj_var =
                     orb1->resolve_initial_references ("RootPOA");
@@ -48,7 +46,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       TestMonitorable_i* monitorable_i {};
       ACE_NEW_RETURN (monitorable_i, TestMonitorable_i, 1);
-      PortableServer::ServantBase_var monitorable_var = monitorable_i;
+      PortableServer::ServantBase_var const monitorable_var = monitorable_i;
 
       TestMonitorable_i* m2 = 0;
       ACE_NEW_RETURN (m2, TestMonitorable_i, 1);
@@ -58,15 +56,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     rootPoa->activate_object (monitorable_var.in ());
       CORBA::Object_var obj1 =
                     rootPoa->id_to_reference (monitorableId1_var.in ());
-      Arch_Idl::Monitorable_var monitorable1 =
-                    Arch_Idl::Monitorable::_narrow (obj1.in ());
+      Arch_Idl::Monitorable_var const monitorable1 = Arch_Idl::Monitorable::_narrow (obj1.in ());
 
       PortableServer::ObjectId_var monitorableId2_var =
                     rootPoa2->activate_object (m2_var.in ());
       CORBA::Object_var obj2 =
                     rootPoa2->id_to_reference (monitorableId2_var.in ());
-      Arch_Idl::Monitorable_var monitorable2 =
-                    Arch_Idl::Monitorable::_narrow (obj2.in ());
+      Arch_Idl::Monitorable_var const monitorable2 = Arch_Idl::Monitorable::_narrow (obj2.in ());
     }
   catch (CORBA::Exception const &ex)
     {

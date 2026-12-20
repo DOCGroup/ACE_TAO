@@ -49,10 +49,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     any_struct_alias.type (_tc_MyStructAlias);
     any_union_alias.type (_tc_MyUnionAlias);
 
-    CORBA::TypeCode_var tc_struct = any_struct.type();
-    CORBA::TypeCode_var tc_struct_alias = any_struct_alias.type();
-    CORBA::TypeCode_var tc_union = any_union.type();
-    CORBA::TypeCode_var tc_union_alias = any_union_alias.type();
+    CORBA::TypeCode_var const tc_struct = any_struct.type();
+    CORBA::TypeCode_var const tc_struct_alias = any_struct_alias.type();
+    CORBA::TypeCode_var const tc_union = any_union.type();
+    CORBA::TypeCode_var const tc_union_alias = any_union_alias.type();
 
     cout << "Type Code of the struct: " << tc_struct->kind() << endl;
     cout << "Type Code of the struct alias: " << tc_struct_alias->kind() << endl;

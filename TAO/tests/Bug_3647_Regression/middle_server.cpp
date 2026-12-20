@@ -103,14 +103,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
       {
@@ -119,15 +116,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             1);
       }
 
-      PortableServer::POAManager_var poa_manager =
-          root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
       // one second in TimeT units
       TimeBase::TimeT const second = 10 * TimeBase::TimeT(1000000);
@@ -147,7 +143,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           orb->create_policy(Messaging::SYNC_SCOPE_POLICY_TYPE,
               scope_as_any);
 
-      CORBA::PolicyCurrent_var policy_current =
+      CORBA::PolicyCurrent_var const policy_current =
           TAO::Utils::RIR_Narrow<CORBA::PolicyCurrent>::narrow(
                orb.in (),
                "PolicyCurrent");
@@ -155,8 +151,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides(
           plist, CORBA::ADD_OVERRIDE);
 
-      Bug_3647_Regression::Backend_var backend =
-          Bug_3647_Regression::Backend::_narrow(tmp.in ());
+      Bug_3647_Regression::Backend_var const backend = Bug_3647_Regression::Backend::_narrow(tmp.in ());
 
       if (CORBA::is_nil (backend.in ()))
         {
@@ -167,11 +162,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       using namespace Bug_3647_Regression;
-      PortableServer::ServantBase_var impl(
-          new Middle_Impl(backend.in(), orb.in(), verbose));
+      PortableServer::ServantBase_var const impl(new Middle_Impl(backend.in(), orb.in(), verbose));
 
-      PortableServer::ObjectId_var id =
-          root_poa->activate_object (impl.in());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

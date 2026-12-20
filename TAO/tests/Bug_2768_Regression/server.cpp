@@ -57,8 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       IORTable::Table_var const table = IORTable::Table::_narrow (tobj.in ());
 
       //get an object id for the name
-      PortableServer::ObjectId_var oid =
-      PortableServer::string_to_ObjectId ("Messenger");
+      PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId ("Messenger");
 
       //activate the object for the given id
       Messenger_i messenger (orb.in ());
@@ -66,7 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
 
       //bind the ior string to the name
-      CORBA::String_var messenger_ior_string = orb->object_to_string (messenger_obj.in ());
+      CORBA::String_var const messenger_ior_string = orb->object_to_string (messenger_obj.in ());
       table->bind ("Messenger", messenger_ior_string.in ());
 
       // Output the IOR to the <ior_output_file>

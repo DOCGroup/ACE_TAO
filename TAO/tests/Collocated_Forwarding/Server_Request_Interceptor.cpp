@@ -28,10 +28,9 @@ Server_Request_Interceptor::forward (
   int   argc {};
 
   // Fetch the ORB having been initialized in main()
-  CORBA::ORB_var orb =
-    CORBA::ORB_init (argc, argv, "Server ORB");
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
 
-  CORBA::String_var s_to = orb->object_to_string (to);
+  CORBA::String_var const s_to = orb->object_to_string (to);
 
   this->to_ = orb->string_to_object (s_to.in ());
 }

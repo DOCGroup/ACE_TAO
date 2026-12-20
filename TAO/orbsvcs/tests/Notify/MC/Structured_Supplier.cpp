@@ -125,11 +125,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (status == 0)
         {
           CosNotifyChannelAdmin::EventChannel_var ec =
-            client.create_event_channel ("MyEventChannel", 1);
+            client.create_event_channel ("MyEventChannel", true);
 
           CORBA::ORB_ptr orb = client.orb ();
-          CORBA::Object_var object =
-            orb->string_to_object (ior);
+          CORBA::Object_var const object = orb->string_to_object (ior);
 
           MonitorTestInterface_var sig =
             MonitorTestInterface::_narrow (object.in ());

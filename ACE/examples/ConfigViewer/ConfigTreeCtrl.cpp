@@ -43,7 +43,7 @@ void ConfigTreeCtrl::LoadSection(wxTreeItemId& ParentItem, const ACE_Configurati
   {
     wxTreeItemId Item = AppendItem(ParentItem, Name.fast_rep());
     ACE_Configuration_Section_Key Child;
-    m_pConfig->open_section(Key, Name.fast_rep(), 0, Child);
+    m_pConfig->open_section(Key, Name.fast_rep(), false, Child);
     LoadSection( Item, Child);
     ++Index;
   }
@@ -98,7 +98,7 @@ void ConfigTreeCtrl::ResolveKey(wxTreeItemId Item, ACE_Configuration_Section_Key
   }
   if(Path.length())
   {
-    m_pConfig->expand_path(m_pConfig->root_section(), Path, Key, 0);
+    m_pConfig->expand_path(m_pConfig->root_section(), Path, Key, false);
   }
   else
   {
@@ -120,7 +120,7 @@ void ConfigTreeCtrl::OnNewKey(wxCommandEvent& event)
   wxTreeItemId ItemID = GetSelection();
   ACE_Configuration_Section_Key Key, NewKey;
   ResolveKey(ItemID, Key);
-  m_pConfig->open_section(Key, Value, 1, NewKey);
+  m_pConfig->open_section(Key, Value, true, NewKey);
   wxTreeItemId NewItemID = AppendItem(ItemID, Value);
   EnsureVisible(NewItemID);
 }
@@ -209,7 +209,7 @@ void ConfigTreeCtrl::OnDelete(wxCommandEvent& event)
     return;
   }
   wxString Text = GetItemText(ItemID);
-  m_pConfig->remove_section(Key, Text, 1);
+  m_pConfig->remove_section(Key, Text, true);
   // Reload parent
   Delete(ItemID);
 }

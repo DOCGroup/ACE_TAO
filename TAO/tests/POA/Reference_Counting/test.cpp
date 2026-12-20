@@ -34,14 +34,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (poa.in ()))
         {
@@ -53,13 +50,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Hello_impl * h = 0;
       ACE_NEW_RETURN (h,Hello_impl, 1);
 
-      CORBA::ULong before_act = h->_refcount_value ();
+      CORBA::ULong const before_act = h->_refcount_value ();
 
       ACE_DEBUG ((LM_DEBUG, "Before activation: %d\n", before_act));
 
-      PortableServer::ObjectId_var oid = poa->activate_object (h);
+      PortableServer::ObjectId_var const oid = poa->activate_object (h);
 
-      CORBA::ULong after_act = h->_refcount_value ();
+      CORBA::ULong const after_act = h->_refcount_value ();
 
       ACE_DEBUG ((LM_DEBUG, "After activation: %d\n", after_act));
         {
@@ -96,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
            */
         }
 
-      CORBA::ULong before_deact = h->_refcount_value ();
+      CORBA::ULong const before_deact = h->_refcount_value ();
 
       ACE_DEBUG ((LM_DEBUG, "Before deactivate_object: %d\n", before_deact));
 
@@ -110,7 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        * correct.
        */
 
-      CORBA::ULong after_deact = h->_refcount_value ();
+      CORBA::ULong const after_deact = h->_refcount_value ();
 
       ACE_DEBUG ((LM_DEBUG, "After deactivate_object: %d\n", after_deact));
 

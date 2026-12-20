@@ -15,7 +15,7 @@ TAO_EC_Object_Deactivator::TAO_EC_Object_Deactivator (
                                         PortableServer::ObjectId const & id)
   : poa_ (PortableServer::POA::_duplicate (poa))
   , id_ (id)
-  , deactivate_ (1)
+  , deactivate_ (true)
 {
 }
 

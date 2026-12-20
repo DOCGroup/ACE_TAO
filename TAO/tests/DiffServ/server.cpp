@@ -122,11 +122,9 @@ create_object (PortableServer::POA_ptr poa,
   PortableServer::ObjectId_var id =
     poa->activate_object (servant);
 
-  CORBA::Object_var object =
-    poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-  CORBA::String_var ior =
-    orb->object_to_string (object.in ());
+  CORBA::String_var const ior = orb->object_to_string (object.in ());
 
   ACE_DEBUG ((LM_DEBUG, "<%C>\n\n", ior.in ()));
 
@@ -140,8 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -149,14 +146,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // RootPOA.
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       TAO::DiffservCodepoint request_dscp;
       TAO::DiffservCodepoint reply_dscp;
@@ -172,11 +166,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::PolicyList policy_list;
       policy_list.length (1);
 
-      CORBA::Policy_var npp =
-        orb->_create_policy (TAO::NETWORK_PRIORITY_TYPE);
+      CORBA::Policy_var const npp = orb->_create_policy (TAO::NETWORK_PRIORITY_TYPE);
 
-      TAO::NetworkPriorityPolicy_var nw_priority =
-        TAO::NetworkPriorityPolicy::_narrow (npp.in ());
+      TAO::NetworkPriorityPolicy_var const nw_priority = TAO::NetworkPriorityPolicy::_narrow (npp.in ());
 
       nw_priority->network_priority_model (npm);
 
@@ -186,10 +178,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       policy_list[0] = TAO::NetworkPriorityPolicy::_duplicate (nw_priority.in ());
 
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("Child_POA",
-                              poa_manager.in (),
-                              policy_list);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("Child_POA", poa_manager.in (), policy_list);
 
       policy_list[0]->destroy ();
 

@@ -91,7 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
   ACE_Time_Value time (1);
   //FUZZ: enable check_for_lack_ACE_OS
 
-  while (1)
+  while (true)
     {
       result = ACE_Reactor::instance ()->handle_events (time);
       if (result == 0 && errno == ETIME)

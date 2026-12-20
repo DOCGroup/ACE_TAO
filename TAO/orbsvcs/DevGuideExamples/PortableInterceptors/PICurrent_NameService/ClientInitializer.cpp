@@ -22,8 +22,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
   // Find the Naming Service
   CORBA::Object_var naming_obj =
     info->resolve_initial_references("NameService");
-  CosNaming::NamingContext_var root =
-    CosNaming::NamingContext::_narrow(naming_obj.in());
+  CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow(naming_obj.in());
   if( CORBA::is_nil(root.in())) {
     std::cerr << "Nil Naming Context reference" << std::endl;
     ACE_ASSERT (false);
@@ -43,7 +42,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
     }
    }
 
-  Messenger_var messenger = Messenger::_narrow( obj.in() );
+  Messenger_var const messenger = Messenger::_narrow( obj.in() );
   if( CORBA::is_nil( messenger.in() ) ) {
     std::cerr << "Not a Messenger reference" << std::endl;
     ACE_ASSERT(false);
@@ -59,8 +58,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
     PortableInterceptor::Current::_narrow(current_obj.in());
 
   // Create and register the request interceptors.
-  PortableInterceptor::ClientRequestInterceptor_var ci =
-      new ClientInterceptor (messenger, current_.in (), slot_);
+  PortableInterceptor::ClientRequestInterceptor_var const ci = new ClientInterceptor (messenger, current_.in (), slot_);
   info->add_client_request_interceptor (ci.in ());
 }
 

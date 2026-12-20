@@ -122,8 +122,8 @@ private:
   /// suspended by locking the semaphore.
 
   /// Locks the access to the data and decides whether to lock or
-  /// not. Returns 1 if the semaphore should be locked.
-  int lock_i (CC_LockModeEnum lm);
+  /// not. Returns true if the semaphore should be locked.
+  bool lock_i (CC_LockModeEnum lm);
 
   // int unlock_i (CosConcurrencyControl::lock_mode lm);
   // This function is not necessary because we lock access to the data
@@ -131,16 +131,16 @@ private:
   // the queue. Thereafter we release the lock.
 
   /// Locks the access to the data and determines whether to return
-  /// true or false. Returns 1 if true should be returned.
-  int try_lock_i (CC_LockModeEnum lm);
+  /// true or false.
+  bool try_lock_i (CC_LockModeEnum lm);
 
   /// Locks access to the data and determines if the semaphore should
-  /// be locked. Returns 1 if the semaphore should be locked.
-  int change_mode_i (CC_LockModeEnum lm_held,
+  /// be locked. Returns true if the semaphore should be locked.
+  bool change_mode_i (CC_LockModeEnum lm_held,
                      CC_LockModeEnum lm_new);
 
   /// Locks access ti the data and checks whether the lock is held.
-  int lock_held (CC_LockModeEnum lm);
+  bool lock_held (CC_LockModeEnum lm);
 
   /// An array of lock counters that counts how many locks of that type
   /// that the lock set holds.

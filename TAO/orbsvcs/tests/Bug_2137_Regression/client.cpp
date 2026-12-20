@@ -35,11 +35,9 @@ check_is_equivalent (char const *ior1, char const *ior2, CORBA::Boolean expected
   CORBA::Boolean result = true;
   try
     {
-      CORBA::Object_var object1 =
-        orb->string_to_object(ior1);
+      CORBA::Object_var const object1 = orb->string_to_object(ior1);
 
-      CORBA::Object_var object2 =
-        orb->string_to_object (ior2);
+      CORBA::Object_var const object2 = orb->string_to_object (ior2);
 
       char const * const expected_result_string = expected_result ? "true" : "false";
 

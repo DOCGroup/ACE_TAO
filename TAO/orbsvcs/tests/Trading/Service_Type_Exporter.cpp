@@ -33,7 +33,7 @@ TAO_Service_Type_Exporter::remove_all_types ()
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Service_Type_Exporter::removing all"
               " types from the Repository.\n"));
 
-  for (int i = NUM_TYPES - 1; i >= 0; i--)
+  for (int i = NUM_TYPES - 1; i >= 0; --i)
     {
       try
         {
@@ -82,7 +82,7 @@ TAO_Service_Type_Exporter::add_all_types_to_all ()
 
   ACE_DEBUG ((LM_DEBUG, "Exporting service types with each of the linked"
               " traders.\n"));
-  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; i--)
+  for (CORBA::ULong i = link_name_seq->length () - 1; i > 0; --i)
     {
       CosTradingRepos::ServiceTypeRepository_ptr str {};
       try
@@ -181,7 +181,7 @@ TAO_Service_Type_Exporter::list_all_types ()
       ACE_DEBUG ((LM_DEBUG, "*** TAO_Service_Type_Exporter::"
                   "listing all types in the Repository.\n"));
 
-      sst.all_ (1);
+      sst.all_ (true);
       CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq_var type_names =
         this->repos_->list_types (sst);
 
@@ -281,13 +281,13 @@ dump_typestruct (char const *type_name, CosTradingRepos::ServiceTypeRepository::
   ACE_DEBUG ((LM_DEBUG, "Interface Name: %C\n", type_struct.if_name.in ()));
 
   int i = 0;
-  for (i = type_struct.super_types.length () - 1; i >= 0; i--)
+  for (i = type_struct.super_types.length () - 1; i >= 0; --i)
     {
       ACE_DEBUG ((LM_DEBUG, "Super Type: %C\n",
                   (const char *) type_struct.super_types[i]));
     }
 
-  for (i = type_struct.props.length () - 1; i >= 0; i--)
+  for (i = type_struct.props.length () - 1; i >= 0; --i)
     {
       ACE_DEBUG ((LM_DEBUG, "Property: %-20C  Mode: %-24C\n",
                   type_struct.props[i].name.in (),

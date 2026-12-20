@@ -5,6 +5,7 @@
  */
 
 #include "interop_wcharC.h"
+#include <iterator>
 #include "wchar_reference.h"
 
 #include "ace/Get_Opt.h"
@@ -65,7 +66,7 @@ char const * test_name[] =
     "nul_wstring_to_server"
   };
 
-constexpr int LAST_TEST = sizeof (test_name) / sizeof (test_name[0]);
+constexpr int LAST_TEST = std::size (test_name);
 ACE_TCHAR const *ior = ACE_TEXT("file://IOR");
 int tests_to_run {};
 int verbose = 0;
@@ -118,19 +119,17 @@ run_one_test (interop::WChar_Passer_ptr server,
       }
     case WCHAR_FROM_SERVER:
       {
-        CORBA::WChar wc = server->wchar_from_server (data_set);
+        CORBA::WChar const wc = server->wchar_from_server (data_set);
         return ref.match_wchar (data_set,wc);
       }
     case WSTRING_FROM_SERVER:
       {
-        CORBA::WString_var ws =
-          server->wstring_from_server (data_set);
+        CORBA::WString_var const ws = server->wstring_from_server (data_set);
         return ref.match_wstring (data_set,ws.in());
       }
     case WARRAY_FROM_SERVER:
       {
-        interop::warray_var wa =
-          server->warray_from_server (data_set);
+        interop::warray_var const wa = server->warray_from_server (data_set);
         return ref.match_warray (data_set,wa.in());
       }
     case ANY_WCHAR_FROM_SERVER:
@@ -142,7 +141,7 @@ run_one_test (interop::WChar_Passer_ptr server,
           {
             return ref.match_wchar (data_set,wc);
           }
-        return 0;
+        return false;
       }
     case ANY_WSTRING_TO_SERVER:
       {
@@ -159,7 +158,7 @@ run_one_test (interop::WChar_Passer_ptr server,
           {
             return ref.match_wstring (data_set,ws);
           }
-        return 0;
+        return false;
       }
     case ANY_WSTRING_ECHO:
       {
@@ -171,7 +170,7 @@ run_one_test (interop::WChar_Passer_ptr server,
           {
             return ref.match_wstring (data_set,ws);
           }
-        return 0;
+        return false;
       }
     case WSTRUCTSEQ_FROM_SERVER:
       {
@@ -200,7 +199,7 @@ run_one_test (interop::WChar_Passer_ptr server,
     default:
       break;
     }
-  return 0;
+  return false;
 }
 
 short
@@ -302,22 +301,21 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
   try
   {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
     if (parse_args(argc, argv) == -1)
       {
         return 0;
       }
 
     // Destringify ior
-    CORBA::Object_var obj = orb->string_to_object(ior);
+    CORBA::Object_var const obj = orb->string_to_object(ior);
     if( CORBA::is_nil( obj.in() ) )
       ACE_ERROR_RETURN ((LM_ERROR,
                          "arg is not a valid ior sting"),
                         -1);
 
     // Narrow
-    interop::WChar_Passer_var server =
-      interop::WChar_Passer::_narrow( obj.in());
+    interop::WChar_Passer_var const server = interop::WChar_Passer::_narrow( obj.in());
 
     if( CORBA::is_nil( server.in() ))
       {
@@ -327,8 +325,7 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
       }
 
     short result = run_tests (server.in());
-    CORBA::String_var server_orb =
-      server->orb_name();
+    CORBA::String_var const server_orb = server->orb_name();
     ACE_ERROR ((LM_ERROR,
                 "wchar_interop test (TAO client, %C server) %C\n",
                 server_orb.in(),

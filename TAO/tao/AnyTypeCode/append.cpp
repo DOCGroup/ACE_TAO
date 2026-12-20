@@ -125,8 +125,7 @@ TAO_Marshal_Any::append (CORBA::TypeCode_ptr,
     }
 
   // append the data
-  TAO::traverse_status retval =
-    TAO_Marshal_Object::perform_append (elem_tc.in (), src, dest);
+  TAO::traverse_status const retval = TAO_Marshal_Object::perform_append (elem_tc.in (), src, dest);
 
   if (retval != TAO::TRAVERSE_CONTINUE)
     {
@@ -496,8 +495,7 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
 
       if ((any >>= CORBA::Any::to_octet (o)) && o == 0)
         {
-          CORBA::ULong default_index =
-            tc->default_index ();
+          CORBA::ULong const default_index = tc->default_index ();
 
           if (i != default_index)
             {
@@ -644,8 +642,7 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
     }
 
   // If we found the member successfully then just use that one...
-  CORBA::TypeCode_var member_tc =
-    tc->member_type (current_member);
+  CORBA::TypeCode_var const member_tc = tc->member_type (current_member);
   return TAO_Marshal_Object::perform_append (member_tc.in (),
                                              src,
                                              dest);
@@ -693,10 +690,7 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
   // here, on the "be gracious in what you accept" principle.  We
   // don't generate illegal sequences (i.e. length > bounds).
 
-  CORBA::Boolean continue_append =
-    (CORBA::Boolean) (src->read_ulong (bounds)
-                      ? dest->write_ulong (bounds)
-                      : 0);
+  CORBA::Boolean const continue_append = (CORBA::Boolean) (src->read_ulong (bounds) ? dest->write_ulong (bounds) : 0);
 
   if (!continue_append)
     {
@@ -714,8 +708,7 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
   if (continue_append)
     {
       // Get element typecode.
-      CORBA::TypeCode_var tc2 =
-        tc->content_type ();
+      CORBA::TypeCode_var const tc2 = tc->content_type ();
 
       TAO::traverse_status retval =
         TAO::TRAVERSE_CONTINUE;
@@ -1137,7 +1130,7 @@ TAO_Marshal_Alias::append (CORBA::TypeCode_ptr  tc,
 {
   // Typecode of the aliased type.
   CORBA::TypeCode_var tc2;
-  CORBA::Boolean continue_append = true;
+  CORBA::Boolean const continue_append = true;
 
   // Status of decode operation.
   TAO::traverse_status retval =
@@ -1259,7 +1252,7 @@ TAO_Marshal_Value::append (CORBA::TypeCode_ptr  tc,
   //
   if (this->nested_processing_ == 0)
     {
-      this->nested_processing_ = 1;
+      this->nested_processing_ = true;
 
       CORBA::ULong value_tag {};
 

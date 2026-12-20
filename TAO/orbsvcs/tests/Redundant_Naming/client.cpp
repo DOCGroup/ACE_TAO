@@ -137,15 +137,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Initialize orb
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     // ior's are specified for the name servers through a commandline
     // option or a file.
 
     // Resolve the first name server
 
-    CORBA::Object_var ns1obj = orb->string_to_object (
-                            ACE_TEXT_ALWAYS_CHAR (ns1ref));
+    CORBA::Object_var const ns1obj = orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (ns1ref));
 
     if (CORBA::is_nil (ns1obj.in ()))
       {
@@ -158,8 +157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Resolve the second name server
 
-    CORBA::Object_var ns2obj = orb->string_to_object (
-                            ACE_TEXT_ALWAYS_CHAR (ns2ref));
+    CORBA::Object_var const ns2obj = orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (ns2ref));
 
     if (CORBA::is_nil (ns2obj.in ()))
       {
@@ -437,8 +435,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       deep[i].id = CORBA::string_dup (deep_name);
     }
     CORBA::Object_var result_obj_ref = root_context_1->resolve (deep);
-    CosNaming::NamingContext_var result_object =
-      CosNaming::NamingContext::_narrow (result_obj_ref.in ());
+    CosNaming::NamingContext_var const result_object = CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -473,8 +470,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     impl1->_remove_ref ();
 
     int test_runs = 100;
-    ACE_High_Res_Timer::global_scale_factor_type gsf =
-      ACE_High_Res_Timer::global_scale_factor ();
+    ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
     ACE_hrtime_t start = ACE_OS::gethrtime ();
 
@@ -505,7 +501,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       char wide_name[16];
       ACE_OS::sprintf(wide_name, "obj_%d", i);
       level1[0].id = CORBA::string_dup (wide_name);
-      CORBA::Object_var result_obj_ref = perf_context->resolve (level1);
+      CORBA::Object_var const result_obj_ref = perf_context->resolve (level1);
     }
 
     elapsed_time = ACE_OS::gethrtime () - start;

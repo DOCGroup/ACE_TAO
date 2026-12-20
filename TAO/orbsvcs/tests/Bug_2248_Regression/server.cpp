@@ -54,21 +54,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // We do the command line parsing first
       if (parse_args (argc, argv) != 0)
       {
         return -1;
       }
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -77,11 +74,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies {};
       policies.length (3);
@@ -92,8 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[2] = root_poa->create_lifespan_policy (
           PortableServer::PERSISTENT);
 
-      PortableServer::POA_var poa = root_poa->create_POA (
-          "PERS_POA", poa_manager.in (), policies);
+      PortableServer::POA_var const poa = root_poa->create_POA ("PERS_POA", poa_manager.in (), policies);
 
       for (CORBA::ULong i = 0; i < policies.length (); ++i)
         {
@@ -102,16 +96,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Instantiate the LCD_Display implementation class
       Simple_Server_i display_impl (orb.in (), ACE_TEXT_ALWAYS_CHAR(key));
-      PortableServer::ObjectId_var id =
-        PortableServer::string_to_ObjectId ("IOGR_OID");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("IOGR_OID");
 
       poa->activate_object_with_id (id.in (), std::addressof (display_impl));
 
-      CORBA::Object_var server =
-          poa->id_to_reference (id.in ());
+      CORBA::Object_var const server = poa->id_to_reference (id.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

@@ -254,7 +254,7 @@ csdb_generator::init_output (char const *srcfile)
       ACE_ERROR_RETURN ((LM_ERROR,"You must first set $ACE_ROOT\n"),-1);
     }
 
-  time_t now = ACE_OS::time();
+  time_t const now = ACE_OS::time();
   if (ACE_OS::strlen(ace_src_) > 0)
     {
       ACE_OS::sprintf (tempfilename_,

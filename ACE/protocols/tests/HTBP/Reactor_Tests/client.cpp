@@ -129,7 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              && (errno == EWOULDBLOCK || errno == ETIME)
              && retrycount > 0)
         {
-          retrycount--;
+          --retrycount;
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Client: ")
                       ACE_TEXT("waiting for ack, %d tries left\n"),
@@ -146,7 +146,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
              && (errno == EWOULDBLOCK || errno == ETIME)
              && retrycount > 0)
         {
-          retrycount--;
+          --retrycount;
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Client: ")
                       ACE_TEXT("waiting for inbound data, %d tries left\n"),
@@ -169,7 +169,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT("Got: \"%s\"\n"),
                   buffer));
     }
-  ACE::HTBP::Channel *ch = session.outbound();
+  ACE::HTBP::Channel * const ch = session.outbound();
   if (ch == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -195,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          && (errno == EWOULDBLOCK || errno == ETIME)
          && retrycount > 0)
     {
-      retrycount--;
+      --retrycount;
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Client: ")
                   ACE_TEXT("waiting for ack, %d tries left\n"),
