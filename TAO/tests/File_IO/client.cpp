@@ -22,6 +22,12 @@ struct Client_Options
 };
 
 
+struct Client_Context
+{
+  ACE_CString const &ior;
+  Client_Options const &options;
+};
+
 static CORBA::ORB_var orb;
 
 static int
@@ -95,12 +101,13 @@ validate_connection (CORBA::Object_ptr object)
 }
 
 static ACE_THR_FUNC_RETURN
-MTTEST (void *args, Client_Options const &options)
+MTTEST (void *args)
 {
-  ACE_CString &ior = *(ACE_CString*)args;
+  Client_Context const &context = *static_cast<Client_Context const *> (args);
+  Client_Options const &options = context.options;
   try
     {
-      CORBA::Object_var const object = orb->string_to_object (ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (context.ior.c_str ());
 
       validate_connection (object.in ());
 
@@ -175,16 +182,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ior_buffer.alloc ()->free (data);
       ACE_OS::close (input_file);
 
-      if (ACE_Thread_Manager::instance ()->spawn_n (options.thread_count,
-                                                    ACE_THR_FUNC (MTTEST),
-                                                    &ior,
-                                                    THR_NEW_LWP | THR_DETACHED) == -1)
+      Client_Context context {ior, options};
+      ACE_Thread_Manager *const thread_manager = ACE_Thread_Manager::instance ();
+      if (thread_manager->spawn_n (options.thread_count, MTTEST, &context, THR_NEW_LWP | THR_DETACHED) == -1)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%p\n%a"),
                       ACE_TEXT ("thread create failed")));
+          thread_manager->wait ();
+          return -1;
         }
-      ACE_Thread_Manager::instance()->wait();
+      thread_manager->wait ();
     }
   catch (CORBA::Exception const &ex)
     {
