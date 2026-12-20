@@ -30,11 +30,11 @@ private:
   void disconnect ();
 
   /// Number of events of different types pushed to us by EC.
-  //@{
+  /// @{
   size_t a_events_ {};
   size_t b_events_ {};
   size_t c_events_ {};
-  //@}
+  /// @}
 
   /// Cache these pointers for cleanup.
   CORBA::ORB_var orb_;

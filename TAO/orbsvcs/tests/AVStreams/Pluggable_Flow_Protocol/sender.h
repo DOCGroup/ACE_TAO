@@ -1,7 +1,7 @@
 /**
  *  @file sender.h
  *
- *  @brief This application reads data from a file and sends it to s
+ *  @brief This application reads data from a file and sends it to a
  *  receiver.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>

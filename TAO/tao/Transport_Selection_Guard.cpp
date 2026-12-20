@@ -29,7 +29,6 @@ namespace TAO
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
   }
 
-  /// Ctor
   Transport_Selection_Guard::Transport_Selection_Guard (TAO_Transport *t)
     :
 #if TAO_HAS_TRANSPORT_CURRENT == 1
