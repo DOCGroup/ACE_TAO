@@ -82,7 +82,7 @@ namespace ACE_RMCast
           }
           else
           {
-            //cerr << 4 << "message " << sn << " not available" << endl;
+            //cerr << 4 << "message " << *psn << " not available" << endl;
 
             m = Message_ptr (new Message);
             m->add (Profile_ptr (new SN (*psn)));

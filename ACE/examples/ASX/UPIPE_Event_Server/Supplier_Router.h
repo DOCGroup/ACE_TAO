@@ -47,7 +47,8 @@ public:
   Supplier_Router &operator= (Supplier_Router &&) = delete;
 
 protected:
-  // ACE_Task hooks..
+  /// @name ACE_Task hooks
+  /// @{
   int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
@@ -59,6 +60,7 @@ protected:
   /// @{
 
   int info (ACE_TCHAR **info_string, size_t length) const override;
+  /// @}
 };
 
 #endif /* ACE_HAS_THREADS */

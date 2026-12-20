@@ -35,7 +35,6 @@ public:
   int run (int argc, ACE_TCHAR* argv[]);
   // Run the test
 
-  /// The skeleton methods.
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
 

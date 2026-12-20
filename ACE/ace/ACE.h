@@ -492,14 +492,14 @@ namespace ACE
    * @param time_value      ACE_Time_Value to format. This is assumed to be
    *                        an absolute time value.
    * @param date_and_time   Array to hold the timestamp.
-   * @param date_and_timelen Size of @a date_and_time in ACE_TCHARs.
+   * @param time_len        Size of @a date_and_time in ACE_TCHARs.
    *                        Must be greater than or equal to 27.
    * @param return_pointer_to_first_digit  If true, returned pointer value
    *                        is to the first time digit, else to the space
    *                        prior to the first time digit. See Return Values.
    *
-   * @retval 0 if unsuccessful, with errno set. If @a date_and_timelen is less
-   *           than 27 errno will be EINVAL.
+   * @retval 0 if unsuccessful, with errno set. If @a time_len is less than
+   *           27 errno will be EINVAL.
    * @retval If successful, pointer to beginning of the "time" portion of
    *         @a date_and_time.  If @a return_pointer_to_first_digit is false
    *         the pointer is actually to the space before the time, else
@@ -514,14 +514,14 @@ namespace ACE
    * Translate the current time to ISO-8601 timestamp format.
    *
    * @param date_and_time   Array to hold the timestamp.
-   * @param date_and_timelen Size of @a date_and_time in ACE_TCHARs.
+   * @param time_len        Size of @a date_and_time in ACE_TCHARs.
    *                        Must be greater than or equal to 27.
    * @param return_pointer_to_first_digit  If true, returned pointer value
    *                        is to the first time digit, else to the space
    *                        prior to the first time digit. See Return Values.
    *
-   * @retval 0 if unsuccessful, with errno set. If @a date_and_timelen is less
-   *           than 27 errno will be EINVAL.
+   * @retval 0 if unsuccessful, with errno set. If @a time_len is less than
+   *           27 errno will be EINVAL.
    * @retval If successful, pointer to beginning of the "time" portion of
    *         @a date_and_time.  If @a return_pointer_to_first_digit is false
    *         the pointer is actually to the space before the time, else

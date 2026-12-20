@@ -84,7 +84,7 @@ public:
    * reactor.
    */
   virtual int shutdown () override;
-  //@}
+  /// @}
 
   /// Reactor callback.  Notify receiver_ that a dgram corresponding
   /// to \a fd is ready for reading.

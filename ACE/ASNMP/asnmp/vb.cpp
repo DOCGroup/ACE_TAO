@@ -84,7 +84,7 @@ int Vb::valid () const
      return 0;
 }
 
-/// Assign another variable binding, cloning its value.
+/// Assign another variable binding, freeing the target value before cloning the source value.
 Vb &Vb::operator= (Vb const &vb)
 {
    free_vb();    // free up target to begin with

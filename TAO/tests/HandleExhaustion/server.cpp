@@ -139,10 +139,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
 #if !defined (ACE_LACKS_RLIMIT) && defined (RLIMIT_NOFILE)
-    // Give this test a deterministic descriptor limit so it can exhaust
-    // the select reactor capacity regardless of the shell's inherited limit.
-    // Do this before creating the ORB because the reactor reads the limit
-    // during initialization.
+    // We must make sure that our file descriptor limit does not exceed
+    // the size allowed (in the fd set) by the reactor.  If it does, this
+    // test will fail (in a different way than expected) which is a
+    // completely different bug than this test is designed to address
+    // (see Bug #3326).
+    //
+    // We must also make sure that this happens before creating the first
+    // ORB.  Otherwise, the reactor will be created with a maximum size of
+    // the current rlimit for file desriptors (which will later on be
+    // increased).
     rlimit rlim {};
     if (ACE_OS::getrlimit (RLIMIT_NOFILE, &rlim) == 0)
       {

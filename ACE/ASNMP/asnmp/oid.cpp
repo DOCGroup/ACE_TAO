@@ -640,8 +640,9 @@ int Oid::left_comparison( const unsigned long n, Oid const &o) const
 
 }
 
-/// Compare the requested number of rightmost sub-identifiers.
-/// Returns 0 when equal, -1 when this OID is less, and 1 when greater.
+/// Intended to compare the requested number of rightmost sub-identifiers.
+/// @todo Fix the comparison loop. Currently returns -1 if either OID is
+/// shorter than n, and 0 otherwise.
 int Oid::right_comparison( const unsigned long n, Oid const &o) const
 {
    // oid to compare must have at least the same number
