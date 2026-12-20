@@ -38,10 +38,7 @@ call_method (::Test::A_ptr server,
 {
   try
     {
-      CORBA::String_var res = server->method (where,
-                                              arg1,
-                                              arg2,
-                                              arg3);
+      CORBA::String_var const res = server->method (where, arg1, arg2, arg3);
 
       ACE_ERROR ((LM_ERROR,
                   "ERROR: No %C",
@@ -73,10 +70,7 @@ call_method_s (::Test::A_ptr server,
 {
   try
     {
-      CORBA::String_var res = server->method_s (where,
-                                                arg1,
-                                                arg2,
-                                                arg3);
+      CORBA::String_var const res = server->method_s (where, arg1, arg2, arg3);
 
       ACE_ERROR ((LM_ERROR,
                   "ERROR: No %C",
@@ -1351,8 +1345,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ::Test::vtp_init *vtp_factory {};
       ACE_NEW_THROW_EX (vtp_factory,
@@ -1367,11 +1360,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Test::A_var server =
-        Test::A::_narrow (object.in ());
+      Test::A_var const server = Test::A::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

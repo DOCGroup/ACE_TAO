@@ -143,7 +143,7 @@ TAO_UIOP_Profile::parse_string_i (char const *string)
       // No rendezvous point specified
     }
 
-  CORBA::ULong length = cp - start;
+  CORBA::ULong const length = cp - start;
 
   CORBA::String_var rendezvous = CORBA::string_alloc (length);
 

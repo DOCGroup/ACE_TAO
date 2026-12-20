@@ -22,42 +22,38 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     // Initialize the ORB.
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var root_context = CosNaming::NamingContextExt::_narrow(obj.in());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow(obj.in());
 
     // Get the Event Channel using Naming Services
     obj = root_context->resolve_str ("EventService");
     // Downcast the object reference to an EventChannel reference.
-    RtecEventChannelAdmin::EventChannel_var ec =
-      RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
+    RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
     if (CORBA::is_nil(ec.in())) {
       std::cerr << "Could not resolve EchoEventChannel." << std::endl;
       return 1;
     }
 
     // Get a SupplierAdmin object from the EventChannel.
-    RtecEventChannelAdmin::SupplierAdmin_var admin = ec->for_suppliers();
+    RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
-    RtecEventChannelAdmin::ProxyPushConsumer_var consumer =
-                                        admin->obtain_push_consumer ();
+    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();
 
     // Get the RootPOA.
     obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
 
     // Instantiate an EchoEventConsumer_i servant.
-    PortableServer::Servant_var<EchoEventSupplier_i> servant =
-      new EchoEventSupplier_i (orb.in ());
+    PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
-    PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
-    CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
-    RtecEventComm::PushSupplier_var supplier =
-      RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
+    PortableServer::ObjectId_var const oid = poa->activate_object(servant.in());
+    CORBA::Object_var const supplier_obj = poa->id_to_reference(oid.in());
+    RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Publish the events the supplier provides.
     ACE_SupplierQOS_Factory qos;

@@ -10,15 +10,13 @@
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb)), supplier_ (new EventSequenceSupplier_i (orb))
 {
-  CORBA::Object_var naming_obj =
-    orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
 
-  CosNaming::NamingContextExt_var naming_context =
-    CosNaming::NamingContextExt::_narrow (naming_obj.in ());
+  CosNaming::NamingContextExt_var const naming_context = CosNaming::NamingContextExt::_narrow (naming_obj.in ());
 
-  CORBA::Object_var obj = naming_context->resolve_str("NotifyEventChannelFactory");
+  CORBA::Object_var const obj = naming_context->resolve_str("NotifyEventChannelFactory");
 
-  CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
+  CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
   CosNotifyChannelAdmin::ChannelID id {};
@@ -53,9 +51,9 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   mgr->activate ();
 
   PortableServer::ObjectId_var objectId = poa->activate_object(supplier_.get());
-  CORBA::Object_var supplier_obj = poa->id_to_reference(objectId.in());
+  CORBA::Object_var const supplier_obj = poa->id_to_reference(objectId.in());
 
-  CosNotifyComm::SequencePushSupplier_var supplier =
+  CosNotifyComm::SequencePushSupplier_var const supplier =
     CosNotifyComm::SequencePushSupplier::_narrow (supplier_obj.in ());
 
   consumer_proxy_ =
@@ -111,5 +109,5 @@ CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *sub
 
   consumer_proxy_->push_structured_events (events);
 
-  return 1;
+  return true;
 }

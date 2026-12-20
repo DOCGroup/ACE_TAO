@@ -128,7 +128,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
   if (this->accept (this->new_remote_stream, // stream
                     nullptr, // remote address
                     nullptr, // timeout
-                    1, // restart
+                    true, // restart
                     reset_new_handle  // reset new handler
                     ) == -1)
     return -1;
@@ -159,7 +159,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
 
   ACE_OS::puts (ACE_TEXT ("----------------------------------------"));
 
-  time_t t = ACE_OS::time (0L);
+  time_t const t = ACE_OS::time (0L);
   ACE_TCHAR *cs = ACE_OS::ctime (&t);
 
   if (this->new_remote_stream.send (4,

@@ -275,11 +275,9 @@ public:
 
   void post_init (ORBInitInfo_ptr info) override
   {
-    CORBA::Object_var obj =
-      info->resolve_initial_references ("PICurrent");
+    CORBA::Object_var const obj = info->resolve_initial_references ("PICurrent");
 
-    PortableInterceptor::Current_var pi_current =
-      PortableInterceptor::Current::_narrow (obj.in ());
+    PortableInterceptor::Current_var const pi_current = PortableInterceptor::Current::_narrow (obj.in ());
 
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
@@ -296,7 +294,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ORBInitializer_var const orb_initializer (new ORB_Initializer ());
   register_orb_initializer (orb_initializer.in ());
 
-  ORB_var orb (ORB_init (argc, argv));
+  ORB_var const orb (ORB_init (argc, argv));
 
   if (parse_args (argc, argv) != 0)
   {
@@ -311,13 +309,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   InvokeMeImpl* const impl = new InvokeMeImpl (orb.in ());
   ServantBase_var const impl_var (impl);
 
-  PortableServer::ObjectId_var id_act =
-    root_poa->activate_object (impl);
+  PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);
 
   CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
   InvokeMe_var const ref = InvokeMe::_narrow (object.in ());
-  String_var ior (orb->object_to_string (ref.in ()));
+  String_var const ior (orb->object_to_string (ref.in ()));
 
   poa_manager->activate ();
 

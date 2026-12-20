@@ -155,11 +155,9 @@ init_callback (Worker &w)
                         1);
     }
 
-  PortableServer::POA_var root_poa =
-    PortableServer::POA::_narrow (obj.in ());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-  PortableServer::POAManager_var poa_manager =
-    root_poa->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
   // Policies for the childPOA to be created.
   CORBA::PolicyList policies (1);
@@ -174,16 +172,13 @@ init_callback (Worker &w)
   // Create POA as child of RootPOA with the above policies.  This POA
   // will receive request in the same connection in which it sent
   // the request
-  PortableServer::POA_var child_poa =
-    root_poa->create_POA ("childPOA",
-                          poa_manager.in (),
-                          policies);
+  PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);
 
 
   Callback_i *servant = new Callback_i;
   PortableServer::ServantBase_var owner = servant;
 
-  PortableServer::ObjectId_var id = child_poa->activate_object (servant);
+  PortableServer::ObjectId_var const id = child_poa->activate_object (servant);
   obj = child_poa->id_to_reference (id.in ());
   w.callback_ = Test::CallBack::_narrow (obj.in ());
 

@@ -222,7 +222,7 @@ TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
 
   if (op == nullptr)
   {
-    return 0;
+    return false;
   }
 
   // Check endpoints equivalence.
@@ -237,11 +237,11 @@ TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
         }
       else
       {
-        return 0;
+        return false;
       }
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::ULong

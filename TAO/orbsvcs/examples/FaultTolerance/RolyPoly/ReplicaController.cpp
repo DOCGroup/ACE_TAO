@@ -54,13 +54,10 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
 {
   try
   {
-    CORBA::Object_var pic_obj =
-      orb->resolve_initial_references ("PICurrent");
+    CORBA::Object_var const pic_obj = orb->resolve_initial_references ("PICurrent");
 
 
-    PortableInterceptor::Current_var pic =
-      PortableInterceptor::Current::_narrow (
-        pic_obj.in ());
+    PortableInterceptor::Current_var const pic = PortableInterceptor::Current::_narrow (pic_obj.in ());
 
     pic->set_slot (state_slot_id (), state);
   }
@@ -84,8 +81,7 @@ ReplicaController (CORBA::ORB_ptr orb)
 {
   try
   {
-    CORBA::Object_var poa_object =
-      orb_->resolve_initial_references ("RootPOA");
+    CORBA::Object_var const poa_object = orb_->resolve_initial_references ("RootPOA");
 
     root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
   }
@@ -155,7 +151,7 @@ listener ()
 
       RecordId rid (client_id.in (), retention_id);
 
-      CORBA::OctetSeq_var tmp (new CORBA::OctetSeq (reply));
+      CORBA::OctetSeq_var const tmp (new CORBA::OctetSeq (reply));
       log_.insert (rid, tmp);
 
       // Update state.
@@ -165,8 +161,7 @@ listener ()
       {
         PortableServer::POA_var const poa = resolve_poa (adapter_name);
 
-        PortableServer::ServantBase_var servant =
-          poa->id_to_servant (object_id);
+        PortableServer::ServantBase_var const servant = poa->id_to_servant (object_id);
 
         Checkpointable* const target = dynamic_cast<Checkpointable*> (servant.in ());
 
@@ -267,7 +262,7 @@ ReplicaController::send_reply (
   Dynamic::ParameterList_var pl =
     ri->arguments ();
 
-  CORBA::ULong len = pl->length ();
+  CORBA::ULong const len = pl->length ();
 
   for (CORBA::ULong index = 0; index != len ; ++index)
   {
@@ -304,8 +299,8 @@ ReplicaController::send_reply (
   {
     // Extract state update.
 
-    CORBA::OctetSeq_var oid = ri->object_id ();
-    PortableInterceptor::AdapterName_var an = ri->adapter_name ();
+    CORBA::OctetSeq_var const oid = ri->object_id ();
+    PortableInterceptor::AdapterName_var const an = ri->adapter_name ();
 
     CORBA::Any_var state = ri->get_slot (state_slot_id ());
 
@@ -317,11 +312,9 @@ ReplicaController::send_reply (
 
       PortableServer::POA_var const poa = resolve_poa (an.in ());
 
-      PortableServer::ServantBase_var servant =
-        poa->id_to_servant (oid.in ());
+      PortableServer::ServantBase_var const servant = poa->id_to_servant (oid.in ());
 
-      Checkpointable* target =
-        dynamic_cast<Checkpointable*> (servant.in ());
+      Checkpointable* const target = dynamic_cast<Checkpointable*> (servant.in ());
 
       if (target)
       {
@@ -410,8 +403,7 @@ namespace
   FT::FTRequestServiceContext*
   extract_context (PortableInterceptor::ServerRequestInfo_ptr ri)
   {
-    IOP::ServiceContext_var svc =
-      ri->get_request_service_context (IOP::FT_REQUEST);
+    IOP::ServiceContext_var const svc = ri->get_request_service_context (IOP::FT_REQUEST);
 
     TAO_InputCDR cdr (reinterpret_cast<char const *> (svc->context_data.get_buffer ()),
                       svc->context_data.length ());

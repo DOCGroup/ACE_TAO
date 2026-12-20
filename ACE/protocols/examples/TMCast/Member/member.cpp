@@ -54,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         // Sleep some random time around 1 sec.
 
         ACE_UINT64 tmpl = 1000000U;
-        unsigned long t =
-          static_cast<unsigned long> (((tmpl * ACE_OS::rand ()) / RAND_MAX));
+        unsigned long const t = static_cast<unsigned long> (((tmpl * ACE_OS::rand ()) / RAND_MAX));
 
         // ACE_DEBUG ((LM_DEBUG, "sleeping for %u\n", t));
 

@@ -80,7 +80,7 @@ public:
 
   int svc () override
   {
-    while (1)
+    while (true)
       {
         int item {};
 

@@ -179,8 +179,7 @@ Reference_Counted_Event_Handler::handle_close (ACE_HANDLE handle,
 ACE_Event_Handler::Reference_Count
 Reference_Counted_Event_Handler::add_reference ()
 {
-  ACE_Event_Handler::Reference_Count reference_count =
-    this->ACE_Event_Handler::add_reference ();
+  ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::add_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Reference count after add_reference() is %d\n",
@@ -192,8 +191,7 @@ Reference_Counted_Event_Handler::add_reference ()
 ACE_Event_Handler::Reference_Count
 Reference_Counted_Event_Handler::remove_reference ()
 {
-  ACE_Event_Handler::Reference_Count reference_count =
-    this->ACE_Event_Handler::remove_reference ();
+  ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::remove_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Reference count after remove_reference() is %d\n",
@@ -870,7 +868,7 @@ Closed_In_Upcall_Event_Handler::handle_input (ACE_HANDLE)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Closed_In_Upcall_Event_Handler::handle_input()\n")));
 
-  this->events_--;
+  --this->events_;
 
   if (0 != this->reactor ()->remove_handler (this->pipe_.read_handle (),
                                              ACE_Event_Handler::ALL_EVENTS_MASK))
@@ -917,8 +915,7 @@ Closed_In_Upcall_Event_Handler::handle_close (ACE_HANDLE handle,
 ACE_Event_Handler::Reference_Count
 Closed_In_Upcall_Event_Handler::add_reference ()
 {
-  ACE_Event_Handler::Reference_Count reference_count =
-    this->ACE_Event_Handler::add_reference ();
+  ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::add_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Reference count after add_reference() is %d\n"),
@@ -930,8 +927,7 @@ Closed_In_Upcall_Event_Handler::add_reference ()
 ACE_Event_Handler::Reference_Count
 Closed_In_Upcall_Event_Handler::remove_reference ()
 {
-  ACE_Event_Handler::Reference_Count reference_count =
-    this->ACE_Event_Handler::remove_reference ();
+  ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::remove_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Reference count after remove_reference() is %d\n"),

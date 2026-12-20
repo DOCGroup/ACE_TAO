@@ -61,10 +61,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const mgr = poa->the_POAManager ();
       mgr->activate ();
 
-      PortableServer::Servant_var<ATC_Test_i> servant = new ATC_Test_i ();
+      PortableServer::Servant_var<ATC_Test_i> const servant = new ATC_Test_i ();
       PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
       obj = poa->id_to_reference (oid.in ());
-      CORBA::String_var ior = orb->object_to_string (obj.in ());
+      CORBA::String_var const ior = orb->object_to_string (obj.in ());
 
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
       if (output_file == 0)

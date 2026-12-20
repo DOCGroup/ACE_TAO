@@ -25,7 +25,7 @@ LB_server::run ()
   try
     {
       ACE_Time_Value period (0, 10);
-      while (1)
+      while (true)
         {
           this->orb_->perform_work (std::addressof (period));
         }
@@ -45,7 +45,7 @@ LB_server::destroy ()
     {
       this->lm_->delete_object (this->fcid_.in ());
 
-      this->root_poa_->destroy (1, 1);
+      this->root_poa_->destroy (true, true);
 
       this->orb_->destroy ();
     }
@@ -191,8 +191,7 @@ LB_server::create_object_group (char const *loc_1, char const *loc_2)
       property_one.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue msv =
-        PortableGroup::MEMB_INF_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_INF_CTRL;
       property_one.val <<= msv;
 
       factory_infos[0].the_factory = factory_obj1._retn ();

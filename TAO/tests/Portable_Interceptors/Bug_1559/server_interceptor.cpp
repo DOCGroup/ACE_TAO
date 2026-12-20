@@ -74,8 +74,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   }
 
   IOP::ServiceId const id = ::service_id;
-  IOP::ServiceContext_var sc =
-    ri->get_request_service_context (id);
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
   const char *buf =
     reinterpret_cast<const char *> (sc->context_data.get_buffer ());
@@ -94,15 +93,15 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
 
       scc.context_id = ::service_id;
 
-      CORBA::ULong string_len = std::strlen (reply_msg) + 1;
-      CORBA::Octet *buff = CORBA::OctetSeq::allocbuf (string_len);
+      CORBA::ULong const string_len = std::strlen (reply_msg) + 1;
+      CORBA::Octet * const buff = CORBA::OctetSeq::allocbuf (string_len);
 
       ACE_OS::strcpy (reinterpret_cast<char *> (buff), reply_msg);
 
-      scc.context_data.replace (string_len, string_len, buff, 1);
+      scc.context_data.replace (string_len, string_len, buff, true);
 
       // Add this context to the service context list.
-      ri->add_reply_service_context (scc, 0);
+      ri->add_reply_service_context (scc, false);
     }
   else
     {
@@ -133,8 +132,7 @@ Echo_Server_Request_Interceptor::send_reply (
               operation.in ()));
 
   // Check that the reply service context is set as expected.
-  IOP::ServiceContext_var sc =
-    ri->get_reply_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
   const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
@@ -150,8 +148,7 @@ Echo_Server_Request_Interceptor::send_reply (
     }
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var sc2 =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
   const char *buf2 = reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
 
@@ -178,8 +175,7 @@ Echo_Server_Request_Interceptor::send_exception (
               operation.in ()));
 
   // Check that the reply service context is set as expected.
-  IOP::ServiceContext_var sc =
-    ri->get_reply_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
   const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
   ACE_DEBUG ((LM_DEBUG,
@@ -195,8 +191,7 @@ Echo_Server_Request_Interceptor::send_exception (
     }
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var sc2 =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
   const char *buf2 = reinterpret_cast<const char *> (sc2->context_data.get_buffer ());
 
@@ -222,8 +217,7 @@ Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestI
               operation.in ()));
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var sc =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (::service_id);
 
   const char *buf = reinterpret_cast<const char *> (sc->context_data.get_buffer ());
 

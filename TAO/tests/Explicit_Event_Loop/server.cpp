@@ -49,7 +49,7 @@ TimeOfDay
 Time_impl::
 get_gmt ()
 {
-  time_t time_now = ACE_OS::time (nullptr);
+  time_t const time_now = ACE_OS::time (nullptr);
   struct tm *time_p = ACE_OS::gmtime (&time_now);
 
   TimeOfDay tod {};
@@ -75,7 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize orb
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
         {
@@ -83,14 +83,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get reference to Root POA.
-      CORBA::Object_var obj
+      CORBA::Object_var const obj
         = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var poa
+      PortableServer::POA_var const poa
         = PortableServer::POA::_narrow (obj.in ());
 
       // Activate POA manager.
-      PortableServer::POAManager_var mgr
+      PortableServer::POAManager_var const mgr
         = poa->the_POAManager ();
 
       mgr->activate ();
@@ -99,8 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Time_impl time_servant;
 
       // Write its stringified reference to stdout.
-      PortableServer::ObjectId_var id =
-        poa->activate_object (std::addressof (time_servant));
+      PortableServer::ObjectId_var const id = poa->activate_object (std::addressof (time_servant));
 
       CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
@@ -135,8 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Explicit Event Loop.
       while (!done)
         {
-          CORBA::Boolean pending =
-            orb->work_pending ();
+          CORBA::Boolean const pending = orb->work_pending ();
 
           if (pending)
             {

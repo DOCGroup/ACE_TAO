@@ -85,8 +85,7 @@ Driver::init (int argc, ACE_TCHAR **argv)
       // Retrieve a Param_Test object reference
       ACE_OS::strcpy (exception_string,"ORB::string_to_object() failed.");
 
-      CORBA::Object_var temp =
-        this->orb_->string_to_object (opt->param_test_ior ());
+      CORBA::Object_var const temp = this->orb_->string_to_object (opt->param_test_ior ());
 
       if (CORBA::is_nil (temp.in()))
         {

@@ -813,8 +813,7 @@ CORBA::ORB::resolve_service (TAO::MCAST_SERVICEID mcast_service_id)
   // checked.  We only get here if the table didn't contain an initial
   // reference for the requested Service.
 
-  CORBA::String_var default_init_ref =
-        this->orb_core_->orb_params ()->default_init_ref ();
+  CORBA::String_var const default_init_ref = this->orb_core_->orb_params ()->default_init_ref ();
 
   static char const mcast_prefix[] = "mcast://:::";
 

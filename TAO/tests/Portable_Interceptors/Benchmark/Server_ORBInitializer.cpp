@@ -52,7 +52,7 @@ Server_ORBInitializer::post_init (
       }
     }
 
-  PortableInterceptor::ServerRequestInterceptor_var interceptor = tmp;
+  PortableInterceptor::ServerRequestInterceptor_var const interceptor = tmp;
 
   info->add_server_request_interceptor (interceptor.in ());
 }

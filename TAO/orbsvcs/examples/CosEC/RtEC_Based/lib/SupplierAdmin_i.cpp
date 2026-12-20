@@ -35,8 +35,7 @@ TAO_CosEC_SupplierAdmin_i::obtain_push_consumer ()
   std::unique_ptr<TAO_CosEC_ProxyPushConsumer_i>
     auto_proxyconsumer (proxypushconsumer);
 
-  CosEventChannelAdmin::ProxyPushConsumer_ptr proxy_obj =
-    auto_proxyconsumer.get ()->_this ();
+  CosEventChannelAdmin::ProxyPushConsumer_ptr const proxy_obj = auto_proxyconsumer.get ()->_this ();
 
    // give the ownership to the POA.
   auto_proxyconsumer.get ()->_remove_ref ();

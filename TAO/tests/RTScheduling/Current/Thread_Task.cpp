@@ -27,7 +27,7 @@ Thread_Task::activate_task (int thr_count)
 
       this->current_ = RTScheduling::Current::_narrow (current_obj.in ());
 
-      char const * name {};
+      char const * const name {};
       CORBA::Policy_ptr const sched_param {};
       CORBA::Policy_ptr const implicit_sched_param {};
 
@@ -91,7 +91,7 @@ Thread_Task::svc ()
 {
   try
     {
-      char const * name {};
+      char const * const name {};
       CORBA::Policy_ptr const sched_param {};
       CORBA::Policy_ptr const implicit_sched_param {};
 
@@ -100,7 +100,7 @@ Thread_Task::svc ()
                                                 implicit_sched_param);
 
       size_t count {};
-      RTScheduling::Current::IdType_var id = this->current_->id ();
+      RTScheduling::Current::IdType_var const id = this->current_->id ();
       std::memcpy (&count, id->get_buffer (), id->length ());
 
       ACE_DEBUG ((LM_DEBUG,

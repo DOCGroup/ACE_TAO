@@ -23,7 +23,7 @@ Client_Task::svc ()
           Test::Octet_Seq_var seq =
               this->reply_gen_->get_big_reply ();
 
-          CORBA::ULong length = seq->length ();
+          CORBA::ULong const length = seq->length ();
           for(CORBA::ULong i = 0; i < length; ++i)
             {
               if (seq[i] != 'A')

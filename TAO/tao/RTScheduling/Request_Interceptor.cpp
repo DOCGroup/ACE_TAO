@@ -317,7 +317,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   // Scheduler retrieves scheduling parameters
   // from request and populates the out
   // parameters.
-  RTScheduling::Scheduler_var scheduler = new_current->scheduler();
+  RTScheduling::Scheduler_var const scheduler = new_current->scheduler();
   scheduler->receive_request (ri,
                               guid_var.out (),
                               name.out (),

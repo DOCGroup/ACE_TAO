@@ -241,7 +241,7 @@ Writer_Task::svc ()
 
       find_last ();
 
-      current_writers--;
+      --current_writers;
     }
 
   // Stop the timer.

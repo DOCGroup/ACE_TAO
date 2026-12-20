@@ -4,6 +4,7 @@
 /// @author Steve Huston  <shuston@riverace.com>
 
 #include "ace/Arg_Shifter.h"
+#include <iterator>
 #include "test_config.h"
 
 int
@@ -66,7 +67,7 @@ run_main (int, ACE_TCHAR *[])
     "-o",
     "server.ior",
   };
-  int argc3 = sizeof args3 / sizeof args3[0];
+  int argc3 = std::size (args3);
   ACE_Arg_Shifter_T<char> arg_shifter_char (argc3, args3);
   if (15 != arg_shifter_char.cur_arg_strncasecmp ("-ORBDebugLevel"))
     {

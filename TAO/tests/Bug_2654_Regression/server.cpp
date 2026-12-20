@@ -37,14 +37,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -53,8 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Policies for the childPOA to be created.
       CORBA::PolicyList policies (1);
@@ -69,10 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Create POA as child of RootPOA with the above policies.  This POA
       // will receive request in the same connection in which it sent
       // the request
-      PortableServer::POA_var child_poa =
-        root_poa->create_POA ("childPOA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);
 
       // Creation of childPOA is over. Destroy the Policy objects.
       for (CORBA::ULong i = 0;
@@ -93,16 +87,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner (hello_impl);
 
-      PortableServer::ObjectId_var id =
-        child_poa->activate_object (hello_impl);
+      PortableServer::ObjectId_var const id = child_poa->activate_object (hello_impl);
 
       obj = child_poa->id_to_reference (id.in ());
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow (obj.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (obj.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (hello.in ());
+      CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       // Output the IOR to the <ior_output_file>
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");

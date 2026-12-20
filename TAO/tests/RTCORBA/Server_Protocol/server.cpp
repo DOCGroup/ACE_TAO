@@ -98,11 +98,9 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
   TAO_POA_Policy_Set &policies =
     tao_poa.policies ();
 
-  CORBA::Policy_var server_protocol =
-    policies.get_cached_policy (TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
+  CORBA::Policy_var const server_protocol = policies.get_cached_policy (TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
 
-  RTCORBA::ServerProtocolPolicy_var policy =
-    RTCORBA::ServerProtocolPolicy::_narrow (server_protocol.in ());
+  RTCORBA::ServerProtocolPolicy_var const policy = RTCORBA::ServerProtocolPolicy::_narrow (server_protocol.in ());
 
   if (CORBA::is_nil (policy.in ()))
     {
@@ -124,13 +122,12 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
       ACE_DEBUG ((LM_DEBUG,
                   "  Protocol %u: IOP::ProfileId = %u\n",
                   i, protocol_type));
-      RTCORBA::ProtocolProperties_var properties =
-        protocols[i].transport_protocol_properties;
+      RTCORBA::ProtocolProperties_var const properties = protocols[i].transport_protocol_properties;
 
       // Print properties.
       if (protocol_type == IOP::TAG_INTERNET_IOP)
         {
-          RTCORBA::TCPProtocolProperties_var tcp_properties =
+          RTCORBA::TCPProtocolProperties_var const tcp_properties =
             RTCORBA::TCPProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (tcp_properties.in ()))
@@ -153,7 +150,7 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
         }
       else if (protocol_type == TAO_TAG_UIOP_PROFILE)
         {
-          RTCORBA::UnixDomainProtocolProperties_var uiop_properties =
+          RTCORBA::UnixDomainProtocolProperties_var const uiop_properties =
             RTCORBA::UnixDomainProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (uiop_properties.in ()))
@@ -168,7 +165,7 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
         }
       else if (protocol_type == TAO_TAG_SHMEM_PROFILE)
         {
-          RTCORBA::SharedMemoryProtocolProperties_var shmem_properties =
+          RTCORBA::SharedMemoryProtocolProperties_var const shmem_properties =
             RTCORBA::SharedMemoryProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (shmem_properties.in ()))
@@ -193,7 +190,7 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
         }
       else if (protocol_type == TAO_TAG_DIOP_PROFILE)
         {
-          RTCORBA::UserDatagramProtocolProperties_var diop_properties =
+          RTCORBA::UserDatagramProtocolProperties_var const diop_properties =
             RTCORBA::UserDatagramProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (diop_properties.in ()))
@@ -206,7 +203,7 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
         }
       else if (protocol_type == TAO_TAG_SCIOP_PROFILE)
         {
-          RTCORBA::StreamControlProtocolProperties_var sciop_properties =
+          RTCORBA::StreamControlProtocolProperties_var const sciop_properties =
             RTCORBA::StreamControlProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (sciop_properties.in ()))
@@ -237,8 +234,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -248,8 +244,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -258,8 +253,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       object = orb->resolve_initial_references ("RTORB");
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
@@ -306,15 +300,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Test_i server_impl (orb.in ());
 
-      PortableServer::ObjectId_var id =
-        poa->activate_object (std::addressof (server_impl));
+      PortableServer::ObjectId_var const id = poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var server =
-        poa->id_to_reference (id.in ());
+      CORBA::Object_var const server = poa->id_to_reference (id.in ());
 
       // Print Object IOR.
-      CORBA::String_var ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "\nActivated as <%C>\n\n", ior.in ()));
 

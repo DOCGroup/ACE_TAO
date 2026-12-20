@@ -13,7 +13,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
   ACE_TRACE ("testReusingGlobals");
 
   {
-    ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> one (new ACE_Service_Gestalt (10, false));
+    ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> const one (new ACE_Service_Gestalt (10, false));
 
     // The ACE_Service_Gestalt_Test will teardown all!
     one->process_directive (ace_svc_desc_TAO_CORBANAME_Parser);

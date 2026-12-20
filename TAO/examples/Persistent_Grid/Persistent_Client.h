@@ -45,7 +45,7 @@ private:
   CORBA::Short width_ {};
 
   /// Flag for the deletion of memory
-  CORBA::Short remove_;
+  bool remove_ {};
 };
 
 #endif /* PERSISTENT_CLIENT_I_H */

@@ -43,10 +43,9 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   if (synch_with_server_)
   {
-    CORBA::Object_var manager_object =
-      orb_->resolve_initial_references("ORBPolicyManager");
+    CORBA::Object_var const manager_object = orb_->resolve_initial_references("ORBPolicyManager");
 
-    CORBA::PolicyManager_var policy_manager
+    CORBA::PolicyManager_var const policy_manager
       = CORBA::PolicyManager::_narrow(manager_object.in());
 
     if (CORBA::is_nil (policy_manager.in ()))
@@ -70,7 +69,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       policies[0]->destroy ();
     }
 
-  CORBA::Object_var obj
+  CORBA::Object_var const obj
     = orb_->resolve_initial_references("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
@@ -79,7 +78,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var root_poa
+  PortableServer::POA_var const root_poa
     = PortableServer::POA::_narrow(obj.in());
 
   if (CORBA::is_nil (root_poa.in ()))
@@ -88,7 +87,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  PortableServer::POAManager_var poa_manager
+  PortableServer::POAManager_var const poa_manager
     = root_poa->the_POAManager();
 
   // Create the child POA.
@@ -97,9 +96,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-  PortableServer::POA_var child_poa_1 = root_poa->create_POA("ChildPoa_1",
-                                                           poa_manager.in (),
-                                                           policies);
+  PortableServer::POA_var const child_poa_1 = root_poa->create_POA("ChildPoa_1", poa_manager.in (), policies);
 
   if (CORBA::is_nil (child_poa_1.in ()))
     {
@@ -108,9 +105,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var child_poa_2 = root_poa->create_POA("ChildPoa_2",
-                                                           poa_manager.in (),
-                                                           policies);
+  PortableServer::POA_var const child_poa_2 = root_poa->create_POA("ChildPoa_2", poa_manager.in (), policies);
 
   if (CORBA::is_nil (child_poa_2.in ()))
     {
@@ -141,11 +136,11 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   Foo_var const foo2 = this->create_foo(child_poa_2.in(), "foo_not_applied_strategy");
 
-  Callback_var callback1
+  Callback_var const callback1
     = this->create_callback(child_poa_1.in(),
                             "callback_applied_strategy");
 
-  Callback_var callback2
+  Callback_var const callback2
     = this->create_callback(child_poa_2.in(),
                             "callback_not_applied_strategy");
 

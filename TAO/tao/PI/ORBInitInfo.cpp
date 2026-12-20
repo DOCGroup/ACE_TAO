@@ -122,8 +122,7 @@ TAO_ORBInitInfo::codec_factory ()
 
       if (loader != nullptr)
         {
-          CORBA::Object_var cf =
-            loader->create_object (this->orb_core_->orb (), 0, nullptr);
+          CORBA::Object_var const cf = loader->create_object (this->orb_core_->orb (), 0, nullptr);
 
           this->codec_factory_ = IOP::CodecFactory::_narrow (cf.in ());
         }

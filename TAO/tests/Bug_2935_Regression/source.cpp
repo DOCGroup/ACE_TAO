@@ -59,8 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
       if (!parse_args (argc, argv))
@@ -80,8 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (input_file);
 
       // Convert the IOR to an object reference.
-      CORBA::Object_var object =
-        orb->string_to_object (input_ior);
+      CORBA::Object_var const object = orb->string_to_object (input_ior);
 
       // narrow the object reference to a ThreeTier reference
       ThreeTier_var const server = ThreeTier::_narrow (object.in ());

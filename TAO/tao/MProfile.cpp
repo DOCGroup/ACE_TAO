@@ -292,7 +292,7 @@ TAO_MProfile::is_equivalent (TAO_MProfile const *rhs)
           return 1;
         }
 
-  return 0;
+  return false;
 }
 
 CORBA::ULong

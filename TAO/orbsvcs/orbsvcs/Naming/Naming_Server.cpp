@@ -415,7 +415,7 @@ TAO_Naming_Server::init_with_orb (int argc,
                            this->ns_poa_.in (),
                            this->context_size_,
                            0,
-                           0,
+                           false,
                            0,
                            0,
                            this->multicast_,
@@ -427,7 +427,7 @@ TAO_Naming_Server::init_with_orb (int argc,
                            this->ns_poa_.in (),
                            this->context_size_,
                            0,
-                           0,
+                           false,
                            this->persistence_dir_,
                            this->base_address_,
                            this->multicast_,
@@ -819,7 +819,7 @@ TAO_Naming_Server::fini ()
     {
       if (!CORBA::is_nil (this->ns_poa_.in ()))
       {
-        this->ns_poa_->destroy (1, 1);
+        this->ns_poa_->destroy (true, true);
       }
     }
   catch (CORBA::Exception const &)

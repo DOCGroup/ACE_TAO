@@ -17,7 +17,7 @@
 TimeOfDay
 Time_impl::get_gmt ()
 {
-  time_t time_now = ACE_OS::time (nullptr);
+  time_t const time_now = ACE_OS::time (nullptr);
   struct tm *time_p = ACE_OS::gmtime (&time_now);
 
   TimeOfDay tod {};
@@ -40,13 +40,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get reference to Root POA.
-      CORBA::Object_var obj
+      CORBA::Object_var const obj
         = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa
+      PortableServer::POA_var const poa
         = PortableServer::POA::_narrow (obj.in ());
 
       // Activate POA manager
-      PortableServer::POAManager_var mgr
+      PortableServer::POAManager_var const mgr
         = poa->the_POAManager ();
       mgr->activate ();
 
@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Write its stringified reference to stdout
       Time_var const tm = time_servant._this ();
-      CORBA::String_var str = orb->object_to_string (tm.in ());
+      CORBA::String_var const str = orb->object_to_string (tm.in ());
       cout << str.in () << endl;
 
       // Accept requests

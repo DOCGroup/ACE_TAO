@@ -394,7 +394,7 @@ JAWS_Header_Info::reduce_last_header_value ()
 
   if (this->last_header_length_ > 0)
     {
-      this->last_header_length_--;
+      --this->last_header_length_;
       this->header_buf_[this->last_header_length_] = '\0';
     }
 }

@@ -166,7 +166,7 @@ TAO_Repository_i::get_canonical_typecode_i (CORBA::TypeCode_ptr tc)
       this->config ()->expand_path (this->root_key (),
                                     path,
                                     key,
-                                    0);
+                                    false);
 
       // An ExceptionDef is not an IDLType.
       if (kind == CORBA::tk_except)
@@ -227,7 +227,7 @@ TAO_Repository_i::create_string_i (CORBA::ULong bound)
   ACE_Configuration_Section_Key new_key;
   this->config_->open_section (this->strings_key_,
                                name,
-                               1,
+                               true,
                                new_key);
 
   this->config_->set_integer_value (new_key,
@@ -279,7 +279,7 @@ TAO_Repository_i::create_wstring_i (CORBA::ULong bound)
   ACE_Configuration_Section_Key new_key;
   this->config_->open_section (this->wstrings_key_,
                                name,
-                               1,
+                               true,
                                new_key);
 
   this->config_->set_integer_value (new_key,
@@ -334,7 +334,7 @@ TAO_Repository_i::create_sequence_i (CORBA::ULong bound,
   ACE_Configuration_Section_Key new_key;
   this->config_->open_section (this->sequences_key_,
                                name,
-                               1,
+                               true,
                                new_key);
 
   // Set the bound attribute.
@@ -400,7 +400,7 @@ TAO_Repository_i::create_array_i (CORBA::ULong length,
   ACE_Configuration_Section_Key new_key;
   this->config_->open_section (this->arrays_key_,
                                name,
-                               1,
+                               true,
                                new_key);
 
   // Set the length attribute.
