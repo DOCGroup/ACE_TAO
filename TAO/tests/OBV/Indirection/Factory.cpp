@@ -4,7 +4,7 @@
 void
 NodeFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new NodeFactory;
-  CORBA::String_var id = ::demo::value::idl::_tc_Node->id ();
+  CORBA::String_var const id = ::demo::value::idl::_tc_Node->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
@@ -23,7 +23,7 @@ void
 BoxedValueFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new BoxedValueFactory;
   demo::value::idl::boxedValue_var bv (new OBV_demo::value::idl::boxedValue);
-  CORBA::String_var id = bv->_tao_type ()->id ();
+  CORBA::String_var const id = bv->_tao_type ()->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
@@ -42,7 +42,7 @@ void
 BaseValueFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new BaseValueFactory;
   demo::value::idl::BaseValue_var bv (new OBV_demo::value::idl::BaseValue);
-  CORBA::String_var id = bv->_tao_type ()->id ();
+  CORBA::String_var const id = bv->_tao_type ()->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
@@ -61,7 +61,7 @@ void
 TValueFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new TValueFactory;
   demo::value::idl::TValue_var bv (new OBV_demo::value::idl::TValue);
-  CORBA::String_var id = bv->_tao_type ()->id ();
+  CORBA::String_var const id = bv->_tao_type ()->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 
@@ -80,7 +80,7 @@ void
 ConfigValueFactory::register_new_factory (CORBA::ORB& orb) {
   CORBA::ValueFactoryBase_var mf = new ConfigValueFactory;
   demo::value::idl::ConfigValue_var bv (new OBV_demo::value::idl::ConfigValue);
-  CORBA::String_var id = bv->_tao_type ()->id ();
+  CORBA::String_var const id = bv->_tao_type ()->id ();
   orb.register_value_factory (id.in (), mf.in ());
 }
 

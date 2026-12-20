@@ -1136,7 +1136,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Creating dynamic any from any\n"));
-      DynamicAny::DynAny_var dany_base (analyzer.DynAny (myAny_trunc));
+      DynamicAny::DynAny_var const dany_base (analyzer.DynAny (myAny_trunc));
       analyzer.analyze (dany_base.in ());
 
       ACE_DEBUG ((LM_DEBUG, "..%N:%l Testing dynamic any for non-Null\n"));

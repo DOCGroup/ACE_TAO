@@ -379,7 +379,7 @@ Thread::dump_incidents (ostream &strm, const ACE_Time_Value& relstart)
               break;
             }
           nested_queue.pop_back ();
-          level--;
+          --level;
           prev->dump_finish_line (strm, level, relstart);
         }
       if (nested_queue.size() > 1)

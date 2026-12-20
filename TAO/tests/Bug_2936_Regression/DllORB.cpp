@@ -93,8 +93,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
           return -1;
         }
 
-      CORBA::Object_var v_poa =
-        mv_orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const v_poa = mv_orb_->resolve_initial_references ("RootPOA");
 
       mv_rootPOA_ = PortableServer::POA::_narrow (v_poa.in ());
       if (CORBA::is_nil (mv_rootPOA_.in ()))
@@ -131,7 +130,7 @@ DllORB::fini ()
 {
   try
     {
-      mv_poaManager_->deactivate (1, 1);
+      mv_poaManager_->deactivate (true, true);
       mv_poaManager_ = PortableServer::POAManager::_nil ();
 
       // attempt to protect against sporadic BAD_INV_ORDER exceptions
@@ -168,7 +167,7 @@ DllORB::fini ()
       // support.
       // Explicitly clean up singletons created by TAO before
       // unloading this module.
-      TAO_Singleton_Manager *p_tsm = TAO_Singleton_Manager::instance ();
+      TAO_Singleton_Manager * const p_tsm = TAO_Singleton_Manager::instance ();
       int const result = p_tsm->fini ();
       if (result == -1)
         {

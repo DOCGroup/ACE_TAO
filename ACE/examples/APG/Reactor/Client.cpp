@@ -12,7 +12,7 @@
 // Listing 2 code/ch07
 int Client::open (void *p)
 {
-  ACE_Time_Value iter_delay (2);   // Two seconds
+  ACE_Time_Value const iter_delay (2);   // Two seconds
   if (super::open (p) == -1)
   {
     return -1;

@@ -203,7 +203,7 @@ CEC_Pull_Counting_Supplier::try_pull (CORBA::Boolean_out has_event)
   if (this->event_count % 2)
     {
       // No event
-      has_event = 0;
+      has_event = false;
     }
   else
     {

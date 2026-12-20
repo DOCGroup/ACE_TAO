@@ -39,8 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) == -1)
         {
@@ -49,12 +48,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       TAO_CEC_EventChannel_Attributes attributes (poa.in (),
@@ -66,8 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (event_channel.in ());
+      CORBA::String_var const ior = orb->object_to_string (event_channel.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

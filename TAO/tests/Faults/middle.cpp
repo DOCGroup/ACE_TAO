@@ -47,11 +47,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -60,11 +58,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -73,8 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -94,15 +89,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::ServantBase_var owner_transfer(middle_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (middle_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (middle_impl);
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
       Simple_Server_var const middle = Simple_Server::_narrow (object_act.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (middle.in ());
+      CORBA::String_var const ior = orb->object_to_string (middle.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

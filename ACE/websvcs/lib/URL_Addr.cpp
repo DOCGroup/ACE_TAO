@@ -1,4 +1,5 @@
 #include "URL_Addr.h"
+#include <iterator>
 
 #if !defined (__ACE_INLINE__)
 #include "URL_Addr.inl"
@@ -10,36 +11,36 @@
 #include "ace/OS_NS_stdio.h"
 
 static ACE_TCHAR http[] = ACE_TEXT ("http:");
-static size_t http_size = sizeof(http)/sizeof(http[0]) - 1;
+static size_t http_size = std::size (http) - 1;
 static ACE_TCHAR ftp[] = ACE_TEXT ("ftp:");
-static size_t ftp_size = sizeof(ftp)/sizeof(ftp[0]) - 1;
+static size_t ftp_size = std::size (ftp) - 1;
 static ACE_TCHAR mailto[] = ACE_TEXT ("mailto:");
-static size_t mailto_size = sizeof(mailto)/sizeof(mailto[0]) - 1;
+static size_t mailto_size = std::size (mailto) - 1;
 
 static ACE_TCHAR file[] = ACE_TEXT ("file:");
-static size_t file_size = sizeof(file)/sizeof(file[0]) - 1;
+static size_t file_size = std::size (file) - 1;
 static ACE_TCHAR afs[] = ACE_TEXT ("afs:");
-static size_t afs_size = sizeof(afs)/sizeof(afs[0]) - 1;
+static size_t afs_size = std::size (afs) - 1;
 static ACE_TCHAR news[] = ACE_TEXT ("news:");
-static size_t news_size = sizeof(news)/sizeof(news[0]) - 1;
+static size_t news_size = std::size (news) - 1;
 static ACE_TCHAR nntp[] = ACE_TEXT ("nntp:");
-static size_t nntp_size = sizeof(nntp)/sizeof(nntp[0]) - 1;
+static size_t nntp_size = std::size (nntp) - 1;
 static ACE_TCHAR cid[] = ACE_TEXT ("cid:");
-static size_t cid_size = sizeof(cid)/sizeof(cid[0]) - 1;
+static size_t cid_size = std::size (cid) - 1;
 static ACE_TCHAR mid[] = ACE_TEXT ("mid:");
-static size_t mid_size = sizeof(mid)/sizeof(mid[0]) - 1;
+static size_t mid_size = std::size (mid) - 1;
 static ACE_TCHAR wais[] = ACE_TEXT ("wais:");
-static size_t wais_size = sizeof(wais)/sizeof(wais[0]) - 1;
+static size_t wais_size = std::size (wais) - 1;
 static ACE_TCHAR prospero[] = ACE_TEXT ("prospero:");
-static size_t prospero_size = sizeof(prospero)/sizeof(prospero[0]) - 1;
+static size_t prospero_size = std::size (prospero) - 1;
 static ACE_TCHAR telnet[] = ACE_TEXT ("telnet:");
-static size_t telnet_size = sizeof(telnet)/sizeof(telnet[0]) - 1;
+static size_t telnet_size = std::size (telnet) - 1;
 static ACE_TCHAR rlogin[] = ACE_TEXT ("rlogin:");
-static size_t rlogin_size = sizeof(rlogin)/sizeof(rlogin[0]) - 1;
+static size_t rlogin_size = std::size (rlogin) - 1;
 static ACE_TCHAR tn3270[] = ACE_TEXT ("tn3270:");
-static size_t tn3270_size = sizeof(tn3270)/sizeof(tn3270[0]) - 1;
+static size_t tn3270_size = std::size (tn3270) - 1;
 static ACE_TCHAR gopher[] = ACE_TEXT ("gopher:");
-static size_t gopher_size = sizeof(gopher)/sizeof(gopher[0]) - 1;
+static size_t gopher_size = std::size (gopher) - 1;
 
 ACE_URL_Addr::ACE_URL_Addr ()
   : url_ (0)
@@ -118,71 +119,71 @@ ACE_URL_Addr::create_address (const ACE_TCHAR *url)
   return addr;
 }
 
-int
+bool
 ACE_URL_Addr::known_scheme (const ACE_TCHAR *url)
 {
   if (ACE_OS::strncasecmp (http, url, http_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (ftp, url, ftp_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (mailto, url, mailto_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (file, url, file_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (afs, url, afs_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (news, url, news_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (nntp, url, nntp_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (cid, url, cid_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (mid, url, mid_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (wais, url, wais_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (prospero, url, prospero_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (telnet, url, telnet_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (rlogin, url, rlogin_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (tn3270, url, tn3270_size) == 0)
     {
-      return 1;
+      return true;
     }
   else if (ACE_OS::strncasecmp (gopher, url, gopher_size) == 0)
     {
-      return 1;
+      return true;
     }
 
-  return 0;
+  return false;
 }
 
 ACE_URL_Addr_Visitor::~ACE_URL_Addr_Visitor () = default;

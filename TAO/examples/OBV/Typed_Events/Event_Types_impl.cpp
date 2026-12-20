@@ -376,11 +376,11 @@ Event_List_Iterator::next (Event_var &next)
       Event *e = current_->get_event ();
       CORBA::add_ref (e);
       next = e;
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 
@@ -446,7 +446,7 @@ Temperature_Criterion_impl::is_critical (Event *e)
         (t->temperature_ () > this->meltingpoint ()->temperature_ ()) ?
         1 : 0;
     }
-  return 0;
+  return false;
 }
 
 void
@@ -509,7 +509,7 @@ Position_Criterion_impl::is_critical (Event *e)
               (p->z () < this->topright ()->z ())
               ) ? 0 : 1;
     }
-  return 0;
+  return false;
 }
 
 void
@@ -558,7 +558,7 @@ Log_Msg_Criterion_impl::is_critical (Event *e)
     {
       return (lm->urgency () ? 1 : 0);
     }
-  return 0;
+  return false;
 }
 
 void
@@ -636,11 +636,11 @@ Criterion_List_impl::is_critical (Event *e)
         {
           if (c->is_critical (e))
           {
-            return 1;
+            return true;
           }
         }
     }
-  return 0;
+  return false;
 }
 
 Criterion_List_Iterator::Criterion_List_Iterator (Criterion_List *list)

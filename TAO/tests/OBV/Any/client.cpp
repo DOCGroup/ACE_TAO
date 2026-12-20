@@ -139,7 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // STEP 1.
       CORBA::Any_var result = test->get_something (
-          0);
+          false);
 
       if (!(result.inout () >>= dst) || dst->id () != magic)
         {
@@ -151,7 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // STEP 2.
       OBV_AnyTest::VB* dst_vb {};
       result = test->get_something (
-          1);
+          true);
 
       if (!(result.inout () >>= dst_vb) || dst_vb->id () != magic)
         {
@@ -180,7 +180,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // STEP 4. get a VB, but extract to a VA*.
       result = test->get_something (
-          1);
+          true);
 
       if (!(result.inout () >>= CORBA::Any::to_value(target.out())))
         {

@@ -197,11 +197,9 @@ TAO_Notify_Tests_RT_POA_Command::execute_i ()
       LOOKUP_MANAGER->resolve (orb);
 
       // Resolve RTORB
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RTORB");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Resolve parent poa.
       PortableServer::POA_var parent_poa;
@@ -261,11 +259,11 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
   if (lanes_.length () != 0)
     {
       // Create a thread-pool.
-      CORBA::ULong stacksize {};
-      CORBA::Boolean allow_request_buffering {};
-      CORBA::ULong max_buffered_requests {};
-      CORBA::ULong max_request_buffer_size {};
-      CORBA::Boolean allow_borrowing {};
+      CORBA::ULong const stacksize {};
+      CORBA::Boolean const allow_request_buffering {};
+      CORBA::ULong const max_buffered_requests {};
+      CORBA::ULong const max_request_buffer_size {};
+      CORBA::Boolean const allow_borrowing {};
       // CORBA::ULong static_threads = 1;
       // CORBA::ULong dynamic_threads = 0;
 
@@ -284,13 +282,13 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
     }
   else if (thread_pool_static_threads_ > 0)
     {
-      CORBA::ULong stacksize {};
+      CORBA::ULong const stacksize {};
       CORBA::ULong static_threads = this->thread_pool_static_threads_;
-      CORBA::ULong dynamic_threads {};
+      CORBA::ULong const dynamic_threads {};
       RTCORBA::Priority default_priority = this->thread_pool_default_priority_;
-      CORBA::Boolean allow_request_buffering {};
-      CORBA::ULong max_buffered_requests {};
-      CORBA::ULong max_request_buffer_size {};
+      CORBA::Boolean const allow_request_buffering {};
+      CORBA::ULong const max_buffered_requests {};
+      CORBA::ULong const max_request_buffer_size {};
 
        // Create the thread-pool.
       RTCORBA::ThreadpoolId threadpool_id =
@@ -368,8 +366,7 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
   }
 
   // Get the POA Manager.
-  PortableServer::POAManager_var poa_manager =
-    parent_poa->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = parent_poa->the_POAManager ();
 
   parent_poa->create_POA (POA_name_.c_str (),
                           poa_manager.in (),

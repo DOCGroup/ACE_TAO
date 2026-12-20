@@ -24,7 +24,7 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
                       "In the signal handler\n"));
         }
 
-      DISTRIBUTER::instance ()->done (1);
+      DISTRIBUTER::instance ()->done (true);
     }
   return 0;
 }

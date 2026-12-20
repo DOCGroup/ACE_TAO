@@ -32,8 +32,7 @@
     )
   {
     // Print debug
-    CORBA::String_var op =
-      ri->operation ();
+    CORBA::String_var const op = ri->operation ();
 
 
     ACE_DEBUG ((LM_DEBUG,

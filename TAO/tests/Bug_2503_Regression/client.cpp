@@ -12,7 +12,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     ACE_DEBUG ((LM_DEBUG, "Starting client\n"));
-    CORBA::ORB_var orb = initialize_orb_and_poa (argc, argv);
+    CORBA::ORB_var const orb = initialize_orb_and_poa (argc, argv);
 
     parse_args (argc, argv);
 
@@ -96,8 +96,7 @@ void test_remote_calls (CORBA::ORB_ptr orb)
 void test_colocated_calls (CORBA::ORB_ptr orb)
 {
   test_i const servant (orb);
-  CORBA::String_var ior =
-    servant.create_and_activate_server ();
+  CORBA::String_var const ior = servant.create_and_activate_server ();
 
   test_impl (orb, ACE_TEXT_CHAR_TO_TCHAR (ior.in ()), false);
 }

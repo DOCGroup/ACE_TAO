@@ -31,7 +31,7 @@ void Simple_i::callback_object (Callback_ptr cb)
 
 void Simple_i::shutdown ()
 {
-  CORBA::Boolean wait = false;
+  CORBA::Boolean const wait = false;
   orb_->shutdown(wait);
 }
 

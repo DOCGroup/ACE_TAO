@@ -148,7 +148,7 @@ static void run_server (ACE_HANDLE handle)
 
   // hdr bufSize is hardcoded to 8 bytes
   // (4 for a CDR-encoded boolean and 4 for a CDR-encoded ULong)
-  ACE_CDR::ULong hdrBufSize = 8;
+  ACE_CDR::ULong const hdrBufSize = 8;
   // allocate a raw buffer large enough to receive the header and be
   // properly aligned for the CDR decoding.
   ACE_CDR::Char * hdrBuf= new ACE_CDR::Char[hdrBufSize+ACE_CDR::MAX_ALIGNMENT];
@@ -305,7 +305,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   handle_set.set_bit(acceptor_socket.get_handle());
 
   for (;;){
-    ACE_Time_Value timeout(ACE_DEFAULT_TIMEOUT);
+    ACE_Time_Value const timeout(ACE_DEFAULT_TIMEOUT);
     ACE_Handle_Set temp = handle_set;
 
     // wait for connect() call from client. In the original test there

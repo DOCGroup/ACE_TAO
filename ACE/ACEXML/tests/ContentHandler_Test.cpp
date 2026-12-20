@@ -78,7 +78,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   try
   {
     parser.setFeature (ACE_TEXT ("http://xml.org/sax/features/validation"),
-                       0);
+                       false);
     parser.parse (&input);
   }
   catch (ACEXML_SAXException const &ex)

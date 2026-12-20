@@ -102,8 +102,7 @@ public:
     consumer_ = CosEventChannelAdmin::ProxyPushConsumer::_unchecked_narrow(obj.in());
     id_ = poa->activate_object(this);
     obj = poa->id_to_reference(id_.in());
-    CosEventComm::PushSupplier_var supplier =
-      CosEventComm::PushSupplier::_unchecked_narrow(obj.in());
+    CosEventComm::PushSupplier_var const supplier = CosEventComm::PushSupplier::_unchecked_narrow(obj.in());
 
     consumer_->connect_push_supplier (supplier.in ());
     connected_ = true;

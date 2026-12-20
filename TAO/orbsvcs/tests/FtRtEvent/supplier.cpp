@@ -31,7 +31,7 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       {
       case 'i':
         {
-          CORBA::Object_var obj = orb->string_to_object(get_opt.opt_arg ());
+          CORBA::Object_var const obj = orb->string_to_object(get_opt.opt_arg ());
           channel = FtRtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
         }
         break;
@@ -61,7 +61,7 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       name.length (1);
       name[0].id = CORBA::string_dup ("FT_EventService");
 
-      CosNaming::NamingContext_var naming_context =
+      CosNaming::NamingContext_var const naming_context =
         resolve_init<CosNaming::NamingContext> (orb.in (), "NameService");
 
       channel = resolve<FtRtecEventChannelAdmin::EventChannel> (naming_context.in (), name);
@@ -93,7 +93,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var poa =
       resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
-    PortableServer::POAManager_var mgr = poa->the_POAManager ();
+    PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
       mgr->activate ();
 

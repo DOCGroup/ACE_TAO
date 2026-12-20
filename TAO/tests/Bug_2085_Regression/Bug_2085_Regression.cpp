@@ -43,8 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // string_to_object conversion failed due to bad scheme name
       if (!test_string_to_object (orb.in (), "", 7))

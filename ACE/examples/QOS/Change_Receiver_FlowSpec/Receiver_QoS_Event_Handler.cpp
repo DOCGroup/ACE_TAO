@@ -123,7 +123,7 @@ Receiver_QoS_Event_Handler::handle_qos (ACE_HANDLE fd)
   //
   // create a dynamic flow spec on each callback to test QoS retransmits
   //
-  ACE_CString flow_id ("flow_id");
+  ACE_CString const flow_id ("flow_id");
 
   Fill_ACE_QoS flow_spec_list;
   ACE_DEBUG ((LM_DEBUG,

@@ -31,8 +31,10 @@ template <class T>
 class ACE_Active_Map_Manager : public ACE_Map_Manager<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex>
 {
 public:
-  void operator= (const ACE_Active_Map_Manager<T> &) = delete;
-  ACE_Active_Map_Manager (const ACE_Active_Map_Manager<T> &) = delete;
+  ACE_Active_Map_Manager (ACE_Active_Map_Manager const &) = delete;
+  ACE_Active_Map_Manager (ACE_Active_Map_Manager &&) = delete;
+  ACE_Active_Map_Manager &operator= (ACE_Active_Map_Manager const &) = delete;
+  ACE_Active_Map_Manager &operator= (ACE_Active_Map_Manager &&) = delete;
   /// @name Traits
   /// @{
   using key_type = ACE_Active_Map_Manager_Key;

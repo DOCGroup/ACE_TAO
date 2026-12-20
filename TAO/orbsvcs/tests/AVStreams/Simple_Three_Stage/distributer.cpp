@@ -84,7 +84,7 @@ Distributer_Receiver_Callback::handle_destroy ()
       DISTRIBUTER::instance ()->receiver_streamctrl ()->destroy (stop_spec);
 
       // We can close down now.
-      DISTRIBUTER::instance ()->done (1);
+      DISTRIBUTER::instance ()->done (true);
     }
   catch (CORBA::Exception const &ex)
     {
@@ -258,7 +258,7 @@ Distributer::init (int /*argc*/,
   flow_spec [0] = CORBA::string_dup (sender_entry.entry_to_string ());
 
   // Bind/Connect the sender and distributer MMDevices.
-  CORBA::Boolean res =
+  CORBA::Boolean const res =
     sender_streamctrl->bind_devs (sender_mmdevice_.in (),
                                   distributer_receiver_mmdevice.in (),
                                   the_qos.inout (),

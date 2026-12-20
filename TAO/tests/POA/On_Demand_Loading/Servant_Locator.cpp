@@ -30,9 +30,7 @@ ServantLocator_i::preinvoke (PortableServer::ObjectId const &oid,
   // If ObjectID string has a test substring create and return a
   // test_i.
 
-  PortableServer::Servant servant =
-    this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()),
-                                           poa);
+  PortableServer::Servant const servant = this->servant_manager_.obtain_servant (ACE_TEXT_CHAR_TO_TCHAR(s.in ()), poa);
   if (servant != nullptr)
     {
       // Return the servant as the cookie , used as a check when
@@ -58,8 +56,7 @@ ServantLocator_i::postinvoke (PortableServer::ObjectId const &oid,
 {
   // Check the passed servant with the cookie.
 
-  PortableServer::Servant my_servant =
-    reinterpret_cast<PortableServer::Servant> (cookie);
+  PortableServer::Servant const my_servant = reinterpret_cast<PortableServer::Servant> (cookie);
 
   ACE_ASSERT (servant == my_servant);
 

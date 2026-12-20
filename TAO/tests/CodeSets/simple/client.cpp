@@ -74,7 +74,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Init the orb
-      CORBA::ORB_var orb= CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb= CORBA::ORB_init (argc, argv);
 
       // Get IOR from command line (or file)
       if (parse_args (argc, argv) != 0)
@@ -83,8 +83,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // The first arg should be the IOR
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
       // Get the server
       simple_var const server = simple::_narrow (object.in ());
@@ -97,10 +96,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Any_var outarg;
 
       // Invoke the call.
-      CORBA::String_var reply =
-        server->op1 (bare_string,
-                     inarg,
-                     outarg.out ());
+      CORBA::String_var const reply = server->op1 (bare_string, inarg, outarg.out ());
 
       char const *any_reply {};
       outarg >>= any_reply;

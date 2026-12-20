@@ -95,9 +95,9 @@ ServantManager_i::parse_string (ACE_TCHAR const *s)
   // string is parsed to obtain the dll name and the function name
   // which will create trhe servant and return it to us.
 
-  ACE_TString str (s);
+  ACE_TString const str (s);
 
-  ACE_TString::size_type index = str.find (':');
+  ACE_TString::size_type const index = str.find (':');
   // On error, npos is returned.
   if (index == ACE_CString::npos)
     ACE_ERROR ((LM_ERROR,

@@ -119,8 +119,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     new TemperatureQueryHandler ();
   // Listing 2
 
-  ACE_Time_Value initialDelay (3);
-  ACE_Time_Value intervalOne (5);
+  ACE_Time_Value const initialDelay (3);
+  ACE_Time_Value const intervalOne (5);
   // Listing 3 code/ch07
   TemperatureSensor *sensorOne =
     new TemperatureSensor ("Kitchen");
@@ -131,7 +131,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                                             intervalOne);
   // Listing 3
 
-  ACE_Time_Value intervalTwo (4);
+  ACE_Time_Value const intervalTwo (4);
   // Listing 4 code/ch07
   TemperatureSensor *sensorTwo =
     new TemperatureSensor ("Foyer");

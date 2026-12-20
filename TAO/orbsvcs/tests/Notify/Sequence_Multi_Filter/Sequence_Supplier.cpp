@@ -197,9 +197,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (status == 0)
     {
       CosNotifyChannelAdmin::EventChannel_var ec =
-        client.create_event_channel ("MyEventChannel", 0);
+        client.create_event_channel ("MyEventChannel", false);
 
-      CORBA::ORB_ptr orb = client.orb ();
+      CORBA::ORB_ptr const orb = client.orb ();
 
       sig_impl.reset( new sig_i(orb));
       sig_var sig = sig_impl->_this ();

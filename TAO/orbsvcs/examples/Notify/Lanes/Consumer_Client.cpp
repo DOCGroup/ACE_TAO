@@ -56,8 +56,7 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
   ACE_DEBUG ((LM_DEBUG, "(%P, %t)Initializing Consumer Client with lane priority = %d, event type = (%s)\n"
               , this->lane_priority_, this->event_type_.c_str ()));
 
-  PortableServer::POAManager_var poa_manager =
-    this->orb_objects_.root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->orb_objects_.root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 
@@ -65,7 +64,7 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
   CosNotifyChannelAdmin::EventChannelFactory_var const ecf = this->orb_objects_.notify_factory ();
 
   // Find the EventChannel created by the supplier.
-  CosNotifyChannelAdmin::ChannelIDSeq_var channel_seq = ecf->get_all_channels ();
+  CosNotifyChannelAdmin::ChannelIDSeq_var const channel_seq = ecf->get_all_channels ();
 
   CosNotifyChannelAdmin::EventChannel_var ec {};
 
@@ -105,7 +104,7 @@ TAO_Notify_Lanes_Consumer_Client::create_rt_poa ()
   CORBA::Policy_var priority_model_policy {};
   CORBA::Policy_var lanes_policy {};
 
-  CORBA::Policy_var activation_policy =
+  CORBA::Policy_var const activation_policy =
     this->orb_objects_.root_poa_->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
   // Create a priority model policy.
@@ -121,14 +120,14 @@ TAO_Notify_Lanes_Consumer_Client::create_rt_poa ()
   lanes[0].dynamic_threads = 0;
 
   // Create a thread-pool.
-  CORBA::ULong stacksize {};
-  CORBA::Boolean allow_request_buffering {};
-  CORBA::ULong max_buffered_requests {};
-  CORBA::ULong max_request_buffer_size {};
-  CORBA::Boolean allow_borrowing {};
+  CORBA::ULong const stacksize {};
+  CORBA::Boolean const allow_request_buffering {};
+  CORBA::ULong const max_buffered_requests {};
+  CORBA::ULong const max_request_buffer_size {};
+  CORBA::Boolean const allow_borrowing {};
 
   // Create the thread-pool.
-  RTCORBA::ThreadpoolId threadpool_id =
+  RTCORBA::ThreadpoolId const threadpool_id =
     this->orb_objects_.rt_orb_->create_threadpool_with_lanes (stacksize,
                                                               lanes,
                                                               allow_borrowing,
@@ -147,8 +146,7 @@ TAO_Notify_Lanes_Consumer_Client::create_rt_poa ()
   poa_policy_list[1] = activation_policy;
   poa_policy_list[2] = lanes_policy;
 
-  PortableServer::POAManager_var poa_manager =
-    this->orb_objects_.root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->orb_objects_.root_poa_->the_POAManager ();
 
   rt_poa = this->orb_objects_.root_poa_->create_POA ("RT POA!",
                                                      poa_manager.in (),

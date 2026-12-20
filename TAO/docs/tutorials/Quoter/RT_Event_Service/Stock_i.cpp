@@ -37,7 +37,7 @@ public:
 Quoter_Stock_i::Quoter_Stock_i (const char *symbol,
                                 const char *full_name,
                                 CORBA::Double price)
-  : supplier_personality_ (*new MyTieStock (this, 0))
+  : supplier_personality_ (*new MyTieStock (this, false))
 {
   this->data_.symbol = symbol;
   this->data_.full_name = full_name;

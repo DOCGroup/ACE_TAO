@@ -44,7 +44,7 @@ TAO_Notify_ORB_Objects::notify_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup ("NotifyEventChannelFactory");
 
-  CORBA::Object_var object = this->naming_->resolve (name);
+  CORBA::Object_var const object = this->naming_->resolve (name);
 
   ecf = CosNotifyChannelAdmin::EventChannelFactory::_narrow (object.in());
 

@@ -22,7 +22,7 @@ public:
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
   try {
-    CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Get reference to Root POA
     CORBA::Object_var obj
@@ -69,7 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
     CORBA::String_var iors = orb->object_to_string(ref.in());
 
     CORBA::Object_var tobj = orb->resolve_initial_references("IORTable");
-    IORTable::Table_var table = IORTable::Table::_narrow(tobj.in());
+    IORTable::Table_var const table = IORTable::Table::_narrow(tobj.in());
     table->bind("Adder", iors.in ());
 
       orb->run ();

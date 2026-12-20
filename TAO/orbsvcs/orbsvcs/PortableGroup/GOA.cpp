@@ -111,9 +111,7 @@ TAO_GOA::create_POA (char const *adapter_name,
                         PortableServer::POAManager_ptr poa_manager,
                         CORBA::PolicyList const &policies)
 {
-  PortableServer::POA_ptr poa = this->TAO_Regular_POA::create_POA (adapter_name,
-                                                           poa_manager,
-                                                           policies);
+  PortableServer::POA_ptr const poa = this->TAO_Regular_POA::create_POA (adapter_name, poa_manager, policies);
   return poa;
 }
 
@@ -121,8 +119,7 @@ PortableServer::POA_ptr
 TAO_GOA::find_POA (char const *adapter_name,
                       CORBA::Boolean activate_it)
 {
-  PortableServer::POA_ptr poa = this->TAO_Regular_POA::find_POA (adapter_name,
-                                                         activate_it);
+  PortableServer::POA_ptr const poa = this->TAO_Regular_POA::find_POA (adapter_name, activate_it);
   return poa;
 }
 
@@ -139,8 +136,7 @@ TAO_GOA::destroy (CORBA::Boolean etherealize_objects,
 PortableServer::ThreadPolicy_ptr
 TAO_GOA::create_thread_policy (PortableServer::ThreadPolicyValue value)
 {
-  PortableServer::ThreadPolicy_ptr policy =
-    this->TAO_Regular_POA::create_thread_policy (value);
+  PortableServer::ThreadPolicy_ptr const policy = this->TAO_Regular_POA::create_thread_policy (value);
   return policy;
 }
 
@@ -149,24 +145,21 @@ TAO_GOA::create_thread_policy (PortableServer::ThreadPolicyValue value)
 PortableServer::LifespanPolicy_ptr
 TAO_GOA::create_lifespan_policy (PortableServer::LifespanPolicyValue value)
 {
-  PortableServer::LifespanPolicy_ptr policy =
-    this->TAO_Regular_POA::create_lifespan_policy (value);
+  PortableServer::LifespanPolicy_ptr const policy = this->TAO_Regular_POA::create_lifespan_policy (value);
   return policy;
 }
 
 PortableServer::IdUniquenessPolicy_ptr
 TAO_GOA::create_id_uniqueness_policy (PortableServer::IdUniquenessPolicyValue value)
 {
-  PortableServer::IdUniquenessPolicy_ptr policy =
-    this->TAO_Regular_POA::create_id_uniqueness_policy (value);
+  PortableServer::IdUniquenessPolicy_ptr const policy = this->TAO_Regular_POA::create_id_uniqueness_policy (value);
   return policy;
 }
 
 PortableServer::IdAssignmentPolicy_ptr
 TAO_GOA::create_id_assignment_policy (PortableServer::IdAssignmentPolicyValue value)
 {
-  PortableServer::IdAssignmentPolicy_ptr policy =
-    this->TAO_Regular_POA::create_id_assignment_policy (value);
+  PortableServer::IdAssignmentPolicy_ptr const policy = this->TAO_Regular_POA::create_id_assignment_policy (value);
   return policy;
 }
 
@@ -175,7 +168,7 @@ TAO_GOA::create_id_assignment_policy (PortableServer::IdAssignmentPolicyValue va
 PortableServer::ImplicitActivationPolicy_ptr
 TAO_GOA::create_implicit_activation_policy (PortableServer::ImplicitActivationPolicyValue value)
 {
-  PortableServer::ImplicitActivationPolicy_ptr policy =
+  PortableServer::ImplicitActivationPolicy_ptr const policy =
     this->TAO_Regular_POA::create_implicit_activation_policy (value);
   return policy;
 }
@@ -183,7 +176,7 @@ TAO_GOA::create_implicit_activation_policy (PortableServer::ImplicitActivationPo
 PortableServer::ServantRetentionPolicy_ptr
 TAO_GOA::create_servant_retention_policy (PortableServer::ServantRetentionPolicyValue value)
 {
-  PortableServer::ServantRetentionPolicy_ptr policy =
+  PortableServer::ServantRetentionPolicy_ptr const policy =
     this->TAO_Regular_POA::create_servant_retention_policy (value);
   return policy;
 }
@@ -191,7 +184,7 @@ TAO_GOA::create_servant_retention_policy (PortableServer::ServantRetentionPolicy
 PortableServer::RequestProcessingPolicy_ptr
 TAO_GOA::create_request_processing_policy (PortableServer::RequestProcessingPolicyValue value)
 {
-  PortableServer::RequestProcessingPolicy_ptr policy =
+  PortableServer::RequestProcessingPolicy_ptr const policy =
     this->TAO_Regular_POA::create_request_processing_policy (value);
   return policy;
 }
@@ -208,24 +201,21 @@ TAO_GOA::the_name ()
 PortableServer::POA_ptr
 TAO_GOA::the_parent ()
 {
-  PortableServer::POA_ptr parent =
-    this->TAO_Regular_POA::the_parent ();
+  PortableServer::POA_ptr const parent = this->TAO_Regular_POA::the_parent ();
   return parent;
 }
 
 PortableServer::POAList *
 TAO_GOA::the_children ()
 {
-  PortableServer::POAList *children =
-    this->TAO_Regular_POA::the_children ();
+  PortableServer::POAList * const children = this->TAO_Regular_POA::the_children ();
   return children;
 }
 
 PortableServer::POAManager_ptr
 TAO_GOA::the_POAManager ()
 {
-  PortableServer::POAManager_ptr poa_manager =
-    this->TAO_Regular_POA::the_POAManager ();
+  PortableServer::POAManager_ptr const poa_manager = this->TAO_Regular_POA::the_POAManager ();
   return poa_manager;
 }
 
@@ -234,8 +224,7 @@ TAO_GOA::the_POAManager ()
 PortableServer::AdapterActivator_ptr
 TAO_GOA::the_activator ()
 {
-  PortableServer::AdapterActivator_ptr activator =
-    this->TAO_Regular_POA::the_activator ();
+  PortableServer::AdapterActivator_ptr const activator = this->TAO_Regular_POA::the_activator ();
   return activator;
 }
 
@@ -248,8 +237,7 @@ TAO_GOA::the_activator (PortableServer::AdapterActivator_ptr adapter_activator)
 PortableServer::ServantManager_ptr
 TAO_GOA::get_servant_manager ()
 {
-  PortableServer::ServantManager_ptr servant_manager =
-    this->TAO_Regular_POA::get_servant_manager ();
+  PortableServer::ServantManager_ptr const servant_manager = this->TAO_Regular_POA::get_servant_manager ();
   return servant_manager;
 }
 
@@ -262,8 +250,7 @@ TAO_GOA::set_servant_manager (PortableServer::ServantManager_ptr imgr)
 PortableServer::Servant
 TAO_GOA::get_servant ()
 {
-  PortableServer::Servant servant =
-    this->TAO_Regular_POA::get_servant ();
+  PortableServer::Servant const servant = this->TAO_Regular_POA::get_servant ();
   return servant;
 }
 
@@ -278,8 +265,7 @@ TAO_GOA::set_servant (PortableServer::Servant servant)
 PortableServer::ObjectId *
 TAO_GOA::activate_object (PortableServer::Servant p_servant)
 {
-  PortableServer::ObjectId *object_id =
-    this->TAO_Regular_POA::activate_object (p_servant);
+  PortableServer::ObjectId * const object_id = this->TAO_Regular_POA::activate_object (p_servant);
   return object_id;
 }
 
@@ -299,8 +285,7 @@ TAO_GOA::deactivate_object (PortableServer::ObjectId const &oid)
 CORBA::Object_ptr
 TAO_GOA::create_reference (char const *intf)
 {
-  CORBA::Object_ptr obj =
-    this->TAO_Regular_POA::create_reference (intf);
+  CORBA::Object_ptr const obj = this->TAO_Regular_POA::create_reference (intf);
   return obj;
 }
 
@@ -308,57 +293,49 @@ CORBA::Object_ptr
 TAO_GOA::create_reference_with_id (PortableServer::ObjectId const &oid,
                                    char const *intf)
 {
-  CORBA::Object_ptr obj =
-    this->TAO_Regular_POA::create_reference_with_id (oid,
-                                             intf);
+  CORBA::Object_ptr const obj = this->TAO_Regular_POA::create_reference_with_id (oid, intf);
   return obj;
 }
 
 PortableServer::ObjectId *
 TAO_GOA::servant_to_id (PortableServer::Servant p_servant)
 {
-  PortableServer::ObjectId *object_id =
-    this->TAO_Regular_POA::servant_to_id (p_servant);
+  PortableServer::ObjectId * const object_id = this->TAO_Regular_POA::servant_to_id (p_servant);
   return object_id;
 }
 
 CORBA::Object_ptr
 TAO_GOA::servant_to_reference (PortableServer::Servant p_servant)
 {
-  CORBA::Object_ptr obj =
-    this->TAO_Regular_POA::servant_to_reference (p_servant);
+  CORBA::Object_ptr const obj = this->TAO_Regular_POA::servant_to_reference (p_servant);
   return obj;
 }
 
 PortableServer::Servant
 TAO_GOA::reference_to_servant (CORBA::Object_ptr reference)
 {
-  PortableServer::Servant servant =
-    this->TAO_Regular_POA::reference_to_servant (reference);
+  PortableServer::Servant const servant = this->TAO_Regular_POA::reference_to_servant (reference);
   return servant;
 }
 
 PortableServer::ObjectId *
 TAO_GOA::reference_to_id (CORBA::Object_ptr reference)
 {
-  PortableServer::ObjectId *object_id =
-    this->TAO_Regular_POA::reference_to_id (reference);
+  PortableServer::ObjectId * const object_id = this->TAO_Regular_POA::reference_to_id (reference);
   return object_id;
 }
 
 PortableServer::Servant
 TAO_GOA::id_to_servant (PortableServer::ObjectId const &oid)
 {
-  PortableServer::Servant servant =
-    this->TAO_Regular_POA::id_to_servant (oid);
+  PortableServer::Servant const servant = this->TAO_Regular_POA::id_to_servant (oid);
   return servant;
 }
 
 CORBA::Object_ptr
 TAO_GOA::id_to_reference (PortableServer::ObjectId const &oid)
 {
-  CORBA::Object_ptr obj =
-    this->TAO_Regular_POA::id_to_reference (oid);
+  CORBA::Object_ptr const obj = this->TAO_Regular_POA::id_to_reference (oid);
   return obj;
 }
 
@@ -410,8 +387,7 @@ TAO_GOA::find_group_component_in_profile (TAO_Profile const *profile, PortableGr
   }
 
   // Found it.
-  CORBA::Octet const *buf =
-    tagged_component.component_data.get_buffer ();
+  CORBA::Octet const * const buf = tagged_component.component_data.get_buffer ();
 
   TAO_InputCDR in_cdr (reinterpret_cast <char const *> (buf),
                        tagged_component.component_data.length ());

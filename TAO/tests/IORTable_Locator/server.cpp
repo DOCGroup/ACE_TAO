@@ -52,11 +52,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -73,8 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (test_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -90,14 +87,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (task,
                       Task (orb.in ()),
                       1);
-      IORTable::Locator_var iorloc_transfer (task);
+      IORTable::Locator_var const iorloc_transfer (task);
 
       // Resolve the IORTable and set the locator
       CORBA::Object_var iorTableObj =
         orb->resolve_initial_references("IORTable");
 
-      IORTable::Table_var local_ior_table =
-        IORTable::Table::_narrow (iorTableObj.in ());
+      IORTable::Table_var const local_ior_table = IORTable::Table::_narrow (iorTableObj.in ());
 
       local_ior_table->set_locator (task);
 

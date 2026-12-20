@@ -55,8 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -64,32 +63,27 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Primary server
-      CORBA::Object_var object_primary =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object_primary = orb->string_to_object (ior);
 
       //Secondary server
-      CORBA::Object_var object_secondary =
-        orb->string_to_object (name);
+      CORBA::Object_var const object_secondary = orb->string_to_object (name);
 
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_var IORM =
         orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, 0);
 
-      TAO_IOP::TAO_IOR_Manipulation_var iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
 
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
       iors.length (2);
       iors [0] = object_primary;
       iors [1] = object_secondary;
 
-      CORBA::Object_var merged = iorm->merge_iors (iors);
+      CORBA::Object_var const merged = iorm->merge_iors (iors);
 
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       CORBA::Any timeout_as_any;
       timeout_as_any <<= timeout_period;
@@ -123,8 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::ULongLong freq =
-        run_test (server.in ());
+      CORBA::ULongLong const freq = run_test (server.in ());
 
       if (freq != 919263)
         {
