@@ -50,16 +50,14 @@ public:
   {
     try
       {
-        Message_init *mi = new Message_init ();
+        Message_init * const mi = new Message_init ();
         CORBA::ValueFactoryBase_var safe (mi);
 
         while (true)
           {
-            CORBA::ValueFactoryBase_var tmp1 =
-              this->orb_->register_value_factory (mi->tao_repository_id (), mi);
+            CORBA::ValueFactoryBase_var const tmp1 = this->orb_->register_value_factory (mi->tao_repository_id (), mi);
 
-            CORBA::ValueFactoryBase_var tmp2 =
-              this->orb_->lookup_value_factory (mi->tao_repository_id ());
+            CORBA::ValueFactoryBase_var const tmp2 = this->orb_->lookup_value_factory (mi->tao_repository_id ());
 
             this->orb_->unregister_value_factory (mi->tao_repository_id ());
           }
@@ -87,7 +85,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ORB_Task orb_runner (orb.in ());
       if (orb_runner.activate (THR_NEW_LWP | THR_JOINABLE, 1) == -1)

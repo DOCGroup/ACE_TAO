@@ -77,19 +77,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Oneway_Receiver_var oneway_receiver =
-        Test::Oneway_Receiver::_narrow (tmp.in ());
+      Test::Oneway_Receiver_var const oneway_receiver = Test::Oneway_Receiver::_narrow (tmp.in ());
 
       if (CORBA::is_nil (oneway_receiver.in ()))
         {
@@ -160,11 +157,9 @@ set_sync_scope_policy (Messaging::SyncScope sync_scope)
   ACE_TCHAR **argv {};
   CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var object =
-    orb->resolve_initial_references ("PolicyCurrent");
+  CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
-  CORBA::PolicyCurrent_var policy_current =
-    CORBA::PolicyCurrent::_narrow (object.in ());
+  CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
   if (CORBA::is_nil (policy_current.in ()))
     {
@@ -364,8 +359,7 @@ run_test_sync_none (Test::Oneway_Receiver_ptr oneway_receiver)
 void
 run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
 {
-  Test::Shutdown_Helper_var shutdown_helper =
-    oneway_receiver->get_shutdown_helper ();
+  Test::Shutdown_Helper_var const shutdown_helper = oneway_receiver->get_shutdown_helper ();
 
   int undetected = 0;
   int had_transient = 0;

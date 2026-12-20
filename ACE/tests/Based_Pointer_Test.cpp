@@ -141,7 +141,7 @@ mmap_map_test()
       {
         // The 'options' are only here to quiet MSVC 6. It can be removed
         // when MSVC 6 support is removed.
-        MMAP_Allocator::MEMORY_POOL_OPTIONS *options {};
+        MMAP_Allocator::MEMORY_POOL_OPTIONS * const options {};
         ACE_NEW_RETURN
           (alloc,
            MMAP_Allocator (ACE_TEXT ("foo"), ACE_TEXT ("foo"), options),
@@ -207,7 +207,7 @@ mmap_persistent_map_test()
 
     // The 'options' are only here to quiet MSVC 6. It can be removed
     // when MSVC 6 support is removed.
-    MMAP_Allocator::MEMORY_POOL_OPTIONS *options {};
+    MMAP_Allocator::MEMORY_POOL_OPTIONS * const options {};
     ACE_OS::unlink("foo");
       {
         ACE_NEW_RETURN

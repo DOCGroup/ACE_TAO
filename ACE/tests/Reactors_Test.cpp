@@ -155,7 +155,7 @@ Test_Task::handle_input (ACE_HANDLE)
 
   if (this->handled_ == ACE_MAX_ITERATIONS)
     {
-      done_count--;
+      --done_count;
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) handle_input, handled_ = %d, done_count = %d\n"),
                   this->handled_,

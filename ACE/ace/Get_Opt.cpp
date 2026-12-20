@@ -592,7 +592,7 @@ ACE_Get_Opt::long_option (ACE_TCHAR const *name,
     return -1;
 
   // Add to array
-  size_t size = this->long_opts_.size ();
+  size_t const size = this->long_opts_.size ();
   if (this->long_opts_.size (size + 1) != 0
       || this->long_opts_.set (option, size) != 0)
     {

@@ -237,8 +237,7 @@ TAO::PG_Object_Group::add_member (PortableGroup::Location const & the_location,
   // since IIOP V1.0 does not support tagged components
   TAO_MProfile const & member_profiles =
     member->_stubobj ()->base_profiles ();
-  CORBA::ULong member_profile_count =
-    member_profiles.profile_count ();
+  CORBA::ULong const member_profile_count = member_profiles.profile_count ();
   if (member_profile_count > 0)
     {
       TAO_GIOP_Message_Version const & version =
@@ -352,9 +351,9 @@ TAO::PG_Object_Group::set_primary_member (
            ++it)
         {
           cleared = (*it).int_id_->is_primary_;
-          (*it).int_id_->is_primary_ = 0;
+          (*it).int_id_->is_primary_ = false;
         }
-      info->is_primary_ = 1;
+      info->is_primary_ = true;
 
       int set_ok =
         this->manipulator_.set_primary (prop,

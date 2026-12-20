@@ -65,7 +65,7 @@ public:
   static ACE_URL_Addr* create_address (const ACE_TCHAR *url);
 
   /// Returns 1 if the URL scheme is recognized, 0 otherwise.
-  static int known_scheme (const ACE_TCHAR *url);
+  static bool known_scheme (const ACE_TCHAR *url);
 
   /// Hash function
   u_long hash () const override;

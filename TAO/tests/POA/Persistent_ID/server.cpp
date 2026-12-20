@@ -52,17 +52,13 @@ test_i::test_i (CORBA::ORB_ptr orb,
 void
 test_i::method ()
 {
-  CORBA::Object_var obj =
-    this->orb_->resolve_initial_references ("POACurrent");
+  CORBA::Object_var const obj = this->orb_->resolve_initial_references ("POACurrent");
 
-  PortableServer::Current_var current =
-    PortableServer::Current::_narrow (obj.in ());
+  PortableServer::Current_var const current = PortableServer::Current::_narrow (obj.in ());
 
-  PortableServer::POA_var poa =
-    current->get_POA ();
+  PortableServer::POA_var const poa = current->get_POA ();
 
-  CORBA::String_var poa_name =
-    poa->the_name ();
+  CORBA::String_var const poa_name = poa->the_name ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Method invoked on servant in POA = %C\n",
@@ -95,8 +91,7 @@ test_i::create_POA ()
   policies[1] =
     this->poa_->create_lifespan_policy (PortableServer::PERSISTENT);
 
-  PortableServer::POAManager_var poa_manager =
-    this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
 
   ACE_CString const name = "childPOA";
   this->child_poa_ =
@@ -139,7 +134,7 @@ test_i::create_POA ()
 void
 test_i::destroy_POA ()
 {
-  this->child_poa_->destroy (1, 0);
+  this->child_poa_->destroy (true, false);
 }
 
 const ACE_TCHAR *ior_file = ACE_TEXT ("ior");
@@ -205,8 +200,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int const result = parse_args (argc, argv);
       if (result != 0)
@@ -214,27 +208,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       test_i servant (orb.in (),
                       root_poa.in ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
       test_var const test = test::_narrow (object.in ());
 
-      CORBA::String_var ior =
-        orb->object_to_string (test.in ());
+      CORBA::String_var const ior = orb->object_to_string (test.in ());
 
       int const write_result = write_ior_to_file (ior.in ());
       if (write_result != 0)

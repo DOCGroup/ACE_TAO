@@ -101,8 +101,7 @@ test_compression (CORBA::ULong nelements,
       mytest[j] = 'a';
     }
 
-  Compression::Compressor_var compressor = cm->get_compressor (
-    ::Compression::COMPRESSORID_BZIP2, 6);
+  Compression::Compressor_var const compressor = cm->get_compressor (::Compression::COMPRESSORID_BZIP2, 6);
 
   CORBA::OctetSeq myout;
   myout.length (static_cast<CORBA::ULong> (mytest.length() * 1.1));
@@ -134,13 +133,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int retval {};
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var compression_manager =
-        orb->resolve_initial_references ("CompressionManager");
+      CORBA::Object_var const compression_manager = orb->resolve_initial_references ("CompressionManager");
 
-      Compression::CompressionManager_var manager =
+      Compression::CompressionManager_var const manager =
         Compression::CompressionManager::_narrow (compression_manager.in ());
 
       if (CORBA::is_nil (manager.in ()))
@@ -154,7 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_NEW_RETURN (compressor_factory, TAO::Bzip2_CompressorFactory (), 1);
 
-      Compression::CompressorFactory_var compr_fact = compressor_factory;
+      Compression::CompressorFactory_var const compr_fact = compressor_factory;
       manager->register_factory (compr_fact.in ());
 
       if (!test_duplicate_compression_factory (manager.in (), compr_fact.in ()))

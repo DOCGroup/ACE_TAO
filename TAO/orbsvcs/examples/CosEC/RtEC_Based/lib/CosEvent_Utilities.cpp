@@ -61,13 +61,11 @@ CosEC_ServantBase::activate ()
    // Activate ourselves..
    // Note that the POA is <thispoa_>
 
-   PortableServer::ObjectId_var oid =
-     this->thispoa_->activate_object (this);
+   PortableServer::ObjectId_var const oid = this->thispoa_->activate_object (this);
 
    this->_remove_ref ();
 
-   CORBA::Object_var obj =
-     this->thispoa_->id_to_reference (oid.in ());
+   CORBA::Object_var const obj = this->thispoa_->id_to_reference (oid.in ());
 
    return 0; // success.
 }
@@ -88,8 +86,7 @@ CosEC_ServantBase::activate (char const *servant_id)
     return -1;
   }
 
-  PortableServer::ObjectId_var oid =
-    PortableServer::string_to_ObjectId (servant_id);
+  PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId (servant_id);
 
   // Activate ourselves.
   // Note that the POA is <thispoa_>
@@ -98,8 +95,7 @@ CosEC_ServantBase::activate (char const *servant_id)
 
   this->_remove_ref ();
 
-  CORBA::Object_var obj =
-    this->thispoa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->thispoa_->id_to_reference (oid.in ());
 
   return 0; // success.
 }
@@ -108,13 +104,11 @@ void
 CosEC_ServantBase::activate_rtec ()
 {
   // Activate the Rtec
-  PortableServer::ObjectId_var oid =
-    this->poa_->activate_object (this->rtec_servant_);
+  PortableServer::ObjectId_var const oid = this->poa_->activate_object (this->rtec_servant_);
 
   this->rtec_servant_->_remove_ref ();
 
-  CORBA::Object_var obj =
-    this->poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->poa_->id_to_reference (oid.in ());
 
   this->rtec_ =
     RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
@@ -151,13 +145,11 @@ CosEC_ServantBase::activate_cosec ()
   }
 
   // Activate the CosEC
-  PortableServer::ObjectId_var oid =
-    this->poa_->activate_object (this->cosec_servant_);
+  PortableServer::ObjectId_var const oid = this->poa_->activate_object (this->cosec_servant_);
 
   this->cosec_servant_->_remove_ref ();
 
-  CORBA::Object_var obj =
-    this->poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->poa_->id_to_reference (oid.in ());
 
   this->cosec_ =
     CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
@@ -173,8 +165,7 @@ CosEC_ServantBase::deactivate ()
   this->deactivate_cosec ();
 
   // Finally we go away..
-  PortableServer::ObjectId_var oid =
-    this->thispoa_->servant_to_id (this);
+  PortableServer::ObjectId_var const oid = this->thispoa_->servant_to_id (this);
 
   // deactivate from the poa.
   this->thispoa_->deactivate_object (oid.in ());
@@ -184,8 +175,7 @@ void
 CosEC_ServantBase::deactivate_rtec ()
 {
   // Deactivate the rtec.
-  PortableServer::ObjectId_var oid =
-    this->poa_->servant_to_id (this->rtec_servant_);
+  PortableServer::ObjectId_var const oid = this->poa_->servant_to_id (this->rtec_servant_);
 
   // deactivate from the poa.
   this->poa_->deactivate_object (oid.in ());
@@ -195,8 +185,7 @@ void
 CosEC_ServantBase::deactivate_cosec ()
 {
   // Deactivate the cosec.
-  PortableServer::ObjectId_var oid =
-    this->poa_->servant_to_id (this->cosec_servant_);
+  PortableServer::ObjectId_var const oid = this->poa_->servant_to_id (this->cosec_servant_);
 
   // deactivate from the poa.
   this->poa_->deactivate_object (oid.in ());

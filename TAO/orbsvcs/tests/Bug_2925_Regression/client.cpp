@@ -188,8 +188,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 5;
       }
 
-      TAO::DiffservCodepoint request_dscp = dscp[12];
-      TAO::DiffservCodepoint reply_dscp = dscp[13];
+      TAO::DiffservCodepoint const request_dscp = dscp[12];
+      TAO::DiffservCodepoint const reply_dscp = dscp[13];
 
       CORBA::PolicyList policy_list;
       policy_list.length (1);

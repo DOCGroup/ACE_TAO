@@ -47,7 +47,7 @@ void
 ServerRequest_Interceptor2::receive_request (
   PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::String_var op = ri->operation ();
+  CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "has_ft_request_service_context"))
   {
@@ -58,8 +58,7 @@ ServerRequest_Interceptor2::receive_request (
 
   try
     {
-      IOP::ServiceContext_var sc =
-        ri->get_request_service_context (IOP::FT_REQUEST);
+      IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
       // No exception therefore there was a context
       has_ft_request_sc_ = true;

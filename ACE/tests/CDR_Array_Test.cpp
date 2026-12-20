@@ -32,6 +32,7 @@
 #endif
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Get_Opt.h"
@@ -898,7 +899,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     { 'n', &niter, validiters },
   };
 
-  int const n = sizeof(opts)/sizeof(opts[0]);
+  int const n = std::size (opts);
 
   int opt;
   while ((opt = get_opt ()) != EOF)

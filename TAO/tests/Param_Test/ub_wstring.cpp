@@ -126,7 +126,7 @@ Test_Unbounded_WString::run_sii_test (Param_Test_ptr objref)
 CORBA::Boolean
 Test_Unbounded_WString::check_validity ()
 {
-  CORBA::ULong len = ACE_OS::wslen (this->in_);
+  CORBA::ULong const len = ACE_OS::wslen (this->in_);
 
   if (!ACE_OS::wscmp (this->in_, this->out_) &&
       !ACE_OS::wscmp (this->in_, this->ret_) &&

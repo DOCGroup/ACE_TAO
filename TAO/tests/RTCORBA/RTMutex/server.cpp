@@ -7,13 +7,13 @@
 
 static int test_try_lock_flag =
 #if defined (ACE_HAS_MUTEX_TIMEOUTS) && !defined (ACE_HAS_WTHREADS)
-1;
+true;
 #else
 // Don't test try_lock timed waits unless the underlying OS supports it
 // Windows is the exception.  It supports some mutex timeouts, so
 // it has ACE_HAS_MUTEX_TIMEOUTS defined, but it doesn't support
 // thread mutex timeouts which is what is needed for this to work.
-0;
+false;
 #endif /* defined (ACE_HAS_MUTEX_TIMEOUTS) && !defined (ACE_HAS_WTHREADS) */
 
 // Parse command-line arguments.
@@ -475,8 +475,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // RTORB.
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RTORB");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RTORB");
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
       if (check_for_nil (rt_orb.in (), "RTORB") == -1)
       {

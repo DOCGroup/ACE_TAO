@@ -25,7 +25,7 @@ Connection_Manager::load_ep_addr (char const *file_name)
     ACE_DEBUG ((LM_DEBUG,
                 "Addr file opened successfully\n"));
 
-  while (1)
+  while (true)
     {
       char buf [BUFSIZ];
 
@@ -247,7 +247,7 @@ Connection_Manager::find_receivers ()
 
   if (!CORBA::is_nil (iterator.in ()))
     {
-      CORBA::Boolean more = 1;
+      CORBA::Boolean more = true;
 
       // Check to see if there are more receivers listed.
       while (more)

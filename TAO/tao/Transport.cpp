@@ -146,7 +146,7 @@ TAO_Transport::TAO_Transport (CORBA::ULong tag,
   , messaging_object_ (nullptr)
   , char_translator_ (nullptr)
   , wchar_translator_ (nullptr)
-  , tcs_set_ (0)
+  , tcs_set_ (false)
   , first_request_ (true)
   , partial_message_ (nullptr)
 #if TAO_HAS_SENDFILE == 1
@@ -651,8 +651,7 @@ TAO_Transport::send_message_block_chain (ACE_Message_Block const *mb,
 {
   ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->handler_lock_, -1);
 
-  TAO::Transport::Drain_Constraints dc(
-      max_wait_time, true);
+  TAO::Transport::Drain_Constraints const dc(max_wait_time, true);
 
   return this->send_message_block_chain_i (mb,
                                            bytes_transferred,
@@ -856,8 +855,7 @@ int
 TAO_Transport::send_synch_message_helper_i (TAO_Synch_Queued_Message &synch_message,
                                             ACE_Time_Value * max_wait_time)
 {
-  TAO::Transport::Drain_Constraints dc(
-      max_wait_time, this->using_blocking_io_for_synch_messages());
+  TAO::Transport::Drain_Constraints const dc(max_wait_time, this->using_blocking_io_for_synch_messages());
 
   Drain_Result const n = this->drain_queue_i (dc);
 
@@ -1527,8 +1525,7 @@ TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
   bool partially_sent {};
   bool timeout_encountered {};
 
-  TAO::Transport::Drain_Constraints dc(
-      max_wait_time, this->using_blocking_io_for_asynch_messages());
+  TAO::Transport::Drain_Constraints const dc(max_wait_time, this->using_blocking_io_for_asynch_messages());
 
   if (try_sending_first)
     {

@@ -67,8 +67,7 @@ TAO_DynUnion_i::init (CORBA::TypeCode_ptr tc)
   this->init_common ();
 
   // member_type()/member_label() do not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-  TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   CORBA::Any_var first_label =
     unaliased_tc->member_label (this->current_position_);
@@ -102,8 +101,7 @@ TAO_DynUnion_i::init (CORBA::TypeCode_ptr tc)
           this->allow_truncation_ );
     }
 
-  CORBA::TypeCode_var first_type =
-    unaliased_tc->member_type (this->current_position_);
+  CORBA::TypeCode_var const first_type = unaliased_tc->member_type (this->current_position_);
 
   // Recursively initialize the member to its default value.
   this->member_ =
@@ -131,8 +129,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
   // discriminator_type () does not work with aliased type codes,
   // only on unions, so strip the alias out of the type code
   //
-  CORBA::TypeCode_var tc =
-   TAO_DynAnyFactory::strip_alias (any._tao_get_typecode ());
+  CORBA::TypeCode_var const tc = TAO_DynAnyFactory::strip_alias (any._tao_get_typecode ());
 
   CORBA::TypeCode_var disc_tc =
     tc->discriminator_type ();
@@ -187,8 +184,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
   // Move to the next field in the CDR stream.
   (void) TAO_Marshal_Object::perform_skip (disc_tc.in (), std::addressof (in));
 
-  CORBA::TypeCode_var unaliased =
-    TAO_DynAnyFactory::strip_alias (tc.in ());
+  CORBA::TypeCode_var const unaliased = TAO_DynAnyFactory::strip_alias (tc.in ());
 
   CORBA::ULong const count = unaliased->member_count ();
 
@@ -239,11 +235,9 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
       // type code was bad.
 
       // default_index() does not work with aliased type codes.
-      CORBA::TypeCode_var unaliased_tc =
-        TAO_DynAnyFactory::strip_alias (this->type_.in ());
+      CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-      CORBA::Long default_index =
-        unaliased_tc->default_index ();
+      CORBA::Long const default_index = unaliased_tc->default_index ();
 
       if (default_index == -1)
         {
@@ -298,8 +292,7 @@ TAO_DynUnion_i::set_discriminator (DynamicAny::DynAny_ptr value)
 
   CORBA::TypeCode_var const tc = value->type ();
 
-  CORBA::TypeCode_var disc_tc =
-    this->discriminator_->type ();
+  CORBA::TypeCode_var const disc_tc = this->discriminator_->type ();
 
   CORBA::Boolean const equivalent = disc_tc->equivalent (tc.in ());
 
@@ -310,8 +303,7 @@ TAO_DynUnion_i::set_discriminator (DynamicAny::DynAny_ptr value)
 
   CORBA::Any_var const value_any = value->to_any ();
 
-  CORBA::ULong length =
-    this->type_->member_count ();
+  CORBA::ULong const length = this->type_->member_count ();
 
   CORBA::Any_var label_any;
   CORBA::ULong i;
@@ -391,8 +383,7 @@ TAO_DynUnion_i::set_discriminator (DynamicAny::DynAny_ptr value)
         TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
       // If no match, either the default member or no member is active.
-      CORBA::Long default_index =
-        unaliased_tc->default_index ();
+      CORBA::Long const default_index = unaliased_tc->default_index ();
 
       if (default_index == -1)
         {
@@ -424,11 +415,9 @@ TAO_DynUnion_i::set_to_default_member ()
     }
 
   // default_index() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  CORBA::Long default_index =
-    unaliased_tc->default_index ();
+  CORBA::Long const default_index = unaliased_tc->default_index ();
 
   if (default_index == -1)
     {
@@ -439,8 +428,7 @@ TAO_DynUnion_i::set_to_default_member ()
     {
       CORBA::ULong const index = static_cast<CORBA::ULong> (default_index);
 
-      CORBA::TypeCode_var default_tc =
-        unaliased_tc->member_type (index);
+      CORBA::TypeCode_var const default_tc = unaliased_tc->member_type (index);
 
       this->member_->destroy ();
 
@@ -467,11 +455,9 @@ TAO_DynUnion_i::set_to_no_active_member ()
     }
 
   // default_index() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-  CORBA::Long default_index =
-    unaliased_tc->default_index ();
+  CORBA::Long const default_index = unaliased_tc->default_index ();
 
   // Throw an exception is there is an explicit default case or if all
   // possible case label values are used.
@@ -481,11 +467,9 @@ TAO_DynUnion_i::set_to_no_active_member ()
     }
   else
     {
-      CORBA::TypeCode_var disc_tc =
-        this->discriminator_->type ();
+      CORBA::TypeCode_var const disc_tc = this->discriminator_->type ();
 
-      CORBA::TCKind kind =
-        TAO_DynAnyFactory::unalias (disc_tc.in ());
+      CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (disc_tc.in ());
 
       if (kind == CORBA::tk_enum)
         {
@@ -527,8 +511,7 @@ TAO_DynUnion_i::discriminator_kind ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var tc =
-    this->discriminator_->type ();
+  CORBA::TypeCode_var const tc = this->discriminator_->type ();
 
   return TAO_DynAnyFactory::unalias (tc.in ());
 }
@@ -541,8 +524,7 @@ TAO_DynUnion_i::member ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::Boolean has_no_active_member =
-    this->has_no_active_member ();
+  CORBA::Boolean const has_no_active_member = this->has_no_active_member ();
 
   if (has_no_active_member)
     {
@@ -564,8 +546,7 @@ TAO_DynUnion_i::member_name ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::Boolean has_no_active_member =
-    this->has_no_active_member ();
+  CORBA::Boolean const has_no_active_member = this->has_no_active_member ();
 
   if (has_no_active_member)
     {
@@ -585,8 +566,7 @@ TAO_DynUnion_i::member_kind ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::Boolean has_no_active_member =
-    this->has_no_active_member ();
+  CORBA::Boolean const has_no_active_member = this->has_no_active_member ();
 
   if (has_no_active_member)
     {
@@ -606,8 +586,7 @@ TAO_DynUnion_i::from_any (CORBA::Any const& any)
     }
 
   CORBA::TypeCode_var const tc = any.type ();
-  CORBA::Boolean equivalent =
-    this->type_.in ()->equivalent (tc.in ());
+  CORBA::Boolean const equivalent = this->type_.in ()->equivalent (tc.in ());
 
   if (equivalent)
     {
@@ -639,8 +618,7 @@ TAO_DynUnion_i::to_any ()
 
   // Add the discriminator to the CDR stream.
 
-  CORBA::TypeCode_var disc_tc =
-    this->discriminator_->type ();
+  CORBA::TypeCode_var const disc_tc = this->discriminator_->type ();
 
   CORBA::Any_var disc_any =
     this->discriminator_->to_any ();
@@ -675,8 +653,7 @@ TAO_DynUnion_i::to_any ()
   // Add the member to the CDR stream unless it has no active member.
   if (!this->has_no_active_member ())
     {
-      CORBA::TypeCode_var member_tc =
-        this->member_->type ();
+      CORBA::TypeCode_var const member_tc = this->member_->type ();
 
       CORBA::Any_var member_any =
         this->member_->to_any ();
@@ -742,19 +719,16 @@ TAO_DynUnion_i::equal (DynamicAny::DynAny_ptr rhs)
       return false;
     }
 
-  CORBA::Boolean equivalent =
-    this->type_->equivalent (impl->type_.in ());
+  CORBA::Boolean const equivalent = this->type_->equivalent (impl->type_.in ());
 
   if (!equivalent)
     {
       return false;
     }
 
-  CORBA::Boolean member_equal =
-    this->member_->equal (impl->member_.in ());
+  CORBA::Boolean const member_equal = this->member_->equal (impl->member_.in ());
 
-  CORBA::Boolean disc_equal =
-    this->discriminator_->equal (impl->discriminator_.in ());
+  CORBA::Boolean const disc_equal = this->discriminator_->equal (impl->discriminator_.in ());
 
   impl->_remove_ref ();
 
@@ -859,7 +833,7 @@ TAO_DynUnion_i::label_match (CORBA::Any const& my_any,
 
         // check whether the discriminator is possibly an enum type
         // since these get stored as ulong label values as well
-        CORBA::TypeCode_var other_tc = other_any.type ();
+        CORBA::TypeCode_var const other_tc = other_any.type ();
         CORBA::TCKind kind = TAO_DynAnyFactory::unalias (other_tc.in ());
         if (kind == CORBA::tk_enum)
           {

@@ -14,7 +14,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                   ACE_Naming_Context,
                   1);
 
-  ACE_Name_Options *name_options = ns_ptr->name_options ();
+  ACE_Name_Options * const name_options = ns_ptr->name_options ();
 
   const ACE_TCHAR *m_argv[] =
   {

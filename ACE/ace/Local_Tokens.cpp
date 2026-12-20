@@ -1,4 +1,5 @@
 #include "ace/Local_Tokens.h"
+#include <iterator>
 
 #if defined (ACE_HAS_TOKENS_LIBRARY)
 
@@ -100,14 +101,14 @@ ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
     {
       // Just make sure we have enough space.
       ACE_TCHAR host_name[MAXHOSTNAMELEN];
-      ACE_TCHAR name[(sizeof host_name / sizeof (ACE_TCHAR)) + 256];
-      ACE_OS::hostname (host_name, sizeof host_name);
+      ACE_TCHAR name[std::size (host_name) + 256];
+      ACE_OS::hostname (host_name, std::size (host_name));
 
       ACE_thread_t thread_id = ACE_Thread::self ();
 
       // The cast is an attempt to get this to compile (and run,
       // hopefully) regardless of the type of ACE_thread_t.
-      ACE_OS::snprintf (name, sizeof name / sizeof name[0],
+      ACE_OS::snprintf (name, std::size (name),
                         ACE_TEXT ("/%s/%u/%lu"),
                         host_name,
                         static_cast<u_int> (ACE_OS::getpid ()),
@@ -666,14 +667,14 @@ ACE_Mutex_Token::owners (OWNER_STACK &stack,
   return 0;
 }
 
-int
+bool
 ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::is_waiting_for");
   // If there is no owner, or <id> is the owner, return false.
   if ((this->owner () == nullptr) || this->is_owner (id))
     {
-      return 0;
+      return false;
     }
 
   // Step through each waiter looking for <id>.
@@ -685,14 +686,14 @@ ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
     {
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
-int
+bool
 ACE_Mutex_Token::is_owner (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::is_owner");
@@ -700,11 +701,11 @@ ACE_Mutex_Token::is_owner (ACE_TCHAR const *id)
   if ((this->owner () != nullptr) &&
       this->owner ()->equal_client_id (id))
     {
-      return 1;
+      return true;
     }
   else
     {
-      return 0;
+      return false;
     }
 }
 
@@ -809,7 +810,7 @@ ACE_RW_Token::acquire (ACE_TPQ_Entry *caller,
     {
       if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
         {
-          this->num_writers_--;
+          --this->num_writers_;
         }
       errno = EDEADLK;
       ACE_RETURN (-1);
@@ -892,7 +893,7 @@ ACE_RW_Token::tryacquire (ACE_TPQ_Entry *caller)
   else // Writer.
     // We're going to fail, so decrement the num_writers.
     {
-      this->num_writers_--;
+      --this->num_writers_;
     }
 
   errno = EWOULDBLOCK;
@@ -965,7 +966,7 @@ ACE_RW_Token::release (ACE_TPQ_Entry *caller)
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
-      num_writers_--;
+      --num_writers_;
     }
 
   // Recursive release.
@@ -1068,7 +1069,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
   return id_is_owner;
 }
 
-int
+bool
 ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::is_waiting_for");
@@ -1076,7 +1077,7 @@ ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
   if ((this->owner () == nullptr) ||
       this->is_owner (id))
     {
-      return 0;
+      return false;
     }
 
   // Step through each waiter looking for <id>.
@@ -1088,21 +1089,21 @@ ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
     {
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
-int
+bool
 ACE_RW_Token::is_owner (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::is_owner");
   // If there is no owner, return false.
   if (this->owner () == nullptr)
     {
-      return 0;
+      return false;
     }
 
   // A writer owns us.
@@ -1125,11 +1126,11 @@ ACE_RW_Token::is_owner (ACE_TCHAR const *id)
 
       if (temp->equal_client_id (id))
         {
-          return 1;
+          return true;
         }
     }
 
-  return 0;
+  return false;
 }
 
 void

@@ -35,8 +35,7 @@ testBug1459 (int, ACE_TCHAR *[])
 
       ACE_ARGV argM (argStrM);
       n = argM.argc ();
-      CORBA::ORB_var ORBM =
-        CORBA::ORB_init (n, argM.argv ());
+      CORBA::ORB_var const ORBM = CORBA::ORB_init (n, argM.argv ());
 
       if (CORBA::is_nil (ORBM.in ()))
         {
@@ -49,8 +48,7 @@ testBug1459 (int, ACE_TCHAR *[])
       // UIOP
       ACE_ARGV argA (argStrA);
       n = argA.argc ();
-      CORBA::ORB_var ORBA =
-        CORBA::ORB_init (n, argA.argv ());
+      CORBA::ORB_var const ORBA = CORBA::ORB_init (n, argA.argv ());
 
       if (CORBA::is_nil (ORBA.in ()))
         {
@@ -64,8 +62,7 @@ testBug1459 (int, ACE_TCHAR *[])
       // SSLIOP
       ACE_ARGV argB (argStrB);
       n = argB.argc ();
-      CORBA::ORB_var ORBB =
-        CORBA::ORB_init (n, argB.argv ());
+      CORBA::ORB_var const ORBB = CORBA::ORB_init (n, argB.argv ());
 
       if (CORBA::is_nil (ORBB.in ()))
         ACE_ERROR_RETURN ((LM_DEBUG,
@@ -76,8 +73,7 @@ testBug1459 (int, ACE_TCHAR *[])
       // MIOP
       ACE_ARGV argC (argStrC);
       n = argC.argc ();
-      CORBA::ORB_var ORBC =
-        CORBA::ORB_init (n, argC.argv ());
+      CORBA::ORB_var const ORBC = CORBA::ORB_init (n, argC.argv ());
 
       if (CORBA::is_nil (ORBC.in ()))
         {
@@ -89,8 +85,7 @@ testBug1459 (int, ACE_TCHAR *[])
       // DIOP
       ACE_ARGV argD (argStrD);
       n = argD.argc ();
-      CORBA::ORB_var ORBD =
-        CORBA::ORB_init (n, argD.argv ());
+      CORBA::ORB_var const ORBD = CORBA::ORB_init (n, argD.argv ());
 
       if (CORBA::is_nil (ORBD.in ()))
         {

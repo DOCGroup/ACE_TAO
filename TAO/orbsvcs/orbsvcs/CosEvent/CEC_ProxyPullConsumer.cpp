@@ -56,10 +56,8 @@ TAO_CEC_ProxyPullConsumer::deactivate ()
 {
   try
     {
-      PortableServer::POA_var poa =
-        this->_default_POA ();
-      PortableServer::ObjectId_var id =
-        poa->servant_to_id (this);
+      PortableServer::POA_var const poa = this->_default_POA ();
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
     }
   catch (CORBA::Exception const &)
@@ -80,7 +78,7 @@ CORBA::Any*
 TAO_CEC_ProxyPullConsumer::try_pull_from_supplier (
     CORBA::Boolean_out has_event)
 {
-  has_event = 0;
+  has_event = false;
   CosEventComm::PullSupplier_var supplier;
   {
     ACE_GUARD_THROW_EX (
@@ -238,7 +236,7 @@ TAO_CEC_ProxyPullConsumer::_decr_refcnt ()
 {
   {
     ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->lock_, 0);
-    this->refcount_--;
+    --this->refcount_;
     if (this->refcount_ != 0)
     {
       return this->refcount_;
@@ -317,8 +315,7 @@ TAO_CEC_ProxyPullConsumer::apply_policy (CosEventComm::PullSupplier_ptr pre)
       policy_list[0] = this->event_channel_->
         create_roundtrip_timeout_policy (this->timeout_);
 
-      CORBA::Object_var post_obj = pre->_set_policy_overrides
-        (policy_list, CORBA::ADD_OVERRIDE);
+      CORBA::Object_var const post_obj = pre->_set_policy_overrides (policy_list, CORBA::ADD_OVERRIDE);
       post = CosEventComm::PullSupplier::_narrow (post_obj.in ());
 
       policy_list[0]->destroy ();

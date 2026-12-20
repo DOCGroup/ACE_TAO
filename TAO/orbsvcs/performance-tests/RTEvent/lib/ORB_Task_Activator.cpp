@@ -16,7 +16,7 @@ ORB_Task_Activator::~ORB_Task_Activator ()
     return;
   }
   try{
-    (*this->task_)->shutdown (0);
+    (*this->task_)->shutdown (false);
   } catch (CORBA::Exception const&) {
   }
 }

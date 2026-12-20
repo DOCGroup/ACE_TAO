@@ -79,11 +79,9 @@ Task::svc ()
 
       // Check that the object is configured with CLIENT_PROPAGATED
       // PriorityModelPolicy.
-      CORBA::Policy_var policy =
-        server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
+      CORBA::Policy_var const policy = server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
-      RTCORBA::PriorityModelPolicy_var priority_policy =
-        RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+      RTCORBA::PriorityModelPolicy_var const priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
       if (CORBA::is_nil (priority_policy.in ()))
         {
@@ -92,8 +90,7 @@ Task::svc ()
                             -1);
         }
 
-      RTCORBA::PriorityModel priority_model =
-        priority_policy->priority_model ();
+      RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
 
       if (priority_model != RTCORBA::CLIENT_PROPAGATED)
         {
@@ -108,16 +105,14 @@ Task::svc ()
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       object = this->orb_->resolve_initial_references ("PriorityMappingManager");
 
-      RTCORBA::PriorityMappingManager_var mapping_manager =
+      RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
-      RTCORBA::PriorityMapping *pm =
-        mapping_manager->mapping ();
+      RTCORBA::PriorityMapping * const pm = mapping_manager->mapping ();
 
       int const sched_policy = this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 
@@ -142,8 +137,7 @@ Task::svc ()
 
           current->the_priority (desired_priority);
 
-          CORBA::Short priority =
-            current->the_priority ();
+          CORBA::Short const priority = current->the_priority ();
 
           if (desired_priority != priority)
             {
@@ -190,14 +184,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
       // Initialize and obtain reference to the Test object.
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {

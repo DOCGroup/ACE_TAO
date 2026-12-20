@@ -111,7 +111,7 @@ TAO_Notify_Object::shutdown ()
     if (this->shutdown_ == 1)
       return 1; // Another thread has already run shutdown.
 
-    this->shutdown_ = 1;
+    this->shutdown_ = true;
   }
 
   this->deactivate ();

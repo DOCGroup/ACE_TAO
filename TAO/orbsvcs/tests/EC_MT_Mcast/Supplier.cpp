@@ -20,7 +20,7 @@ Supplier::connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin)
   // Simple publication, but usually the helper classes in
   // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
   RtecEventChannelAdmin::SupplierQOS qos;
-  qos.is_gateway = 0;
+  qos.is_gateway = false;
 
   qos.publications.length (1);
   RtecEventComm::EventHeader& h0 =

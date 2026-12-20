@@ -63,7 +63,7 @@ int TestTask::svc ()
   try {
     // Get reference to Root POA
     CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
 
     // Activate POA Manager
     PortableServer::POAManager_var mgr = poa->the_POAManager();

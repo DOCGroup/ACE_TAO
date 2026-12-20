@@ -84,15 +84,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         orb->resolve_initial_references ("RTCurrent");
@@ -103,8 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       default_thread_priority =
         get_implicit_thread_CORBA_priority (orb.in ());
 
-      int result =
-        parse_args (argc, argv);
+      int const result = parse_args (argc, argv);
       if (result != 0)
       {
         return result;

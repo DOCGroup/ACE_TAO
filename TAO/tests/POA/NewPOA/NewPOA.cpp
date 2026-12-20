@@ -22,11 +22,9 @@
 void
 print_poa (PortableServer::POA_ptr poa)
 {
-  CORBA::String_var poa_name =
-    poa->the_name ();
+  CORBA::String_var const poa_name = poa->the_name ();
 
-  CORBA::OctetSeq_var poa_id =
-    poa->id ();
+  CORBA::OctetSeq_var const poa_id = poa->id ();
 
   ACE_DEBUG ((LM_DEBUG,
               "POA name = %C\n",
@@ -67,12 +65,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the RootPOA.
-      CORBA::Object_var obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       // _narrow() the Object to get the POA object, i.e., the root_poa.
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       // Policies for the new POAs
       CORBA::PolicyList policies (2);
@@ -88,14 +84,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Creation of the firstPOA
       ACE_CString name = "firstPOA";
-      PortableServer::POA_var first_poa =
+      PortableServer::POA_var const first_poa =
         root_poa->create_POA (name.c_str (),
                               PortableServer::POAManager::_nil (),
                               policies);
 
       // Creation of the new POA, i.e. firstPOA/secondPOA
       name = "secondPOA";
-      PortableServer::POA_var second_poa =
+      PortableServer::POA_var const second_poa =
         first_poa->create_POA (name.c_str (),
                                PortableServer::POAManager::_nil (),
                                policies);
@@ -103,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Creating thirdPOA.
       name = "thirdPOA";
 
-      PortableServer::POA_var third_poa =
+      PortableServer::POA_var const third_poa =
         root_poa->create_POA (name.c_str (),
                               PortableServer::POAManager::_nil (),
                               policies);
@@ -119,17 +115,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get the names of all the POAs and print them out.
 
-      CORBA::String_var root_poa_name =
-        root_poa->the_name ();
+      CORBA::String_var const root_poa_name = root_poa->the_name ();
 
-      CORBA::String_var first_poa_name =
-        first_poa->the_name ();
+      CORBA::String_var const first_poa_name = first_poa->the_name ();
 
-      CORBA::String_var second_poa_name =
-        second_poa->the_name ();
+      CORBA::String_var const second_poa_name = second_poa->the_name ();
 
-      CORBA::String_var third_poa_name =
-        third_poa->the_name ();
+      CORBA::String_var const third_poa_name = third_poa->the_name ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "%C\n%C\n%C\n%C\n",

@@ -418,7 +418,7 @@ int Pdu::trim(const int p)
          delete vbs_[vb_count_ - 1];
          vb_count_--;
      }
-     lp--;
+     --lp;
    }
    return 1;
 }

@@ -41,14 +41,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -65,18 +62,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       using namespace Bug_3647_Regression;
-      PortableServer::ServantBase_var impl(
-          new Backend_Impl(orb.in(), verbose));
+      PortableServer::ServantBase_var const impl(new Backend_Impl(orb.in(), verbose));
 
-      PortableServer::ObjectId_var id =
-          root_poa->activate_object (impl.in());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Bug_3647_Regression::Backend_var backend =
-          Bug_3647_Regression::Backend::_narrow (object.in ());
+      Bug_3647_Regression::Backend_var const backend = Bug_3647_Regression::Backend::_narrow (object.in ());
 
-      CORBA::String_var ior = orb->object_to_string (backend.in ());
+      CORBA::String_var const ior = orb->object_to_string (backend.in ());
 
       // Output the IOR to the <ior_output_file>
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");

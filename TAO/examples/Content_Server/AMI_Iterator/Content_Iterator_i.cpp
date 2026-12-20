@@ -30,10 +30,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
   if (offset >= this->file_size_)
     return false;  // Applications shouldn't throw system exceptions.
 
-  ACE_OFF_T real_offset =
-    ACE_OS::lseek (this->file_io_.get_handle (),
-                   static_cast<ACE_OFF_T> (offset),
-                   SEEK_SET);
+  ACE_OFF_T const real_offset = ACE_OS::lseek (this->file_io_.get_handle (), static_cast<ACE_OFF_T> (offset), SEEK_SET);
 
   if (real_offset == static_cast<ACE_OFF_T> (-1))
     // Invalid supplied offset?
@@ -78,7 +75,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("Error during read")),
-                        0);
+                        false);
     }
 
   ACE_DEBUG ((LM_DEBUG,

@@ -48,7 +48,7 @@ Echo_Client_Request_Interceptor::send_request (
   IOP::ServiceContext sc {};
   sc.context_id = ::service_id;
 
-  CORBA::Octet *buf = CORBA::OctetSeq::allocbuf(magic_cookie_len);
+  CORBA::Octet * const buf = CORBA::OctetSeq::allocbuf(magic_cookie_len);
   std::memcpy(buf, magic_cookie, magic_cookie_len);
   sc.context_data.replace (magic_cookie_len, magic_cookie_len, buf, 1);
 

@@ -137,8 +137,7 @@ int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
     {
       this->orb_ = CORBA::ORB::_duplicate(_orb.in ());
 
-      CORBA::Object_var poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -149,8 +148,7 @@ int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        this->root_poa_->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = this->root_poa_->the_POAManager ();
 
       poa_manager->activate ();
     }
@@ -197,7 +195,7 @@ void ST_AMH_Server::run_event_loop ()
   try
     {
       ACE_Time_Value period (1, 0);
-      while (1)
+      while (true)
         {
           this->orb_->perform_work (std::addressof (period));
 
@@ -269,7 +267,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   }
 
   ST_AMH_Server amh_server;
-  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+  CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   amh_server.start_orb_and_poa(orb);
 

@@ -77,7 +77,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       env += cert_file;
       ACE_OS::putenv (env.c_str ());
 
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poaObj =
         orb->resolve_initial_references ("RootPOA");
@@ -85,8 +85,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var rootPoa =
         PortableServer::POA::_narrow (poaObj.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        rootPoa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = rootPoa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -99,8 +98,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       TX_Object_var txObject = implObject._this ();
 
-      CORBA::String_var ior =
-        orb->object_to_string (txObject.in ());
+      CORBA::String_var const ior = orb->object_to_string (txObject.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

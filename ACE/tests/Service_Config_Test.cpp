@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <iterator>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_Thread.h"
@@ -158,7 +159,7 @@ testFailedServiceInit (int, ACE_TCHAR *[])
       ACE_Service_Type_Impl const *svc_impl = svcp->type ();
       ACE_TCHAR msg[1024];
       ACE_TCHAR *msgp = msg;
-      if (svc_impl->info (&msgp, sizeof (msg) / sizeof (ACE_TCHAR)) > 0)
+      if (svc_impl->info (&msgp, std::size (msg)) > 0)
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("Refuses_Svc said: %s\n"), msg));
       }

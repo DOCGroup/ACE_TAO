@@ -14,7 +14,7 @@ get_event_channel(CORBA::ORB_ptr orb)
 
   std::cout << "Get CosNotifyChannelAdmin::EventChannelFactory" << std::endl;
   std::cout << "IorEventChannelFactory=" << ior << std::endl;
-  CORBA::Object_var obj = orb->string_to_object(ior);
+  CORBA::Object_var const obj = orb->string_to_object(ior);
 
   if (CORBA::is_nil(obj.in ()))
   {
@@ -22,7 +22,7 @@ get_event_channel(CORBA::ORB_ptr orb)
     ACE_OS::exit (1);
   }
 
-  CosNotifyChannelAdmin::EventChannelFactory_var factory =
+  CosNotifyChannelAdmin::EventChannelFactory_var const factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow(obj.in ());
   if (CORBA::is_nil(factory.in()))
   {

@@ -285,7 +285,7 @@ TAO_Stub::get_profile_ior_info (TAO_MProfile &profiles, IOP::IOR *&ior_info)
     {
       TAO_Profile * const prof = profiles.get_profile (index);
 
-      IOP::TaggedProfile *tp = prof->create_tagged_profile ();
+      IOP::TaggedProfile * const tp = prof->create_tagged_profile ();
 
       if (tp == nullptr)
         {

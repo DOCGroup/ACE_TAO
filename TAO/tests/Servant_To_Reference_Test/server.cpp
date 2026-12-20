@@ -41,14 +41,11 @@ MT_Task::svc ()
            i != 2000;
            ++i)
         {
-          CORBA::Object_var one_ref =
-            this->p_->servant_to_reference (this->one_);
+          CORBA::Object_var const one_ref = this->p_->servant_to_reference (this->one_);
 
-          CORBA::Object_var two_ref =
-            this->p_->servant_to_reference (this->two_);
+          CORBA::Object_var const two_ref = this->p_->servant_to_reference (this->two_);
 
-          CORBA::Object_var three_ref =
-            this->p_->servant_to_reference (this->three_);
+          CORBA::Object_var const three_ref = this->p_->servant_to_reference (this->three_);
         }
     }
   catch (CORBA::Exception const & ex)
@@ -93,11 +90,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -106,8 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
       {
@@ -135,19 +129,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::PolicyList policies;  // Empty policy list.
 
-      PortableServer::POA_var first_poa =
-        root_poa->create_POA ("first POA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const first_poa = root_poa->create_POA ("first POA", poa_manager.in (), policies);
 
-      PortableServer::ObjectId_var oid1 =
-        first_poa->activate_object (one_impl);
+      PortableServer::ObjectId_var const oid1 = first_poa->activate_object (one_impl);
 
-      PortableServer::ObjectId_var oid2 =
-        first_poa->activate_object (two_impl);
+      PortableServer::ObjectId_var const oid2 = first_poa->activate_object (two_impl);
 
-      PortableServer::ObjectId_var oid3 =
-        first_poa->activate_object (three_impl);
+      PortableServer::ObjectId_var const oid3 = first_poa->activate_object (three_impl);
 
       // Output the IOR to the <ior_output_file>
       FILE *output_file= ACE_OS::fopen (ior_output_file, "w");

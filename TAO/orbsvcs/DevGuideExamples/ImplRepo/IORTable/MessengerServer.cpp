@@ -67,7 +67,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
-    CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
     if (parse_args (argc, argv) != 0)
       {
@@ -75,33 +75,33 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow(obj.in());
+    PortableServer::POA_var const root_poa = PortableServer::POA::_narrow(obj.in());
 
     PortableServer::POAManager_var mgr = root_poa->the_POAManager();
 
     char const * poa_name = "MessengerService";
 
-    PortableServer::POA_var poa = createPersistentPOA(root_poa.in(), poa_name);
+    PortableServer::POA_var const poa = createPersistentPOA(root_poa.in(), poa_name);
 
-    PortableServer::Servant_var<Messenger_i> servant1 = new Messenger_i;
-    PortableServer::Servant_var<Messenger_i> servant2 = new Messenger_i;
+    PortableServer::Servant_var<Messenger_i> const servant1 = new Messenger_i;
+    PortableServer::Servant_var<Messenger_i> const servant2 = new Messenger_i;
 
-    PortableServer::ObjectId_var id1 = PortableServer::string_to_ObjectId("Object1");
+    PortableServer::ObjectId_var const id1 = PortableServer::string_to_ObjectId("Object1");
     poa->activate_object_with_id (id1.in (), servant1.in ());
-    PortableServer::ObjectId_var id2 = PortableServer::string_to_ObjectId("Object2");
+    PortableServer::ObjectId_var const id2 = PortableServer::string_to_ObjectId("Object2");
     poa->activate_object_with_id (id2.in (), servant2.in ());
 
     obj = poa->id_to_reference (id1.in ());
-    CORBA::String_var ior1 = orb->object_to_string(obj.in());
+    CORBA::String_var const ior1 = orb->object_to_string(obj.in());
     obj = poa->id_to_reference (id2.in ());
-    CORBA::String_var ior2 = orb->object_to_string(obj.in());
+    CORBA::String_var const ior2 = orb->object_to_string(obj.in());
 
     TAO_Root_POA * const tpoa = dynamic_cast<TAO_Root_POA *>(poa.in());
     obj = tpoa->id_to_reference_i (id1.in (), false);
-    CORBA::String_var direct_ior1 = orb->object_to_string(obj.in());
+    CORBA::String_var const direct_ior1 = orb->object_to_string(obj.in());
 
     obj = orb->resolve_initial_references ("IORTable");
-    IORTable::Table_var ior_table = IORTable::Table::_narrow(obj.in());
+    IORTable::Table_var const ior_table = IORTable::Table::_narrow(obj.in());
     ior_table->bind ("MessengerService/Object1", direct_ior1.in ());
     ior_table->bind ("MessengerService/Object2", ior2.in ());
 

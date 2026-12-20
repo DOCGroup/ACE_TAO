@@ -256,8 +256,7 @@ MT_Test::svc ()
 
   try
     {
-      CORBA::Object_var name_service_obj =
-        orb_->string_to_object (name_service_ior_.in ());
+      CORBA::Object_var const name_service_obj = orb_->string_to_object (name_service_ior_.in ());
 
       name_service =
         CosNaming::NamingContext::_narrow (name_service_obj.in ());
@@ -299,8 +298,7 @@ MT_Test::svc ()
   // Resolve the object from the Naming Context.
   try
     {
-      CORBA::Object_var result_obj_ref =
-        name_service->resolve (test_name_);
+      CORBA::Object_var const result_obj_ref = name_service->resolve (test_name_);
 
       Test_Object_var const result_object = Test_Object::_narrow (result_obj_ref.in ());
 
@@ -365,8 +363,7 @@ MT_Test::execute (TAO_Naming_Client &root_context)
 
   try
     {
-      PortableServer::ObjectId_var id_act =
-        this->poa_->activate_object (test_obj_impl);
+      PortableServer::ObjectId_var const id_act = this->poa_->activate_object (test_obj_impl);
 
       CORBA::Object_var const object_act = this->poa_->id_to_reference (id_act.in ());
 
@@ -381,8 +378,7 @@ MT_Test::execute (TAO_Naming_Client &root_context)
       // cannot be using the same stub - bad things happen...  This is
       // just a way to give each thread its own stub.
 
-      CosNaming::NamingContext_var context =
-        root_context.get_context ();
+      CosNaming::NamingContext_var const context = root_context.get_context ();
 
       name_service_ior_ =
         orb_->object_to_string (context.in ());
@@ -423,8 +419,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
     {
       // Dummy object instantiation.
       My_Test_Object * const test_obj_impl = new My_Test_Object (CosNaming_Client::OBJ1_ID);
-      PortableServer::ObjectId_var id_act =
-        this->poa_->activate_object (test_obj_impl);
+      PortableServer::ObjectId_var const id_act = this->poa_->activate_object (test_obj_impl);
 
       CORBA::Object_var const object_act = this->poa_->id_to_reference (id_act.in ());
 
@@ -443,8 +438,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
                   "Bound name OK\n"));
 
       // Resolve the object from the Naming Context.
-      CORBA::Object_var result_obj_ref =
-        root_context->resolve (test_name);
+      CORBA::Object_var const result_obj_ref = root_context->resolve (test_name);
       Test_Object_var const result_object = Test_Object::_narrow (result_obj_ref.in ());
       if (!CORBA::is_nil (result_object.in ()))
         {
@@ -532,7 +526,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
                             -1);
         }
 
-      CORBA::Short id = result_object->id ();
+      CORBA::Short const id = result_object->id ();
 
       if (id != CosNaming_Client::OBJ1_ID)
         {

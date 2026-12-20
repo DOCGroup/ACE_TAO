@@ -27,7 +27,7 @@ TAO_DII_Arguments_Converter_Impl::convert_request (
   // operation with single "IN" parameter and get access violation on
   // get_in_arg () from the oneway operation with multiple "IN"
   // parameters.
-  CORBA::NVList_ptr lst
+  CORBA::NVList_ptr const lst
     = static_cast<TAO::NVList_Argument *> (
         server_request.operation_details ()->args()[1])->arg ();
 
@@ -76,7 +76,7 @@ TAO_DII_Arguments_Converter_Impl::dsi_convert_request (
 {
   // The DII requests on client side always have two arguments
   // - one is the return argument and the other is NVList_Argument.
-  CORBA::NVList_ptr lst
+  CORBA::NVList_ptr const lst
     = static_cast<TAO::NVList_Argument *> (
         server_request.operation_details ()->args()[1])->arg ();
 
@@ -115,7 +115,7 @@ TAO_DII_Arguments_Converter_Impl::dsi_convert_reply (
 
   _ret_val->demarshal (input);
 
-  CORBA::NVList_ptr lst
+  CORBA::NVList_ptr const lst
     = static_cast<TAO::NVList_Argument *> (
         server_request.operation_details ()->args()[1])->arg ();
 

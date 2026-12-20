@@ -321,12 +321,9 @@ recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb,
   CORBA::Any the_any {};
   the_any <<= foo;
 
-  CORBA::TypeCode_var recursive_tc =
-    orb->create_recursive_tc ("IDL:Test/RecursiveStruct:1.0");
+  CORBA::TypeCode_var const recursive_tc = orb->create_recursive_tc ("IDL:Test/RecursiveStruct:1.0");
 
-  CORBA::TypeCode_var seq_tc =
-    orb->create_sequence_tc (0,
-                             recursive_tc.in ());
+  CORBA::TypeCode_var const seq_tc = orb->create_sequence_tc (0, recursive_tc.in ());
 
   CORBA::StructMemberSeq members (3);
   members.length (3);
@@ -337,7 +334,7 @@ recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb,
   members[2].name = "recursive_structs_second";
   members[2].type = seq_tc;
 
-  CORBA::TypeCode_var struct_tc =
+  CORBA::TypeCode_var const struct_tc =
     orb->create_struct_tc ("IDL:Test/RecursiveStruct:1.0",
                            "RecursiveStruct",
                            members);
@@ -432,19 +429,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Hello_var hello =
-        Test::Hello::_narrow (tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {
