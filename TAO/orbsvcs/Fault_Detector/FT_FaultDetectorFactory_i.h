@@ -221,9 +221,7 @@ namespace TAO
      */
     ACE_TCHAR const * ior_output_file_;
 
-    /**
-     * A name to be used to register the factory with the name service.
-     */
+    /// Optional Naming Service registration state.
     char const * ns_name_ {};
 
     ::CosNaming::NamingContext_var naming_context_;

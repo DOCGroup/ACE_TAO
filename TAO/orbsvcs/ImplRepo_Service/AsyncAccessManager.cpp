@@ -912,10 +912,6 @@ ActivatorReceiver::kill_server_excep (Messaging::ExceptionHolder * )
 {
 }
 
-
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
 AccessLiveListener::AccessLiveListener (char const *server,
                                         AsyncAccessManager *aam,
                                         LiveCheck &pinger)
