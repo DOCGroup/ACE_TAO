@@ -60,7 +60,7 @@ class TAO_FtRtEvent_Export  UUID
      */
     UUID(ACE_TCHAR const *);
 
-    /* Construct an uuid from the string representation. */
+    /// Set the UUID from its string representation.
     bool from_string(char const *string_rep);
 
     bool operator==(UUID const &other) const;

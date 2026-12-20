@@ -79,7 +79,8 @@ namespace TAO
 
     void send_other (
         PortableInterceptor::ServerRequestInfo_ptr ri) override;
-    //@}
+    /// @}
+
   private:
     void check_iogr_version (IOP::ServiceContext const &svc);
 

@@ -72,8 +72,6 @@ public:
         const CosNotification::EventTypeSeq & added,
         const CosNotification::EventTypeSeq & removed) override;
 
-  ////////////////////
-  // Forbidden methods
 private:
   StubBatchConsumer (const StubBatchConsumer & rhs);
   StubBatchConsumer & operator = (const StubBatchConsumer & rhs);

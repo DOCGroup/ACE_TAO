@@ -84,7 +84,7 @@ public:
    * reactor.
    */
   virtual int shutdown () override;
-  //@}
+  /// @}
 
   /// Reactor callback.  Notify receiver_ that a dgram corresponding
   /// to \a fd is ready for reading.
@@ -111,7 +111,7 @@ private:
     void shutdown ();
 
     /// Event Channel Observer methods
-    //@{
+    /// @{
     void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub) override;
     void update_supplier (RtecEventChannelAdmin::SupplierQOS const &pub) override;
     /// @}

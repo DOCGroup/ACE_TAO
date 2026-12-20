@@ -152,8 +152,6 @@ ImR_DSI_Forwarder::invoke_primary_interface(CORBA::ServerRequest_ptr )
 }
 
 
-//--------------------------------------------------------------------
-
 ImR_DSI_ResponseHandler::ImR_DSI_ResponseHandler (char const *key,
                                             char const *server_name,
                                             CORBA::ORB_ptr orb,

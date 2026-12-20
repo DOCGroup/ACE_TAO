@@ -106,7 +106,7 @@ public:
   int expire (ACE_Time_Value const &current_time) override;
   int expire () override;
   int expire_single(ACE_Command_Base & pre_dispatch_command) override;
-  //@}
+  /// @}
 
   /**
    * Get the dispatch information for a timer whose value is <= @a current_time.
@@ -121,7 +121,7 @@ public:
    * Implement the gettimeofday() virtual function
    */
   ACE_Time_Value gettimeofday () override;
-  //@}
+  /// @}
 
   /**
    * Allows applications to control how the timer queue gets the time
@@ -153,7 +153,7 @@ public:
   ACE_Time_Value *calculate_timeout (ACE_Time_Value *max,
                                      ACE_Time_Value *the_timeout) override;
   ACE_Time_Value current_time() override;
-  //@}
+  /// @}
 
   /// Set the timer skew for the Timer_Queue.
   void timer_skew (ACE_Time_Value const &skew);

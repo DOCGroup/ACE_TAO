@@ -54,7 +54,7 @@ public:
 
   void send_other (
       PortableInterceptor::ServerRequestInfo_ptr ri) override;
-  //@}
+  /// @}
 
   CORBA::Object_var server_iogr_;
 

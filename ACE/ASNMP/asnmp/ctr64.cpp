@@ -93,10 +93,8 @@ long double Counter64::to_long_double () const
   return ld;
 }
 
-
-//-----------[ ld_to_c64( long double ld) ]----------------------------
-// convert a long double to a Counter64
-// semantics changed from prior version
+/// Convert a long double to a Counter64.
+/// Conversion semantics differ from the prior version.
 Counter64 &Counter64::assign (long double ld)
 {
    smival.syntax = sNMP_SYNTAX_CNTR64;
