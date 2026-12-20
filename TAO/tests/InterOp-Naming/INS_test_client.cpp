@@ -13,7 +13,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Retrieve a reference to the ORB.
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (argc < 2)
         {
@@ -29,8 +29,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (ACE_OS::strcmp (argv [i], ACE_TEXT ("-l")) == 0)
             {
               // List initial services
-              CORBA::ORB::ObjectIdList_var list =
-                orb->list_initial_services ();
+              CORBA::ORB::ObjectIdList_var const list = orb->list_initial_services ();
 
               size_t const length = list->length ();
 
@@ -70,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                     -1);
                 }
 
-              INS_var server = INS::_narrow (objref.in ());
+              INS_var const server = INS::_narrow (objref.in ());
 
               CORBA::String_var iorstr =
                 orb->object_to_string (server.in ());

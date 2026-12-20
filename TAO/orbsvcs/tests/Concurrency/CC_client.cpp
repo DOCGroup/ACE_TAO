@@ -147,7 +147,7 @@ CC_Client::parse_args ()
 int
 CC_Client::run ()
 {
-  int tests_run = 0;
+  bool tests_run {};
   // Tells whether any tests have been run
 
   int success = CC_SUCCESS;
@@ -160,7 +160,7 @@ CC_Client::run ()
       {
         ACE_DEBUG((LM_DEBUG, "Basic tests did not succeed\n"));
       }
-      tests_run = 1;
+      tests_run = true;
     }
 
   if (this->run_extended_tests_ && success == CC_SUCCESS)
@@ -170,7 +170,7 @@ CC_Client::run ()
       {
         ACE_DEBUG((LM_DEBUG, "Extended tests did not succeed\n"));
       }
-      tests_run = 1;
+      tests_run = true;
     }
 
   if(this->use_script_file_ && success == CC_SUCCESS)
@@ -200,7 +200,7 @@ CC_Client::run ()
   if (this->shutdown_)
     // @@TAO is this needed??
 
-  if (tests_run == 0)
+  if (!tests_run)
     {
       print_usage ();
       ACE_ERROR_RETURN ((LM_ERROR,

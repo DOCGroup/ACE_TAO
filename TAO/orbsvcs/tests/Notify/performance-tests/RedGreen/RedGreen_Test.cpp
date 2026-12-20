@@ -328,8 +328,7 @@ void
 RedGreen_Test::dump_results ()
 {
   ACE_Throughput_Stats throughput;
-  ACE_High_Res_Timer::global_scale_factor_type gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_TCHAR buf[BUFSIZ];
 
   ACE_OS::sprintf (buf,

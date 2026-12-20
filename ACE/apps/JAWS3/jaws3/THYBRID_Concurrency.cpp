@@ -15,8 +15,8 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
   : getting_ (0)
   , min_number_of_threads_ (1)
   , max_number_of_threads_ (-1)
-  , shutdown_task_ (0)
-  , error_ (0)
+  , shutdown_task_ (false)
+  , error_ (false)
 {
   char const *value;
 

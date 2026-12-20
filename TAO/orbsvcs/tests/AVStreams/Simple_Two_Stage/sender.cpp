@@ -288,7 +288,7 @@ Sender::init (int argc,
     this->streamctrl_;
 
   // Bind/Connect the sender and receiver MMDevices.
-  CORBA::Boolean bind_result =
+  CORBA::Boolean const bind_result =
     this->streamctrl_->bind_devs (mmdevice.in (),
                                   this->receiver_mmdevice_.in (),
                                   the_qos.inout (),
@@ -430,7 +430,7 @@ Sender::pace_data ()
       this->streamctrl_->destroy (stop_spec);
 
       // Shut the orb down.
-      TAO_AV_CORE::instance ()->orb ()->shutdown (0);
+      TAO_AV_CORE::instance ()->orb ()->shutdown (false);
     }
   catch (CORBA::Exception const &ex)
     {

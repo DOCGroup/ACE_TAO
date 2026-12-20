@@ -49,7 +49,7 @@ void
 TAO_Notify_SequenceProxyPushConsumer::push_structured_events (CosNotification::EventBatch const& event_batch)
 {
   // Check if we should proceed at all.
-  if (this->admin_properties().reject_new_events () == 1 && this->admin_properties().queue_full ())
+  if (this->admin_properties().reject_new_events () == true && this->admin_properties().queue_full ())
   {
     throw CORBA::IMP_LIMIT ();
   }
@@ -106,13 +106,13 @@ TAO_Notify_SequenceProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& att
   ACE_CString ior;
   if (attrs.load("PeerIOR", ior))
   {
-    CORBA::ORB_var orb = TAO_Notify_PROPERTIES::instance()->orb();
+    CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance()->orb();
     try
     {
       CosNotifyComm::SequencePushSupplier_var ps = CosNotifyComm::SequencePushSupplier::_nil();
       if ( ior.length() > 0 )
       {
-        CORBA::Object_var obj = orb->string_to_object(ior.c_str());
+        CORBA::Object_var const obj = orb->string_to_object(ior.c_str());
         ps = CosNotifyComm::SequencePushSupplier::_unchecked_narrow(obj.in());
       }
       // minor hack: suppress generating subscription updates during reload.

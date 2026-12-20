@@ -106,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           CORBA::Request_var request =
             object->_request ("test_method");
 
-          CORBA::ULongLong dummy {};
+          CORBA::ULongLong const dummy {};
           request->add_in_arg ("send_time") <<= dummy;
 
           request->set_return_type (CORBA::_tc_ulonglong);
@@ -123,7 +123,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           CORBA::Request_var request =
             object->_request ("test_method");
 
-          CORBA::ULongLong start_time = static_cast <CORBA::ULongLong> (start);
+          CORBA::ULongLong const start_time = static_cast <CORBA::ULongLong> (start);
           request->add_in_arg ("send_time") <<= start_time;
 
           request->set_return_type (CORBA::_tc_ulonglong);
@@ -138,8 +138,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 
       ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
-      ACE_High_Res_Timer::global_scale_factor_type gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
       ACE_DEBUG ((LM_DEBUG, "done\n"));
 
       if (do_dump_history)

@@ -90,7 +90,7 @@ private:
     friend bool
     operator< (RecordId const &a, RecordId const &b)
     {
-      int r (std::strcmp (a.client_id_.in (), b.client_id_.in ()));
+      int const r (std::strcmp (a.client_id_.in (), b.client_id_.in ()));
 
       return (r < 0) || (r == 0 && a.retention_id_ < b.retention_id_);
     }

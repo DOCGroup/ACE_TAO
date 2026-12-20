@@ -167,7 +167,7 @@ interop_WChar_Passer_i::any_to_server (const CORBA::Any &test,
     {
       return this->warray_to_server (forany.in (), key);
     }
-  return 0;
+  return false;
 }
 
 CORBA::Any *

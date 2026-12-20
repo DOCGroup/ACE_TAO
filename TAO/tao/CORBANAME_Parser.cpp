@@ -66,7 +66,7 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
       // string
       ACE_CString::size_type pos_seperator = 0;
 
-      ACE_CString corbaname_str (corbaname, nullptr, 1);
+      ACE_CString const corbaname_str (corbaname, nullptr, 1);
 
       pos_seperator = corbaname_str.find ("#", 0);
 
@@ -83,7 +83,7 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
       // CORBALOC assumes "NameService" for the object key if none
       // is provided, so just pass everything between "corbaname:"
       // and "#" as the address
-      ACE_CString corbaloc_addr ("corbaloc:", nullptr, 1);
+      ACE_CString corbaloc_addr ("corbaloc:", nullptr, true);
       corbaloc_addr += corbaname_str.substring (0, pos_seperator);
 
       // Obtain a reference to the naming context
@@ -98,8 +98,7 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
                             0);
         }
 
-      CORBA::Boolean is_a =
-        name_context->_is_a ("IDL:omg.org/CosNaming/NamingContextExt:1.0");
+      CORBA::Boolean const is_a = name_context->_is_a ("IDL:omg.org/CosNaming/NamingContextExt:1.0");
 
       if (!is_a)
         {

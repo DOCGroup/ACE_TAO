@@ -238,9 +238,7 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
   ACE_TCHAR const * const r_addr = argc > 1 ? argv[1] :
     ACE_SERVER_ADDRESS (ACE_DEFAULT_SERVER_HOST,
                         ACE_DEFAULT_SERVER_PORT_STR);
-  ACE_Time_Value timeout (argc > 2
-                          ? ACE_OS::atoi (argv[2])
-                          : ACE_DEFAULT_TIMEOUT);
+  ACE_Time_Value const timeout (argc > 2 ? ACE_OS::atoi (argv[2]) : ACE_DEFAULT_TIMEOUT);
 
   // Handle signals through the ACE_Reactor.
   if (ACE_Reactor::instance ()->register_handler

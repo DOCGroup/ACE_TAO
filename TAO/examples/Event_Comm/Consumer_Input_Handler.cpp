@@ -123,7 +123,7 @@ Consumer_Input_Handler::handle_input (ACE_HANDLE h)
   if (std::strncmp (buf, "quit", 4) == 0)
     {
       // Consumer wants to shutdown.
-      this->consumer_initiated_shutdown (1);
+      this->consumer_initiated_shutdown (true);
 
       // Tell the main event loop to shutdown.
        this->receiver_handler_->shutdown ();

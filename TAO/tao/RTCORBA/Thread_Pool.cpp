@@ -262,12 +262,11 @@ TAO_Thread_Lane::validate_and_map_priority ()
   CORBA::ORB_ptr const orb = this->pool_.manager ().orb_core ().orb ();
 
   // Get the priority mapping manager.
-  CORBA::Object_var obj =
-    orb->resolve_initial_references (TAO_OBJID_PRIORITYMAPPINGMANAGER);
+  CORBA::Object_var const obj = orb->resolve_initial_references (TAO_OBJID_PRIORITYMAPPINGMANAGER);
 
   TAO_Priority_Mapping_Manager_var const mapping_manager = TAO_Priority_Mapping_Manager::_narrow (obj.in ());
 
-  RTCORBA::PriorityMapping *pm = mapping_manager.in ()->mapping ();
+  RTCORBA::PriorityMapping * const pm = mapping_manager.in ()->mapping ();
 
   // Map CORBA priority to native priority.
   CORBA::Boolean const result =
@@ -434,7 +433,7 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
                                    long thread_flags)
 {
   // Overwritten parameters.
-  int force_active = 1;
+  int const force_active = 1;
 
   // Default parameters.
   int const default_grp_id = -1;
@@ -458,7 +457,7 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
 
   // Make sure the dynamically created stack size array is properly
   // deleted.
-  std::unique_ptr<size_t[]> auto_stack_size_array (stack_size_array);
+  std::unique_ptr<size_t[]> const auto_stack_size_array (stack_size_array);
 
   TAO_ORB_Core &orb_core =
     this->pool ().manager ().orb_core ();
@@ -499,7 +498,7 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
   : manager_ (manager),
     id_ (id),
     stack_size_ (stack_size),
-    allow_borrowing_ (0),
+    allow_borrowing_ (false),
     allow_request_buffering_ (allow_request_buffering),
     max_buffered_requests_ (max_buffered_requests),
     max_request_buffer_size_ (max_request_buffer_size),

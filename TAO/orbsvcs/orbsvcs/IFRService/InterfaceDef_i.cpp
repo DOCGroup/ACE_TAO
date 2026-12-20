@@ -123,7 +123,7 @@ TAO_InterfaceDef_i::describe_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            base_path,
                                            base_key,
-                                           0);
+                                           false);
 
       TAO_InterfaceDef_i impl (this->repo_);
       impl.section_key (base_key);
@@ -270,7 +270,7 @@ TAO_InterfaceDef_i::base_interfaces_i (CORBA::InterfaceDefSeq const &base_interf
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            inherited_path,
                                            base_key,
-                                           0);
+                                           false);
 
       TAO_InterfaceDef_i impl (this->repo_);
       impl.section_key (base_key);
@@ -337,7 +337,7 @@ TAO_InterfaceDef_i::is_a_i (char const *interface_id)
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            base_path,
                                            base_key,
-                                           0);
+                                           false);
 
       TAO_InterfaceDef_i impl (this->repo_);
       impl.section_key (base_key);
@@ -430,7 +430,7 @@ TAO_InterfaceDef_i::describe_interface_i ()
           status =
             this->repo_->config ()->open_section (ops_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   op_key);
 
           if (status == 0)
@@ -489,7 +489,7 @@ TAO_InterfaceDef_i::describe_interface_i ()
           status =
             this->repo_->config ()->open_section (attrs_key,
                                                   stringified,
-                                                  0,
+                                                  false,
                                                   attr_key);
 
           if (status == 0)
@@ -539,7 +539,7 @@ TAO_InterfaceDef_i::describe_interface_i ()
       this->repo_->config ()->expand_path (this->repo_->root_key (),
                                            base_path,
                                            base_key,
-                                           0);
+                                           false);
 
       TAO_InterfaceDef_i impl (this->repo_);
       impl.section_key (base_key);
@@ -735,7 +735,7 @@ TAO_InterfaceDef_i::create_operation_i (char const *id,
           char *stringified = TAO_IFR_Service_Utils::int_to_string (i);
           this->repo_->config ()->open_section (params_key,
                                                 stringified,
-                                                1,
+                                                true,
                                                 param_key);
 
           this->repo_->config ()->set_string_value (param_key,
@@ -928,7 +928,7 @@ TAO_InterfaceDef_i::interface_contents (
               this->repo_->config ()->expand_path (this->repo_->root_key (),
                                                    base_path,
                                                    base_key,
-                                                   0);
+                                                   false);
 
               TAO_InterfaceDef_i base_iface (this->repo_);
               base_iface.section_key (base_key);
@@ -1000,7 +1000,7 @@ TAO_InterfaceDef_i::base_interfaces_recursive (
         this->repo_->config ()->expand_path (this->repo_->root_key (),
                                              inherited_path,
                                              base_key,
-                                             0);
+                                             false);
 
       if (status == 0)
         {
@@ -1046,7 +1046,7 @@ TAO_InterfaceDef_i::inherited_attributes (std::deque<ACE_Configuration_Section_K
         this->repo_->config ()->expand_path (this->repo_->root_key (),
                                              path_name,
                                              base_key,
-                                             0);
+                                             false);
 
       if (status == 0)
         {
@@ -1064,7 +1064,7 @@ TAO_InterfaceDef_i::inherited_attributes (std::deque<ACE_Configuration_Section_K
               char *stringified = TAO_IFR_Service_Utils::int_to_string (j);
               this->repo_->config ()->open_section (attrs_key,
                                                     stringified,
-                                                    0,
+                                                    false,
                                                     attr_key);
 
               key_queue.push_back (attr_key);
@@ -1097,7 +1097,7 @@ TAO_InterfaceDef_i::inherited_operations (std::deque<ACE_Configuration_Section_K
         this->repo_->config ()->expand_path (this->repo_->root_key (),
                                              path_name,
                                              base_key,
-                                             0);
+                                             false);
 
       if (status == 0)
         {
@@ -1115,7 +1115,7 @@ TAO_InterfaceDef_i::inherited_operations (std::deque<ACE_Configuration_Section_K
               char *stringified = TAO_IFR_Service_Utils::int_to_string (j);
               this->repo_->config ()->open_section (ops_key,
                                                     stringified,
-                                                    0,
+                                                    false,
                                                     op_key);
 
               key_queue.push_back (op_key);

@@ -42,7 +42,7 @@ Generator::gen_string ()
 char *
 Generator::gen_string (int max_length)
 {
-  CORBA::ULong len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
+  CORBA::ULong const len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
   char *buf = CORBA::string_alloc (len);
   CORBA::ULong i = 0;
 
@@ -69,14 +69,13 @@ Generator::gen_wstring ()
 CORBA::WChar *
 Generator::gen_wstring (int max_length)
 {
-  CORBA::ULong len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
+  CORBA::ULong const len = (CORBA::ULong) (::ACE_OS::rand () % max_length);
   CORBA::WChar *buf = CORBA::wstring_alloc (len);
   CORBA::ULong i = 0;
-  CORBA::WChar limit =
-    ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
+  CORBA::WChar const limit = ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
   while (i < len)
     {
-      CORBA::WChar wc = ACE_OS::rand () % limit;
+      CORBA::WChar const wc = ACE_OS::rand () % limit;
       if (wc)
         {
           buf[i] = wc;

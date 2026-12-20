@@ -75,7 +75,7 @@ Object_Group_Factory_i::make_round_robin (char const *id)
         }
     }
 
-  return this->make_group (0,
+  return this->make_group (false,
                            id);
 }
 
@@ -160,7 +160,7 @@ Object_Group_Factory_i::make_random (char const *id)
         }
     }
 
-  return this->make_group (1,
+  return this->make_group (true,
                            id);
 }
 
@@ -216,7 +216,7 @@ Object_Group_Factory_i::unbind_random (char const *id)
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_group (int random, char const *id)
+Object_Group_Factory_i::make_group (bool random, char const *id)
 {
   // Store our result here for return.
   Load_Balancer::Object_Group_var group;
@@ -419,7 +419,7 @@ Object_Group_Factory_i::resolve (char const *id)
 }
 
 Load_Balancer::Group_List *
-Object_Group_Factory_i::list_groups (int random)
+Object_Group_Factory_i::list_groups (bool random)
 {
   Load_Balancer::Group_List * list;
 
@@ -469,17 +469,17 @@ Object_Group_Factory_i::list_groups (int random)
 Load_Balancer::Group_List *
 Object_Group_Factory_i::round_robin_groups ()
 {
-  return list_groups (0);
+  return list_groups (false);
 }
 
 Load_Balancer::Group_List *
 Object_Group_Factory_i::random_groups ()
 {
-  return list_groups (1);
+  return list_groups (true);
 }
 
 void
-Object_Group_Factory_i::update_flags (int random)
+Object_Group_Factory_i::update_flags (bool random)
 {
   //First check whether we have memory for flags_
   if (!this->flags_)
@@ -1054,7 +1054,7 @@ RR_Object_Group::unbind (char const *id)
   // Update <next_> if necessary to reflect the deletion.
   if (position < next_)
     {
-      this->next_--;
+      --this->next_;
     }
   else if (curr_size == 0)
     {

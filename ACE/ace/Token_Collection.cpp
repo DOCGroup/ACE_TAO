@@ -29,7 +29,7 @@ ACE_Token_Collection::insert (ACE_Token_Proxy &new_token)
 {
   ACE_TRACE ("ACE_Token_Collection::insert");
 
-  TOKEN_NAME name (new_token.name ());
+  TOKEN_NAME const name (new_token.name ());
 
   // Check if the new_proxy is already in the list.
   if (collection_.find (name) == 1)
@@ -50,7 +50,7 @@ int
 ACE_Token_Collection::extract (ACE_TCHAR const *token_name, ACE_Token_Proxy *&proxy)
 {
   ACE_TRACE ("ACE_Token_Collection::extract");
-  TOKEN_NAME name (token_name);
+  TOKEN_NAME const name (token_name);
   return collection_.unbind (token_name, proxy);
 }
 

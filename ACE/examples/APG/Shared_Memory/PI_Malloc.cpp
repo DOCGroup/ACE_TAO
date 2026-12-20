@@ -99,7 +99,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *[])
 {
   if (argc > 1)
     {
-      ACE_MMAP_Memory_Pool_Options options
+      ACE_MMAP_Memory_Pool_Options const options
         (ACE_DEFAULT_BASE_ADDR,
          ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
       ACE_NEW_RETURN (g_allocator,
@@ -115,7 +115,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *[])
     }
   else
     {
-      ACE_MMAP_Memory_Pool_Options options
+      ACE_MMAP_Memory_Pool_Options const options
         (nullptr, ACE_MMAP_Memory_Pool_Options::NEVER_FIXED);
       ACE_NEW_RETURN (g_allocator,
                       ALLOCATOR (BACKING_STORE,

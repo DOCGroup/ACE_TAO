@@ -44,7 +44,7 @@ Options::parse_args (int argc, ACE_TCHAR **argv)
         break;
 
       case 'x':
-        this->shutdown_ = 1;
+        this->shutdown_ = true;
         break;
 
       case 'n':                 // loop count

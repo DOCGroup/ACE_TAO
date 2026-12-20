@@ -175,7 +175,7 @@ namespace ACE_TMCast
               //
               if (!in_link_data_.empty ())
               {
-                MessagePtr m (in_link_data_.front ());
+                MessagePtr const m (in_link_data_.front ());
                 in_link_data_.pop ();
 
                 LinkData* data;
@@ -386,7 +386,7 @@ namespace ACE_TMCast
 
         if (!in_send_data_.empty ())
         {
-          MessagePtr m (in_send_data_.front ());
+          MessagePtr const m (in_send_data_.front ());
           in_send_data_.pop ();
 
           if (dynamic_cast<ACE_TMCast::Aborted*>(m.get()))
@@ -426,7 +426,7 @@ namespace ACE_TMCast
 
         if (!in_recv_data_.empty ())
         {
-          MessagePtr m (in_recv_data_.front ());
+          MessagePtr const m (in_recv_data_.front ());
           in_recv_data_.pop ();
 
           Recv* data = dynamic_cast<Recv*> (m.get ());

@@ -487,7 +487,7 @@ TAO_UIPMC_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 
   if (op == nullptr)
   {
-    return 0;
+    return false;
   }
 
   return this->endpoint_.is_equivalent (std::addressof (op->endpoint_));

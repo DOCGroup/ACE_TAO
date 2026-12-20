@@ -36,7 +36,7 @@ public:
 
   int svc () override
   {
-    ACE_Thread_ID id {};
+    ACE_Thread_ID const id {};
     thread_id_ = id;
     while (1)
       {

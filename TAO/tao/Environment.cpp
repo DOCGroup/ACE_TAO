@@ -39,7 +39,7 @@ CORBA::Environment::operator= (CORBA::Environment const &rhs)
     tmp.exception_ = tmp_ex;
   }
   {
-    CORBA::Environment *tmp_env = this->previous_;
+    CORBA::Environment * const tmp_env = this->previous_;
     this->previous_ = rhs.previous_;
     tmp.previous_ = tmp_env;
   }
@@ -182,8 +182,7 @@ CORBA::Environment::print_exception (char const *info,
                   ACE_TEXT ("TAO: (%P|%t) EXCEPTION, %C\n"),
                   info));
 
-      CORBA::SystemException *x2 =
-        CORBA::SystemException::_downcast (this->exception_);
+      CORBA::SystemException * const x2 = CORBA::SystemException::_downcast (this->exception_);
 
       if (x2 != nullptr)
         {

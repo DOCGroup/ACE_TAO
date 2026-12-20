@@ -159,7 +159,7 @@ Test_ObjRef::check_validity ()
           || CORBA::is_nil (this->ret_.in ()))
         {
           ACE_ERROR ((LM_ERROR, "Nil object references returned\n"));
-          return 0;
+          return false;
         }
       Coffee::Desc_var in_desc =
         this->in_->description ();
@@ -189,10 +189,10 @@ Test_ObjRef::check_validity ()
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Retrieving description");
-      return 0;
+      return false;
     }
 
-  return 1;
+  return true;
 }
 
 CORBA::Boolean

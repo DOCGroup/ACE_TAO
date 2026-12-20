@@ -272,7 +272,7 @@ ETCL_Literal_Constraint::operator+ (ETCL_Literal_Constraint const &rhs)
       }
     case ACE_ETCL_UNSIGNED:
       {
-        ACE_CDR::ULong result = static_cast<ACE_CDR::ULong> (*this) + static_cast<ACE_CDR::ULong> (rhs);
+        ACE_CDR::ULong const result = static_cast<ACE_CDR::ULong> (*this) + static_cast<ACE_CDR::ULong> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::ULong) result);
       }
     default:
@@ -300,7 +300,7 @@ ETCL_Literal_Constraint::operator- (ETCL_Literal_Constraint const &rhs)
       }
     case ACE_ETCL_UNSIGNED:
       {
-        ACE_CDR::ULong result = static_cast<ACE_CDR::ULong> (*this) - static_cast<ACE_CDR::ULong> (rhs);
+        ACE_CDR::ULong const result = static_cast<ACE_CDR::ULong> (*this) - static_cast<ACE_CDR::ULong> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::ULong) result);
       }
     default:
@@ -328,7 +328,7 @@ ETCL_Literal_Constraint::operator* (ETCL_Literal_Constraint const &rhs)
       }
     case ACE_ETCL_UNSIGNED:
       {
-        ACE_CDR::ULong result = static_cast<ACE_CDR::ULong> (*this) * static_cast<ACE_CDR::ULong> (rhs);
+        ACE_CDR::ULong const result = static_cast<ACE_CDR::ULong> (*this) * static_cast<ACE_CDR::ULong> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::ULong) result);
       }
     default:
@@ -365,7 +365,7 @@ ETCL_Literal_Constraint::operator/ (ETCL_Literal_Constraint const &rhs)
         if (static_cast<ACE_CDR::ULong> (rhs) == 0)
           return ETCL_Literal_Constraint ((ACE_CDR::ULong) 0);
 
-        ACE_CDR::ULong result = static_cast<ACE_CDR::ULong> (*this) / static_cast<ACE_CDR::ULong> (rhs);
+        ACE_CDR::ULong const result = static_cast<ACE_CDR::ULong> (*this) / static_cast<ACE_CDR::ULong> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::ULong) result);
       }
     default:

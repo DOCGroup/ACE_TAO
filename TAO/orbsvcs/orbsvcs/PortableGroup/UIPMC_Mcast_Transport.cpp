@@ -57,8 +57,7 @@ TAO_UIPMC_Mcast_Transport::cleanup_packets (bool expired_only)
           this->orb_core_->configuration(),
           ACE_TEXT ("MIOP_Resource_Factory"));
 
-      TAO_PG::Fragments_Cleanup_Strategy *cleanup_strategy =
-        factory->fragments_cleanup_strategy ();
+      TAO_PG::Fragments_Cleanup_Strategy * const cleanup_strategy = factory->fragments_cleanup_strategy ();
 
       cleanup_strategy->cleanup (this->incomplete_);
     }
@@ -295,7 +294,7 @@ TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
 
   // Only one thread will do recv at the same time.
   // FUZZ: disable check_for_ACE_Guard
-  ACE_Guard<TAO_SYNCH_MUTEX> recv_guard (this->recv_lock_, 0); // tryacquire
+  ACE_Guard<TAO_SYNCH_MUTEX> recv_guard (this->recv_lock_, false); // tryacquire
   // FUZZ: enable check_for_ACE_Guard
   if (recv_guard.locked ())
     {

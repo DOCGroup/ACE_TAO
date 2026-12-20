@@ -6,13 +6,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
 
-      CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
 
-      PortableServer::POAManager_var man = poa->the_POAManager();
+      PortableServer::POAManager_var const man = poa->the_POAManager();
 
       man->activate ();
 

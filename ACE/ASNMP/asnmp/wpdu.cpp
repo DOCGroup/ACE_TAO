@@ -427,8 +427,7 @@ int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
     case sNMP_SYNTAX_OCTETS:
      case sNMP_SYNTAX_OPAQUE:
     {
-       OctetStr octets( (char *) vp->val.string,
-                         (long) vp->val_len);
+       OctetStr const octets( (char *) vp->val.string, (long) vp->val_len);
        tempvb.set_value( octets);
     }
     break;
@@ -436,8 +435,7 @@ int wpdu::restore_vbs (Pdu &pdu, snmp_pdu const *raw_pdu) const
     // object id
     case sNMP_SYNTAX_OID:
     {
-         Oid oid( (unsigned long*) vp->val.objid,
-              (int) vp->val_len);
+         Oid const oid( (unsigned long*) vp->val.objid, (int) vp->val_len);
       tempvb.set_value( oid);
     }
      break;

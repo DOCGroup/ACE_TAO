@@ -18,7 +18,7 @@ Object_Group_Factory_i::~Object_Group_Factory_i ()
 
 void
 Object_Group_Factory_i::remove_group (const ACE_CString &id,
-                                      int random)
+                                      bool random)
 {
   // Remove the entry from the appropriate map of groups.
   if (random)
@@ -34,19 +34,19 @@ Object_Group_Factory_i::remove_group (const ACE_CString &id,
 Load_Balancer::Object_Group_ptr
 Object_Group_Factory_i::make_round_robin (char const * id)
 {
-  return make_group (0,
+  return make_group (false,
                      id);
 }
 
 Load_Balancer::Object_Group_ptr
 Object_Group_Factory_i::make_random (char const * id)
 {
-  return make_group (1,
+  return make_group (true,
                      id);
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_group (int random,
+Object_Group_Factory_i::make_group (bool random,
                                     char const * id)
 {
   ACE_CString group_id (id);
@@ -132,7 +132,7 @@ Object_Group_Factory_i::resolve (char const * id)
 }
 
 Load_Balancer::Group_List *
-Object_Group_Factory_i::list_groups (int random)
+Object_Group_Factory_i::list_groups (bool random)
 {
   Load_Balancer::Group_List * list {};
 
@@ -174,13 +174,13 @@ Object_Group_Factory_i::list_groups (int random)
 Load_Balancer::Group_List *
 Object_Group_Factory_i::round_robin_groups ()
 {
-  return list_groups (0);
+  return list_groups (false);
 }
 
 Load_Balancer::Group_List *
 Object_Group_Factory_i::random_groups ()
 {
-  return list_groups (1);
+  return list_groups (true);
 }
 
 Object_Group_i::Object_Group_i (char const * id,
@@ -351,7 +351,7 @@ Random_Object_Group::destroy ()
 {
   //Deregisters this <Object_Group> with its
   // <Object_Group_Factory>.
-  my_factory_->remove_group (id_, 1);
+  my_factory_->remove_group (id_, true);
 
   Object_Group_i::destroy ();
 }
@@ -399,7 +399,7 @@ RR_Object_Group::destroy ()
 {
   //Deregisters this <Object_Group> with its
   // <Object_Group_Factory>.
-  my_factory_->remove_group (id_, 0);
+  my_factory_->remove_group (id_, false);
 
   Object_Group_i::destroy ();
 }
@@ -464,7 +464,7 @@ RR_Object_Group::unbind (char const *id)
   // Update <next_> if necessary to reflect the deletion.
   if (position < next_)
   {
-    next_--;
+    --next_;
   }
 
   else if (position == next_)

@@ -74,9 +74,9 @@ Client_i::test_for_universal_time ()
 void
 Client_i::test_for_new_universal_time ()
 {
-  TimeBase::TimeT time = 999999999;
-  TimeBase::InaccuracyT inaccuracy = 9999;
-  TimeBase::TdfT tdf = 99;
+  TimeBase::TimeT const time = 999999999;
+  TimeBase::InaccuracyT const inaccuracy = 9999;
+  TimeBase::TdfT const tdf = 99;
 
   ACE_DEBUG ((LM_DEBUG,
               "[CLIENT] Process/Thread Id : (%P/%t) Testing new_universal_time()\n"));
@@ -143,7 +143,7 @@ Client_i::test_for_uto_from_utc ()
 void
 Client_i::test_for_new_interval ()
 {
-  TimeBase::TimeT lower = 666666666;
+  TimeBase::TimeT const lower = 666666666;
   TimeBase::TimeT const upper = 999999999;
 
   ACE_DEBUG ((LM_DEBUG,
@@ -312,8 +312,7 @@ Client_i::obtain_initial_references ()
                   "%C|\n",
                   name));
 
-      CORBA::Object_var temp_object =
-        my_name_client_->resolve (clerk_name);
+      CORBA::Object_var const temp_object = my_name_client_->resolve (clerk_name);
 
       clerk_ = CosTime::TimeService::_narrow (temp_object.in ());
 
@@ -360,8 +359,7 @@ Client_i::init (int argc, ACE_TCHAR **argv)
           // An ior is specified for the client through a commandline
           // option or a file.
 
-          CORBA::Object_var server_object =
-          this->orb_->string_to_object (this->ior_);
+          CORBA::Object_var const server_object = this->orb_->string_to_object (this->ior_);
 
           if (CORBA::is_nil (server_object.in ()))
             {

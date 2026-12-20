@@ -25,7 +25,7 @@ public:
 
 TimeModule::TimeOfDay Time_impl::get_gmt ()
 {
-  time_t time_now = ACE_OS::time (nullptr);
+  time_t const time_now = ACE_OS::time (nullptr);
   tm *time_p = ACE_OS::gmtime (&time_now);
 
   TimeModule::TimeOfDay tod {};

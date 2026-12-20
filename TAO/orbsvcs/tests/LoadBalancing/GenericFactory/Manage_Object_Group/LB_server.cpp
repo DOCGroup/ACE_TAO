@@ -119,8 +119,7 @@ LB_server::create_basic_object_group ()
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue msv =
-        PortableGroup::MEMB_APP_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
       this->basic_object_group_ = this->lm_->create_object (repository_id,
@@ -156,8 +155,7 @@ LB_server::create_simple_object_group ()
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue msv =
-        PortableGroup::MEMB_APP_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
       this->simple_object_group_ = this->lm_->create_object (repository_id,

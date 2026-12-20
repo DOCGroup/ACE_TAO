@@ -246,7 +246,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
       {
         ORBSVCS_DEBUG ((LM_DEBUG,"fragmented frame:0th fragment\n"));
       }
-      state.more_fragments_ = 1;
+      state.more_fragments_ = true;
       ACE_Message_Block *data {};
       switch (frame_header.message_type)
         {
@@ -345,7 +345,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
             TAO_SFP_Base::check_all_fragments (fragment_entry);
           if (state.frame_block_ != nullptr)
           {
-            state.more_fragments_ = 0;
+            state.more_fragments_ = false;
           }
         }
       else
@@ -373,7 +373,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
           }
           if (frame_header.message_type & 4 )
           {
-            fragment_entry->frame_info.boundary_marker = 1;
+            fragment_entry->frame_info.boundary_marker = true;
           }
           switch (frame_header.message_type)
             {
@@ -393,7 +393,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
     }
   else
     {
-      state.more_fragments_ = 0;
+      state.more_fragments_ = false;
       state.frame_block_ = message_block;
     }
   if (state.more_fragments_ == 0)
@@ -497,7 +497,7 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
   state.frame_block_ = check_all_fragments (fragment_entry);
   if (state.frame_block_ != nullptr)
     {
-      state.more_fragments_ = 0;
+      state.more_fragments_ = false;
       ACE_NEW_RETURN (frame_info,
                       TAO_AV_frame_info,
                       -1);
@@ -557,9 +557,9 @@ TAO_SFP_Base::start_frame (CORBA::Octet flags,
   frame_header.message_size = 0;
   if (!(msg << frame_header))
   {
-    return 0;
+    return false;
   }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -576,9 +576,9 @@ TAO_SFP_Base::write_start_message (TAO_OutputCDR &msg)
   start.flags = 0;
   if (!(msg << start))
   {
-    return 0;
+    return false;
   }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -593,9 +593,9 @@ TAO_SFP_Base::write_start_reply_message (TAO_OutputCDR &msg)
   start_reply.flags = 0;
   if (!(msg << start_reply))
   {
-    return 0;
+    return false;
   }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -611,9 +611,9 @@ TAO_SFP_Base::write_credit_message (CORBA::ULong cred_num,
   credit.cred_num = cred_num;
   if (!(msg << credit))
   {
-    return 0;
+    return false;
   }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -636,9 +636,9 @@ TAO_SFP_Base::write_fragment_message (CORBA::Octet flags,
   fragment.source_id = source_id;
   if (!(msg << fragment))
   {
-    return 0;
+    return false;
   }
-  return 1;
+  return true;
 }
 
 CORBA::Boolean
@@ -656,9 +656,9 @@ TAO_SFP_Base::write_frame_message (CORBA::ULong timestamp,
   frame.sequence_num = sequence_num;
   if (!(msg << frame))
   {
-    return 0;
+    return false;
   }
-  return 1;
+  return true;
 }
 
 int
@@ -978,7 +978,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
                             TAO_AV_frame_info *frame_info)
 {
   TAO_OutputCDR out_stream;
-  CORBA::Boolean result = 0;
+  CORBA::Boolean result = false;
   if (TAO_debug_level > 0)
   {
     ORBSVCS_DEBUG ((LM_DEBUG,"TAO_SFP_Object::send_frame\n"));
@@ -1143,7 +1143,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
           // Also reduce the number of credits.
           if (this->max_credit_ > 0)
           {
-            this->current_credit_--;
+            --this->current_credit_;
           }
         }
     }

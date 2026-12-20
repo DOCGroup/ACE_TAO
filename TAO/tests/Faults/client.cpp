@@ -69,11 +69,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -82,11 +80,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -95,8 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -110,8 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Callback_i callback_impl (orb.in ());
 
-      PortableServer::ObjectId_var id =
-        root_poa->activate_object (std::addressof (callback_impl));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (callback_impl));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
@@ -119,8 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (int i = 0; i != niterations; ++i)
         {
-          CORBA::Long r =
-            server->test_method (0, 0, callback.in ());
+          CORBA::Long const r = server->test_method (0, 0, callback.in ());
 
           if (r != 0)
             {
@@ -134,7 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           try
             {
-              server->shutdown_now (0);
+              server->shutdown_now (false);
             }
           catch (CORBA::COMM_FAILURE const &)
             {
@@ -145,7 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           try
             {
-              server->shutdown_now (1);
+              server->shutdown_now (true);
             }
           catch (CORBA::COMM_FAILURE const &)
             {
@@ -154,7 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else if (do_suicide)
         {
-          (void) server->test_method (1, 0, callback.in ());
+          (void) server->test_method (true, false, callback.in ());
           // The shutdown callback could arrive after this twoway invocation
           // returned. Wait for it shutdown callback and abort,
           // otherwise it will timeout (in run_test.pl).
@@ -162,7 +155,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else if (do_self_shutdown)
         {
-          (void) server->test_method (1, 1, callback.in ());
+          (void) server->test_method (true, true, callback.in ());
         }
 
       if (do_shutdown)

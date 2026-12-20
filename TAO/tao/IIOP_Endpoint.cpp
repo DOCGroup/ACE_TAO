@@ -477,7 +477,7 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
   ACE_CString::size_type index = 0;
   while (index < csvPreferred.length ())
     {
-      ACE_CString::size_type comma = csvPreferred.find (',', index);
+      ACE_CString::size_type const comma = csvPreferred.find (',', index);
       ACE_CString::size_type assign = csvPreferred.find ('=', index);
 
       if (assign == ACE_CString::npos)

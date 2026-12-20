@@ -473,7 +473,7 @@ ACE_Service_Repository::resume (ACE_TCHAR const name[],
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
 
   size_t i {};
-  if (-1 == this->find_i (name, i, srp, 0))
+  if (-1 == this->find_i (name, i, srp, false))
     {
       return -1;
     }
@@ -490,7 +490,7 @@ ACE_Service_Repository::suspend (ACE_TCHAR const name[],
   ACE_TRACE ("ACE_Service_Repository::suspend");
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, ace_mon, this->lock_, -1);
   size_t i {};
-  if (-1 == this->find_i (name, i, srp, 0))
+  if (-1 == this->find_i (name, i, srp, false))
     {
       return -1;
     }

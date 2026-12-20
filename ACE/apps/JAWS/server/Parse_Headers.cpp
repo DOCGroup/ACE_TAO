@@ -164,7 +164,7 @@ Headers::end_of_line (char *&line, int &offset) const
   if (line > old_line
       && line[-1] == '\r')
     {
-      line--;
+      --line;
       offset = 2;
     }
 
@@ -343,7 +343,7 @@ Headers_Map::place (char const *const header)
       this->map_[i - 1].header_ = nullptr;
       this->map_[i - 1].value_ = nullptr;
 
-      i--;
+      --i;
     }
 
   this->map_[i].header_ = this->garbage_.header_;

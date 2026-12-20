@@ -25,8 +25,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Do *NOT* make a copy because we don't want the ORB to outlive
       // the run() method.
@@ -39,12 +38,9 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 */
-      CORBA::Object_var object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Obtain the event channel, we could use a naming service, a
@@ -58,8 +54,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
 */
 
      // Obtain the event channel
-      CORBA::Object_var naming_obj =
-        this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
+      CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (NAMING_SERVICE_NAME);
 
       // Need to check return value for errors.
       if (CORBA::is_nil (naming_obj.in ()))
@@ -74,8 +69,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
       name.length (1);
       name[0].id = CORBA::string_dup (EVENT_TLS_LOG_FACTORY_NAME);
 
-      CORBA::Object_var obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
       this->event_log_factory_ =
         RTEventLogAdmin::EventLogFactory::_narrow (obj.in ());
@@ -85,8 +79,7 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
       this->supplier_ =
         this->event_log_factory_->obtain_push_supplier ();
 
-      RtecEventComm::PushConsumer_var consumer =
-        this->_this ();
+      RtecEventComm::PushConsumer_var const consumer = this->_this ();
 
       // Simple subscription, but usually the helper classes in
       // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.

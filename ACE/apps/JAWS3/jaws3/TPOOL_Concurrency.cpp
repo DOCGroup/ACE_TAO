@@ -12,8 +12,8 @@
 
 JAWS_TPOOL_Concurrency::JAWS_TPOOL_Concurrency ()
   : number_of_threads_ (5)
-  , shutdown_task_ (0)
-  , error_ (0)
+  , shutdown_task_ (false)
+  , error_ (false)
 {
   char const *value = JAWS_Options::instance ()->getenv ("JAWS_TPOOL_THREADS");
   if (value != nullptr)

@@ -46,8 +46,7 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
     {
       throw TAO_IOP::Invalid_IOR ();
     }
-  CORBA::String_var id =
-    CORBA::string_dup (iors[0]->_stubobj ()->type_id.in ());
+  CORBA::String_var const id = CORBA::string_dup (iors[0]->_stubobj ()->type_id.in ());
 
   for (i = 1; i < iors.length () ; i++)
     {
@@ -116,7 +115,7 @@ TAO_IOR_Manipulation_impl::add_profiles (
   CORBA::Object_ptr buffer [2];
   buffer [0] = ior1;
   buffer [1] = ior2;
-  TAO_IOP::TAO_IOR_Manipulation::IORList iors (2, 2, buffer, 0);
+  TAO_IOP::TAO_IOR_Manipulation::IORList const iors (2, 2, buffer, 0);
   return this->merge_iors (iors);
 }
 
@@ -126,8 +125,7 @@ TAO_IOR_Manipulation_impl::remove_profiles (
     CORBA::Object_ptr ior2)
 {
   // First verify they are the same type!
-  CORBA::String_var id =
-    CORBA::string_dup (group->_stubobj ()->type_id.in ());
+  CORBA::String_var const id = CORBA::string_dup (group->_stubobj ()->type_id.in ());
   if (id.in () && ior2->_stubobj ()->type_id.in () &&
       std::strcmp (id.in (), ior2->_stubobj ()->type_id.in ()))
   {

@@ -4,6 +4,7 @@
  */
 
 #include "orbsvcs/Naming/Naming_Context_Interface.h"
+#include <iterator>
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
 #include <cstring>
@@ -338,8 +339,7 @@ TAO_Naming_Context::to_url_is_alnum_or_punctuation (char c)
   static char non_escaped_punctuation[] =
     { ';', '/', ':', '?', '@', '=', '+', '$', ',', '-',
       '_', '.', '!', '~', '*', '\'', '(', ')' };
-  size_t const non_escaped_punctuation_count =
-    sizeof(non_escaped_punctuation)/sizeof(non_escaped_punctuation[0]);
+  size_t const non_escaped_punctuation_count = std::size (non_escaped_punctuation);
   for (char const *j = non_escaped_punctuation;
        j != non_escaped_punctuation + non_escaped_punctuation_count;
        ++j)

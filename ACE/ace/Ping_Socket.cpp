@@ -142,7 +142,7 @@ ACE_Ping_Socket::receive_echo_reply (ACE_Time_Value const * timeout)
 {
   ACE_TRACE ("ACE_Ping_Socket::receive_echo_reply");
 
-  ACE_Time_Value before = ACE_OS::gettimeofday ();
+  ACE_Time_Value const before = ACE_OS::gettimeofday ();
   ACE_Time_Value after;
   ACE_Time_Value time_left;
   ACE_Time_Value *wait_time = const_cast<ACE_Time_Value *> (timeout);
@@ -313,7 +313,7 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
     }
 
   ACE_OS::memset (this->icmp_send_buff_, 0, sizeof this->icmp_send_buff_);
-  int datalen = ICMP_DATA_LENGTH;
+  int const datalen = ICMP_DATA_LENGTH;
   struct icmp *_icmp = nullptr;
 
   _icmp = reinterpret_cast<struct icmp *> (this->icmp_send_buff_);
@@ -328,7 +328,7 @@ ACE_Ping_Socket::send_echo_check (ACE_INET_Addr &remote_addr,
   gettimeofday (reinterpret_cast<struct timeval *> (&_icmp->icmp_data), nullptr);
 #endif  /* #if defined (ACE_WIN32) */
 
-  int length_icmp = ICMP_MIN + datalen; // checksum ICMP header and data.
+  int const length_icmp = ICMP_MIN + datalen; // checksum ICMP header and data.
   _icmp->icmp_cksum = 0;
   _icmp->icmp_cksum = inherited::calculate_checksum (reinterpret_cast<u_short *> (_icmp),
                                                      length_icmp);

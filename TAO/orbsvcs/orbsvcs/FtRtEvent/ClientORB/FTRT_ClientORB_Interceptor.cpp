@@ -65,7 +65,7 @@ FTRT_ClientORB_Interceptor::send_request (
 #else
       // If the replace method is not available, we will need
       // to do the copy manually. First, set the octet sequence length.
-    CORBA::ULong length = mb.length ();
+    CORBA::ULong const length = mb.length ();
     sc.context_data.length (length);
 
       // Now copy over each byte.

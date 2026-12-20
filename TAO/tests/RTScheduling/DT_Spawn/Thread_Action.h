@@ -39,7 +39,7 @@ Test_Thread_Action::_cxx_do (CORBA::VoidData data)
               tmp->data.c_str ()));
 
   size_t count {};
-  RTScheduling::Current::IdType_var id = tmp->current->id ();
+  RTScheduling::Current::IdType_var const id = tmp->current->id ();
   std::memcpy (&count, id->get_buffer (), id->length ());
 
   ACE_DEBUG ((LM_DEBUG,

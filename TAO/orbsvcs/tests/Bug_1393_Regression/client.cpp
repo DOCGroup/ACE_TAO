@@ -10,8 +10,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb_ = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var object =
-        orb_->resolve_initial_references ("InterfaceRepository");
+      CORBA::Object_var const object = orb_->resolve_initial_references ("InterfaceRepository");
 
       CORBA::Repository_var const repo_ = CORBA::Repository::_narrow (object.in ());
 
@@ -20,7 +19,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         repo_->contents (CORBA::dk_Interface, // Any type of contained object.
                          1); // Exclude parents of interfaces.
 
-      CORBA::ULong length = interfaces->length ();
+      CORBA::ULong const length = interfaces->length ();
 
       if (length != 1)
       {

@@ -21,11 +21,10 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 {
   try
   {
-    CORBA::Object_var poa_obj = orb->resolve_initial_references("RootPOA");
-    PortableServer::POA_var poa = PortableServer::POA::_narrow(poa_obj.in());
+    CORBA::Object_var const poa_obj = orb->resolve_initial_references("RootPOA");
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow(poa_obj.in());
 
-    CORBA::Object_var naming_obj =
-      orb_->resolve_initial_references ("NameService");
+    CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
 
     if (CORBA::is_nil(naming_obj.in())) {
       std::cerr << "Unable to find naming service" << std::endl;

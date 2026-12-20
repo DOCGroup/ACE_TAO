@@ -184,7 +184,7 @@ TAO_SSLIOP_Profile::do_is_equivalent (TAO_Profile const * other_profile)
   // Make sure we have a TAO_SSLIOP_Profile.
   if (op == nullptr)
   {
-    return 0;
+    return false;
   }
 
   // Now verify TAO_SSLIOP_Endpoint equivalence.
@@ -199,11 +199,11 @@ TAO_SSLIOP_Profile::do_is_equivalent (TAO_Profile const * other_profile)
       }
       else
       {
-        return 0;
+        return false;
       }
     }
 
-  return 1;
+  return true;
 }
 
 TAO_Endpoint*

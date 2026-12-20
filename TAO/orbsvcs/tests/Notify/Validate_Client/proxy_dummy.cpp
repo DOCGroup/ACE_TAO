@@ -136,14 +136,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -162,10 +159,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var repo_id =
         "IDL:omg.org/CosNotifyComm/StructuredPushConsumer:1.0";
 
-      CORBA::Object_var object =
-        root_poa->create_reference (repo_id.in());
+      CORBA::Object_var const object = root_poa->create_reference (repo_id.in());
 
-      CORBA::String_var ior = orb->object_to_string (object.in ());
+      CORBA::String_var const ior = orb->object_to_string (object.in ());
 
       FILE *output_file= ACE_OS::fopen (output_filename, "w");
       if (output_file == 0)

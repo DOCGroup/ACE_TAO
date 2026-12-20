@@ -102,7 +102,7 @@ public:
 
     id_ = poa->activate_object(this);
     obj = poa->id_to_reference(id_.in());
-    CosEventComm::PushConsumer_var consumer = CosEventComm::PushConsumer::_narrow(obj.in());
+    CosEventComm::PushConsumer_var const consumer = CosEventComm::PushConsumer::_narrow(obj.in());
 
     supplier_->connect_push_consumer (consumer.in ());
     connected_ = true;

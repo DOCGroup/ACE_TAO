@@ -67,7 +67,7 @@ private:
    * to @c Identity objects. Random group is used when the flag is true,
    * and round robin otherwise. Round robin is the default.
    */
-  size_t use_random_;
+  bool use_random_;
 
   int iterations_ {};
 };

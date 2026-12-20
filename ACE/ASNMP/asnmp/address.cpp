@@ -263,7 +263,7 @@ IpAddress::IpAddress( GenAddress const &genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the IP address data
-      IpAddress temp_ip( static_cast<char const *> (genaddr));
+      IpAddress const temp_ip( static_cast<char const *> (genaddr));
       *this = temp_ip;
     }
   }
@@ -272,7 +272,7 @@ IpAddress::IpAddress( GenAddress const &genaddr)
       valid_flag = genaddr.valid();
       if ( valid_flag) {
         // copy in the IP address data
-        UdpAddress temp_udp( static_cast<char const *> (genaddr));
+        UdpAddress const temp_udp( static_cast<char const *> (genaddr));
         *this = temp_udp;
       }
     }
@@ -283,22 +283,22 @@ IpAddress::IpAddress( GenAddress const &genaddr)
 IpAddress::~IpAddress() = default;
 
 // assumes member data is word aligned to avoid sigbus
-int IpAddress::is_loopback() const
+bool IpAddress::is_loopback() const
 {
  if (valid()) {
    u_long *pl = (u_long *)&address_buffer;
    return (*pl == INADDR_LOOPBACK);
  }
-  return 0;
+  return false;
 }
 
-int IpAddress::is_multicast() const
+bool IpAddress::is_multicast() const
 {
  if (valid()) {
    u_long *pl = (u_long *)&address_buffer;
    return (IN_MULTICAST(*pl));
  }
-  return 0;
+  return false;
 }
 
 // Private addressess not are not assignable in the Internet, they are
@@ -309,24 +309,24 @@ int IpAddress::is_multicast() const
 // but don't expect SNMP based networks to handle cross-NAT address spaces.
 // assumes storage in network byte order  mrm@cisco.com 7/28/97
 
-int IpAddress::is_private() const
+bool IpAddress::is_private() const
 {
  if (valid()) {
    if (address_buffer[0] == 10)
    {
-     return 1;
+     return true;
    }
    if (address_buffer[0] == 172 && address_buffer[1] == 16)
    {
-     return 1;
+     return true;
    }
    if (address_buffer[0] == 192 && address_buffer[1] == 168  &&
       address_buffer[2] == 0)
    {
-     return 1;
+     return true;
    }
  }
-  return 0;
+  return false;
 }
 
 // convert address into octet string format in network byte order
@@ -336,13 +336,13 @@ void IpAddress::to_octet(OctetStr& octet) const
 }
 
 
-int IpAddress::is_broadcast() const
+bool IpAddress::is_broadcast() const
 {
  if (valid()) {
    u_long *pl = (u_long *)&address_buffer;
    return ( (*pl) & INADDR_BROADCAST);
  }
-  return 0;
+  return false;
 }
 
 SnmpSyntax& IpAddress::operator=( SnmpSyntax &val)
@@ -786,7 +786,7 @@ UdpAddress::UdpAddress( GenAddress const &genaddr):IpAddress()
     if ( valid_flag)
     {
       // copy in the IP address data
-      UdpAddress temp_udp( static_cast<char const *> (genaddr));
+      UdpAddress const temp_udp( static_cast<char const *> (genaddr));
       *this = temp_udp;
 
       //  port info since are making an UpAddress
@@ -1062,7 +1062,7 @@ NetbiosAddress::NetbiosAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      NetbiosAddress temp_nb( static_cast<char const *> (genaddr));
+      NetbiosAddress const temp_nb( static_cast<char const *> (genaddr));
       *this = temp_nb;
     }
   }
@@ -1218,7 +1218,7 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      IpxAddress temp_ipx( static_cast<char const *> (genaddr));
+      IpxAddress const temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }
@@ -1227,7 +1227,7 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
       valid_flag = genaddr.valid();
       if ( valid_flag) {
         // copy in the Ipx address data
-        IpxSockAddress temp_ipxsock( static_cast<char const *> (genaddr));
+        IpxSockAddress const temp_ipxsock( static_cast<char const *> (genaddr));
         *this = temp_ipxsock;
       }
     }
@@ -1581,7 +1581,7 @@ IpxSockAddress::IpxSockAddress( GenAddress const &genaddr):IpxAddress()
     if ( valid_flag)
     {
       // copy in the Ipx address data
-      IpxSockAddress temp_ipxsock( static_cast<char const *> (genaddr));
+      IpxSockAddress const temp_ipxsock( static_cast<char const *> (genaddr));
       *this = temp_ipxsock;
       //  socketid info since are making an IpxSockAddress
       socketid = temp_ipxsock.get_socket();
@@ -1798,7 +1798,7 @@ MacAddress::MacAddress( GenAddress const &genaddr)
     if ( valid_flag)
     {
       // copy in the Mac address data
-      MacAddress temp_mac( static_cast<char const *> (genaddr));
+      MacAddress const temp_mac( static_cast<char const *> (genaddr));
       *this = temp_mac;
     }
   }
@@ -2471,7 +2471,7 @@ DecNetAddress::DecNetAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      DecNetAddress temp_ipx( static_cast<char const *> (genaddr));
+      DecNetAddress const temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }
@@ -2614,7 +2614,7 @@ AppleTalkAddress::AppleTalkAddress( GenAddress const& genaddr)
     valid_flag = genaddr.valid();
     if ( valid_flag) {
       // copy in the Ipx address data
-      AppleTalkAddress temp_ipx( static_cast<char const *> (genaddr));
+      AppleTalkAddress const temp_ipx( static_cast<char const *> (genaddr));
       *this = temp_ipx;
     }
   }

@@ -457,7 +457,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_CString& str)
     }
   {
     int const strSize = bufSize + 1; // Account for newline
-    std::unique_ptr<char[]> str_array (new char[strSize]);
+    std::unique_ptr<char[]> const str_array (new char[strSize]);
     str_array[0] = '\0';
     if (std::fgets (str_array.get (), strSize, this->fl_) == nullptr
         && bufSize != 0)

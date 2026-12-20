@@ -115,8 +115,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       id = root_poa->activate_object (test_i);
 
-      CORBA::Object_var server =
-        root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const server = root_poa->id_to_reference (id.in ());
 
       CORBA::String_var ior;
       if (!CORBA::is_nil (server.in ()))

@@ -69,7 +69,7 @@ Test_Unbounded_String::run_sii_test (Alt_Mapping_ptr objref)
 CORBA::Boolean
 Test_Unbounded_String::check_validity ()
 {
-  CORBA::ULong len = this->in_.length ();
+  CORBA::ULong const len = this->in_.length ();
 
   std::string const first_half = this->inout_.substr (0, len);
   std::string const second_half = this->inout_.substr (len, len);

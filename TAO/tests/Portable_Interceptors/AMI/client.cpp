@@ -143,8 +143,7 @@ test_synchronous (Test::Echo_ptr echo)
 
   for (unsigned long i = 0; i != ITERATIONS; ++i)
     {
-      CORBA::String_var s =
-        echo->echo_operation ("dummy message");
+      CORBA::String_var const s = echo->echo_operation ("dummy message");
     }
 
   unsigned long const total_request_count = Echo_Client_Request_Interceptor::request_count - initial_request_count;
@@ -213,8 +212,7 @@ test_ami (CORBA::ORB_ptr orb,
 
   while (echo_handler_impl->replies () != ITERATIONS)
     {
-      CORBA::Boolean pending =
-        orb->work_pending ();
+      CORBA::Boolean const pending = orb->work_pending ();
 
       if (pending)
         {

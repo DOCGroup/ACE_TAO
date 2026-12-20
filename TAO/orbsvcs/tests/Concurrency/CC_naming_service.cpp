@@ -135,8 +135,7 @@ CC_naming_service::init_naming_service ()
                            "the TAO_Naming_Client.\n"),
                           -1);
 
-      CORBA::Object_var factory_obj = get_obj_from_name ("CosConcurrency",
-                                                         "LockSetFactory");
+      CORBA::Object_var const factory_obj = get_obj_from_name ("CosConcurrency", "LockSetFactory");
 
       this->factory_ =
         CosConcurrencyControl::LockSetFactory::_narrow

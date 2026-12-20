@@ -79,7 +79,7 @@ ACE_Thread_Exit::thr_mgr (ACE_Thread_Manager *tm)
 
   if (tm != nullptr)
   {
-    this->thread_control_.insert (tm, 0);
+    this->thread_control_.insert (tm, false);
   }
 }
 

@@ -57,8 +57,7 @@ int
 write_ior_to_file (CORBA::ORB_ptr orb,
                    test_ptr test)
 {
-  CORBA::String_var ior =
-    orb->object_to_string (test);
+  CORBA::String_var const ior = orb->object_to_string (test);
 
   char filename[BUFSIZ];
   ACE_OS::sprintf (filename,
@@ -180,17 +179,14 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
@@ -198,20 +194,19 @@ Task::svc ()
       RTCORBA::Current_var current =
         RTCORBA::Current::_narrow (object.in ());
 
-      RTCORBA::Priority default_thread_priority =
-        get_implicit_thread_CORBA_priority (this->orb_.in ());
+      RTCORBA::Priority const default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
       low_priority = default_thread_priority;
       high_priority = default_thread_priority + 1;
 
       poa_manager->activate ();
 
-      CORBA::ULong stacksize {};
-      CORBA::Boolean allow_request_buffering {};
-      CORBA::ULong max_buffered_requests {};
-      CORBA::ULong max_request_buffer_size {};
+      CORBA::ULong const stacksize {};
+      CORBA::Boolean const allow_request_buffering {};
+      CORBA::ULong const max_buffered_requests {};
+      CORBA::ULong const max_request_buffer_size {};
 
-      RTCORBA::ThreadpoolId threadpool_id_1 =
+      RTCORBA::ThreadpoolId const threadpool_id_1 =
         rt_orb->create_threadpool (stacksize,
                                    static_threads,
                                    dynamic_threads,
@@ -220,10 +215,9 @@ Task::svc ()
                                    max_buffered_requests,
                                    max_request_buffer_size);
 
-      CORBA::Policy_var threadpool_policy_1 =
-        rt_orb->create_threadpool_policy (threadpool_id_1);
+      CORBA::Policy_var const threadpool_policy_1 = rt_orb->create_threadpool_policy (threadpool_id_1);
 
-      CORBA::Boolean allow_borrowing {};
+      CORBA::Boolean const allow_borrowing {};
       RTCORBA::ThreadpoolLanes lanes (2);
       lanes.length (2);
 
@@ -235,7 +229,7 @@ Task::svc ()
       lanes[1].static_threads = static_threads;
       lanes[1].dynamic_threads = dynamic_threads;
 
-      RTCORBA::ThreadpoolId threadpool_id_2 =
+      RTCORBA::ThreadpoolId const threadpool_id_2 =
         rt_orb->create_threadpool_with_lanes (stacksize,
                                               lanes,
                                               allow_borrowing,
@@ -243,8 +237,7 @@ Task::svc ()
                                               max_buffered_requests,
                                               max_request_buffer_size);
 
-      CORBA::Policy_var threadpool_policy_2 =
-        rt_orb->create_threadpool_policy (threadpool_id_2);
+      CORBA::Policy_var const threadpool_policy_2 = rt_orb->create_threadpool_policy (threadpool_id_2);
 
       int result =
         create_POA_and_register_servant (threadpool_policy_1.in (),

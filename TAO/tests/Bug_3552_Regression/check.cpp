@@ -1,4 +1,5 @@
 #include "tao/CodecFactory/CodecFactory.h"
+#include <iterator>
 #include <cstring>
 #include "structC.h"
 
@@ -9,7 +10,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Obtain the reference to the CodecFactory.
       CORBA::Object_var
@@ -57,8 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         0x00, 0x00, 0x00, 0x06,                         // (Length of value)
         0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x00              // "Hello" + Null
       };
-      CORBA::ULong const mixed_endian_cdr_length =
-        sizeof (mixed_endian_cdr) / sizeof (mixed_endian_cdr[0]);
+      CORBA::ULong const mixed_endian_cdr_length = std::size (mixed_endian_cdr);
 
       // We actually need this to be a sequence of octets (Don't delete them on destruction)
       CORBA::OctetSeq oct_seq (mixed_endian_cdr_length,
