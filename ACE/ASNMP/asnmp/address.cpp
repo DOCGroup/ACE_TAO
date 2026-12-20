@@ -73,9 +73,7 @@ unsigned char& Address::operator[]( const int position)
     }
 }
 
-
-//-----------------------------------------------------------------------
-// overloaded equivlence operator, are two addresses equal?
+/// Overloaded equivalence operator, are two addresses equal?
 bool operator==( Address const &lhs, Address const &rhs)
 {
   if ( std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))==0)
@@ -90,9 +88,7 @@ bool operator!=( Address const &lhs, Address const &rhs)
   return (!( lhs == rhs));
 }
 
-
-//------------------------------------------------------------------
-// overloaded > operator, is a1 > a2
+/// Overloaded > operator, is a1 greater than a2?
 bool operator>( Address const &lhs, Address const &rhs)
 {
   if (std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))>0)
@@ -127,9 +123,7 @@ bool operator<=( Address const &lhs,Address const &rhs)
     }
 }
 
-
-//-----------------------------------------------------------------
-// overloaded < operator, is a1 < a2
+/// Overloaded < operator, is a1 less than a2?
 bool operator<( Address const &lhs, Address const &rhs)
 {
   if (std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))<0)

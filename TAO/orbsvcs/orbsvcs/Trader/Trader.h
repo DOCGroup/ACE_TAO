@@ -201,8 +201,6 @@ public:
   TAO_Link_Attributes_i (TAO_Lockable &locker);
   ~TAO_Link_Attributes_i ();
 
-  // = Accessor methods.
-
   CosTrading::FollowOption max_link_follow_policy () const;
   void  max_link_follow_policy (CosTrading::FollowOption);
 
@@ -232,8 +230,6 @@ public:
   TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i&&) = delete;
   TAO_Import_Attributes_i (TAO_Lockable &locker);
   ~TAO_Import_Attributes_i ();
-
-  // = Accessor methods.
 
   CORBA::ULong def_search_card () const;
   void def_search_card (CORBA::ULong);

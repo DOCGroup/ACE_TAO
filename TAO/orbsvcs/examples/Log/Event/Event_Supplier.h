@@ -36,7 +36,6 @@ public:
 
   /// The skeleton method.
   void disconnect_push_supplier () override;
-  // The skeleton methods.
 
 private:
   /// The ORB used by this supplier.

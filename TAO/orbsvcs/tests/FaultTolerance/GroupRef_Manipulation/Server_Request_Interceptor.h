@@ -76,7 +76,7 @@ public:
 
   void send_other (
       PortableInterceptor::ServerRequestInfo_ptr ri) override;
-  //@}
+  /// @}
 
 private:
   /// The number of requests intercepted by this interceptor.

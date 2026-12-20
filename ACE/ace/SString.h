@@ -101,8 +101,6 @@ ACE_Export
 ACE_NS_WString operator + (ACE_NS_WString const &,
                            ACE_NS_WString const &);
 
-// -----------------------------------------------------------------
-
 /**
  * @class ACE_SString
  *
