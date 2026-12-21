@@ -34,7 +34,7 @@ namespace FTRTEC
 
   int Replication_Service::init (int argc, ACE_TCHAR* argv[])
   {
-    static int initialized = 0;
+    static int initialized {};
 
     // Only allow initialization once.
     if (initialized)
@@ -135,7 +135,7 @@ namespace FTRTEC
 
     // Now copy over each byte.
     char* base = mb.data_block ()->base ();
-    for(CORBA::ULong i = 0; i < length; i++)
+    for(CORBA::ULong i {}; i < length; i++)
       {
         state[i] = base[i];
       }

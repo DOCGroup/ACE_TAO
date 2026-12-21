@@ -179,7 +179,7 @@ EC_Connect::connect_clients ()
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
     this->event_channel_->for_suppliers ();
 
-  for (int i = 0; i != max; ++i)
+  for (int i {}; i != max; ++i)
     {
       if (i < this->n_consumers_)
         {
@@ -224,7 +224,7 @@ EC_Connect::disconnect_clients ()
     this->event_channel_->for_suppliers ();
 
   ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
-  for (int i = 0; i != max; ++i)
+  for (int i {}; i != max; ++i)
     {
       if (i < this->n_suppliers_)
         {
@@ -256,7 +256,7 @@ void
 EC_Connect::disconnect_consumers ()
 {
   ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
@@ -279,7 +279,7 @@ void
 EC_Connect::disconnect_suppliers ()
 {
   ACE_hrtime_t const start_time = ACE_OS::gethrtime ();
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       ACE_hrtime_t const start = ACE_OS::gethrtime ();
 

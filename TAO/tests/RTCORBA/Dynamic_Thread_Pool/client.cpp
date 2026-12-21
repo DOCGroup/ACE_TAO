@@ -9,7 +9,7 @@
 
 ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
 int iterations = 6;
-int shutdown_server = 0;
+int shutdown_server {};
 bool decreased = false;
 
 int
@@ -92,7 +92,7 @@ Task::svc ()
 
       CORBA::Long tc = 0;
 
-      for (int i = 0; i != iterations; ++i)
+      for (int i {}; i != iterations; ++i)
         {
           CORBA::Long mtc = 0;
           CORBA::Long r =

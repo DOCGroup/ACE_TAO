@@ -63,15 +63,15 @@ test_i::_default_POA ()
 static ACE_TCHAR const *persistent_ior = ACE_TEXT ("persistent_ior");
 static ACE_TCHAR const *transient_ior = ACE_TEXT ("transient_ior");
 static ACE_TCHAR const *tp_persistent_ior = ACE_TEXT ("tp_persistent_ior");
-static int debug = 0;
+static int debug {};
 
-static CORBA::ULong stacksize = 0;
+static CORBA::ULong stacksize {};
 static CORBA::ULong static_threads = 2;
-static CORBA::ULong dynamic_threads = 0;
+static CORBA::ULong dynamic_threads {};
 static RTCORBA::Priority default_thread_priority;
-static CORBA::Boolean allow_request_buffering = 0;
-static CORBA::ULong max_buffered_requests = 0;
-static CORBA::ULong max_request_buffer_size = 0;
+static CORBA::Boolean allow_request_buffering {};
+static CORBA::ULong max_buffered_requests {};
+static CORBA::ULong max_request_buffer_size {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

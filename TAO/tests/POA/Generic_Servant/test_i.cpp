@@ -87,7 +87,7 @@ supply_servant (const PortableServer::ObjectId &oid,
                 PortableServer::POA_ptr poa,
                 CORBA::ORB_ptr orb)
 {
-  PortableServer::Servant servant = 0;
+  PortableServer::Servant servant {};
 
   // Convert ObjectId to string.
   CORBA::String_var s = PortableServer::ObjectId_to_string (oid);

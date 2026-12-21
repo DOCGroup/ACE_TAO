@@ -742,7 +742,7 @@ TAO_IIOP_Profile::encode_endpoints ()
 
   endpoint = std::addressof (this->endpoint_);
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < actual_count;
        ++i)
     {
@@ -843,7 +843,7 @@ TAO_IIOP_Profile::decode_endpoints ()
   // components.
 
   IOP::MultipleComponentProfile &tc = this->tagged_components_.components ();
-  for (CORBA::ULong index = 0; index < tc.length(); index++)
+  for (CORBA::ULong index {}; index < tc.length(); index++)
     {
       if (tc[index].tag != IOP::TAG_ALTERNATE_IIOP_ADDRESS)
         {

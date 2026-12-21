@@ -92,7 +92,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                       1);
 
   // run the test
-  ACE_SCTP::HIST testResultsHistogram = 0;
+  ACE_SCTP::HIST testResultsHistogram {};
   // connection is closed by runTest* functions
   testResultsHistogram = runTest(dataStream);
 
@@ -217,7 +217,7 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
   }
 
   // AFTER PRIMING THE PUMP CREATE THE HISTOGRAM
-  ACE_SCTP::HIST aceStream_hist = 0;
+  ACE_SCTP::HIST aceStream_hist {};
   aceStream_hist = createHistogram(msgLen);
   if (0 == aceStream_hist)
     {

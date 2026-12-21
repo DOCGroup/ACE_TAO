@@ -270,7 +270,7 @@ int
 TAO_Codeset_Manager_i::isElementOf (CONV_FRAME::CodeSetId id,
                                     CONV_FRAME::CodeSetComponent &cs_comp)
 {
-  for (CORBA::ULong i = 0L;
+  for (CORBA::ULong i {};
        i < cs_comp.conversion_code_sets.length ();
        ++i )
     {
@@ -288,7 +288,7 @@ CONV_FRAME::CodeSetId
 TAO_Codeset_Manager_i::intersectionOf (CONV_FRAME::CodeSetComponent &cs_comp1,
                                        CONV_FRAME::CodeSetComponent &cs_comp2)
 {
-  for(CORBA::ULong index = 0L;
+  for(CORBA::ULong index {};
        index < cs_comp1.conversion_code_sets.length();
        ++index )
     {

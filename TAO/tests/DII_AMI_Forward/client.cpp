@@ -11,7 +11,7 @@
 
 const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
 
-int do_shutdown = 0;
+int do_shutdown {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

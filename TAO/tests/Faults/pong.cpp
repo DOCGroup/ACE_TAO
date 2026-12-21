@@ -58,7 +58,7 @@ run_client (CORBA::ORB_ptr orb,
   // Run the client requests in a separate routine to isolate the
   // exceptions...
 
-  for (int i = 0; i != iterations; ++i)
+  for (int i {}; i != iterations; ++i)
     {
       ACE_Time_Value tv (0, 1000 * period);
       char const *reason = "";

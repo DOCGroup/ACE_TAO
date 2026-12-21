@@ -8,7 +8,7 @@ static void *
 client_thread (void *data)
 {
   Client_Parameters *cp = static_cast<Client_Parameters *> (data);
-  float latency = 0, throughput;
+  float latency {}, throughput;
   URL *u = cp->url;
 
   // Check for presence of protocol, hostname and filename.
@@ -36,7 +36,7 @@ client_thread (void *data)
   webserver.write_n(request, ACE_OS::strlen(request)) ;
 
   char buffer[BUFSIZ];
-  ssize_t num_read = 0, total_read = 0;
+  ssize_t num_read = 0, total_read {};
   unsigned int first_time = 1;
   for(;;) {
     num_read = webserver.read(buffer, sizeof buffer);

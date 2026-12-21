@@ -121,7 +121,7 @@ int agent_impl::handle_set (Pdu &, UdpTarget &)
 // stuff used by process_requests
 
 // called when SIGINT
-static sig_atomic_t finished = 0;
+static sig_atomic_t finished {};
 
 extern "C" void
 sig_handler (int)

@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 #include <iostream>
 
-int call_shutdown = 0;
+int call_shutdown {};
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int parse_args (int argc, ACE_TCHAR* argv[])

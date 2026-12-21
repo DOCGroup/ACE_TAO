@@ -12,7 +12,7 @@
 #if defined (ACE_HAS_THREADS) && defined (ACE_HAS_THREADS_LIBRARY)
 
 static ACE_Token_Proxy *mutex;
-static int remote_mutexes = 0;
+static int remote_mutexes {};
 static const char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
 static int iterations = 100;

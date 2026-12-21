@@ -16,7 +16,7 @@ Performance_Test_Options::count ()
     ACE_DEBUG ((LM_DEBUG, "Thread work count size = %d\n", performance_test_options.thr_wc_size));
   }
 
-  for (int i = 0; i < performance_test_options.thr_wc_size; i++)
+  for (int i {}; i < performance_test_options.thr_wc_size; i++)
     {
       if (performance_test_options.thr_work_count[i] != 0)
         {

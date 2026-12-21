@@ -158,7 +158,7 @@ Session::echo_payload (Test::Payload const &the_payload)
                       retval._retn ());
     --this->expected_messages_;
 
-    int verbose = 0;
+    int verbose {};
 #if 0
     verbose = this->expected_messages_ % 500 == 0;
     if (this->expected_messages_ < 500)

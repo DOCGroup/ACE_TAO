@@ -6,13 +6,13 @@
 static ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 // Server IOR.
 
-static int shutdown_server = 0;
+static int shutdown_server {};
 // Flag to tell server to shutdown.
 
 static CORBA::UShort call_count = 5;
 // # of nested calls to be made.
 
-static int quiet = 0;
+static int quiet {};
 // The test is quiet...
 
 static int number_of_threads = 1;

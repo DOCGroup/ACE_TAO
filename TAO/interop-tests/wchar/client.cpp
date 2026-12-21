@@ -69,8 +69,8 @@ char const * test_name[] =
 constexpr int LAST_TEST = std::size (test_name);
 ACE_TCHAR const *ior = ACE_TEXT("file://IOR");
 int tests_to_run {};
-int verbose = 0;
-int kill_server = 0;
+int verbose {};
+int kill_server {};
 int data_set {};
 
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
@@ -205,8 +205,8 @@ run_one_test (interop::WChar_Passer_ptr server,
 short
 run_tests (interop::WChar_Passer_ptr server)
 {
-  short successes = 0;
-  short numtests = 0;
+  short successes {};
+  short numtests {};
   ref.set_verbose (verbose);
   int t = 1;
   for (int i = 0; i < LAST_TEST; i++, t <<= 1)

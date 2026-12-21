@@ -3,7 +3,7 @@
 #include "simple_testC.h"
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int server_shutdown = 0;
+int server_shutdown {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

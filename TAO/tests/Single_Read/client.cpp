@@ -13,7 +13,7 @@ static CORBA::ULong data_bytes = 1000;
 
 // Flag indicates whether to shutdown remote server or not upon client
 // shutdown.
-static int shutdown_server = 0;
+static int shutdown_server {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)

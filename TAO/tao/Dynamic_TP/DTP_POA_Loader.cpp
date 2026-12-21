@@ -62,7 +62,7 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
 
   repo->init(0,nullptr);
 
-  for (int curarg = 0; curarg < argc; curarg++)
+  for (int curarg {}; curarg < argc; curarg++)
     {
       if (TAO_debug_level > 0)
         {

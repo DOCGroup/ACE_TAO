@@ -78,7 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int normal_count {};
       int exception_count {};
-      for (int i = 0; i != iterations; ++i)
+      for (int i {}; i != iterations; ++i)
         {
           int const result = single_iteration (oneway_receiver.in ());
           if (result)

@@ -36,7 +36,7 @@ Server_Task::svc ()
       CORBA::ULong connection_no =
         this->orb_->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
-      for (int i = 0; i != this->no_iterations_; ++i)
+      for (int i {}; i != this->no_iterations_; ++i)
         {
           if (i % 50 == 0)
           {

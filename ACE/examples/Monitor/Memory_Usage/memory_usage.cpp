@@ -25,7 +25,7 @@ public:
       {
         /// Query each monitor for its data every 2 seconds, and call the
         /// appropriate display function.
-        for (int i = 0; i < 10; ++i)
+        for (int i {}; i < 10; ++i)
           {
             ACE_OS::sleep (2);
 
@@ -62,7 +62,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 
   char * str_array[5] = {nullptr};
 
-  for (int i = 0; i < 10; ++i)
+  for (int i {}; i < 10; ++i)
     {
       ACE_OS::sleep (2);
 

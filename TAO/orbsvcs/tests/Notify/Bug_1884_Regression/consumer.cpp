@@ -100,7 +100,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     spc = pImpl_spc->_this();
 
     //Obtain a Consumer Admin
-    CosNotifyChannelAdmin::AdminID adminid = 0;
+    CosNotifyChannelAdmin::AdminID adminid {};
     CosNotifyChannelAdmin::ConsumerAdmin_var ca =
       ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP, adminid);
 

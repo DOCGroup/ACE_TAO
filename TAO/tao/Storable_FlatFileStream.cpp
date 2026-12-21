@@ -341,7 +341,7 @@ TAO::Storable_FlatFileStream::funlock (int whence, int start, int len)
 time_t
 TAO::Storable_FlatFileStream::last_changed ()
 {
-  time_t mtime = 0;
+  time_t mtime {};
   int result = -1;
   if (filelock_.handle_ != ACE_INVALID_HANDLE)
     {

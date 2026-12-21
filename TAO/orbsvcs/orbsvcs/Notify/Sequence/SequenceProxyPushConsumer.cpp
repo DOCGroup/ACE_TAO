@@ -57,7 +57,7 @@ TAO_Notify_SequenceProxyPushConsumer::push_structured_events (CosNotification::E
       throw CosEventComm::Disconnected ();
     }
 
-  for (CORBA::ULong i = 0; i < event_batch.length (); ++i)
+  for (CORBA::ULong i {}; i < event_batch.length (); ++i)
     {
       CosNotification::StructuredEvent const& notification = event_batch[i];
 

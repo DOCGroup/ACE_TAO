@@ -626,7 +626,7 @@ TAO_RTScheduler_Current_i::current_scheduling_segment_names ()
 
   TAO_RTScheduler_Current_i* current = this;
 
-  for (int index = 0; current != nullptr; index++)
+  for (int index {}; current != nullptr; index++)
     {
       name_list->length (index+1);
       (*name_list) [index] = current->name ();

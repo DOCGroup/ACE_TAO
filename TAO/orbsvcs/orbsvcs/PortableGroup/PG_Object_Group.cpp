@@ -640,7 +640,7 @@ TAO::PG_Object_Group::get_member_reference (
 PortableGroup::MembershipStyleValue
 TAO::PG_Object_Group::get_membership_style () const
 {
-  PortableGroup::MembershipStyleValue membership_style = 0;
+  PortableGroup::MembershipStyleValue membership_style {};
   if (!TAO::find (properties_,
                   PortableGroup::PG_MEMBERSHIP_STYLE,
                   membership_style))
@@ -653,7 +653,7 @@ TAO::PG_Object_Group::get_membership_style () const
 PortableGroup::MinimumNumberMembersValue
 TAO::PG_Object_Group::get_minimum_number_members () const
 {
-  PortableGroup::MinimumNumberMembersValue minimum_number_members = 0;
+  PortableGroup::MinimumNumberMembersValue minimum_number_members {};
   if (!TAO::find (properties_,
                   PortableGroup::PG_MINIMUM_NUMBER_MEMBERS,
                   minimum_number_members))
@@ -666,7 +666,7 @@ TAO::PG_Object_Group::get_minimum_number_members () const
 PortableGroup::InitialNumberMembersValue
 TAO::PG_Object_Group::get_initial_number_members () const
 {
-  PortableGroup::InitialNumberMembersValue initial_number_members = 0;
+  PortableGroup::InitialNumberMembersValue initial_number_members {};
   if (!TAO::find (properties_,
                   PortableGroup::PG_INITIAL_NUMBER_MEMBERS,
                   initial_number_members))
@@ -696,9 +696,9 @@ TAO::PG_Object_Group::create_member (
 
       // @@ what if factory_type != type_id != this->type_id_
 
-      int created = 0; // bool
+      int created {}; // bool
       CORBA::ULong const factory_count = factories->length ();
-      for (CORBA::ULong factory_pos = 0;
+      for (CORBA::ULong factory_pos {};
            ! created && factory_pos < factory_count;
            ++factory_pos)
         {

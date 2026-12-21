@@ -81,7 +81,7 @@ TAO_Notify_ThreadPool_Consumer_Client::_init ()
     }
 
   // Create a Consumer Admin
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP, adminid);
@@ -117,7 +117,7 @@ TAO_Notify_ThreadPool_Consumer_Client::create_rt_poa ()
   CORBA::ULong stacksize {};
   CORBA::ULong static_threads = 1;
   CORBA::ULong dynamic_threads {};
-  RTCORBA::Priority default_priority = 0;
+  RTCORBA::Priority default_priority {};
   CORBA::Boolean allow_request_buffering {};
   CORBA::ULong max_buffered_requests {};
   CORBA::ULong max_request_buffer_size {};

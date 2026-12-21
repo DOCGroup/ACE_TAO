@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Try a few times until we run out of "trys" or we no longer get
       // an exception.
-      for(size_t i = 0; i < 10; i++)
+      for(size_t i {}; i < 10; i++)
         try
           {
             cout << "Client: calling simple, i = " << i << endl;

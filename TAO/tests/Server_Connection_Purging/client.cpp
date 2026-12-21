@@ -97,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Reactor *singleton =
     ACE_Reactor::instance ();
 
-  for (int i = 0; i != iter; ++i)
+  for (int i {}; i != iter; ++i)
     {
       if (connector[i].connect (stream[i],
                                 addr) == -1)
@@ -136,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Remove the handlers to avoid the possibility of the reactor
   // using any of them after they leave the scope (those that haven't
   // been closed and removed already, that is).
-  for (int j = 0; j != iter; ++j)
+  for (int j {}; j != iter; ++j)
     {
       singleton->remove_handler (stream[j].get_handle (),
                                  ACE_Event_Handler::READ_MASK);

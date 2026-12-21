@@ -229,7 +229,7 @@ GIOP_Buffer::add_octets (const char *text, size_t offset)
 
   const char *c = text;
   char *err;
-  for (int count = 0;
+  for (int count {};
        count < 16 && this->cur_size() < this->buffer_size_;
        count++)
     {

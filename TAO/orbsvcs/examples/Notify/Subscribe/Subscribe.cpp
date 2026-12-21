@@ -303,7 +303,7 @@ Subscribe_StructuredPushConsumer::push_structured_event (CosNotification::Struct
 
   bool found {};
 
-  for (CORBA::ULong i = 0; i < expected_subscription_.length (); i++)
+  for (CORBA::ULong i {}; i < expected_subscription_.length (); i++)
   {
     if ( std::strcmp (expected_subscription_[i].domain_name, domain_name) == 0)
     {

@@ -91,7 +91,7 @@ LifeCycle::init (int argc, ACE_TCHAR *argv[])
 void
 LifeCycle::run_test()
 {
-  for (int i = 0; i < this->count_; ++i)
+  for (int i {}; i < this->count_; ++i)
     {
      this->create_ec ();
 

@@ -67,7 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (int i = 0; i < niterations; ++i)
+      for (int i {}; i < niterations; ++i)
         {
           ACE_hrtime_t const start = ACE_OS::gethrtime ();
           ACE_hrtime_t const retval =  roundtrip->test_method (start);

@@ -43,7 +43,7 @@ ACE_ARGV_T<CHAR_TYPE>::dump () const
 
   ACE_ARGV *this_obj = const_cast<ACE_ARGV *> (this);
 
-  for (int i = 0; i < this->argc_; i++)
+  for (int i {}; i < this->argc_; i++)
     {
       ACELIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nargv_[%i] = %s"),
@@ -281,7 +281,7 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
   // user calls argv () or buf ().
   if (this->argv_ != nullptr)
     {
-      for (int i = 0; this->argv_[i] != nullptr; i++)
+      for (int i {}; this->argv_[i] != nullptr; i++)
         ACE_OS::free ((void *) this->argv_[i]);
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -306,7 +306,7 @@ template <typename CHAR_TYPE>
 int
 ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE *argv[], bool quote_args)
 {
-  for (int i = 0; argv[i] != nullptr; i++)
+  for (int i {}; argv[i] != nullptr; i++)
     if (this->add (argv[i], quote_args) == -1)
       {
         return -1;
@@ -322,7 +322,7 @@ ACE_ARGV_T<CHAR_TYPE>::~ACE_ARGV_T ()
   ACE_TRACE ("ACE_ARGV_T::~ACE_ARGV_T");
 
   if (this->argv_ != nullptr)
-    for (int i = 0; this->argv_[i] != nullptr; i++)
+    for (int i {}; this->argv_[i] != nullptr; i++)
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_Allocator::instance()->free ((void *) this->argv_[i]);
 #else
@@ -388,7 +388,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
           *ptr++ = '"';
           if (ACE_OS::strchr (arg->arg_, '"') != nullptr)
             {
-              CHAR_TYPE prev = 0;
+              CHAR_TYPE prev {};
               for (CHAR_TYPE const *p = arg->arg_; *p != '\0'; ++p)
                 {
                   if (*p == '"' && prev != '\\') *ptr++ = '\\';

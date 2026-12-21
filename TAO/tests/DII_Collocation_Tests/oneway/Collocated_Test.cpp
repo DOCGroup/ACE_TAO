@@ -13,7 +13,7 @@ const ACE_TCHAR *simple_test_input = ACE_TEXT("file://simple_test.ior");
 ACE_CString server_orb;
 ACE_CString client_orb;
 
-CORBA::Boolean debug = 0;
+CORBA::Boolean debug {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

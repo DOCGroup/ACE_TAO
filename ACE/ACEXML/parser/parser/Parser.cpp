@@ -64,7 +64,7 @@ ACEXML_Parser::initialize(ACEXML_InputSource* input)
                   ACE_TEXT ("Error initializing namespace support\n")));
       return -1;
     }
-  for (int i = 0; i < 5; ++i)
+  for (int i {}; i < 5; ++i)
     {
       if (this->predef_entities_.add_entity (ACEXML_ParserInt::predef_ent_[i],
                                              ACEXML_ParserInt::predef_val_[i])
@@ -111,7 +111,7 @@ ACEXML_Parser::parse (ACEXML_InputSource *input)
   // Set up Locator.
   this->content_handler_->setDocumentLocator (this->current_->getLocator());
 
-  int xmldecl_defined = 0;
+  int xmldecl_defined {};
   ACEXML_Char fwd = this->get();  // Consume '<'
   if (fwd == '<' && this->peek() == '?')
     {
@@ -131,8 +131,8 @@ ACEXML_Parser::parse (ACEXML_InputSource *input)
     }
   this->content_handler_->startDocument ();
 
-  int doctype_defined = 0;
-  for (int prolog_done = 0; prolog_done == 0; )
+  int doctype_defined {};
+  for (int prolog_done {}; prolog_done == 0; )
     {
       // Expect a '<' only if we have encountered a XMLDecl, or we are
       // looping through Misc blocks.
@@ -208,7 +208,7 @@ ACEXML_Parser::parse_doctypedecl ()
       this->fatal_error(ACE_TEXT ("Expecting keyword DOCTYPE in a doctypedecl"));
     }
 
-  ACEXML_Char nextch = 0;
+  ACEXML_Char nextch {};
   if (this->skip_whitespace_count (&nextch) == 0)
     {
       this->fatal_error(ACE_TEXT ("Expecting a space between DOCTYPE keyword ")
@@ -410,7 +410,7 @@ int
 ACEXML_Parser::parse_conditional_section ()
 {
   ACEXML_Char ch = this->get ();
-  int include = 0;
+  int include {};
   if (ch != '[')
     {
       this->fatal_error(ACE_TEXT ("Internal Parser Error"));
@@ -476,8 +476,8 @@ int
 ACEXML_Parser::parse_ignoresect ()
 {
   ACEXML_Char nextch = this->skip_whitespace();
-  int count = 0;
-  int done = 0;
+  int count {};
+  int done {};
   do {
     switch (nextch)
       {
@@ -633,7 +633,7 @@ ACEXML_Parser::parse_external_id (ACEXML_Char *&publicId,
 {
   publicId = systemId = nullptr;
   ACEXML_Char const nextch = this->get ();
-  ACEXML_Char fwd = 0;
+  ACEXML_Char fwd {};
   switch (nextch)
     {
       case 'S':                   // External SYSTEM id.
@@ -743,7 +743,7 @@ ACEXML_Parser::parse_element (bool is_root)
 
   ACEXML_Char const* ns_uri {};
   ACEXML_Char const* ns_lname {}; // namespace URI and localName
-  for (int start_element_done = 0; start_element_done == 0;)
+  for (int start_element_done {}; start_element_done == 0;)
     {
       ch = this->skip_whitespace ();
 
@@ -1068,7 +1068,7 @@ ACEXML_Parser::parse_cdata ()
 int
 ACEXML_Parser::parse_entity_decl ()
 {
-  ACEXML_Char nextch = 0;
+  ACEXML_Char nextch {};
 
   if ((this->parse_token (ACE_TEXT ("NTITY")) < 0) ||
       this->skip_whitespace_count (&nextch) == 0)
@@ -1130,7 +1130,7 @@ ACEXML_Parser::parse_entity_decl ()
     }
   else
     {
-      ACEXML_Char *systemid = 0, *publicid = 0;
+      ACEXML_Char *systemid {}, *publicid {};
 
       this->parse_external_id (publicid, systemid);
       if (systemid == nullptr)
@@ -1227,7 +1227,7 @@ ACEXML_Parser::parse_attlist_decl ()
     {
       this->fatal_error(ACE_TEXT ("Invalid element Name in attlistDecl"));
     }
-  ACEXML_Char fwd = 0;
+  ACEXML_Char fwd {};
   count = this->skip_whitespace_count (&fwd);
   // Parse AttDef*
   while (fwd != '>')
@@ -1781,8 +1781,8 @@ ACEXML_Parser::parse_child (bool skip_open_paren)
       this->fatal_error(ACE_TEXT ("Expecting '(' at beginning of children"));
     }
 
-  ACEXML_Char node_type = 0;
-  ACEXML_Char nextch = 0;
+  ACEXML_Char node_type {};
+  ACEXML_Char nextch {};
 
   do {
     this->check_for_PE_reference ();
@@ -1902,7 +1902,7 @@ ACEXML_Parser::parse_char_reference (ACEXML_Char *buf, size_t& len)
   ACEXML_Char ch = this->get();
   if (ch != '#')      // Internal error.
     return -1;
-  int hex = 0;
+  int hex {};
   ch = this->peek();
   if (ch == 'x')
     {
@@ -1910,7 +1910,7 @@ ACEXML_Parser::parse_char_reference (ACEXML_Char *buf, size_t& len)
       this->get ();
     }
   size_t i {};
-  int more_digit = 0;
+  int more_digit {};
   ch = this->get ();
   for ( ; i < len &&
           (this->isNormalDigit (ch) || (hex ? this->isCharRef(ch): 0)); ++i)
@@ -2414,7 +2414,7 @@ ACEXML_Parser::parse_version_num (ACEXML_Char*& str)
   ACEXML_Char const quote = this->get ();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
-  int numchars = 0;
+  int numchars {};
   while (1)
     {
       ACEXML_Char const ch = this->get ();
@@ -2507,7 +2507,7 @@ ACEXML_Parser::parse_encname (ACEXML_Char*& str)
   ACEXML_Char const quote = this->get ();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
-  int numchars = 0;
+  int numchars {};
   while (1)
     {
       ACEXML_Char const ch = this->get ();
@@ -2547,7 +2547,7 @@ ACEXML_Parser::parse_sddecl (ACEXML_Char*& str)
   ACEXML_Char const quote = this->get ();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
-  int numchars = 0;
+  int numchars {};
   while (1)
     {
       ACEXML_Char const ch = this->get ();

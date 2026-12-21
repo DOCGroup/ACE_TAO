@@ -47,7 +47,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     int mcast = 1;
 
-    for (int i = 0; argv[i] != nullptr; i++)
+    for (int i {}; argv[i] != nullptr; i++)
       {
         if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-ecname")) == 0)
           {

@@ -12,8 +12,8 @@
 #include "Servant_Activator.h"
 #include "ace/OS_NS_stdio.h"
 
-static ACE_TCHAR const *ior_output_file = 0;
-static ACE_TCHAR const *forward_to_ior = 0;
+static ACE_TCHAR const *ior_output_file {};
+static ACE_TCHAR const *forward_to_ior {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)

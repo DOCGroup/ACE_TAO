@@ -235,8 +235,8 @@ TAO_UTF16_BOM_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
                                               ACE_CDR::ULong &length,
                                               int adjust_len)
 {
-  int has_bom = 0;
-  int must_swap = 0;
+  int has_bom {};
+  int must_swap {};
   char* buf;
   static constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
@@ -266,7 +266,7 @@ TAO_UTF16_BOM_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
           }
         }
 
-      for (size_t i = 0; i < length; ++i)
+      for (size_t i {}; i < length; ++i)
 #if defined (ACE_DISABLE_SWAP_ON_READ)
         x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
 #else
@@ -304,7 +304,7 @@ TAO_UTF16_BOM_Translator::read_wchar_array (ACE_InputCDR & cdr,
   if (static_cast<ACE_CDR::Short> (this->major_version (cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version (cdr)) > 1)
     {
-      for (size_t i = 0; i < length; ++i)
+      for (size_t i {}; i < length; ++i)
         if (!this->read_wchar (cdr, x[i]))
           {
             return 0;
@@ -333,7 +333,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
   if (static_cast<ACE_CDR::Short> (this->major_version (cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version (cdr)) > 1)
     {
-      int len = 0;
+      int len {};
       ACE_CDR::UShort buffer[2];
 
       if (allow_BOM && cdr.byte_order ())
@@ -447,7 +447,7 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
             }
           else
             {
-              ACE_UTF16_T const s = 0;
+              ACE_UTF16_T const s {};
               return this->write_2 (cdr, &s);
             }
         }
@@ -464,7 +464,7 @@ TAO_UTF16_BOM_Translator::write_wchar_array (ACE_OutputCDR & cdr,
   if (static_cast<ACE_CDR::Short> (this->major_version (cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version (cdr)) > 1)
     {
-      for (size_t i = 0; i < length; ++i)
+      for (size_t i {}; i < length; ++i)
         if (this->write_wchar_i (cdr, x[i], false) == 0)
           return 0;
 
@@ -493,7 +493,7 @@ TAO_UTF16_BOM_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
 
   ACE_UTF16_T *sb = reinterpret_cast<ACE_UTF16_T *> (buf);
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     {
       sb[i] = static_cast<ACE_UTF16_T> (x[i]);
     }
@@ -519,7 +519,7 @@ TAO_UTF16_BOM_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
 
   ACE_UTF16_T *sb = reinterpret_cast<ACE_UTF16_T *> (buf);
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     {
       ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x[i]),
                        reinterpret_cast<char *> (&sb[i]));

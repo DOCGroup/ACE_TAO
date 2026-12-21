@@ -2,7 +2,7 @@
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+const ACE_TCHAR *ior_output_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

@@ -575,7 +575,7 @@ CC_CommandList::execute()
 {
   CC_CommandElem *current = head_;
 
-  for(int i=0; i<times_; i++)
+  for(int i {}; i<times_; i++)
     {
       current = head_;
       while(current!=0)

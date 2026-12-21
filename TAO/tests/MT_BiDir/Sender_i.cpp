@@ -15,7 +15,7 @@ Sender_i::Sender_i (CORBA::ULong no_clients,
   // Okay to have a magic number...
   this->payload_.length (32768);
 
-  for (CORBA::ULong j = 0; j != this->payload_.length (); ++j)
+  for (CORBA::ULong j {}; j != this->payload_.length (); ++j)
     this->payload_[j] = (j % 256);
 }
 

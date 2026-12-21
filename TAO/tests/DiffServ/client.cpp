@@ -143,7 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       server = Test::_narrow (over_ridden_object.in ());
 
       // Make several invocation,
-      for (int i = 0; i < iterations; ++i)
+      for (int i {}; i < iterations; ++i)
         {
           server->test_method ();
         }

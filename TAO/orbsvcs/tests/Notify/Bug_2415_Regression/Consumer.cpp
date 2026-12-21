@@ -15,7 +15,7 @@
 // Data Section
 
 static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
-static unsigned int expect_fail = 0;
+static unsigned int expect_fail {};
 static Notify_Push_Consumer* consumer_1 = 0;
 
 // Subroutine Section

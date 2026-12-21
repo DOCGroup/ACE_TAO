@@ -249,7 +249,7 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
   // won't be able to handle more than 1 request from us.
   Test::Timestamp const time = 10;
 
-  for (int i = 0; i < num_calls; i++)
+  for (int i {}; i < num_calls; i++)
     {
       roundtrip->test_method (time);
       ACE_DEBUG ((LM_DEBUG, "Sent call # %d\n", i));

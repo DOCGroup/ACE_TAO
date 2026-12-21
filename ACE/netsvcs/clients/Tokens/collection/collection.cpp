@@ -22,8 +22,8 @@ static const char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
 // unused:  static int threads = 2;
 static int iterations = 50;
-static int debug = 0;
-static int remote = 0;
+static int debug {};
+static int remote {};
 // unused:  static int tokens = 5;
 
 static void *

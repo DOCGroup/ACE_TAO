@@ -37,7 +37,7 @@ TAO_Thread_Per_Connection_Handler::activate_ch (long flags,
     }
 
   ACE_Vector<ACE_CString> names (n_threads);
-  for (int i = 0; i < n_threads; ++i)
+  for (int i {}; i < n_threads; ++i)
     {
       ACE_CString buffer = "          ";
       ACE_OS::itoa (static_cast<ACE_INT32> (i), &buffer[0], 10);
@@ -45,7 +45,7 @@ TAO_Thread_Per_Connection_Handler::activate_ch (long flags,
     }
 
   ACE_Vector<char const *> thread_names (n_threads);
-  for (int i = 0; i < n_threads; ++i)
+  for (int i {}; i < n_threads; ++i)
     {
       thread_names.push_back (names[static_cast<size_t> (i)].c_str ());
     }

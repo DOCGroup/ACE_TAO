@@ -54,7 +54,7 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
 {
   int status {};
 
-  for (int iter = 0; iter < 4; iter++)
+  for (int iter {}; iter < 4; iter++)
   {
     try {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request %d \n", iter));
@@ -129,7 +129,7 @@ int hang_member_rr_test (CORBA::ORB_ptr orb,
 {
   int status {};
 
-  for (int iter = 0; iter < 4; iter++)
+  for (int iter {}; iter < 4; iter++)
   {
     try {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request %d \n", iter));
@@ -220,7 +220,7 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
 
   ACE_Vector <ACE_CString> locations;
 
-  for (int iter = 0; iter < 4; iter ++)
+  for (int iter {}; iter < 4; iter ++)
   {
     try {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request %d \n", iter));
@@ -247,7 +247,7 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
 
       // Any picked member will not be picked again since they exit right after
       // this request.
-      for (size_t j = 0; j < locations.size (); ++j)
+      for (size_t j {}; j < locations.size (); ++j)
       {
         if (ACE_OS::strcmp (the_string.in (), locations[j].c_str ()) == 0)
         {
@@ -299,7 +299,7 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
 
   ACE_Vector <ACE_CString> locations;
 
-  for (int iter = 0; iter < 4; iter++)
+  for (int iter {}; iter < 4; iter++)
   {
     try {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request %d \n", iter));
@@ -324,7 +324,7 @@ int hang_member_rand_test (CORBA::ORB_ptr orb,
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T - Client request handled by object at <%s>\n",
         the_string.in ()));
 
-      for (size_t j = 0; j < locations.size (); ++j)
+      for (size_t j {}; j < locations.size (); ++j)
       {
         if (ACE_OS::strcmp (the_string.in (), locations[j].c_str ()) == 0)
         {

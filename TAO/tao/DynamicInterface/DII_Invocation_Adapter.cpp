@@ -57,7 +57,7 @@ namespace TAO
     ACE_NEW_THROW_EX (this->ex_data_,
                       TAO::Exception_Data[ex_count],
                       CORBA::NO_MEMORY ());
-    for (unsigned long l=0; l<ex_count ;++l)
+    for (unsigned long l {}; l<ex_count ;++l)
     {
       CORBA::TypeCode_var const xtc = this->exception_list_->item (l);
       this->ex_data_[l].id = xtc->id ();

@@ -623,7 +623,7 @@ Catior_i::cat_tao_tag_endpoints (TAO_InputCDR& stream)
 
   static const size_t bufsize = 512;
   char buf[bufsize];
-  for (unsigned int iter=0; iter < epseq.length() ; iter++) {
+  for (unsigned int iter {}; iter < epseq.length() ; iter++) {
     const char *host = epseq[iter].host;
     CORBA::UShort port = epseq[iter].port;
     indent ();
@@ -703,7 +703,7 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
                    policies.length());
   buffer_ += buf;
 
-  for (unsigned int iter=0; iter < policies.length() ; iter++) {
+  for (unsigned int iter {}; iter < policies.length() ; iter++) {
     // Create new stream for pvalue contents
     const CORBA::Octet *pmbuf = policies[iter].pvalue.get_buffer ();
 
@@ -890,7 +890,7 @@ Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
       {
         return true;
       }
-      CORBA::ULong index = 0;
+      CORBA::ULong index {};
       for (; index < idlist.length(); index++)
         {
           indent ();
@@ -1207,7 +1207,7 @@ Catior_i::cat_codeset_info (TAO_InputCDR& cdr)
   }
 
   //  Loop through and display them
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
   for ( ; index < c_ccslen; ++index)
     {
       // CodesetId for char
@@ -1267,7 +1267,7 @@ Catior_i::cat_tagged_components (TAO_InputCDR& stream)
   static const size_t bufsize = 512;
   char buf[bufsize];
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i != len;
        ++i)
     {
@@ -1722,7 +1722,7 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
   ACE_OS::snprintf (buf, bufsize, "Addresses:\t%d\n", addresses);
   buffer_ += buf;
 
-  for (CORBA::ULong i = 0; i < addresses; ++i)
+  for (CORBA::ULong i {}; i < addresses; ++i)
     {
       CORBA::String_var hostname;
       if (!(str >> hostname.inout ()))
@@ -1874,7 +1874,7 @@ Catior_i::indent()
 {
   if (trace_depth_ != 0)
     {
-      for(size_t i = 0; i < trace_depth_; i++)
+      for(size_t i {}; i < trace_depth_; i++)
       {
         buffer_ += "    ";
       }

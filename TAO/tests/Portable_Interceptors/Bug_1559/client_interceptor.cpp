@@ -9,8 +9,8 @@ const IOP::ServiceId service_id = 0xdeadbeef;
 const char *request_msg = "REQUEST message";
 const char *reply_msg = "REPLY message";
 const char *forward_msg = "FORWARD message";
-int send_request_count = 0;
-int exception_count = 0;
+int send_request_count {};
+int exception_count {};
 
 Echo_Client_Request_Interceptor::
 Echo_Client_Request_Interceptor (char const *id)

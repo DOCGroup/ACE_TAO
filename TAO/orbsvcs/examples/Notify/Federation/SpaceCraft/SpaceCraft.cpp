@@ -99,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     filter->add_constraints (constraints);
 
-    AdminID admin_id = 0;
+    AdminID admin_id {};
     ConsumerAdmin_var const consumer_admin (channel->new_for_consumers (AND_OP, admin_id));
 
     consumer_admin->add_filter (filter.in ());

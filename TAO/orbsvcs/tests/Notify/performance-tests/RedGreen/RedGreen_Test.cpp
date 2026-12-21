@@ -316,7 +316,7 @@ RedGreen_Test::send_events ()
   g_throughput_start_ = ACE_OS::gethrtime ();
 
   // let supplier 1 send all these events
-  for (int i = 0; i < this->burst_size_; ++i)
+  for (int i {}; i < this->burst_size_; ++i)
     {
       this->supplier_->send_event (red_event);
 

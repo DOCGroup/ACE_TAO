@@ -228,7 +228,7 @@ Test_impl::array_op1 (::VBlongarray * p1,
 {
   long array_len = sizeof(LongArray) / sizeof(CORBA::Long);
 
-  for (long i=0; i<array_len; i++)
+  for (long i {}; i<array_len; i++)
     {
       (*p2)[i] *= 3;
     }
@@ -272,7 +272,7 @@ Test_impl::array_op3 (::VBstringarray * p1,
   long array_len = sizeof( ::StringArray  ) / sizeof( StringArray_slice);
 
   char * p;
-  for (long i=0; i<array_len; i++)
+  for (long i {}; i<array_len; i++)
     {
       p = (CORBA::Char *)((*p2)[i]).in();
       rotate_string (p);

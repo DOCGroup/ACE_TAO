@@ -103,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (monitor_point != 0)
         {
           /// Access the monitor's value a few times and watch it grow.
-          for (int i = 0; i < n_iterations; ++i)
+          for (int i {}; i < n_iterations; ++i)
             {
               Monitor::DataList_var data {};
 
@@ -116,14 +116,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   data = monitor->get_statistics (*monitor_point);
                 }
 
-              for (CORBA::ULong index = 0; index < data->length (); ++index)
+              for (CORBA::ULong index {}; index < data->length (); ++index)
                 {
                   ACE_DEBUG ((LM_DEBUG, "MP <%C>:\n", data[index].itemname.in ()));
                   Monitor::Data dlist = data[index];
 
                   if (dlist.data_union._d() == Monitor::DATA_TEXT)
                   {
-                    for (CORBA::ULong valueindex = 0;
+                    for (CORBA::ULong valueindex {};
                          valueindex < dlist.data_union.num().dlist.length ();
                          ++valueindex)
                     {
@@ -140,7 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           Monitor::NameList_var list = monitor->get_statistic_names (ACE_TEXT_ALWAYS_CHAR (filter));
 
-          for (CORBA::ULong index = 0; index < list->length (); ++index)
+          for (CORBA::ULong index {}; index < list->length (); ++index)
             {
               ACE_DEBUG ((LM_DEBUG, "MP: <%C>\n", list[index].in ()));
             }

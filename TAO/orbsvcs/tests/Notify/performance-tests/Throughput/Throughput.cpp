@@ -141,9 +141,9 @@ Throughput_StructuredPushSupplier::svc ()
 
   this->throughput_start_ = ACE_OS::gethrtime ();
 
-  for (int i = 0; i < test_client_->burst_count_; ++i)
+  for (int i {}; i < test_client_->burst_count_; ++i)
     {
-      for (int j = 0; j < test_client_->burst_size_; ++j)
+      for (int j {}; j < test_client_->burst_size_; ++j)
         {
           // Record current time.
           ACE_hrtime_t const start = ACE_OS::gethrtime ();
@@ -446,7 +446,7 @@ Notify_Throughput::run_test ()
               supplier_count_ ,
               perconsumer_count_));
 
-  for (int i = 0; i < this->supplier_count_; ++i)
+  for (int i {}; i < this->supplier_count_; ++i)
     {
       suppliers_[i]->
         TAO_Notify_Tests_StructuredPushSupplier::init (root_poa_.in ());
@@ -499,7 +499,7 @@ Notify_Throughput::dump_results ()
     ACE_High_Res_Timer::global_scale_factor ();
   ACE_TCHAR buf[BUFSIZ];
 
-  for (int j = 0; j < this->consumer_count_; ++j)
+  for (int j {}; j < this->consumer_count_; ++j)
     {
       ACE_OS::sprintf (buf, ACE_TEXT ("Consumer [%02d]"), j);
 
@@ -511,7 +511,7 @@ Notify_Throughput::dump_results ()
 
   ACE_Throughput_Stats suppliers;
 
-  for (int i = 0; i < this->supplier_count_; ++i)
+  for (int i {}; i < this->supplier_count_; ++i)
     {
       ACE_OS::sprintf (buf, ACE_TEXT ("Supplier [%02d]"), i);
 

@@ -141,7 +141,7 @@ test_synchronous (Test::Echo_ptr echo)
   unsigned long const initial_request_count = Echo_Client_Request_Interceptor::request_count;
   unsigned long const initial_reply_count = Echo_Client_Request_Interceptor::reply_count;
 
-  for (unsigned long i = 0; i != ITERATIONS; ++i)
+  for (unsigned long i {}; i != ITERATIONS; ++i)
     {
       CORBA::String_var const s = echo->echo_operation ("dummy message");
     }
@@ -187,7 +187,7 @@ test_ami (CORBA::ORB_ptr orb,
   unsigned long const initial_request_count = Echo_Client_Request_Interceptor::request_count;
   unsigned long const initial_other_count = Echo_Client_Request_Interceptor::other_count;
 
-  for (unsigned long i = 0; i != ITERATIONS; ++i)
+  for (unsigned long i {}; i != ITERATIONS; ++i)
     {
       echo->sendc_echo_operation (
         echo_handler.in (),

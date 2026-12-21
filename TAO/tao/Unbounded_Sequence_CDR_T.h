@@ -383,7 +383,7 @@ namespace TAO {
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    for(CORBA::ULong i = 0; i < new_length; ++i) {
+    for(CORBA::ULong i {}; i < new_length; ++i) {
       if (!(strm >> buffer[i])) {
         return false;
       }
@@ -407,7 +407,7 @@ namespace TAO {
     sequence tmp(new_length, new_length,
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
-    for(CORBA::ULong i = 0; i < new_length; ++i) {
+    for(CORBA::ULong i {}; i < new_length; ++i) {
       string_var string;
       if (!(strm >> string.inout ()))
         {
@@ -437,7 +437,7 @@ namespace TAO {
     sequence tmp(new_length, new_length,
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
-    for(CORBA::ULong i = 0; i < new_length; ++i) {
+    for(CORBA::ULong i {}; i < new_length; ++i) {
       string_var string;
       if (!(strm >> string.inout ())) {
         return false;
@@ -469,7 +469,7 @@ namespace TAO {
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
     typename sequence::value_type * buffer = tmp.get_buffer();
-    for(CORBA::ULong i = 0; i < new_length; ++i) {
+    for(CORBA::ULong i {}; i < new_length; ++i) {
       if (!(strm >> buffer[i])) {
         return false;
       }
@@ -682,7 +682,7 @@ namespace TAO {
     if (!(strm << length)) {
       return false;
     }
-    for(CORBA::ULong i = 0; i < length; ++i) {
+    for(CORBA::ULong i {}; i < length; ++i) {
       if (source[i].in () != nullptr &&
           ACE_OS::strlen (source[i]) > source.bd_string_maximum ()) {
         throw ::CORBA::BAD_PARAM ();

@@ -49,7 +49,7 @@ template <class LOCK_TYPE> CosTrading::OfferId
 TAO_Offer_Database<LOCK_TYPE>::
 insert_offer (char const *type, CosTrading::Offer* offer)
 {
-  CosTrading::OfferId return_value = 0;
+  CosTrading::OfferId return_value {};
   typename Offer_Database::ENTRY* database_entry {};
   CORBA::String_var service_type (type);
 

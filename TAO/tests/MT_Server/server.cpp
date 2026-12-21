@@ -3,7 +3,7 @@
 #include "ace/Task.h"
 #include <memory>
 
-const ACE_TCHAR *ior_output_file = 0;
+const ACE_TCHAR *ior_output_file {};
 
 int nthreads = 4;
 

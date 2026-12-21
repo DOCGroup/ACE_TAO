@@ -19,7 +19,7 @@ EchoEventConsumer_i::EchoEventConsumer_i (CORBA::ORB_ptr orb, int event_limit)
 void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
 {
   // Loop through the events, looking for shutdown events.
-  for (u_int i = 0; i < events.length (); ++i)
+  for (u_int i {}; i < events.length (); ++i)
     {
       // Extract event data from the any.
       char const* eventData {};

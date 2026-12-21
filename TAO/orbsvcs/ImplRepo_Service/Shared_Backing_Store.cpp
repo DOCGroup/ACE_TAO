@@ -983,7 +983,7 @@ Shared_Backing_Store::updates_available
   if (seq_gap)
     {
       bool found = false;
-      for (CORBA::Long i = 0; !found && i < len; i++)
+      for (CORBA::Long i {}; !found && i < len; i++)
         {
           if (this->updates_[i].action._d () == ImplementationRepository::repo_update)
             {
@@ -1001,7 +1001,7 @@ Shared_Backing_Store::updates_available
           this->updates_[len++].action.info (rinfo);
         }
     }
-  for (CORBA::ULong i = 0; i < info.length (); i++)
+  for (CORBA::ULong i {}; i < info.length (); i++)
     {
       if (info[i].action._d () == ImplementationRepository::access || !seq_gap)
         {
@@ -1031,7 +1031,7 @@ Shared_Backing_Store::process_updates ()
   //  ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->sync_lock_);
   this->notified_ = false;
   this->sync_needed_ = NO_SYNC;
-  for (CORBA::ULong i = 0; i < this->updates_.length (); i++)
+  for (CORBA::ULong i {}; i < this->updates_.length (); i++)
     {
       ImplementationRepository::UpdateInfo &entity = this->updates_[i];
       switch (entity.action._d ())

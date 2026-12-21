@@ -224,7 +224,7 @@ ECT_Supplier_Driver::connect_suppliers
     (RtecScheduler::Scheduler_ptr scheduler,
      RtecEventChannelAdmin::EventChannel_ptr channel)
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "supplier_%02d", i);
@@ -246,7 +246,7 @@ ECT_Supplier_Driver::connect_suppliers
 void
 ECT_Supplier_Driver::activate_suppliers ()
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->activate ();
     }
@@ -255,7 +255,7 @@ ECT_Supplier_Driver::activate_suppliers ()
 void
 ECT_Supplier_Driver::disconnect_suppliers ()
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->disconnect ();
 
@@ -270,7 +270,7 @@ ECT_Supplier_Driver::dump_results ()
   ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   ACE_Throughput_Stats throughput;
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       ACE_TCHAR buf[BUFSIZ];
       ACE_OS::sprintf (buf, ACE_TEXT("supplier_%02d"), i);

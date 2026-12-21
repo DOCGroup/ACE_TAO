@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int const iterations = 10;
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: next %d iterations should match\n",
                   iterations));
-      for (int i = 0; i < iterations; ++i)
+      for (int i {}; i < iterations; ++i)
         {
           CORBA::Boolean const b = f->match_references ();
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: iteration %d, match = %d\n",
@@ -122,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) client: next %d iterations should NOT match\n",
                   iterations));
-      for (int i = 0; i < iterations; ++i)
+      for (int i {}; i < iterations; ++i)
         {
           CORBA::Boolean const b = f2->match_references ();
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: iteration %d, match = %d\n",

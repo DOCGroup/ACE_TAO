@@ -9,7 +9,7 @@
 static ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
 static int iterations = 12;
 static CORBA::ULong work = 2;
-static int make_banded_invocations = 0;
+static int make_banded_invocations {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -132,7 +132,7 @@ Task::svc ()
 
       test->initialize (iterations * 2);
 
-      int i = 0;
+      int i {};
       char iteration_description[BUFSIZ];
       for (i = 0; i != iterations; ++i)
         {

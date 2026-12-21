@@ -130,7 +130,7 @@ FilterClient::create_EC ()
 void
 FilterClient::create_supplieradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   supplier_admin_ =
     ec_->new_for_suppliers (this->ifgop_, adminid);
@@ -160,7 +160,7 @@ FilterClient::create_supplieradmin ()
 void
 FilterClient::create_consumeradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   consumer_admin_ =
     ec_->new_for_consumers (this->ifgop_, adminid);
@@ -269,7 +269,7 @@ FilterClient::send_events ()
   // any
   event.remainder_of_body <<= static_cast<CORBA::Long> (4);
 
-   for (int i = 0; i < EVENTS_TO_SEND; i++)
+   for (int i {}; i < EVENTS_TO_SEND; i++)
     {
       event.filterable_data[0].value <<= static_cast<CORBA::Long> (i);
 

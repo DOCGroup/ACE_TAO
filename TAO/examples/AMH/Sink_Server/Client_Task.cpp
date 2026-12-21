@@ -112,8 +112,8 @@ Client_Task::narrow_servant (CORBA::ORB_ptr orb)
 int
 Client_Task::run_test ()
 {
-  ACE_hrtime_t test_start = 0;
-  ACE_hrtime_t test_end = 0;
+  ACE_hrtime_t test_start {};
+  ACE_hrtime_t test_end {};
 
   try
     {

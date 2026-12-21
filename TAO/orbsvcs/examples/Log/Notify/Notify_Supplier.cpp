@@ -154,7 +154,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       // any
       event.remainder_of_body <<= static_cast<CORBA::Long> (4);
 
-      for (int k = 0; k < EVENTS_TO_SEND; k++)
+      for (int k {}; k < EVENTS_TO_SEND; k++)
       {
         event.filterable_data[0].value <<= static_cast<CORBA::Long> (k);
 
@@ -181,7 +181,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       DsLogAdmin::Iterator_var iter_out;
       DsLogAdmin::RecordList_var const rec_list = notify_log_->query (QUERY_LANG, QUERY_1, iter_out);
 
-      CORBA::ULong j = 0;
+      CORBA::ULong j {};
       for (; j < rec_list->length();++j)
       ACE_DEBUG ((LM_DEBUG,
                    "id = %Q, time= %Q\n",

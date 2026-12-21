@@ -211,7 +211,7 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
 
       int const old_bo = cdr.byte_order();
 
-      ACE_UTF16_T sx = 0;
+      ACE_UTF16_T sx {};
       if (!this->read_2 (cdr, &sx))
         {
           return false;
@@ -262,7 +262,7 @@ WUCS4_UTF16::read_wchar (ACE_InputCDR &cdr, ACE_CDR::WChar &x)
     }
   else
     {
-      ACE_UTF16_T sx = 0;
+      ACE_UTF16_T sx {};
       if (!this->read_2 (cdr, &sx))
         {
           return false;
@@ -506,7 +506,7 @@ WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr, ACE_CDR::ULong len, ACE_CDR::WC
             }
           else
             {
-              ACE_UTF16_T s = 0;
+              ACE_UTF16_T s {};
               return this->write_2 (cdr, &s);
             }
         }

@@ -46,7 +46,7 @@ perform_invocation (Test::Hello_ptr hello,
 {
   // Execute more than once to help verify that mutable recursive
   // TypeCode state is managed correctly.
-  for (unsigned int n = 0; n < 2; ++n)
+  for (unsigned int n {}; n < 2; ++n)
     {
       CORBA::Any_var my_any =
         hello->get_any (the_any);

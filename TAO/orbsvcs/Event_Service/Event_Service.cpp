@@ -23,7 +23,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   bool use_thread_per_consumer {};
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-a")) == 0)
         {
@@ -214,7 +214,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
                                   policies);
 
           // Creation of persistentPOA is over. Destroy the Policy objects.
-          for (CORBA::ULong i = 0;
+          for (CORBA::ULong i {};
                i < policies.length ();
                ++i)
             {

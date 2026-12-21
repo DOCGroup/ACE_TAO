@@ -5,9 +5,9 @@
 
 const ACE_TCHAR *ior = ACE_TEXT("file://gateway.ior");
 int niterations = 5;
-int do_shutdown = 0;
-int test_user_exception = 0;
-int test_system_exception = 0;
+int do_shutdown {};
+int test_user_exception {};
+int test_system_exception {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -93,7 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          for (int i = 0; i != niterations; ++i)
+          for (int i {}; i != niterations; ++i)
             {
               CORBA::Long const tv = i + 100;
               server->test_val (tv);

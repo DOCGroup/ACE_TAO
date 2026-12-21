@@ -133,7 +133,7 @@ Client::validate_connection ()
   // Ping the object 100 times, ignoring all exceptions.
   // It would be better to use validate_connection() but the test must
   // run on minimum CORBA builds too!
-  for (int j = 0; j != 100; ++j)
+  for (int j {}; j != 100; ++j)
     {
       try
         {
@@ -152,7 +152,7 @@ Client::svc ()
     {
       this->validate_connection ();
 
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
           this->server_->test_method ();
 

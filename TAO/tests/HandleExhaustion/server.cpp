@@ -42,7 +42,7 @@ public:
       max_close_ (0),
       ok_ (false)
   {
-    for (size_t i = 0; i < 0xffff; i++)
+    for (size_t i {}; i < 0xffff; i++)
       {
         this->openfds_[i] = ACE_INVALID_HANDLE;
       }
@@ -65,7 +65,7 @@ public:
 
   void leak (ACE_TCHAR const *file)
   {
-    for (size_t i = 0; i < 0xffff; i++)
+    for (size_t i {}; i < 0xffff; i++)
       {
         this->openfds_[i] = ACE_OS::open (file, O_RDONLY);
         if (i == 0)

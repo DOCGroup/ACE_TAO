@@ -81,14 +81,14 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
       ACE_TCHAR const *ior_file {};
       ACE_TCHAR const *pid_file {};
       this->bind_to_naming_service_ = 1;
-      int use_rebind = 0;
-      int disconnect_callbacks = 0;
+      int use_rebind {};
+      int disconnect_callbacks {};
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
       // Flag to create a typed event channel
-      int typed_ec = 0;
+      int typed_ec {};
       // Flag to destroy the event channel on shutdown
-      int destroy = 0;
+      int destroy {};
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
       while ((opt = get_opt ()) != EOF)

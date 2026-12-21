@@ -151,7 +151,7 @@ Object_Group_Factory_i::list_groups (bool random)
 
   // Iterate over groups and populate the list.
   Object_Group_Factory_i::HASH_MAP::ENTRY *hash_entry {};
-  for (CORBA::ULong i = 0; i < len; i++)
+  for (CORBA::ULong i {}; i < len; i++)
     {
       group_iter->next (hash_entry);
       group_iter->advance ();
@@ -299,7 +299,7 @@ Object_Group_i::members ()
   Object_Group_i::ITERATOR id_iter (member_id_list_);
 
   // Iterate over groups and populate the list.
-  for (CORBA::ULong i = 0; i < len; i++)
+  for (CORBA::ULong i {}; i < len; i++)
     {
       (*list)[i] = id_iter.next ()->c_str ();
       id_iter.advance ();
@@ -358,7 +358,7 @@ Random_Object_Group::resolve ()
   size_t const member = ACE_OS::rand() % group_size;
 
   // Get the id of the member to return to the client.
-  ACE_CString *id = 0;
+  ACE_CString *id {};
   member_id_list_.get (id, member);
 
   ACE_DEBUG ((LM_DEBUG, "Load_Balancer: In <%C> Group resolved to <%C>\n",
@@ -399,7 +399,7 @@ RR_Object_Group::resolve ()
   }
 
   // Get the id of the member to return to the client.
-  ACE_CString *id = 0;
+  ACE_CString *id {};
   member_id_list_.get (id, next_);
 
   ACE_DEBUG ((LM_DEBUG, "Load_Balancer: In <%C> Group resolved to <%C>\n",

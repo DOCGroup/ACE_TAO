@@ -103,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 void run_test (Simple_Server_ptr server)
 {
-  for (int loop = 0; loop < 10; loop++)
+  for (int loop {}; loop < 10; loop++)
     {
       try
         {

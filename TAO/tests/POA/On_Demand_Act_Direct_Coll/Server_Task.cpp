@@ -90,7 +90,7 @@ Server_Task::svc ()
 
      // Destroy the policy objects as they have been passed to
      // create_POA and no longer needed.
-     for (CORBA::ULong i = 0;
+     for (CORBA::ULong i {};
           i < policies.length ();
           ++i)
        {

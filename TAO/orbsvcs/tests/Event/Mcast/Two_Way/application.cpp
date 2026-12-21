@@ -20,7 +20,7 @@
 
 // Indicates whether this application is responsible for destroying
 // the Event Channel it's using upon exit.
-int destroy_ec_flag = 0;
+int destroy_ec_flag {};
 
 /**
  * @class Heartbeat_Application
@@ -389,7 +389,7 @@ Heartbeat_Application::handle_timeout (ACE_Time_Value const &, void const *)
 void
 Heartbeat_Application::push (RtecEventComm::EventSet const &events)
 {
-  for (CORBA::ULong i = 0; i < events.length (); ++i)
+  for (CORBA::ULong i {}; i < events.length (); ++i)
     {
       // Figure out heartbeat source.
       const u_char * buffer = events[i].data.payload.get_buffer ();
@@ -397,9 +397,9 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
       char * host = (char*) buffer + sizeof (pid);
 
       // Update heartbeat database.
-      int found = 0;
+      int found {};
       size_t const size = this->heartbeats_.size ();
-      for (size_t j = 0; j < size; ++j)
+      for (size_t j {}; j < size; ++j)
         {
           if (this->heartbeats_[j].pid == pid
               && std::strcmp (this->heartbeats_[j].hostname, host)
@@ -492,7 +492,7 @@ Heartbeat_Application::shutdown ()
   ACE_DEBUG ((LM_DEBUG,
               "%d@%s Received following heartbeats:\n",
               pid, hostname));
-  for (size_t i = 0; i < this->heartbeats_.size (); ++i)
+  for (size_t i {}; i < this->heartbeats_.size (); ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Host %s, pid %d - total of %u\n",

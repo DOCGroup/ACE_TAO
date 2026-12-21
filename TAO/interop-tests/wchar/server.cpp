@@ -13,7 +13,7 @@
 #endif /* TAO_EXPLICIT_NEGOTIATE_CODESETS */
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("IOR");
-int verbose = 0;
+int verbose {};
 
 int
 parse_args (int argc, ACE_TCHAR* argv[])

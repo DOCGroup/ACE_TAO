@@ -4,7 +4,7 @@
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
-int do_shutdown = 0;
+int do_shutdown {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -65,7 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (int i = 0; i != niterations; ++i)
+      for (int i {}; i != niterations; ++i)
         {
           CORBA::Long const r = server->test_method (i);
 

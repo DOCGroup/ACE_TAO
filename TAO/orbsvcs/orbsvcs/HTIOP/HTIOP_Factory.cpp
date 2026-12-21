@@ -53,9 +53,9 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
   ACE_TCHAR const * proxy_host {};
 
   ACE_stat statbuf;
-  int use_registry = 0;
+  int use_registry {};
 
-  for (int i = 0; i < argc; i++)
+  for (int i {}; i < argc; i++)
     {
       if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-config")) == 0)
         {

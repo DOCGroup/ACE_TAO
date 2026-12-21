@@ -458,7 +458,7 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // directly, so for each thermostat, we read the nominal
     // temperature, add the delta value to it, and write
     // it back again.
-    for (CORBA::ULong i = 0; i < tlist.length (); i++) {
+    for (CORBA::ULong i {}; i < tlist.length (); i++) {
         if (CORBA::is_nil (tlist[i]))
             continue;                       // Skip nil references
 
@@ -495,7 +495,7 @@ find (CCS::Controller::SearchSeq& slist)
 {
     // Loop over input list and lookup each device.
     CORBA::ULong listlen = slist.length ();
-    for (CORBA::ULong i = 0; i < listlen; i++) {
+    for (CORBA::ULong i {}; i < listlen; i++) {
         AssetSet::iterator where;   // Iterator for asset set
         int num_found = 0;          // Num matched per iteration
 
@@ -508,7 +508,7 @@ find (CCS::Controller::SearchSeq& slist)
         if (sc == CCS::Controller::ASSET) {
             // Search for matching asset number.
             bool make {};
-            CCS::AssetType num = 0;
+            CCS::AssetType num {};
                 {
                 ACE_GUARD (ACE_Mutex, ace_mon, m_assets_mutex);
                 where = m_assets.find (slist[i].key.asset_num ());

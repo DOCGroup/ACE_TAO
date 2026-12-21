@@ -235,7 +235,7 @@ SelfClient::validate_connection ()
   // run on minimum CORBA builds too!
   ACE_GUARD (TAO_SYNCH_MUTEX, guard, mutex_);
 
-  for (int j = 0; j != 100; ++j)
+  for (int j {}; j != 100; ++j)
     {
       try
         {
@@ -254,7 +254,7 @@ SelfClient::svc ()
     {
       this->validate_connection ();
 
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
           try
             {

@@ -387,7 +387,7 @@ TAO::HTIOP::Profile::encode_endpoints ()
   endpoints.length (this->count_);
 
   TAO::HTIOP::Endpoint const *endpoint = std::addressof (this->endpoint_);
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->count_;
        ++i)
     {

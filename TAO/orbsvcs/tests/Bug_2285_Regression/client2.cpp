@@ -46,7 +46,7 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   // Create the list
   TAO_IOP::TAO_IOR_Manipulation::IORList iors (number_of_servers);
   iors.length (number_of_servers);
-  for (CORBA::ULong i = 0; i < number_of_servers; ++i)
+  for (CORBA::ULong i {}; i < number_of_servers; ++i)
     {
       iors [i] = CORBA::Object::_duplicate (refs[i].in ());
     }
@@ -116,7 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       -1);
       std::unique_ptr<Test::Hello_var[]> owner (servers);
 
-      for (CORBA::ULong i = 0; i < number_of_servers; ++ i)
+      for (CORBA::ULong i {}; i < number_of_servers; ++ i)
         {
           char buf[4]; // if you run more than 10000 servers then you need your head looking at
           const char *number = ACE_OS::itoa ((int) i, buf, 10);

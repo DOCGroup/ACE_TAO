@@ -147,8 +147,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG ((LM_DEBUG, "done\n"));
 
        marker.accumulate_into (throughput);
-       CORBA::Short price =0;
-       CORBA::Long cost =0;
+       CORBA::Short price {};
+       CORBA::Long cost {};
        ACE_hrtime_t const throughput_base = ACE_OS::gethrtime ();
        for (i = 0; i < niterations ; ++i)
          {

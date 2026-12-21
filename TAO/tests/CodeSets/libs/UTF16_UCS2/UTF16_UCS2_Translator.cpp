@@ -149,7 +149,7 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
                                            ACE_CDR::ULong &length,
                                            int)
 {
-  int must_swap = 0;
+  int must_swap {};
   char* buf {};
   static const size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
@@ -288,7 +288,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
             }
           else
             {
-              ACE_UTF16_T s = 0;
+              ACE_UTF16_T s {};
               return this->write_2 (cdr, &s);
             }
         }

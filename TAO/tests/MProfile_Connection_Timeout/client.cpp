@@ -99,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                             CORBA::ADD_OVERRIDE);
 
 
-      for (CORBA::ULong l = 0;
+      for (CORBA::ULong l {};
            l != policy_list.length ();
            ++l)
         {

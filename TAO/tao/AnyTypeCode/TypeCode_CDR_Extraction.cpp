@@ -155,7 +155,7 @@ namespace
 
     size_t const len = infos.size ();
 
-    for (size_t i = 0; i < len; ++i)
+    for (size_t i {}; i < len; ++i)
       {
         TAO::TypeCodeFactory::TC_Info & info = infos[i];
 
@@ -181,7 +181,7 @@ namespace
   {
     size_t const len = infos.size ();
 
-    for (size_t i = 0; i < len; ++i)
+    for (size_t i {}; i < len; ++i)
       {
         CORBA::release(infos[i].type);
       }
@@ -481,7 +481,7 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
 
   member_array_type fields (nfields);
 
-  for (CORBA::ULong i = 0; i < nfields; ++i)
+  for (CORBA::ULong i {}; i < nfields; ++i)
     {
       if (!(cdr >> TAO_InputCDR::to_string (fields[i].name.out (), 0)
             && tc_demarshal (cdr,
@@ -525,7 +525,7 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
       // Set recursive references for indirected type
       size_t const len = recursive_tc.size ();
 
-      for (size_t i = 0; i < len; ++i)
+      for (size_t i {}; i < len; ++i)
         {
           TAO::TypeCodeFactory::TC_Info & info = recursive_tc[i];
 
@@ -617,7 +617,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
 
   case_array_type cases (ncases);
 
-  for (CORBA::ULong i = 0; i < ncases; ++i)
+  for (CORBA::ULong i {}; i < ncases; ++i)
     {
       elem_type & member = cases[i];
 
@@ -832,7 +832,7 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
       // Set recursive references
       size_t const len = recursive_tc.size ();
 
-      for (size_t i = 0; i < len; ++i)
+      for (size_t i {}; i < len; ++i)
         {
           TAO::TypeCodeFactory::TC_Info & info = recursive_tc[i];
 
@@ -896,7 +896,7 @@ TAO::TypeCodeFactory::tc_enum_factory (CORBA::TCKind /* kind */,
 
   ACE_Array_Base<CORBA::String_var> enumerators (nenumerators);
 
-  for (CORBA::ULong i = 0; i < nenumerators; ++i)
+  for (CORBA::ULong i {}; i < nenumerators; ++i)
     {
       if (!(cdr >> TAO_InputCDR::to_string (enumerators[i].out (), 0)))
         {
@@ -1191,7 +1191,7 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
 
   member_array_type fields (nfields);
 
-  for (CORBA::ULong i = 0; i < nfields; ++i)
+  for (CORBA::ULong i {}; i < nfields; ++i)
     {
       TAO::TypeCode::Value_Field<CORBA::String_var,
                                  CORBA::TypeCode_var> & field = fields[i];
@@ -1237,7 +1237,7 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
       // Set recursive references
       size_t const len = recursive_tc.size ();
 
-      for (size_t i = 0; i < len; ++i)
+      for (size_t i {}; i < len; ++i)
         {
           TAO::TypeCodeFactory::TC_Info & info = recursive_tc[i];
 
@@ -1583,7 +1583,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
       return true;
     }
 
-  for (size_t i = 0; i < direct_infos.size(); ++i) {
+  for (size_t i {}; i < direct_infos.size(); ++i) {
     CORBA::TypeCode_ptr& tc_direct = direct_infos[i].type;
 
     TAO::TypeCodeFactory::TC_Info_List recursive_tc;
@@ -1604,7 +1604,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
             TAO::True_RefCount_Policy>;
 
           typecode_type * const tc_struct = dynamic_cast<typecode_type *>(tc_direct);
-          for (size_t j = 0; j < len; ++j)
+          for (size_t j {}; j < len; ++j)
             {
               TAO::TypeCodeFactory::TC_Info & info = recursive_tc[j];
 
@@ -1629,7 +1629,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
                                                       TAO::True_RefCount_Policy>;
 
           typecode_type * const tc_union = dynamic_cast<typecode_type *>(tc_direct);
-          for (size_t j = 0; j < len; ++j)
+          for (size_t j {}; j < len; ++j)
             {
               TAO::TypeCodeFactory::TC_Info & info = recursive_tc[j];
 
@@ -1656,7 +1656,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
                                                       TAO::True_RefCount_Policy>;
 
           typecode_type * const tc_value = dynamic_cast<typecode_type *>(tc_direct);
-          for (size_t j = 0; j < len; ++j)
+          for (size_t j {}; j < len; ++j)
             {
               TAO::TypeCodeFactory::TC_Info & info = recursive_tc[j];
 

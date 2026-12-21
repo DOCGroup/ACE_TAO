@@ -56,7 +56,7 @@ TAO_Acceptor_Registry::is_collocated (TAO_MProfile const &mprofile)
   // the acceptors, we are collocated.
   for (TAO_AcceptorSetIterator i = this->begin (); i != end; ++i)
     {
-      for (TAO_PHandle j = 0; j != count; ++j)
+      for (TAO_PHandle j {}; j != count; ++j)
         {
           TAO_Profile const *profile = mprofile.get_profile (j);
 

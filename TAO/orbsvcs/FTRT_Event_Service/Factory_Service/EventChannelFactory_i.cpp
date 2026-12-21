@@ -108,7 +108,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
                  ACE_TEXT("%") ACE_TEXT_PRIs, buf);
 
   // extract the object ID from the criteria
-  for (CORBA::ULong i = 0; i < the_criteria.length(); ++i)
+  for (CORBA::ULong i {}; i < the_criteria.length(); ++i)
   {
     CosNaming::Name const &name = the_criteria[i].nam;
     if (name.length() > 0) {

@@ -391,7 +391,7 @@ TAO_PropertyNamesIterator_Tester::test_next_n (size_t n)
                   "Iterator has no more items\n"));
       return 0;
     }
-  for (size_t i = 0; i < pnames_var.in ().length (); i++)
+  for (size_t i {}; i < pnames_var.in ().length (); i++)
     ACE_DEBUG ((LM_DEBUG,
                 "str %s\n",
                 static_cast<char const*> (pnames_var[i])));

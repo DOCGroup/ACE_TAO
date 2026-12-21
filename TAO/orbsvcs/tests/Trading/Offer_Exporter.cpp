@@ -31,7 +31,7 @@ TAO_Offer_Exporter::export_offers ()
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Exporting offers.\n"));
 
   // Set the PROPERTY_NAMES - TRADER_NAME.
-  for (int i = 0; i < NUM_OFFERS; i++)
+  for (int i {}; i < NUM_OFFERS; i++)
     {
       this->props_plotters_[i][4].value <<= "Default";
       this->props_printers_[i][4].value <<= "Default";
@@ -46,7 +46,7 @@ TAO_Offer_Exporter::export_to (CosTrading::Register_ptr reg)
 {
   try
     {
-      for (int i = 0; i < NUM_OFFERS; i++)
+      for (int i {}; i < NUM_OFFERS; i++)
         {
           TAO_Trader_Test::Plotter_var pPlotter= this->plotter_[i]._this ();
           CosTrading::OfferId_var offer_id =
@@ -126,7 +126,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
           CosTrading::Link::LinkInfo_var const link_info = link_if->describe_link (link_name_seq[i]);
 
           // Set the PROPERTY_NAMES - TRADER_NAME.
-          for (int j = 0; j < NUM_OFFERS; j++)
+          for (int j {}; j < NUM_OFFERS; j++)
             {
               this->props_plotters_[j][4].value <<= link_name_seq[i];
               this->props_printers_[j][4].value <<= link_name_seq[i];
@@ -163,7 +163,7 @@ TAO_Offer_Exporter::withdraw_offers ()
       if (offer_id_seq.ptr () != nullptr)
         {
           length = offer_id_seq->length ();
-          for (CORBA::ULong i = 0; i < length; i++)
+          for (CORBA::ULong i {}; i < length; i++)
             {
               this->register_->withdraw (offer_id_seq[i]);
             }
@@ -195,7 +195,7 @@ TAO_Offer_Exporter::describe_offers ()
             ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
           }
 
-          for (CORBA::ULong i = 0; i < length; i++)
+          for (CORBA::ULong i {}; i < length; i++)
             {
               CosTrading::Register::OfferInfo_var offer_info =
                 this->register_->describe (offer_id_seq[i]);
@@ -240,7 +240,7 @@ TAO_Offer_Exporter::modify_offers ()
           modify_list[1].name = TT_Info::REMOTE_IO_PROPERTY_NAMES[TT_Info::MISCELLANEOUS];
           modify_list[1].value <<= "MODIFIED";
 
-          for (CORBA::ULong i = 0; i < length; i++)
+          for (CORBA::ULong i {}; i < length; i++)
             {
               this->register_->modify (offer_id_seq[i],
                                        del_list,
@@ -324,7 +324,7 @@ TAO_Offer_Exporter::grab_offerids ()
               CORBA::ULong const old_length = offer_id_seq_result->length ();
               offer_id_seq_result->length (old_length + offers);
 
-              for (CORBA::ULong i = 0; i < offers; i++)
+              for (CORBA::ULong i {}; i < offers; i++)
                 {
                   offer_id_seq_result[i + old_length] = CORBA::string_dup (offer_id_seq_remaining[i].in ());
                 }
@@ -338,7 +338,7 @@ TAO_Offer_Exporter::grab_offerids ()
       if (this->verbose_)
         {
           ACE_DEBUG ((LM_DEBUG, "The following offer ids are registered:\n"));
-          for (CORBA::ULong i=0; i<offer_id_seq_result->length(); i++)
+          for (CORBA::ULong i {}; i<offer_id_seq_result->length(); i++)
             ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", offer_id_seq_result[i].in()));
         }
     }
@@ -382,7 +382,7 @@ TAO_Offer_Exporter::create_offers ()
                        "%s is a plotter. It plots stuff.",
                        name);
 
-      for (int j = 0; j < QUEUE_SIZE; j++, counter = (counter + 1) % NUM_OFFERS)
+      for (int j {}; j < QUEUE_SIZE; j++, counter = (counter + 1) % NUM_OFFERS)
         {
           string_seq[j] = TT_Info::USERS [counter];
           ulong_seq[j] = counter * 10000;
@@ -438,7 +438,7 @@ TAO_Offer_Exporter::create_offers ()
                        "%s is a printer. It prints stuff.",
                        name);
 
-      for (int j = 0; j < QUEUE_SIZE; j++, counter = (counter + 1) % NUM_OFFERS)
+      for (int j {}; j < QUEUE_SIZE; j++, counter = (counter + 1) % NUM_OFFERS)
         {
           string_seq[j] = TT_Info::USERS [counter];
           ulong_seq[j] = counter * 10000;

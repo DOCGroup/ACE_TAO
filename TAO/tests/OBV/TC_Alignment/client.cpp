@@ -8,8 +8,8 @@ static obvmod::tcOffset003 *vt3 = 0;
 static obvmod::tcOffset00005 *vt5 = 0;
 static obvmod::tcOffset0000007 *vt7 = 0;
 
-int debug = 0;
-int do_shutdown = 0;
+int debug {};
+int do_shutdown {};
 
 int
 register_factories (CORBA::ORB_ptr orb)

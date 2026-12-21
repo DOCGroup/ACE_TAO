@@ -34,7 +34,7 @@ TAO_Log_Constraint_Visitor::TAO_Log_Constraint_Visitor (DsLogAdmin::LogRecord co
   // Bind an entry for each item in the record's attribute list.
   CORBA::Long const len = rec.attr_list.length ();
 
-  for (CORBA::Long i = 0; i < len; ++i)
+  for (CORBA::Long i {}; i < len; ++i)
     {
       this->property_lookup_.bind (ACE_CString (rec.attr_list[i].name,
                                                 0,
@@ -1018,7 +1018,7 @@ TAO_Log_Constraint_Visitor::sequence_does_contain (
 
       CORBA::ULong const length = any_seq->length ();
 
-      for (CORBA::ULong i = 0; i < length; ++i)
+      for (CORBA::ULong i {}; i < length; ++i)
         {
           TAO_ETCL_Literal_Constraint const element (std::addressof (any_seq[i]));
 
@@ -1062,7 +1062,7 @@ TAO_Log_Constraint_Visitor::array_does_contain (
 
       CORBA::ULong const length = any_seq->length ();
 
-      for (CORBA::ULong i = 0; i < length; ++i)
+      for (CORBA::ULong i {}; i < length; ++i)
         {
           TAO_ETCL_Literal_Constraint const element (std::addressof (any_seq[i]));
 
@@ -1097,7 +1097,7 @@ TAO_Log_Constraint_Visitor::struct_does_contain (
       CORBA::TypeCode_var tc;
       CORBA::TCKind kind;
 
-      for (CORBA::ULong i = 0; i < length; ++i)
+      for (CORBA::ULong i {}; i < length; ++i)
         {
           tc = members[i].value.type ();
           kind = TAO_DynAnyFactory::unalias (tc.in ());

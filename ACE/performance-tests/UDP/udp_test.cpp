@@ -38,12 +38,12 @@ static ACE_UINT32 nsamples = DEFITERATIONS;
 static int usdelay = DEFINTERVAL;
 static int bufsz = DEFPKTSZ;
 static int window = DEFWINDOWSZ;
-static int VERBOSE = 0;
-static int logfile = 0;
-static int server = 0;
-static int client = 0;
-static u_int use_reactor = 0;
-ACE_hrtime_t max_allow = 0;
+static int VERBOSE {};
+static int logfile {};
+static int server {};
+static int client {};
+static u_int use_reactor {};
+ACE_hrtime_t max_allow {};
 ACE_hrtime_t total_ltime;
 ACE_hrtime_t ltime;
 
@@ -207,11 +207,11 @@ Client::run ()
   double std_err {};
   double sample_mean {};
 
-  int                tracking_last_over = 0;
+  int                tracking_last_over {};
   ACE_High_Res_Timer since_over;
-  ACE_hrtime_t psum = 0;
-  ACE_hrtime_t sum = 0;
-  ACE_hrtime_t max = 0;
+  ACE_hrtime_t psum {};
+  ACE_hrtime_t sum {};
+  ACE_hrtime_t max {};
   ACE_hrtime_t min = (ACE_hrtime_t) (u_int) -1;
   FILE *sumfp = 0;
   FILE *distfp = 0;

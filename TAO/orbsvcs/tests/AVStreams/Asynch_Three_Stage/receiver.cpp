@@ -6,7 +6,7 @@
 static FILE *output_file {};
 
 // Flag to tell us if we are done or not.
-static int done=0;
+static int done {};
 
 int
 Receiver_StreamEndPoint::get_callback (char const *,

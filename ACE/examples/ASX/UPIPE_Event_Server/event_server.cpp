@@ -98,8 +98,8 @@ consumer (void *)
 
   ACE_Message_Block *mb_p;
 
-  int done = 0;
-  int cnt = 0;
+  int done {};
+  int cnt {};
   ACE_OS::time (&currsec);
 
   par1 = currsec;

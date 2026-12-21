@@ -25,7 +25,7 @@
 #if defined (ACE_HAS_THREADS)
 
 static ACE_OSTREAM_TYPE *out_stream {};
-static sig_atomic_t done = 0;
+static sig_atomic_t done {};
 static constexpr size_t NUM_INVOCATIONS = 100;
 static constexpr size_t TASK_COUNT = 130;
 

@@ -2,9 +2,9 @@
 #include "testC.h"
 
 static int iterations = 5;
-static int shutdown_server = 0;
+static int shutdown_server {};
 
-static ACE_TCHAR const *ior = 0;
+static ACE_TCHAR const *ior {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (int i = 0; i < iterations; i++)
+      for (int i {}; i < iterations; i++)
         {
           test->method ();
         }

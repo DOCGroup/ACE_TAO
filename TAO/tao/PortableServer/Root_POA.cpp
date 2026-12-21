@@ -1039,7 +1039,7 @@ TAO_Root_POA::add_ior_component (TAO_MProfile & mprofile,
   // Add the given tagged component to all profiles.
   CORBA::ULong const profile_count = mprofile.profile_count ();
 
-  for (CORBA::ULong i = 0; i < profile_count; ++i)
+  for (CORBA::ULong i {}; i < profile_count; ++i)
     {
       TAO_Profile * const profile = mprofile.get_profile (i);
 
@@ -1059,7 +1059,7 @@ TAO_Root_POA::add_ior_component_to_profile (
 
   CORBA::ULong const profile_count = mprofile.profile_count ();
 
-  for (CORBA::ULong i = 0; i < profile_count; ++i)
+  for (CORBA::ULong i {}; i < profile_count; ++i)
     {
       TAO_Profile * const profile = mprofile.get_profile (i);
 
@@ -2125,7 +2125,7 @@ TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
 
   // Add the saved tagged components methods to the profiles.
   CORBA::ULong const len = this->tagged_component_.length ();
-  for (CORBA::ULong i = 0; i != len; ++i)
+  for (CORBA::ULong i {}; i != len; ++i)
     {
       this->add_ior_component (mprofile, this->tagged_component_[i]);
     }

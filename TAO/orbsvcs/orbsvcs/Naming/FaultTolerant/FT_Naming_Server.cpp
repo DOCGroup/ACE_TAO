@@ -101,7 +101,7 @@ TAO_FT_Naming_Server::update_info_i ()
           }
       }
 
-      for (CORBA::ULong i = 0; i < block->length(); i++)
+      for (CORBA::ULong i {}; i < block->length(); i++)
         {
           FT_Naming::UpdateInfo &infoRef = (*block)[i];
 
@@ -122,7 +122,7 @@ TAO_FT_Naming_Server::update_info (FT_Naming::UpdateInfoSeq &infos)
 {
   CORBA::ULong count = infos.length();
   FT_Naming::UpdateInfo* guts = infos.get_buffer(true);
-  FT_Naming::UpdateInfoSeq_var block = 0;
+  FT_Naming::UpdateInfoSeq_var block {};
   ACE_NEW (block, FT_Naming::UpdateInfoSeq (count,count,guts,true));
   {
     ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->info_lock_);

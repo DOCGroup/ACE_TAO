@@ -291,7 +291,7 @@ HTTP_Response::cgi_response ()
       }
 
   ACE_TCHAR buf[BUFSIZ];
-  ACE_TCHAR *p = 0, *q = 0;
+  ACE_TCHAR *p {}, *q {};
   ACE_OS::strcpy (buf, ACE_TEXT ("HTTP_"));
   p = q = buf + ACE_OS::strlen (buf);
 

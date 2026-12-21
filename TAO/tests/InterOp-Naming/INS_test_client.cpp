@@ -38,7 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ACE_DEBUG ((LM_INFO,
                               "Listing initial references...\n"));
 
-                  for (CORBA::ULong n = 0; n < length; ++n)
+                  for (CORBA::ULong n {}; n < length; ++n)
                     {
                       ACE_DEBUG ((LM_DEBUG,
                                   "  Reference %u: %C\n",

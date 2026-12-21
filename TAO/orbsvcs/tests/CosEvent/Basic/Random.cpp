@@ -122,7 +122,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (this->consumers_,
                       RND_Consumer*[this->nconsumers_],
                       1);
-      for (int i = 0; i != this->nconsumers_; ++i)
+      for (int i {}; i != this->nconsumers_; ++i)
         {
           ACE_NEW_RETURN (this->consumers_[i],
                           RND_Consumer (this),
@@ -135,7 +135,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (this->suppliers_,
                       RND_Supplier*[this->nsuppliers_],
                       1);
-      for (int j = 0; j != this->nsuppliers_; ++j)
+      for (int j {}; j != this->nsuppliers_; ++j)
         {
           ACE_NEW_RETURN (this->suppliers_[j],
                           RND_Supplier,
@@ -145,7 +145,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var const obj = this->suppliers_[j]->_this ();
         }
 
-      for (int event_count = 0; event_count != 500; ++event_count)
+      for (int event_count {}; event_count != 500; ++event_count)
         {
           ACE_Time_Value tv (0, 50000);
           orb->run (tv);
@@ -155,7 +155,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager::instance ()->wait ();
 
       {
-        for (int k = 0; k != this->nsuppliers_; ++k)
+        for (int k {}; k != this->nsuppliers_; ++k)
           {
             deactivate_servant (this->suppliers_[k]);
             this->suppliers_[k]->_remove_ref ();
@@ -169,7 +169,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       event_channel->destroy ();
 
       {
-        for (int k = 0; k != this->nconsumers_; ++k)
+        for (int k {}; k != this->nconsumers_; ++k)
           {
             deactivate_servant (this->consumers_[k]);
             this->consumers_[k]->_remove_ref ();
@@ -398,7 +398,7 @@ RND_Supplier::svc ()
   ACE_DEBUG ((LM_DEBUG, "Thread %t started\n"));
   int percent = 10;
   int niterations = 5000;
-  for (int i = 0; i != niterations; ++i)
+  for (int i {}; i != niterations; ++i)
     {
       try
         {

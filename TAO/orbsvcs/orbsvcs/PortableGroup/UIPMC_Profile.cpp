@@ -309,7 +309,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
     ACE_OS::strtoull (str_group_id.c_str (), nullptr, 10);
 
   bool has_ref_version {};
-  PortableGroup::ObjectGroupRefVersion ref_version = 0;
+  PortableGroup::ObjectGroupRefVersion ref_version {};
   if (parse_group_ref_version_flag)
     {
       // Try to find the group version.  It is terminated by a '/'.

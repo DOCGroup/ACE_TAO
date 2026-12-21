@@ -18,9 +18,9 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Get_Opt.h"
 
-int fail = 0;
-int pretest = 0;
-int verbose = 0;
+int fail {};
+int pretest {};
+int verbose {};
 
 #define VERIFY_CONDITION(Condition) \
 { \
@@ -218,7 +218,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POAManager_var const root_poa_manager
           = root_poa->the_POAManager ();
 
-        for (CORBA::ULong i = 0; i < managers->length(); ++i)
+        for (CORBA::ULong i {}; i < managers->length(); ++i)
         {
           CORBA::String_var const name = managers[i]->get_id ();
           if (verbose)

@@ -211,7 +211,7 @@ Activator_Options::init (int argc, ACE_TCHAR *argv[])
       return result;
     }
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       this->cmdline_ += ACE_CString (ACE_TEXT_ALWAYS_CHAR(argv[i])) + ACE_CString (" ");
     }
@@ -359,7 +359,7 @@ Activator_Options::load_registry_options ()
       this->name_ = ACE_TEXT_ALWAYS_CHAR(tmpstr);
     }
 
-  DWORD tmpint = 0;
+  DWORD tmpint {};
   sz = sizeof(tmpint);
   err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT("NotifyImR"), 0, &type,
     reinterpret_cast<LPBYTE> (&tmpint) , &sz);

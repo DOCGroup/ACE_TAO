@@ -276,7 +276,7 @@ testServiceDependency (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG, "sizeof (ACE_Dynamic_Service_Dependency) == %d\n",
               sizeof (ACE_Dynamic_Service_Dependency)));
 
-  TAO_Codeset_Manager *codeset_manager = 0;
+  TAO_Codeset_Manager *codeset_manager {};
   ACE_Dynamic_Service_Dependency *pdep = 0;
 
   {

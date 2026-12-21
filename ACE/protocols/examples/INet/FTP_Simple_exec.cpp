@@ -85,7 +85,7 @@ class My_Authenticator
                       << "User: " << auth.user() << std::endl
                       << "Password: \t\t\t (Enter password or press enter for default)\rPassword: ";
             char buf[80] = {0};
-            u_int n = 0;
+            u_int n {};
             int ch {};
             while (n < (sizeof(buf)-1) && (ch = std::cin.get ()) != '\n' && ch != std::char_traits<char>::eof ())
               {

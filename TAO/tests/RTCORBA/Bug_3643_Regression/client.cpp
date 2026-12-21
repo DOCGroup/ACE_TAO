@@ -9,7 +9,7 @@
 
 const ACE_TCHAR *ior = ACE_TEXT ("file://ior_1");
 int iterations = 1000;
-int shutdown_server = 0;
+int shutdown_server {};
 bool decreased = false;
 
 char const *

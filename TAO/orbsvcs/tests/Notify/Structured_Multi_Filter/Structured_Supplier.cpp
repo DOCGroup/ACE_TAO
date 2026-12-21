@@ -240,7 +240,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     sig_impl->wait_for_startup();
 
     ACE_DEBUG((LM_DEBUG, "Supplier sending %d events...\n", num_events));
-    for (int i = 0; i < num_events; ++i)
+    for (int i {}; i < num_events; ++i)
     {
       ACE_DEBUG((LM_DEBUG, "+"));
       send_event (i);

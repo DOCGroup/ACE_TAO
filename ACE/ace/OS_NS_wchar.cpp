@@ -107,7 +107,7 @@ ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
 {
   const wchar_t *scan {};
   const wchar_t *rej_scan {};
-  int count = 0;
+  int count {};
 
   for (scan = s; *scan; scan++)
     {

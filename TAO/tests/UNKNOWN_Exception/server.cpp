@@ -4,7 +4,7 @@
 #include "ace/OS_NS_stdio.h"
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
-static int done = 0;
+static int done {};
 
 void
 throw_exception ()

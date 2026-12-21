@@ -14,7 +14,7 @@
 
 static ACE_TCHAR const *lm_ior_file = ACE_TEXT("lm.ior");
 static int ping_timeout_milliseconds = 2000;
-static int ping_interval_seconds = 0;
+static int ping_interval_seconds {};
 
 void
 usage (ACE_TCHAR const * cmd)

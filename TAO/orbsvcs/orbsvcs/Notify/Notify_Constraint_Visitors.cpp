@@ -1216,7 +1216,7 @@ TAO_Notify_Constraint_Visitor::sequence_does_contain (CORBA::Any const *any, TAO
 
     CORBA::ULong length = any_seq->length ();
 
-    for (CORBA::ULong i = 0; i < length; ++i)
+    for (CORBA::ULong i {}; i < length; ++i)
       {
         TAO_ETCL_Literal_Constraint element (std::addressof (any_seq[i]));
 
@@ -1260,7 +1260,7 @@ TAO_Notify_Constraint_Visitor::array_does_contain (CORBA::Any const *any, TAO_ET
 
     CORBA::ULong length = any_seq->length ();
 
-    for (CORBA::ULong i = 0; i < length; ++i)
+    for (CORBA::ULong i {}; i < length; ++i)
       {
         TAO_ETCL_Literal_Constraint element (std::addressof (any_seq[i]));
 
@@ -1293,7 +1293,7 @@ TAO_Notify_Constraint_Visitor::struct_does_contain (CORBA::Any const *any, TAO_E
     CORBA::TypeCode_var tc;
     CORBA::TCKind kind;
 
-    for (CORBA::ULong i = 0; i < length; ++i)
+    for (CORBA::ULong i {}; i < length; ++i)
       {
         tc = members[i].value.type ();
         kind = TAO_DynAnyFactory::unalias (tc.in ());

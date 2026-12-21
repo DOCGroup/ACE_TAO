@@ -10,10 +10,10 @@ ACE_TCHAR const *server_ior = ACE_TEXT("file://server.ior");
 ACE_TCHAR const *admin_ior = ACE_TEXT("file://admin.ior");
 int iterations = 20;
 
-int run_message_count_test = 0;
-int run_timeout_test = 0;
-int run_timeout_reactive_test = 0;
-int run_buffer_size_test = 0;
+int run_message_count_test {};
+int run_timeout_test {};
+int run_timeout_reactive_test {};
+int run_buffer_size_test {};
 
 constexpr int PAYLOAD_LENGTH = 1024;
 constexpr int BUFFERED_MESSAGES_COUNT = 10;

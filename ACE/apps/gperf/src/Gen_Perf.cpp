@@ -97,7 +97,7 @@ Gen_Perf::compute_disjoint_union (char *set1, char *set2, char *set3)
 void
 Gen_Perf::sort_set (char *union_set, int len)
 {
-  for (int i = 0, j = len - 1; i < j; ++i)
+  for (int i {}, j = len - 1; i < j; ++i)
     {
       int curr {};
       unsigned char tmp {};
@@ -300,7 +300,7 @@ Gen_Perf::open ()
     {
       ACE_OS::srand ((u_int) ACE_OS::time (nullptr));
 
-      for (int i = 0; i < ACE_STANDARD_CHARACTER_SET_SIZE; ++i)
+      for (int i {}; i < ACE_STANDARD_CHARACTER_SET_SIZE; ++i)
         {
           Vectors::asso_values[i] = (ACE_OS::rand () & (asso_value_max - 1));
         }
@@ -509,7 +509,7 @@ Gen_Perf::~Gen_Perf ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   "\ndumping occurrence and associated values tables\n"));
-      for (int i = 0; i < ACE_STANDARD_CHARACTER_SET_SIZE; ++i)
+      for (int i {}; i < ACE_STANDARD_CHARACTER_SET_SIZE; ++i)
         {
           if (Vectors::occurrences[i])
             {

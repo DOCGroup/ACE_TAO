@@ -13,7 +13,7 @@
 
 static char *IOR = 0;
 static ACE_TCHAR const *IOR_file = 0;
-static int shutdown_server = 0;
+static int shutdown_server {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)

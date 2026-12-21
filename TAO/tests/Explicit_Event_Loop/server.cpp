@@ -15,7 +15,7 @@
 #include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("server.ior");
-int done = 0;
+int done {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

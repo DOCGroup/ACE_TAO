@@ -50,7 +50,7 @@ ImR_Utils::envListToString(const ImplementationRepository::EnvironmentList& lst)
 {
   static ACE_CString ret;
   ret = "";
-  for (CORBA::ULong n = 0; n < lst.length(); ++n)
+  for (CORBA::ULong n {}; n < lst.length(); ++n)
     {
       ret += "name=\"";
       ret += lst[n].name.in();
@@ -122,7 +122,7 @@ ImR_Utils::peerListToString (CORBA::StringSeq const& lst)
 {
   static ACE_CString ret;
   ret = "";
-  for (CORBA::ULong n = 0; n < lst.length(); ++n)
+  for (CORBA::ULong n {}; n < lst.length(); ++n)
     {
       ret += "name=\"";
       ret += lst[n].in();
