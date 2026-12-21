@@ -524,7 +524,7 @@ TAO_SFP_Base::check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry)
             {
               head = frame = node->data_;
             }
-          else
+        else
             {
               frame->cont (node->data_);
               frame = node->data_;
@@ -664,7 +664,7 @@ TAO_SFP_Base::send_message (TAO_AV_Transport *transport,
   CORBA::ULong total_len = static_cast<CORBA::ULong> (stream.total_length ());
   if (mb != nullptr)
     {
-      for (ACE_Message_Block* temp = mb; temp != nullptr; temp = temp->cont ())
+    for (ACE_Message_Block* temp = mb; temp != nullptr; temp = temp->cont ())
         {
           total_len += static_cast<CORBA::ULong> (temp->length ());
         }

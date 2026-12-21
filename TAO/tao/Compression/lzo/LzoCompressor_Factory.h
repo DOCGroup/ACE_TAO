@@ -29,7 +29,7 @@ namespace TAO
     Lzo_CompressorFactory &operator= (Lzo_CompressorFactory const &) = delete;
     Lzo_CompressorFactory (Lzo_CompressorFactory &&) = delete;
     Lzo_CompressorFactory &operator= (Lzo_CompressorFactory &&) = delete;
-    Lzo_CompressorFactory ();
+        Lzo_CompressorFactory ();
 
     ::Compression::Compressor_ptr get_compressor (::Compression::CompressionLevel compression_level) override;
 
