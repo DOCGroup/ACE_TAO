@@ -1,10 +1,8 @@
-
-
 Description
 -----------
 
 This directory contains a simple test in the form of a sender and a
-receiver.  The test has the following features:
+receiver. The test has the following features:
 
 1. It tests the AVStreams Pluggable Protocol Framework
 2. Shows a mechanism to pace data.
@@ -14,7 +12,7 @@ in the Stats.dat file.
 Running the test
 ----------------
 
-The test must be run with the naming service.  Check the run_test.pl
+The test must be run with the naming service. Check the run_test.pl
 to see how to configure the test case.
 
 receiver
@@ -55,6 +53,3 @@ sender [-f <filename>] [-p <protocol>] [-r <frame rate>] [-l <local_address>] [-
    size
 
 -d          --> Increment the TAO_debug_level for debug messages.
-
-
-

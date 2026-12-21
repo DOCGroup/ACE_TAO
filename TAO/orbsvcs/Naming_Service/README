@@ -1,6 +1,6 @@
 This directory contains files that implement a server for the TAO
-Naming Service.  In addition, it contains files that run the TAO
-Naming Service as a Windows NT Service.  Both of these services are
+Naming Service. In addition, it contains files that run the TAO
+Naming Service as a Windows NT Service. Both of these services are
 described below.
 
 How to Run the TAO Naming Service
@@ -23,7 +23,6 @@ The following describes how to run the TAO Naming Service.
                          [-t time]
                          [-u directory]
                          [-z time]
-
 
 2. Optional Command-line Arguments
 
@@ -148,7 +147,6 @@ The following describes how to run the TAO Naming Service.
         memory-mapped file.  Therefore, it is important to use the
         same mapping address on each run for the same persistence file.
 
-
 5. Implementation Policies
 
         a. Destroying Binding Iterators
@@ -253,7 +251,6 @@ The following describes how to run the TAO Naming Service.
                 reliable/predictable location method is desired, etc.,
                 one of the other options can be used to bootstrap to
                 the Naming Service.
-
 
 How to use the NT_Naming_Service
 ================================
@@ -364,7 +361,6 @@ you will need to check the configuration of your kernel. RedHat users
 have multicasting enabled by default. Once you are sure that you have
 multicast enabled then move to the next step. Alternative is to start
 tao_cosnaming with multicast disabled.
-
 
 ---------------------------------------
 (Step 2)

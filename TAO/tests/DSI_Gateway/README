@@ -1,5 +1,3 @@
-
-
 A simple test for the DSI/DII gateway support. TAO can
 optimize some demarshaling/marshaling and data copying in the
 implementation of DSI/DII based gateways. The DSI/DII gateway can

@@ -1,10 +1,8 @@
-
-
 OVERVIEW
 
 This directory contains source code for an application-level
-Communication Gateway implemented with ACE.  This prototype was
-developed in my cs422 OS class at Washington University in 1994.  The
+Communication Gateway implemented with ACE. This prototype was
+developed in my cs422 OS class at Washington University in 1994. The
 Gateway has recently been updated to illustrate the use of Event
 Channels, which forward events from Suppliers to Consumers in a
 distributed system.
@@ -133,6 +131,3 @@ To run the tests do the following:
 7. When you want to terminate a Gateway, just type ^C or type any
    characters in the ./gatewayd window and the process will shut down
    gracefully.
-
-
-

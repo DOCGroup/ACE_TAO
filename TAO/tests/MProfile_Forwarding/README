@@ -1,5 +1,3 @@
-
-
 This test evalutes ORB fault tolerance support, based on one of the
 problems that was reported by the DOORS team at Lucent. The test is
 aimed at testing the following scenario.
@@ -54,5 +52,3 @@ To run the test
 * The start the client like this
 
   $ ./client -o file://file4.ior
-
-

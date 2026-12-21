@@ -1,4 +1,5 @@
 #include "orbsvcs/Event/EC_Thread_Flags.h"
+#include <cstdlib>
 
 #include "ace/OS_NS_Thread.h"
 #include "ace/OS_NS_string.h"
@@ -75,7 +76,7 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
           // If somebody specifies the scheduler this way, then they
           // lose range checking on the priority.  Bummer, but those
           // are the breaks.
-          this->flags_ |= ACE_OS::strtol (tok, nullptr, 0);
+          this->flags_ |= std::strtol (tok, nullptr, 0);
         }
       else
         {
