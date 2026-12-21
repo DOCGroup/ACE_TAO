@@ -1,7 +1,4 @@
-
-
 * README *
-
 
 In this example, the server will have some (or may be just
 one, if that will serve the purpose .. anyways since these will be
@@ -33,7 +30,6 @@ This will prove that
 3. Authentication is already working but we could also check that once
    again. But, authentication is not limited to the ORB. It could be
    checked using an outside agent too.
-
 
 	Since, the only thing that the SecurityLevel1 does is to get the
 credentials of the initiating principal, to test the implementation,

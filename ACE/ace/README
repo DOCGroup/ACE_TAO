@@ -2,10 +2,10 @@ ACE Portability Macros
 ----------------------
 
 The following describes the meaning of the C++ compiler macros that
-can be set in the config*.h file.  When you port ACE to a new platform
+can be set in the config*.h file. When you port ACE to a new platform
 and/or C++ compiler, make sure that you check to see which of these
-need to be defined.  It's helpful to check the various config*.h files
-in this directory to see what's already been defined.  If you need to
+need to be defined. It's helpful to check the various config*.h files
+in this directory to see what's already been defined. If you need to
 add new macros, please send them to me and I'll add them to this file.
 
 Eventually, most of this information should be auto-discovered via GNU
@@ -367,8 +367,8 @@ ACE_HAS_PTHREAD_SETSTACK                Platform has pthread_attr_setstack().
 ACE_HAS_PTHREAD_NP_H                    Platform has <pthread_np.h>  FreeBSD
                                         declares non-portable (*_np) pthread
                                         functions in this header.
-ACE_HAS_PURIFY                          Purify'ing.  Set by wrapper_macros.GNU.
-ACE_HAS_QUANTIFY                        Quantify'ing.  Set by wrapper_macros.GNU.
+ACE_HAS_PURIFY                          Purify'ing. Set by wrapper_macros.GNU.
+ACE_HAS_QUANTIFY                        Quantify'ing. Set by wrapper_macros.GNU.
 ACE_HAS_RECURSIVE_THR_EXIT_SEMANTICS    Platform will recurse
                                         infinitely on thread exits
                                         from TSS cleanup routines
@@ -483,7 +483,7 @@ ACE_HAS_TIMEZONE                        Platform/compiler supports
 ACE_HAS_TIMEZONE_GETTIMEOFDAY           Platform/compiler supports
                                         timezone * as second parameter
                                         to gettimeofday()
-ACE_HAS_TLI                             Platform supports TLI.  Also
+ACE_HAS_TLI                             Platform supports TLI. Also
                                         see ACE_TLI_TCP_DEVICE. If the
                                         platform supports XTI, set ACE_HAS_XTI
                                         instead of this.
@@ -866,8 +866,8 @@ ACE_USES_CLASSIC_SVC_CONF               This macro should be defined
 
 ----------------------------------------
 The following is a partial list of where some of these macros are used
-in the code.  This list was originally compiled by Jam Hamidi
-(jh1@core01.osi.com).  It is now hopelessly out of date.  Hopefully,
+in the code. This list was originally compiled by Jam Hamidi
+(jh1@core01.osi.com). It is now hopelessly out of date. Hopefully,
 someone will come along and update it....
 
 ACE_HAS_ALLOCA:
@@ -923,7 +923,6 @@ ACE_HAS_HI_RES_TIMER:
   Notes:
      TBA
 
-
 ACE_LACKS_T_ERRNO:
 -------------------
 
@@ -933,7 +932,6 @@ ACE_LACKS_T_ERRNO:
   Notes:
      if set, adds:
      extern int t_errno;
-
 
 ACE_HAS_POSIX_NONBLOCK:
 -----------------------
@@ -949,7 +947,6 @@ ACE_HAS_POSIX_NONBLOCK:
        disable member function and options passed to the open function
        in libsrc/IPC_SAP/FIFO_SAP/FIFO.C
 
-
 ACE_HAS_PROC_FS:
 ----------------
 
@@ -964,7 +961,6 @@ ACE_HAS_PROC_FS:
   Solaris:
      procfs.h defines things for the prpsinfo structure (basically to
      do a "ps" from inside a program).
-
 
 ACE_HAS_PRUSAGE_T:
 ------------------
@@ -992,7 +988,6 @@ ACE_HAS_SEMUN:
            struct semid_ds      *buf;   /* buffer for IPC_STAT & IPC_SET */
            ushort               *array; /* array for GETALL & SETALL */
      };
-
 
 ACE_HAS_SIG_ATOMIC_T:
 ---------------------
@@ -1038,7 +1033,6 @@ ACE_HAS_STRBUF_T:
      int putmsg(int fildes, const struct strbuf *ctlptr,
           const struct strbuf *dataptr, int flags);
 
-
 ACE_HAS_STREAMS:
 ----------------
 
@@ -1048,7 +1042,6 @@ ACE_HAS_STREAMS:
 
   Notes:
      if defined, includes <stropts.h>
-
 
 ACE_HAS_STREAM_PIPES:
 ---------------------
@@ -1071,7 +1064,6 @@ ACE_HAS_STREAM_PIPES:
      if not set, won't be able to use the SPIPE class (IPC_SAP) with
      rendezvous handles.
 
-
 ACE_HAS_SVR4_DYNAMIC_LINKING:
 -----------------------------
 
@@ -1082,7 +1074,6 @@ ACE_HAS_SVR4_DYNAMIC_LINKING:
   Notes:
      if defined, includes <dlfcn.h>
      with dlopen(), dlsym(), etc..
-
 
 ACE_HAS_SVR4_GETTIMEOFDAY:
 --------------------------
@@ -1096,7 +1087,6 @@ ACE_HAS_SVR4_GETTIMEOFDAY:
 
   Solaris:
      gettimeofday (struct timeval *tp)
-
 
 ACE_HAS_POLL:
 ------------
@@ -1126,7 +1116,6 @@ ACE_HAS_SVR4_SIGNAL_T:
      typedef void (*SignalHandlerV)(...);
      #endif /* ACE_HAS_SVR4_SIGNAL_T */
 
-
 ACE_HAS_SYS_FILIO_H:
 --------------------
 
@@ -1145,7 +1134,6 @@ ACE_HAS_SYS_FILIO_H:
       * WARNING - the support for these ioctls may be withdrawn
       * in the future OS releases.
       */
-
 
 ACE_HAS_TEMPLATE_TYPEDEFS:
 --------------------------
@@ -1188,7 +1176,6 @@ ACE_HAS_THREADS:
      We use Message_List.h even in a non-threaded environment.
      our XOMessageList.h does this by #ifdefs around Threaded things.
 
-
 ACE_HAS_TIUSER_H:
 -----------------
 
@@ -1200,7 +1187,6 @@ ACE_HAS_TIUSER_H:
 
   Solaris:
      in conjunction with t_bind, t_accept, etc.. transport layer.
-
 
 ACE_USES_GPROF:
 ----------------------------

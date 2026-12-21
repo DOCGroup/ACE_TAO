@@ -1,11 +1,9 @@
-
-
 This example implements and tests runs a simple logging service using
-TAO.  You can either run the client and server as seperate processes
+TAO. You can either run the client and server as seperate processes
 in the same, or different windows (or machines), or you may run the
 "runtests.pl" script which will start both executables.
 
-By default, the client and server use the Naming Service.  The
+By default, the client and server use the Naming Service. The
 Logging_Service has its own NamingServer implementation, so it doesn't
 require you to start the NamingService before starting the client and
 server.

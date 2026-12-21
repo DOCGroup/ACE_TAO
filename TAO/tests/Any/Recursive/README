@@ -1,11 +1,9 @@
-
-
 /**
 
 @page Recursive Any Test README File
 
 This test determines whether insertion and extraction of recursive
-types into and from a CORBA::Any, respectively, works.  Properly
+types into and from a CORBA::Any, respectively, works. Properly
 functioning insertion and exctraction of recursive types depends on
 working recursive TypeCode support, which is indirectly tested by this
 test as well.

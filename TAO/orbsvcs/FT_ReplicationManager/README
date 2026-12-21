@@ -1,5 +1,3 @@
-
-
 Run FT_ReplicationManager as follows:
 
     FT_ReplicationManager -o <file1.ior>

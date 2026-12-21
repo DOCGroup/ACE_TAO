@@ -1,9 +1,7 @@
-
-
 Description:
 
-This is a simple test for buffered AMI calls.  It invokes multiple AMI
-calls.  Due to buffering in the ORB, the calls are automatically
+This is a simple test for buffered AMI calls. It invokes multiple AMI
+calls. Due to buffering in the ORB, the calls are automatically
 bunched together instead of being delivered to the server upon every
 invocation.
 
@@ -12,8 +10,8 @@ Expected output:
 The client invokes an AMI after <interval> amount of time.  Implicit
 flushing occurs every <message count> invocations.
 
-The server prints out the time and the number of the AMI request.  The
-client prints out the time and the number of the reply.  The output
+The server prints out the time and the number of the AMI request. The
+client prints out the time and the number of the reply. The output
 should show a batch of invocations received on the server.
 
 How to run:

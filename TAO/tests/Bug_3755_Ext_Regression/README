@@ -1,10 +1,7 @@
-
-
 This test creates 2 ORBs. The first ORB uses global gestalt and the second
 one uses -ORBGestalt LOCAL. Both of the ORBs try to load the same service
 dynamically. This should be legal unless there is something wrong in the
 service loader and unless it tries to do same things twice for the same ORB.
-
 
 __Regression__
 
@@ -76,7 +73,6 @@ After ORB_init...
 ZIOP test succeeded
 
 auto_run_tests_finished: TAO/tests/Bug_3755_Ext_Regression/run_test.pl -ziop Time:1s Result:0
-
 
 __Success__
 
