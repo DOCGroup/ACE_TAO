@@ -60,7 +60,7 @@ Criteria_Evaluator::getCriteriaMember (char const * member_name)
       && !ACE_OS::strcmp(member_name, "preferences"))
     return nullptr;
 
-  for (u_int i = 0;
+  for (u_int i {};
        i < criteria_.length();
        i++)
     if (std::strcmp (member_name, criteria_[i].name) == 0)

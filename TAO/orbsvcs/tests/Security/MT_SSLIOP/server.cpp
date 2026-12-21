@@ -3,8 +3,8 @@
 #include "test_i.h"
 #include "Server_Worker.h"
 
-ACE_TCHAR const *ior_output_file = 0;
-ACE_TCHAR *another_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
+ACE_TCHAR *another_output_file {};
 ACE_CString ior_table_name = "";
 char *another_table_name = 0;
 int nthreads = 4;

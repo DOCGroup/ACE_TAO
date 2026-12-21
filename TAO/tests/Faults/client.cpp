@@ -115,7 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Callback_var const callback = Callback::_narrow (object_act.in ());
 
-      for (int i = 0; i != options.iterations; ++i)
+      for (int i {}; i != options.iterations; ++i)
         {
           CORBA::Long const r = server->test_method (0, 0, callback.in ());
 

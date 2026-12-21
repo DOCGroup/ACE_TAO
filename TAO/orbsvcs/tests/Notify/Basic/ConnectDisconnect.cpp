@@ -190,7 +190,7 @@ ConnectDisconnect::create_EC ()
 void
 ConnectDisconnect::run_test ()
 {
-  for (int iterations = 0; iterations < count_; ++iterations)
+  for (int iterations {}; iterations < count_; ++iterations)
     {
       int i {};
 

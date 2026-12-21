@@ -340,7 +340,7 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
 
   policy_value_seq.length (plen);
 
-  for (CORBA::ULong i = 0; i < plen; ++i)
+  for (CORBA::ULong i {}; i < plen; ++i)
     {
       TAO_OutputCDR out_CDR;
       policy_value_seq[i].ptype = (*policy_list)[i]->policy_type ();
@@ -452,7 +452,7 @@ TAO_Profile::get_policies (CORBA::PolicyList &pl)
           // and we convert those into the proper CORBA::Policy
           CORBA::ULong const length = policy_value_seq.length ();
 
-          for (CORBA::ULong i = 0; i < length; ++i)
+          for (CORBA::ULong i {}; i < length; ++i)
             {
               try
                 {

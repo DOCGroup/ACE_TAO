@@ -3,14 +3,14 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "../check_supported_priorities.cpp"
 
-static CORBA::ULong stacksize = 0;
+static CORBA::ULong stacksize {};
 static CORBA::ULong static_threads = 1;
-static CORBA::ULong dynamic_threads = 0;
+static CORBA::ULong dynamic_threads {};
 static RTCORBA::Priority default_thread_priority;
-static CORBA::Boolean allow_request_buffering = 0;
-static CORBA::Boolean allow_borrowing = 0;
-static CORBA::ULong max_buffered_requests = 0;
-static CORBA::ULong max_request_buffer_size = 0;
+static CORBA::Boolean allow_request_buffering {};
+static CORBA::Boolean allow_borrowing {};
+static CORBA::ULong max_buffered_requests {};
+static CORBA::ULong max_request_buffer_size {};
 static int iterations = 5;
 
 int
@@ -106,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      int i = 0;
+      int i {};
       for (i = 0;
            i < iterations;
            ++i)

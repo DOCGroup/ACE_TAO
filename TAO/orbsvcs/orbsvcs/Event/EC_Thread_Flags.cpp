@@ -80,8 +80,8 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
         }
       else
         {
-          int found = 0;
-          for (size_t i = 0; !found && i < num_flags; ++i)
+          int found {};
+          for (size_t i {}; !found && i < num_flags; ++i)
             {
               if (ACE_OS::strcasecmp (tok, supported_flags_[i].n) == 0)
                 {

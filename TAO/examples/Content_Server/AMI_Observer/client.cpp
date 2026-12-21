@@ -156,7 +156,7 @@ void invoke_requests (int argc,
     Web_Server::Iterator_Factory::_duplicate (f);
 
   // Activate and run the reply handlers.
-  for (int i = 0;
+  for (int i {};
        i < argc - 1;  // Don't include the program name.
        ++i)
     {

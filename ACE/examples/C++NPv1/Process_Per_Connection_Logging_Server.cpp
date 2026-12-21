@@ -162,7 +162,7 @@ Process_Per_Connection_Logging_Server::run_worker (int, char *argv[])
   // The handle value is passed as a hex pointer value on Windows and a
   // decimal number everywhere else. See ace/Process.cpp for info.
 #if defined (ACE_WIN32)
-  intptr_t client_handle_i = 0;
+  intptr_t client_handle_i {};
 #  if defined (ACE_WIN64)
   char const *fmt = "%I64x";
 #  else

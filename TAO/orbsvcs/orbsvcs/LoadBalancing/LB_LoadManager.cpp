@@ -107,7 +107,7 @@ TAO_LB_LoadManager::push_loads (
 
   CORBA::ULong const len = groups->length ();
 
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       PortableGroup::ObjectGroup_ptr object_group =
         groups[i];
@@ -943,7 +943,7 @@ TAO_LB_LoadManager::preprocess_properties (PortableGroup::Properties & props)
   // @@ This is slow.  Optimize this code.
 
   CORBA::ULong const len = props.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       PortableGroup::Property & property = props[i];
       if (property.nam == this->custom_balancing_strategy_name_)

@@ -75,7 +75,7 @@ TLS_Client::run_tests ()
   DsLogAdmin::LogFullActionType const logfullaction = DsLogAdmin::halt;
   CORBA::ULongLong const max_size {}; // 0 means "infinite"
 
-  DsLogAdmin::LogId logid = 0;
+  DsLogAdmin::LogId logid {};
 
   DsLogAdmin::BasicLog_var const basic_log = this->basic_log_factory_->create (logfullaction, max_size, logid);
 
@@ -86,7 +86,7 @@ TLS_Client::run_tests ()
   DsLogAdmin::Anys any_seq (LOG_EVENT_COUNT);
   any_seq.length (LOG_EVENT_COUNT);
 
-  for (int i = 0; i < LOG_EVENT_COUNT; i++)
+  for (int i {}; i < LOG_EVENT_COUNT; i++)
     {
       any_seq [i] <<= "Foo";
     }
@@ -112,7 +112,7 @@ TLS_Client::run_tests ()
   DsLogAdmin::RecordList_var rec_list =
     basic_log->query (QUERY_LANG, QUERY_1, iter_out);
 
-  CORBA::ULong j = 0;
+  CORBA::ULong j {};
   for (; j < rec_list->length();++j)  //dhanvey added info
   ACE_DEBUG ((LM_DEBUG,
               "id = %Q, time= %Q\n",

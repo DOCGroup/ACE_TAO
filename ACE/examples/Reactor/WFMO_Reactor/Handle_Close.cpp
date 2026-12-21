@@ -19,16 +19,16 @@
 #include <memory>
 
 // Use the WFMO_Reactor
-static int opt_wfmo_reactor = 0;
+static int opt_wfmo_reactor {};
 
 // Use the Select_Reactor
-static int opt_select_reactor = 0;
+static int opt_select_reactor {};
 
 // Make pipe readable in main()
-static int write_to_pipe_in_main = 0;
+static int write_to_pipe_in_main {};
 
 // Cancel reads
-static int cancel_reads = 0;
+static int cancel_reads {};
 
 // Write some data to the pipe.  This will cause handle_input to get
 // called.

@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      for (CORBA::ULong j = 0u; j < threads; ++j)
+      for (CORBA::ULong j {}; j < threads; ++j)
         {
           try
             {
