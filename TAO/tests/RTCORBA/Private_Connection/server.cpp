@@ -118,7 +118,8 @@ create_object (PortableServer::POA_ptr poa,
   // Print ior to the file.
   if (filename != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+        ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
       if (!output_file)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -127,7 +128,6 @@ create_object (PortableServer::POA_ptr poa,
                             -1);
         }
       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      output_file.reset ();
     }
 
   return 0;

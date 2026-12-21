@@ -77,11 +77,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (notifier_file != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> f (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const notification_file (
         ACE_OS::fopen (notifier_file,ACE_TEXT("w+")), &ACE_OS::fclose);
+      if (!notification_file)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+        }
       char const * const msg = "server ready";
-      ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,f.get ());
-      f.reset ();
+      ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,notification_file.get ());
     }
 
   acc.accept(sock[0]);

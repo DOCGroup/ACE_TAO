@@ -109,9 +109,9 @@ Concurrency_Service::init (int argc,
 
   if (this->ior_file_name_ != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> iorf (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
         ACE_OS::fopen (ior_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
-      if (!iorf)
+      if (!ior_file)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file for writing IOR: %s",
@@ -119,20 +119,18 @@ Concurrency_Service::init (int argc,
                             -1);
         }
 
-      ACE_OS::fprintf (iorf.get (), "%s\n", str.in ());
-      iorf.reset ();
+      ACE_OS::fprintf (ior_file.get (), "%s\n", str.in ());
     }
 
   if (this->pid_file_name_ != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pidf (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
         ACE_OS::fopen (pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
-      if (pidf)
+      if (pid_file)
         {
-          ACE_OS::fprintf (pidf.get (),
+          ACE_OS::fprintf (pid_file.get (),
                            "%ld\n",
                            static_cast<long> (ACE_OS::getpid ()));
-          pidf.reset ();
         }
     }
 

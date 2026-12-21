@@ -152,7 +152,7 @@ TAO_Notify_ThreadPool_Supplier_Client::write_ior ()
   CosNotifyComm::StructuredPushSupplier_var objref = this->supplier_->_this ();
 
   // Write the ior to a file to signal waiting consumers.
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_output_file (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_output_file (
     ACE_OS::fopen (this->ior_file_name_.c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
 
   if (ior_output_file)
@@ -163,7 +163,6 @@ TAO_Notify_ThreadPool_Supplier_Client::write_ior ()
       ACE_OS::fprintf (ior_output_file.get (),
                        "%s",
                        str.in ());
-      ior_output_file.reset ();
     }
 }
 

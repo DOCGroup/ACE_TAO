@@ -181,39 +181,40 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_2), "w"), &ACE_OS::fclose);
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_3 (
         ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_3), "w"), &ACE_OS::fclose);
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_4 (
-        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_4), "w"), &ACE_OS::fclose);
-
-      if (output_file_1)
       {
-        ACE_OS::fprintf (output_file_1.get (),
-                         "%s",
-                         first_ior.in ());
-        output_file_1.reset ();
-      }
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_4 (
+          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_4), "w"), &ACE_OS::fclose);
 
-      if (output_file_2)
-      {
-        ACE_OS::fprintf (output_file_2.get (),
-                         "%s",
-                         second_ior.in ());
-        output_file_2.reset ();
-      }
+        if (output_file_1)
+        {
+          ACE_OS::fprintf (output_file_1.get (),
+                           "%s",
+                           first_ior.in ());
+          output_file_1.reset ();
+        }
 
-      if (output_file_3)
-      {
-        ACE_OS::fprintf (output_file_3.get (),
-                         "%s",
-                         third_ior.in ());
-        output_file_3.reset ();
-      }
+        if (output_file_2)
+        {
+          ACE_OS::fprintf (output_file_2.get (),
+                           "%s",
+                           second_ior.in ());
+          output_file_2.reset ();
+        }
 
-      if (output_file_4)
-      {
-        ACE_OS::fprintf (output_file_4.get (),
-                         "%s",
-                         forth_ior.in ());
-        output_file_4.reset ();
+        if (output_file_3)
+        {
+          ACE_OS::fprintf (output_file_3.get (),
+                           "%s",
+                           third_ior.in ());
+          output_file_3.reset ();
+        }
+
+        if (output_file_4)
+        {
+          ACE_OS::fprintf (output_file_4.get (),
+                           "%s",
+                           forth_ior.in ());
+        }
       }
 
       // Stringyfy all the object references and print them out.
@@ -224,23 +225,24 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_5 (
         ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_5), "w"), &ACE_OS::fclose);
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_6 (
-        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_6), "w"), &ACE_OS::fclose);
-
-      if (output_file_5)
       {
-        ACE_OS::fprintf (output_file_5.get (),
-                         "%s",
-                         fifth_ior.in ());
-        output_file_5.reset ();
-      }
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_6 (
+          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_6), "w"), &ACE_OS::fclose);
 
-      if (output_file_6)
-      {
-        ACE_OS::fprintf (output_file_6.get (),
-                         "%s",
-                         sixth_ior.in ());
-        output_file_6.reset ();
+        if (output_file_5)
+        {
+          ACE_OS::fprintf (output_file_5.get (),
+                           "%s",
+                           fifth_ior.in ());
+          output_file_5.reset ();
+        }
+
+        if (output_file_6)
+        {
+          ACE_OS::fprintf (output_file_6.get (),
+                           "%s",
+                           sixth_ior.in ());
+        }
       }
 
       poa_manager->activate ();

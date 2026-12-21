@@ -73,12 +73,12 @@ void write_ior_to_file (char const *ior)
     return;
   }
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+    ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
   if (!output_file)
   {
     throw "Cannot open output file to write the IOR";
   }
 
   ACE_OS::fprintf (output_file.get (), "%s", ior);
-  output_file.reset ();
 }

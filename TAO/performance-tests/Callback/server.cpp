@@ -92,7 +92,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       if (ior_file_name != 0)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
             ACE_OS::fopen (ior_file_name, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -100,7 +100,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                ior_file_name),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", str.in ());
-          output_file.reset ();
         }
 
       while (!server_i.done ())

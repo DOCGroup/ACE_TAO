@@ -599,9 +599,9 @@ TAO::Storable_FlatFileStream::create_backup ()
        attempts > 0 && result < 0;
        attempts--)
     {
-      if (retry)
+      if (retry && this->reopen () != 0)
         {
-          this->reopen();
+          return -1;
         }
       retry = true;
       errno = 0;
@@ -614,9 +614,13 @@ TAO::Storable_FlatFileStream::create_backup ()
             }
           break;
         }
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> backup (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const backup (
         ACE_OS::fopen (this->backup_file_name ().c_str (), "w"), &ACE_OS::fclose);
-      result = file_copy(this->fl_, backup.get ());
+      if (!backup)
+        {
+          return -1;
+        }
+      result = file_copy (this->fl_, backup.get ());
       if (result != 0)
         {
           if (TAO_debug_level > 0)
@@ -628,11 +632,9 @@ TAO::Storable_FlatFileStream::create_backup ()
             }
           if (errno != EBADF)
             {
-              backup.reset ();
               break;
             }
         }
-      backup.reset ();
     }
   return result;
 }
@@ -658,18 +660,26 @@ TAO::Storable_FlatFileStream::restore_backup ()
       return -1;
     }
 
-  if (ACE_OS::strchr (this->mode_.c_str(),'w') == nullptr)
-    {
-      this->mode_ += 'w';
-    }
-  this->reopen ();
+  int result {};
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const backup (
+      ACE_OS::fopen (backup_name.c_str (), "r"), &ACE_OS::fclose);
+    if (!backup)
+      {
+        return -1;
+      }
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> backup (
-    ACE_OS::fopen (backup_name.c_str (),
-                                 "r"), &ACE_OS::fclose);
-  this->rewind ();
-  int const result = file_copy(backup.get (), this->fl_);
-  backup.reset ();
+    if (ACE_OS::strchr (this->mode_.c_str (), 'w') == nullptr)
+      {
+        this->mode_ += 'w';
+      }
+    if (this->reopen () != 0)
+      {
+        return -1;
+      }
+    this->rewind ();
+    result = file_copy (backup.get (), this->fl_);
+  }
   this->flush ();
   this->clear ();
   return result;

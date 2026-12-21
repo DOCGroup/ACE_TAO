@@ -86,13 +86,12 @@ ECT_Consumer_Driver::run (int argc, ACE_TCHAR* argv[])
 
       if (this->pid_file_name_ != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pid (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
             ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
-          if (pid)
+          if (pid_file)
             {
-              ACE_OS::fprintf (pid.get (), "%ld\n",
+              ACE_OS::fprintf (pid_file.get (), "%ld\n",
                                static_cast<long> (ACE_OS::getpid ()));
-              pid.reset ();
             }
         }
 

@@ -108,13 +108,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
       CORBA::String_var ior = orb->object_to_string (object.in ());
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-        ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
-      if (!output_file)
-        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s>\n",
-                           options.ior_output_file), 1);
-      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      output_file.reset ();
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file <%s>\n",
+                             options.ior_output_file), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
       orb->run ();

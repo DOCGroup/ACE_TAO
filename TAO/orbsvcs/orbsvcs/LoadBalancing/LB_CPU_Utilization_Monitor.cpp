@@ -27,25 +27,26 @@ double calc_cpu_loading ()
 
   double percent_cpu_load = 0.0;
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> file_ptr (ACE_OS::fopen ("/proc/stat", "r"), &ACE_OS::fclose);
-  if (!file_ptr)
-          return percent_cpu_load;
-
-  while ((ACE_OS::fgets (buf, sizeof (buf), file_ptr.get ())) != nullptr)
   {
-    item = ACE_OS::strtok (buf, " \t\n");
-    arg = ACE_OS::strtok (nullptr, "\n");
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const stat_file (
+      ACE_OS::fopen ("/proc/stat", "r"), &ACE_OS::fclose);
+    if (!stat_file)
+            return percent_cpu_load;
 
-    if (item == nullptr || arg == nullptr)
-            continue;
-    if (item[0] == 'c' && std::strlen (item) == 3)
+    while ((ACE_OS::fgets (buf, sizeof (buf), stat_file.get ())) != nullptr)
     {
-      sscanf (arg, "%lu %lu %lu %lu", &user, &nice, &sys, &idle);
-      break;
+      item = ACE_OS::strtok (buf, " \t\n");
+      arg = ACE_OS::strtok (nullptr, "\n");
+
+      if (item == nullptr || arg == nullptr)
+              continue;
+      if (item[0] == 'c' && std::strlen (item) == 3)
+      {
+        sscanf (arg, "%lu %lu %lu %lu", &user, &nice, &sys, &idle);
+        break;
+      }
     }
   }
-
-  file_ptr.reset ();
 
   delta_idle = idle - prev_idle;
   double total;

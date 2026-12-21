@@ -456,14 +456,13 @@ TAO_Naming_Server::init_with_orb (int argc,
 
   if (this->pid_file_name_ != nullptr)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pidf (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
         ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
-      if (pidf)
+      if (pid_file)
         {
-          ACE_OS::fprintf (pidf.get (),
+          ACE_OS::fprintf (pid_file.get (),
                            "%ld\n",
                            static_cast<long> (ACE_OS::getpid ()));
-          pidf.reset ();
         }
     }
 
@@ -961,22 +960,23 @@ TAO_Naming_Server::write(size_t ndx) const
       return -1;
     }
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> iorf (
-    ACE_OS::fopen (b->filename_.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
-  if (!iorf)
-    {
-      if (TAO_debug_level > 0)
-        {
-          ORBSVCS_ERROR ((LM_ERROR,
-                          ACE_TEXT("Unable to open %C for writing:(%u) %p\n"),
-                          b->filename_.c_str(),
-                          ACE_ERRNO_GET,
-                          ACE_TEXT("IOR_Bundle::write")));
-        }
-      return -1;
-    }
-  ACE_OS::fprintf (iorf.get (), "%s\n", b->ior_.c_str());
-  iorf.reset ();
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+      ACE_OS::fopen (b->filename_.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
+    if (!ior_file)
+      {
+        if (TAO_debug_level > 0)
+          {
+            ORBSVCS_ERROR ((LM_ERROR,
+                            ACE_TEXT("Unable to open %C for writing:(%u) %p\n"),
+                            b->filename_.c_str(),
+                            ACE_ERRNO_GET,
+                            ACE_TEXT("IOR_Bundle::write")));
+          }
+        return -1;
+      }
+    ACE_OS::fprintf (ior_file.get (), "%s\n", b->ior_.c_str());
+  }
 
   return 0;
 }

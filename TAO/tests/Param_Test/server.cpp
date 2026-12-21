@@ -116,21 +116,22 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       str.in ()));
         }
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_output_file (
-        ACE_OS::fopen (options.ior_output_filename, "w"), &ACE_OS::fclose);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_output_file (
+          ACE_OS::fopen (options.ior_output_filename, "w"), &ACE_OS::fclose);
 
-      if (!ior_output_file)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             options.ior_output_filename),
-                            -1);
-        }
+        if (!ior_output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Unable to open %s for writing: %p\n",
+                               options.ior_output_filename),
+                              -1);
+          }
 
-      ACE_OS::fprintf (ior_output_file.get (),
-                       "%s",
-                       str.in ());
-      ior_output_file.reset ();
+        ACE_OS::fprintf (ior_output_file.get (),
+                         "%s",
+                         str.in ());
+      }
 
 
       // Make the POAs controlled by this manager active

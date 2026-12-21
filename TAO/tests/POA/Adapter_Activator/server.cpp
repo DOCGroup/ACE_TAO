@@ -190,53 +190,54 @@ write_iors_to_file (char const *first_ior,
     ACE_OS::fopen (ior_output_file_1, ACE_TEXT("w")), &ACE_OS::fclose);
   std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_2 (
     ACE_OS::fopen (ior_output_file_2, ACE_TEXT("w")), &ACE_OS::fclose);
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_3 (
-    ACE_OS::fopen (ior_output_file_3, ACE_TEXT("w")), &ACE_OS::fclose);
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_3 (
+      ACE_OS::fopen (ior_output_file_3, ACE_TEXT("w")), &ACE_OS::fclose);
 
-  if (!output_file_1 ||
-      !output_file_2 ||
-      !output_file_3)
-    ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %C, %C %C\n",
-                       ior_output_file_1,
-                       ior_output_file_2,
-                       ior_output_file_3),
-                      -1);
+    if (!output_file_1 ||
+        !output_file_2 ||
+        !output_file_3)
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %C, %C %C\n",
+                         ior_output_file_1,
+                         ior_output_file_2,
+                         ior_output_file_3),
+                        -1);
 
-  u_int result = 0;
+    u_int result = 0;
 
-  result = ACE_OS::fprintf (output_file_1.get (),
-                            "%s",
-                            first_ior);
-  if (result != ACE_OS::strlen (first_ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       first_ior,
-                       ior_output_file_1),
-                      -1);
+    result = ACE_OS::fprintf (output_file_1.get (),
+                              "%s",
+                              first_ior);
+    if (result != ACE_OS::strlen (first_ior))
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_OS::fprintf failed while writing %C to %s\n",
+                         first_ior,
+                         ior_output_file_1),
+                        -1);
 
-  result = ACE_OS::fprintf (output_file_2.get (),
-                            "%s",
-                            second_ior);
-  if (result != ACE_OS::strlen (second_ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       second_ior,
-                       ior_output_file_2),
-                      -1);
+    result = ACE_OS::fprintf (output_file_2.get (),
+                              "%s",
+                              second_ior);
+    if (result != ACE_OS::strlen (second_ior))
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_OS::fprintf failed while writing %C to %s\n",
+                         second_ior,
+                         ior_output_file_2),
+                        -1);
 
-  result = ACE_OS::fprintf (output_file_3.get (),
-                            "%s",
-                            third_ior);
-  if (result != ACE_OS::strlen (third_ior))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "ACE_OS::fprintf failed while writing %C to %s\n",
-                       third_ior,
-                       ior_output_file_3),
-                      -1);
+    result = ACE_OS::fprintf (output_file_3.get (),
+                              "%s",
+                              third_ior);
+    if (result != ACE_OS::strlen (third_ior))
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "ACE_OS::fprintf failed while writing %C to %s\n",
+                         third_ior,
+                         ior_output_file_3),
+                        -1);
 
-  output_file_1.reset ();
-  output_file_2.reset ();
-  output_file_3.reset ();
+    output_file_1.reset ();
+    output_file_2.reset ();
+  }
 
   return 0;
 }

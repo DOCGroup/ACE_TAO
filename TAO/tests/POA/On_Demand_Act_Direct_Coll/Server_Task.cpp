@@ -10,15 +10,17 @@ static const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
 static int
 write_iors_to_file (char const *first_ior)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-  if (!output_file )
-    ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %Cn",
-                       ior_output_file),
-                      -1);
+  int result {};
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+    if (!output_file )
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %Cn",
+                         ior_output_file),
+                        -1);
 
-  int const result = ACE_OS::fprintf (output_file.get (), "%s", first_ior);
-
-  output_file.reset ();
+    result = ACE_OS::fprintf (output_file.get (), "%s", first_ior);
+  }
 
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (first_ior))

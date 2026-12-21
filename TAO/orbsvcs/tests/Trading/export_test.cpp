@@ -141,19 +141,20 @@ int failure = 0;
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("*** Offer Exporter tests complete.\n")));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("*** Now serving dynamic properties.\n")));
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ready_file (
-        ACE_OS::fopen (done_file, ACE_TEXT("w")), &ACE_OS::fclose);
-      if (ready_file)
-        {
-          ACE_OS::fprintf (ready_file.get (), "The export test is ready\n");
-          ready_file.reset ();
-        }
-      else
-        {
-          ACE_DEBUG ((LM_WARNING,
-                      ACE_TEXT("Unable to open %s for output.\n"),
-                      done_file));
-        }
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ready_file (
+          ACE_OS::fopen (done_file, ACE_TEXT("w")), &ACE_OS::fclose);
+        if (ready_file)
+          {
+            ACE_OS::fprintf (ready_file.get (), "The export test is ready\n");
+          }
+        else
+          {
+            ACE_DEBUG ((LM_WARNING,
+                        ACE_TEXT("Unable to open %s for output.\n"),
+                        done_file));
+          }
+      }
 
       orb_manager.run ();
     }

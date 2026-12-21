@@ -136,16 +136,15 @@ Server<Servant>::init (char const *servant_name,
 
       if (this->ior_output_file_)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fh (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
             ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
-          if (!fh)
+          if (!ior_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Unable to open %s for writing (%p)\n"),
                                this->ior_output_file_,
                                ACE_TEXT ("fopen")),
                               -1);
-          ACE_OS::fprintf (fh.get (), "%s", str.in ());
-          fh.reset ();
+          ACE_OS::fprintf (ior_file.get (), "%s", str.in ());
         }
     }
   catch (CORBA::Exception const &ex)

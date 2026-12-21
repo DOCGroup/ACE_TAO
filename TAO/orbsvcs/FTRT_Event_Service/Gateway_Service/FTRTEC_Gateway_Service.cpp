@@ -94,7 +94,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     {
       CORBA::String_var const str = orb->object_to_string (gateway.in ());
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
         ACE_OS::fopen (ior_file_name.c_str(), "w"), &ACE_OS::fclose);
       if (!output_file)
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -102,7 +102,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         ior_file_name.c_str()),
         1);
       ACE_OS::fprintf (output_file.get (), "%s", str.in ());
-      output_file.reset ();
     }
 
     orb->run ();

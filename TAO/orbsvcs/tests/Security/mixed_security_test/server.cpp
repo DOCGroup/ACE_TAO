@@ -111,7 +111,7 @@ publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
 
   CORBA::String_var ior = orb->object_to_string (o);
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
   if (!output_file)
     {
       ACE_ERROR ((LM_ERROR,
@@ -122,7 +122,6 @@ publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
     }
 
   ACE_OS::fprintf (output_file.get (), "%s", ior.in());
-  output_file.reset ();
 }
 
 int

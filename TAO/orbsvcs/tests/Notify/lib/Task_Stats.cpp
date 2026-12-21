@@ -58,7 +58,12 @@ Task_Stats::end_time (ACE_UINT64 time)
 void
 Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int dump_samples)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (file_name, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (file_name, "w"), &ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
+      return;
+    }
 
   // first dump what the caller has to say.
   ACE_OS::fprintf (output_file.get (), "%s\n", ACE_TEXT_ALWAYS_CHAR (msg));
@@ -75,7 +80,6 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
         ACE_OS::sprintf (out_msg,
                    "# No samples recorded\n");
         ACE_OS::fprintf (output_file.get (), "%s",out_msg);
-        output_file.reset ();
 
         return;
   }
@@ -142,6 +146,4 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
                            ACE_CU64_TO_CU32 (time_exec_[i]));
         }
     }
-
-  output_file.reset ();
 }

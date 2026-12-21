@@ -57,17 +57,18 @@ Server_Task::svc ()
      CORBA::String_var const ior = this->sorb_->object_to_string (hello.in ());
 
      // Output the IOR to the <this->output_>
-     std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-       ACE_OS::fopen (this->output_,
-                                       "w"), &ACE_OS::fclose);
-     if (!output_file)
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file for writing Hello IOR: %s",
-                          this->output_),
-                         1);
+     {
+       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+         ACE_OS::fopen (this->output_,
+                                         "w"), &ACE_OS::fclose);
+       if (!output_file)
+         ACE_ERROR_RETURN ((LM_ERROR,
+                            "Cannot open output file for writing Hello IOR: %s",
+                            this->output_),
+                           1);
 
-     ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-     output_file.reset ();
+       ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+     }
 
      Test_Simple_Test_i *simple_impl {};
      ACE_NEW_RETURN (simple_impl,
@@ -85,17 +86,18 @@ Server_Task::svc ()
      CORBA::String_var const simple_test_ior = this->sorb_->object_to_string (simple_test.in ());
 
      // Output the IOR to the <this->output_>
-     std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> simple_test_output_file (
-       ACE_OS::fopen (this->simple_test_output_,
-                                       "w"), &ACE_OS::fclose);
-     if (!simple_test_output_file)
-       ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file for writing Simple_Test IOR: %s",
-                          this->simple_test_output_),
-                         1);
+     {
+       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const simple_test_output_file (
+         ACE_OS::fopen (this->simple_test_output_,
+                                         "w"), &ACE_OS::fclose);
+       if (!simple_test_output_file)
+         ACE_ERROR_RETURN ((LM_ERROR,
+                            "Cannot open output file for writing Simple_Test IOR: %s",
+                            this->simple_test_output_),
+                           1);
 
-     ACE_OS::fprintf (simple_test_output_file.get (), "%s", simple_test_ior.in ());
-     simple_test_output_file.reset ();
+       ACE_OS::fprintf (simple_test_output_file.get (), "%s", simple_test_ior.in ());
+     }
 
      poa_manager->activate ();
 

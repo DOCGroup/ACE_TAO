@@ -105,7 +105,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
       if (ACE_OS::strcmp(output.c_str(), ACE_TEXT("")) != 0)
       {
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
           ACE_OS::fopen (output.c_str(),
           ACE_TEXT("w")), &ACE_OS::fclose);
         if (!output_file)
@@ -114,7 +114,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           output.c_str()),
           1);
         ACE_OS::fprintf (output_file.get (), "%s", str.in ());
-        output_file.reset ();
       }
     }
 

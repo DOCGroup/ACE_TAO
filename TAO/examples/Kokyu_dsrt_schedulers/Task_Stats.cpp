@@ -57,32 +57,34 @@ Task_Stats::end_time (ACE_hrtime_t time)
 void
 Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (file_name, "w"), &ACE_OS::fclose);
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (file_name, "w"), &ACE_OS::fclose);
 
-  if (!output_file)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "%s cannot be opened\n",
-                  file_name));
-    }
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "%s cannot be opened\n",
+                    file_name));
+        return;
+      }
 
-  // first dump what the caller has to say.
-  ACE_OS::fprintf (output_file.get (), "%s\n", ACE_TEXT_ALWAYS_CHAR (msg));
+    // first dump what the caller has to say.
+    ACE_OS::fprintf (output_file.get (), "%s\n", ACE_TEXT_ALWAYS_CHAR (msg));
 
-  // next, compose and dump what we want to say.
-  ACE_UINT32 val_1;
-  int val_2;
-  ACE_UINT64 x;
+    // next, compose and dump what we want to say.
+    ACE_UINT32 val_1;
+    int val_2;
+    ACE_UINT64 x;
 
-  for (size_t i = 0; i < this->samples_count_; ++i)
-    {
-      x = this->thr_run_time_[i];
-      val_1 = ACE_CU64_TO_CU32 (x);
-      val_2  = this->thr_count_[i];
-      ACE_OS::fprintf (output_file.get (), "%u \t %d\n",val_1,val_2);
-    }
-
-  output_file.reset ();
+    for (size_t i = 0; i < this->samples_count_; ++i)
+      {
+        x = this->thr_run_time_[i];
+        val_1 = ACE_CU64_TO_CU32 (x);
+        val_2  = this->thr_count_[i];
+        ACE_OS::fprintf (output_file.get (), "%u \t %d\n",val_1,val_2);
+      }
+  }
 
   ACE_DEBUG ((LM_DEBUG,
               "Samples are ready to be viewed\n"));

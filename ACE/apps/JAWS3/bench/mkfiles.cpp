@@ -70,21 +70,25 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       ACE_OS::sprintf (filename, "file%011ld.html", i);
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (ACE_OS::fopen (filename, "w+b"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+        ACE_OS::fopen (filename, "w+b"), &ACE_OS::fclose);
+      if (!output_file)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+        }
       while (size > 75)
         {
-          ACE_OS::fprintf (fp.get (), "%s", seventyfive_bytes);
+          ACE_OS::fprintf (output_file.get (), "%s", seventyfive_bytes);
           size -= 75;
         }
       if (size > 15)
         {
-          ACE_OS::fprintf (fp.get (), "%0*.0f\n", static_cast<int> (size - 1), p);
+          ACE_OS::fprintf (output_file.get (), "%0*.0f\n", static_cast<int> (size - 1), p);
         }
       else
         {
-          ACE_OS::fprintf (fp.get (), "%015.0f\n", p + 16 - size);
+          ACE_OS::fprintf (output_file.get (), "%015.0f\n", p + 16 - size);
         }
-        fp.reset ();
     }
 
   return 0;

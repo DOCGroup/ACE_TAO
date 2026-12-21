@@ -92,17 +92,18 @@ Server_Task::svc ()
         this->sorb_->object_to_string (test.in ());
 
       // If the this->output_ exists, output the ior to it
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-        ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
-      if (!output_file)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s",
-                             this->output_),
-                                1);
-        }
-      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      output_file.reset ();
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s",
+                               this->output_),
+                                  1);
+          }
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
 

@@ -37,10 +37,10 @@ namespace ACE
       this->update_i ();
       this->receive (this->value_);
 #elif defined (ACE_LINUX)
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const file_ptr (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const status_file (
         ACE_OS::fopen (ACE_TEXT ("/proc/self/status"), ACE_TEXT ("r")), &ACE_OS::fclose);
 
-      if (!file_ptr)
+      if (!status_file)
         {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("Num threads - opening ")
@@ -51,7 +51,7 @@ namespace ACE
       char *item = nullptr;
       char *arg = nullptr;
 
-      while ((ACE_OS::fgets (buf_, sizeof (buf_), file_ptr.get ())) != nullptr)
+      while ((ACE_OS::fgets (buf_, sizeof (buf_), status_file.get ())) != nullptr)
         {
           item = ACE_OS::strtok (this->buf_, " \t\n");
           arg = ACE_OS::strtok (nullptr, "\n");

@@ -170,12 +170,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Sig_Action sa ((ACE_SignalHandler) cleanup, SIGINT);
   ACE_UNUSED_ARG (sa);
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> input_fp (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> input_file (
     ACE_OS::fopen (input_filename, ACE_TEXT ("r")), &ACE_OS::fclose);
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_fp (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
     ACE_OS::fopen (output_filename, ACE_TEXT ("w+")), &ACE_OS::fclose);
 
-  if (!input_fp)
+  if (!input_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -183,7 +183,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  if (!output_fp)
+  if (!output_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -194,15 +194,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_OS::unlink (output_filename);
 
   if (run_tests (iteration_count,
-                 input_fp.get (),
-                 output_fp.get ()) == -1)
+                 input_file.get (),
+                 output_file.get ()) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run_tests")),
                         -1);
     }
 
-  if (ACE_OS::fclose (input_fp.release ()) == -1
-      || ACE_OS::fclose (output_fp.release ()) == -1)
+  if (ACE_OS::fclose (input_file.release ()) == -1
+      || ACE_OS::fclose (output_file.release ()) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fclose")),
                       -1);
   cleanup ();

@@ -60,7 +60,7 @@ Gateway_EC::write_ior_file (CORBA::ORB_ptr orb,
   CORBA::String_var str;
   str = orb->object_to_string (ec);
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
     ACE_OS::fopen (this->ec_ior_file_, "w"), &ACE_OS::fclose);
   if (!output_file)
     {
@@ -71,7 +71,6 @@ Gateway_EC::write_ior_file (CORBA::ORB_ptr orb,
     }
 
   ACE_OS::fprintf (output_file.get (), "%s", str.in ());
-  output_file.reset ();
 }
 
 int

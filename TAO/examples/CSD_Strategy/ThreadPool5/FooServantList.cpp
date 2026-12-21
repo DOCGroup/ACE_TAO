@@ -109,7 +109,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
         = this->orb_->object_to_string(obj.in());
 
       ACE_TString const filename = servant_name + ACE_TEXT(".ior");
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_file (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
         ACE_OS::fopen(filename.c_str(), "w"), &ACE_OS::fclose);
 
       if (!ior_file)
@@ -126,7 +126,6 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
                      filename.c_str()));
         }
       ACE_OS::fprintf(ior_file.get (), "%s", ior.in());
-      ior_file.reset ();
     }
 }
 

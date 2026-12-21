@@ -132,7 +132,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::String_var ior =
             lb_server.orb ()->object_to_string (direct_basic.in ());
 
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
             ACE_OS::fopen (direct_obj_file, "w"), &ACE_OS::fclose);
 
           if (!output_file)
@@ -144,7 +144,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
 
           ACE_OS::fprintf (output_file.get (), "%s", ior.in());
-          output_file.reset ();
         }
 
       lb_server.orb ()->run ();

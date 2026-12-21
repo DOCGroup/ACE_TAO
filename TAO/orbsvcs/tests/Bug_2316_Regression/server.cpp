@@ -53,10 +53,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         server_var const server = server_obj->_this ();
         CORBA::String_var const ior = orb->object_to_string (server.in ());
 
-        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), "w"), &ACE_OS::fclose);
-        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-        output_file.reset ();
+        {
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), "w"), &ACE_OS::fclose);
+          if (!output_file)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+            }
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        }
 
       orb->run ();
       orb->destroy ();

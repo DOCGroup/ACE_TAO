@@ -144,18 +144,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ready_file (
-        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ready_output_file), "w"), &ACE_OS::fclose);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ready_file (
+          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ready_output_file), "w"), &ACE_OS::fclose);
 
-      if (!ready_file)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open ready file for writing\n"),
-                            1);
-        }
+        if (!ready_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open ready file for writing\n"),
+                              1);
+          }
 
-      ACE_OS::fprintf (ready_file.get (), "ready\n");
-      ready_file.reset ();
+        ACE_OS::fprintf (ready_file.get (), "ready\n");
+      }
 
       client.ORB_run ();
 #ifdef PAUSE_ON_EXIT

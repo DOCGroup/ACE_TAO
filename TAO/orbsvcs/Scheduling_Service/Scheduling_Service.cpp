@@ -98,27 +98,25 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
 
       if (this->ior_file_name_.rep () != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> iorf (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
             ACE_OS::fopen (this->ior_file_name_.rep (), "w"), &ACE_OS::fclose);
-          if (iorf)
+          if (ior_file)
             {
-              ACE_OS::fprintf (iorf.get (),
+              ACE_OS::fprintf (ior_file.get (),
                                "%s\n",
                                scheduler_ior_string.in ());
-              iorf.reset ();
             }
         }
 
       if (this->pid_file_name_.rep () != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pidf (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
             ACE_OS::fopen (this->pid_file_name_.rep (), "w"), &ACE_OS::fclose);
-          if (pidf)
+          if (pid_file)
             {
-              ACE_OS::fprintf (pidf.get (),
+              ACE_OS::fprintf (pid_file.get (),
                                ACE_TEXT("%ld\n"),
                                static_cast<long> (ACE_OS::getpid ()));
-              pidf.reset ();
             }
         }
     }

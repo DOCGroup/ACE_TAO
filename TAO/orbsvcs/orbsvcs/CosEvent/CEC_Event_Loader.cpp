@@ -197,25 +197,23 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
           CORBA::String_var ior =
             orb->object_to_string (event_channel.in ());
 
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> iorf (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_stream (
             ACE_OS::fopen (ior_file, ACE_TEXT("w")), &ACE_OS::fclose);
-          if (iorf)
+          if (ior_stream)
             {
-              ACE_OS::fprintf (iorf.get (), "%s\n", ior.in ());
-              iorf.reset ();
+              ACE_OS::fprintf (ior_stream.get (), "%s\n", ior.in ());
             }
         }
 
       if (pid_file != nullptr)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pidf (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file_stream (
             ACE_OS::fopen (pid_file, ACE_TEXT("w")), &ACE_OS::fclose);
-          if (pidf)
+          if (pid_file_stream)
             {
-              ACE_OS::fprintf (pidf.get (),
+              ACE_OS::fprintf (pid_file_stream.get (),
                                "%ld\n",
                                static_cast<long> (ACE_OS::getpid ()));
-              pidf.reset ();
             }
         }
 
@@ -321,25 +319,23 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
               CORBA::String_var ior =
                 orb->object_to_string (event_channel.in ());
 
-              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> iorf (
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_stream (
                 ACE_OS::fopen (ior_file, ACE_TEXT("w")), &ACE_OS::fclose);
-              if (iorf)
+              if (ior_stream)
                 {
-                  ACE_OS::fprintf (iorf.get (), "%s\n", ior.in ());
-                  iorf.reset ();
+                  ACE_OS::fprintf (ior_stream.get (), "%s\n", ior.in ());
                 }
             }
 
           if (pid_file != nullptr)
             {
-              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pidf (
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file_stream (
                 ACE_OS::fopen (pid_file, ACE_TEXT("w")), &ACE_OS::fclose);
-              if (pidf)
+              if (pid_file_stream)
                 {
-                  ACE_OS::fprintf (pidf.get (),
+                  ACE_OS::fprintf (pid_file_stream.get (),
                                    "%ld\n",
                                    static_cast<long> (ACE_OS::getpid ()));
-                  pidf.reset ();
                 }
             }
 

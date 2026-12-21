@@ -179,13 +179,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           CORBA::String_var ior = orb->object_to_string (sig.in ());
 
           // Output the IOR to the <ior_output_file>
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-            ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-          if (output_file)
-            {
-              ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-              output_file.reset ();
-            }
+          {
+            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+              ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+            if (output_file)
+              {
+                ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+              }
+          }
 
           CosNotifyChannelAdmin::SupplierAdmin_var admin =
             create_supplieradmin (ec.in ());

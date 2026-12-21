@@ -118,11 +118,11 @@ int TAO::FT_FaultNotifier_i::idle (int & result)
 int TAO::FT_FaultNotifier_i::write_ior ()
 {
   int result = -1;
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> out (ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
-  if (out)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+    ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
+  if (ior_file)
   {
-    ACE_OS::fprintf (out.get (), "%s", this->ior_.in ());
-    out.reset ();
+    ACE_OS::fprintf (ior_file.get (), "%s", this->ior_.in ());
     result = 0;
   }
   else

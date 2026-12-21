@@ -91,7 +91,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           CORBA::String_var const str = _orb->object_to_string(callee.in ());
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen ("ior", "w"), &ACE_OS::fclose);
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen ("ior", "w"), &ACE_OS::fclose);
           if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -99,7 +100,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 1);
             }
           ACE_OS::fprintf (output_file.get (), "%s", str.in ());
-          output_file.reset ();
         }
 
       // create a reference with two profiles with the first on being

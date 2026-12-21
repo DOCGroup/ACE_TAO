@@ -245,10 +245,10 @@ TAO_MonitorManager::ORBTask::svc ()
 
         if (this->ior_output_.length () > 0)
           {
-            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (
+            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
               ACE_OS::fopen (this->ior_output_.c_str (), "w"), &ACE_OS::fclose);
 
-            if (!fp)
+            if (!ior_file)
               {
                 ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                    ACE_TEXT ("(%P|%t) TAO_MonitorManager: "
@@ -258,8 +258,7 @@ TAO_MonitorManager::ORBTask::svc ()
               }
             else
               {
-                ACE_OS::fprintf (fp.get (), "%s", ior.in ());
-                fp.reset ();
+                ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
               }
           }
       }

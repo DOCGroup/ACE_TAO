@@ -59,7 +59,12 @@ Task_Stats::dump_samples (
   ACE_TCHAR const *msg,
   ACE_High_Res_Timer::global_scale_factor_type scale_factor)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (file_name, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (file_name, "w"), &ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
+      return;
+    }
 
   // first dump what the caller has to say.
   ACE_OS::fprintf (output_file.get (), "%s\n", ACE_TEXT_ALWAYS_CHAR (msg));
@@ -95,8 +100,6 @@ Task_Stats::dump_samples (
 
       ACE_OS::fprintf (output_file.get (), "%u \t %u\n",val_1, val_2);
     }
-
-  output_file.reset ();
 }
 
 void

@@ -892,12 +892,12 @@ TAO::FT_ReplicationManager::delete_object (
 int TAO::FT_ReplicationManager::write_ior ()
 {
   int result = -1;
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> out (ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
-  if (out)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+    ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
+  if (ior_file)
   {
     CORBA::String_var const ior_str = this->orb_->object_to_string (this->replication_manager_ref_.in ());
-    ACE_OS::fprintf (out.get (), "%s", ior_str.in ());
-    out.reset ();
+    ACE_OS::fprintf (ior_file.get (), "%s", ior_str.in ());
     result = 0;
   }
   else

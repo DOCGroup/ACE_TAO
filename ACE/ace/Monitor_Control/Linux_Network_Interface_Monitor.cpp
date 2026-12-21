@@ -25,11 +25,11 @@ namespace ACE
     Linux_Network_Interface_Monitor::update_i ()
     {
       char buf[1024] {};
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const network_stats_file (
         ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"),
                                 ACE_TEXT ("r")), &ACE_OS::fclose);
 
-      if (!fp)
+      if (!network_stats_file)
         {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("bytes sent - opening ")
@@ -39,16 +39,16 @@ namespace ACE
 
       /// Ignore the first 2 lines of the file, which are file
       /// and column headers.
-      void* dummy = ACE_OS::fgets (buf, sizeof (buf), fp.get ());
+      void* dummy = ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ());
       ACE_UNUSED_ARG (dummy);
-      dummy = ACE_OS::fgets (buf, sizeof (buf), fp.get ());
+      dummy = ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ());
       ACE_UNUSED_ARG (dummy);
 
       unsigned long iface_value {};
       ACE_UINT32 iface_index {};
       ACE_UINT64 total_value {};
 
-      while (ACE_OS::fgets (buf, sizeof (buf), fp.get ()) != nullptr)
+      while (ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ()) != nullptr)
         {
           sscanf (buf, this->scan_format_.c_str (), &iface_value);
 
@@ -64,7 +64,6 @@ namespace ACE
         }
 
       this->value_ = total_value - this->start_;
-      fp.reset ();
     }
 
     void
@@ -85,11 +84,11 @@ namespace ACE
       /// from subsequent readings to get bytes sent since we started
       /// monitoring.
       char buf[1024] {};
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const network_stats_file (
         ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"),
                                 ACE_TEXT ("r")), &ACE_OS::fclose);
 
-      if (!fp)
+      if (!network_stats_file)
         {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("bytes sent - opening ")
@@ -99,23 +98,21 @@ namespace ACE
 
       /// Ignore the first 2 lines of the file, which are file
       /// and column headers.
-      void* dummy = ACE_OS::fgets (buf, sizeof (buf), fp.get ());
+      void* dummy = ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ());
       ACE_UNUSED_ARG (dummy);
-      dummy = ACE_OS::fgets (buf, sizeof (buf), fp.get ());
+      dummy = ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ());
       ACE_UNUSED_ARG (dummy);
 
       unsigned long iface_value {};
       ACE_UINT32 iface_index = 0UL;
 
-      while (ACE_OS::fgets (buf, sizeof (buf), fp.get ()) != nullptr)
+      while (ACE_OS::fgets (buf, sizeof (buf), network_stats_file.get ()) != nullptr)
         {
           sscanf (buf, this->scan_format_.c_str (), &iface_value);
           this->start_ += iface_value;
 
           ++iface_index;
         }
-
-      fp.reset ();
     }
   }
 }

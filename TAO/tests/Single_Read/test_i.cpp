@@ -18,7 +18,7 @@ test_i::method (CORBA::ULong request_number, test::data const&)
 
   if (!client_done_)
     {
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> input_file (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const input_file (
         ACE_OS::fopen (client_done_file_, "r"), &ACE_OS::fclose);
       if (!input_file)
         {
@@ -33,7 +33,6 @@ test_i::method (CORBA::ULong request_number, test::data const&)
           // the file to let us know. There's no need to keep on with
           // these pointless sleeps
           client_done_ = true;
-          input_file.reset ();
         }
     }
 }

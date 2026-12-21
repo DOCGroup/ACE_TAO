@@ -92,9 +92,13 @@ create_object (PortableServer::POA_ptr poa,
 
   CORBA::String_var const ior = orb->object_to_string (object.in ());
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
+      throw CORBA::INTERNAL ();
+    }
   ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-  output_file.reset ();
 }
 
 int

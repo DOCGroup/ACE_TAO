@@ -368,14 +368,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         orb->object_to_string (test.in ());
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
-      ACE_ASSERT (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+          }
 
-      u_int const result = ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      ACE_ASSERT (result == std::strlen (ior.in ()));
-      ACE_UNUSED_ARG (result);
-
-      output_file.reset ();
+        u_int const result = ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        ACE_ASSERT (result == std::strlen (ior.in ()));
+        ACE_UNUSED_ARG (result);
+      }
 
       poa_manager->activate ();
 

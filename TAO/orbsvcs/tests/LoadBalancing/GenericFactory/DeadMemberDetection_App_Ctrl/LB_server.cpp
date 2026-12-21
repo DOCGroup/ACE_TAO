@@ -60,17 +60,19 @@ LB_server::load_manager ()
 int
 LB_server::write_ior_to_file (char const *ior)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (group_file, "w"), &ACE_OS::fclose);
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (group_file, "w"), &ACE_OS::fclose);
 
-  if (!output_file)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "Cannot open output file for writing IOR:"));
-      return -1;
-    }
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "Cannot open output file for writing IOR:"));
+        return -1;
+      }
 
-  ACE_OS::fprintf (output_file.get (), "%s", ior);
-  output_file.reset ();
+    ACE_OS::fprintf (output_file.get (), "%s", ior);
+  }
   return 0;
 }
 

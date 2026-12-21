@@ -138,21 +138,22 @@ create_servant_manager (CORBA::ORB_ptr orb,
   CORBA::String_var ior =
     orb->object_to_string (test.in ());
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-    ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
-  if (!output_file)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "Cannot open output file for writing IOR: %s\n",
-                  options.ior_output_file));
-    }
-  else
-    {
-      ACE_OS::fprintf (output_file.get (),
-                      "%s",
-                      ior.in ());
-      output_file.reset ();
-    }
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR,
+                    "Cannot open output file for writing IOR: %s\n",
+                    options.ior_output_file));
+      }
+    else
+      {
+        ACE_OS::fprintf (output_file.get (),
+                        "%s",
+                        ior.in ());
+      }
+  }
 
   return activator;
 }

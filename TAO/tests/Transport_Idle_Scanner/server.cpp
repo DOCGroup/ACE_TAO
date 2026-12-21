@@ -24,14 +24,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var poa = PortableServer::POA::_narrow (object.in ());
       PortableServer::POAManager_var manager = poa->the_POAManager ();
       manager->activate ();
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> file (
-        ACE_OS::fopen (options.ready_file, ACE_TEXT ("w")), &ACE_OS::fclose);
-      if (!file)
-        {
-          return 1;
-        }
-      ACE_OS::fputs ("ready\n", file.get ());
-      file.reset ();
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ready_file_stream (
+          ACE_OS::fopen (options.ready_file, ACE_TEXT ("w")), &ACE_OS::fclose);
+        if (!ready_file_stream)
+          {
+            return 1;
+          }
+        ACE_OS::fputs ("ready\n", ready_file_stream.get ());
+      }
       ACE_Time_Value runtime (40);
       orb->run (runtime);
       poa->destroy (true, true);

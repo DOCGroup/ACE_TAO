@@ -1,4 +1,8 @@
 #include "ace/OS_NS_stdio.h"
+#include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_unistd.h"
+#include "ace/OS_Errno.h"
+#include <cstdio>
 #include <memory>
 #include "ace/OS_NS_pwd.h"
 #include "ace/OS_NS_string.h"
@@ -71,40 +75,61 @@ File_Manager::get_login_and_real_name (char const *&login_name, char const *&rea
 int
 File_Manager::open_passwd_file ()
 {
-  char *filename = const_cast<char *> ("passwd-XXXXXX");
-  ACE_HANDLE const f = ACE_OS::mkstemp (filename);
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (ACE_OS::fdopen (f, "w"), &ACE_OS::fclose);
-
-  if (!fp)
+  char filename[] = "passwd-XXXXXX";
+  ACE_HANDLE const handle = ACE_OS::mkstemp (filename);
+  if (handle == ACE_INVALID_HANDLE)
     {
       return -1;
     }
 
-  passwd *pwent;
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> passwd_file (ACE_OS::fdopen (handle, "w"), &ACE_OS::fclose);
 
-  for (ACE_OS::setpwent ();
-       (pwent = ACE_OS::getpwent ()) != nullptr; )
-    if (*pwent->pw_gecos != '\0')
+    if (!passwd_file)
       {
-        char *cp = ACE_OS::strchr (pwent->pw_gecos, ',');
-
-        if (cp != nullptr)
-        {
-          *cp = '\0';
-        }
-
-        ACE_OS::fprintf (fp.get (),
-                         "%-8.8s %s\n",
-                         pwent->pw_name,
-                         pwent->pw_gecos);
-        this->number_of_friends++;
+        ACE_Errno_Guard const guard (errno);
+        ACE_OS::close (handle);
+        ACE_OS::unlink (filename);
+        return -1;
       }
 
-  ACE_OS::endpwent ();
+    passwd *pwent;
 
-  fp.reset ();
+    for (ACE_OS::setpwent ();
+         (pwent = ACE_OS::getpwent ()) != nullptr; )
+      if (*pwent->pw_gecos != '\0')
+        {
+          char *cp = ACE_OS::strchr (pwent->pw_gecos, ',');
 
-  if (this->mmap_.map (filename) == -1)
+          if (cp != nullptr)
+          {
+            *cp = '\0';
+          }
+
+          ACE_OS::fprintf (passwd_file.get (),
+                           "%-8.8s %s\n",
+                           pwent->pw_name,
+                           pwent->pw_gecos);
+          this->number_of_friends++;
+        }
+
+    ACE_OS::endpwent ();
+    bool const write_error = std::ferror (passwd_file.get ()) != 0;
+    int const close_result = ACE_OS::fclose (passwd_file.release ());
+    if (write_error || close_result != 0)
+      {
+        ACE_Errno_Guard const guard (errno);
+        ACE_OS::unlink (filename);
+        return -1;
+      }
+  }
+
+  int const map_result = this->mmap_.map (filename);
+  {
+    ACE_Errno_Guard const guard (errno);
+    ACE_OS::unlink (filename);
+  }
+  if (map_result == -1)
     {
       return -1;
     }

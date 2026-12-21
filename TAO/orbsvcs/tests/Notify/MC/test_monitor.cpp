@@ -433,19 +433,20 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       // before we write out our IOR
       mti->running (MonitorTestInterface::NotifyService);
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
-        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), ACE_TEXT ("w")), &ACE_OS::fclose);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), ACE_TEXT ("w")), &ACE_OS::fclose);
 
-      if (!output_file)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot open output file for writing IOR: %s\n",
-                             ior_output_file),
-                             1);
-        }
+        if (!output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot open output file for writing IOR: %s\n",
+                               ior_output_file),
+                               1);
+          }
 
-      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-      output_file.reset ();
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();

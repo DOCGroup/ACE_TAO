@@ -208,9 +208,15 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       // bind your stringified IOR in the IOR table
       table->bind ("LoadManager", str.in ());
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> lm_ior (ACE_OS::fopen (lm_ior_file, "w"), &ACE_OS::fclose);
-      ACE_OS::fprintf (lm_ior.get (), "%s", str.in ());
-      lm_ior.reset ();
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+          ACE_OS::fopen (lm_ior_file, "w"), &ACE_OS::fclose);
+        if (!ior_file)
+          {
+            ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+          }
+        ACE_OS::fprintf (ior_file.get (), "%s", str.in ());
+      }
 
 #if defined (ACE_LINUX) && defined (ACE_HAS_THREADS)
       if (ACE_Thread_Manager::instance ()->spawn (::TAO_LB_run_load_manager,

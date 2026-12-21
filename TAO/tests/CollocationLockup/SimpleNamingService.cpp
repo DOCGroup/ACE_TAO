@@ -128,14 +128,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const obj = poa->id_to_reference (oid.in ());
       CORBA::String_var const str = orb->object_to_string (obj.in ());
 
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (iorFileName, "w"), &ACE_OS::fclose);
-      if (!output_file)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           iorFileName),
-                           1);
-      ACE_OS::fprintf (output_file.get (), "%s", str.in ());
-      output_file.reset ();
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (iorFileName, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file for writing IOR: %s\n",
+                             iorFileName),
+                             1);
+        ACE_OS::fprintf (output_file.get (), "%s", str.in ());
+      }
 
       orb->run ();
     }

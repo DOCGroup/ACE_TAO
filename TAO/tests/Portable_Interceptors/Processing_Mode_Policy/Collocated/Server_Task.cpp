@@ -52,7 +52,7 @@ Server_Task::svc ()
       // If the ior_output_file exists, output the ior to it
       if (output_ != 0)
         {
-          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
             ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
           if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -60,7 +60,6 @@ Server_Task::svc ()
                                this->output_),
                               1);
           ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-          output_file.reset ();
         }
 
       // Signal the main thread before we call orb->run ();

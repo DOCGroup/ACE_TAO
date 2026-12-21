@@ -217,16 +217,18 @@ void shutdownORB (CORBA::ORB_ptr orb, char const *orbid)
 
 int write_iorfile (ACE_TCHAR const *ior_output_file, char const *ior)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
-  if (!output_file)
-    {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                          "Cannot open output file for writing IOR: %s\n",
-                          ior_output_file),
-                          1);
-    }
-  ACE_OS::fprintf (output_file.get (), "%s", ior);
-  output_file.reset ();
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+    if (!output_file)
+      {
+        ACE_ERROR_RETURN ((LM_ERROR,
+                            "Cannot open output file for writing IOR: %s\n",
+                            ior_output_file),
+                            1);
+      }
+    ACE_OS::fprintf (output_file.get (), "%s", ior);
+  }
 
   return 0;
 }

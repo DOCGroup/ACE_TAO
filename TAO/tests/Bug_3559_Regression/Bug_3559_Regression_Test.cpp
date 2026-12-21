@@ -31,11 +31,11 @@ int
 check_logging ()
 {
   ACE_TCHAR buf[1024] {};
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const log_file (
     ACE_OS::fopen (log_file_,
                             ACE_TEXT ("r")), &ACE_OS::fclose);
 
-  if (!fp)
+  if (!log_file)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("error opening log file %s\n"),
@@ -44,20 +44,18 @@ check_logging ()
     }
 
 
-  while (ACE_OS::fgets (buf, sizeof (buf), fp.get ()) != nullptr)
+  while (ACE_OS::fgets (buf, sizeof (buf), log_file.get ()) != nullptr)
     {
       ///When verbose is on, a line contains a timestamp and a @ character
       if (ACE_OS::strchr (buf, ACE_TEXT('@')) != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
                      ACE_TEXT ("Test OK, a timestamp was found\n")));
-          fp.reset ();
           return 0;
         }
     }
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("Test failed, no timestamp found in log\n")));
-  fp.reset ();
   return 1;
 }
 
