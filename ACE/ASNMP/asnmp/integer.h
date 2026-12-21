@@ -24,7 +24,7 @@
 #include "asnmp/smival.h"
 
 // TODO get rid of this constant
-inline constexpr size_t INTOUTBUF = 15;  // largest ASCII formatted integer
+inline constexpr int INTOUTBUF = 15;  // largest ASCII formatted integer
 
 /// @name Integer classes.
 /// These classes wrap integers in Value objects to provide a consistent

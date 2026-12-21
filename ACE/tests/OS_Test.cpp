@@ -765,6 +765,22 @@ ctime_r_test ()
       }
     }
 
+#if !defined (ACE_HAS_REENTRANT_FUNCTIONS) && !defined (ACE_HAS_TR24731_2005_CRT) && !defined (ACE_LACKS_CTIME)
+  // Some time_t values cannot be represented by ctime(). Verify that the
+  // fallback reports that error and leaves the caller's buffer untouched.
+  time_t const invalid_time = (std::numeric_limits<time_t>::max) ();
+  if (ACE_OS::ctime (&invalid_time) == nullptr)
+    {
+      ACE_TCHAR invalid_buf[26] {};
+      invalid_buf[0] = ACE_TEXT ('Z');
+      if (ACE_OS::ctime_r (&invalid_time, invalid_buf, 26) != nullptr || invalid_buf[0] != ACE_TEXT ('Z'))
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("ctime_r failed to report an invalid time\n")));
+          result = -1;
+        }
+    }
+#endif
+
   return result;
 }
 

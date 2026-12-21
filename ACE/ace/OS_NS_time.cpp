@@ -11,6 +11,7 @@
 #include "ace/OS_NS_Thread.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Object_Manager_Base.h"
+#include <ctime>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -82,16 +83,23 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
       return nullptr;
     }
 
-  ACE_TCHAR *result {};
-#     if defined (ACE_USES_WCHAR)
-  ACE_OSCALL (::_wctime (t), wchar_t *, result);
-#     else /* ACE_USES_WCHAR */
-  ACE_OSCALL (::ctime (t), char *, result);
-#     endif /* ACE_USES_WCHAR */
-  if (result != nullptr)
+  char const *result = std::ctime (t);
+  if (result == nullptr)
     {
-      ACE_OS::strsncpy (buf, result, buflen);
+      return nullptr;
     }
+
+#  if defined (ACE_USES_WCHAR)
+  ACE_Ascii_To_Wide wide_buf (result);
+  wchar_t const *wide_result = wide_buf.wchar_rep ();
+  if (wide_result == nullptr)
+    {
+      return nullptr;
+    }
+  ACE_OS::strsncpy (buf, wide_result, buflen);
+#  else
+  ACE_OS::strsncpy (buf, result, buflen);
+#  endif /* ACE_USES_WCHAR */
   return buf;
 #endif /* ACE_HAS_REENTRANT_FUNCTIONS */
 }
