@@ -57,7 +57,7 @@ UDP_Client_i::svc ()
         }
 
       // shut down remote ORB
-      for (int c = 0; c < 10; ++c)
+      for (int c {}; c < 10; ++c)
         udp_->shutdown ();
 
       ACE_Time_Value tv (0, 500); // 50ms

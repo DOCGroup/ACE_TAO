@@ -5,7 +5,7 @@
 #include "ace/Get_Opt.h"
 
 const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-int min_timeout = 0;
+int min_timeout {};
 int max_timeout = 20;
 
 int

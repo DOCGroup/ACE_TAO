@@ -72,7 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::Basic_var basic {};
 
       // Iterate enough so we get a few wraparrounds
-      for (int i = 0; i < 15; i++)
+      for (int i {}; i < 15; i++)
       {
         try {
           // Each time we invoke resolve, we get a different member

@@ -197,7 +197,7 @@ Peer_Router<PH, PK>::send_peers (ACE_Message_Block *mb)
   int bytes {};
   int iterations {};
   ACE_Message_Block * const data_block = mb->cont ();
-  for (ACE_Map_Entry<PK, PH *> *ss = 0;
+  for (ACE_Map_Entry<PK, PH *> *ss {};
        map_iter.next (ss) != 0;
        map_iter.advance ())
     {

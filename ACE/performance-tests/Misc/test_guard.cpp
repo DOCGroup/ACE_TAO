@@ -20,7 +20,7 @@ enum
 ACE_Thread_Mutex lock_;
 using guard_func = void (*) ();
 int test_type = TEST_GUARD;
-int dummy = 0;
+int dummy {};
 
 void guard ()
 {

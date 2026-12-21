@@ -30,7 +30,7 @@ int printUsage(ACE_TCHAR *arg) {
 
 int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
     // size and count for transmissions
-    int size = 0, count = -1;
+    int size {}, count = -1;
 
     // the server's answer is a single byte
     char answer {};

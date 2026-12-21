@@ -73,7 +73,7 @@ TAO_EC_Per_Supplier_Filter::connected (TAO_EC_ProxyPushSupplier* supplier)
       RtecEventChannelAdmin::SupplierQOS const &pub =
         this->consumer_->publications_i ();
 
-      for (CORBA::ULong j = 0; j < pub.publications.length (); ++j)
+      for (CORBA::ULong j {}; j < pub.publications.length (); ++j)
         {
           RtecEventComm::Event const &event =
             pub.publications[j].event;
@@ -109,7 +109,7 @@ TAO_EC_Per_Supplier_Filter::reconnected (TAO_EC_ProxyPushSupplier* supplier)
       RtecEventChannelAdmin::SupplierQOS const &pub =
         this->consumer_->publications_i ();
 
-      for (CORBA::ULong j = 0; j < pub.publications.length (); ++j)
+      for (CORBA::ULong j {}; j < pub.publications.length (); ++j)
         {
           RtecEventComm::Event const &event =
             pub.publications[j].event;

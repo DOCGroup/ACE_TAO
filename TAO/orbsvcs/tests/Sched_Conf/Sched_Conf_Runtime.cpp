@@ -52,7 +52,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecScheduler::Preemption_Priority_t p_priority {};
       RtecScheduler::Dispatching_Type_t dispatching_type {};
 
-      for (int i = 0; i < infos_size; ++i)
+      for (int i {}; i < infos_size; ++i)
         {
           // Make sure the correct handle is returned by the
           // run-time scheduler's create and lookup methods.
@@ -127,7 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ASSERT (p_priority == infos [i].preemption_priority);
         }
 
-      for (int j = 0; j < configs_size; ++j)
+      for (int j {}; j < configs_size; ++j)
         {
           // Make sure the correct preemption priority is stored.
           ACE_ASSERT (j == configs [j].preemption_priority);

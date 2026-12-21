@@ -188,7 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      int successes = 0;
+      int successes {};
       for (int i = 0; i < objcount; i++)
         {
           successes += refs[i]->check_servant_id (i) ? 1 : 0;

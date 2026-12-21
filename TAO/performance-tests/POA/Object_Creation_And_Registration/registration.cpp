@@ -68,7 +68,7 @@ class test_i : public POA_test
 };
 
 // Program statics
-static int measure_reverse_map_effectiveness = 0;
+static int measure_reverse_map_effectiveness {};
 static u_long iterations = 1000;
 
 static int

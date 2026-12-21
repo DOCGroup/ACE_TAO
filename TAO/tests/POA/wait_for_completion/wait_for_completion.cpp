@@ -76,7 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test_var const test_object = test::_narrow (object_act.in ());
 
-      int expected_exception_raised = 0;
+      int expected_exception_raised {};
 
       try
         {

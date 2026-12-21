@@ -304,7 +304,7 @@ Connection_Manager::connect_to_receivers (AVStreams::MMDevice_ptr sender)
       ACE_CString flowname =
         (*iterator).ext_id_;
 
-      Endpoint_Addresses* addr = 0;
+      Endpoint_Addresses* addr {};
       ep_addr_.find (flowname,
                      addr);
 
@@ -397,7 +397,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
   CosNaming::Name name (1);
   name.length (1);
 
-  int sender_context_exists = 0;
+  int sender_context_exists {};
 
   try
     {
@@ -493,7 +493,7 @@ Connection_Manager::connect_to_sender ()
     "_" +
     this->receiver_name_;
 
-  Endpoint_Addresses* addr = 0;
+  Endpoint_Addresses* addr {};
   ep_addr_.find (flowname,
                  addr);
 

@@ -61,7 +61,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       BlobType1 blob1 {};
 
       blob1.length (16384);
-      for(CORBA::ULong i = 0; i <  blob1.length(); i++)
+      for(CORBA::ULong i {}; i <  blob1.length(); i++)
         {
           blob1[i] = i & 255;
         }
@@ -72,7 +72,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - checking reply for ABCDEFGHIJ\n"));
 
-      for(CORBA::ULong i = 0; i <  blob1.length(); i++)
+      for(CORBA::ULong i {}; i <  blob1.length(); i++)
         {
           if (blob1[i] != static_cast<CORBA::Octet> ('A' + i))
             {
@@ -82,7 +82,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      for(CORBA::ULong i = 0; i <  blob2.length(); i++)
+      for(CORBA::ULong i {}; i <  blob2.length(); i++)
         {
          if (blob2[i] != static_cast<CORBA::Octet> ('A' + i))
            {

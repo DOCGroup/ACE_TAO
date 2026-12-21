@@ -137,7 +137,7 @@ TAO::SSLIOP::Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
   }
 
   // Create a profile for each acceptor endpoint.
-  for (size_t i = 0; i < this->endpoint_count_; ++i)
+  for (size_t i {}; i < this->endpoint_count_; ++i)
     {
       TAO_SSLIOP_Profile *pfile {};
 
@@ -362,7 +362,7 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 
   TAO_IIOP_Endpoint const *iiop = endp->iiop_endpoint ();
 
-  for (size_t i = 0; i < this->endpoint_count_; ++i)
+  for (size_t i {}; i < this->endpoint_count_; ++i)
     {
       if (iiop->port () == this->addrs_[i].get_port_number ()
           && std::strcmp (iiop->host (), this->hosts_[i]) == 0)
@@ -524,7 +524,7 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
     {
       ACE_INET_Addr a(addr);
 
-      int found_a_port = 0;
+      int found_a_port {};
       ACE_UINT32 const last_port = (std::min) (requested_port + this->port_span_ - 1, ACE_MAX_DEFAULT_PORT);
 
       for (ACE_UINT32 p = requested_port; p <= last_port; ++p)
@@ -594,7 +594,7 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
 
   if (TAO_debug_level > 5)
     {
-      for (size_t i = 0; i < this->endpoint_count_; ++i)
+      for (size_t i {}; i < this->endpoint_count_; ++i)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) ")

@@ -49,7 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     {
       char buffer[256] {};
 
-      for (unsigned long i = 0; i < 1000; i++)
+      for (unsigned long i {}; i < 1000; i++)
       {
         // Sleep some random time around 1 sec.
 

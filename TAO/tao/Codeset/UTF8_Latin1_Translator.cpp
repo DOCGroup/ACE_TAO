@@ -82,7 +82,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
       // greater than len
       size_t pos {};
       ACE_CDR::ULong incr = 1;
-      for (ACE_CDR::ULong i = 0; incr > 0 && i < len; i += incr)
+      for (ACE_CDR::ULong i {}; incr > 0 && i < len; i += incr)
         {
           incr = this->read_char_i(cdr,x[pos++]);
         }
@@ -134,7 +134,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
       // greater than len
       size_t pos {};
       ACE_CDR::ULong incr = 1;
-      for (ACE_CDR::ULong i = 0; incr > 0 && i < len; i += incr)
+      for (ACE_CDR::ULong i {}; incr > 0 && i < len; i += incr)
         {
           incr = this->read_char_i(cdr,x[pos++]);
         }
@@ -161,7 +161,7 @@ TAO_UTF8_Latin1_Translator::read_char_array (ACE_InputCDR & cdr,
     return true;
   }
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     if (!this->read_char(cdr,x[i]))
       {
         return 0;
@@ -226,14 +226,14 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
 
   ACE_CDR::ULong l = len;
   // Compute the real buffer size by adding in multi-byte codepoints.
-  for (ACE_CDR::ULong i = 0; i < len; i++)
+  for (ACE_CDR::ULong i {}; i < len; i++)
     if (static_cast<ACE_CDR::Octet>(x[i]) > 0xbf) l++;
 
   // Always add one for the nul
   ++l;
   if (cdr.write_ulong (l))
     {
-      for (ACE_CDR::ULong i = 0; i < len; ++i)
+      for (ACE_CDR::ULong i {}; i < len; ++i)
         {
           if (this->write_char_i (cdr,x[i]) == 0)
             return 0;
@@ -254,7 +254,7 @@ TAO_UTF8_Latin1_Translator::write_char_array (ACE_OutputCDR & cdr,
     return true;
   }
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     // We still have to write each char individually, as any translated
     // value may fail to fit in a single octet.
     if (this->write_char (cdr, x[i]) == 0)

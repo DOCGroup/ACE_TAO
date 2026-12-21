@@ -18,7 +18,7 @@ AVStreams::protocolSpec pong_protocols;
 
 Pong_Send_Callback pong_callback;
 
-ACE_hrtime_t recv_base = 0;
+ACE_hrtime_t recv_base {};
 ACE_Throughput_Stats recv_latency;
 
 int

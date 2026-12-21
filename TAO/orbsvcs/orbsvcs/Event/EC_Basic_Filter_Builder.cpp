@@ -46,7 +46,7 @@ TAO_EC_Basic_Filter_Builder:: recursive_build (
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);
@@ -60,7 +60,7 @@ TAO_EC_Basic_Filter_Builder:: recursive_build (
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);
@@ -74,7 +74,7 @@ TAO_EC_Basic_Filter_Builder:: recursive_build (
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);
@@ -161,7 +161,7 @@ TAO_EC_Basic_Filter_Builder::
 {
   CORBA::ULong const l = qos.dependencies.length ();
   CORBA::ULong i;
-  int count = 0;
+  int count {};
   for (i = pos; i != l; ++i)
     {
       RtecEventComm::Event const &e = qos.dependencies[i].event;

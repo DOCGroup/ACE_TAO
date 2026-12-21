@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      int done = 0;
+      int done {};
       test_var holder {};
       for(int i = 0; !done; ++i)
         {

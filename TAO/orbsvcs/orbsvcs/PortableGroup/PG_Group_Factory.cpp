@@ -95,7 +95,7 @@ TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
   ///////////////////////////////////
   // Create an empty group reference
 
-  PortableGroup::ObjectGroupId group_id = 0;
+  PortableGroup::ObjectGroupId group_id {};
   PortableGroup::ObjectGroup_var empty_group;
 
   if (this->use_persistence_)

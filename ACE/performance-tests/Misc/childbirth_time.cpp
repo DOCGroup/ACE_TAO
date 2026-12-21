@@ -346,7 +346,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:l:pftahmxe"));
   int c;
   size_t iteration = 10;
-  Profiler profiler = 0;
+  Profiler profiler {};
   char const *profile_name {};
 
   while ((c = get_opt ()) != -1)

@@ -468,7 +468,7 @@ TAO_Service_Type_Repository::
 validate_properties (Prop_Map &prop_map,
                      CosTradingRepos::ServiceTypeRepository::PropStructSeq const &props)
 {
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < props.length ();
        ++i)
     {
@@ -497,7 +497,7 @@ TAO_Service_Type_Repository::
 validate_supertypes (Service_Type_Map &super_map,
                      CosTradingRepos::ServiceTypeRepository::ServiceTypeNameSeq const &super_types)
 {
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < super_types.length ();
        ++i)
     {
@@ -538,7 +538,7 @@ validate_inheritance (Prop_Map &prop_map,
 {
   CORBA::ULong const num_super_types = super_types.length ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < num_super_types;
        ++i)
     {
@@ -563,7 +563,7 @@ validate_inheritance (Prop_Map &prop_map,
 
       CORBA::ULong const num_props = super_props.length ();
 
-      for (CORBA::ULong j = 0;
+      for (CORBA::ULong j {};
            j < num_props;
            ++j)
         {

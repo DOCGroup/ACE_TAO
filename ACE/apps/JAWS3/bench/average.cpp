@@ -2,7 +2,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   double sum {};
-  double count = 0;
+  double count {};
   int input;
   char buf[BUFSIZ] {};
 

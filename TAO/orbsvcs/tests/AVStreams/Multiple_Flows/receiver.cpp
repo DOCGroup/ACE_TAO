@@ -4,7 +4,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
 
-int endstream = 0;
+int endstream {};
 
 // Create a singleton instance of the Receiver.
 

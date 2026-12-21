@@ -247,7 +247,7 @@ Sequence::run_test ()
   batch.length (this->supplier_batch_size_);
   CORBA::ULong batch_index {};
 
-  for (int i = 0; i < this->event_count_; ++i)
+  for (int i {}; i < this->event_count_; ++i)
     {
       event.filterable_data[0].value <<= (CORBA::Long)i;
 

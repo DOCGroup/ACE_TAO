@@ -374,7 +374,7 @@ TAO_SCIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
   strseq.length(this->count_);
 
   TAO_SCIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->count_;
        ++i)
     {
@@ -415,7 +415,7 @@ TAO_SCIOP_Profile::encode_endpoints ()
   TAO_SCIOP_Endpoint const *endpoint = std::addressof (this->endpoint_);
 
   // Count the number of endpoints that needs to be encoded
-  for (CORBA::ULong c = 0;
+  for (CORBA::ULong c {};
        c != this->count_;
        ++c)
     {
@@ -439,7 +439,7 @@ TAO_SCIOP_Profile::encode_endpoints ()
 
   endpoint = std::addressof (this->endpoint_);
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < this->count_;
        ++i)
     {

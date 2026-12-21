@@ -46,7 +46,7 @@ static char const usage [] = "[-? |\n"
 
 // Configuration options.
 #if defined (ACE_HAS_THREADS)
-u_int use_fork = 0;
+u_int use_fork {};
 #else  /* ! ACE_HAS_THREADS */
 u_int use_fork = 1;
 #endif /* ! ACE_HAS_THREADS */
@@ -55,7 +55,7 @@ u_int high_priority_tasks = 1;
 u_int low_iterations = 25000;  /* Big enough to keep the low priority task
                                   cranking for a while */
 u_long read_period = 500000; /* usec */
-u_int low_yield = 0;
+u_int low_yield {};
 
 // To permit calculation of relative times.
 ACE_hrtime_t starttime;
@@ -414,7 +414,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   starttime = ACE_OS::gethrtime ();
 
   // Spawn the threads/processes . . .
-  pid_t child = 0;
+  pid_t child {};
   if (use_fork == 1)
     {
       switch ((child = ACE_OS::fork (ACE_TEXT("preempt-low_priority_process"))))
