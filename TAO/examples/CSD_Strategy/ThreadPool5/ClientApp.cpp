@@ -10,14 +10,6 @@
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
 
 
-ClientApp::ClientApp()
-{
-}
-
-
-ClientApp::~ClientApp()
-{
-}
 
 
 int

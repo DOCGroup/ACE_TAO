@@ -275,9 +275,7 @@ Dispatch_Entry::original_dispatch ()
 ///////////////////////////////
 
 ACE_INLINE
-Dispatch_Entry_Link::~Dispatch_Entry_Link ()
-{
-}
+Dispatch_Entry_Link::~Dispatch_Entry_Link () = default;
 
 ACE_INLINE bool
 Dispatch_Entry_Link::operator < (Dispatch_Entry_Link const &d) const

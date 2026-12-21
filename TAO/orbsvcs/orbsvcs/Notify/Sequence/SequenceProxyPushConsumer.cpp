@@ -13,9 +13,7 @@ TAO_Notify_SequenceProxyPushConsumer::TAO_Notify_SequenceProxyPushConsumer ()
 {
 }
 
-TAO_Notify_SequenceProxyPushConsumer::~TAO_Notify_SequenceProxyPushConsumer ()
-{
-}
+TAO_Notify_SequenceProxyPushConsumer::~TAO_Notify_SequenceProxyPushConsumer () = default;
 
 void
 TAO_Notify_SequenceProxyPushConsumer::release ()

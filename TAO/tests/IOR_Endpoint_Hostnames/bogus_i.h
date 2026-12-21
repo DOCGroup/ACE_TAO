@@ -8,8 +8,8 @@ class bogus
   : public virtual POA_Test::bogus
 {
 public:
-  bogus ();
-  ~bogus () override;
+  bogus () = default;
+  ~bogus () override = default;
   bogus (bogus const &) = delete;
   bogus (bogus &&) = delete;
   bogus &operator= (bogus const &) = delete;

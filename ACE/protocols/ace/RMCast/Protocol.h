@@ -112,9 +112,7 @@ namespace ACE_RMCast
 
   public:
     virtual
-    ~Profile ()
-    {
-    }
+    ~Profile () = default;
 
     Profile_ptr
     clone ()

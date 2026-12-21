@@ -4,10 +4,6 @@
 #include "ace/SString.h"
 #include <iostream>
 
-Messenger_Locator_i::Messenger_Locator_i()
-{
-}
-
 PortableServer::Servant
 Messenger_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
                                 PortableServer::POA_ptr,

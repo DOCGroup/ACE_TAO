@@ -25,7 +25,7 @@
 class Connection_Handler_Connector : public ACE_Connector<Connection_Handler, ACE_SOCK_CONNECTOR>
 {
 public:
-  Connection_Handler_Connector ();
+  Connection_Handler_Connector () = default;
   Connection_Handler_Connector (Connection_Handler_Connector const &) = delete;
   Connection_Handler_Connector (Connection_Handler_Connector &&) = delete;
   Connection_Handler_Connector &operator= (Connection_Handler_Connector const &) = delete;

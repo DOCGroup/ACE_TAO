@@ -12,10 +12,6 @@ ServantLocator::ServantLocator (CORBA::ORB_ptr orb)
 {
 }
 
-ServantLocator::~ServantLocator ()
-{
-}
-
 PortableServer::Servant
 ServantLocator::preinvoke (
     PortableServer::ObjectId const & /* oid */,

@@ -186,9 +186,7 @@ Thread_Timer_Queue_Test_Driver::Thread_Timer_Queue_Test_Driver ()
 {
 }
 
-Thread_Timer_Queue_Test_Driver::~Thread_Timer_Queue_Test_Driver ()
-{
-}
+Thread_Timer_Queue_Test_Driver::~Thread_Timer_Queue_Test_Driver () = default;
 
 int
 Thread_Timer_Queue_Test_Driver::run_test ()

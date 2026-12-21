@@ -2,9 +2,7 @@
 
 #include "../lib/LookupManager.h"
 
-TAO_Notify_Tests_RT_Priority_Mapping::~TAO_Notify_Tests_RT_Priority_Mapping ()
-{
-}
+TAO_Notify_Tests_RT_Priority_Mapping::~TAO_Notify_Tests_RT_Priority_Mapping () = default;
 
 void
 TAO_Notify_Tests_RT_Priority_Mapping::init (CORBA::ORB_ptr orb)

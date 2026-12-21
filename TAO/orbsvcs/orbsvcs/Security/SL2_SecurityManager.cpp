@@ -122,11 +122,7 @@ TAO::Security::AccessDecision::ReferenceKeyType::operator char const * () const
   return "<hardcoded refkey>";
 }
 
-TAO::Security::AccessDecision::AccessDecision ()
-  : default_allowance_decision_ (false),
-    default_collocated_decision_ (false)
-{
-}
+TAO::Security::AccessDecision::AccessDecision () = default;
 
 TAO::Security::AccessDecision::~AccessDecision ()
 = default;

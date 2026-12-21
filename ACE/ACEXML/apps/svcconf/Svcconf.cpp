@@ -35,10 +35,6 @@ ACEXML_Svcconf_Parser::ACEXML_Svcconf_Parser ()
     }
 }
 
-ACEXML_Svcconf_Parser::~ACEXML_Svcconf_Parser ()
-{
-}
-
 int
 ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
 {

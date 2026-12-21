@@ -6,10 +6,6 @@ Peer::Peer (CORBA::ORB_ptr orb)
 {
 }
 
-Peer::~Peer ()
-{
-}
-
 Test::Session_ptr
 Peer::create_session (Test::Session_Control_ptr control,
                       CORBA::ULong payload_size,

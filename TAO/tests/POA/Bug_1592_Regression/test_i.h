@@ -35,7 +35,7 @@ public:
   void shutdown () override;
 
 protected:
-  ~test_i () override;
+  ~test_i () override = default;
 
 private:
   /// Pseudo-reference to the ORB.

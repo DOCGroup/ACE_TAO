@@ -27,7 +27,7 @@ public:
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor (char const *orb_id);
-  ~Client_Request_Interceptor () override;
+  ~Client_Request_Interceptor () override = default;
 
   char * name () override;
   // Canonical name of the interceptor.

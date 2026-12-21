@@ -18,9 +18,7 @@ namespace TAO_Notify
   {
   }
 
-  Routing_Slip_Queue::~Routing_Slip_Queue ()
-  {
-  }
+  Routing_Slip_Queue::~Routing_Slip_Queue () = default;
 
   void
   Routing_Slip_Queue::add (Routing_Slip_Ptr const & routing_slip)

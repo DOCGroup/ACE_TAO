@@ -73,7 +73,7 @@ public:
   using Replica_ptr = FT_Naming::UpdatePushNotifier_ptr;
 
   TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Server &owner);
-  ~TAO_FT_Naming_Replication_Manager () override;
+  ~TAO_FT_Naming_Replication_Manager () override = default;
 
   int svc () override;
   int handle_exception (ACE_HANDLE) override;

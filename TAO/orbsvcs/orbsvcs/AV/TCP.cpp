@@ -11,10 +11,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // TAO_AV_TCP_Transport
 
-TAO_AV_TCP_Transport::TAO_AV_TCP_Transport ()
-  : handler_ (nullptr)
-{
-}
+TAO_AV_TCP_Transport::TAO_AV_TCP_Transport () = default;
 
 TAO_AV_TCP_Transport::TAO_AV_TCP_Transport (TAO_AV_TCP_Flow_Handler *handler)
   :handler_ (handler)
@@ -263,9 +260,7 @@ TAO_AV_TCP_Object::destroy ()
 
 // TAO_AV_TCP_Flow_Factory
 //------------------------------------------------------------
-TAO_AV_TCP_Flow_Factory::TAO_AV_TCP_Flow_Factory ()
-{
-}
+TAO_AV_TCP_Flow_Factory::TAO_AV_TCP_Flow_Factory () = default;
 
 TAO_AV_TCP_Flow_Factory::~TAO_AV_TCP_Flow_Factory () = default;
 
@@ -359,9 +354,7 @@ TAO_AV_TCP_Base_Connector::connector_connect (TAO_AV_TCP_Flow_Handler *&handler,
 
 // TAO_AV_TCP_Connector
 //------------------------------------------------------------
-TAO_AV_TCP_Connector::TAO_AV_TCP_Connector ()
-{
-}
+TAO_AV_TCP_Connector::TAO_AV_TCP_Connector () = default;
 
 TAO_AV_TCP_Connector::~TAO_AV_TCP_Connector () = default;
 

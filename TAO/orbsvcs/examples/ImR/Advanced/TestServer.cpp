@@ -189,10 +189,6 @@ TestServer::TestServer (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
   }
 }
 
-TestServer::~TestServer()
-{
-}
-
 //  TestServer::parseCommands
 //  Reads params from command line
 //

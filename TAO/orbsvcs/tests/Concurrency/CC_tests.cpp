@@ -16,10 +16,6 @@ CC_Test::CC_Test (CC_naming_service *ns)
 {
 }
 
-CC_Test::~CC_Test ()
-{
-}
-
 CosConcurrencyControl::LockSet_ptr
 CC_Test::create_lock_set ()
 {
@@ -74,10 +70,6 @@ Test_Single_Lock_With_Mode::Test_Single_Lock_With_Mode (CC_naming_service *namin
                                                         CosConcurrencyControl::lock_mode mode)
   : CC_Test (naming_service),
     mode_ (mode)
-{
-}
-
-Test_Single_Lock_With_Mode::~Test_Single_Lock_With_Mode ()
 {
 }
 
@@ -152,10 +144,6 @@ Test_Setup_LockSet::Test_Setup_LockSet (CC_naming_service *naming_service,
 {
 }
 
-Test_Setup_LockSet::~Test_Setup_LockSet ()
-{
-}
-
 int
 Test_Setup_LockSet::run (int /* times_to_run */)
 {
@@ -190,10 +178,6 @@ Test_Use_Already_Created_LockSet (CC_naming_service *naming_service,
 {
 }
 
-Test_Use_Already_Created_LockSet::~Test_Use_Already_Created_LockSet ()
-{
-}
-
 int
 Test_Use_Already_Created_LockSet::run (int /* times_to_run */)
 {
@@ -225,10 +209,6 @@ Test_Unlock_Already_Created_LockSet (CC_naming_service *naming_service,
 {
 }
 
-Test_Unlock_Already_Created_LockSet::~Test_Unlock_Already_Created_LockSet ()
-{
-}
-
 int
 Test_Unlock_Already_Created_LockSet::run (int /* times_to_run */)
 {
@@ -255,10 +235,6 @@ Test_Release_Not_Held_Lock::Test_Release_Not_Held_Lock (CC_naming_service *namin
                                                         CosConcurrencyControl::lock_mode mode)
   : CC_Test (naming_service),
     mode_ (mode)
-{
-}
-
-Test_Release_Not_Held_Lock::~Test_Release_Not_Held_Lock ()
 {
 }
 

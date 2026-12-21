@@ -36,7 +36,7 @@ public:
   void operator= (TAO_GIOP_Fragmentation_Strategy const &) = delete;
   TAO_GIOP_Fragmentation_Strategy (TAO_GIOP_Fragmentation_Strategy&&) = delete;
   void operator= (TAO_GIOP_Fragmentation_Strategy &&) = delete;
-  TAO_GIOP_Fragmentation_Strategy () {}
+  TAO_GIOP_Fragmentation_Strategy () = default;
   virtual ~TAO_GIOP_Fragmentation_Strategy ();
 
   /// Fragment the (potentially partially) encoded GIOP message.

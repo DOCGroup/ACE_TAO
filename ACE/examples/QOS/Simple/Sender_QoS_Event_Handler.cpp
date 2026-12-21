@@ -17,10 +17,6 @@ Sender_QoS_Event_Handler::Sender_QoS_Event_Handler (const ACE_SOCK_Dgram_Mcast_Q
 {
 }
 
-Sender_QoS_Event_Handler::~Sender_QoS_Event_Handler ()
-{
-}
-
 // Return the handle of the Dgram_Mcast. This method is called
 // internally by the reactor.
 
