@@ -10,8 +10,11 @@
 
 CORBA::String_var testIOR;
 
-ACE_CString ior_table_name = "IORTable";
-bool use_async_locator {};
+struct Server_Options
+{
+  ACE_CString ior_table_name {"IORTable"};
+  bool use_async_locator {};
+};
 
 class AsyncLocatorTask
   : public virtual IORTable::AsyncLocator,
@@ -97,19 +100,19 @@ SyncLocatorTask::SyncLocatorTask (CORBA::ORB_ptr orb)
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   for (int c = 1; c < argc; c++)
     {
       if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-aa")) == 0)
         {
-          ior_table_name = "AsyncIORTable";
-          use_async_locator = true;
+          options.ior_table_name = "AsyncIORTable";
+          options.use_async_locator = true;
         }
       else if (ACE_OS::strcasecmp (argv[c], ACE_TEXT ("-as")) == 0)
         {
-          ior_table_name = "AsyncIORTable";
-          use_async_locator = false;
+          options.ior_table_name = "AsyncIORTable";
+          options.use_async_locator = false;
         }
       else
         {
@@ -122,12 +125,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) == -1)
+      if (parse_args (argc, argv, options) == -1)
       {
         return -1;
       }
@@ -164,7 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Create task.
       IORTable::Locator_ptr iorloc_ptr {};
-      if (use_async_locator)
+      if (options.use_async_locator)
         {
           ACE_NEW_RETURN (iorloc_ptr,
                           AsyncLocatorTask (orb.in ()),
@@ -180,10 +184,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Server - using ior table object: %C\n"),
-                  ior_table_name.c_str()));
+                  options.ior_table_name.c_str()));
       // Resolve the IORTable and set the locator
       CORBA::Object_var iorTableObj =
-        orb->resolve_initial_references(ior_table_name.c_str());
+        orb->resolve_initial_references(options.ior_table_name.c_str());
 
       IORTable::Table_var local_ior_table =
         IORTable::Table::_narrow (iorTableObj.in ());

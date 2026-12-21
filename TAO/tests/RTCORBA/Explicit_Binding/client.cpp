@@ -6,10 +6,13 @@
 #include "tao/Policy_ManagerC.h"
 #include "tao/Policy_CurrentC.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
@@ -18,7 +21,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -50,6 +53,7 @@ check_for_nil (CORBA::Object_ptr obj, char const *msg)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       // Initialize the ORB, parse arguments, and resolve references.
@@ -58,7 +62,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -82,7 +86,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       // Test object.
-      object = orb->string_to_object (ior);
+      object = orb->string_to_object (options.ior);
       Test_var const server = Test::_narrow (object.in ());
       if (check_for_nil (server.in (), "server") == -1)
       {
