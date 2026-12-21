@@ -40,7 +40,7 @@ int sagent::handle_input(ACE_HANDLE fd)
   char rcv_com_str[MAX_COMM_STR_LEN];
   if (tr.result(pdu_, rcv_com_str) < 0)
   {
-     return 0;
+    return 0;
   }
   OctetStr const community(rcv_com_str);
   ACE_INET_Addr const &ta = tr.get_from_addr();

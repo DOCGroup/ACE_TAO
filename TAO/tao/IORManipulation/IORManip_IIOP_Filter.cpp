@@ -97,7 +97,7 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &ne
             // Set the main endpoint on the profile
             if (i == 0)
               {
-                TAO_IIOP_Endpoint* const ep = dynamic_cast<TAO_IIOP_Endpoint*> ( new_profile->endpoint ());
+                TAO_IIOP_Endpoint * const ep = dynamic_cast<TAO_IIOP_Endpoint *> (new_profile->endpoint ());
                 if (ep == nullptr)
                   {
                     new_profile->_decr_refcnt ();
@@ -214,7 +214,7 @@ TAO_IIOP_Profile *
 TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile *profile)
 {
   ACE_INET_Addr addr;
-  TAO_IIOP_Profile* new_profile {};
+  TAO_IIOP_Profile *new_profile {};
   ACE_NEW_THROW_EX (new_profile,
                    TAO_IIOP_Profile (addr,
                                      profile->object_key (),

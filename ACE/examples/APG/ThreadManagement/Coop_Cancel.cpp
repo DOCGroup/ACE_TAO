@@ -16,7 +16,7 @@ public:
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) starting up\n")));
 
     // Cache our ACE_Thread_Manager pointer.
-    ACE_Thread_Manager * const mgr = this->thr_mgr ();
+    ACE_Thread_Manager *const mgr = this->thr_mgr ();
     while (1)
       {
         if (mgr->testcancel (mgr->thr_self ()))

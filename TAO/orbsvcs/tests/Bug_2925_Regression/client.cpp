@@ -120,8 +120,7 @@ public:
   ClientThread &operator= (ClientThread const &) = delete;
   ClientThread &operator= (ClientThread &&) = delete;
 
-  int
-  svc () override
+  int svc () override
   {
     try
       {

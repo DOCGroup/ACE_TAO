@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try {
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
@@ -47,7 +47,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     CORBA::Object_var obj = orb->string_to_object (ior);
     Messenger_var tst = Messenger::_narrow (obj.in ());
-    ACE_ASSERT (! CORBA::is_nil(tst.in()));
+    ACE_ASSERT (!CORBA::is_nil (tst.in ()));
 
     Message_var msg = new MessageImpl ("Son", "Mom", "Dinner's Ready.", "Hurry home.");
 

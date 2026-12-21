@@ -68,6 +68,7 @@ private:
   CORBA::ORB_ptr orb_;
   bool started_ {};
 };
+
 class Supplier_Client : public Notify_Test_Client
 {
 public:
@@ -116,7 +117,6 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   CosNotifyChannelAdmin::AdminID adminid = 0;
   CosNotifyChannelAdmin::SupplierAdmin_var const admin = ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
 
-
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }
 
@@ -159,7 +159,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
 
 // Main Section
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   int status {};
   std::unique_ptr<sig_i> sig_impl;

@@ -146,7 +146,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-
   return 0;
 }
 
@@ -156,9 +155,7 @@ set_sync_scope_policy (Messaging::SyncScope sync_scope)
   int argc {};
   ACE_TCHAR **argv {};
   CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-
   CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
-
   CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
   if (CORBA::is_nil (policy_current.in ()))
@@ -166,6 +163,7 @@ set_sync_scope_policy (Messaging::SyncScope sync_scope)
       ACE_ERROR ((LM_ERROR, "ERROR: Nil policy current\n"));
       return;
     }
+
   CORBA::Any scope_as_any;
   scope_as_any <<= sync_scope;
   CORBA::PolicyList policies (1);
@@ -173,9 +171,7 @@ set_sync_scope_policy (Messaging::SyncScope sync_scope)
   policies[0] =
     orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                         scope_as_any);
-
   policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
-
   policies[0]->destroy ();
 }
 

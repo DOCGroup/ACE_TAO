@@ -107,7 +107,6 @@ module FT_TEST
 //  typedef TestReplica Hobbit;
 //  typedef TestReplica Elf;
 //  typedef TestReplica Human;
-
 };
 
 #endif // for #ifndef FT_TESTREPLICA_IDL

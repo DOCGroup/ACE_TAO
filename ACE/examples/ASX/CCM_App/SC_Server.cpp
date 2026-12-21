@@ -42,7 +42,7 @@ Event_Handler::handle_input (ACE_HANDLE handle)
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
                          ACE_TEXT ("%p\n"), ACE_TEXT ("write failed")),
-                         -1);
+                        -1);
     }
   else
     {

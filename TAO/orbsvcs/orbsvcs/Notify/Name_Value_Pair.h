@@ -42,11 +42,11 @@ namespace TAO_Notify
     explicit NVP(TAO_Notify_Property_Boolean const& p);
 
     /// Construct from name and long value.
-    NVP(char const * n, CORBA::Long v);
+    NVP(char const *n, CORBA::Long v);
     /// Construct from name and string value.
-    NVP(char const * n, char const * v);
+    NVP(char const *n, char const *v);
     /// Construct from name and string value.
-    NVP(char const * n, ACE_CString const & v);
+    NVP(char const *n, ACE_CString const & v);
 
     /// Equality comparison operator.
     bool operator==(NVP const& rhs) const;

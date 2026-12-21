@@ -12,13 +12,13 @@
 #include "ace/Log_Msg.h"
 
 Invocation::Invocation (PeerProcess *peer, Thread *thr, size_t rid)
-  :req_octets_(nullptr),
-   repl_octets_(nullptr),
+  :req_octets_ (nullptr),
+   repl_octets_ (nullptr),
    waiter_ (thr),
    notify_incidents_ (),
    peer_(peer),
    req_id_(rid),
-   target_(nullptr),
+   target_ (nullptr),
    handle_(thr->active_handle()),
    finish_reported_(false),
    req_level_ (0),
@@ -723,5 +723,4 @@ Invocation::dump_special_details (ostream &strm, size_t indent, const char *opna
           strm << "unparsable";
         }
     }
-
 }

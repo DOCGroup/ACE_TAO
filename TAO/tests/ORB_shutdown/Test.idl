@@ -4,6 +4,5 @@ module Test
   /// A very simple empty interface
   interface Foo
   {
-
   };
 };

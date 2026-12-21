@@ -28,7 +28,7 @@ public:
   void activate ()
   {
     ACE_Time_Value const tv (150, 0);
-    this->reactor()->schedule_timer (this, nullptr, tv, tv);
+    this->reactor ()->schedule_timer (this, nullptr, tv, tv);
   }
 
   /// Thread entry point
@@ -69,13 +69,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::ServantBase_var impl;
       {
-        Echo * tmp {};
+        Echo *tmp {};
         // ACE_NEW_RETURN is the worst possible way to handle
         // exceptions (think: what if the constructor allocates memory
         // and fails?), but I'm not in the mood to fight for a more
         // reasonable way to handle allocation errors in ACE.
         ACE_NEW_RETURN (tmp,
-                        Echo(orb.in(), 1000 / serverthreads),
+                        Echo (orb.in (), 1000 / serverthreads),
                         1);
         impl = tmp;
       }
@@ -116,7 +116,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       // The reactor retains the scheduled reference until timer cancellation.
-      Client_Timer * const task = new Client_Timer (orb->orb_core()->reactor());
+      Client_Timer * const task = new Client_Timer (orb->orb_core ()->reactor ());
       task->activate ();
       // Release the caller's initial reference after scheduling.
       task->remove_reference ();

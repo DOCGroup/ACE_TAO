@@ -79,8 +79,8 @@ ACE_DLL::ACE_DLL (ACE_TCHAR const *dll_name,
       && ACE::debug ())
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("ACE_DLL::open: error calling open: %s\n"),
-                  this->error ()));
+                     ACE_TEXT ("ACE_DLL::open: error calling open: %s\n"),
+                     this->error ()));
     }
 }
 
@@ -142,9 +142,9 @@ ACE_DLL::open_i (ACE_TCHAR const *dll_filename,
       if (ACE::debug ())
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ACE_DLL::open_i: dll_name is %s\n"),
-                      this->dll_name_ == nullptr ? ACE_TEXT ("(null)")
-          : this->dll_name_));
+                         ACE_TEXT ("ACE_DLL::open_i: dll_name is %s\n"),
+                         this->dll_name_ == nullptr ? ACE_TEXT ("(null)")
+                                                    : this->dll_name_));
         }
       return -1;
     }

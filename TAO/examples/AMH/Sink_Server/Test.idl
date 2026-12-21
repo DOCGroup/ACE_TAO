@@ -21,6 +21,5 @@ module Test
      * request.
      */
     Timestamp test_method (in Timestamp send_time);
-
   };
 };

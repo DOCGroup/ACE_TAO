@@ -99,7 +99,6 @@ TAO_FTEC_Event_Channel::activate(TAO_FTEC_Event_Channel::MEMBERSHIP membership)
     TAO_EC_Event_Channel_Attributes attr (persistent_poa_.in (),
       persistent_poa_.in ());
 
-
     TAO_FTEC_Event_Channel_Impl* ec {};
     ACE_NEW_THROW_EX (ec,
       TAO_FTEC_Event_Channel_Impl (attr),

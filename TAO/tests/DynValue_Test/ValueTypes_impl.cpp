@@ -95,8 +95,8 @@ CORBA::ValueBase * Trunc_impl::_copy_value ()
   ACE_NEW_THROW_EX (
     vb,
     Trunc_impl (
-      this->Base_us1(),
-      this->Base_us2(),
+      this->Base_us1 (),
+      this->Base_us2 (),
       dynamic_cast<DynValue_Test::BoxedLong *>
         (this->Trunc_bl ()->_copy_value()),
       dynamic_cast<NestedValue_impl *>
@@ -121,9 +121,9 @@ Trunc_impl::print ()
               ACE_TEXT ("3xTrunc_null (%x %x %x))\n"),
               this->Base_us1 (),
               this->Base_us2 (),
-              this->Trunc_bl()->_value (),
-              this->Trunc_nested()->Nested_s1 (),
-              this->Trunc_nested()->Nested_s2 (),
+              this->Trunc_bl ()->_value (),
+              this->Trunc_nested ()->Nested_s1 (),
+              this->Trunc_nested ()->Nested_s2 (),
               (void *) this->Trunc_null1(),
               (void *) this->Trunc_null2(),
               (void *) this->Trunc_null3()  ));

@@ -565,7 +565,6 @@ AST_Decl::compute_flat_name () const
               second = true;
             }
         }
-
     }
 
   this->flat_name_ = flat_name;

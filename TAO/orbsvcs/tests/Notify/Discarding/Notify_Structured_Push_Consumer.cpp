@@ -66,7 +66,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
       ACE_TEXT ("many events received (%d).\n"), this->count_));
   }
 
-  ACE_ASSERT (std::strcmp(event.header.variable_header[0].name.in(), "Id") == 0);
+  ACE_ASSERT (std::strcmp (event.header.variable_header[0].name.in (), "Id") == 0);
   CORBA::Any v = event.header.variable_header[0].value;
   CORBA::Long id {};
   v >>= id;

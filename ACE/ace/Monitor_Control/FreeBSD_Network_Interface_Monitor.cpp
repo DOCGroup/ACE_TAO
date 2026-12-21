@@ -85,8 +85,8 @@ namespace ACE
 
         if(::sysctl(name, 6, &ifmd, &len, (void *)0, 0) == -1)
         {
-          ACELIB_ERROR ((LM_ERROR, ACE_TEXT("(%P|%t) %p\n"),
-                         ACE_TEXT("sysctl failed")));
+          ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("sysctl failed")));
 
           break;
         }
@@ -109,7 +109,6 @@ namespace ACE
         {
           count += ifi->ifi_opackets;
         }
-
       } // for
 
       value = count;

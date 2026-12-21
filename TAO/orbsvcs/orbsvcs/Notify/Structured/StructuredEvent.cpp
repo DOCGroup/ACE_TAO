@@ -60,7 +60,7 @@ TAO_Notify_StructuredEvent_No_Copy::unmarshal (TAO_InputCDR & cdr)
 TAO_Notify_Event *
 TAO_Notify_StructuredEvent_No_Copy::copy () const
 {
-  TAO_Notify_Event * new_event {};
+  TAO_Notify_Event *new_event {};
   ACE_NEW_THROW_EX (new_event,
                     TAO_Notify_StructuredEvent (*this->notification_),
                     CORBA::NO_MEMORY ());
@@ -73,7 +73,7 @@ TAO_Notify_StructuredEvent_No_Copy::do_match (CosNotifyFilter::Filter_ptr filter
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
-                  "TAO_Notify_StructuredEvent::do_match ()\n"));
+                              "TAO_Notify_StructuredEvent::do_match ()\n"));
     }
 
   return filter->match_structured (*this->notification_);
@@ -91,8 +91,8 @@ TAO_Notify_StructuredEvent_No_Copy::push (TAO_Notify_Consumer *consumer) const
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
-                            "TAO_Notify_StructuredEvent::do_push ("
-                            "CosNotifyComm::StructuredPushConsumer_ptr)\n"));
+                              "TAO_Notify_StructuredEvent::do_push ("
+                              "CosNotifyComm::StructuredPushConsumer_ptr)\n"));
     }
 
   consumer->push (*this->notification_);

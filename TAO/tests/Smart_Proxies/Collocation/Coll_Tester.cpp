@@ -48,10 +48,9 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
     this->orb_->object_to_string (this->diamond_obj_.in ());
 
   ACE_DEBUG ((LM_DEBUG, "Diamond Servant activated:\n %s\n",
-              str.in()));
+              str.in ()));
 
   return 0;
-
 }
 
 int

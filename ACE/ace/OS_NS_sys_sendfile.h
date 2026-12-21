@@ -40,7 +40,6 @@ namespace ACE_OS
                               off_t * offset,
                               size_t count);
 #endif  /* ACE_HAS_SENDFILE==0 */
-
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

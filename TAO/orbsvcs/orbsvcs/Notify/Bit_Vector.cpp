@@ -98,7 +98,6 @@ Bit_Vector::find_first_bit_of(size_t const location, bool set)
   }
   return newloc;
 }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -22,7 +22,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-o <iorfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (roundtrip_impl,
                       Roundtrip (orb.in ()),
                       1);
-      PortableServer::ServantBase_var const owner_transfer(roundtrip_impl);
+      PortableServer::ServantBase_var const owner_transfer (roundtrip_impl);
 
       PortableServer::ObjectId_var const oid = root_poa->activate_object (roundtrip_impl);
 

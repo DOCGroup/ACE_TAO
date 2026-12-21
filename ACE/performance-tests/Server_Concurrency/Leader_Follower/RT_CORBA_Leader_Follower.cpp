@@ -221,7 +221,6 @@ Leader_Follower_Task::svc ()
               u_long const n = 11UL;
               ACE::is_prime (n, 2, n / 2);
             }
-
         }
     }
 
@@ -336,7 +335,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               return 0;
             }
-
         }
     }
 
@@ -354,7 +352,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Throughput is [%f]\n",
-              1000000000/ elapsed_time_per_invocation));
+              1000000000 / elapsed_time_per_invocation));
 
   for (i = 0; i < number_of_threads; ++i)
     {

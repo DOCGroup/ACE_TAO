@@ -55,8 +55,8 @@ ACE_Threading_Helper<ACE_Thread_Mutex>::set (void* p)
   if (ACE_Thread::setspecific (key_, p) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                 ACE_TEXT ("(%P|%t) Service Config failed to set thread key value: %p\n"),
-                 ACE_TEXT("")));
+                     ACE_TEXT ("(%P|%t) Service Config failed to set thread key value: %p\n"),
+                     ACE_TEXT("")));
     }
 }
 
@@ -67,9 +67,9 @@ ACE_Threading_Helper<ACE_Thread_Mutex>::get ()
   if (ACE_Thread::getspecific (key_, &temp) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) Service Config failed to get thread key value: %p\n"),
-                         ACE_TEXT("")),
-                        0);
+                            ACE_TEXT ("(%P|%t) Service Config failed to get thread key value: %p\n"),
+                            ACE_TEXT("")),
+                           0);
     }
   return temp;
 }
@@ -106,12 +106,11 @@ ACE_Service_Config_Guard::ACE_Service_Config_Guard (ACE_Service_Gestalt *psg)
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) - SCG:<ctor=%@>")
-                  ACE_TEXT (" - config=%@ repo=%@ superseded by repo=%@\n"),
-                  this,
-                  this->saved_.get (),
-                  this->saved_->repo_,
-                  psg->repo_));
+                     ACE_TEXT ("ACE (%P|%t) - SCG:<ctor=%@>")
+                     ACE_TEXT (" - config=%@ repo=%@ superseded by repo=%@\n"),
+                     this, this->saved_.get (),
+                     this->saved_->repo_,
+                     psg->repo_));
     }
 
   // Modify the TSS if the repo has changed
@@ -128,10 +127,9 @@ ACE_Service_Config_Guard::~ACE_Service_Config_Guard ()
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) SCG:<dtor=%@>")
-                  ACE_TEXT (" - new repo=%@\n"),
-                  this,
-                  this->saved_->repo_));
+                     ACE_TEXT ("ACE (%P|%t) SCG:<dtor=%@>")
+                     ACE_TEXT (" - new repo=%@\n"),
+                     this, this->saved_->repo_));
     }
 }
 
@@ -212,7 +210,6 @@ ACE_Service_Config::parse_args_i (int argc, ACE_TCHAR *argv[])
             break;
           }
         default:; // unknown arguments are benign
-
       }
 
   return 0;
@@ -233,8 +230,8 @@ ACE_Service_Config::open_i (ACE_TCHAR const program_name[],
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE (%P|%t) SC::open_i - this=%@, opened=%d\n"),
-                  this, this->is_opened_));
+                     ACE_TEXT ("ACE (%P|%t) SC::open_i - this=%@, opened=%d\n"),
+                     this, this->is_opened_));
     }
 
   // Guard against reentrant processing.
@@ -306,7 +303,7 @@ ACE_Service_Config::open_i (ACE_TCHAR const program_name[],
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_STARTUP,
-                  ACE_TEXT ("starting up daemon %n\n")));
+                     ACE_TEXT ("starting up daemon %n\n")));
     }
 
   // Initialize the Service Repository (this will still work if
@@ -331,7 +328,7 @@ ACE_Service_Config::open_i (ACE_TCHAR const program_name[],
            (ss, ACE_Service_Config::signal_handler_) == -1))
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("can't register signal handler\n")));
+                         ACE_TEXT ("can't register signal handler\n")));
         }
     }
 #endif /* ACE_LACKS_UNIX_SIGNALS */
@@ -394,7 +391,7 @@ ACE_Service_Config::ACE_Service_Config (bool ignore_static_svcs,
   // TODO: Need to find a more customizable way of instantiating the
   // gestalt but perhaps we should leave this out untill such
   // customizations are identified.
-  ACE_Service_Gestalt* tmp {};
+  ACE_Service_Gestalt *tmp {};
   ACE_NEW_NORETURN (tmp,
                     ACE_Service_Gestalt (size, false, ignore_static_svcs));
 
@@ -413,7 +410,7 @@ ACE_Service_Config::ACE_Service_Config (ACE_TCHAR const program_name[],
   // TODO: Need to find a more customizable way of instantiating the
   // gestalt but perhaps we should leave this out untill such
   // customizations are identified.
-  ACE_Service_Gestalt* tmp {};
+  ACE_Service_Gestalt *tmp {};
   ACE_NEW_NORETURN (tmp,
                     ACE_Service_Gestalt (ACE_Service_Repository::DEFAULT_SIZE, false));
 
@@ -549,16 +546,16 @@ ACE_Service_Config::reconfigure ()
       if (ACE::debug ())
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("beginning reconfiguration at %s"),
-                      ACE_OS::ctime (&t)));
+                         ACE_TEXT ("beginning reconfiguration at %s"),
+                         ACE_OS::ctime (&t)));
         }
 #endif /* ! ACE_NLOGGING */
     }
   if (ACE_Service_Config::process_directives () == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("process_directives")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("process_directives")));
     }
 }
 

@@ -20,7 +20,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_UIPMC_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_UIPMC_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr),
     dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
     send_hi_water_mark_ (0u)
@@ -39,7 +39,7 @@ TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (TAO_ORB_Core *orb_co
     dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
     send_hi_water_mark_ (0u)
 {
-  TAO_UIPMC_Transport* specific_transport {};
+  TAO_UIPMC_Transport *specific_transport {};
   ACE_NEW(specific_transport,
           TAO_UIPMC_Transport (this, orb_core));
 
@@ -282,19 +282,19 @@ TAO_UIPMC_Connection_Handler::open (void*)
               if (TAO_debug_level)
                 {
                   ORBSVCS_ERROR ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
-                              ACE_TEXT ("open, -ORBSendHighWaterMark not specified, ")
-                              ACE_TEXT ("using value of %u bytes\n"),
-                              this->send_hi_water_mark_));
+                            ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
+                            ACE_TEXT ("open, -ORBSendHighWaterMark not specified, ")
+                            ACE_TEXT ("using value of %u bytes\n"),
+                            this->send_hi_water_mark_));
                 }
             }
           else if (TAO_debug_level)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
-                          ACE_TEXT ("open, -ORBSendHighWaterMark not specified, ")
-                          ACE_TEXT ("using -ORBSndSock value of %u bytes\n"),
-                          this->send_hi_water_mark_));
+                        ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
+                        ACE_TEXT ("open, -ORBSendHighWaterMark not specified, ")
+                        ACE_TEXT ("using -ORBSndSock value of %u bytes\n"),
+                        this->send_hi_water_mark_));
             }
         }
       else
@@ -304,10 +304,10 @@ TAO_UIPMC_Connection_Handler::open (void*)
           if (TAO_debug_level)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
-                          ACE_TEXT ("open, -ORBSendHighWaterMark not specified ")
-                          ACE_TEXT ("and getsockopt failed (Errno: '%m'), using %u bytes\n"),
-                          this->send_hi_water_mark_));
+                        ACE_TEXT ("TAO (%P|%t) - UIPMC_Connection_Handler::")
+                        ACE_TEXT ("open, -ORBSendHighWaterMark not specified ")
+                        ACE_TEXT ("and getsockopt failed (Errno: '%m'), using %u bytes\n"),
+                        this->send_hi_water_mark_));
             }
           return -1;
         }

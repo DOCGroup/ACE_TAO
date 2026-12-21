@@ -42,9 +42,7 @@ module DsEventLogAdmin
   ) raises (DsLogAdmin::LogIdAlreadyExists,
                     DsLogAdmin::InvalidLogFullAction,
         DsLogAdmin::InvalidThreshold);
-
   };
-
 };
 
 #endif /* DS_EVENT_LOG_ADMIN_IDL */

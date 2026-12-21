@@ -1,5 +1,4 @@
 #include "ace/Get_Opt.h"
-
 #include "FooC.h"
 #include "ace/SString.h"
 #include "orbsvcs/SecurityC.h"
@@ -39,7 +38,6 @@ null_cipher_test (CORBA::ORB_ptr orb,
                   "(%P|%t) ERROR: Object reference <%s> is "
                   "nil.\n",
                   ior));
-
       throw CORBA::INTERNAL ();
     }
 
@@ -74,7 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "Usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line

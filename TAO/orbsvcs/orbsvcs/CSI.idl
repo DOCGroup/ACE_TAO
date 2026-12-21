@@ -186,7 +186,6 @@ module CSI {
   //// { iso-itu-t (2) international-organization (23) omg (130) security (1)
   /// naming (2) scoped-username(1) }
   const StringOID GSS_NT_Scoped_Username_OID = "oid:2.23.130.1.2.1";
-
 }; // CSI
 
 #endif

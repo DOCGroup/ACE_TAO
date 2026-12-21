@@ -183,7 +183,7 @@ int retrieve_data (char const *content_type,
 
   // Now spawn a view to display the retrieved data.
   if (::spawn_viewer (content_type,
-                      ACE_TEXT_ALWAYS_CHAR(file_addr.get_path_name ())) != 0)
+                      ACE_TEXT_ALWAYS_CHAR (file_addr.get_path_name ())) != 0)
   {
     return -1;
   }

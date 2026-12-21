@@ -206,7 +206,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   for (i = 0; i < argc; i++)
     largv[i] = argv[i];
 
-  ACE_DEBUG ((LM_DEBUG,"server adding args: "));
+  ACE_DEBUG ((LM_DEBUG, "server adding args: "));
   for (i = 0; i < num_extra; i++)
     {
       ACE_DEBUG ((LM_DEBUG, "%s ", extra[i]));

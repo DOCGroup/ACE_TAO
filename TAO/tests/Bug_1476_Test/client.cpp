@@ -95,8 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (tmp.in ()))
         {
-          ACE_ERROR_RETURN ((LM_ERROR, "Invalid IOR.\n")
-                            ,1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Invalid IOR.\n"), 1);
         }
 
       {
@@ -194,21 +193,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         case TAO::Transport_Cache_Manager::CACHE_FOUND_NONE:
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("Expected to find a transport in the cache.\n")
-              ),1);
+                               ACE_TEXT("Expected to find a transport in the cache.\n")),
+                              1);
           }
         case TAO::Transport_Cache_Manager::CACHE_FOUND_CONNECTING:
           {
-            ACE_DEBUG (( LM_DEBUG,
-                        ACE_TEXT ("Transport Cache contains connecting entry as expected.\n")
-              ));
+            ACE_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("Transport Cache contains connecting entry as expected.\n")));
             break; // that's what we expected
           }
         case TAO::Transport_Cache_Manager::CACHE_FOUND_BUSY:
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("Cached Transport is busy.  Should not happen because there's no server.\n")
-              ),1);
+                               ACE_TEXT("Cached Transport is busy.  Should not happen because there's no server.\n")),
+                              1);
           }
         case TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE:
           {
@@ -219,8 +217,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         default:
           {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("Transport_Cache::find returned unknown status.\n")
-              ),1);
+                               ACE_TEXT("Transport_Cache::find returned unknown status.\n")),
+                              1);
           }
         }
 

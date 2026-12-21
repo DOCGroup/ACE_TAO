@@ -64,8 +64,8 @@ ACE_LSOCK_Dgram::ACE_LSOCK_Dgram (ACE_Addr const &local,
                   protocol) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_LSOCK_Dgram")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_LSOCK_Dgram")));
     }
 }
 

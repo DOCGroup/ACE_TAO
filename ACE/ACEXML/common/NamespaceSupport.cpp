@@ -33,7 +33,7 @@ ACEXML_Namespace_Context_Stack::pop ()
       return nullptr;
     }
 
-  ACEXML_NS_CONTEXT* temp {};
+  ACEXML_NS_CONTEXT *temp {};
   int retval = this->stack_.pop (temp);
   if (retval != 0)
     {
@@ -154,7 +154,7 @@ ACEXML_NamespaceSupport::getPrefix (ACEXML_Char const *uri) const
         return entry->ext_id_.c_str ();
       }
 
-  return nullptr;                     // Nothing found.
+  return nullptr;               // Nothing found.
 }
 
 int

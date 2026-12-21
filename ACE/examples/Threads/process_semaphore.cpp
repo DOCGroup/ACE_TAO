@@ -20,7 +20,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_TCHAR const * const name = argc == 1 ? ACE_TEXT("hello") : argv[1];
-  int const iterations =  argc > 2 ? ACE_OS::atoi (argv[2]) : 100;
+  int const iterations = argc > 2 ? ACE_OS::atoi (argv[2]) : 100;
 
   ACE_Process_Semaphore pm (1, name);
 

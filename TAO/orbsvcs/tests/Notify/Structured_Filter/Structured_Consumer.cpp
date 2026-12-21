@@ -85,7 +85,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
       ec->new_for_consumers(CosNotifyChannelAdmin::AND_OP, adminid);
 
-    ACE_ASSERT (! CORBA::is_nil (consumer_admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (consumer_admin.in ()));
 
     if (useFilter)
     {
@@ -123,7 +123,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     sig_var sig = sig::_narrow (object.in ());
 
-    ACE_ASSERT (! CORBA::is_nil (sig.in ()));
+    ACE_ASSERT (!CORBA::is_nil (sig.in ()));
 
     create_consumer (consumer_admin.in (), ec.in (), &client);
 

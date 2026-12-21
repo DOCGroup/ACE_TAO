@@ -35,7 +35,6 @@ BS_Server::BS_Server (char const *packet)
       while (*buf_ptr++ != '\0')
         continue;
     }
-
 }
 
 // Insert the HOST_NAME into the appropriate DRWHO_LIST slot if the

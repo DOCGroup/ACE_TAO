@@ -16,7 +16,7 @@ public:
   Hello &operator= (Hello &&) = delete;
 
   // = The skeleton methods
-  char * get_string () override;
+  char *get_string () override;
 
   void set_string (char const *s) override;
 

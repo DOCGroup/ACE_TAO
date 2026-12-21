@@ -233,7 +233,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
   this->fp_ = ACE_OS::fopen (this->filename_,"r");
   if (this->fp_ != 0)
     {
-      ACE_DEBUG ((LM_DEBUG,"file opened successfully\n"));
+      ACE_DEBUG ((LM_DEBUG, "file opened successfully\n"));
     }
   else
     {
@@ -272,7 +272,7 @@ Client::run ()
                                         &addr);
       flow_spec.length (1);
       flow_spec [0] = entry.entry_to_string ();
-      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Flowspec: %C\n", entry.entry_to_string() ));
+      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Flowspec: %C\n", entry.entry_to_string ()));
 
       AVStreams::MMDevice_var client_mmdevice
         = this->client_mmdevice_._this ();

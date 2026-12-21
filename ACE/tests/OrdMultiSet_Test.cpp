@@ -20,6 +20,7 @@ run_main (int, ACE_TCHAR *[])
 {
   int const ret = 0;
   int *ptr {};
+
   ACE_START_TEST (ACE_TEXT ("OrdMultiSet_Test"));
 
   // make an empty set of int and an iterator

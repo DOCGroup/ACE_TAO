@@ -228,7 +228,6 @@ TAO_Default_Client_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
                                                  argv[curarg]);
                 continue;
               }
-
           }
       }
       else if (ACE_OS::strcasecmp (argv[curarg],

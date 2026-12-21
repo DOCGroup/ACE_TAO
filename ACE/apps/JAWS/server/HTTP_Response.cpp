@@ -110,7 +110,6 @@ HTTP_Response::error_response (int status_code, char const *log_message)
     "</html>\n"
     ;
 
-
   char *buf {};
   char buf1[4 * BUFSIZ];
   char buf2[BUFSIZ];

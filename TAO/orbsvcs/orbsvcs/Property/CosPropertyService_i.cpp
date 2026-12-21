@@ -1143,7 +1143,6 @@ TAO_PropertySetDef::define_property_with_mode (char const *property_name,
                                      property_mode);
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
-
   int const ret = this->hash_table_.bind (hash_key, hash_value, entry_ptr);
 
   //CosProperty_Hash_Value old_value;

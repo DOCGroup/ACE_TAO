@@ -25,7 +25,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIPMC_Mcast_Connection_Handler::TAO_UIPMC_Mcast_Connection_Handler (
   ACE_Thread_Manager *t)
-  : TAO_UIPMC_MCAST_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_UIPMC_MCAST_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr),
     listen_on_all_ (false),
     listener_interfaces_ ()
@@ -147,7 +147,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
                                 target_multicast_group,
                                 this->local_addr_.get_port_number (),
                                 preferred[i].c_str ()
-                              ));
+                            ));
               }
           }
         else if (TAO_debug_level)
@@ -158,7 +158,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
                             target_multicast_group,
                             this->local_addr_.get_port_number (),
                             preferred[i].c_str ()
-                          ));
+                        ));
           }
 
 #ifndef TAO_ALLOW_UNICAST_MIOP
@@ -186,7 +186,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
                               target_multicast_group,
                               this->local_addr_.get_port_number (),
                               ((this->listen_on_all_) ? "All" : "Default")
-                            ));
+                          ));
             }
         }
       else
@@ -199,7 +199,7 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
                               target_multicast_group,
                               this->local_addr_.get_port_number (),
                               ((this->listen_on_all_) ? "All" : "Default")
-                            ));
+                          ));
             }
 
 #ifndef TAO_ALLOW_UNICAST_MIOP

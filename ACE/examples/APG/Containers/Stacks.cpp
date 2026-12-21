@@ -90,7 +90,7 @@ int StackExample::runFixedStack ()
   ACE_Fixed_Stack<DataElement*, 100> fstack;
   for (int k = 0; k < 100; k++)
     {
-      DataElement* elem {};
+      DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (k), -1);
       // ACE_Fixed_Stack stores raw pointers; this example deletes each pointee.
       fstack.push (elem);    // Push the element on the stack.
@@ -98,7 +98,7 @@ int StackExample::runFixedStack ()
 
   for (int l = 0; l < 100; l++)
     {
-      DataElement* elem {};
+      DataElement *elem {};
       fstack.pop (elem);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), elem->getData ()));
       delete elem;
@@ -131,7 +131,7 @@ int StackExample::runUnboundedStack ()
   ACE_Unbounded_Stack_Iterator<DataElement *> iter (ustack);
   for (iter.first (); !iter.done (); iter.advance ())
     {
-      DataElement** elem {};
+      DataElement **elem {};
       iter.next (elem);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"),
                   (*elem)->getData ()));

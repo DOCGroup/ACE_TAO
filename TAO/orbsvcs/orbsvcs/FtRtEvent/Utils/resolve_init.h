@@ -22,13 +22,12 @@ typename T::_ptr_type
 resolve_init (CORBA::ORB_ptr orb,
               char const *id)
 {
-    typename T::_var_type ref {};
-    CORBA::Object_var     obj {};
-    try
+  typename T::_var_type ref {};
+  CORBA::Object_var obj {};
+  try
     {
       CORBA::Object_var obj;
       obj = orb->resolve_initial_references (id);
-
       ref = T::_narrow (obj.in ());
     }
   catch (CORBA::Exception const &)
@@ -40,10 +39,7 @@ resolve_init (CORBA::ORB_ptr orb,
             ));
       if (!CORBA::is_nil (obj.in ()))
         {
-          ORBSVCS_ERROR((
-                      LM_ERROR,
-                      "    due to narrowing problem\n"
-                ));
+          ORBSVCS_ERROR ((LM_ERROR, "    due to narrowing problem\n"));
         }
       throw;
     }
@@ -60,7 +56,7 @@ resolve (CosNaming::NamingContext_ptr context,
     CORBA::Object_var obj;
     obj = context->resolve(id);
 
-  ACE_ASSERT (!CORBA::is_nil(obj.in()));
+  ACE_ASSERT (!CORBA::is_nil (obj.in ()));
 
   typename T::_var_type ref = T::_narrow (obj.in ());
   return ref._retn ();

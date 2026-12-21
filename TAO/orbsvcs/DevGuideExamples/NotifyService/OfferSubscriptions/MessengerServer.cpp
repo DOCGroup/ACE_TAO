@@ -28,16 +28,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    if (parse_args (argc, argv) != 0)
-    {
-      return 1;
-    }
+      if (parse_args (argc, argv) != 0)
+      {
+        return 1;
+      }
 
    CORBA::Object_var rootObj = orb->resolve_initial_references("NameService");
 
@@ -75,17 +75,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
      orb->run ();
    }
   catch (CORBA::Exception const &ex)
-  {
-    std::cerr << "MessengerServer::Caught exception: " << ex << std::endl;
-    return 1;
-  }
+    {
+      std::cerr << "MessengerServer::Caught exception: " << ex << std::endl;
+      return 1;
+    }
 
  return 0;
 }
-
-
-
-
-
-
 

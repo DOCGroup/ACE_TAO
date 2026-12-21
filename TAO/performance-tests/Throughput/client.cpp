@@ -107,7 +107,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_hrtime_t const elapsed_time = ACE_OS::gethrtime () - start;
 
           // convert to microseconds
-          ACE_UINT32 const usecs = ACE_UINT32(elapsed_time / gsf);
+          ACE_UINT32 const usecs = ACE_UINT32 (elapsed_time / gsf);
 
           double bytes =
             (1000000.0 * message_count * message_size) / usecs;

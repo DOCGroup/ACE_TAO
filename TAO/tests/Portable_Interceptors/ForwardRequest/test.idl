@@ -29,7 +29,5 @@ module ForwardRequestTest
     /// Set the references to which requests will be forwarded.
     void forward_references (in Object obj1,
                              in Object obj2);
-
   };
-
 };

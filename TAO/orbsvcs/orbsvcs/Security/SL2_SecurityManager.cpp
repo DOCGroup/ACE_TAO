@@ -161,10 +161,10 @@ TAO::Security::AccessDecision::access_allowed_i (OBJECT_KEY &key,
       if (TAO_debug_level >= 3)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) SL2_AccessDecision::access_decision(%x,%C)"
-                      " collocated %d NOT FOUND using default %d\n",
-                      hash.operator()(key),
-                      operation_name, collocated, access_decision));
+                          "TAO (%P|%t) SL2_AccessDecision::access_decision(%x,%C)"
+                          " collocated %d NOT FOUND using default %d\n",
+                          hash.operator()(key),
+                          operation_name, collocated, access_decision));
         }
     }
   else if (TAO_debug_level >= 3)
@@ -244,11 +244,11 @@ TAO::Security::AccessDecision::add_object
       if (TAO_debug_level > 1)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t): SL2_AccessDecision::add_object(%x,%d) "
-                      "unexpectedly failed (errno=%d)\n",
-                      hash.operator()(key),
-                      allow_insecure_access,
-                      ACE_ERRNO_GET));
+                          "TAO (%P|%t): SL2_AccessDecision::add_object(%x,%d) "
+                          "unexpectedly failed (errno=%d)\n",
+                          hash.operator()(key),
+                          allow_insecure_access,
+                          ACE_ERRNO_GET));
         }
       throw
         CORBA::NO_MEMORY(CORBA::SystemException::_tao_minor_code (TAO::VMCID,
@@ -260,9 +260,9 @@ TAO::Security::AccessDecision::add_object
       if (TAO_debug_level >= 3)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t): SL2_AccessDecision::add_object(%x,%d) okay\n",
-                      hash.operator()(key),
-                      allow_insecure_access));
+                          "TAO (%P|%t): SL2_AccessDecision::add_object(%x,%d) okay\n",
+                          hash.operator()(key),
+                          allow_insecure_access));
         }
     }
 }
@@ -294,9 +294,9 @@ TAO::Security::AccessDecision::remove_object
           if (TAO_debug_level >= 3)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO (%P|%t): SL2_AccessDecision::remove_object(%x) "
-                          "object not found in access map\n",
-                          hash.operator()(key)));
+                              "TAO (%P|%t): SL2_AccessDecision::remove_object(%x) "
+                              "object not found in access map\n",
+                              hash.operator()(key)));
             }
         }
       else
@@ -304,10 +304,10 @@ TAO::Security::AccessDecision::remove_object
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO (%P|%t): SL2_AccessDecision::remove_object(%x) "
-                          " unexpected error during unbind from map (errno=%d\n)",
-                          hash.operator()(key),
-                          ACE_ERRNO_GET));
+                              "TAO (%P|%t): SL2_AccessDecision::remove_object(%x) "
+                              " unexpected error during unbind from map (errno=%d\n)",
+                              hash.operator()(key),
+                              ACE_ERRNO_GET));
             }
 
           throw CORBA::UNKNOWN (CORBA::SystemException::_tao_minor_code (TAO::VMCID,

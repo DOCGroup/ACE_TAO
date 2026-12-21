@@ -377,7 +377,7 @@ TAO_FT_IOGR_Property::remove_primary_tag (
        i < mprofile.profile_count ();
        ++i)
     {
-      TAO_Profile* const profile = mprofile.get_profile (i);
+      TAO_Profile * const profile = mprofile.get_profile (i);
 
       // Get the Tagged Components
       TAO_Tagged_Components &pfile_tagged =

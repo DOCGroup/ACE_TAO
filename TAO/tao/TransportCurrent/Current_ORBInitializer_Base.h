@@ -49,7 +49,6 @@ namespace TAO
       ACE_TString const id_;
     };
   } /* namespace Transport */
-
 } /* namespace TAO */
 
 TAO_END_VERSIONED_NAMESPACE_DECL

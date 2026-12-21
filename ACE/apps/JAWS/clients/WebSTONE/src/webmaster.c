@@ -558,7 +558,6 @@ char *commandline;
               + 1);
       strcpy(webclient_path, temp);
       strcat(webclient_path, "/webclient");
-
     } else
 #else
     temp = temp;
@@ -1073,7 +1072,6 @@ stats_t statarray[MAXCLIENTS];
           strlen(page_stats_as_text));
           page_stats[cnt][i] =
       *text_to_page_stats(page_stats_as_text);
-
         } /* end for */
     } /* end if filelist */
 
@@ -1096,7 +1094,6 @@ stats_t statarray[MAXCLIENTS];
     /* FREE MEMORY ALLOCATED FOR CLIENT STATS, PAGESTATS AS TEXT */
     free(stats_as_text);
     free(page_stats_as_text);
-
 }
 
 /*
@@ -1269,7 +1266,6 @@ page_stats_t *page_stats_total;
 
     rqstat_fprint(stdout, &(masterstat.rs));
     fflush(stdout);
-
 }
 
 #ifdef WIN32
@@ -1422,7 +1418,7 @@ void
 HostEntCpy(struct hostent *dest, struct hostent *src)
 {
 
-  dest->h_name = (char *)malloc(strlen(src->h_name)+1);
+  dest->h_name = (char *)malloc(strlen(src->h_name) + 1);
   strcpy(dest->h_name, src->h_name);
   printf("WebMaster name = %s\n", dest->h_name);
   dest->h_aliases = src->h_aliases;

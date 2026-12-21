@@ -304,7 +304,6 @@ void IpAddress::to_octet(OctetStr& octet) const
    octet.set_data( smival.value.string.ptr, smival.value.string.len);
 }
 
-
 bool IpAddress::is_broadcast() const
 {
   return this->valid ()
@@ -617,7 +616,6 @@ void IpAddress::mask( IpAddress const& ipaddr)
      this->address_buffer[3] = this->address_buffer[3] & ipaddr.address_buffer[3];
      format_output();
   }
-
 }
 
 //========== DNS Iterator Implementation ================================
@@ -792,7 +790,6 @@ UdpAddress::UdpAddress( IpAddress const &ipaddr):IpAddress(ipaddr)
 
 //-----[ destructor ]--------------------------------------------------
 UdpAddress::~UdpAddress() = default;
-
 
   // copy an instance of this Value
 SnmpSyntax& UdpAddress::operator=( SnmpSyntax &val)
@@ -1884,7 +1881,6 @@ int MacAddress::parse_address( char const *inaddr)
     {
       temp[z] = ACE_OS::ace_tolower( temp[z]);
     }
-
 
   // check out the MAC address
   tmp = ( unsigned char *) temp;

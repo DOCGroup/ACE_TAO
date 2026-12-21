@@ -9,6 +9,7 @@ HelloAgain::HelloAgain (CORBA::ORB_ptr orb,
    , thr_id_ (thrid)
 {
 }
+
 char *
 HelloAgain::get_string_again ()
 {
@@ -64,6 +65,7 @@ HelloAgain::get_string ()
       }
     return CORBA::string_dup ("Hello there!");
 }
+
 void
 HelloAgain::shutdown ()
 {

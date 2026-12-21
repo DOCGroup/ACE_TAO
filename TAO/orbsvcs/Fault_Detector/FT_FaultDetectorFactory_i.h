@@ -223,9 +223,7 @@ namespace TAO
 
     /// Optional Naming Service registration state.
     char const * ns_name_ {};
-
     ::CosNaming::NamingContext_var naming_context_;
-
     ::CosNaming::Name this_name_;
 
     /**

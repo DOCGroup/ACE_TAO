@@ -55,11 +55,11 @@ Client_Request_Interceptor::receive_exception (
   ACE_DEBUG ((LM_DEBUG, "received exception %d\n",
               this->exception_count_));
   if (CORBA::is_nil (this->orb_.in ()))
-  {
-    int argc {};
-    ACE_TCHAR **argv {};
-    this->orb_ = CORBA::ORB_init (argc, argv, this->orb_id_.in ());
-  }
+    {
+      int argc {};
+      ACE_TCHAR **argv {};
+      this->orb_ = CORBA::ORB_init (argc, argv, this->orb_id_.in ());
+    }
 
   if (this->exception_count_ == 1)
     {
@@ -88,7 +88,7 @@ Client_Request_Interceptor::receive_exception (
 
       if (std::strcmp (id, "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
       {
-          throw ::CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
+        throw ::CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
       }
     }
 }

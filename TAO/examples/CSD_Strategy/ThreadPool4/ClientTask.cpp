@@ -7,23 +7,22 @@
 #include <cstring>
 #include "ace/SString.h"
 
-ClientTask::ClientTask(Foo_ptr foo,
-                       Callback_ptr callback)
-: foo_(Foo::_duplicate(foo)),
-  callback_(Callback::_duplicate(callback))
+ClientTask::ClientTask (Foo_ptr foo, Callback_ptr callback)
+  : foo_ (Foo::_duplicate (foo)),
+    callback_ (Callback::_duplicate (callback))
 {
 }
 
 int
-ClientTask::open(void*)
+ClientTask::open (void *)
 {
-  if (this->activate(THR_NEW_LWP | THR_JOINABLE, 1) != 0)
+  if (this->activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
     {
       // Assumes that when activate returns non-zero return code that
       // no threads were activated.
-      ACE_ERROR_RETURN((LM_ERROR,
-                        "(%P|%t) ClientTask failed to activate "
-                        "the client thread.\n"),
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         "(%P|%t) ClientTask failed to activate "
+                         "the client thread.\n"),
                        -1);
     }
 
@@ -31,10 +30,9 @@ ClientTask::open(void*)
 }
 
 int
-ClientTask::svc()
+ClientTask::svc ()
 {
-  ACE_DEBUG((LM_DEBUG,
-             "(%P|%t) ClientTask::svc start\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) ClientTask::svc start\n"));
 
   try
   {
@@ -52,29 +50,29 @@ ClientTask::svc()
 
       for (CORBA::Long j = 1; j <= 5; j++)
         {
-          this->foo_->op4(495 + (i * 5) + j);
+          this->foo_->op4 (495 + (i * 5) + j);
         }
 
       try
       {
-        ACE_DEBUG((LM_DEBUG, "(%P|%t) ===> Invoke op5()\n"));
-        this->foo_->op5();
-        ACE_DEBUG((LM_DEBUG, "(%P|%t) ===> No exception raised from op5().  :-(\n"));
+        ACE_DEBUG ((LM_DEBUG, "(%P|%t) ===> Invoke op5()\n"));
+        this->foo_->op5 ();
+        ACE_DEBUG ((LM_DEBUG, "(%P|%t) ===> No exception raised from op5().  :-(\n"));
       }
       catch (const FooException& )
       {
-        ACE_DEBUG((LM_DEBUG,
+        ACE_DEBUG ((LM_DEBUG,
                    "(%P|%t) ===> Caught FooException - as expected.\n"));
       }
 
           // Two-way calls with inout parameters.
-      CORBA::String_var message = CORBA::string_dup( "Hello! " );
+      CORBA::String_var message = CORBA::string_dup ("Hello! ");
       CORBA::Boolean result
         = this->foo_->op6( "TAO User", message.inout());
 
       if (result)
         {
-          ACE_DEBUG((LM_DEBUG,
+          ACE_DEBUG ((LM_DEBUG,
                      "(%P|%t) ===> Message from op6() == %s\n",
                      message.in ()));
         }
@@ -85,7 +83,7 @@ ClientTask::svc()
         }
 
           // Callback test.
-      this->foo_->callback_object (this->callback_.in ());
+          this->foo_->callback_object (this->callback_.in ());
 
       this->foo_->test_callback ();
 
@@ -151,22 +149,19 @@ ClientTask::svc()
      ex._tao_print_exception ("Caught exception in ClientTask::svc():");
   }
   catch (...)
-  {
-    ACE_ERROR((LM_ERROR,
-               "(%P|%t) Unknown (...) exception caught in ClientTask::svc()\n"));
-  }
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) Unknown (...) exception caught in ClientTask::svc()\n"));
+    }
 
-
-  ACE_DEBUG((LM_DEBUG,
-             "(%P|%t) ClientTask::svc end\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) ClientTask::svc end\n"));
 
   return 0;
 }
 
 int
-ClientTask::close(u_long)
+ClientTask::close (u_long)
 {
-  ACE_DEBUG((LM_DEBUG,
-             "(%P|%t) ClientTask::close() - enter/exit\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) ClientTask::close() - enter/exit\n"));
   return 0;
 }

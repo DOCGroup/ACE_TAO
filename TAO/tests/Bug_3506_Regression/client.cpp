@@ -98,6 +98,7 @@ public:
                                "Reference is not of type IF_EXE_M_R::IF_ExeCtrlData\n"),
                               1);
           }
+
         client->foo (ts);
         if (shutdown)
         {
@@ -113,7 +114,7 @@ public:
 };
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR * argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int retval {};
   try

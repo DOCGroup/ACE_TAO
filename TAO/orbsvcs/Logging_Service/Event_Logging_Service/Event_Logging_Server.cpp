@@ -42,7 +42,7 @@ Logging_Svc_Shutdown::operator() (int which_signal)
 // Driver function for the Event_Logging_Service
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   TAO_CEC_Default_Factory::init_svcs ();
 

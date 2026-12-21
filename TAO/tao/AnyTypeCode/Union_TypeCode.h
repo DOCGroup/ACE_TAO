@@ -132,7 +132,6 @@ namespace TAO
       CaseArrayType cases_;
 
       /// @}
-
     };
   }  // End namespace TypeCode
 }  // End namespace TAO

@@ -44,7 +44,6 @@ JAWS_Signal_Task_function (void *)
         default:
           break;
         }
-
     }
 
   return ACE_THR_FUNC_RETURN_NULL;

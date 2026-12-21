@@ -257,7 +257,6 @@ Input_Task::svc ()
   // Synchronise threads
   (void) this->synch_.start_synchronization ();
 
-
   size_t i {};
   for (i = 0;
        i < (number_of_messages - number_of_workers);
@@ -512,7 +511,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return result;
   }
 
-
   // Activate the workers.
   result = output_task.activate (flags,
                                  1,
@@ -523,7 +521,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     return result;
   }
-
 
   // Wait for all threads to terminate.
   result = ACE_Thread_Manager::instance ()->wait ();
