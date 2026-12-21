@@ -269,7 +269,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       ACE_OS::sleep (1); // simple solution ensures ready thread pool
 
-      for (int i = 0; i < data_items; i++)
+      for (int i {}; i < data_items; i++)
         {
           supplier.perform_push ();
         }

@@ -20,7 +20,7 @@
 static constexpr int MAX_ARGS = 16;
 // Name of the client benchmarking tool
 static char const *TESTER = "http_tester";
-static int QUIET = 0;
+static int QUIET {};
 static char const *INTERFACE = "le0";
 static char const *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 static constexpr u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
@@ -215,7 +215,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
 }
 
-static sig_atomic_t done = 0;
+static sig_atomic_t done {};
 
 // Signal handler.
 

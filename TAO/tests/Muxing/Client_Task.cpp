@@ -23,7 +23,7 @@ Client_Task::svc ()
 
   try
     {
-      for (int i = 0; i != this->event_count_; ++i)
+      for (int i {}; i != this->event_count_; ++i)
         {
           this->receiver_->receive_data (payload);
         }

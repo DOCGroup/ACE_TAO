@@ -74,7 +74,7 @@ void test_impl (
     throw "Nil reference after narrow";
   }
 
-  for (int i = 0; i != niterations; ++i)
+  for (int i {}; i != niterations; ++i)
   {
     test->sendc_the_operation (AMI_TestHandler::_nil ());
   }

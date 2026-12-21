@@ -44,7 +44,7 @@ TAO_ZIOP_Service_Context_Handler::process_service_context (
     }
 
   // Extract each policy from the slots we received.
-  for (CORBA::ULong i = 0u; i < static_cast<CORBA::ULong> (policy_value_seq.length ()); ++i)
+  for (CORBA::ULong i {}; i < static_cast<CORBA::ULong> (policy_value_seq.length ()); ++i)
     {
       TAO_InputCDR policy_cdr (
         reinterpret_cast<char const *> (policy_value_seq[i].pvalue.get_buffer ()),

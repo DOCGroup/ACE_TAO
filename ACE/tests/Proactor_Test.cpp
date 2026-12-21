@@ -1374,7 +1374,7 @@ Client::initiate_write_stream ()
 
 #if defined (ACE_WIN32)
 
-  ACE_Message_Block *mb1 = 0,
+  ACE_Message_Block *mb1 {},
                     *mb2 = 0,
                     *mb3 {};
 
@@ -1458,7 +1458,7 @@ Client::initiate_read_stream ()
     std::strlen (complete_message);
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
-  ACE_Message_Block *mb1 = 0,
+  ACE_Message_Block *mb1 {},
                     *mb2 = 0,
                     *mb3 = 0,
                     *mb4 = 0,

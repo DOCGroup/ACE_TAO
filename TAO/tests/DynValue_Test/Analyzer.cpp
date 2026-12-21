@@ -379,7 +379,7 @@ DynAnyAnalyzer::analyze (
             DynamicAny::DynSequence_var
               ds (DynamicAny::DynSequence::_narrow (da));
 
-            int i = 0;
+            int i {};
             if (newline)
               {
                 ACE_DEBUG ((LM_DEBUG, "\n"));

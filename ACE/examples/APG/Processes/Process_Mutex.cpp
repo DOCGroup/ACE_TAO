@@ -20,7 +20,7 @@ public:
   {
     ACE_TRACE ("GResourceUser::run");
 
-    int count = 0;
+    int count {};
     while (count++ < 10)
       {
         int result = this->gmutex_.acquire ();

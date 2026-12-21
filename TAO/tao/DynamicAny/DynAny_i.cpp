@@ -507,7 +507,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                     {
@@ -528,7 +528,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -549,7 +549,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -570,7 +570,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -591,7 +591,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (ACE::is_inequal (lvalues[i], rvalues[i]))
                       {
@@ -612,7 +612,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (ACE::is_inequal (lvalues[i], rvalues[i]))
                       {
@@ -633,7 +633,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -654,7 +654,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -675,7 +675,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -696,7 +696,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -717,7 +717,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -738,7 +738,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {
@@ -759,7 +759,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
                     return false;
                   }
 
-                for (CORBA::ULong i = 0; i < lvalues->length(); ++i)
+                for (CORBA::ULong i {}; i < lvalues->length(); ++i)
                   {
                     if (lvalues[i] != rvalues[i])
                       {

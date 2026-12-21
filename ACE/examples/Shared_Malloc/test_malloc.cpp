@@ -36,7 +36,7 @@ gen_size ()
 static int
 malloc_recurse (int count)
 {
-  static char default_char = 0;
+  static char default_char {};
 
   if (count <= 0)
     {

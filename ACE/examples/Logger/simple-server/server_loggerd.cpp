@@ -12,7 +12,7 @@
 #include "Logging_Acceptor.h"
 #include "Reactor_Singleton.h"
 
-static sig_atomic_t finished = 0;
+static sig_atomic_t finished {};
 
 extern "C" void
 handler (int)

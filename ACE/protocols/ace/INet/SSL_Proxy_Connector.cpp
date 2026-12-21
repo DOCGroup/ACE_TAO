@@ -51,7 +51,7 @@ namespace ACE
         // is 0 (wait as long as it takes) then don't worry about the blocking
         // status; we'll block in SSL_connect if the socket is blocking, and
         // block in ACE::select if not.
-        int reset_blocking_mode = 0;
+        int reset_blocking_mode {};
         if (timeout != nullptr)
           {
             reset_blocking_mode = ACE_BIT_DISABLED (ACE::get_flags (handle),

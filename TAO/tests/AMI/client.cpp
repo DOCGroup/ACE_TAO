@@ -12,10 +12,10 @@
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int nthreads = 5;
 int niterations = 5;
-int debug = 0;
+int debug {};
 int shutdown_flag = 0;
 int perform_work_flag = 1;
-int number_of_replies = 0;
+int number_of_replies {};
 
 CORBA::Long in_number = 931232;
 char const *in_str = "Let's talk AMI.";
@@ -307,7 +307,7 @@ Client::svc ()
 {
   try
     {
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
           ami_test_var_->sendc_foo (the_handler_var_.in (), in_number, in_str);
         }

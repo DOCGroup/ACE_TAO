@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::StringList_var seq =
         hello->get_stringList ();
 
-      for (CORBA::ULong i = 0; i<seq->length(); i++)
+      for (CORBA::ULong i {}; i<seq->length(); i++)
         {
           CORBA::String_var the_string = CORBA::string_dup ((*seq)[i]);
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
@@ -71,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::StringList_var seq2;
       hello->get_stringList2 (true, seq2.out ());
 
-      for (CORBA::ULong i = 0; i<seq2->length(); i++)
+      for (CORBA::ULong i {}; i<seq2->length(); i++)
         {
           CORBA::String_var the_string = seq2.in()[i].in();
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       hello->mod_stringList (seq.inout ());
 
-      for (CORBA::ULong i = 0; i<seq->length(); i++)
+      for (CORBA::ULong i {}; i<seq->length(); i++)
         {
           CORBA::String_var the_string = CORBA::string_dup ((*seq)[i]);
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
@@ -115,7 +115,7 @@ void get_stringList2 (Test::Hello_var hello)
       // Shutdown the ORB and block until the shutdown is complete.
       hello->get_stringList2 (false, seq2.out ());
 
-      for (CORBA::ULong i = 0; i<seq2->length(); i++)
+      for (CORBA::ULong i {}; i<seq2->length(); i++)
         {
           CORBA::String_var the_string = seq2.in()[i].in ();
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",

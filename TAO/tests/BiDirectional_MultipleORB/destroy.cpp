@@ -76,7 +76,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   int result {};
 
-  for (int i=0; i<10; i++)
+  for (int i {}; i<10; i++)
   {
     result = test_with_bidir_poa (argc, argv, "poa_1", 1);
     ACE_ASSERT (result == 0);
