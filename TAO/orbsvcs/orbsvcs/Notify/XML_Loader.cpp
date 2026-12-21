@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/XML_Loader.h"
@@ -37,7 +38,7 @@ namespace {
       ACE_CString value = ACE_TEXT_ALWAYS_CHAR(attrs->getValue (i));
       if (std::strcmp (name.c_str (), TAO_VERSIONED_NAMESPACE_NAME::TAO_Notify::TOPOLOGY_ID_NAME) == 0)
       {
-        id = ACE_OS::atoi (value.c_str ());
+        id = std::atoi (value.c_str ());
       }
       nvp.push_back (NVP (name.c_str (), value.c_str ()));
     }

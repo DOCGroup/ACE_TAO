@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include "ace/OS_NS_math.h"
 //FUZZ: disable check_for_math_include/
 #include <math.h>
 

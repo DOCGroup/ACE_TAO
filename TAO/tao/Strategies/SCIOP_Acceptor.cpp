@@ -1,4 +1,5 @@
 #include "tao/Strategies/SCIOP_Acceptor.h"
+#include <cstdlib>
 #include "tao/Strategies/SCIOP_Profile.h"
 
 #if TAO_HAS_SCIOP == 1
@@ -1064,7 +1065,7 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
             }
           else if (name == "portspan")
             {
-              int const range = ACE_OS::atoi (value.c_str ());
+              int const range = std::atoi (value.c_str ());
               // @@ What's the lower bound on the range?  zero, or one?
               if (range < 1 || range > ACE_MAX_DEFAULT_PORT)
                 {

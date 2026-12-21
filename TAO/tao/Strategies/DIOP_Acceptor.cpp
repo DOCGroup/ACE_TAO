@@ -1,4 +1,5 @@
 #include "tao/Strategies/DIOP_Acceptor.h"
+#include <cstdlib>
 
 #if defined (TAO_HAS_DIOP) && (TAO_HAS_DIOP != 0)
 
@@ -684,9 +685,7 @@ TAO_DIOP_Acceptor::parse_address (char const *address,
       unsigned short portno {};
       if (port_separator_loc != nullptr)
         {
-          portno =
-            static_cast<u_short> (ACE_OS::atoi (port_separator_loc +
-                                                sizeof (':')));
+          portno = static_cast<u_short> (std::atoi (port_separator_loc + sizeof (':')));
         }
       this->default_address_.set_port_number (portno);
 
@@ -1184,7 +1183,7 @@ TAO_DIOP_Acceptor::parse_options (char const *str)
             }
           else if (name == "portspan")
             {
-              int const range = ACE_OS::atoi (value.c_str ());
+              int const range = std::atoi (value.c_str ());
               // @@ What's the lower bound on the range?  zero, or one?
               if (range < 1 || range > ACE_MAX_DEFAULT_PORT)
                 {

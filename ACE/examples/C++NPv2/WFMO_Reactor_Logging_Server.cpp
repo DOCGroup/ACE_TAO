@@ -3,6 +3,7 @@
 */
 
 #include "ace/config-all.h"
+#include <cstring>
 
 #if defined (ACE_WIN32)
 
@@ -48,7 +49,7 @@ public:
       }
 
     user_input[count] = '\0';
-    if (ACE_OS::strncmp (user_input, "quit", 4) == 0)
+    if (std::strncmp (user_input, "quit", 4) == 0)
       {
         return -1;
       }

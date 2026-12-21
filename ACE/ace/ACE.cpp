@@ -3506,7 +3506,7 @@ ACE::strnew (char const *s)
                   nullptr);
 #endif  /* ACE_HAS_ALLOC_HOOKS */
 
-  return ACE_OS::strcpy (t, s);
+  return std::strcpy (t, s);
 }
 
 #if defined (ACE_HAS_WCHAR)

@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include "orbsvcs/Notify/ETCL_Filter.h"
 #include "tao/debug.h"
 #include "orbsvcs/Notify/Notify_Constraint_Visitors.h"
@@ -562,7 +563,7 @@ TAO_Notify_ETCL_Filter::load_attrs(TAO_Notify::NVPList const &attrs)
   TAO_Notify_Object::load_attrs (attrs);
   if (attrs.find ("FilterId", value))
   {
-    ACE_ASSERT (this->id_ == ACE_OS::atoi (value));
+    ACE_ASSERT (this->id_ == std::atoi (value));
   }
 
   if (attrs.find ("Grammar", value))
@@ -580,7 +581,7 @@ TAO_Notify_ETCL_Filter::load_child (ACE_CString const &type, CORBA::Long, TAO_No
     char const *value {};
     if (attrs.find ("ConstraintId", value))
     {
-      TAO_Notify_Object::ID id = ACE_OS::atoi (value);
+      TAO_Notify_Object::ID id = std::atoi (value);
       constraint_expr_ids_ = id;
 
       if (DEBUG_LEVEL)

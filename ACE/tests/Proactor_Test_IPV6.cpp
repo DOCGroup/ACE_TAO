@@ -1306,7 +1306,7 @@ Client::addresses (ACE_INET_Addr const & peer, ACE_INET_Addr const & local)
     {
       if (nullptr != addr.get_host_addr (my_name, sizeof (my_name)))
         {
-          if (0 != ACE_OS::strncmp (peer_name, my_name, sizeof (my_name)))
+          if (0 != std::strncmp (peer_name, my_name, sizeof (my_name)))
             {
               ACE_ERROR
                 ((LM_ERROR,

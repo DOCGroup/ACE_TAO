@@ -1,4 +1,5 @@
 #include "orbsvcs/Notify/Name_Value_Pair.h"
+#include <cstdlib>
 #include <cstring>
 #include "orbsvcs/Notify/Property_T.h"
 #include "ace/OS_NS_stdio.h"
@@ -130,7 +131,7 @@ namespace TAO_Notify
     char const *v;
     if (find(p.name(), v))
     {
-      p.assign (static_cast<CORBA::Short> (ACE_OS::atoi(v)));
+      p.assign (static_cast<CORBA::Short> (std::atoi(v)));
     }
   }
 
@@ -139,7 +140,7 @@ namespace TAO_Notify
     char const *v;
     if (find(p.name(), v))
     {
-      p.assign (static_cast<CORBA::Long> (ACE_OS::atoi(v)));
+      p.assign (static_cast<CORBA::Long> (std::atoi(v)));
     }
   }
 
@@ -173,7 +174,7 @@ namespace TAO_Notify
     char const *val;
     if (find(n, val))
     {
-      v = static_cast<CORBA::Long> (ACE_OS::atoi(val));
+      v = static_cast<CORBA::Long> (std::atoi(val));
       return true;
     }
     return false;

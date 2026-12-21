@@ -1,4 +1,5 @@
 #include "tao/Strategies/SCIOP_Profile.h"
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 
@@ -172,8 +173,7 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
       ACE_OS::strncpy (tmp.inout (), cp_pos + 1, length_port);
       tmp[length_port] = '\0';
 
-      this->endpoint_.port_ =
-        static_cast<CORBA::UShort> (ACE_OS::atoi (tmp.in ()));
+      this->endpoint_.port_ = static_cast<CORBA::UShort> (std::atoi (tmp.in ()));
 
       length_host = cp_pos - ior;
     }

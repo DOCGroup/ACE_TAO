@@ -175,9 +175,9 @@ TAO_Persistent_Bindings_Map::shared_bind (char const *id,
       char * ref_ptr = ptr;
       char * id_ptr =  ptr + ref_len;
       char * kind_ptr = ptr + ref_len + id_len;
-      ACE_OS::strcpy (ref_ptr, ref.in ());
-      ACE_OS::strcpy (id_ptr, id);
-      ACE_OS::strcpy (kind_ptr, kind);
+      std::strcpy (ref_ptr, ref.in ());
+      std::strcpy (id_ptr, id);
+      std::strcpy (kind_ptr, kind);
 
       TAO_Persistent_ExtId new_name (id_ptr, kind_ptr);
       TAO_Persistent_IntId new_entry (ref_ptr, type);
