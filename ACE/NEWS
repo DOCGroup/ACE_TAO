@@ -1,12 +1,6 @@
 USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 ====================================================
 
-. The configuration macros ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R and
-  ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R have been split into separate
-  ACE_HAS_2_PARAM_ASCTIME_R, ACE_HAS_2_PARAM_CTIME_R,
-  ACE_HAS_SIZET_PTR_ASCTIME_R and ACE_HAS_SIZET_PTR_CTIME_R macros.
-  ACE_LACKS_CTIME_R opts out of the native ctime_r implementation.
-
 . Removed the unused ACE_LACKS_STRTOL and ACE_LACKS_STRTOUL configuration
   macros and their emulations. The narrow-character ACE_OS wrappers now use
   the standard C++ library implementations.
