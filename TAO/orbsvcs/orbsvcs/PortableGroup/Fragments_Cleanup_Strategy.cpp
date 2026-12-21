@@ -63,7 +63,6 @@ namespace
                    reinterpret_cast<ACE_COMPARE_FUNC> (cpscmp));
 #endif /* ACE_LACKS_QSORT */
   }
-
 }
 
 namespace TAO_PG
@@ -242,7 +241,6 @@ namespace TAO_PG
         packets.unbind (sorted_set[i]);
       }
   }
-
 } // namespace TAO_PG
 
 TAO_END_VERSIONED_NAMESPACE_DECL

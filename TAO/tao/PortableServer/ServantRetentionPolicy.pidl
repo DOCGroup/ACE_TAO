@@ -37,7 +37,6 @@ module PortableServer
   };
 
 #endif
-
 };
 
 #endif // _PORTABLESERVER_SERVANTRETENTIONPOLICY_IDL_

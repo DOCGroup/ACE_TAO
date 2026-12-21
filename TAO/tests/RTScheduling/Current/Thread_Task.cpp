@@ -85,7 +85,6 @@ Thread_Task::activate_task (int thr_count)
     }
   return 0;
 }
-
 int
 Thread_Task::svc ()
 {

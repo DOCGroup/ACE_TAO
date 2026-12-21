@@ -15,7 +15,7 @@ using Status_List = ACE_Vector<unsigned char, ACE_VECTOR_DEFAULT_SIZE>;
 class args {};
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try
   {

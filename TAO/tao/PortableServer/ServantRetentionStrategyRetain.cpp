@@ -351,7 +351,7 @@ namespace TAO
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("(%t) TAO_Root_POA::is_servant_in_map: waiting for servant to deactivate\n")));
+                            ACE_TEXT ("(%t) TAO_Root_POA::is_servant_in_map: waiting for servant to deactivate\n")));
                 }
 
               // We are going to wait on this condition variable; the POA
@@ -400,7 +400,7 @@ namespace TAO
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("(%t) TAO_Root_POA::is_user_id_in_map: waiting for servant to deactivate\n")));
+                            ACE_TEXT ("(%t) TAO_Root_POA::is_user_id_in_map: waiting for servant to deactivate\n")));
                 }
 
               // We are going to wait on this condition variable; the POA
@@ -953,7 +953,6 @@ namespace TAO
     {
       return this->active_object_map_.get();
     }
-
   }
 }
 

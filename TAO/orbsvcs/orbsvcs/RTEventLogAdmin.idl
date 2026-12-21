@@ -42,9 +42,7 @@ module RTEventLogAdmin
   ) raises (DsLogAdmin::LogIdAlreadyExists,
                     DsLogAdmin::InvalidLogFullAction,
         DsLogAdmin::InvalidThreshold);
-
   };
-
 };
 
 #endif /* RTEVENT_LOG_ADMIN_IDL */

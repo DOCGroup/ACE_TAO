@@ -114,7 +114,6 @@ namespace ACE
         this->status_.set_reason (reason);
         return true;
       }
-
   }
 }
 

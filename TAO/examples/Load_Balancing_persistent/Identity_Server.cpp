@@ -87,7 +87,6 @@ Identity_Server::init (int argc,
         {
           policies[i]->destroy ();
         }
-
     }
   catch (CORBA::Exception const & ex)
     {
@@ -117,7 +116,6 @@ Identity_Server::register_groups ()
                          "problems using the factory ior\n"),
                         -1);
     }
-
 
   // Unbind the previously registered random group.
   try

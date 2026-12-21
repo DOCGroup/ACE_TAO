@@ -226,7 +226,6 @@ TAO_SSLIOP_Endpoint::hash ()
       return this->hash_val_;
     }
 
-
     // Note that we are not using the underlying IIOP endpoint's hash
     // value in order to avoid the influence of the IIOP port number,
     // since it is ignored anyway. When it features a

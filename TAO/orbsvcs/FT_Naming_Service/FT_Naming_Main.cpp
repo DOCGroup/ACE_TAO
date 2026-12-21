@@ -28,15 +28,15 @@ Naming_Svc_Shutdown::operator() (int which_signal)
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("FT Name Service: shutting down on signal %d\n"),
-                  which_signal));
+                      ACE_TEXT ("FT Name Service: shutting down on signal %d\n"),
+                      which_signal));
     }
   (void) this->ns_.shutdown ();
 }
 
 // Driver function for the TAO FT Naming Service.
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   TAO_FT_Naming_Service naming_service;
 

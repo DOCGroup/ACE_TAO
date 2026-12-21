@@ -728,7 +728,6 @@ ifr_adding_visitor::visit_interface_fwd (AST_InterfaceFwd *node)
                                        bases
                                      );
                 }
-
             }
           else
             {
@@ -745,7 +744,6 @@ ifr_adding_visitor::visit_interface_fwd (AST_InterfaceFwd *node)
           node->ifr_added (true);
           i->ifr_fwd_added (true);
         }
-
    }
   catch (CORBA::Exception const &ex)
     {
@@ -1832,7 +1830,6 @@ ifr_adding_visitor::visit_home (AST_Home *node)
                 }
 
               // Re-populate the repository entry.
-
             }
           else
             {
@@ -2572,7 +2569,6 @@ ifr_adding_visitor::visit_string (AST_String *node)
           this->ir_current_ =
             be_global->repository ()->create_wstring (bound);
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

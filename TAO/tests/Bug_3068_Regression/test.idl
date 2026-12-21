@@ -9,7 +9,6 @@ interface Callback
   /// A simple remote call takes a payload to increase the duration of
   /// call to trigger the wait strategy and thus the error.
   void callback_method (in CORBA::OctetSeq payload);
-
 };
 
 interface Simple_Server

@@ -349,7 +349,6 @@ ACE_FlReactor::reset_timeout ()
     return;
   ACE_Time_Value *max_wait_time =
     this->timer_queue_->calculate_timeout (nullptr);
-
   if (max_wait_time != nullptr)
     {
       float t = max_wait_time->sec ()

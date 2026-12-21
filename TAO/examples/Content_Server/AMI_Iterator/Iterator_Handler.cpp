@@ -8,7 +8,7 @@
 #include "ace/OS_NS_string.h"
 
 Iterator_Handler::Iterator_Handler ()
-  : file_ (ACE_sap_any_cast (ACE_FILE_Addr const &)),
+  : file_ (ACE_sap_any_cast (ACE_FILE_Addr const&)),
     file_io_ (),
     contents_ (),
     metadata_ (),
@@ -146,7 +146,7 @@ int
 Iterator_Handler::get_viewer (char *viewer,
                               size_t length)
 {
-  char const * const content_type = this->metadata_->content_type.in ();
+  char const *const content_type = this->metadata_->content_type.in ();
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
     {

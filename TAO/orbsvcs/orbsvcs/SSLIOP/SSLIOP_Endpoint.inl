@@ -19,7 +19,6 @@ TAO_SSLIOP_Endpoint::iiop_endpoint (TAO_IIOP_Endpoint *iiop_endpoint,
           TAO_Endpoint *endpoint = iiop_endpoint->duplicate ();
 
           new_endpoint = dynamic_cast<TAO_IIOP_Endpoint *> (endpoint);
-
         }
       else
         {

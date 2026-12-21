@@ -171,7 +171,6 @@ TimeStamp_Protocol_Object::destroy ()
   return 0;
 }
 
-
 TimeStamp_Protocol_Factory::TimeStamp_Protocol_Factory () = default;
 
 TimeStamp_Protocol_Factory::~TimeStamp_Protocol_Factory () = default;

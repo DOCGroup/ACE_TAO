@@ -52,8 +52,7 @@ test_simple_argv (ACE_TCHAR *argv[])
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT (" (%d) %s\n"),
-                  i,
-                  a.argv ()[i]));
+                  i, a.argv ()[i]));
     }
 
   return 0;

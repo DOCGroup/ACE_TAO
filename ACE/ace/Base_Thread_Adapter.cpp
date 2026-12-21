@@ -57,8 +57,8 @@ ACE_Base_Thread_Adapter::inherit_log_msg ()
   if (ACE_Base_Thread_Adapter::inherit_log_msg_hook_ != nullptr)
     {
       (*ACE_Base_Thread_Adapter::inherit_log_msg_hook_)(
-             this->thr_desc_,
-             this->log_msg_attributes_);
+           this->thr_desc_,
+           this->log_msg_attributes_);
     }
 
   // Initialize the proper configuration context for the new thread

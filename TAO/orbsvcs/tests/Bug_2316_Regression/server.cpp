@@ -35,7 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-        CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
         if (parse_args (argc, argv) != 0)
         {
@@ -49,7 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         Server_impl* server_obj = new Server_impl(orb.in());
         PortableServer::ServantBase_var owner (server_obj);
-        server_var const server = server_obj->_this();
+        server_var const server = server_obj->_this ();
         CORBA::String_var const ior = orb->object_to_string (server.in ());
 
         FILE *output_file = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_output_file), "w");

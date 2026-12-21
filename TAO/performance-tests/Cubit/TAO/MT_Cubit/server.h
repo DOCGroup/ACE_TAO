@@ -91,7 +91,7 @@ private:
   ACE_TCHAR **argv_ {};
 
   /// Array to hold pointers to the Cubit objects.
-  char * *cubits_ {};
+  char **cubits_ {};
 
   /// Pointer to the high priority task
   Cubit_Task *high_priority_task_ {};

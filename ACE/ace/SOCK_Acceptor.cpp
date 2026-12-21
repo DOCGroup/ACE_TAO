@@ -395,8 +395,8 @@ ACE_SOCK_Acceptor::ACE_SOCK_Acceptor (ACE_Addr const &local_sap,
                   ipv6_only) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Acceptor")));
     }
 }
 
@@ -459,8 +459,8 @@ ACE_SOCK_Acceptor::ACE_SOCK_Acceptor (ACE_Addr const &local_sap,
                   ipv6_only) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Acceptor")));
     }
 }
 

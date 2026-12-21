@@ -47,7 +47,7 @@ int AcceptHandler::open() {
           {
             ACE_ERROR((LM_ERROR, ACE_TEXT("%N:%l: Failed to close the socket ")
                        ACE_TEXT ("after previous error. (errno = %i: %m)\n"),
-                          ACE_ERRNO_GET));
+                       ACE_ERRNO_GET));
           }
         return -1;
     }
@@ -81,7 +81,7 @@ int AcceptHandler::handle_input(ACE_HANDLE) {
     if (mAcceptor.accept(reader->getStream(), &clientAddr) == -1)
       {
         ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("%N:%l: Failed to accept ")
-                      ACE_TEXT ("client connection. (errno = %i: %m)\n"), ACE_ERRNO_GET), -1);
+                          ACE_TEXT ("client connection. (errno = %i: %m)\n"), ACE_ERRNO_GET), -1);
       }
 
     // register the reader with the reactor

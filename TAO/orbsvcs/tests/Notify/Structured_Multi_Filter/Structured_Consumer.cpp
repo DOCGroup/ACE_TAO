@@ -29,7 +29,7 @@ public:
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:f:s:e:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:f:s:e:"));
   int x;
 
   while ((x = get_opts ()) != -1)

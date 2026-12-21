@@ -11,8 +11,8 @@
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_TCHAR const * const prog_name  = argv[0];
-  int const iterations  = argc < 2 ? 10 : ACE_OS::atoi (argv[1]);
+  ACE_TCHAR const * const prog_name = argv[0];
+  int const iterations = argc < 2 ? 10 : ACE_OS::atoi (argv[1]);
   ACE_TCHAR const * const logger_key = argc < 3 ? ACE_DEFAULT_LOGGER_KEY : argv[2];
   int const verbose = argc < 4 ? 0 : ACE_Log_Msg::VERBOSE;
 

@@ -195,7 +195,6 @@ Scavenger_Task::svc()
                    "Mismatched response from <%s>\n", endpoint_));
         break;
       }
-
     }
   stream.close();
 

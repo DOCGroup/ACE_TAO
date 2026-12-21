@@ -546,7 +546,6 @@ namespace ACE_OS {
   int vaswprintf_emulation (wchar_t **bufp, const wchar_t *format, va_list argptr);
 #endif /* ACE_HAS_WCHAR */
 #endif /* !ACE_HAS_VASWPRINTF */
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

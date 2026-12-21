@@ -508,9 +508,9 @@ TAO_IIOP_Connector::complete_connection (int result,
               if (TAO_debug_level > 2)
                 {
                   TAOLIB_ERROR ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
-                              ACE_TEXT ("complete_connection, wait for completion ")
-                              ACE_TEXT ("failed for 1 pending connect\n")));
+                                 ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::")
+                                 ACE_TEXT ("complete_connection, wait for completion ")
+                                 ACE_TEXT ("failed for 1 pending connect\n")));
                 }
             }
         }
@@ -610,8 +610,8 @@ TAO_IIOP_Connector::complete_connection (int result,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                     ACE_TEXT("TAO (%P|%t) - IIOP_Connector::make_connection, ")
-                     ACE_TEXT("transport in error before cache!\n")));
+                         ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::make_connection, ")
+                         ACE_TEXT ("transport in error before cache!\n")));
         }
       transport->connection_handler()->cancel_pending_connection();
       return nullptr;
@@ -673,8 +673,8 @@ TAO_IIOP_Connector::complete_connection (int result,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                     ACE_TEXT("TAO (%P|%t) - IIOP_Connector::make_connection, ")
-                     ACE_TEXT("transport in error after cache!\n")));
+                         ACE_TEXT ("TAO (%P|%t) - IIOP_Connector::make_connection, ")
+                         ACE_TEXT ("transport in error after cache!\n")));
         }
       svc_handler->cancel_pending_connection();
       transport->purge_entry();
@@ -798,7 +798,7 @@ int
 TAO_IIOP_Connector::cancel_svc_handler (
   TAO_Connection_Handler * svc_handler)
 {
-  TAO_IIOP_Connection_Handler* const handler= dynamic_cast<TAO_IIOP_Connection_Handler*>(svc_handler);
+  TAO_IIOP_Connection_Handler * const handler = dynamic_cast<TAO_IIOP_Connection_Handler*>(svc_handler);
 
   // Cancel from the connector
   if (handler)

@@ -8,7 +8,7 @@ int runStatic(CORBA::ORB_ptr orb)
 {
   try
     {
-        CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
 
         DynamicAny::DynAnyFactory_var const dfact = DynamicAny::DynAnyFactory::_narrow (obj.in ());
 
@@ -19,11 +19,11 @@ int runStatic(CORBA::ORB_ptr orb)
                             -1);
         }
 
-        DynamicAny::DynAny_var const dany = dfact->create_dyn_any_from_type_code (DynAnyTest::_tc_EventData);
+      DynamicAny::DynAny_var const dany = dfact->create_dyn_any_from_type_code (DynAnyTest::_tc_EventData);
 
         DynamicAny::DynUnion_var const dunion = DynamicAny::DynUnion::_narrow (dany.in ());
 
-        DynamicAny::DynAny_var const disc = dunion->get_discriminator();
+        DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 
         DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 
@@ -53,7 +53,7 @@ int runDynamic(CORBA::ORB_ptr orb)
     {
       // Create typecode for EventKind.
 
-        CORBA::EnumMemberSeq eseq {};
+      CORBA::EnumMemberSeq eseq {};
 
       eseq.length (2);
 
@@ -107,10 +107,10 @@ int runDynamic(CORBA::ORB_ptr orb)
           }
 
         DynamicAny::DynAny_var dany =
-                    dfact->create_dyn_any_from_type_code(eventDataTc.in ());
+                    dfact->create_dyn_any_from_type_code (eventDataTc.in ());
 
         DynamicAny::DynUnion_var dunion =
-          DynamicAny::DynUnion::_narrow(dany.in ());
+          DynamicAny::DynUnion::_narrow (dany.in ());
 
         DynamicAny::DynAny_var disc = dunion->get_discriminator();
 

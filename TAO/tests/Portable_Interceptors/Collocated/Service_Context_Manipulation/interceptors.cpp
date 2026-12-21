@@ -247,7 +247,7 @@ Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
 
 Echo_Server_Request_Interceptor::~Echo_Server_Request_Interceptor ()
 {
-  ACE_DEBUG ((LM_DEBUG,"(%P|%t) ~Echo_Server_Request_Interceptor\n"));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) ~Echo_Server_Request_Interceptor\n"));
 }
 
 char *

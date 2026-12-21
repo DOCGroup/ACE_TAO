@@ -87,8 +87,8 @@ TAO_SCIOP_Profile::decode_profile (TAO_InputCDR& cdr)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) SCIOP_Profile::decode - ")
-                      ACE_TEXT ("error while decoding host/port")));
+                    ACE_TEXT ("TAO (%P|%t) SCIOP_Profile::decode - ")
+                    ACE_TEXT ("error while decoding host/port")));
         }
       return -1;
     }
@@ -207,10 +207,10 @@ TAO_SCIOP_Profile::parse_string_i (char const *ior)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SCIOP_Profile::parse_string ")
-                          ACE_TEXT ("- %p\n\n"),
-                          ACE_TEXT ("cannot determine hostname")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) ")
+                        ACE_TEXT ("SCIOP_Profile::parse_string ")
+                        ACE_TEXT ("- %p\n\n"),
+                        ACE_TEXT ("cannot determine hostname")));
             }
 
           // @@ What's the right exception to throw here?

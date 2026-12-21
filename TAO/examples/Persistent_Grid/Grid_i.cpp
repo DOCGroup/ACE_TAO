@@ -39,13 +39,12 @@ Grid_i::Grid_i (CORBA::Short x,
             {
               ACE_ALLOCATOR (array_[ctr],
                              static_cast<CORBA::Long *> (mem_pool->malloc (x *
-                                                                sizeof (CORBA::Long ))));
+                                                                sizeof (CORBA::Long))));
             }
 
           mem_pool->bind ("Array", array_);
         }
     }
-
 }
 
 //  Set a value in the grid.

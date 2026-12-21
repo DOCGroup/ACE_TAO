@@ -15,8 +15,6 @@ Receiver_StreamEndPoint::get_callback (char const *,
   // Return the receiver application callback to the AVStreams for
   // future upcalls.
   callback = std::addressof (this->callback_);
-
-
   // Get the stream controller for this stream.
   try
     {

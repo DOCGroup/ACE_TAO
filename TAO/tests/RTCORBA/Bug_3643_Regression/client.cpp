@@ -110,12 +110,12 @@ Task::svc ()
       millis.tv_sec  = 0L;
       millis.tv_nsec = 50 * 1000000L; // 1e6 nanos per milli
 
-      ACE_hrtime_t const start = ACE_OS::gethrtime();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       for (int i = 0; i != iterations; ++i)
         {
           // ~20 req/sec means to sleep 50 millis between each
-          ACE_OS::nanosleep(&millis); // ignore signals
+          ACE_OS::nanosleep (&millis); // ignore signals
 
           CORBA::Long mtc = 0;
           CORBA::Long r =
@@ -141,7 +141,7 @@ Task::svc ()
               tc = mtc;
             }
         }
-      ACE_hrtime_t const duration = ACE_OS::gethrtime() - start;
+      ACE_hrtime_t const duration = ACE_OS::gethrtime () - start;
       double tp = ((double) iterations) / (duration / 1000000);
       tp *= 1000.0;
       ACE_DEBUG ((LM_DEBUG, "Throughput: %d\n", tp));
@@ -168,7 +168,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -178,7 +178,7 @@ Task::svc ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -230,7 +230,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ERROR_RETURN ((LM_ERROR, "ERROR: Number of threads didn't decrease\n"), -1);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

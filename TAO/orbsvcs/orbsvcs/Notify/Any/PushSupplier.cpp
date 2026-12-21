@@ -38,10 +38,10 @@ ACE_CString
 TAO_Notify_PushSupplier::get_ior () const
 {
   ACE_CString result;
-  CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance()->orb();
+  CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
   try
   {
-    CORBA::String_var const ior = orb->object_to_string(this->push_supplier_.in());
+    CORBA::String_var const ior = orb->object_to_string (this->push_supplier_.in ());
     result = static_cast<char const *> (ior.in ());
   }
   catch (CORBA::Exception const &)

@@ -714,7 +714,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           usage ();
           return -1;
         }
-
     }
 
   if (argv[get_opt.opt_ind ()] &&

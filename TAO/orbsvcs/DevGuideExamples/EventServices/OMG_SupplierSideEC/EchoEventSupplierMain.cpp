@@ -7,6 +7,7 @@
 #include "orbsvcs/CosEvent/CEC_Default_Factory.h"
 
 #include <iostream>
+
 constexpr int EVENT_DELAY_MS = 10;
 
 int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
@@ -17,19 +18,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     TAO_CEC_Default_Factory::init_svcs ();
 
     // Initialize the ORB.
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow(obj.in());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
     // Get the root POA
-    CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
+    CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
     if (CORBA::is_nil (poa_object.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-        " (%P|%t) Unable to initialize the POA.\n"),
-        -1);
+                           " (%P|%t) Unable to initialize the POA.\n"),
+                          -1);
       }
     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
@@ -42,11 +43,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     TAO_CEC_EventChannel* ec = new TAO_CEC_EventChannel(attr);
     ec->activate();
     PortableServer::ObjectId_var const oid = root_poa->activate_object(ec);
-    CORBA::Object_var const ec_obj = root_poa->id_to_reference(oid.in());
+    CORBA::Object_var const ec_obj = root_poa->id_to_reference (oid.in ());
     echoEC = CosEventChannelAdmin::EventChannel::_narrow(ec_obj.in());
 
     // Bind the EventChannel.
-    CosNaming::Name_var const name = root_context->to_name("CosEventService");
+    CosNaming::Name_var const name = root_context->to_name ("CosEventService");
     root_context->rebind (name.in (), echoEC.in ());
 
     // Get a SupplierAdmin object from the EventChannel.
@@ -71,8 +72,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         // Now push the event to the consumer
       consumer->push (any);
 
-      ACE_Time_Value tv(0, 1000 * EVENT_DELAY_MS);
-      orb->run(tv);
+      ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
+      orb->run (tv);
     }
     orb->destroy();
 

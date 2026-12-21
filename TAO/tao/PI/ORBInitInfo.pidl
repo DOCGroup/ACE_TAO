@@ -68,7 +68,6 @@ module PortableInterceptor {
        in CORBA::PolicyList policies)
        raises (DuplicateName, CORBA::PolicyError);
   };
-
 };
 
 #endif  /* _ORBINITINFO_PIDL_ */

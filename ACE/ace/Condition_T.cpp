@@ -72,8 +72,8 @@ ACE_Condition<MUTEX>::ACE_Condition (MUTEX &m,
                          arg) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Condition::ACE_Condition")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Condition::ACE_Condition")));
     }
 }
 
@@ -90,8 +90,8 @@ ACE_Condition<MUTEX>::ACE_Condition (MUTEX &m,
                          name, arg) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Condition::ACE_Condition")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Condition::ACE_Condition")));
     }
 }
 
@@ -103,8 +103,8 @@ ACE_Condition<MUTEX>::~ACE_Condition ()
   if (this->remove () == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Condition::~ACE_Condition")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Condition::~ACE_Condition")));
     }
 }
 

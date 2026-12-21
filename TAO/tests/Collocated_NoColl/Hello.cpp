@@ -58,6 +58,7 @@ Hello::get_string ()
                       "(%P|%t) ERROR: An unexpected collocated call has been made \n"));
         }
     }
+
   return CORBA::string_dup ("Hello there!");
 }
 

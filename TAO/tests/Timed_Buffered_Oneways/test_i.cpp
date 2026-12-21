@@ -37,6 +37,6 @@ test_i::shutdown (CORBA::Long start_time)
   ACE_Time_Value start (0);
   start.msec (static_cast<long> (start_time));
   ACE_DEBUG ((LM_DEBUG, "server: Shutting down... (%dms)\n",
-              (ACE_OS::gettimeofday() - start).msec ()));
+              (ACE_OS::gettimeofday () - start).msec ()));
   this->orb_->shutdown (false);
 }

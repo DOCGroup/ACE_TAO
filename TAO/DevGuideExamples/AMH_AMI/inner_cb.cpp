@@ -38,7 +38,7 @@ Inner_callback_i::answer_excep (Messaging::ExceptionHolder *excep_holder)
     }
   catch (CORBA::Exception const &ex)
     {
-      CORBA::Exception * const local_ex = ex._tao_duplicate();
+      CORBA::Exception * const local_ex = ex._tao_duplicate ();
       AMH_MiddleExceptionHolder amh_excep_holder (local_ex);
       this->response_handler_->get_the_answer_excep (std::addressof (amh_excep_holder));
     }

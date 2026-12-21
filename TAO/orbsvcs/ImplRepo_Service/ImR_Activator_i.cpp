@@ -89,7 +89,7 @@ ImR_Activator_i::ImR_Activator_i ()
 }
 
 static PortableServer::POA_ptr
-createPersistentPOA (PortableServer::POA_ptr root_poa, char const* poa_name)
+createPersistentPOA (PortableServer::POA_ptr root_poa, char const *poa_name)
 {
   PortableServer::LifespanPolicy_var life =
     root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
@@ -201,7 +201,7 @@ ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opt
 
   if (opts.name ().length () > 0)
     {
-      name_ = opts.name();
+      name_ = opts.name ();
     }
 
   try
@@ -410,7 +410,7 @@ ImR_Activator_i::shutdown (bool signaled)
 }
 
 CORBA::Boolean
-ImR_Activator_i::kill_server (char const* name, CORBA::Long lastpid, CORBA::Short signum)
+ImR_Activator_i::kill_server (char const *name, CORBA::Long lastpid, CORBA::Short signum)
 {
   if (debug_ > 1)
     {
@@ -516,9 +516,9 @@ ImR_Activator_i::still_running_i (char const *name, pid_t &pid)
 }
 
 void
-ImR_Activator_i::start_server(char const* name,
-                              char const* cmdline,
-                              char const* dir,
+ImR_Activator_i::start_server(char const *name,
+                              char const *cmdline,
+                              char const *dir,
                               const ImplementationRepository::EnvironmentList & env)
 {
   bool unique = false;
@@ -550,7 +550,7 @@ ImR_Activator_i::start_server(char const* name,
       throw ImplementationRepository::CannotActivate(CORBA::string_dup (reason));
     }
 
-  size_t const cmdline_buf_len = std::strlen(cmdline);
+  size_t const cmdline_buf_len = std::strlen (cmdline);
   if (debug_ > 0)
     {
       ORBSVCS_DEBUG((LM_DEBUG,

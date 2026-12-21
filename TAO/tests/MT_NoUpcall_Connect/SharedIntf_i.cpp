@@ -26,7 +26,7 @@ Test_Idl_SharedIntf_i::do_upcall ()
    CORBA::Object_var obj =
      orb_->resolve_initial_references ("ORBPolicyManager");
 
-   CORBA::PolicyManager_var const policy_manager_ = CORBA::PolicyManager::_narrow (obj.in ());
+  CORBA::PolicyManager_var const policy_manager_ = CORBA::PolicyManager::_narrow (obj.in ());
 
    constexpr TimeBase::TimeT timeout = 10000 * 100;
 

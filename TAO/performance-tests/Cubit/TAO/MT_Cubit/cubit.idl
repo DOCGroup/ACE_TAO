@@ -31,6 +31,5 @@ interface Cubit
 
   /// Shut down the application.
   oneway void shutdown ();
-
 };
 

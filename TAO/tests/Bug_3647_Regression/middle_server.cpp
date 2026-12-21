@@ -15,8 +15,8 @@ Messaging::SyncScope scope = Messaging::SYNC_NONE;
 long timeout = 2;
 
 void
-usage(ACE_TCHAR const *cmd,
-      ACE_TCHAR const *msg)
+usage (ACE_TCHAR const *cmd,
+       ACE_TCHAR const *msg)
 {
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT("Usage:  %s ")
@@ -33,7 +33,7 @@ usage(ACE_TCHAR const *cmd,
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("vo:k:s:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("vo:k:s:t:"));
   int c;
   ACE_TCHAR const *sname = ACE_TEXT("NONE");
   ACE_TCHAR const *stimeout {};
@@ -58,29 +58,40 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 't':
-        stimeout = get_opts.opt_arg();
+        stimeout = get_opts.opt_arg ();
         break;
 
       case '?':
       default:
-        usage(argv[0], ACE_TEXT("unknown argument"));
+        usage (argv[0], ACE_TEXT ("unknown argument"));
         return -1;
       }
 
-  if (ACE_OS::strcmp(sname, ACE_TEXT("NONE")) == 0) {
-    scope = Messaging::SYNC_NONE;
-  } else if (ACE_OS::strcmp(sname, ACE_TEXT("TRANSPORT")) == 0) {
-    scope = Messaging::SYNC_WITH_TRANSPORT;
-  } else if (ACE_OS::strcmp(sname, ACE_TEXT("SERVER")) == 0) {
-    scope = Messaging::SYNC_WITH_SERVER;
-  } else if (ACE_OS::strcmp(sname, ACE_TEXT("TARGET")) == 0) {
-    scope = Messaging::SYNC_WITH_TARGET;
-  } else if (ACE_OS::strcmp(sname, ACE_TEXT("DELAYED")) == 0) {
-    scope = TAO::SYNC_DELAYED_BUFFERING;
-  } else {
-    usage(argv[0], ACE_TEXT("Invalid scope value"));
-    return -1;
-  }
+  if (ACE_OS::strcmp (sname, ACE_TEXT ("NONE")) == 0)
+    {
+      scope = Messaging::SYNC_NONE;
+    }
+  else if (ACE_OS::strcmp (sname, ACE_TEXT ("TRANSPORT")) == 0)
+    {
+      scope = Messaging::SYNC_WITH_TRANSPORT;
+    }
+  else if (ACE_OS::strcmp (sname, ACE_TEXT ("SERVER")) == 0)
+    {
+      scope = Messaging::SYNC_WITH_SERVER;
+    }
+  else if (ACE_OS::strcmp (sname, ACE_TEXT ("TARGET")) == 0)
+    {
+      scope = Messaging::SYNC_WITH_TARGET;
+    }
+  else if (ACE_OS::strcmp (sname, ACE_TEXT ("DELAYED")) == 0)
+    {
+      scope = TAO::SYNC_DELAYED_BUFFERING;
+    }
+  else
+    {
+      usage (argv[0], ACE_TEXT ("Invalid scope value"));
+      return -1;
+    }
 
   if (stimeout != nullptr)
     {
@@ -88,7 +99,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       long tmp = ACE_OS::strtol(stimeout, &end, 10);
       if (end == nullptr || *end != '\0')
         {
-          usage(argv[0], ACE_TEXT("Invalid timeout value"));
+          usage (argv[0], ACE_TEXT ("Invalid timeout value"));
           return -1;
         }
       timeout = tmp;
@@ -105,16 +116,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-      {
-        ACE_ERROR_RETURN ((LM_ERROR,
-                "backend_server(%P|%t) - panic: nil RootPOA\n"),
-            1);
-      }
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "backend_server(%P|%t) - panic: nil RootPOA\n"),
+                            1);
+        }
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
@@ -126,32 +137,29 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const tmp = orb->string_to_object(ior);
 
       // one second in TimeT units
-      TimeBase::TimeT const second = 10 * TimeBase::TimeT(1000000);
+      TimeBase::TimeT const second = 10 * TimeBase::TimeT (1000000);
 
       CORBA::Any timeout_as_any {};
-      timeout_as_any <<= TimeBase::TimeT(timeout * second);
+      timeout_as_any <<= TimeBase::TimeT (timeout * second);
 
       CORBA::Any scope_as_any {};
       scope_as_any <<= scope;
 
-      TAO::Utils::PolicyList_Destroyer plist(1);
-      plist.length(2);
+      TAO::Utils::PolicyList_Destroyer plist (1);
+      plist.length (2);
       plist[0] =
-          orb->create_policy(Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
-              timeout_as_any);
+        orb->create_policy (Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
+                            timeout_as_any);
       plist[1] =
-          orb->create_policy(Messaging::SYNC_SCOPE_POLICY_TYPE,
-              scope_as_any);
+        orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
+                            scope_as_any);
 
       CORBA::PolicyCurrent_var const policy_current =
-          TAO::Utils::RIR_Narrow<CORBA::PolicyCurrent>::narrow(
-               orb.in (),
-               "PolicyCurrent");
+        TAO::Utils::RIR_Narrow<CORBA::PolicyCurrent>::narrow (orb.in (), "PolicyCurrent");
 
-      policy_current->set_policy_overrides(
-          plist, CORBA::ADD_OVERRIDE);
+      policy_current->set_policy_overrides (plist, CORBA::ADD_OVERRIDE);
 
-      Bug_3647_Regression::Backend_var const backend = Bug_3647_Regression::Backend::_narrow(tmp.in ());
+      Bug_3647_Regression::Backend_var const backend = Bug_3647_Regression::Backend::_narrow (tmp.in ());
 
       if (CORBA::is_nil (backend.in ()))
         {
@@ -162,9 +170,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       using namespace Bug_3647_Regression;
-      PortableServer::ServantBase_var const impl(new Middle_Impl(backend.in(), orb.in(), verbose));
+      PortableServer::ServantBase_var const impl (new Middle_Impl (backend.in (), orb.in (), verbose));
 
-      PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -196,7 +204,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG,
               "middle_server"));

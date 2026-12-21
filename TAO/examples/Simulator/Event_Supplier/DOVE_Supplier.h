@@ -35,10 +35,10 @@ public:
   int init ();
 
   /// Connect to the event service.
-  int connect (char const * MIB_name = nullptr,
-               char const* es_name = nullptr,
-               char const * ss_name = nullptr,
-               ACE_Scheduler_Factory::POD_RT_Info * pod_rt_info = nullptr);
+  int connect (char const *MIB_name = nullptr,
+               char const *es_name = nullptr,
+               char const *ss_name = nullptr,
+               ACE_Scheduler_Factory::POD_RT_Info *pod_rt_info = nullptr);
 
   /// Perform all post-connection-establishment processing.
   void connected ();
@@ -106,7 +106,7 @@ private:
   int connected_;
 
   Connection_Params ** connection_params_list_;
-  Connection_Params * current_connection_params_ {};
+  Connection_Params *current_connection_params_ {};
   int connection_count_;
   int current_connection_index_;
 
@@ -120,7 +120,7 @@ private:
   Internal_DOVE_Supplier* internal_DOVE_Supplier_ptr_;
 
   /// Keep the name of the MIB around.
-  char const * MIB_name_ {};
+  char const *MIB_name_ {};
 };
 
 #endif /* DOVE_SUPPLIER_H */

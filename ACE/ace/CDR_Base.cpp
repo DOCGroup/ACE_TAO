@@ -756,7 +756,7 @@ ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
     }
   else
     {
-      std::memcpy(lhs_ptr, this->ld, sizeof (ret));
+      std::memcpy (lhs_ptr, this->ld, sizeof (ret));
     }
 
   // This bit of code is unnecessary.  However, this code is

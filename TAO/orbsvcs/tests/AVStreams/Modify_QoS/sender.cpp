@@ -199,8 +199,6 @@ Sender::init (int argc,
                          "(%P|%t) Error binding to the naming service\n"),
                         -1);
     }
-
-
   // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 

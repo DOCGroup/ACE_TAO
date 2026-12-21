@@ -140,7 +140,6 @@ namespace ACE
         this->args_ = args;
         return true;
       }
-
   }
 }
 

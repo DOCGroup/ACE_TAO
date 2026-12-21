@@ -318,7 +318,8 @@ int CLD_Connector::reconnect () {
     {
       timeout *= 2; // Exponential backoff.
     }
-    else {
+    else
+    {
       int bufsiz = ACE_DEFAULT_MAX_SOCKET_BUFSIZ;
       handler_->peer ().set_option (SOL_SOCKET, SO_SNDBUF,
                                     &bufsiz, sizeof bufsiz);

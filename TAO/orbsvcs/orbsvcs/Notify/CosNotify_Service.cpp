@@ -502,7 +502,7 @@ TAO_CosNotify_Service::create_builder ()
 
 CosNotifyChannelAdmin::EventChannelFactory_ptr
 TAO_CosNotify_Service::create (PortableServer::POA_ptr poa,
-                               char const* factory_name)
+                               char const *factory_name)
 {
   return this->builder().build_event_channel_factory (poa, factory_name);
 }

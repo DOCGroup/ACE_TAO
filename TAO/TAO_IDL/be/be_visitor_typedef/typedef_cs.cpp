@@ -113,7 +113,6 @@ be_visitor_typedef_cs::visit_typedef (be_typedef *node)
                                  "TypeCode definition failed\n"),
                                 -1);
             }
-
         }
 
       this->ctx_->tdef (nullptr);

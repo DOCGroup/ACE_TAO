@@ -152,10 +152,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     if (CORBA::is_nil (ns1obj.in ()))
       {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("invalid ior <%s>\n"),
-                               ns1ref),
-                              -1);
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("invalid ior <%s>\n"),
+                                 ns1ref),
+                                -1);
       }
     root_context_1 = CosNaming::NamingContext::_narrow (ns1obj.in ());
 
@@ -166,10 +166,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     if (CORBA::is_nil (ns2obj.in ()))
       {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("invalid ior <%s>\n"),
-                               ns2ref),
-                              -1);
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 ACE_TEXT ("invalid ior <%s>\n"),
+                                 ns2ref),
+                                -1);
       }
     root_context_2 = CosNaming::NamingContext::_narrow (ns2obj.in ());
   }

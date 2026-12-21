@@ -49,27 +49,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
           case 's':
         sz = ACE_OS::atoi (get_opts.opt_arg ());
         break;
-
       case 'h':
         do_dump_history = 1;
         break;
-
       case 'x':
         do_shutdown = 0;
         break;
-
       case 'k':
         ior = get_opts.opt_arg ();
         break;
-
       case 'i':
         niterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
-
       case 'b':
         burst = ACE_OS::atoi (get_opts.opt_arg ());
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -82,7 +76,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-x (disable shutdown) "
                            "-h (dump history) "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -485,9 +479,7 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
   delete[] request;
 
   ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
-
   ACE_DEBUG ((LM_DEBUG, "test finished\n"));
-
   ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
   ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
@@ -500,7 +492,6 @@ test_double_seq (Test::Roundtrip_ptr roundtrip)
   ACE_Basic_Stats stats;
   history.collect_basic_stats (stats);
   stats.dump_results (ACE_TEXT("Total"), gsf);
-
   ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
                                          test_end - test_start,
                                          stats.samples_count ());
@@ -526,8 +517,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
       {
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        ACE_ERROR ((LM_ERROR, "client (%P|%t): sched_params failed\n"));
       }
     }
 

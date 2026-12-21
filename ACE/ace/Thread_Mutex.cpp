@@ -44,8 +44,8 @@ ACE_Thread_Mutex::ACE_Thread_Mutex (ACE_TCHAR const *name, ACE_mutexattr_t *arg)
                                  arg) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Thread_Mutex::ACE_Thread_Mutex")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Thread_Mutex::ACE_Thread_Mutex")));
     }
 }
 

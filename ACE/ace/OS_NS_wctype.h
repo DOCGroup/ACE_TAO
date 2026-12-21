@@ -46,7 +46,6 @@ namespace ACE_OS {
   int ace_iswctype(wint_t c, wctype_t desc);
 #endif /* ACE_HAS_WCHAR */
   /// @}
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -55,7 +55,6 @@ Simple_Server_i::validate_protocol ()
               break;
             }
         }
-
     }
 
   if (this->validated_ == VALIDATED_NOSUCCESS)

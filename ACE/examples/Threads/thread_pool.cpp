@@ -205,9 +205,7 @@ producer (Thread_Pool &thread_pool)
           // Pass the message to the Thread_Pool.
           if (thread_pool.put (mb) == -1)
             {
-                  ACE_ERROR ((LM_ERROR,
-                              " (%t) %p\n",
-                              "put"));
+              ACE_ERROR ((LM_ERROR, " (%t) %p\n", "put"));
             }
         }
       else
@@ -232,9 +230,7 @@ producer (Thread_Pool &thread_pool)
                        ACE_Message_Block);
               if (thread_pool.put (mb) == -1)
                 {
-                      ACE_ERROR ((LM_ERROR,
-                                  " (%t) %p\n",
-                                  "put"));
+                  ACE_ERROR ((LM_ERROR, " (%t) %p\n", "put"));
                 }
             }
 

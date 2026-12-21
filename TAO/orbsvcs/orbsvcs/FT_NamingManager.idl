@@ -48,7 +48,6 @@ module FT_Naming
 
     /// Return names of all groups defined in the NamingManager
     GroupNames groups (in LoadBalancingStrategyValue target_stategy);
-
   };
 };
 

@@ -129,8 +129,8 @@ ACE_SOCK::ACE_SOCK (int type,
                   reuse_addr) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK::ACE_SOCK")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK::ACE_SOCK")));
     }
 }
 
@@ -190,8 +190,8 @@ ACE_SOCK::ACE_SOCK (int type,
                   reuse_addr) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK::ACE_SOCK")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK::ACE_SOCK")));
     }
 }
 

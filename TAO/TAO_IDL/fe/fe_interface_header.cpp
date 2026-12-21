@@ -376,7 +376,6 @@ FE_InterfaceHeader::compile_inheritance (UTL_NameList *ifaces,
       this->compile_one_inheritance (
         dynamic_cast<AST_Type*> (d));
     }
-
 }
 
 int

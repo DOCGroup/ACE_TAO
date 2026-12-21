@@ -479,7 +479,8 @@ Catior_i::catpoop (char* string)
 }
 
 CORBA::Boolean
-Catior_i::cat_tag_orb_type (TAO_InputCDR& stream) {
+Catior_i::cat_tag_orb_type (TAO_InputCDR& stream)
+{
   CORBA::ULong length {};
   if (!stream.read_ulong (length))
   {
@@ -648,7 +649,8 @@ Catior_i::cat_tao_tag_endpoints (TAO_InputCDR& stream)
 }
 
 CORBA::Boolean
-Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream) {
+Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream)
+{
   CORBA::ULong length {};
   if (!stream.read_ulong (length))
   {
@@ -679,7 +681,8 @@ Catior_i::cat_tag_alternate_endpoints (TAO_InputCDR& stream) {
 }
 
 CORBA::Boolean
-Catior_i::cat_tag_policies (TAO_InputCDR& stream) {
+Catior_i::cat_tag_policies (TAO_InputCDR& stream)
+{
   CORBA::ULong length {};
   if (!stream.read_ulong (length))
   {

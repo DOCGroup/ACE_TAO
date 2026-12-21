@@ -89,11 +89,11 @@ const char *dscp_char[]=
   };
 
 int
-ACE_TMAIN (int argc , ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc != 3)
     {
-      ACE_DEBUG((LM_DEBUG, "Usage:\n  %s [destination host] [destination port]\n\n", argv[0]));
+      ACE_DEBUG ((LM_DEBUG, "Usage:\n  %s [destination host] [destination port]\n\n", argv[0]));
       ACE_OS::exit(1);
     }
 
@@ -102,7 +102,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
   ACE_OS::strcpy(buf, "Hello");
 
   ACE_SOCK_CODgram sock;
-  ACE_INET_Addr const raddr(ACE_OS::atoi(argv[2]), argv[1]);
+  ACE_INET_Addr const raddr (ACE_OS::atoi (argv[2]), argv[1]);
 
   sock.open( raddr, ACE_Addr::sap_any, PF_INET, 0, 1);
   int opt=0;

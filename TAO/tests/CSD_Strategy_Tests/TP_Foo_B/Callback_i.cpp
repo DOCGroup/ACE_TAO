@@ -2,7 +2,6 @@
 
 Callback_i::Callback_i() = default;
 
-
 Callback_i::~Callback_i () = default;
 
 void

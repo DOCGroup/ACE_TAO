@@ -13,7 +13,6 @@ module ORT_Test
 
   valuetype ObjectReferenceFactory
     : PortableInterceptor::ObjectReferenceFactory {};
-
 };
 
 #endif  /* OBJECT_REFERENCE_FACTORY_IDL */

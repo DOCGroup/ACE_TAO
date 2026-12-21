@@ -73,10 +73,10 @@ Handler::handle_input (ACE_HANDLE h)
         }
       else if (result == -1)
         {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "%p\n",
-                               "can't read from STDIN"),
-                              -1);
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "can't read from STDIN"),
+                            -1);
         }
       else // result == 0
         {
@@ -124,7 +124,7 @@ Handler::handle_close (ACE_HANDLE h, ACE_Reactor_Mask)
           ACE_ERROR_RETURN ((LM_ERROR,
                              "%p\n",
                              "remove_handler"),
-                             -1);
+                            -1);
         }
     }
   else

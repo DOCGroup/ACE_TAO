@@ -29,21 +29,21 @@ Visual_i::normal (CORBA::Long arg)
       retrieved_any = pi_current->get_slot(slotId);
   }
   catch (CORBA::Exception const &ex)
-  {
+    {
       ex._tao_print_exception (
         "Visual_i::normal : get_slot() threw Exception\n");
       throw;
-  }
+    }
 
   char const *str {};
   if (!(retrieved_any.in () >>= str))
-  {
-    ACE_DEBUG ((LM_DEBUG, "Visual_i::normal : Problem extracting data from CORBA::Any\n"));
-    throw CORBA::INTERNAL ();
-  }
+    {
+      ACE_DEBUG ((LM_DEBUG, "Visual_i::normal : Problem extracting data from CORBA::Any\n"));
+      throw CORBA::INTERNAL ();
+    }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, "Visual_i::normal : extracted %C data from CORBA::Any\n",str));
+      ACE_DEBUG ((LM_DEBUG, "Visual_i::normal : extracted %C data from CORBA::Any\n", str));
     }
 }
 

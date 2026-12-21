@@ -160,7 +160,7 @@ TAO_FT_Naming_Service::run ()
   ORB_Runner runner (this->orb_.in(), time_);
   if (this->num_threads_ == 1)
     {
-      return runner.svc();
+      return runner.svc ();
     }
   else
     {

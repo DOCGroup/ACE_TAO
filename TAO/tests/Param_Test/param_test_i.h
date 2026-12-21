@@ -10,7 +10,6 @@
 
 /// Implements the Coffee interface.
 class Coffee_i : public POA_Coffee
-
 {
 public:
   Coffee_i (char const *name);

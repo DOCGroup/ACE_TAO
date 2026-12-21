@@ -151,7 +151,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
         ACE_DEBUG ((LM_DEBUG, "The ImRified IOR is: <%C>\n", ior.in ()));
       }
 
-      TAO_Root_POA* const tmp_poa = dynamic_cast<TAO_Root_POA*>(airplane_poa_.in());
+      TAO_Root_POA * const tmp_poa = dynamic_cast<TAO_Root_POA *> (airplane_poa_.in ());
       obj = tmp_poa->id_to_reference_i (server_id.in (), false);
       CORBA::String_var const plain_ior = this->orb_->object_to_string (obj.in ());
       if (TAO_debug_level > 0)

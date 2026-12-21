@@ -26,7 +26,7 @@ public:
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
   // = The Simple_Server methods.
-  void sendCharSeq (Char_Seq const & charSeq) override;
+  void sendCharSeq (Char_Seq const &charSeq) override;
 
   void sendOctetSeq (Octet_Seq const &octetSeq) override;
 
