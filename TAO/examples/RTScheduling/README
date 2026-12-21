@@ -1,9 +1,7 @@
-
-
 Pluggable  Schedulers
 =====================
 
-The Real-Time CORBA 2.0 specification provides interfaces for a  framework that facilitates dynamic scheduling in distributed real-time systems. The specification introduces the following concepts:
+The Real-Time CORBA 2.0 specification provides interfaces for a framework that facilitates dynamic scheduling in distributed real-time systems. The specification introduces the following concepts:
 
 * Scheduling Segment - A sequence of code, on a single host, with
 specific scheduling requirements
@@ -17,7 +15,7 @@ application and ORB level
 This dir contains two pluggable schedulers:
 
 Fixed Priority Scheduler - This scheduler uses the OS scheduler to
-schedule the various  DTs dynamically entering and leaving the
+schedule the various DTs dynamically entering and leaving the
 system. The DTs are scheduled based on their importance.
 
 Most Important First (MIF) Scheduler - This scheduler uses a custom

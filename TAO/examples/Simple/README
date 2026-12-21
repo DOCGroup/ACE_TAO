@@ -1,7 +1,7 @@
 This directory contains a number of very simple tests, which also
 illustrate how to write canonical Orbix/VisiBroker/OmniORB examples in
 TAO using standard CORBA features rather than proprietary ORB
-features.  The individual directories contain READMEs on how to run
+features. The individual directories contain READMEs on how to run
 the following tests:
 
 . bank

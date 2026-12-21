@@ -1,7 +1,5 @@
 /**
 
-
-
 @page Bug_3384_Regression Test README File
 
 A regression test for a bug in (un)reliable oneways with the SYNC_NONE scope.

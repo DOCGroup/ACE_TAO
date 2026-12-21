@@ -1,5 +1,3 @@
-
-
 This tests the federated fault tolerant naming service use case:
 
 To run all tests automatically -
@@ -67,4 +65,3 @@ $./client
 **** Narrowed root NamingContext
 **** Resolved #nsB/example/Hello
 (10911|3069798144) - string returned <Hello there!>
-

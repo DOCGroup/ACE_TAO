@@ -1,5 +1,3 @@
-
-
 DevGuideExamples/NamingService/corbaloc_Messenger/README
 
 The example in this directory extends the example in GettingStartedUNIX
@@ -25,7 +23,6 @@ To start the server:
 To start the client:
 ------------------
 ./MessengerClient
-
 
 This MessengerClient will optionally take parameter that is a URL (corbaloc:)
 that addresses the Naming_Service.
@@ -68,7 +65,6 @@ cd/d %EXAMPLES%\NamingService\corbaloc_Messenger\Debug
 title client
 MessengerClient -ORBInitRef NameService=iiop://localhost:2809/NameService corbaloc:rir:/NameService
 
-
 REM use -ORBDefaultInitRef with specific host and default port == 2809
 MessengerClient -ORBDefaultInitRef corbaloc::localhost corbaloc:rir:/NameService
 
@@ -86,13 +82,9 @@ REM start the example server
 cd/d %EXAMPLES%\NamingService\corbaloc_Messenger\Debug
 MessengerServer -ORBInitRef NameService=iiop://localhost:9999/NameService
 
-
-
 REM start the client
 cd/d %EXAMPLES%\NamingService\corbaloc_Messenger\Debug
 MessengerClient -ORBInitRef NameService=iiop://localhost:9999/NameService
-
-
 
 MessengerClient -ORBInitRef NameService=iiop://localhost:9999/NameService
 Usage: MessengerClient [-ORB options] [corbaname URL for the name service]
@@ -128,8 +120,6 @@ Message was sent
 MessengerClient -ORBInitRef NameService=iiop://localhost:9669/NameService corbaloc::localhost/NameService
 Caught a CORBA exception: TRANSIENT (IDL:omg.org/CORBA/TRANSIENT:1.0)
 
-
-
 ===================== IIOPLOC =================
 REM iioploc: is TAO specific and deprecated
 
@@ -148,7 +138,6 @@ MessengerClient iioploc://localhost:2809/NameService
 ===== MCAST example ======
 !!! only on platforms supporting multicast (not Windows) !!!
 
-
 # start the name server using MultiCast
 cd $TAO_ROOT/orbsvcs/Naming_Service
 Naming_Service -m 1
@@ -160,13 +149,10 @@ MessengerServer
 cd $EXAMPLES/NamingService/corbaloc_Messenger
 MessengerClient
 
-
 --- specify the multicast address.
 Naming_Service -m 1 -ORBNameServicePort 12345
 # -ORBNameServicePort 12345 is ingored if -m 1 is not specified.
 
-
 MessengerServer -ORBInitRef NameService=mcast://:12345::/NameService
-
 
 <TBD more using URL parameter>

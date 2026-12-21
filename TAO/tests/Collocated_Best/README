@@ -1,6 +1,6 @@
 CollocationStrategy TAO_COLLOCATION_BEST:
 
-This tests  performs a series of checks on CollocationStrategy 'best'  (TAO_COLLOCATION_BEST) support in TAO.
+This tests performs a series of checks on CollocationStrategy 'best' (TAO_COLLOCATION_BEST) support in TAO.
 
 With CollocationStrategy 'best'  the best possible collocation strategy is tried to perform.
  If TAO_COLLOCATION_DIRECT is possible, this has to be used, else if TAO_COLLOCATION_THRU_POA

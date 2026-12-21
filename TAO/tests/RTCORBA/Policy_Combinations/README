@@ -1,5 +1,3 @@
-
-
 Description:
 
 Test combines and tests several RT policies in different ways.
@@ -41,4 +39,3 @@ Test combines and tests several RT policies in different ways.
   thread scheduling policy used for the test.
 
 - This test uses the -ORBPriorityMapping continuous option.
-

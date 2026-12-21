@@ -1,10 +1,7 @@
-
-
 This directory contains a CORBA example illustrating a simple client and
 a server. The idl is similar to jacorb demo/value test. The test is used to
 test indirection support in TAO and also can be used as interoperability
 test between TAO and JacORB.
-
 
 How to Run
 ----------
@@ -13,21 +10,17 @@ Start the server :
 ------------------
 ./server
 
-
 Start the client:
 ------------------
 ./client
-
-
 
 Exeuction via Perl Script
 -------------------------
 
 A Perl script has been created to automate the steps shown
-above.  This script can be run via the following command:
+above. This script can be run via the following command:
 
 ./run_test.pl
-
 
 NOTE:
 
@@ -35,6 +28,3 @@ NOTE:
    script via following command:
 
    perl ../run_test.pl
-
-
-
