@@ -145,7 +145,6 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
             "FW_Server_Request_Wrapper::dispatch ()");
         }
      }
-
 }
 
 TAO_ServerRequest*

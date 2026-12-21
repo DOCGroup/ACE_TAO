@@ -146,9 +146,7 @@ MIF_Task::perform_task ()
                                                    sched_param.in (),
                                                    sched_param.in ());
             }
-
         }
-
     }
   catch (CORBA::Exception const & ex)
     {

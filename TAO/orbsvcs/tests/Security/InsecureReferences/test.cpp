@@ -166,5 +166,4 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (as_server)
     return gen_objref(argc, argv);
   return parse_objref(argc, argv);
-
 }

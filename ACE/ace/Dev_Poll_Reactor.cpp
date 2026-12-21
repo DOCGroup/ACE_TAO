@@ -1347,7 +1347,6 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
               ACE_Event_Handler::ACE_REACTOR_RESUMES_HANDLER;
           }
 #endif /* ACE_HAS_DEV_POLL */
-
       }     // End scope for ACE_GUARD holding repo lock
 
       int status = 0;   // gets callback status, below.

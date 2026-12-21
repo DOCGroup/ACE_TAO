@@ -190,7 +190,6 @@ void ForwardCtrlServerInterceptor::send_reply (PortableInterceptor::ServerReques
     catch (...){
     }
   }
-
 }
 
 void ForwardCtrlServerInterceptor::send_exception (PortableInterceptor::ServerRequestInfo_ptr)

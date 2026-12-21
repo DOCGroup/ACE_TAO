@@ -94,7 +94,6 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
               hello->shutdown ();
 
               attempts_left = 0; // We're done here!
-
             }
           catch (CORBA::TRANSIENT const& ex)
             {

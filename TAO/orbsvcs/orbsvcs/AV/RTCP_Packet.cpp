@@ -947,7 +947,6 @@ RTCP_SDES_Packet::dump ()
       }
       ip = ip->next_;
     }
-
 }
 
 RTCP_SR_Packet::RTCP_SR_Packet(ACE_UINT32 ssrc,

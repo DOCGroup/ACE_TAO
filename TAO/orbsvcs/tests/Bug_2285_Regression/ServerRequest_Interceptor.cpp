@@ -88,7 +88,6 @@ catch (const CORBA::Exception& ex)
       "Exception in TAO249_ServerRequest_Interceptor::receive_request\n");
     throw;
   }
-
 }
 
 void

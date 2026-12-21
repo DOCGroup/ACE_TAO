@@ -262,7 +262,6 @@ int TAO::PG_Group_Factory::destroy_group (PortableGroup::ObjectGroupId group_id)
             result = (this->list_store_->remove (group->get_object_group_id ())
                       == 0);
           }
-
       }
     if (result)
     {
@@ -417,7 +416,6 @@ TAO::PG_Group_Factory::get_group_map ()
 
           this->groups_read_ = true;
         }
-
     }
 
   return group_map_;

@@ -259,9 +259,7 @@ Clerk_i::next_n_IORs (CosNaming::BindingIterator_var iter,
 
               this->insert_server (server);
             }
-
         }
-
     }
   catch (CORBA::Exception const &ex)
     {
@@ -454,7 +452,6 @@ Clerk_i::init (int argc,
             return -1;
           }
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

@@ -200,7 +200,6 @@ ACE::HTBP::Session::reconnect_i (ACE::HTBP::Channel *s) const
         ACE_DEBUG ((LM_DEBUG, "HTBP::Session::reconnect_i, %p\n", "set_option" ));
       }
 #endif /* ! ACE_LACKS_TCP_NODELAY */
-
     }
   s->register_notifier(this->reactor_);
   if (s == this->inbound_)

@@ -43,12 +43,10 @@ Zlib_CompressorFactory::get_compressor (
                 ACE_TEXT ("(%P | %t) ERROR: ZlibCompressor - Unable to create Zlib Compressor at level [%d].\n"),
                 int(compression_level)),0);
         }
-
     }   // End of scoped container locking
 
     return ::Compression::Compressor::_duplicate(compressor);
 }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

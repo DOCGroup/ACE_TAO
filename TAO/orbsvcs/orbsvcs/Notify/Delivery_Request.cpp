@@ -97,7 +97,6 @@ Delivery_Request::routing_slip () const
 {
   return this->routing_slip_;
 }
-
 } // namespace
 
 TAO_END_VERSIONED_NAMESPACE_DECL

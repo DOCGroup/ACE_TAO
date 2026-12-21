@@ -186,7 +186,6 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
                           thread_pool_id));
 
     #endif /* ACE_HAS_THREADS */
-
             }
         }
       else

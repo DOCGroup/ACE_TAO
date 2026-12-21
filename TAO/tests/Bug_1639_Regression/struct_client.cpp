@@ -97,7 +97,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     } catch (const CORBA::UNKNOWN &) {
       cout << "CORBA::UNKNOWN exception when calling create_dyn_any (any_union_alias)" << endl;
     }
-
   } // end try
 
   catch (const CORBA::Exception &) {

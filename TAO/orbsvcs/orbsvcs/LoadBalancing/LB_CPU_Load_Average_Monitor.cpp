@@ -225,7 +225,6 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
   throw CORBA::NO_IMPLEMENT ();
 
 #endif  /* linux || __NetBSD__ || __APPLE__ */
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

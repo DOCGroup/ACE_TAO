@@ -446,7 +446,6 @@ TAO_AV_UDP_QoS_Flow_Handler::change_qos (AVStreams::QoS new_qos)
                 ORBSVCS_DEBUG ((LM_DEBUG,
                             "(%N,%l) Filled up the Receiver QoS parameters\n"));
             }
-
         }
 
       ACE_QoS_Params qos_params;

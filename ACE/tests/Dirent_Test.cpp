@@ -46,7 +46,6 @@ comparator (ACE_DIRENT const **d1, ACE_DIRENT const **d2)
 {
   return ACE_OS::alphasort (d1, d2);
 }
-
 } /* extern "C" */
 
 static int

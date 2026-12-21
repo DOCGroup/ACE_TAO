@@ -109,7 +109,6 @@ namespace ACE
         {
           count += ifi->ifi_opackets;
         }
-
       } // for
 
       value = count;

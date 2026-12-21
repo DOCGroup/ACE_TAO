@@ -168,7 +168,6 @@ namespace TAO
     // Reset the profile in the stubs
     stub->add_forward_profiles (stubobj->base_profiles (), permanent_forward);
   }
-
 } // End namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -31,7 +31,6 @@ Object_B_i::foo (Object_A_ptr theObject_A_ptr)
     {
       ex._tao_print_exception ("calling the initiator");
     }
-
 }
 
 void

@@ -108,7 +108,6 @@ ACE_Stream_Node::apply (ACE_Service_Gestalt *config, int &yyerrno)
             }
           ++yyerrno;
         }
-
     }
 
 #ifndef ACE_NLOGGING

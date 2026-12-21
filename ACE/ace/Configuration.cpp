@@ -349,7 +349,6 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
                   // we're not comparing them.  How would we since we have
                   // no get operation for invalid types.
                   // So, if we have them, we guess they are equal.
-
                 }// end else if values match.
 
               ++valueIndex;
@@ -373,7 +372,6 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
                 }
               ++valueIndex;
             }// end while for rhs values not in this.
-
         }// end else if sections match.
 
       ++sectionIndex;

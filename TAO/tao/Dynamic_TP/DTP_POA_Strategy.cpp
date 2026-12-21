@@ -99,8 +99,6 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
           //this->dtp_task_.set_thread_stack_size(config_entry.stack_size_);
           //this->dtp_task_.set_max_request_queue_depth(config_entry.queue_depth_);
         }
-
-
     }
   return (this->dtp_task_.open () == 0);
 }

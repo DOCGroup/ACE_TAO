@@ -202,7 +202,6 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
             return false;
           }
         }
-
     }
 
   if (reply.is_dsi_ == true)

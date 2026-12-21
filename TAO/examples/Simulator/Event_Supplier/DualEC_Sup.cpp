@@ -714,7 +714,6 @@ DualEC_Supplier::start_generating_events ()
     {
       ex._tao_print_exception ("SYS_EX");
     }
-
 }
 
 void

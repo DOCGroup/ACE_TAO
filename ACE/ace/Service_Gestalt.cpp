@@ -1004,7 +1004,6 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
 
   return xml_svc_conf->parse_string (directive);
 #endif /* ACE_USES_CLASSIC_SVC_CONF == 1 */
-
 } /* process_directive () */
 
 int

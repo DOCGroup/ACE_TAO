@@ -95,7 +95,6 @@ Grid_Client_i::run (char const *name,
       if (client.shutdown () == 1) {
         client->shutdown ();
       }
-
     }
   catch (CORBA::UserException const &range_ex)
     {

@@ -244,7 +244,6 @@ struct yy_buffer_state
    * just pointing yyin at a new input file.
    */
 #define YY_BUFFER_EOF_PENDING 2
-
   };
 #endif /* !YY_STRUCT_YY_BUFFER_STATE */
 

@@ -713,7 +713,6 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
               address_str += this->local_sec_addr_ [i];
             }
         }
-
     }
   else
     {
@@ -795,7 +794,6 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
                   peer_address_str += this->peer_sec_addr_ [i];
                 }
             }
-
     }
 
   if (this->control_address_ != nullptr)
@@ -983,7 +981,6 @@ TAO_Reverse_FlowSpec_Entry::entry_to_string ()
               address_str += this->local_sec_addr_ [i];
             }
         }
-
     }
   else
     {

@@ -210,7 +210,6 @@ ACE_Service_Config::parse_args_i (int argc, ACE_TCHAR *argv[])
             break;
           }
         default:; // unknown arguments are benign
-
       }
 
   return 0;

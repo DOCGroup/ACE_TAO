@@ -18,7 +18,6 @@ Handle_R_Stream::Handle_R_Stream ()
     Handle_R_Stream::login_name = Handle_R_Stream::login;
 #endif
   }
-
 }
 
 ACE_INLINE int

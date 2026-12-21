@@ -216,7 +216,6 @@ Client::test_get_all_property_names ()
               // Get the values back on a _var variable.
               name_var = name_out.ptr ();
             }
-
         }
     }
   return 0;

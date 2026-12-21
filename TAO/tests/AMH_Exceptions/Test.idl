@@ -22,5 +22,4 @@ module Test
 
     oneway void shutdown ();
   };
-
 };

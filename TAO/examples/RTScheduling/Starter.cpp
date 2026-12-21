@@ -74,7 +74,6 @@ Starter::resolve_synch_objs ()
           this->add_to_synchs (binding_list);
         }
     }
-
 }
 
 void

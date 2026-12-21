@@ -198,7 +198,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       level1[1].id = CORBA::string_dup (wide_name);
       root_context_1->bind (level1, obj1.in ());
       }
-
     }
   catch (CORBA::Exception const &ex)
     {

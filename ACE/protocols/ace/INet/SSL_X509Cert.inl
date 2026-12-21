@@ -57,7 +57,6 @@ namespace ACE
       {
         return this->ssl_cert_;
       }
-
   }
 }
 

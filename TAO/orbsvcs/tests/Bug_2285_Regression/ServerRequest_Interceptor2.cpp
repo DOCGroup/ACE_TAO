@@ -165,7 +165,6 @@ catch (const CORBA::Exception& ex)
       "Exception in TAO249_ServerRequest_Interceptor2::receive_request\n");
     throw;
   }
-
 }
 
 TimeBase::TimeT

@@ -48,7 +48,6 @@ TAO_AV_Endpoint_Reactive_Strategy <T_StreamEndpoint, T_VDev, T_MediaCtrl>::~TAO_
   catch (CORBA::Exception const &)
     {
     }
-
 }
 
 // Create, activate the objects with the POA

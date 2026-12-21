@@ -457,7 +457,6 @@ Sender::pace_data ()
               this->fill_qos (qos);
               this->streamctrl_->modify_QoS (qos, flow_spec);
             }
-
         } // end while
 
       // File reading is complete, destroy the stream.

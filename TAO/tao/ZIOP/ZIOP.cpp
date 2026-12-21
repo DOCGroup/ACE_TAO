@@ -412,7 +412,6 @@ TAO_ZIOP_Loader::get_compressor_details (
                       TAO_ZIOP_Loader::ziop_compressorid_name (compressor_id),
                       static_cast<int> (compression_level)));
         }
-
     }
   else
     {

@@ -59,7 +59,6 @@ namespace ACE_OS
   extern ACE_Export
   int strncasecmp_emulation (char const *s, char const *t, size_t len);
 #endif /* ACE_LACKS_STRCASECMP */
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

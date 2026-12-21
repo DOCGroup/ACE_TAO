@@ -159,7 +159,6 @@ namespace ACE
       }
 
     NVPair::~NVPair () = default;
-
   }
 }
 

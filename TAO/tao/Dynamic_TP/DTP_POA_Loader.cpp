@@ -102,7 +102,6 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
                           argv[curarg]));
             }
         }
-
     }
 
   return 0;

@@ -328,7 +328,6 @@ TAO_Offer_Exporter::grab_offerids ()
                 {
                   offer_id_seq_result[i + old_length] = CORBA::string_dup (offer_id_seq_remaining[i].in ());
                 }
-
             }
           while (any_left);
 

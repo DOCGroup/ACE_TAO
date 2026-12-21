@@ -52,7 +52,6 @@ ACE_RLECompressor::compress (void const *in_ptr, ACE_UINT64 in_len, void *out_pt
                       run_count = 0;
                     }
                     run_code  = true;           // We Are Now Compressing
-
                 } else if (run_code) {          // Are we in Compression?
                     // Finalise the Compression Run Length
                     out_p[out_base] = ACE_Byte(run_count | 0x80);

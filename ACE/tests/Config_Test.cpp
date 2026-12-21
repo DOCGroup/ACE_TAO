@@ -1287,7 +1287,6 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                           // we're not equal if we cannot get rhs string
                           rc = false;
                         }
-
                     }
 
                   rc &= fromFileString == originalString;
@@ -1575,7 +1574,6 @@ Config_Test::testRegFormat ()
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Equality Test Failed\n")));
           return rc;
         }
-
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing Registry Format Import/Export\n")));
   ACE_Configuration_Heap  fromFile;
@@ -1663,7 +1661,6 @@ Config_Test::testRegFormat ()
                              rc),
                             -1);
         }
-
     }// end if heap could not be opened.
   else
   {

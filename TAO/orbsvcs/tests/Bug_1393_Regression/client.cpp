@@ -38,8 +38,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       name.in ()));
         return -1;
       }
-
-
     }
   catch (CORBA::Exception const &ex)
     {

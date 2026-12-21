@@ -184,7 +184,6 @@ TAO::Storable_File_Guard::release ()
       fl_->close ();
       closed_ = 1;
     }
-
 }
 
 TAO::Storable_Base &
@@ -252,7 +251,6 @@ TAO::Storable_File_Guard::load ()
                          ACE_TEXT ("backup file\n")));
           throw;
         }
-
     }
 
   // Return a result value for the load operation.

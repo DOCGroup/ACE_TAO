@@ -297,7 +297,6 @@ namespace ACE_Utils
       return
         (static_cast<promote_type> (lhs) > static_cast<promote_type> (rhs));
     }
-
   };
 
   /**
@@ -366,7 +365,6 @@ namespace ACE_Utils
          ? ACE_Numeric_Limits<TO>::max ()
          : static_cast<TO> (val));
     }
-
   };
 
   /// Partial specialization for the case where the types are the same.
@@ -424,7 +422,6 @@ namespace ACE_Utils
 
     return truncator () (val);
   }
-
 } // namespace ACE_Utils
 
 ACE_END_VERSIONED_NAMESPACE_DECL

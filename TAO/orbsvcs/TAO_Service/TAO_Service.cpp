@@ -48,7 +48,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_Service_Config::reconfigure ();
             }
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

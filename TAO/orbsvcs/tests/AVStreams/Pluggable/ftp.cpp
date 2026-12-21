@@ -326,7 +326,6 @@ Client::pace_data ()
                     ACE_DEBUG ((LM_DEBUG,"Handle_Start:End of file\n"));
                   break;
                 }
-
             }
 
           this->mb.wr_ptr (n);

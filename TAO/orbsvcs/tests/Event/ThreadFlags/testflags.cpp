@@ -222,7 +222,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG, "ok.\n"));
             }
         }
-
     }
 
   return returnval;

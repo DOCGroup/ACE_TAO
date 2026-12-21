@@ -60,7 +60,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                   argv[0]));
       ACE_OS::exit (1);
     }
-
 }
 
 Options::Options ()

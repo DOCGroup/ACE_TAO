@@ -92,7 +92,6 @@ namespace ACE
       }
 
     IStream::~IStream() = default;
-
   }
 }
 

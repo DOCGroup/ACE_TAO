@@ -60,7 +60,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_Time_Value runTime(3);
         orb->run(runTime);
         for (int i = 0; i < 10000000; ++i) {}
-
       }
       ACE_DEBUG ((LM_DEBUG, "done running\n"));
 

@@ -96,7 +96,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   catch(const CORBA::Exception& ex) {
     std::cerr << ex << std::endl;
   }
-
 }
 
 

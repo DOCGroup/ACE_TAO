@@ -149,7 +149,6 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
           policies[1] =
             this->root_poa_->create_lifespan_policy (PortableServer::PERSISTENT);
         }
-
     }
   catch (const CORBA::Exception& ex)
     {
@@ -286,9 +285,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                   ex._tao_print_exception ("object_to_string");
                   throw;
                 }
-
             }// end of if (!use_user_id_)
-
         } // j loop
 
       prev_poa = this->child_poa_[i].in ();

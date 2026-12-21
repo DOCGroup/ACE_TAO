@@ -1615,7 +1615,6 @@ ACE_Thread_Manager::join (ACE_thread_t tid, ACE_THR_FUNC_RETURN *status)
       }
 
 #endif // ACE_HAS_THREADS && ACE_LACKS_PTHREAD_JOIN
-
   }
 
 #ifndef ACE_LACKS_PTHREAD_JOIN

@@ -270,7 +270,6 @@ StockQuoter_i::get_stock_info (char const * stock_name)
     {
       throw Stock::Invalid_Stock ();
     }
-
 }
 
 StockDistributorHome_i::StockDistributorHome_i (CORBA::ORB_ptr orb)

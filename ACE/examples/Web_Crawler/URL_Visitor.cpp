@@ -256,7 +256,6 @@ URL_Validation_Visitor::URL_Validation_Visitor ()
     ACE_ERROR ((LM_ERROR,
                 "%p %s\n"
                 "strategy connector creation failed"));
-
 }
 
 URL_Validation_Visitor::~URL_Validation_Visitor ()

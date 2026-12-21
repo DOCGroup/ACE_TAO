@@ -187,7 +187,6 @@ DT_Creator::register_synch_obj ()
       // We reach here if there was no exception raised in
       // <bind_new_context>.  We then create a receiver context.
       //
-
     }
   catch (CosNaming::NamingContext::AlreadyBound const & )
     {

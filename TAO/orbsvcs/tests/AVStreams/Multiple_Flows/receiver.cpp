@@ -67,7 +67,6 @@ Receiver_Callback::flowname (const char* flow_name)
     ACE_DEBUG ((LM_DEBUG,
                 "%C File Opened Successfully\n",
                 this->flowname_.c_str ()));
-
 }
 
 int

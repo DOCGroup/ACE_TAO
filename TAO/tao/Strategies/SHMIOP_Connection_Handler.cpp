@@ -58,7 +58,6 @@ TAO_SHMIOP_Connection_Handler::~TAO_SHMIOP_Connection_Handler ()
                   ACE_TEXT("~SHMIOP_Connection_Handler, ")
                   ACE_TEXT("release_os_resources() failed %m\n")));
     }
-
 }
 
 int

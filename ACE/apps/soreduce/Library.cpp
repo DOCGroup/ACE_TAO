@@ -230,7 +230,6 @@ comparator (dirent const **d1, dirent const **d2)
 {
   return std::strcmp ((*d1)->d_name, (*d2)->d_name);
 }
-
 } /* extern "C" */
 
 void

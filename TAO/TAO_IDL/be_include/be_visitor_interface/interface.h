@@ -58,7 +58,6 @@ public:
 
  protected:
     bool is_amh_rh_node (be_interface *node);
-
 };
 
 #endif /*  _BE_INTERFACE_INTERFACE_H_ */

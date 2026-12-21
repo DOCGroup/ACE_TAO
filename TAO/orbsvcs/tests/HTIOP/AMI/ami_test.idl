@@ -23,5 +23,4 @@ module A
 
         oneway void shutdown ();
       };
-
   };

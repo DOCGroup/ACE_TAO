@@ -142,7 +142,6 @@ HTTP_Header_Iterator::next (ACE_CString &line)
               return 1;
             }
         }
-
     }
   return 0;
 }

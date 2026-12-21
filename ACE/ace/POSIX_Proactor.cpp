@@ -1497,7 +1497,6 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
               num_cancelled++;     //it is OS responsiblity
           }
       }
-
   } // release mutex_
 
   if (num_total == 0)

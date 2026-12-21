@@ -77,7 +77,6 @@ get_event_channel (CORBA::ORB_ptr orb)
         << se << std::endl;
       exit(1);
     }
-
   }
 
   return ec._retn();

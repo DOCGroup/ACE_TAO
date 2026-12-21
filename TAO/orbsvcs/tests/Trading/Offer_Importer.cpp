@@ -259,7 +259,6 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
 
                   ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
                 }
-
             } while (any_left);
 
           offer_iterator->destroy ();

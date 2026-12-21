@@ -640,7 +640,6 @@ void IpAddress::mask( IpAddress const& ipaddr)
      this->address_buffer[3] = this->address_buffer[3] & ipaddr.address_buffer[3];
      format_output();
   }
-
 }
 
 //========== DNS Iterator Implementation ================================

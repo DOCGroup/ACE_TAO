@@ -75,7 +75,6 @@ TAO_Notify_ETCL_FilterFactory::destroy ()
   catch (CORBA::Exception const&)
     {
     }
-
 }
 
 CosNotifyFilter::Filter_ptr

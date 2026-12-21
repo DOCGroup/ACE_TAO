@@ -204,7 +204,6 @@ class Client : public ACE_Task_Base
 
           stream.close ();
         }
-
   }
 
   void shut_down ()
