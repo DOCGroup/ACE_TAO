@@ -12,9 +12,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Concurrency_Server::TAO_Concurrency_Server ()
-{
-}
+TAO_Concurrency_Server::TAO_Concurrency_Server () = default;
 
 // Constructor which takes an ORB and POA.
 TAO_Concurrency_Server::TAO_Concurrency_Server (CORBA::ORB_ptr orb,
@@ -96,8 +94,6 @@ TAO_Concurrency_Server::GetLockSetFactory ()
   return std::addressof (this->lock_set_factory_);
 }
 
-TAO_Concurrency_Server::~TAO_Concurrency_Server ()
-{
-}
+TAO_Concurrency_Server::~TAO_Concurrency_Server () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

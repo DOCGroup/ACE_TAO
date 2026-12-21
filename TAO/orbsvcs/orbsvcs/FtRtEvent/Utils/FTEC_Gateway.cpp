@@ -20,7 +20,7 @@ class FTEC_Gateway_ConsumerAdmin
 {
 public:
   FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_Impl *impl);
-  ~FTEC_Gateway_ConsumerAdmin () override;
+  ~FTEC_Gateway_ConsumerAdmin () override = default;
   FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_ConsumerAdmin const &) = delete;
   FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_ConsumerAdmin &&) = delete;
   FTEC_Gateway_ConsumerAdmin &operator= (FTEC_Gateway_ConsumerAdmin const &) = delete;
@@ -37,7 +37,7 @@ class FTEC_Gateway_SupplierAdmin
 {
 public:
   FTEC_Gateway_SupplierAdmin (FTEC_Gateway_Impl *impl);
-  ~FTEC_Gateway_SupplierAdmin () override;
+  ~FTEC_Gateway_SupplierAdmin () override = default;
   FTEC_Gateway_SupplierAdmin (FTEC_Gateway_SupplierAdmin const &) = delete;
   FTEC_Gateway_SupplierAdmin (FTEC_Gateway_SupplierAdmin &&) = delete;
   FTEC_Gateway_SupplierAdmin &operator= (FTEC_Gateway_SupplierAdmin const &) = delete;
@@ -54,7 +54,7 @@ class FTEC_Gateway_ProxyPushSupplier
 {
 public:
   FTEC_Gateway_ProxyPushSupplier (FTEC_Gateway_Impl *impl);
-  ~FTEC_Gateway_ProxyPushSupplier () override;
+  ~FTEC_Gateway_ProxyPushSupplier () override = default;
   FTEC_Gateway_ProxyPushSupplier (FTEC_Gateway_ProxyPushSupplier const &) = delete;
   FTEC_Gateway_ProxyPushSupplier (FTEC_Gateway_ProxyPushSupplier &&) = delete;
   FTEC_Gateway_ProxyPushSupplier &operator= (FTEC_Gateway_ProxyPushSupplier const &) = delete;
@@ -76,7 +76,7 @@ class FTEC_Gateway_ProxyPushConsumer
 {
 public:
   FTEC_Gateway_ProxyPushConsumer (FTEC_Gateway_Impl *impl);
-  ~FTEC_Gateway_ProxyPushConsumer () override;
+  ~FTEC_Gateway_ProxyPushConsumer () override = default;
   FTEC_Gateway_ProxyPushConsumer (FTEC_Gateway_ProxyPushConsumer const &) = delete;
   FTEC_Gateway_ProxyPushConsumer (FTEC_Gateway_ProxyPushConsumer &&) = delete;
   FTEC_Gateway_ProxyPushConsumer &operator= (FTEC_Gateway_ProxyPushConsumer const &) = delete;
@@ -97,8 +97,8 @@ public:
 class PushConsumerHandler : public POA_FtRtecEventComm::AMI_PushConsumerHandler
 {
 public:
-  PushConsumerHandler ();
-  ~PushConsumerHandler () override;
+  PushConsumerHandler () = default;
+  ~PushConsumerHandler () override = default;
   PushConsumerHandler (PushConsumerHandler const &) = delete;
   PushConsumerHandler (PushConsumerHandler &&) = delete;
   PushConsumerHandler &operator= (PushConsumerHandler const &) = delete;
@@ -293,10 +293,6 @@ FTEC_Gateway_ConsumerAdmin::FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_Impl *impl)
 {
 }
 
-FTEC_Gateway_ConsumerAdmin::~FTEC_Gateway_ConsumerAdmin()
-{
-}
-
 RtecEventChannelAdmin::ProxyPushSupplier_ptr
 FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
 {
@@ -318,10 +314,6 @@ FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
 
 FTEC_Gateway_SupplierAdmin::FTEC_Gateway_SupplierAdmin (FTEC_Gateway_Impl *impl)
 : impl_ (impl)
-{
-}
-
-FTEC_Gateway_SupplierAdmin::~FTEC_Gateway_SupplierAdmin()
 {
 }
 
@@ -365,10 +357,6 @@ FTEC_Gateway_ProxyPushSupplier::FTEC_Gateway_ProxyPushSupplier (FTEC_Gateway_Imp
 {
 }
 
-FTEC_Gateway_ProxyPushSupplier::~FTEC_Gateway_ProxyPushSupplier()
-{
-}
-
 void FTEC_Gateway_ProxyPushSupplier::connect_push_consumer (
   RtecEventComm::PushConsumer_ptr push_consumer,
   RtecEventChannelAdmin::ConsumerQOS const &qos)
@@ -400,10 +388,6 @@ void FTEC_Gateway_ProxyPushSupplier::resume_connection ()
 
 FTEC_Gateway_ProxyPushConsumer::FTEC_Gateway_ProxyPushConsumer (FTEC_Gateway_Impl *impl)
   : impl_ (impl)
-{
-}
-
-FTEC_Gateway_ProxyPushConsumer::~FTEC_Gateway_ProxyPushConsumer()
 {
 }
 
@@ -440,14 +424,6 @@ void FTEC_Gateway_ProxyPushConsumer::disconnect_push_consumer ()
   impl_->ftec->disconnect_push_consumer(**oid_ptr);
   delete *oid_ptr;
   delete oid_ptr;
-}
-
-PushConsumerHandler::PushConsumerHandler()
-{
-}
-
-PushConsumerHandler::~PushConsumerHandler()
-{
 }
 
 void PushConsumerHandler::push ()

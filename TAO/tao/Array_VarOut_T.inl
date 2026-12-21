@@ -223,10 +223,7 @@ TAO_Array_Out_T<T,T_var,T_slice,TAG>::ptr ()
 
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE
-TAO_Array_Forany_T<T,T_slice,TAG>::TAO_Array_Forany_T ()
-  : ptr_ (nullptr),
-    nocopy_ (false)
-{}
+TAO_Array_Forany_T<T,T_slice,TAG>::TAO_Array_Forany_T () = default;
 
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE
@@ -248,9 +245,7 @@ TAO_Array_Forany_T<T,T_slice,TAG>::TAO_Array_Forany_T (
 
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE
-TAO_Array_Forany_T<T,T_slice,TAG>::~TAO_Array_Forany_T ()
-{
-}
+TAO_Array_Forany_T<T,T_slice,TAG>::~TAO_Array_Forany_T () = default;
 
 template<typename T, typename T_slice, typename TAG>
 ACE_INLINE

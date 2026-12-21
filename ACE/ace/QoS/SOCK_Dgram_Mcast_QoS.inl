@@ -1,9 +1,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-ACE_SOCK_Dgram_Mcast_QoS::~ACE_SOCK_Dgram_Mcast_QoS ()
-{
-}
+ACE_SOCK_Dgram_Mcast_QoS::~ACE_SOCK_Dgram_Mcast_QoS () = default;
 
 ACE_INLINE ssize_t
 ACE_SOCK_Dgram_Mcast_QoS::send (iovec const buffers[],

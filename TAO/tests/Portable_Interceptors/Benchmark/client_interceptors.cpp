@@ -14,10 +14,6 @@ Vault_Client_Request_Interceptor::Vault_Client_Request_Interceptor ()
 {
 }
 
-Vault_Client_Request_Interceptor::~Vault_Client_Request_Interceptor ()
-{
-}
-
 char *
 Vault_Client_Request_Interceptor::name ()
 {
@@ -126,10 +122,6 @@ Vault_Client_Request_Context_Interceptor::Vault_Client_Request_Context_Intercept
 {
 }
 
-Vault_Client_Request_Context_Interceptor::~Vault_Client_Request_Context_Interceptor ()
-{
-}
-
 char *
 Vault_Client_Request_Context_Interceptor::name ()
 {
@@ -210,10 +202,6 @@ Vault_Client_Request_Context_Interceptor::receive_exception (
 
 Vault_Client_Request_Dynamic_Interceptor::Vault_Client_Request_Dynamic_Interceptor ()
   : myname_ ("Vault_Client_Dynamic_Interceptor")
-{
-}
-
-Vault_Client_Request_Dynamic_Interceptor::~Vault_Client_Request_Dynamic_Interceptor ()
 {
 }
 
@@ -324,10 +312,6 @@ Vault_Client_Request_Dynamic_Interceptor::receive_exception (
 
 Vault_Client_Request_NOOP_Interceptor::Vault_Client_Request_NOOP_Interceptor ()
   : myname_ ("Vault_Client_NOOP_Interceptor")
-{
-}
-
-Vault_Client_Request_NOOP_Interceptor::~Vault_Client_Request_NOOP_Interceptor ()
 {
 }
 

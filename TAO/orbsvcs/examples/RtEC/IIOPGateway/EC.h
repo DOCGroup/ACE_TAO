@@ -21,7 +21,7 @@
 class EC
 {
 public:
-  EC ();
+  EC () = default;
   EC (EC const &) = delete;
   EC (EC &&) = delete;
   EC &operator= (EC const &) = delete;

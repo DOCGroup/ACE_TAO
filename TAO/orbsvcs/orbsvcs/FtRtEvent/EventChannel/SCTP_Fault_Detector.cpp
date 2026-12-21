@@ -16,10 +16,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-SCTP_Connector::SCTP_Connector()
-: heart_beat_(0)
-{
-}
+SCTP_Connector::SCTP_Connector() = default;
 
 int
 SCTP_Connector::connect (ACE_SOCK_SEQPACK_Association &new_association,
@@ -63,10 +60,6 @@ inline void SCTP_Connector::set_heart_beat(int hb)
   heart_beat_ = hb;
 }
 
-
-SCTP_Fault_Detector::~SCTP_Fault_Detector()
-{
-}
 
 
 int SCTP_Fault_Detector::parse_conf(int argc, ACE_TCHAR** argv)

@@ -14,7 +14,7 @@ namespace ACE_TMCast
   {
   public:
     virtual
-    ~Message () {}
+    ~Message () = default;
   };
 
   using MessagePtr = ACE_Strong_Bound_Ptr<Message, ACE_SYNCH_MUTEX>;

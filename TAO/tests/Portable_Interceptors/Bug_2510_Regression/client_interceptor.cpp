@@ -13,10 +13,6 @@ Echo_Client_Request_Interceptor ()
 {
 }
 
-Echo_Client_Request_Interceptor::~Echo_Client_Request_Interceptor ()
-{
-}
-
 char *
 Echo_Client_Request_Interceptor::name ()
 {

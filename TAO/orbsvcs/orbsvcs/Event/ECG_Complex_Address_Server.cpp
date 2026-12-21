@@ -16,9 +16,7 @@ TAO_ECG_Complex_Address_Server::TAO_ECG_Complex_Address_Server (
 {
 }
 
-TAO_ECG_Complex_Address_Server::~TAO_ECG_Complex_Address_Server ()
-{
-}
+TAO_ECG_Complex_Address_Server::~TAO_ECG_Complex_Address_Server () = default;
 
 int
 TAO_ECG_Complex_Address_Server::init (char const *arg)

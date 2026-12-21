@@ -35,9 +35,7 @@ TAO_Notify_PropertyBase_T<TYPE>::TAO_Notify_PropertyBase_T (
 }
 
 template <class TYPE>
-TAO_Notify_PropertyBase_T<TYPE>::~TAO_Notify_PropertyBase_T ()
-{
-}
+TAO_Notify_PropertyBase_T<TYPE>::~TAO_Notify_PropertyBase_T () = default;
 
 template <class TYPE> void
 TAO_Notify_PropertyBase_T<TYPE>::get (CosNotification::PropertySeq& prop_seq)

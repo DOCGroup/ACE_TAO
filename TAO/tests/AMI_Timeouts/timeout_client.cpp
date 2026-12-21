@@ -26,10 +26,6 @@ TimeoutClient::TimeoutClient (CORBA::ORB_ptr orb,
 {
 }
 
-TimeoutClient::~TimeoutClient ()
-{
-}
-
 int
 TimeoutClient::svc ()
 {

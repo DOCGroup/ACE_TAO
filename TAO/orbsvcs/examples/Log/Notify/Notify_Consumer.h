@@ -27,7 +27,7 @@ class Consumer
   : public POA_CosNotifyComm::PushConsumer
 {
 public:
-  Consumer ();
+  Consumer () = default;
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;

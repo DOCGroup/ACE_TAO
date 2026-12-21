@@ -14,7 +14,7 @@ class FTP_Server_Callback
   : public TAO_AV_Callback
 {
 public:
-  FTP_Server_Callback ();
+  FTP_Server_Callback () = default;
   FTP_Server_Callback (FTP_Server_Callback const &) = delete;
   FTP_Server_Callback &operator= (FTP_Server_Callback const &) = delete;
   FTP_Server_Callback (FTP_Server_Callback &&) = delete;

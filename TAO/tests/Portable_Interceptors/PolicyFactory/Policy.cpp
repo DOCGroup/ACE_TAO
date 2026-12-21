@@ -8,10 +8,6 @@ Policy::Policy (CORBA::ULong val)
 {
 }
 
-Policy::~Policy ()
-{
-}
-
 CORBA::ULong
 Policy::value ()
 {

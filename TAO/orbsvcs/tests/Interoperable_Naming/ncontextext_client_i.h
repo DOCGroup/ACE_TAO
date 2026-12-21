@@ -22,7 +22,7 @@
 class NContextExt_Client_i
 {
  public:
-  NContextExt_Client_i ();
+  NContextExt_Client_i () = default;
   ~NContextExt_Client_i ();
   NContextExt_Client_i (NContextExt_Client_i const &) = delete;
   NContextExt_Client_i (NContextExt_Client_i &&) = delete;

@@ -6,13 +6,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_ProxyPushSupplier::TAO_Notify_ProxyPushSupplier ()
-{
-}
+TAO_Notify_ProxyPushSupplier::TAO_Notify_ProxyPushSupplier () = default;
 
-TAO_Notify_ProxyPushSupplier::~TAO_Notify_ProxyPushSupplier ()
-{
-}
+TAO_Notify_ProxyPushSupplier::~TAO_Notify_ProxyPushSupplier () = default;
 
 void
 TAO_Notify_ProxyPushSupplier::release ()

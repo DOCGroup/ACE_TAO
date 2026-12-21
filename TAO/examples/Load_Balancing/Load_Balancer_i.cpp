@@ -7,14 +7,6 @@
 #include <memory>
 #include "ace/OS_NS_time.h"
 
-Object_Group_Factory_i::Object_Group_Factory_i ()
-{
-}
-
-Object_Group_Factory_i::~Object_Group_Factory_i ()
-{
-}
-
 void
 Object_Group_Factory_i::remove_group (const ACE_CString &id,
                                       bool random)
@@ -341,10 +333,6 @@ Random_Object_Group::Random_Object_Group (char const *id,
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time ()));
 }
 
-Random_Object_Group::~Random_Object_Group ()
-{
-}
-
 void
 Random_Object_Group::destroy ()
 {
@@ -386,10 +374,6 @@ RR_Object_Group::RR_Object_Group (char const *id,
                                   Object_Group_Factory_i *my_factory)
   : Object_Group_i (id, my_factory),
     next_ (0)
-{
-}
-
-RR_Object_Group::~RR_Object_Group ()
 {
 }
 

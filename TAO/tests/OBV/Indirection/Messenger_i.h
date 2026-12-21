@@ -8,7 +8,7 @@
 class Messenger_i : public virtual POA_demo::value::idl::ValueServer
 {
 public:
-  Messenger_i();
+  Messenger_i() = default;
   Messenger_i (Messenger_i const&) = delete;
   Messenger_i (Messenger_i&&) = delete;
   Messenger_i& operator= (Messenger_i const&) = delete;
@@ -34,7 +34,7 @@ public:
   char *receive_sequence (::demo::value::idl::ConfigValues const &v) override;
 
 protected:
-  ~Messenger_i() override;
+  ~Messenger_i() override = default;
 };
 
 

@@ -8,9 +8,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Supplier_Filter::~TAO_EC_Supplier_Filter ()
-{
-}
+TAO_EC_Supplier_Filter::~TAO_EC_Supplier_Filter () = default;
 
 void
 TAO_EC_Filter_Worker::work (TAO_EC_ProxyPushSupplier *supplier)

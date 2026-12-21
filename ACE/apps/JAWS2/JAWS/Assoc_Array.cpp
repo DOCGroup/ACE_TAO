@@ -170,9 +170,7 @@ JAWS_Assoc_Array_Iterator (const JAWS_Assoc_Array<KEY, DATA> &aa)
 }
 
 template <class KEY, class DATA>
-JAWS_Assoc_Array_Iterator<KEY,DATA>::~JAWS_Assoc_Array_Iterator ()
-{
-}
+JAWS_Assoc_Array_Iterator<KEY,DATA>::~JAWS_Assoc_Array_Iterator () = default;
 
 template <class KEY, class DATA> KEY *
 JAWS_Assoc_Array_Iterator<KEY,DATA>::key ()

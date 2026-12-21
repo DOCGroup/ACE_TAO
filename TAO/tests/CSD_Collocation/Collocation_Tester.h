@@ -15,7 +15,7 @@
 class Collocation_Test
 {
 public:
-  Collocation_Test ();
+  Collocation_Test () = default;
 
   void shutdown ();
 

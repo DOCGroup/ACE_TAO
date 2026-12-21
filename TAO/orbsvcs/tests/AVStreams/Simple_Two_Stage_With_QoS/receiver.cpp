@@ -19,11 +19,6 @@ Receiver_StreamEndPoint::get_callback (char const *,
   return 0;
 }
 
-Receiver_Callback::Receiver_Callback ()
-  : frame_count_ (0)
-{
-}
-
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,

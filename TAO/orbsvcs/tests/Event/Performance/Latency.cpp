@@ -310,10 +310,6 @@ EC_Latency_Consumer::disconnect_push_consumer ()
 {
 }
 
-EC_Latency_Supplier::EC_Latency_Supplier ()
-{
-}
-
 void
 EC_Latency_Supplier::disconnect_push_supplier ()
 {

@@ -1,10 +1,6 @@
 #include "Consumer.h"
 
 
-Consumer::Consumer ()
-{
-}
-
 void
 Consumer::push (RtecEventComm::EventSet const &events)
 {

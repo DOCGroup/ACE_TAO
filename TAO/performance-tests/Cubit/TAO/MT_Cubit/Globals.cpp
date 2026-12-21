@@ -119,16 +119,6 @@ Globals::sched_fifo_init ()
 #endif /* ACE_HAS_THREADS */
 }
 
-MT_Priority::MT_Priority ()
-  : num_priorities_ (0),
-    grain_ (0)
-{
-}
-
-MT_Priority::~MT_Priority ()
-{
-}
-
 ACE_Sched_Priority
 MT_Priority::get_high_priority ()
 {

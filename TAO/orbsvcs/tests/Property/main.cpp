@@ -21,8 +21,8 @@ public:
   // He has to instantiate TAO_NamesIterator class using the instance
   // of TAO_PropertySet.
 
-  TAO_PropertySet_Tester ();
-  ~TAO_PropertySet_Tester ();
+  TAO_PropertySet_Tester () = default;
+  ~TAO_PropertySet_Tester () = default;
   TAO_PropertySet_Tester (TAO_PropertySet_Tester const&) = delete;
   TAO_PropertySet_Tester& operator= (TAO_PropertySet_Tester const&) = delete;
   TAO_PropertySet_Tester (TAO_PropertySet_Tester&&) = delete;
@@ -63,7 +63,7 @@ class TAO_PropertyNamesIterator_Tester
 public:
   TAO_PropertyNamesIterator_Tester (TAO_PropertySet_Tester &propertyset_tester);
   // Constructor. To make names iterator from the property set object.
-  ~TAO_PropertyNamesIterator_Tester ();
+  ~TAO_PropertyNamesIterator_Tester () = default;
   TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester const&) = delete;
   TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester const&) = delete;
   TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester&&) = delete;
@@ -83,14 +83,6 @@ private:
   TAO_PropertyNamesIterator iterator_;
 };
 
-
-TAO_PropertySet_Tester::TAO_PropertySet_Tester ()
-{
-}
-
-TAO_PropertySet_Tester::~TAO_PropertySet_Tester ()
-{
-}
 
 // Defines a char, a short, a long, a float and a string.
 int
@@ -352,10 +344,6 @@ TAO_PropertySet_Tester::test_delete_all_properties ()
 // Constructor. To make names iterator from the property set object.
 TAO_PropertyNamesIterator_Tester::TAO_PropertyNamesIterator_Tester (TAO_PropertySet_Tester &propertyset_tester)
   : iterator_ (propertyset_tester.property_set_)
-{
-}
-
-TAO_PropertyNamesIterator_Tester::~TAO_PropertyNamesIterator_Tester ()
 {
 }
 

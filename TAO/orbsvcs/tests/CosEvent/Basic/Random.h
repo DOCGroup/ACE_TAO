@@ -88,9 +88,7 @@ private:
 };
 
 inline
-RND_Supplier::RND_Supplier ()
-{
-}
+RND_Supplier::RND_Supplier () = default;
 
 class RND_Driver
 {

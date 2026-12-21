@@ -68,10 +68,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   consumer_proxy_->connect_structured_push_supplier (supplier.in ());
 }
 
-Messenger_i::~Messenger_i ()
-{
-}
-
 CORBA::Boolean Messenger_i::send_message (
     char const * user_name,
     char const * subject,

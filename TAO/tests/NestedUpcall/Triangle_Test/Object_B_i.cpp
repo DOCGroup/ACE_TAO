@@ -10,14 +10,6 @@
 #include "Object_B_i.h"
 #include "ace/OS_NS_unistd.h"
 
-Object_B_i::Object_B_i ()
-{
-}
-
-Object_B_i::~Object_B_i ()
-{
-}
-
 
 void
 Object_B_i::foo (Object_A_ptr theObject_A_ptr)

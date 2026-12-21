@@ -35,6 +35,4 @@ ACE_URL_Record::operator!= (ACE_URL_Record const &rhs) const
 }
 
 ACE_INLINE
-ACE_URL_Local_Locator::~ACE_URL_Local_Locator ()
-{
-}
+ACE_URL_Local_Locator::~ACE_URL_Local_Locator () = default;

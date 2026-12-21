@@ -9,9 +9,7 @@ MessengerHandler::MessengerHandler (CORBA::ORB_ptr orb)
 }
 
 // Implementation skeleton destructor
-MessengerHandler::~MessengerHandler ()
-{
-}
+MessengerHandler::~MessengerHandler () = default;
 
 void MessengerHandler::send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time)
 {

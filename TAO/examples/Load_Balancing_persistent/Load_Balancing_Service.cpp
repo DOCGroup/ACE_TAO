@@ -9,11 +9,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-Load_Balancing_Service::Load_Balancing_Service ()
-  : ior_output_file_ (0)
-{
-}
-
 int
 Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -143,10 +138,6 @@ Load_Balancing_Service::run ()
   result = this->orb_manager_.run ();
 
   return result;
-}
-
-Load_Balancing_Service::~Load_Balancing_Service ()
-{
 }
 
 int

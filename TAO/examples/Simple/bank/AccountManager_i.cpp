@@ -3,15 +3,6 @@
 #include "tao/debug.h"
 #include "tao/Utils/ORB_Manager.h"
 
-AccountManager_i::AccountManager_i () :
-  orb_manager_ (0)
-{
-}
-
-AccountManager_i::~AccountManager_i ()
-{
-}
-
 // Set the ORB pointer
 void
 AccountManager_i::orb (CORBA::ORB_ptr o)

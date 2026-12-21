@@ -144,7 +144,7 @@ protected:
   Subscribe* subscribe_ {};
 
   // = Methods
-  ~Subscribe_StructuredPushConsumer () override;
+  ~Subscribe_StructuredPushConsumer () override = default;
 
   // = NotifyPublish method
     void offer_change (
@@ -165,7 +165,7 @@ class Subscribe_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  Subscribe_StructuredPushSupplier ();
+  Subscribe_StructuredPushSupplier () = default;
   Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier const &) = delete;
   Subscribe_StructuredPushSupplier &operator= (Subscribe_StructuredPushSupplier const &) = delete;
   Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier &&) = delete;
@@ -189,7 +189,7 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
   // = Protected Methods
-  ~Subscribe_StructuredPushSupplier () override;
+  ~Subscribe_StructuredPushSupplier () override = default;
 
   // = NotifySubscribe
   void subscription_change (
