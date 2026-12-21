@@ -81,7 +81,7 @@ TAO_Set_Update_Interceptor::send_request (
 
         // Now copy over each byte.
         char* base = mb.data_block ()->base ();
-        for(CORBA::ULong i = 0; i < length; i++)
+        for(CORBA::ULong i {}; i < length; i++)
           {
             sc.context_data[i] = base[i];
           }
@@ -120,7 +120,7 @@ TAO_Set_Update_Interceptor::send_request (
 
         // Now copy over each byte.
         char* base = mb.data_block ()->base ();
-        for(CORBA::ULong i = 0; i < length; i++)
+        for(CORBA::ULong i {}; i < length; i++)
           {
             sc.context_data[i] = base[i];
           }

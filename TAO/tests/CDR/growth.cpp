@@ -61,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int low = 64;
   int hi = 4096;
   int s = 4;
-  int quiet = 0;
+  int quiet {};
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:h:s:q"));
   int opt;

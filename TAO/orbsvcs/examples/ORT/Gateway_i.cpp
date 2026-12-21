@@ -68,7 +68,7 @@ Gateway_i::invoke (CORBA::ServerRequest_ptr request)
 
   CORBA::ULong length = parameters->length ();
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (i = 0; i < length; ++i)
     {

@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // do something stupid like sending an exception to us, then it
       // won't be able to handle more than 1 request from us.
       Test::Timestamp const time = 10;
-      for (int i = 0; i < options.num_calls; i++)
+      for (int i {}; i < options.num_calls; i++)
         {
           roundtrip->test_method (time);
 

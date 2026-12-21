@@ -118,13 +118,13 @@ int
 CosEC_ServantBase::activate_cosec ()
 {
  // Initialize the CosEC servant.
-  RtecBase::handle_t supp_handle = 0;
+  RtecBase::handle_t supp_handle {};
 
   this->init_SupplierQOS (supp_handle,
                           this->supplier_qos_,
                           this->source_type_pairs_);
 
-  RtecBase::handle_t cons_handle = 0;
+  RtecBase::handle_t cons_handle {};
 
   this->init_ConsumerQOS (cons_handle,
                           this->consumer_qos_,

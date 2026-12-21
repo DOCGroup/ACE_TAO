@@ -29,10 +29,10 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACEXML_Char* filename {};
-  int sax = 0;                  // Use SAXPrint handler or not.
-  int str = 0;
+  int sax {};                  // Use SAXPrint handler or not.
+  int str {};
 #ifdef USE_ZZIP
-  int zip = 0;
+  int zip {};
 #endif
   ACEXML_Char* url {};
 

@@ -71,7 +71,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
         }
 
       void *(*func) (ACE_Service_Object_Exterminator *) = 0;
-      ACE_Service_Object_Exterminator gobbler = 0;
+      ACE_Service_Object_Exterminator gobbler {};
       void *symbol = 0;
 
       long temp_ptr =

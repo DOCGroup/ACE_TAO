@@ -34,7 +34,7 @@ test_i::deactivate_self ()
   this->poa_->deactivate_object (this->id_);
 
   // Exception flag
-  int expected_exception_raised = 0;
+  int expected_exception_raised {};
 
   try
     {
@@ -63,7 +63,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
                           PortableServer::ObjectId const &id)
 {
   test_i servant;
-  int expected_exception_raised = 0;
+  int expected_exception_raised {};
 
   PortableServer::ObjectId_var const invalid_id = PortableServer::string_to_ObjectId ("invalid id");
 

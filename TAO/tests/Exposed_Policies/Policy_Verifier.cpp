@@ -187,7 +187,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
                               ACE_TEXT ("Mismatching Number of Priority Bands!\n")));
                 }
 
-              for (unsigned int i = 0; i < band_num; ++i)
+              for (unsigned int i {}; i < band_num; ++i)
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               ACE_TEXT ("Priority Band <%d>: (%d, %d)\n"),
@@ -215,7 +215,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
 
           RTCORBA::ProtocolList_var const protocol_list = client_protocol_policy->protocols ();
 
-          for (unsigned int  i = 0; i < protocol_list->length (); i++)
+          for (unsigned int  i {}; i < protocol_list->length (); i++)
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("\nThe Client Protocol Type: %d\n"),
                         protocol_list[i].protocol_type));

@@ -558,7 +558,7 @@ TAO_Thread_Pool::TAO_Thread_Pool (TAO_Thread_Pool_Manager &manager,
   // Create multiple lane.
   ACE_NEW (this->lanes_,
            TAO_Thread_Lane *[this->number_of_lanes_]);
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i != this->number_of_lanes_;
        ++i)
     ACE_NEW (this->lanes_[i],
