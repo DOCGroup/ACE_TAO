@@ -107,7 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Put the object reference as an IOR string
         ofstream out(ACE_TEXT_ALWAYS_CHAR (shutdown_ior_output_file));
         CORBA::String_var ior = orb->object_to_string (myhello.in ());
-        out  << ior.in();
+        out << ior.in ();
         // save the reference into a file
         out.close();
     }
@@ -127,7 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Put the object reference as an IOR string
         ofstream out(ACE_TEXT_ALWAYS_CHAR (ior_output_file));
         CORBA::String_var ior = orb->object_to_string (myhello.in ());
-        out  << ior.in();
+        out << ior.in ();
         // save the reference into a file
         out.close();
     }

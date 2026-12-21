@@ -15,7 +15,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("NameService");
 
       CosNaming::NamingContext_var naming_context =
-        CosNaming::NamingContext::_narrow(naming_obj.in());
+        CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name;
       name.length (1);
@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       removed[0].domain_name = CORBA::string_dup ("*");
       removed[0].type_name = CORBA::string_dup ("*");
 
-      supplier_proxy->subscription_change(added, removed);
+      supplier_proxy->subscription_change (added, removed);
 
       PortableServer::POAManager_var poa_manager = poa->the_POAManager();
 

@@ -173,7 +173,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
                            ACE_SCANDIR_SELECTOR selector,
                            ACE_SCANDIR_COMPARATOR comparator)
 {
-  ACE_DIR * const dirp = ACE_OS::opendir (dirname);
+  ACE_DIR *const dirp = ACE_OS::opendir (dirname);
 
   if (dirp == 0)
     {
@@ -246,7 +246,7 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_DIRENT *newdp = static_cast<ACE_DIRENT *> (ACE_Allocator::instance()->malloc (dsize));
 #else
-      ACE_DIRENT * const newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (dsize));
+      ACE_DIRENT *const newdp = static_cast<ACE_DIRENT *> (ACE_OS::malloc (dsize));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 #endif /* ACE_LACKS_STRUCT_DIR */
 

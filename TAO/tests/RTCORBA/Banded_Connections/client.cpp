@@ -9,8 +9,8 @@
 // Default IOR files.
 struct Client_Options
 {
-  ACE_TCHAR const *client_propagated_ior {ACE_TEXT ("file://test1.ior")};
-  ACE_TCHAR const *server_declared_ior {ACE_TEXT ("file://test2.ior")};
+  ACE_TCHAR const *client_propagated_ior {ACE_TEXT("file://test1.ior")};
+  ACE_TCHAR const *server_declared_ior {ACE_TEXT("file://test2.ior")};
 };
 
 int
@@ -110,8 +110,7 @@ private:
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb, Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -291,8 +290,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (), options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

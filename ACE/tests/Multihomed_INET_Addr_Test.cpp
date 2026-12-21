@@ -163,7 +163,7 @@ int run_main (int, ACE_TCHAR *[])
       for (j = 0, pointer = in_out_sockaddr;
            j < num_secondaries + 1;
            ++j, ++pointer) {
-        if (std::memcmp(pointer, stay_out[0].get_addr(), sizeof(sockaddr))) {
+        if (std::memcmp (pointer, stay_out[0].get_addr(), sizeof(sockaddr))) {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Failed get_addresses check\n")));
 
@@ -246,7 +246,7 @@ int run_main (int, ACE_TCHAR *[])
 
       // Check that the primary address in the in_out_sockaddr array
       // matches the primary address reported by the superclass
-      if (std::memcmp(in_out_sockaddr, addr.get_addr(), sizeof(sockaddr))) {
+      if (std::memcmp (in_out_sockaddr, addr.get_addr(), sizeof(sockaddr))) {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Failed second get_addresses check ")
                       ACE_TEXT ("(for primary address)\n")));
@@ -259,7 +259,7 @@ int run_main (int, ACE_TCHAR *[])
       for (j = 1, pointer = &in_out_sockaddr[1];
            j < i + 1;
            ++j, ++pointer) {
-        if (std::memcmp(pointer, stay_out[j-1].get_addr(), sizeof(sockaddr))) {
+        if (std::memcmp (pointer, stay_out[j-1].get_addr(), sizeof(sockaddr))) {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("Failed second get_addresses check ")
                       ACE_TEXT ("(for secondary addresses)\n")));

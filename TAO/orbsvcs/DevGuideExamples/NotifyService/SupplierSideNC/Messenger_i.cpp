@@ -20,8 +20,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 {
   try
   {
-    CORBA::Object_var const poa_obj = orb->resolve_initial_references("RootPOA");
-    PortableServer::POA_var const poa = PortableServer::POA::_narrow(poa_obj.in());
+    CORBA::Object_var const poa_obj = orb->resolve_initial_references ("RootPOA");
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
 
     CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
 
@@ -38,7 +38,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     //
 
     CosNotifyChannelAdmin::EventChannelFactory_var notify_factory =
-      TAO_Notify_EventChannelFactory_i::create(poa.in());
+      TAO_Notify_EventChannelFactory_i::create (poa.in ());
 
     if (CORBA::is_nil (notify_factory.in ())) {
       std::cerr << "Unable to create the notify event channel" << std::endl;
@@ -64,7 +64,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     name.length (1);
     name[0].id = CORBA::string_dup ("MyEventChannel");
 
-    naming_context->rebind(name, ec.in());
+    naming_context->rebind (name, ec.in ());
 
     CosNotifyChannelAdmin::AdminID adminid;
     CosNotifyChannelAdmin::InterFilterGroupOperator ifgop =
@@ -80,17 +80,17 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
 
     CosNotifyChannelAdmin::ProxyConsumer_var proxy_consumer =
-      supplier_admin->obtain_notification_push_consumer(
+      supplier_admin->obtain_notification_push_consumer (
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       supplieradmin_proxy_id);
 
     StructuredEventSupplier_i *servant =
-      new StructuredEventSupplier_i(orb_.in());
+      new StructuredEventSupplier_i (orb_.in ());
 
     PortableServer::ObjectId_var oid = poa->activate_object(servant);
     CORBA::Object_var supplier_obj = poa->id_to_reference(oid.in());
     CosNotifyComm::StructuredPushSupplier_var supplier =
-      CosNotifyComm::StructuredPushSupplier::_narrow(supplier_obj.in());
+      CosNotifyComm::StructuredPushSupplier::_narrow (supplier_obj.in ());
 
     consumer_proxy_ =
       CosNotifyChannelAdmin::StructuredProxyPushConsumer::
@@ -100,7 +100,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       std::cerr << "Unable to find structured proxy push consumer" << std::endl;
     }
 
-    consumer_proxy_->connect_structured_push_supplier(supplier.in());
+    consumer_proxy_->connect_structured_push_supplier (supplier.in ());
   }
   catch (CORBA::Exception const & ex) {
     std::cerr << ex << std::endl;

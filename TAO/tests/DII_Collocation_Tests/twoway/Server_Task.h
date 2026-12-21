@@ -20,8 +20,7 @@ public:
                ACE_TCHAR const *simple_test_output,
                CORBA::ORB_ptr sorb,
                ACE_Manual_Event &me,
-               ACE_Thread_Manager *thr_mgr,
-               bool debug);
+               ACE_Thread_Manager *thr_mgr, bool debug);
   Server_Task (Server_Task const &) = delete;
   Server_Task (Server_Task &&) = delete;
   Server_Task &operator= (Server_Task const &) = delete;

@@ -42,13 +42,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       {
-        PortableInterceptor::ORBInitializer_var initializer(
+        PortableInterceptor::ORBInitializer_var initializer (
             new Server_ORBInitializer);
-        PortableInterceptor::register_orb_initializer(initializer.in());
+        PortableInterceptor::register_orb_initializer (initializer.in ());
       }
 
-      CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var poa_object =
         orb->resolve_initial_references ("RootPOA");

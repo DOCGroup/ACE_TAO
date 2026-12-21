@@ -42,7 +42,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::ContainedSeq_var repoContents = ifrRepo->contents(CORBA::dk_all, 1);
 
-    ACE_DEBUG((LM_INFO,
+    ACE_DEBUG ((LM_INFO,
       ACE_TEXT("%s: the interface repository contains %d elements.\n"),
       programLabel,
       repoContents->length()
@@ -146,7 +146,7 @@ void listInterface (CORBA::InterfaceDef_ptr interfaceDef)
   char const * interfaceRepoId =
     fullDescr->id;
 
-  ACE_DEBUG((LM_INFO,
+  ACE_DEBUG ((LM_INFO,
     ACE_TEXT("%s:\n\t// %s\n\tinterface %s\n\t{"),
     programLabel,
     interfaceRepoId,

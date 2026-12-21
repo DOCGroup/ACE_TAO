@@ -8,7 +8,7 @@ const ACE_TCHAR *ior = ACE_TEXT ("file://Messenger.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -63,7 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Print the Messenger's reply.
     std::cout << "Reply: " << msg.in() << std::endl;
 
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   }

@@ -45,7 +45,7 @@ ACE_OS::gettimeofday ()
   tv.tv_usec = ts.tv_nsec / 1000L;  // timespec has nsec, but timeval has usec
 # elif defined (ACE_MQX)
   TIME_STRUCT ts;
-  _time_get(&ts);
+  _time_get (&ts);
   tv.tv_sec = ts.SECONDS;
   tv.tv_usec = ts.MILLISECONDS * 1000;
 # else

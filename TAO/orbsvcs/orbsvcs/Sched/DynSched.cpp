@@ -507,7 +507,7 @@ ACE_DynScheduler::lookup_rt_info (handle_t handle,
   while (i.next (entry) != 0)
     {
       i.advance ();
-      RT_Info* info_ptr = *entry;
+      RT_Info *info_ptr = *entry;
       if (info_ptr->handle == handle)
         {
           rtinfo = info_ptr;

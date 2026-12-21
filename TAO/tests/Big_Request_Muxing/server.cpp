@@ -27,10 +27,10 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         options.ior_output_file = get_opts.opt_arg ();
         break;
       case 'e':
-        options.expected = ACE_OS::atoi(get_opts.opt_arg());
+        options.expected = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'l':
-        options.maybe_lost = ACE_OS::atoi(get_opts.opt_arg());
+        options.maybe_lost = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
