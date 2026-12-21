@@ -10,7 +10,7 @@
 class Crasher : public ACE_Event_Handler
 {
 public:
-  Crasher ();
+  Crasher () = default;
   Crasher (Crasher const &) = delete;
   Crasher (Crasher &&) = delete;
   Crasher &operator= (Crasher const &) = delete;
@@ -49,10 +49,6 @@ Client_Peer::crash ()
 
 void
 Client_Peer::noop ()
-{
-}
-
-Crasher::Crasher()
 {
 }
 

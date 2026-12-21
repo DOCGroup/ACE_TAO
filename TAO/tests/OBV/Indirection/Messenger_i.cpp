@@ -5,14 +5,6 @@
 
 #include <sstream>
 
-Messenger_i::Messenger_i()
-{
-}
-
-Messenger_i::~Messenger_i()
-{
-}
-
 char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue * b)
 {
   std::ostringstream os;

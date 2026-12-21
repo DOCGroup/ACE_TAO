@@ -41,7 +41,7 @@ static constexpr int DEFAULT_ITERATIONS = 100000000;
 class Mutex_Singleton
 {
 public:
-  Mutex_Singleton () {}
+  Mutex_Singleton () = default;
   void svc () {}
   static Mutex_Singleton *instance ();
 

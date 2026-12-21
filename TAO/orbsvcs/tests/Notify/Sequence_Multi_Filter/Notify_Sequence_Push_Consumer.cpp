@@ -20,10 +20,6 @@ Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
 }
 
 
-Notify_Sequence_Push_Consumer::~Notify_Sequence_Push_Consumer ()
-{
-}
-
 
 void
 Notify_Sequence_Push_Consumer::_connect (

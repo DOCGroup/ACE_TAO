@@ -17,9 +17,7 @@ unsigned long Echo_Client_Request_Interceptor::other_count = 0;
 unsigned long Echo_Client_Request_Interceptor::exception_count = 0;
 
 Echo_Client_Request_Interceptor::
-Echo_Client_Request_Interceptor ()
-{
-}
+Echo_Client_Request_Interceptor () = default;
 
 char *
 Echo_Client_Request_Interceptor::name ()

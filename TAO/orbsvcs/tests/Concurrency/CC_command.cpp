@@ -349,10 +349,6 @@ CC_Sleep_Cmd::CC_Sleep_Cmd(int seconds)
 {
 }
 
-CC_Sleep_Cmd::~CC_Sleep_Cmd()
-{
-}
-
 int CC_Sleep_Cmd::execute()
 {
   if(excep_)
@@ -371,10 +367,6 @@ int CC_Sleep_Cmd::execute()
 
 CC_Repeat_Cmd::CC_Repeat_Cmd(int times)
   : times_ (times)
-{
-}
-
-CC_Repeat_Cmd::~CC_Repeat_Cmd()
 {
 }
 
@@ -455,14 +447,6 @@ CC_Excep_Cmd::execute()
       excep_ = nullptr;
       return 0; // CC_FAIL
     }
-}
-
-CC_Dummy_Cmd::CC_Dummy_Cmd()
-{
-}
-
-CC_Dummy_Cmd::~CC_Dummy_Cmd()
-{
 }
 
 int
@@ -567,10 +551,6 @@ CC_CommandList::CC_CommandList()
   : head_ (0), last_ (0), times_ (1)
 {
   ACE_OS::printf("CC_CommandList::CC_CommandList\n");
-}
-
-CC_CommandList::~CC_CommandList()
-{
 }
 
 int

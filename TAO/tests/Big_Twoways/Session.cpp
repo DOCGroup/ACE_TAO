@@ -18,10 +18,6 @@ Session::Session (Test::Session_Control_ptr control,
 {
 }
 
-Session::~Session ()
-{
-}
-
 int
 Session::svc ()
 {

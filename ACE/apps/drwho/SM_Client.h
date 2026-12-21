@@ -13,8 +13,8 @@
 class SM_Client : public Select_Manager, public CM_Client
 {
 public:
-  SM_Client ();
-  ~SM_Client () override;
+  SM_Client () = default;
+  ~SM_Client () override = default;
   SM_Client (SM_Client const &) = delete;
   SM_Client (SM_Client &&) = delete;
   SM_Client &operator= (SM_Client const &) = delete;

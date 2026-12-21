@@ -20,7 +20,7 @@
 class JAWS_Concurrency_Base : public ACE_Task<ACE_SYNCH>
 {
 public:
-  JAWS_Concurrency_Base ();
+  JAWS_Concurrency_Base () = default;
   JAWS_Concurrency_Base (JAWS_Concurrency_Base const &) = delete;
   JAWS_Concurrency_Base (JAWS_Concurrency_Base &&) = delete;
   JAWS_Concurrency_Base &operator= (JAWS_Concurrency_Base const &) = delete;
@@ -37,8 +37,8 @@ public:
 class JAWS_Dispatch_Policy
 {
 public:
-  JAWS_Dispatch_Policy ();
-  virtual ~JAWS_Dispatch_Policy ();
+  JAWS_Dispatch_Policy () = default;
+  virtual ~JAWS_Dispatch_Policy () = default;
   JAWS_Dispatch_Policy (JAWS_Dispatch_Policy const &) = delete;
   JAWS_Dispatch_Policy (JAWS_Dispatch_Policy &&) = delete;
   JAWS_Dispatch_Policy &operator= (JAWS_Dispatch_Policy const &) = delete;

@@ -83,7 +83,7 @@ public:
 class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
-  Handler () {};
+  Handler () = default;
 
   void foo (CORBA::Long result,
             CORBA::Long out_l) override
@@ -137,7 +137,7 @@ public:
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <set_yadda_excep> called:\n"));
     };
-  ~Handler () override {};
+  ~Handler () override = default;
 };
 
 // ReplyHandler.

@@ -36,7 +36,7 @@ class RedGreen_Test_StructuredPushSupplier;
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker ();
+  Worker () = default;
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;
@@ -273,7 +273,7 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   // = Protected Methods
-  ~RedGreen_Test_StructuredPushSupplier () override;
+  ~RedGreen_Test_StructuredPushSupplier () override = default;
 
   // = NotifyRedGreen_Test
   void subscription_change (

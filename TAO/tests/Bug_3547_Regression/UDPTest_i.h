@@ -12,7 +12,7 @@ public:
   UDPTest_i (UDPTest_i &&) = delete;
   UDPTest_i &operator= (UDPTest_i const &) = delete;
   UDPTest_i &operator= (UDPTest_i &&) = delete;
-  ~UDPTest_i () override;
+  ~UDPTest_i () override = default;
 
   void send (::UDPTestI::BufferT const Msg) override;
 

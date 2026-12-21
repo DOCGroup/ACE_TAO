@@ -74,8 +74,6 @@ TAO::IIOP_SSL_Connection_Handler::IIOP_SSL_Connection_Handler (
   this->transport (specific_transport);
 }
 
-TAO::IIOP_SSL_Connection_Handler::~IIOP_SSL_Connection_Handler ()
-{
-}
+TAO::IIOP_SSL_Connection_Handler::~IIOP_SSL_Connection_Handler () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

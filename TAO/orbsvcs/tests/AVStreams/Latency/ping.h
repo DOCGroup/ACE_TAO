@@ -13,7 +13,7 @@
 class Ping_Recv_Callback : public TAO_AV_Callback
 {
 public:
-  Ping_Recv_Callback ();
+  Ping_Recv_Callback () = default;
   Ping_Recv_Callback (Ping_Recv_Callback const &) = delete;
   Ping_Recv_Callback &operator= (Ping_Recv_Callback const &) = delete;
   Ping_Recv_Callback (Ping_Recv_Callback &&) = delete;

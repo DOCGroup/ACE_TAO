@@ -55,11 +55,3 @@ Checkpoint_i::shutdown ()
   // Instruct the ORB to shutdown.
   this->orb_->shutdown ();
 }
-
-Checkpoint_i::Checkpoint_i ()
-{
-}
-
-Checkpoint_i::~Checkpoint_i ()
-{
-}

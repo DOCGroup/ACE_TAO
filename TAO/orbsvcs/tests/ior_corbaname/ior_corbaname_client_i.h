@@ -22,7 +22,7 @@
 class IOR_corbaname_Client_i
 {
  public:
-  IOR_corbaname_Client_i ();
+  IOR_corbaname_Client_i () = default;
   ~IOR_corbaname_Client_i ();
   IOR_corbaname_Client_i (IOR_corbaname_Client_i const &) = delete;
   IOR_corbaname_Client_i (IOR_corbaname_Client_i &&) = delete;

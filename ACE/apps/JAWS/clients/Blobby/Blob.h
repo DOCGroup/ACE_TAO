@@ -37,7 +37,7 @@
 class ACE_Blob
 {
 public:
-  ACE_Blob ();
+  ACE_Blob () = default;
   ~ACE_Blob ();
   ACE_Blob (ACE_Blob const &) = delete;
   ACE_Blob (ACE_Blob &&) = delete;

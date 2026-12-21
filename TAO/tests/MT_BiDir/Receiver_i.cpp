@@ -1,11 +1,5 @@
 #include "Receiver_i.h"
 
-Receiver_i::Receiver_i ()
-  :  message_count_ (0)
-  ,  byte_count_ (0)
-{
-}
-
 
 void
 Receiver_i::receive_payload (Receiver::Payload const &payload)

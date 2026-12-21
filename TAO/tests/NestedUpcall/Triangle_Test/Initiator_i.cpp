@@ -17,10 +17,6 @@ Initiator_i::Initiator_i (Object_A_ptr object_A_ptr,
 {
 }
 
-Initiator_i::~Initiator_i ()
-{
-}
-
 void
 Initiator_i::foo_object_B ()
 {

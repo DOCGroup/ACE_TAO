@@ -9,7 +9,7 @@ class ServerApp
 {
   public:
     ServerApp();
-    ~ServerApp();
+    ~ServerApp() = default;
 
   int run (int argc, ACE_TCHAR *argv[]);
 

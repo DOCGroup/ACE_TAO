@@ -1,9 +1,5 @@
 #include "Reply_Handler.h"
 
-Reply_Handler::Reply_Handler ()
-{
-}
-
 void
 Reply_Handler::receive_data ()
 {

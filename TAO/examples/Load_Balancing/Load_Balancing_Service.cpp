@@ -116,10 +116,6 @@ Load_Balancing_Service::run ()
   return result;
 }
 
-Load_Balancing_Service::~Load_Balancing_Service ()
-{
-}
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

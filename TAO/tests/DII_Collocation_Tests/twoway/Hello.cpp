@@ -20,14 +20,10 @@ extern CORBA::Short TEST_SECOND;
 }
 
 // Implementation skeleton constructor
-Test_Simple_Test_i::Test_Simple_Test_i ()
-{
-}
+Test_Simple_Test_i::Test_Simple_Test_i () = default;
 
 // Implementation skeleton destructor
-Test_Simple_Test_i::~Test_Simple_Test_i ()
-{
-}
+Test_Simple_Test_i::~Test_Simple_Test_i () = default;
 
 void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
 {

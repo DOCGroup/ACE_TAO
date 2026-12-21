@@ -19,9 +19,6 @@ Fill_ACE_QoS::Fill_ACE_QoS ()
                            1));
 }
 
-Fill_ACE_QoS::~Fill_ACE_QoS ()
-{}
-
 int
 Fill_ACE_QoS::fill_simplex_receiver_qos (ACE_QoS &ace_qos,
                                          ACE_CString const &recv_flow_name)

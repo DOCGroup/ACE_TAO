@@ -11,10 +11,6 @@ Receiver_i::Receiver_i ()
 {
 }
 
-Receiver_i::~Receiver_i ()
-{
-}
-
 void
 Receiver_i::message (char const *msg)
 {

@@ -14,10 +14,6 @@ TAO_Notify_ThreadPool_Supplier::TAO_Notify_ThreadPool_Supplier  (TAO_Notify_ORB_
 {
 }
 
-TAO_Notify_ThreadPool_Supplier::~TAO_Notify_ThreadPool_Supplier ()
-{
-}
-
 void
 TAO_Notify_ThreadPool_Supplier::init (CosNotifyChannelAdmin::SupplierAdmin_var& admin, int expected_consumer_count ,int max_events,
                        int proxy_consumer_thread_count)

@@ -21,10 +21,6 @@ RPS_Monitor::RPS_Monitor (ServerRequestInterceptor * interceptor)
   this->location_[0].kind = CORBA::string_dup ("UUID");
 }
 
-RPS_Monitor::~RPS_Monitor ()
-{
-}
-
 CosLoadBalancing::Location *
 RPS_Monitor::the_location ()
 {

@@ -56,9 +56,7 @@ public:
   }
 };
 
-DynServer_Loader::~DynServer_Loader ()
-{
-}
+DynServer_Loader::~DynServer_Loader () = default;
 
 int
 DynServer_Loader::init (int argc, ACE_TCHAR* argv[])

@@ -7,10 +7,6 @@
 #include "Collocation_Tester.h"
 #include <memory>
 
-Collocation_Test::Collocation_Test ()
-{
-}
-
 void
 Collocation_Test::shutdown ()
 {
