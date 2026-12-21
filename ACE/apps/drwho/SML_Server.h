@@ -11,8 +11,8 @@
 class SML_Server : public SM_Server
 {
 public:
-  SML_Server () = default;
-  ~SML_Server () override = default;
+  SML_Server ();
+  ~SML_Server () override;
 };
 
 #endif /* _SML_SERVER_H */

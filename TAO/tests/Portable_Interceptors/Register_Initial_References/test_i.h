@@ -18,8 +18,8 @@
 class test_i : public virtual POA_TestModule::test
 {
 public:
-  test_i () = default;
-  ~test_i () override = default;
+  test_i ();
+  ~test_i () override;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;

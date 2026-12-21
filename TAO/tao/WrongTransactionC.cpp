@@ -55,7 +55,9 @@ CORBA::WrongTransaction::WrongTransaction ()
 {
 }
 
-CORBA::WrongTransaction::~WrongTransaction () = default;
+CORBA::WrongTransaction::~WrongTransaction ()
+{
+}
 
 CORBA::WrongTransaction::WrongTransaction (::CORBA::WrongTransaction const &_tao_excp)
   : CORBA::UserException (

@@ -138,7 +138,7 @@ public:
   Empty_Iteration_Test (Empty_Iteration_Test &&) = delete;
   Empty_Iteration_Test &operator= (Empty_Iteration_Test &&) = delete;
   Empty_Iteration_Test (ACE_High_Res_Timer &timer) : Basic_Test (timer, 0) {}
-  ~Empty_Iteration_Test () override = default;;
+  ~Empty_Iteration_Test () override = default;
 
   void run () override;
 
@@ -181,7 +181,7 @@ public:
   Inline_Call_Test (ACE_High_Res_Timer &timer,
                     ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
-  ~Inline_Call_Test () override = default;;
+  ~Inline_Call_Test () override = default;
 
   void run () override;
 
@@ -219,7 +219,7 @@ public:
   Noninline_Call_Test (ACE_High_Res_Timer &timer,
                        ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
-  ~Noninline_Call_Test () override = default;;
+  ~Noninline_Call_Test () override = default;
 
   void run () override;
 
@@ -257,7 +257,7 @@ public:
   Inline_Member_Call_Test (ACE_High_Res_Timer &timer,
                            ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
-  ~Inline_Member_Call_Test () override = default;;
+  ~Inline_Member_Call_Test () override = default;
 
   void run () override;
 
@@ -293,7 +293,7 @@ public:
   Noninline_Member_Call_Test (ACE_High_Res_Timer &timer,
                               ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
-  ~Noninline_Member_Call_Test () override = default;;
+  ~Noninline_Member_Call_Test () override = default;
 
   void run () override;
 
@@ -327,7 +327,7 @@ public:
   Inline_Member_With_Virtual_Call_Test (ACE_High_Res_Timer &timer,
                                         ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
-  ~Inline_Member_With_Virtual_Call_Test () override = default;;
+  ~Inline_Member_With_Virtual_Call_Test () override = default;
 
   void run () override;
 
@@ -363,7 +363,7 @@ public:
   Noninline_Member_With_Virtual_Call_Test (ACE_High_Res_Timer &timer,
                                            ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
-  ~Noninline_Member_With_Virtual_Call_Test () override = default;;
+  ~Noninline_Member_With_Virtual_Call_Test () override = default;
 
   void run () override;
 
@@ -399,7 +399,7 @@ public:
   Virtual_Member_Optimizable_Call_Test (ACE_High_Res_Timer &timer,
                                         ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
-  ~Virtual_Member_Optimizable_Call_Test () override = default;;
+  ~Virtual_Member_Optimizable_Call_Test () override = default;
 
   void run () override;
 
@@ -439,7 +439,7 @@ public:
   Virtual_Member_Call_Test (ACE_High_Res_Timer &timer,
                             ACE_hrtime_t empty_iteration_time)
     : Basic_Test (timer, empty_iteration_time) {}
-  ~Virtual_Member_Call_Test () override = default;;
+  ~Virtual_Member_Call_Test () override = default;
 
   void run () override;
 
