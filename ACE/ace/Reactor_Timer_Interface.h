@@ -37,7 +37,7 @@ public:
   long schedule_timer (ACE_Event_Handler *event_handler,
                        void const *arg,
                        std::chrono::duration<Rep1, Period1> const & delay,
-                       std::chrono::duration<Rep2, Period2> const & interval = std::chrono::duration<Rep2, Period2>::zero ())
+                       std::chrono::duration<Rep2, Period2> const& interval = std::chrono::duration<Rep2, Period2>::zero ())
   {
     ACE_Time_Value const tv_delay (delay);
     ACE_Time_Value const tv_interval (interval);
