@@ -1,10 +1,7 @@
-
-
 Server:
 
 Type 'server' with no args. Server outputs its IOR
 to the screen for a sanity check.
-
 
 Client:
 
@@ -72,7 +69,6 @@ SYNC_WITH_TARGET and twoway requests, the servant must perform
 some 'significant' work that a oneway request with a SyncScope
 policy value of SYNC_WITH_SERVER does not wait on, while the
 other two types of requests mentioned above do.
-
 
 All the above command line options except -k, -s, -p and -x may be
 used with the perl script run_test.pl. If no test type is specified,

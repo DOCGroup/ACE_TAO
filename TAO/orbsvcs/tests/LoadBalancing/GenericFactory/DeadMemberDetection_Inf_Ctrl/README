@@ -1,5 +1,3 @@
-
-
 This program tests dead member detection feature on Load Balancer.
 The group uses infrastructure controlled membership. Three factories
 (servers) are created and added to the object group. The client use
@@ -70,14 +68,9 @@ The test covers 4 test cases.
       it will return server 2 reference and the client invocation
       may get COMM_FAILURE or TRANSIENT exception.
 
-
 To run the test use the run_test.pl script:
 
 $ ./run_test.pl
 
 	The script returns 0 if the test was successful and each test case
 	should print out "test passed.".
-
-
-
-

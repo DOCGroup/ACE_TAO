@@ -1,5 +1,3 @@
-
-
 This utility is intended to assist in the analysis of large debug output
 files generated with -ORBDebuglevel 10. The utility summarizes thread,
 connection, and invocation details for a collection of related processes.
@@ -51,7 +49,6 @@ The command line options are:
 Below is a sample output resulting from a run of tests/Hello, which can be
 reproduced by running: ./tao_logWalker -m hello.mft
 
-
 Session summary report: 2 Processes detected.
 Host process HelloServer pid(8447) from logfile helloServer.log
   listening on phil.ociweb.com:33152, 10.201.200.173:33152
@@ -60,8 +57,6 @@ Host process HelloClient pid(8448) from logfile helloClient.log
   listening on 10.201.200.173:40203
   1 threads, client to 1
 
-
-
 Session detail threads report:
 
 Host process HelloServer pid (8447)  thread details:
@@ -69,8 +64,6 @@ Host process HelloServer pid (8447)  thread details:
 
 Host process HelloClient pid (8448)  thread details:
    Thread[1] tid = 2147483647	2 encounters
-
-
 
 Session detail peer process report:
 
@@ -84,8 +77,6 @@ Host process HelloClient pid (8448)  peer processes:
     peer process proc_1 handle[7] as client on 10.201.200.173:40203 to HelloServer referenced 1 objects in 2 invocations closed on line 77
 0 servers
 
-
-
 Session detail object report:
 
 Host process HelloServer pid (8447)  peer objects:
@@ -93,14 +84,10 @@ Host process HelloServer pid (8447)  peer objects:
 0 has 2 invocations
 Total of  2 invocations
 
-
 Host process HelloClient pid (8448)  peer objects:
 1 Objects referenced in proc_1:
 0 has 2 invocations
 Total of  2 invocations
-
-
-
 
 Session detail invocation report:
 
@@ -119,4 +106,3 @@ Host process HelloClient pid (8448)  invocations:
  2 to obj_0 in HelloServer [shutdown]	 Request, line 62 Thread[1] oneway
 
 Host process HelloClient pid (8448)  end invocation report
-

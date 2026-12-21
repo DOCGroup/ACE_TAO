@@ -37,7 +37,6 @@ He just registers himself with the Notifier. This saves the time he wastes in
 simply polling for information from the Notifier.
 This is the callback feature in this example.
 
-
 Running the application:
 ________________________
 
@@ -50,7 +49,7 @@ a) Non-interactive
 
 b) Interactive
 
-There are 3  parts to it:
+There are 3 parts to it:
 
 1) shell 1: type at the command prompt:
 
@@ -64,7 +63,7 @@ register yourself with 'r'
 Enter the stockname and value.
 Now wait for information to arrive.
 
-You can  unregister by typing 'u' and quit by typing 'q'.
+You can unregister by typing 'u' and quit by typing 'q'.
 
 3) shell 3: type at the command prompt:
 
@@ -81,7 +80,7 @@ The other option includes setting the period for the stock feed.
 CASE II: Without using the Naming Service.
 =========================================
 
-There are 3  parts to it:
+There are 3 parts to it:
 
 1) shell 1: type at the command prompt:
 
@@ -95,7 +94,7 @@ register yourself with 'r'
 Enter the stockname and value.
 Now wait for information to arrive.
 
-You can  unregister by typing 'u' and quit by typing 'q'.
+You can unregister by typing 'u' and quit by typing 'q'.
 
 3) shell 3: type at the command prompt:
 

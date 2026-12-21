@@ -1,5 +1,3 @@
-
-
 Notification Performance Test
 ================================
 
@@ -10,7 +8,7 @@ Usage
 -----
 
 The test consists of a Structured_Supplier and Structured_Consumer as well
-as a Sequence_Supplier and Sequence_Consumer.  The usage for each as is
+as a Sequence_Supplier and Sequence_Consumer. The usage for each as is
 follows:
 
 $ Structured_Supplier -\?
@@ -26,10 +24,8 @@ usage:  Sequence_Supplier -o <iorfile> -e <# of events>
 $ Sequence_Consumer -\?
 usage:  Sequence_Consumer -k <ior> -c <# of consumers> -e <expected events> -f
 
-
-To run this test, just run the run_test.pl perl script.  It will run both
+To run this test, just run the run_test.pl perl script. It will run both
 structured and sequence tests with each of the implemented discard policies.
-
 
 Expected Results
 ----------------

@@ -1,5 +1,3 @@
-
-
 Files:
 ------
 AMH_Servant.h/cpp     : AMH Servant that implements the Test interface
@@ -13,12 +11,10 @@ Client_Task.h/cpp     : Wrapper class that does common client side functionaliti
 client.cpp            : client application
 README                : This file
 
-
 Building the servers:
 ---------------------
 Single Threaded Server: make st_server
-Multi  Threaded Server: make mt_server
-
+Multi Threaded Server: make mt_server
 
 Running the servers:
 --------------------
@@ -30,14 +26,12 @@ to delay a reply to the client by 20 milliseconds.
 
 Both options are necessary and there are no defaults.
 
-
 Multi Threaded AMH Sink Server:
 mt_server -o <ior_output_file>  -n <num_threads>  -s <sleep_time (in microseconds)>
 
 Giving the parameters in the right order is STRONGLY recommended.
-Unexpected behaviour may result otherwise.  All three options are
+Unexpected behaviour may result otherwise. All three options are
 necessary and there are no defaults
-
 
 How the server works:
 ---------------------
@@ -47,7 +41,6 @@ in the ORB's reactor.
 - Upon expiration of the timer, the reactor fires the timer_handler
 and the AMH RH servant method is called to send the reply to the
 client.
-
 
 NOTES:
 ------

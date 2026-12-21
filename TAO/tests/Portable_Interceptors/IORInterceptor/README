@@ -1,7 +1,5 @@
-
-
 This test verifies that IOR interceptor support is working properly.
-It does so by adding a unique tagged component to the IOR.  If the
+It does so by adding a unique tagged component to the IOR. If the
 IOR interceptor support is working properly, then the it should be
 possible to extract that tagged component from the IOR on the client
 side via the

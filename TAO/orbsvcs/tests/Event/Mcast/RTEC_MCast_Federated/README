@@ -19,12 +19,12 @@ using UDP, do the following (after starting the Naming_Service):
   ./EchoEventSupplier -ORBInitRef NameService=file://ns.ior -udp -ecname name1 -port 1233 -listenport 1234
   ./EchoEventSupplier -ORBInitRef NameService=file://ns.ior -udp -ecname name2 -port 1234 -listenport 1233
 
-This will start two EC/supplier processes on the same node.  One (name1)
-will listen on port 1234 and send on port 1233.  The other (name2) will
+This will start two EC/supplier processes on the same node. One (name1)
+will listen on port 1234 and send on port 1233. The other (name2) will
 do the opposite. You should be able to use any available port as long as
 the port and listenport options are symmetric (listenport of one process
-must be the port of the other).  The -address option can be used to
-specify a supplier/EC process on another host.  Here is an example of two
+must be the port of the other). The -address option can be used to
+specify a supplier/EC process on another host. Here is an example of two
 processes on different hosts:
 
 On node1:
@@ -53,8 +53,8 @@ both types of federations):
 ./EchoEventConsumer -ORBInitRef NameService=file://ns.ior -ecname name1
 ./EchoEventConsumer -ORBInitRef NameService=file://ns.ior -ecname name2
 
-It may be easiest to start these in separate windows.  Each consumer
-connects to one EC (specified by the -ecname option).  You should see
+It may be easiest to start these in separate windows. Each consumer
+connects to one EC (specified by the -ecname option). You should see
 events from both suppliers on each event channel (each supplier passes
 events containing with the name of the EC they are using).
 
@@ -120,13 +120,11 @@ SimpleAddressServer.{h,cpp}
   to listen to based on consumer subscriptions.  This simple
   implementation always returns the same address.
 
-
-
 Exeuction via Perl Script
 -------------------------
 
 A Perl script has been created to automate the steps shown
-above.  This script can be run via the following command:
+above. This script can be run via the following command:
 
 ./run_test.pl
 

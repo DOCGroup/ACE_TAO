@@ -1,7 +1,4 @@
-
-
 This directory provides a number of network services that utilize the
-
 
 ACE wrapper features.
 
@@ -122,7 +119,6 @@ See the examples in the tests subdirectory of
 ...Name_Server/Client-Server/client and
 ...Name_Server/Client-Server/server
 
-
 2. Class Naming_Context
    -------------------
 
@@ -144,7 +140,7 @@ The strategy for all public methods of Naming_Context is common :
 
 Removing Name_Bindings from the database (either with unbind or
 rebind) uses the ACE_Malloc class configured with the
-ACE_MMAP_Memory_Pool.  This allows memory to be reclaimed when
+ACE_MMAP_Memory_Pool. This allows memory to be reclaimed when
 name/value tuples are unbound.
 
 3. Class Name_Server
@@ -170,7 +166,7 @@ namespace and dele- gates the requests to its own Naming_Context
 (which is the Net_Local namespace on the current host). For
 communication it uses the helper classes Name_Request (which up to now
 needs not only contain the request from the client, but also the
-appropriate reply from the server) and Name_Reply.  Note that I want
+appropriate reply from the server) and Name_Reply. Note that I want
 to change the usage of these classes to make the structure of the
 software clearer.
 
@@ -179,7 +175,6 @@ software clearer.
 
 As the Name service must be able to handle wide character strings, it
 uses ACE_WString String classes.
-
 
 ==================== Time Service ====================
 

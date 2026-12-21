@@ -1,10 +1,10 @@
 This directory contains a number of examples that illustrate how to
-use the following ACE library components.  If you want to see how
+use the following ACE library components. If you want to see how
 to program using ACE, this is the best place to start reading code and
 learning the ACE design.
 
 These examples are roughly divided up according to the class
-categories in ACE.  For more information on ACE class categories,
+categories in ACE. For more information on ACE class categories,
 please take a look at $ACE_ROOT/ACE-categories.
 
   . ASX
@@ -74,4 +74,3 @@ please take a look at $ACE_ROOT/ACE-categories.
   . Threads
     Illustrates the use of ACE wrappers for threading
     and synchronization.
-
