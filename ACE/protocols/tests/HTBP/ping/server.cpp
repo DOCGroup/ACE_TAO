@@ -134,10 +134,11 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
               sock[1].get_handle(),
               session));
 
-  for (int i {}; i >= 0; ++i)
+  unsigned int i {};
+  for (;;)
     {
       int retrycount = 10;
-      while ((n = stream.recv(buffer,1000)) == -1
+      while ((n = stream.recv (buffer, sizeof (buffer) - 1)) == -1
              && (errno == EWOULDBLOCK || errno == ETIME)
              && retrycount > 0)
         {
@@ -153,7 +154,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
         break;
       }
 
-      buffer[n] = 0;
+      buffer[n] = '\0';
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Server: ")
@@ -164,7 +165,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
         break;
       }
 
-      ACE_OS::sprintf (buffer,"I hear you %d",i);
+      ACE_OS::sprintf (buffer, "I hear you %u", i);
       n = stream.send (buffer,ACE_OS::strlen(buffer)+1);
       if (n == -1)
       {
@@ -206,6 +207,7 @@ ACE_TMAIN (int argc , ACE_TCHAR *argv[])
             ACE_OS::sleep (1);
           }
         }
+      ++i;
     }
   ACE_OS::sleep(1); // prevent test failure on windows when the connection
                     // closes too fast.
