@@ -14,6 +14,9 @@
 
 #define ACE_INTEGRITY
 
+#define ACE_LACKS_ASCTIME_R
+#define ACE_LACKS_CTIME_R
+
 /* compilation defines */
 #define ACE_LACKS_GETPGID
 #define ACE_LACKS_SETREUID

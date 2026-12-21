@@ -17,6 +17,18 @@
 #include "ace/config.h"
 #include "ace/config-face-safety.h"
 
+// A native time conversion function must have exactly one configured signature.
+#if !defined (ACE_LACKS_ASCTIME) && !defined (ACE_LACKS_ASCTIME_R)
+# if defined (ACE_HAS_2_PARAM_ASCTIME_R) == defined (ACE_HAS_3_PARAM_ASCTIME_R)
+#  error Define exactly one of ACE_HAS_2_PARAM_ASCTIME_R or ACE_HAS_3_PARAM_ASCTIME_R, or define ACE_LACKS_ASCTIME_R.
+# endif
+#endif
+#if !defined (ACE_LACKS_CTIME) && !defined (ACE_LACKS_CTIME_R)
+# if defined (ACE_HAS_2_PARAM_CTIME_R) == defined (ACE_HAS_3_PARAM_CTIME_R)
+#  error Define exactly one of ACE_HAS_2_PARAM_CTIME_R or ACE_HAS_3_PARAM_CTIME_R, or define ACE_LACKS_CTIME_R.
+# endif
+#endif
+
 #include "ace/Version.h"
 #include "ace/Versioned_Namespace.h"
 
