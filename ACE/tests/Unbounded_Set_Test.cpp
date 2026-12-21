@@ -15,6 +15,7 @@
 struct MyNode
 {
   unsigned k {};
+
   MyNode () = default;
   MyNode (int pk) : k (pk) {}
   MyNode (MyNode const& o) : k (o.k) {}

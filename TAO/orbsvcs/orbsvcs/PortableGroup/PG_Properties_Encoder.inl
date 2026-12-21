@@ -50,7 +50,6 @@ namespace TAO_PG
   {
     return this->name_ != rhs.name_;
   }
-
 } //namespace TAO_PG
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -6,7 +6,6 @@ interface Callback
 
   /// A simple remote call
   void callback_method ();
-
 };
 
 interface Simple_Server

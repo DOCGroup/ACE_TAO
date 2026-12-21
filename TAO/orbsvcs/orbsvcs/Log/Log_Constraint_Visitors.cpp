@@ -661,7 +661,7 @@ TAO_Log_Constraint_Visitor::visit_unary_expr (
       {
         case ETCL_NOT:
           this->queue_.dequeue_head (subexpr_result);
-          result = ! static_cast<CORBA::Boolean> (subexpr_result);
+          result = !static_cast<CORBA::Boolean> (subexpr_result);
           this->queue_.enqueue_head (TAO_ETCL_Literal_Constraint (result));
           return 0;
         case ETCL_MINUS:

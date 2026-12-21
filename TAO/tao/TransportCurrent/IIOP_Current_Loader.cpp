@@ -41,7 +41,6 @@ namespace TAO
 
         return 0;
       }
-
     }
   }
 }
@@ -68,7 +67,6 @@ namespace TAO
   }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
 }
 #endif /* defined (TAO_AS_STATIC_LIBS) */
 

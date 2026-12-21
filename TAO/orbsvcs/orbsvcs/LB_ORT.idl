@@ -13,7 +13,6 @@ module TAO_LB
 
   valuetype ObjectReferenceFactory
     : PortableInterceptor::ObjectReferenceFactory {};
-
 };
 
 #endif  /* TAO_LB_ORT_IDL */

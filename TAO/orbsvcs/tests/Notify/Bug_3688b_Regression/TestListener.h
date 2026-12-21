@@ -17,7 +17,7 @@ struct bug3688_Export TestListener
     CORBA::ORB * p_orb,
     std::string const & rc_channelIor,
     std::string const & rc_filterExpression = "");
-  ~TestListener() override;
+  ~TestListener () override;
   TestListener (TestListener const&) = delete;
   TestListener (TestListener&&) = delete;
   TestListener& operator= (TestListener const&) = delete;

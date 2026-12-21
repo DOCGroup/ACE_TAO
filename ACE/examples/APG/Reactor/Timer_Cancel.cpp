@@ -16,7 +16,7 @@ public:
     time_t const epoch = (static_cast<timespec_t> (current_time)).tv_sec;
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("handle_timeout: %s"),
-                ACE_OS::ctime(&epoch)));
+                ACE_OS::ctime (&epoch)));
     return 0;
   }
 };

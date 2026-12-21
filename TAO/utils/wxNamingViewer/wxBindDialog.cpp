@@ -60,7 +60,6 @@ void create_dialog_components(wxDialog* dialog)
   dialog->SetSizer( topsizer);
   topsizer->SetSizeHints( dialog);
 }
-
 };  // anonymous
 
 BEGIN_EVENT_TABLE( WxBindDialog, wxDialog)

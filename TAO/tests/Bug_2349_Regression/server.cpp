@@ -111,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      foo_i* server_impl {};
+      foo_i *server_impl {};
       ACE_NEW_RETURN (server_impl,
                       foo_i (orb.in ()),
                       1);

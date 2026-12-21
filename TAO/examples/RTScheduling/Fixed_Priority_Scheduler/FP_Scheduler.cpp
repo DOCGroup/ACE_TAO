@@ -193,7 +193,6 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
 
       guid_out.ptr () = guid;
     }
-
 }
 
 void

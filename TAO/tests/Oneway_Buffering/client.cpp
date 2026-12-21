@@ -482,7 +482,6 @@ run_liveness_test (CORBA::ORB_ptr orb,
 
           depth = 0;
         }
-
     }
 
   return test_failed;
@@ -679,7 +678,6 @@ run_timeout (CORBA::ORB_ptr orb,
     test_failed = 1;
   }
 
-
   return test_failed;
 }
 
@@ -780,7 +778,6 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   {
     test_failed = 1;
   }
-
 
   return test_failed;
 }

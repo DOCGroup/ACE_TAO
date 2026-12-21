@@ -198,7 +198,6 @@ Quoter_Generic_Factory_Server::init (int argc,
                       "Generic_Factory: Registered the Quoter GenericFactory to the Life Cycle Service.\n"));
         }
       }
-
     }
   catch (CORBA::Exception const &ex)
     {
@@ -207,7 +206,6 @@ Quoter_Generic_Factory_Server::init (int argc,
         "Quoter_Generic_Factory_Server::init");
       return -1;
     }
-
   return 0;
 }
 

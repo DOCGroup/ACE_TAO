@@ -145,7 +145,11 @@ void AIO_Output_Handler::handle_write_stream
       {
         start_write (std::addressof (mblk));
       }
-    else { mblk.rd_ptr (mblk.base ()); ungetq (std::addressof (mblk)); }
+    else
+      {
+        mblk.rd_ptr (mblk.base ());
+        ungetq (std::addressof (mblk));
+      }
   }
 }
 
@@ -216,7 +220,10 @@ AIO_Input_Handler * AIO_CLD_Acceptor::make_handler () {
   AIO_Input_Handler *ih;
   ACE_NEW_RETURN (ih, AIO_Input_Handler (this), nullptr);
   if (clients_.insert (ih) == -1)
-    { delete ih; return nullptr; }
+    {
+      delete ih;
+      return nullptr;
+    }
   return ih;
 }
 

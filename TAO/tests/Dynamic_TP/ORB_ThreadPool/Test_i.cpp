@@ -67,7 +67,7 @@ Middle_i::call_delay (CORBA::Short sec)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("(%P|%t) Middle_i::delay returning recursive = %d\n"),
+              ACE_TEXT ("(%P|%t) Middle_i::delay returning recursive = %d\n"),
               recursive));
 }
 

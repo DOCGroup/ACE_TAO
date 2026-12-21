@@ -284,7 +284,7 @@ ACE_Process_Manager::close ()
 
   if (this->default_exit_handler_ != nullptr)
   {
-      this->default_exit_handler_->handle_close (ACE_INVALID_HANDLE,0);
+    this->default_exit_handler_->handle_close (ACE_INVALID_HANDLE,0);
   }
   this->default_exit_handler_ = nullptr;
 

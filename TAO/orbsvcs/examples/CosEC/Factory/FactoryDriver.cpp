@@ -57,7 +57,7 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
                       TAO_CosEventChannelFactory_i (),
                       -1);
 
-      CORBA::Object_var const poa_object  = orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -70,7 +70,6 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
         PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
-
       poa_manager->activate ();
 
       // Initialization of the naming service.

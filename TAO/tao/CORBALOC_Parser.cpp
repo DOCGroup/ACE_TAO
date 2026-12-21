@@ -338,8 +338,8 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - ")
-                          ACE_TEXT ("Cannot determine hostname.\n")));
+                             ACE_TEXT ("TAO (%P|%t) - ")
+                             ACE_TEXT ("Cannot determine hostname.\n")));
             }
 
           throw ::CORBA::INV_OBJREF

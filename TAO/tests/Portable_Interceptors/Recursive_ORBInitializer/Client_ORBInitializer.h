@@ -30,11 +30,11 @@ public:
   Client_ORBInitializer &operator= (Client_ORBInitializer &&) = delete;
 
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   int pre_init_called {};
   int post_init_called {};
+
 private:
   Client_ORBInitializer *second_ {};
 };

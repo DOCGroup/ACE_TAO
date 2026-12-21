@@ -261,9 +261,9 @@ ACE_RAPI_Session::open (ACE_INET_Addr dest_addr,
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  "rapi_session () call succeeds. "
-                  "Session ID = %d\n",
-                  this->session_id_));
+                     "rapi_session () call succeeds. "
+                     "Session ID = %d\n",
+                     this->session_id_));
     }
 
   return 0;
@@ -278,15 +278,15 @@ ACE_RAPI_Session::close ()
   if (rsvp_error == 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "Can't release RSVP session:\n\t%s\n",
-                         rapi_errlist[rsvp_error]),
-                        -1);
+                            "Can't release RSVP session:\n\t%s\n",
+                            rapi_errlist[rsvp_error]),
+                           -1);
     }
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  "rapi session with id %d released successfully.\n",
-                  this->session_id_));
+                     "rapi session with id %d released successfully.\n",
+                     this->session_id_));
     }
   return 0;
 }
@@ -346,14 +346,14 @@ ACE_RAPI_Session::sending_qos (ACE_QoS const &ace_qos)
       if (result != 0)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             "(%N|%l) rapi_sender error %d:\n\tPATH Generation can't be started\n",
-                             result),
-                            -1);
+                                "(%N|%l) rapi_sender error %d:\n\tPATH Generation can't be started\n",
+                                result),
+                               -1);
         }
       else
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      "rapi_sender () call succeeds with PATH Tear!\n"));
+                         "rapi_sender () call succeeds with PATH Tear!\n"));
         }
 
       return 0;
@@ -363,9 +363,9 @@ ACE_RAPI_Session::sending_qos (ACE_QoS const &ace_qos)
   if (t_spec == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "(%N|%l) Error in translating from ACE Flow Spec to"
-                         " RAPI TSpec\n"),
-                        -1);
+                            "(%N|%l) Error in translating from ACE Flow Spec to"
+                            " RAPI TSpec\n"),
+                           -1);
     }
 
   char buffer[BUFSIZ];
@@ -426,14 +426,14 @@ ACE_RAPI_Session::sending_qos (ACE_QoS const &ace_qos)
   if (result != 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "(%N|%l) rapi_sender error %d:\n\tPATH Generation can't be started\n",
-                        result),
-                        -1);
+                            "(%N|%l) rapi_sender error %d:\n\tPATH Generation can't be started\n",
+                            result),
+                           -1);
     }
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  "rapi_sender () call succeeds !\n"));
+                     "rapi_sender () call succeeds !\n"));
     }
   return 0;
 }
@@ -469,7 +469,7 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
       else
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      "rapi_reserve () for RESV Tear call succeeds\n"));
+                         "rapi_reserve () for RESV Tear call succeeds\n"));
         }
 
       return 0;
@@ -480,9 +480,9 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
   if (flow_spec == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "(%N|%l) Error in translating from ACE Flow Spec to"
-                         " RAPI FlowSpec\n"),
-                        -1);
+                            "(%N|%l) Error in translating from ACE Flow Spec to"
+                            " RAPI FlowSpec\n"),
+                           -1);
     }
 
   char buffer[BUFSIZ];
@@ -540,7 +540,7 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  "rapi_reserve () call succeeds\n"));
+                     "rapi_reserve () call succeeds\n"));
     }
 
   return 0;
@@ -553,9 +553,9 @@ ACE_RAPI_Session::update_qos ()
   if ((rsvp_error = rapi_dispatch ()) != 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "Error in rapi_dispatch () : %s\n",
-                         rapi_errlist[rsvp_error]),
-                        -1);
+                            "Error in rapi_dispatch () : %s\n",
+                            rapi_errlist[rsvp_error]),
+                           -1);
     }
   return 0;
 }
@@ -684,9 +684,9 @@ ACE_GQoS_Session::qos (ACE_SOCK *socket,
   if (qos_manager->qos_session_set ().find (this) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("This QoS session was not subscribed to")
-                         ACE_TEXT (" by the socket\n")),
-                        -1);
+                            ACE_TEXT ("This QoS session was not subscribed to")
+                            ACE_TEXT (" by the socket\n")),
+                           -1);
     }
 
   // Set the QOS according to the supplied ACE_QoS. The I/O control
@@ -701,14 +701,14 @@ ACE_GQoS_Session::qos (ACE_SOCK *socket,
                      &ret_bytes) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Error in Qos set ACE_OS::ioctl() %d\n"),
-                         ret_bytes),
-                        -1);
+                            ACE_TEXT ("Error in Qos set ACE_OS::ioctl() %d\n"),
+                            ret_bytes),
+                           -1);
     }
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Setting QoS with ACE_OS::ioctl () succeeds\n")));
+                     ACE_TEXT ("Setting QoS with ACE_OS::ioctl () succeeds\n")));
     }
 
   return 0;

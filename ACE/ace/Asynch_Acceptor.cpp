@@ -69,9 +69,9 @@ ACE_Asynch_Acceptor<HANDLER>::open (ACE_INET_Addr const &address,
   if (this->listen_handle_ == ACE_INVALID_HANDLE)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE_OS::socket")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("ACE_OS::socket")),
+                           -1);
     }
   // Initialize the ACE_Asynch_Accept
   if (this->asynch_accept_.open (*this,
@@ -190,9 +190,9 @@ ACE_Asynch_Acceptor<HANDLER>::set_handle (ACE_HANDLE listen_handle)
                                  this->proactor ()) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE_Asynch_Accept::open")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("ACE_Asynch_Accept::open")),
+                           -1);
     }
   return 0;
 }

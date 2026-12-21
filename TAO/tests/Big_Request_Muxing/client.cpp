@@ -104,12 +104,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_ERROR ((LM_ERROR, "(%P) Client: Error activating %s task\n", task2.ID ()));
     }
 
-    ACE_Time_Value const end_time = ACE_OS::gettimeofday() + ACE_Time_Value(30);
+    ACE_Time_Value const end_time = ACE_OS::gettimeofday () + ACE_Time_Value (30);
     while (ACE_OS::gettimeofday() < end_time)
     {
       ACE_Time_Value tv (0, 100 * 1000);
       orb->run (tv);
-      if (task0.done() && task1.done() && task2.done())
+      if (task0.done () && task1.done () && task2.done ())
       {
         break;
       }

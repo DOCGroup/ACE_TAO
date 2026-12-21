@@ -12,7 +12,7 @@
 #if defined (ACE_HAS_TLI)
 
 // Name of the program.
-static ACE_TCHAR const *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // Port number to use.
 static u_short port_number = ACE_DEFAULT_THR_PORT;
@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("send_n")),
-                         -1);
+                        -1);
     }
 
   if (sc.sndrel () == -1)

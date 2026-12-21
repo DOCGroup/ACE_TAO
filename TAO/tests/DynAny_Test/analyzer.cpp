@@ -124,7 +124,6 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
                   {
                     this->analyze (cc.in ());
                   }
-
               } while (da->next ());
 
             --level_;

@@ -36,7 +36,7 @@ public:
   int handle_timeout (const ACE_Time_Value &tv,
                       const void *arg) override;
 
-  bool trigger_in(ACE_Time_Value const &delay);
+  bool trigger_in (ACE_Time_Value const &delay);
 
   bool timeout_triggered () { return this->timeout_triggered_; }
 
@@ -151,7 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 #else
 int
-ACE_TMAIN (int , ACE_TCHAR * [])
+ACE_TMAIN (int, ACE_TCHAR * [])
 {
   ACE_DEBUG ((LM_INFO, "TAO built without Time Policy support\n"));
   return 0;

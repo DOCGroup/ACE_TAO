@@ -58,7 +58,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::report_enqueue_stop (u_long i)
       u_long & count = enqueue_count_ [this->supplier_index_][i];
       ++count;
     }
-
 }
 
 template <class ACE_LOCK, class ALLOCATOR>

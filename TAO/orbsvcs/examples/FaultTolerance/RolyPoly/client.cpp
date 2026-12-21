@@ -137,8 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ft_tag_component.group_domain_id = id;
 
         // Object group id
-        ft_tag_component.object_group_id =
-          static_cast<CORBA::ULongLong> (10);
+        ft_tag_component.object_group_id = static_cast<CORBA::ULongLong> (10);
 
         // Version
         ft_tag_component.object_group_ref_version =

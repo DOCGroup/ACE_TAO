@@ -74,8 +74,7 @@ TAO_AV_UDP_Flow_Handler::get_handle () const
 {
   if (TAO_debug_level > 0)
   {
-    ORBSVCS_DEBUG ((LM_DEBUG,
-                "TAO_AV_UDP_Flow_Handler::get_handle:%H\n",
+    ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_UDP_Flow_Handler::get_handle:%H\n",
                 this->sock_dgram_.get_handle ()));
   }
 
@@ -122,7 +121,6 @@ TAO_AV_UDP_Flow_Handler::change_qos(AVStreams::QoS qos)
               ORBSVCS_DEBUG((LM_DEBUG, "(%N,%l) ECN value can only be (0-3) not %d\n", ecn));
               ecn = 0;
             }
-
         }
     }
       // Set the Diffserv byte only if we specified
@@ -388,9 +386,7 @@ TAO_AV_UDP_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
 
       if (TAO_debug_level > 0)
       {
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    "TAO_AV_UDP_Acceptor::open: %s\n",
-                    buf));
+        ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_UDP_Acceptor::open: %s\n", buf));
       }
     }
 
@@ -569,9 +565,7 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
       local_addr->addr_to_string (buf,BUFSIZ);
       if (TAO_debug_level > 0)
         {
-          ORBSVCS_DEBUG ((LM_DEBUG,
-                      "TAO_AV_UDP_ACCEPTOR::open:%s\n",
-                      buf));
+          ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_UDP_ACCEPTOR::open:%s\n", buf));
         }
     }
 
@@ -939,11 +933,8 @@ TAO_AV_UDP_Connection_Setup::setup (TAO_AV_Flow_Handler *&flow_handler,
       int sndbufsize = ACE_DEFAULT_MAX_SOCKET_BUFSIZ;
       int rcvbufsize = ACE_DEFAULT_MAX_SOCKET_BUFSIZ;
 
-      if (handler->get_socket ()->set_option (SOL_SOCKET,
-                                              SO_SNDBUF,
-                                              (void *) &sndbufsize,
-                                              sizeof (sndbufsize)) == -1
-          && errno != ENOTSUP)
+      if (handler->get_socket ()->set_option (SOL_SOCKET, SO_SNDBUF, (void*)&sndbufsize, sizeof (sndbufsize)) == -1 &&
+          errno != ENOTSUP)
       {
         return 0;
       }

@@ -46,7 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var const obj = orb->string_to_object(ior);
 
     // Narrow
-    Messenger_var const messenger = Messenger::_narrow( obj.in());
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
     if(CORBA::is_nil( messenger.in())) {
         ACE_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) Panic: nil reference\n"),
@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Obtain a reference to the CodecFactory.
-    CORBA::Object_var const obj2 = orb->resolve_initial_references ("CodecFactory");
+      CORBA::Object_var const obj2 = orb->resolve_initial_references ("CodecFactory");
 
     IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (obj2.in ());
 
@@ -65,8 +65,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       encoding.major_version = 1;
       encoding.minor_version = 2;
 
-    // Obtain the CDR encapsulation Codec.
-    IOP::Codec_var const codec = codec_factory->create_codec (encoding);
+      // Obtain the CDR encapsulation Codec.
+      IOP::Codec_var const codec = codec_factory->create_codec (encoding);
 
     CORBA::String_var const user_name = CORBA::string_dup ("Ru");
 

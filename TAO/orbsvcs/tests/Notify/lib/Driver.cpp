@@ -89,7 +89,7 @@ TAO_Notify_Tests_Worker::svc ()
       ACE_DEBUG ((LM_DEBUG, "Running Commands...\n"));
       this->cmd_builder_->execute ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Error: ORB run error\n");
     }
@@ -142,7 +142,7 @@ TAO_Notify_Tests_ORB_Run_Worker::svc ()
 
       this->orb_->run ();
     }
-  catch (CORBA::Exception const&)
+  catch (CORBA::Exception const &)
     {
     }
   return 0;

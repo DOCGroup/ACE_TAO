@@ -67,7 +67,6 @@ ACE_FILE_Connector::connect (ACE_FILE_IO &new_io,
       }
 
       new_io.set_handle (handle);
-
       return 0;
     }
   else

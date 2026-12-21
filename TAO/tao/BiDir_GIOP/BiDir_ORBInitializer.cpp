@@ -23,10 +23,10 @@ TAO_BiDir_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "(%P|%t) TAO_Bidir_ORBInitializer::pre_init:\n"
-                      "(%P|%t)    Unable to narrow "
-                      "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
-                      "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+                    "(%P|%t) TAO_Bidir_ORBInitializer::pre_init:\n"
+                    "(%P|%t)    Unable to narrow "
+                    "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
+                    "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
         }
 
       throw ::CORBA::INTERNAL ();

@@ -102,19 +102,18 @@ load_wchar (char const * buffer, size_t & pos, size_t length, int do_byte_swap)
             {
               // expecting high surrogate
               if (rc < ACE_UTF16_SURROGATE_HIGH_END)
-              {
-                ACE_UTF16_T const low = load_raw_wchar (buffer, pos, do_byte_swap);
-                if (low >= ACE_UTF16_SURROGATE_LOW_BEGIN
-                  && low < ACE_UTF16_SURROGATE_LOW_END)
-                  {
-                    rc = convert_surrogate_pair (
-                      static_cast<ACE_UTF16_T> (rc), low);
-                  }
-                else
-                  {
-                    rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
-                  }
-              }
+                {
+                  ACE_UTF16_T const low = load_raw_wchar (buffer, pos, do_byte_swap);
+                  if (low >= ACE_UTF16_SURROGATE_LOW_BEGIN
+                      && low < ACE_UTF16_SURROGATE_LOW_END)
+                    {
+                      rc = convert_surrogate_pair (static_cast<ACE_UTF16_T> (rc), low);
+                    }
+                  else
+                    {
+                      rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
+                    }
+                }
               else
                 {
                   rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
@@ -141,7 +140,7 @@ size_t encode_utf16 (ACE_UTF16_T * buffer, ACE_CDR::WChar value)
   // test that has to run on machines with 4 byte wchars, this cast
   // avoids compile time issues of comparing a value that starts out
   // as a short with a constant that is too big for a short.
-  unsigned long const ul_value = static_cast<unsigned long>(value);
+  unsigned long const ul_value = static_cast<unsigned long> (value);
   if (value >= ACE_UTF16_SURROGATE_HIGH_BEGIN)
     {
       if (value < ACE_UTF16_SURROGATE_LOW_END)
@@ -179,7 +178,7 @@ size_t count_potential_surrogates (
   for (size_t i = 0; i < len; ++i)
     {
       // see comments above in encode_utf16().
-      unsigned long const ul_value = static_cast<unsigned long>(buffer[i]);
+      unsigned long const ul_value = static_cast<unsigned long> (buffer[i]);
       if (ul_value >= ACE_UTF16_RAW_END &&
           ul_value < ACE_UTF16_END)
         {
@@ -328,7 +327,6 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
   x = 0;
   return 0;
 }
-
 ACE_CDR::Boolean
 WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
                                  ACE_CDR::WChar *x,
@@ -339,7 +337,7 @@ WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
   {
     return true;
   }
-  char* buf {};
+  char *buf {};
   constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * length, align, buf) == 0)
     {
@@ -393,7 +391,7 @@ WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,
     }
   else
   {
-    return this->read_wchar_array_i(cdr,x,length);
+    return this->read_wchar_array_i (cdr, x, length);
   }
 }
 
@@ -425,7 +423,7 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
   // we must raise a marshal exception.
   //
   // see the comment in encode_utf16() regarding the cast.
-  unsigned long const ul_x = static_cast<unsigned long>(x);
+  unsigned long const ul_x = static_cast<unsigned long> (x);
   if (ul_x >= ACE_UTF16_RAW_END &&
       ul_x < ACE_UTF16_END)
   {
@@ -459,7 +457,7 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
       unsigned char const tcsize = static_cast<unsigned char> (len * ACE_UTF16_CODEPOINT_SIZE);
       if (this->write_1 (cdr, &tcsize))
         {
-          return this->write_array(cdr, &buffer, tcsize, 1, 1);
+          return this->write_array (cdr, &buffer, tcsize, 1, 1);
         }
       else
       {
@@ -470,7 +468,7 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
     return 0;
   if (len == 2)
   {
-    return this->write_2 (cdr,buffer+1);
+    return this->write_2 (cdr, buffer + 1);
   }
   return true;
 }
@@ -555,7 +553,7 @@ WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
   {
     return true;
   }
-  char* buf {};
+  char *buf {};
   constexpr size_t align = ACE_CDR::SHORT_ALIGN;
   if (cdr.adjust (ACE_UTF16_CODEPOINT_SIZE * transmission_length, align, buf)
       != 0)

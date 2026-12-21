@@ -37,18 +37,18 @@ Notifier_i::register_callback (char const *stock_name,
 
   if (this->consumer_map_.find (stock_name, consumers) == 0)
     {
-     if ( consumers->insert (consumer_data) == -1)
-       {
-         throw Callback_Quoter::Invalid_Stock (
-           "Insertion failed! Invalid Stock!\n");
-       }
-     else
-       {
-         ACE_DEBUG ((LM_DEBUG,
-                     "Inserted map entry: stockname %s threshold %d",
-                     stock_name,
-                     threshold_value));
-       }
+      if (consumers->insert (consumer_data) == -1)
+        {
+          throw Callback_Quoter::Invalid_Stock (
+            "Insertion failed! Invalid Stock!\n");
+        }
+      else
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Inserted map entry: stockname %s threshold %d",
+                      stock_name,
+                      threshold_value));
+        }
     }
   else
     {

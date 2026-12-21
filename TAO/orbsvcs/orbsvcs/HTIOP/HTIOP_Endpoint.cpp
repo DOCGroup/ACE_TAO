@@ -214,10 +214,10 @@ TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
     return false;
   }
 
-  if (this->htid_.in() && std::strlen (this->htid_.in()))
+  if (this->htid_.in() && std::strlen (this->htid_.in ()))
   {
     return (endpoint->htid() &&
-            std::strcmp (this->htid_.in(),endpoint->htid()) == 0);
+            std::strcmp (this->htid_.in (), endpoint->htid ()) == 0);
   }
 
   return (this->port_ == endpoint->port_
@@ -227,7 +227,7 @@ TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 CORBA::ULong
 TAO::HTIOP::Endpoint::hash ()
 {
-  if (this->htid_.in() && std::strlen (this->htid_.in()))
+  if (this->htid_.in() && std::strlen (this->htid_.in ()))
   {
     return ACE::hash_pjw(this->htid_.in());
   }

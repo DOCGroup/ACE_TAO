@@ -33,11 +33,11 @@ private:
   // Helper methods used by the methods above.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  int set_arg(unsigned&   value,
+  int set_arg (unsigned &value,
                 const ACE_TCHAR* arg,
-                char        opt,
+                char opt,
                 const char* name,
-                int         min = 0);
+                int min = 0);
 
   void usage_statement();
   int arg_dependency_checks();
@@ -47,7 +47,7 @@ private:
   ACE_TString exe_name_;
   ACE_TString         ior_;
   ClientEngine_Handle engine_;
-  unsigned            client_id_ {};
+  unsigned client_id_ {};
   unsigned            num_loops_;
 };
 

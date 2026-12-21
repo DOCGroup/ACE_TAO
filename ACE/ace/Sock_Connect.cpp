@@ -153,9 +153,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
   if (s == ACE_INVALID_HANDLE)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE_OS::socket")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("ACE_OS::socket")),
+                           -1);
     }
 
   struct ifconf ifc;
@@ -169,10 +169,10 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
   if (ACE_OS::ioctl (s, SIOCGIFCONF_CMD, (char *) &ifc) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE::get_bcast_addr:")
-                         ACE_TEXT ("ioctl (get interface configuration)")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("ACE::get_bcast_addr:")
+                            ACE_TEXT ("ioctl (get interface configuration)")),
+                           -1);
     }
 
   struct ifreq *ifr = ifc.ifc_req;
@@ -270,9 +270,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
                              (char *) &if_req) == -1)
             {
               ACELIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("ACE::get_bcast_addr:")
-                          ACE_TEXT ("ioctl (get broadaddr)")));
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("ACE::get_bcast_addr:")
+                             ACE_TEXT ("ioctl (get broadaddr)")));
             }
           else
             {
@@ -292,9 +292,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
       else
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("ACE::get_bcast_addr:")
-                      ACE_TEXT ("Broadcast is not enabled for this interface.")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE::get_bcast_addr:")
+                         ACE_TEXT ("Broadcast is not enabled for this interface.")));
         }
 
       if (handle == ACE_INVALID_HANDLE)
@@ -389,9 +389,9 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
    if (ACE::debug())
      {
        ACELIB_DEBUG ((LM_DEBUG,
-                   ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
-                   ACE_TEXT ("canonical host name is %C\n"),
-                   hp->h_name));
+                      ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
+                      ACE_TEXT ("canonical host name is %C\n"),
+                      hp->h_name));
      }
 
    // check if the canonical name is the FQDN
@@ -701,9 +701,9 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   if (handle == ACE_INVALID_HANDLE)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE::get_ip_interfaces:open")),
-                        -1);
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("ACE::get_ip_interfaces:open")),
+                          -1);
     }
 
   size_t num_ifs = 0;
@@ -898,10 +898,10 @@ ACE::count_interfaces (ACE_HANDLE handle, size_t &how_many)
   if (ACE_OS::ioctl (handle, cmd, (caddr_t)&if_num) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE::count_interfaces:")
-                         ACE_TEXT ("ioctl - SIOCGLIFNUM failed")),
-                        -1);
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("ACE::count_interfaces:")
+                           ACE_TEXT ("ioctl - SIOCGLIFNUM failed")),
+                          -1);
     }
 # if defined (SIOCGLIFNUM)
   how_many = if_num.lifn_count;

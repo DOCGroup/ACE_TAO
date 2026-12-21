@@ -47,12 +47,12 @@ BOOL APIENTRY DllMain( HANDLE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 {
   if (ul_reason_for_call == DLL_PROCESS_ATTACH)
     {
-      return (0 != _beginthreadex (nullptr,            // security
+      return (0 != _beginthreadex (nullptr,      // security
                                    8 * 1024,     // stack size
                                    test_control, // entrypoint
-                                   nullptr,            // param
+                                   nullptr,      // param
                                    0,            // creation flags
-                                   nullptr));          // ptr to thread id
+                                   nullptr));    // ptr to thread id
     }
 
   return TRUE;
@@ -310,7 +310,7 @@ Peer::command ()
           logf = CreateFile (LogName,
                              FILE_ALL_ACCESS,
                              FILE_SHARE_READ,
-                             nullptr,    // security
+                             nullptr, // security
                              CREATE_ALWAYS,
                              FILE_ATTRIBUTE_NORMAL,
                              nullptr);
@@ -417,7 +417,7 @@ Test::start (const char *name)
   else
     {
       unsigned int thread_id; /* unused */
-      uintptr_t h = _beginthreadex (nullptr,             // security
+      uintptr_t h = _beginthreadex (nullptr,       // security
                                     1024 * 1024,   // stack size
                                     run_test,      // entrypoint
                                     static_cast<void *> (this),  // arglist

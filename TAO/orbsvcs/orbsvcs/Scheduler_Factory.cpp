@@ -126,9 +126,9 @@ int ACE_Scheduler_Factory::use_runtime (int cc,
   if (server_ != nullptr || TAO_SF_entry_count != -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("ACE_Scheduler_Factory::use_runtime - ")
-                         ACE_TEXT("server already configured\n")),
-                        -1);
+                             ACE_TEXT("ACE_Scheduler_Factory::use_runtime - ")
+                             ACE_TEXT("server already configured\n")),
+                            -1);
     }
   TAO_SF_config_count = cc;
   TAO_SF_config_info = cfgi;
@@ -153,7 +153,7 @@ static_server ()
          ACE_Singleton<ACE_Scheduler_Factory_Data,
                        ACE_Null_Mutex>::instance ()) == nullptr)
   {
-        return nullptr;
+    return nullptr;
   }
 
   try
@@ -234,9 +234,9 @@ ACE_Scheduler_Factory::server ()
   if (server_ == nullptr)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("ACE_Scheduler_Factor::server - ")
-                         ACE_TEXT("no scheduling service configured\n")),
-                        0);
+                             ACE_TEXT("ACE_Scheduler_Factor::server - ")
+                             ACE_TEXT("no scheduling service configured\n")),
+                            0);
     }
   return server_;
 }
@@ -330,7 +330,6 @@ int ACE_Scheduler_Factory::dump_schedule
                        "(RtecScheduler::RT_Info_Enabled_Type_t) %d } /* [RT_INFO_DISABLED = 0, RT_INFO_ENABLED = 1, RT_INFO_NON_VOLATILE = 2] */\n";
     }
 
-
   // Default format for printing dependency output.
   if (dependency_format == nullptr)
     {
@@ -352,7 +351,7 @@ int ACE_Scheduler_Factory::dump_schedule
       file = ACE_OS::fopen (file_name, ACE_TEXT("w"));
       if (file == nullptr)
       {
-          return -1;
+        return -1;
       }
     }
   ACE_OS::fprintf (file, "%s", header);
@@ -509,7 +508,6 @@ int ACE_Scheduler_Factory::dump_schedule
     ACE_OS::fprintf (file, "%s", end_dependencies_empty);
   }
 
-
   // Print out queue configuration info.
   ACE_OS::fprintf (file, "%s", start_configs);
 
@@ -620,7 +618,6 @@ void ACE_Scheduler_Factory::log_scheduling_entry(TAO_Reconfig_Scheduler_Entry * 
    ACE_OS::fprintf(file, "\n      Propagated Tuple Subset\n   {\n");
    log_tuple_subset(entry->prop_tuple_subset(), file);
    ACE_OS::fprintf(file, "\n   }\n}");
-
 }
 
 void ACE_Scheduler_Factory::log_tuple_subset(TUPLE_SET & tuple_subset,
@@ -775,7 +772,7 @@ ACE_Scheduler_Factory::set_preemption_priority
           ACE_Singleton<ACE_Scheduler_Factory_Data,
           ACE_Null_Mutex>::instance ()) == nullptr)
   {
-        return;
+    return;
   }
 
   ace_scheduler_factory_data->preemption_priority_->

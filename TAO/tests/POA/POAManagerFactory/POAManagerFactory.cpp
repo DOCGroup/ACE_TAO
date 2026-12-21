@@ -88,13 +88,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManagerFactory_var const poa_manager_factory
         = root_poa->the_POAManagerFactory ();
 
-      VERIFY_CONDITION (!CORBA::is_nil(poa_manager_factory.in()));
+      VERIFY_CONDITION (!CORBA::is_nil (poa_manager_factory.in ()));
       if (verbose)
         {
           ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                       (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
         }
-      if (CORBA::is_nil(poa_manager_factory.in()))
+      if (CORBA::is_nil (poa_manager_factory.in ()))
       {
         return 1;
       }
@@ -114,13 +114,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         = poa_manager_factory->create_POAManager ("POAManager1",
                                                   policies);
 
-      VERIFY_CONDITION (!CORBA::is_nil(poa_manager_1.in()));
+      VERIFY_CONDITION (!CORBA::is_nil (poa_manager_1.in ()));
       if (verbose)
         {
           ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                       (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
         }
-      if (CORBA::is_nil(poa_manager_1.in()))
+      if (CORBA::is_nil (poa_manager_1.in ()))
       {
         return 1;
       }
@@ -151,7 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
         }
 
-      if (! got_expected_exception)
+      if (!got_expected_exception)
       {
         return 1;
       }
@@ -173,14 +173,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POAManager_var const poa_manager_2
           = child_poa->the_POAManager ();
 
-        VERIFY_CONDITION (!CORBA::is_nil(poa_manager_2.in()));
+        VERIFY_CONDITION (!CORBA::is_nil (poa_manager_2.in ()));
         if (verbose)
           {
             ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("%s\n"),
                         (pretest == fail) ? ACE_TEXT ("passed") : ACE_TEXT ("failed")));
           }
 
-        if (CORBA::is_nil(poa_manager_2.in()))
+        if (CORBA::is_nil (poa_manager_2.in ()))
         {
           return 1;
         }
@@ -194,7 +194,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         poa_manager_2_name.in()));
           }
 
-        if (std::strlen(poa_manager_2_name.in()) == 0)
+        if (std::strlen (poa_manager_2_name.in ()) == 0)
         {
           return 1;
         }

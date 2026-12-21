@@ -19,8 +19,8 @@ Event_impl::_copy_value ()
 void
 Event_impl::do_print ()
 {
-  ACE_DEBUG((LM_DEBUG, "(value %d) \n",
-             static_cast<CORBA::ULong> (this->value_())));
+  ACE_DEBUG ((LM_DEBUG, "(value %d) \n",
+              static_cast<CORBA::ULong> (this->value_ ())));
 }
 
 TAO_OBV_CREATE_RETURN_TYPE (Event)

@@ -134,7 +134,6 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
       return -1;
     }
 #endif
-
 #if !defined (TAO_AS_STATIC_LIBS)
       // In case we build shared, try to load the PI Client library, in a
       // static build we just can't do this, so don't try it, lower layers
@@ -185,16 +184,16 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               " on ORBInitializer_Registry ...\n"));
 
   // Try to instantiate the dynamic service from the global repository ...
-  TAO::ORBInitializer_Registry_Adapter* const oir1 =
-    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
-      ("ORBInitializer_Registry");
+  TAO::ORBInitializer_Registry_Adapter * const oir1 =
+    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (
+      "ORBInitializer_Registry");
 
   // Right! It should not have been global.
   if (oir1 != nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Unexpected to find ORBInitializer_Registry\n")),
-                     -1);
+                       ACE_TEXT ("Unexpected to find ORBInitializer_Registry\n")),
+                      -1);
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -202,16 +201,16 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
               " on ORBInitializer_Registry ...\n"));
 
   // Try to instantiate the dynamic service from the local repository ...
-  TAO::ORBInitializer_Registry_Adapter* const oir2 =
-    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance
-    (one.get (), "ORBInitializer_Registry");
+  TAO::ORBInitializer_Registry_Adapter * const oir2 =
+    ACE_Dynamic_Service<TAO::ORBInitializer_Registry_Adapter>::instance (
+      one.get (), "ORBInitializer_Registry");
 
   // Right! That's local.
   if (oir2 == nullptr)
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Expected to find ORBInitializer_Registry locally\n")),
-                     -1);
+                       ACE_TEXT ("Expected to find ORBInitializer_Registry locally\n")),
+                      -1);
   }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -236,10 +235,9 @@ testORBInitializer_Registry (int, ACE_TCHAR *[])
       (one.get (), "CodecFactory_Loader"))
   {
     ACE_ERROR_RETURN ((LM_ERROR,
-                      ACE_TEXT ("Error: Expected to find CodecFactory_Loader locally\n")),
-                     -1);
+                       ACE_TEXT ("Error: Expected to find CodecFactory_Loader locally\n")),
+                      -1);
   }
-
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Explicitely dynamic_service PolicyFactory_Loader"
@@ -292,19 +290,19 @@ testServiceDependency (int, ACE_TCHAR *[])
     if (result != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        ACE_TEXT ("Expected to register TAO_Codeset successfuly\n")),
-                       -1);
+                         ACE_TEXT ("Expected to register TAO_Codeset successfuly\n")),
+                        -1);
     }
 
     TAO_Codeset_Manager_Factory_Base * const factory =
-      ACE_Dynamic_Service<TAO_Codeset_Manager_Factory_Base>::instance
-      (one.get (), "TAO_Codeset");
+      ACE_Dynamic_Service<TAO_Codeset_Manager_Factory_Base>::instance (
+        one.get (), "TAO_Codeset");
 
     if (factory == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        ACE_TEXT ("Expected to obtain an instance successfuly\n")),
-                       -1);
+                         ACE_TEXT ("Expected to obtain an instance successfuly\n")),
+                        -1);
     }
 
     codeset_manager = factory->create ();

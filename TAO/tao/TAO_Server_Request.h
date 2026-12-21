@@ -295,7 +295,7 @@ private:
   TAO_GIOP_Message_Base *mesg_base_ {};
 
   /// Operation name.
-  char const* operation_ {};
+  char const *operation_ {};
 
   /// Operation length.
   size_t operation_len_ {};

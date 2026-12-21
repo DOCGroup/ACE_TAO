@@ -165,7 +165,6 @@ DT_Test::run (int argc, ACE_TCHAR* argv [])
       return;
     }
 
-
   //TASK_STATS::instance ()->init (this->dt_creator_->dt_count () * 100);
 
   this->dt_creator_->activate_root_poa ();

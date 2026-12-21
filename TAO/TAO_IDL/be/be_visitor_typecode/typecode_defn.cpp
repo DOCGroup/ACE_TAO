@@ -19,7 +19,6 @@ be_visitor_typecode_defn::be_visitor_typecode_defn (be_visitor_context * ctx)
       // The context is always a copy, so this is ok.
       this->ctx_->stream (tao_cg->anyop_source ());
     }
-
 }
 
 be_visitor_typecode_defn::~be_visitor_typecode_defn () = default;
@@ -326,7 +325,6 @@ be_visitor_typecode_defn::visit_array (be_array *node)
             {
               os << "_" <<  node->dims ()[j]->ev ()->u.ulval;
             }
-
         }
 
       os << ")," << be_nl

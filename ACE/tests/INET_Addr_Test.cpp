@@ -453,7 +453,6 @@ int run_main (int, ACE_TCHAR *[])
                       ACE_TEXT ("failed to update address.\n")));
           status = 1;
         }
-
     }
 
 #if defined (ACE_HAS_IPV6)

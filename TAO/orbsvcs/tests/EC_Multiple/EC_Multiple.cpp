@@ -904,9 +904,9 @@ Test_ECG::wait_until_ready ()
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ready_mon, this->ready_mtx_);
   while (!this->ready_)
-    {
+        {
       this->ready_cnd_.wait ();
-    }
+        }
 }
 
 void
@@ -1088,7 +1088,7 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
         case 'h':
           {
             char* aux {};
-                char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
 
             this->hp_suppliers_ = ACE_OS::atoi (arg);
             arg = ACE_OS::strtok_r (nullptr, ",", &aux);
@@ -1113,7 +1113,7 @@ Test_ECG::parse_args (int argc, ACE_TCHAR *argv [])
         case 'w':
           {
             char* aux {};
-                char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
+            char* arg = ACE_OS::strtok_r (ACE_TEXT_ALWAYS_CHAR(get_opt.opt_arg ()), ",", &aux);
 
             this->lp_suppliers_ = ACE_OS::atoi (arg);
             arg = ACE_OS::strtok_r (nullptr, ",", &aux);

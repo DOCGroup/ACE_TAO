@@ -147,7 +147,12 @@ Test_DynSequence::run_test ()
           "testing: set_elements_as_dyn_any/get_elements_as_dyn_any/equal\n"
         ));
 
-      static char const * const values[] = { "zero", "one", "two" };
+      static char const* const values[] =
+      {
+        "zero",
+        "one",
+        "two"
+      };
 
       CORBA::ULong length = 3;
       DynamicAny::DynAnySeq *elem_ptr = 0;
@@ -294,7 +299,7 @@ Test_DynSequence::run_test ()
       CORBA::Any_var out_any1 =
         ftc1->to_any ();
 
-      DynAnyTests::test_seq const *ts_out {};
+      DynAnyTests::test_seq const* ts_out {};
       out_any1.in () >>= ts_out;
 
       if (!std::strcmp ((*ts_out)[0U], data.m_string1))

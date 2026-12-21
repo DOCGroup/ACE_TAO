@@ -25,7 +25,7 @@ class MPC_Generator
 {
 public:
   MPC_Generator (ACE_CString const& libname);
-  virtual ~MPC_Generator() = default;
+  virtual ~MPC_Generator () = default;
   MPC_Generator (MPC_Generator const &) = delete;
   MPC_Generator (MPC_Generator &&) = delete;
   MPC_Generator &operator= (MPC_Generator const &) = delete;

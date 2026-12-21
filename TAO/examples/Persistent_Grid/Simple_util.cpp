@@ -113,7 +113,6 @@ Server<Servant>::init (char const *servant_name,
                            str.in ());
           ACE_OS::fclose (this->ior_output_file_);
         }
-
     }
   catch (CORBA::Exception const& ex)
     {

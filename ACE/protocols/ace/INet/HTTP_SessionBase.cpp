@@ -324,7 +324,6 @@ namespace ACE
 
         this->close_i ();
       }
-
   }
 }
 

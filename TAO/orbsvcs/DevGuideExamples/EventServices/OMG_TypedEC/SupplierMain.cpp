@@ -15,11 +15,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     // Initialize the ORB.
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow(obj.in());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
     // Find the EventChannel.
     obj = root_context->resolve_str ("CosEventService");
@@ -46,10 +46,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     consumer->connect_push_supplier (CosEventComm::PushSupplier::_nil ());
 
     // Obtain the interface from the event channel
-    CORBA::Object_var const messenger_obj = consumer->get_typed_consumer();
+    CORBA::Object_var const messenger_obj = consumer->get_typed_consumer ();
 
     // Narrow the interface
-    Messenger_var const messenger = Messenger::_narrow(messenger_obj.in () );
+    Messenger_var const messenger = Messenger::_narrow (messenger_obj.in ());
 
     // Create an event (just a string in this case).
     CORBA::String_var const eventData = CORBA::string_dup ("Hello, world.");
@@ -64,7 +64,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_Time_Value event_delay (0, 1000 * EVENT_DELAY_MS);
         orb->run (event_delay);
       }
-
   }
   catch (CORBA::Exception const &ex)
     {

@@ -54,7 +54,7 @@ static void validate_expression (bool expr, char const* msg)
 {
   if (!expr)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT("Error: %C\n"), msg));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error: %C\n"), msg));
   }
 }
 
@@ -71,10 +71,10 @@ Notify_Push_Consumer::push_structured_event (
   CORBA::ULong group {};
   CORBA::ULong type {};
 
-  ACE_ASSERT (event.filterable_data.length() == 3);
-  ACE_ASSERT (std::strcmp(event.filterable_data[0].name.in(), "id") == 0);
-  ACE_ASSERT (std::strcmp(event.filterable_data[1].name.in(), "group") == 0);
-  ACE_ASSERT (std::strcmp(event.filterable_data[2].name.in(), "type") == 0);
+  ACE_ASSERT (event.filterable_data.length () == 3);
+  ACE_ASSERT (std::strcmp (event.filterable_data[0].name.in (), "id") == 0);
+  ACE_ASSERT (std::strcmp (event.filterable_data[1].name.in (), "group") == 0);
+  ACE_ASSERT (std::strcmp (event.filterable_data[2].name.in (), "type") == 0);
   event.filterable_data[0].value >>= id;
   event.filterable_data[1].value >>= group;
   event.filterable_data[2].value >>= type;

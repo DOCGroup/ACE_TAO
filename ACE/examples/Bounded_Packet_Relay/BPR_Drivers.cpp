@@ -207,7 +207,6 @@ Bounded_Packet_Relay::~Bounded_Packet_Relay ()
       queue_.dequeue_head (msg);
       delete msg;
     }
-
 }
 
 // Requests output be sent to output device.

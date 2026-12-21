@@ -21,7 +21,6 @@ module PortableInterceptor {
     void pre_init (in ORBInitInfo info);
     void post_init (in ORBInitInfo info);
   };
-
 };
 
 #endif  /* _ORB_INITIALIZER_PIDL */

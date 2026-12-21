@@ -122,7 +122,7 @@ Thread_Pool::start ()
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) thread activation ")
                   ACE_TEXT ("failed after %u threads\n"),
-                  this->total_threads()));
+                  this->total_threads ()));
       this->failed_ = true;
     }
 }
@@ -215,7 +215,7 @@ run_main (int, ACE_TCHAR *[])
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("%u total threads\n"),
-                      thread_pool.total_threads()));
+                      thread_pool.total_threads ()));
         }
 
       int& n_threads = thread_pool.n_threads_;

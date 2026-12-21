@@ -115,7 +115,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Get an object reference from the nominated file
       object = orb->string_to_object (server_ior);
 
-
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();

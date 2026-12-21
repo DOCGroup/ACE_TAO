@@ -429,7 +429,7 @@ int Pdu::delete_vb( const int p)
    // position has to be in range
    if (( p < 0) || ( p > (vb_count_ - 1)))
    {
-      return 0;
+     return 0;
    }
 
    // safe to remove it

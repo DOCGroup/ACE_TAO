@@ -147,5 +147,4 @@ ACEXML_Attribute::operator!= (ACEXML_Attribute const &rhs) const
           ACE_OS::strcmp (this->qName_, rhs .qName ()) == 0 &&
           ACE_OS::strcmp (this->type_, rhs.type ()) == 0 &&
           ACE_OS::strcmp (this->value_, rhs.value ()) == 0 ? false : true);
-
 }

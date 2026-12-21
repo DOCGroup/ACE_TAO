@@ -89,9 +89,9 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::schedule (TYPE eh,
   if (tid == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("schedule_timer")),
-                        -1);
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("schedule_timer")),
+                          -1);
     }
 
   if (this->schedule_ualarm () == -1)
@@ -119,8 +119,8 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::ACE_Async_Timer_Queue_Adapter (ACE_Sig_
   if (this->sig_handler_.register_handler (SIGALRM, this, std::addressof (sa)) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("register_handler")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("register_handler")));
     }
 }
 

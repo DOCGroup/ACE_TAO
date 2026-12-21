@@ -34,7 +34,7 @@ int ACE_SOCK_Netlink::open (ACE_Netlink_Addr &local,
   }
 
   if (ACE_OS::bind(this->get_handle(),
-                   static_cast<sockaddr *> (local.get_addr()),
+                   static_cast<sockaddr *> (local.get_addr ()),
                    local.get_addr_size())  == -1 ) {
     ACE_TRACE ("ACE_SOCK_Netlink::open failed to bind socket");
     return -1;
@@ -53,8 +53,8 @@ ACE_SOCK_Netlink::ACE_SOCK_Netlink (ACE_Netlink_Addr &local,
                   protocol) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Netlink")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Netlink")));
     }
 }
 

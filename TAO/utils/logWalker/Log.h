@@ -33,7 +33,7 @@ class Log
 public:
   Log (Session &s);
 
-  virtual ~Log() = default;
+  virtual ~Log () = default;
 
   bool process_file (const ACE_TCHAR *filename, const char *alias = "");
 

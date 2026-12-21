@@ -8,7 +8,6 @@
 
 JAWS_Protocol_State::~JAWS_Protocol_State () = default;
 
-
 JAWS_Protocol_Handler::JAWS_Protocol_Handler ( JAWS_Protocol_State *state
                                              , void *data
                                              )

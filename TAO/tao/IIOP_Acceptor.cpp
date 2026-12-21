@@ -510,9 +510,9 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("cannot open acceptor")));
+                             ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("cannot open acceptor")));
             }
           return -1;
         }
@@ -529,8 +529,8 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
           if (TAO_debug_level > 5)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                          ACE_TEXT ("trying to listen on port %d\n"), p));
+                             ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                             ACE_TEXT ("trying to listen on port %d\n"), p));
             }
 
           // Now try to actually open on that port
@@ -554,10 +554,10 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                          ACE_TEXT ("cannot open acceptor in port range (%d,%d)")
-                          ACE_TEXT ("- %p\n"),
-                          requested_port, last_port, ACE_TEXT("")));
+                             ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                             ACE_TEXT ("cannot open acceptor in port range (%d,%d)")
+                             ACE_TEXT ("- %p\n"),
+                             requested_port, last_port, ACE_TEXT("")));
             }
           return -1;
         }
@@ -572,8 +572,8 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
     if (TAO_debug_level > 5)
       {
         TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                    ACE_TEXT("setting IPV6_V6ONLY\n")));
+                  ACE_TEXT("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                  ACE_TEXT("setting IPV6_V6ONLY\n")));
       }
 
     // Prevent server from accepting connections from IPv4-mapped addresses.
@@ -600,9 +600,9 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("cannot get local addr")));
+                         ACE_TEXT ("TAO (%P|%t) - IIOP_Acceptor::open_i, ")
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("cannot get local addr")));
         }
       return -1;
     }
@@ -893,10 +893,10 @@ TAO_IIOP_Acceptor::dotted_decimal_address (ACE_INET_Addr const &addr,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - ")
-                      ACE_TEXT ("IIOP_Acceptor::dotted_decimal_address, ")
-                      ACE_TEXT ("- %p\n"),
-                      ACE_TEXT ("cannot determine hostname")));
+                         ACE_TEXT ("TAO (%P|%t) - ")
+                         ACE_TEXT ("IIOP_Acceptor::dotted_decimal_address, ")
+                         ACE_TEXT ("- %p\n"),
+                         ACE_TEXT ("cannot determine hostname")));
         }
       return -1;
     }
@@ -1075,9 +1075,9 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("(%P|%t) TAO_IIOP_Acceptor::probe_interfaces ")
-                      ACE_TEXT("found no usable addresses, def_type = %d\n"),
-                      def_type));
+                         ACE_TEXT("(%P|%t) TAO_IIOP_Acceptor::probe_interfaces ")
+                         ACE_TEXT("found no usable addresses, def_type = %d\n"),
+                         def_type));
         }
       return -1;
     }
@@ -1310,8 +1310,8 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
       for (int i = 0; i < argc; i++)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT("\t%C\n"),
-                      argv[i]->c_str()));
+                         ACE_TEXT("\t%C\n"),
+                         argv[i]->c_str ()));
         }
       result = -1;
     }

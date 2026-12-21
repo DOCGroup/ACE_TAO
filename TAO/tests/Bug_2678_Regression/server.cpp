@@ -50,7 +50,8 @@ Test_impl::RunTest (AnySeq const &params)
       }
       else
         {
-          ACE_DEBUG ((LM_DEBUG, "%d %d %d %d %d\n", inner->value1, inner->value2, inner->value3, inner->value4, inner->value5));
+          ACE_DEBUG ((LM_DEBUG, "%d %d %d %d %d\n",
+                      inner->value1, inner->value2, inner->value3, inner->value4, inner->value5));
         }
     }
   }

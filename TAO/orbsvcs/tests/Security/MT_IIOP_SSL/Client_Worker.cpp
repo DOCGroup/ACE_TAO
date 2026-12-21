@@ -23,7 +23,7 @@ Client_Worker::validate_connection ()
 
           if (TAO_debug_level > 0)
             {
-              ACE_DEBUG (( LM_DEBUG,
+              ACE_DEBUG ((LM_DEBUG,
                            "******** VALIDATED *******\n"));
             }
         }
@@ -47,13 +47,13 @@ Client_Worker::svc ()
         {
           this->server_->test_method (i);
 
-           if (TAO_debug_level > 0)
-             {
-               ACE_DEBUG ((LM_DEBUG,
-                           " (%P|%t) iteration = %d\n",
-                           i));
-             }
-         }
+          if (TAO_debug_level > 0)
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          " (%P|%t) iteration = %d\n",
+                          i));
+            }
+        }
     }
   catch (CORBA::Exception const &ex)
     {

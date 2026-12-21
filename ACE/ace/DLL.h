@@ -169,7 +169,6 @@ private:
               bool close_handle_on_destruction = true,
               ACE_SHLIB_HANDLE handle = nullptr);
 
-
 public:
   /// Open mode.
   int open_mode_ {};

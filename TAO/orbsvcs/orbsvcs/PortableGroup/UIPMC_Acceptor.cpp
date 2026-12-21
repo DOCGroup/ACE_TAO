@@ -368,9 +368,9 @@ TAO_UIPMC_Acceptor::dotted_decimal_address (
       if (TAO_debug_level)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - UIPMC_Acceptor::")
-                      ACE_TEXT ("dotted_decimal_address, cannot determine ")
-                      ACE_TEXT ("hostname (Errno: '%m')\n")));
+                    ACE_TEXT ("TAO (%P|%t) - UIPMC_Acceptor::")
+                    ACE_TEXT ("dotted_decimal_address, cannot determine ")
+                    ACE_TEXT ("hostname (Errno: '%m')\n")));
         }
       return -1;
     }
@@ -448,8 +448,8 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
       if (end == begin)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("TAO (%P|%t) Zero length UIPMC option.\n")),
-                            -1);
+                           ACE_TEXT ("TAO (%P|%t) Zero length UIPMC option.\n")),
+                          -1);
         }
       else if (end != ACE_CString::npos)
         {
@@ -473,9 +473,9 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
           if (name.length () == 0)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("TAO (%P|%t) Zero length UIPMC ")
-                                 ACE_TEXT ("option name.\n")),
-                                -1);
+                               ACE_TEXT ("TAO (%P|%t) Zero length UIPMC ")
+                               ACE_TEXT ("option name.\n")),
+                              -1);
             }
 
           if (name == "priority")

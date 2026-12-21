@@ -80,7 +80,6 @@ namespace ACE
         Context::ssl_once_ = once;
         Context::ssl_depth_ = depth;
       }
-
   }
 }
 

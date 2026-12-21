@@ -27,8 +27,8 @@ TAO_IOR_Multicast::TAO_IOR_Multicast (char const *ior,
                   service_id) == -1)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("TAO_IOR_Multicast")));
+                      ACE_TEXT ("%p\n"),
+                      ACE_TEXT ("TAO_IOR_Multicast")));
     }
 }
 
@@ -174,15 +174,15 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
   if (n <= 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "TAO_IOR_Multicast::handle_input - peek %d\n",
-                         n),
-                        0);
+                             "TAO_IOR_Multicast::handle_input - peek %d\n",
+                             n),
+                            0);
     }
   else if (ACE_NTOHS (header) <= 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-      "TAO_IOR_Multicast::handle_input() Header value < 1\n"),
-                        0);
+                             "TAO_IOR_Multicast::handle_input() Header value < 1\n"),
+                            0);
     }
 
   // Receive full client multicast request.
@@ -252,7 +252,7 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
       // connection using the IPv6 loopback address instead.
       ACE_INET_Addr peer_tmp (peer_addr);
       peer_tmp.set_port_number (static_cast<u_short> (0));
-      ACE_INET_Addr *tmp {};
+      ACE_INET_Addr* tmp {};
       size_t cnt {};
       int const err = ACE::get_ip_interfaces (cnt, tmp);
       if (err == 0)

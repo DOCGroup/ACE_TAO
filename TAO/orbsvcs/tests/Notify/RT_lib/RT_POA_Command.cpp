@@ -91,8 +91,10 @@ TAO_Notify_Tests_RT_POA_Command::init (ACE_Arg_Shifter& arg_shifter)
 
                           if (TAO_debug_level > 0)
                             {
-                              ACE_DEBUG ((LM_DEBUG, "POA Create: lane parsed - %d, %d, %d\n",
-                                          lanes_[l_index].lane_priority, lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
+                              ACE_DEBUG ((LM_DEBUG,
+                                          "POA Create: lane parsed - %d, %d, %d\n",
+                                          lanes_[l_index].lane_priority,
+                                          lanes_[l_index].static_threads, lanes_[l_index].dynamic_threads));
                             }
                           l_index++;
                         }

@@ -18,8 +18,8 @@ TAO_LB_LoadAlert_Handler::enable_alert_excep (
   if (TAO_debug_level > 0)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Exception caught when invoking ")
-                  ACE_TEXT ("LoadAlert::enable_alert()\n")));
+                      ACE_TEXT ("Exception caught when invoking ")
+                      ACE_TEXT ("LoadAlert::enable_alert()\n")));
     }
 }
 
@@ -34,8 +34,8 @@ TAO_LB_LoadAlert_Handler::disable_alert_excep (::Messaging::ExceptionHolder *)
   if (TAO_debug_level > 0)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Exception caught when invoking ")
-                  ACE_TEXT ("LoadAlert::disable_alert()\n")));
+                      ACE_TEXT ("Exception caught when invoking ")
+                      ACE_TEXT ("LoadAlert::disable_alert()\n")));
     }
 }
 

@@ -302,7 +302,7 @@ private:
 
   int on_sig_;       // Signal to turn logging on
   int off_sig_;      // Signal to turn logging off
-  int on_off_ {};       // 1 == turn on, 0 == turn off
+  int on_off_ {};    // 1 == turn on, 0 == turn off
 };
 
 LogSwitcher::LogSwitcher (int on_sig, int off_sig)
