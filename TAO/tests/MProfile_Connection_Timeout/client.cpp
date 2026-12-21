@@ -10,7 +10,6 @@ struct Client_Options
 {
   ACE_TCHAR const *primary_ior {ACE_TEXT ("file://test.ior")};
   ACE_TCHAR const *secondary_ior {ACE_TEXT ("file://amba.ior")};
-  bool shutdown {};
 };
 
 TimeBase::TimeT timeout_period = 1000000;
@@ -18,16 +17,12 @@ TimeBase::TimeT timeout_period = 1000000;
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:m:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:m:"));
   int c;
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
-      case 'x':
-        options.shutdown = true;
-        break;
-
       case 'k':
         options.primary_ior = get_opts.opt_arg ();
         break;
@@ -41,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-k <ior> "
-                           "-i <niterations> "
+                           "-m <secondary ior> "
                            "\n",
                            argv [0]),
                           -1);
