@@ -1,4 +1,5 @@
 #include "JAWS/Parse_Headers.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 #include <memory>
@@ -88,7 +89,7 @@ JAWS_Parse_Headers::skipset (char const *set, char *start, char *end)
   char *p = start;
   while (p < end)
     {
-      if (ACE_OS::strchr (set, *p) != nullptr)
+      if (std::strchr (set, *p) != nullptr)
       {
         break;
       }
@@ -103,7 +104,7 @@ JAWS_Parse_Headers::skipcset (char const *set, char *start, char *end)
   char *p = start;
   while (p < end)
     {
-      if (ACE_OS::strchr (set, *p) == nullptr)
+      if (std::strchr (set, *p) == nullptr)
       {
         break;
       }

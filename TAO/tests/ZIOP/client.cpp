@@ -1,4 +1,5 @@
 #include "TestC.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "tao/ZIOP/ZIOP.h"
 #include "tao/Compression/zlib/ZlibCompressor_Factory.h"
@@ -329,7 +330,7 @@ run_string_test (Test::Hello_ptr hello)
                                                     "This is a test string");
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
               the_string.in ()));
-  if (ACE_OS::strstr (the_string.in (), "Hello there") == nullptr)
+  if (std::strstr (the_string.in (), "Hello there") == nullptr)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("ERROR : run_string_test, unexpected string received\n")),

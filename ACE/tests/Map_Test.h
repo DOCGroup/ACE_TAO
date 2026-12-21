@@ -11,6 +11,7 @@
 #define ACE_TESTS_MAP_TEST_H
 
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -50,7 +51,7 @@ public:
       key.size (counter_key_size + original_size);
 
       // Add new key data.
-      ACE_OS::memcpy (std::addressof (key[original_size]), &++this->counter_, counter_key_size);
+      std::memcpy (std::addressof (key[original_size]), &++this->counter_, counter_key_size);
 
       // Success.
       return 0;
@@ -70,7 +71,7 @@ public:
       size_t counter_key_size = sizeof (u_long);
 
       // Copy system key from user key.
-      ACE_OS::memcpy (&value, std::addressof (key[key.size () - counter_key_size]), sizeof value);
+      std::memcpy (&value, std::addressof (key[key.size () - counter_key_size]), sizeof value);
 
       // Return the system key value as the hash value.
       return value;

@@ -1,4 +1,5 @@
 #include "ace/Log_Msg.h"
+#include <cstring>
 
 #include "HTBP_Session.h"
 #include "HTBP_Outside_Squid_Filter.h"
@@ -42,9 +43,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   else
     {
       token = "GET ";
-      if (ACE_OS::strncmp (start,
-                           token.c_str (),
-                           token.length ()) != 0)
+      if (std::strncmp (start, token.c_str (), token.length ()) != 0)
         {
           ch->leftovers().length(0);
           errno = EINVAL;
@@ -56,12 +55,12 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     }
   start += token.length();
   // "http://" is stripped by squid, leaving only "/"
-  start += (ACE_OS::strncmp (start,"http://",7) == 0) ? 7 : 1;
+  start += (std::strncmp (start,"http://",7) == 0) ? 7 : 1;
 
   // set up the actual session and stream
   ACE::HTBP::Session_Id_t session_id;
-  char * slash = ACE_OS::strchr(start,'/');
-  char * nl = ACE_OS::strchr (start,'\n');
+  char * slash = std::strchr(start,'/');
+  char * nl = std::strchr (start,'\n');
   if (slash == nullptr)
     {
       ch->leftovers().length(0);
@@ -75,7 +74,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   session_id.local_.string_to_addr (start);
   start = slash+1;
 
-  slash =  ACE_OS::strchr(start,'/');
+  slash =  std::strchr(start,'/');
   if (slash == nullptr)
     {
       ch->leftovers().length(0);
@@ -89,7 +88,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   session_id.peer_.string_to_addr (start);
   start = slash + 1;
 
-  slash =  ACE_OS::strchr(start,' ');
+  slash =  std::strchr(start,' ');
   if (slash == nullptr)
     {
       ch->leftovers().length (0);
@@ -106,10 +105,10 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   if (is_inbound)
     {
       token = "Content-Length: ";
-      char *tpos = ACE_OS::strstr(start,token.c_str());
+      char *tpos = std::strstr(start,token.c_str());
       if (tpos != nullptr)
         {
-          nl = ACE_OS::strchr(tpos,'\n');
+          nl = std::strchr(tpos,'\n');
           tpos += token.length();
           *nl = 0;
           ch->data_len(ACE_OS::strtol(tpos,nullptr,10));

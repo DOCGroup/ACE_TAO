@@ -1,4 +1,5 @@
 #include "ace/SOCK_Connector.h"
+#include <cstring>
 #include "ace/SOCK_Stream.h"
 #include "ace/CDR_Base.h"
 #include "ace/INET_Addr.h"
@@ -33,7 +34,7 @@ bool expect_close_connection (ACE_SOCK_Stream &stream)
     'G', 'I', 'O', 'P', 1, 2, ACE_CDR_BYTE_ORDER, 5, 0, 0, 0, 0
   };
   if (result != static_cast<ssize_t> (sizeof expected)
-      || ACE_OS::memcmp (message, expected, sizeof expected) != 0)
+      || std::memcmp (message, expected, sizeof expected) != 0)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) expected GIOP::CloseConnection, recv=%d errno=%d\n"),
