@@ -121,7 +121,7 @@ Client::svc ()
 {
   try
     {
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
           // If we are using a global ORB this is a nop, otherwise it
           // initializes the ORB resources for this thread.

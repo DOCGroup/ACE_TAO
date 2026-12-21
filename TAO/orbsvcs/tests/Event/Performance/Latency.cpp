@@ -14,7 +14,7 @@
 
 
 int iterations = 1000;
-int do_dump_history = 0;
+int do_dump_history {};
 ACE_TCHAR const *ec_ior = ACE_TEXT("file://ec.ior");
 
 /// Parse the arguments.

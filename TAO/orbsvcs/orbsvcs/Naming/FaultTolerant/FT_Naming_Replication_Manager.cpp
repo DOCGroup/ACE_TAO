@@ -212,7 +212,7 @@ TAO_FT_Naming_Replication_Manager::handle_exception (ACE_HANDLE )
       FT_Naming::UpdateInfoSeq payload (len);
       payload.length (len);
       CORBA::Long p = 0;
-      for (CORBA::Long l = 0; l < len; l++)
+      for (CORBA::Long l {}; l < len; l++)
         {
            payload[p++] = this->to_send_[l];
         }

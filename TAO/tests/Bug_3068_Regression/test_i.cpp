@@ -20,7 +20,7 @@ Callback_i::shutdown ()
 void
 Callback_i::callback_method (CORBA::OctetSeq const &)
 {
-  static int count = 0;
+  static int count {};
   if (count++ > 0)
   {
     ACE_OS::exit (0);

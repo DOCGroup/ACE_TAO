@@ -27,18 +27,18 @@ enum Test_Type
   };
 
 static ACE_TCHAR const *ior = ACE_TEXT ("file://distributor.ior");
-static int shutdown_server = 0;
+static int shutdown_server {};
 static CORBA::ULong iterations = 5;
 static CORBA::ULong invocation_rate = 5;
-static int count_missed_end_deadlines = 0;
-static ACE_High_Res_Timer::global_scale_factor_type gsf = 0;
-static int do_dump_history = 0;
-static int print_missed_invocations = 0;
-static CORBA::ULong message_size = 0;
+static int count_missed_end_deadlines {};
+static ACE_High_Res_Timer::global_scale_factor_type gsf {};
+static int do_dump_history {};
+static int print_missed_invocations {};
+static CORBA::ULong message_size {};
 static ACE_TCHAR const *test_protocol = ACE_TEXT ("IIOP");
 static int print_statistics = 1;
 static int number_of_connection_attempts = 20;
-static int enable_diffserv_code_points = 0;
+static int enable_diffserv_code_points {};
 static RTCORBA::Priority corba_priority = RTCORBA::minPriority;
 static Test_Type test_type = PACED;
 
@@ -579,7 +579,7 @@ Worker::run ()
        i < iterations;
        ++i)
     {
-      ACE_hrtime_t time_before_call = 0;
+      ACE_hrtime_t time_before_call {};
       ACE_hrtime_t deadline_for_current_call = 0;
 
       // For PACED and LATENCY, each sender call is individually

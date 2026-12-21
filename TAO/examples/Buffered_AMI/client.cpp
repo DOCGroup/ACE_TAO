@@ -25,7 +25,7 @@ static long interval = 1000;
 
 // Flag indicates whether to shutdown remote server or not upon client
 // shutdown.
-static int shutdown_server = 0;
+static int shutdown_server {};
 
 // AMI call or regular call.
 static int invoke_ami_style = 1;

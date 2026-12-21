@@ -75,7 +75,7 @@ struct Worker : ACE_Task_Base
       return 1;
     }
     str.inout ()[0] = CORBA::Char ('\0');
-    for (int i = 0; i < 2000; ++i)
+    for (int i {}; i < 2000; ++i)
       {
         ACE_OS::strcat (str.inout (), twohundredbytes);
       }

@@ -60,7 +60,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
   ACE_TCHAR *name {};
   bool overwrite {};
 
-  int curarg = 0;
+  int curarg {};
   int r = 0;
 
   for (curarg = 0; curarg < argc; ++curarg)

@@ -46,7 +46,7 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);
@@ -60,7 +60,7 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);
@@ -75,7 +75,7 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
-      CORBA::ULong i = 0;
+      CORBA::ULong i {};
       for (; i != n; ++i)
         {
           children[i] = this->recursive_build (supplier, qos, pos);

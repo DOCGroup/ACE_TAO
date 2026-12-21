@@ -37,13 +37,13 @@ ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep");
 static ACE_TCHAR const *executable = EXEC_NAME;
 static ACE_TCHAR *print_file {};
 static ACE_TCHAR *environment_string {};
-static int get_env = 0;
-static int run_date = 0;
-static int run_ls = 0;
-static int run_all = 0;
-static int run_setenv = 0;
-static int run_tokenizer = 0;
-static int run_wait = 0;
+static int get_env {};
+static int run_date {};
+static int run_ls {};
+static int run_all {};
+static int run_setenv {};
+static int run_tokenizer {};
+static int run_wait {};
 
 // Parse the command-line arguments and set options.
 static int

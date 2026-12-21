@@ -7,7 +7,7 @@
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 const char *cert_file = "cacert.pem";
 
-CORBA::Boolean call_shutdown = 0;
+CORBA::Boolean call_shutdown {};
 int wait_time = 10;
 
 int
@@ -71,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (CORBA::ULong i = 0; i < 2; i++)
+      for (CORBA::ULong i {}; i < 2; i++)
         {
           try
             {

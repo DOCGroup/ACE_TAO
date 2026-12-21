@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       name[3].id = CORBA::string_dup ("memory");
       name[3].kind = CORBA::string_dup ("");
 
-      for (int i = 0; i < test_count; i++)
+      for (int i {}; i < test_count; i++)
         {
           try
             {

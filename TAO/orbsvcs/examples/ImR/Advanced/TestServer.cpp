@@ -49,7 +49,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   string buffer;
 
-  string::size_type i = 0;
+  string::size_type i {};
 
   for (; i < dir.size () && ACE_OS::ace_isspace (dir[i]); i++)
     {
@@ -303,7 +303,7 @@ bool TestServer::verifyEnvironment () const
   }
 
   // Check env vars
-  for (string::size_type i = 0; i < expectedEnv_.size(); i++)
+  for (string::size_type i {}; i < expectedEnv_.size(); i++)
   {
     char const* realValue = ACE_OS::getenv(expectedEnv_[i].first.c_str()) ;
     if (realValue == nullptr)
@@ -456,7 +456,7 @@ void TestServer::buildObjects ()
   ofstream iorFile(outputIor_.c_str(), ios::app);
 
   // Create number of requested POAS
-  for (int i = 0; i < numPOAS_; i++)
+  for (int i {}; i < numPOAS_; i++)
   {
     CORBA::PolicyList policies(3);
     policies.length (3);
@@ -478,7 +478,7 @@ void TestServer::buildObjects ()
 
     pause(objActivatePause_);
     // Create number of requested object references
-    for (int j = 0; j < numObjsPerPOA_; j++)
+    for (int j {}; j < numObjsPerPOA_; j++)
     {
       // Create object reference and activate it
       string objName;

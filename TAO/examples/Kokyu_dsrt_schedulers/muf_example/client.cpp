@@ -209,7 +209,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       TimeBase::TimeT deadline {};
       TimeBase::TimeT exec_time {};
-      int criticality=0;
+      int criticality {};
 
       ORBSVCS_Time::Time_Value_to_TimeT (deadline,
                                          ACE_OS::gettimeofday () +

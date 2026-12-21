@@ -154,7 +154,7 @@ ACE_ConsumerQOS_Factory::debug (RtecEventChannelAdmin::ConsumerQOS const& qos)
   ORBSVCS_DEBUG ((LM_DEBUG, "ConsumerQOS {\n"));
   ORBSVCS_DEBUG ((LM_DEBUG, "  is_gateway: %d\n", qos.is_gateway));
 
-  for (u_int i = 0; i < qos.dependencies.length (); ++i)
+  for (u_int i {}; i < qos.dependencies.length (); ++i)
     {
       char buf[128] {};
       ACE_OS::sprintf (buf, " dep[%d]", i);
@@ -213,7 +213,7 @@ void ACE_SupplierQOS_Factory::debug (RtecEventChannelAdmin::SupplierQOS const& q
   ORBSVCS_DEBUG ((LM_DEBUG, "SupplierQOS {\n"));
   ORBSVCS_DEBUG ((LM_DEBUG, "  is_gateway: %d\n", qos.is_gateway));
 
-  for (u_int i = 0; i < qos.publications.length (); ++i)
+  for (u_int i {}; i < qos.publications.length (); ++i)
     {
       char buf[128] {};
       ACE_OS::sprintf (buf, " publications[%d]", i);

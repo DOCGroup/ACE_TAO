@@ -6,9 +6,9 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-static ACE_TCHAR const *ior = 0;
+static ACE_TCHAR const *ior {};
 static int iterations = 5;
-static int shutdown_server = 0;
+static int shutdown_server {};
 static RTCORBA::Priority default_thread_priority;
 
 static int
@@ -96,7 +96,7 @@ Task::svc ()
       test_var test =
         test::_narrow (object.in ());
 
-      for (int i = 0; i < iterations; i++)
+      for (int i {}; i < iterations; i++)
         {
           current->the_priority (default_thread_priority);
 
