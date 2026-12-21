@@ -114,8 +114,7 @@
 #if (__FreeBSD_version >= 320000)
 # define ACE_HAS_REENTRANT_FUNCTIONS
 # define ACE_LACKS_NETDB_REENTRANT_FUNCTIONS
-# define ACE_HAS_2_PARAM_ASCTIME_R
-# define ACE_HAS_2_PARAM_CTIME_R
+# define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
 #endif /* __FreeBSD_version >= 320000 */
 
 #if (__FreeBSD_version > 400000)
