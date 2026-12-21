@@ -112,7 +112,7 @@ namespace TAO
     sequence tmp;
     tmp.length (new_length);
     typename sequence::value_type *const buffer = tmp.get_buffer ();
-    for (CORBA::ULong i = 0; i < new_length; ++i)
+    for (CORBA::ULong i {}; i < new_length; ++i)
       {
         forany wrapper (array_traits::alloc ());
         bool const _tao_marshal_flag = strm >> wrapper;

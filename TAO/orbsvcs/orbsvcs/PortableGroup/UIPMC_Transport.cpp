@@ -54,7 +54,7 @@ TAO_UIPMC_Transport::write_unique_id (
   unsigned long const pid = static_cast<unsigned long> (ACE_OS::getpid ());
 
   // This is unique within single process.
-  static ACE_Atomic_Op<TAO_SYNCH_MUTEX, unsigned long> cnt = 0;
+  static ACE_Atomic_Op<TAO_SYNCH_MUTEX, unsigned long> cnt {};
   unsigned long const id = ++cnt;
 
   CORBA::Octet unique_id[MIOP_DEFAULT_ID_LENGTH];
@@ -199,7 +199,7 @@ TAO_UIPMC_Transport::send (
 
   // Calculate the total number of bytes being sent.
   u_long bytes_to_send {};
-  for (int i = 0; i < iovcnt; ++i)
+  for (int i {}; i < iovcnt; ++i)
   {
     bytes_to_send += iov[i].iov_len;
   }

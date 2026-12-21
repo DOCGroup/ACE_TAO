@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Boolean retrieved_load = false;
 
       // Try a few times until a load is capable of being retrieved.
-      for (int i = 0; i < MAX_RETRIES && !retrieved_load; ++i)
+      for (int i {}; i < MAX_RETRIES && !retrieved_load; ++i)
         {
           try
             {

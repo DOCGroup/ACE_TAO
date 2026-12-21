@@ -135,7 +135,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR* argv[])
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
@@ -146,7 +146,7 @@ SendBatch (int batch_id)
 {
   CosNotification::EventBatch events;
   events.length (BATCH_SIZE);
-  for (CORBA::Long i = 0; i < BATCH_SIZE; ++i)
+  for (CORBA::Long i {}; i < BATCH_SIZE; ++i)
   {
     int const id = batch_id * BATCH_SIZE + i;
 
@@ -236,7 +236,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     sig_impl->wait_for_startup();
 
     ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", num_events));
-    for (int i = 0; i < num_events / BATCH_SIZE; ++i)
+    for (int i {}; i < num_events / BATCH_SIZE; ++i)
     {
       ACE_DEBUG ((LM_DEBUG, "+"));
       SendBatch (i);

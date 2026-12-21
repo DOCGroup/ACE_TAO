@@ -82,7 +82,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       CORBA::Any event {};
       event <<= CORBA::ULong (10);
 
-      for (int i = 0; i != 2000; ++i)
+      for (int i {}; i != 2000; ++i)
         {
           consumer->push (event);
           ACE_OS::sleep (sleep_time);

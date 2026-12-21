@@ -180,7 +180,7 @@ ACEXML_Parser::skip_whitespace ()
 ACEXML_INLINE int
 ACEXML_Parser::skip_whitespace_count (ACEXML_Char *peeky)
 {
-  int wscount = 0;
+  int wscount {};
   ACEXML_Char dummy {};
   ACEXML_Char &forward = (peeky == nullptr ? dummy : *peeky);
 
@@ -204,7 +204,7 @@ ACEXML_Parser::skip_equal ()
 ACEXML_INLINE ACEXML_Char
 ACEXML_Parser::get ()
 {
-  ACEXML_Char ch = 0;
+  ACEXML_Char ch {};
   ACEXML_InputSource const * const ip = this->current_->getInputSource();
   ACEXML_CharStream * const instream = ip->getCharStream();
 
@@ -236,7 +236,7 @@ ACEXML_Parser::peek ()
 {
   // Using an extra level of indirection so we can
   // manage document location in the future.
-  ACEXML_Char ch = 0;
+  ACEXML_Char ch {};
   ACEXML_InputSource const * const ip = this->current_->getInputSource();
   ACEXML_CharStream * const instream = ip->getCharStream();
   ch = static_cast<ACEXML_Char> (instream->peek ());

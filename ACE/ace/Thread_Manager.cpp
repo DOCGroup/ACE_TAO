@@ -1710,7 +1710,7 @@ ACE_Thread_Manager::wait_grp (int grp_id)
   // Now actually join() with all the threads in this group.
   int result {};
 
-  for (int i = 0;
+  for (int i {};
        i < copy_count && result != -1;
        i++)
     {
@@ -2021,7 +2021,7 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
   // Now to do the actual work
   int result {};
 
-  for (int i = 0;
+  for (int i {};
        i < copy_count && result != -1;
        i++)
     {

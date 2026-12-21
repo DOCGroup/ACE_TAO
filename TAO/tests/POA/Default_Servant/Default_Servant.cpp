@@ -161,7 +161,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               policies);
 
       // Destroy policies.
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {

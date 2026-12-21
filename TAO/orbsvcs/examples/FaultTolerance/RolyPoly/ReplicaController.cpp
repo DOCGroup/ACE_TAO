@@ -261,7 +261,7 @@ ReplicaController::send_reply (
 
   CORBA::ULong const len = pl->length ();
 
-  for (CORBA::ULong index = 0; index != len ; ++index)
+  for (CORBA::ULong index {}; index != len ; ++index)
   {
     //@@ No chance for PARAM_OUT
     if ((*pl)[index].mode == CORBA::PARAM_INOUT)

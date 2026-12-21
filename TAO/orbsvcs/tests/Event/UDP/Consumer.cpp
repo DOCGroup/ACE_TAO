@@ -79,7 +79,7 @@ Consumer::push (RtecEventComm::EventSet const &events)
       return;
     }
 
-  for (size_t i = 0; i < events.length (); ++i)
+  for (size_t i {}; i < events.length (); ++i)
     {
       ++this->event_count_;
 

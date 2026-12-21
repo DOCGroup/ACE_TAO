@@ -65,7 +65,7 @@ Server_Request_Interceptor::receive_request (
     {
       if (!request_forwarded_)
         {
-          int argc = 0;
+          int argc {};
           ACE_TCHAR **argv {};
           CORBA::String_var const orb_id = ri->orb_id ();
           CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, orb_id.in ());

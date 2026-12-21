@@ -101,7 +101,7 @@ namespace
     CORBA::Object_ptr combined_ior ()
     {
       const CORBA::ULong pcount = base_profiles_.profile_count ();
-      for (CORBA::ULong i = 0; i < pcount; ++i)
+      for (CORBA::ULong i {}; i < pcount; ++i)
         {
           if (!combine_profile (i))
             {
@@ -161,7 +161,7 @@ namespace
 
       // identify the profile in use to see if we can default to
       // that profiles partial ImR-ification
-      for (CORBA::ULong i = 0; i < pcount; ++i)
+      for (CORBA::ULong i {}; i < pcount; ++i)
         {
           if (profile_in_use_ == base_profiles_.get_profile (i))
             {

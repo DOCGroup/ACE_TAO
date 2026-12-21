@@ -70,7 +70,7 @@ namespace TAO
 
                 // Prevent interceptors with the same name from being
                 // registered.  Anonymous interceptors are okay.
-                for (size_t i = 0; i < old_len; ++i)
+                for (size_t i {}; i < old_len; ++i)
                   {
                     CORBA::String_var existing_name =
                       this->interceptor (i)->name ();
@@ -139,7 +139,7 @@ namespace TAO
 
                 // Prevent interceptors with the same name from being
                 // registered.  Anonymous interceptors are okay.
-                for (size_t i = 0; i < old_len; ++i)
+                for (size_t i {}; i < old_len; ++i)
                   {
                     CORBA::String_var existing_name =
                       this->interceptor (i)->name ();
@@ -189,7 +189,7 @@ namespace TAO
 
     try
       {
-        for (size_t k = 0; k < len; ++k)
+        for (size_t k {}; k < len; ++k)
           {
             // Destroy the interceptors in reverse order in case the
             // array list is only partially destroyed and another
