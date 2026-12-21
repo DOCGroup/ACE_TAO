@@ -4,7 +4,7 @@
 const char *ior = "file://ecf.ior";
 
 CosNotifyChannelAdmin::EventChannel_var
-get_event_channel(CORBA::ORB_ptr orb)
+get_event_channel (CORBA::ORB_ptr orb)
 
 {
   CosNotifyChannelAdmin::EventChannel_var ec;
@@ -47,7 +47,7 @@ get_event_channel(CORBA::ORB_ptr orb)
   {
     try
     {
-      ec = factory->create_channel( init_qos, init_admin, id);
+      ec = factory->create_channel (init_qos, init_admin, id);
     }
     catch (const CORBA::SystemException& se )
     {

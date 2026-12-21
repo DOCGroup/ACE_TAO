@@ -80,7 +80,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
       {
-        ACE_DEBUG ((LM_DEBUG,"Successfully called _non_existent()\n"));
+        ACE_DEBUG ((LM_DEBUG, "Successfully called _non_existent()\n"));
       }
 #endif /* TAO_HAS_MINIMUM_CORBA */
 
@@ -94,11 +94,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     // here we should get the smart proxy destructor printout
     if (!dtor_called) {
-      ACE_ERROR_RETURN((LM_ERROR,
-                        "The Smart proxy is not deleted\n"),1);
+      ACE_ERROR_RETURN ((LM_ERROR,
+                        "The Smart proxy is not deleted\n"), 1);
     }
 
-    orb->destroy();
+    orb->destroy ();
   }
   catch (const CORBA::Exception& ex)
   {

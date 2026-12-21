@@ -17,7 +17,7 @@
 
 struct Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TCHAR const *ior {ACE_TEXT("file://test.ior")};
   int iterations {5};
   int register_smart_proxy {1};
 };

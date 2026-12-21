@@ -117,7 +117,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
-    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
       return 1;
@@ -150,7 +150,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     protection <<= qop;
-    trust      <<= establish_trust;
+    trust <<= establish_trust;
 
     CORBA::Policy_var policy =
     orb->create_policy (Security::SecQOPPolicy, protection);
@@ -178,7 +178,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              message.inout() );
   }
   catch (CORBA::Exception const & ex) {
-    ex._tao_print_exception("Client: main block");
+    ex._tao_print_exception ("Client: main block");
     return 1;
   }
 

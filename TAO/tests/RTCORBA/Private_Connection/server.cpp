@@ -45,8 +45,8 @@ Test_i::shutdown ()
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file1 {ACE_TEXT ("test1.ior")};
-  ACE_TCHAR const *ior_output_file2 {ACE_TEXT ("test2.ior")};
+  ACE_TCHAR const *ior_output_file1 {ACE_TEXT("test1.ior")};
+  ACE_TCHAR const *ior_output_file2 {ACE_TEXT("test2.ior")};
 };
 
 /// Parses command-line arguments.

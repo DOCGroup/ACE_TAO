@@ -73,9 +73,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     iorFile.close();
 
-    std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR(ior_output_file) << std::endl;
+    std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (ior_output_file) << std::endl;
 
-    orb->run();
+    orb->run ();
     poa->destroy (true, true);
     orb->destroy ();
 
@@ -84,7 +84,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << std::endl;
   }
   catch (CORBA::Exception const & ex) {
-    ex._tao_print_exception("Server Error: main block");
+    ex._tao_print_exception ("Server Error: main block");
     return 1;
   }
 

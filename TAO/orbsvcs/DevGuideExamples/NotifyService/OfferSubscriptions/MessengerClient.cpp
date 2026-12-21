@@ -27,11 +27,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               std::cerr << "Argument is not a Messenger reference" << std::endl;
     }
 
-    CORBA::String_var message = CORBA::string_dup("Where can I get TAO?");
+    CORBA::String_var message = CORBA::string_dup ("Where can I get TAO?");
 
     messenger->send_message ("person@company.com",
                              "OCI's Distribution of TAO",
-                             message.inout());
+                             message.inout ());
   }
 
   catch (CORBA::Exception const &ex)

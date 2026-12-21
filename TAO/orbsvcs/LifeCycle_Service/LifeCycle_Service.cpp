@@ -61,7 +61,7 @@ Life_Cycle_Service_Server::init (int argc,
   }
 
 
-  this->parse_args (command.get_argc(), command.get_TCHAR_argv());
+  this->parse_args (command.get_argc (), command.get_TCHAR_argv ());
 
   ACE_NEW_RETURN (this->life_Cycle_Service_i_ptr_,
                   Life_Cycle_Service_i (this->debug_level_),

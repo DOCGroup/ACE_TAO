@@ -158,9 +158,9 @@ public:
     PortableServer::Servant
                 preinvoke(
                     PortableServer::ObjectId const & oid,
-                    PortableServer::POA_ptr          poa,
-                    char const *                     operation,
-                    void * &                         cookie) override;
+                    PortableServer::POA_ptr poa,
+                    char const *operation,
+                    void *&cookie) override;
 
     void
                 postinvoke(
@@ -177,8 +177,8 @@ private:
     using ActiveObjectMap = map<CCS::AssetType, EvictorQueue::iterator>;
 
     static const unsigned int           MAX_EQ_SIZE;// = 100;
-    EvictorQueue                        m_eq;
-    ActiveObjectMap                     m_aom;
+    EvictorQueue m_eq;
+    ActiveObjectMap m_aom;
 
     // Copy and assignment not supported
     DeviceLocator_impl(const DeviceLocator_impl &);
