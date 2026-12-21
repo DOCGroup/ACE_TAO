@@ -1,5 +1,3 @@
-
-
 README WebStone 2.0 Release version
 
 WARNING: WebStone 2.0 results should not be compared with WebStone 1.1
@@ -30,7 +28,6 @@ lack of conformity in Webstone performance quotes.
 	3) Any special TCP/IP tuning which the server has recieved should
 	be documented, as well as HTTPD server version and configuration
 	information such as logging, DNS lookups and number of threads.
-
 
 README - WebStone 2.0beta6
 

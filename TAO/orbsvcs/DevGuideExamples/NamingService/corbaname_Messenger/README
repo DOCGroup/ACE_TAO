@@ -22,7 +22,6 @@ To start the client:
 ------------------
 ./MessengerClient
 
-
 This MessengerClient will optionally take parameter that is a URL (corbaname:)
 that addresses the Naming_Service and the MessengerServer within it.
 
@@ -42,8 +41,6 @@ title server
 REM use -ORBInitRef with IIOP
 MessengerServer -ORBInitRef NameService=iiop://localhost:2809/NameService
 
-
-
 REM start the client
 cd/d %EXAMPLES%\NamingService\corbaname_Messenger\Debug
 title client
@@ -56,8 +53,6 @@ MessengerClient corbaname::localhost:2809#example/Messenger
 
 REM default protocol (iiop) and default port (2809)
 MessengerClient corbaname::localhost#example/Messenger
-
-
 
 REM use RIR
 MessengerClient -ORBInitRef NameService=iiop://localhost:2809/NameService corbaname:rir:#example/Messenger

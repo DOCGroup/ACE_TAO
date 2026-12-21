@@ -1,7 +1,5 @@
 /**
 
-
-
 @page Large Object Reference Sequence Test README File
       This test is for testing large Sequences of Object
       references. The test was donated by Petr Tuma
@@ -19,6 +17,5 @@ $ ./client -k file://file.ior
 $ ./run_test.pl
 
   the script returns 0 if the test was successful.
-
 
 */

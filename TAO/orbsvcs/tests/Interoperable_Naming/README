@@ -1,5 +1,3 @@
-
-
 This application tests the implementation of the CosNaming::NamingContextExt
 interface.
 
@@ -33,7 +31,3 @@ Expected Output:
 	If the -o option is specified, prints out the outputs of the
 to_string (), to_name () and to_url () functions. If no option is specified,
 completes with no output.
-
-
-
-

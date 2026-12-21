@@ -1,8 +1,6 @@
-
-
 This directory contains the ACE network service implementations and
 sample driver programs for dynamically configuring them into client
-and server processes.  The subdirectories include the following:
+and server processes. The subdirectories include the following:
 
   . lib -- contains implementations of the ACE network services.
     These services include a logging service, a name service,

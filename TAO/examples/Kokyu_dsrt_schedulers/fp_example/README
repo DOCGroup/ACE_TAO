@@ -1,5 +1,3 @@
-
-
 This example illustrates the working of a Kokyu
 based DSRT scheduler. There are 2 threads waiting
 for requests on the server side. Two threads are

@@ -2,12 +2,10 @@ This note documents results of my attempts to very carefully examine
 behaviour of Timeouts in TAO on real-time OS (such as Linux with RT
 patches) and to obtain a precise understand of behavior of timeouts.
 
-
-I would like to document expected  behavior precisely for each types of
+I would like to document expected behavior precisely for each types of
 timeouts.
 
 I tested with min_timeout = 20msec  and max_timout = 40 msec.  This gives:
-
 
       TimeBase::TimeT mid_value =
         // convert from msec to "TimeT" (0.1 usec units)
