@@ -2,19 +2,22 @@
 #include "ace/SString.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+#include "ace/OS_NS_stdio.h"
+#include "ace/Time_Value.h"
 #include "testC.h"
 
 struct Client_Options
 {
   ACE_TCHAR const *primary_ior {ACE_TEXT ("file://test.ior")};
   ACE_TCHAR const *secondary_ior {ACE_TEXT ("file://amba.ior")};
+  ACE_TCHAR const *ready_file {};
+  bool shutdown {};
 };
-
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:m:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:m:r:x"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -28,12 +31,21 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
         options.secondary_ior = get_opts.opt_arg ();
         break;
 
+      case 'r':
+        options.ready_file = get_opts.opt_arg ();
+        break;
+
+      case 'x':
+        options.shutdown = true;
+        break;
+
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-k <ior> "
                            "-m <secondary ior> "
+                           "[-r <ready file>] [-x] "
                            "\n",
                            argv[0]),
                           -1);
@@ -44,6 +56,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 
 void
 run_test (Simple_Server_ptr server);
+
+int
+run_automated_test (Simple_Server_ptr server, Simple_Server_ptr primary, ACE_TCHAR const *ready_file);
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -90,7 +105,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      run_test (server.in ());
+      if (options.ready_file)
+        {
+          Simple_Server_var const primary = Simple_Server::_narrow (object_primary.in ());
+          if (CORBA::is_nil (primary.in ())
+              || run_automated_test (server.in (), primary.in (), options.ready_file) != 0)
+            {
+              return 1;
+            }
+        }
+      else
+        {
+          run_test (server.in ());
+        }
+
+      if (options.shutdown)
+        {
+          server->shutdown ();
+        }
+
+      orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
     {
@@ -141,4 +175,71 @@ void run_test (Simple_Server_ptr server)
           throw;
         }
     }
+}
+
+int
+run_automated_test (Simple_Server_ptr server, Simple_Server_ptr primary, ACE_TCHAR const *ready_file)
+{
+  // Prime the primary separately and verify that the merged reference uses it.
+  if (primary->remote_call () != 1 || server->remote_call () != 2)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "The merged reference did not use the primary server\n"), 1);
+    }
+
+  FILE *file = ACE_OS::fopen (ready_file, ACE_TEXT ("w"));
+  if (!file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot create ready file %s\n", ready_file), 1);
+    }
+
+  int const written = ACE_OS::fprintf (file, "ready\n");
+  int const closed = ACE_OS::fclose (file);
+  if (written < 0 || closed != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot write ready file %s\n", ready_file), 1);
+    }
+
+  // The driver removes the marker after stopping the primary.
+  for (int attempt {}; attempt < 600 && ACE_OS::access (ready_file, F_OK) == 0; ++attempt)
+    {
+      ACE_OS::sleep (ACE_Time_Value (0, 100000));
+    }
+  if (ACE_OS::access (ready_file, F_OK) == 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Timed out waiting for the primary server to stop\n"), 1);
+    }
+
+  // A retry can be needed to discard the cached connection to the dead primary.
+  // The secondary starts its counter at one, independent of the primary.
+  bool failed_over {};
+  for (int attempt {}; attempt < 10; ++attempt)
+    {
+      try
+        {
+          if (server->remote_call () != 1)
+            {
+              ACE_ERROR_RETURN ((LM_ERROR, "The merged reference did not fail over to the secondary server\n"), 1);
+            }
+          failed_over = true;
+          break;
+        }
+      catch (CORBA::TRANSIENT const &ex)
+        {
+          if (ex.completed () != CORBA::COMPLETED_NO)
+            {
+              throw;
+            }
+        }
+      catch (CORBA::COMM_FAILURE const &)
+        {
+          // A call on the dead primary's cached connection may report COMPLETED_MAYBE.
+        }
+      ACE_OS::sleep (ACE_Time_Value (0, 100000));
+    }
+
+  if (!failed_over || server->remote_call () != 2)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "No successful failover after primary server shutdown\n"), 1);
+    }
+  return 0;
 }

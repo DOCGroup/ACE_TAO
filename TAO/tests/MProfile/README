@@ -3,7 +3,11 @@
 This program tests fundamentals of TAO's ORB fault tolerance by
 merging multiple profiles in a single object reference.
 
-Run the application as follows.
+Run run_test.pl to exercise primary-server failure and automatic failover.
+The driver stops the primary after the client verifies its connection, then
+checks that the client reaches the secondary and shuts it down with -x.
+
+For manual testing, run the application as follows.
 
 $ server -o (file_name1) -ORBEndpoint iiop://localhost:10007
 $ server -o (file_name2) -ORBEndpoint iiop://localhost:10008
