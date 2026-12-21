@@ -35,7 +35,7 @@ AMI_Buffering::receive_data (Test::Payload const &the_payload)
     }
   catch (CORBA::Exception const &)
     {
-      ACE_DEBUG ((LM_DEBUG,"(%P|%t) DEBUG: AMI_Buffering::receive_data"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) DEBUG: AMI_Buffering::receive_data"));
     }
 
   this->try_shutdown ();

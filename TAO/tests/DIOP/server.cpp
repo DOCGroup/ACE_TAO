@@ -77,7 +77,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[1] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-
       PortableServer::POA_var const persistent_poa = root_poa->create_POA ("persistent", poa_manager.in (), policies);
 
       policies[0]->destroy ();
@@ -97,7 +96,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                                &udp_i);
 
       CORBA::Object_var const obj = persistent_poa->id_to_reference (id.in ());
-
 
       UDP_var const udp_var = UDP::_narrow (obj.in ());
 

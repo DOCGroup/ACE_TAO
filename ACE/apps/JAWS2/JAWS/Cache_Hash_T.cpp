@@ -91,9 +91,6 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::~JAWS_Cache_Hash ()
                                      JAWS_Cache_Object *,
                                      EQ_FUNC);
 
-
-
-
               this->hashtable_[i] = nullptr;
             }
         }

@@ -483,7 +483,6 @@ module SecurityLevel3 {
          * that appear in the X.509 alternate name fields.
          */
         public PrincipalNameList  alternate_names;
-
     };
 
     /**
@@ -516,7 +515,6 @@ module SecurityLevel3 {
          * represents the principal B.
          */
        public Principal  speaks_for;
-
     };
 
     /**
@@ -548,7 +546,6 @@ module SecurityLevel3 {
          * represents the principal B.
          */
         public Principal        quotes_for;
-
     };
 
     //
@@ -1178,7 +1175,6 @@ module SecurityLevel3 {
          * credentials expire.
          */
         readonly attribute TimeBase::UtcT                  expiry_time;
-
     };
 
     /**
@@ -1875,7 +1871,6 @@ module SecurityLevel3 {
         void release_own_credentials (
             in CredentialsId  credentials_id
         );
-
     };
 
     // Security Service ORB Objects
@@ -2021,6 +2016,5 @@ module SecurityLevel3 {
          */
         readonly attribute boolean request_is_local;
     };
-
 };
 #endif

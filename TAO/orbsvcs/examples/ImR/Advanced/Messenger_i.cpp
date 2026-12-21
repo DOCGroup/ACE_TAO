@@ -9,7 +9,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb, long instance)
 {
 }
 
-bool Messenger_i::acknowledgeHit()
+bool Messenger_i::acknowledgeHit ()
 {
   bool const isHit = isHit_;
   isHit_ = false;

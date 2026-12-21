@@ -230,7 +230,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      TAO_Root_POA * const tao_poa = dynamic_cast <TAO_Root_POA*> (root_poa.in ());
+      TAO_Root_POA * const tao_poa = dynamic_cast<TAO_Root_POA *> (root_poa.in ());
 
       while (!done)
         {

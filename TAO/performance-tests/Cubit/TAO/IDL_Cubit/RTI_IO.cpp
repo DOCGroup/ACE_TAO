@@ -50,5 +50,4 @@ print_RtiPacket (Cubit::RtiPacket const &arg)
           ACE_DEBUG ((LM_DEBUG, "\t\thandle: %d\n", hvp.handle));
         }
     }
-
 }

@@ -30,7 +30,7 @@ FTP_Client_Callback::handle_timeout (void *)
   try
     {
       ACE_Message_Block mb (BUFSIZ);
-      ACE_DEBUG ((LM_DEBUG,"FTP_Client_Callback::handle_timeout\n"));
+      ACE_DEBUG ((LM_DEBUG, "FTP_Client_Callback::handle_timeout\n"));
       char *buf = mb.rd_ptr ();
       int n = ACE_OS::fread(buf,1,mb.size (),CLIENT::instance ()->file ());
       if (n < 0)
@@ -46,7 +46,7 @@ FTP_Client_Callback::handle_timeout (void *)
               this->count_++;
               if (this->count_ == 2)
                 {
-                  ACE_DEBUG ((LM_DEBUG,"handle_timeout:End of file\n"));
+                  ACE_DEBUG ((LM_DEBUG, "handle_timeout:End of file\n"));
                   AVStreams::flowSpec stop_spec (1);
                   CLIENT::instance ()->streamctrl ()->stop (stop_spec);
                   //CLIENT::instance ()->streamctrl ()->destroy (stop_spec);
@@ -60,7 +60,7 @@ FTP_Client_Callback::handle_timeout (void *)
             }
           else
           {
-            ACE_ERROR_RETURN ((LM_ERROR,"FTP_Client_Flow_Handler::fread error\n"),-1);
+            ACE_ERROR_RETURN ((LM_ERROR, "FTP_Client_Flow_Handler::fread error\n"), -1);
           }
         }
       mb.wr_ptr (n);
@@ -69,7 +69,7 @@ FTP_Client_Callback::handle_timeout (void *)
       {
         ACE_ERROR_RETURN ((LM_ERROR,"send failed:%p","FTP_Client_Flow_Handler::send\n"),-1);
       }
-      ACE_DEBUG ((LM_DEBUG,"handle_timeout::buffer sent successfully\n"));
+      ACE_DEBUG ((LM_DEBUG, "handle_timeout::buffer sent successfully\n"));
     }
   catch (CORBA::Exception const &ex)
     {
@@ -136,7 +136,7 @@ Client::parse_args (int argc,
           this->use_sfp_ = 1;
           break;
         default:
-          ACE_DEBUG ((LM_DEBUG,"Unknown option\n"));
+          ACE_DEBUG ((LM_DEBUG, "Unknown option\n"));
           return -1;
         }
     }
@@ -241,7 +241,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var s1 = sep_a_->add_fep( fep_a_obj_.in());
 
-      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Added flowendpoint named: %C\n", s1.in() ));
+      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Added flowendpoint named: %C\n", s1.in ()));
 
       this->fp_ = ACE_OS::fopen (this->filename_,"r");
 
@@ -306,7 +306,7 @@ Client::run ()
       elapsed.dump ();
       if (result == 0)
       {
-        ACE_ERROR_RETURN ((LM_ERROR,"streamctrl::bind failed\n"),-1);
+        ACE_ERROR_RETURN ((LM_ERROR, "streamctrl::bind failed\n"), -1);
       }
 
       AVStreams::flowSpec start_spec (1);
@@ -344,7 +344,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       result = CLIENT::instance ()->init (argc, argv);
       if (result < 0)
       {
-        ACE_ERROR_RETURN ((LM_ERROR,"client::init failed\n"),1);
+        ACE_ERROR_RETURN ((LM_ERROR, "client::init failed\n"), 1);
       }
       result = CLIENT::instance ()->run ();
 
@@ -354,7 +354,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (result < 0)
       {
-        ACE_ERROR_RETURN ((LM_ERROR,"client::run failed\n"),1);
+        ACE_ERROR_RETURN ((LM_ERROR, "client::run failed\n"), 1);
       }
     }
   catch (const CORBA::Exception& ex)

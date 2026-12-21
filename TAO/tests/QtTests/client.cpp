@@ -128,7 +128,6 @@ Client::create_widgets (/**/)
                     SLOT (remote_call (int)));
 
   this->mainwindow_.setLayout(&box_);
-
 }
 
 void

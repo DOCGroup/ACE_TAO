@@ -133,7 +133,7 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
 
       this->servant_.orb (this->orb_.in ());
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Server_Module::init"));
       return -1;
@@ -155,8 +155,7 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
 int
 Test_Server_Module::fini ()
 {
-  ACE_DEBUG ((LM_INFO,
-              "Server is being finalized.\n"));
+  ACE_DEBUG ((LM_INFO, "Server is being finalized.\n"));
 
   // Pre-Test_Server_Module termination steps.
   // Explicitly clean up singletons created by TAO before
@@ -197,7 +196,7 @@ Test_Server_Module::svc ()
           this->orb_->destroy ();
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Server_Module::svc"));
       return -1;

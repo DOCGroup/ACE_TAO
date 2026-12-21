@@ -161,7 +161,7 @@ get_values (char const *test_type,
     {
       // sscanf with "%ul" doesn't seem to work properly on HP-UX.  So,
       // we will use strtoul instead.
-      char* endptr {};
+      char *endptr {};
       values[i] = ACE_OS::strtoul (working_string, &endptr, 10);
 
       if (endptr != working_string && endptr != 0 && *endptr != '\0')

@@ -240,7 +240,7 @@ TAO_RTScheduler_Current::implementation ()
 {
   TAO_TSS_Resources * const tss = TAO_TSS_Resources::instance ();
 
-  TAO_RTScheduler_Current_i* const impl = static_cast<TAO_RTScheduler_Current_i *> (tss->rtscheduler_current_impl_);
+  TAO_RTScheduler_Current_i * const impl = static_cast<TAO_RTScheduler_Current_i *> (tss->rtscheduler_current_impl_);
   return impl;
 }
 
@@ -698,7 +698,7 @@ TAO_RTScheduler_Current_i::delete_all_currents ()
 
   while (current != nullptr)
     {
-      TAO_RTScheduler_Current_i* const prev_current = current->previous_current_;
+      TAO_RTScheduler_Current_i * const prev_current = current->previous_current_;
       current->cleanup_current ();
       current = prev_current;
     }

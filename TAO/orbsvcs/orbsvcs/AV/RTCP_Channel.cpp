@@ -120,7 +120,7 @@ RTCP_Channel_In::updateStatistics(RTCP_SR_Packet *sr)
   // calculate the last SR time in 1/65536 sec.
   ACE_Time_Value const now = ACE_OS::gettimeofday ();
   this->last_sr_time_ = static_cast<ACE_UINT32> (now.sec () * 65536 +
-                         now.usec () * 0.065536);
+                                                 now.usec () * 0.065536);
 
   this->ntp_ts_msw_ = sr->ntp_ts_msw ();
   this->ntp_ts_lsw_ = sr->ntp_ts_lsw ();
@@ -224,8 +224,7 @@ RTCP_Channel_In::recv_rtp_packet(ACE_Message_Block *mb,
 {
   if (*peer_address != *this->peer_address_)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "RTCP_Channel_In::recv_rtp_packet - possible loop/collision detected"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "RTCP_Channel_In::recv_rtp_packet - possible loop/collision detected"));
     }
 
   RTP_Packet data_packet(mb->rd_ptr (), static_cast<int> (mb->length ()));
@@ -233,12 +232,11 @@ RTCP_Channel_In::recv_rtp_packet(ACE_Message_Block *mb,
   // make sure the packet is valid
   if (data_packet.is_valid ())
     {
-      this->updateStatistics(std::addressof (data_packet));
+      this->updateStatistics (std::addressof (data_packet));
     }
   else
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "RTCP_Channel_In::recvDataPacket - invalid RTP packet\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "RTCP_Channel_In::recvDataPacket - invalid RTP packet\n"));
     }
 }
 
@@ -298,7 +296,6 @@ RTCP_Channel_In::getRRBlock()
     {
       local_block_ptr->fraction_ = (lost_interval << 8) / expected_interval;
     }
-
 
   local_block_ptr->last_seq_ = extended_max;
 

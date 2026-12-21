@@ -82,7 +82,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
     // startup the consumers
     char name[64] = "";
     ACE_OS::sprintf (name, "consumer%u", i);
-    ACE_NEW_THROW_EX (consumers[ i ],
+    ACE_NEW_THROW_EX (consumers[i],
       Notify_Structured_Push_Consumer (
       name,
       expected,

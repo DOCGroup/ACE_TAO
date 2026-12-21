@@ -187,9 +187,7 @@ module CosLoadBalancing
     ///  location.
     void remove_load_monitor (in PortableGroup::Location the_location)
       raises (LocationNotFound);
-
   };
-
 };
 
 #endif  /* COSLOADBALANCING_IDL */

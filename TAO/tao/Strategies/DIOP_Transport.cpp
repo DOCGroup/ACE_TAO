@@ -151,7 +151,6 @@ TAO_DIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   // Align the message block
   ACE_CDR::mb_align (std::addressof (message_block));
 
-
   // Read the message into the  message block that we have created on
   // the stack.
   ssize_t const n = this->recv (message_block.rd_ptr (), message_block.space (), max_wait_time);
@@ -270,10 +269,10 @@ TAO_DIOP_Transport::send_message (TAO_OutputCDR &stream,
       if (TAO_debug_level)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - DIOP_Transport::send_message, ")
-                      ACE_TEXT ("closing transport %B after fault %p\n"),
-                      this->id (),
-                      ACE_TEXT ("send_message ()\n")));
+                    ACE_TEXT ("TAO (%P|%t) - DIOP_Transport::send_message, ")
+                    ACE_TEXT ("closing transport %B after fault %p\n"),
+                    this->id (),
+                    ACE_TEXT ("send_message ()\n")));
         }
 
       return -1;

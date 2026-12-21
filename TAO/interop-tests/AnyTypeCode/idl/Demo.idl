@@ -53,5 +53,4 @@ module Demo
 
     oneway void shutdown ();
   };
-
 };

@@ -55,7 +55,6 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
                     "Expected request service context to be: %C\n",
                     request_msg));
     }
-
 }
 
 void

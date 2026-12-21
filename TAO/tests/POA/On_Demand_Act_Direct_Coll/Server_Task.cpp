@@ -79,7 +79,7 @@ Server_Task::svc ()
         policies[3] =
           root_poa->create_servant_retention_policy (PortableServer::RETAIN);
 
-       ACE_CString const name = "firstPOA";
+        ACE_CString const name = "firstPOA";
 
         // Create firstPOA as the child of RootPOA with the above policies.
         // firstPOA will use SERVANT_ACTIVATOR because of RETAIN policy.

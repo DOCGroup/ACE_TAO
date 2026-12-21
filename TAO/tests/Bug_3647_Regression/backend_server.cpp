@@ -43,7 +43,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -62,9 +62,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       using namespace Bug_3647_Regression;
-      PortableServer::ServantBase_var const impl(new Backend_Impl(orb.in(), verbose));
+      PortableServer::ServantBase_var const impl (new Backend_Impl (orb.in (), verbose));
 
-      PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

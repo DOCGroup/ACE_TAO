@@ -19,8 +19,6 @@ Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
   this->client_.consumer_start (this);
 }
 
-
-
 void
 Notify_Sequence_Push_Consumer::_connect (
                 CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
@@ -37,11 +35,11 @@ Notify_Sequence_Push_Consumer::_connect (
     CosNotifyChannelAdmin::SequenceProxyPushSupplier::_narrow (
       proxysupplier.in ());
 
-  CosNotification::QoSProperties properties(3);
-  properties.length(3);
-  properties[0].name = CORBA::string_dup(CosNotification::MaximumBatchSize);
+  CosNotification::QoSProperties properties (3);
+  properties.length (3);
+  properties[0].name = CORBA::string_dup (CosNotification::MaximumBatchSize);
   properties[0].value <<= static_cast<CORBA::Long> (5);
-  properties[1].name = CORBA::string_dup(CosNotification::PacingInterval);
+  properties[1].name = CORBA::string_dup (CosNotification::PacingInterval);
   properties[1].value <<= static_cast<TimeBase::TimeT> (2) * 1000 * 10000;
 
   proxy_->set_qos(properties);

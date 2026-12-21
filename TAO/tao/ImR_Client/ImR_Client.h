@@ -59,7 +59,6 @@ namespace TAO
       CORBA::Object_ptr imr_key_to_object (TAO_Root_POA *poa,
                                             TAO::ObjectKey const &key,
                                             char const *type_id) const override;
-
     private:
       /// Implementation Repository Server Object
       ServerObject_i *server_object_ {};

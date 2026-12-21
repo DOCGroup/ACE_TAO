@@ -5,7 +5,7 @@
 
 #include <sstream>
 
-char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue * b)
+char * Messenger_i::receive_boxedvalue (::demo::value::idl::boxedValue *b)
 {
   std::ostringstream os;
   if (b == nullptr)
@@ -117,7 +117,7 @@ Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const &v)
   for (CORBA::ULong i = 0; i < len; ++i)
   {
     os << v[i]->name();
-    char const* str {};
+    char const *str {};
     v[i]->value () >>= str;
     os << " - " << str << std::endl;
   }

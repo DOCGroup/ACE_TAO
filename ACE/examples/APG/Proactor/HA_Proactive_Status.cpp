@@ -122,7 +122,7 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Listing 5 code/ch08
-  ACE_INET_Addr const listen_addr {};     // Set up with listen port
+  ACE_INET_Addr const listen_addr {}; // Set up with listen port
   HA_Proactive_Acceptor aio_acceptor {};
   if (0 != aio_acceptor.open (listen_addr,
                               0,     // bytes_to_read
@@ -137,7 +137,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
 #if 0
   // Listing 6 code/ch08
-  ACE_INET_Addr peer_addr {};    // Set up peer addr
+  ACE_INET_Addr peer_addr {}; // Set up peer addr
   ACE_Asynch_Connector<HA_Proactive_Service> aio_connect {};
   aio_connect.connect (peer_addr);
   // Listing 6

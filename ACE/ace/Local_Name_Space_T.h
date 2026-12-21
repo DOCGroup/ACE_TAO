@@ -234,7 +234,7 @@ private:
   ALLOCATOR *allocator_;
 
   /// Pointer to the allocated map manager.
-  ACE_Name_Space_Map <ALLOCATOR> *name_space_map_ {};
+  ACE_Name_Space_Map<ALLOCATOR> *name_space_map_ {};
 
   /// Scope of this naming context (e.g., PROC_LOCAL, NODE_LOCAL, or
   /// NET_LOCAL).

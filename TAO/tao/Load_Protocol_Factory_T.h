@@ -45,9 +45,9 @@ namespace TAO
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_WARNING,
-                          ACE_TEXT("(%P|%t) WARNING - No <%C> found in Service")
-                          ACE_TEXT(" Repository. Using default instance.\n"),
-                          name));
+                             ACE_TEXT("(%P|%t) WARNING - No <%C> found in Service")
+                             ACE_TEXT(" Repository. Using default instance.\n"),
+                             name));
             }
 
           ACE_NEW_RETURN (protocol_factory,

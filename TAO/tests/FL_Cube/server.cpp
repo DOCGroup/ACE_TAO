@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      char *targv[] = { ACE_TEXT_ALWAYS_CHAR (argv[0]) };
+      char *targv[] = { ACE_TEXT_ALWAYS_CHAR (argv [0]) };
       window.show (1, targv);
 
       sw.show ();

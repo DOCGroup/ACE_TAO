@@ -242,7 +242,6 @@ TAO_Stub::base_profiles (TAO_MProfile const &mprofiles)
   this->base_profiles_.set (mprofiles);
   this->reset_base ();
   return this->profile_in_use_;
-
 }
 
 ACE_INLINE CORBA::Boolean

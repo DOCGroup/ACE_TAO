@@ -3,7 +3,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
 ACE_INLINE
-Incoming_Message_Stack::Incoming_Message_Stack() = default;
+Incoming_Message_Stack::Incoming_Message_Stack () = default;
 
 ACE_INLINE
 Incoming_Message_Stack::~Incoming_Message_Stack ()
@@ -51,6 +51,5 @@ Incoming_Message_Stack::top (TAO_Queued_Data *&data) const
 
   return 0;
 }
-
 } /* namespace TAO */
 TAO_END_VERSIONED_NAMESPACE_DECL

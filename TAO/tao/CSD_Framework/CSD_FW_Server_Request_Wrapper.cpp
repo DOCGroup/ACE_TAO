@@ -114,8 +114,8 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
       // we should still be able to catch it.  If we don't have native
       // exceptions it couldn't have been raised in the first place!
       CORBA::UNKNOWN const exception (CORBA::SystemException::_tao_minor_code
-                                 (TAO_UNHANDLED_SERVER_CXX_EXCEPTION, 0),
-                                  CORBA::COMPLETED_MAYBE);
+                                        (TAO_UNHANDLED_SERVER_CXX_EXCEPTION, 0),
+                                       CORBA::COMPLETED_MAYBE);
 
       if (this->request_->collocated())
         {
@@ -145,7 +145,6 @@ TAO::CSD::FW_Server_Request_Wrapper::dispatch (
             "FW_Server_Request_Wrapper::dispatch ()");
         }
      }
-
 }
 
 TAO_ServerRequest*
@@ -294,7 +293,7 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_InputCDR*& from)
 {
   TAO_InputCDR *clone_ptr {};
   ACE_NEW_RETURN (clone_ptr,
-                  TAO_InputCDR(*from),
+                  TAO_InputCDR (*from),
                   nullptr);
   return clone_ptr;
 }

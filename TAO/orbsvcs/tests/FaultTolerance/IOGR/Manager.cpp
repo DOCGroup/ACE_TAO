@@ -163,12 +163,10 @@ Manager::set_properties ()
   ft_tag_component.group_domain_id = id;
 
   // Object group id
-  ft_tag_component.object_group_id =
-    static_cast<CORBA::ULongLong> (10);
+  ft_tag_component.object_group_id = static_cast<CORBA::ULongLong> (10);
 
   // Version
-  ft_tag_component.object_group_ref_version =
-    static_cast<CORBA::ULong> (5);
+  ft_tag_component.object_group_ref_version = static_cast<CORBA::ULong> (5);
 
   // Construct the IOGR Property class
   TAO_FT_IOGR_Property iogr_prop (ft_tag_component);

@@ -189,8 +189,8 @@ Task::svc ()
       // Get the initial priority of the current thread.
       // Note that it is an error to access the priority via the current in a thread that it
       // where it hasn't been set following the fix for tao681.
-      CORBA::Short const initial_thread_priority
-        = get_implicit_thread_CORBA_priority (this->orb_.in ());
+      CORBA::Short const initial_thread_priority =
+        get_implicit_thread_CORBA_priority (this->orb_.in ());
       current->the_priority (initial_thread_priority);
 
       // Run ORB Event loop.

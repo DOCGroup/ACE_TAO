@@ -703,7 +703,6 @@ namespace ACE
             << (port % 256);  // port lo
         return (this->process_command (Request::FTP_PORT, arg.str ()) == Response::COMPLETED_OK);
       }
-
   }
 }
 

@@ -84,7 +84,6 @@ namespace TAO
   };
 
   #endif /* TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1 */
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

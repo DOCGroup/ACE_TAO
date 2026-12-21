@@ -3,7 +3,6 @@
 #include "Group.hpp"
 #include <cstring>
 #include <memory>
-
 #include <typeinfo>
 
 // OS primitives
@@ -217,7 +216,6 @@ namespace ACE_TMCast
 
                 api ();
               }
-
             } while (!in_link_data_.empty() ||
                      sync_schedule < ACE_OS::gettimeofday ());
 

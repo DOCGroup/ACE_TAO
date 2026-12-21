@@ -51,7 +51,7 @@ char * name () override;
 private:
 CORBA::ORB_var orb_;
 
-CORBA:: Long client_id_ {};
+CORBA::Long client_id_ {};
 };
 
 #endif  /* TAO249_SERVER_REQUEST_INTERCEPTOR_H */

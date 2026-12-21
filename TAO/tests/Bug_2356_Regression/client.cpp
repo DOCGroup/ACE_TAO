@@ -68,7 +68,7 @@ public:
         {
           excep_holder->raise_exception ();
         }
-      catch (A::DidTheRightThing const& ex)
+      catch (A::DidTheRightThing const &ex)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "... exception received successfully: <%d>\n",
@@ -92,7 +92,7 @@ public:
               result = 1;
             }
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("ERROR");
           ACE_ERROR ((LM_ERROR,
@@ -103,7 +103,7 @@ public:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -169,7 +169,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

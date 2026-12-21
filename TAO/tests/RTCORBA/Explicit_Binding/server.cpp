@@ -100,7 +100,6 @@ create_object (PortableServer::POA_ptr poa,
   // Register with poa.
   PortableServer::ObjectId_var const id = poa->activate_object (server_impl);
 
-
   CORBA::Object_var const server = poa->id_to_reference (id.in ());
 
   // Print out the IOR.

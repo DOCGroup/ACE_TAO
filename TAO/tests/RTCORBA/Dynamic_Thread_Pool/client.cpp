@@ -85,12 +85,9 @@ Task::svc ()
         this->orb_->string_to_object (this->options_.ior);
 
       test_var const test = test::_narrow (object.in ());
-
       pid_t const pid = ACE_OS::getpid ();
 
-      object =
-        this->orb_->resolve_initial_references ("RTCurrent");
-
+      object = this->orb_->resolve_initial_references ("RTCurrent");
       RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       // We need to set the client thread CORBA priority
@@ -177,7 +174,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var const object = orb->string_to_object (options.ior);
 
           test_var const test = test::_narrow (object.in ());
-
           test->shutdown ();
         }
       else

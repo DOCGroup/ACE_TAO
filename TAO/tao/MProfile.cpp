@@ -191,9 +191,9 @@ TAO_MProfile::add_profile (TAO_Profile *pfile)
   if (pfile && pfile->_incr_refcnt () == 0)
     {
       TAOLIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) Unable to increment reference ")
-                         ACE_TEXT ("count in add_profile!\n")),
-                        -1);
+                            ACE_TEXT ("(%P|%t) Unable to increment reference ")
+                            ACE_TEXT ("count in add_profile!\n")),
+                           -1);
     }
 
   return last_ - 1;

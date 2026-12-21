@@ -160,9 +160,9 @@ ACE_Remote_Name_Space::list_names (ACE_WSTRING_SET &set,
       if (this->ns_proxy_.recv_reply (reply) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("ACE_Remote_Name_Space::list_names")),
-                             -1);
+                               ACE_TEXT ("%p\n"),
+                               ACE_TEXT ("ACE_Remote_Name_Space::list_names")),
+                              -1);
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
@@ -196,9 +196,9 @@ ACE_Remote_Name_Space::list_values (ACE_WSTRING_SET &set,
       if (this->ns_proxy_.recv_reply (reply) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("ACE_Remote_Name_Space::list_values")),
-                             -1);
+                               ACE_TEXT ("%p\n"),
+                               ACE_TEXT ("ACE_Remote_Name_Space::list_values")),
+                              -1);
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
@@ -234,9 +234,9 @@ ACE_Remote_Name_Space::list_types (ACE_WSTRING_SET &set,
       if (this->ns_proxy_.recv_reply (reply) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("ACE_Remote_Name_Space::list_values")),
-                             -1);
+                               ACE_TEXT ("%p\n"),
+                               ACE_TEXT ("ACE_Remote_Name_Space::list_values")),
+                              -1);
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
@@ -272,9 +272,9 @@ ACE_Remote_Name_Space::list_name_entries (ACE_BINDING_SET &set,
       if (this->ns_proxy_.recv_reply (reply) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("ACE_Remote_Name_Space::list_names")),
-                             -1);
+                               ACE_TEXT ("%p\n"),
+                               ACE_TEXT ("ACE_Remote_Name_Space::list_names")),
+                              -1);
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
@@ -314,9 +314,9 @@ ACE_Remote_Name_Space::list_value_entries (ACE_BINDING_SET &set,
       if (this->ns_proxy_.recv_reply (reply) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("ACE_Remote_Name_Space::list_values")),
-                             -1);
+                               ACE_TEXT ("%p\n"),
+                               ACE_TEXT ("ACE_Remote_Name_Space::list_values")),
+                              -1);
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
@@ -356,9 +356,9 @@ ACE_Remote_Name_Space::list_type_entries (ACE_BINDING_SET &set,
       if (this->ns_proxy_.recv_reply (reply) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("ACE_Remote_Name_Space::list_values")),
-                            -1);
+                               ACE_TEXT ("%p\n"),
+                               ACE_TEXT ("ACE_Remote_Name_Space::list_values")),
+                              -1);
         }
       if (reply.msg_type () != ACE_Name_Request::MAX_ENUM)
         {
@@ -367,7 +367,7 @@ ACE_Remote_Name_Space::list_type_entries (ACE_BINDING_SET &set,
           ACE_Name_Binding const entry (name, value, reply.type ());
           if (set.insert (entry) == -1)
           {
-              return -1;
+            return -1;
           }
         }
     }

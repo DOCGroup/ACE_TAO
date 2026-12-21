@@ -902,7 +902,6 @@ int test_boxed_struct_invocations (Test * test_object)
 
       VBvariable_struct1 *p6 {};
 
-
       OBV_VERITY (p4->l() == 29);
       OBV_VERITY (std::strcmp(p4->str(), "variable1") == 0);
 
@@ -1190,7 +1189,6 @@ int test_boxed_union()
                   VBfixed_union1 (),
                   1);
   VBfixed_union1_var valuebox1(ptemp);
-
 
   Fixed_Union1 *ptemp2 {};
   ACE_NEW_RETURN (ptemp2,
@@ -1483,7 +1481,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       test_object->shutdown ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - test finished\n"));
 
       orb->destroy ();

@@ -16,7 +16,6 @@ Foo_Statistics::Foo_Statistics()
 
 Foo_Statistics::~Foo_Statistics () = default;
 
-
 void
 Foo_Statistics::init (unsigned num_clients, unsigned num_loops)
 {

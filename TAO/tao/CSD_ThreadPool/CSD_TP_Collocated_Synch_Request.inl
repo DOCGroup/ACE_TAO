@@ -43,7 +43,6 @@ TAO::CSD::TP_Collocated_Synch_Request::wait()
     }
 
   return dispatched;
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

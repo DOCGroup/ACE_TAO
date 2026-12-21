@@ -11,7 +11,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
-
   while ((c = get_opts ()) != -1)
     switch (c)
       {
@@ -24,7 +23,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "Usage:  %s "
                            "-o <iorfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -68,7 +67,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       SecurityLevel3::SecurityCurrent_var security_current =
         SecurityLevel3::SecurityCurrent::_narrow (obj.in ());
-
       if (CORBA::is_nil (security_current.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -78,11 +76,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Foo_i *server_impl {};
-
       ACE_NEW_RETURN (server_impl,
                       Foo_i (orb.in (), security_current.in ()),
                       -1);
-
       PortableServer::ServantBase_var owner_transfer (server_impl);
 
       Foo::Bar_var server =
@@ -128,7 +124,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "Event loop finished.\n"));
 
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

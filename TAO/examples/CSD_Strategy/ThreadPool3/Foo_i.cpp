@@ -1,13 +1,11 @@
 #include "Foo_i.h"
 #include "OrbShutdownTask.h"
 
-
 Foo_i::Foo_i (unsigned num_clients)
   : value_(0),
     num_clients_(num_clients)
 {
 }
-
 
 void
 Foo_i::op1 ()
@@ -45,7 +43,7 @@ Foo_i::done ()
 
   if (num_left == 0)
     {
-      if (TheOrbShutdownTask::instance()->open(nullptr) != 0)
+      if (TheOrbShutdownTask::instance ()->open (nullptr) != 0)
         {
           ACE_ERROR((LM_ERROR, "(%P|%t)Foo_i::done: "
             "failed to create orb shutdown thread.\n"));

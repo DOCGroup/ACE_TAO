@@ -173,7 +173,6 @@ AST_ValueType::in_recursion (std::vector<AST_Type *> &list)
           idl_global->recursive_type_seen_ = true;
           return true;
         }
-
     } // end of for loop
 
   // Not in recursion.

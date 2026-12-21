@@ -115,7 +115,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     sig_var sig = sig::_narrow (object.in ());
 
-    ACE_ASSERT (! CORBA::is_nil (sig.in ()));
+    ACE_ASSERT (!CORBA::is_nil (sig.in ()));
 
     CosNotifyChannelAdmin::ConsumerAdmin_var admin =
       create_consumeradmin (ec.in ());
@@ -128,7 +128,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotifyFilter::Filter_var filter =
         ffact->create_filter ("TCL");
 
-      ACE_ASSERT (! CORBA::is_nil(filter.in()));
+      ACE_ASSERT (!CORBA::is_nil (filter.in ()));
 
       CosNotifyFilter::ConstraintExpSeq constraint_list (1);
       constraint_list.length (1);

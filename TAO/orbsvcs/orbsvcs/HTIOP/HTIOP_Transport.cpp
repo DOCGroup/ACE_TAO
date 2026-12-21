@@ -88,7 +88,6 @@ TAO::HTIOP::Transport::recv (char *buf,
         return 0;
       }
 
-
       return -1;
     }
 

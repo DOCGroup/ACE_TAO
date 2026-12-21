@@ -4,7 +4,6 @@
 #include "b1.idl"
 
 module wtk_B {
-
 };
 
 #endif

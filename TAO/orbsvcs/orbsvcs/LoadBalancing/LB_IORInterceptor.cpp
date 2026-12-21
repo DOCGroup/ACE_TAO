@@ -124,7 +124,6 @@ TAO_LB_IORInterceptor::register_load_alert ()
 
         this->la_ref_ = la;
       }
-
     }
   catch (CORBA::Exception const& ex)
     {

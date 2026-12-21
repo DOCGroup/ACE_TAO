@@ -296,7 +296,6 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
           ACE_Time_Value t_sleep (0, sleep_time);
           ACE_OS::sleep (t_sleep);
         } /* period != 0 */
-
     } /* for */
 
   stats_.end_time (ACE_OS::gethrtime ());

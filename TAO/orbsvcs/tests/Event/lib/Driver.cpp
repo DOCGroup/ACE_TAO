@@ -893,7 +893,6 @@ EC_Driver::parse_args (int &argc, ACE_TCHAR *argv [])
         {
           arg_shifter.ignore_arg ();
         }
-
     }
   return 0;
 }

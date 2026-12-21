@@ -21,7 +21,7 @@ int StackExample::run ()
   ACE_TRACE ("StackExample::run");
 
   ACE_Allocator *allocator = nullptr;
-  size_t const block_size = sizeof(ACE_Node<DataElement>);
+  size_t const block_size = sizeof (ACE_Node<DataElement>);
   ACE_NEW_RETURN
     (allocator,
      ACE_Dynamic_Cached_Allocator<ACE_Null_Mutex>

@@ -135,9 +135,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   ACE_UNUSED_ARG (safe_servant);
 
   PortableServer::ObjectId_var const id = poa->activate_object (servant);
-
   CORBA::Object_var const object = poa->id_to_reference (id.in ());
-
   test_var const test = test::_narrow (object.in ());
 
   int result =
@@ -203,9 +201,7 @@ Task::svc ()
                       root_poa.in (),
                       this->options_.nap_time);
       PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
-
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
-
       test_var const test = test::_narrow (object_act.in ());
 
       int result =
@@ -239,7 +235,6 @@ Task::svc ()
       CORBA::Boolean allow_borrowing = false;
       RTCORBA::ThreadpoolLanes lanes (1);
       lanes.length (1);
-
       lanes[0].lane_priority = default_thread_priority;
       lanes[0].static_threads = this->options_.static_threads;
       lanes[0].dynamic_threads = this->options_.dynamic_threads;
@@ -280,7 +275,6 @@ Task::svc ()
       }
 
       this->orb_->run ();
-
       this->orb_->destroy ();
     }
   catch (CORBA::Exception const &ex)

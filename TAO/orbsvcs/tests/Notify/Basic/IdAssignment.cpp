@@ -369,15 +369,15 @@ IdAssignment::destroy_supplier_admin (
 void
 IdAssignment::run_test()
 {
-  CosNotifyChannelAdmin::ChannelID* ec_id {};
+  CosNotifyChannelAdmin::ChannelID *ec_id {};
   ACE_NEW (ec_id,
            CosNotifyChannelAdmin::ChannelID [this->ec_count_]);
 
-  CosNotifyChannelAdmin::AdminID* consumer_admin_id {};
+  CosNotifyChannelAdmin::AdminID *consumer_admin_id {};
   ACE_NEW (consumer_admin_id,
            CosNotifyChannelAdmin::AdminID [this->consumer_admin_count_]);
 
-  CosNotifyChannelAdmin::AdminID* supplier_admin_id {};
+  CosNotifyChannelAdmin::AdminID *supplier_admin_id {};
   ACE_NEW (supplier_admin_id,
            CosNotifyChannelAdmin::AdminID [this->supplier_admin_count_]);
 
@@ -427,7 +427,6 @@ IdAssignment::run_test()
         {
           this->destroy_ec (ec_id[ec_count]);
         }
-
     } // for
 
   // Repeat, but this time destroy the admins explicity.
@@ -477,7 +476,6 @@ IdAssignment::run_test()
               this->destroy_supplier_admin (ec_id[ec_count],
                                             supplier_admin_id[supp_count]);
             }
-
         }
 
       // Destroy the ec,
@@ -485,9 +483,7 @@ IdAssignment::run_test()
         {
           this->destroy_ec (ec_id[ec_count]);
         }
-
     } // for
-
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

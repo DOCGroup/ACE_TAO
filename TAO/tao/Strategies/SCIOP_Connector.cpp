@@ -219,8 +219,8 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
               if (TAO_debug_level > 2)
                 {
                   TAOLIB_ERROR ((LM_ERROR, "TAO (%P|%t) - SCIOP_Connector::"
-                                        "make_connection_i, "
-                                        "wait for completion failed\n"));
+                                      "make_connection_i, "
+                                      "wait for completion failed\n"));
                 }
             }
          }
@@ -315,10 +315,10 @@ TAO_SCIOP_Connector::make_connection_i (TAO::Profile_Transport_Resolver *r,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "TAO (%P|%t) - SCIOP_Connector [%B]::make_connection_i, "
-                      "could not register the transport "
-                      "in the reactor.\n",
-                      transport->id ()));
+                    "TAO (%P|%t) - SCIOP_Connector [%B]::make_connection_i, "
+                    "could not register the transport "
+                    "in the reactor.\n",
+                    transport->id ()));
         }
 
       return 0;

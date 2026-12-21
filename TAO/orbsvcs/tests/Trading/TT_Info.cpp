@@ -178,7 +178,7 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
 
       if (check)
         {
-          TAO_Trader_Test::StringSeq const* str_seq {};
+          TAO_Trader_Test::StringSeq const *str_seq {};
           (*value) >>= str_seq;
 
           for (seq_length = str_seq->length (), i = 0; i < seq_length; i++)
@@ -192,7 +192,7 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
 
           if (check)
             {
-              TAO_Trader_Test::ULongSeq const* ulong_seq {};
+              TAO_Trader_Test::ULongSeq const *ulong_seq {};
               (*value) >>= ulong_seq;
 
               for (seq_length = ulong_seq->length (), i = 0; i < seq_length; i++)
@@ -203,16 +203,16 @@ TT_Info::dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boole
           else
             {
               // @@ Print the any value...
-              CORBA::Char       char_val {};
-              CORBA::Octet     octet_val {};
+              CORBA::Char char_val {};
+              CORBA::Octet octet_val {};
               CORBA::Boolean boolean_val {};
-              CORBA::Short     short_val {};
-              CORBA::UShort   ushort_val {};
-              CORBA::Long       long_val {};
-              CORBA::ULong     ulong_val {};
-              CORBA::Float     float_val {};
-              CORBA::Double   double_val {};
-              char const *    string_val {};
+              CORBA::Short short_val {};
+              CORBA::UShort ushort_val {};
+              CORBA::Long long_val {};
+              CORBA::ULong ulong_val {};
+              CORBA::Float float_val {};
+              CORBA::Double double_val {};
+              char const *string_val {};
 
               if ((*value) >>= CORBA::Any::to_char (char_val))
                 {
@@ -291,7 +291,7 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
 
           if (arg_shifter.is_parameter_next ())
             {
-              ACE_TCHAR const* const file_name = arg_shifter.get_current ();
+              ACE_TCHAR const * const file_name = arg_shifter.get_current ();
               ior_file = ACE_OS::fopen (file_name, "r");
 
               if (ior_file == nullptr)

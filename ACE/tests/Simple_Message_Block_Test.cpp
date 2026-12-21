@@ -168,7 +168,7 @@ run_main (int, ACE_TCHAR *[])
   {
     // Checks failure of copy when "virtual" allocation (using mark)
     // is too small
-    char const message[]="abcdefghijklmnop";
+    char const message[] = "abcdefghijklmnop";
     ACE_Message_Block mb1 (std::strlen (message) + 1);
     ACE_Message_Block mb2 (std::strlen (message) + 1);
 

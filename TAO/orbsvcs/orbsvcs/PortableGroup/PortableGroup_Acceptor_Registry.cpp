@@ -81,7 +81,7 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
 
       // Removed the constness of profile.  We're not changing
       // anything, but need to call a nonconst function.
-      TAO_Profile* const nc_profile = const_cast<TAO_Profile *> (profile);
+      TAO_Profile * const nc_profile = const_cast<TAO_Profile *> (profile);
       nc_profile->endpoint ()->addr_to_string (buffer, MAX_ADDR_LENGTH);
 
       if (acceptor->open (&orb_core,
@@ -142,9 +142,9 @@ TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const *profile,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) ")
-                      ACE_TEXT ("unable to create acceptor ")
-                      ));
+                    ACE_TEXT ("TAO (%P|%t) ")
+                    ACE_TEXT ("unable to create acceptor ")
+                    ));
         }
 
       throw CORBA::BAD_PARAM (

@@ -117,7 +117,7 @@ struct Tester
   }
 
 private:
-  Tester() = default;
+  Tester () = default;
 
   boost::weak_ptr<Tester> self_;
 };

@@ -12,6 +12,7 @@ public:
   MT_Requestor &operator= (MT_Requestor &&) = delete;
 
   int svc () override;
+
 private:
   Test::Middle_var middle_;
   CORBA::Short seconds_;
@@ -20,7 +21,6 @@ private:
 MT_Requestor::MT_Requestor (Test::Middle_ptr m, CORBA::Short sec)
   : middle_ (Test::Middle::_duplicate (m)),
     seconds_ (sec)
-
 {
 }
 
@@ -44,7 +44,7 @@ MT_Requestor::svc ()
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Client thread %t caught %s\n"),
-                      ex._name()));
+                      ex._name ()));
         }
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client thread %t done\n")));

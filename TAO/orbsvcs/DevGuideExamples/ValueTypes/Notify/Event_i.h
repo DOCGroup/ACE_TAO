@@ -27,7 +27,7 @@ public:
 
   ::CORBA::ValueBase * _copy_value () override
   {
-    ::CORBA::ValueBase * ret_val {};
+    ::CORBA::ValueBase *ret_val {};
     ACE_NEW_THROW_EX (
       ret_val,
       MyEvent_i (
@@ -58,7 +58,7 @@ public:
   void add_long (CORBA::Long n) override
   {
     CORBA::LongSeq& pl = payload();
-    CORBA::ULong const idx = pl.length();
+    CORBA::ULong const idx = pl.length ();
     pl.length (idx + 1);
     pl[idx] = n;
   }

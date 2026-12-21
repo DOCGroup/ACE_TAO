@@ -87,15 +87,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get reference to Root POA.
-      CORBA::Object_var const obj
-        = orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj =
+        orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const poa
-        = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
       // Activate POA manager.
-      PortableServer::POAManager_var const mgr
-        = poa->the_POAManager ();
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
       mgr->activate ();
 

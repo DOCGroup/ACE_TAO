@@ -20,9 +20,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
       case 'p':
         options.ior1 = get_opts.opt_arg ();
         break;
+
       case 'o':
         options.ior2 = get_opts.opt_arg ();
         break;
+
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -53,7 +55,6 @@ CORBA::Short
 check_policy (Test_ptr server)
 {
   CORBA::Policy_var const policy = server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
-
   RTCORBA::PriorityModelPolicy_var const priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
   if (check_for_nil (priority_policy.in (), "PriorityModelPolicy") == -1)
@@ -114,7 +115,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Test object 1.
       CORBA::Short const server1_priority = check_policy (server1.in ());
-
       if (server1_priority == -1)
       {
         return -1;
@@ -131,7 +131,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int i = 0; i < 5; ++i)
         {
           server1->test_method (server1_priority);
-
           server2->test_method (server2_priority);
         }
 

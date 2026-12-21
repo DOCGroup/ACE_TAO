@@ -115,7 +115,6 @@ be_visitor_interface_is::method_helper (be_interface *derived,
                              "method_helper\n"),
                             -1);
         }
-
     }
 
   return 0;

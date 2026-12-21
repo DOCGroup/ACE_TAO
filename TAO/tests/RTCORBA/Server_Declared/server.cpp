@@ -105,9 +105,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
                            &options.poa_priority);
         if (result == 0 || result == EOF)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-a> option"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Unable to process <-a> option"), -1);
         }
         break;
 
@@ -117,9 +115,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
                            &options.object_priority);
         if (result == 0 || result == EOF)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to process <-b> option"),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Unable to process <-b> option"), -1);
         }
         break;
 
@@ -166,23 +162,19 @@ create_object (RTPortableServer::POA_ptr poa,
                ACE_TCHAR const *filename)
 {
   PortableServer::ObjectId_var id;
-
   if (priority > -1)
     {
-      id = poa->activate_object_with_priority (server_impl,
-                                               priority);
+      id = poa->activate_object_with_priority (server_impl, priority);
     }
   else
   {
     id = poa->activate_object (server_impl);
   }
 
-
   CORBA::Object_var const server = poa->id_to_reference (id.in ());
 
   // Print out the IOR.
   CORBA::String_var const ior = orb->object_to_string (server.in ());
-
   ACE_DEBUG ((LM_DEBUG, "<%C>\n\n", ior.in ()));
 
   // Print ior to the file.
@@ -265,7 +257,6 @@ Task::svc ()
         root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
       PortableServer::POA_var const child_poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
-
       RTPortableServer::POA_var const rt_poa = RTPortableServer::POA::_narrow (child_poa.in ());
       if (check_for_nil (rt_poa.in (), "RTPOA") == -1)
       {
@@ -295,7 +286,6 @@ Task::svc ()
 
       poa_manager->activate ();
       this->orb_->run ();
-
       ACE_DEBUG ((LM_DEBUG, "Server ORB event loop finished\n\n"));
     }
   catch (CORBA::Exception const &ex)

@@ -167,7 +167,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       /*
        * NOT IMPLEMENTED YET
        */
-
 #if 0
       // Reset the id
       ACE_OS::strcpy (str, "Database::Employee::id");
