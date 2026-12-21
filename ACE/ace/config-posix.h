@@ -66,17 +66,6 @@
 # endif /* ACE_HAS_THREADS */
 #endif /* !ACE_MT_SAFE */
 
-// POSIX threads provide two-parameter time conversion functions unless the
-// platform config specifies an alternative signature or opts out.
-#if defined (ACE_HAS_PTHREADS)
-# if !defined (ACE_LACKS_ASCTIME_R) && !defined (ACE_HAS_2_PARAM_ASCTIME_R) && !defined (ACE_HAS_SIZET_PTR_ASCTIME_R)
-#   define ACE_HAS_2_PARAM_ASCTIME_R
-# endif
-# if !defined (ACE_LACKS_CTIME_R) && !defined (ACE_HAS_2_PARAM_CTIME_R) && !defined (ACE_HAS_SIZET_PTR_CTIME_R)
-#   define ACE_HAS_2_PARAM_CTIME_R
-# endif
-#endif /* ACE_HAS_PTHREADS */
-
 #if defined(_POSIX_MESSAGE_PASSING) && (_POSIX_MESSAGE_PASSING-0 != -1 )
 # if !defined(ACE_HAS_POSIX_MESSAGE_PASSING)
 #  define ACE_HAS_POSIX_MESSAGE_PASSING

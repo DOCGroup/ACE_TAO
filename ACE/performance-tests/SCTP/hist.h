@@ -1,11 +1,9 @@
-#ifndef ACE_PERFORMANCE_TESTS_SCTP_HIST_H
-#define ACE_PERFORMANCE_TESTS_SCTP_HIST_H
-
 #include <stdio.h>
+
+#define HIST_VERSION  "1.3"
 
 namespace ACE_SCTP
 {
-  inline constexpr char HIST_VERSION[] = "1.3";
   struct optheader {
     char *key;
     char *value;
@@ -68,5 +66,3 @@ namespace ACE_SCTP
 
   double histfloor (double x);
 }
-
-#endif /* ACE_PERFORMANCE_TESTS_SCTP_HIST_H */
