@@ -83,7 +83,7 @@ private:
   int own_allocator_;
 
   /// Helper data structure to minimize memory allocations...
-  ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX> > data_block_;
+  ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX>> data_block_;
 
   /// The queue
   ACE_Message_Queue<ACE_SYNCH>* the_queue_;

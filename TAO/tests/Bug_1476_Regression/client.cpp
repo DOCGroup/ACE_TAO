@@ -97,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Get the sender reference..
-      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior);
 
       Test::Sender_var const sender = Test::Sender::_narrow (tmp.in ());
 

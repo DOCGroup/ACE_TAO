@@ -53,8 +53,7 @@ protected:
 
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
-  void disconnect_structured_push_consumer (
-  ) override;
+  void disconnect_structured_push_consumer () override;
 
   const char * get_proxy_type_name () const override;
 

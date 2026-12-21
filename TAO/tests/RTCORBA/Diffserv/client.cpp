@@ -9,7 +9,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://simple_servant.ior")};
+  ACE_TCHAR const *ior {ACE_TEXT("file://simple_servant.ior")};
   int iterations {1};
   int corba_priority {RTCORBA::minPriority};
   int shutdown_server {};

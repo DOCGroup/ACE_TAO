@@ -48,7 +48,7 @@ int agent_impl::handle_get (Pdu &pdu, UdpTarget &target)
       fdone++; // trigger flag to exit loop early
     }
     else // failed, return noSuch error
-      pdu.set_vb(vb, i);
+      pdu.set_vb (vb, i);
   }
 
   // 3. lastly, return the pkt to the caller

@@ -28,8 +28,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Bind the example Naming Context, if necessary
     CosNaming::Name name;
-    name.length( 1 );
-    name[0].id = CORBA::string_dup("example");
+    name.length (1);
+    name[0].id = CORBA::string_dup ("example");
     try {
       obj = root->resolve(name);
     }
@@ -38,21 +38,21 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     // Bind the Messenger object
-    name.length(2);
-    name[1].id = CORBA::string_dup("Messenger");
+    name.length (2);
+    name[1].id = CORBA::string_dup ("Messenger");
 
     // Create an object
     PortableServer::Servant_var<Messenger_i> servant = new Messenger_i;
     PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
     obj = poa->id_to_reference(oid.in());
     Messenger_var messenger = Messenger::_narrow(obj.in());
-    root->rebind(name, messenger.in());
+    root->rebind (name, messenger.in ());
 
     std::cout << "Messenger object bound in Naming Service" << std::endl;
 
     // Accept requests
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
   }
   catch(const CORBA::Exception& ex) {
     std::cerr << "server: Caught a CORBA::Exception: " << ex << std::endl;
