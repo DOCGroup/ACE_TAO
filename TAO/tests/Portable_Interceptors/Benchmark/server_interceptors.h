@@ -25,7 +25,7 @@ class Vault_Server_Request_Interceptor
 public:
   Vault_Server_Request_Interceptor ();
   // cotr.
-  ~Vault_Server_Request_Interceptor () override;
+  ~Vault_Server_Request_Interceptor () override = default;
   Vault_Server_Request_Interceptor (Vault_Server_Request_Interceptor const &) = delete;
   Vault_Server_Request_Interceptor (Vault_Server_Request_Interceptor &&) = delete;
   Vault_Server_Request_Interceptor &operator= (Vault_Server_Request_Interceptor const &) = delete;
@@ -60,7 +60,7 @@ class Vault_Server_Request_Context_Interceptor
 public:
   Vault_Server_Request_Context_Interceptor ();
   // cotr.
-  ~Vault_Server_Request_Context_Interceptor () override;
+  ~Vault_Server_Request_Context_Interceptor () override = default;
   Vault_Server_Request_Context_Interceptor (Vault_Server_Request_Context_Interceptor const &) = delete;
   Vault_Server_Request_Context_Interceptor (Vault_Server_Request_Context_Interceptor &&) = delete;
   Vault_Server_Request_Context_Interceptor &operator= (Vault_Server_Request_Context_Interceptor const &) = delete;
@@ -95,7 +95,7 @@ class Vault_Server_Request_Dynamic_Interceptor
 public:
   Vault_Server_Request_Dynamic_Interceptor ();
   // cotr.
-  ~Vault_Server_Request_Dynamic_Interceptor () override;
+  ~Vault_Server_Request_Dynamic_Interceptor () override = default;
   Vault_Server_Request_Dynamic_Interceptor (Vault_Server_Request_Dynamic_Interceptor const &) = delete;
   Vault_Server_Request_Dynamic_Interceptor (Vault_Server_Request_Dynamic_Interceptor &&) = delete;
   Vault_Server_Request_Dynamic_Interceptor &operator= (Vault_Server_Request_Dynamic_Interceptor const &) = delete;
@@ -130,7 +130,7 @@ class Vault_Server_Request_NOOP_Interceptor
 public:
   Vault_Server_Request_NOOP_Interceptor ();
   // cotr.
-  ~Vault_Server_Request_NOOP_Interceptor () override;
+  ~Vault_Server_Request_NOOP_Interceptor () override = default;
   Vault_Server_Request_NOOP_Interceptor (Vault_Server_Request_NOOP_Interceptor const &) = delete;
   Vault_Server_Request_NOOP_Interceptor (Vault_Server_Request_NOOP_Interceptor &&) = delete;
   Vault_Server_Request_NOOP_Interceptor &operator= (Vault_Server_Request_NOOP_Interceptor const &) = delete;

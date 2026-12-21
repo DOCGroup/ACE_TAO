@@ -15,7 +15,7 @@ class JAWS_Event_Completer;
 class JAWS_Export JAWS_IO_Impl
 {
 public:
-  virtual ~JAWS_IO_Impl () {}
+  virtual ~JAWS_IO_Impl () = default;
 
   // = Regular IO methods.
 

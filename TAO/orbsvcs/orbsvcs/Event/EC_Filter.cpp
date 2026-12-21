@@ -9,9 +9,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Filter::~TAO_EC_Filter ()
-{
-}
+TAO_EC_Filter::~TAO_EC_Filter () = default;
 
 void
 TAO_EC_Filter::adopt_child (TAO_EC_Filter* child)

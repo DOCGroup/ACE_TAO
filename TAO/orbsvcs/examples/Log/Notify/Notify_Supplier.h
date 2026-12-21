@@ -26,8 +26,8 @@ class Filter_StructuredPushSupplier;
 class Supplier
 {
 public:
-  Supplier ();
-  ~Supplier ();
+  Supplier () = default;
+  ~Supplier () = default;
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
@@ -62,7 +62,7 @@ class Filter_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
  public:
-  Filter_StructuredPushSupplier ();
+  Filter_StructuredPushSupplier () = default;
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier const &) = delete;
   Filter_StructuredPushSupplier (Filter_StructuredPushSupplier &&) = delete;
   Filter_StructuredPushSupplier &operator= (Filter_StructuredPushSupplier const &) = delete;
@@ -88,7 +88,7 @@ protected:
   // This supplier's id.
 
   // = Protected Methods
-  ~Filter_StructuredPushSupplier () override;
+  ~Filter_StructuredPushSupplier () override = default;
 
   // = NotifySubscribe
   void subscription_change (

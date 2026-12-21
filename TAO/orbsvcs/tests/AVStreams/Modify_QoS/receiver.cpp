@@ -146,11 +146,6 @@ Receiver_Callback::handle_destroy ()
   return 0;
 }
 
-Receiver::Receiver ()
-  : mmdevice_ (nullptr)
-{
-}
-
 Receiver::~Receiver () = default;
 
 

@@ -13,13 +13,7 @@
 #define TAO_NOTIFY_SERVICE_OPTS_NAME ACE_TEXT ("TaoNotifyServiceOptions")
 #define TAO_SERVICE_PARAM_COUNT ACE_TEXT ("TaoServiceParameterCount")
 
-TAO_NT_Notify_Service::TAO_NT_Notify_Service ()
-  : argc_ (0),
-    argc_save_ (0),
-    argv_ (0),
-    argv_save_ (0)
-{
-}
+TAO_NT_Notify_Service::TAO_NT_Notify_Service () = default;
 
 TAO_NT_Notify_Service::~TAO_NT_Notify_Service ()
 {

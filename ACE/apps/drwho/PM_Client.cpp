@@ -176,9 +176,4 @@ PM_Client::handle_protocol_entries (char const *cp,
   return const_cast<char *> (record_end);
 }
 
-PM_Client::PM_Client ()
-  : max_key_length (0)
-{
-}
-
 PM_Client::~PM_Client () = default;

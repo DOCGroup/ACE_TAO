@@ -22,9 +22,7 @@ CC_Lock::CC_Lock (CosConcurrencyControl::lock_mode mode)
 {
 }
 
-CC_Lock::~CC_Lock ()
-{
-}
+CC_Lock::~CC_Lock () = default;
 
 void
 CC_Lock::lock ()

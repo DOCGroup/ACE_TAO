@@ -741,10 +741,6 @@ Consumer_Main::Consumer_Main ()
 {
 }
 
-Consumer_Main::~Consumer_Main ()
-{
-}
-
 int
 Consumer_Main::parse_args (int argc, ACE_TCHAR *argv[])
 {

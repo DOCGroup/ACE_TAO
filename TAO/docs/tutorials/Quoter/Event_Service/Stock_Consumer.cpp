@@ -2,10 +2,6 @@
 #include "QuoterC.h"
 #include "ace/streams.h"
 
-Stock_Consumer::Stock_Consumer ()
-{
-}
-
 void
 Stock_Consumer::connect (CosEventChannelAdmin::EventChannel_ptr event_channel)
 {

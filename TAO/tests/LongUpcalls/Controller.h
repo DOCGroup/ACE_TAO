@@ -7,7 +7,7 @@ class Controller
   : public virtual POA_Test::Controller
 {
 public:
-  Controller ();
+  Controller () = default;
   Controller (Controller const &) = delete;
   Controller (Controller &&) = delete;
   Controller & operator= (Controller const &) = delete;

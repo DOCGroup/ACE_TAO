@@ -29,10 +29,6 @@ FTP_Server_FlowEndPoint::get_callback (char const *,
   return 0;
 }
 
-FTP_Server_Callback::FTP_Server_Callback ()
-{
-}
-
 int
 FTP_Server_Callback::handle_stop ()
 {

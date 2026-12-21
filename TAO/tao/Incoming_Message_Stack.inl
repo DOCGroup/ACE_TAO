@@ -3,10 +3,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
 ACE_INLINE
-Incoming_Message_Stack::Incoming_Message_Stack()
-: top_(nullptr)
-{
-}
+Incoming_Message_Stack::Incoming_Message_Stack() = default;
 
 ACE_INLINE
 Incoming_Message_Stack::~Incoming_Message_Stack ()

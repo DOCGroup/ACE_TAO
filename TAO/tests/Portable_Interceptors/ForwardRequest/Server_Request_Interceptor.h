@@ -91,7 +91,7 @@ public:
   //@}
 
 protected:
-  ~Server_Request_Interceptor () override;
+  ~Server_Request_Interceptor () override = default;
 
 private:
   /// The number of requests intercepted by this interceptor.

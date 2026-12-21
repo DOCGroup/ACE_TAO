@@ -16,10 +16,6 @@ Echo_Client_Request_Interceptor::Echo_Client_Request_Interceptor ()
 {
 }
 
-Echo_Client_Request_Interceptor::~Echo_Client_Request_Interceptor ()
-{
-}
-
 char *
 Echo_Client_Request_Interceptor::name ()
 {
@@ -162,10 +158,6 @@ Echo_Client_Request_Interceptor::receive_exception (
 
 Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
   : myname_ ("Echo_Server_Interceptor")
-{
-}
-
-Echo_Server_Request_Interceptor::~Echo_Server_Request_Interceptor ()
 {
 }
 

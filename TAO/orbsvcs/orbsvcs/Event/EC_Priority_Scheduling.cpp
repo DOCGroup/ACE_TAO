@@ -12,9 +12,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Priority_Scheduling::~TAO_EC_Priority_Scheduling ()
-{
-}
+TAO_EC_Priority_Scheduling::~TAO_EC_Priority_Scheduling () = default;
 
 void
 TAO_EC_Priority_Scheduling::add_proxy_supplier_dependencies (

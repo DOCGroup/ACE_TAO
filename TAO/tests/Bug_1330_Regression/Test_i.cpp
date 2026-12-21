@@ -5,10 +5,6 @@ Test_i::Test_i (CORBA::ORB_ptr orb)
 {
 }
 
-Test_i::~Test_i()
-{
-}
-
 void
 Test_i::test_method ()
 {

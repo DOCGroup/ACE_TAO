@@ -75,9 +75,7 @@ TAO::SSLIOP::CredentialsAcquirer::CredentialsAcquirer (
 {
 }
 
-TAO::SSLIOP::CredentialsAcquirer::~CredentialsAcquirer ()
-{
-}
+TAO::SSLIOP::CredentialsAcquirer::~CredentialsAcquirer () = default;
 
 char *
 TAO::SSLIOP::CredentialsAcquirer::acquisition_method ()

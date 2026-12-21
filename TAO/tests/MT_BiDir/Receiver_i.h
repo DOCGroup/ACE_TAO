@@ -11,7 +11,7 @@ class Receiver_i
   : public virtual POA_Receiver
 {
 public:
-  Receiver_i ();
+  Receiver_i () = default;
   Receiver_i (Receiver_i const &) = delete;
   Receiver_i (Receiver_i &&) = delete;
   Receiver_i & operator= (Receiver_i const &) = delete;

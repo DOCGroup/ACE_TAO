@@ -16,7 +16,7 @@
 class PM_Client : public Protocol_Manager
 {
 public:
-  PM_Client ();
+  PM_Client () = default;
   ~PM_Client () override;
 
   int encode (char *packet, int &total_bytes) override = 0;

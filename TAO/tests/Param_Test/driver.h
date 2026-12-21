@@ -20,8 +20,8 @@
 class Driver
 {
 public:
-  Driver ();
-  ~Driver ();
+  Driver () = default;
+  ~Driver () = default;
   Driver (Driver const &) = delete;
   Driver (Driver &&) = delete;
   Driver &operator= (Driver const &) = delete;

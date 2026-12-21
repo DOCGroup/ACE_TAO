@@ -20,7 +20,7 @@
 class Gateway
 {
 public:
-  Gateway ();
+  Gateway () = default;
   Gateway (Gateway const &) = delete;
   Gateway (Gateway &&) = delete;
   Gateway &operator= (Gateway const &) = delete;

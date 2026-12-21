@@ -16,7 +16,7 @@
 class PM_Server : public Protocol_Manager
 {
 public:
-  PM_Server ();
+  PM_Server () = default;
   ~PM_Server () override;
 
   int encode (char *packet, int &total_bytes) override = 0;

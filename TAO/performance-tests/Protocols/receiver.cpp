@@ -116,9 +116,7 @@ test_i::test_i (CORBA::ORB_ptr orb,
 {
 }
 
-test_i::~test_i ()
-{
-}
+test_i::~test_i () = default;
 
 void
 test_i::start_test (CORBA::Long session_id,

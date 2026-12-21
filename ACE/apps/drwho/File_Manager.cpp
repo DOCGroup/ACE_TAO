@@ -4,14 +4,7 @@
 #include "ace/OS_NS_ctype.h"
 #include "File_Manager.h"
 
-File_Manager::File_Manager ()
-  : number_of_friends (0),
-    max_key_length (0),
-    buffer_ptr (0),
-    current_ptr (0),
-    buffer_size (0)
-{
-}
+File_Manager::File_Manager () = default;
 
 // Either opens the friends file (if FILENAME is not a NULL pointer)
 // or opens up the password file.  In either case, the number of

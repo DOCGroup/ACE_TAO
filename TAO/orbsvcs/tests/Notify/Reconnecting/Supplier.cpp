@@ -187,10 +187,6 @@ Supplier_Main::Supplier_Main ()
 {
 }
 
-Supplier_Main::~Supplier_Main ()
-{
-}
-
 int
 Supplier_Main::parse_args (int argc, ACE_TCHAR *argv[])
 {

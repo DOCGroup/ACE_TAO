@@ -18,10 +18,6 @@ AMH_Servant::AMH_Servant (CORBA::ORB_ptr orb)
   this->reactor_ = orb->orb_core ()->reactor ();
 }
 
-AMH_Servant::~AMH_Servant ()
-{
-}
-
 int
 AMH_Servant::parse_args (int &argc, ACE_TCHAR **argv)
 {

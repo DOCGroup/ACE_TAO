@@ -9,10 +9,6 @@
 #include "tao/OctetSeqC.h"
 #include "ace/OS_NS_string.h"
 
-Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor ()
-{
-}
-
 char *
 Echo_Server_Request_Interceptor::name ()
 {

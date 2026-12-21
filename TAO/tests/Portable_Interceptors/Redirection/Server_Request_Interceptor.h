@@ -25,7 +25,7 @@ class Server_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Server_Request_Interceptor ();
+  Server_Request_Interceptor () = default;
   Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
   Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;
   Server_Request_Interceptor &operator= (Server_Request_Interceptor const &) = delete;

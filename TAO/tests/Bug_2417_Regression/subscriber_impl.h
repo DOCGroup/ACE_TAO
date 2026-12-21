@@ -7,7 +7,7 @@ class Subscriber_impl : public POA_Subscriber
 {
 public:
   explicit Subscriber_impl (CORBA::ORB_ptr orb);
-  ~Subscriber_impl () override;
+  ~Subscriber_impl () override = default;
 
   Subscriber_impl (Subscriber_impl const &) = delete;
   Subscriber_impl &operator= (Subscriber_impl const &) = delete;

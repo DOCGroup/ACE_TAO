@@ -12,7 +12,7 @@
 class JAWS_Export JAWS_Datagram_Impl
 {
 public:
-  virtual ~JAWS_Datagram_Impl () {}
+  virtual ~JAWS_Datagram_Impl () = default;
 
   /// The address to @a new_dgram is passed back as the data member of
   /// the JAWS_Event_Result that is returned to the completer.

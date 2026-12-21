@@ -26,7 +26,7 @@ class Naming_Test
 public:
   /// Execute the test code. @c root_context is the context to assume
   /// as the root for all tests operations.
-  virtual ~Naming_Test ();
+  virtual ~Naming_Test () = default;
   Naming_Test (Naming_Test const &) = delete;
   Naming_Test &operator= (Naming_Test const &) = delete;
   Naming_Test (Naming_Test &&) = delete;
