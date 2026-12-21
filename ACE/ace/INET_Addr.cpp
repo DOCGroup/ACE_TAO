@@ -1,5 +1,6 @@
 // Defines the Internet domain address family address format.
 #include "ace/INET_Addr.h"
+#include <cstdlib>
 #include <memory>
 #include <cstring>
 
@@ -257,7 +258,7 @@ ACE_INET_Addr::string_to_addr (char const s[], int address_family)
   if (port_p == nullptr) // Assume it's a port number.
     {
       char *endp {};
-      long const port = ACE_OS::strtol (ip_addr, &endp, 10);
+      long const port = std::strtol (ip_addr, &endp, 10);
 
       if (*endp == '\0')    // strtol scanned the entire string - all digits
         {
@@ -274,7 +275,7 @@ ACE_INET_Addr::string_to_addr (char const s[], int address_family)
       *port_p = '\0'; ++port_p; // skip over ':'
 
       char *endp {};
-      long port = ACE_OS::strtol (port_p, &endp, 10);
+      long port = std::strtol (port_p, &endp, 10);
 
       if (*endp == '\0')    // strtol scanned the entire string - all digits
         {
@@ -466,7 +467,7 @@ static int get_port_number_from_name (char const port_name[],
 {
   // Maybe port_name is directly a port number?
   char *endp {};
-  long port_number = ACE_OS::strtol (port_name, &endp, 10);
+  long port_number = std::strtol (port_name, &endp, 10);
 
   if (*endp == '\0')
     {

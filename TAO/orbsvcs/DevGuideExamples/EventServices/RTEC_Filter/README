@@ -1,14 +1,10 @@
-
-
 Real-Time Event Service
-
 
 File: DevGuideExamples/EventServices/RTEC_Filter/README
 
-
 This directory contains some example code for the filters, correlations,
-and timeouts features of the RT Event service.  For now the code is all
-in the EchoEventConsumerMain.cpp file.  Simply, comment out the filters/
+and timeouts features of the RT Event service. For now the code is all
+in the EchoEventConsumerMain.cpp file. Simply, comment out the filters/
 timeouts/correlations required, remake, and run as below.
 
 -------------------------------------------------------------------------
@@ -48,12 +44,10 @@ EchoEventConsumer_i.{h,cpp}
 
   Call which implements the RtecEventComm::PushConsumer interface.
 
-
-
 Exeuction via Perl Script
 -------------------------
 
 A Perl script has been created to automate the steps shown
-above.  This script can be run via the following command:
+above. This script can be run via the following command:
 
 ./run_test.pl

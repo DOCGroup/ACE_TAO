@@ -1,4 +1,5 @@
 #include "ace/Log_Msg.h"
+#include <cstdlib>
 #include <cstring>
 
 #include "HTBP_Session.h"
@@ -34,7 +35,7 @@ ACE::HTBP::Filter::header_complete (ACE::HTBP::Channel *ch)
       if (code && code < nl)
         {
           code += 9; // skip past "HTTP/1.1 "
-          this->http_code_ = ACE_OS::strtol(code,nullptr,10);
+          this->http_code_ = std::strtol (code, nullptr, 10);
         }
     }
 

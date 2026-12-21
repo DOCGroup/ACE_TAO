@@ -1,11 +1,8 @@
 /**
 
-
-
 @page Muxed_GIOP_Versions Test README File
       This is stress test to make sure that TAO doesnt share the GIOP
 parsers between threads processing different GIOP versions.
-
 
 To run the test use the run_test.pl script:
 
@@ -14,4 +11,3 @@ $ ./run_test.pl
 the script returns 0 if the test was successful.
 
 */
-

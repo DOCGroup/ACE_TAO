@@ -1,5 +1,3 @@
-
-
 README WebStone 2.0.1 bug fix release
 	Proxy server bug fixed (now correctly handles proxy server)
 	Error reading page_stats error fixed
@@ -43,7 +41,6 @@ lack of conformity in Webstone performance quotes.
 	3) Any special TCP/IP tuning which the server has recieved should
 	be documented, as well as HTTPD server version and configuration
 	information such as logging, DNS lookups and number of threads.
-
 
 README - WebStone 2.0beta6
 

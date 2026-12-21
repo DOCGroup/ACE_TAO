@@ -1,5 +1,3 @@
-
-
 RedGreen Test
 
 This test will measure throughput in different configurations of the
@@ -35,7 +33,7 @@ Next use 2 Lookup thread and check performance. The throughput
 values should increase for the supplier and normal consumer but same
 for the slow consumer.
 
-Lastly, deploy a thread each at each  proxy supplier. The Throughput
+Lastly, deploy a thread each at each proxy supplier. The Throughput
 of the normal consumer should increase dramatically.
 This is because its data path is completely decoupled from the "slow consumer".
 
@@ -52,13 +50,11 @@ Test 1
 run $TAO_ROOT/orbsvcs/Notify_Service/Notify_Service -ORBsvcconf reactive.conf
 run RedGreen_Test
 
-
 Test 2
 ------
 
 run $TAO_ROOT/orbsvcs/Notify_Service/Notify_Service -Notify_TPReactor 2 -ORBsvcconf lookup.conf
 run RedGreen_Test
-
 
 Test 3
 ------

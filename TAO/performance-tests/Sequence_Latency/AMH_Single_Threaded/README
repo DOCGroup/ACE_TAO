@@ -1,7 +1,5 @@
 /**
 
-
-
 @page AMH Sequence Latency Test README File
 
 	This test tries to estimate the minimum latency for a AMH

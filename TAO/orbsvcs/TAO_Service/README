@@ -1,5 +1,3 @@
-
-
 This directory has a generic server which opens and reads the svc.conf file in
 the directory and dynamically loads and unloads the various ORB services as per
 the entries made in the svc.conf file.
@@ -21,7 +19,6 @@ To Load a Service Dynamically:
                   _make_Service_Name () , called the factory function> : \
                 <factory_function> \
 	       "< arguments to be passed to the service similar to command line arguments>"
-
 
 To load Naming Service dynamically :
 ----------------------------------
@@ -63,7 +60,6 @@ To Remove a Service
 service is simpler. Add the following entry to the same svc.conf file
 after commenting the entry for loading the same service, so that
 the service is not loaded again.
-
 
 The generic entry is :
 
