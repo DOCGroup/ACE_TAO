@@ -21,12 +21,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -44,12 +44,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -67,12 +67,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -90,12 +90,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -114,12 +114,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     if (ACE_BIT_DISABLED (strm.start ()->flags (), ACE_Message_Block::DONT_DELETE))
@@ -150,12 +150,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -174,12 +174,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -198,12 +198,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -222,12 +222,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -245,12 +245,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -268,12 +268,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -291,12 +291,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -314,12 +314,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -337,12 +337,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -361,12 +361,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -385,12 +385,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -408,12 +408,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -434,12 +434,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length, new_length,
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
@@ -466,12 +466,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length, new_length,
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
@@ -499,12 +499,12 @@ namespace TAO {
     ::CORBA::ULong new_length {};
     if (!(strm >> new_length))
       {
-      return false;
-    }
+        return false;
+      }
     if (new_length > strm.length())
       {
-      return false;
-    }
+        return false;
+      }
     sequence tmp(new_length, new_length,
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);

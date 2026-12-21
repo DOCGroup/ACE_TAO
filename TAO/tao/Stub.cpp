@@ -496,7 +496,7 @@ TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOve
       policy_manager->set_policy_overrides (policies, set_add);
     }
 
-  TAO_Stub* const stub = this->orb_core_->create_stub (this->type_id.in (), this->base_profiles_);
+  TAO_Stub * const stub = this->orb_core_->create_stub (this->type_id.in (), this->base_profiles_);
 
   stub->policies_ = policy_manager.release ();
 
@@ -546,7 +546,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
     // anyway to achieve that?
     for (CORBA::ULong i {}; i < profile_count; ++i)
       {
-        TAO_Profile const* const p = mprofile.get_profile (i);
+        TAO_Profile const * const p = mprofile.get_profile (i);
         if (p->encode (cdr) == 0)
           return 0;
       }
@@ -582,7 +582,7 @@ TAO_Stub::marshal (TAO_OutputCDR &cdr)
       // anyway to achieve that?
       for (CORBA::ULong i {}; i < profile_count; ++i)
         {
-          TAO_Profile const* const p = mprofile.get_profile (i);
+          TAO_Profile const * const p = mprofile.get_profile (i);
           if (p->encode (cdr) == 0)
             return 0;
         }

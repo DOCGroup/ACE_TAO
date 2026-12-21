@@ -109,7 +109,7 @@ namespace
             }
         }
 
-      CORBA::Object_var const IORM = orb_core_.orb () ->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+      CORBA::Object_var const IORM = orb_core_.orb ()->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
       if (CORBA::is_nil (IORM.in ()))
         {
@@ -176,8 +176,8 @@ namespace
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_ERROR ((LM_ERROR,
-                                 ACE_TEXT("TAO_ImR_Client (%P|%t) - ERROR: %C. ")
-                                 ACE_TEXT("Defaulting to ImR-ifying profile_in_use\n"),
+                                 ACE_TEXT ("TAO_ImR_Client (%P|%t) - ERROR: %C. ")
+                                 ACE_TEXT ("Defaulting to ImR-ifying profile_in_use\n"),
                                  desc));
                 }
               return objs_[i]._retn ();
@@ -308,8 +308,8 @@ namespace TAO
         {
           TAOLIB_DEBUG ((LM_INFO,
                         "TAO_ImR_Client (%P|%t) - full_ior <%C>\nior <%C>\n",
-                        full_ior.in(),
-                        ior.in()));
+                        full_ior.in (),
+                        ior.in ()));
         }
       char * const pos = find_delimiter (ior.inout (),
                                         profile.object_key_delimiter ());
@@ -317,12 +317,12 @@ namespace TAO
       const ACE_CString partial_ior (ior.in (), (pos - ior.in ()) + 1);
 
       if (TAO_debug_level > 0)
-      {
-        CORBA::String_var const poaname = poa->the_name ();
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO_ImR_Client (%P|%t) - Informing IMR that <%C> is running at <%C>\n"),
-                    poaname.in(), partial_ior.c_str ()));
-      }
+        {
+          CORBA::String_var const poaname = poa->the_name ();
+          TAOLIB_DEBUG ((LM_DEBUG,
+                         ACE_TEXT ("TAO_ImR_Client (%P|%t) - Informing IMR that <%C> is running at <%C>\n"),
+                         poaname.in (), partial_ior.c_str ()));
+        }
 
       try
         {

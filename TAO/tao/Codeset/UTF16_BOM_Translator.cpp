@@ -28,8 +28,8 @@ TAO_UTF16_BOM_Translator::TAO_UTF16_BOM_Translator (bool forceBE)
   if (TAO_debug_level > 1)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                 ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Translator: ")
-                 ACE_TEXT("forceBE %d\n"), this->forceBE_ ? 1:0 ));
+                   ACE_TEXT ("TAO (%P|%t) - UTF16_BOM_Translator: ")
+                   ACE_TEXT ("forceBE %d\n"), this->forceBE_ ? 1 : 0));
     }
 }
 
@@ -376,7 +376,7 @@ TAO_UTF16_BOM_Translator::write_wchar_i (ACE_OutputCDR &cdr,
 
       if (this->write_1 (cdr, &tcsize))
         {
-          return this->write_array(cdr, &buffer, tcsize, 1, 1);
+          return this->write_array (cdr, &buffer, tcsize, 1, 1);
         }
       else
       {
@@ -410,7 +410,7 @@ TAO_UTF16_BOM_Translator::write_wstring (ACE_OutputCDR & cdr,
       if (len == 0) // for zero length strings, only write a length of
                     // zero. The BOM is not needed in this case.
         {
-          return this->write_4(cdr, &len);
+          return this->write_4 (cdr, &len);
         }
 
       if (this->forceBE_ && cdr.byte_order ())

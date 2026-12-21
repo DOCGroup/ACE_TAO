@@ -44,7 +44,7 @@ TAO_Notify_SequenceProxyPushConsumer::connect_sequence_push_supplier (CosNotifyC
 }
 
 void
-TAO_Notify_SequenceProxyPushConsumer::push_structured_events (CosNotification::EventBatch const& event_batch)
+TAO_Notify_SequenceProxyPushConsumer::push_structured_events (CosNotification::EventBatch const &event_batch)
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == true && this->admin_properties().queue_full ())
@@ -59,7 +59,7 @@ TAO_Notify_SequenceProxyPushConsumer::push_structured_events (CosNotification::E
 
   for (CORBA::ULong i {}; i < event_batch.length (); ++i)
     {
-      CosNotification::StructuredEvent const& notification = event_batch[i];
+      CosNotification::StructuredEvent const &notification = event_batch[i];
 
       TAO_Notify_StructuredEvent_No_Copy event (notification);
       this->push_i (&event);
@@ -83,7 +83,7 @@ TAO_Notify_SequenceProxyPushConsumer::get_proxy_type_name () const
 void
 TAO_Notify_SequenceProxyPushConsumer::validate ()
 {
-  TAO_Notify_Supplier* const sup = this->supplier ();
+  TAO_Notify_Supplier * const sup = this->supplier ();
   if (sup != nullptr && ! sup->is_alive (true))
   {
     if (TAO_debug_level > 0)
@@ -98,20 +98,20 @@ TAO_Notify_SequenceProxyPushConsumer::validate ()
 }
 
 void
-TAO_Notify_SequenceProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& attrs)
+TAO_Notify_SequenceProxyPushConsumer::load_attrs (TAO_Notify::NVPList const &attrs)
 {
   SuperClass::load_attrs(attrs);
   ACE_CString ior;
   if (attrs.load("PeerIOR", ior))
   {
-    CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance()->orb();
+    CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
     try
     {
-      CosNotifyComm::SequencePushSupplier_var ps = CosNotifyComm::SequencePushSupplier::_nil();
+      CosNotifyComm::SequencePushSupplier_var ps = CosNotifyComm::SequencePushSupplier::_nil ();
       if ( ior.length() > 0 )
       {
-        CORBA::Object_var const obj = orb->string_to_object(ior.c_str());
-        ps = CosNotifyComm::SequencePushSupplier::_unchecked_narrow(obj.in());
+        CORBA::Object_var const obj = orb->string_to_object (ior.c_str ());
+        ps = CosNotifyComm::SequencePushSupplier::_unchecked_narrow (obj.in ());
       }
       // minor hack: suppress generating subscription updates during reload.
       bool const save_updates = this->updates_off_;
@@ -119,7 +119,7 @@ TAO_Notify_SequenceProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& att
       this->connect_sequence_push_supplier(ps.in());
       this->updates_off_ = save_updates;
     }
-    catch (CORBA::Exception const&)
+    catch (CORBA::Exception const &)
     {
       ACE_ASSERT(0);
     }

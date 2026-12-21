@@ -286,8 +286,8 @@ Notify_Throughput::parse_args (int argc, ACE_TCHAR *argv [])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-    ACE_TCHAR const* current_arg {};
-    while (arg_shifter.is_anything_left ())
+  ACE_TCHAR const* current_arg {};
+  while (arg_shifter.is_anything_left ())
     {
       if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-collocated_ec")) == 0)
         {
@@ -414,9 +414,9 @@ Notify_Throughput::create_EC ()
       this->ec_ =
         CosNotifyChannelAdmin::EventChannel::_narrow (obj.in ());
     }
-else
-  {
-    CosNotifyChannelAdmin::ChannelID id {};
+  else
+    {
+      CosNotifyChannelAdmin::ChannelID id {};
 
       ec_ = notify_factory_->create_channel (initial_qos_,
                                              initial_admin_,

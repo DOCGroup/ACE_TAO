@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_DEBUG ((LM_DEBUG,
                                   "  Reference %u: %C\n",
                                   n,
-                                  static_cast<char const*>(list[n])));
+                                  static_cast<char const *> (list [n])));
                     }
                 }
               else
@@ -75,8 +75,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 orb->object_to_string (server.in ());
               ACE_DEBUG ((LM_DEBUG,
                           "Resolved IOR for %s : %C\n",
-                          argv[i],
-                          iorstr.in()));
+                          argv [i],
+                          iorstr.in ()));
 
               CORBA::String_var test_ins_result =
                 server->test_ins ();

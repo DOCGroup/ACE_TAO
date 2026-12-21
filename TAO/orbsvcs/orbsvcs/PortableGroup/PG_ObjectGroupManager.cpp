@@ -997,7 +997,7 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members start\n")));
+                      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members start\n")));
     }
 
   /// Get list of active member info.
@@ -1047,7 +1047,7 @@ TAO_PG_ObjectGroupManager::validate_members (CORBA::ORB_ptr orb, TimeBase::TimeT
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members end\n")));
+                      ACE_TEXT ("(%P|%t)TAO_PG_ObjectGroupManager::validate_members end\n")));
     }
 }
 

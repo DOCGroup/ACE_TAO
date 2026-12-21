@@ -109,7 +109,7 @@ TAO_Notify_ThreadPool_Task::execute (TAO_Notify_Method_Request& method_request)
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG, "NS_ThreadPool_Task (%P|%t) - "
-                          "failed to enqueue\n"));
+                                      "failed to enqueue\n"));
             }
         }
     }

@@ -35,7 +35,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-x "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 
@@ -59,7 +59,7 @@ do_primary_test (CORBA::Object_var &server,
           return;
         }
 
-      ACE_DEBUG ((LM_DEBUG,"Client sending test string\n"));
+      ACE_DEBUG ((LM_DEBUG, "Client sending test string\n"));
       CORBA::String_var const test_string = CORBA::string_dup ("123 look at me");
       req->add_in_arg ("text") <<=
         CORBA::Any::from_string (test_string.in (), 30);
@@ -67,7 +67,7 @@ do_primary_test (CORBA::Object_var &server,
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_ERROR ((LM_ERROR, "Client caught exception: %C\n",ex._name()));
+      ACE_ERROR ((LM_ERROR, "Client caught exception: %C\n", ex._name ()));
     }
 }
 
@@ -77,7 +77,7 @@ int do_shutdown_test (CORBA::Object_var &server)
               "[client] invoking shutdown on the server \n"));
   try
     {
-      CORBA::Request_var const req = server->_request("shutdown");
+      CORBA::Request_var const req = server->_request ("shutdown");
       req->invoke ();
     }
   catch (CORBA::Exception const &ex)
@@ -128,7 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,"Shutting down and destrying ORB.\n"));
       orb->destroy ();
-      ACE_DEBUG ((LM_DEBUG,"ORB destroyed\n"));
+      ACE_DEBUG ((LM_DEBUG, "ORB destroyed\n"));
     }
   catch (const ::CORBA::Exception &ex)
     {

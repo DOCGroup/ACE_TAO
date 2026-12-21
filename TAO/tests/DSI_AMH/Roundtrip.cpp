@@ -54,7 +54,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       // AMH way of replying
       CORBA::NamedValue_var result {};
       this->orb_->create_named_value (result.out ());
-      *(result->value()) = result_any;
+      *(result->value ()) = result_any;
       rh->invoke_reply (list, result.in ());
 
       return;
@@ -124,7 +124,7 @@ Roundtrip::_dispatch (TAO_ServerRequest &request,
   try
     {
       TAO_AMH_DSI_Response_Handler_ptr rh_ptr {};
-      ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler(request));
+      ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler (request));
       TAO_AMH_DSI_Response_Handler_var rh (rh_ptr);
       rh->init (request, nullptr);
       // Delegate to user.

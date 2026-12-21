@@ -81,7 +81,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "\t-k <ior> [default is %s]\n"
                            "\t-n <number of invocations> [defaults to %d]\n"
                            "\n",
-                           argv [0],
+                           argv[0],
                            ior,
                            iterations),
                           -1);

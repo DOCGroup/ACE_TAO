@@ -121,7 +121,7 @@ TAO_EC_Kokyu_Dispatching::push_nocopy (TAO_EC_ProxyPushSupplier* proxy,
 {
     if (this->dispatcher_.get () == nullptr)
     {
-        this->setup_lanes ();
+      this->setup_lanes ();
     }
 
     void* buf =

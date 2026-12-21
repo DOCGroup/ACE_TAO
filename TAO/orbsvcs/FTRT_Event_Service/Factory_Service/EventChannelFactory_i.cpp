@@ -63,9 +63,9 @@ void EventChannelFactory_i::delete_object (PortableGroup::GenericFactory::Factor
   CORBA::Object_var obj {};
   if (objects.find (object_id, obj) == 0)
     {
-    objects.unbind (object_id);
-    //obj->shutdown();
-  }
+      objects.unbind (object_id);
+      //obj->shutdown();
+    }
 }
 
 CORBA::Object_ptr EventChannelFactory_i::create_process (
@@ -113,7 +113,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   {
     CosNaming::Name const &name = the_criteria[i].nam;
     if (name.length() > 0) {
-      char const* val {};
+      char const *val {};
       char const *id_str = name[0].id.in ();
       the_criteria[i].val >>= val;
       if (id_str[0] != '-') // environment variable
@@ -148,9 +148,9 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   ACE_SOCK_Stream stream {};
 
   ORBSVCS_DEBUG((LM_DEBUG, "accepting connection from event channel\n"));
-  if (acceptor.accept(stream, std::addressof (client_addr), std::addressof (timeout)) == -1)
+  if (acceptor.accept (stream, std::addressof (client_addr), std::addressof (timeout)) == -1)
   {
-     ORBSVCS_ERROR_RETURN ((LM_ERROR, "accept fail\n"), 0);
+    ORBSVCS_ERROR_RETURN ((LM_ERROR, "accept fail\n"), 0);
   }
 
 

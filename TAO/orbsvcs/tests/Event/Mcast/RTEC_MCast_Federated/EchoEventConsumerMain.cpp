@@ -25,7 +25,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_TCHAR const *ecname = ACE_TEXT ("EventService");
     for (int i {}; argv[i] != nullptr; i++) {
       if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-ecname")) == 0) {
-        if (argv[i+1] != nullptr) {
+        if (argv[i + 1] != nullptr) {
           ecname = argv[i + 1];
         } else {
     ACE_ERROR ((LM_ERROR,

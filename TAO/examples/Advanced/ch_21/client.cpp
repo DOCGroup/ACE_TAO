@@ -69,7 +69,7 @@ operator<< (std::ostream& os, CCS::Thermometer_ptr t)
     // If device is a thermostat, show nominal temperature.
     if (!CORBA::is_nil(tmstat.in()))
     {
-        os << "\tNominal temp: " << tmstat->get_nominal() << std::endl;
+      os << "\tNominal temp: " << tmstat->get_nominal() << std::endl;
     }
     return os;
 }
@@ -111,7 +111,7 @@ set_temp (CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
     if (CORBA::is_nil(tmstat))  // Don't call via nil reference
         return;
 
-    CCS::AssetType const anum = tmstat->asset_num();
+    CCS::AssetType const anum = tmstat->asset_num ();
     try {
         std::cout << "Setting thermostat " << anum
              << " to " << new_temp << " degrees." << std::endl;
@@ -171,7 +171,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         std::cout << "Controller has " << len << " device";
         if (len != 1)
         {
-            std::cout << "s";
+          std::cout << "s";
         }
         std::cout << "." << std::endl;
 

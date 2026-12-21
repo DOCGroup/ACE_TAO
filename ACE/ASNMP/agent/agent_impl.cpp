@@ -68,7 +68,7 @@ int agent_impl::get_response (Vb &vb)
   Oid oid {};
   vb.get_oid (oid);
   if (oid == sysDescr) {
-    OctetStr const desc("ASNMP Prototype Agent 1.0");
+    OctetStr const desc ("ASNMP Prototype Agent 1.0");
     vb.set_value (desc);
   }
   else if (oid == sysObjectID) { // the IANA gives assigns Enterprise Numbers

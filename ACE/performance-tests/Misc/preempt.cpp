@@ -160,8 +160,8 @@ High_Priority_Task::svc ()
 
   for (u_int i = 0; i < high_iterations; ++i)
     {
-      time_ [i] = static_cast<u_long> ((ACE_OS::gethrtime () - starttime)/
-                            static_cast<ACE_UINT32> (1000000u));
+      time_ [i] = static_cast<u_long> ((ACE_OS::gethrtime () - starttime) /
+                                       static_cast<ACE_UINT32> (1000000u));
       ACE_OS::select (0, nullptr, nullptr, nullptr, std::addressof (pause));
     }
 
@@ -232,7 +232,7 @@ Low_Priority_Task::open (void *)
     }
   else
     {
-  long const flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
+      long const flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
 
       // Become an active object.
   if (this->activate (flags, 1, 0, this->priority_) == -1)

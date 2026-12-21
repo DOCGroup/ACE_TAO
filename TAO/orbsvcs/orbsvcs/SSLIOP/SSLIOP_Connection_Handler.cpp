@@ -26,7 +26,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::SSLIOP::Connection_Handler::Connection_Handler (
     ACE_Thread_Manager *t)
-  : SVC_HANDLER (t, nullptr , nullptr),
+  : SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr),
     current_ ()
 {

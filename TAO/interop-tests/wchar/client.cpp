@@ -67,7 +67,7 @@ char const * test_name[] =
   };
 
 constexpr int LAST_TEST = std::size (test_name);
-ACE_TCHAR const *ior = ACE_TEXT("file://IOR");
+ACE_TCHAR const *ior = ACE_TEXT ("file://IOR");
 int tests_to_run {};
 int verbose {};
 int kill_server {};
@@ -79,10 +79,10 @@ wchar_reference ref;
 void
 assign_wstruct (short key, interop::wstruct & ws)
 {
-    ws.st_char = ref.get_wchar(key);
-    ws.st_string = CORBA::wstring_dup(ref.get_wstring(key));
-    ref.assign_warray(key, ws.st_array);
-    ws.st_any <<= CORBA::wstring_dup(ref.get_wstring(key));
+  ws.st_char = ref.get_wchar (key);
+  ws.st_string = CORBA::wstring_dup (ref.get_wstring (key));
+  ref.assign_warray (key, ws.st_array);
+  ws.st_any <<= CORBA::wstring_dup (ref.get_wstring (key));
 }
 
 
@@ -93,43 +93,43 @@ run_one_test (interop::WChar_Passer_ptr server,
   switch (test_num)
     {
     case WCHAR_TO_SERVER:
-      return server->wchar_to_server (ref.get_wchar(data_set), data_set);
+      return server->wchar_to_server (ref.get_wchar (data_set), data_set);
     case WSTRING_TO_SERVER:
-      return server->wstring_to_server (ref.get_wstring(data_set), data_set);
+      return server->wstring_to_server (ref.get_wstring (data_set), data_set);
     case WARRAY_TO_SERVER:
-      return server->warray_to_server (ref.get_warray(data_set), data_set);
+      return server->warray_to_server (ref.get_warray (data_set), data_set);
     case ANY_WCHAR_TO_SERVER:
       {
         CORBA::Any a;
-        a <<= CORBA::Any::from_wchar(ref.get_wchar(data_set));
-        return server->any_to_server (a,data_set);
+        a <<= CORBA::Any::from_wchar (ref.get_wchar (data_set));
+        return server->any_to_server (a, data_set);
       }
     case WSTRING_EXCEPTION:
       {
         try
           {
-            server->exception_test(data_set);
+            server->exception_test (data_set);
           }
-        catch (interop::WChar_Passer::WStringException const& e)
+        catch (interop::WChar_Passer::WStringException const &e)
           {
-            return ref.match_except (data_set,e.why.in());
+            return ref.match_except (data_set, e.why.in ());
           }
         break;
       }
     case WCHAR_FROM_SERVER:
       {
         CORBA::WChar const wc = server->wchar_from_server (data_set);
-        return ref.match_wchar (data_set,wc);
+        return ref.match_wchar (data_set, wc);
       }
     case WSTRING_FROM_SERVER:
       {
         CORBA::WString_var const ws = server->wstring_from_server (data_set);
-        return ref.match_wstring (data_set,ws.in());
+        return ref.match_wstring (data_set, ws.in ());
       }
     case WARRAY_FROM_SERVER:
       {
         interop::warray_var const wa = server->warray_from_server (data_set);
-        return ref.match_warray (data_set,wa.in());
+        return ref.match_warray (data_set, wa.in ());
       }
     case ANY_WCHAR_FROM_SERVER:
       {
@@ -138,15 +138,15 @@ run_one_test (interop::WChar_Passer_ptr server,
                                                        interop::is_wchar);
         if (test >>= CORBA::Any::to_wchar(wc))
           {
-            return ref.match_wchar (data_set,wc);
+            return ref.match_wchar (data_set, wc);
           }
         return false;
       }
     case ANY_WSTRING_TO_SERVER:
       {
         CORBA::Any a;
-        a <<= ref.get_wstring(data_set);
-        return server->any_to_server (a,data_set);
+        a <<= ref.get_wstring (data_set);
+        return server->any_to_server (a, data_set);
       }
     case ANY_WSTRING_FROM_SERVER:
       {
@@ -155,43 +155,43 @@ run_one_test (interop::WChar_Passer_ptr server,
                                                        interop::is_wstring);
         if (test >>= ws)
           {
-            return ref.match_wstring (data_set,ws);
+            return ref.match_wstring (data_set, ws);
           }
         return false;
       }
     case ANY_WSTRING_ECHO:
       {
         CORBA::Any a;
-        a <<= ref.get_wstring(data_set);
+        a <<= ref.get_wstring (data_set);
         CORBA::WChar const *ws {};
         CORBA::Any_var const test = server->any_echo (a);
         if (test >>= ws)
           {
-            return ref.match_wstring (data_set,ws);
+            return ref.match_wstring (data_set, ws);
           }
         return false;
       }
     case WSTRUCTSEQ_FROM_SERVER:
       {
         interop::wstructseq_var wsList =
-          server->wstructseq_from_server(data_set);
+          server->wstructseq_from_server (data_set);
         int result = 1;
 
         for (CORBA::ULong i = 0; i < wsList->length(); i++)
           result &= ref.match_wstring (data_set,
-                                       wsList[i].st_string.in());
+                                       wsList[i].st_string.in ());
 
         return result;
       }
     case WSTRUCTSEQ_TO_SERVER:
       {
         interop::wstructseq_var wsList = new interop::wstructseq;
-        wsList->length(5);
-        for (CORBA::ULong i = 0; i < wsList->length(); ++i)
-        {
-          assign_wstruct(data_set, (*wsList)[i]);
-        }
-        return server->wstructseq_to_server(wsList.in(), data_set);
+        wsList->length (5);
+        for (CORBA::ULong i = 0; i < wsList->length (); ++i)
+          {
+            assign_wstruct (data_set, (*wsList)[i]);
+          }
+        return server->wstructseq_to_server (wsList.in (), data_set);
       }
     case NUL_WSTRING_TO_SERVER:
       return server->wstring_to_server (L"", -1);
@@ -220,7 +220,7 @@ run_tests (interop::WChar_Passer_ptr server)
         if (verbose)
           {
             ACE_DEBUG ((LM_DEBUG, "%s[%d] %s\n",
-                        test_name[i],data_set,
+                        test_name[i], data_set,
                         (result ? "passed" : "failed")));
           }
       }
@@ -290,7 +290,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
 #if (!defined ACE_HAS_WCHAR) && (!defined ACE_HAS_XPG4_MULTIBYTE_CHAR)
   ACE_UNUSED_ARG (argc);
@@ -300,8 +300,8 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
   try
   {
     // Initialize orb
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
-    if (parse_args(argc, argv) == -1)
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+    if (parse_args (argc, argv) == -1)
       {
         return 0;
       }
@@ -316,7 +316,7 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
     // Narrow
     interop::WChar_Passer_var const server = interop::WChar_Passer::_narrow( obj.in());
 
-    if( CORBA::is_nil( server.in() ))
+    if (CORBA::is_nil (server.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "arg is not a interop::WChar_Passer reference\n"),
@@ -324,10 +324,10 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
       }
 
     short result = run_tests (server.in());
-    CORBA::String_var const server_orb = server->orb_name();
+    CORBA::String_var const server_orb = server->orb_name ();
     ACE_ERROR ((LM_ERROR,
                 "wchar_interop test (TAO client, %C server) %C\n",
-                server_orb.in(),
+                server_orb.in (),
                 (result ? "passed" : "failed")));
     if (kill_server)
     {

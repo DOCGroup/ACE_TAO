@@ -128,7 +128,7 @@ Thermometer_impl::
 ~Thermometer_impl ()
 {
   if  (m_ctrl->exists (m_anum))
-    m_ctrl->add_impl (m_anum, nullptr);    // Clear servant pointer
+    m_ctrl->add_impl (m_anum, nullptr);  // Clear servant pointer
 }
 
 // IDL model attribute.
@@ -411,7 +411,7 @@ void
 Controller_impl::
 change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
-  CCS::Controller::EChange ec {};    // Just in case we need it
+  CCS::Controller::EChange ec {}; // Just in case we need it
 
   // We cannot add a delta value to a thermostat's temperature
   // directly, so for each thermostat, we read the nominal
@@ -563,7 +563,7 @@ preinvoke (PortableServer::ObjectId const& oid,
 
   // Look at the object map to find out whether
   // we have a servant in memory.
-  Thermometer_impl * servant {};
+  Thermometer_impl *servant {};
   ActiveObjectMap::iterator servant_pos = m_aom.find (anum);
   if  (servant_pos  == m_aom.end ())
     {

@@ -82,7 +82,7 @@ ACEXML_Parser::initialize(ACEXML_InputSource* input)
 void
 ACEXML_Parser::parse (ACEXML_Char const *systemId)
 {
-  ACEXML_InputSource* input {};
+  ACEXML_InputSource *input {};
   ACE_NEW (input, ACEXML_InputSource (systemId));
   this->parse (input);
 }
@@ -308,8 +308,8 @@ int
 ACEXML_Parser::parse_external_dtd ()
 {
   this->ref_state_ = ACEXML_ParserInt::IN_EXT_DTD;
-  ACEXML_Char* publicId {};
-  ACEXML_Char* systemId {};
+  ACEXML_Char *publicId {};
+  ACEXML_Char *systemId {};
   if (this->parse_external_id (publicId, systemId) != 0)
     {
       this->fatal_error (ACE_TEXT ("Error in parsing ExternalID"));
@@ -318,7 +318,7 @@ ACEXML_Parser::parse_external_dtd ()
     {
       ACEXML_Char* uri = this->normalize_systemid (systemId);
       std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
-      ACEXML_InputSource* ip {};
+      ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
           ip = this->entity_resolver_->resolveEntity (publicId,
@@ -686,10 +686,10 @@ ACEXML_Parser::normalize_systemid (ACEXML_Char const *systemId)
     return 0;
   else
     {
-      ACEXML_Char* normalized_uri {};
-      ACEXML_Char const* const baseURI = this->current_->getLocator()->getSystemId();
+      ACEXML_Char *normalized_uri {};
+      ACEXML_Char const * const baseURI = this->current_->getLocator()->getSystemId();
       ACE_ASSERT (baseURI);
-      ACEXML_Char const* temp {};
+      ACEXML_Char const *temp {};
       if (ACE_OS::strstr (baseURI, ACE_TEXT ("http://")) != nullptr)
         {
           // baseURI is a HTTP URL and systemId is relative. Note that this
@@ -738,11 +738,11 @@ ACEXML_Parser::parse_element (bool is_root)
     }
   ACEXML_AttributesImpl attributes;
   ACEXML_Char ch;
-  bool ns_flag {};   // Push only one namespace context onto the stack
+  bool ns_flag {}; // Push only one namespace context onto the stack
                      // if there are multiple namespaces declared.
 
-  ACEXML_Char const* ns_uri {};
-  ACEXML_Char const* ns_lname {}; // namespace URI and localName
+  ACEXML_Char const *ns_uri {};
+  ACEXML_Char const *ns_lname {}; // namespace URI and localName
   for (int start_element_done {}; start_element_done == 0;)
     {
       ch = this->skip_whitespace ();
@@ -867,7 +867,7 @@ ACEXML_Parser::parse_element (bool is_root)
 int
 ACEXML_Parser::parse_content (ACEXML_Char const *startname,
                               ACEXML_Char const *&ns_uri,
-                              ACEXML_Char const*& ns_lname, bool ns_flag)
+                              ACEXML_Char const *&ns_lname, bool ns_flag)
 {
   ACEXML_Char *cdata {};
   size_t cdata_length {};
@@ -2154,7 +2154,7 @@ ACEXML_Parser::parse_entity_reference ()
     {
       ACEXML_Char* uri = this->normalize_systemid (systemId);
       std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
-      ACEXML_InputSource* ip {};
+      ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
           ip = this->entity_resolver_->resolveEntity (publicId,
@@ -2192,7 +2192,7 @@ ACEXML_Parser::parse_PE_reference ()
     }
 
   // Look in the internal general entities set first.
-  ACEXML_Char const* const entity = this->internal_PE_.resolve_entity(replace);
+  ACEXML_Char const * const entity = this->internal_PE_.resolve_entity(replace);
 
   if (!entity &&                     // No match in internal
       (!this->external_dtd_ ||       // or No External DTDs
@@ -2229,7 +2229,7 @@ ACEXML_Parser::parse_PE_reference ()
       ACEXML_String str (entity);
       if (this->ref_state_ != ACEXML_ParserInt::IN_ENTITY_VALUE)
         {
-          ACEXML_Char const* const ch = ACE_TEXT (" ");
+          ACEXML_Char const * const ch = ACE_TEXT (" ");
           str = ch + str + ch;
         }
       //  ACE_DEBUG ((LM_DEBUG,
@@ -2247,7 +2247,7 @@ ACEXML_Parser::parse_PE_reference ()
     {
       ACEXML_Char* uri = this->normalize_systemid (systemId);
       std::unique_ptr<ACEXML_Char[]> cleanup_uri (uri);
-      ACEXML_InputSource* ip {};
+      ACEXML_InputSource *ip {};
       if (this->entity_resolver_)
         {
           ip = this->entity_resolver_->resolveEntity (publicId,
@@ -2579,11 +2579,11 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri
 {
   if (this->namespaces_)
     {
-      ACEXML_Char const* const temp = (prefix == nullptr) ? empty_string : prefix;
+      ACEXML_Char const * const temp = (prefix == nullptr) ? empty_string : prefix;
       if (start)
         {
-        this->content_handler_->startPrefixMapping (temp, uri);
-      }
+          this->content_handler_->startPrefixMapping (temp, uri);
+        }
       else
         {
           this->content_handler_->endPrefixMapping(temp);
@@ -2594,7 +2594,7 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri
 int
 ACEXML_Parser::switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
-  ACEXML_InputSource* input {};
+  ACEXML_InputSource *input {};
   ACE_NEW_RETURN (input, ACEXML_InputSource (cstream), -1);
   return this->switch_input (input, systemId, publicId);
 }
@@ -2602,13 +2602,13 @@ ACEXML_Parser::switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *syst
 int
 ACEXML_Parser::switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId, ACEXML_Char const *publicId)
 {
-  ACEXML_LocatorImpl* locator {};
+  ACEXML_LocatorImpl *locator {};
   if (!systemId)
   {
     systemId = input->getSystemId();
   }
   ACE_NEW_RETURN (locator, ACEXML_LocatorImpl (systemId, publicId), -1);
-  ACEXML_Parser_Context* new_context {};
+  ACEXML_Parser_Context *new_context {};
   ACE_NEW_RETURN (new_context, ACEXML_Parser_Context(input, locator), -1);
   if (this->push_context (new_context) != 0)
     {
@@ -2652,7 +2652,7 @@ ACEXML_Parser::pop_context (bool GE_ref)
     {
       this->fatal_error (ACE_TEXT ("Unable to read top element of input stack"));
     }
-  ACEXML_Char* reference {};
+  ACEXML_Char *reference {};
   if (GE_ref && this->GE_reference_.size() > 0)
     {
       if (this->GE_reference_.pop (reference) < 0)
@@ -2779,7 +2779,7 @@ ACEXML_Parser::fatal_error (ACEXML_Char const *msg)
 void
 ACEXML_Parser::parse_version_info ()
 {
-  ACEXML_Char* astring {};
+  ACEXML_Char *astring {};
   if (this->parse_token (ACE_TEXT("ersion")) < 0
       || this->skip_equal () != 0
       || this->parse_version_num (astring) != 0)
@@ -2797,14 +2797,14 @@ ACEXML_Parser::parse_version_info ()
 void
 ACEXML_Parser::parse_encoding_decl ()
 {
-  ACEXML_Char* astring {};
+  ACEXML_Char *astring {};
   if ((this->parse_token (ACE_TEXT("ncoding")) < 0)
       || this->skip_equal () != 0
       || this->parse_encname (astring) != 0)
     {
       this->fatal_error (ACE_TEXT ("Invalid EncodingDecl specification"));
     }
-  ACEXML_Char const* const encoding = this->current_->getInputSource()->getEncoding();
+  ACEXML_Char const * const encoding = this->current_->getInputSource()->getEncoding();
   if (encoding != nullptr && ACE_OS::strcasecmp (astring, encoding) != 0)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Detected Encoding is %s ")
@@ -2880,7 +2880,7 @@ ACEXML_Parser::parse_xml_decl ()
         }
       if (fwd == 's')
         {
-          ACEXML_Char* astring {};
+          ACEXML_Char *astring {};
           if ((this->parse_token (ACE_TEXT("tandalone")) == 0) &&
               this->skip_equal () == 0 &&
               this->parse_sddecl (astring) == 0)
@@ -2995,7 +2995,7 @@ ACEXML_Parser::reset ()
       this->current_ = nullptr;
     }
 
-  ACEXML_Char* temp {};
+  ACEXML_Char *temp {};
   while (this->GE_reference_.pop (temp) != -1)
     ;
   while (this->PE_reference_.pop (temp) != -1)

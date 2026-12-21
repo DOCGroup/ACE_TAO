@@ -16,7 +16,7 @@ Client::init (int argc,
 {
   // Init the ORB.
   manager_.init (argc, argv);
-  CORBA::ORB_var const orb = manager_.orb();
+  CORBA::ORB_var const orb = manager_.orb ();
   // Initialize the naming services
   if (my_name_client_.init (orb.in ()) != 0)
     {
@@ -142,7 +142,7 @@ Client::test_define_property ()
   // Prepare a String and "define" that in the PropertySet.
   CORBA::String_var strvar (CORBA::string_dup ("Test_String"));
   anyval <<= strvar.in ();
-  char const * newstr {};
+  char const* newstr {};
   anyval >>= newstr;
   propsetdef_->define_property ("string_property",
                                 anyval);
@@ -164,7 +164,7 @@ Client::test_get_all_property_names ()
   // The extra ptr's and out's required to avoind SunnCC's warning
   // when foo.out () is passed to a function.
   CosPropertyService::PropertyNames_var names_var;
-  CosPropertyService::PropertyNames     *names_ptr {};
+  CosPropertyService::PropertyNames *names_ptr {};
   CosPropertyService::PropertyNames_out names_out (names_ptr);
 
   CosPropertyService::PropertyNamesIterator_var iterator_var;
@@ -271,12 +271,12 @@ Client::test_get_properties ()
                           static_cast<char const*> (properties [pi].property_name.in ())));
 
               // Print the value.
-              CORBA::Char    char_val {};
-              CORBA::Long    long_val {};
-              CORBA::ULong  ulong_val {};
-              CORBA::Float  float_val {};
+              CORBA::Char char_val {};
+              CORBA::Long long_val {};
+              CORBA::ULong ulong_val {};
+              CORBA::Float float_val {};
               CORBA::Double double_val {};
-              char const *  string_val {};
+              char const* string_val {};
 
               if (properties [pi].property_value >>=
                   CORBA::Any::to_char (char_val))
@@ -328,7 +328,7 @@ Client::test_get_number_of_properties ()
 // Test delete_property.
 
 int
-Client::test_delete_property (char const *property_name)
+Client::test_delete_property (char const* property_name)
 {
   try
     {
@@ -336,12 +336,12 @@ Client::test_delete_property (char const *property_name)
 
       this->propsetdef_->delete_property (property_name_var.in ());
     }
-  catch (CORBA::UserException const&)
+  catch (CORBA::UserException const &)
     {
       // For no property, it is ok to get the user exception.
       return 0;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Not an user exception");
       return -1;
@@ -631,7 +631,7 @@ Client::test_get_property_value ()
                             -1);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("get_property_value");
       return -1;
@@ -640,7 +640,7 @@ Client::test_get_property_value ()
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -662,7 +662,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG, "Test succeeded\n"));
       }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("PropertyService Test : client");
       return -1;

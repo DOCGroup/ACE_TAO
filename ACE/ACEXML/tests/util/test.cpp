@@ -30,7 +30,7 @@ static int run_tests(ACEXML_String test_strings[NUM_TEST_STRS], int iterations)
   int i {};
   for (i = 0; i < iterations; ++i)
   {
-    ACEXML_String const tmp = ACEXML_escape_string(test_strings[i % NUM_TEST_STRS]);
+    ACEXML_String const tmp = ACEXML_escape_string (test_strings[i % NUM_TEST_STRS]);
     if (! is_escaped(tmp))
     {
       ACE_ERROR ((LM_ERROR, "Error: Failed to escape string\n"));
@@ -95,7 +95,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     ACE_TEXT("&xxxx\"xxxxxxx&xx xxx'xxxxx xx<xxxxxxx>xxxxxxx xx\"xxxxxxxxxxxx>"),
   };
 
-  if (run_tests(test_strings, MAX_ITERATIONS) != 0)
+  if (run_tests (test_strings, MAX_ITERATIONS) != 0)
   {
     return 1;
   }
@@ -109,7 +109,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
   }
 
-  if (run_tests(test_strings, MAX_ITERATIONS / 10) != 0)
+  if (run_tests (test_strings, MAX_ITERATIONS / 10) != 0)
   {
     return 1;
   }

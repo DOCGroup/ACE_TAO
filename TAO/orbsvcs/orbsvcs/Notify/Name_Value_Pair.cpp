@@ -70,7 +70,7 @@ namespace TAO_Notify
     value = p.value() ? "true" : "false";
   }
 
-  NVP::NVP(char const * n, CORBA::Long v)
+  NVP::NVP(char const *n, CORBA::Long v)
     : name(n)
   {
     char buf[64];
@@ -79,12 +79,12 @@ namespace TAO_Notify
     value = buf;
   }
 
-  NVP::NVP(char const * n, char const * v)
+  NVP::NVP(char const *n, char const *v)
     : name(n), value(v)
   {
   }
 
-  NVP::NVP(char const * n, ACE_CString const & v)
+  NVP::NVP(char const *n, ACE_CString const & v)
     : name(n), value(v)
   {
   }

@@ -102,7 +102,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
     {
       ACE_SOCK_Stream *sock = new ACE_SOCK_Stream;
       acceptor_.accept(*sock);
-      ch = channels_[0] == nullptr ? std::addressof (channels_[0]) :std::addressof (channels_[1]);
+      ch = channels_[0] == nullptr ? std::addressof (channels_[0]) : std::addressof (channels_[1]);
       *ch = new ACE::HTBP::Channel(*sock);
       this->reactor()->register_handler (sock->get_handle(),
                                          this,
@@ -140,7 +140,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input ")
                       ACE_TEXT ("Creating new stream handler for %H\n"),
-                      stream->get_handle()));
+                      stream->get_handle ()));
           Stream_Handler *sh = new Stream_Handler(*stream);
           session->handler (sh);
         }
@@ -149,7 +149,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input ")
                       ACE_TEXT ("There is already a handler for %H\n"),
-                      stream->get_handle()));
+                      stream->get_handle ()));
         }
 
       if ((*ch)->state() == ACE::HTBP::Channel::Data_Queued)

@@ -179,9 +179,9 @@ TAO::HTIOP::Connection_Handler::handle_input (ACE_HANDLE h)
           if (TAO_debug_level > 2)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT("TAO::HTIOP::Connection_Handler::handle_input: ")
-                          ACE_TEXT("now binding to %H\n"),
-                          peer().get_handle()));
+                              ACE_TEXT("TAO::HTIOP::Connection_Handler::handle_input: ")
+                              ACE_TEXT("now binding to %H\n"),
+                              peer().get_handle()));
             }
         }
       return result;
@@ -268,7 +268,7 @@ TAO::HTIOP::Connection_Handler::process_listen_point_list
       if (listen_point.port)
         {
           addr.ACE_INET_Addr::set (listen_point.port,
-                    listen_point.host.in ());
+                                   listen_point.host.in ());
         }
       else
         {

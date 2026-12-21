@@ -513,9 +513,9 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                          ACE_TEXT ("cannot open acceptor")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) ")
+                        ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                        ACE_TEXT ("cannot open acceptor")));
             }
           return -1;
         }
@@ -532,8 +532,8 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
           if (TAO_debug_level > 5)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) IIOP_Acceptor::open_i() ")
-                          ACE_TEXT ("trying to listen on port %d\n"), p));
+                        ACE_TEXT ("TAO (%P|%t) IIOP_Acceptor::open_i() ")
+                        ACE_TEXT ("trying to listen on port %d\n"), p));
             }
 
           // Now try to actually open on that port
@@ -557,9 +557,9 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                          ACE_TEXT ("cannot open acceptor")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) ")
+                        ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                        ACE_TEXT ("cannot open acceptor")));
             }
           return -1;
         }
@@ -575,9 +575,9 @@ TAO::SSLIOP::Acceptor::ssliop_open_i (TAO_ORB_Core *orb_core,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("\n\nTAO (%P|%t) ")
-                      ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
-                      ACE_TEXT ("cannot get local addr")));
+                    ACE_TEXT ("\n\nTAO (%P|%t) ")
+                    ACE_TEXT ("SSLIOP_Acceptor::open_i - %p\n\n"),
+                    ACE_TEXT ("cannot get local addr")));
         }
       return -1;
     }
@@ -655,11 +655,11 @@ TAO::SSLIOP::Acceptor::parse_options_i (int &argc, ACE_CString ** argv)
           else
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("TAO (%P|%t) Invalid ")
-                                 ACE_TEXT ("IIOP/SSL endpoint ")
-                                 ACE_TEXT ("port: <%s>\n"),
-                                 value.c_str ()),
-                                -1);
+                               ACE_TEXT ("TAO (%P|%t) Invalid ")
+                               ACE_TEXT ("IIOP/SSL endpoint ")
+                               ACE_TEXT ("port: <%s>\n"),
+                               value.c_str ()),
+                              -1);
             }
         }
       else
@@ -716,12 +716,12 @@ TAO::SSLIOP::Acceptor::verify_secure_configuration (TAO_ORB_Core *orb_core,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Cannot support secure ")
-                      ACE_TEXT ("IIOP over SSL connection if\n")
-                      ACE_TEXT ("(%P|%t) standard profile ")
-                      ACE_TEXT ("components are disabled\n")
-                      ACE_TEXT ("(%P|%t) or IIOP 1.0 endpoint is ")
-                      ACE_TEXT ("used.\n")));
+                    ACE_TEXT ("(%P|%t) Cannot support secure ")
+                    ACE_TEXT ("IIOP over SSL connection if\n")
+                    ACE_TEXT ("(%P|%t) standard profile ")
+                    ACE_TEXT ("components are disabled\n")
+                    ACE_TEXT ("(%P|%t) or IIOP 1.0 endpoint is ")
+                    ACE_TEXT ("used.\n")));
         }
 
       errno = EINVAL;

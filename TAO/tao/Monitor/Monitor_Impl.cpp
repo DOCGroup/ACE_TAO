@@ -18,7 +18,7 @@ public:
   {
   }
 
-  void execute (char const* /* command */) override
+  void execute (char const * /* command */) override
   {
     try
       {
@@ -26,7 +26,7 @@ public:
         ::Monitor::DataList d;
         sub_->push (d);
       }
-    catch (::CORBA::Exception const&)
+    catch (::CORBA::Exception const &)
       {
       }
   }
@@ -41,7 +41,7 @@ Monitor_Impl::Monitor_Impl (CORBA::ORB_ptr orb)
 }
 
 ::Monitor::NameList *
-Monitor_Impl::get_statistic_names (char const * filter)
+Monitor_Impl::get_statistic_names (char const *filter)
 {
   Monitor_Control_Types::NameList mc_names =
     Monitor_Point_Registry::instance ()->names ();
@@ -70,7 +70,7 @@ Monitor_Impl::get_statistic_names (char const * filter)
 }
 
 ::Monitor::DataList *
-Monitor_Impl::get_statistics (::Monitor::NameList const & names)
+Monitor_Impl::get_statistics (::Monitor::NameList const &names)
 {
   ::Monitor::DataList *datalist {};
   ACE_NEW_THROW_EX (datalist,
@@ -90,7 +90,7 @@ Monitor_Impl::get_statistics (::Monitor::NameList const & names)
       if (monitor != nullptr)
         {
           Monitor_Control_Types::Data d (monitor->type ());
-          CORBA::ULong const length = datalist->length();
+          CORBA::ULong const length = datalist->length ();
           datalist->length (length + 1);
           ::Monitor::Data data {};
           TAO_Monitor::get_monitor_data (monitor, data, false);
@@ -104,7 +104,7 @@ Monitor_Impl::get_statistics (::Monitor::NameList const & names)
 }
 
 ::Monitor::DataList *
-Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const & names)
+Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const &names)
 {
   ::Monitor::DataList *datalist {};
   ACE_NEW_THROW_EX (datalist,
@@ -122,7 +122,7 @@ Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const & names)
 
       if (monitor != nullptr)
         {
-          CORBA::ULong const length = datalist->length();
+          CORBA::ULong const length = datalist->length ();
           datalist->length (length + 1);
           ::Monitor::Data data {};
           TAO_Monitor::get_monitor_data (monitor, data, true);
@@ -138,7 +138,7 @@ Monitor_Impl::get_and_clear_statistics (::Monitor::NameList const & names)
 void
 TAO_Monitor::get_monitor_data (
    ACE::Monitor_Control::Monitor_Base *monitor,
-   Monitor::Data& data,
+   Monitor::Data &data,
    bool clear)
 {
   // If it's not a counter, we need to make sure that we have
@@ -203,7 +203,7 @@ TAO_Monitor::get_monitor_data (
 }
 
 ::Monitor::NameList *
-Monitor_Impl::clear_statistics (::Monitor::NameList const & names)
+Monitor_Impl::clear_statistics (::Monitor::NameList const &names)
 {
   ::Monitor::NameList *namelist {};
   ACE_NEW_THROW_EX (namelist,
@@ -236,8 +236,8 @@ Monitor_Impl::clear_statistics (::Monitor::NameList const & names)
 
 ::Monitor::ConstraintStructList *
 Monitor_Impl::register_constraint (
-      ::Monitor::NameList const & names,
-      char const * cs,
+      ::Monitor::NameList const &names,
+      char const *cs,
       ::Monitor::Subscriber_ptr sub)
 {
   ::Monitor::ConstraintStructList *constraintlist {};
@@ -273,7 +273,7 @@ Monitor_Impl::register_constraint (
 
 void
 Monitor_Impl::unregister_constraints (
-  ::Monitor::ConstraintStructList const & constraint)
+  ::Monitor::ConstraintStructList const &constraint)
 {
   MC_ADMINMANAGER* const mgr = ACE_Dynamic_Service<MC_ADMINMANAGER>::instance ("MC_ADMINMANAGER");
 

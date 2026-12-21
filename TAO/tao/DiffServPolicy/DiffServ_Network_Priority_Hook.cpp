@@ -33,9 +33,9 @@ TAO_DiffServ_Network_Priority_Hook::update_network_priority (
                 TAO::Portable_Server::Cached_Policies::NetworkPriorityModel (
                   network_priority_model));
 
-              TAO::DiffservCodepoint const request_diffserv_codepoint  = npp->request_diffserv_codepoint ();
+              TAO::DiffservCodepoint const request_diffserv_codepoint = npp->request_diffserv_codepoint ();
 
-              TAO::DiffservCodepoint const reply_diffserv_codepoint  = npp->reply_diffserv_codepoint ();
+              TAO::DiffservCodepoint const reply_diffserv_codepoint = npp->reply_diffserv_codepoint ();
 
               poa.cached_policies ().request_diffserv_codepoint (
                 request_diffserv_codepoint);

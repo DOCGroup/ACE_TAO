@@ -500,9 +500,9 @@ TAO_FT_Naming_Server::parse_args (int argc,
         if (result == 0 || result == EOF)
           {
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("(%P|%t) ERROR: Unable to ")
-                               ACE_TEXT ("process <-b> option")),
-                              -1);
+                             ACE_TEXT ("(%P|%t) ERROR: Unable to ")
+                             ACE_TEXT ("process <-b> option")),
+                            -1);
           }
         this->base_address_ = (void *) address;
         break;
@@ -602,9 +602,9 @@ TAO_FT_Naming_Server::parse_args (int argc,
   if (f_opt_used + u_opt_used + r_opt_used > 1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ERROR: Only one persistence option ")
-                         ACE_TEXT ("can be provided.\n\n")),
-                        -1);
+                       ACE_TEXT ("ERROR: Only one persistence option ")
+                       ACE_TEXT ("can be provided.\n\n")),
+                      -1);
     }
 
   // If naming context or object group persistence is being used then

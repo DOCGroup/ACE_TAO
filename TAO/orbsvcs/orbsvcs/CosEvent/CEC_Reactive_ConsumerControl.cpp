@@ -119,7 +119,7 @@ TAO_CEC_Reactive_ConsumerControl::need_to_disconnect (PortableServer::ServantBas
   if (this->typed_event_channel_)
     {
       // Typed EC
-      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY* entry {};
+      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY *entry {};
       if (this->typed_event_channel_->
           get_servant_retry_map ().find (proxy, entry) == 0)
         {
@@ -135,7 +135,7 @@ TAO_CEC_Reactive_ConsumerControl::need_to_disconnect (PortableServer::ServantBas
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   // Un-typed EC
-  TAO_CEC_EventChannel::ServantRetryMap::ENTRY* entry {};
+  TAO_CEC_EventChannel::ServantRetryMap::ENTRY *entry {};
   if (this->event_channel_->
       get_servant_retry_map ().find (proxy, entry) == 0)
     {
@@ -160,7 +160,7 @@ TAO_CEC_Reactive_ConsumerControl::successful_transmission (PortableServer::Serva
   if (this->typed_event_channel_)
     {
       // Typed EC
-      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY* entry {};
+      TAO_CEC_TypedEventChannel::ServantRetryMap::ENTRY *entry {};
       if (this->typed_event_channel_->
           get_servant_retry_map ().find (proxy, entry) == 0)
         {
@@ -172,7 +172,7 @@ TAO_CEC_Reactive_ConsumerControl::successful_transmission (PortableServer::Serva
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
   // Un-typed EC
-  TAO_CEC_EventChannel::ServantRetryMap::ENTRY* entry {};
+  TAO_CEC_EventChannel::ServantRetryMap::ENTRY *entry {};
   if (this->event_channel_->
       get_servant_retry_map ().find (proxy, entry) == 0)
     {

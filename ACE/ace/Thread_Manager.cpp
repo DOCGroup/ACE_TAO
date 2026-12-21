@@ -1102,17 +1102,17 @@ ACE_Thread_Manager::suspend_thr (ACE_Thread_Descriptor *td, int)
   int const result = ACE_Thread::suspend (td->thr_handle_);
   if (result == -1)
     {
-    if (errno != ENOTSUP)
-      {
-        this->thr_to_be_removed_.enqueue_tail (td);
-      }
-    return -1;
-  }
+      if (errno != ENOTSUP)
+        {
+          this->thr_to_be_removed_.enqueue_tail (td);
+        }
+      return -1;
+    }
   else
     {
-    ACE_SET_BITS (td->thr_state_, ACE_THR_SUSPENDED);
-    return 0;
-  }
+      ACE_SET_BITS (td->thr_state_, ACE_THR_SUSPENDED);
+      return 0;
+    }
 }
 
 int
@@ -1123,17 +1123,17 @@ ACE_Thread_Manager::resume_thr (ACE_Thread_Descriptor *td, int)
   int const result = ACE_Thread::resume (td->thr_handle_);
   if (result == -1)
     {
-    if (errno != ENOTSUP)
-      {
-        this->thr_to_be_removed_.enqueue_tail (td);
-      }
-    return -1;
-  }
+      if (errno != ENOTSUP)
+        {
+          this->thr_to_be_removed_.enqueue_tail (td);
+        }
+      return -1;
+    }
   else
     {
-    ACE_CLR_BITS (td->thr_state_, ACE_THR_SUSPENDED);
-    return 0;
-  }
+      ACE_CLR_BITS (td->thr_state_, ACE_THR_SUSPENDED);
+      return 0;
+    }
 }
 
 int
@@ -1677,7 +1677,7 @@ ACE_Thread_Manager::wait_grp (int grp_id)
         // can't help much.
         if (biter.next ()->grp_id_ == grp_id)
           {
-            ACE_Thread_Descriptor_Base * const tdb = biter.advance_and_remove (false);
+            ACE_Thread_Descriptor_Base *const tdb = biter.advance_and_remove (false);
             copy_table[copy_count++] = *tdb;
             delete tdb;
           }
@@ -1986,7 +1986,7 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
         // If threads are created as THR_DETACHED or THR_DAEMON, we can't help much here.
         if (titer.next ()->task_ == task)
           {
-            ACE_Thread_Descriptor_Base * const tdb = titer.advance_and_remove (false);
+            ACE_Thread_Descriptor_Base *const tdb = titer.advance_and_remove (false);
 # ifndef ACE_LACKS_PTHREAD_JOIN
             copy_table[copy_count++] = *tdb;
 # endif

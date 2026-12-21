@@ -32,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -139,7 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const iogr = make_iogr ("Domain_1", 1, 1, servers);
 
-      Test::Hello_var const hello_iogr = Test::Hello::_narrow(iogr.in ());
+      Test::Hello_var const hello_iogr = Test::Hello::_narrow (iogr.in ());
 
       CORBA::ULong last_server {};
 

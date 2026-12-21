@@ -130,7 +130,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyFilter::FilterFactory_var dff =
       ec->default_filter_factory ();
 
-    ACE_ASSERT (!CORBA::is_nil(dff.in()));
+    ACE_ASSERT (!CORBA::is_nil (dff.in ()));
 
     CosNotifyFilter::Filter_var filter = dff->create_filter ("EXTENDED_TCL");
 

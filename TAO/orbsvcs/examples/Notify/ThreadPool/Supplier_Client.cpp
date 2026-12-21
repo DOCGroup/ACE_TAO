@@ -24,7 +24,7 @@ TAO_Notify_ThreadPool_Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  ACE_TCHAR const *current_arg {};
+  ACE_TCHAR const* current_arg {};
 
   while (arg_shifter.is_anything_left ())
     {

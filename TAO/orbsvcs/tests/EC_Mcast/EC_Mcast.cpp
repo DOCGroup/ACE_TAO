@@ -57,10 +57,10 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
         return 1;
       }
 
-     if (this->parse_config_file ())
-     {
-       return 1;
-     }
+      if (this->parse_config_file ())
+      {
+        return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Execution parameters:\n"
@@ -400,7 +400,7 @@ ECM_Driver::parse_config_file ()
       {
         return -1;
       }
-      ACE_Read_Buffer reader(cfg);
+      ACE_Read_Buffer reader (cfg);
       char* buf = reader.read (' ', ' ', '\0');
       char* name = CORBA::string_dup (buf);
       reader.alloc()->free (buf);

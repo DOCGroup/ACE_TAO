@@ -118,7 +118,7 @@ MTTEST (void *args)
 
           // Read back the written message
           // Twice the size of the socket buffer
-          File::Descriptor::DataBuffer_var const data_received = fd->read (128*1024);
+          File::Descriptor::DataBuffer_var const data_received = fd->read (128 * 1024);
         }
 
       // close the file

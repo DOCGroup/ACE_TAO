@@ -146,7 +146,7 @@ TAO_ECG_CDR_Message_Receiver::Requests::init (size_t size,
   }
 
   ACE_NEW_RETURN (this->fragmented_requests_,
-                  TAO_ECG_UDP_Request_Entry*[size],
+                  TAO_ECG_UDP_Request_Entry* [size],
                   -1);
 
   this->size_ = size;

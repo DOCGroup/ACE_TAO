@@ -298,12 +298,12 @@ TAO::SSLIOP::Protocol_Factory::parse_x509_file (char *arg, char *&path)
 
   if (ACE_OS::strcasecmp (type_name, "ASN1") == 0)
   {
-      return SSL_FILETYPE_ASN1;
+    return SSL_FILETYPE_ASN1;
   }
 
   if (ACE_OS::strcasecmp (type_name, "PEM") == 0)
   {
-      return SSL_FILETYPE_PEM;
+    return SSL_FILETYPE_PEM;
   }
 
   return -1;
@@ -355,8 +355,8 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
     if (TAO_debug_level > 0)
       {
         ORBSVCS_ERROR ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - Unable to set the session id ")
-                    ACE_TEXT ("context to \'%C\'\n"), session_id_context_));
+                        ACE_TEXT ("TAO (%P|%t) - Unable to set the session id ")
+                        ACE_TEXT ("context to \'%C\'\n"), session_id_context_));
       }
 
     return -1;
@@ -461,10 +461,10 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
                   || timeout < 0)
                 {
                   ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                     "ERROR: Invalid -SSLAcceptTimeout "
-                                     "value: %s.\n",
-                                     argv[curarg]),
-                                    -1);
+                                         "ERROR: Invalid -SSLAcceptTimeout "
+                                         "value: %s.\n",
+                                         argv[curarg]),
+                                        -1);
                 }
               else
                 {
@@ -603,8 +603,8 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
         if (TAO_debug_level > 0)
           {
             ORBSVCS_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Loaded ")
-                        ACE_TEXT ("more entropy from <%s>\n"), path));
+                            ACE_TEXT ("TAO (%P|%t) - Loaded ")
+                            ACE_TEXT ("more entropy from <%s>\n"), path));
           }
       }
 
@@ -674,7 +674,7 @@ TAO::SSLIOP::Protocol_Factory::init (int argc, ACE_TCHAR* argv[])
       if (ssl_ctx->dh_params (dhparams_path.in(),
                               dhparams_type) != 0)
         {
-          if (std::strcmp (dhparams_path.in(), certificate_path.in()))
+          if (std::strcmp (dhparams_path.in (), certificate_path.in ()))
             {
               // We only want to fail catastrophically if the user specified
               // a dh parameter file and we were unable to actually find it

@@ -205,8 +205,8 @@ ACEXML_INLINE ACEXML_Char
 ACEXML_Parser::get ()
 {
   ACEXML_Char ch {};
-  ACEXML_InputSource const* const ip = this->current_->getInputSource();
-  ACEXML_CharStream* const instream = ip->getCharStream();
+  ACEXML_InputSource const * const ip = this->current_->getInputSource();
+  ACEXML_CharStream * const instream = ip->getCharStream();
 
   if (instream->get (ch) != -1)
     {
@@ -237,8 +237,8 @@ ACEXML_Parser::peek ()
   // Using an extra level of indirection so we can
   // manage document location in the future.
   ACEXML_Char ch {};
-  ACEXML_InputSource const* const ip = this->current_->getInputSource();
-  ACEXML_CharStream* const instream = ip->getCharStream();
+  ACEXML_InputSource const * const ip = this->current_->getInputSource();
+  ACEXML_CharStream * const instream = ip->getCharStream();
   ch = static_cast<ACEXML_Char> (instream->peek ());
   return (ch > 0 ? ch : 0);
 }
@@ -250,7 +250,7 @@ ACEXML_Parser::parse_token (ACEXML_Char const *keyword)
     {
       return -1;
     }
-  ACEXML_Char const* ptr = keyword;
+  ACEXML_Char const *ptr = keyword;
   for (; *ptr != 0 && (this->get() == *ptr); ++ptr)
     ;
   if (*ptr == 0)

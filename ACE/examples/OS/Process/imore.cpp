@@ -219,7 +219,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_HANDLE const infile = ACE_OS::open (fname, O_RDONLY);
   if (infile == ACE_INVALID_HANDLE)
   {
-      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", fname), -1);
+    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", fname), -1);
   }
 
   ACE_Process new_process;

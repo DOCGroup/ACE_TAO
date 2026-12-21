@@ -390,8 +390,8 @@ TAO_LB_LoadManager::register_load_monitor (
           if (TAO_debug_level > 0)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          "TAO_LB_LoadManager::register_load_monitor: "
-                          "Unable to schedule timer.\n"));
+                              "TAO_LB_LoadManager::register_load_monitor: "
+                              "Unable to schedule timer.\n"));
             }
 
           (void) this->monitor_map_.unbind (the_location);
@@ -408,8 +408,8 @@ TAO_LB_LoadManager::register_load_monitor (
       if (TAO_debug_level > 0)
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "TAO_LB_LoadManager::register_load_monitor: "
-                      "Unable to register load monitor.\n"));
+                          "TAO_LB_LoadManager::register_load_monitor: "
+                          "Unable to register load monitor.\n"));
         }
 
       throw CORBA::INTERNAL ();
@@ -458,8 +458,8 @@ TAO_LB_LoadManager::remove_load_monitor (
           if (TAO_debug_level > 0)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          "TAO_LB_LoadManager::remove_load_monitor: "
-                          "Unable to cancel timer.\n"));
+                              "TAO_LB_LoadManager::remove_load_monitor: "
+                              "Unable to cancel timer.\n"));
             }
 
           throw CORBA::INTERNAL ();

@@ -49,7 +49,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "-k <ior> "
         "-o <iorfile> -e <# of events> "
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
 

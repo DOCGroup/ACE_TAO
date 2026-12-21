@@ -33,7 +33,7 @@ TAO_Notify_ThreadPool_Supplier::run ()
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-    ACE_DEBUG ((LM_DEBUG, "(%P, %t) Waiting for %d consumers to connect...\n", this->expected_consumer_count_-1));
+    ACE_DEBUG ((LM_DEBUG, "(%P, %t) Waiting for %d consumers to connect...\n", this->expected_consumer_count_ - 1));
 
     // Wait till the consumers are ready to go.
     while (this->consumer_count_ != this->expected_consumer_count_)

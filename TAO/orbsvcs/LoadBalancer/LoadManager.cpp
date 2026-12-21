@@ -67,7 +67,7 @@ parse_args (int argc, ACE_TCHAR * argv[], int & default_strategy)
           else
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Unknown strategy, using RoundRobin\n")));
+                              ACE_TEXT ("Unknown strategy, using RoundRobin\n")));
             }
           break;
         case 'i':
@@ -120,7 +120,7 @@ TAO_LB_run_load_manager (void * orb_arg)
 #endif  /* linux && ACE_HAS_THREADS */
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
     {

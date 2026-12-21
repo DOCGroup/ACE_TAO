@@ -12,7 +12,7 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 class Trigger8k : public Control_Action
 {
-  void execute (char const* /* command */) override
+  void execute (char const * /* command */) override
   {
     ACE_DEBUG ((LM_DEBUG, "Total bytes received is above 8k\n"));
   }
@@ -20,7 +20,7 @@ class Trigger8k : public Control_Action
 
 class Trigger16k : public Control_Action
 {
-  void execute (char const* /* command */) override
+  void execute (char const * /* command */) override
   {
     ACE_DEBUG ((LM_DEBUG, "Total bytes received is above 16k\n"));
   }
@@ -64,7 +64,7 @@ public:
 #endif /* ACE_HAS_MONITOR_FRAMEWORK==1 */
 
 int
-ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
+ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */[])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
   /// Set the timer for # of threads check at 2 sec.

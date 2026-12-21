@@ -165,7 +165,7 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
   // variables for the timing measurements
   ACE_hrtime_t startTime, endTime;
   ACE_CDR::Double messageLatency_usec = 0.0;
-  ACE_CDR::ULong const msgLen = seqLen*ACE_CDR::OCTET_SIZE;
+  ACE_CDR::ULong const msgLen = seqLen * ACE_CDR::OCTET_SIZE;
 
   // explicity configure Nagling. Default is
   // Options_Manager::test_enable_nagle=0 so default configurations is

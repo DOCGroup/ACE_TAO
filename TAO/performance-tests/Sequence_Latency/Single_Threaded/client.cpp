@@ -63,7 +63,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-x (disable shutdown) "
                            "-h (dump history) "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line

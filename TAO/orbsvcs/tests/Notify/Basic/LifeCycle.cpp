@@ -173,8 +173,8 @@ LifeCycle::create_consumer_admin ()
 
   if (TAO_debug_level)
     {
-      ACE_DEBUG ((LM_DEBUG,
-                  "created consumer admin\n"));
+     ACE_DEBUG ((LM_DEBUG,
+                 "created consumer admin\n"));
     }
 }
 

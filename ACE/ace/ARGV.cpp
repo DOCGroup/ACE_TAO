@@ -46,7 +46,7 @@ ACE_ARGV_T<CHAR_TYPE>::dump () const
   for (int i {}; i < this->argc_; i++)
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("\nargv_[%i] = %s"),
+                     ACE_TEXT ("\nargv_[%i] = %s"),
                      i, this_obj->argv ()[i]));
     }
 
@@ -106,8 +106,8 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
   if (this->string_to_argv () == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("string_to_argv")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("string_to_argv")));
     }
 }
 
@@ -270,8 +270,8 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
   if (this->queue_.enqueue_tail (ACE_ARGV_Queue_Entry_T<CHAR_TYPE> (next_arg, quote_arg)) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Can't add more to ARGV queue")),
-                        -1);
+                            ACE_TEXT ("Can't add more to ARGV queue")),
+                           -1);
     }
 
   ++this->argc_;

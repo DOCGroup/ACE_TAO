@@ -40,7 +40,7 @@ Connection_Manager::load_ep_addr (char const *file_name)
           // At end of file break the loop and end the sender.
           if (TAO_debug_level > 0)
           {
-            ACE_DEBUG ((LM_DEBUG,"End of Addr file\n"));
+            ACE_DEBUG ((LM_DEBUG, "End of Addr file\n"));
           }
           break;
         }
@@ -589,10 +589,10 @@ Connection_Manager::add_streamctrl (ACE_CString const &flowname,
 
   AVStreams::StreamCtrl_ptr streamctrl {};
 
-  if( streamctrl_any.in() >>= streamctrl )
+  if (streamctrl_any.in () >>= streamctrl)
   {
      // Any still owns the pointer, so we duplicate it
-     AVStreams::StreamCtrl::_duplicate( streamctrl);
+     AVStreams::StreamCtrl::_duplicate (streamctrl);
      this->streamctrls_.bind (flowname, streamctrl);
   }
 }

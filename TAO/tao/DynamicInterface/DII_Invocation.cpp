@@ -105,7 +105,7 @@ namespace TAO
       {
           CORBA::TypeCode_var const tc = this->excp_list_->item (i);
 
-          char const* const xid = tc->id ();
+          char const * const xid = tc->id ();
 
           if (std::strcmp (buf.in (), xid) != 0)
             {

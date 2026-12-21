@@ -42,7 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-i <niterations> "
                                              "-o <iorfile> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 

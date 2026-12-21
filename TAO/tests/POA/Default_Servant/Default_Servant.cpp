@@ -201,7 +201,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       expected_refcount++;
 
       // Assert correctness.
-      ACE_ASSERT (std::addressof (test) == servant.in());
+      ACE_ASSERT (std::addressof (test) == servant.in ());
 
       // Invoke reference_to_servant(). Should retrieve default servant.
       servant =
@@ -209,7 +209,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       expected_refcount++;
 
       // Assert correctness.
-      ACE_ASSERT (std::addressof (test) == servant.in());
+      ACE_ASSERT (std::addressof (test) == servant.in ());
 
       // Report success.
       ACE_DEBUG ((LM_DEBUG,

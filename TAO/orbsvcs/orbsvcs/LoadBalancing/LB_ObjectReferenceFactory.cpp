@@ -213,9 +213,9 @@ TAO_LB_ObjectReferenceFactory::find_object_group (
           if (TAO_debug_level > 0)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          "TAO_LB_ObjectReferenceFactory::"
-                          "find_object_group - "
-                          "Couldn't bind object group reference.\n"));
+                              "TAO_LB_ObjectReferenceFactory::"
+                              "find_object_group - "
+                              "Couldn't bind object group reference.\n"));
             }
 
           throw CORBA::INTERNAL ();

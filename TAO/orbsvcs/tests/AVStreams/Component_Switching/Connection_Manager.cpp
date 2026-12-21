@@ -220,7 +220,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
   this->receiver_ =
     AVStreams::MMDevice::_duplicate (receiver);
 
-  this->sender_ = nullptr ;
+  this->sender_ = nullptr;
 
   CosNaming::Name name (1);
   name.length (1);
@@ -337,7 +337,7 @@ Connection_Manager::connect_to_sender ()
     CORBA::string_dup (sender_entry.entry_to_string ());
 
   // Create the stream control for this stream
-  TAO_StreamCtrl* streamctrl {};
+  TAO_StreamCtrl *streamctrl {};
   ACE_NEW (streamctrl,
            TAO_StreamCtrl);
 

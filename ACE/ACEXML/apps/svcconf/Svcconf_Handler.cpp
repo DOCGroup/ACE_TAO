@@ -324,7 +324,7 @@ ACEXML_Svcconf_Handler::startElement (ACEXML_Char const *,
 
           throw ACEXML_SAXException (msg.c_str ());
         }
-      this->stream_ =   this->stream_svc_type_ == nullptr
+      this->stream_ = this->stream_svc_type_ == nullptr
         ? nullptr
         : dynamic_cast<ACE_Stream_Type *> (const_cast<ACE_Service_Type_Impl *> (this->stream_svc_type_->type ()));
 

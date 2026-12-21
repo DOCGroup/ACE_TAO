@@ -75,14 +75,14 @@ class My_Authenticator
     My_Authenticator &operator= (My_Authenticator const &) = delete;
     My_Authenticator &operator= (My_Authenticator &&) = delete;
 
-    bool authenticate(ACE::INet::AuthenticationBase& auth) const override
+    bool authenticate (ACE::INet::AuthenticationBase &auth) const override
       {
         if (!password.empty ()) auth.password (password);
         if (do_login)
           {
-            std::cout << "Authentication (" << auth.scheme() << ") required." << std::endl;
+            std::cout << "Authentication (" << auth.scheme () << ") required." << std::endl;
             std::cout << "Realm : " << auth.realm () << std::endl
-                      << "User: " << auth.user() << std::endl
+                      << "User: " << auth.user () << std::endl
                       << "Password: \t\t\t (Enter password or press enter for default)\rPassword: ";
             char buf[80] = {0};
             u_int n {};
@@ -91,7 +91,7 @@ class My_Authenticator
               {
                 buf[n++] = char(ch);
               }
-            if (n>0)
+            if (n > 0)
             {
               auth.password (buf);
             }
@@ -112,19 +112,19 @@ class My_FTP_RequestHandler
     My_FTP_RequestHandler &operator= (My_FTP_RequestHandler &&) = delete;
 
   protected:
-    void handle_request_error (ACE::FTP::URL const& url) override
+    void handle_request_error (ACE::FTP::URL const &url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle download for " << url.to_string ().c_str () << std::endl;
       }
 
-    void handle_connection_error (ACE::FTP::URL const& url) override
+    void handle_connection_error (ACE::FTP::URL const &url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    void after_read (char_type const* /*buffer*/, int length_read) override
+    void after_read (char_type const * /*buffer*/, int length_read) override
       {
         this->read_length_ += length_read;
         std::cout << "\r [" << this->read_length_ << "/???]";
@@ -144,7 +144,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   std::unique_ptr<std::ofstream> fout;
-  std::ostream* sout = &std::cout;
+  std::ostream *sout = &std::cout;
 
   if (!parse_args (argc, argv))
     {

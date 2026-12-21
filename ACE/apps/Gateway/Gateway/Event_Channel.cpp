@@ -298,7 +298,7 @@ Event_Channel::complete_connection_connection (Connection_Handler *connection_ha
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "(%t) %p\n",
-                        n == 0 ? "peer has closed down unexpectedly" : "send"),
+                         n == 0 ? "peer has closed down unexpectedly" : "send"),
                         -1);
     }
   return 0;

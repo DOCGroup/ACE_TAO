@@ -236,17 +236,17 @@ namespace
               }
             catch (const CORBA::OBJECT_NOT_EXIST&)
               {
-                xc= nullptr;
+                xc = nullptr;
                 ACE_DEBUG ((LM_DEBUG, " {Destroyed}"));
               }
             catch (const CORBA::TRANSIENT&)
               {
-                 xc= nullptr;
+                 xc = nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Transient context IOR}"));
               }
             catch (const CORBA::TIMEOUT&)
               {
-                 xc= nullptr;
+                 xc = nullptr;
                  ACE_DEBUG ((LM_DEBUG, " {Operation on conext IOR timed out}"));
               }
 

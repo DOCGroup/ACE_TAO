@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-n <nthreads> "
                            "-i <niterations> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 Client::Client (int niterations,
                 const char* ior)
   : niterations_ (niterations),
-     ior_ (ior)
+    ior_ (ior)
 {
 }
 
@@ -144,9 +144,9 @@ Client::svc ()
 
           server->test_method ();
           if (TAO_debug_level > 0 && i % 100 == 0)
-          {
-            ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
-          }
+    {
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
+    }
         }
     }
   catch (CORBA::Exception const &ex)

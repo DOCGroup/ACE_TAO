@@ -147,9 +147,9 @@ TAO_SCIOP_Transport::send_message (TAO_OutputCDR &stream,
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - SCIOP_Transport[%B]::send_message, ")
-                      ACE_TEXT (" write failure - %m\n"),
-                      this->id ()));
+                    ACE_TEXT ("TAO (%P|%t) - SCIOP_Transport[%B]::send_message, ")
+                    ACE_TEXT (" write failure - %m\n"),
+                    this->id ()));
         }
       return -1;
     }

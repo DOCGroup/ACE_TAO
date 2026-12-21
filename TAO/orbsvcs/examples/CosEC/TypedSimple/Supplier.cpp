@@ -37,7 +37,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const typed_consumer = typed_proxy_push_consumer->get_typed_consumer ();
 
       // Narrow the interface
-      Country_var const typed_supplier = Country::_narrow(typed_consumer.in () );
+      Country_var const typed_supplier = Country::_narrow (typed_consumer.in ());
 
       // Invoke the events...
       for (int i {}; i != 100; ++i)

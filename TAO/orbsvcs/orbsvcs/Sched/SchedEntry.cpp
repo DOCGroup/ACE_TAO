@@ -589,7 +589,7 @@ Task_Entry::merge_frames (ACE_Unbounded_Set <Dispatch_Entry *> &dispatch_entries
                ACE::minimum_frame_size (dest_period,
                                         src_period)) < 0)
   {
-      return -1;
+    return -1;
   }
 
   // use iterator for efficient insertion into the destination set

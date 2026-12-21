@@ -97,7 +97,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "usage: %s "
         "-o <iorfile> "
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
 

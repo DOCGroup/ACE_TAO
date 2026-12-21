@@ -96,7 +96,7 @@ TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator *allocator,
       if (-1 == allocator->offset (index->iov_base))
         {
           return this->send (iov, iovcnt, bytes_transferred,
-                             this->io_timeout(dc));
+                             this->io_timeout (dc));
         }
     }
 
@@ -316,8 +316,8 @@ TAO_IIOP_Transport::set_bidir_context_info (TAO_Operation_Details &opdetails)
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_ERROR ((LM_ERROR,
-                              "TAO (%P|%t) - IIOP_Transport::set_bidir_context_info, "
-                              "error getting listen_point\n"));
+                                 "TAO (%P|%t) - IIOP_Transport::set_bidir_context_info, "
+                                 "error getting listen_point\n"));
                 }
 
               return;
@@ -330,9 +330,9 @@ TAO_IIOP_Transport::set_bidir_context_info (TAO_Operation_Details &opdetails)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "TAO (%P|%t) - IIOP_Transport::set_bidir_context_info, "
-                      "listen_point list is empty, client should send a list "
-                      "with at least one point\n"));
+                         "TAO (%P|%t) - IIOP_Transport::set_bidir_context_info, "
+                         "listen_point list is empty, client should send a list "
+                         "with at least one point\n"));
         }
 
       return;

@@ -381,7 +381,7 @@ mutex_test_try_lock_thread (void *args)
           timer.elapsed_time (measured);
           ACE_DEBUG ((LM_DEBUG,
                       "try_lock returned after %u secs, %u usecs\n",
-                      measured.sec(),
+                      measured.sec (),
                       measured.usec()));
 
           if ((measured.sec() == 4 && measured.usec() >= 500000)

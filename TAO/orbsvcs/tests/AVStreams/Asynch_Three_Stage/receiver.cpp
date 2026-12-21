@@ -232,11 +232,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      ACE_Time_Value tv(0, 10000);
-      while(!done)
-      {
-         orb->run (tv);
-      }
+      ACE_Time_Value tv (0, 10000);
+      while (!done)
+        {
+          orb->run (tv);
+        }
 
       // Hack for now....
       ACE_OS::sleep (1);

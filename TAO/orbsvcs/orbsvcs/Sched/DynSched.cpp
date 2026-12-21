@@ -504,7 +504,7 @@ ACE_DynScheduler::lookup_rt_info (handle_t handle,
     return ST_UNKNOWN_TASK;
   }
 
-  RT_Info** entry;
+  RT_Info **entry;
   ACE_Unbounded_Set_Iterator <RT_Info *> i (rt_info_entries_);
   while (i.next (entry) != 0)
     {
@@ -1326,7 +1326,7 @@ ACE_DynScheduler::setup_task_entries ()
   ACE_Unbounded_Set_Iterator <RT_Info *> iter (rt_info_entries_);
   for (u_int i {}; i < tasks (); ++i, iter.advance ())
   {
-    RT_Info** info_entry;
+    RT_Info **info_entry;
 
     // tie task entry to corresponding rt_info
     if (! iter.next (info_entry))
@@ -2321,7 +2321,7 @@ ACE_DynScheduler::output_timeline (char const *filename, char const *heading)
   {
     // open the file
     file = ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR(filename), ACE_TEXT("w"));
-    if (! file)
+    if (!file)
     {
       status = UNABLE_TO_OPEN_SCHEDULE_FILE;
       ORBSVCS_ERROR ((LM_ERROR,

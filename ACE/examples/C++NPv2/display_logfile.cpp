@@ -27,7 +27,7 @@ public:
   {
     this->open (name,
                 &task_, // Initialize writer-side task.
-                nullptr,      // Ignore reader-side task.
+                nullptr, // Ignore reader-side task.
                 nullptr,
                 ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }
@@ -207,7 +207,7 @@ public:
   {
     this->open (ACE_TEXT ("Logrec Reader"),
                 &task_, // Initialize writer-side.
-                nullptr,      // Ignore reader-side.
+                nullptr, // Ignore reader-side.
                 nullptr,
                 ACE_Module<ACE_SYNCH>::M_DELETE_READER);
   }

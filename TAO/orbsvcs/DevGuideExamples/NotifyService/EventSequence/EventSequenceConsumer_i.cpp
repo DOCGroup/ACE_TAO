@@ -12,7 +12,7 @@ EventSequenceConsumer_i::push_structured_events (CosNotification::EventBatch con
 {
   std::cout << "events received " << std::endl;
 
-  char const* value {};
+  char const *value {};
 
   for (unsigned int n {}; n < events.length(); ++n) {
     for (unsigned int i {}; i < events[n].filterable_data.length(); ++i) {

@@ -221,7 +221,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
                         protocol_list[i].protocol_type));
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CORBA Exception Raised");
     }

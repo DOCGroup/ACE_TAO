@@ -77,7 +77,7 @@ AsyncAccessManager::has_server (char const *s) const
 }
 
 void
-AsyncAccessManager::report (char const* operation) const
+AsyncAccessManager::report (char const *operation) const
 {
   const Server_Info* si = info_.operator->();
   ORBSVCS_DEBUG ((LM_DEBUG,

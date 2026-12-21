@@ -51,7 +51,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     poa_manager->activate ();
     // Initialize Notification Service.
     //
-    TAO_Notify_Service* const ns = TAO_Notify_Service::load_default ();
+    TAO_Notify_Service *const ns = TAO_Notify_Service::load_default ();
 
     if (ns == nullptr)
     {
@@ -105,7 +105,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     // Find which space craft we are.
     //
     ACE_INET_Addr space_craft_addr;
-    ACE_TCHAR const * const space_craft_name = argv[1];
+    ACE_TCHAR const *const space_craft_name = argv[1];
 
     // Do a quick mapping to mcast addresses.
     //

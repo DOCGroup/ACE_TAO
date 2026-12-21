@@ -56,7 +56,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
             "-p <how many seconds to delay> "
             "-o <readyfile> -e <# of events> "
             "\n",
-            argv [0]),
+            argv[0]),
             -1);
       }
   // Indicates successful parsing of the command line

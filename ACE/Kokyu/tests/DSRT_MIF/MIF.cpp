@@ -119,7 +119,7 @@ int MyTask::svc ()
   return 0;
 }
 
-int ACE_TMAIN (int,ACE_TCHAR**)
+int ACE_TMAIN (int, ACE_TCHAR **)
 {
   Kokyu::DSRT_ConfigInfo config_info;
 
@@ -158,7 +158,7 @@ int ACE_TMAIN (int,ACE_TCHAR**)
       if (mytask1.activate (flags) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                          "EC (%P|%t) cannot activate task\n"));
+                      "EC (%P|%t) cannot activate task\n"));
         }
     }
 
@@ -168,7 +168,7 @@ int ACE_TMAIN (int,ACE_TCHAR**)
       if (mytask2.activate (flags) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                          "EC (%P|%t) cannot activate task\n"));
+                      "EC (%P|%t) cannot activate task\n"));
         }
     }
 
@@ -178,7 +178,7 @@ int ACE_TMAIN (int,ACE_TCHAR**)
       if (mytask3.activate (flags) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                          "EC (%P|%t) cannot activate task\n"));
+                      "EC (%P|%t) cannot activate task\n"));
         }
     }
 

@@ -404,7 +404,7 @@ CORBA::TypeCode_ptr
 CORBA::ORB::create_struct_tc (
     char const *id,
     char const *name,
-    CORBA::StructMemberSeq const & members)
+    CORBA::StructMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -423,7 +423,7 @@ CORBA::ORB::create_union_tc (
     char const *id,
     char const *name,
     CORBA::TypeCode_ptr discriminator_type,
-    CORBA::UnionMemberSeq const & members)
+    CORBA::UnionMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -444,7 +444,7 @@ CORBA::TypeCode_ptr
 CORBA::ORB::create_enum_tc (
     char const *id,
     char const *name,
-    CORBA::EnumMemberSeq const & members)
+    CORBA::EnumMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -480,7 +480,7 @@ CORBA::TypeCode_ptr
 CORBA::ORB::create_exception_tc (
     char const *id,
     char const *name,
-    CORBA::StructMemberSeq const & members)
+    CORBA::StructMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -600,7 +600,7 @@ CORBA::ORB::create_value_tc (
     char const *name,
     CORBA::ValueModifier type_modifier,
     CORBA::TypeCode_ptr concrete_base,
-    CORBA::ValueMemberSeq const & members)
+    CORBA::ValueMemberSeq const &members)
 {
   TAO_TypeCodeFactory_Adapter *adapter =
     ACE_Dynamic_Service<TAO_TypeCodeFactory_Adapter>::instance (
@@ -1012,7 +1012,7 @@ CORBA::ORB::resolve_initial_references (char const *name,
 
 #if !defined(CORBA_E_MICRO)
 void
-CORBA::ORB::register_initial_reference (char const * id, CORBA::Object_ptr obj)
+CORBA::ORB::register_initial_reference (char const *id, CORBA::Object_ptr obj)
 {
   if (id == nullptr || std::strlen (id) == 0)
     {
@@ -1033,7 +1033,7 @@ CORBA::ORB::register_initial_reference (char const * id, CORBA::Object_ptr obj)
 }
 
 CORBA::Object_ptr
-CORBA::ORB::unregister_initial_reference (char const * id)
+CORBA::ORB::unregister_initial_reference (char const *id)
 {
   if (id == nullptr || std::strlen (id) == 0)
     {
@@ -1098,7 +1098,7 @@ namespace TAO
 {
   bool
   parse_orb_opt (ACE_Argv_Type_Converter& command_line,
-                 ACE_TCHAR const* orb_opt,
+                 ACE_TCHAR const *orb_opt,
                  ACE_TString& opt_arg)
   {
     if (opt_arg.length () > 0)
@@ -1151,13 +1151,13 @@ namespace TAO
   }
 
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt>
-  find_orb_context (ACE_TString const& orbconfig_string)
+  find_orb_context (ACE_TString const & orbconfig_string)
     {
       ACE_TCHAR const *arg = orbconfig_string.c_str ();
 
       // Need a local repo? Make one which typically should not be as
       // big as the default repository
-      if  (ACE_OS::strcasecmp (arg, ACE_TEXT("LOCAL")) == 0)
+      if (ACE_OS::strcasecmp (arg, ACE_TEXT ("LOCAL")) == 0)
         {
           ACE_Service_Gestalt* gestalt {};
           ACE_NEW_THROW_EX (gestalt,
@@ -1170,13 +1170,13 @@ namespace TAO
           return ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> (gestalt);
         }
 
-      if  (ACE_OS::strcasecmp (arg, ACE_TEXT("CURRENT")) == 0)
+      if (ACE_OS::strcasecmp (arg, ACE_TEXT ("CURRENT")) == 0)
         {
           return ACE_Service_Config::current ();
         }
 
       // Explicit global case?
-      if  (orbconfig_string.is_empty () || ACE_OS::strcasecmp (arg, ACE_TEXT("GLOBAL")) == 0)
+      if (orbconfig_string.is_empty () || ACE_OS::strcasecmp (arg, ACE_TEXT ("GLOBAL")) == 0)
         {
           return ACE_Service_Config::global ();
         }
@@ -1212,7 +1212,7 @@ namespace TAO
       // Unknown value
       if (TAO_debug_level > 0)
         {
-            TAOLIB_ERROR ((LM_ERROR,
+          TAOLIB_ERROR ((LM_ERROR,
                         ACE_TEXT ("ERROR: -ORBGestalt unknown value <%s>\n"),
                         orbconfig_string.c_str()));
         }
@@ -1524,9 +1524,9 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("Nil object reference or TAO_Stub ")
-                          ACE_TEXT ("pointer is zero when converting\n")
-                          ACE_TEXT ("object reference to URL IOR.\n")));
+                        ACE_TEXT ("Nil object reference or TAO_Stub ")
+                        ACE_TEXT ("pointer is zero when converting\n")
+                        ACE_TEXT ("object reference to URL IOR.\n")));
             }
 
           throw ::CORBA::MARSHAL (
@@ -1551,8 +1551,8 @@ CORBA::ORB::object_to_string (CORBA::Object_ptr obj)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - Cannot stringify given ")
-                      ACE_TEXT ("object. No or only unknown profiles.\n")));
+                    ACE_TEXT ("TAO (%P|%t) - Cannot stringify given ")
+                    ACE_TEXT ("object. No or only unknown profiles.\n")));
         }
 
       throw ::CORBA::MARSHAL (
@@ -1619,7 +1619,7 @@ CORBA::ORB::id ()
 
 #if !defined(CORBA_E_MICRO)
 CORBA::Policy_ptr
-CORBA::ORB::create_policy (CORBA::PolicyType type, CORBA::Any const& val)
+CORBA::ORB::create_policy (CORBA::PolicyType type, CORBA::Any const &val)
 {
   this->check_shutdown ();
 
@@ -1693,9 +1693,9 @@ CORBA::ORB::ior_string_to_object (char const *str)
     }
 
     if (tmp [0] && !ACE_OS::ace_isspace (tmp [0]))
-    {
-      throw ::CORBA::BAD_PARAM ();
-    }
+      {
+        throw ::CORBA::BAD_PARAM ();
+      }
 
   // Create deencapsulation stream ... then unmarshal objref from that
   // stream.
@@ -1718,7 +1718,7 @@ CORBA::ORB::ior_string_to_object (char const *str)
 
 // Convert an URL style IOR in an object
 CORBA::Object_ptr
-CORBA::ORB::url_ior_string_to_object (char const* str)
+CORBA::ORB::url_ior_string_to_object (char const *str)
 {
   TAO_MProfile mprofile;
   // It is safe to declare this on the stack since the contents of

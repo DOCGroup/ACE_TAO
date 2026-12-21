@@ -45,7 +45,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                            "-d data bytes "
                            "-x shutdown server "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 

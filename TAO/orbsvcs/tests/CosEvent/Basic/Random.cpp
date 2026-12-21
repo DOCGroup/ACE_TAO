@@ -49,7 +49,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  ACE_TCHAR const* const opt = arg_shifter.get_current ();
+                  ACE_TCHAR const * const opt = arg_shifter.get_current ();
                   int const n = ACE_OS::atoi (opt);
                   if (n >= 1)
                   {
@@ -64,7 +64,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  ACE_TCHAR const* const opt = arg_shifter.get_current ();
+                  ACE_TCHAR const * const opt = arg_shifter.get_current ();
                   int const n = ACE_OS::atoi (opt);
                   if (n >= 1)
                   {
@@ -79,7 +79,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  ACE_TCHAR const* const opt = arg_shifter.get_current ();
+                  ACE_TCHAR const * const opt = arg_shifter.get_current ();
                   int const n = ACE_OS::atoi (opt);
                   if (n >= 0)
                   {

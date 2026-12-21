@@ -100,7 +100,7 @@ ReplicaController (CORBA::ORB_ptr orb)
 
   group_.reset (new ACE_TMCast::Group (address, uuid.to_string ()->c_str ()));
 
-  int const r = ACE_Thread_Manager::instance ()->spawn ( &ReplicaController::listener_thunk, this);
+  int const r = ACE_Thread_Manager::instance ()->spawn (&ReplicaController::listener_thunk, this);
 
   if (r < 0)
   {
@@ -160,7 +160,7 @@ listener ()
 
         PortableServer::ServantBase_var const servant = poa->id_to_servant (object_id);
 
-        Checkpointable* const target = dynamic_cast<Checkpointable*> (servant.in ());
+        Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
 
         if (target) target->set_state (state);
       }

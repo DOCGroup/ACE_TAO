@@ -103,8 +103,8 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             if (!rr.is_valid (first_rtcp_packet))
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO_AV_RTCP_Callback::receive_control_frame - "
-                          "warning invalid rtcp packet\n"));
+                              "TAO_AV_RTCP_Callback::receive_control_frame - "
+                              "warning invalid rtcp packet\n"));
             }
 
             if (this->inputs_.find (rr.ssrc (), c) == -1)
@@ -132,8 +132,8 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             if (!sdes.is_valid (first_rtcp_packet))
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO_AV_RTCP_Callback::receive_control_frame - "
-                          "warning invalid rtcp packet\n"));
+                              "TAO_AV_RTCP_Callback::receive_control_frame - "
+                              "warning invalid rtcp packet\n"));
             }
 
             if (TAO_debug_level > 0)
@@ -150,8 +150,8 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             if (!bye.is_valid (first_rtcp_packet))
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO_AV_RTCP_Callback::receive_control_frame - "
-                          "warning invalid rtcp packet\n"));
+                              "TAO_AV_RTCP_Callback::receive_control_frame - "
+                              "warning invalid rtcp packet\n"));
             }
 
             // Inform the listener that a source(s) has left the session
@@ -196,12 +196,12 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
       first_rtcp_packet = 0;
     }
 
-    if (more != 0)
-      {
-        ORBSVCS_DEBUG ((LM_DEBUG,
-                    "TAO_AV_RTCP_Callback::receive_control_frame - "
-                    "Error in overall packet length\n"));
-      }
+  if (more != 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                      "TAO_AV_RTCP_Callback::receive_control_frame - "
+                      "Error in overall packet length\n"));
+    }
     return 0;
 }
 
@@ -235,7 +235,7 @@ TAO_AV_RTCP::alloc_srcid (ACE_UINT32 addr)
   MD5Init (std::addressof (context));
   MD5Update (std::addressof (context), string_val, length);
   MD5Final (reinterpret_cast<unsigned char *> (&digest), std::addressof (context));
-  r=0;
+  r = 0;
   for (i=0; i<3; i++)
     r ^= digest.x[i];
 
@@ -358,7 +358,7 @@ TAO_AV_RTCP_Flow_Factory::match_protocol (char const *flow_string)
 {
   if (ACE_OS::strncasecmp (flow_string,"RTCP",4) == 0)
   {
-      return 1;
+    return 1;
   }
 
   return 0;
@@ -711,7 +711,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   sdes.get_packet_data (std::addressof (sdes_ptr), sdes_length);
   if (bye_packet)
   {
-    bye_packet->get_packet_data(std::addressof (bye_ptr), bye_length);
+    bye_packet->get_packet_data (std::addressof (bye_ptr), bye_length);
   }
 
   ACE_Message_Block mb (cp_length + sdes_length + bye_length);

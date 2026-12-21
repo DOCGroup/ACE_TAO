@@ -39,7 +39,7 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
     if ((argc < 2) || (((size = ACE_OS::strtol(argv[1], nullptr, 10)) < 1) ||
             (errno == EINVAL)))
     {
-        return printUsage(argv[0]);
+      return printUsage(argv[0]);
     }
 
     // take size as the number of MiB and create appropriate buffer
@@ -60,7 +60,7 @@ int ACE_TMAIN(int argc, ACE_TCHAR **argv) {
     if ((argc == 3) && (((count = ACE_OS::strtol(argv[2], nullptr, 10)) < 1) ||
             (errno == EINVAL)))
     {
-        return printUsage(argv[0]);
+      return printUsage(argv[0]);
     }
 
     // the server listens on localhost on default port (from common.h)

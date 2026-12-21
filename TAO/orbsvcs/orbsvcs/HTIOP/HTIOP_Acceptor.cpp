@@ -292,11 +292,11 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
   if (rp == 0 && proxy_port != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("TAO (%P|%t) ")
-                         ACE_TEXT ("TAO::HTIOP::Acceptor::open - ")
-                         ACE_TEXT ("explicit endpoint inside proxy, port %d\n"),
-                         proxy_port),
-                        -1);
+                             ACE_TEXT ("TAO (%P|%t) ")
+                             ACE_TEXT ("TAO::HTIOP::Acceptor::open - ")
+                             ACE_TEXT ("explicit endpoint inside proxy, port %d\n"),
+                             proxy_port),
+                            -1);
     }
 
   if (address == nullptr)
@@ -546,9 +546,9 @@ TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
-                      ACE_TEXT ("- %p"),
-                      ACE_TEXT ("cannot open acceptor")));
+                          ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
+                          ACE_TEXT ("- %p"),
+                          ACE_TEXT ("cannot open acceptor")));
         }
       return -1;
     }
@@ -563,9 +563,9 @@ TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
-                      ACE_TEXT ("- %p\n\n"),
-                      ACE_TEXT ("cannot get local addr")));
+                          ACE_TEXT ("(%P|%t) TAO::HTIOP::Acceptor::open_i ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot get local addr")));
         }
       return -1;
     }
@@ -642,7 +642,7 @@ TAO::HTIOP::Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
                                             char *&host)
 {
   int result {};
-  char const *tmp {};
+  char const* tmp {};
 
   // If the IP address in the INET_Addr is the INADDR_ANY address,
   // then force the actual IP address to be used by initializing a new
@@ -668,10 +668,10 @@ TAO::HTIOP::Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("\n\nTAO (%P|%t) ")
-                      ACE_TEXT ("TAO::HTIOP::Acceptor::dotted_decimal_address ")
-                      ACE_TEXT ("- %p\n\n"),
-                      ACE_TEXT ("cannot determine hostname")));
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("TAO::HTIOP::Acceptor::dotted_decimal_address ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
         }
       return -1;
     }
@@ -921,8 +921,8 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
       if (end == begin)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("TAO (%P|%t) Zero length HTIOP option.\n")),
-                            -1);
+                                 ACE_TEXT ("TAO (%P|%t) Zero length HTIOP option.\n")),
+                                -1);
         }
       else if (end != ACE_CString::npos)
         {
@@ -946,9 +946,9 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
           if (name.length () == 0)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("(%P|%t) Zero length HTIOP ")
-                                 ACE_TEXT ("option name.\n")),
-                                -1);
+                                     ACE_TEXT ("(%P|%t) Zero length HTIOP ")
+                                     ACE_TEXT ("option name.\n")),
+                                    -1);
             }
           else if (name == "hostname_in_ior")
             {

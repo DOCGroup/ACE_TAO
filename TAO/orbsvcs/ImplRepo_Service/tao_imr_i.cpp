@@ -231,7 +231,7 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   // Print out information
   ORBSVCS_DEBUG ((LM_DEBUG, "Server <%C>\n", info.server.in ()));
 
-  char const * locked_out = "";
+  char const *locked_out = "";
 
   int limit = info.startup.start_limit;
   if (info.startup.start_limit < 0)
@@ -877,9 +877,9 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
         else
           {
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
-            "Unknown Activation Mode <%s>.\n",
-            get_opts.opt_arg ()),
-            -1);
+                                   "Unknown Activation Mode <%s>.\n",
+                                   get_opts.opt_arg ()),
+                                  -1);
           }
         break;
       case 'r':
@@ -1232,7 +1232,7 @@ TAO_IMR_Op_List::run ()
           ImplementationRepository::ServerInformation_var si;
 
           this->imr_->find (this->server_name_.c_str (), si);
-          if (std::strlen (si->server.in()) > 0)
+          if (std::strlen (si->server.in ()) > 0)
             {
               this->verbose_server_information_ = 1;
               this->display_server_information (si.in ());

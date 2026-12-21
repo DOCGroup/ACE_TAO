@@ -80,7 +80,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "-k <ior> "
         "-d <any|fifo|lifo|priority|deadline> "
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
   // Indicates successful parsing of the command line
