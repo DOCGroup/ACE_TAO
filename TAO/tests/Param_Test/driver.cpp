@@ -5,6 +5,7 @@
  */
 
 #include "client.h"
+#include <cstring>
 #include "driver.h"
 #include "results.h"
 #include "tests.h"
@@ -59,7 +60,7 @@ Driver::init (int argc, ACE_TCHAR **argv)
 
   try
     {
-      ACE_OS::strcpy (exception_string, "ORB Initialization");
+      std::strcpy (exception_string, "ORB Initialization");
 
       // Retrieve the underlying ORB
       this->orb_ = CORBA::ORB_init (argc,
@@ -75,7 +76,7 @@ Driver::init (int argc, ACE_TCHAR **argv)
                             -1);
         }
       // Retrieve a Param_Test object reference
-      ACE_OS::strcpy (exception_string,"ORB::string_to_object() failed.");
+      std::strcpy (exception_string,"ORB::string_to_object() failed.");
 
       CORBA::Object_var const temp = this->orb_->string_to_object (opt->param_test_ior ());
 
@@ -88,7 +89,7 @@ Driver::init (int argc, ACE_TCHAR **argv)
         }
 
       // Get the object reference
-      ACE_OS::strcpy (exception_string,"Param_Test::_narrow () failed.");
+      std::strcpy (exception_string,"Param_Test::_narrow () failed.");
 
       this->objref_ = Param_Test::_narrow (temp.in());
     }
