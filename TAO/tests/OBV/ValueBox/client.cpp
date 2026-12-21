@@ -3,10 +3,13 @@
 #include <memory>
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c;
@@ -15,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.optarg;
+        options.ior = get_opts.optarg;
         break;
 
       case '?':
@@ -1409,6 +1412,7 @@ int test_boxed_union_invocations (Test * test_object)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   Test_var test_object;
   CORBA::ORB_var orb;
 
@@ -1417,14 +1421,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       // Obtain reference to the object.
       CORBA::Object_var tmp =
-        orb->string_to_object(ior);
+        orb->string_to_object(options.ior);
 
       test_object = Test::_narrow(tmp.in ());
 
@@ -1432,7 +1436,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         ACE_ERROR_RETURN ((LM_DEBUG,
                            "Nil Test reference <%s>\n",
-                           ior),
+                           options.ior),
                           1);
       }
     }

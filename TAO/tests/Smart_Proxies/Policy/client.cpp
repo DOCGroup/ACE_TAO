@@ -9,12 +9,15 @@
 #include "testC.h"
 #include "Smart_Proxy_Impl.h"
 
-ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
-ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
-int one_shot_factory = 1;
+struct Options
+{
+  ACE_TCHAR const *ior1 {ACE_TEXT ("file://test1.ior")};
+  ACE_TCHAR const *ior2 {ACE_TEXT ("file://test2.ior")};
+  int one_shot_factory {1};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:j:f:"));
   int c;
@@ -23,13 +26,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'i':
-        ior1 = get_opts.opt_arg ();
+        options.ior1 = get_opts.opt_arg ();
         break;
       case 'j':
-        ior2 = get_opts.opt_arg ();
+        options.ior2 = get_opts.opt_arg ();
         break;
        case 'f':
-        one_shot_factory = ACE_OS::atoi (get_opts.opt_arg ());
+        options.one_shot_factory = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -45,7 +48,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 int
 run_test (CORBA::ORB_ptr orb_ptr,
-          int target)
+          int target, Options const &options)
 {
   CORBA::ORB_var orb = CORBA::ORB::_duplicate (orb_ptr);
   CORBA::Object_var object;
@@ -54,12 +57,12 @@ run_test (CORBA::ORB_ptr orb_ptr,
       if (target == 1)
         {
           object =
-            orb->string_to_object (ior1);
+            orb->string_to_object (options.ior1);
         }
       else
         {
           object =
-            orb->string_to_object (ior2);
+            orb->string_to_object (options.ior2);
         }
 
       Test_var server =
@@ -86,13 +89,14 @@ run_test (CORBA::ORB_ptr orb_ptr,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc,
                          argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -109,13 +113,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // resolves its underlying proxy.
       Smart_Test_Factory *test_factory {};
       ACE_NEW_RETURN (test_factory,
-                      Smart_Test_Factory (one_shot_factory),
+                      Smart_Test_Factory (options.one_shot_factory),
                       -1);
 
       ACE_UNUSED_ARG (test_factory);
 
-      run_test (orb.in (), 1);
-      run_test (orb.in (), 2);
+      run_test (orb.in (), 1, options);
+      run_test (orb.in (), 2, options);
 
       orb->destroy ();
     }
