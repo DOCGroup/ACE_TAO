@@ -251,7 +251,7 @@ protected:
   char iv_friendly_name_[MAX_DISPLAY_SZ] {};
 
   /// did resolver call work? some addrs won't resolve
-  int  iv_friendly_name_status_ {};
+  int iv_friendly_name_status_ {};
 
   /// redefined parse address
   /// specific to IP addresses

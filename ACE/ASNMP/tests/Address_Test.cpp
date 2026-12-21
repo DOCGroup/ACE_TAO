@@ -56,7 +56,7 @@ static void TestGenAddr()
   ACE_ASSERT(ga6.valid() == 1);
   GenAddress ga7("01234567.89ABcDeF0123"); // ipx address
   ACE_ASSERT(ga7.valid() == 1);
-  IpAddress const ip("1.2.3.4");
+  IpAddress const ip ("1.2.3.4");
   ACE_ASSERT(ip.valid() == 1);
   GenAddress ga8(ip); // Address conversion
   ACE_ASSERT(ga8.valid() == 1);
