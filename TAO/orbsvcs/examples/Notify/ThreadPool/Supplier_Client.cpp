@@ -87,7 +87,7 @@ TAO_Notify_ThreadPool_Supplier_Client::_init ()
   CosNotifyChannelAdmin::EventChannel_var ec = this->create_ec ();
 
   // Create a Supplier Admin
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);

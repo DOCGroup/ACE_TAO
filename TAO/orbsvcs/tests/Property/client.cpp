@@ -186,7 +186,7 @@ Client::test_get_all_property_names ()
         {
           CORBA::ULong const len = names_var->length ();
 
-          for (CORBA::ULong ni = 0; ni < len; ni++)
+          for (CORBA::ULong ni {}; ni < len; ni++)
             ACE_DEBUG ((LM_DEBUG,
                         "%s\n",
                         static_cast<char const*> (names_var [ni])));
@@ -197,7 +197,7 @@ Client::test_get_all_property_names ()
         {
           // Helper variables to stop the SunCC warnings on on foo.out
           // ().
-          CosPropertyService::PropertyName  name_ptr = 0;
+          CosPropertyService::PropertyName  name_ptr {};
           CosPropertyService::PropertyName_out name_out (name_ptr);
 
           // Call the function.
@@ -263,7 +263,7 @@ Client::test_get_properties ()
           // _tc_void typed values.
           CORBA::ULong const len = properties->length ();
 
-          for (CORBA::ULong pi = 0; pi < len; pi++)
+          for (CORBA::ULong pi {}; pi < len; pi++)
             {
               // Print the name.
               ACE_DEBUG ((LM_DEBUG,
@@ -449,7 +449,7 @@ Client::test_get_all_properties ()
         {
           CORBA::ULong const len = properties->length ();
 
-          for (CORBA::ULong pi = 0; pi < len; pi++)
+          for (CORBA::ULong pi {}; pi < len; pi++)
             {
               // Print the property_name.
               ACE_DEBUG ((LM_DEBUG,

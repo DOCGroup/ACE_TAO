@@ -164,7 +164,7 @@ Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
   // criteria is different that is good news since we currently don't
   // allow duplicates...  @@ Should duplicates be allowed?
 
-  for (MAP_ENTRY *me = 0; mi.next (me) != 0; mi.advance ())
+  for (MAP_ENTRY *me {}; mi.next (me) != 0; mi.advance ())
     {
       Consumer_Entry *nr_entry = me->int_id_;
 
@@ -217,12 +217,12 @@ Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
 
   Consumer_Entry *nr_entry = 0;
   MAP_ITERATOR mi (this->map_);
-  int found = 0;
+  int found {};
 
   // Locate <Consumer_Entry> and free up resources.  @@ Note, we don't
   // properly handle deallocation of KEYS!
 
-  for (MAP_ENTRY *me = 0;
+  for (MAP_ENTRY *me {};
        mi.next (me) != 0;
        mi.advance ())
     {
@@ -278,7 +278,7 @@ Notifier_i::disconnect (char const *reason)
   // Notify all the consumers, taking into account the filtering
   // criteria.
 
-  for (MAP_ENTRY *me = 0;
+  for (MAP_ENTRY *me {};
        mi.next (me) != 0;
        mi.advance ())
     {
@@ -329,7 +329,7 @@ Notifier_i::push (Event_Comm::Event const &event)
 
   // Notify all the consumers.
 
-  for (MAP_ENTRY *me = 0; mi.next (me) != 0; mi.advance ())
+  for (MAP_ENTRY *me {}; mi.next (me) != 0; mi.advance ())
     {
       Event_Comm::Consumer_ptr const consumer_ref = me->int_id_->consumer ();
       ACE_ASSERT (consumer_ref != nullptr);

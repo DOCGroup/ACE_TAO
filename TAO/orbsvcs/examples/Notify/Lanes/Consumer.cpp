@@ -83,9 +83,9 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
       CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
 
       // Extract the priority at which the supplier send it.
-      RTCORBA::Priority event_priority = 0;
+      RTCORBA::Priority event_priority {};
 
-      for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
+      for (CORBA::ULong i {}; i < prop_seq.length (); ++i)
         {
           if (std::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
           {

@@ -60,7 +60,7 @@ Process_Factory::create_new_process ()
       throw Test::Spawn_Failed ();
     }
 
-  int process_has_started = 0;
+  int process_has_started {};
   Test::Process_var the_process {};
   for (int i = 0; i != 500 && !process_has_started; ++i)
     {

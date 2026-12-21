@@ -49,9 +49,9 @@ TAO_Notify_ThreadPool_Supplier::run ()
               "(%P, %t) Supplier is sending an events...\n"));
 
   // Send events to each consumer.
-  for (int i = 0; i < this->max_events_; ++i)
+  for (int i {}; i < this->max_events_; ++i)
     {
-      for (int j = 0; j < this->expected_consumer_count_; ++j)
+      for (int j {}; j < this->expected_consumer_count_; ++j)
         {
           // send the event
           this->send_event (this->event_[j]);

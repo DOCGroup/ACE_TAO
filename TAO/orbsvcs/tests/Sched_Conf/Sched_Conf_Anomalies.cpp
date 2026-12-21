@@ -226,7 +226,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // create and initialize RT_Infos in the scheduler,
       // make second half of array depend on first half.
-      for (int i = 0; i < operation_count; ++i)
+      for (int i {}; i < operation_count; ++i)
         {
           // create the RT_Info
           config_infos[i].handle =
