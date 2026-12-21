@@ -163,7 +163,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
                 throw CORBA::NO_RESOURCES ();
               }
             }
-          }
+        }
 
       // Write the expiration time for the next server to check.
       if (std::fwrite (&ftrsc.expiration_time,

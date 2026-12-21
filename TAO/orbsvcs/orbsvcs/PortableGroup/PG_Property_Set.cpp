@@ -68,7 +68,7 @@ TAO::PG_Property_Set::decode (PortableGroup::Properties const & property_set)
                       PortableGroup::Value (property.val),
                       CORBA::NO_MEMORY ());
 
-  const PortableGroup::Value * replaced_value {};
+    const PortableGroup::Value * replaced_value {};
     if (0 == this->values_.rebind (name, value_copy, replaced_value))
     {
       if (0 != replaced_value)

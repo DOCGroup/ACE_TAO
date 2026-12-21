@@ -24,11 +24,11 @@ namespace TAO
   class TAO_RLECOMPRESSOR_Export RLECompressor : public ::TAO::BaseCompressor
   {
   public:
-        RLECompressor () = delete;
-        RLECompressor (RLECompressor const &) = delete;
-        RLECompressor &operator= (RLECompressor const &) = delete;
-        RLECompressor (RLECompressor &&) = delete;
-        RLECompressor &operator= (RLECompressor &&) = delete;
+    RLECompressor () = delete;
+    RLECompressor (RLECompressor const &) = delete;
+    RLECompressor &operator= (RLECompressor const &) = delete;
+    RLECompressor (RLECompressor &&) = delete;
+    RLECompressor &operator= (RLECompressor &&) = delete;
 
     explicit RLECompressor (::Compression::CompressorFactory_ptr);
 

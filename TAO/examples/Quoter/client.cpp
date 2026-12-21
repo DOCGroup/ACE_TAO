@@ -39,7 +39,7 @@ Quoter_Client::parse_args ()
   while ((opt = get_opts ()) != -1)
     {
       switch (opt)
-      {
+        {
         case 'n':  // multiple threads
           // ignore it, it was handled already
           break;
@@ -67,7 +67,7 @@ Quoter_Client::parse_args ()
                       "\n",
                       this->argv_ [0]));
           ACE_OS::exit (exit_code);
-    }
+        }
     }
 
   // Indicates successful parsing of command line.

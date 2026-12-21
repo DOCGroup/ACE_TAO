@@ -1107,10 +1107,10 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
           ACE_Log_Msg::enable_debug_messages ();
         }
       else
-      {
-        // The user has requested no debugging info.
-        ACE_Log_Msg::disable_debug_messages ();
-}
+        {
+          // The user has requested no debugging info.
+          ACE_Log_Msg::disable_debug_messages ();
+        }
     }
 
   if (!ignore_default_svc_conf_file)
@@ -1163,9 +1163,9 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   // See if we need to load the static services.
   if (!this->no_static_svcs_
       && this->load_static_svcs () == -1)
-      {
-    result = -1;
-      }
+    {
+      result = -1;
+    }
   else
     {
       result = this->process_directives ();

@@ -125,8 +125,8 @@ TAO_POA_RT_Policy_Validator::validate_server_protocol (TAO_Policy_Set &policies)
 
       if (!found)
         {
-        throw PortableServer::POA::InvalidPolicy ();
-      }
+          throw PortableServer::POA::InvalidPolicy ();
+        }
     }
 }
 
@@ -170,8 +170,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       if (this->thread_pool_ != nullptr &&
           this->thread_pool_->with_lanes ())
         {
-        throw PortableServer::POA::InvalidPolicy ();
-      }
+          throw PortableServer::POA::InvalidPolicy ();
+        }
     }
 
   policy =
@@ -199,8 +199,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // Checks 0.
       if (rt_priority_model == TAO::Portable_Server::Cached_Policies::NOT_SPECIFIED)
         {
-        throw PortableServer::POA::InvalidPolicy ();
-      }
+          throw PortableServer::POA::InvalidPolicy ();
+        }
 
       RTCORBA::PriorityBands &bands =
         bands_policy->priority_bands_rep ();
@@ -208,8 +208,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // Checks 1.
       if (bands.length () == 0)
         {
-        throw PortableServer::POA::InvalidPolicy ();
-      }
+          throw PortableServer::POA::InvalidPolicy ();
+        }
 
       // Checks 2.
       for (CORBA::ULong i {}; i < bands.length (); ++i)
@@ -245,8 +245,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
 
           if (!match)
             {
-            throw PortableServer::POA::InvalidPolicy ();
-          }
+              throw PortableServer::POA::InvalidPolicy ();
+            }
         }
 
       //
@@ -259,8 +259,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       if (this->thread_pool_ == nullptr ||
           !this->thread_pool_->with_lanes ())
         {
-        return;
-      }
+          return;
+        }
 
       // If this POA is using a thread pool with lanes, make sure we
       // have at least one thread lane that corresponds to these
@@ -284,8 +284,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
             }
           if (!match)
             {
-            throw PortableServer::POA::InvalidPolicy ();
-          }
+              throw PortableServer::POA::InvalidPolicy ();
+            }
         }
 
       // Done with checks.
@@ -304,8 +304,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       if (this->thread_pool_ == nullptr ||
           !this->thread_pool_->with_lanes ())
         {
-        return;
-      }
+          return;
+        }
 
       // If this POA is using a thread pool with lanes, make sure we
       // have at least one thread lane that can provide service for
@@ -324,8 +324,8 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
         }
       if (!match)
         {
-        throw PortableServer::POA::InvalidPolicy ();
-      }
+          throw PortableServer::POA::InvalidPolicy ();
+        }
 
       // Done with checks.
       return;
@@ -454,8 +454,8 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
     {
       if (acceptor == nullptr)
         {
-        continue;
-      }
+          continue;
+        }
 
       CORBA::ULong const current_length = protocols.length ();
 
@@ -468,14 +468,14 @@ TAO_POA_RT_Policy_Validator::server_protocol_policy_from_acceptor_registry (RTCO
         {
           if (protocols[i].protocol_type == acceptor->tag ())
             {
-            protocol_already_present = true;
-          }
+              protocol_already_present = true;
+            }
         }
 
       if (protocol_already_present)
         {
-        continue;
-      }
+          continue;
+        }
 
       protocols.length (current_length + 1);
 
@@ -502,8 +502,8 @@ TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
 
   if (CORBA::is_nil (thread_pool_policy.in ()))
     {
-    return nullptr;
-  }
+      return nullptr;
+    }
 
   RTCORBA::ThreadpoolId const thread_pool_id = thread_pool_policy->threadpool ();
 
@@ -517,8 +517,8 @@ TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
 
   if (tao_rt_orb == nullptr)
     {
-    throw CORBA::INTERNAL ();
-  }
+      throw CORBA::INTERNAL ();
+    }
 
   TAO_Thread_Pool_Manager & tp_manager = tao_rt_orb->tp_manager ();
 
@@ -527,8 +527,8 @@ TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
 
   if (thread_pool == nullptr)
     {
-    throw PortableServer::POA::InvalidPolicy ();
-  }
+      throw PortableServer::POA::InvalidPolicy ();
+    }
 
   return thread_pool;
 }

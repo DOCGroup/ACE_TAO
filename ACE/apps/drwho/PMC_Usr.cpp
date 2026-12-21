@@ -89,7 +89,7 @@ PMC_Usr::process ()
       // First try to get a login session that is active...
 
       for (; np != nullptr; np = np->next_)
-    {
+        {
           if (np->active_count_ > 0)
             {
               ACE_DEBUG ((LM_DEBUG,
@@ -97,16 +97,16 @@ PMC_Usr::process ()
                           np->get_host_name ()));
 
               if (!Options::get_opt (Options::USE_VERBOSE_FORMAT))
-              {
-                return;
-              }
+                {
+                  return;
+                }
             }
-    }
+        }
 
       for (np = prp->get_drwho_list ();
            np != nullptr;
            np = np->next_)
-                {
+        {
           if (np->active_count_ == 0)
             {
               ACE_DEBUG ((LM_DEBUG,
@@ -114,11 +114,11 @@ PMC_Usr::process ()
                           np->get_host_name ()));
 
               if (!Options::get_opt (Options::USE_VERBOSE_FORMAT))
-              {
-                return;
-              }
-            }
+                {
+                  return;
                 }
+            }
+        }
     }
 }
 

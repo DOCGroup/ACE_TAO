@@ -390,7 +390,7 @@ JAWS_Asynch_IO::receive_file (JAWS_IO_Handler *ioh,
     {
       std::memcpy (handle->address (), initial_data, initial_data_length);
 
-  int const bytes_to_read = entire_length - initial_data_length;
+      int const bytes_to_read = entire_length - initial_data_length;
 
       ACE_NEW (mb, ACE_Message_Block ((char *)handle->address ()
                                       + initial_data_length, bytes_to_read));

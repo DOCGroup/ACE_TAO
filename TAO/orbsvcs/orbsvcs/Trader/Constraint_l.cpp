@@ -244,6 +244,7 @@ struct yy_buffer_state
    * just pointing yyin at a new input file.
    */
 #define YY_BUFFER_EOF_PENDING 2
+
   };
 #endif /* !YY_STRUCT_YY_BUFFER_STATE */
 
@@ -1677,6 +1678,7 @@ static void yyensure_buffer_stack ()
     {
       YY_FATAL_ERROR( "out of dynamic memory in yyensure_buffer_stack()" );
     }
+
 
     memset((yy_buffer_stack), 0, num_to_alloc * sizeof(struct yy_buffer_state*));
 

@@ -520,11 +520,11 @@ TAO_SFP_Base::check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry)
       TAO_SFP_Fragment_Node *node;
       for (;frag_iterator.next (node) != 0;frag_iterator.advance ())
         {
-        if (!head)
+          if (!head)
             {
-            head = frame = node->data_;
+              head = frame = node->data_;
             }
-        else
+          else
             {
               frame->cont (node->data_);
               frame = node->data_;
@@ -664,9 +664,9 @@ TAO_SFP_Base::send_message (TAO_AV_Transport *transport,
   CORBA::ULong total_len = static_cast<CORBA::ULong> (stream.total_length ());
   if (mb != nullptr)
     {
-    for (ACE_Message_Block* temp = mb; temp != nullptr; temp = temp->cont ())
+      for (ACE_Message_Block* temp = mb; temp != nullptr; temp = temp->cont ())
         {
-        total_len += static_cast<CORBA::ULong> (temp->length ());
+          total_len += static_cast<CORBA::ULong> (temp->length ());
         }
 
       char *buf = const_cast<char *> (stream.buffer ());

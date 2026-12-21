@@ -46,10 +46,10 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) EndpointPolicy filtering acceptors")
-                ACE_TEXT (" - mprofile has %u profiles,")
-                ACE_TEXT (" endpoint list has %u entries\n"),
-                mprofile.profile_count (), num_endpoints));
+                     ACE_TEXT ("(%P|%t) EndpointPolicy filtering acceptors")
+                     ACE_TEXT (" - mprofile has %u profiles,")
+                     ACE_TEXT (" endpoint list has %u entries\n"),
+                     mprofile.profile_count (), num_endpoints));
     }
 
   for (TAO_PHandle pfile_ndx {};
@@ -62,8 +62,8 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
       if (TAO_debug_level > 2)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("(%P|%t) Testing profile %u - ")
-                    ACE_TEXT("it contains %u endpoints\n"),
+                         ACE_TEXT("(%P|%t) Testing profile %u - ")
+                         ACE_TEXT("it contains %u endpoints\n"),
                     pfile_ndx, pfile->endpoint_count()));
         }
 
@@ -103,8 +103,8 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
               if (TAO_debug_level > 2)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
-                            ACE_TEXT ("removing endpoint\n")));
+                                 ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
+                                 ACE_TEXT ("removing endpoint\n")));
                 }
               pfile->remove_generic_endpoint (ep_in_pfile);
               ep_in_pfile = first_endpoint ? pfile->endpoint () : next;
@@ -114,8 +114,8 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
               if (TAO_debug_level > 2)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
-                            ACE_TEXT ("Endpoint matched policy value\n")));
+                                 ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
+                                 ACE_TEXT ("Endpoint matched policy value\n")));
                 }
               ep_in_pfile = ep_in_pfile->next ();
               first_endpoint = false;
@@ -134,8 +134,8 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
           if (TAO_debug_level > 2)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
-                ACE_TEXT ("removing profile\n")));
+                             ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
+                             ACE_TEXT ("removing profile\n")));
             }
         }
       else if (ep_count != 0)
@@ -143,9 +143,9 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
           if (TAO_debug_level > 2)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
-                        ACE_TEXT ("profile retained with %u endpoints\n"),
-                        ep_count));
+                             ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
+                             ACE_TEXT ("profile retained with %u endpoints\n"),
+                             ep_count));
             }
         }
     }
@@ -155,8 +155,8 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
-                    ACE_TEXT ("eliminated all profiles\n")));
+                         ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
+                         ACE_TEXT ("eliminated all profiles\n")));
         }
 
       return -1;
@@ -165,9 +165,9 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) EndpointPolicy filter returning mprofile ")
-                ACE_TEXT ("with %u profiles\n"),
-                mprofile.profile_count ()));
+                     ACE_TEXT ("(%P|%t) EndpointPolicy filter returning mprofile ")
+                     ACE_TEXT ("with %u profiles\n"),
+                     mprofile.profile_count ()));
     }
 
   return 0;
