@@ -19,10 +19,10 @@
 #undef ACE_HAS_3_PARAM_ASCTIME_R
 #undef ACE_HAS_3_PARAM_CTIME_R
 #ifndef ACE_HAS_2_PARAM_ASCTIME_R
-# define ACE_HAS_2_PARAM_ASCTIME_R 1
+# define ACE_HAS_2_PARAM_ASCTIME_R
 #endif
 #ifndef ACE_HAS_2_PARAM_CTIME_R
-# define ACE_HAS_2_PARAM_CTIME_R 1
+# define ACE_HAS_2_PARAM_CTIME_R
 #endif
 
 #if defined(__RTP__)
