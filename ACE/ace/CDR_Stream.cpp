@@ -275,7 +275,7 @@ ACE_OutputCDR::write_wchar (ACE_CDR::WChar x)
             {
               return
                 this->write_octet_array (
-                                         reinterpret_cast<ACE_CDR::Octet const*> (&x),
+                                         reinterpret_cast<ACE_CDR::Octet const *> (&x),
                                          static_cast<ACE_CDR::ULong> (len));
             }
           else
@@ -1584,7 +1584,6 @@ ACE_InputCDR::read_wchar (ACE_CDR::WChar& x)
               x = static_cast<ACE_CDR::WChar> (ox);
               return true;
             }
-
         }
     }
   return (this->good_bit_ = false);

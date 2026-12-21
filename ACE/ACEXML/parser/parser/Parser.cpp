@@ -2580,7 +2580,8 @@ ACEXML_Parser::prefix_mapping (ACEXML_Char const *prefix, ACEXML_Char const *uri
   if (this->namespaces_)
     {
       ACEXML_Char const* const temp = (prefix == nullptr) ? empty_string : prefix;
-      if (start) {
+      if (start)
+        {
         this->content_handler_->startPrefixMapping (temp, uri);
       }
       else
@@ -2989,7 +2990,6 @@ ACEXML_Parser::reset ()
   if (this->current_)
     {
       this->current_->getInputSource()->getCharStream()->rewind();
-
       this->current_->setInputSource (nullptr);
       delete this->current_;
       this->current_ = nullptr;

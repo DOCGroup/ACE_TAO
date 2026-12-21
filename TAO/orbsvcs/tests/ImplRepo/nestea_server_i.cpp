@@ -84,14 +84,14 @@ Nestea_Server_i::parse_args ()
 static void printEnvVars() {
   char* useimr = ACE_OS::getenv("TAO_USE_IMR");
   char* ior = ACE_OS::getenv("ImplRepoServiceIOR");
-  ACE_OS::printf("nestea_server: TAO_USE_IMR=%s\n", useimr != nullptr ? useimr : "<null>");
-  ACE_OS::printf("nestea_server: ImplRepoServiceIOR=%s\n", ior != nullptr ? ior : "<null>");
+  ACE_OS::printf ("nestea_server: TAO_USE_IMR=%s\n", useimr != nullptr ? useimr : "<null>");
+  ACE_OS::printf ("nestea_server: ImplRepoServiceIOR=%s\n", ior != nullptr ? ior : "<null>");
 }
 
 int
-Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
+Nestea_Server_i::init (int argc, ACE_TCHAR **argv)
 {
-  printEnvVars();
+  printEnvVars ();
   // Since the Implementation Repository keys off of the POA name, we need
   // to use the SERVER_NAME as the POA's name.
   char const * const poa_name = SERVER_NAME;
@@ -163,7 +163,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
         ACE_DEBUG ((LM_DEBUG, "The IOR is: <%s>\n", ior.in ()));
       }
 
-      TAO_Root_POA* const tmp_poa = dynamic_cast<TAO_Root_POA*>(nestea_poa_.in());
+      TAO_Root_POA * const tmp_poa = dynamic_cast<TAO_Root_POA *> (nestea_poa_.in ());
       obj = tmp_poa->id_to_reference_i (server_id.in (), false);
       CORBA::String_var const rawior = this->orb_->object_to_string (obj.in ());
 
@@ -172,7 +172,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
       IORTable::Table_var const adapter = IORTable::Table::_narrow (obj.in ());
       ACE_ASSERT(! CORBA::is_nil (adapter.in ()));
 
-      adapter->bind (poa_name, rawior.in());
+      adapter->bind (poa_name, rawior.in ());
 
       this->poa_manager_->activate ();
 
@@ -182,7 +182,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
           ACE_OS::fclose (this->ior_output_file_);
         }
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Nestea_i::init");
       throw;
@@ -198,14 +198,14 @@ Nestea_Server_i::run ()
 
   try
     {
-      ACE_Time_Value tv(SELF_DESTRUCT_SECS);
+      ACE_Time_Value tv (SELF_DESTRUCT_SECS);
 
       this->orb_->run (tv);
 
       this->root_poa_->destroy(1, 1);
-      this->orb_->destroy();
+      this->orb_->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       status = -1;
       ex._tao_print_exception ("Nestea_i::run");

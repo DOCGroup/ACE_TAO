@@ -274,7 +274,7 @@ timeout_test ()
   if (!test_handler.trigger_in (ACE_Time_Value (5, 0)))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                          "(%P|%t) Unable to schedule trigger.\n"),
+                         "(%P|%t) Unable to schedule trigger.\n"),
                         false);
     }
 

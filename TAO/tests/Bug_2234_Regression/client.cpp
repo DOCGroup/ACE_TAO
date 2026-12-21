@@ -73,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_ERROR, "r is wrong\n")); testFailed= true;}
     else
     {
-       ACE_DEBUG( (LM_INFO, "OK\n"));
+      ACE_DEBUG( (LM_INFO, "OK\n"));
     }
 
     CORBA::String_var
@@ -94,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_ERROR, "r is wrong\n")); testFailed= true;}
     else
     {
-       ACE_DEBUG( (LM_INFO, "OK\n"));
+      ACE_DEBUG( (LM_INFO, "OK\n"));
     }
 
     Test::MyNonVarStruct_var
@@ -107,7 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG( (LM_INFO, ". MyNonVarStruct()  "));
     rFS= foo->TestNonVarStruct( aFS.in(), bFS.out(), cFS.inout());
     ACE_DEBUG ((LM_INFO, "a is %d, b is %d, c is %d, r is %d:  ",
-                aFS.in().val, bFS.in().val, cFS.in().val, rFS.in().val));
+                aFS.in ().val, bFS.in ().val, cFS.in ().val, rFS.in ().val));
     if (static_cast<CORBA::Long>(1) != aFS->val) {
        ACE_DEBUG( (LM_ERROR, "a is wrong\n")); testFailed= true;}
     else if (static_cast<CORBA::Long>(2) != bFS->val) {
@@ -118,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_ERROR, "r is wrong\n")); testFailed= true;}
     else
     {
-       ACE_DEBUG( (LM_INFO, "OK\n"));
+      ACE_DEBUG( (LM_INFO, "OK\n"));
     }
 
     Test::MyVarStruct_var
@@ -131,7 +131,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG( (LM_INFO, ". MyVarStruct()     "));
     rVS= foo->TestVarStruct( aVS.in(), bVS.out(), cVS.inout());
     ACE_DEBUG ((LM_INFO, "a is %C, b is %C, c is %C, r is %C:  ",
-                aVS->val.in(), bVS->val.in (), cVS->val.in (), rVS->val.in ()));
+                aVS->val.in (), bVS->val.in (), cVS->val.in (), rVS->val.in ()));
     if ((0 != *aVS->val) && (0 != std::strcmp(aVS->val, "1"))) {
        ACE_DEBUG( (LM_ERROR, "a is wrong\n")); testFailed= true;}
     else if ((0 != *bVS->val) && (0 != std::strcmp(bVS->val, "2"))) {
@@ -142,7 +142,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_ERROR, "r is wrong\n")); testFailed= true;}
     else
     {
-       ACE_DEBUG( (LM_INFO, "OK\n"));
+      ACE_DEBUG( (LM_INFO, "OK\n"));
     }
 
     Test::MyNonVarUnion_var
@@ -161,7 +161,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", aFU->valLong()));
+      ACE_DEBUG( (LM_INFO, "%d", aFU->valLong()));
     }
     ACE_DEBUG( (LM_INFO, ", b is "));
     if (static_cast<CORBA::Short>(1) != bFU->_d())
@@ -170,7 +170,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", bFU->valLong()));
+      ACE_DEBUG( (LM_INFO, "%d", bFU->valLong()));
     }
     ACE_DEBUG( (LM_INFO, ", c is "));
     if (static_cast<CORBA::Short>(1) != cFU->_d())
@@ -179,7 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", cFU->valLong()));
+      ACE_DEBUG( (LM_INFO, "%d", cFU->valLong()));
     }
     ACE_DEBUG( (LM_INFO, ", r is "));
     if (static_cast<CORBA::Short>(1) != rFU->_d())
@@ -188,7 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", rFU->valLong()));
+      ACE_DEBUG( (LM_INFO, "%d", rFU->valLong()));
     }
     ACE_DEBUG( (LM_INFO, ":  "));
     if ((static_cast<CORBA::Short>(1) != aFU->_d()) || (static_cast<CORBA::Long>(1) != aFU->valLong())) {
@@ -201,7 +201,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_ERROR, "r is wrong\n")); testFailed= true;}
     else
     {
-       ACE_DEBUG( (LM_INFO, "OK\n"));
+      ACE_DEBUG( (LM_INFO, "OK\n"));
     }
 
     Test::MyVarUnion_var
@@ -220,7 +220,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", aVU->valLong()));
+      ACE_DEBUG( (LM_INFO, "%d", aVU->valLong()));
     }
     ACE_DEBUG( (LM_INFO, ", b is "));
     if (static_cast<CORBA::Short>(1) != bVU->_d())
@@ -229,7 +229,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", bVU->valLong()));
+      ACE_DEBUG( (LM_INFO, "%d", bVU->valLong()));
     }
     ACE_DEBUG( (LM_INFO, ", c is "));
     if (static_cast<CORBA::Short>(1) != cVU->_d())
@@ -238,7 +238,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", cVU->valLong()));
+      ACE_DEBUG( (LM_INFO, "%d", cVU->valLong()));
     }
     ACE_DEBUG( (LM_INFO, ", r is "));
     if (static_cast<CORBA::Short>(1) != rVU->_d())
@@ -247,7 +247,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", rVU->valLong()));
+      ACE_DEBUG( (LM_INFO, "%d", rVU->valLong()));
     }
     ACE_DEBUG( (LM_INFO, ":  "));
     if ((static_cast<CORBA::Short>(1) != aVU->_d()) || (static_cast<CORBA::Long>(1) != aVU->valLong())) {
@@ -260,7 +260,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_ERROR, "r is wrong\n")); testFailed= true;}
     else
     {
-       ACE_DEBUG( (LM_INFO, "OK\n"));
+      ACE_DEBUG( (LM_INFO, "OK\n"));
     }
 
     Test::MySeqOfLong_var
@@ -281,7 +281,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", aSL[0]));
+      ACE_DEBUG( (LM_INFO, "%d", aSL[0]));
     }
     ACE_DEBUG( (LM_INFO, ", b is "));
     if (1u != bSL->length())
@@ -290,7 +290,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", bSL[0]));
+      ACE_DEBUG( (LM_INFO, "%d", bSL[0]));
     }
     ACE_DEBUG( (LM_INFO, ", c is "));
     if (1u != cSL->length())
@@ -299,7 +299,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", cSL[0]));
+      ACE_DEBUG( (LM_INFO, "%d", cSL[0]));
     }
     ACE_DEBUG( (LM_INFO, ", r is "));
     if (1u != rSL->length())
@@ -308,7 +308,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "%d", rSL[0]));
+      ACE_DEBUG( (LM_INFO, "%d", rSL[0]));
     }
     ACE_DEBUG( (LM_INFO, ":  "));
     if ((1u != aSL->length()) || (static_cast<CORBA::Long>(1) != aSL[0])) {
@@ -321,7 +321,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_ERROR, "r is wrong\n")); testFailed= true;}
     else
     {
-       ACE_DEBUG( (LM_INFO, "OK\n"));
+      ACE_DEBUG( (LM_INFO, "OK\n"));
     }
 
     CORBA::Any_var
@@ -345,7 +345,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "?"));
+      ACE_DEBUG( (LM_INFO, "?"));
     }
     ACE_DEBUG( (LM_INFO, ", b is "));
     if (0 != (bB= (bA>>= bL)))
@@ -354,7 +354,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "?"));
+      ACE_DEBUG( (LM_INFO, "?"));
     }
     ACE_DEBUG( (LM_INFO, ", c is "));
     if (0 != (cB= (cA>>= cL)))
@@ -363,7 +363,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "?"));
+      ACE_DEBUG( (LM_INFO, "?"));
     }
     ACE_DEBUG( (LM_INFO, ", r is "));
     if (0 != (rB= (rA>>= rL)))
@@ -372,7 +372,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     else
     {
-       ACE_DEBUG( (LM_INFO, "?"));
+      ACE_DEBUG( (LM_INFO, "?"));
     }
     ACE_DEBUG( (LM_INFO, ":  "));
     if (!aB || (static_cast<CORBA::Long>(1) != aL)) {
@@ -385,7 +385,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_DEBUG( (LM_ERROR, "r is wrong\n")); testFailed= true;}
     else
     {
-       ACE_DEBUG( (LM_INFO, "OK\n"));
+      ACE_DEBUG( (LM_INFO, "OK\n"));
     }
 
     {

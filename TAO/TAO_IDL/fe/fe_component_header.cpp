@@ -213,6 +213,5 @@ FE_ComponentHeader::compile_supports (UTL_NameList *supports)
       // inherited from.
       this->compile_one_inheritance (t);
     }
-
 }
 

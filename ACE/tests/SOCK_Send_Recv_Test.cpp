@@ -42,7 +42,6 @@ size_t const Test3_Send_Size = 4*1024;
 size_t const Test3_Loops = 10;
 size_t const Test3_Total_Size = Test3_Send_Size * Test3_Loops;
 
-
 ACE_THR_FUNC_RETURN
 client (void *arg)
 {
@@ -345,7 +344,7 @@ server (void *arg)
       got = sock_str.recv (buffer, sizeof (buffer));
       if (got < 0)
       {
-          break;
+        break;
       }
       total_recv += got;
     }

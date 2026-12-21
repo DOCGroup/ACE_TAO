@@ -33,7 +33,7 @@ ACE_MEM_SAP::acquire_buffer (ssize_t const size)
 {
   ACE_TRACE ("ACE_MEM_SAP::acquire_buffer");
   if (this->shm_malloc_ == nullptr)
-    return nullptr;                  // not initialized.
+    return nullptr; // not initialized.
 
   ACE_MEM_SAP_Node *buf {};
 

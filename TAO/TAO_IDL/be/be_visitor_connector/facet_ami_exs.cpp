@@ -234,7 +234,6 @@ be_visitor_facet_ami_exs::init ()
     {
       this->sync_ = false;
     }
-
 }
 int
 be_visitor_facet_ami_exs::gen_reply_handler_class ()

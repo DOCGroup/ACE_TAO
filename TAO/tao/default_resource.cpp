@@ -143,7 +143,6 @@ TAO_Default_Resource_Factory::TAO_Default_Resource_Factory ()
   this->resource_usage_strategy_ =
     TAO_Resource_Factory::TAO_LAZY;
 #endif /*TAO_USE_LAZY_RESOURCE_USAGE_STRATEGY*/
-
 }
 
 TAO_Default_Resource_Factory::~TAO_Default_Resource_Factory ()

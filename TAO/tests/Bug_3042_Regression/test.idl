@@ -13,5 +13,4 @@ module Foo
   struct Node {
     nodesequence nodes;
   };
-
 };

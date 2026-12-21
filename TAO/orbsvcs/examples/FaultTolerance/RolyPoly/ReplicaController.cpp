@@ -54,7 +54,6 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
   {
     CORBA::Object_var const pic_obj = orb->resolve_initial_references ("PICurrent");
 
-
     PortableInterceptor::Current_var const pic = PortableInterceptor::Current::_narrow (pic_obj.in ());
 
     pic->set_slot (state_slot_id (), state);

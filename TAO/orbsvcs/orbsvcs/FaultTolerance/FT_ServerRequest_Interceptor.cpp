@@ -55,7 +55,6 @@ namespace TAO
       {
         throw;
       }
-
   }
 
   void
@@ -114,7 +113,6 @@ namespace TAO
     {
       throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
     }
-
 
     if (fgvsc.object_group_ref_version >
         this->object_group_ref_version_)

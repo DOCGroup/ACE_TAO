@@ -174,7 +174,7 @@ public:
                         void *stack[] = nullptr,
                         size_t stack_size[] = nullptr,
                         ACE_thread_t thread_ids[] = nullptr,
-                        char const* thr_name[] = nullptr);
+                        char const *thr_name[] = nullptr);
 
   /**
    * Block until there are no more threads running in this task.
@@ -274,7 +274,7 @@ protected:
 #endif /* ACE_MT_SAFE */
 
   /// Holds the thread ID of the last thread to exit svc() in this object.
-  ACE_thread_t  last_thread_id_ {};
+  ACE_thread_t last_thread_id_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

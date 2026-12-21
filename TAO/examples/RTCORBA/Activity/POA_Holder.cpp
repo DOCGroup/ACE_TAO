@@ -104,7 +104,6 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
                 break;
               }
             } /* while -- Band values */
-
         } /* if -Bands */
       else // something else is showing up ...
         {

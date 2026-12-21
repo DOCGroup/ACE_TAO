@@ -524,7 +524,6 @@ Connection_Manager::connect_to_sender ()
 
   sender_entry.set_peer_addr (std::addressof (receiver_addr));
 
-
   // Set the flow specification for the stream between sender and
   // receiver.
   AVStreams::flowSpec flow_spec (1);

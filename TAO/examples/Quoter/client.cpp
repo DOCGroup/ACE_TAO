@@ -261,7 +261,6 @@ Quoter_Client::init_naming_service ()
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Got a proper reference of a factory.\n"));
       }
 
-
       // Get the first object reference to a factory.
       CORBA::Object_var quoter_FactoryObj_var;
 

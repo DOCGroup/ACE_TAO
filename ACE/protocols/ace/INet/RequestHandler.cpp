@@ -9,7 +9,6 @@ namespace ACE
     RequestHandler::RequestHandler () = default;
 
     RequestHandler::~RequestHandler () = default;
-
   }
 }
 

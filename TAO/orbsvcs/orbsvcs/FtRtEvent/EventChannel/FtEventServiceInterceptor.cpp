@@ -60,7 +60,6 @@ CachedRequestTable::get_state (FtRtecEventChannelAdmin::CachedOptionResults &sta
     state[i].cached_result = entry.int_id_;
     ++i;
   }
-
 }
 
 void

@@ -56,7 +56,6 @@ TAO::SSLIOP::Acceptor::Acceptor (::Security::QOP qop,
                     ::Security::NoProtection);
     }
 
-
   // --- CSIv2 ---
 
   // Clear all bits in the CSIIOP::TLS_SEC_TRANS association option

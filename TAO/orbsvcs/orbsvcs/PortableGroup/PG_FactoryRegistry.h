@@ -131,8 +131,7 @@ namespace TAO
 
     void unregister_factory (char const *role, PortableGroup::Location const &location) override;
 
-    void unregister_factory_by_role (char const * role) override;
-
+    void unregister_factory_by_role (char const *role) override;
 
     void unregister_factory_by_location (PortableGroup::Location const &location) override;
 

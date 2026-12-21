@@ -22,8 +22,7 @@ RTCP_Packet::RTCP_Packet(char* buffer)
 
   if (this->chd_.ver_ != RTP_VERSION)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "RTCP_Packet::RTCP_Packet version incorrect"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "RTCP_Packet::RTCP_Packet version incorrect"));
     }
 
   this->chd_.pad_ = (buffer[0] & 0x20) >> 5;
@@ -253,9 +252,7 @@ RTCP_BYE_Packet::dump ()
               "\nRTCP_BYE_Packet:: from ssrc(s) "));
   for (int i {}; i< this->ssrc_list_length_; i++)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "%u ",
-                  this->ssrc_list_[i]));
+      ORBSVCS_DEBUG ((LM_DEBUG, "%u ", this->ssrc_list_[i]));
     }
   ORBSVCS_DEBUG ((LM_DEBUG,
               "\n    Reason '%s'\n",
@@ -950,7 +947,6 @@ RTCP_SDES_Packet::dump ()
       }
       ip = ip->next_;
     }
-
 }
 
 RTCP_SR_Packet::RTCP_SR_Packet(ACE_UINT32 ssrc,

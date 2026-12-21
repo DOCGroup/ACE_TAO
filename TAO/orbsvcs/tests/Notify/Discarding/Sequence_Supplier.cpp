@@ -157,8 +157,7 @@ SendBatch (int batch_id)
       event.header.fixed_header.event_name = CORBA::string_dup ("c");
 
     event.header.variable_header.length (3);
-    event.header.variable_header[0].name =
-      CORBA::string_dup ("Id");
+      event.header.variable_header[0].name = CORBA::string_dup ("Id");
     event.header.variable_header[0].value <<= static_cast<CORBA::Long> (id);
 
     event.header.variable_header[1].name =

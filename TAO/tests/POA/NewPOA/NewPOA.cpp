@@ -13,7 +13,6 @@
  *  @author Irfan Pyarali
  */
 #include "tao/PortableServer/PortableServer.h"
-
 #include "tao/ORB.h"
 
 #include "ace/SString.h"

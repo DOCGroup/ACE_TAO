@@ -89,7 +89,7 @@ protected:
   /// = Data members
 
   /// The Builder object.
-  Builder* builder_ {};
+  Builder *builder_ {};
 
   /// ACE_Barrier to synch. tasks.
   ACE_Barrier* barrier_;

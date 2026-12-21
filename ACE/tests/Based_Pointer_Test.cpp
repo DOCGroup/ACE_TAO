@@ -60,8 +60,8 @@ using MMAP_Allocator = ACE_Malloc_T<ACE_MMAP_Memory_Pool, ACE_Null_Mutex, ACE_PI
 // (see https://github.com/DOCGroup/bugzilla/issues/1991)
 int singleton_test ()
 {
-    void* const baddr1 = ACE_BASED_POINTER_REPOSITORY::instance();
-    void* const baddr2 = ACE_BASED_POINTER_REPOSITORY::instance();
+    void * const baddr1 = ACE_BASED_POINTER_REPOSITORY::instance();
+    void * const baddr2 = ACE_BASED_POINTER_REPOSITORY::instance();
 
     if (baddr1 != baddr2)
     {
@@ -99,7 +99,7 @@ int singleton_test ()
                            -1);
        }
 
-    void* const foo = dll.symbol (ACE_TEXT ("get_based_pointer_repository_instance"));
+    void * const foo = dll.symbol (ACE_TEXT ("get_based_pointer_repository_instance"));
 
     // Cast the void* to function* with a long as intermediate.
     ptrdiff_t const tmp = reinterpret_cast<ptrdiff_t> (foo);
@@ -112,7 +112,7 @@ int singleton_test ()
                           -1);
       }
 
-    void* const baddr_dll = get_bp_repository_inst ();
+    void * const baddr_dll = get_bp_repository_inst ();
 
     dll.close ();
 
@@ -147,7 +147,7 @@ mmap_map_test()
            MMAP_Allocator (ACE_TEXT ("foo"), ACE_TEXT ("foo"), options),
            -1);
 
-        void* const addr = alloc->base_addr();
+        void * const addr = alloc->base_addr();
         if(addr == nullptr)
          {
            ACE_ERROR((LM_ERROR,
@@ -229,7 +229,7 @@ mmap_persistent_map_test()
        MMAP_Allocator (ACE_TEXT ("foo"), ACE_TEXT("foo"), options),
        -1);
 
-    void* const addr = alloc->base_addr();
+    void * const addr = alloc->base_addr();
     if(addr == nullptr)
       {
         ACE_ERROR ((LM_ERROR,
@@ -300,8 +300,8 @@ mmap_remap_test()
       {
         if (pool_base[ i ] < pool_base[ i+1 ])
           {
-            void * const tmp1= pool_base[ i ];
-            MMAP_Allocator * const tmp2= alloc[ i ];
+            void * const tmp1 = pool_base[ i ];
+            MMAP_Allocator * const tmp2 = alloc[ i ];
             pool_base[ i ]= pool_base[ i+1 ];
             alloc[ i ]= alloc[ i+1 ];
             pool_base[ i+1 ]= tmp1;
@@ -324,7 +324,7 @@ mmap_remap_test()
     ++size;
 
     (void)alloc[ 1 ]->malloc(size);
-    void * const nba= alloc[ 1 ]->base_addr();
+    void * const nba = alloc[ 1 ]->base_addr();
 
     if (pool_base[ 1 ] == nba)
       {

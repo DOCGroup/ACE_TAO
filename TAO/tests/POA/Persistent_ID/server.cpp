@@ -84,9 +84,8 @@ test_i::create_POA ()
   policies.length (2);
 
   policies[0] =
-    this->poa_->create_id_assignment_policy
-    (this->oid_.ptr () == nullptr ? PortableServer::SYSTEM_ID :
-     PortableServer::USER_ID);
+    this->poa_->create_id_assignment_policy (
+      this->oid_.ptr () == nullptr ? PortableServer::SYSTEM_ID : PortableServer::USER_ID);
 
   policies[1] =
     this->poa_->create_lifespan_policy (PortableServer::PERSISTENT);

@@ -25,11 +25,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'x':
         do_shutdown = 1;
         break;
-
       case 'k':
         ior = get_opts.optarg;
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,

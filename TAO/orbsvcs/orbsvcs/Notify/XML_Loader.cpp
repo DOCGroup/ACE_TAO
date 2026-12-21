@@ -214,7 +214,6 @@ namespace TAO_Notify
       object_stack_.pop (cur);
     }
   }
-
 } /* namespace TAO_Notify */
 
 TAO_END_VERSIONED_NAMESPACE_DECL

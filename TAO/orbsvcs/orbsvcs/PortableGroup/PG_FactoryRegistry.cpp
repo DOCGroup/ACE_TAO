@@ -583,7 +583,6 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
   ACE_NEW_THROW_EX (result, ::PortableGroup::FactoryInfos(),
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
 
-
   RoleInfo * role_info {};
   if (this->registry_.find(role, role_info) == 0)
   {
@@ -612,7 +611,6 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
     ::PortableGroup::FactoryInfos(
       static_cast<CORBA::ULong> (this->registry_.current_size())),
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
-
 
   size_t result_length {};
 

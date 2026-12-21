@@ -37,7 +37,7 @@ PM_Server::insert_protocol_info (Protocol_Record &protocol_record)
 
   if (current_node->get_idle_time () < MAX_USER_TIMEOUT)
   {
-        this->increment_total_users ();
+    this->increment_total_users ();
   }
 
   if (prp)

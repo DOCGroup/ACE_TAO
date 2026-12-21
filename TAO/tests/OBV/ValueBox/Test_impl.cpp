@@ -391,7 +391,6 @@ Test_impl::union_op3 (::VBvariable_union1 * p1,
                   VBvariable_union1 (),
                   nullptr);
 
-
   // Set output and return values
   switch (p1->_d ())
     {

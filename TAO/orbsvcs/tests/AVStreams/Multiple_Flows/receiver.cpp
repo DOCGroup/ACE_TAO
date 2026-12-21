@@ -67,7 +67,6 @@ Receiver_Callback::flowname (const char* flow_name)
     ACE_DEBUG ((LM_DEBUG,
                 "%C File Opened Successfully\n",
                 this->flowname_.c_str ()));
-
 }
 
 int
@@ -184,8 +183,6 @@ Receiver::init (int argc,
   {
     return result;
   }
-
-
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
                   TAO_MMDevice (std::addressof (this->reactive_strategy_)),
@@ -276,7 +273,6 @@ ACE_TMAIN (int argc,
       ex._tao_print_exception ("receiver::init");
       return -1;
     }
-
   RECEIVER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 
   return 0;

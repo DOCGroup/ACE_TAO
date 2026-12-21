@@ -254,7 +254,7 @@ csdb_generator::init_output (char const *srcfile)
       ACE_ERROR_RETURN ((LM_ERROR,"You must first set $ACE_ROOT\n"),-1);
     }
 
-  time_t const now = ACE_OS::time();
+  time_t const now = ACE_OS::time ();
   if (ACE_OS::strlen(ace_src_) > 0)
     {
       ACE_OS::sprintf (tempfilename_,
@@ -334,7 +334,7 @@ csdb_generator::fini_output (char const *tgt)
   ACE_OS::sprintf (target,"%s/ace/%s",ace_src_,tgt);
   if (count_ == 0)
     {
-      write_dummy_entry();
+      write_dummy_entry ();
     }
   ACE_OS::fprintf (outf_,"\n};\n\nsize_t const ACE_Codeset_Registry::num_registry_entries_ = %d;\n\nACE_END_VERSIONED_NAMESPACE_DECL\n",count_);
   ACE_OS::fclose (outf_);

@@ -18,7 +18,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-
 #ifdef TAO_LOG_CH_REF_COUNTS
 ACE_Event_Handler::Reference_Count
 TAO_IIOP_Connection_Handler::add_reference ()

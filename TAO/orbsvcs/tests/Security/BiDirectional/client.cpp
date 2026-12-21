@@ -2,7 +2,6 @@
 #include "test_i.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
-
 #include "tao/ORB_Core.h"
 #include "tao/Transport_Cache_Manager.h"
 #include "tao/Thread_Lane_Resources.h"
@@ -26,7 +25,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior = get_opts.opt_arg ();
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -46,7 +44,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
@@ -57,7 +54,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
-
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Policies for the childPOA to be created.
@@ -102,19 +98,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-
       Callback_i *callback_impl {};
       callback_impl = new Callback_i (orb.in ());
       PortableServer::ServantBase_var safe (callback_impl);
 
       PortableServer::ObjectId_var id =
         PortableServer::string_to_ObjectId ("client_callback");
-
-      child_poa->activate_object_with_id (id.in (),
-                                          callback_impl);
+      child_poa->activate_object_with_id (id.in (), callback_impl);
 
       CORBA::Object_var const callback_object = child_poa->id_to_reference (id.in ());
-
       Callback_var const callback = Callback::_narrow (callback_object.in ());
 
 
@@ -161,7 +153,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

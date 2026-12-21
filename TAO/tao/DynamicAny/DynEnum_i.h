@@ -39,7 +39,7 @@ public:
   TAO_DynEnum_i &operator= (TAO_DynEnum_i const &src) = delete;
   TAO_DynEnum_i (TAO_DynEnum_i &&) = delete;
   TAO_DynEnum_i &operator= (TAO_DynEnum_i &&) = delete;
-  explicit TAO_DynEnum_i (CORBA::Boolean allow_truncation=true);
+  explicit TAO_DynEnum_i (CORBA::Boolean allow_truncation = true);
   ~TAO_DynEnum_i () override = default;
 
   /// Initialize using just a TypeCode.

@@ -788,7 +788,6 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
                           continue;
                         }
                     }
-
                 }
               else
                 {

@@ -203,7 +203,6 @@ int Receiver::initiate_read_stream ()
   ACE_DEBUG ((LM_DEBUG,
               "initiate_read_stream called\n"));
 
-
   ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb,
                   ACE_Message_Block (BUFSIZ + 1),
@@ -491,7 +490,6 @@ int Sender::initiate_read_stream ()
   // <write> data asynchronously to the file.
   ACE_DEBUG ((LM_DEBUG,
               "initiate_read_stream called\n"));
-
 
   ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb,

@@ -147,8 +147,6 @@ Server_i::create_poa (char const *name,
                       int servant_retention_policy)
 {
   PortableServer::POA_ptr my_poa {};
-
-
   try
     {
       policies_.length (4);

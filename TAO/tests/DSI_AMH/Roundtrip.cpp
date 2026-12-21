@@ -21,10 +21,8 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
   if (std::strcmp ("shutdown", request->operation ()) == 0)
     {
       this->orb_->shutdown (false);
-
       return;
     }
-
   else if (std::strcmp ("_is_a", request->operation ()) == 0)
     {
       CORBA::NVList_ptr list;
@@ -61,7 +59,6 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
 
       return;
     }
-
   else if (std::strcmp ("test_method", request->operation ()) == 0)
     {
       CORBA::NVList_ptr list; // will become property of the arguments list

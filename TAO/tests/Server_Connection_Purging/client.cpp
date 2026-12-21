@@ -144,9 +144,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if ((iter - purged_handles) > 20)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                      "(%P|%t) Purging hasnt worked at all\n"),
-                       -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) Purging hasnt worked at all\n"), -1);
   }
 
   return 0;

@@ -74,7 +74,6 @@ int kill_server {};
 int data_set {};
 
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
-
 wchar_reference ref;
 
 void

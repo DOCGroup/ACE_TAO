@@ -17,8 +17,7 @@ namespace CosNotifyCommImpl
     StructuredPushConsumer& operator= (StructuredPushConsumer&&) = delete;
     ~ StructuredPushConsumer () override {};
 
-    void push_structured_event(
-      CosNotification::StructuredEvent const &event) override
+    void push_structured_event (CosNotification::StructuredEvent const& event) override
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;

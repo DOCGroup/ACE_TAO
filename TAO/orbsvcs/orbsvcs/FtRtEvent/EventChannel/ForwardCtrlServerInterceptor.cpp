@@ -58,7 +58,6 @@ CORBA::Object_ptr get_forward(PortableInterceptor::ServerRequestInfo_ptr ri)
   return forward._retn();
 }
 
-
 ForwardCtrlServerInterceptor::ForwardCtrlServerInterceptor () = default;
 
 char * ForwardCtrlServerInterceptor::name ()
@@ -191,7 +190,6 @@ void ForwardCtrlServerInterceptor::send_reply (PortableInterceptor::ServerReques
     catch (...){
     }
   }
-
 }
 
 void ForwardCtrlServerInterceptor::send_exception (PortableInterceptor::ServerRequestInfo_ptr)

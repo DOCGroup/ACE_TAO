@@ -284,7 +284,6 @@ Sequence::run_test ()
 
       this->supplier_->send_events (batch);
     }
-
 }
 
 void

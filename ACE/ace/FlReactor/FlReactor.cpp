@@ -100,7 +100,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_FlReactor::fl_io_proc (int fd, void* reactor)
 {
-  ACE_FlReactor * const self = static_cast<ACE_FlReactor *> (reactor);
+  ACE_FlReactor *const self = static_cast<ACE_FlReactor *> (reactor);
   ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (fd);
 
   ACE_Select_Reactor_Handle_Set wait_set;
@@ -139,7 +139,7 @@ ACE_FlReactor::fl_io_proc (int fd, void* reactor)
 void
 ACE_FlReactor::fl_timeout_proc (void* reactor)
 {
-  ACE_FlReactor * const self = static_cast<ACE_FlReactor *> (reactor);
+  ACE_FlReactor *const self = static_cast<ACE_FlReactor *> (reactor);
 
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;
@@ -238,7 +238,6 @@ ACE_FlReactor::reset_timeout ()
 {
   ACE_Time_Value *max_wait_time =
     this->timer_queue_->calculate_timeout (nullptr);
-
   if (max_wait_time != nullptr)
     {
       float t = max_wait_time->sec ()

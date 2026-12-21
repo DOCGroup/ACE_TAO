@@ -34,7 +34,6 @@ namespace IDL
       {
         return _Bound;
       }
-
     };
 
   template <const uint32_t _Bound>

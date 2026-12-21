@@ -16,7 +16,6 @@ StructuredEventConsumer_i::push_structured_event (CosNotification::StructuredEve
        event.filterable_data[i].value >>= value;
        std::cout << event.filterable_data[i].name << "\t" << value << std::endl;
     }
-
 }
 
 void

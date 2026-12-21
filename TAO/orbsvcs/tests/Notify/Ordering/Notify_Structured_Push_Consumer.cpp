@@ -84,8 +84,8 @@ Notify_Structured_Push_Consumer::push_structured_event (
 
   CORBA::Long id {};
 
-  ACE_ASSERT (event.header.variable_header.length() == 3);
-  ACE_ASSERT (std::strcmp(event.header.variable_header[0].name.in(), "id") == 0);
+  ACE_ASSERT (event.header.variable_header.length () == 3);
+  ACE_ASSERT (std::strcmp (event.header.variable_header[0].name.in (), "id") == 0);
   event.header.variable_header[0].value >>= id;
 
   // The first event won't necessarilly be in order, because we hadn't yet forced

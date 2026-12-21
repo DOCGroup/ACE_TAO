@@ -17,9 +17,9 @@ ACE_FILE_Connector::ACE_FILE_Connector (ACE_FILE_IO &new_io,
       && timeout != nullptr && !(errno == EWOULDBLOCK || errno == ETIME))
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("address %s, %p\n"),
-                  remote_sap.get_path_name (),
-                  ACE_TEXT ("ACE_FILE_IO")));
+                     ACE_TEXT ("address %s, %p\n"),
+                     remote_sap.get_path_name (),
+                     ACE_TEXT ("ACE_FILE_IO")));
     }
 }
 

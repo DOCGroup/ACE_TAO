@@ -155,7 +155,6 @@ Echo_Client_Request_Interceptor::send_request (
     {
       // Something's wrong
     }
-
 }
 
 void

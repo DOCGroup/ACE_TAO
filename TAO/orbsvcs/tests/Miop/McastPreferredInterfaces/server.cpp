@@ -3,7 +3,6 @@
 #include "ace/Get_Opt.h"
 #include "orbsvcs/PortableGroup/GOA.h"
 
-
 ACE_TCHAR const *uipmc_url {};
 ACE_TCHAR const *ior_output_file {};
 

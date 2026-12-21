@@ -8,21 +8,21 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
 
-ClientTask::ClientTask(CORBA::ORB_ptr orb,
+ClientTask::ClientTask (CORBA::ORB_ptr orb,
                        Foo_ptr foo,
                        Callback_ptr callback,
-                       bool         collocated)
-: orb_ (CORBA::ORB::_duplicate (orb)),
-  foo_(Foo::_duplicate(foo)),
-  callback_(Callback::_duplicate(callback)),
-  collocated_ (collocated)
+                       bool collocated)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    foo_ (Foo::_duplicate (foo)),
+    callback_ (Callback::_duplicate (callback)),
+    collocated_ (collocated)
 {
 }
 
 int
-ClientTask::open(void*)
+ClientTask::open (void *)
 {
-  if (this->activate(THR_NEW_LWP | THR_JOINABLE, 1) != 0)
+  if (this->activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
     {
       // Assumes that when activate returns non-zero return code that
       // no threads were activated.
@@ -76,7 +76,7 @@ ClientTask::svc()
         this->foo_->op5();
         ACE_DEBUG((LM_DEBUG, "(%P|%t) ===> No exception raised from op5().  :-(\n"));
       }
-      catch (FooException const& )
+      catch (FooException const &)
       {
         ACE_DEBUG((LM_DEBUG,
                    "(%P|%t) ===> Caught FooException - as expected.\n"));
@@ -163,7 +163,7 @@ ClientTask::svc()
     ACE_DEBUG((LM_DEBUG,
                "(%P|%t) ClientTask::svc - Back from foo->done()\n"));
   }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
   {
      ex._tao_print_exception ("Caught exception in ClientTask::svc:");
   }
@@ -208,7 +208,7 @@ ClientTask::validate_connection ()
 #endif /* TAO_HAS_MESSAGING == 1 */
           return true;
         }
-      catch (CORBA::Exception const&)
+      catch (CORBA::Exception const &)
         {
         }
     }

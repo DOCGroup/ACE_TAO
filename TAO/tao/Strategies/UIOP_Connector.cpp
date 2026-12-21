@@ -86,9 +86,9 @@ TAO_UIOP_Connector::corbaloc_scan (char const *str, size_t &len)
       if (TAO_debug_level)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - TAO_UIOP_CONNECTOR::corbaloc_scan error: "
-                      "explicit terminating charactor '|' is missing from <%C>",
-                      str));
+                    "TAO (%P|%t) - TAO_UIOP_CONNECTOR::corbaloc_scan error: "
+                    "explicit terminating charactor '|' is missing from <%C>",
+                    str));
         }
       return nullptr;
     }
@@ -137,8 +137,8 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - UIUP_Connector::make_connection, ")
-                  ACE_TEXT ("looking for UIOP connection.\n")));
+                ACE_TEXT ("TAO (%P|%t) - UIUP_Connector::make_connection, ")
+                ACE_TEXT ("looking for UIOP connection.\n")));
     }
 
   TAO_UIOP_Endpoint *uiop_endpoint =
@@ -155,8 +155,8 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - UIUP_Connector::make_connection, ")
-                  ACE_TEXT ("making a new connection\n")));
+                ACE_TEXT ("TAO (%P|%t) - UIUP_Connector::make_connection, ")
+                ACE_TEXT ("making a new connection\n")));
     }
 
   // Get the right synch options
@@ -196,8 +196,8 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
               if (TAO_debug_level > 2)
                 {
                   TAOLIB_ERROR ((LM_ERROR, "TAO (%P|%t) - UIOP_Connector::"
-                                        "make_connection, "
-                                        "wait for completion failed\n"));
+                                      "make_connection, "
+                                      "wait for completion failed\n"));
                 }
             }
         }
@@ -290,10 +290,10 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "TAO (%P|%t) - UIOP_Connector [%B]::make_connection, "
-                      "could not register the transport "
-                      "in the reactor.\n",
-                      transport->id ()));
+                    "TAO (%P|%t) - UIOP_Connector [%B]::make_connection, "
+                    "could not register the transport "
+                    "in the reactor.\n",
+                    transport->id ()));
         }
 
       return nullptr;

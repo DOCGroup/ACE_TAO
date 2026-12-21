@@ -16,7 +16,7 @@ Second_i::Second_i (CORBA::ORB_ptr orb,
 Two_Objects_Test::Octet_Seq *
 Second_i::twoway_method ()
 {
-  Two_Objects_Test::Octet_Seq  *preply_mesg {};
+  Two_Objects_Test::Octet_Seq *preply_mesg {};
 
   ACE_NEW_THROW_EX (preply_mesg,
                     Two_Objects_Test::Octet_Seq (this->length_),
@@ -33,7 +33,7 @@ Second_i::twoway_method ()
   // has moved the cache somewhere else. You may want to check the
   // latest code in BiDir cals again ;)
   // @@ Try to use the current_size () instead of total_size ()
-  ACE_ASSERT (this->orb_->orb_core ()->lane_resources().
+  ACE_ASSERT (this->orb_->orb_core ()->lane_resources ().
                transport_cache ().current_size () == 1);
 
   ACE_DEBUG ((LM_DEBUG,

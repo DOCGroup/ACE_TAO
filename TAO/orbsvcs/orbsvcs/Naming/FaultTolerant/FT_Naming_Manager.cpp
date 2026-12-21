@@ -163,7 +163,6 @@ TAO_FT_Naming_Manager::delete_object_group (char const * group_name)
   {
     throw PortableGroup::ObjectGroupNotFound ();
   }
-
 }
 
 PortableGroup::ObjectGroup_ptr

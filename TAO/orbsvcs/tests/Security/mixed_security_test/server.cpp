@@ -50,7 +50,7 @@ rir (CORBA::ORB_ptr orb, char const *token)
   }
 
   CORBA::Object_var o = orb->resolve_initial_references (token);
-  if (CORBA::is_nil (o.in()))
+  if (CORBA::is_nil (o.in ()))
   {
     throw RirFailedException (token);
   }
@@ -152,13 +152,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "init and setup complete\n"));
 
       // 2. Create servant #1 of Foo_i, and its associated Object
-      ACE_NEW_RETURN (server1, Foo_i (orb.in(), sl3current.in()), 1);
+      ACE_NEW_RETURN (server1, Foo_i (orb.in (), sl3current.in ()), 1);
       Foo::Bar_var server1_obj = server1->_this ();
       ACE_DEBUG ((LM_DEBUG, "mixed_security/server: "
                   "created servant/object #1\n"));
 
       // 3. Create servant #2 of Foo_i, and its associated Object
-      ACE_NEW_RETURN (server2, Foo_i (orb.in(), sl3current.in()), 1);
+      ACE_NEW_RETURN (server2, Foo_i (orb.in (), sl3current.in ()), 1);
 
       Foo::Bar_var server2_obj = server2->_this ();
       ACE_DEBUG ((LM_DEBUG, "mixed_security/server: "

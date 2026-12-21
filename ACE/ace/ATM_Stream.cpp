@@ -60,7 +60,8 @@ ACE_ATM_Stream::get_peer_name () const
 
   if (ACE_OS::getpeername (this->get_handle (),
                            (struct sockaddr *) &name,
-                           &nameSize) != 0) {
+                           &nameSize) != 0)
+    {
     return nullptr;
   }
 
@@ -110,7 +111,8 @@ ACE_ATM_Stream::get_peer_name () const
 
   if (ACE_OS::getpeername (this->get_handle (),
  (struct sockaddr *) & (name.sockaddratmsvc),
-                          &nameSize) < 0) {
+                           &nameSize) < 0)
+    {
     ACE_OS::perror ("ACE_ATM_Stream (get_peer_name) : ");
     return nullptr;
   }

@@ -240,11 +240,11 @@ TAO_Notify_Tests_Periodic_Consumer::push_structured_event (CosNotification::Stru
   (void)ACE::gcd (prime_number, prime_number/2 -1);
 
   for (CORBA::ULong load = this->load_; load != 0; --load)
-    {
+        {
       ACE::is_prime (prime_number,
                      2,
                      prime_number / 2);
-    }
+        }
 
   // ---
 

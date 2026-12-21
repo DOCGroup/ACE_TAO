@@ -216,7 +216,6 @@ Client::test_get_all_property_names ()
               // Get the values back on a _var variable.
               name_var = name_out.ptr ();
             }
-
         }
     }
   return 0;
@@ -245,7 +244,6 @@ Client::test_get_properties ()
   names [1u] = CORBA::string_dup ("long_property");
   names [2u] = CORBA::string_dup ("char_property");
   //names [2] = CORBA::string_dup ("no_property");
-
 
   CosPropertyService::Properties *properties_ptr {};
   CosPropertyService::Properties_out properties_out (properties_ptr);

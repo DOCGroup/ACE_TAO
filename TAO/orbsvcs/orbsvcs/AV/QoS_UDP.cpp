@@ -446,7 +446,6 @@ TAO_AV_UDP_QoS_Flow_Handler::change_qos (AVStreams::QoS new_qos)
                 ORBSVCS_DEBUG ((LM_DEBUG,
                             "(%N,%l) Filled up the Receiver QoS parameters\n"));
             }
-
         }
 
       ACE_QoS_Params qos_params;
@@ -888,7 +887,6 @@ TAO_AV_UDP_QoS_Acceptor::open_i (ACE_INET_Addr *inet_addr)
                   TAO_AV_UDP_QoS_Flow_Handler,
                   -1);
 
-
   TAO_AV_Flow_Handler *flow_handler {};
   flow_handler = handler;
 
@@ -1187,7 +1185,6 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
 
   result = handler->get_socket ()->get_local_addr (*local_addr);
 
-
   ACE_INET_Addr *session_addr {};
   if (this->entry_->role () == TAO_FlowSpec_Entry::TAO_AV_CONSUMER)
     {
@@ -1451,7 +1448,6 @@ TAO_AV_UDP_QoS_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
   TAO_AV_Callback *callback {};
   endpoint->get_callback (entry->flowname (),
                           callback);
-
 
   TAO_AV_UDP_Object *object {};
   ACE_NEW_RETURN (object,

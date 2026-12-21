@@ -47,8 +47,7 @@ ACE_ARGV_T<CHAR_TYPE>::dump () const
     {
       ACELIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nargv_[%i] = %s"),
-                  i,
-                  this_obj->argv ()[i]));
+                     i, this_obj->argv ()[i]));
     }
 
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("\nbuf = %s\n"), this->buf_));

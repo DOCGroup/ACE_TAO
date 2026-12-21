@@ -933,7 +933,6 @@ be_visitor_ami_pre_proc::visit_scope (be_scope *node)
                                 -1);
             }
         } // end of while loop
-
     } // end of if
 
   return 0;

@@ -177,8 +177,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
                       lane->id ()));
         }
 
-      if (this->expected_lane_id_ != lane->id ()
-          ||
+      if (this->expected_lane_id_ != lane->id () ||
           this->expected_pool_id_ != lane->pool ().id ())
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -199,9 +198,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
                       this->expected_lane_id_));
         }
 
-      if (this->expected_lane_id_ != 0
-          ||
-          this->expected_pool_id_ != 0)
+      if (this->expected_lane_id_ != 0 || this->expected_pool_id_ != 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       " (%t) Error: (default thread pool) Expected (pool = %d; lane = %d)\n",

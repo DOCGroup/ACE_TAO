@@ -56,7 +56,6 @@ Server_Task::svc ()
                           "(%P|%t) ERROR: We will crash now...\n"));
               ACE_OS::abort ();
             }
-
         }
     }
   catch (CORBA::Exception const &ex)

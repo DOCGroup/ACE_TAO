@@ -49,11 +49,11 @@ FT_ReplicaFactory_i::FT_ReplicaFactory_i ()
   , ior_output_file_ (nullptr)
   , identity_ ()
   , have_replication_manager_(0)
-  , replication_manager_(nullptr)
-  , factory_registry_ior_(nullptr)
+  , replication_manager_ (nullptr)
+  , factory_registry_ior_ (nullptr)
   , factory_registry_ (nullptr)
   , registered_(0)
-  , test_output_file_(nullptr)
+  , test_output_file_ (nullptr)
   , ns_name_("")
   , naming_context_ (CosNaming::NamingContext::_nil ())
   , this_name_ ()
@@ -108,7 +108,7 @@ CORBA::ULong FT_ReplicaFactory_i::allocate_id()
   }
   else
   {
-    this->replicas_.push_back(nullptr);
+    this->replicas_.push_back (nullptr);
     this->empty_slots_ += 1;
   }
   return id;
@@ -377,7 +377,6 @@ int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
           "ReplicaFactory: Exception resolving ReplicationManager. Factory will not be registered.\n");
       }
     }
-
   }
 
   if ( ! CORBA::is_nil (this->factory_registry_.in ()))
@@ -650,7 +649,7 @@ FT_TestReplica_i * FT_ReplicaFactory_i::create_replica(char const *name)
   // assume mutex is locked
   CORBA::ULong factoryId = allocate_id();
 
-  FT_TestReplica_i * pFTReplica {};
+  FT_TestReplica_i *pFTReplica {};
 
   ACE_NEW_NORETURN(pFTReplica, FT_TestReplica_i(
     this,
@@ -676,7 +675,7 @@ void FT_ReplicaFactory_i::delete_object (
   factory_creation_id >>= factoryId;
   if (factoryId < this->replicas_.size())
   {
-    if(this->replicas_[factoryId] != nullptr)
+    if (this->replicas_[factoryId] != nullptr)
     {
       this->replicas_[factoryId]->request_quit();
     }

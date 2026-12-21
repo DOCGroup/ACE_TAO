@@ -1100,14 +1100,16 @@ ACE_Thread_Manager::suspend_thr (ACE_Thread_Descriptor *td, int)
   ACE_TRACE ("ACE_Thread_Manager::suspend_thr");
 
   int const result = ACE_Thread::suspend (td->thr_handle_);
-  if (result == -1) {
+  if (result == -1)
+    {
     if (errno != ENOTSUP)
       {
         this->thr_to_be_removed_.enqueue_tail (td);
       }
     return -1;
   }
-  else {
+  else
+    {
     ACE_SET_BITS (td->thr_state_, ACE_THR_SUSPENDED);
     return 0;
   }
@@ -1119,14 +1121,16 @@ ACE_Thread_Manager::resume_thr (ACE_Thread_Descriptor *td, int)
   ACE_TRACE ("ACE_Thread_Manager::resume_thr");
 
   int const result = ACE_Thread::resume (td->thr_handle_);
-  if (result == -1) {
+  if (result == -1)
+    {
     if (errno != ENOTSUP)
       {
         this->thr_to_be_removed_.enqueue_tail (td);
       }
     return -1;
   }
-  else {
+  else
+    {
     ACE_CLR_BITS (td->thr_state_, ACE_THR_SUSPENDED);
     return 0;
   }
@@ -1611,7 +1615,6 @@ ACE_Thread_Manager::join (ACE_thread_t tid, ACE_THR_FUNC_RETURN *status)
       }
 
 #endif // ACE_HAS_THREADS && ACE_LACKS_PTHREAD_JOIN
-
   }
 
 #ifndef ACE_LACKS_PTHREAD_JOIN

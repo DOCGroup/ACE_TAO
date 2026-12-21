@@ -107,8 +107,7 @@ load_wchar (char const * buffer, size_t & pos, size_t length, int do_byte_swap)
                 if (low >= ACE_UTF16_SURROGATE_LOW_BEGIN
                   && low < ACE_UTF16_SURROGATE_LOW_END)
                   {
-                    rc = convert_surrogate_pair (
-                      static_cast<ACE_UTF16_T> (rc), low);
+                      rc = convert_surrogate_pair (static_cast<ACE_UTF16_T> (rc), low);
                   }
                 else
                   {
@@ -328,7 +327,6 @@ WUCS4_UTF16::read_wstring (ACE_InputCDR &cdr,
   x = 0;
   return 0;
 }
-
 ACE_CDR::Boolean
 WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
                                  ACE_CDR::WChar *x,

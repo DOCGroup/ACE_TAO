@@ -61,7 +61,8 @@ void EventChannelFactory_i::delete_object (PortableGroup::GenericFactory::Factor
   CORBA::ULong object_id {};
   factory_creation_id >>= object_id;
   CORBA::Object_var obj {};
-  if (objects.find(object_id, obj) == 0) {
+  if (objects.find (object_id, obj) == 0)
+    {
     objects.unbind (object_id);
     //obj->shutdown();
   }

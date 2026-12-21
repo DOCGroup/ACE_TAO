@@ -220,13 +220,11 @@ Policy_Verifier::verify_reference (Counter_ptr object,
                         ACE_TEXT ("\nThe Client Protocol Type: %d\n"),
                         protocol_list[i].protocol_type));
         }
-
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CORBA Exception Raised");
     }
-
 }
 
 CORBA::Boolean

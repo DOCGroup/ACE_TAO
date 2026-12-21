@@ -38,7 +38,7 @@ testLoadingTwoOrbs (int, ACE_TCHAR *argv[])
       || new_argv.add (ACE_TEXT ("-f")) == -1
       || new_argv.add (config_file_name ()) == -1)
     {
-      ACE_ERROR ((LM_ERROR, ACE_TEXT("ARGV initialization failed\n")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("ARGV initialization failed\n")));
       return -1;
     }
 

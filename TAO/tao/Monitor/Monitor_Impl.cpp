@@ -220,7 +220,8 @@ Monitor_Impl::clear_statistics (::Monitor::NameList const & names)
       ACE::Monitor_Control::Monitor_Base *monitor =
         mgr->admin ().monitor_point (names[index]);
 
-      if (monitor != nullptr)        {
+      if (monitor != nullptr)
+        {
           CORBA::ULong const length = namelist->length ();
           namelist->length (length + 1);
           (*namelist)[length] = CORBA::string_dup (names[index].in ());

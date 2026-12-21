@@ -160,8 +160,7 @@ Event_Channel::subscription_event (ACE_Message_Block *data)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) consumers_[%d] = %d\n",
-                  i,
-                  subscription->consumers_[i]));
+                  i, subscription->consumers_[i]));
     }
 }
 

@@ -280,9 +280,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "Issuing a synchronous method to collect the AMI replies again\n"));
         }
 
-      number = ami_test_var->foo (l,
-                                  l,
-                                  "Let's talk SMI.");
+      number = ami_test_var->foo (l, l, "Let's talk SMI.");
 
       if (debug)
         {

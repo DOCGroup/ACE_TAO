@@ -84,7 +84,6 @@ TAO_SCIOP_Transport::recv (char *buf,
           return 0;
         }
 
-
       return -1;
     }
 
@@ -109,7 +108,6 @@ TAO_SCIOP_Transport::send_request (TAO_Stub *stub,
 {
   if (this->ws_->sending_request (orb_core,
                                   message_semantics) == -1)
-
     {
       return -1;
     }

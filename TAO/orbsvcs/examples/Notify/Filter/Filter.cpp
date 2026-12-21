@@ -344,8 +344,7 @@ Filter_StructuredPushConsumer::push_structured_event (CosNotification::Structure
 }
 
 void
-Filter_StructuredPushConsumer::disconnect_structured_push_consumer
-   ()
+Filter_StructuredPushConsumer::disconnect_structured_push_consumer ()
 {
   // No-Op.
 }

@@ -132,6 +132,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Exception caught:");
       return -1;
     }
-
   return 0;
 }

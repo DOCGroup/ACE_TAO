@@ -145,7 +145,6 @@ TAO_GIOP_Message_Base::generate_locate_request_header (
                       ACE_TEXT ("(%P|%t) Error in writing locate request header\n")));
         }
 
-
       return -1;
     }
 
@@ -1097,7 +1096,6 @@ TAO_GIOP_Message_Base::process_request (
                     "TAO_GIOP_Message_Base::process_request[1]");
                 }
             }
-
         }
       else if (TAO_debug_level > 0)
         {
@@ -1606,7 +1604,6 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
 #else
         id = reinterpret_cast <ACE_CDR::ULong*> (tmp_id);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
-
       }
     else if (ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::CancelRequest ||
              ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::LocateRequest ||

@@ -238,7 +238,6 @@ TAO::SL3::CredentialsCurator::register_acquirer_factory (
       throw CORBA::INTERNAL ();
     }
 
-
   // CredentialsCurator now owns the acquisition method id.
   (void) method._retn ();
 

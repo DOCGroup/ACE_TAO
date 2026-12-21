@@ -102,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       }
 
     // Record the time the request was made.
-    ACE_Time_Value const time_sent = ACE_OS::gettimeofday();
+    ACE_Time_Value const time_sent = ACE_OS::gettimeofday ();
 
     messenger->sendc_send_message(handler.in(), user.in(), subject.in(), message.in());
 
@@ -120,9 +120,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     if (servant->message_was_sent ())
       {
         // Note : We can't use the
-      ACE_Time_Value const delay = ACE_OS::gettimeofday() - time_sent;
-      std::cout << std::endl << "Reply Delay = " << delay.msec() << "ms" << std::endl;
-    }
+        ACE_Time_Value const delay = ACE_OS::gettimeofday () - time_sent;
+        std::cout << std::endl << "Reply Delay = " << delay.msec() << "ms" << std::endl;
+      }
 
     orb->destroy();
   }

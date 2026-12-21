@@ -18,8 +18,8 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
 int
 Server_Task::svc ()
 {
- try
-   {
+  try
+    {
       CORBA::Object_var const poa_object = sorb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
@@ -35,7 +35,7 @@ Server_Task::svc ()
 
       poa_manager->activate ();
 
-      Visual_i * server_impl {};
+      Visual_i *server_impl {};
       ACE_NEW_RETURN (server_impl, Visual_i (sorb_.in ()), 1);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl);

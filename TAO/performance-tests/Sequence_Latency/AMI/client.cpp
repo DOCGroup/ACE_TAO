@@ -47,11 +47,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
           case 'k':
         ior = get_opts.opt_arg ();
         break;
-
       case 'i':
         niterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -102,7 +100,6 @@ void test_octet_seq (Test::Roundtrip_ptr roundtrip,
          }
 
   ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
-
   ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
   ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
@@ -335,7 +332,6 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   roundtrip_handler_impl->dump_results (gsf);
-
   ACE_Throughput_Stats::dump_throughput (ACE_TEXT("Total"), gsf,
                                          test_end - test_start,
                                          niterations);
@@ -360,8 +356,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
       {
-        ACE_ERROR ((LM_ERROR,
-                    "client (%P|%t): sched_params failed\n"));
+        ACE_ERROR ((LM_ERROR, "client (%P|%t): sched_params failed\n"));
       }
     }
 
@@ -464,9 +459,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       roundtrip->shutdown ();
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

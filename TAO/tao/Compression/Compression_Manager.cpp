@@ -112,7 +112,6 @@ namespace TAO
     // todo
     return nullptr;
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

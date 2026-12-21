@@ -64,7 +64,6 @@ public:
 
   TAO_LF_Strategy &lf_strategy ();
   /// @}
-
 protected:
   /// The ORB Core.
   TAO_ORB_Core * const orb_core_;

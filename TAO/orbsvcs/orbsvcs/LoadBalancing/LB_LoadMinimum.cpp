@@ -283,7 +283,6 @@ TAO_LB_LoadMinimum::analyze_loads (
                        "TOTAL == %f\n",
                        total_load.value));
           */
-
         }
       catch (CosLoadBalancing::LocationNotFound const&)
         {
@@ -364,7 +363,6 @@ TAO_LB_LoadMinimum::analyze_loads (
           //
         }
     }
-
 }
 
 PortableServer::POA_ptr

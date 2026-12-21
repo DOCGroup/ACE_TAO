@@ -57,8 +57,7 @@ public:
       {
         return -1;
       }
-    ACE_Reactor::instance ()
-    ->schedule_wakeup (handle, ACE_Event_Handler::READ_MASK);
+    ACE_Reactor::instance ()->schedule_wakeup (handle, ACE_Event_Handler::READ_MASK);
     return 0;
   }
 };
@@ -248,7 +247,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   HTTP_Make_Request_Event_Handler *eh;
   eh = new HTTP_Make_Request_Event_Handler (tv, number_of_requests, website);
 
-  while (! ACE_Reactor::instance ()->event_loop_done ())
+  while (!ACE_Reactor::instance ()->event_loop_done ())
     {
       ACE_Reactor::instance ()->handle_events ();
     }

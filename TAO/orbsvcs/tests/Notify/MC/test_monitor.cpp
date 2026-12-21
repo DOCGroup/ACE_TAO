@@ -211,7 +211,6 @@ MonitorTestInterface_i::consumer_stats_check()
             ex._tao_print_exception (name);
           }
       }
-
     }
   if(! foundConsumerStats)
     {

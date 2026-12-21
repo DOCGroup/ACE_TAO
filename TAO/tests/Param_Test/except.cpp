@@ -60,8 +60,8 @@ Test_Exception::dii_req_invoke (CORBA::Request_ptr req)
     }
   catch (CORBA::UnknownUserException& user_ex)
     {
-      Param_Test::Ooops const* oops {};
-      Param_Test::BadBoy const* bad_boy {};
+      Param_Test::Ooops const *oops {};
+      Param_Test::BadBoy const *bad_boy {};
 
       if (user_ex.exception () >>= oops)
         {

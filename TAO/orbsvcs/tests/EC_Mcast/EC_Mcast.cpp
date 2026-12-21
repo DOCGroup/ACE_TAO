@@ -805,7 +805,6 @@ ECM_Consumer::disconnect ()
     return;
   }
 
-
   RtecEventChannelAdmin::ProxyPushSupplier_var tmp =
     this->supplier_proxy_._retn ();
   tmp->disconnect_push_supplier ();
@@ -1024,7 +1023,6 @@ ECM_Local_Federation::open_receiver (RtecEventChannelAdmin::EventChannel_ptr ec,
   RtecEventChannelAdmin::SupplierQOS qos_copy =
     qos.get_SupplierQOS ();
   this->receiver_->connect (qos_copy);
-
 }
 
 void

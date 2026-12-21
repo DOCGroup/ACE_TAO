@@ -119,7 +119,6 @@ ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
 
       count++;
     }
-
   return count;
 }
 #endif /* ACE_HAS_WCHAR && ACE_LACKS_WCSCSPN */

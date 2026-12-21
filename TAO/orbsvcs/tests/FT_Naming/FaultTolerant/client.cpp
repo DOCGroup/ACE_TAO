@@ -502,7 +502,6 @@ do_failover_name_test (
                           ACE_TEXT ("ERROR: invalid ior <%s>\n"),ns1ref),
                           RC_ERROR);
     }
-
   }
   catch (CORBA::Exception const & ex)
   {
@@ -1061,7 +1060,6 @@ do_failover_objectgroup_test (
       ACE_DEBUG (( LM_DEBUG,
                    ACE_TEXT ("INFO: Object Group Found In Repository\n")));
     }
-
   }
   catch (CORBA::Exception const & ex)
   {
@@ -1574,7 +1572,6 @@ do_persistence_objectgroup_test (
                               RC_ERROR);
           }
       }
-
     }
     catch (PortableGroup::ObjectGroupNotFound const &)
     {
@@ -1590,7 +1587,6 @@ do_persistence_objectgroup_test (
                          basic_group_name),
                          RC_ERROR);
     }
-
   }
   catch (CORBA::Exception const & ex)
   {
@@ -1744,7 +1740,7 @@ do_equivalence_name_test (
       try {
         CORBA::Object_var obj1_on_replica = root_context_2->resolve (level1);
       }
-      catch (CosNaming::NamingContext::NotFound const &)
+      catch (CosNaming::NamingContext::NotFound const & )
         {
           ACE_DEBUG ((LM_INFO,
                       "INFO: Unable to resolve object from replica. "
@@ -2402,7 +2398,6 @@ do_equivalence_objectgroup_test (
                    ACE_TEXT ("Primary In Repository\n"),
                    test_group_1));
     }
-
   }
   catch (CORBA::Exception const & ex)
   {

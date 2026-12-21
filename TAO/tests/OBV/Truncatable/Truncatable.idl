@@ -94,7 +94,5 @@ module OBV_TruncatableTest
 
     /// Shutdown the romote ORB
     oneway void shutdown ();
-
   };
-
 };

@@ -104,7 +104,6 @@ namespace ACE_RMCast
         //     << static_cast<From const*> (m->find (From::id))->address ()
         //     << " for " << nak->count () << " sns." << endl;
 
-
         ACE_Time_Value const nak_time (ACE_OS::gettimeofday ());
 
         Lock l (mutex_);

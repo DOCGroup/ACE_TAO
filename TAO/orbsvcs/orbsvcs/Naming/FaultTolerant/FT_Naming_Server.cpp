@@ -24,7 +24,6 @@
 #include "ace/OS_NS_unistd.h"
 
 #include "tao/ORB_Core.h"
-
 #include "tao/debug.h"
 #include "tao/default_ports.h"
 #include "tao/Storable_FlatFileStream.h"
@@ -83,7 +82,6 @@ TAO_FT_Naming_Server::TAO_FT_Naming_Server ()
     u_infos_(),
     ior_lock_(),
     info_lock_()
-
 {
 }
 
@@ -320,7 +318,6 @@ TAO_FT_Naming_Server::init_naming_manager_with_orb (int, ACE_TCHAR *[], CORBA::O
       {
         return -1;
       }
-
 
       this->naming_manager_.initialize (this->orb_.in (),
                                         this->naming_manager_poa_.in ());
@@ -683,7 +680,6 @@ TAO_FT_Naming_Server::fini ()
         this->orb_->unregister_initial_reference ("NameService");
         this->orb_->unregister_initial_reference ("NamingManager");
 #endif /* CORBA_E_MICRO */
-
     }
   catch (CORBA::Exception const &)
     {

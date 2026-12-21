@@ -55,6 +55,5 @@ int Dispatcher_Attributes::thread_creation_flags () const
    }
    return thread_creation_flags;
 }
-
 }
 

@@ -170,5 +170,4 @@ ImR_Utils::stringToPeerList (ACE_CString const& s, CORBA::StringSeq& ret)
       }
       ret[idx] = entry.substr (start, pos - start).c_str();
     }
-
 }

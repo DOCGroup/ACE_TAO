@@ -137,7 +137,6 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
   int result {};
-
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);

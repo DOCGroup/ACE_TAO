@@ -160,7 +160,6 @@ JAWS_Cache_List<EXT_ID,FACT,H_FN,E_FN>::remove (EXT_ID &ext_id,
   int_id = this->item_->int_id_;
   int_id->heap_item (nullptr);
 
-
   ACE_DES_FREE_TEMPLATE4(this->item_, this->allocator_->free,
                          JAWS_Cache_List_Item,
                          EXT_ID, FACT, H_FN, E_FN);

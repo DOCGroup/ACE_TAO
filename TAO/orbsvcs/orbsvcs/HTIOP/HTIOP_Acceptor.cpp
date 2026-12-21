@@ -474,7 +474,6 @@ TAO::HTIOP::Acceptor::open_default (TAO_ORB_Core *orb_core,
     return -1;
   }
 
-
   unsigned proxy_port {};
   if (this->inside_ == 1 ||
       (this->inside_ == -1 &&

@@ -16,7 +16,6 @@ namespace ACE
       {
         return HTTPS_PORT;
       }
-
   }
 }
 

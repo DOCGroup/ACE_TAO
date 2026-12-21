@@ -58,19 +58,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "Hello from file IOR: %C\n",
-                  the_string.in()));
+                  the_string.in ()));
 
       Test::Hello_var helloRef = hello->get_Hello();
 
       if (CORBA::is_nil(helloRef.in()))
       {
          ACE_DEBUG ((LM_DEBUG,
-                     ACE_TEXT("Correctly detected nil Object reference.\n")));
+                     ACE_TEXT ("Correctly detected nil Object reference.\n")));
          CORBA::Object_var var = CORBA::Object::_duplicate(helloRef.in());
          if (CORBA::is_nil(var))
          {
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT("Duplicated Object reference works too.\n")));
+                        ACE_TEXT ("Duplicated Object reference works too.\n")));
             process_result = 0;
          }
          else

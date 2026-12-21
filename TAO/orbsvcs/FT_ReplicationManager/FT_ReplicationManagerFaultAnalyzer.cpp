@@ -142,7 +142,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
 // Caller owns the string returned via <type_id>.
 int TAO::FT_ReplicationManagerFaultAnalyzer::get_type_id (CORBA::Any const &val, PortableGroup::TypeId_out type_id)
 {
-  char const* type_id_value {};
+  char const *type_id_value {};
   if ((val >>= type_id_value) == 0)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -174,7 +174,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_object_group_id (
 
 int TAO::FT_ReplicationManagerFaultAnalyzer::get_location (CORBA::Any const &val, PortableGroup::Location_out location)
 {
-  PortableGroup::Location const* temp_loc {};
+  PortableGroup::Location const *temp_loc {};
   if ((val >>= temp_loc) == 0)
   {
     ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -322,7 +322,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::get_factories (
   prop_name[0].id = CORBA::string_dup (FT::FT_FACTORIES);
   int result {};
 
-  PortableGroup::FactoryInfos const* temp_factories {};
+  PortableGroup::FactoryInfos const *temp_factories {};
   PortableGroup::Value value;
   if (TAO_PG::get_property_value (prop_name, properties, value) == 1)
   {
@@ -627,7 +627,6 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::single_replica_failure (
         ));
       }
     }
-
   }
 
   // If the ReplicationStyle is COLD_PASSIVE, WARM_PASSIVE, or
@@ -874,7 +873,6 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::add_members (
         // if (num_members++ >= fault_event_desc.minimum_number_members)
             // break;
       }
-
     }
   }
   catch (CORBA::Exception const &ex)

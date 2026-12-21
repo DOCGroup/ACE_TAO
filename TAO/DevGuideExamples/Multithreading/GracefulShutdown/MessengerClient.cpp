@@ -54,7 +54,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     // Narrow the IOR to a Messenger object reference.
     Messenger_var const messenger = Messenger::_narrow( obj.in() );
-    if( CORBA::is_nil( messenger.in() ) ) {
+    if (CORBA::is_nil (messenger.in ()))
+      {
       std::cerr << "IOR was not a Messenger object reference." << std::endl;
       return 1;
     }
