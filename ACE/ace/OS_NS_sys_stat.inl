@@ -245,7 +245,6 @@ namespace ACE_OS
     return ::umask (cmask); // This call shouldn't fail...
 # endif /* ACE_LACKS_UMASK */
   }
-
 } // ACE_OS namespace
 
 ACE_END_VERSIONED_NAMESPACE_DECL

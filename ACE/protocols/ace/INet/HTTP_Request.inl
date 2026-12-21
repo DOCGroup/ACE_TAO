@@ -90,7 +90,6 @@ namespace ACE
       {
         return this->has (AUTHORIZATION);
       }
-
   }
 }
 

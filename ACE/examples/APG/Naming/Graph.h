@@ -6,7 +6,7 @@
 class Graph
   {
   public:
-    Graph() = default;
+    Graph () = default;
 
     void graph( char * filename, Graphable_Element_List & data );
   };

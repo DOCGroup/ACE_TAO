@@ -45,8 +45,8 @@ TAO_Dynamic_Hash_OpTable::TAO_Dynamic_Hash_OpTable (
       if (this->bind (db[i].opname, s) == -1)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) %p\n"),
-                      ACE_TEXT ("bind failed")));
+                    ACE_TEXT ("(%P|%t) %p\n"),
+                    ACE_TEXT ("bind failed")));
         }
     }
 }

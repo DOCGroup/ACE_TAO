@@ -70,7 +70,7 @@ private:
    */
   TAO_LB_LoadAlert load_alert_;
 
-  ServerRequestInterceptor * interceptor_ {};
+  ServerRequestInterceptor *interceptor_ {};
 };
 
 #if defined(_MSC_VER)

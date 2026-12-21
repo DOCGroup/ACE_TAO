@@ -12,7 +12,7 @@ class OrbTask : public ACE_Task_Base
 {
 public:
   OrbTask(const CORBA::ORB_ptr orb)
-      : orb_(CORBA::ORB::_duplicate(orb))
+      : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
   OrbTask (OrbTask const &) = delete;
@@ -20,16 +20,16 @@ public:
   OrbTask &operator= (OrbTask const &) = delete;
   OrbTask &operator= (OrbTask &&) = delete;
 
-  int svc() override
+  int svc () override
   {
-      try
-        {
-          this->orb_->run ();
-        }
-      catch (CORBA::Exception const&)
-        {
-        }
-      return 0;
+    try
+      {
+        this->orb_->run ();
+      }
+    catch (CORBA::Exception const &)
+      {
+      }
+    return 0;
   }
 
 private:
@@ -41,7 +41,7 @@ static int n_threads = 1;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:t:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:t:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -69,7 +69,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -115,8 +115,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_OS::fclose (output_file);
         }
 
-      OrbTask task(orb.in());
-
+      OrbTask task (orb.in ());
       if (task.activate (THR_NEW_LWP | THR_JOINABLE,
                            n_threads) != 0)
         {
@@ -124,7 +123,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              "Cannot activate threads\n"),
                             1);
         }
-      task.wait();
+      task.wait ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "\n"
@@ -134,10 +133,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("ERROR");
-
       return -1;
     }
 

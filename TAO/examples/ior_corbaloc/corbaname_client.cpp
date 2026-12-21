@@ -6,7 +6,7 @@
 #include "corbalocC.h"
 #include "ace/Log_Msg.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -17,7 +17,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                             "Usage:\n  %s [corbaname URL]\n",
-                            argv[0]),
+                            argv [0]),
                            1);
         }
 
@@ -31,7 +31,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "ERROR: Object reference <%s> is nil\n",
-                             argv[1]),
+                             argv [1]),
                             -1);
         }
 

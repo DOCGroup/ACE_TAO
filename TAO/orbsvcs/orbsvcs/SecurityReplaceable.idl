@@ -69,7 +69,6 @@ module SecurityReplaceable {
     );
 
     Security::MechandOptionsList get_supported_mechs ();
-
   };
 
   local interface SecurityContext {
@@ -121,7 +120,6 @@ module SecurityReplaceable {
     boolean process_discard_token (
       in   Security::OpaqueBuffer      discard_token
     );
-
   };
 
   local interface ClientSecurityContext : SecurityContext {
@@ -146,7 +144,6 @@ module SecurityReplaceable {
       server_options_required;
 
     readonly attribute Security::Opaque server_security_name;
-
   };
 
   local interface ServerSecurityContext : SecurityContext {
@@ -169,7 +166,6 @@ module SecurityReplaceable {
       server_options_required;
 
     readonly attribute Security::Opaque server_security_name;
-
   };
 
   interface RequiredRights {
@@ -187,7 +183,6 @@ module SecurityReplaceable {
       in   Security::RightsList        rights,
       in   Security::RightsCombinator  rights_combinator
     );
-
   };
 
   local interface AuditChannel {
@@ -201,7 +196,6 @@ module SecurityReplaceable {
     );
 
     readonly attribute Security::AuditChannelId audit_channel_id;
-
   };
 
   local interface AuditDecision {
@@ -212,7 +206,6 @@ module SecurityReplaceable {
     );
 
     readonly attribute AuditChannel audit_channel;
-
   };
 
   local interface AccessDecision {
@@ -222,9 +215,7 @@ module SecurityReplaceable {
       in   CORBA::Identifier               operation_name,
       in   CORBA::Identifier               target_interface_name
       );
-
   };
-
 };
 
 #pragma prefix ""

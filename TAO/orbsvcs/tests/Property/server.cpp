@@ -7,13 +7,13 @@
 #include "server.h"
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -50,7 +50,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Make this IOR as one of the properties in there.
       any_val <<= propsetdef.in ();
 
-      CORBA::Object_var const ior = CosPropertyService::PropertySetDef::_duplicate (propsetdef.in());
+      CORBA::Object_var const ior = CosPropertyService::PropertySetDef::_duplicate (propsetdef.in ());
       CORBA::Object_ptr const ior_ptr = ior.in ();
       any_val <<= ior_ptr;
 
@@ -80,12 +80,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::SystemException const& sysex)
+  catch (CORBA::SystemException const &sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return 1;
     }
-  catch (CORBA::UserException const& userex)
+  catch (CORBA::UserException const &userex)
     {
       userex._tao_print_exception ("User Exception");
       return 1;

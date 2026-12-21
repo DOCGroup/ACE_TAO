@@ -7,7 +7,6 @@
 interface Initiator {
 
   oneway void foo_object_B ();
-
 };
 
 interface Object_A {
@@ -17,7 +16,6 @@ interface Object_A {
   oneway void finish ();
 
   oneway void shutdown ();
-
 };
 
 interface Object_B {
@@ -25,5 +23,4 @@ interface Object_B {
   void foo (in Object_A theObject_A);
 
   oneway void shutdown ();
-
 };

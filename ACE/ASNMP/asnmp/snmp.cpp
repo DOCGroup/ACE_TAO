@@ -53,11 +53,12 @@ Snmp::Snmp(unsigned short port): result_(0), construct_status_(SNMP_CLASS_ERROR)
   ACE_TRACE("Snmp::Snmp");
 
   ACE_INET_Addr const addr(port); // any port,address is ok
-  if (iv_snmp_session_.open(addr) < 0) {
-     last_transaction_status_ = errno; // open udp/ipv4 socket
-     ACE_DEBUG((LM_DEBUG, "Snmp::snmp::open port %d failed", port));
-     return;
-  }
+  if (iv_snmp_session_.open(addr) < 0)
+    {
+      last_transaction_status_ = errno; // open udp/ipv4 socket
+      ACE_DEBUG((LM_DEBUG, "Snmp::snmp::open port %d failed", port));
+      return;
+    }
 
   // initial request id randomly generated then monotonically incremented
   req_id_ = static_cast<unsigned> (ACE_OS::time(0));
@@ -141,7 +142,7 @@ int Snmp::run_transaction (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
 {
   if (!cb)
   {
-     return run_transaction (pdu, target);
+    return run_transaction (pdu, target);
   }
 
   // 1. set unique id to match this packet on return
@@ -181,13 +182,13 @@ int Snmp::validate_args (Pdu const &pdu, UdpTarget const &target) const
   // 0. check object status
   if (construct_status_ != SNMP_CLASS_SUCCESS)
   {
-     return construct_status_;
+    return construct_status_;
   }
 
   // 1. check args passed
   if ( !pdu.valid() || !target.valid() )
   {
-     return SNMP_INVALID_ARGS;
+    return SNMP_INVALID_ARGS;
   }
   return 0;
 }
@@ -199,7 +200,7 @@ int Snmp::get (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
   {
-     return rc;
+    return rc;
   }
 
   pdu.set_type (sNMP_PDU_GET);
@@ -213,7 +214,7 @@ int Snmp::get_next (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
   {
-     return rc;
+    return rc;
   }
 
   pdu.set_type (sNMP_PDU_GETNEXT);
@@ -227,12 +228,12 @@ int Snmp::set (Pdu &pdu, UdpTarget &target, Snmp_Result *cb)
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
   {
-     return rc;
+    return rc;
   }
 
-   pdu.set_type (sNMP_PDU_SET);
-   check_default_port (target);
-   return run_transaction (pdu, target, cb);
+  pdu.set_type (sNMP_PDU_SET);
+  check_default_port (target);
+  return run_transaction (pdu, target, cb);
 }
 
 // one way, best of luck, non-confirmed alert
@@ -242,15 +243,15 @@ int Snmp::trap (Pdu &pdu, UdpTarget &target)
   int rc;
   if ((rc = validate_args(pdu, target)) != 0)
   {
-     return rc;
+    return rc;
   }
 
   pdu.set_type (sNMP_PDU_V1TRAP);
   check_default_port (target, DEF_TRAP_PORT);
 
   // 2. write request to agent
-  transaction trans(pdu, target, iv_snmp_session_);
-  if (trans.send() > 0)  // expect number of bytes sent on
+  transaction trans (pdu, target, iv_snmp_session_);
+  if (trans.send () > 0) // expect number of bytes sent on
     {
       return 0;
     }
@@ -293,4 +294,4 @@ void Snmp::get_host_name (char *name, int len)
 
 Snmp_Result::~Snmp_Result () = default;
 
-Snmp_Result::Snmp_Result() = default;
+Snmp_Result::Snmp_Result () = default;

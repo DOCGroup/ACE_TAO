@@ -28,7 +28,7 @@ ACEXML_Base64::encode (ACEXML_Char const * input, size_t* output_len)
   if (!encodedBuf)
     return 0;
 
-  ACEXML_Char* result {};
+  ACEXML_Char *result {};
   ACE_NEW_RETURN (result,
                   ACEXML_Char[encode_len+1],
                   nullptr);
@@ -74,7 +74,7 @@ ACEXML_Base64::decode (ACEXML_Char const * input, size_t* output_len)
   if (!decodedBuf)
     return 0;
 
-  ACEXML_Char* result {};
+  ACEXML_Char *result {};
 
   ACE_NEW_RETURN (result,
                   ACEXML_Char[decode_len+1],

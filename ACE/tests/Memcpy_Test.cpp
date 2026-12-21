@@ -66,7 +66,6 @@ testit (int type)
     case 0: smemcpy ((void*)buffer, (void*)" THIS IS A TEST", size); break;
     case 1:  ACE_OS::memcpy ((void*)buffer, (void*)" THIS IS A TEST", size); break;
     }
-
 }
 
 constexpr size_t ITERATIONS = 100000000;

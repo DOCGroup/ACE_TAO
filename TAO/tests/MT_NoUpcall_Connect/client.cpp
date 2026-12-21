@@ -80,7 +80,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
   {
-    ACE_DEBUG ((LM_INFO,"(%P|%t) START OF CLIENT TEST\n"));
+    ACE_DEBUG ((LM_INFO, "(%P|%t) START OF CLIENT TEST\n"));
 
     orb_ = CORBA::ORB_init (argc, argv);
 
@@ -109,15 +109,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     obj = orb_->string_to_object ("file://server.ior");
     intf = Test_Idl::SharedIntf::_narrow (obj.in ());
 
-    ACE_DEBUG ((LM_INFO,"(%P|%t) invoking async upcall.\n"));
+    ACE_DEBUG ((LM_INFO, "(%P|%t) invoking async upcall.\n"));
 
     upcall_start = upcall_start.now ();
     intf->sendc_do_upcall (cb.in());
-    ACE_DEBUG ((LM_INFO,"(%P|%t) invoking ping\n"));
+    ACE_DEBUG ((LM_INFO, "(%P|%t) invoking ping\n"));
 
     ping_start = ping_start.now ();
     intf->ping ();
-    ACE_DEBUG ((LM_INFO,"(%P|%t) sync ping returned\n"));
+    ACE_DEBUG ((LM_INFO, "(%P|%t) sync ping returned\n"));
     ping_end = ping_end.now ();
 
     result = (upcall_end > ACE_Time_Value::zero && upcall_end <= ping_end) ? 0 : 1;

@@ -59,7 +59,6 @@ namespace ACE
           return false;
         }
       }
-
   }
 }
 

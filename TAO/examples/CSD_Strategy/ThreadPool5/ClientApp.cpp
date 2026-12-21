@@ -9,9 +9,6 @@
 #include "tao/PI/PI.h"
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
 
-
-
-
 int
 ClientApp::run (int argc, ACE_TCHAR* argv[])
 {

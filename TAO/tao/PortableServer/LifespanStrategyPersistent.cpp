@@ -154,7 +154,6 @@ namespace TAO
 
       return adapter->imr_key_to_object (this->poa_, key, type_id);
     }
-
   } /* namespace Portable_Server */
 } /* namespace TAO */
 

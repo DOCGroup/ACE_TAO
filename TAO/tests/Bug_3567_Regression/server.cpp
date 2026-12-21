@@ -118,8 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       Worker worker (orb.in ());
-      if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
-                           nthreads) != 0)
+      if (worker.activate (THR_NEW_LWP | THR_JOINABLE, nthreads) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot activate client threads\n"),

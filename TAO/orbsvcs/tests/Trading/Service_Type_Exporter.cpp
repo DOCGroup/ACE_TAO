@@ -88,12 +88,12 @@ TAO_Service_Type_Exporter::add_all_types_to_all ()
       try
         {
           ACE_DEBUG ((LM_DEBUG, "Getting link information for %C\n",
-                      static_cast<char const*> (link_name_seq[i])));
+                      static_cast<char const *> (link_name_seq[i])));
           CosTrading::Link::LinkInfo_var link_info =
             link_if->describe_link (link_name_seq[i]);
 
           ACE_DEBUG ((LM_DEBUG, "Adding service types to %C\n",
-                      static_cast<char const*> (link_name_seq[i])));
+                      static_cast<char const *> (link_name_seq[i])));
 
           CosTrading::TypeRepository_var remote_repos =
             link_info->target->type_repos ();

@@ -7,5 +7,4 @@ module MCast
     /// Returns true if the server received the request from the client.
     boolean connect_server ();
   };
-
 };

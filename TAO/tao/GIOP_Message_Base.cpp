@@ -100,7 +100,7 @@ TAO_GIOP_Message_Base::generate_request_header (
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing request header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing request header\n")));
         }
 
       return -1;
@@ -129,7 +129,7 @@ TAO_GIOP_Message_Base::generate_locate_request_header (
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
         }
 
       return -1;
@@ -142,9 +142,8 @@ TAO_GIOP_Message_Base::generate_locate_request_header (
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing locate request header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing locate request header\n")));
         }
-
 
       return -1;
     }
@@ -167,7 +166,7 @@ TAO_GIOP_Message_Base::generate_reply_header (
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
         }
 
       return -1;
@@ -185,8 +184,8 @@ TAO_GIOP_Message_Base::generate_reply_header (
           if (TAO_debug_level > 4)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("(%P|%t) Error in writing reply ")
-                          ACE_TEXT ("header\n")));
+                             ACE_TEXT ("(%P|%t) Error in writing reply ")
+                             ACE_TEXT ("header\n")));
             }
 
           return -1;
@@ -233,7 +232,7 @@ TAO_GIOP_Message_Base::generate_fragment_header (TAO_OutputCDR & cdr,
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
+                         ACE_TEXT ("(%P|%t) Error in writing GIOP header\n")));
         }
 
       return -1;
@@ -765,8 +764,8 @@ TAO_GIOP_Message_Base::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) ERROR: Unable to decompress ")
-                      ACE_TEXT ("data (Server is not ZIOP enabled).\n")));
+                         ACE_TEXT ("TAO (%P|%t) ERROR: Unable to decompress ")
+                         ACE_TEXT ("data (Server is not ZIOP enabled).\n")));
         }
 
       return false;
@@ -883,9 +882,9 @@ TAO_GIOP_Message_Base::process_reply_message (
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - GIOP_Message_Base[%d]::process_reply_message, ")
-                      ACE_TEXT ("dispatch reply failed\n"),
-                      params.transport_->id ()));
+                         ACE_TEXT ("TAO (%P|%t) - GIOP_Message_Base[%d]::process_reply_message, ")
+                         ACE_TEXT ("dispatch reply failed\n"),
+                         params.transport_->id ()));
         }
     }
   return retval;
@@ -919,8 +918,8 @@ TAO_GIOP_Message_Base::generate_exception_reply (
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t|%N|%l) cannot marshal exception, ")
-                    ACE_TEXT ("generate_exception_reply ()\n")));
+                         ACE_TEXT ("(%P|%t|%N|%l) cannot marshal exception, ")
+                         ACE_TEXT ("generate_exception_reply ()\n")));
         }
       return -1;
     }
@@ -1044,8 +1043,8 @@ TAO_GIOP_Message_Base::process_request (
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_ERROR ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) ERROR: Unable to marshal ")
-                              ACE_TEXT ("forward reference.\n")));
+                                 ACE_TEXT ("TAO (%P|%t) ERROR: Unable to marshal ")
+                                 ACE_TEXT ("forward reference.\n")));
                 }
 
               return -1;
@@ -1097,7 +1096,6 @@ TAO_GIOP_Message_Base::process_request (
                     "TAO_GIOP_Message_Base::process_request[1]");
                 }
             }
-
         }
       else if (TAO_debug_level > 0)
         {
@@ -1236,8 +1234,8 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
-                          ACE_TEXT ("called: forwarding\n")));
+                             ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
+                             ACE_TEXT ("called: forwarding\n")));
             }
         }
       else if (server_request.reply_status () == GIOP::NO_EXCEPTION)
@@ -1247,8 +1245,8 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
-                          ACE_TEXT ("found\n")));
+                             ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
+                             ACE_TEXT ("found\n")));
             }
         }
       else
@@ -1268,8 +1266,8 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
-                      ACE_TEXT ("CORBA exception raised\n")));
+                         ACE_TEXT ("TAO (%P|%t) - TAO_GIOP_Message_Base::process_locate_request, ")
+                         ACE_TEXT ("CORBA exception raised\n")));
         }
     }
   catch (...)
@@ -1279,8 +1277,8 @@ TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) TAO_GIOP_Message_Base::process_locate_request - ")
-                      ACE_TEXT ("C++ exception raised\n")));
+                         ACE_TEXT ("TAO (%P|%t) TAO_GIOP_Message_Base::process_locate_request - ")
+                         ACE_TEXT ("C++ exception raised\n")));
         }
     }
 
@@ -1381,8 +1379,8 @@ TAO_GIOP_Message_Base::send_error (TAO_Transport *transport)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%N|%l|%P|%t) error sending error to transport %B\n"),
-                      transport->id ()));
+                         ACE_TEXT ("TAO (%N|%l|%P|%t) error sending error to transport %B\n"),
+                         transport->id ()));
         }
     }
 
@@ -1485,8 +1483,8 @@ TAO_GIOP_Message_Base::
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-             ACE_TEXT ("(%P|%t) error closing connection %B, errno = %d\n"),
-             transport->id (), ACE_ERRNO_GET));
+                         ACE_TEXT ("(%P|%t) error closing connection %B, errno = %d\n"),
+                         transport->id (), ACE_ERRNO_GET));
         }
     }
 
@@ -1606,7 +1604,6 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
 #else
         id = reinterpret_cast <ACE_CDR::ULong*> (tmp_id);
 #endif /* ACE_DISABLE_SWAP_ON_READ */
-
       }
     else if (ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::CancelRequest ||
              ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::LocateRequest ||

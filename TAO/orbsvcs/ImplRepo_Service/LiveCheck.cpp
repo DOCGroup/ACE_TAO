@@ -208,7 +208,6 @@ LiveEntry::reset_status ()
                       this, this->server_.c_str(),
                       status_name (this->liveliness_)));
     }
-
 }
 
 LiveStatus

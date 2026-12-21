@@ -90,11 +90,11 @@ ACE_Mutex::ACE_Mutex (int type, ACE_TCHAR const *name,
 
       this->process_lock_ =
         static_cast<ACE_mutex_t *> (ACE_OS::mmap (nullptr,
-                                      sizeof (ACE_mutex_t),
-                                      PROT_RDWR,
-                                      MAP_SHARED,
-                                      fd,
-                                      0));
+                                                 sizeof (ACE_mutex_t),
+                                                 PROT_RDWR,
+                                                 MAP_SHARED,
+                                                 fd,
+                                                 0));
       ACE_OS::close (fd);
       if (this->process_lock_ == MAP_FAILED)
       {

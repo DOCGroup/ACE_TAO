@@ -69,7 +69,7 @@ DynServer_Loader::init (int argc, ACE_TCHAR* argv[])
     POAManager_var poaman = root_poa_->the_POAManager ();
     obj = this->orb_->resolve_initial_references ("IORTable");
     IORTable::Table_var ior_table = IORTable::Table::_narrow (obj.in ());
-    ACE_ASSERT (! is_nil(ior_table.in()));
+    ACE_ASSERT (!is_nil (ior_table.in ()));
 
     ACE_DEBUG((LM_DEBUG, "dynserver: creating poas. (Registers with ImR)\n"));
 

@@ -218,8 +218,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_Acceptor_Registry::open\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_Acceptor_Registry::open\n"));
     }
 
   TAO_AV_FlowSpecSetItor last_flowspec
@@ -251,7 +250,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                                      entry);
           if(retv < 0)
           {
-                  return retv;
+            return retv;
           }
           continue;
         }
@@ -303,7 +302,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
 
                               entry->protocol_object ()->control_object (entry->control_protocol_object ());
                              }
-                           else
+                          else
                              {
                                ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                                   "(%P|%t) Unable to create an "
@@ -335,8 +334,7 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
 {
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_Acceptor_Registry::open_default "));
+      ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_Acceptor_Registry::open_default "));
     }
 
   // No endpoints were specified, we let each protocol pick its own
@@ -452,8 +450,7 @@ TAO_AV_Acceptor_Registry::open_default (TAO_Base_StreamEndPoint *endpoint,
     {
       if (TAO_debug_level > 0)
       {
-        ORBSVCS_ERROR ((LM_ERROR,
-                    "TAO (%P%t) cannot create any default acceptor\n"));
+        ORBSVCS_ERROR ((LM_ERROR, "TAO (%P%t) cannot create any default acceptor\n"));
       }
       return -1;
     }
@@ -574,7 +571,7 @@ TAO_AV_Flow_Handler::cancel_timer ()
 {
   if (this->timer_id_ != -1)
   {
-    return TAO_AV_CORE::instance()->reactor ()->cancel_timer (this->timer_id_);
+    return TAO_AV_CORE::instance ()->reactor ()->cancel_timer (this->timer_id_);
   }
   else
   {

@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("-u <uipmc_url> ")
                            ACE_TEXT ("-t <threads> ")
                            ACE_TEXT ("\n"),
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates sucessful parsing of the command line.
@@ -109,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ObjectId_var const id = root_goa->create_id_for_reference (obj.in ());
 
       // Activate UIPMC Object.
-      UIPMC_Object_Impl* uipmc_impl {};
+      UIPMC_Object_Impl *uipmc_impl {};
       ACE_NEW_RETURN (uipmc_impl,
                       UIPMC_Object_Impl (orb.in (), threads),
                       -1);

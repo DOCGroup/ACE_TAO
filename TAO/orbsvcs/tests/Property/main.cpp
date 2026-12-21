@@ -83,7 +83,6 @@ private:
   TAO_PropertyNamesIterator iterator_;
 };
 
-
 // Defines a char, a short, a long, a float and a string.
 int
 TAO_PropertySet_Tester::test_define_property ()

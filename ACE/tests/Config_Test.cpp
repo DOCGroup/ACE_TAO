@@ -300,7 +300,7 @@ test (ACE_Configuration *config,
 static int
 test (ACE_Configuration *config)
 {
-  ACE_Configuration_Section_Key const& root = config->root_section ();
+  ACE_Configuration_Section_Key const & root = config->root_section ();
 
   {
     // Scope this so the testsection key is closed before trying to
@@ -701,7 +701,7 @@ run_tests ()
                         -1);
     }
   {
-    int const result = test_subkey_path (std::addressof(heap_config));
+    int const result = test_subkey_path (std::addressof (heap_config));
     if (result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -712,7 +712,7 @@ run_tests ()
   }
 
   {
-    int const result = test (std::addressof(heap_config));
+    int const result = test (std::addressof (heap_config));
     if (result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -764,7 +764,7 @@ run_tests ()
     }
 
   {
-    int const result = test (std::addressof(pers_config));
+    int const result = test (std::addressof (pers_config));
     if (result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -1164,8 +1164,8 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
   int         sectionIndex = 0;
   ACE_TString sectionName;
 
-  ACE_Configuration_Section_Key const& fromFileRoot  = fromFile.root_section ();
-  ACE_Configuration_Section_Key const& originalRoot = original.root_section ();
+  ACE_Configuration_Section_Key const & fromFileRoot  = fromFile.root_section ();
+  ACE_Configuration_Section_Key const & originalRoot = original.root_section ();
   ACE_Configuration_Section_Key originalSection;
   ACE_Configuration_Section_Key fromFileSection;
 
@@ -1254,7 +1254,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                             {
                               ACE_TCHAR bin_value[3];
 
-                              unsigned char* ptr = static_cast<unsigned char *> (binary_data);
+                              unsigned char *ptr = static_cast<unsigned char *> (binary_data);
                               while (binary_length)
                                 {
                                   if (ptr != binary_data)
@@ -1287,7 +1287,6 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                           // we're not equal if we cannot get rhs string
                           rc = false;
                         }
-
                     }
 
                   rc &= fromFileString == originalString;
@@ -1575,7 +1574,6 @@ Config_Test::testRegFormat ()
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Equality Test Failed\n")));
           return rc;
         }
-
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing Registry Format Import/Export\n")));
   ACE_Configuration_Heap  fromFile;
@@ -1663,7 +1661,6 @@ Config_Test::testRegFormat ()
                              rc),
                             -1);
         }
-
     }// end if heap could not be opened.
   else
   {
@@ -1686,7 +1683,7 @@ Config_Test::testRegFormat ()
 void
 Config_Test::get_section_string (ACE_Configuration&             config,
                                  ACE_Configuration_Section_Key& SectionKey,
-                                 ACE_TCHAR const*               pszName,
+                                 ACE_TCHAR const *               pszName,
                                  ACE_TCHAR*                     pszVariable,
                                  int                            nMaxLength)
 {
@@ -1711,7 +1708,7 @@ Config_Test::get_section_string (ACE_Configuration&             config,
 void
 Config_Test::get_section_integer (ACE_Configuration&             config,
                                   ACE_Configuration_Section_Key& SectionKey,
-                                  ACE_TCHAR const*               pszName,
+                                  ACE_TCHAR const *               pszName,
                                   int*                           nVariable,
                                   int                            nMinValue,
                                   int                            nMaxValue)
@@ -1746,7 +1743,7 @@ Config_Test::get_section_integer (ACE_Configuration&             config,
 void
 Config_Test::get_section_boolean (ACE_Configuration&             config,
                                   ACE_Configuration_Section_Key& SectionKey,
-                                  ACE_TCHAR const*               pszName,
+                                  ACE_TCHAR const *               pszName,
                                   int*                           pVariable)
 {
   ACE_TString StringValue;

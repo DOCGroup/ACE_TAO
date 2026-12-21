@@ -10,5 +10,4 @@ module Test
     long current_time ();
     oneway void shutdown ();
   };
-
 };

@@ -229,7 +229,7 @@ cli_worker (void *arg)
           ACE_DEBUG ((LM_DEBUG,
                       "(%t) conn_worker handle %H, req %d\n",
                       stream.get_handle (),
-                      j+1));
+                      j + 1));
           if (stream.send_n (arg,
                              (len + 1) * sizeof (ACE_TCHAR)) == -1)
             {

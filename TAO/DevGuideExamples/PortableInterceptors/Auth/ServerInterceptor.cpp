@@ -43,7 +43,8 @@ ServerInterceptor::receive_request (
   bool permission_granted = false;
   std::cout << "Calling receive_request()." << std::endl;
 
-  if (ri->target_is_a(restricted_interfaces[0])){
+  if (ri->target_is_a (restricted_interfaces[0]))
+  {
     IOP::ServiceId const id = service_id;
     // Check that the request service context can be retrieved.
     IOP::ServiceContext_var sc =

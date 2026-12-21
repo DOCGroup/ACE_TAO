@@ -30,7 +30,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
       TAO_Singleton_Manager::instance ()->init ();
 
       // Test registry acquisition.
-      Monitor_Point_Registry* const reg = Monitor_Point_Registry::instance ();
+      Monitor_Point_Registry * const reg = Monitor_Point_Registry::instance ();
 
       if (reg == nullptr)
         {
@@ -38,7 +38,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
         }
 
       // Test registry addition.
-      Monitor_Base* s {};
+      Monitor_Base *s {};
       ACE_NEW_RETURN (s,
                       Monitor_Base ("test1",
                                     Monitor_Control_Types::MC_COUNTER),

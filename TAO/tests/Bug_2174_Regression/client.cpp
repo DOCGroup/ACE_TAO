@@ -65,16 +65,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (non_existent)
       {
-          result = 3;
+        result = 3;
       }
       else
       {
-          result = 2;
+        result = 2;
       }
 
       ACE_DEBUG ((LM_DEBUG,
                   "client (%P) _non_existent() returned %d\n",
-                  static_cast<int> (non_existent) ));
+                  static_cast<int> (non_existent)));
 
       orb->destroy ();
     }

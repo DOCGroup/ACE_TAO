@@ -29,7 +29,7 @@ void dump_utf16 (ACEXML_UTF16 const *data, size_t len)
 }
 
 int
-ACE_TMAIN (int, ACE_TCHAR*[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACEXML_UTF16 org [18];
 //  =  { 1, 2, 4, 8, 0x10, 0x20, 0x40,

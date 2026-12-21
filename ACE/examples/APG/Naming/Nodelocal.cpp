@@ -11,7 +11,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Listing 2 code/ch21
   Naming_Context naming_context;
 
-  ACE_Name_Options * const name_options = naming_context.name_options();
+  ACE_Name_Options *const name_options = naming_context.name_options ();
   // Listing 2
 
   // Listing 3 code/ch21

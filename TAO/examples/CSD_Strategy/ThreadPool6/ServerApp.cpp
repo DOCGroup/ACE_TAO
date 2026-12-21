@@ -65,9 +65,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
     root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
   PortableServer::POA_var const child_poa
-    = root_poa->create_POA("ChildPoa",
-                           poa_manager.in(),
-                           policies);
+    = root_poa->create_POA ("ChildPoa", poa_manager.in (), policies);
 
   if (CORBA::is_nil (child_poa.in ()))
     {
@@ -181,7 +179,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
         case 'n':
           {
-            int const tmp = ACE_OS::atoi(get_opts.opt_arg());
+            int const tmp = ACE_OS::atoi (get_opts.opt_arg ());
             if (tmp < 1)
               {
                 this->usage_statement ();
@@ -214,6 +212,6 @@ ServerApp::usage_statement()
              "\t[-o <ior_filename>]\n"
              "\t[-n <num_clients>]\n"
              "\t[-?]\n\n",
-             this->exe_name_.c_str()));
+             this->exe_name_.c_str ()));
 }
 

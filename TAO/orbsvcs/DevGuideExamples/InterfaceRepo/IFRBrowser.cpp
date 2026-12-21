@@ -25,7 +25,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     CORBA::Object_var obj =
       orb->resolve_initial_references("InterfaceRepository");
@@ -127,7 +127,7 @@ void listContents (CORBA::ContainedSeq const & repoContents)
         moduleContents->length()
         ));
       listContents(moduleContents.in());
-      ACE_DEBUG ((LM_INFO, ACE_TEXT("}\n")));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("}\n")));
       break;
                            }
     default:

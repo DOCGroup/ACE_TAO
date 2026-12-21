@@ -86,10 +86,10 @@ TAO_DIOP_Endpoint::set (ACE_INET_Addr const &addr,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - ")
-                          ACE_TEXT ("DIOP_Endpoint::set, ")
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("cannot determine hostname\n")));
+                        ACE_TEXT ("TAO (%P|%t) - ")
+                        ACE_TEXT ("DIOP_Endpoint::set, ")
+                        ACE_TEXT ("%p\n"),
+                        ACE_TEXT ("cannot determine hostname\n")));
             }
           return -1;
         }

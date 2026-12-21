@@ -75,7 +75,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
     ACE_OS::sleep (2);
   }
 
-  ACE_ASSERT (events.length() == static_cast<CORBA::ULong>(BATCH_SIZE));
+  ACE_ASSERT (events.length () == static_cast<CORBA::ULong> (BATCH_SIZE));
 
   count_ += events.length();
 
@@ -89,8 +89,8 @@ Notify_Sequence_Push_Consumer::push_structured_events (
       this->client_.consumer_done (this);
     }
 
-  ACE_ASSERT (events[0].header.variable_header.length() == 3);
-  ACE_ASSERT (std::strcmp(events[0].header.variable_header[0].name.in(), "id") == 0);
+  ACE_ASSERT (events[0].header.variable_header.length () == 3);
+  ACE_ASSERT (std::strcmp (events[0].header.variable_header[0].name.in (), "id") == 0);
   CORBA::Long first_id {};
   events[0].header.variable_header[0].value >>= first_id;
   CORBA::Long last_id {};
@@ -98,7 +98,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   ACE_DEBUG ((LM_DEBUG, "\n Received id %d-%d\n", first_id, last_id));
 
-  int const events_length = static_cast<int>(events.length());
+  int const events_length = static_cast<int> (events.length ());
 
   CORBA::Long previous_id = first_id;
 

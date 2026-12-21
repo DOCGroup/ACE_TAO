@@ -2,7 +2,7 @@
 #include "orbsvcs/CosNamingC.h"
 #include <iostream>
 
-int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
@@ -17,7 +17,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
     CosNaming::Name name;
     name.length (1);
-    name[0].id = CORBA::string_dup ("MessengerService");
+      name[0].id = CORBA::string_dup ("MessengerService");
 
     CORBA::Object_var messengerObj = rootContext->resolve(name);
 
@@ -35,10 +35,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   }
 
   catch (CORBA::Exception const &ex)
-  {
-    std::cerr << "Caught exception: " << ex << std::endl;
-    return 1;
-  }
+    {
+      std::cerr << "Caught exception: " << ex << std::endl;
+      return 1;
+    }
 
   std::cout << "MessengerClient: success" << std::endl;
   return 0;

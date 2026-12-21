@@ -52,7 +52,6 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
     return;
   }
 
-
   IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
 
@@ -62,7 +61,6 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
                                      sc->context_data.length ());
 
   CORBA::Boolean byte_order {};
-
   if ((cdr >> ACE_InputCDR::to_boolean (byte_order)) == 0)
   {
     throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
@@ -71,11 +69,9 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
   FT::FTRequestServiceContext ftrsc;
-
   if ((cdr >> ftrsc) == 0)
   {
-    throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28,
-                             CORBA::COMPLETED_NO);
+    throw CORBA::BAD_PARAM (CORBA::OMGVMCID | 28, CORBA::COMPLETED_NO);
   }
 
 
@@ -88,8 +84,8 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
         {
           // The client has retried more than once after the expiration time. This is a regression
           ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Client ORB is still retrying LOCATION_FORWARDs / TRANSIENTS after the expiration time on invocation # %d !!\n", invocation_count + 1));
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Expiration time  : %Q\n"), ftrsc.expiration_time));
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Time now         : %Q\n"), now));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), ftrsc.expiration_time));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
 
           // Let the request 'succeed' rather than throwing a forward exception.
           return;
@@ -101,8 +97,8 @@ TAO249_ServerRequest_Interceptor2::receive_request (PortableInterceptor::ServerR
           // the client keeps on retrying after now. We set a flag so we can check for this.
           expired_ = true;
           ACE_DEBUG ((LM_DEBUG, "The expiration time has now passed !! The next exception must NOT prompt reinvocation.\n"));
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Expiration time  : %Q\n"), ftrsc.expiration_time));
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Time now         : %Q\n"), now));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), ftrsc.expiration_time));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
         }
     }
 

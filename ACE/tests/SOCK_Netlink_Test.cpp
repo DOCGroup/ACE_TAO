@@ -27,7 +27,6 @@
 
 #include <linux/rtnetlink.h>
 
-
 /**
  * NETLINK SOCKET INTERFACE is a socket API communication
  * between linux kernel and userland.

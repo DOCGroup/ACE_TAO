@@ -8,5 +8,4 @@ interface Foo
 {
     /// Shutdown the server.
     void shutdown ();
-
 };

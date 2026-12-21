@@ -35,9 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
-
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
@@ -48,9 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
-
       CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
-
       CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
@@ -58,6 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR, "ERROR: Nil policy current\n"));
           return 1;
         }
+
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_WITH_SERVER;
       CORBA::PolicyList policies (1);
@@ -65,9 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[0] =
         orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                             scope_as_any);
-
       policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
-
       policies[0]->destroy ();
 
       if (parse_args (argc, argv) != 0)
@@ -82,14 +77,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var const owner_transfer(impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (impl);
-
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
-
       Test::Peer_var const local_peer = Test::Peer::_narrow (object_act.in ());
 
       CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-      Test::Peer_var const peer = Test::Peer::_narrow(tmp.in ());
+      Test::Peer_var const peer = Test::Peer::_narrow (tmp.in ());
 
       if (CORBA::is_nil (peer.in ()))
         {
@@ -100,20 +93,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       poa_manager->activate ();
-
       Timer timer (local_peer.in (), peer.in ());
-
       ACE_Time_Value interval (0, 50 * Clock_Ticks::get_usecs_per_tick ());
-      ACE_Reactor * const reactor = orb->orb_core()->reactor();
+      ACE_Reactor *const reactor = orb->orb_core ()->reactor ();
       reactor->schedule_timer(std::addressof (timer), 0, interval, interval);
 
       ACE_Time_Value run_time (120, 0);
       orb->run (run_time);
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - event loop finished\n"));
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

@@ -1,7 +1,6 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
-
 #include "Messenger_i.h"
 #include "StructuredEventSupplier_i.h"
 #include <iostream>
@@ -80,10 +79,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   consumer_proxy_ =
     CosNotifyChannelAdmin::StructuredProxyPushConsumer::_narrow (proxy_consumer.in ());
 
-  consumer_proxy_->
-    connect_structured_push_supplier (supplier.in());
+  consumer_proxy_->connect_structured_push_supplier (supplier.in ());
 }
-
 
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {

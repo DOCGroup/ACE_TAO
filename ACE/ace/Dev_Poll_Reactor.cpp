@@ -648,10 +648,10 @@ ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (ACE_Sig_Handler *sh,
                   notify) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Dev_Poll_Reactor::open ")
-                  ACE_TEXT ("failed inside ")
-                  ACE_TEXT ("ACE_Dev_Poll_Reactor::CTOR")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Dev_Poll_Reactor::open ")
+                     ACE_TEXT ("failed inside ")
+                     ACE_TEXT ("ACE_Dev_Poll_Reactor::CTOR")));
     }
 }
 
@@ -691,9 +691,9 @@ ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (size_t size,
                   notify) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Dev_Poll_Reactor::open ")
-                  ACE_TEXT ("failed inside ACE_Dev_Poll_Reactor::CTOR")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Dev_Poll_Reactor::open ")
+                     ACE_TEXT ("failed inside ACE_Dev_Poll_Reactor::CTOR")));
     }
 }
 
@@ -1347,7 +1347,6 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
               ACE_Event_Handler::ACE_REACTOR_RESUMES_HANDLER;
           }
 #endif /* ACE_HAS_DEV_POLL */
-
       }     // End scope for ACE_GUARD holding repo lock
 
       int status = 0;   // gets callback status, below.
@@ -1525,17 +1524,17 @@ ACE_Dev_Poll_Reactor::register_handler_i (ACE_HANDLE handle,
       return -1;
     }
 
- if (this->handler_rep_.find (handle) == nullptr)
-   {
+  if (this->handler_rep_.find (handle) == nullptr)
+    {
       // Handler not present in the repository.  Bind it.
-     if (this->handler_rep_.bind (handle, event_handler, mask) != 0)
-       {
-         return -1;
-       }
+      if (this->handler_rep_.bind (handle, event_handler, mask) != 0)
+        {
+          return -1;
+        }
 
 #if defined (ACE_HAS_EVENT_POLL)
 
-     Event_Tuple *info = this->handler_rep_.find (handle);
+      Event_Tuple *info = this->handler_rep_.find (handle);
 
      struct epoll_event epev;
      ACE_OS::memset (&epev, 0, sizeof (epev));
@@ -1546,32 +1545,32 @@ ACE_Dev_Poll_Reactor::register_handler_i (ACE_HANDLE handle,
       // All but the notify handler get registered with oneshot to facilitate
       // auto suspend before the upcall. See dispatch_io_event for more
       // information.
-     if (event_handler != this->notify_handler_)
-       {
-         epev.events |= EPOLLONESHOT;
-       }
+      if (event_handler != this->notify_handler_)
+        {
+          epev.events |= EPOLLONESHOT;
+        }
 
-     if (::epoll_ctl (this->poll_fd_, op, handle, &epev) == -1)
-       {
-         ACELIB_ERROR ((LM_ERROR, ACE_TEXT("%p\n"), ACE_TEXT("epoll_ctl")));
-         (void) this->handler_rep_.unbind (handle);
-         return -1;
-       }
-     info->controlled = true;
+      if (::epoll_ctl (this->poll_fd_, op, handle, &epev) == -1)
+        {
+          ACELIB_ERROR ((LM_ERROR, ACE_TEXT("%p\n"), ACE_TEXT("epoll_ctl")));
+          (void) this->handler_rep_.unbind (handle);
+          return -1;
+        }
+      info->controlled = true;
 
 #endif /* ACE_HAS_EVENT_POLL */
-   }
- else
-   {
+    }
+  else
+    {
       // Handler is already present in the repository, so register it
       // again, possibly for different event.  Add new mask to the
       // current one.
-     if (this->mask_ops_i (handle, mask, ACE_Reactor::ADD_MASK) == -1)
-       {
-         ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"), ACE_TEXT("mask_ops_i")),
-                           -1);
-       }
-   }
+      if (this->mask_ops_i (handle, mask, ACE_Reactor::ADD_MASK) == -1)
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"), ACE_TEXT("mask_ops_i")),
+                               -1);
+        }
+    }
 
 #ifdef  ACE_HAS_DEV_POLL
 

@@ -154,7 +154,7 @@ FTEC_Gateway_Impl::FTEC_Gateway_Impl()
 {
 }
 
-FTEC_Gateway::FTEC_Gateway(CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::EventChannel_ptr ftec)
+FTEC_Gateway::FTEC_Gateway (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::EventChannel_ptr ftec)
 : impl_(new FTEC_Gateway_Impl)
 {
   impl_->local_orb = CORBA::is_nil(orb);
@@ -279,7 +279,7 @@ void FTEC_Gateway::push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consu
 {
   PortableServer::ObjectId_var const object_id =
     impl_->poa->reference_to_id(proxy_consumer);
-  FtRtecEventComm::ObjectId** result {};
+  FtRtecEventComm::ObjectId **result {};
   std::memcpy(std::addressof (result), &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
 
   impl_->ftec->push(**result, data);
@@ -289,15 +289,15 @@ void FTEC_Gateway::push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consu
 /// FTEC_Gateway_ConsumerAdmin
 
 FTEC_Gateway_ConsumerAdmin::FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_Impl *impl)
-: impl_ (impl)
+  : impl_ (impl)
 {
 }
 
 RtecEventChannelAdmin::ProxyPushSupplier_ptr
 FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
 {
-  FtRtecEventComm::ObjectId** remote_proxy_oid_ptr {};
-  ACE_NEW_THROW_EX (remote_proxy_oid_ptr, FtRtecEventComm::ObjectId*, CORBA::NO_MEMORY());
+  FtRtecEventComm::ObjectId **remote_proxy_oid_ptr {};
+  ACE_NEW_THROW_EX (remote_proxy_oid_ptr, FtRtecEventComm::ObjectId *, CORBA::NO_MEMORY ());
 
   FtRtecEventComm::ObjectId local_oid;
   local_oid.length(sizeof(remote_proxy_oid_ptr));
@@ -313,7 +313,7 @@ FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
 /// FTEC_Gateway_SupplierAdmin
 
 FTEC_Gateway_SupplierAdmin::FTEC_Gateway_SupplierAdmin (FTEC_Gateway_Impl *impl)
-: impl_ (impl)
+  : impl_ (impl)
 {
 }
 
@@ -321,8 +321,8 @@ FTEC_Gateway_SupplierAdmin::FTEC_Gateway_SupplierAdmin (FTEC_Gateway_Impl *impl)
 RtecEventChannelAdmin::ProxyPushConsumer_ptr
 FTEC_Gateway_SupplierAdmin::obtain_push_consumer ()
 {
-  FtRtecEventComm::ObjectId** remote_proxy_oid_ptr {};
-  ACE_NEW_THROW_EX (remote_proxy_oid_ptr, FtRtecEventComm::ObjectId*, CORBA::NO_MEMORY());
+  FtRtecEventComm::ObjectId **remote_proxy_oid_ptr {};
+  ACE_NEW_THROW_EX (remote_proxy_oid_ptr, FtRtecEventComm::ObjectId *, CORBA::NO_MEMORY ());
 
   FtRtecEventComm::ObjectId local_oid;
   local_oid.length(sizeof(remote_proxy_oid_ptr));
@@ -345,7 +345,7 @@ get_remote_oid_ptr(CORBA::ORB_ptr orb)
   const PortableServer::ObjectId_var object_id =
     current->get_object_id();
 
-  FtRtecEventComm::ObjectId** result {};
+  FtRtecEventComm::ObjectId **result {};
   std::memcpy(std::addressof (result), &object_id[0], sizeof(FtRtecEventComm::ObjectId**));
   return result;
 }
@@ -353,7 +353,7 @@ get_remote_oid_ptr(CORBA::ORB_ptr orb)
 /// FTEC_Gateway_ProxyPushSupplier
 
 FTEC_Gateway_ProxyPushSupplier::FTEC_Gateway_ProxyPushSupplier (FTEC_Gateway_Impl *impl)
-: impl_ (impl)
+  : impl_ (impl)
 {
 }
 
@@ -433,7 +433,6 @@ void PushConsumerHandler::push ()
 void PushConsumerHandler::push_excep (::Messaging::ExceptionHolder *)
 {
 }
-
 }  // TAO_FTRTEC
 
 TAO_END_VERSIONED_NAMESPACE_DECL

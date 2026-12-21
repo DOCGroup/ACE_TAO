@@ -40,9 +40,9 @@ Base_Server::parse_args ()
             // to avoid any confusion that might result.
             {
               for (int i = count_argv; i <= this->argc_; ++i)
-              {
-                this->argv_ [i] = this->argv_ [i+2];
-              }
+  {
+                  this->argv_ [i] = this->argv_ [i+2];
+  }
             }
 
             // Decrement the value of this->argc_ to reflect the removal

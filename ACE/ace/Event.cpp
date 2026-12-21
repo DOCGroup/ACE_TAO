@@ -35,8 +35,8 @@ ACE_Event_T<TIME_POLICY>::ACE_Event_T (int manual_reset,
                           sa) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Event_T<TIME_POLICY>::ACE_Event_T")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Event_T<TIME_POLICY>::ACE_Event_T")));
     }
 }
 

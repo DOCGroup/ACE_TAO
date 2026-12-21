@@ -27,11 +27,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Try to read default parameters
   if (write_dev.control (ACE_TTY_IO::GETPARAMS, &myparams) == -1)
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT("GETPARAMS is not supported\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("GETPARAMS is not supported\n")));
     }
   else
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT("GETPARAMS is supported\n")));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("GETPARAMS is supported\n")));
     }
 
   myparams.baudrate = 19200;

@@ -138,7 +138,7 @@ Consumer_Handler::parse_args ()
                            " [-a stock_name]"
                            " [-t threshold]"
                            "\n",
-                           this->argv_ [0]),
+                           this->argv_[0]),
                           -1);
       }
 
@@ -278,7 +278,6 @@ Consumer_Handler::init (int argc, ACE_TCHAR **argv)
           // done using the <_narrow> method.
           this->server_ = Notifier::_narrow (server_object.in ());
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

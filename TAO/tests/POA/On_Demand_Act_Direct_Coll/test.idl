@@ -5,5 +5,4 @@ interface test
 
   /// A twoway operation.
   void method ();
-
 };

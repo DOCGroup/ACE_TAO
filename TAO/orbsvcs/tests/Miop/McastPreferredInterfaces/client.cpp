@@ -2,7 +2,6 @@
 #include "ace/Get_Opt.h"
 #include "TestC.h"
 
-
 ACE_TCHAR const *ior_server {};
 
 int

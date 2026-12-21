@@ -20,7 +20,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_COIOP_Connection_Handler::TAO_COIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_COIOP_SVC_HANDLER (t, nullptr , 0),
+  : TAO_COIOP_SVC_HANDLER (t, nullptr, 0),
     TAO_Connection_Handler (nullptr)
 {
   // This constructor should *never* get called, it is just here to

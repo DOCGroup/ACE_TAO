@@ -122,7 +122,6 @@ HTTP_Handler::svc ()
             contentlength =
               ACE_OS::strstr (buf, "\nContent-Length:");
         }
-
     }
   while (!done);
 

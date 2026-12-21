@@ -174,7 +174,6 @@ Clerk_i::get_first_IOR ()
       CORBA::Object_var temp_object =
         this->naming_client_->resolve (server_context_name);
 
-
       CosNaming::NamingContext_var const server_context = CosNaming::NamingContext::_narrow (temp_object.in ());
 
       if (CORBA::is_nil (server_context.in ()))
@@ -260,9 +259,7 @@ Clerk_i::next_n_IORs (CosNaming::BindingIterator_var iter,
 
               this->insert_server (server);
             }
-
         }
-
     }
   catch (CORBA::Exception const &ex)
     {
@@ -447,7 +444,6 @@ Clerk_i::init (int argc,
         return -1;
       }
 
-
       // Register the clerk with the Naming Service.
       if (!this->ior_file_provided_)
         {
@@ -456,7 +452,6 @@ Clerk_i::init (int argc,
             return -1;
           }
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

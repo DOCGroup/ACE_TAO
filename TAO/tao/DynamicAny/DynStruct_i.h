@@ -39,7 +39,7 @@ public:
   TAO_DynStruct_i &operator= (TAO_DynStruct_i const &src) = delete;
   TAO_DynStruct_i (TAO_DynStruct_i &&) = delete;
   TAO_DynStruct_i &operator= (TAO_DynStruct_i &&) = delete;
-  explicit TAO_DynStruct_i (CORBA::Boolean allow_truncation=true);
+  explicit TAO_DynStruct_i (CORBA::Boolean allow_truncation = true);
   ~TAO_DynStruct_i () override = default;
 
   /// Initialize using just a TypeCode.

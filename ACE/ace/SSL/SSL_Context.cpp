@@ -558,7 +558,6 @@ ACE_SSL_Context::load_trusted_ca (const char* ca_file,
 #    endif /* !OPENSSL_SYS_WIN32 */
 #  endif /* !OPENSSL_SYS_MACINTOSH_CLASSIC */
 #endif /* OPENSSL_VERSION_NUMBER >= 0.9.8a release */
-
     }
 
   return 0;

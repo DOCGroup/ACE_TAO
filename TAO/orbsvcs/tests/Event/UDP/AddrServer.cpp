@@ -3,7 +3,6 @@
 #include <cstring>
 #include <memory>
 
-
 AddrServer::AddrServer (ACE_INET_Addr const &addr)
 {
   this->addr_ = addr;
@@ -13,9 +12,9 @@ void
 AddrServer::get_addr (RtecEventComm::EventHeader const &, RtecUDPAdmin::UDP_Addr_out addr)
 {
 #if defined (ACE_HAS_IPV6)
-  if (this->addr_.get_type() == PF_INET6)
+  if (this->addr_.get_type () == PF_INET6)
     {
-      throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+      throw CORBA::DATA_CONVERSION (0, CORBA::COMPLETED_YES);
     }
 #endif /* ACE_HAS_IPV6 */
   addr.ipaddr = this->addr_.get_ip_address ();

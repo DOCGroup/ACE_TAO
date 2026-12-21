@@ -9,7 +9,6 @@ namespace ACE
     Request::Request () = default;
 
     Request::~Request () = default;
-
   }
 }
 

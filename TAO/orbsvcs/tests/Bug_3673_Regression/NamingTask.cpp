@@ -9,7 +9,7 @@ NamingTask::NamingTask (char const *orbname, int argc, ACE_TCHAR **argv, unsigne
   ACE_TCHAR **my_argv = new ACE_TCHAR *[argc + 2];
   ACE_TCHAR buf[128];
   int my_argc {};
-  for(; my_argc<argc ;++my_argc)
+  for (; my_argc < argc; ++my_argc)
     {
       my_argv[my_argc] = argv[my_argc];
     }
@@ -47,7 +47,7 @@ int NamingTask::svc ()
   try {
     // Get reference to Root POA
     CORBA::Object_var const obj = orb_->resolve_initial_references("RootPOA");
-    PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate POA Manager
     PortableServer::POAManager_var poaManager = poa->the_POAManager();

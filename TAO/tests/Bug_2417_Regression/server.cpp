@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
-      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Publisher_impl publisher (orb.in ());
       PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (publisher));

@@ -6,7 +6,7 @@ class RecordingDevice;
 class Message
 {
 public:
-  Message () : device_(nullptr), type_(nullptr), id_(nullptr)
+  Message () : device_ (nullptr), type_ (nullptr), id_ (nullptr)
   { }
 
   ~Message () = default;

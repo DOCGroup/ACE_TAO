@@ -308,17 +308,17 @@ ACE_String_Base<ACE_CHAR_T>::clear (bool release)
 {
   // This can't use set(), because that would free memory if release=false
   if (release)
-  {
-    if (this->buf_len_ != 0 && this->release_)
-      {
-        this->allocator_->free (this->rep_);
-      }
+    {
+      if (this->buf_len_ != 0 && this->release_)
+        {
+          this->allocator_->free (this->rep_);
+        }
 
-    this->rep_ = &ACE_String_Base<ACE_CHAR_T>::NULL_String_;
-    this->len_ = 0;
-    this->buf_len_ = 0;
-    this->release_ = false;
-  }
+      this->rep_ = &ACE_String_Base<ACE_CHAR_T>::NULL_String_;
+      this->len_ = 0;
+      this->buf_len_ = 0;
+      this->release_ = false;
+    }
   else
     {
       this->fast_clear ();
@@ -393,7 +393,10 @@ ACE_String_Base<ACE_CHAR_T>::rep () const
 
   ACE_CHAR_T *new_string;
 #if defined (ACE_HAS_ALLOC_HOOKS)
-  ACE_ALLOCATOR_RETURN (new_string, static_cast<ACE_CHAR_T*>(ACE_Allocator::instance()->malloc(sizeof(ACE_CHAR_T) * (this->len_ + 1))), nullptr);
+  ACE_ALLOCATOR_RETURN (new_string,
+                        static_cast<ACE_CHAR_T*> (ACE_Allocator::instance ()->malloc (
+                          sizeof (ACE_CHAR_T) * (this->len_ + 1))),
+                        nullptr);
 #else
   ACE_NEW_RETURN (new_string, ACE_CHAR_T[this->len_ + 1], nullptr);
 #endif

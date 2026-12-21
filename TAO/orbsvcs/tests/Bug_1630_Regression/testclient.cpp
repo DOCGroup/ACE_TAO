@@ -20,7 +20,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //
       ACE_DEBUG((LM_DEBUG, ". Find IFR\n"));
       CORBA::Object_var ifr_obj =
-        orb->resolve_initial_references( "InterfaceRepository");
+        orb->resolve_initial_references ("InterfaceRepository");
 
       ACE_DEBUG((LM_DEBUG, ". Narrow IFR\n"));
       CORBA::Repository_var ifr = CORBA::Repository::_narrow( ifr_obj.in());
@@ -208,7 +208,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         return 1;
       }
-      ACE_DEBUG((LM_DEBUG, ". seems OK\n"));
+      ACE_DEBUG ((LM_DEBUG, ". seems OK\n"));
    }
    catch (CORBA::Exception const &ex)
    {

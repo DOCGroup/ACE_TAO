@@ -89,7 +89,6 @@ ACE_Hash_Cache_Map_Manager<KEY, VALUE,  HASH_KEY, COMPARE_KEYS, CACHING_STRATEGY
           // not complete.
           rebind_result = -1;
         }
-
     }
 
   return rebind_result;
@@ -132,7 +131,6 @@ ACE_Hash_Cache_Map_Manager<KEY, VALUE,  HASH_KEY, COMPARE_KEYS, CACHING_STRATEGY
               value = cache_value.first ();
             }
         }
-
     }
 
   return trybind_result;

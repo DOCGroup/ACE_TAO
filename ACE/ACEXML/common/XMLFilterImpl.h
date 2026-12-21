@@ -174,6 +174,7 @@ public:
 
   /// Receive notification of a warning.
   void warning (ACEXML_SAXParseException &exception) override;
+
 protected:
   /// Configure the parent reader to send events through this filter.
   int setupParser ();

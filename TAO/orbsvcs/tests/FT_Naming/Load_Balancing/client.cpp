@@ -133,9 +133,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           basic->shutdown ();
 
-        ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) - Shutting down server\n")));
-      }
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("(%P|%t) - Shutting down server\n")));
+        }
       catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception (

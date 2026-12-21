@@ -46,7 +46,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-a <iorA> "
                            "-a <iorB> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line

@@ -49,7 +49,7 @@ ACEXML_ZipCharStream::determine_encoding ()
     {
       return -1;
     }
-  ACEXML_Char const* temp = ACEXML_Encoding::get_encoding (input);
+  ACEXML_Char const *temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
     {
       return -1;

@@ -75,7 +75,7 @@ HTTP_Header_Processing_Strategy::execute ()
           ACE_CString const status = line.substring (status_index + 9, //HTTP/1.1 200
                                                      3);
 
-           URL_Status *url_status {};
+          URL_Status *url_status {};
           ACE_NEW_RETURN (url_status,
                           URL_Status,
                           0);
@@ -256,7 +256,6 @@ URL_Validation_Visitor::URL_Validation_Visitor ()
     ACE_ERROR ((LM_ERROR,
                 "%p %s\n"
                 "strategy connector creation failed"));
-
 }
 
 URL_Validation_Visitor::~URL_Validation_Visitor ()
@@ -399,7 +398,7 @@ URL_Validation_Visitor::visit (HTTP_URL &http_url)
                                    http_url.reply_status ()) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "%p\n","url_cache.bind"),
+                             "%p\n", "url_cache.bind"),
                             -1);
         }
 

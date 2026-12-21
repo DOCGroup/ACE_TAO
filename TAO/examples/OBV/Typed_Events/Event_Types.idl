@@ -41,7 +41,6 @@ valuetype Event
   /// protocol (as CORBA interfaces) to verify that the suppliers and
   /// consumers are connected (through some event channel) in the
   /// right way.
-
 };
 
 /// Derived Events

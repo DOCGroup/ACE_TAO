@@ -62,7 +62,7 @@ ACE_MEM_Acceptor::ACE_MEM_Acceptor (ACE_MEM_Addr const &remote_sap,
                   protocol) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("ACE_MEM_Acceptor::ACE_MEM_Acceptor")));
+                     ACE_TEXT ("ACE_MEM_Acceptor::ACE_MEM_Acceptor")));
     }
 }
 
@@ -193,8 +193,8 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
                  sizeof (ACE_INT16)) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_DEBUG,
-                         ACE_TEXT ("ACE_MEM_Acceptor::accept error sending strategy\n")),
-                        -1);
+                            ACE_TEXT ("ACE_MEM_Acceptor::accept error sending strategy\n")),
+                           -1);
     }
 
   //   Now we get the signaling strategy the client support.
@@ -202,9 +202,9 @@ ACE_MEM_Acceptor::accept (ACE_MEM_Stream &new_stream,
                  sizeof (ACE_INT16)) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_DEBUG,
-                         ACE_TEXT ("ACE_MEM_Acceptor::%p error receiving strategy\n"),
-                         ACE_TEXT ("accept")),
-                        -1);
+                            ACE_TEXT ("ACE_MEM_Acceptor::%p error receiving strategy\n"),
+                            ACE_TEXT ("accept")),
+                           -1);
     }
 
   // Ensure minimum buffer size

@@ -31,7 +31,6 @@ TAO_Target_Specification::target_specifier (IOP::TaggedProfile &profile)
 {
   this->specifier_ = TAO_Target_Specification::Profile_Addr;
   this->u_.profile_ = const_cast<IOP::TaggedProfile *> (std::addressof (profile));
-
 }
 
 ACE_INLINE void
@@ -41,7 +40,6 @@ TAO_Target_Specification::target_specifier (IOP::IOR &ior,
   this->specifier_ = TAO_Target_Specification::Reference_Addr;
   this->u_.ior_ = const_cast<IOP::IOR *> (&ior);
   this->profile_index_ = prof_index;
-
 }
 
 ACE_INLINE TAO::ObjectKey const *

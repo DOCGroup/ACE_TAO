@@ -16,7 +16,6 @@ namespace TAO_Notify
     this->children_changed_ = true;
     return send_change ();
   }
-
 } // namespace TAO_Notify
 
 TAO_END_VERSIONED_NAMESPACE_DECL
