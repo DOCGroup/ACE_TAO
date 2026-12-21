@@ -8,6 +8,7 @@
 #include <cstring>
 
 #include "ace/OS_NS_unistd.h"
+#include "ace/OS_Errno.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_strings.h"
@@ -614,10 +615,17 @@ TAO::Storable_FlatFileStream::create_backup ()
             }
           break;
         }
+      ACE_CString const backup_name = this->backup_file_name ();
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const backup (
-        ACE_OS::fopen (this->backup_file_name ().c_str (), "w"), &ACE_OS::fclose);
+        ACE_OS::fopen (backup_name.c_str (), "w"), &ACE_OS::fclose);
       if (!backup)
         {
+          ACE_Errno_Guard const guard (errno);
+          if (TAO_debug_level > 0)
+            {
+              TAOLIB_ERROR ((LM_ERROR, ACE_TEXT ("TAO: Unable to create backup %C: %p\n"),
+                             backup_name.c_str (), ACE_TEXT ("fopen")));
+            }
           return -1;
         }
       result = file_copy (this->fl_, backup.get ());
@@ -653,12 +661,7 @@ TAO::Storable_FlatFileStream::remove_backup ()
 int
 TAO::Storable_FlatFileStream::restore_backup ()
 {
-  ACE_CString backup_name = this->backup_file_name ().c_str ();
-
-  if (ACE_OS::access (backup_name.c_str (), F_OK))
-    {
-      return -1;
-    }
+  ACE_CString const backup_name = this->backup_file_name ();
 
   int result {};
   {
@@ -666,6 +669,12 @@ TAO::Storable_FlatFileStream::restore_backup ()
       ACE_OS::fopen (backup_name.c_str (), "r"), &ACE_OS::fclose);
     if (!backup)
       {
+        ACE_Errno_Guard const guard (errno);
+        if (TAO_debug_level > 0)
+          {
+            TAOLIB_ERROR ((LM_ERROR, ACE_TEXT ("TAO: Unable to open backup %C: %p\n"),
+                           backup_name.c_str (), ACE_TEXT ("fopen")));
+          }
         return -1;
       }
 

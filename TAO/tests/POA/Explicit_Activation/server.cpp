@@ -52,11 +52,11 @@ write_iors_to_file (char const *first_ior,
   ACE_OS::sprintf (ior_output_file_2, ACE_TEXT("%s_2"), ior_output_file);
   ACE_OS::sprintf (ior_output_file_3, ACE_TEXT("%s_3"), ior_output_file);
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_1 (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_1 (
     ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_2 (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_2 (
     ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_3 (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_3 (
     ACE_OS::fopen (ior_output_file_3, "w"), &ACE_OS::fclose);
 
   if (!output_file_1 ||
@@ -74,8 +74,6 @@ write_iors_to_file (char const *first_ior,
                             "%s",
                             first_ior);
 
-  output_file_1.reset ();
-
   if (result != ACE_OS::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
@@ -86,8 +84,6 @@ write_iors_to_file (char const *first_ior,
   result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
-
-  output_file_2.reset ();
 
   if (result != ACE_OS::strlen (second_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -100,15 +96,12 @@ write_iors_to_file (char const *first_ior,
                             "%s",
                             third_ior);
 
-  output_file_3.reset ();
-
   if (result != ACE_OS::strlen (third_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        third_ior,
                        ior_output_file_3),
                       -1);
-
 
   return 0;
 }

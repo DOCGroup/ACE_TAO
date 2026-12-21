@@ -213,7 +213,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           ACE_OS::fopen (lm_ior_file, "w"), &ACE_OS::fclose);
         if (!ior_file)
           {
-            ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+            ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), -1);
           }
         ACE_OS::fprintf (ior_file.get (), "%s", str.in ());
       }

@@ -70,9 +70,9 @@ Server_i::write_iors_to_file (char const *first_ior,
                    ACE_TEXT("%s_2"),
                    ior_output_file_);
 
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_1 (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_1 (
     ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_2 (
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_2 (
     ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
   if (!output_file_1
       || !output_file_2)
@@ -85,7 +85,7 @@ Server_i::write_iors_to_file (char const *first_ior,
   int result = ACE_OS::fprintf (output_file_1.get (),
                                 "%s",
                                 first_ior);
-  output_file_1.reset ();
+
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -97,7 +97,7 @@ Server_i::write_iors_to_file (char const *first_ior,
   result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
-  output_file_2.reset ();
+
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (second_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
