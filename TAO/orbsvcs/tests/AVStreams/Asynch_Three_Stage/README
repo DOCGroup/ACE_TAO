@@ -1,11 +1,9 @@
-
-
 Description
 -----------
 
 This directory contains a three stage AV test with the ability to
 aynschronously start the processes in any order. It also supports
-multiple receivers for a sender.  The stages are:
+multiple receivers for a sender. The stages are:
 
 a. Sender
 b. Distributer
@@ -41,7 +39,6 @@ sender [-f <filename>] [-r <data_rate>] [-s <sender device name>] [-a <address_f
 			  is Flowname/sender_endpoint_host:sender_endpoint_port/receiver_endpoint_host:receiver_endpoint_port
 			  If no endpoint addresses are specified default addresses would be used.
 
-
 receiver
 --------
 
@@ -62,7 +59,6 @@ receiver [-f <filename>] [-s <sender device name>] [-r <receiver device name>] [
 			  is Flowname/sender_endpoint_host:sender_endpoint_port/receiver_endpoint_host:receiver_endpoint_port
 			  If no endpoint addresses are specified default addresses would be used.
 
-
 distributer:
 -----------
 
@@ -82,4 +78,3 @@ distributer [-s <sender device name>] [-r <distributer device name>] [-a <addres
 			  flow for each flow. The format for each flow
 			  is Flowname/sender_endpoint_host:sender_endpoint_port/receiver_endpoint_host:receiver_endpoint_port
 			  If no endpoint addresses are specified default addresses would be used.
-

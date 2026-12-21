@@ -1,8 +1,6 @@
-
-
 This directory contains files that implement a server for the TAO
-Notification Service.  In addition, it contains files that run the TAO
-Notification Service as a Windows NT Service.  Both of these services
+Notification Service. In addition, it contains files that run the TAO
+Notification Service as a Windows NT Service. Both of these services
 are described below.
 
 How to Run the TAO Notification Service
@@ -44,7 +42,6 @@ Command line arguments:
                           be specified multiple times, each option will result
                           in a created and registered EventChannel
 
-
 "-ChannelName channel_name" : Specifies the <channel_name> to register with the
                               Naming Service.
                               The default is "NotifyEventChannel".
@@ -80,7 +77,6 @@ option instead.
 "-Notify_TPReactor [threads]": Tells the Notify Service that the ORB
                                will use a TP reactor and specifies the
                                number of worker threads to utilize.
-
 
 Note that the svc.conf file must instruct the ORB to use a TP reactor
 e.g. static Resource_Factory "-ORBReactorType tp -ORBReactorMaskSignals 0"
@@ -143,8 +139,6 @@ the -LoggingInterval option:
 
 Configure the logging service in the ns.conf file:
 dynamic Logging_Strategy Service_Object * ACE:_make_ACE_Logging_Strategy() "-s NS -f OSTREAM -t 0 "
-
-
 
 The svc.conf options:
 ----------------------
@@ -229,23 +223,23 @@ Notify Service. e.g. When you specify "-DispatchingThreads 1" this
 means there is 1 thread to perform the event dispatching to consumers
 IRRESPECTIVE OF THE NUMBER OF PROXY SUPPLIERS. It also means that
 events destined for each consumer will be queued to a buffer for that
-consumer.  Therefore, you can also think of this option as Enable
+consumer. Therefore, you can also think of this option as Enable
 Consumer-side Buffering of Events.
 
 This is the default case.
 
 When you specify "-AllocateTaskperProxy" it asks notify to create a
 dispatching task with the specified thread pool size PER PROXY
-SUPPLIER.  So if you use this option and connect 50 consumers with 1
+SUPPLIER. So if you use this option and connect 50 consumers with 1
 thread for the dispatching task you will have created 50 dispatching
 threads! so use this option with care and you might not need it in
 most cases.
 
-Why have this feature in the first place?  The intent is to allow the
+Why have this feature in the first place? The intent is to allow the
 software architect of a Notify based system, fine control over where
-and how much thread resources are deployed.  e.g. a channel could have
+and how much thread resources are deployed. e.g. a channel could have
 2 proxy suppliers - the first one delivers an important event in huge
-quantities.  A dedicated thread pool to this proxy will ensure better
+quantities. A dedicated thread pool to this proxy will ensure better
 throughput to it's consumers. (Eventually I want to be able to set the
 thread pool size via a QoS property)
 
@@ -262,8 +256,8 @@ icon in the Settings group under the start menu (start menu ->
 settings -> services).  There, highlight the NT_Notify_Service, which
 is the name used by the Notification Service when it is registered.
 After it's highlighted, you should see at the bottom of the dialog box
-an area to specify options.  Just enter the options you wish in that
-edit box and everything should just work.  However, some options, such
+an area to specify options. Just enter the options you wish in that
+edit box and everything should just work. However, some options, such
 as -ORBDebugLevel, won't work since an NT service can't write output
 to standard out.
 

@@ -1,5 +1,3 @@
-
-
 The scenario for this test is the following.
 
 The client:
@@ -23,7 +21,6 @@ BAD_INV_ORDER exception to be raised with minor code of 1330446350.
 
 If the server throws any other exception, the receive_exception interception point is
 called as expected.
-
 
 __Successful Output__
 
@@ -51,7 +48,6 @@ CRI: in send_request
 SERVER: Server is shutting down at 4.
 SERVER: Event loop finished.
 CRI: in receive_other
-
 
 __Regression Output__
 

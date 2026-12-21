@@ -1,5 +1,3 @@
-
-
 This directory provides programs that measure the round trip latency
 of synchronous octet messaging using ACE wrapper-facades for the SCTP
 protocol. Currently these programs provide the only example code on
@@ -39,7 +37,6 @@ LKSCTP implementations. Please read additional README* files listed below.
                                 Reliable,
                                 Messages}
 
-
  LKSCTP      SOCK_SEQPACKET    {Connectionless,         NOT USED IN ACE
                                 UNRELIABLE,
                                 Messages}
@@ -50,7 +47,6 @@ LKSCTP implementations. Please read additional README* files listed below.
                                                 ACE_SOCK_Acceptor(IPPROTO_SCTP)
                                                 ACE_SOCK_Connector(IPPROTO_SCTP)
                                                 ACE_SOCK_Stream(IPPROTO_SCTP)
-
 
 Additional information can be found in the following README files also
 located in this directory.

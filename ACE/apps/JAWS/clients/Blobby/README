@@ -1,5 +1,3 @@
-
-
 README for blobby, the example application for JAWS
 ---------------------------------------------------
 
@@ -14,7 +12,6 @@ It is an ACE application, and should be compiled exactly like any
 other ACE application.
 
 It accepts the following command line arguments:
-
 
         -r              Read (download) the file from the server
         -w              Write (upload) the file to the server

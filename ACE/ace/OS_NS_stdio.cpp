@@ -1,4 +1,5 @@
 #include "ace/OS_NS_stdio.h"
+#include <cstdlib>
 #include <iterator>
 #include <cstring>
 #include "ace/OS_NS_Thread.h"
@@ -1189,7 +1190,7 @@ namespace { // helpers for vsnprintf_emulation
   int snprintf_read_int (char const *&fmt)
   {
     char *end {};
-    const unsigned long i = ACE_OS::strtoul (fmt, &end, 10);
+    const unsigned long i = std::strtoul (fmt, &end, 10);
     fmt = end;
     if (i > INT_MAX)
       {
