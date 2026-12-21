@@ -234,7 +234,7 @@ cli_worker (void *arg)
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) conn_worker handle %H, req %B\n"),
                       stream.get_handle (),
-                      j+1));
+                      j + 1));
           if (stream.send_n (arg, len + 1) == -1)
             {
               ACE_ERROR ((LM_ERROR,
