@@ -7,10 +7,6 @@ Subscriber_impl::Subscriber_impl (CORBA::ORB_ptr orb)
 {
 }
 
-Subscriber_impl::~Subscriber_impl ()
-{
-}
-
 void
 Subscriber_impl::onData (::CORBA::Double)
 {

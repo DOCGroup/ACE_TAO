@@ -8,8 +8,8 @@
 class ClientApp
 {
   public:
-    ClientApp();
-    ~ClientApp();
+    ClientApp() = default;
+    ~ClientApp() = default;
     ClientApp (ClientApp const &) = delete;
     ClientApp (ClientApp &&) = delete;
     ClientApp & operator= (ClientApp const &) = delete;

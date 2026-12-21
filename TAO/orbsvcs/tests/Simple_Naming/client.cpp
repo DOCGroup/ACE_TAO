@@ -233,10 +233,6 @@ Naming_Test::Naming_Test (PortableServer::POA_ptr poa)
 {
 }
 
-Naming_Test::~Naming_Test ()
-{
-}
-
 MT_Test::MT_Test (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr poa,
                   int size)

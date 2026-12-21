@@ -16,9 +16,7 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-MFC_Log::MFC_Log ()
-{
-}
+MFC_Log::MFC_Log () = default;
 
 void
 MFC_Log::log (ACE_Log_Record& log_record)
@@ -35,8 +33,4 @@ MFC_Log::log (ACE_Log_Record& log_record)
 #if defined (ACE_WIN32)
   ACE_TEXT_OutputDebugString (Message);
 #endif /* ACE_WIN32 */
-}
-
-MFC_Log::~MFC_Log ()
-{
 }

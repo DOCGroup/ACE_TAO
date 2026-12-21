@@ -98,10 +98,6 @@ Object_B_Server::run ()
   return 0;
 }
 
-Object_B_Server::~Object_B_Server ()
-{
-}
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

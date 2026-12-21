@@ -8,9 +8,7 @@ TAO_EC_Gateway_Sched::TAO_EC_Gateway_Sched ()
 {
 }
 
-TAO_EC_Gateway_Sched::~TAO_EC_Gateway_Sched ()
-{
-}
+TAO_EC_Gateway_Sched::~TAO_EC_Gateway_Sched () = default;
 
 void
 TAO_EC_Gateway_Sched::init (RtecEventChannelAdmin::EventChannel_ptr supplier_ec,

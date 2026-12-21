@@ -1,13 +1,5 @@
 #include "NestedValueImpl.h"
 
-Demo_NestedValueImpl::Demo_NestedValueImpl ()
-{
-}
-
-Demo_NestedValueImpl::~Demo_NestedValueImpl ()
-{
-}
-
 CORBA::ValueBase*
 Demo_NestedValueImpl::_copy_value ()
 {

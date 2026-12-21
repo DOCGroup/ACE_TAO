@@ -64,10 +64,6 @@ void DynAnyAnalyzer::tab (int t)
     }
 }
 
-DynAnyAnalyzer::~DynAnyAnalyzer ()
-{
-}
-
 void DynAnyAnalyzer::resetTab ()
 {
   level_ = 0;

@@ -54,9 +54,7 @@ CC_LockSet::Init ()
     }
 }
 
-CC_LockSet::~CC_LockSet ()
-{
-}
+CC_LockSet::~CC_LockSet () = default;
 
 // Returns true if the requested lock mode is compatible with the
 // modes held. False otherwise.

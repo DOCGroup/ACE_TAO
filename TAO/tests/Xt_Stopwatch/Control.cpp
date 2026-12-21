@@ -25,10 +25,6 @@ Control::Control (Widget &parent)
                                           0);
 }
 
-Control::~Control ()
-{
-}
-
 void
 Control::manage ()
 {

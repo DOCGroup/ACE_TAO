@@ -3,9 +3,7 @@
 #include <ace/streams.h>
 #include <ace/OS_NS_stdio.h>
 
-Test_Saver::Test_Saver()
-{
-}
+Test_Saver::Test_Saver() = default;
 
 bool
 Test_Saver::begin_object (CORBA::Long id, ACE_CString const& type, TAO_Notify::NVPList const& attrs, bool changed)

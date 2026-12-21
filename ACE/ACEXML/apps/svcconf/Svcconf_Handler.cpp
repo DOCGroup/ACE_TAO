@@ -26,10 +26,6 @@ ACEXML_Svcconf_Handler::ACEXML_Svcconf_Handler ()
 {
 }
 
-ACEXML_Svcconf_Handler::~ACEXML_Svcconf_Handler ()
-{
-}
-
 void
 ACEXML_Svcconf_Handler::characters (ACEXML_Char const *,
                                     int,

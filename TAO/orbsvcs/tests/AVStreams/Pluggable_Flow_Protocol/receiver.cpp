@@ -85,10 +85,6 @@ Receiver::Receiver ()
 {
 }
 
-Receiver::~Receiver ()
-{
-}
-
 int
 Receiver::init (int,
                 ACE_TCHAR *[])

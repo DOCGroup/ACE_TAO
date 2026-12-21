@@ -13,14 +13,6 @@
 
 #define MAX_HOP_COUNT 20
 
-MT_Object_i::MT_Object_i ()
-{
-}
-
-MT_Object_i::~MT_Object_i ()
-{
-}
-
 
 CORBA::Long
 MT_Object_i::yadda (CORBA::Long hop_count, MT_Object_ptr partner)

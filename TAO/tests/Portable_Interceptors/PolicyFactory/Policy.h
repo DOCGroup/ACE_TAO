@@ -43,7 +43,7 @@ protected:
    * Protected destructor to enforce proper memory management through
    * the reference counting mechanism.
    */
-  ~Policy () override;
+  ~Policy () override = default;
 
 private:
   /// Pseudo-reference to the ORB.

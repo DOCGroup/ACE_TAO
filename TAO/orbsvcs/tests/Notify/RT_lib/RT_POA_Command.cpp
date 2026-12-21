@@ -12,9 +12,7 @@ TAO_Notify_Tests_RT_POA_Command::TAO_Notify_Tests_RT_POA_Command ()
 {
 }
 
-TAO_Notify_Tests_RT_POA_Command::~TAO_Notify_Tests_RT_POA_Command ()
-{
-}
+TAO_Notify_Tests_RT_POA_Command::~TAO_Notify_Tests_RT_POA_Command () = default;
 
 char const*
 TAO_Notify_Tests_RT_POA_Command::get_name ()

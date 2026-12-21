@@ -145,10 +145,6 @@ MT_Object_Server::run ()
   return 0;
 }
 
-MT_Object_Server::~MT_Object_Server ()
-{
-}
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

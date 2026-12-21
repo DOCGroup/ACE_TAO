@@ -1,11 +1,6 @@
 #include "IORInterceptor.h"
 #include "testC.h"
 
-IORInterceptor::IORInterceptor ()
-  : success_ (false)
-{
-}
-
 IORInterceptor::~IORInterceptor ()
 {
   ACE_ASSERT (this->success_);

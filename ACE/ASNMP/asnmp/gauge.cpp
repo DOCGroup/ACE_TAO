@@ -37,9 +37,7 @@ Gauge32::Gauge32 (Gauge32 const &g)
      valid_flag = true;
 }
 
-Gauge32::~Gauge32()
-{
-}
+Gauge32::~Gauge32() = default;
 
 /// Syntax type.
 SmiUINT32 Gauge32::get_syntax()

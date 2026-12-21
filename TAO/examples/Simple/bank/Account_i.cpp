@@ -1,17 +1,9 @@
 #include "Account_i.h"
 
-Account_i::Account_i ()
-{
-}
-
 Account_i::Account_i (char const *name,
                       CORBA::Float balance)
   : balance_ (balance),
     name_ (CORBA::string_dup (name))
-{
-}
-
-Account_i::~Account_i ()
 {
 }
 

@@ -466,9 +466,7 @@ TAO_IFR_Server::init_multicast_server ()
   return 0;
 }
 
-TAO_IFR_Service_Utils::TAO_IFR_Service_Utils ()
-{
-}
+TAO_IFR_Service_Utils::TAO_IFR_Service_Utils () = default;
 
 TAO_IFR_Service_Utils::~TAO_IFR_Service_Utils () = default;
 

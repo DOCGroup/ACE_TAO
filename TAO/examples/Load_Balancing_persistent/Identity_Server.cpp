@@ -227,10 +227,6 @@ int
   return result;
 }
 
-Identity_Server::~Identity_Server ()
-{
-}
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

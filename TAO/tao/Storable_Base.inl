@@ -18,9 +18,7 @@ TAO::Storable_Base::Storable_Base (bool use_backup, bool retry_ebadf)
 }
 
 ACE_INLINE
-TAO::Storable_Base::~Storable_Base ()
-{
-}
+TAO::Storable_Base::~Storable_Base () = default;
 
 ACE_INLINE void
 TAO::Storable_Base::clear (TAO::Storable_Base::Storable_State state)

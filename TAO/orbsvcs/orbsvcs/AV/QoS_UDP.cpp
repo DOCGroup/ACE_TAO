@@ -543,10 +543,7 @@ TAO_AV_UDP_QoS_Flow_Handler::get_handle () const
 
 // TAO_AV_UDP_Transport
 
-TAO_AV_UDP_QoS_Transport::TAO_AV_UDP_QoS_Transport ()
-  :handler_ (0)
-{
-}
+TAO_AV_UDP_QoS_Transport::TAO_AV_UDP_QoS_Transport () = default;
 
 TAO_AV_UDP_QoS_Transport::TAO_AV_UDP_QoS_Transport (TAO_AV_UDP_QoS_Flow_Handler *handler)
   :handler_ (handler),
@@ -1056,9 +1053,7 @@ TAO_AV_UDP_QoS_Acceptor::close ()
 
 // TAO_AV_UDP_Connector
 //------------------------------------------------------------
-TAO_AV_UDP_QoS_Connector::TAO_AV_UDP_QoS_Connector ()
-{
-}
+TAO_AV_UDP_QoS_Connector::TAO_AV_UDP_QoS_Connector () = default;
 
 TAO_AV_UDP_QoS_Connector::~TAO_AV_UDP_QoS_Connector () = default;
 
