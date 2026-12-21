@@ -517,7 +517,6 @@ ACE_Map_Iterator<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Iterator (ACE_Map_Manager<EX
       this->next_ = this->map_man_->occupied_list_.next ();
 
 #endif /* ACE_HAS_LAZY_MAP_MANAGER */
-
     }
 }
 
@@ -597,7 +596,6 @@ ACE_Map_Const_Iterator<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Const_Iterator (ACE_Ma
       this->next_ = this->map_man_->occupied_list_.next ();
 
 #endif /* ACE_HAS_LAZY_MAP_MANAGER */
-
     }
 }
 
@@ -677,7 +675,6 @@ ACE_Map_Reverse_Iterator<EXT_ID, INT_ID, ACE_LOCK>::ACE_Map_Reverse_Iterator (AC
       this->next_ = this->map_man_->occupied_list_.prev ();
 
 #endif /* ACE_HAS_LAZY_MAP_MANAGER */
-
 }
 }
 

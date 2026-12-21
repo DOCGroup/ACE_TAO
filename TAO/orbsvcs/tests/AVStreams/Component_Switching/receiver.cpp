@@ -249,7 +249,6 @@ Receiver::shut_down ()
     {
       ex._tao_print_exception ("Receiver::shut_down");
     }
-
 }
 
 int

@@ -227,7 +227,6 @@ namespace {
     ACE_TString const escaped_name = ACEXML_escape_string (ACE_TEXT_CHAR_TO_TCHAR (name.c_str ()));
     ACE_OS::fprintf (list, " name=\"%s\" />\n", ACE_TEXT_ALWAYS_CHAR (escaped_name.c_str ()));
   }
-
 } // End anonymous namespace
 
 Shared_Backing_Store::Shared_Backing_Store(const Options& opts,
@@ -1031,7 +1030,6 @@ Shared_Backing_Store::load_server (Server_Info *info,
                                          si->server.in (),
                                          si->pid);
     }
-
 }
 
 void

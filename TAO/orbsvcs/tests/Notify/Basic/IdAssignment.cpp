@@ -426,7 +426,6 @@ IdAssignment::run_test()
         {
           this->destroy_ec (ec_id[ec_count]);
         }
-
     } // for
 
   // Repeat, but this time destroy the admins explicity.
@@ -476,7 +475,6 @@ IdAssignment::run_test()
               this->destroy_supplier_admin (ec_id[ec_count],
                                             supplier_admin_id[supp_count]);
             }
-
         }
 
       // Destroy the ec,
@@ -484,9 +482,7 @@ IdAssignment::run_test()
         {
           this->destroy_ec (ec_id[ec_count]);
         }
-
     } // for
-
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

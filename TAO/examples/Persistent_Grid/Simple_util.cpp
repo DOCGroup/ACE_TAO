@@ -131,7 +131,6 @@ Server<Servant>::init (char const *servant_name,
                            str.in ());
           this->ior_output_file_.reset ();
         }
-
     }
   catch (CORBA::Exception const& ex)
     {

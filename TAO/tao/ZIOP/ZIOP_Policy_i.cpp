@@ -324,7 +324,6 @@ CompressionMinRatioPolicy::_tao_cached_type () const
 {
   return TAO_CACHED_MIN_COMPRESSION_RATIO_POLICY;
 }
-
 }
 TAO_END_VERSIONED_NAMESPACE_DECL
 

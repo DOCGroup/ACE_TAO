@@ -1156,7 +1156,6 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
       }
       break;
     } // end switch
-
 }
 
 // build the authentication

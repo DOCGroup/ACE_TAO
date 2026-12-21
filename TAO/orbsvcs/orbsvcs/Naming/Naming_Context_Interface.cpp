@@ -103,7 +103,6 @@ to_string_helper_length (CORBA::ULong &len, char const *&src)
         }
     }
   ++len; // '.' seperator or '/' seperator
-
 }
 
 void
@@ -120,7 +119,6 @@ to_string_helper_assign (char *&k, char const *&src)
       *k = *src;
       ++k;
     }
-
 }
 
 char *
@@ -195,7 +193,6 @@ TAO_Naming_Context::to_string (CosNaming::Name const &n)
           *k = '/';
           ++k;
         }
-
     }
   // Terminate
   *k = '\0';

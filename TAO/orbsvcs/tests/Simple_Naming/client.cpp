@@ -687,7 +687,6 @@ Exceptions_Test::already_bound_test (TAO_Naming_Client &root_context)
       ACE_DEBUG ((LM_DEBUG, "Already bound (case 1) test failed\n"));
       throw;
     }
-
 }
 
 void
@@ -797,7 +796,6 @@ Exceptions_Test::not_found_test2 (TAO_Naming_Client &root_context)
       ACE_DEBUG ((LM_DEBUG, "Unbind test failed\n"));
       throw;
     }
-
 }
 
 void

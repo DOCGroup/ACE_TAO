@@ -281,7 +281,6 @@ namespace TAO
     this->transport_.set (tmp);
     return 1;
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

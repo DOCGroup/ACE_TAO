@@ -32,7 +32,6 @@ TAO_Target_Specification::target_specifier (IOP::IOR &ior,
   this->specifier_ = TAO_Target_Specification::Reference_Addr;
   this->u_.ior_ = std::addressof (ior);
   this->profile_index_ = prof_index;
-
 }
 
 ACE_INLINE TAO::ObjectKey const *

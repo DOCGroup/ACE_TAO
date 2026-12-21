@@ -59,7 +59,6 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
               str.in ()));
 
   return 0;
-
 }
 
 int

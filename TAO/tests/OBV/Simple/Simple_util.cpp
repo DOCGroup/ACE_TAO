@@ -100,7 +100,6 @@ Server<Servant>::init (char const *servant_name,
                            "%s",
                            str.in ());
         }
-
     }
   catch (CORBA::Exception const& ex)
     {

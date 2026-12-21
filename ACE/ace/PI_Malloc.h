@@ -79,7 +79,6 @@ public:
 
     /// Dump the state of the object.
     void dump () const;
-
   };
 
   /**
@@ -133,7 +132,6 @@ public:
 
     /// Dump the state of the object.
     void dump () const;
-
   };
 
   /// Print out a bunch of size info for debugging.

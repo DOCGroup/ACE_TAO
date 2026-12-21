@@ -366,7 +366,6 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
                       ACE_TEXT("ignoring option <%s>\n"),
                       argv[curarg]));
         }
-
     }
   return 0;
 }

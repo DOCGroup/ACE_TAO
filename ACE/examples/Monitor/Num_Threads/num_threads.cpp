@@ -62,7 +62,6 @@ public:
             thread_monitor->retrieve (data);
             MC_Test_Utilities::display_num_threads (data);
           }
-
       }
     return 0;
   }

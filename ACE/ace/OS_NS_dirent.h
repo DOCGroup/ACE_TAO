@@ -116,7 +116,6 @@ namespace ACE_OS {
   struct ACE_DIRENT *readdir_emulation (ACE_DIR *);
 #endif /* ACE_LACKS_READDIR */
   /// @}
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

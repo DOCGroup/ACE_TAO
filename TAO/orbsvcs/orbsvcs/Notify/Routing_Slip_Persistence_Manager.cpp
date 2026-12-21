@@ -790,7 +790,6 @@ Routing_Slip_Persistence_Manager::remove_from_dllist()
   this->prev_manager_ = this;
   this->next_manager_ = this;
 }
-
 } /* namespace TAO_Notify */
 
 TAO_END_VERSIONED_NAMESPACE_DECL

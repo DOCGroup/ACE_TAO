@@ -153,7 +153,6 @@ Server (void *arg)
                     ACE_TEXT (".send_n succeeded after abort()\n")));
         //FUZZ: enable check_for_lack_ACE_OS
       }
-
   }
 
   //

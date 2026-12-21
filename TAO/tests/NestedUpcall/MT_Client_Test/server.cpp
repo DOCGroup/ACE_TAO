@@ -51,7 +51,6 @@ private:
   CORBA::ORB_var orb_;
 
   ACE_Sig_Handler shutdown_;
-
 };
 
 int

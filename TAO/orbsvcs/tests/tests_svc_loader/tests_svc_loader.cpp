@@ -54,7 +54,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("The object exists!!!\n")));
         }
-
     }
   catch (CORBA::SystemException const &)
     {

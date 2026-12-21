@@ -79,7 +79,6 @@ ClientRequestInterceptor::send_request (PortableInterceptor::ClientRequestInfo_p
 
           throw CORBA::INTERNAL ();
         }
-
     }
   catch (PortableInterceptor::InvalidSlot const &ex)
     {

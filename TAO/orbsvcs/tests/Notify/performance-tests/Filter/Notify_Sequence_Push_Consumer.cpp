@@ -38,7 +38,6 @@ Notify_Sequence_Push_Consumer::_connect (
 
   proxy_->set_qos (properties);
   proxy_->connect_sequence_push_consumer (objref.in ());
-
 }
 
 void

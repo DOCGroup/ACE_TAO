@@ -117,7 +117,6 @@ namespace ACE
       {
         this->rdbuf ()->set_interceptor (interceptor);
       }
-
   }
 }
 

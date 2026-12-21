@@ -175,7 +175,6 @@ ACE_Metrics_Cache (u_long table_size,
   // Ensure that the high res timer global scale factor
   // is set before any of its static methods are used
   ACE_High_Res_Timer::global_scale_factor ();
-
 }
 
 // Obtain an allocator pointer correctly thunked for the current

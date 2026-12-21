@@ -187,7 +187,6 @@ NS_group_svc::group_create (ACE_TCHAR const *group_name, ACE_TCHAR const *policy
             return -1;
           }
         }
-
     }
   catch (CORBA::Exception const &)
     {
@@ -678,7 +677,6 @@ NS_group_svc::member_list (ACE_TCHAR const *group_name)
                 }
             }
         }
-
     }
   catch (PortableGroup::ObjectGroupNotFound const &)
     {
@@ -817,7 +815,6 @@ NS_group_svc::member_show (ACE_TCHAR const *group_name, ACE_TCHAR const *locatio
         {
           ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("%C\n"), ior_string.in()));
         }
-
     }
   catch (PortableGroup::ObjectGroupNotFound const &)
     {

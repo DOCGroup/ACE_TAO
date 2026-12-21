@@ -44,7 +44,6 @@ public:
       ::Monitor::Subscriber_ptr sub) override;
 
   void unregister_constraints (::Monitor::ConstraintStructList const &constraint) override;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

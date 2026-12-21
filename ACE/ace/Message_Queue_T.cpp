@@ -2920,7 +2920,6 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_pending_queue (AC
                 {
                   break;  // do while
                 }
-
             }
           while (current_status == ACE_Dynamic_Message_Strategy::BEYOND_LATE);
 
@@ -2977,7 +2976,6 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_pending_queue (AC
                 {
                   break;  // do while
                 }
-
             }
           while (current_status == ACE_Dynamic_Message_Strategy::LATE);
 
@@ -3052,7 +3050,6 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_late_queue (ACE_T
                 {
                   break;  // do while
                 }
-
             }
           while (current_status == ACE_Dynamic_Message_Strategy::BEYOND_LATE);
 

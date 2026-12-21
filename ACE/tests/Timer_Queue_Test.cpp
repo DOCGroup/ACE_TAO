@@ -528,7 +528,6 @@ test_performance (ACE_Timer_Queue *tq,
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("time per call = %f usecs\n"),
               (et.user_time / ACE_timer_t (max_iterations)) * 1000000));
-
 }
 
 // This test function was contributed with Bugzilla #2447 to test validity

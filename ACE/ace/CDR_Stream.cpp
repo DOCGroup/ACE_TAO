@@ -1542,7 +1542,6 @@ ACE_InputCDR::read_wchar (ACE_CDR::WChar& x)
               x = static_cast<ACE_CDR::WChar> (ox);
               return true;
             }
-
         }
     }
   return (this->good_bit_ = false);

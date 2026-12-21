@@ -59,7 +59,6 @@ TAO_IIOP_Acceptor::~TAO_IIOP_Acceptor ()
           CORBA::string_free (this->hosts_[i]);
         }
     }
-
 }
 
 // TODO =

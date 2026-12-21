@@ -25,7 +25,6 @@ public:
 private:
   /// Singleton-only constructor.
   Malloc ();
-
 };
 
 #endif /* MY_MALLOC_H */

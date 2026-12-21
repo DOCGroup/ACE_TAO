@@ -39,9 +39,7 @@ namespace TAO
 
       return 0;
     }
-
   } /* namespace Transport */
-
 } /* namespace TAO */
 
 TAO_END_VERSIONED_NAMESPACE_DECL
@@ -61,7 +59,6 @@ namespace TAO
       ACE_STATIC_SVC_REGISTER (TAO_Transport_Current_Loader);
       return 0;
     }
-
   }
 }
 

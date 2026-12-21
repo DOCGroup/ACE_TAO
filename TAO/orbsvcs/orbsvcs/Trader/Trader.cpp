@@ -792,7 +792,6 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
 
               arg_shifter.consume_arg ();
             }
-
         }
       else if (ACE_OS::strcmp (current_arg, ACE_TEXT("-TSsupports_modifiable_properties")) == 0)
         {

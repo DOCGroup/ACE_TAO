@@ -668,7 +668,6 @@ TAO_FT_Naming_Server::fini ()
         this->orb_->unregister_initial_reference ("NameService");
         this->orb_->unregister_initial_reference ("NamingManager");
 #endif /* CORBA_E_MICRO */
-
     }
   catch (CORBA::Exception const &)
     {

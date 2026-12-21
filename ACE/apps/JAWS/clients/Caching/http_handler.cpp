@@ -131,7 +131,6 @@ HTTP_Handler::svc ()
                 std::strstr (buf, "\nContent-Length:");
             }
         }
-
     }
   while (!done);
 

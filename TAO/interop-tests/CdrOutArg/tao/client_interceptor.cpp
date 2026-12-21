@@ -85,7 +85,6 @@ Echo_Client_Request_Interceptor::send_request (
                     "ERROR: Expected request service context to be: %C.\n",
                     request_msg));
     }
-
 }
 
 void

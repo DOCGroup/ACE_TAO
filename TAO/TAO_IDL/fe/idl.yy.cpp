@@ -509,7 +509,6 @@ struct yy_buffer_state
      * just pointing yyin at a new input file.
      */
 #define YY_BUFFER_EOF_PENDING 2
-
     };
 #endif /* !YY_STRUCT_YY_BUFFER_STATE */
 
@@ -2871,7 +2870,6 @@ static int yy_get_next_buffer (void)
 
             YY_FATAL_ERROR(
 "input buffer overflow, can't enlarge buffer because scanner uses REJECT" );
-
             }
 
         if ( num_to_read > YY_READ_BUF_SIZE )

@@ -92,7 +92,6 @@ Server_Events::Server_Events (u_short port,
     ACE_ERROR ((LM_ERROR,
                 "%p\n",
                 "hostname"));
-
   }
   else if (this->mcast_dgram_.join (this->mcast_addr_) == -1)
   {

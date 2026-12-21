@@ -259,7 +259,6 @@ module AVStreams
       VDev get_related_vdev(in MMDevice adev,
                             out StreamEndPoint sep)
         raises (streamOpFailed);
-
     };
 
   /**
@@ -294,7 +293,6 @@ module AVStreams
         // streamOpFailed);
         raises (PropertyException,
                 streamOpFailed);
-
   };
 
   /**
@@ -417,7 +415,6 @@ module AVStreams
                             inout flowSpec the_spec)
         raises (streamOpFailed, noSuchFlow,
                 QoSRequestFailed, FPError);
-
     };
 
   /**
@@ -468,7 +465,6 @@ module AVStreams
                           in flowSpec the_spec)
         raises (noSuchFlow,
                 QoSRequestFailed);
-
     };
 
   /**

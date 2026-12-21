@@ -320,7 +320,6 @@ test_mutex_threads (RTCORBA::RTORB_ptr rt_orb)
 
       // Wait for the threads to exit.
       ACE_Thread_Manager::instance ()->wait ();
-
     }
   catch (CORBA::Exception const &ex)
     {
@@ -442,7 +441,6 @@ test_mutex_try_lock (RTCORBA::RTORB_ptr rt_orb)
       ACE_Thread_Manager::instance ()->wait ();
 
       mutex->unlock ();
-
     }
   catch (CORBA::Exception const &ex)
     {

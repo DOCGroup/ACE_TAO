@@ -256,7 +256,6 @@ static void run_server (ACE_HANDLE handle)
 #else
   (*unmarshalledOctetServer) (args.release ());
 #endif /* ACE_HAS_THREADS */
-
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR **argv){
@@ -393,9 +392,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
         // Run the server.
         run_server (new_stream.get_handle ());
       }
-
     }
-
   }
   ACE_NOTREACHED (return 0;)
 }

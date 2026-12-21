@@ -400,7 +400,6 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
                       event->header_.len_));
           return -1;
         }
-
     }
 
   // At this point there is a complete, valid header in Event.  Now we

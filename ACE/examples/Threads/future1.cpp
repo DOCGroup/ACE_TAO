@@ -180,7 +180,6 @@ public:
   Method_Request_end &operator= (Method_Request_end const &) = delete;
   Method_Request_end &operator= (Method_Request_end &&) = delete;
   int call () override { return -1; }
-
 };
 
 Scheduler::Scheduler (std::string name,

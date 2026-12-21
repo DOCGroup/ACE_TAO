@@ -162,7 +162,6 @@ count_files ()
           ++i;
           ACE_OS::fclose (stream);
         }
-
     }
   while (error != 1);
 

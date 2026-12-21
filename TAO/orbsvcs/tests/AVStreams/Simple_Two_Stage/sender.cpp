@@ -469,7 +469,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // Start sending data.
           result = SENDER::instance ()->pace_data ();
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

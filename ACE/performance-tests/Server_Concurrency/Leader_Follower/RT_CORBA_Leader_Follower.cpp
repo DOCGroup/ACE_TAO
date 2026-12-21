@@ -236,7 +236,6 @@ Leader_Follower_Task::svc ()
               u_long const n = 11UL;
               ACE::is_prime (n, 2, n / 2);
             }
-
         }
     }
 
@@ -377,7 +376,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               return result;
             }
-
         }
     }
 

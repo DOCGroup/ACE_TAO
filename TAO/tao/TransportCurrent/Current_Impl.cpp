@@ -86,9 +86,7 @@ namespace TAO
       transport_stats ()->opened_since ().msec (msecs);
       return msecs;
     }
-
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

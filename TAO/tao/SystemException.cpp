@@ -545,7 +545,6 @@ CORBA::SystemException::_tao_get_omg_exception_description (
       "Unsupported RMI/IDL custom value type stream format.", // 7
       "Custom data not compatible with ValueHandler read operation.", // 8
       "Codeset service contexts with different values received on the same connection." // 9
-
     };
 
   static char const *BAD_TYPECODE_TABLE[] =

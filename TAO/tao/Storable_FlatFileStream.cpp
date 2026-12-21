@@ -115,7 +115,6 @@ namespace
       }
     return 0;
   }
-
 }
 
 TAO::Storable_FlatFileStream::Storable_FlatFileStream (std::string const &file,

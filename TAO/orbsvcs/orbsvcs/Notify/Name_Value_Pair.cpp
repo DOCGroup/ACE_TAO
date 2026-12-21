@@ -202,7 +202,6 @@ namespace TAO_Notify
     ACE_ASSERT (ndx < list_.size());
     return list_[ndx];
   }
-
 } // namespace TAO_Notify
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -193,7 +193,6 @@ Worker_Task::svc ()
                           "(%P|%t) saw flag after [%B] messages\n",
                           this->messages_processed_));
             }
-
         }
       // Release the message block
       ACE_Message_Block_Unique_Ptr input_owner {mb};

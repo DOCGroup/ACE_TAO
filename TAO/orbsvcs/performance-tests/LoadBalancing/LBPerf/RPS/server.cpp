@@ -171,7 +171,6 @@ join_object_group (CORBA::ORB_ptr orb, CosLoadBalancing::LoadManager_ptr lm, Por
                     CORBA::string_dup ("org.omg.CosLoadBalancing.Strategy.LeastLoaded.Dampening");
                   strategy_props[i].val <<= dampening;
                 }
-
             }
 
           props[0].val <<= strategy_info;

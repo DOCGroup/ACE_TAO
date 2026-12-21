@@ -18,7 +18,6 @@ Gadget_Part_Impl::Gadget_Part_Impl (Gadget_ptr owner, char const *name, int size
 Gadget_Part_Impl::~Gadget_Part_Impl ()
 {
   ACE_DEBUG ((LM_DEBUG, "Gadget_Part_Impl destructor\n"));
-
 }
 
 void Gadget_Part_Impl::print_info ()

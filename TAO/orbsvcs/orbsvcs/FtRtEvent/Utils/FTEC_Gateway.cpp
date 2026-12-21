@@ -423,7 +423,6 @@ void PushConsumerHandler::push ()
 void PushConsumerHandler::push_excep (::Messaging::ExceptionHolder *)
 {
 }
-
 }  // TAO_FTRTEC
 
 TAO_END_VERSIONED_NAMESPACE_DECL

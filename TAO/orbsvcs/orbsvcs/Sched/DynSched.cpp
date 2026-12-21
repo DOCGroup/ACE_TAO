@@ -418,7 +418,6 @@ void ACE_DynScheduler::export_to_file (RT_Info& info, FILE* file)
   (void) std::fprintf (file, "# end calls\n%d\n%d\n\n",
                           info.priority,
                           info.preemption_subpriority);
-
 }
 
 /// Provides the thread priority and queue type for the given priority level.

@@ -327,7 +327,6 @@ TAO_LB_LoadAverage::analyze_loads (
 
                 load_manager->enable_alert (loc);
               }
-
             }
         }
       catch (CosLoadBalancing::LocationNotFound const&)
@@ -336,7 +335,6 @@ TAO_LB_LoadAverage::analyze_loads (
           //
         }
     }
-
 }
 
 PortableServer::POA_ptr

@@ -153,7 +153,6 @@ Client::svc ()
       for (ACE_UINT32 i = 0; i < this->niterations_; ++i)
         {
           server_->sendCharSeq (charSeq);
-
         }
       timer.stop ();
 

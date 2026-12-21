@@ -67,7 +67,6 @@ namespace ACE
     private:
       /// Overridden reset, calls platform-specific reset.
       void clear_i () override;
-
     };
   }
 }

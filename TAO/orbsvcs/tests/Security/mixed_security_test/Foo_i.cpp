@@ -44,7 +44,6 @@ Foo_i::baz ()
       ACE_DEBUG ((LM_ERROR, "FOO (%P|%t) Caught exception, trying to obtain ClientCredentials"));
       ex._tao_print_exception ("Exception");
     }
-
 }
 
 void

@@ -576,7 +576,6 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
 
         // End artificial scope for auto_ptr like helpers calling:
         // this->reset_client_leader_thread ().
-
       } // End Scope #5: we are no longer a client-leader
       // We only get here if we were the client leader and either our
       // event completed or an event loop thread has become available to
@@ -613,7 +612,6 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
                             this->reverse_lock (), -1);
           ACE_OS::thr_yield ();
         }
-
     } // End Scope #2: we loop here if our event is incomplete
   // End artificial scope for auto_ptr like helpers calling:
   // this->reset_client_thread ()

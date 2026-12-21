@@ -124,7 +124,6 @@ namespace TAO
 
     return result._retn ();
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

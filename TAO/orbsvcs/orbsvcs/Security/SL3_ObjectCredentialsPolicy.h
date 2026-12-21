@@ -79,7 +79,6 @@ namespace TAO
       SecurityLevel3::OwnCredentialsList creds_list_;
     };
   } // End SL3 namespace
-
 }  // End TAO namespace
 
 TAO_END_VERSIONED_NAMESPACE_DECL

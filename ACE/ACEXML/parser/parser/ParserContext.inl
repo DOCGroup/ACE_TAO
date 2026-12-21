@@ -4,7 +4,6 @@ ACEXML_Parser_Context::ACEXML_Parser_Context (ACEXML_InputSource* instream,
   : instream_ (instream),
     locator_ (locator)
 {
-
 }
 
 ACEXML_INLINE bool

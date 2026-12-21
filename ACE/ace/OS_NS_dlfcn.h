@@ -44,7 +44,6 @@ namespace ACE_OS {
   void *dlsym (ACE_SHLIB_HANDLE handle,
                ACE_TCHAR const *symbol);
   /// @}
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

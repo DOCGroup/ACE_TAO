@@ -268,7 +268,6 @@ raise (const int signum)
   return ::raise (signum);
 #endif /* ACE_LACKS_RAISE */
 }
-
 }  /* end namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

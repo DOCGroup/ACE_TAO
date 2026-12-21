@@ -511,6 +511,5 @@ Gen_Perf::~Gen_Perf ()
       ACE_DEBUG ((LM_DEBUG,
                   "end table dumping\n"));
     }
-
 }
 

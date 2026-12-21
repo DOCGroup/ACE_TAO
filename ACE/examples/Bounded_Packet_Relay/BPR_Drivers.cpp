@@ -195,7 +195,6 @@ Bounded_Packet_Relay::~Bounded_Packet_Relay ()
       }
       ACE_Message_Block_Unique_Ptr message {msg};
     }
-
 }
 
 // Requests output be sent to output device.

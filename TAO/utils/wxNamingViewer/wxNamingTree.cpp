@@ -105,7 +105,6 @@ void WxNamingTree::copySelectedToClipboard()
       wxTheClipboard->SetData( new wxTextDataObject( ior));
       wxTheClipboard->Close();
     }
-
   } catch( CORBA::Exception& ex) {
     wxMessageBox( ex._rep_id(), "CORBA::Exception");
   }
@@ -159,9 +158,7 @@ void WxNamingTree::listBindingList(
         case CosNaming::nobject:
           break;
       }
-
     }
-
   } catch( CORBA::Exception& ex) {
     wxMessageBox( ex._rep_id(), "CORBA::Exception");
   }
@@ -196,15 +193,12 @@ void WxNamingTree::listContext( wxTreeItemId& item)
           bi->next_n( listQuantum, bl);
           listBindingList( item, context.in(), bl);
         }
-
       }
       bi->destroy();
     }
-
   } catch( CORBA::Exception& ex) {
     wxMessageBox( ex._rep_id(), "CORBA::Exception");
   }
-
 }
 
 void WxNamingTree::onContextPopupBindContext( wxCommandEvent& event)

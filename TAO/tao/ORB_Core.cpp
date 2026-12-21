@@ -2589,7 +2589,6 @@ TAO_ORB_Core::destroy_interceptors ()
 
           this->ior_interceptor_adapter_ = nullptr;
         }
-
     }
   catch (...)
     {

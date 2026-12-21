@@ -284,7 +284,6 @@ SelfClient::svc ()
                                   ACE_TEXT ("(%P|%t) Found it\n")));
                     }
                 }
-
             }
           catch (CORBA::Exception const &ex)
             {

@@ -51,7 +51,6 @@ void Messenger_i::send_message (CORBA::OctetSeq const& user_name)
         {
           std::cerr << "Could not extract UID from any." << std::endl;
         }
-
     }
   catch(...)
     {

@@ -321,7 +321,6 @@ void TAO_FTEC_Group_Manager::connection_closed()
   }
   catch (CORBA::Exception const&){
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

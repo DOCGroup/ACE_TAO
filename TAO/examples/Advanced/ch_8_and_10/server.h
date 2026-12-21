@@ -70,7 +70,6 @@ private:
     // Helper functions
     CCS::TempType get_nominal_temp();
     CCS::TempType set_nominal_temp(CCS::TempType new_temp);
-
 };
 
 class Controller_impl : public virtual POA_CCS::Controller {

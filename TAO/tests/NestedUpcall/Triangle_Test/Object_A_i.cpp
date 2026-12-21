@@ -24,7 +24,6 @@ Object_A_i::foo (Initiator_ptr theInitiator_ptr)
     {
       ex._tao_print_exception ("calling the initiator");
     }
-
 }
 
 void

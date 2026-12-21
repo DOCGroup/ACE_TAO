@@ -31,7 +31,6 @@ JAWS_Task_Timer::schedule_timer ( long *timer_id
       {
         completer->timer_complete (timer_result, act);
       }
-
     }
   else
   {
@@ -56,7 +55,6 @@ JAWS_Task_Timer::schedule_absolute_timer ( long *timer_id
       {
         completer->timer_complete (timer_result, act);
       }
-
     }
   else
   {
@@ -83,7 +81,6 @@ JAWS_Task_Timer::schedule_interval_timer ( long *timer_id
       {
         completer->timer_complete (timer_result, act);
       }
-
     }
   else
   {

@@ -88,7 +88,6 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
                          ACE_TEXT ("defaults!\n")));
         }
       this->set_dtp_config (config_entry);
-
     }
   return (this->dtp_task_.open () == 0);
 }

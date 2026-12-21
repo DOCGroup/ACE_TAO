@@ -106,7 +106,6 @@ test ()
 
   result = reactor.run_reactor_event_loop (timeout);
   ACE_TEST_ASSERT (result != -1);
-
 }
 
 int

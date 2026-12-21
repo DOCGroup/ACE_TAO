@@ -775,7 +775,6 @@ Client::cube_octet ()
                              ret_octet),
                             -1);
         }
-
     }
   catch (const CORBA::Exception& ex)
     {
@@ -1089,7 +1088,6 @@ Client::do_test ()
                 }
               }
           }
-
     } /* end of for () */
   ACE_DEBUG ((LM_DEBUG, "(%t; %D) do_test executed %u iterations\n", i));
 

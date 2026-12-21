@@ -74,7 +74,6 @@ Hash_Table::~Hash_Table ()
       ACE_DEBUG ((LM_DEBUG,
                   "end dumping hash table\n\n"));
     }
-
 }
 
 // If the ITEM is already in the hash table return the item found in

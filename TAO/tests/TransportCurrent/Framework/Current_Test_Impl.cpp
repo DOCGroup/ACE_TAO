@@ -124,7 +124,6 @@ Current_Test_Impl::invoked_during_upcall ()
                 ACE_TEXT ("(%P|%t) server - Test method invoked ")
                 ACE_TEXT ("by the server during upcall.\n")));
   }
-
 }
 
 void

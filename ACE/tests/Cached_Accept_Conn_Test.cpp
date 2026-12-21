@@ -354,7 +354,6 @@ test_connection_management (CACHING_STRATEGY &caching_strategy)
                           ACE_TEXT ("get_local_addr")));
               break;
             }
-
         }
 
       if (debug)

@@ -747,7 +747,6 @@ Test_DynAny::run_test ()
         {
           ++this->error_count_;
         }
-
     }
   catch (CORBA::Exception const & ex)
     {

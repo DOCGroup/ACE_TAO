@@ -144,7 +144,6 @@ TAO_LB_CPU_Utilization_Monitor::loads ()
   throw CORBA::NO_IMPLEMENT ();
 
 #endif  /* linux */
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -77,7 +77,6 @@ TAO_Continuous_Priority_Mapping::to_native (RTCORBA::Priority corba_priority,
   return true;
 
 #endif /* ACE_WIN32 */
-
 }
 
 CORBA::Boolean
@@ -139,7 +138,6 @@ TAO_Continuous_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priori
   return true;
 
 #endif /* ACE_WIN32 */
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

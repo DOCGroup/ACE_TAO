@@ -80,7 +80,6 @@ Identity_Server::init (int argc,
         {
           policies[i]->destroy ();
         }
-
     }
   catch (CORBA::Exception const & ex)
     {

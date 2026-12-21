@@ -76,7 +76,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         policy_manager->set_policy_overrides (policies,
                                               CORBA::ADD_OVERRIDE);
-
       }
 
       bool shutdown_server {};

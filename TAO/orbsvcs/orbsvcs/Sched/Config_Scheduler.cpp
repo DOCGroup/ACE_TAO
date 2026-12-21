@@ -197,7 +197,6 @@ void ACE_Config_Scheduler::add_dependency (RtecScheduler::handle_t handle,
 #else
         BaseSchedImplType::add_dependency (rt_info, dep);
 #endif /* defined (TAO_USES_STRATEGY_SCHEDULER) */
-
       }
       break;
     case BaseSchedImplType::FAILED:

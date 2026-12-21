@@ -24,7 +24,6 @@ public:
   Messenger_i (Messenger_i &&) = delete;
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
-
 };
 
 #endif /* MESSENGERI_H_  */

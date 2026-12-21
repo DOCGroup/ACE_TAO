@@ -214,7 +214,6 @@ private:
 
           stream.close ();
         }
-
   }
 
   void shut_down ()

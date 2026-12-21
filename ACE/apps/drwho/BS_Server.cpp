@@ -38,7 +38,6 @@ BS_Server::BS_Server (char const *packet)
         {
         }
     }
-
 }
 
 // Insert the HOST_NAME into the appropriate DRWHO_LIST slot if the

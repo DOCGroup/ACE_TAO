@@ -442,7 +442,6 @@ TAO_UIOP_Profile::decode_endpoints ()
                               ACE_TEXT ("TAO (%P|%t) UIOP_Profile::decode_endpoints - ")
                               ACE_TEXT ("ACE_UNIX_Addr::set() failed\n")));
                 }
-
             }
           endpoint->priority (endpoints[i].priority);
         }

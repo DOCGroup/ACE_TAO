@@ -298,6 +298,5 @@ namespace TAO
                                                     effective_target,
                                                     strat);
   }
-
 } // End namespace TAO
 TAO_END_VERSIONED_NAMESPACE_DECL

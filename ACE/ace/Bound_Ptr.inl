@@ -68,7 +68,6 @@ ACE_Bound_Ptr_Counter<ACE_LOCK>::detach_strong (ACE_Bound_Ptr_Counter<ACE_LOCK>*
         // free.
         counter_del = counter;
       }
-
   }  // Release the lock
 
   delete counter_del;
@@ -113,7 +112,6 @@ ACE_Bound_Ptr_Counter<ACE_LOCK>::detach_weak (ACE_Bound_Ptr_Counter<ACE_LOCK>* c
         // free.
         counter_del = counter;
       }
-
   }  // Release the lock
 
   delete counter_del;

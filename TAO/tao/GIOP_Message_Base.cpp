@@ -1099,7 +1099,6 @@ TAO_GIOP_Message_Base::process_request (
                     "TAO_GIOP_Message_Base::process_request[1]");
                 }
             }
-
         }
       else if (TAO_debug_level > 0)
         {

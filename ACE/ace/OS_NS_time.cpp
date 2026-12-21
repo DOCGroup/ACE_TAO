@@ -322,7 +322,6 @@ ACE_OS::strptime_emulation (char const *buf, char const *format, struct tm *tm)
             default:                        /* unrecognised */
               return const_cast<char*> (buf + bi);
             } /* switch (format[fi]) */
-
         }
       else
         { /* if (percent) */

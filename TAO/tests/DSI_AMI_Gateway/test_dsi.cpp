@@ -60,7 +60,6 @@ DSI_Simple_Server::_dispatch (TAO_ServerRequest &request, TAO::Portable_Server::
           request.tao_send_reply_exception (ex);
         }
     }
-
 }
 
 void

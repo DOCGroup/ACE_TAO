@@ -80,7 +80,6 @@ ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMP
           // not complete.
           bind_result = -1;
         }
-
     }
 
   return bind_result;
@@ -115,7 +114,6 @@ ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMP
           // not complete.
           rebind_result = -1;
         }
-
     }
 
   return rebind_result;
@@ -159,7 +157,6 @@ ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMP
         {
           old_value = old_cache_value.first ();
         }
-
     }
 
   return rebind_result;
@@ -205,7 +202,6 @@ ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMP
         {
           old_value = old_cache_value.first ();
         }
-
     }
 
   return rebind_result;
@@ -246,7 +242,6 @@ ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMP
               value = cache_value.first ();
             }
         }
-
     }
 
   return trybind_result;
@@ -288,7 +283,6 @@ ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMP
               value = cache_value.first;
             }
         }
-
     }
 
   return find_result;
@@ -326,7 +320,6 @@ ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMP
               find_result = -1;
             }
         }
-
     }
 
   return find_result;

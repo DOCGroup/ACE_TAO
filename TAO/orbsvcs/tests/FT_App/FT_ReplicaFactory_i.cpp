@@ -377,7 +377,6 @@ int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
           "ReplicaFactory: Exception resolving ReplicationManager. Factory will not be registered.\n");
       }
     }
-
   }
 
   if ( ! CORBA::is_nil (this->factory_registry_.in ()))

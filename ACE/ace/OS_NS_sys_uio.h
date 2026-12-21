@@ -53,7 +53,6 @@ namespace ACE_OS
                             const iovec *iov,
                             int iovcnt);
 #endif /* ACE_LACKS_WRITEV */
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

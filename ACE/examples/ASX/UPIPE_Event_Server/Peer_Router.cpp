@@ -173,7 +173,6 @@ Peer_Handler<ROUTER, KEY>::handle_input (ACE_HANDLE h)
 // so we deactivate our ACE_Message_Queue to awake our svc thread
 
   return 0;
-
 }
 
 template <class PH, class PK>

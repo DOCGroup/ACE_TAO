@@ -560,7 +560,6 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
               // factory, so we should release it
               persFactory.release ();
             }
-
       }
       else if (persistence_location != nullptr)
         //
@@ -818,7 +817,6 @@ TAO_Naming_Server::fini ()
         {
           ior_table->unbind ("NameService");
         }
-
     }
   catch (CORBA::Exception const &)
     {
@@ -831,7 +829,6 @@ TAO_Naming_Server::fini ()
       CORBA::Object_var svc =
         this->orb_->unregister_initial_reference ("NameService");
 #endif /* CORBA_E_MICRO */
-
     }
   catch (CORBA::Exception const &)
     {

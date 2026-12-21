@@ -38,7 +38,6 @@ Grid_i::Grid_i (CORBA::Short x,
           mem_pool->bind ("Array", array_);
         }
     }
-
 }
 
 //  Set a value in the grid.

@@ -90,7 +90,6 @@ private:
   ACE_hthread_t thread_id_ {};
   ACE_Semaphore initialized_;  // Blocks until thread_id_ is assigned.
   ACE_Semaphore blocked_semaphore_;
-
 };
 
 inline
@@ -173,7 +172,6 @@ private:
   ACE_High_Res_Timer timer_;
 
   ACE_hrtime_t elapsed_time_ {};
-
 };
 
 Suspend_Resume_Test::Suspend_Resume_Test (ACE_UINT32 const iterations) :
@@ -276,7 +274,6 @@ private:
   ACE_Semaphore initialized_;  // Block until thread_id_ is assigned.
   std::atomic<bool> terminate_ {};
   ACE_UINT32 iterations_ {};
-
 };
 
 inline
@@ -376,7 +373,6 @@ private:
   ACE_High_Res_Timer timer_;
 
   ACE_hrtime_t elapsed_time_ {};
-
 };
 
 Ping_Suspend_Resume_Test::Ping_Suspend_Resume_Test (
@@ -645,7 +641,6 @@ private:
   ACE_High_Res_Timer timer_;
 
   ACE_hrtime_t elapsed_time_ {};
-
 };
 
 Mutex_Acquire_Release_Test::Mutex_Acquire_Release_Test (
@@ -739,7 +734,6 @@ private:
 
   /// Running total context switch time, nsec.
   ACE_hrtime_t total_time_ {};
-
 };
 
 High_Priority_Synchronized_Task::High_Priority_Synchronized_Task (
@@ -897,7 +891,6 @@ private:
   ACE_hrtime_t elapsed_time_ {};
 
   ACE_UINT32 mutex_acquire_release_time_ {};
-
 };
 
 Synchronized_Suspend_Resume_Test::Synchronized_Suspend_Resume_Test (

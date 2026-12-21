@@ -145,7 +145,6 @@ namespace TAO
                 // in case they can fix things. Time to bail....
                 throw CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
               }
-
           }
 
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon,
@@ -849,7 +848,6 @@ namespace TAO
                 // in case they can fix things. Time to bail....
                 throw CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
               }
-
           }
         else
           {
@@ -911,7 +909,6 @@ namespace TAO
                             }
                         }
                     }
-
                 }
               else
                 {

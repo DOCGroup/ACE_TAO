@@ -455,7 +455,6 @@ Connection_Manager::unbind_sender (ACE_CString const &sender_name,
                       "Sender object not found\n"));
           // Do not have to unbind.
         }
-
     }
   catch (CosNaming::NamingContext::NotFound const &)
     {
@@ -463,7 +462,6 @@ Connection_Manager::unbind_sender (ACE_CString const &sender_name,
                   "Sender Context Not Found\n"));
       // Do not have to unbind.
     }
-
 }
 
 void
@@ -541,7 +539,6 @@ Connection_Manager::unbind_receiver (ACE_CString const &sender_name,
                       "Receiver Not found\n"));
           // Do not have to unbind.
         }
-
     }
   catch (CosNaming::NamingContext::NotFound const &)
     {
@@ -549,7 +546,6 @@ Connection_Manager::unbind_receiver (ACE_CString const &sender_name,
                   "Sender Context Not Found\n"));
       // Do not have to unbind.
     }
-
 }
 
 Connection_Manager::Receivers &

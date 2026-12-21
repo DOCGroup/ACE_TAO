@@ -46,7 +46,6 @@ public:
             cpu_monitor->retrieve (data);
             MC_Test_Utilities::display_cpu_load (data);
           }
-
       }
     return 0;
   }

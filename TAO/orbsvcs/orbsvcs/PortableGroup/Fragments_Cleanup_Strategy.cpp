@@ -30,7 +30,6 @@ namespace
         return left->int_id_->started () < right->int_id_->started ();
       });
   }
-
 }
 
 namespace TAO_PG
@@ -209,7 +208,6 @@ namespace TAO_PG
         packets.unbind (sorted_set[i]);
       }
   }
-
 } // namespace TAO_PG
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -270,7 +270,6 @@ init (int config_count,
 
           ++this->dependency_count_;
         }
-
     }
 
     // Set stability flags after the operations are loaded, as the passed flags
@@ -1193,7 +1192,6 @@ recompute_scheduling (CORBA::Long /* minimum_priority */,
                                                     this->rt_info_count_,
                                                     "8_propagate_characteristics_i.txt");
 #endif
-
     }
 
   if (this->stability_flags_ & SCHED_PRIORITY_NOT_STABLE)
@@ -1208,7 +1206,6 @@ recompute_scheduling (CORBA::Long /* minimum_priority */,
                                                     this->rt_info_count_,
                                                     "9_assign_priorities_i.txt");
 #endif
-
     }
 
   // @@ TODO: record any scheduling anomalies in a set within the scheduler,

@@ -271,7 +271,6 @@ namespace ACE
       {
         return *this->sock_stream_;
       }
-
   }
 }
 

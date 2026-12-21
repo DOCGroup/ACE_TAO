@@ -189,7 +189,6 @@ namespace ACE
                     status = -1;
                   }
               }
-
           } while (status == 1 && !SSL_is_init_finished (ssl));
 
         if (reset_blocking_mode)
@@ -227,7 +226,6 @@ namespace ACE
 
         return result;
       }
-
   }
 }
 

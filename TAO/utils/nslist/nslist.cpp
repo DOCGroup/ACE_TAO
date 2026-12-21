@@ -97,7 +97,6 @@ namespace
     CosNaming::NamingContext_ptr const
       pnc; // This level's Naming Context
     NestedNamingContexts const *const pNext; // Next highest level
-
   };
   NestedNamingContexts const *NestedNamingContexts::pBottom {};
 

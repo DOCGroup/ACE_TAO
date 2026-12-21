@@ -589,7 +589,6 @@ namespace ACE
       {
         return this->sync_opt_[ACE_Synch_Options::USE_REACTOR];
       }
-
   }
 }
 

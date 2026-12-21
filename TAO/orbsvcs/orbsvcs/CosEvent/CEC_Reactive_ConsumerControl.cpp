@@ -182,7 +182,6 @@ TAO_CEC_Reactive_ConsumerControl::successful_transmission (PortableServer::Serva
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
     }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
 }
 
 void

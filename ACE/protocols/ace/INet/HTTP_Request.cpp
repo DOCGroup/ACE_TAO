@@ -190,7 +190,6 @@ namespace ACE
         this->set_version(version);
         return true;
       }
-
   }
 }
 

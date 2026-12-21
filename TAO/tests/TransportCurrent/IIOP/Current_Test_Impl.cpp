@@ -85,9 +85,7 @@ Current_Test_Impl::invoked_by_client ()
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) server - skipping collocated calls\n")));
         }
-
     }
-
 }
 
 void

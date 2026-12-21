@@ -16,7 +16,6 @@ DSRT_Dispatch_Item_var (DSRT_Dispatch_Item<DSRT_Scheduler_Traits> *p)
                         ACE_SYNCH_MUTEX> (p)
 {
 }
-
 }
 
 #endif /* DSRT_DISPATCH_ITEM_T_CPP */

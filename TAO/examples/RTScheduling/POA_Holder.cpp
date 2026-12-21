@@ -75,7 +75,6 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
           break;
         }
             } /* while -- lane values */
-
         } /* if -Lanes */
       else if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-ThreadPool")) == 0)
   {

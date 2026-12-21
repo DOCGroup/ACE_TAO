@@ -226,7 +226,6 @@ test_ami (CORBA::ORB_ptr orb,
         {
           orb->perform_work ();
         }
-
     }
 
   total_request_count =

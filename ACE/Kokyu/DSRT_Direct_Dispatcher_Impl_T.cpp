@@ -337,7 +337,6 @@ shutdown_i ()
   }
   return this->wait ();
 }
-
 }
 
 #endif /* DSRT_DIRECT_DISPATCHER_IMPL_T_CPP */

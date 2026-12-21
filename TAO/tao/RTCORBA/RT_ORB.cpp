@@ -468,7 +468,6 @@ TAO_RT_ORB::modify_thread_scheduling_policy (CORBA::ORB_ptr orb)
   ACE_NOTSUP_RETURN (-1);
 
 #endif /* linux */
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

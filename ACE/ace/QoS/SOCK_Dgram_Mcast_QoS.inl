@@ -18,7 +18,6 @@ ACE_SOCK_Dgram_Mcast_QoS::send (iovec const buffers[],
                                addr,
                                overlapped,
                                func);
-
 }
 
 ACE_INLINE ssize_t

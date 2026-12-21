@@ -5,5 +5,4 @@ Shutdown_Task_Command::Shutdown_Task_Command (ACE_Allocator *mb_allocator)
    : Dispatch_Command (false, mb_allocator)
 {
 }
-
 }

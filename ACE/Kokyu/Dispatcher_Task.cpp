@@ -217,6 +217,5 @@ void Dispatch_Queue_Item::init_i (QoSDescriptor const &qos_info)
   this->msg_execution_time (qos_info.execution_time_);
   this->msg_deadline_time (qos_info.deadline_);
 }
-
 }
 

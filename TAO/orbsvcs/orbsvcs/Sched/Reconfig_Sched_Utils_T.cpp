@@ -135,7 +135,6 @@ visit (TAO_Reconfig_Scheduler_Entry &rse)
                   this->visit (*next_rse);
                 }
             }
-
         }
 
       // Call postfix action method, which performs any necessary

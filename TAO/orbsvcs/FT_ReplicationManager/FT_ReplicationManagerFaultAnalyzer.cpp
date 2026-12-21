@@ -623,7 +623,6 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::single_replica_failure (
         ));
       }
     }
-
   }
 
   // If the ReplicationStyle is COLD_PASSIVE, WARM_PASSIVE, or
@@ -870,7 +869,6 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::add_members (
         // if (num_members++ >= fault_event_desc.minimum_number_members)
             // break;
       }
-
     }
   }
   catch (CORBA::Exception const &ex)

@@ -167,7 +167,6 @@ Thread_Pool::svc ()
               // Just forget the exception and continue
             }
         }
-
     }
 
   if (--this->nt_ == 0)

@@ -51,6 +51,5 @@ Incoming_Message_Stack::top (TAO_Queued_Data *&data) const
 
   return 0;
 }
-
 } /* namespace TAO */
 TAO_END_VERSIONED_NAMESPACE_DECL

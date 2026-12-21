@@ -443,5 +443,4 @@ Session::reconcile ()
       }
       entry->item()->reconcile_peers(this);
     }
-
 }

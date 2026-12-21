@@ -730,7 +730,6 @@ namespace
     pcfg->process_directive (ace_svc_desc_TAO_System_Time_Policy_Strategy);
     pcfg->process_directive (ace_svc_desc_TAO_HR_Time_Policy_Strategy);
 #endif
-
   } /* register_global_services_i */
 
   void

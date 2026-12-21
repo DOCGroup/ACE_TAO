@@ -20,7 +20,6 @@ ACE::HTBP::Environment::~Environment ()
     {
       delete this->config_;
     }
-
 }
 
 void

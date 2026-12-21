@@ -572,7 +572,6 @@ TAO_Log_i::get_availability_status_i ()
       && s)
     {
       this->avail_status_.off_duty = false; // "on duty"
-
     }
   else
   {

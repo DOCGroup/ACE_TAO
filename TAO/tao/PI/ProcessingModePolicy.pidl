@@ -34,7 +34,6 @@ module PortableInterceptor
    {
      readonly attribute ProcessingMode processing_mode;
    };
-
 };
 
 #endif /* _PROCESSING_MODE_POLICY_PIDL_ */

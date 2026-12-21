@@ -61,5 +61,4 @@ insertion_time () const
 {
   return this->insertion_time_;
 }
-
 }

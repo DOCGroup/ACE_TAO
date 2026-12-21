@@ -359,7 +359,6 @@ namespace ACE
           }
         this->cache_map_.unbind_all ();
       }
-
   }
 }
 

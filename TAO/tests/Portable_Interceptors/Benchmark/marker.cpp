@@ -18,7 +18,6 @@ Marker::accumulate_into (ACE_Throughput_Stats &throughput,
     default:
       break;
     }
-
 }
 
 void
@@ -62,5 +61,4 @@ Marker::sample (ACE_hrtime_t throughput_diff,
     default:
       break;
     }
-
 }

@@ -153,7 +153,6 @@ Random_File::sync () const
 {
   return ACE_OS::fsync (this->get_handle ()) == 0;
 }
-
 } /* namespace TAO_Notify */
 
 TAO_END_VERSIONED_NAMESPACE_DECL

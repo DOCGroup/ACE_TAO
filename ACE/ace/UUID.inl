@@ -168,7 +168,6 @@ namespace ACE_Utils
   {
     return !(*this == right);
   }
-
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

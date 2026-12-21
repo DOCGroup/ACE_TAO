@@ -354,7 +354,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
           return CosTypedEventChannelAdmin::TypedEventChannel::_duplicate (event_channel.in () );
         }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
     }
   catch (CORBA::Exception const &ex)
     {

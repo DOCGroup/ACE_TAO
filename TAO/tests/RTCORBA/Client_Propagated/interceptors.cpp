@@ -53,7 +53,6 @@ Client_Request_Interceptor::receive_reply (
                             "of an IOP::RTCorbaPriority context in the reply.\n"));
       throw;
     }
-
 }
 
 void

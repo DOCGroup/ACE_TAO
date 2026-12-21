@@ -148,7 +148,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
       orb->shutdown (true);
-
     }
   catch (CORBA::Exception const &ex)
     {

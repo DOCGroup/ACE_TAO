@@ -534,7 +534,6 @@ int Oid::right_comparison( const unsigned long n, Oid const &o) const
    }
 
    return 0;   // they are equal
-
 }
 
 /// Return whether this OID has valid storage.

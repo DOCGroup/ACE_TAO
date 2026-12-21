@@ -150,7 +150,6 @@ JAWS_HTTP_10_Write_Task::handle_put (JAWS_Data_Block *data, ACE_Time_Value *)
             return 1;
           }
         }
-
     }
 
   data->payload (nullptr);

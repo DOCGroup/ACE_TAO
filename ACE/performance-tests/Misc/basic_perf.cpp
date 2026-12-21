@@ -97,7 +97,6 @@ protected:
 private:
   ACE_High_Res_Timer &timer_;
   ACE_hrtime_t const empty_iteration_time_;
-
 };
 
 Basic_Test::Basic_Test (ACE_High_Res_Timer &timer,
@@ -456,7 +455,6 @@ Virtual_Member_Call_Test::run ()
     }
 
   this->stop_timing ();
-
 }
 
 ///////////////////////////////////////////////////////////////////////////////

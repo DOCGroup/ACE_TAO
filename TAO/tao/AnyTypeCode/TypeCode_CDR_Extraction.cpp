@@ -50,7 +50,6 @@ namespace TAO
       /// TypeCode
       CORBA::TypeCode_ptr type {};
     };
-
   }
 }
 

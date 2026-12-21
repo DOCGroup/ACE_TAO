@@ -48,5 +48,4 @@ create_dispatcher (Dispatcher_Attributes const &attrs)
     }
   return dispatcher.release ();
 }
-
 }

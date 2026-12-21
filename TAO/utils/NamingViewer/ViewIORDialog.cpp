@@ -121,7 +121,6 @@ void ViewIORDialog::DecodeIOR()
           m_Profiles.EnsureVisible(hItem);
           pIIOPEndpoint = (TAO_IIOP_Endpoint*)pIIOPEndpoint->next();
         }
-
       }
       break;
     default:

@@ -300,7 +300,6 @@ operator >>= (CORBA::Any_var const &lhs, CORBA::Any::to_object rhs)
 {
   return lhs.in () >>= rhs;
 }
-
 }
 
 // Inline operations for class CORBA::Any_out

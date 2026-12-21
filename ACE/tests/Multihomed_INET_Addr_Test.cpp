@@ -163,7 +163,6 @@ int run_main (int, ACE_TCHAR *[])
           status = 1;
         }
       }
-
     } else {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("Failed get_num_secondary_addresses check\n")
@@ -261,7 +260,6 @@ int run_main (int, ACE_TCHAR *[])
           status = 1;
         }
       }
-
     } else {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Failed second get_num_secondary_addresses check\n")
@@ -333,7 +331,6 @@ int run_main (int, ACE_TCHAR *[])
           status = 1;
         }
       }
-
     } else {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("Failed third get_num_secondary_addresses check\n")
@@ -403,7 +400,6 @@ int run_main (int, ACE_TCHAR *[])
           status = 1;
         }
       }
-
     } else {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Failed forth get_num_secondary_addresses check\n")
@@ -412,7 +408,6 @@ int run_main (int, ACE_TCHAR *[])
                   i));
       status = 1;
     }
-
   }
 
   ACE_END_TEST;

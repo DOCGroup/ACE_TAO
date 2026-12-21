@@ -26,5 +26,4 @@ namespace Test
   {
     oii->add_server_request_interceptor (this->interceptor_.in ());
   }
-
 }

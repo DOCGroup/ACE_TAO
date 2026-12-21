@@ -603,7 +603,6 @@ int __close (int handle)
 {
   return MQX_Filesystem::inst ().close (handle);
 }
-
 } // extern "C"
 
 #endif // ACE_MQX

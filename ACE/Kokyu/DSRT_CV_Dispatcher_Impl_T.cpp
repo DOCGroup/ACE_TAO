@@ -253,7 +253,6 @@ shutdown_i ()
   this->shutdown_flagged_ = true;
   return 0;
 }
-
 }
 
 #endif /* DSRT_CV_DISPATCHER_IMPL_T_CPP */

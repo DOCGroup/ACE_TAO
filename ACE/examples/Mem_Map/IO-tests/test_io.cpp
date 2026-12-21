@@ -167,7 +167,6 @@ run_tests (size_t iterations, FILE *input_fp, FILE *output_fp)
                   et.real_time,
                   et.user_time,
                   et.system_time));
-
     }
 
   ACE_DEBUG ((LM_DEBUG,

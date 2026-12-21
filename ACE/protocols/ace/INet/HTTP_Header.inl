@@ -53,7 +53,6 @@ namespace ACE
         return this->get (CONNECTION, val) &&
                   (val == CONNECTION_KEEP_ALIVE);
       }
-
   }
 }
 

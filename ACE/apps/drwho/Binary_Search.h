@@ -58,7 +58,6 @@ protected:
 
   std::unique_ptr<Protocol_Record[]> protocol_record_;
   std::unique_ptr<Protocol_Record *[]> sorted_record_;
-
 };
 
 #endif /* _BINARY_SEARCH_H */

@@ -248,7 +248,6 @@ Initiator_Server::~Initiator_Server ()
           ex._tao_print_exception ("Initiator_Server::~Initiator_Server");
         }
     }
-
 }
 
 int

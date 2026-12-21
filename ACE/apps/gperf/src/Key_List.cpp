@@ -176,7 +176,6 @@ output_return_type (char const *type, bool const is_const)
       ACE_OS::printf ("%s", type);
     }
 }
-
 } // unnamed namespace
 
 /// How wide the printed field width must be to contain the maximum
@@ -210,7 +209,6 @@ Key_List::~Key_List ()
       delete this->head;
       this->head = temp;
     }
-
 }
 
 /// Gathers the input stream into a buffer until one of two things occur:
@@ -1153,7 +1151,6 @@ Key_List::output_keyword_table ()
                       links->slot);
             putchar ('\n');
           }
-
     }
   ACE_OS::printf (option[TYPE] ? "%s%s}};\n\n" : "%s%s};\n\n",
                   indent,

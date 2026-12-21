@@ -41,7 +41,6 @@ private:
   ACE_Manual_Event &me_;
 
   CORBA::ORB_var sorb_;
-
 };
 
 #include /**/ "ace/post.h"

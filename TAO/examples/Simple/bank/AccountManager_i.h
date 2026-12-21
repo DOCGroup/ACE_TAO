@@ -83,7 +83,6 @@ private:
    * return a previously bound entry.
    */
   MAP_MANAGER_TYPE hash_map_;
-
 };
 
 #endif /* ACCOUNTMANAGER_I_H */

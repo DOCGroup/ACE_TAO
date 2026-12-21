@@ -127,7 +127,6 @@ TAO_EC_Kokyu_Filter_Builder::build (
 #ifdef EC_KOKYU_LOGGING
       ORBSVCS_DEBUG ((LM_DEBUG, "consumer rep created\n"));
 #endif
-
     }
 
   //We are passing the final consumer as the parent. The final

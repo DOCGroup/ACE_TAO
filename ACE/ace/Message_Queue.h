@@ -66,7 +66,6 @@ public:
 
     /// Message queue was pulsed; enqueue and dequeue may proceed normally.
     PULSED = 3
-
   };
 
   ACE_Message_Queue_Base ();

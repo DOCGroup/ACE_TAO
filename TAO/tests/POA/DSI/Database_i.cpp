@@ -241,7 +241,6 @@ DatabaseImpl::Agent::destroy_entry (char const *key,
                   key,
                   employee->name (),
                   employee->id ()));
-
     }
   else
     {

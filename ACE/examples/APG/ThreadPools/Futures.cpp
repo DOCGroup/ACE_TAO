@@ -304,7 +304,6 @@ Manager::shut_down ()
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) Worker shut down.\n")));
       std::unique_ptr<Worker> const worker_owner {worker};
-
     }
   while (iter.advance ());
 

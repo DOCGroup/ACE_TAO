@@ -228,7 +228,6 @@ public:
                     nullptr);
     return impl;
   }
-
 };
 
 // force export flag otherwise Windows will complain

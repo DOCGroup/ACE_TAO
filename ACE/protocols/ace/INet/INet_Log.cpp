@@ -73,7 +73,6 @@ namespace ACE
 
         return debug_level;
       }
-
   }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -385,7 +385,6 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG, "(%t|%T): receive_request interceptor done\n"));
 #endif
-
 }
 
 void

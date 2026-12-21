@@ -48,7 +48,6 @@ public:
             bytes_monitor->retrieve (data);
             MC_Test_Utilities::display_bytes_sent (data);
           }
-
       }
 
     return 0;

@@ -583,7 +583,6 @@ string_emulation_test ()
                                 ACE_TEXT_WIDE ("tokens") ) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strtok (nullptr, ACE_TEXT_WIDE (" ")) == nullptr);
 #  endif /* ACE_LACKS_WCSTOK */
-
   }
 #endif /* ACE_HAS_WCHAR */
 

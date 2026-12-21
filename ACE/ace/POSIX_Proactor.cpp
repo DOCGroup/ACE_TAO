@@ -1534,7 +1534,6 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
               }
           }
       }
-
   } // release mutex_
 
   if (num_total == 0)

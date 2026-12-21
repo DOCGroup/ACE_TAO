@@ -16,5 +16,4 @@ module TimeModule {
     /// the server to shut down immediately.
     oneway void Shutdown();
   };
-
 };

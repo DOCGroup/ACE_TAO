@@ -176,7 +176,6 @@ change_prio (int old_prio, int new_prio, int policy)
     }
   return 0;
 }
-
 }
 
 #endif /* DSRT_SCHED_QUEUE_T_CPP */

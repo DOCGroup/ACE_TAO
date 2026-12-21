@@ -56,7 +56,6 @@ TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const *profile, TAO_ORB_C
               this->open_i (profile,
                             orb_core,
                             factory);
-
             }
         }
     }

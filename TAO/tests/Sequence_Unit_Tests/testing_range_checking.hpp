@@ -63,7 +63,6 @@ struct range_checking<T,true>
   : public testing_range_checking<T>
 {
 };
-
 } // namespace details
 } // namespace TAO
 

@@ -63,7 +63,6 @@ public:
             mq_monitor->retrieve (data);
             MC_Test_Utilities::display_mq_size (data);
           }
-
       }
 
     return 0;

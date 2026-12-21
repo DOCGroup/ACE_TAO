@@ -262,7 +262,6 @@ void StubFaultConsumer::push_structured_event(CosNotification::StructuredEvent c
 
 //    int todo_finish_decode;
   }
-
 }
 
 void StubFaultConsumer::offer_change (

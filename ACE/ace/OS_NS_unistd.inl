@@ -1051,7 +1051,6 @@ ACE_OS::swab (void const *src,
 #else
   ::swab (src, dest, length);
 #endif /* ACE_LACKS_SWAB */
-
 }
 
 ACE_INLINE long

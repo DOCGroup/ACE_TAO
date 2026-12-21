@@ -31,7 +31,6 @@ Notify_Structured_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_
       proxysupplier.in ());
 
   proxy_->connect_structured_push_consumer (objref.in ());
-
 }
 
 void

@@ -442,7 +442,6 @@ Options_Manager::Options_Manager(int argc, ACE_TCHAR **argv, ACE_TCHAR const * c
     }
 
     __initialized = true;
-
   }
 }
 

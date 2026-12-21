@@ -34,9 +34,7 @@ namespace TAO
 
       return tmp;
     }
-
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

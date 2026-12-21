@@ -131,7 +131,6 @@ namespace TAO
       throw ::CORBA::NO_IMPLEMENT ();
 #endif
     }
-
   }
 }
 

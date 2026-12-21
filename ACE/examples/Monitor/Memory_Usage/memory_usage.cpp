@@ -47,7 +47,6 @@ public:
             memory_monitor->retrieve (data);
             MC_Test_Utilities::display_memory_usage (data);
           }
-
       }
     return 0;
   }

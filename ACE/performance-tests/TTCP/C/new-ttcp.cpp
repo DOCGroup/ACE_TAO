@@ -751,7 +751,6 @@ prep_timer ()
       perror ("Setting 'itimer' REAL failed");
       return;
     }
-
 }
 
 /*

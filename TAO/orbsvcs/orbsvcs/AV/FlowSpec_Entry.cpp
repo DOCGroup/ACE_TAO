@@ -623,7 +623,6 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
               address_str += address.c_str ();
             }
         }
-
     }
   else
     {
@@ -703,7 +702,6 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
                   peer_address_str += address.c_str ();
                 }
             }
-
     }
 
   if (this->control_address_ != nullptr)
@@ -895,7 +893,6 @@ TAO_Reverse_FlowSpec_Entry::entry_to_string ()
               address_str += address.c_str ();
             }
         }
-
     }
   else
     {

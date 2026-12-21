@@ -528,7 +528,6 @@ RTCP_SDES_Packet::RTCP_SDES_Packet(char* buffer, int *len):
     }
 
   *len-=(this->chd_.length_+1)*4;
-
 }
 
 RTCP_SDES_Packet::~RTCP_SDES_Packet() = default;
@@ -896,7 +895,6 @@ RTCP_SDES_Packet::dump ()
       }
       ip = ip->next_.get ();
     }
-
 }
 
 RTCP_SR_Packet::RTCP_SR_Packet(ACE_UINT32 ssrc,

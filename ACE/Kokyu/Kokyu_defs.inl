@@ -47,7 +47,6 @@ void Dispatch_Command::destroy ()
 
 ACE_INLINE
 ConfigInfo::ConfigInfo () = default;
-
 }
 
 //to satisfy ACE_Array<ConfigInfo>

@@ -303,7 +303,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // We should do a lot of cleanup (disconnect from the EC,
       // deactivate all the objects with the POA, etc.) but this is
       // just a simple demo so we are going to be lazy.
-
     }
   catch (CORBA::Exception const &ex)
     {

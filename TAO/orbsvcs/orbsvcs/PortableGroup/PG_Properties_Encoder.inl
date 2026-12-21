@@ -34,7 +34,6 @@ namespace TAO_PG
     }
     return *this;
   }
-
 } //namespace TAO_PG
 
 TAO_END_VERSIONED_NAMESPACE_DECL

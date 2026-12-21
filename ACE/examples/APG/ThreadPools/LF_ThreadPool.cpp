@@ -195,7 +195,6 @@ LF_ThreadPool::become_leader ()
               }
           }
       }
-
     }
 
   if (done ())

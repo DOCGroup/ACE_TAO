@@ -50,7 +50,6 @@ module GSSUP {
   /// The target_name supplied in the GSSUP::InitialContextToken does
   /// not match a target_name in a mechanism definition of the target.
   const ErrorCode GSS_UP_S_G_BAD_TARGET = 4;
-
 }; // GSSUP
 
 #endif

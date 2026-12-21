@@ -136,7 +136,6 @@ private:
 
   /// Port that the Supplier_Router is using.
   u_short supplier_port_ {ACE_DEFAULT_SERVER_PORT + 1};
-
 };
 
 #include "Options.inl"

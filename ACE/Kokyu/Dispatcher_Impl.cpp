@@ -7,5 +7,4 @@
 namespace Kokyu
 {
 Dispatcher_Impl::~Dispatcher_Impl () = default;
-
 }

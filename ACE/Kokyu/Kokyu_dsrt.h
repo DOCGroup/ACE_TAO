@@ -157,7 +157,6 @@ namespace Kokyu
 
     int operator ()(QoSDesc const &qos1, QoSDesc const &qos2);
   };
-
 } //end of namespace
 
 #if defined (__ACE_INLINE__)

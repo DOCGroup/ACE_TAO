@@ -567,7 +567,6 @@ Log::parse_cleanup_queue_i ()
         inv->set_target (oid, len);
       }
     }
-
 }
 
 void
@@ -722,7 +721,6 @@ Log::parse_handler_open_i (bool is_ssl)
                       this->offset_, this->origin_.c_str()));
           return;
         }
-
     }
   else
     {

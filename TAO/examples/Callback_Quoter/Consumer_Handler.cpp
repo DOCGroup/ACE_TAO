@@ -272,7 +272,6 @@ Consumer_Handler::init (int argc, ACE_TCHAR **argv)
           // done using the <_narrow> method.
           this->server_ = Notifier::_narrow (server_object.in ());
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

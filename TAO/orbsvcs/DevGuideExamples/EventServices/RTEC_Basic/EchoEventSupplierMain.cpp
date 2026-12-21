@@ -93,7 +93,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
         orb->run (tv);
       }
-
   }
   catch (CORBA::Exception const &ex)
     {

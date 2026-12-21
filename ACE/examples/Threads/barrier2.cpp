@@ -187,7 +187,6 @@ Worker_Task<BARRIER>::svc ()
 
       this->barrier_.wait ();
       this->output (mb);
-
     }
 
   // Note that the <ACE_Task::svc_run> method automatically removes us

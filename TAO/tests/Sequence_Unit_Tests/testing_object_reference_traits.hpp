@@ -65,7 +65,6 @@ struct object_reference_traits<object_t,object_t_var,true>
   : public testing_object_reference_traits<object_t,object_t_var>
 {
 };
-
 } // namespace details
 } // namespace TAO
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -1021,7 +1021,6 @@ TAO_Marshal_Value::skip (CORBA::TypeCode_ptr tc, TAO_InputCDR *stream)
             }
           return TAO::TRAVERSE_CONTINUE;
         }
-
     }
 
   CORBA::TypeCode_var param;

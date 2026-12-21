@@ -37,7 +37,6 @@ Quoter_Stock_Factory_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
         {
           throw CORBA::OBJECT_NOT_EXIST ();
         }
-
     }
   catch (CORBA::BAD_PARAM const &)
     {

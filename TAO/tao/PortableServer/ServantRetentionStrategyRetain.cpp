@@ -950,7 +950,6 @@ namespace TAO
     {
       return this->active_object_map_.get();
     }
-
   }
 }
 

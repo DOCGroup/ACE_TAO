@@ -155,7 +155,6 @@ protected:
 private:
   /// Non-owning context shared by the module's reader and writer.
   Peer_Router_Context *peer_router_context_ {};
-
 };
 
 #endif /* _PEER_ROUTER_H */

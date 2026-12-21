@@ -239,7 +239,6 @@ namespace Test {
                     name.in (),
                     op.in ()));
       }
-
   }
 
   void

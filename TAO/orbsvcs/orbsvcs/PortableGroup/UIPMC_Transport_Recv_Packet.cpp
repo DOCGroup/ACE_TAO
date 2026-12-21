@@ -133,7 +133,6 @@ namespace TAO_PG
         buf += f.len;
       }
   }
-
 } // namespace TAO_PG
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -38,7 +38,6 @@ UDP_i::invoke (char const *client_name, UDP_ptr udpHandler, CORBA::Long request_
                               UDP::_nil (),
                               request_id);
         }
-
     }
   catch (CORBA::Exception const &)
     {

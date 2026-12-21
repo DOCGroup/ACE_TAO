@@ -48,7 +48,6 @@ namespace TAO
       {
         throw;
       }
-
   }
 
   void

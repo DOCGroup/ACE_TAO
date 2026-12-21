@@ -329,7 +329,6 @@ Controller_impl (PortableServer::POA_ptr poa, char const *asset_file)
 
   while  (afile >> anum)
     m_assets[anum] = nullptr;
-
 }
 
 Controller_impl::

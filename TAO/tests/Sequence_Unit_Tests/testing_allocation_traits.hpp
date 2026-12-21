@@ -88,7 +88,6 @@ struct bounded_reference_allocation_traits<T,reference_traits,MAX,true>
   : public testing_allocation_traits<T, bounded_reference_allocation_traits<T,reference_traits,MAX,false>>
 {
 };
-
 } // namespace details
 } // namespace TAO
 TAO_END_VERSIONED_NAMESPACE_DECL

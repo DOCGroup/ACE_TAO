@@ -218,7 +218,6 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
               }
             return -1;
           }
-
       }
 
     // As this used for transports where things are available in one

@@ -28,7 +28,6 @@ CC_Client::~CC_Client ()
   {
     ACE_OS::close (this->f_handle_);
   }
-
 }
 
 // Reads the lock set factory ior from a file

@@ -89,7 +89,6 @@ struct string_traits<CORBA::WChar,true>
   : public testing_string_traits<CORBA::WChar>
 {
 };
-
 } // namespace details
 } // namespace TAO
 TAO_END_VERSIONED_NAMESPACE_DECL

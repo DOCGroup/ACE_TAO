@@ -53,7 +53,6 @@ Zlib_CompressorFactory::get_compressor (
 
     return ::Compression::Compressor::_duplicate (compressor.in ());
 }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

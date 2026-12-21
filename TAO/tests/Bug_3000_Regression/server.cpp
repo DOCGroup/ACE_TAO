@@ -75,7 +75,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         policy_manager->set_policy_overrides (policies,
                                               CORBA::ADD_OVERRIDE);
-
       }
 
       if (parse_args (argc, argv, ior_output_file) != 0)

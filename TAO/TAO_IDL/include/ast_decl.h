@@ -477,7 +477,6 @@ private:
 
   /// Compute the full name of an AST node.
   void compute_full_name (UTL_ScopedName *n);
-
 };
 
 using AST_Decls = std::vector<AST_Decl*>;

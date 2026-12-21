@@ -134,7 +134,6 @@ run_main (int , ACE_TCHAR *[])
         clone_total));
       rc = 1;
     }
-
   }
   ACE_END_TEST;
   return rc;
