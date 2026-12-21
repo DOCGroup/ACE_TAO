@@ -82,7 +82,7 @@ int run_main (int, ACE_TCHAR *[])
     ACE_TEST_ASSERT (!One::was_released ());
   }
 
-  ACE_TEST_ASSERT (One::was_released());
+  ACE_TEST_ASSERT (One::was_released ());
 
   theone = new One (0);
   {
