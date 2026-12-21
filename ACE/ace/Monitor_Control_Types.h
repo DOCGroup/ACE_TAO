@@ -102,7 +102,6 @@ namespace ACE
 #else
       using ConstraintList = ACE_Array_Map<long, Constraint>;
 #endif /* ACE_HAS_ALLOC_HOOKS */
-
     };
   }
 }

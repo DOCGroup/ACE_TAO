@@ -60,7 +60,7 @@ public:
     catch (CORBA::Exception const &ex)
       {
         ACE_DEBUG ((LM_DEBUG,
-                    "(%P|%t) server orb run thread caught %s\n",ex._name()));
+                    "(%P|%t) server orb run thread caught %s\n", ex._name ()));
       }
     return 0;
   }
@@ -87,7 +87,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "ERROR: %s requires an explicit endpoint!\n",
                              argv[0]), 1);
         }
-      ACE_DEBUG ((LM_DEBUG,"(%P|%t) server started\n"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server started\n"));
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
@@ -144,7 +144,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ORB_Run_Task ort (orb.in ());
       ort.activate (THR_NEW_LWP | THR_JOINABLE, 3);
-      ACE_DEBUG ((LM_DEBUG,"(%P|%t) server - ORB running\n"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - ORB running\n"));
 
       // Output the IOR to the <ior_output_file> - to signal readiness.
       FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
@@ -166,7 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server main - caught %s\n",ex._name()));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server main - caught %s\n", ex._name ()));
       return 1;
     }
 

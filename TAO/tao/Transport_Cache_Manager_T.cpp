@@ -332,10 +332,10 @@ namespace TAO
                         entry->item ().is_connected () != int_id.is_connected ())
                       {
                         TAOLIB_DEBUG ((LM_DEBUG,
-                                    ACE_TEXT ("TAO (%P|%t) - Transport_Cache_")
-                                    ACE_TEXT ("Manager::bind_i, Updating existing ")
-                                    ACE_TEXT ("entry sets is_connected to %C\n"),
-                                    (int_id.is_connected () ? "true" : "false")));
+                                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_")
+                                       ACE_TEXT ("Manager::bind_i, Updating existing ")
+                                       ACE_TEXT ("entry sets is_connected to %C\n"),
+                                       (int_id.is_connected () ? "true" : "false")));
                       }
 
                     entry->item ().is_connected (int_id.is_connected ());
@@ -426,9 +426,9 @@ namespace TAO
                     if (TAO_debug_level > 0)
                       {
                         TAOLIB_ERROR ((LM_ERROR,
-                                    ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T[%B]")
-                                    ACE_TEXT ("::find_transport, remove_handler failed\n"),
-                                    transport->id ()));
+                                       ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T[%B]")
+                                       ACE_TEXT ("::find_transport, remove_handler failed\n"),
+                                       transport->id ()));
                       }
                   }
                 else
@@ -670,7 +670,7 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::is_entry_purgable_i (HASH_MAP_ENTRY &entry)
   {
     Cache_Entries_State const entry_state = entry.int_id_.recycle_state ();
-    transport_type* const transport = entry.int_id_.transport ();
+    transport_type * const transport = entry.int_id_.transport ();
     bool const result = (entry_state == ENTRY_IDLE_AND_PURGABLE ||
                          entry_state == ENTRY_PURGABLE_BUT_NOT_IDLE)
                          && transport->can_be_purged ();
@@ -774,7 +774,7 @@ namespace TAO
             {
               if (this->is_entry_purgable_i (*sorted_set[i]))
                 {
-                  transport_type* const transport = sorted_set[i]->int_id_.transport ();
+                  transport_type * const transport = sorted_set[i]->int_id_.transport ();
                   sorted_set[i]->int_id_.recycle_state (ENTRY_BUSY);
                   transport->add_reference ();
 

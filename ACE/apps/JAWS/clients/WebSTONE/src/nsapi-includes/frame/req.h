@@ -75,7 +75,6 @@ typedef struct {
     /* SOCKS request data */
     void *socks_rq;
 #endif
-
 } Request;
 
 /* ------------------------------ Prototypes ------------------------------ */

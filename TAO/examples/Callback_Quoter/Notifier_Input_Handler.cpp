@@ -27,9 +27,9 @@ Notifier_Input_Handler::~Notifier_Input_Handler ()
       (this->notifier_i_.orb_->orb_core ()->reactor (),
        this->notifier_i_.orb_->orb_core ()->thr_mgr ()) == -1)
     {
-      ACE_ERROR ((LM_ERROR,
-                "%p\n",
-                "remove_stdin_handler"));
+       ACE_ERROR ((LM_ERROR,
+                 "%p\n",
+                 "remove_stdin_handler"));
     }
 }
 
@@ -153,10 +153,10 @@ Notifier_Input_Handler::init (int argc,
        orb->orb_core ()->reactor (),
        orb->orb_core ()->thr_mgr ()) == -1)
     {
-       ACE_ERROR_RETURN ((LM_ERROR,
-                       "%p\n",
-                       "register_stdin_handler"),
-                      -1);
+         ACE_ERROR_RETURN ((LM_ERROR,
+                         "%p\n",
+                         "register_stdin_handler"),
+                        -1);
     }
 
   // Stash our ORB pointer for later reference.

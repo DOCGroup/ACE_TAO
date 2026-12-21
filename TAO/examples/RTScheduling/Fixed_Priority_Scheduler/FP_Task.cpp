@@ -148,7 +148,6 @@ FP_Task::perform_task ()
                               "Waiting on count down\n"));
                 }
 
-
               ACE::is_prime (prime_number,
                              2,
                              prime_number / 2);

@@ -53,6 +53,7 @@ protected:
 using ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<TAO_StreamEndPoint_A, TAO_VDev, AV_Null_MediaCtrl>;
 
 using FTP_Client_FDev = TAO_FDev<FTP_Client_Producer, TAO_FlowConsumer>;
+
 class Client
 {
 public:
@@ -72,6 +73,7 @@ public:
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
   int bind_to_server (char const *name);
+
   ENDPOINT_STRATEGY endpoint_strategy_;
   AVStreams::MMDevice_var server_mmdevice_;
   TAO_MMDevice client_mmdevice_;

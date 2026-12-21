@@ -77,7 +77,10 @@ Multicast_Manager::insert_hosts_from_file (char const *filename)
 int
 Multicast_Manager::get_next_host_addr (in_addr &host_addr)
 {
-  for (Multicast_Manager::current_ptr = Multicast_Manager::current_ptr == nullptr ? Multicast_Manager::drwho_list : Multicast_Manager::current_ptr->next;
+  for (Multicast_Manager::current_ptr =
+         Multicast_Manager::current_ptr == nullptr
+           ? Multicast_Manager::drwho_list
+           : Multicast_Manager::current_ptr->next;
 
        Multicast_Manager::current_ptr != nullptr;
        Multicast_Manager::current_ptr = Multicast_Manager::current_ptr->next)
@@ -166,7 +169,10 @@ Multicast_Manager::checkoff_host (in_addr host_addr)
 int
 Multicast_Manager::get_next_non_responding_host (char const *&host_name)
 {
-  for (Multicast_Manager::current_ptr = Multicast_Manager::current_ptr == nullptr ? Multicast_Manager::drwho_list : Multicast_Manager::current_ptr->next;
+  for (Multicast_Manager::current_ptr =
+         Multicast_Manager::current_ptr == nullptr
+           ? Multicast_Manager::drwho_list
+           : Multicast_Manager::current_ptr->next;
        Multicast_Manager::current_ptr != nullptr;
        Multicast_Manager::current_ptr = Multicast_Manager::current_ptr->next)
     if (Multicast_Manager::current_ptr->checked_off == 0)

@@ -35,7 +35,7 @@ Foo_ClientEngine::execute (unsigned num_loops)
       this->obj_->op1 ();
       this->obj_->op2 (i);
 
-      CORBA::Long const value = this->obj_->op3(i);
+      CORBA::Long const value = this->obj_->op3 (i);
       success = (value != i) ? false : success;
 
       for (CORBA::Long j = 1; j <= 5; j++)

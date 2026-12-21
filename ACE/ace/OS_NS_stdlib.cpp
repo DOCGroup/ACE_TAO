@@ -127,7 +127,7 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
         buf_len += ACE_OS::strlen (temp) - var_len;
       ACE_TCHAR *buf_p =
 #if defined (ACE_HAS_ALLOC_HOOKS)
-        static_cast<ACE_TCHAR *> (ACE_Allocator::instance()->malloc (buf_len * sizeof (ACE_TCHAR)));
+        static_cast<ACE_TCHAR *> (ACE_Allocator::instance ()->malloc (buf_len * sizeof (ACE_TCHAR)));
 #else
         static_cast<ACE_TCHAR *> (ACE_OS::malloc (buf_len * sizeof (ACE_TCHAR)));
 #endif /* ACE_HAS_ALLOC_HOOKS */
@@ -636,11 +636,12 @@ ACE_OS::strtol_emulation (char const *nptr, char **endptr, int base)
       {
         any = -1;
       }
-    else {
-      any = 1;
-      acc *= base;
-      acc += c;
-    }
+    else
+      {
+        any = 1;
+        acc *= base;
+        acc += c;
+      }
   }
   if (any < 0) {
     acc = neg ? LONG_MIN : LONG_MAX;
@@ -717,11 +718,12 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
       {
         any = -1;
       }
-    else {
-      any = 1;
-      acc *= base;
-      acc += c;
-    }
+    else
+      {
+        any = 1;
+        acc *= base;
+        acc += c;
+      }
   }
   if (any < 0) {
     acc = neg ? LONG_MIN : LONG_MAX;
@@ -968,11 +970,12 @@ ACE_OS::strtoll_emulation (char const *nptr,
       {
         any = -1;
       }
-    else {
-      any = 1;
-      acc *= base;
-      acc += c;
-    }
+    else
+      {
+        any = 1;
+        acc *= base;
+        acc += c;
+      }
   }
   if (any < 0) {
     acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;
@@ -1049,11 +1052,12 @@ ACE_OS::wcstoll_emulation (const wchar_t *nptr,
       {
         any = -1;
       }
-    else {
-      any = 1;
-      acc *= base;
-      acc += c;
-    }
+    else
+      {
+        any = 1;
+        acc *= base;
+        acc += c;
+      }
   }
   if (any < 0) {
     acc = neg ? ACE_INT64_MIN : ACE_INT64_MAX;

@@ -55,14 +55,14 @@ public:
         try
         {
           ++i;
-          ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)======client calling server1 sayHello %d\n"), i));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)======client calling server1 sayHello %d\n"), i));
           char const* pMsg = " server1 say Hello";
           hello->sayHello(pMsg);
           ACE_OS::sleep (2);
 
           if (caught_exception) {
             // Reconncted to server 1
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT("(%P|%t) client reconnected to server 1\n")));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) client reconnected to server 1\n")));
             reconnected = true;
           }
         }

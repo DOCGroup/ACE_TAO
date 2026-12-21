@@ -84,7 +84,7 @@ Oid::Oid( char const * dotted_oid_string, size_t size)
 }
 
 /// Copy an OID.
-Oid::Oid ( Oid const &oid)
+Oid::Oid (Oid const &oid)
   : SnmpSyntax (oid)
 {
   set_null();
@@ -157,7 +157,7 @@ Oid& Oid::operator=( Oid const &oid)
   // protect against assignment from self
   if (this == std::addressof (oid))
   {
-      return *this;
+    return *this;
   }
 
   set_invalid();
@@ -238,7 +238,7 @@ Oid& Oid::operator+=( char const *a)
 }
 
 /// Compare two OIDs for equality.
-bool operator==( Oid const &lhs, Oid const &rhs)
+bool operator== (Oid const &lhs, Oid const &rhs)
 {
   // ensure same len, then use left_comparison
   if (rhs.length() != lhs.length())
@@ -250,13 +250,13 @@ bool operator==( Oid const &lhs, Oid const &rhs)
 }
 
 /// Compare two OIDs for inequality.
-bool operator!=( Oid const &lhs,Oid const &rhs)
+bool operator!= (Oid const &lhs, Oid const &rhs)
 {
   return (!(lhs == rhs));
 }
 
 /// Compare two OIDs for ordering.
-bool operator<( Oid const &lhs,Oid const &rhs)
+bool operator< (Oid const &lhs, Oid const &rhs)
 {
   int result;
 
@@ -418,7 +418,7 @@ Oid& Oid::operator+=( const unsigned long i)
 // free up existing oid
 // make a new oid from string
 // delete allocated space
-Oid& Oid::operator+=( Oid const &o)
+Oid& Oid::operator+= (Oid const &o)
 {
   SmiLPUINT32 new_oid;
 
@@ -637,7 +637,6 @@ int Oid::left_comparison( const unsigned long n, Oid const &o) const
       }
   }
   return 0;                                 // equal
-
 }
 
 /// Intended to compare the requested number of rightmost sub-identifiers.
@@ -650,14 +649,14 @@ int Oid::right_comparison( const unsigned long n, Oid const &o) const
    // less than THIS
    if ( o.length() < n)
    {
-      return -1;
+     return -1;
    }
 
    // also can't compare argument oid for sub-ids which
    // THIS does not have
    if ( this->length() < n)
    {
-      return -1;
+     return -1;
    }
 
    int start = (int) this->length();
@@ -666,16 +665,15 @@ int Oid::right_comparison( const unsigned long n, Oid const &o) const
    {
        if ( o.smival.value.oid.ptr[z] < this->smival.value.oid.ptr[z])
        {
-          return -1;
+         return -1;
        }
        if ( o.smival.value.oid.ptr[z] > this->smival.value.oid.ptr[z])
        {
-          return 1;
+         return 1;
        }
    }
 
    return 0;   // they are equal
-
 }
 
 /// Return whether this OID has valid storage.

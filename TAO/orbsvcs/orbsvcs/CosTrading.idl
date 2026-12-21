@@ -516,7 +516,6 @@ module CosTrading
 
             void destroy ();
           };
-
 }; /* end module CosTrading */
 
 #endif /* TAO_TRADING_IDL */

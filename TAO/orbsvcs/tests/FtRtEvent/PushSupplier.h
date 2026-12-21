@@ -19,7 +19,7 @@ class PushSupplier_impl :
 {
 public:
   PushSupplier_impl(CORBA::ORB_ptr orb);
-  ~PushSupplier_impl() override;
+  ~PushSupplier_impl () override;
   PushSupplier_impl (PushSupplier_impl &&) = delete;
   PushSupplier_impl &operator= (PushSupplier_impl const &) = delete;
   PushSupplier_impl &operator= (PushSupplier_impl &&) = delete;
@@ -39,12 +39,12 @@ private:
     int svc () override;
     // The thread entry point.
 
-    ACE_Reactor* reactor_ {};
-    ACE_Event_Handler* handler_ {};
+    ACE_Reactor *reactor_ {};
+    ACE_Event_Handler *handler_ {};
   };
 
   int handle_timeout (ACE_Time_Value const &current_time,
-                    void const *act = nullptr) override;
+                      void const *act = nullptr) override;
   CORBA::ORB_var orb_ {};
   CORBA::ULong seq_no_ {};
   ReactorTask reactor_task_;

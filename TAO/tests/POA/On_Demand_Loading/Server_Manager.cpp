@@ -321,7 +321,7 @@ Server_i::run ()
 
       // Print the ior's of first_test and second_test.
 
-      ACE_DEBUG ((LM_DEBUG,"%C\n%C\n",
+      ACE_DEBUG ((LM_DEBUG, "%C\n%C\n",
                   first_test_ior.in (),
                   second_test_ior.in ()));
 

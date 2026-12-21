@@ -171,7 +171,6 @@ join_object_group (CORBA::ORB_ptr orb, CosLoadBalancing::LoadManager_ptr lm, Por
                     CORBA::string_dup ("org.omg.CosLoadBalancing.Strategy.LeastLoaded.Dampening");
                   props[i].val <<= dampening;
                 }
-
             }
 
           props[0].val <<= strategy_info;
@@ -188,7 +187,7 @@ join_object_group (CORBA::ORB_ptr orb, CosLoadBalancing::LoadManager_ptr lm, Por
         }
     }
 
-  Roundtrip * roundtrip_impl {};
+  Roundtrip *roundtrip_impl {};
   ACE_NEW_THROW_EX (roundtrip_impl,
                     Roundtrip (orb),
                     CORBA::NO_MEMORY ());
@@ -275,7 +274,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosLoadBalancing::LoadManager_var load_manager =
         CosLoadBalancing::LoadManager::_narrow (lm_object.in ());
 
-      RPS_Monitor * monitor_servant {};
+      RPS_Monitor *monitor_servant {};
       ACE_NEW_THROW_EX (monitor_servant,
                         RPS_Monitor (initializer->interceptor ()),
                         CORBA::NO_MEMORY ());

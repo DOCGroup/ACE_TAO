@@ -27,14 +27,14 @@ ACE_Name_Acceptor::parse_args (int argc, ACE_TCHAR *argv[])
   // dont allow to connect to another name serever
   if(this->naming_context()->name_options()->context() == ACE_Naming_Context::NET_LOCAL)
     {
-        this->naming_context()->name_options()->nameserver_host(ACE_TEXT ("localhost"));
+      this->naming_context()->name_options()->nameserver_host(ACE_TEXT ("localhost"));
     }
 
   if (this->naming_context()->open( this->naming_context()->name_options()->context() ) == -1)
     {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                            ACE_TEXT ("%n:\n open naming context failed.\n")),
-                           -1);
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%n:\n open naming context failed.\n")),
+                        -1);
     }
 
   this->service_addr_.set (service_port);

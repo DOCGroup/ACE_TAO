@@ -316,7 +316,7 @@ int Vb::get_value (SnmpSyntax &val)
       }
     else
     {
-        return SNMP_CLASS_INVALID;
+      return SNMP_CLASS_INVALID;
     }
   }
   else
@@ -381,7 +381,7 @@ bool operator== (Vb const &lhs, Vb const &rhs)
 {
   if ( lhs.iv_vb_oid_ != rhs.iv_vb_oid_)
   {
-       return false;
+    return false;
   }
 
   if (lhs.iv_vb_value_ != nullptr && rhs.iv_vb_value_ != nullptr)

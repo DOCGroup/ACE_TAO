@@ -51,7 +51,7 @@ Notify_Push_Consumer::push_structured_event (
 {
   messages_received_++;
   ACE_DEBUG((LM_DEBUG, "{%d} domain = %s\n", messages_received_,
-    event.header.fixed_header.event_type.domain_name.in()));
+    event.header.fixed_header.event_type.domain_name.in ()));
   this->client_.consumer_done (this);
 }
 

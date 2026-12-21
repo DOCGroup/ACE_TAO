@@ -1,6 +1,5 @@
 #include "Receiver_i.h"
 
-
 void
 Receiver_i::receive_payload (Receiver::Payload const &payload)
 {

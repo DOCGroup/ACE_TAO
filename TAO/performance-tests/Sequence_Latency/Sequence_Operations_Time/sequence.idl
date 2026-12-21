@@ -11,7 +11,6 @@ typedef sequence<Str_Sequences> StrSeqSeq;
 struct Sequence_Str_Sequences
 {
   StrSeqSeq seq_str_seq;
-
 };
 
 typedef sequence<Sequence_Str_Sequences> Redundant_Sequences;

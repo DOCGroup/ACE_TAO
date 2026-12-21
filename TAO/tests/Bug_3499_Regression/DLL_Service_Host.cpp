@@ -13,7 +13,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv [])
     {
       ACE_DLL module;
 
-      ACE_Service_Gestalt * gestalt {};
+      ACE_Service_Gestalt *gestalt {};
       ACE_NEW_NORETURN (gestalt, ACE_Service_Gestalt ());
       if (gestalt == nullptr)
         {
@@ -45,7 +45,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv [])
 
       using factory_type = ACE_DLL_Service * (*) ();
       ptrdiff_t tmp_ptr = reinterpret_cast<ptrdiff_t> (symbol);
-      factory_type const f = reinterpret_cast <factory_type> (tmp_ptr);
+      factory_type const f = reinterpret_cast<factory_type> (tmp_ptr);
 
       ACE_DLL_Service * svc = (*f) ();
 

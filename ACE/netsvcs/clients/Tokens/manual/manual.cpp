@@ -161,8 +161,6 @@ STDIN_Token::open (int argc, char *argv[])
     {
       ACE_ERROR_RETURN ((LM_DEBUG, "Can't register signal handler\n"), 0);
     }
-
-
 #endif /* ACE_WIN32 */
 
   this->display_menu ();

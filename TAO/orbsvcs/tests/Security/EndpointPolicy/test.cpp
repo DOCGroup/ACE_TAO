@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                          "-p <port> "
                          "-v "
                          "\n",
-                         argv [0]),
+                         argv[0]),
                         -1);
   }
   // Indicates successful parsing of the command line
@@ -103,9 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              " (%P|%t) Panic: nil RootPOA\n"),
                             1);
         }
-
-      poa_manager_factory
-        = root_poa->the_POAManagerFactory ();
+      poa_manager_factory = root_poa->the_POAManagerFactory ();
     }
   catch (CORBA::Exception const &ex)
     {
@@ -132,7 +130,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   PortableServer::POAManager_var bad_pm;
   CORBA::PolicyList policies;
   policies.length (1);
-
   EndpointPolicy::EndpointList list;
   list.length (1);
   list[0] = new IIOPEndpointValue_i("localhost", endpoint_port);
@@ -161,7 +158,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // bad poa manager.
       policies.length (0);
       PortableServer::POA_var const good_poa = root_poa->create_POA ("goodPOA", good_pm.in (), policies);
-
       ACE_DEBUG ((LM_DEBUG, "Creating IOR from good poa\n"));
 
       o = good_poa->create_reference ("IDL:JustATest:1.0");
@@ -184,6 +180,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   root_poa->destroy (true, true);
 
   orb->destroy ();
-
   return 0;
 }

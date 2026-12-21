@@ -181,7 +181,7 @@ TimeoutClient::send (CORBA::Boolean async,
     {
       ACE_DEBUG ((LM_DEBUG,
                   " .. needed %dms\n",
-                  elapsed_time.msec()));
+                  elapsed_time.msec ()));
     }
   else
     {

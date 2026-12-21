@@ -408,7 +408,7 @@ run_client ()
 
 #if defined (ACE_HAS_THREADS)
   ACE_DEBUG((LM_DEBUG,"(%P|%t) spawning client test thread options = %d\n",
-  OPTIONS::instance()));
+  OPTIONS::instance ()));
 
   if (ACE_Thread_Manager::instance ()->spawn_n (OPTIONS::instance ()->threads (),
                                                 OPTIONS::instance ()->thr_func ()) == -1)

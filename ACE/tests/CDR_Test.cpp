@@ -690,135 +690,135 @@ CDR_Test_Types::test_put_placeholder (ACE_OutputCDR &cdr)
   pos = cdr.write_short_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (short placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (short placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->reps, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(short) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(short) failed\n")),
+                     1);
   }
 
   // UShort
   pos = cdr.write_short_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (short placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (short placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repus, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(ushort) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(ushort) failed\n")),
+                     1);
   }
 
   // Boolean
   pos = cdr.write_boolean_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (boolean placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (boolean placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repb, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(boolean) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(boolean) failed\n")),
+                     1);
   }
 
   // Char
   pos = cdr.write_char_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (char placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (char placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repc, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(char) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(char) failed\n")),
+                     1);
   }
 
   // LongLong
   pos = cdr.write_longlong_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (longlong placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (longlong placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repll, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(longlong) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(longlong) failed\n")),
+                     1);
   }
 
   // ULongLong
   pos = cdr.write_longlong_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (longlong placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (longlong placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repull, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(ulonglong) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(ulonglong) failed\n")),
+                     1);
   }
 
   // Octet
   pos = cdr.write_octet_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (octet placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (octet placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repo, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(octet) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(octet) failed\n")),
+                     1);
   }
 
   // Float
   pos = cdr.write_float_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (float placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (float placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repf, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(float) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(float) failed\n")),
+                     1);
   }
 
   // Double
   pos = cdr.write_double_placeholder ();
   if (test_put (cdr) != 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("test_put (double placeholder) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("test_put (double placeholder) failed\n")),
+                     1);
   }
   if (!cdr.replace (this->repd, pos))
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("replace(double) failed\n")),
-                      1);
+   ACE_ERROR_RETURN ((LM_ERROR,
+                      ACE_TEXT ("replace(double) failed\n")),
+                     1);
   }
 
   return 0;
@@ -955,7 +955,6 @@ CDR_Test_Types::test_get_placeholder (ACE_InputCDR &cdr) const
                        ACE_TEXT ("test_get (char) failed\n")),
                       1);
   }
-
 
   if (cdr.read_longlong (xll) == 0)
   {

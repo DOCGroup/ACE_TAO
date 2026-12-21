@@ -133,7 +133,6 @@ namespace ACE_OS
   extern ACE_Export
   int netdb_release ();
 # endif /* defined (ACE_MT_SAFE) && ACE_LACKS_NETDB_REENTRANT_FUNCTIONS */
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

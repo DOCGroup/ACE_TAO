@@ -15,5 +15,4 @@ module Foo
     string D;
     wstring E;
   };
-
 };

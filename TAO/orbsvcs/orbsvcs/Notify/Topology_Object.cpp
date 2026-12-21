@@ -148,7 +148,6 @@ namespace TAO_Notify
     // if it is called in a release build, provide 'em a value
     return -1;
   }
-
 } // namespace TAO_Notify
 
 TAO_END_VERSIONED_NAMESPACE_DECL

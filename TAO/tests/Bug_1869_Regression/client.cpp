@@ -105,7 +105,7 @@ ACE_TCHAR address_servant[1000];
       {
         adder->sendc_add(cb_servant._this(), 3, 2);
       }
-      catch(...)
+      catch (...)
       {
         ACE_ERROR ((LM_ERROR, "ERROR: Caught exception after sendc_add\n"));
       }
@@ -120,5 +120,3 @@ ACE_TCHAR address_servant[1000];
 
   return 0;
 }
-
-

@@ -24,5 +24,4 @@ module ForwardRequestTest
 
     void reset ();
   };
-
 };

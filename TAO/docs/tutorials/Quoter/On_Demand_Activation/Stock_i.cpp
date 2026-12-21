@@ -8,7 +8,6 @@ Quoter_Stock_i::Quoter_Stock_i (char const *symbol,
      price_ (price)
 {
 }
-
 char *
 Quoter_Stock_i::symbol ()
 {

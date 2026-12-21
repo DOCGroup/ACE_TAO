@@ -359,7 +359,6 @@ namespace ACE
             this->session_ = nullptr;
           }
       }
-
   }
 }
 

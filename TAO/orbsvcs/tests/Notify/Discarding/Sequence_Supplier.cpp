@@ -156,10 +156,9 @@ SendBatch (int batch_id)
       event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
       event.header.fixed_header.event_name = CORBA::string_dup ("c");
 
-    event.header.variable_header.length (3);
-    event.header.variable_header[0].name =
-      CORBA::string_dup ("Id");
-    event.header.variable_header[0].value <<= static_cast<CORBA::Long> (id);
+      event.header.variable_header.length (3);
+      event.header.variable_header[0].name = CORBA::string_dup ("Id");
+      event.header.variable_header[0].value <<= static_cast<CORBA::Long> (id);
 
     event.header.variable_header[1].name =
       CORBA::string_dup (CosNotification::Priority);
@@ -224,7 +223,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (ior_output_file != 0)
       {
         FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-        ACE_ASSERT(output_file != nullptr);
+        ACE_ASSERT (output_file != nullptr);
         ACE_OS::fprintf (output_file, "%s", ior.in ());
         ACE_OS::fclose (output_file);
       }

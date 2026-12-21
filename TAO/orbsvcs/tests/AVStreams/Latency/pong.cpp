@@ -104,7 +104,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
@@ -257,7 +256,7 @@ Pong_Recv_Callback::receive_frame (ACE_Message_Block *frame,
 int
 Pong_Recv_Callback::handle_destroy ()
 {
-  ACE_DEBUG ((LM_DEBUG,"Pong_Recv_Callback::destroy\n"));
+  ACE_DEBUG ((LM_DEBUG, "Pong_Recv_Callback::destroy\n"));
   return 0;
 }
 
@@ -307,7 +306,7 @@ Ping_Send_Callback::handle_timeout (void *)
     }
 
   ACE_hrtime_t const stamp = ACE_OS::gethrtime ();
-  std::memcpy (this->frame_.rd_ptr (), std::addressof (stamp), sizeof(stamp));
+  std::memcpy (this->frame_.rd_ptr (), std::addressof (stamp), sizeof (stamp));
 
   int const result = this->protocol_object_->send_frame (std::addressof (this->frame_));
   if (result < 0)

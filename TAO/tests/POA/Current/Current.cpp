@@ -36,7 +36,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "%s successful\n",
-                  argv[0]));
+                  argv [0]));
     }
   catch (CORBA::Exception const &ex)
     {

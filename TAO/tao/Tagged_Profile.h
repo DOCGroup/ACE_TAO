@@ -137,7 +137,7 @@ private:
 
   /// The type_id in the IOP::IOR in case we receive the
   /// GIOP::IORAddressingInfo information.
-  char const* type_id_ {};
+  char const *type_id_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

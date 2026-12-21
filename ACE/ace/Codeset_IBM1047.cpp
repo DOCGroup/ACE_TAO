@@ -102,7 +102,6 @@ ACE_IBM1047_ISO8859::read_string (ACE_InputCDR& in,
         {
           return 1;
         }
-
     }
 
   x = 0;
@@ -238,7 +237,6 @@ ACE_ISO8859_IBM1047::read_string (ACE_InputCDR &in,
         {
           return 1;
         }
-
     }
 
   x = 0;

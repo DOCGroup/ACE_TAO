@@ -137,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
     // Initialize orb
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // ior's are specified for the name servers through a commandline
     // option or a file.
@@ -198,7 +198,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       level1[1].id = CORBA::string_dup (wide_name);
       root_context_1->bind (level1, obj1.in ());
       }
-
     }
   catch (CORBA::Exception const &ex)
     {
@@ -326,14 +325,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("redundant server - nil object ref.\n")),
                            -1);
       }
-  }
+    }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception (
-      ACE_TEXT (
-        "Unable to resolve object from redundant server"));
-    return -1;
-  }
+    {
+      ex._tao_print_exception (ACE_TEXT ("Unable to resolve object from redundant server"));
+      return -1;
+    }
 
   try
     {
@@ -373,14 +370,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("redundant server - nil object ref.\n")),
                         -1);
       }
-  }
+    }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception (
-      ACE_TEXT (
-        "Unable to resolve wide context from redundant server"));
-    return -1;
-  }
+    {
+      ex._tao_print_exception (ACE_TEXT ("Unable to resolve wide context from redundant server"));
+      return -1;
+    }
 
   try
     {
@@ -445,12 +440,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
   }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception (
-      ACE_TEXT (
-        "Unable to resolve deep context from redundant server"));
-    return -1;
-  }
+    {
+      ex._tao_print_exception (ACE_TEXT ("Unable to resolve deep context from redundant server"));
+      return -1;
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Redundancy test OK\n")));
 
@@ -534,10 +527,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 test_runs, secs));
   }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception (ACE_TEXT ("ERROR: Exception during performance test.\n"));
-    return -1;
-  }
+    {
+      ex._tao_print_exception (ACE_TEXT ("ERROR: Exception during performance test.\n"));
+      return -1;
+    }
 
   // All tests have passed up to this point
   return 0;

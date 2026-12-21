@@ -28,7 +28,6 @@ namespace ACE
       {
         return this->passwd_;
       }
-
   }
 }
 

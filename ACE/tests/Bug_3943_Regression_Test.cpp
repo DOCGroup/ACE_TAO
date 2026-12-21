@@ -466,7 +466,6 @@ Svc_Handler::send_data ()
                         send_desc, result));
             successful = false;
           }
-
       }
 
       {

@@ -92,10 +92,10 @@ Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
   if (this->nr_msgs_rcvd_ != cli_req_no)
     {
       ACE_ERROR ((LM_ERROR,
-                 ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
-                 static_cast<void *> (this),
-                 cli_req_no,
-                 this->nr_msgs_rcvd_));
+                  ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
+                  static_cast<void *> (this),
+                  cli_req_no,
+                  this->nr_msgs_rcvd_));
     }
 
   this->destroy ();
@@ -152,7 +152,7 @@ class Client : public ACE_Task_Base
     int svc () override
     {
       ACE_OS::sleep (3);
-      ACE_TCHAR const * const msg = ACE_TEXT ("Message from Connection worker");
+      ACE_TCHAR const *const msg = ACE_TEXT ("Message from Connection worker");
 
       ACE_TCHAR buf [BUFSIZ];
       buf[0] =
@@ -190,7 +190,7 @@ class Client : public ACE_Task_Base
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("Sending work to server on handle %H, req %d\n"),
                           stream.get_handle (),
-                          j+1));
+                          j + 1));
               if (stream.send_n (arg,
                                  (len + 1) * sizeof (ACE_TCHAR)) == -1)
                 {
@@ -204,7 +204,6 @@ class Client : public ACE_Task_Base
 
           stream.close ();
         }
-
   }
 
   void shut_down ()
@@ -219,7 +218,7 @@ class Client : public ACE_Task_Base
                       ACE_TEXT ("connect")));
         }
 
-      ACE_TCHAR const * const sbuf = ACE_TEXT ("\011shutdown");
+      ACE_TCHAR const *const sbuf = ACE_TEXT ("\011shutdown");
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("shutdown stream handle = %H\n"),
