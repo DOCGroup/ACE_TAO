@@ -72,7 +72,7 @@ public:
   Low_Priority_Null_Task (Low_Priority_Null_Task&&) = delete;
   Low_Priority_Null_Task& operator= (Low_Priority_Null_Task&&) = delete;
   Low_Priority_Null_Task ();
-  ~Low_Priority_Null_Task () override;
+  ~Low_Priority_Null_Task () override = default;
 
   int svc () override;
 
@@ -112,10 +112,6 @@ Low_Priority_Null_Task::Low_Priority_Null_Task() :
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "Low_Priority_Null_Task ctor, activated\n"));
 #endif /* ACE_DEBUG_CST */
-}
-
-Low_Priority_Null_Task::~Low_Priority_Null_Task()
-{
 }
 
 int
@@ -162,7 +158,7 @@ public:
   Suspend_Resume_Test (Suspend_Resume_Test&&) = delete;
   Suspend_Resume_Test& operator= (Suspend_Resume_Test&&) = delete;
   Suspend_Resume_Test (ACE_UINT32 const iterations);
-  ~Suspend_Resume_Test () override;
+  ~Suspend_Resume_Test () override = default;
 
   int svc () override;
 
@@ -196,10 +192,6 @@ Suspend_Resume_Test::Suspend_Resume_Test (ACE_UINT32 const iterations) :
   {
     ACE_OS::perror (ACE_TEXT("activate"));
   }
-}
-
-Suspend_Resume_Test::~Suspend_Resume_Test()
-{
 }
 
 int
@@ -266,7 +258,7 @@ public:
   High_Priority_Simple_Task (High_Priority_Simple_Task&&) = delete;
   High_Priority_Simple_Task& operator= (High_Priority_Simple_Task&&) = delete;
   High_Priority_Simple_Task ();
-  ~High_Priority_Simple_Task () override;
+  ~High_Priority_Simple_Task () override = default;
 
   int svc () override;
 
@@ -309,10 +301,6 @@ High_Priority_Simple_Task::High_Priority_Simple_Task() :
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "High_Priority_Simple_Task ctor, activated\n"));
 #endif /* ACE_DEBUG_CST */
-}
-
-High_Priority_Simple_Task::~High_Priority_Simple_Task()
-{
 }
 
 int
@@ -377,7 +365,7 @@ public:
   Ping_Suspend_Resume_Test (Ping_Suspend_Resume_Test&&) = delete;
   Ping_Suspend_Resume_Test& operator= (Ping_Suspend_Resume_Test&&) = delete;
   Ping_Suspend_Resume_Test (ACE_UINT32 const iterations);
-  ~Ping_Suspend_Resume_Test () override;
+  ~Ping_Suspend_Resume_Test () override = default;
 
   int svc () override;
 
@@ -413,10 +401,6 @@ Ping_Suspend_Resume_Test::Ping_Suspend_Resume_Test (
   {
     ACE_OS::perror (ACE_TEXT("activate"));
   }
-}
-
-Ping_Suspend_Resume_Test::~Ping_Suspend_Resume_Test()
-{
 }
 
 int
@@ -509,7 +493,7 @@ public:
   Yield_Test (Yield_Test&&) = delete;
   Yield_Test& operator= (Yield_Test&&) = delete;
   Yield_Test (ACE_UINT32 const iterations);
-  ~Yield_Test () override;
+  ~Yield_Test () override = default;
 
   int svc () override;
 
@@ -563,10 +547,6 @@ Yield_Test::Yield_Test (ACE_UINT32 const iterations) :
 #endif /* ! VXWORKS */
 
   timer_.elapsed_microseconds (elapsed_time_);
-}
-
-Yield_Test::~Yield_Test()
-{
 }
 
 int
@@ -655,7 +635,7 @@ public:
   Mutex_Acquire_Release_Test (Mutex_Acquire_Release_Test&&) = delete;
   Mutex_Acquire_Release_Test& operator= (Mutex_Acquire_Release_Test&&) = delete;
   Mutex_Acquire_Release_Test (ACE_UINT32 const iterations);
-  virtual ~Mutex_Acquire_Release_Test ();
+  virtual ~Mutex_Acquire_Release_Test () = default;
 
   virtual int svc ();
 
@@ -684,10 +664,6 @@ Mutex_Acquire_Release_Test::Mutex_Acquire_Release_Test (
   sem_ (),
   iterations_ (iterations),
   timer_ ()
-{
-}
-
-Mutex_Acquire_Release_Test::~Mutex_Acquire_Release_Test()
 {
 }
 
@@ -740,7 +716,7 @@ public:
   High_Priority_Synchronized_Task (ACE_Thread_Semaphore &sem,
                                    ACE_Thread_Mutex &mutex,
                                    ACE_High_Res_Timer &timer);
-  ~High_Priority_Synchronized_Task () override;
+  ~High_Priority_Synchronized_Task () override = default;
 
   int svc () override;
 
@@ -804,10 +780,6 @@ High_Priority_Synchronized_Task::High_Priority_Synchronized_Task (
 #if ACE_DEBUG_CST > 0
   ACE_DEBUG ((LM_DEBUG, "High_Priority_Synchronized_Task ctor, activated\n"));
 #endif /* ACE_DEBUG_CST */
-}
-
-High_Priority_Synchronized_Task::~High_Priority_Synchronized_Task()
-{
 }
 
 int
@@ -913,7 +885,7 @@ public:
   Synchronized_Suspend_Resume_Test (Synchronized_Suspend_Resume_Test&&) = delete;
   Synchronized_Suspend_Resume_Test& operator= (Synchronized_Suspend_Resume_Test&&) = delete;
   Synchronized_Suspend_Resume_Test (ACE_UINT32 const iterations);
-  ~Synchronized_Suspend_Resume_Test () override;
+  ~Synchronized_Suspend_Resume_Test () override = default;
 
   int svc () override;
 
@@ -965,10 +937,6 @@ Synchronized_Suspend_Resume_Test::Synchronized_Suspend_Resume_Test (
   {
     ACE_OS::perror (ACE_TEXT("activate"));
   }
-}
-
-Synchronized_Suspend_Resume_Test::~Synchronized_Suspend_Resume_Test()
-{
 }
 
 int

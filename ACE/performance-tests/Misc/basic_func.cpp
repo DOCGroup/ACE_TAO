@@ -15,10 +15,6 @@ Foo::func ()
 }
 
 
-Foo_v::~Foo_v ()
-{
-}
-
 
 void
 Foo_v::func ()

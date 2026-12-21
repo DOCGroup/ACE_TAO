@@ -5,9 +5,7 @@
 #include "ace/Truncate.h"
 
 ACE_INLINE
-Handle_Timeout::Handle_Timeout () : count (0)
-{
-}
+Handle_Timeout::Handle_Timeout () = default;
 
 ACE_INLINE int
 Handle_Timeout::info (ACE_TCHAR **strp, size_t length) const

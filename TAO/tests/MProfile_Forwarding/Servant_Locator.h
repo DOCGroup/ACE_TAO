@@ -24,7 +24,7 @@ class Servant_Locator : public PortableServer::ServantLocator
 {
 public:
   Servant_Locator (CORBA::ORB_ptr orb_ptr);
-  ~Servant_Locator () override;
+  ~Servant_Locator () override = default;
   Servant_Locator (Servant_Locator const &) = delete;
   Servant_Locator (Servant_Locator &&) = delete;
   Servant_Locator &operator= (Servant_Locator const &) = delete;

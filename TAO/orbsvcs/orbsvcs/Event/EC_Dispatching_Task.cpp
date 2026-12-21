@@ -185,9 +185,7 @@ TAO_EC_Dispatching_Task::push (TAO_EC_ProxyPushSupplier *proxy,
   this->putq (mb);
 }
 
-TAO_EC_Dispatch_Command::~TAO_EC_Dispatch_Command ()
-{
-}
+TAO_EC_Dispatch_Command::~TAO_EC_Dispatch_Command () = default;
 
 int
 TAO_EC_Shutdown_Task_Command::execute ()

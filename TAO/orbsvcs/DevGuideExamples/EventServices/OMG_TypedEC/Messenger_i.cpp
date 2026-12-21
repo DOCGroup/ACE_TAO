@@ -18,9 +18,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb,
 }
 
 // Implementation skeleton destructor
-Messenger_i::~Messenger_i ()
-{
-}
+Messenger_i::~Messenger_i () = default;
 
 void Messenger_i::send_message (char const * user_name, char const *subject, char const *message)
 {

@@ -15,9 +15,7 @@ TAO_EC_Default_ProxyPushSupplier::TAO_EC_Default_ProxyPushSupplier (
 {
 }
 
-TAO_EC_Default_ProxyPushSupplier::~TAO_EC_Default_ProxyPushSupplier ()
-{
-}
+TAO_EC_Default_ProxyPushSupplier::~TAO_EC_Default_ProxyPushSupplier () = default;
 
 void
 TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (

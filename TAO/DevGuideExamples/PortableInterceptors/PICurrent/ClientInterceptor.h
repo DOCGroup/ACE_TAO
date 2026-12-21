@@ -15,7 +15,7 @@ class ClientInterceptor:
   ClientInterceptor (Messenger_var theMessage,
                      PortableInterceptor::Current_ptr thePic,
                      PortableInterceptor::SlotId theSlot);
-  ~ClientInterceptor () override;
+  ~ClientInterceptor () override = default;
   ClientInterceptor (ClientInterceptor const &) = delete;
   ClientInterceptor (ClientInterceptor &&) = delete;
   ClientInterceptor &operator= (ClientInterceptor const &) = delete;

@@ -9,7 +9,7 @@ class Messenger_Locator_i : public PortableServer::ServantLocator,
           public CORBA::LocalObject
 {
  public:
-  Messenger_Locator_i();
+  Messenger_Locator_i() = default;
   Messenger_Locator_i (Messenger_Locator_i const &) = delete;
   Messenger_Locator_i (Messenger_Locator_i &&) = delete;
   Messenger_Locator_i &operator= (Messenger_Locator_i const &) = delete;

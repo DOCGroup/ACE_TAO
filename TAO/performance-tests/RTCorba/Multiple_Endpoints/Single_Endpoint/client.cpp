@@ -15,7 +15,7 @@
 class Client : public ACE_Task_Base
 {
 public:
-  Client ();
+  Client () = default;
 
   /// Sets the test attributes.
   void set (Test_ptr server,
@@ -225,10 +225,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
   return 0;
-}
-
-Client::Client ()
-{
 }
 
 void

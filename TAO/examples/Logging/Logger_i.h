@@ -76,8 +76,8 @@ private:
 class Logger_Factory_i : public virtual POA_Logger_Factory
 {
 public:
-  Logger_Factory_i ();
-  ~Logger_Factory_i () override;
+  Logger_Factory_i () = default;
+  ~Logger_Factory_i () override = default;
   Logger_Factory_i (Logger_Factory_i const&) = delete;
   Logger_Factory_i (Logger_Factory_i&&) = delete;
   Logger_Factory_i& operator= (Logger_Factory_i const&) = delete;

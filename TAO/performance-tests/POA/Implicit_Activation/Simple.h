@@ -14,7 +14,7 @@ class Simple
   : public virtual POA_Test::Simple
 {
 public:
-  Simple ();
+  Simple () = default;
 
   void destroy () override;
 };

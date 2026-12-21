@@ -27,7 +27,7 @@ class Naming_Test
 public:
   /// Execute the test code. @c root_context is the context to assume
   /// as the root for all tests operations.
-  virtual ~Naming_Test () {}
+  virtual ~Naming_Test () = default;
   virtual int execute (TAO_Naming_Client &root_context) = 0;
 };
 
@@ -223,7 +223,7 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          FILE * ior_output_file);
-  ~Persistent_Test_Begin () override;
+  ~Persistent_Test_Begin () override = default;
 
   /// Execute the persistent test (part 1) code.
   int execute (TAO_Naming_Client &root_context) override;
@@ -255,7 +255,7 @@ public:
   /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
                        ACE_TCHAR const * ior);
-  ~Persistent_Test_End () override;
+  ~Persistent_Test_End () override = default;
 
   /// Execute the persistent test (part 2).
   int execute (TAO_Naming_Client &root_context) override;

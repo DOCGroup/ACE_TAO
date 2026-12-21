@@ -58,7 +58,7 @@ protected:
   ACE_CString event_type_;
 
   // = Methods
-  ~TAO_Notify_Lanes_Consumer () override;
+  ~TAO_Notify_Lanes_Consumer () override = default;
 
   // = ServantBase operations
   PortableServer::POA_ptr _default_POA () override;

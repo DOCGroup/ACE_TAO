@@ -238,10 +238,6 @@ HTTP_Handler::done ()
   this->factory_.destroy_http_handler (*this, this->io_);
 }
 
-HTTP_Handler_Factory::~HTTP_Handler_Factory ()
-{
-}
-
 HTTP_Handler *
 Synch_HTTP_Handler_Factory::create_http_handler ()
 {

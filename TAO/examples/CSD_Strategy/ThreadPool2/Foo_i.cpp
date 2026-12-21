@@ -14,10 +14,6 @@ Foo_i::Foo_i (ACE_TCHAR const *servant_name, FooServantList *mgr)
 }
 
 
-Foo_i::~Foo_i()
-{
-}
-
 
 void
 Foo_i::op1 ()

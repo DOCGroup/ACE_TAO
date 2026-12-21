@@ -94,7 +94,7 @@ public:
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
   /// dtor
-  ~Client () override;
+  ~Client () override = default;
 
   /// The thread entry point.
   int svc () override;
@@ -186,9 +186,7 @@ public:
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <set_yadda_excep> called:\n"));
     }
-  ~Handler () override
-  {
-  }
+  ~Handler () override = default;
 
   void inout_arg_test (char const *) override
   {
@@ -321,10 +319,6 @@ Client::Client (A::AMI_Test_ptr server,
   : ami_test_var_ (A::AMI_Test::_duplicate (server))
   , niterations_ (niterations)
   , the_handler_var_ (A::AMI_AMI_TestHandler::_duplicate (hnd))
-{
-}
-
-Client::~Client ()
 {
 }
 

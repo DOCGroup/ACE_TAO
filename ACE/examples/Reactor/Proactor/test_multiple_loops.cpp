@@ -27,9 +27,7 @@
 class Timeout_Handler : public ACE_Handler, public ACE_Event_Handler
 {
 public:
-  Timeout_Handler ()
-    {
-    }
+  Timeout_Handler () = default;
 
   // This is called by the Proactor. This is declared in ACE_Handler.
   void handle_time_out (ACE_Time_Value const &tv, void const *arg) override

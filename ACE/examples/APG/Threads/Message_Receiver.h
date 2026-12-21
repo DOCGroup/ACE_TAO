@@ -36,8 +36,7 @@ private:
   ACE_Task_Base *owner_;
 };
 
-HA_Device_Repository::HA_Device_Repository ()
-{ }
+HA_Device_Repository::HA_Device_Repository () = default;
 
 int
 HA_Device_Repository::update_device (int, char *)

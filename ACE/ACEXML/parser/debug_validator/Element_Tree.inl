@@ -53,10 +53,7 @@ ACEXML_Element_Tree_List_Node::set (ACEXML_Element_Tree_List_Node::LIST_TYPE typ
 }
 
 ACEXML_INLINE
-ACEXML_Element_Tree_List_Stack::ACEXML_Element_Tree_List_Stack ()
-  : top_ (0)
-{
-}
+ACEXML_Element_Tree_List_Stack::ACEXML_Element_Tree_List_Stack () = default;
 
 ACEXML_INLINE ACEXML_Element_Tree_List_Node *
 ACEXML_Element_Tree_List_Stack::top ()

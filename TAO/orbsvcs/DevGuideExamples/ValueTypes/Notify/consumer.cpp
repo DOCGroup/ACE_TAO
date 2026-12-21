@@ -108,8 +108,7 @@ public:
     connected_ = true;
   }
 
-  ~TestConsumer () override {
-  }
+  ~TestConsumer () override = default;
 
   TestConsumer (TestConsumer const &) = delete;
   TestConsumer (TestConsumer &&) = delete;

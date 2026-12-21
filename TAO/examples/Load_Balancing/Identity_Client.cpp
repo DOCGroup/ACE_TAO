@@ -183,10 +183,6 @@ Identity_Client::run ()
   return 0;
 }
 
-Identity_Client::~Identity_Client ()
-{
-}
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

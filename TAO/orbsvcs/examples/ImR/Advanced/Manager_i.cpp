@@ -7,10 +7,6 @@ Manager_i::Manager_i (long retryCount)
 {
 }
 
-Manager_i::~Manager_i ()
-{
-}
-
 CORBA::Long Manager_i::registerServer ()
 {
   if (retry_attempt_ < retry_count_)

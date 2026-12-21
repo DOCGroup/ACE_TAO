@@ -134,11 +134,11 @@ public:
 
 private:
   /// Requests on the class are forwarded to this base class;
-  ACE_QoS_Decorator_Base *decorator_base_;
+  ACE_QoS_Decorator_Base *decorator_base_ {};
 
   /// Handles the QoS events and in that sense decorates the usual
   /// ACE_Event_Handler.
-  ACE_QoS_Event_Handler *qos_event_handler_;
+  ACE_QoS_Event_Handler *qos_event_handler_ {};
 
   /// Passed to the ACE_QoS_Event_Handler for retrieving the RAPI
   /// session specific information like rapi_fd.

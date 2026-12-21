@@ -10,7 +10,7 @@ public virtual PortableInterceptor::ORBInitializer,
 public virtual CORBA::LocalObject
 {
  public:
-  ServerInitializer ();
+  ServerInitializer () = default;
   ServerInitializer (ServerInitializer const &) = delete;
   ServerInitializer (ServerInitializer &&) = delete;
   ServerInitializer &operator= (ServerInitializer const &) = delete;

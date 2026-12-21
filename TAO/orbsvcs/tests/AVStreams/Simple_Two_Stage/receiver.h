@@ -24,7 +24,7 @@
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
-  Receiver_Callback ();
+  Receiver_Callback () = default;
   Receiver_Callback (Receiver_Callback const &) = delete;
   Receiver_Callback &operator= (Receiver_Callback const &) = delete;
   Receiver_Callback (Receiver_Callback &&) = delete;
@@ -77,7 +77,7 @@ private:
 class Receiver
 {
 public:
-  Receiver ();
+  Receiver () = default;
   ~Receiver ();
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;

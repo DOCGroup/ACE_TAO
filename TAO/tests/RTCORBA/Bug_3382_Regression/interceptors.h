@@ -24,7 +24,7 @@ class Client_Request_Interceptor
   /// context in the reply messages.
 public:
   Client_Request_Interceptor (char const *orb_id);
-  ~Client_Request_Interceptor () override;
+  ~Client_Request_Interceptor () override = default;
   Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;

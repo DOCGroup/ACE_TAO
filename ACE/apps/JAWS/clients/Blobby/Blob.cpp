@@ -3,10 +3,6 @@
 #include "Blob_Handler.h"
 #include "ace/OS_NS_string.h"
 
-ACE_Blob::ACE_Blob ()
-{
-}
-
 ACE_Blob::~ACE_Blob ()
 {
   this->close ();

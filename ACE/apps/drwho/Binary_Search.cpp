@@ -80,8 +80,4 @@ Binary_Search::~Binary_Search ()
 
 // Used to initialize the values for the iterators...
 
-Binary_Search::Binary_Search ()
-  : current_ptr_ (0),
-    current_index_ (0)
-{
-}
+Binary_Search::Binary_Search () = default;

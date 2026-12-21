@@ -62,8 +62,8 @@ namespace ACE
           : public ACE::INet::ConnectionFactory
           {
             protected:
-              SessionFactory () {}
-              ~SessionFactory () override {}
+              SessionFactory () = default;
+              ~SessionFactory () override = default;
           };
 
         /**

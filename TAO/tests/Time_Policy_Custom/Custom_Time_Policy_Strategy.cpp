@@ -22,9 +22,7 @@ public:
 
 static ACE_Time_Policy_T<Custom_Time_Policy> custom_time_policy_;
 
-Custom_Time_Policy_Strategy::~Custom_Time_Policy_Strategy ()
-{
-}
+Custom_Time_Policy_Strategy::~Custom_Time_Policy_Strategy () = default;
 
 ACE_Timer_Queue * Custom_Time_Policy_Strategy::create_timer_queue ()
 {

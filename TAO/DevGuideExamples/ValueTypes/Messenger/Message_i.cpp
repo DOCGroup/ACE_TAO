@@ -6,14 +6,6 @@
 
 #include <iostream>
 
-MessageImpl::MessageImpl()
-{
-}
-
-MessageImpl::~MessageImpl()
-{
-}
-
 MessageImpl::MessageImpl
 (Message::AddrList &address,
  char const *user,

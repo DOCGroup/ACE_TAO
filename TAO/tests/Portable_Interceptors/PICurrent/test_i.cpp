@@ -9,10 +9,6 @@ test_i::test_i (PortableInterceptor::Current_ptr current,
 {
 }
 
-test_i::~test_i ()
-{
-}
-
 void
 test_i::invoke_me ()
 {

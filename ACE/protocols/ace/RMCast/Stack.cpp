@@ -10,10 +10,7 @@ namespace ACE_RMCast
   ~Out_Element () = default;
 
   Out_Element::
-  Out_Element ()
-      : out_ (0)
-  {
-  }
+  Out_Element () = default;
 
   void Out_Element::
   out_start (Out_Element* out)
@@ -42,10 +39,7 @@ namespace ACE_RMCast
   ~In_Element () = default;
 
   In_Element::
-  In_Element ()
-      : in_ (0)
-  {
-  }
+  In_Element () = default;
 
   void In_Element::
   in_start (In_Element* in)
