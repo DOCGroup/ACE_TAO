@@ -26,7 +26,7 @@ Client_ORBInitializer::post_init (
 
   // Extract the last forward reference from the argument list.
   CORBA::ULong const args_len = args->length ();
-  for (CORBA::ULong i = 0; i < args_len; ++i)
+  for (CORBA::ULong i {}; i < args_len; ++i)
     if (std::strcmp ("-s", args[i]) == 0
         && i < (args_len - 1))
     {

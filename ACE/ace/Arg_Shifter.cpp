@@ -59,7 +59,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::init ()
     {
       // Fill the temporary array.
       this->argc_ = 0;
-      for (int i = 0; i < this->total_size_; i++)
+      for (int i {}; i < this->total_size_; i++)
         {
           this->temp_[i] = this->argv_[i];
           this->argv_[i] = nullptr;
@@ -164,7 +164,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::consume_arg (int number)
   // Stick knowns at the end of the vector (consumed).
   if (this->is_anything_left() >= number)
     {
-      for (int i = 0, j = this->back_ - (number - 1);
+      for (int i {}, j = this->back_ - (number - 1);
            i < number;
            ++i, ++j, ++this->current_index_)
         {
@@ -187,7 +187,7 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::ignore_arg (int number)
   // Keep unknowns at the head of the vector.
   if (this->is_anything_left () >= number)
     {
-      for (int i = 0;
+      for (int i {};
            i < number;
            i++, this->current_index_++, this->front_++)
         {

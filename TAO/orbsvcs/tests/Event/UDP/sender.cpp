@@ -175,7 +175,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Wait for events, including incoming multicast data.
       // We could also use orb->run(), but that will not let us
       // terminate the application in a nice way.
-      for (int i = 0; i != 25; ++i)
+      for (int i {}; i != 25; ++i)
         {
           CORBA::Boolean const there_is_work = orb->work_pending ();
           if (there_is_work)

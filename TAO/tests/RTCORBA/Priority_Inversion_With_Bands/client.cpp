@@ -138,7 +138,7 @@ Task::svc ()
 
       test->initialize (this->options_.iterations * 2);
 
-      int i = 0;
+      int i {};
       char iteration_description[BUFSIZ];
       for (i = 0; i != this->options_.iterations; ++i)
         {

@@ -225,7 +225,7 @@ Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
   CosNaming::Name name (1);
   name.length (1);
 
-  int sender_context_exists = 0;
+  int sender_context_exists {};
 
   try
     {

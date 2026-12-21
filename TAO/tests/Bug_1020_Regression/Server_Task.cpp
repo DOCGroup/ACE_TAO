@@ -13,7 +13,7 @@ int
 Server_Task::svc ()
 {
   Test::Payload pload(16); pload.length(16);
-  int stop_loop = 0;
+  int stop_loop {};
   for (int i = 0; i != 1000000 && !stop_loop; ++i)
     {
       try

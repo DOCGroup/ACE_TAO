@@ -18,7 +18,7 @@ struct Server_Options
 {
   ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
 };
-int done = 0;
+int done {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)

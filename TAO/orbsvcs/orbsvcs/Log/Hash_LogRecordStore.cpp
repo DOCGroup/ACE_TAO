@@ -227,7 +227,7 @@ TAO_Hash_LogRecordStore::purge_old_records ()
       LOG_RECORD_STORE_ITER iter (rec_map_.begin ());
       LOG_RECORD_STORE_ITER const iter_end (rec_map_.end ());
 
-      for (CORBA::ULongLong i = 0;
+      for (CORBA::ULongLong i {};
            iter != iter_end && i < num_records_to_purge;
            ++i)
         {
@@ -529,7 +529,7 @@ TAO_Hash_LogRecordStore::delete_records_by_id (DsLogAdmin::RecordIdList const &i
 {
   CORBA::ULong count {};
 
-  for (CORBA::ULong i = 0; i < ids.length (); i++)
+  for (CORBA::ULong i {}; i < ids.length (); i++)
     {
       if (this->remove_i (ids [i]) == 0)
         {

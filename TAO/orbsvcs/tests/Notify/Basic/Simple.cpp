@@ -160,7 +160,7 @@ Simple_Test::run_test ()
 {
   CORBA::Any data;
 
-  for (int i = 0; i < this->event_count_; ++i)
+  for (int i {}; i < this->event_count_; ++i)
     {
       data <<= (CORBA::Long)i;
 

@@ -19,7 +19,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  int count = 0;
+  int count {};
   while (ACE_OS::fgets (buf, BUFSIZ, infile))
     {
       buf[ACE_OS::strlen(buf) - 1] = '\0';

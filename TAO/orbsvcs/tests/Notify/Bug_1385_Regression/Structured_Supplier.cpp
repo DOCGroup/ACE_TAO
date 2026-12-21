@@ -212,7 +212,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
               ACE_DEBUG ((LM_DEBUG,
                           "1 supplier sending %d events...\n", max_events));
-              for (int i = 0; i < max_events; ++i)
+              for (int i {}; i < max_events; ++i)
               {
                 ACE_DEBUG ((LM_DEBUG, "+"));
                 SendEvent (i);

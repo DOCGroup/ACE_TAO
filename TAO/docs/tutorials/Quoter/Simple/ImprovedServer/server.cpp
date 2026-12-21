@@ -29,7 +29,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                        poa_manager.in (),
                        policies);
 
-    for (CORBA::ULong i = 0; i != policies.length (); ++i) {
+    for (CORBA::ULong i {}; i != policies.length (); ++i) {
       policies[i]->destroy ();
     }
 
