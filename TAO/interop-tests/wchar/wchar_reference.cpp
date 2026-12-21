@@ -24,7 +24,7 @@ wchar_reference::ref_wstring[NUM_KEYS] =
   {L"have a nice day"};
 
 ACE_OS::WChar
-wchar_reference::ref_warray[NUM_KEYS][10] =
+wchar_reference::ref_warray[NUM_KEYS][WARRAY_LENGTH] =
   { {L'a',L'A',L'!',L'1',L'4',L'[',L'?',L'%',L'X',L'E'} };
 
 ACE_OS::WChar const *
@@ -64,7 +64,7 @@ void
 wchar_reference::assign_warray (short key,
                                 ACE_OS::WChar *warray)
 {
-  std::memcpy(warray, wchar_reference::ref_warray[key], 10*(sizeof(ACE_OS::WChar)) );
+  std::memcpy (warray, wchar_reference::ref_warray[key], WARRAY_LENGTH * sizeof (ACE_OS::WChar));
 }
 
 ACE_OS::WChar const *
@@ -116,12 +116,12 @@ wchar_reference::match_warray (short key, ACE_OS::WChar const *test)
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT("match_warray: key %d\n"),key));
     }
-  for (int i = 0; i < 10; i++)
+  for (size_t i = 0; i < WARRAY_LENGTH; i++)
     {
       if (verbose_)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("  expecting[%d] %x, got %x\n"),
+                      ACE_TEXT("  expecting[%B] %x, got %x\n"),
                       i, wchar_reference::ref_warray[key][i],
                       test[i]));
         }
