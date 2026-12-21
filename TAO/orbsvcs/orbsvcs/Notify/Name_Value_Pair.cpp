@@ -131,7 +131,7 @@ namespace TAO_Notify
     char const *v;
     if (find(p.name(), v))
     {
-      p.assign (static_cast<CORBA::Short> (std::atoi(v)));
+      p.assign (static_cast<CORBA::Short> (std::atoi (v)));
     }
   }
 
@@ -140,7 +140,7 @@ namespace TAO_Notify
     char const *v;
     if (find(p.name(), v))
     {
-      p.assign (static_cast<CORBA::Long> (std::atoi(v)));
+      p.assign (static_cast<CORBA::Long> (std::atoi (v)));
     }
   }
 
@@ -174,7 +174,7 @@ namespace TAO_Notify
     char const *val;
     if (find(n, val))
     {
-      v = static_cast<CORBA::Long> (std::atoi(val));
+      v = static_cast<CORBA::Long> (std::atoi (val));
       return true;
     }
     return false;

@@ -8,7 +8,7 @@
 class MySignalHandler : public ACE_Event_Handler
   {
   public:
-    int handle_signal(int signo, siginfo_t * = nullptr, ucontext_t * = nullptr) override
+    int handle_signal (int signo, siginfo_t * = nullptr, ucontext_t * = nullptr) override
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Signal %d\n"), signo));
       return 0;

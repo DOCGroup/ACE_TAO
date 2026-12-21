@@ -60,7 +60,7 @@ private:
   ACE_Allocator *allocator_ {};
 
   /// Helper data structure to minimize memory allocations...
-  ACE_Locked_Data_Block<ACE_Lock_Adapter<TAO_SYNCH_MUTEX> > data_block_;
+  ACE_Locked_Data_Block<ACE_Lock_Adapter<TAO_SYNCH_MUTEX>> data_block_;
 };
 
 class TAO_Event_Serv_Export TAO_CEC_Dispatch_Command : public ACE_Message_Block

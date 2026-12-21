@@ -255,7 +255,7 @@ void wpdu::copy_iovec (iovec &dest, iovec const &src)
     return;
   }
 
-   std::memmove( dest.iov_base, src.iov_base, src.iov_len);
+   std::memmove (dest.iov_base, src.iov_base, src.iov_len);
    dest.iov_len = src.iov_len;
 }
 

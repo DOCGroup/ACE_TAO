@@ -50,7 +50,7 @@ QoS_Util::parse_args ()
             this->protocol_ = IPPROTO_TCP;
           }
         else
-          if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT("udp")) == 0)
+          if (ACE_OS::strcasecmp (get_opts.opt_arg (), ACE_TEXT ("udp")) == 0)
             {
               this->protocol_ = IPPROTO_UDP;
             }

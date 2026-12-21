@@ -86,12 +86,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     consumer_admin ->add_filter (ca_filter.in());
 
-    CosNotification::EventTypeSeq added(1);
+    CosNotification::EventTypeSeq added (1);
     CosNotification::EventTypeSeq removed (0);
     added.length (1);
     removed.length (0);
 
-    added[0].domain_name =  CORBA::string_dup ("*");
+    added[0].domain_name = CORBA::string_dup ("*");
     added[0].type_name = CORBA::string_dup ("*");
 
     consumer_admin->subscription_change (added, removed);

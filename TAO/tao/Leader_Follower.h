@@ -294,7 +294,7 @@ private:
     Deferred_Event () = delete;
     Deferred_Event (ACE_Event_Handler* h);
 
-    ACE_Event_Handler* handler () const;
+    ACE_Event_Handler *handler () const;
   private:
     ACE_Event_Handler_var eh_;
   };

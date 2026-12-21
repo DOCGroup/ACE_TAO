@@ -11,8 +11,8 @@
 
 struct Options
 {
-  ACE_TCHAR const *ior1 {ACE_TEXT ("file://test1.ior")};
-  ACE_TCHAR const *ior2 {ACE_TEXT ("file://test2.ior")};
+  ACE_TCHAR const *ior1 {ACE_TEXT("file://test1.ior")};
+  ACE_TCHAR const *ior2 {ACE_TEXT("file://test2.ior")};
   int one_shot_factory {1};
 };
 

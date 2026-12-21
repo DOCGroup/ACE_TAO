@@ -19,11 +19,11 @@ void stringseq_time_test (CORBA::ULong num_loops, bool use_long_str)
   CORBA::ULong str_len;
 
   Str_Sequences seqs;
-  seqs.first_str.length(0);
-  seqs.second_str.length(0);
+  seqs.first_str.length (0);
+  seqs.second_str.length (0);
 
   // start timing
-  timer.start();
+  timer.start ();
 
   for (CORBA::ULong idx = 0; idx < num_loops; ++idx)
   {
@@ -65,16 +65,16 @@ void seqstrseq_time_test (CORBA::ULong num_seq_loops,
   CORBA::ULong str_len;
 
   Sequence_Str_Sequences seqs;
-  seqs.seq_str_seq.length(0);
+  seqs.seq_str_seq.length (0);
 
   // start timing
-  timer.start();
+  timer.start ();
 
   for (CORBA::ULong seq_idx = 0; seq_idx < num_seq_loops; ++seq_idx)
   {
     sss_len = seqs.seq_str_seq.length();
-    seqs.seq_str_seq.length(sss_len + 1);
-    Str_Sequences & strs = seqs.seq_str_seq[sss_len];
+    seqs.seq_str_seq.length (sss_len + 1);
+    Str_Sequences &strs = seqs.seq_str_seq[sss_len];
     //strs.first_str.length(0);
     for (CORBA::ULong str_idx = 0; str_idx < num_string_loops; ++str_idx)
     {
@@ -115,7 +115,7 @@ void big_time_test (CORBA::ULong num_list_loops,
   ACE_High_Res_Timer timer;
   ACE_hrtime_t time {};
   Seq_Structs big_list;
-  big_list.seq.length(0);
+  big_list.seq.length (0);
 
   CORBA::ULong big_len;
   CORBA::ULong red_len;
@@ -123,13 +123,13 @@ void big_time_test (CORBA::ULong num_list_loops,
   CORBA::ULong str_len;
 
   // start timing
-  timer.start();
+  timer.start ();
 
   for (CORBA::ULong list_idx = 0; list_idx < num_list_loops; ++list_idx)
   {
     big_len = big_list.seq.length();
-    big_list.seq.length(big_len + 1);
-    Biglist_Struct & list = big_list.seq[big_len];
+    big_list.seq.length (big_len + 1);
+    Biglist_Struct &list = big_list.seq[big_len];
 
     for (CORBA::ULong seq_idx = 0; seq_idx < num_seq_loops; ++seq_idx)
     {

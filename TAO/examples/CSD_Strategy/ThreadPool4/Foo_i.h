@@ -21,13 +21,13 @@ class Foo_i : public virtual POA_Foo
 
     void op1 () override;
 
-    void op2(CORBA::Long value) override;
+    void op2 (CORBA::Long value) override;
 
-    CORBA::Long op3() override;
+    CORBA::Long op3 () override;
 
-    void op4(CORBA::Long value) override;
+    void op4 (CORBA::Long value) override;
 
-    void op5() override;
+    void op5 () override;
 
     CORBA::Boolean op6 (
         const char * user_name,
@@ -77,7 +77,7 @@ class Foo_i : public virtual POA_Foo
     void test_callback (
       ) override;
 
-    void done() override;
+    void done () override;
 
 
   private:

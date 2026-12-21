@@ -91,7 +91,7 @@ bool TestBroadcaster::sendData()
   try
   {
     CosNotification::EventBatch events;
-    events.length(5);
+    events.length (5);
 
     for (CORBA::ULong idx = 0, max = events.length(); idx < max; ++idx)
     {
