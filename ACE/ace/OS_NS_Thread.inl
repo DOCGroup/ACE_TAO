@@ -1,4 +1,5 @@
 #include "ace/OS_NS_macros.h"
+#include <cstring>
 #include <memory>
 // for timespec_t, perhaps move it to os_time.h
 #include "ace/Time_Value.h"
@@ -149,7 +150,7 @@ ACE_OS::condattr_init (ACE_condattr_t &attributes, int type)
     * require zeroing of mutex/condition objects to function correctly
     * but also of the attribute objects.
     */
-  ACE_OS::memset (&attributes, 0, sizeof (attributes));
+  std::memset (&attributes, 0, sizeof (attributes));
 #       endif
   if (
       ACE_ADAPT_RETVAL (pthread_condattr_init (&attributes), result) == 0
@@ -295,7 +296,7 @@ ACE_OS::cond_init (ACE_cond_t *cv,
    *   block of memory so as to avoid spurious EBUSY return code
    *   when calling this routine.
    */
-  ACE_OS::memset (cv, 0, sizeof (*cv));
+  std::memset (cv, 0, sizeof (*cv));
 #     endif
 
   if (ACE_ADAPT_RETVAL (pthread_cond_init (cv, &attributes), result) == 0)
@@ -1659,7 +1660,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
 #   if defined (ACE_LACKS_NAMED_POSIX_SEM)
       s->new_sema_ = true;
 #   endif /* ACE_LACKS_NAMED_POSIX_SEM */
-      ACE_OS::memset(s->sema_, 0, sizeof(*s->sema_));
+      std::memset(s->sema_, 0, sizeof(*s->sema_));
       return ::sem_init (s->sema_, type != USYNC_THREAD, count);
 #  endif /* ACE_LACKS_UNNAMED_SEMAPHORE */
     }

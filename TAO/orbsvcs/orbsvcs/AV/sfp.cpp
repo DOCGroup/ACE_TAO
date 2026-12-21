@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 #include "orbsvcs/Log_Macros.h"
@@ -1308,7 +1309,7 @@ TAO_SFP_Producer_Object::TAO_SFP_Producer_Object (TAO_AV_Callback *callback,
       TAO_Tokenizer options (flow_string[2],'=');
       if (options [1] != 0)
       {
-        this->max_credit_ = ACE_OS::atoi (options[1]);
+        this->max_credit_ = std::atoi (options[1]);
       }
     }
 }

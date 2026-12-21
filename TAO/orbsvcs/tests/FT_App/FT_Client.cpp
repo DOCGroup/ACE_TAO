@@ -1,4 +1,6 @@
 #include "FT_TestReplicaC.h"
+#include <cstdlib>
+#include <cstring>
 #include <ace/Vector_T.h>
 #include <ace/SString.h>
 #include <ace/Get_Opt.h>
@@ -232,7 +234,7 @@ int FTClientMain::pass (
       char *str_ = ACE_OS::fgets (buffer, sizeof(buffer)-1, this->commandIn_);
       if ( str_ )
       {
-        str_ = ACE_OS::strrchr (str_, '\n');
+        str_ = std::strrchr (str_, '\n');
         if ( str_ )
         {
           *str_ = '\0';
@@ -247,7 +249,7 @@ int FTClientMain::pass (
       char op = command[0];
       ACE_CString cdr = command.substr(1);
       char * junque;
-      long operand = ACE_OS::strtol(cdr.c_str(),&junque, 10);
+      long operand = std::strtol(cdr.c_str(),&junque, 10);
 
       if (this->verbose_ >= NOISY)
       {

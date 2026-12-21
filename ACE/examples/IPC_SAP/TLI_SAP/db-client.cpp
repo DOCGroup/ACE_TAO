@@ -30,7 +30,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (con.connect (client, ACE_INET_Addr (port, host_name)) == -1)
     ACE_OS::t_error ((char *) host_name), ACE_OS::exit (1);
 
-  ACE_OS::strcpy (buf, ACE_TEXT_ALWAYS_CHAR (emp_num));
+  std::strcpy (buf, ACE_TEXT_ALWAYS_CHAR (emp_num));
   n = std::strlen (buf);
 
   if (client.send_n (buf, n) != n)

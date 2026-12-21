@@ -1,6 +1,7 @@
 // file      : Receiver.cpp
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "ace/Vector_T.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
 #include <memory>
 #include "ace/OS_NS_string.h"
@@ -99,9 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       {
         received[msg.sn] = 1;
 
-        if (ACE_OS::memcmp (expected_msg.payload,
-                            msg.payload,
-                            payload_size * sizeof (short)) != 0)
+        if (std::memcmp (expected_msg.payload, msg.payload, payload_size * sizeof (short)) != 0)
         {
           damaged[msg.sn] = 1;
         }
