@@ -9,9 +9,92 @@
 #endif /* ACE_LACKS_STRPTIME */
 
 #include "ace/OS_NS_Thread.h"
+#include "ace/OS_NS_string.h"
 #include "ace/Object_Manager_Base.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
+
+ACE_TCHAR *
+ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
+{
+  ACE_OS_TRACE ("ACE_OS::ctime_r");
+
+  constexpr int ctime_buf_size = 26;
+
+#if defined (ACE_HAS_REENTRANT_FUNCTIONS)
+
+  char *bufp {};
+#   if defined (ACE_USES_WCHAR)
+  char narrow_buf[ctime_buf_size];
+  bufp = narrow_buf;
+#   else
+  bufp = buf;
+#   endif /* ACE_USES_WCHAR */
+
+  if (buflen < ctime_buf_size)
+    {
+      errno = ERANGE;
+      return nullptr;
+    }
+#   if defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
+  ACE_OSCALL (::ctime_r (t, bufp), char *, bufp);
+#   else /* ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
+
+#      if defined (ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R)
+  bufp = ::ctime_r (t, bufp, reinterpret_cast<size_t*>(&buflen));
+#      else /* ACE_CTIME_R_RETURNS_INT */
+  bufp = ::ctime_r (t, bufp, buflen);
+#      endif /* ACE_CTIME_R_RETURNS_INT */
+
+#   endif /* ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
+
+  if (bufp == nullptr)
+    {
+      return nullptr;
+    }
+
+#   if defined (ACE_USES_WCHAR)
+  ACE_Ascii_To_Wide wide_buf (bufp);
+  ACE_OS::strcpy (buf, wide_buf.wchar_rep ());
+  return buf;
+#   else
+  return bufp;
+#   endif /* ACE_USES_WCHAR */
+
+#elif defined (ACE_HAS_TR24731_2005_CRT)
+  if (buflen < ctime_buf_size)
+    {
+      errno = ERANGE;
+      return nullptr;
+    }
+  ACE_TCHAR *result = buf;
+#  if defined (ACE_USES_WCHAR)
+  ACE_SECURECRTCALL (_wctime_s (buf, buflen, t), wchar_t *, 0, result);
+#  else
+  ACE_SECURECRTCALL (ctime_s (buf, buflen, t), char *, 0, result);
+#  endif
+  return result;
+
+#else /* ACE_HAS_REENTRANT_FUNCTIONS */
+  if (buflen < ctime_buf_size)
+    {
+      errno = ERANGE;
+      return nullptr;
+    }
+
+  ACE_TCHAR *result {};
+#     if defined (ACE_USES_WCHAR)
+  ACE_OSCALL (::_wctime (t), wchar_t *, result);
+#     else /* ACE_USES_WCHAR */
+  ACE_OSCALL (::ctime (t), char *, result);
+#     endif /* ACE_USES_WCHAR */
+  if (result != nullptr)
+    {
+      ACE_OS::strsncpy (buf, result, buflen);
+    }
+  return buf;
+#endif /* ACE_HAS_REENTRANT_FUNCTIONS */
+}
 
 struct tm *
 ACE_OS::localtime_r (const time_t *t, struct tm *res)

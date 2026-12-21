@@ -177,7 +177,7 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   ACE_TCHAR *ctime (const time_t *t);
 
-  ACE_NAMESPACE_INLINE_FUNCTION
+  extern ACE_Export
   ACE_TCHAR *ctime_r (const time_t *clock, ACE_TCHAR *buf, int buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION

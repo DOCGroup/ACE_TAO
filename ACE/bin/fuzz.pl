@@ -1024,8 +1024,7 @@ sub check_for_improper_main_declaration ()
     }
 }
 
-# This test checks for the use of "inline" instead of ACE_INLINE.
-# C++17 inline constexpr declarations must remain inline in all builds.
+# This test checks for the use of "inline" instead of ACE_INLINE
 sub check_for_inline ()
 {
     return if is_suppressed ();
@@ -1042,7 +1041,7 @@ sub check_for_inline ()
                 if (/FUZZ\: enable check_for_inline/) {
                     $disable = 0;
                 }
-                if ($disable == 0 and m/^\s*inline\b/ and not m/^\s*inline\s+constexpr\b/) {
+                if ($disable == 0 and m/^\s*inline/) {
                     print_error ("$file:$.: 'inline' keyword found");
                 }
             }
