@@ -7,6 +7,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "orbsvcs/CosEvent/CEC_Event_Loader.h"
 #include "ace/Dynamic_Service.h"
 
@@ -196,23 +197,25 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
           CORBA::String_var ior =
             orb->object_to_string (event_channel.in ());
 
-          FILE *iorf = ACE_OS::fopen (ior_file, ACE_TEXT("w"));
-          if (iorf != nullptr)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> iorf (
+            ACE_OS::fopen (ior_file, ACE_TEXT("w")), &ACE_OS::fclose);
+          if (iorf)
             {
-              ACE_OS::fprintf (iorf, "%s\n", ior.in ());
-              ACE_OS::fclose (iorf);
+              ACE_OS::fprintf (iorf.get (), "%s\n", ior.in ());
+              iorf.reset ();
             }
         }
 
       if (pid_file != nullptr)
         {
-          FILE *pidf = ACE_OS::fopen (pid_file, ACE_TEXT("w"));
-          if (pidf != nullptr)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pidf (
+            ACE_OS::fopen (pid_file, ACE_TEXT("w")), &ACE_OS::fclose);
+          if (pidf)
             {
-              ACE_OS::fprintf (pidf,
+              ACE_OS::fprintf (pidf.get (),
                                "%ld\n",
                                static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pidf);
+              pidf.reset ();
             }
         }
 
@@ -318,23 +321,25 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
               CORBA::String_var ior =
                 orb->object_to_string (event_channel.in ());
 
-              FILE *iorf = ACE_OS::fopen (ior_file, ACE_TEXT("w"));
-              if (iorf != nullptr)
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> iorf (
+                ACE_OS::fopen (ior_file, ACE_TEXT("w")), &ACE_OS::fclose);
+              if (iorf)
                 {
-                  ACE_OS::fprintf (iorf, "%s\n", ior.in ());
-                  ACE_OS::fclose (iorf);
+                  ACE_OS::fprintf (iorf.get (), "%s\n", ior.in ());
+                  iorf.reset ();
                 }
             }
 
           if (pid_file != nullptr)
             {
-              FILE *pidf = ACE_OS::fopen (pid_file, ACE_TEXT("w"));
-              if (pidf != nullptr)
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pidf (
+                ACE_OS::fopen (pid_file, ACE_TEXT("w")), &ACE_OS::fclose);
+              if (pidf)
                 {
-                  ACE_OS::fprintf (pidf,
+                  ACE_OS::fprintf (pidf.get (),
                                    "%ld\n",
                                    static_cast<long> (ACE_OS::getpid ()));
-                  ACE_OS::fclose (pidf);
+                  pidf.reset ();
                 }
             }
 

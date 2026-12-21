@@ -65,11 +65,11 @@ write_ior_to_file (CORBA::ORB_ptr orb,
                    ACE_TEXT_ALWAYS_CHAR (ior_output_file),
                    ior_count++);
 
-  FILE *output_file =
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
     ACE_OS::fopen (filename,
-                   "w");
+                   "w"), &ACE_OS::fclose);
 
-  if (output_file == nullptr)
+  if (!output_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Cannot open output file for writing IOR: %s",
@@ -77,11 +77,11 @@ write_ior_to_file (CORBA::ORB_ptr orb,
                         -1);
     }
 
-  ACE_OS::fprintf (output_file,
+  ACE_OS::fprintf (output_file.get (),
                    "%s",
                    ior.in ());
 
-  ACE_OS::fclose (output_file);
+  output_file.reset ();
 
   return 0;
 }

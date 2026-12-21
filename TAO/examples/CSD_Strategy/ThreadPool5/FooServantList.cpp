@@ -1,4 +1,5 @@
 #include "FooServantList.h"
+#include <memory>
 #include "Foo_i.h"
 #include "Callback_i.h"
 #include "ClientTask.h"
@@ -108,9 +109,10 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
         = this->orb_->object_to_string(obj.in());
 
       ACE_TString const filename = servant_name + ACE_TEXT(".ior");
-      FILE* ior_file = ACE_OS::fopen(filename.c_str(), "w");
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_file (
+        ACE_OS::fopen(filename.c_str(), "w"), &ACE_OS::fclose);
 
-      if (ior_file == 0)
+      if (!ior_file)
         {
           ACE_ERROR((LM_ERROR,
                      "(%P|%t) Cannot open output file (%s) for writing IOR.",
@@ -123,8 +125,8 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
                      "(%P|%t) writing IOR to file %s\n",
                      filename.c_str()));
         }
-      ACE_OS::fprintf(ior_file, "%s", ior.in());
-      ACE_OS::fclose(ior_file);
+      ACE_OS::fprintf(ior_file.get (), "%s", ior.in());
+      ior_file.reset ();
     }
 }
 

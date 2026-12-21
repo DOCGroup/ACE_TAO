@@ -8,6 +8,7 @@
  *  @author Curt Hibbs <hibbs_c@ociweb.com>
  */
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "FT_ReplicationManager.h"
 #include "FT_Property_Validator.h"
 
@@ -891,12 +892,12 @@ TAO::FT_ReplicationManager::delete_object (
 int TAO::FT_ReplicationManager::write_ior ()
 {
   int result = -1;
-  FILE* out = ACE_OS::fopen (this->ior_output_file_, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> out (ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
   if (out)
   {
     CORBA::String_var const ior_str = this->orb_->object_to_string (this->replication_manager_ref_.in ());
-    ACE_OS::fprintf (out, "%s", ior_str.in ());
-    ACE_OS::fclose (out);
+    ACE_OS::fprintf (out.get (), "%s", ior_str.in ());
+    out.reset ();
     result = 0;
   }
   else

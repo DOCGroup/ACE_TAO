@@ -1,4 +1,5 @@
 #include "TestI.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
@@ -67,17 +68,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (test.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *file = ACE_OS::fopen (ior_output_file, "w");
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> file (ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
 
-      if (file == nullptr)
+      if (!file)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            " (%P|%t) could not open server.ior\n"),
                           1);
       }
 
-      ACE_OS::fprintf (file, "%s", ior.in ());
-      ACE_OS::fclose (file);
+      ACE_OS::fprintf (file.get (), "%s", ior.in ());
+      file.reset ();
 
       poa_manager->activate ();
 

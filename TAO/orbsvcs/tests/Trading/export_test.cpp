@@ -141,11 +141,12 @@ int failure = 0;
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("*** Offer Exporter tests complete.\n")));
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("*** Now serving dynamic properties.\n")));
 
-      FILE *ready_file = ACE_OS::fopen (done_file, ACE_TEXT("w"));
-      if (ready_file != nullptr)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ready_file (
+        ACE_OS::fopen (done_file, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (ready_file)
         {
-          ACE_OS::fprintf (ready_file, "The export test is ready\n");
-          ACE_OS::fclose (ready_file);
+          ACE_OS::fprintf (ready_file.get (), "The export test is ready\n");
+          ready_file.reset ();
         }
       else
         {

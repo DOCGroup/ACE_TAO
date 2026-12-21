@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/SString.h"
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/FtRtEvent/Utils/FTEC_Gateway.h"
@@ -93,15 +94,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     {
       CORBA::String_var const str = orb->object_to_string (gateway.in ());
 
-      FILE *output_file=
-        ACE_OS::fopen (ior_file_name.c_str(), "w");
-      if (output_file == nullptr)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+        ACE_OS::fopen (ior_file_name.c_str(), "w"), &ACE_OS::fclose);
+      if (!output_file)
         ORBSVCS_ERROR_RETURN ((LM_ERROR,
         "Cannot open output file for writing IOR: %s",
         ior_file_name.c_str()),
         1);
-      ACE_OS::fprintf (output_file, "%s", str.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", str.in ());
+      output_file.reset ();
     }
 
     orb->run ();

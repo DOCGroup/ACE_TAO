@@ -1,4 +1,5 @@
 #include "Supplier_Client.h"
+#include <memory>
 
 #include "ORB_Run_Task.h"
 #include "ace/Arg_Shifter.h"
@@ -151,17 +152,18 @@ TAO_Notify_ThreadPool_Supplier_Client::write_ior ()
   CosNotifyComm::StructuredPushSupplier_var objref = this->supplier_->_this ();
 
   // Write the ior to a file to signal waiting consumers.
-  FILE *ior_output_file = ACE_OS::fopen (this->ior_file_name_.c_str (), ACE_TEXT("w"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_output_file (
+    ACE_OS::fopen (this->ior_file_name_.c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
 
-  if (ior_output_file != 0)
+  if (ior_output_file)
     {
       CORBA::String_var str =
         this->orb_objects_.orb_->object_to_string (objref.in ());
 
-      ACE_OS::fprintf (ior_output_file,
+      ACE_OS::fprintf (ior_output_file.get (),
                        "%s",
                        str.in ());
-      ACE_OS::fclose (ior_output_file);
+      ior_output_file.reset ();
     }
 }
 

@@ -71,16 +71,16 @@ Server_Task::svc ()
 static int
 write_ior_to_file (char const *ior)
 {
-  FILE *output_file = ACE_OS::fopen (ior_file, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
+  if (!output_file)
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
                        ior_file),
                       -1);
 
   int result = 0;
 
-  result = ACE_OS::fprintf (output_file,
+  result = ACE_OS::fprintf (output_file.get (),
                             "%s",
                             ior);
   if (result < 0 ||
@@ -91,7 +91,7 @@ write_ior_to_file (char const *ior)
                        ior_file),
                       -1);
 
-  ACE_OS::fclose (output_file);
+  output_file.reset ();
 
   return 0;
 }

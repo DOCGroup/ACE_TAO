@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include <cstring>
@@ -367,15 +368,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var ior =
         orb->object_to_string (test.in ());
 
-      FILE *output_file =
-        ACE_OS::fopen (ior_file, "w");
-      ACE_ASSERT (output_file != nullptr);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+      ACE_ASSERT (output_file);
 
-      u_int const result = ACE_OS::fprintf (output_file, "%s", ior.in ());
+      u_int const result = ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       ACE_ASSERT (result == std::strlen (ior.in ()));
       ACE_UNUSED_ARG (result);
 
-      ACE_OS::fclose (output_file);
+      output_file.reset ();
 
       poa_manager->activate ();
 

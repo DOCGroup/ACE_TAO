@@ -3,6 +3,7 @@
 // at minimum.
 
 #include "Event_i.h"
+#include <memory>
 #include "orbsvcs/CosEventCommS.h"
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "tao/corba.h"
@@ -81,12 +82,13 @@ public:
     // If the ec_ior_output_file exists, output the ior to it
     if (ec_ior_output_file != nullptr)
       {
-        FILE * output_file = ACE_OS::fopen (ec_ior_output_file, ACE_TEXT("w"));
-        if (output_file == nullptr)
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+          ACE_OS::fopen (ec_ior_output_file, ACE_TEXT("w")), &ACE_OS::fclose);
+        if (!output_file)
           throw std::invalid_argument("Cannot open channel ior output file");
 
-        ACE_OS::fprintf (output_file, "%s", ior.in ());
-        ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+        output_file.reset ();
       }
 
     ACE_DEBUG((LM_DEBUG, "TestConsumer: write channel ior to file %s\n", ec_ior_output_file));

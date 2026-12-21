@@ -5,6 +5,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "FT_Notifier_i.h"
 
 #include "ace/Get_Opt.h"
@@ -117,11 +118,11 @@ int TAO::FT_FaultNotifier_i::idle (int & result)
 int TAO::FT_FaultNotifier_i::write_ior ()
 {
   int result = -1;
-  FILE* out = ACE_OS::fopen (this->ior_output_file_, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> out (ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
   if (out)
   {
-    ACE_OS::fprintf (out, "%s", this->ior_.in ());
-    ACE_OS::fclose (out);
+    ACE_OS::fprintf (out.get (), "%s", this->ior_.in ());
+    out.reset ();
     result = 0;
   }
   else

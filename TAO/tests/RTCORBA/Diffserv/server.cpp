@@ -1,4 +1,5 @@
 #include "testS.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/RTCORBA/RTCORBA.h"
@@ -91,9 +92,9 @@ create_object (PortableServer::POA_ptr poa,
 
   CORBA::String_var const ior = orb->object_to_string (object.in ());
 
-  FILE *output_file= ACE_OS::fopen (filename, "w");
-  ACE_OS::fprintf (output_file, "%s", ior.in ());
-  ACE_OS::fclose (output_file);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+  output_file.reset ();
 }
 
 int

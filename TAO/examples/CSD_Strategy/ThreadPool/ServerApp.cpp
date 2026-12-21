@@ -1,4 +1,5 @@
 #include "ServerApp.h"
+#include <memory>
 #include "Foo_i.h"
 #include "OrbShutdownTask.h"
 #include "ace/Get_Opt.h"
@@ -109,9 +110,10 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
     = orb->object_to_string (obj.in ());
 
   // Write the stringified object reference to the ior file.
-  FILE* ior_file = ACE_OS::fopen(this->ior_filename_.c_str(), "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_file (
+    ACE_OS::fopen(this->ior_filename_.c_str(), "w"), &ACE_OS::fclose);
 
-  if (ior_file == 0)
+  if (!ior_file)
     {
       ACE_ERROR ((LM_ERROR,
                  "(%P|%t) Cannot open output file for writing IOR: %s",
@@ -119,8 +121,8 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  ACE_OS::fprintf(ior_file, "%s", ior.in ());
-  ACE_OS::fclose(ior_file);
+  ACE_OS::fprintf(ior_file.get (), "%s", ior.in ());
+  ior_file.reset ();
 
   // Activate the POA Manager
   poa_manager->activate ();

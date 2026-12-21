@@ -4,6 +4,7 @@
  *  @author Irfan Pyarali
  */
 #include "ace/streams.h"
+#include <memory>
 #include "ace/SString.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
@@ -174,41 +175,45 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Stringyfy all the object references and print them out.
       CORBA::String_var const forth_ior = orb->object_to_string (a_tie.in ());
 
-      FILE *output_file_1 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_1), "w");
-      FILE *output_file_2 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_2), "w");
-      FILE *output_file_3 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_3), "w");
-      FILE *output_file_4 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_4), "w");
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_1 (
+        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_1), "w"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_2 (
+        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_2), "w"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_3 (
+        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_3), "w"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_4 (
+        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_4), "w"), &ACE_OS::fclose);
 
       if (output_file_1)
       {
-        ACE_OS::fprintf (output_file_1,
+        ACE_OS::fprintf (output_file_1.get (),
                          "%s",
                          first_ior.in ());
-        ACE_OS::fclose (output_file_1);
+        output_file_1.reset ();
       }
 
       if (output_file_2)
       {
-        ACE_OS::fprintf (output_file_2,
+        ACE_OS::fprintf (output_file_2.get (),
                          "%s",
                          second_ior.in ());
-        ACE_OS::fclose (output_file_2);
+        output_file_2.reset ();
       }
 
       if (output_file_3)
       {
-        ACE_OS::fprintf (output_file_3,
+        ACE_OS::fprintf (output_file_3.get (),
                          "%s",
                          third_ior.in ());
-        ACE_OS::fclose (output_file_3);
+        output_file_3.reset ();
       }
 
       if (output_file_4)
       {
-        ACE_OS::fprintf (output_file_4,
+        ACE_OS::fprintf (output_file_4.get (),
                          "%s",
                          forth_ior.in ());
-        ACE_OS::fclose (output_file_4);
+        output_file_4.reset ();
       }
 
       // Stringyfy all the object references and print them out.
@@ -217,23 +222,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Stringyfy all the object references and print them out.
       CORBA::String_var const sixth_ior = orb->object_to_string (c_tie.in ());
 
-      FILE *output_file_5 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_5), "w");
-      FILE *output_file_6 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_6), "w");
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_5 (
+        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_5), "w"), &ACE_OS::fclose);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_6 (
+        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_6), "w"), &ACE_OS::fclose);
 
       if (output_file_5)
       {
-        ACE_OS::fprintf (output_file_5,
+        ACE_OS::fprintf (output_file_5.get (),
                          "%s",
                          fifth_ior.in ());
-        ACE_OS::fclose (output_file_5);
+        output_file_5.reset ();
       }
 
       if (output_file_6)
       {
-        ACE_OS::fprintf (output_file_6,
+        ACE_OS::fprintf (output_file_6.get (),
                          "%s",
                          sixth_ior.in ());
-        ACE_OS::fclose (output_file_6);
+        output_file_6.reset ();
       }
 
       poa_manager->activate ();

@@ -1,4 +1,5 @@
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/OS_NS_pwd.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
@@ -72,9 +73,9 @@ File_Manager::open_passwd_file ()
 {
   char *filename = const_cast<char *> ("passwd-XXXXXX");
   ACE_HANDLE const f = ACE_OS::mkstemp (filename);
-  FILE *fp = ACE_OS::fdopen (f, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (ACE_OS::fdopen (f, "w"), &ACE_OS::fclose);
 
-  if (fp == 0)
+  if (!fp)
     {
       return -1;
     }
@@ -92,7 +93,7 @@ File_Manager::open_passwd_file ()
           *cp = '\0';
         }
 
-        ACE_OS::fprintf (fp,
+        ACE_OS::fprintf (fp.get (),
                          "%-8.8s %s\n",
                          pwent->pw_name,
                          pwent->pw_gecos);
@@ -101,7 +102,7 @@ File_Manager::open_passwd_file ()
 
   ACE_OS::endpwent ();
 
-  ACE_OS::fclose (fp);
+  fp.reset ();
 
   if (this->mmap_.map (filename) == -1)
     {

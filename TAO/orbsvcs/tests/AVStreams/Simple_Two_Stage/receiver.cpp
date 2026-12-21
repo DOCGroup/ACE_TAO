@@ -75,9 +75,9 @@ Receiver_Callback::dump_samples (const char* file)
   ACE_DEBUG ((LM_DEBUG,
               "Dumping Stats.....\n"));
 
-  FILE* stats_file = ACE_OS::fopen (file, "wb");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> stats_file (ACE_OS::fopen (file, "wb"), &ACE_OS::fclose);
 
-  if (stats_file == nullptr)
+  if (!stats_file)
     {
       ACE_ERROR ((LM_ERROR,
                   "Stats.dat cannot be opened\n"));
@@ -90,16 +90,16 @@ Receiver_Callback::dump_samples (const char* file)
     }
 
   stats_.dump_results (ACE_TEXT("Inter Frame Arrival Time Statistics "),
-                       stats_file,
+                       stats_file.get (),
                        1);
   //  ACE_High_Res_Timer::global_scale_factor ());
 
   for (i = 0; i < stats_index; i++)
     {
-      ACE_OS::fprintf (stats_file, "%d\n",stats [i]);
+      ACE_OS::fprintf (stats_file.get (), "%d\n",stats [i]);
     }
 
-  ACE_OS::fclose (stats_file);
+  stats_file.reset ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Done\n"));

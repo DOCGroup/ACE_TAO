@@ -208,16 +208,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
     if (ior_output_file != 0)
     {
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+        ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+      if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
         "Cannot open output file %s for "
         "writing IOR: %C",
         ior_output_file,
         ior.in ()),
         1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      output_file.reset ();
     }
 
     CosNotifyChannelAdmin::SupplierAdmin_var admin =

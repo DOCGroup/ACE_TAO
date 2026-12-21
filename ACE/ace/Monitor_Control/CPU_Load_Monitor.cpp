@@ -33,9 +33,6 @@ namespace ACE
       , prev_idle_ (0)
       , prev_total_ (0.0)
 #endif
-#if defined (ACE_LINUX)
-      , file_ptr_ (nullptr)
-#endif
     {
       this->init ();
     }
@@ -109,10 +106,10 @@ namespace ACE
     void
     CPU_Load_Monitor::access_proc_stat (unsigned long *which_idle)
     {
-      this->file_ptr_ = ACE_OS::fopen (ACE_TEXT ("/proc/stat"),
-                                       ACE_TEXT ("r"));
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const file_ptr (
+        ACE_OS::fopen (ACE_TEXT ("/proc/stat"), ACE_TEXT ("r")), &ACE_OS::fclose);
 
-      if (this->file_ptr_ == nullptr)
+      if (!file_ptr)
         {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("CPU load - opening /proc/stat failed\n")));
@@ -122,7 +119,7 @@ namespace ACE
       char *item = nullptr;
       char *arg = nullptr;
 
-      while ((ACE_OS::fgets (buf_, sizeof (buf_), file_ptr_)) != nullptr)
+      while ((ACE_OS::fgets (buf_, sizeof (buf_), file_ptr.get ())) != nullptr)
         {
           item = ACE_OS::strtok (this->buf_, " \t\n");
           arg = ACE_OS::strtok (nullptr, "\n");
@@ -143,8 +140,6 @@ namespace ACE
               break;
             }
         }
-
-      ACE_OS::fclose (this->file_ptr_);
     }
 #endif
   }

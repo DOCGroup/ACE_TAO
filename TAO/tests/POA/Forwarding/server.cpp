@@ -8,6 +8,7 @@
  */
 
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "test_i.h"
 #include "Servant_Activator.h"
 #include "ace/OS_NS_stdio.h"
@@ -137,8 +138,9 @@ create_servant_manager (CORBA::ORB_ptr orb,
   CORBA::String_var ior =
     orb->object_to_string (test.in ());
 
-  FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
-  if (output_file == 0)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+    ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+  if (!output_file)
     {
       ACE_ERROR ((LM_ERROR,
                   "Cannot open output file for writing IOR: %s\n",
@@ -146,10 +148,10 @@ create_servant_manager (CORBA::ORB_ptr orb,
     }
   else
     {
-      ACE_OS::fprintf (output_file,
+      ACE_OS::fprintf (output_file.get (),
                       "%s",
                       ior.in ());
-      ACE_OS::fclose (output_file);
+      output_file.reset ();
     }
 
   return activator;

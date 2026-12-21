@@ -440,11 +440,12 @@ Shared_Backing_Store::persistent_update (const Server_Info_Ptr& info, bool add)
       this->persist (fp, *info, "", this->repo_values_);
 
       // Copy the current file to a backup.
-      FILE* bfp = ACE_OS::fopen (bfname.c_str(),ACE_TEXT("w"));
-      ACE_OS::fprintf (bfp,"<?xml version=\"1.0\"?>\n");
-      this->persist (bfp, *info, "", this->repo_values_);
-      ACE_OS::fflush (bfp);
-      ACE_OS::fclose (bfp);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> bfp (
+        ACE_OS::fopen (bfname.c_str(),ACE_TEXT("w")), &ACE_OS::fclose);
+      ACE_OS::fprintf (bfp.get (),"<?xml version=\"1.0\"?>\n");
+      this->persist (bfp.get (), *info, "", this->repo_values_);
+      ACE_OS::fflush (bfp.get ());
+      bfp.reset ();
     }
   server_file.release ();
 
@@ -505,11 +506,12 @@ Shared_Backing_Store::persistent_update(const Activator_Info_Ptr& info, bool add
   persist (fp, *info, "", this->repo_values_);
 
   // Copy the current file to a backup.
-  FILE* bfp = ACE_OS::fopen (bfname.c_str(),ACE_TEXT("w+"));
-  ACE_OS::fprintf (bfp,"<?xml version=\"1.0\"?>\n");
-  persist (bfp, *info, "", this->repo_values_);
-  ACE_OS::fflush (bfp);
-  ACE_OS::fclose (bfp);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> bfp (
+    ACE_OS::fopen (bfname.c_str(),ACE_TEXT("w+")), &ACE_OS::fclose);
+  ACE_OS::fprintf (bfp.get (),"<?xml version=\"1.0\"?>\n");
+  persist (bfp.get (), *info, "", this->repo_values_);
+  ACE_OS::fflush (bfp.get ());
+  bfp.reset ();
   activator_file.release ();
 
   ImplementationRepository::UpdateInfo entity;
@@ -816,8 +818,9 @@ Shared_Backing_Store::persist_listings (Lockable_File& listing_lf)
   ACE_TString const bfname = this->listing_file_ + ACE_TEXT (".bak");
 
   // Write backup file
-  FILE* baklist = ACE_OS::fopen (bfname.c_str(), ACE_TEXT("w"));
-  if (baklist == nullptr)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> baklist (
+    ACE_OS::fopen (bfname.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
+  if (!baklist)
     {
       ORBSVCS_ERROR ((LM_ERROR,
                       ACE_TEXT ("Couldn't write to file %s\n"),
@@ -825,9 +828,9 @@ Shared_Backing_Store::persist_listings (Lockable_File& listing_lf)
       return -1;
     }
 
-  this->write_listing (baklist);
-  ACE_OS::fflush (baklist);
-  ACE_OS::fclose (baklist);
+  this->write_listing (baklist.get ());
+  ACE_OS::fflush (baklist.get ());
+  baklist.reset ();
 
   return 0;
 }
@@ -846,8 +849,9 @@ Shared_Backing_Store::report_ior(PortableServer::POA_ptr imr_poa)
 
   char const *const replica_name(IMR_REPLICA[this->imr_type_]);
   ACE_CString replica_filename = replica_ior_filename(false);
-  FILE* fp = ACE_OS::fopen (replica_filename.c_str (), "w");
-  if (fp == nullptr)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (
+    ACE_OS::fopen (replica_filename.c_str (), "w"), &ACE_OS::fclose);
+  if (!fp)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
         ACE_TEXT ("(%P|%t) ImR: Could not open file: %C\n"),
@@ -856,8 +860,8 @@ Shared_Backing_Store::report_ior(PortableServer::POA_ptr imr_poa)
 
   CORBA::String_var replica_ior = this->replicator_.ior ();
   ior_table->bind(replica_name, replica_ior.in());
-  ACE_OS::fprintf (fp, "%s", replica_ior.in ());
-  ACE_OS::fclose (fp);
+  ACE_OS::fprintf (fp.get (), "%s", replica_ior.in ());
+  fp.reset ();
 
   int err = 0;
   // only report the imr ior if the fault tolerant ImR is complete

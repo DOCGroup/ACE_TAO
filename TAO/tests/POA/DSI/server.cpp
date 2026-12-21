@@ -45,20 +45,21 @@ parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 static int
 write_iors_to_file (char const *first_ior, Server_Options const &options)
 {
-  FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+    ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
+  if (!output_file)
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
                        options.ior_output_file),
                       -1);
 
   int result = 0;
 
-  result = ACE_OS::fprintf (output_file,
+  result = ACE_OS::fprintf (output_file.get (),
                             "%s",
                             first_ior);
 
-  ACE_OS::fclose (output_file);
+  output_file.reset ();
 
   if (result < 0 ||
       static_cast<size_t> (result) != std::strlen (first_ior))

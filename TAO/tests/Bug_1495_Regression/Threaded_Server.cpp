@@ -118,9 +118,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Output the server IOR to a file
       if (options.ior_output_file != nullptr)
         {
-          FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
 
-          if (output_file == nullptr)
+          if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "Cannot open output file for writing the "
@@ -128,8 +129,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                  1);
             }
 
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          output_file.reset ();
         }
 
       ACE_Time_Value tv (15, 0);

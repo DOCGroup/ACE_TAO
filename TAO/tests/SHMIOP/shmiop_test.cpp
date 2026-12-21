@@ -1,4 +1,5 @@
 #include "TestS.h"
+#include <memory>
 
 #include "tao/Strategies/advanced_resource.h"
 
@@ -97,9 +98,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           pm->activate ();
           Test::Hello_var srv_obj = srv._this ();
           CORBA::String_var srv_str = orb->object_to_string (srv_obj);
-          FILE *f = ACE_OS::fopen (options.server_ior_file, "w");
-          ACE_OS::fputs (srv_str, f);
-          ACE_OS::fclose (f);
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> f (
+            ACE_OS::fopen (options.server_ior_file, "w"), &ACE_OS::fclose);
+          ACE_OS::fputs (srv_str, f.get ());
+          f.reset ();
           if (!options.client_ior_file)
             task.activate();
         }

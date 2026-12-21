@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 #include "TestImpl.h"
 #include "Server_Task.h"
 
@@ -51,11 +52,11 @@ Server_Task::svc ()
         sorb_->object_to_string (test_obj.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (output_, "w");
-      if (output_file != 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (output_, "w"), &ACE_OS::fclose);
+      if (output_file)
         {
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          output_file.reset ();
 
           ACE_DEBUG ((LM_ERROR, "(%P): Server's IOR was written to file: %s.\n", output_));
         }

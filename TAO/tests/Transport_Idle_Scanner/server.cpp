@@ -1,4 +1,5 @@
 #include "tao/ORB.h"
+#include <memory>
 #include "tao/PortableServer/PortableServer.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
@@ -23,13 +24,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var poa = PortableServer::POA::_narrow (object.in ());
       PortableServer::POAManager_var manager = poa->the_POAManager ();
       manager->activate ();
-      FILE *file = ACE_OS::fopen (options.ready_file, ACE_TEXT ("w"));
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> file (
+        ACE_OS::fopen (options.ready_file, ACE_TEXT ("w")), &ACE_OS::fclose);
       if (!file)
         {
           return 1;
         }
-      ACE_OS::fputs ("ready\n", file);
-      ACE_OS::fclose (file);
+      ACE_OS::fputs ("ready\n", file.get ());
+      file.reset ();
       ACE_Time_Value runtime (40);
       orb->run (runtime);
       poa->destroy (true, true);

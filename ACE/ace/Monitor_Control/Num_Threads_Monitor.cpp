@@ -1,5 +1,6 @@
 #include "ace/Monitor_Control/Num_Threads_Monitor.h"
 #include <cstring>
+#include <memory>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -24,7 +25,6 @@ namespace ACE
 #if defined (ACE_HAS_WIN32_PDH)
       , Windows_Monitor (ACE_TEXT ("\\System\\Threads"))
 #elif defined (ACE_LINUX)
-      , file_ptr_ (nullptr)
       , nthreads_ (0UL)
 #endif
     {
@@ -37,10 +37,10 @@ namespace ACE
       this->update_i ();
       this->receive (this->value_);
 #elif defined (ACE_LINUX)
-      this->file_ptr_ = ACE_OS::fopen (ACE_TEXT ("/proc/self/status"),
-                                       ACE_TEXT ("r"));
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const file_ptr (
+        ACE_OS::fopen (ACE_TEXT ("/proc/self/status"), ACE_TEXT ("r")), &ACE_OS::fclose);
 
-      if (this->file_ptr_ == nullptr)
+      if (!file_ptr)
         {
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("Num threads - opening ")
@@ -51,7 +51,7 @@ namespace ACE
       char *item = nullptr;
       char *arg = nullptr;
 
-      while ((ACE_OS::fgets (buf_, sizeof (buf_), file_ptr_)) != nullptr)
+      while ((ACE_OS::fgets (buf_, sizeof (buf_), file_ptr.get ())) != nullptr)
         {
           item = ACE_OS::strtok (this->buf_, " \t\n");
           arg = ACE_OS::strtok (nullptr, "\n");
@@ -70,8 +70,6 @@ namespace ACE
 
       /// Stores value and timestamp with thread-safety.
       this->receive (static_cast<double> (this->nthreads_));
-
-      ACE_OS::fclose (this->file_ptr_);
 #endif
     }
 

@@ -1,4 +1,5 @@
 #include "test_i.h"
+#include <memory>
 #include "common.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
@@ -72,12 +73,12 @@ void write_ior_to_file (char const *ior)
     return;
   }
 
-  FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
-  if (output_file == nullptr)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+  if (!output_file)
   {
     throw "Cannot open output file to write the IOR";
   }
 
-  ACE_OS::fprintf (output_file, "%s", ior);
-  ACE_OS::fclose (output_file);
+  ACE_OS::fprintf (output_file.get (), "%s", ior);
+  output_file.reset ();
 }

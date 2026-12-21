@@ -5,6 +5,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "Concurrency_Service.h"
 
 #include "orbsvcs/Daemon_Utilities.h"
@@ -108,8 +109,9 @@ Concurrency_Service::init (int argc,
 
   if (this->ior_file_name_ != nullptr)
     {
-      FILE *iorf = ACE_OS::fopen (ior_file_name_, ACE_TEXT("w"));
-      if (iorf == nullptr)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> iorf (
+        ACE_OS::fopen (ior_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (!iorf)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file for writing IOR: %s",
@@ -117,19 +119,20 @@ Concurrency_Service::init (int argc,
                             -1);
         }
 
-      ACE_OS::fprintf (iorf, "%s\n", str.in ());
-      ACE_OS::fclose (iorf);
+      ACE_OS::fprintf (iorf.get (), "%s\n", str.in ());
+      iorf.reset ();
     }
 
   if (this->pid_file_name_ != nullptr)
     {
-      FILE *pidf = ACE_OS::fopen (pid_file_name_, ACE_TEXT("w"));
-      if (pidf != nullptr)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pidf (
+        ACE_OS::fopen (pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (pidf)
         {
-          ACE_OS::fprintf (pidf,
+          ACE_OS::fprintf (pidf.get (),
                            "%ld\n",
                            static_cast<long> (ACE_OS::getpid ()));
-          ACE_OS::fclose (pidf);
+          pidf.reset ();
         }
     }
 

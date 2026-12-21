@@ -1,4 +1,5 @@
 #include "client.h"
+#include <memory>
 #include "Client_i.h"
 #include "testC.h"
 #include "ace/Get_Opt.h"
@@ -296,14 +297,15 @@ Manager::write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file)
 
   if (ior_output_file != nullptr)
     {
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+        ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+      if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
                            ior_output_file),
                           1);
-      ACE_OS::fprintf (output_file, "%s", iorref.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", iorref.in ());
+      output_file.reset ();
     }
 
   return 0;

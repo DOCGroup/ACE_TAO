@@ -614,8 +614,9 @@ TAO::Storable_FlatFileStream::create_backup ()
             }
           break;
         }
-      FILE * backup = ACE_OS::fopen (this->backup_file_name ().c_str (), "w");
-      result = file_copy(this->fl_, backup);
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> backup (
+        ACE_OS::fopen (this->backup_file_name ().c_str (), "w"), &ACE_OS::fclose);
+      result = file_copy(this->fl_, backup.get ());
       if (result != 0)
         {
           if (TAO_debug_level > 0)
@@ -627,11 +628,11 @@ TAO::Storable_FlatFileStream::create_backup ()
             }
           if (errno != EBADF)
             {
-              ACE_OS::fclose (backup);
+              backup.reset ();
               break;
             }
         }
-      ACE_OS::fclose (backup);
+      backup.reset ();
     }
   return result;
 }
@@ -663,11 +664,12 @@ TAO::Storable_FlatFileStream::restore_backup ()
     }
   this->reopen ();
 
-  FILE * backup = ACE_OS::fopen (backup_name.c_str (),
-                                 "r");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> backup (
+    ACE_OS::fopen (backup_name.c_str (),
+                                 "r"), &ACE_OS::fclose);
   this->rewind ();
-  int const result = file_copy(backup, this->fl_);
-  ACE_OS::fclose (backup);
+  int const result = file_copy(backup.get (), this->fl_);
+  backup.reset ();
   this->flush ();
   this->clear ();
   return result;

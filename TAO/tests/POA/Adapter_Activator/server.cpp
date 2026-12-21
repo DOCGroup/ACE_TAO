@@ -186,13 +186,16 @@ write_iors_to_file (char const *first_ior,
   ACE_OS::sprintf (ior_output_file_2, "%s_2", ACE_TEXT_ALWAYS_CHAR(ior_output_file));
   ACE_OS::sprintf (ior_output_file_3, "%s_3", ACE_TEXT_ALWAYS_CHAR(ior_output_file));
 
-  FILE *output_file_1 = ACE_OS::fopen (ior_output_file_1, ACE_TEXT("w"));
-  FILE *output_file_2 = ACE_OS::fopen (ior_output_file_2, ACE_TEXT("w"));
-  FILE *output_file_3 = ACE_OS::fopen (ior_output_file_3, ACE_TEXT("w"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_1 (
+    ACE_OS::fopen (ior_output_file_1, ACE_TEXT("w")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_2 (
+    ACE_OS::fopen (ior_output_file_2, ACE_TEXT("w")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_3 (
+    ACE_OS::fopen (ior_output_file_3, ACE_TEXT("w")), &ACE_OS::fclose);
 
-  if (output_file_1 == 0 ||
-      output_file_2 == 0 ||
-      output_file_3 == 0)
+  if (!output_file_1 ||
+      !output_file_2 ||
+      !output_file_3)
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %C, %C %C\n",
                        ior_output_file_1,
                        ior_output_file_2,
@@ -201,7 +204,7 @@ write_iors_to_file (char const *first_ior,
 
   u_int result = 0;
 
-  result = ACE_OS::fprintf (output_file_1,
+  result = ACE_OS::fprintf (output_file_1.get (),
                             "%s",
                             first_ior);
   if (result != ACE_OS::strlen (first_ior))
@@ -211,7 +214,7 @@ write_iors_to_file (char const *first_ior,
                        ior_output_file_1),
                       -1);
 
-  result = ACE_OS::fprintf (output_file_2,
+  result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
   if (result != ACE_OS::strlen (second_ior))
@@ -221,7 +224,7 @@ write_iors_to_file (char const *first_ior,
                        ior_output_file_2),
                       -1);
 
-  result = ACE_OS::fprintf (output_file_3,
+  result = ACE_OS::fprintf (output_file_3.get (),
                             "%s",
                             third_ior);
   if (result != ACE_OS::strlen (third_ior))
@@ -231,9 +234,9 @@ write_iors_to_file (char const *first_ior,
                        ior_output_file_3),
                       -1);
 
-  ACE_OS::fclose (output_file_1);
-  ACE_OS::fclose (output_file_2);
-  ACE_OS::fclose (output_file_3);
+  output_file_1.reset ();
+  output_file_2.reset ();
+  output_file_3.reset ();
 
   return 0;
 }

@@ -5,6 +5,7 @@
  */
 
 #include "ace/streams.h"
+#include <memory>
 #include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
@@ -54,17 +55,19 @@ write_iors_to_file (char const *first_ior,
   ACE_OS::sprintf (ior_output_file_1, "%s_1", ACE_TEXT_ALWAYS_CHAR(options.ior_output_file));
   ACE_OS::sprintf (ior_output_file_2, "%s_2", ACE_TEXT_ALWAYS_CHAR(options.ior_output_file));
 
-  FILE *output_file_1 = ACE_OS::fopen (ior_output_file_1, "w");
-  FILE *output_file_2 = ACE_OS::fopen (ior_output_file_2, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_1 (
+    ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_2 (
+    ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
 
-  if (output_file_1 == 0 ||
-      output_file_2 == 0)
+  if (!output_file_1 ||
+      !output_file_2)
     ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %C, %C\n",
                        ior_output_file_1,
                        ior_output_file_2),
                       -1);
 
-  int result = ACE_OS::fprintf (output_file_1,
+  int result = ACE_OS::fprintf (output_file_1.get (),
                                 "%s",
                                 first_ior);
   if (result <= 0
@@ -75,7 +78,7 @@ write_iors_to_file (char const *first_ior,
                        ior_output_file_1),
                       -1);
 
-  result = ACE_OS::fprintf (output_file_2,
+  result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
   if (result <= 0
@@ -86,8 +89,8 @@ write_iors_to_file (char const *first_ior,
                        ior_output_file_2),
                       -1);
 
-  ACE_OS::fclose (output_file_1);
-  ACE_OS::fclose (output_file_2);
+  output_file_1.reset ();
+  output_file_2.reset ();
 
   return 0;
 }

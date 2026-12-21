@@ -14,6 +14,7 @@
  */
 
 #include "ace/HTBP/HTBP_Stream.h"
+#include <memory>
 #include "ace/HTBP/HTBP_Session.h"
 #include "ace/HTBP/HTBP_ID_Requestor.h"
 #include "ace/HTBP/HTBP_Environment.h"
@@ -113,10 +114,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (notifier_file != nullptr)
     {
-      FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> f (
+        ACE_OS::fopen (notifier_file,ACE_TEXT("w+")), &ACE_OS::fclose);
       char const * const msg = "server ready";
-      ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,f);
-      ACE_OS::fclose (f);
+      ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,f.get ());
+      f.reset ();
     }
 
   ACE_INET_Addr cli_addr;

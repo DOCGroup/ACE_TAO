@@ -1,4 +1,5 @@
 #include "LB_server.h"
+#include <memory>
 #include "Simple.h"
 #include "Factory.h"
 
@@ -69,18 +70,17 @@ LB_server::destroy ()
 int
 LB_server::write_ior_to_file (char const *ior, char const * ior_file)
 {
-  FILE *output_file =
-    ACE_OS::fopen (ior_file, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
+  if (!output_file)
     {
       ACE_ERROR ((LM_ERROR,
                   "Cannot open output file %s for writing IOR:", ior_file));
       return -1;
     }
 
-  ACE_OS::fprintf (output_file, "%s", ior);
-  ACE_OS::fclose (output_file);
+  ACE_OS::fprintf (output_file.get (), "%s", ior);
+  output_file.reset ();
   return 0;
 }
 

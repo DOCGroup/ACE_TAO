@@ -1,4 +1,5 @@
 #include "LongDoubleTest.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
@@ -76,14 +77,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (longDoubleTest.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+        ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+      if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s\n",
                            options.ior_output_file),
                            1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      output_file.reset ();
 
       poa_manager->activate ();
 

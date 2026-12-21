@@ -1,4 +1,5 @@
 #include "Server_Task.h"
+#include <memory>
 #include "test_i.h"
 #include "interceptors.h"
 
@@ -51,14 +52,15 @@ Server_Task::svc ()
       // If the ior_output_file exists, output the ior to it
       if (output_ != 0)
         {
-          FILE *output_file= ACE_OS::fopen (this->output_, "w");
-          if (output_file == 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+            ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
+          if (!output_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
                                this->output_),
                               1);
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+          output_file.reset ();
         }
 
       // Signal the main thread before we call orb->run ();

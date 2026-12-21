@@ -115,9 +115,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (options.ior_output_file != 0)
         {
-          FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+            ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
 
-          if (output_file == 0)
+          if (!output_file)
             {
               ACE_ERROR_RETURN ((
                   LM_ERROR,
@@ -127,10 +128,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 1);
             }
 
-          ACE_OS::fprintf (output_file,
+          ACE_OS::fprintf (output_file.get (),
                            "%s",
                            str.in ());
-          ACE_OS::fclose (output_file);
+          output_file.reset ();
         }
 
       // Explicit Event Loop.

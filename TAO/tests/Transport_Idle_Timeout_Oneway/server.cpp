@@ -1,4 +1,5 @@
 #include "OnewayIdle_i.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
@@ -69,14 +70,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::OnewayIdle_var test = Test::OnewayIdle::_narrow (object.in ());
 
       CORBA::String_var ior = orb->object_to_string (test.in ());
-      FILE *file = ACE_OS::fopen (options.ior_output_file, ACE_TEXT ("w"));
-      if (file == nullptr)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> file (
+        ACE_OS::fopen (options.ior_output_file, ACE_TEXT ("w")), &ACE_OS::fclose);
+      if (!file)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("(%P|%t) Cannot open output file '%s'\n"),
                            options.ior_output_file),
                           1);
-      ACE_OS::fprintf (file, "%s", ior.in ());
-      ACE_OS::fclose (file);
+      ACE_OS::fprintf (file.get (), "%s", ior.in ());
+      file.reset ();
 
       manager->activate ();
 

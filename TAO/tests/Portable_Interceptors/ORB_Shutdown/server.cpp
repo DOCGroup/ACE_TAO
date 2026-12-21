@@ -85,8 +85,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   ior.in ()));
 
       // Write IOR to a file.
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
+      if (!output_file)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file <%s> for writing "
@@ -95,8 +95,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              ior.in ()),
                             1);
         }
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      output_file.reset ();
 
       // Run the ORB event loop.
       orb->run ();

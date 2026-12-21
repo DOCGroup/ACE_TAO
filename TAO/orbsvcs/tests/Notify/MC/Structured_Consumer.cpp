@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
 
@@ -143,17 +144,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
-      FILE* ready_file = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ready_output_file), "w");
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ready_file (
+        ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ready_output_file), "w"), &ACE_OS::fclose);
 
-      if (ready_file == 0)
+      if (!ready_file)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot open ready file for writing\n"),
                             1);
         }
 
-      ACE_OS::fprintf (ready_file, "ready\n");
-      ACE_OS::fclose (ready_file);
+      ACE_OS::fprintf (ready_file.get (), "ready\n");
+      ready_file.reset ();
 
       client.ORB_run ();
 #ifdef PAUSE_ON_EXIT

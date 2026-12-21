@@ -5,6 +5,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include <cstring>
+#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
 
@@ -16,7 +17,6 @@ double calc_cpu_loading ()
   static unsigned long prev_idle {};
   static double prev_total {};
 
-  FILE *file_ptr = nullptr;
   char *item = nullptr;
   char *arg = nullptr;
   unsigned long delta_idle = 0;
@@ -27,10 +27,11 @@ double calc_cpu_loading ()
 
   double percent_cpu_load = 0.0;
 
-  if ((file_ptr = ACE_OS::fopen("/proc/stat", "r")) == nullptr)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> file_ptr (ACE_OS::fopen ("/proc/stat", "r"), &ACE_OS::fclose);
+  if (!file_ptr)
           return percent_cpu_load;
 
-  while ((ACE_OS::fgets (buf, sizeof (buf), file_ptr)) != nullptr)
+  while ((ACE_OS::fgets (buf, sizeof (buf), file_ptr.get ())) != nullptr)
   {
     item = ACE_OS::strtok (buf, " \t\n");
     arg = ACE_OS::strtok (nullptr, "\n");
@@ -44,7 +45,7 @@ double calc_cpu_loading ()
     }
   }
 
-  ACE_OS::fclose (file_ptr);
+  file_ptr.reset ();
 
   delta_idle = idle - prev_idle;
   double total;

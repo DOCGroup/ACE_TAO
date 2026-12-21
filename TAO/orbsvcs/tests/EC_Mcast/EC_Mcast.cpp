@@ -111,12 +111,13 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
 
       if (this->pid_filename_ != 0)
         {
-          FILE* pid = ACE_OS::fopen (this->pid_filename_, "w");
-          if (pid != 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> pid (
+            ACE_OS::fopen (this->pid_filename_, "w"), &ACE_OS::fclose);
+          if (pid)
             {
-              ACE_OS::fprintf (pid, "%ld\n",
+              ACE_OS::fprintf (pid.get (), "%ld\n",
                                static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pid);
+              pid.reset ();
             }
         }
 

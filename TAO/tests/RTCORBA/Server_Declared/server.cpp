@@ -180,14 +180,14 @@ create_object (RTPortableServer::POA_ptr poa,
   // Print ior to the file.
   if (filename != nullptr)
     {
-      FILE *output_file= ACE_OS::fopen (filename, "w");
-      if (output_file == 0)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+      if (!output_file)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
                            filename),
                           -1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      output_file.reset ();
     }
 
   return 0;
