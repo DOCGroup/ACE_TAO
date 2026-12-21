@@ -1,20 +1,25 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include "ace/Guard_T.h"
 #include "ace/streams.h"
 #include "tao/Invocation_Utils.h"
+#include "tao/orbconf.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int shutdown {};
+  int expected_exception_kind {TAO::FOE_NON};
+  int num_requests {1};
+  int expected_exceptions {1};
+};
 int nthreads = 1;
-int do_shutdown = 0;
 static const ACE_TCHAR corbaloc_prefix[] = ACE_TEXT("corbaloc:");
-int expect_ex_kind = TAO::FOE_NON;
-int num_requests = 1;
-int expect_num_ex = 1;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:e:i:n:"));
   int c;
@@ -23,23 +28,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'x':
-        do_shutdown = 1;
+        options.shutdown = 1;
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'e':
-        expect_ex_kind = ACE_OS::atoi (get_opts.opt_arg ());
+        options.expected_exception_kind = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'i':
-        num_requests = ACE_OS::atoi (get_opts.opt_arg ());
+        options.num_requests = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'n':
-        expect_num_ex = ACE_OS::atoi (get_opts.opt_arg ());
+        options.expected_exceptions = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -55,7 +60,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                           -1);
       }
 
-  if (ACE_OS::strncmp (ior,
+  if (ACE_OS::strncmp (options.ior,
                        corbaloc_prefix,
                        ACE_OS::strlen (corbaloc_prefix)) != 0)
   {
@@ -69,7 +74,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb);
+  Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
   // = The Task_Base methods
   int svc () override;
@@ -80,34 +85,41 @@ public:
   /// Return the number of exceptions received.
   int num_received_ex () const;
 
+  bool matches_expected (int kind, int count) const;
+
   /// Mark the test as done.
   void done ();
 
 private:
+  void record_exception (int kind);
+
   /// The ORB reference.
   CORBA::ORB_var orb_ {};
   // The exceptions caught.
-  int received_ex_kind_;
+  int received_ex_kind_ {TAO::FOE_NON};
   // The number of received exceptions.
-  int num_received_ex_;
+  int num_received_ex_ {};
   // Flag for test completion. The result is
   // collected before done.
-  bool done_;
+  bool done_ {};
+  mutable TAO_SYNCH_MUTEX lock_;
+  Client_Options const options_;
 };
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      Worker worker (orb.in ());
+      Worker worker (orb.in (), options);
 
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
                            nthreads) != 0)
@@ -118,10 +130,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       constexpr int timeout = 30;
       int now {};
       while (now < timeout
-        && ((expect_ex_kind != TAO::FOE_NON
-             && worker.received_ex_kind () != expect_ex_kind
-             && worker.num_received_ex () != expect_num_ex)
-            || expect_ex_kind == TAO::FOE_NON))
+             && (options.expected_exception_kind == TAO::FOE_NON
+                 || !worker.matches_expected (options.expected_exception_kind, options.expected_exceptions)))
       {
         std::cout << ".";
         now += 1;
@@ -132,9 +142,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       worker.done ();
 
-      if (do_shutdown)
+      if (options.shutdown)
         {
-          CORBA::Object_var const object = orb->string_to_object (ior);
+          CORBA::Object_var const object = orb->string_to_object (options.ior);
 
           Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -147,13 +157,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       worker.thr_mgr ()->wait ();
 
-      if (worker.received_ex_kind () != expect_ex_kind
-        || worker.num_received_ex () != expect_num_ex)
+      if (worker.received_ex_kind () != options.expected_exception_kind
+        || worker.num_received_ex () != options.expected_exceptions)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
           ("(%P|%t)client: test failed - expected is different from received. "
           "expected %d/%d received %d/%d.\n"),
-          expect_ex_kind, expect_num_ex, worker.received_ex_kind (), worker.num_received_ex()),
+          options.expected_exception_kind, options.expected_exceptions,
+          worker.received_ex_kind (), worker.num_received_ex()),
                           1);
       }
 
@@ -168,11 +179,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Worker::Worker (CORBA::ORB_ptr orb)
-:    orb_ (CORBA::ORB::_duplicate (orb)),
-     received_ex_kind_ (TAO::FOE_NON),
-     num_received_ex_ (0),
-     done_ (false)
+Worker::Worker (CORBA::ORB_ptr orb, Client_Options const &options)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    options_ (options)
 {
 }
 
@@ -181,7 +190,7 @@ Worker::svc ()
 {
   try
     {
-      CORBA::Object_var const object = this->orb_->string_to_object (ior);
+      CORBA::Object_var const object = this->orb_->string_to_object (this->options_.ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -189,11 +198,11 @@ Worker::svc ()
         {
           ACE_ERROR ((LM_ERROR,
                       "Object reference <%s> is nil.\n",
-                      ior));
+                      this->options_.ior));
           return 0;
         }
 
-      for (int i = 0; i < num_requests; ++i)
+      for (int i = 0; i < this->options_.num_requests; ++i)
       {
         try {
           CORBA::Boolean r =
@@ -207,38 +216,22 @@ Worker::svc ()
         catch (CORBA::OBJECT_NOT_EXIST const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received OBJECT_NOT_EXIST \n"));
-            if (!this->done_)
-            {
-              ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_OBJECT_NOT_EXIST;
-            }
+            this->record_exception (TAO::FOE_OBJECT_NOT_EXIST);
           }
           catch (CORBA::COMM_FAILURE const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received COMM_FAILURE \n"));
-            if (!this->done_)
-            {
-              ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_COMM_FAILURE;
-            }
+            this->record_exception (TAO::FOE_COMM_FAILURE);
           }
           catch (CORBA::TRANSIENT const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received TRANSIENT \n"));
-            if (!this->done_)
-            {
-              ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_TRANSIENT;
-            }
+            this->record_exception (TAO::FOE_TRANSIENT);
           }
           catch (CORBA::INV_OBJREF const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received INV_OBJREF \n"));
-            if (!this->done_)
-            {
-              ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_INV_OBJREF;
-            }
+            this->record_exception (TAO::FOE_INV_OBJREF);
           }
         }
     }
@@ -254,18 +247,39 @@ Worker::svc ()
 int
 Worker::received_ex_kind () const
 {
-  return received_ex_kind_;
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, -1);
+  return this->received_ex_kind_;
 }
 
 int
 Worker::num_received_ex () const
 {
-  return num_received_ex_;
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, -1);
+  return this->num_received_ex_;
+}
+
+bool
+Worker::matches_expected (int kind, int count) const
+{
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, false);
+  return this->received_ex_kind_ == kind && this->num_received_ex_ == count;
+}
+
+void
+Worker::record_exception (int kind)
+{
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->lock_);
+  if (!this->done_)
+    {
+      ++this->num_received_ex_;
+      this->received_ex_kind_ |= kind;
+    }
 }
 
 void
 Worker::done ()
 {
-  done_ = true;
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->lock_);
+  this->done_ = true;
 }
 
