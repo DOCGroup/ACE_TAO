@@ -68,11 +68,6 @@ TAO_Notify_ThreadPool_Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         }
     }
 
-  if (this->consumer_count_ < 0 || static_cast<size_t> (this->consumer_count_) > test_max_consumers)
-    {
-      ACE_ERROR_RETURN ((LM_ERROR, "-Consumers must be between 0 and %B\n", test_max_consumers), -1);
-    }
-
   return 0;
 }
 

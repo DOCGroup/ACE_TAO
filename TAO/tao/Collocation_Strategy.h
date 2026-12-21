@@ -48,13 +48,13 @@ namespace TAO
     }
 
   /// No collocation possible
-  inline constexpr int TAO_CO_NONE = 0x00;
+  int const TAO_CO_NONE = 0x00;
 
   /// Through POA collocation is possible
-  inline constexpr int TAO_CO_THRU_POA_STRATEGY = 0x01;
+  int const TAO_CO_THRU_POA_STRATEGY = 0x01;
 
   /// Direct collocation is possible
-  inline constexpr int TAO_CO_DIRECT_STRATEGY = 0x02;
+  int const TAO_CO_DIRECT_STRATEGY = 0x02;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
