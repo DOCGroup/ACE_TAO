@@ -4,11 +4,14 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Thread_Manager.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
-int sleep_sec = 1;
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
+  int sleep_sec {1};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:s:"));
   int c;
@@ -17,10 +20,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 's':
-        sleep_sec = ACE_OS::strtol(get_opts.opt_arg (),NULL,0);
+        options.sleep_sec = ACE_OS::strtol(get_opts.opt_arg (),NULL,0);
         break;
       case '?':
       default:
@@ -39,6 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -62,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var const mp2 = root_poa->create_POA ("MyPOA2", poa_manager.in (), policies);
 
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         return 1;
 
       Hello *hello_impl;
@@ -80,11 +84,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file %s for writing IOR: %C",
-                           ior_output_file,
+                           options.ior_output_file,
                            ior.in ()),
                               1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());
@@ -96,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,"Server calling hello->sleep_sec()\n"));
       // Set the sleep time for the Hello object
-      hello->sleep_sec(sleep_sec);
+      hello->sleep_sec(options.sleep_sec);
 
       ACE_DEBUG ((LM_DEBUG,"Server calling orb::run()\n"));
       orb->run ();
