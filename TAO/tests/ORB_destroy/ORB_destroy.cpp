@@ -12,16 +12,21 @@
 
 #include "ace/Log_Msg.h"
 
+struct Destroy_Options
+{
+  char const *orb_name;
+  bool destroy_orb;
+  bool destroy_poa;
+};
+
 int
 test_with_regular_poa_manager (int argc,
                                ACE_TCHAR **argv,
-                               const char *orb_name,
-                               int destroy_orb,
-                               int destroy_poa)
+                               Destroy_Options const &options)
 {
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, orb_name);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, options.orb_name);
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
@@ -34,12 +39,12 @@ test_with_regular_poa_manager (int argc,
 
       poa_manager->activate ();
 
-      if (destroy_poa)
+      if (options.destroy_poa)
         {
           root_poa->destroy (true, true);
         }
 
-      if (destroy_orb)
+      if (options.destroy_orb)
         {
           orb->destroy ();
         }
@@ -56,14 +61,12 @@ test_with_regular_poa_manager (int argc,
 int
 test_without_poa_manager (int argc,
                           ACE_TCHAR **argv,
-                          const char *orb_name,
-                          int destroy_orb,
-                          int destroy_poa)
+                          Destroy_Options const &options)
 {
   try
     {
       CORBA::ORB_var orb =
-        CORBA::ORB_init (argc, argv, orb_name);
+        CORBA::ORB_init (argc, argv, options.orb_name);
 
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
@@ -71,12 +74,12 @@ test_without_poa_manager (int argc,
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
 
-      if (destroy_poa)
+      if (options.destroy_poa)
         {
           root_poa->destroy (true, true);
         }
 
-      if (destroy_orb)
+      if (options.destroy_orb)
         {
           orb->destroy ();
         }
@@ -96,43 +99,35 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int result = 0;
 
   result = test_with_regular_poa_manager (argc, argv,
-                                          "destroy_nothing_with_poa_manager",
-                                          0, 0);
+                                          {"destroy_nothing_with_poa_manager", false, false});
   ACE_TEST_ASSERT (result == 0);
 
   result = test_with_regular_poa_manager (argc, argv,
-                                          "destroy_poa_with_poa_manager",
-                                          0, 1);
+                                          {"destroy_poa_with_poa_manager", false, true});
   ACE_TEST_ASSERT (result == 0);
 
   result = test_with_regular_poa_manager (argc, argv,
-                                          "destroy_orb_with_poa_manager",
-                                          1, 0);
+                                          {"destroy_orb_with_poa_manager", true, false});
   ACE_TEST_ASSERT (result == 0);
 
   result = test_with_regular_poa_manager (argc, argv,
-                                          "destroy_poa_and_orb_with_poa_manager",
-                                          1, 1);
+                                          {"destroy_poa_and_orb_with_poa_manager", true, true});
   ACE_TEST_ASSERT (result == 0);
 
   result = test_without_poa_manager (argc, argv,
-                                     "destroy_nothing_without_poa_manager",
-                                     0, 0);
+                                     {"destroy_nothing_without_poa_manager", false, false});
   ACE_TEST_ASSERT (result == 0);
 
   result = test_without_poa_manager (argc, argv,
-                                     "destroy_poa_without_poa_manager",
-                                     0, 1);
+                                     {"destroy_poa_without_poa_manager", false, true});
   ACE_TEST_ASSERT (result == 0);
 
   result = test_without_poa_manager (argc, argv,
-                                     "destroy_orb_without_poa_manager",
-                                     1, 0);
+                                     {"destroy_orb_without_poa_manager", true, false});
   ACE_TEST_ASSERT (result == 0);
 
   result = test_without_poa_manager (argc, argv,
-                                     "destroy_poa_and_orb_without_poa_manager",
-                                     1, 1);
+                                     {"destroy_poa_and_orb_without_poa_manager", true, true});
   ACE_TEST_ASSERT (result == 0);
 
   TAO_ORB_Manager orb_manager;

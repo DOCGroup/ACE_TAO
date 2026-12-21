@@ -59,6 +59,12 @@ struct ORBTask : ACE_Task_Base
   CORBA::ORB_var orb_;
 };
 
+struct Options
+{
+  ACE_TCHAR const *server_ior_file {};
+  ACE_TCHAR const *client_ior_file {};
+};
+
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
@@ -66,16 +72,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_Get_Opt opts (argc, argv, ACE_TEXT ("s:c:"));
-      const ACE_TCHAR *server = 0, *client = 0;
+      Options options {};
       for (int o; (o = opts ()) != -1;)
         {
           switch (o)
             {
             case 's':
-              server = opts.opt_arg ();
+              options.server_ior_file = opts.opt_arg ();
               break;
             case 'c':
-              client = opts.opt_arg ();
+              options.client_ior_file = opts.opt_arg ();
               break;
             }
         }
@@ -83,7 +89,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Servant srv (orb);
       ORBTask task (orb);
 
-      if (server)
+      if (options.server_ior_file)
         {
           CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
           PortableServer::POA_var poa = PortableServer::POA::_narrow (obj);
@@ -91,17 +97,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           pm->activate ();
           Test::Hello_var srv_obj = srv._this ();
           CORBA::String_var srv_str = orb->object_to_string (srv_obj);
-          FILE *f = ACE_OS::fopen (server, "w");
+          FILE *f = ACE_OS::fopen (options.server_ior_file, "w");
           ACE_OS::fputs (srv_str, f);
           ACE_OS::fclose (f);
-          if (!client)
+          if (!options.client_ior_file)
             task.activate();
         }
 
-      if (client)
+      if (options.client_ior_file)
         {
           ACE_CString ior ("file://");
-          ior += ACE_TEXT_ALWAYS_CHAR (client);
+          ior += ACE_TEXT_ALWAYS_CHAR (options.client_ior_file);
           CORBA::Object_var obj = orb->string_to_object (ior.c_str ());
           Test::Hello_var const hello = Test::Hello::_narrow (obj);
           CORBA::String_var str = hello->get_string ();
@@ -109,7 +115,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       str.in ()));
           hello->shutdown ();
         }
-      else if (server)
+      else if (options.server_ior_file)
         {
           task.wait ();
         }

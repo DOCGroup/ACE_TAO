@@ -12,54 +12,54 @@
 
 #include "ace/Get_Opt.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-bool level_obj = false;
-bool level_thread = false;
-bool level_orb = false;
-
-bool synch_none = false;
-bool synch_delayed = false;
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  bool level_obj {true};
+  bool level_thread {};
+  bool level_orb {};
+  bool synch_none {true};
+  bool synch_delayed {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:l:s:"));
   int c;
-  level_obj = true; //default
-  synch_none = true; //default
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 'l':
   {
     ACE_TCHAR *level = get_opts.opt_arg ();
-    level_obj = false;
+    options.level_obj = false;
 
     if (ACE_OS::strcmp (level, ACE_TEXT("orb")) == 0) {
-      level_orb = true;
+      options.level_orb = true;
     }
     else if (ACE_OS::strcmp (level, ACE_TEXT("thread")) == 0) {
-      level_thread = true;
+      options.level_thread = true;
     }
     else {
-      level_obj = true;
+      options.level_obj = true;
     }
     break;
   }
       case 's':
   {
     ACE_TCHAR *synch = get_opts.opt_arg ();
-    synch_none = false;
+    options.synch_none = false;
 
     if (ACE_OS::strcmp (synch, ACE_TEXT("delayed")) == 0) {
-      synch_delayed = true;
+      options.synch_delayed = true;
     }
     else {
-      synch_none = true;
+      options.synch_none = true;
     }
     break;
   }
@@ -82,16 +82,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "test");
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var tmp = orb->string_to_object(ior);
+      CORBA::Object_var tmp = orb->string_to_object(options.ior);
 
       if (CORBA::is_nil (tmp.in ()))
         {
@@ -103,12 +104,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         CORBA::Any scope_as_any;
 
-        if (synch_none == true)
+        if (options.synch_none)
           {
             ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Applying SYNC_NONE.\n"));
             scope_as_any <<= Messaging::SYNC_NONE;
           }
-        else if (synch_delayed == true)
+        else if (options.synch_delayed)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "(%P|%t) - Applying SYNC_DELAYED_BUFFERING.\n"));
@@ -121,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           orb->create_policy (Messaging::SYNC_SCOPE_POLICY_TYPE,
                               scope_as_any);
 
-        if (level_thread == true)
+        if (options.level_thread)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "(%P|%t) - Applying Synch Scope at thread level.\n"));
@@ -132,7 +133,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             policy_current->set_policy_overrides (policies,
                                                   CORBA::ADD_OVERRIDE);
           }
-        else if (level_orb == true)
+        else if (options.level_orb)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "(%P|%t) - Applying Synch Scope at orb level.\n"));
@@ -143,7 +144,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             policy_manager->set_policy_overrides (policies,
                                                   CORBA::ADD_OVERRIDE);
           }
-        else if (level_obj == true)
+        else if (options.level_obj)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "(%P|%t) - Applying Synch Scope at Object level.\n"));
@@ -160,7 +161,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Nil Test::Hello reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 

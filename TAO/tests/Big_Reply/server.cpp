@@ -4,7 +4,11 @@
 #include "ace/Task.h"
 
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  int thread_count {1};
+};
 
 // We can change this value if wanted..
 CORBA::ULong constexpr data_size = 4000000;
@@ -37,10 +41,9 @@ private:
   CORBA::ORB_var orb_;
 };
 
-static int n_threads = 1;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:t:"));
   int c {};
@@ -49,10 +52,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 't':
-        n_threads = ACE_OS::atoi(get_opts.opt_arg());
+        options.thread_count = ACE_OS::atoi(get_opts.opt_arg());
         break;
       case '?':
       default:
@@ -71,6 +74,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   ACE_DEBUG ((LM_DEBUG, "Starting server\n"));
 
   try
@@ -92,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -118,11 +122,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (big_reply.in ());
 
       // If the ior_output_file exists, output the ior to it
-      FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == nullptr)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s\n",
-                           ior_output_file),
+                           options.ior_output_file),
                               1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
@@ -132,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       OrbTask task (orb.in ());
 
       if (task.activate (THR_NEW_LWP | THR_JOINABLE,
-                           n_threads) != 0)
+                           options.thread_count) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot activate threads\n"),
                           1);

@@ -2,11 +2,14 @@
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior_file = 0;
-int number {};
+struct Options
+{
+  ACE_TCHAR const *ior_file {};
+  int number {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:c:n:"));
   int c;
@@ -15,10 +18,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_file = get_opts.opt_arg ();
+        options.ior_file = get_opts.opt_arg ();
         break;
       case 'n':
-        number = ACE_OS::atoi (get_opts.opt_arg ());
+        options.number = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -35,6 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -53,13 +57,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (::parse_args (argc, argv) != 0)
+      if (::parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
       test_i *test_impl {};
-      ACE_NEW_RETURN (test_impl, test_i (number, orb.in ()), 1);
+      ACE_NEW_RETURN (test_impl, test_i (options.number, orb.in ()), 1);
       PortableServer::ServantBase_var owner_transfer (test_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
@@ -70,7 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (test.in ());
 
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file <%s> for writing "
