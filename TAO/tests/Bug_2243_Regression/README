@@ -1,5 +1,3 @@
-
-
 This test contains regression tests for fixes to bug #2243
 
     ORB::object_to_string() returns NULL

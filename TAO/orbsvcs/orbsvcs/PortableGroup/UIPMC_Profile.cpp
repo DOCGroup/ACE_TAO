@@ -326,7 +326,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
       ACE_CString str_group_ref_ver (string, pos - string);
 
       ref_version =
-        ACE_OS::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
+        std::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
       has_ref_version = true;
     }
 

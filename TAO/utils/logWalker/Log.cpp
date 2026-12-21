@@ -457,7 +457,7 @@ void
 Log::parse_wait_for_event_i ()
 {
 //   char *pos = ACE_OS::strchr (this->info_,'[');
-//   long rid = ACE_OS::strtol(pos+1, 0, 10);
+//   long rid = std::strtol(pos+1, 0, 10);
 
   bool done = (std::strstr (this->info_, "done (follower)") != nullptr) ||
     (std::strstr (this->info_, "(leader) exit") != nullptr);
@@ -753,7 +753,7 @@ void
 Log::parse_connection_handler_ctor_i ()
 {
   // char *c = ACE_OS::strchr (this->info_, '[') + 1;
-  // size_t handle = ACE_OS::strtol (c, 0, 10);
+  // size_t handle = std::strtol (c, 0, 10);
   // ACE_DEBUG ((LM_DEBUG,"%d: constructed new handler for %B\n", offset_, handle));
 }
 

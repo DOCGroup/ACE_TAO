@@ -1,7 +1,5 @@
-
-
 This directory runs the IFR compiler on the various IDL compiler
-stress tests found in $TAO_ROOT/tests/IDL_Test.  It will automatically
+stress tests found in $TAO_ROOT/tests/IDL_Test. It will automatically
 pick up new IDL files as they are added.
 
 The testing goes in three phases:

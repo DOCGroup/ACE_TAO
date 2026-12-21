@@ -1,5 +1,3 @@
-
-
 This README file lists all the example applications for the Proactor framework.
 
 Test/Example Applications for Proactor:
@@ -71,5 +69,3 @@ Sun 5.7 :       AIOCB and SIG Proactors work fine.
 
 LynxOS 3.0.0 :  <pthread_sigmask> is not available in this
                 platform. So, only AIOCB Proactor works here.
-
-

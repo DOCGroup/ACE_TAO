@@ -318,11 +318,6 @@ namespace ACE_OS {
   ACE_NAMESPACE_INLINE_FUNCTION
   long strtol (char const *s, char **ptr, int base);
 
-#if defined (ACE_LACKS_STRTOL)
-  extern ACE_Export
-  long strtol_emulation (char const *nptr, char **endptr, int base);
-#endif /* ACE_LACKS_STRTOL */
-
 #if defined (ACE_HAS_WCHAR)
   /// Converts a string to a long value (wchar_t version).
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -338,13 +333,6 @@ namespace ACE_OS {
   /// Converts a string to an unsigned long value (char version).
   ACE_NAMESPACE_INLINE_FUNCTION
   unsigned long strtoul (char const *s, char **ptr, int base);
-
-#if defined (ACE_LACKS_STRTOUL)
-  extern ACE_Export
-  unsigned long strtoul_emulation (char const *nptr,
-                                   char **endptr,
-                                   int base);
-#endif /* ACE_LACKS_STRTOUL */
 
 #if defined (ACE_HAS_WCHAR)
   /// Converts a string to an unsigned long value (wchar_t version).

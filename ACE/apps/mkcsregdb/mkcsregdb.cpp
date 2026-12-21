@@ -10,6 +10,7 @@
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
+#include <cstdlib>
 
 #include "ace/Codeset_Registry.h"
 #include "ace/Log_Msg.h"

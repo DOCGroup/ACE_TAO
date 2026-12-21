@@ -1,11 +1,11 @@
 Goals:
 ------
-This is a step up from the Simple mcast test.  There are still two
+This is a step up from the Simple mcast test. There are still two
 Event Channels participating: one sends out its events via multicast,
 while the second one listens for events on multicast.
 
 But this test uses ECG_Mcast_Gateway configured with Complex
-Address Server and Complex Mcast Handler components.  In other words,
+Address Server and Complex Mcast Handler components. In other words,
 different types of events are sent to different multicast addresses,
 requiring an interested Event Channel to subscribe to all groups carrying
 events of interest to its consumers.
@@ -14,10 +14,10 @@ Description:
 ------------
 There are three executables: event supplier, event consumer,
 and federation-enabled Event Channel, of which we run two instances -
-one for supplier and one for consumer.  Federated Channels are
-configured to use a different mcast group for each  event type.
+one for supplier and one for consumer. Federated Channels are
+configured to use a different mcast group for each event type.
 Supplier pushes 100 events of each of the three event types to its
-Event Channel while the consumer waits for events from its EC.  Once
+Event Channel while the consumer waits for events from its EC. Once
 the consumer receives 100 events of each of the three types it
 expects, it destroys its EC and exits.
 

@@ -1,5 +1,3 @@
-
-
 This test checks that if the first ORB is created with -ORBGestalt LOCAL
 then the settings from this ORB will not become default for the other ORBs
 created afterwards.

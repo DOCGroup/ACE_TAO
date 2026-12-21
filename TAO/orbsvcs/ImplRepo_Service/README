@@ -45,7 +45,6 @@ It was later extended and enhanced by Justin Michel <michel_j@ociweb.com>
 
 */
 
-
 /**
 @page usersguide Implementation Repository User's Guide
 
@@ -67,7 +66,7 @@ balance.
 
 The locator acts as the main server which is visible to the
 application intending to use the ImR. It receives requests sent via
-tao_imr and distributes the work to the registered activators.  It is
+tao_imr and distributes the work to the registered activators. It is
 stateless and does not maintain any information except about the
 activators that are registered with it. Its job is to act as a
 mediator between the application and the actual activator that does
@@ -289,10 +288,10 @@ server, using -ORBInitRef ImplRepoService=<ior> or similar.
 @subsection defaultinitref Use of -ORBDefaultInitRef with the ImR
 
 As mentioned in the INS documentation (in TAO/docs/INS.html), a base IOR
-can be passed to the ORB.  Then when resolve_initial_reference is called,
+can be passed to the ORB. Then when resolve_initial_reference is called,
 the ORB can append the service name to the base IOR to form a full IOR.
 
-When used with the ImR, this can be a powerful feature.  If the ImR's endpoint
+When used with the ImR, this can be a powerful feature. If the ImR's endpoint
 is used as the base IOR, then the ImR can be used to provide many services via
 the resolve_initial_reference functionality.
 
@@ -305,9 +304,9 @@ Now we should be able to run some client that uses the Name Service like this:
 <code>client -ORBDefaultInitRef corbaloc:iiop:doriath:5555/</code>
 
 When the client calls resolve_initial_reference("NameService"), the ORB will
-resolve that to "corbaloc:iiop:doriath:5555/NameService".  The ImR
+resolve that to "corbaloc:iiop:doriath:5555/NameService". The ImR
 recognizes this IOR as a pointer to the NameService, and will then
-start it up if necessary.  Finally, it will forward the client to the
+start it up if necessary. Finally, it will forward the client to the
 Name Service.
 
 Services used in this way have two requirements:
@@ -349,34 +348,34 @@ First, some background.
 
 For the longest time, there was no way with TAO's Implementation
 Repository to register a server and then start using the client
-immediately.  The server had to be started once just for the purpose
-of creating an IOR for the client to use.  The problem was that it was
+immediately. The server had to be started once just for the purpose
+of creating an IOR for the client to use. The problem was that it was
 very difficult to create an IOR without running the server.
 
 It would be nice to be able to generate a valid IOR without requiring
 the program to be run. A valid IOR in this case requires two major
-things.  First it requires the endpoint of the ImR. This is relatively
-easy to get, since it is encoded in the ImR's IOR.  Second it also
-requires an object key.  At the least, this involves both the POA
+things. First it requires the endpoint of the ImR. This is relatively
+easy to get, since it is encoded in the ImR's IOR. Second it also
+requires an object key. At the least, this involves both the POA
 hierarchy and the object name.
 
 So if we knew the POA and object names, then we should be able to
 create an IOR for the server. One possibility would be to have tao_imr
 ask for both the POA and the object, and then create the POA hierarchy
-to generate an IOR.  Doing the generation is this manner (letting the
+to generate an IOR. Doing the generation is this manner (letting the
 POA create the reference) shields us from changes in the IOR
-generation schemes.  Since we are using the same code that the server
+generation schemes. Since we are using the same code that the server
 would use, our IORs would be up to date.
 
-It ends up there is an easier way to do this.  The Interoperable
+It ends up there is an easier way to do this. The Interoperable
 Naming Service is intended to be used in situations where an IOR could
-be created by hand.  Using the same information as above, it is not
+be created by hand. Using the same information as above, it is not
 difficult to take the endpoint information from the ImR and attach the
-POA name.  For example, let's say that we are running the ImR on
-ringil.ece.uci.edu at port 5000.  The endpoint would be
-&quot;corbaloc:iiop:1.2@ringil.ece.uci.edu:5000&quot;.  If we are
+POA name. For example, let's say that we are running the ImR on
+ringil.ece.uci.edu at port 5000. The endpoint would be
+&quot;corbaloc:iiop:1.2@ringil.ece.uci.edu:5000&quot;. If we are
 creating an IOR for the nestea server, we'd just need to attach
-&quot;/nestea_server&quot; to the end of the endpoint.  Now we have an
+&quot;/nestea_server&quot; to the end of the endpoint. Now we have an
 IOR.
 
 So what does this mean for the server?
@@ -403,13 +402,13 @@ simplified name. This can be done by using the IORTable like this:
 
 These lines, as taken from the nestea_server example, just uses the same
 poa_name as registered with the ImR and associates it with the server_obj
-object in the IOR table.  Because the ImR will be able to handle the
+object in the IOR table. Because the ImR will be able to handle the
 simplified name (if it uses the POA name scheme) then this IOR will work.
 
 Just one more thing, each object that needs an IOR needs to be registered
-with the IOR table.  But this raises the problem of uniqueness; they all
-can't have the same name.  The ImR will actually only look at the name part
-of the simplified IOR up to the first &quot;/&quot;.  So both
+with the IOR table. But this raises the problem of uniqueness; they all
+can't have the same name. The ImR will actually only look at the name part
+of the simplified IOR up to the first &quot;/&quot;. So both
 &quot;corbaloc:iiop:1.2@ringil:5000/nestea_server/foo&quot; and
 &quot;corbaloc:iiop:1.2@ringil:5000/nestea_server/bar&quot; will be treated by
 the ImR as objects in the &quot;nestea_server&quot; server.
@@ -438,7 +437,7 @@ or in a Perl script by adding<br>
 
 There are even specific port numbers, assigned to the OMG by the IANA,
 which can be used for this purpose. They are 683 (for IIOP) and 684
-(for IIOP over SSL).  For more information about this, see
+(for IIOP over SSL). For more information about this, see
 <a href="http://www.iana.org/">http://www.iana.org/</a>
 and <a href="http://www.isi.edu/in-notes/iana/assignments/port-numbers">
 http://www.isi.edu/in-notes/iana/assignments/port-numbers</a>.<br><br>
@@ -457,12 +456,12 @@ persistent ImR is started up.
 /**
 @page ntservice Running as an NT service
 
-The tao_imr_locator.exe can function as a Windows NT Service.  The -c
+The tao_imr_locator.exe can function as a Windows NT Service. The -c
 option can be used to install and remove the service (this requires
 Administrator access on the machine).
 
 @note When using the locator as a service, it must have all of its
-required ACE/TAO DLL's in the path or in the same directory.  For
+required ACE/TAO DLL's in the path or in the same directory. For
 example, the run_test.pl copies tao_imr_locator.exe to the
 ACE_wrappers@\bin directory before using "-c install".  Alternatively,
 You can set the usual ACE_ROOT, TAO_ROOT, and PATH environment
@@ -503,7 +502,7 @@ You can also manually change these using the typical regedit utility.
 @subsection lowdown The Short Answer
 
 Register the Naming Service with an Implementation Repository using the
-POA name "NameService".  So for example:
+POA name "NameService". So for example:
 
 <CODE>tao_imr add NameService -c "Naming_Service -ORBUseIMR 1"</CODE>
 
@@ -512,19 +511,19 @@ And then an IOR can be created by:
 <CODE>tao_imr ior NameService</CODE>
 
 The above commands depend on multicast (since the commands are shorter and
-easier put in documents).  You might need to add "-ORBInitRef
+easier put in documents). You might need to add "-ORBInitRef
 ImplRepoService=..." for a more robust solution.
 
 @subsection details Various Details
 
 The Naming Service in TAO contains one persistent POA named "NameService".
 If -ORBUseIMR 1 is passed to it, it will communicate with the ImR as any
-other persistent POA does.  Also, the Naming Service recognizes the INS
-object key "NameService".  This allows you to use the "tao_imr ior"
+other persistent POA does. Also, the Naming Service recognizes the INS
+object key "NameService". This allows you to use the "tao_imr ior"
 command to create corbaloc IORs.
 
 NameService was chosen because resolve_initial_references () uses that
-name.  And that allows us to do interesting things with ORBDefaultInitRef
+name. And that allows us to do interesting things with ORBDefaultInitRef
 (as shown in the @ref defaultinitref section).
 
 */

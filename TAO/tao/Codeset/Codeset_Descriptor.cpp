@@ -8,6 +8,7 @@
  */
 
 #include "tao/Codeset/Codeset_Descriptor.h"
+#include <cstdlib>
 #include "tao/Codeset/Codeset_Translator_Factory.h"
 
 #include "ace/Codeset_Registry.h"

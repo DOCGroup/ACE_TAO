@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include "orbsvcs/Event/ECG_Complex_Address_Server.h"
 #include "ace/SString.h"
 #include "ace/streams.h"
@@ -92,7 +93,7 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
 
   // Convert strings to values.
   char * endptr {};
-  CORBA::Long const header_value = ACE_OS::strtol (key, &endptr, 0);
+  CORBA::Long const header_value = std::strtol (key, &endptr, 0);
   if (*endptr != '\0')
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to initialize: invalid ")

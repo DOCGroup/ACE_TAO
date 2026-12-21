@@ -9,6 +9,7 @@
  */
 
 #include "ace/SString.h"
+#include <cstdlib>
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Time_Utilities.h"
 #include "tao/Endpoint.h"
@@ -684,7 +685,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     }
                  else
                     {
-                     CORBA::ULong count = ACE_OS::strtoul (*argv, nullptr, 10);
+                     CORBA::ULong count = std::strtoul (ACE_TEXT_ALWAYS_CHAR (*argv), nullptr, 10);
                      if (count > 0)
                        {
                         options.max_count = count;

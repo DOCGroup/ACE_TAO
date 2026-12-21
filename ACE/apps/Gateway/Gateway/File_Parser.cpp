@@ -2,6 +2,7 @@
 #define FILE_PARSER_C
 
 #include "ace/OS_NS_stdio.h"
+#include <cstdlib>
 #include "ace/OS_NS_stdlib.h"
 
 #include "File_Parser.h"
@@ -66,7 +67,7 @@ File_Parser<ENTRY>::getint (ACE_INT32 &value)
           char *ptr {};
 
           // try to convert the buf to a decimal number
-          value = ACE_OS::strtol (buf, &ptr, 10);
+          value = std::strtol (buf, &ptr, 10);
 
           // check if the buf is a decimal or not
           if (value == 0 && ptr == buf)
