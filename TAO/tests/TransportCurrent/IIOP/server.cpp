@@ -8,12 +8,15 @@
 #include "Server_Request_Interceptor.h"
 #include "Server_ORBInitializer.h"
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT ("server.ior");
-int nthreads = 1;
-int use_collocated_call = 1;
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
+  int nthreads {1};
+  int use_collocated_call {1};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("t:o:n:c:"));
   int c;
@@ -22,13 +25,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'c':
-        use_collocated_call = ACE_OS::atoi (get_opts.opt_arg ());
+        options.use_collocated_call = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 't':
-        nthreads = ACE_OS::atoi (get_opts.opt_arg ());
+        options.nthreads = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'n': // Does nothing. Added just for symetry with the client.
         break;
@@ -94,6 +97,7 @@ server_main (int argc,
 {
 #if TAO_HAS_TRANSPORT_CURRENT == 1
 
+  Server_Options options {};
   try
     {
       PortableInterceptor::ORBInitializer_ptr temp_initializer {};
@@ -128,14 +132,14 @@ server_main (int argc,
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
       Current_Test_Impl server_impl (orb.in (),
                                      root_poa.in (),
-                                     use_collocated_call);
+                                     options.use_collocated_call);
 
       obj = server_impl._this ();
 
@@ -154,14 +158,14 @@ server_main (int argc,
         orb->object_to_string (server.in ());
 
       // If the ior_output_file exists, output the IOR to it.
-      if (ior_output_file != 0)
+      if (options.ior_output_file != 0)
         {
-          FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
+          FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
           if (output_file == 0)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Server (%P|%t) Cannot write file %s "
                                "IOR: %C - %m",
-                               ior_output_file,
+                               options.ior_output_file,
                                ior.in ()),
                               -1);
           ACE_OS::fprintf (output_file, "%s", ior.in ());
@@ -174,14 +178,14 @@ server_main (int argc,
 
 #if defined (ACE_HAS_THREADS)
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
-                           nthreads) != 0)
+                           options.nthreads) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("Server (%P|%t) Cannot activate %d threads\n"),
-                           nthreads),
+                           options.nthreads),
                           -1);
       worker.thr_mgr ()->wait ();
 #else
-      if (nthreads > 1)
+      if (options.nthreads > 1)
         ACE_ERROR ((LM_WARNING,
                     ACE_TEXT ("Server (%P|%t) Cannot use threads other than ")
                     ACE_TEXT ("the only one available.\n")));

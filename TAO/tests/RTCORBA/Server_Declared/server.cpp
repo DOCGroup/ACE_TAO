@@ -73,14 +73,17 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-const ACE_TCHAR *ior_output_file1 = ACE_TEXT("test1.ior");
-const ACE_TCHAR *ior_output_file2 = ACE_TEXT("test2.ior");
-CORBA::Short poa_priority = -1;
-CORBA::Short object_priority = -1;
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file1 {ACE_TEXT ("test1.ior")};
+  ACE_TCHAR const *ior_output_file2 {ACE_TEXT ("test2.ior")};
+  CORBA::Short poa_priority {-1};
+  CORBA::Short object_priority {-1};
+};
 
 // Parse command-line arguments.
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:o:a:b:"));
   int c, result;
@@ -89,17 +92,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'p':
-        ior_output_file1 = get_opts.opt_arg ();
+        options.ior_output_file1 = get_opts.opt_arg ();
         break;
 
       case 'o':
-        ior_output_file2 = get_opts.opt_arg ();
+        options.ior_output_file2 = get_opts.opt_arg ();
         break;
 
       case 'a':
         result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
                            "%hd",
-                           &poa_priority);
+                           &options.poa_priority);
         if (result == 0 || result == EOF)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Unable to process <-a> option"), -1);
@@ -109,7 +112,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'b':
         result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()),
                            "%hd",
-                           &object_priority);
+                           &options.object_priority);
         if (result == 0 || result == EOF)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Unable to process <-b> option"), -1);
@@ -129,8 +132,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
                           -1);
       }
 
-  if (poa_priority < 0
-      || object_priority < 0)
+  if (options.poa_priority < 0
+      || options.object_priority < 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Valid poa and object priorities must be"
                        " specified.\nSee README file for more info\n"),
@@ -194,7 +197,7 @@ class Task : public ACE_Task_Base
 {
 public:
   Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+        CORBA::ORB_ptr orb, Server_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -203,12 +206,15 @@ public:
   int svc () override;
 
   CORBA::ORB_var orb_;
+private:
+  Server_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb, Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)),
+    options_ (options)
 {
 }
 
@@ -245,7 +251,7 @@ Task::svc ()
       poa_policy_list.length (2);
       poa_policy_list[0] =
         rt_orb->create_priority_model_policy (RTCORBA::SERVER_DECLARED,
-                                              poa_priority);
+                                              this->options_.poa_priority);
 
       poa_policy_list[1] =
         root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
@@ -263,7 +269,7 @@ Task::svc ()
       int result;
       ACE_DEBUG ((LM_DEBUG, "\nActivated object one as "));
       result = create_object (rt_poa.in (), this->orb_.in (), &server_impl,
-                              -1, ior_output_file1);
+                              -1, this->options_.ior_output_file1);
       if (result == -1)
       {
         return -1;
@@ -272,7 +278,7 @@ Task::svc ()
       // Create object 2 (override POA's priority).
       ACE_DEBUG ((LM_DEBUG, "\nActivated object two as "));
       result = create_object (rt_poa.in (), this->orb_.in (), &server_impl,
-                              object_priority, ior_output_file2);
+                              this->options_.object_priority, this->options_.ior_output_file2);
       if (result == -1)
       {
         return -1;
@@ -294,13 +300,14 @@ Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       // ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -317,7 +324,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Create task.
       Task task (thread_manager,
-                 orb.in ());
+                 orb.in (), options);
 
       // Task activation flags.
       long flags =
