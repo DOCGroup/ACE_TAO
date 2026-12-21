@@ -1,4 +1,5 @@
 #include "Supplier.h"
+#include <cstdlib>
 #include <cstring>
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "tao/debug.h"
@@ -427,7 +428,7 @@ Supplier_Main::load_ids()
       *eb = 0;
       if (pb < eb)
       {
-        int const value = ACE_OS::atoi(pb);
+        int const value = std::atoi(pb);
         switch (++field)
         {
         case 1:
@@ -574,7 +575,7 @@ Supplier_Main::init_event_channel ()
       char buffer[100] {};
       ACE_OS::fgets (buffer, sizeof(buffer), chf);
       ACE_OS::fclose (chf);
-      this->ec_id_ = ACE_OS::atoi (buffer);
+      this->ec_id_ = std::atoi (buffer);
 
       try
       {

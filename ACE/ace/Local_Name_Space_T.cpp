@@ -1,5 +1,6 @@
 #ifndef ACE_LOCAL_NAME_SPACE_T_CPP
 #define ACE_LOCAL_NAME_SPACE_T_CPP
+#include <cstring>
 
 #include "ace/ACE.h"
 
@@ -681,7 +682,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
 #else
         // If we don't have regular expressions just use strstr() for
         // substring matching.
-        || ACE_OS::strstr (type, compiled_regexp) != nullptr)
+        || std::strstr (type, compiled_regexp) != nullptr)
 #endif /* ACE_HAS_REGEX */
 
         {
@@ -816,7 +817,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
           || ACE_OS::step (type, compiled_regexp) != 0)
 #else /* If we don't have regular expressions just use strstr() for
          substring matching. */
-        || ACE_OS::strstr (type, compiled_regexp) != nullptr)
+        || std::strstr (type, compiled_regexp) != nullptr)
 #endif /* ACE_HAS_REGEX */
         {
           ACE_Name_Binding entry (map_entry->ext_id_,

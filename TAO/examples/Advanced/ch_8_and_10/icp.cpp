@@ -15,6 +15,8 @@
 #include    <algorithm>
 //#include    <stdlib.h>
 #include    "icp.h"
+#include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_string.h"
 
 using namespace std;
 

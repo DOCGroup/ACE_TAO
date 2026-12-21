@@ -29,7 +29,7 @@ Options::Options ()
     iterations_ (10000),
     oneway_ (1) // Make oneway calls the default.
 {
-  ACE_OS::strcpy (quit_string_, "q");
+  std::strcpy (quit_string_, "q");
 }
 
 Options::~Options ()
