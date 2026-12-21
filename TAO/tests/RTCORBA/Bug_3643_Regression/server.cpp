@@ -165,8 +165,7 @@ private:
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb, Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -195,9 +194,7 @@ Task::svc ()
 
       RTCORBA::Priority const default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
-      test_i servant (this->orb_.in (),
-                      root_poa.in (),
-                      this->options_.nap_time);
+      test_i servant (this->orb_.in (), root_poa.in (), this->options_.nap_time);
       PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
@@ -312,8 +309,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
 
       // Create task.
-      Task task (thread_manager,
-                 orb.in (), options);
+      Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();

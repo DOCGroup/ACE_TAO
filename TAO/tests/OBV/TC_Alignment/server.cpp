@@ -5,7 +5,7 @@
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  ACE_TCHAR const *ior_output_file { ACE_TEXT ("test.ior") };
 };
 
 int

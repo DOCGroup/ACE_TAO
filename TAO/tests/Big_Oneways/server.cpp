@@ -28,11 +28,11 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         break;
 
       case 'p':
-        options.peer_count  = ACE_OS::atoi (get_opts.opt_arg ());
+        options.peer_count = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'b':
-        options.payload_size  = ACE_OS::atoi (get_opts.opt_arg ());
+        options.payload_size = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'i':

@@ -42,10 +42,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object;
       object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const poa = PortableServer::POA::_narrow(object.in());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
 
       // Get the POAManager
-      PortableServer::POAManager_var const poa_manager = poa->the_POAManager();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
         return 1;

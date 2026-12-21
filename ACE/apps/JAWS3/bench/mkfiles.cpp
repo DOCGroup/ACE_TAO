@@ -60,7 +60,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       size = static_cast<long> (p);
       if (i == (number - 1))
-        if (! seen_max)
+        if (!seen_max)
           {
             size = maximum * 1024;
           }

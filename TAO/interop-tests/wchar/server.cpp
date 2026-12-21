@@ -88,10 +88,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           poa->the_POAManager( );
 
         // Activate POA Manager
-        mgr->activate( );
+        mgr->activate ();
 
         // Create an object
-        interop_WChar_Passer_i servant(orb.in(), verbose);
+        interop_WChar_Passer_i servant (orb.in (), verbose);
 
         // Register the servant with the RootPOA, obtain its object
         // reference, stringify it, and write it to a file.
@@ -112,8 +112,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         output_file.reset ();
 
         // Accept requests
-        orb->run( );
-        orb->destroy( );
+        orb->run ();
+        orb->destroy ();
       }
     catch (CORBA::Exception const &ex)
       {

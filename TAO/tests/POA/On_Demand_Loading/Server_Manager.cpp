@@ -4,7 +4,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-Server_i::Server_i()
+Server_i::Server_i ()
   : ior_output_file_ (0),
     policies_ (4),
     servant_activator_impl_ (0),

@@ -14,7 +14,7 @@
 
 struct Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  ACE_TCHAR const *ior {ACE_TEXT("file://test.ior")};
   bool level_obj {true};
   bool level_thread {};
   bool level_orb {};
@@ -92,7 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var tmp = orb->string_to_object(options.ior);
+      CORBA::Object_var tmp = orb->string_to_object (options.ior);
 
       if (CORBA::is_nil (tmp.in ()))
         {

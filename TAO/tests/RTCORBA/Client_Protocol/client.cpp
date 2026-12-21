@@ -9,8 +9,8 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *server_policy_ior {ACE_TEXT ("file://test1.ior")};
-  ACE_TCHAR const *default_policy_ior {ACE_TEXT ("file://test2.ior")};
+  ACE_TCHAR const *server_policy_ior {ACE_TEXT("file://test1.ior")};
+  ACE_TCHAR const *default_policy_ior {ACE_TEXT("file://test2.ior")};
   CORBA::ULong protocol_type {};
 };
 

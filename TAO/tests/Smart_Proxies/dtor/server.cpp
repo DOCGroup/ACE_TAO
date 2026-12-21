@@ -84,7 +84,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Obtain RootPOA.
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
 
-    PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in());
+    PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
 
     // Get the POAManager of the RootPOA
     PortableServer::POAManager_var poa_mgr =
@@ -98,7 +98,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::ObjectId_var oid =
       root_poa->activate_object (std::addressof (servant));
 
-    obj = root_poa->id_to_reference (oid.in());
+    obj = root_poa->id_to_reference (oid.in ());
 
     CORBA::String_var ior =
       orb->object_to_string (obj.in());
@@ -120,7 +120,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         output_file.reset ();
       }
     else
-      ACE_ERROR_RETURN ((LM_ERROR,"ior file name is null\n"),1);
+      ACE_ERROR_RETURN ((LM_ERROR, "ior file name is null\n"), 1);
 
     orb->run ();
 

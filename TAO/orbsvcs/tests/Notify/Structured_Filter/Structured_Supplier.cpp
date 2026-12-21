@@ -166,7 +166,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::EventChannel_var ec =
       client.create_event_channel ("MyEventChannel", 0);
 
-    ACE_ASSERT(! CORBA::is_nil(ec.in()));
+    ACE_ASSERT (!CORBA::is_nil (ec.in ()));
 
     CORBA::ORB_ptr orb = client.orb ();
 
@@ -175,7 +175,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CosNotifyChannelAdmin::SupplierAdmin_var admin =
       create_supplieradmin (ec.in ());
-    ACE_ASSERT(! CORBA::is_nil (admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (admin.in ()));
 
     create_supplier (admin.in (), client.root_poa ());
 
@@ -191,9 +191,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       output_file.reset ();
     }
 
-    ACE_DEBUG((LM_DEBUG, "Supplier ready...\n"));
+    ACE_DEBUG ((LM_DEBUG, "Supplier ready...\n"));
 
-    sig_impl->wait_for_startup();
+    sig_impl->wait_for_startup ();
 
     ACE_DEBUG((LM_DEBUG, "Supplier sending %d events...\n", num_events));
     for (int i = 0; i < num_events; ++i)
@@ -203,11 +203,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", num_events));
 
-    sig_impl->wait_for_completion();
+    sig_impl->wait_for_completion ();
 
     ACE_OS::unlink (ior_file);
 
-    ec->destroy();
+    ec->destroy ();
 
     return 0;
   }

@@ -213,8 +213,7 @@ private:
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb, Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -249,8 +248,7 @@ Task::svc ()
       // servant to create several objects).
       CORBA::PolicyList poa_policy_list;
       poa_policy_list.length (2);
-      poa_policy_list[0] =
-        rt_orb->create_priority_model_policy (RTCORBA::SERVER_DECLARED,
+      poa_policy_list[0] = rt_orb->create_priority_model_policy (RTCORBA::SERVER_DECLARED,
                                               this->options_.poa_priority);
 
       poa_policy_list[1] =

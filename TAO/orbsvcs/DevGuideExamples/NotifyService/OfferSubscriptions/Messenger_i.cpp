@@ -89,9 +89,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     std::cerr << "Unable to find structured proxy push consumer" << std::endl;
   }
 
-  s_proxy_consumer_->
-    connect_structured_push_supplier(supplier.in());
-
+  s_proxy_consumer_->connect_structured_push_supplier (supplier.in ());
 
   CosNotification::EventTypeSeq added (1);
   CosNotification::EventTypeSeq removed (1);

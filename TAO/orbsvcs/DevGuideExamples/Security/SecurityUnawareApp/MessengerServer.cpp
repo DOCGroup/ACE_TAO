@@ -30,7 +30,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
     {
@@ -60,8 +60,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "IOR written to file "<< ior_output_file << std::endl;
 
     // Accept requests
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
   }
 
   catch (CORBA::Exception const & ex) {

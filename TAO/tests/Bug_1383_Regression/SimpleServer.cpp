@@ -2,7 +2,7 @@
 #include "tao/IORTable/IORTable.h"
 #include "simple_i.h"
 
-void advertise(CORBA::ORB_ptr orb, CORBA::Object_ptr obj)
+void advertise (CORBA::ORB_ptr orb, CORBA::Object_ptr obj)
 {
   // advertise our object in the IORTable so that it can be
   // accessed by a client using the "cobaloc" syntax

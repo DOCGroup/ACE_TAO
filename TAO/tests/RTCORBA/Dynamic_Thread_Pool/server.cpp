@@ -165,8 +165,7 @@ private:
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb, Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -197,9 +196,7 @@ Task::svc ()
 
       RTCORBA::Priority const default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
-      test_i servant (this->orb_.in (),
-                      root_poa.in (),
-                      this->options_.nap_time);
+      test_i servant (this->orb_.in (), root_poa.in (), this->options_.nap_time);
       PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
       test_var const test = test::_narrow (object_act.in ());
@@ -262,8 +259,7 @@ Task::svc ()
         return result;
       }
 
-      result =
-        create_POA_and_register_servant (threadpool_policy_2.in (),
+      result = create_POA_and_register_servant (threadpool_policy_2.in (),
                                          "second_poa",
                                          poa_manager.in (),
                                          root_poa.in (),

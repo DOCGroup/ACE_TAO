@@ -7,8 +7,7 @@ Server_Task::Server_Task (ACE_TCHAR const *output,
                           ACE_TCHAR const *simple_test_output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
-                          ACE_Thread_Manager *thr_mgr,
-                          bool debug)
+                          ACE_Thread_Manager *thr_mgr, bool debug)
   : ACE_Task_Base (thr_mgr)
     , output_ (output)
     , simple_test_output_ (simple_test_output)
@@ -40,8 +39,7 @@ Server_Task::svc ()
      Hello *hello_impl {};
      ACE_NEW_RETURN (hello_impl,
                      Hello (this->sorb_.in (),
-                            ACE_Thread::self (),
-                            this->debug_),
+                            ACE_Thread::self (), this->debug_),
                      1);
 
      PortableServer::ServantBase_var const owner_transfer (hello_impl);

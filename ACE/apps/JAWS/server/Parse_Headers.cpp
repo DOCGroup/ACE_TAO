@@ -64,7 +64,7 @@ Headers::parse_header_line (char * const header_line)
     }
 
   // Write back the unused portion of the input.
-  std::memmove (header_line, ptr, std::strlen(ptr) + 1);
+  std::memmove (header_line, ptr, std::strlen (ptr) + 1);
 }
 
 int
@@ -102,7 +102,7 @@ Headers::complete_header_line (char *const header_line)
         {
         case ' ':
         case '\t':
-          std::memmove (ptr, ptr+offset, std::strlen (ptr + offset) + 1);
+          std::memmove (ptr, ptr + offset, std::strlen (ptr + offset) + 1);
           break;
 
         case '\n':

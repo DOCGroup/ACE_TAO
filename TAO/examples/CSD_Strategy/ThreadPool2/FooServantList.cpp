@@ -47,12 +47,11 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
           throw TestException ();
         }
 
-      CORBA::String_var const ior
-        = this->orb_->object_to_string(obj.in());
+      CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
-      ACE_TString const filename = servant_name + ACE_TEXT(".ior");
+      ACE_TString const filename = servant_name + ACE_TEXT (".ior");
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_file (
-        ACE_OS::fopen(filename.c_str(), "w"), &ACE_OS::fclose);
+        ACE_OS::fopen (filename.c_str (), "w"), &ACE_OS::fclose);
 
       if (!ior_file)
         {

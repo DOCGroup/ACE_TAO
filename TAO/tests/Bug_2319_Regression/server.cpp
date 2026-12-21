@@ -273,13 +273,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ST_AMH_Servant servant(orb.in());
 
-  amh_server.register_servant(std::addressof (servant));
+  amh_server.register_servant (std::addressof (servant));
 
   CORBA::Object_var object =  orb->string_to_object(ior);
 
   Test::Roundtrip_var roundtrip = Test::Roundtrip::_narrow(object.in ());
 
-  if (CORBA::is_nil(roundtrip.in()))
+  if (CORBA::is_nil (roundtrip.in ()))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Nil Test::Roundtrip reference <%s>\n",

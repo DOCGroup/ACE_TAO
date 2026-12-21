@@ -43,7 +43,7 @@ namespace TCF
   {
     using field_array_type =
       ACE_Array_Base<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                                  CORBA::TypeCode_var> >;
+                                                  CORBA::TypeCode_var>>;
 
     using typecode_type = TAO::TypeCode::Struct<CORBA::String_var,
                                                 CORBA::TypeCode_var,
@@ -76,7 +76,7 @@ namespace TCF
   {
     using field_array_type =
       ACE_Array_Base<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                                 CORBA::TypeCode_var> >;
+                                                 CORBA::TypeCode_var>>;
 
     using typecode_type = TAO::TypeCode::Value<CORBA::String_var,
                                                CORBA::TypeCode_var,

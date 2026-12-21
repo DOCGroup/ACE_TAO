@@ -124,7 +124,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR* argv[])
         "usage:  %s "
         "-o <iorfile> -e <# of events> -d"
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
 
@@ -231,7 +231,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CosNotifyChannelAdmin::SupplierAdmin_var admin =
       create_supplieradmin (ec.in ());
-    ACE_ASSERT(!CORBA::is_nil (admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (admin.in ()));
     create_suppliers (admin.in (), client.root_poa ());
 
     sig_impl->wait_for_startup();
@@ -239,7 +239,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", num_events));
     for (int i = 0; i < num_events / BATCH_SIZE; ++i)
     {
-      ACE_DEBUG((LM_DEBUG, "+"));
+      ACE_DEBUG ((LM_DEBUG, "+"));
       SendBatch (i);
     }
     ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", num_events));
@@ -250,7 +250,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     supplier_1->disconnect();
 
-    ec->destroy();
+    ec->destroy ();
 
     return 0;
   }

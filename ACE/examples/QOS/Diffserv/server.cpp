@@ -159,7 +159,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       run_test (port1);
     }
   else{
-    ACE_DEBUG((LM_DEBUG, "\nUsage:\n  %s [port number]\n", argv[0]));
+    ACE_DEBUG ((LM_DEBUG, "\nUsage:\n  %s [port number]\n", argv[0]));
     return -1;
   }
 

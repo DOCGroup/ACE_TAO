@@ -74,11 +74,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (remove_object)
       {
-          PortableServer::ObjectId_var const oid = root_poa->reference_to_id(server.in());
+          PortableServer::ObjectId_var const oid = root_poa->reference_to_id (server.in ());
           root_poa->deactivate_object (oid.in ());
-          ACE_DEBUG ((LM_DEBUG,
-                      "server (%P) deactivated object immediately\n"
-                    ));
+          ACE_DEBUG ((LM_DEBUG, "server (%P) deactivated object immediately\n"));
       }
 
 

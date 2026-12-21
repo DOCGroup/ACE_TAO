@@ -537,7 +537,7 @@ TAO_IIOP_Profile::to_string () const
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
-  std::strcpy(buf, "corbaloc:");
+  std::strcpy (buf, "corbaloc:");
 
   for (endp = std::addressof (this->endpoint_); endp != nullptr; endp = endp->next_)
     {

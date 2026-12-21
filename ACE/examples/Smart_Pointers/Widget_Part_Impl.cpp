@@ -55,7 +55,7 @@ void Widget_Part_Impl::remove_from_owner ()
       }
       if (part.get () == this)
         // Someone else will be responsible for our lifetime.
-        part.release();
+        part.release ();
       else
         parts.enqueue_tail (part);
     }

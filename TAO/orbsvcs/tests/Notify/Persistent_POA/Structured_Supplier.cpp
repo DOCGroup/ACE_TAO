@@ -237,7 +237,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       {
         create_suppliers (admin.in (), client.root_poa ());
 
-        sig_impl->wait_for_startup();
+        sig_impl->wait_for_startup ();
 
         ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", max_events));
         for (int i = 0; i < max_events; ++i)
@@ -247,13 +247,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
         }
         ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", max_events));
 
-        sig_impl->wait_for_completion();
+        sig_impl->wait_for_completion ();
 
         ACE_OS::unlink (ior_output_file);
 
         supplier_1->disconnect();
 
-        ec->destroy();
+        ec->destroy ();
       }
     }
   }
