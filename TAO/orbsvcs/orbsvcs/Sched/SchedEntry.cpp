@@ -397,10 +397,10 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
   int more_dispatches = (conj_set_iter.done ()) ? 0 : 1;
   while (more_dispatches)
     {
-      Time arrival = 0;
-      Time deadline = 0;
-      Preemption_Priority priority = 0;
-      OS_Priority OS_priority = 0;
+      Time arrival {};
+      Time deadline {};
+      Preemption_Priority priority {};
+      OS_Priority OS_priority {};
 
       for (conj_set_iter.first ();
            conj_set_iter.done () == 0;

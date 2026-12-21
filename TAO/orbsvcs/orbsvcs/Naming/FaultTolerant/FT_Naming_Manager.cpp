@@ -192,7 +192,7 @@ TAO_FT_Naming_Manager::groups (::FT_Naming::LoadBalancingStrategyValue target_st
     CORBA::NO_MEMORY());
 
   int matching_groups {};
-  for (int i = 0; i < num_groups; ++i)
+  for (int i {}; i < num_groups; ++i)
   {
     PortableGroup::ObjectGroup_var obj_group = (all_groups.in ())[i].in ();
 
@@ -560,7 +560,7 @@ TAO_FT_Naming_Manager::get_object_group_id (
       throw PortableGroup::ObjectGroupNotFound ();
     }
 
-  PortableGroup::ObjectGroupId result = 0;
+  PortableGroup::ObjectGroupId result {};
   TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
@@ -726,7 +726,7 @@ TAO_FT_Naming_Manager::delete_object (
     PortableGroup::GenericFactory::FactoryCreationId const &
       factory_creation_id)
 {
-  PortableGroup::ObjectGroupId group_id = 0;
+  PortableGroup::ObjectGroupId group_id {};
   if (factory_creation_id >>= group_id)
   {
     this->group_factory_.delete_group (

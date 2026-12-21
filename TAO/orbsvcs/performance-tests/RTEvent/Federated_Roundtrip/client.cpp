@@ -31,8 +31,8 @@ int high_priority_period {};
 int high_priority_workload {};
 int low_priority_period {};
 int low_priority_workload {};
-int disable_low_priority = 0;
-int use_rt_corba = 0;
+int disable_low_priority {};
+int use_rt_corba {};
 
 class Roundtrip_Peer : public Peer_Base
 {

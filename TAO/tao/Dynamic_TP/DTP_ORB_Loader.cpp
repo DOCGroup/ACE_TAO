@@ -30,7 +30,7 @@ TAO_DTP_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
   }
   this->initialized_ = true;
 
-  int curarg = 0;
+  int curarg {};
   for (curarg = 0; curarg < argc; ++curarg)
     {
       if (ACE_OS::strcasecmp (argv[curarg], ACE_TEXT ("-DTPORB")) == 0)

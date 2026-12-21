@@ -525,7 +525,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_n
 {
   int result {};
 
-  for (size_t i = 0; i < n; i++)
+  for (size_t i {}; i < n; i++)
     {
       if (this->connect (sh[i], remote_addrs[i], synch_options) == -1
           && !(synch_options[ACE_Synch_Options::USE_REACTOR]

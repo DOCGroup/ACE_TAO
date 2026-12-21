@@ -92,7 +92,7 @@ Task::svc ()
 
       CORBA::Long tc = 0;
 
-      for (int i = 0; i != this->options_.iterations; ++i)
+      for (int i {}; i != this->options_.iterations; ++i)
         {
           CORBA::Long mtc = 0;
           CORBA::Long r =

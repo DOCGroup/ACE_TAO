@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test->normal_method ();
 
-      int unknown_exception_raised = 0;
+      int unknown_exception_raised {};
 
       try
         {

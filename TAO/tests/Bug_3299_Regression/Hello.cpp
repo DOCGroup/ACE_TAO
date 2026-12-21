@@ -8,7 +8,7 @@ Hello::Hello (CORBA::ORB_ptr orb)
 char *
 Hello::get_string ()
 {
-  static int our_count = 0;
+  static int our_count {};
 
   if (our_count == 0)
     {

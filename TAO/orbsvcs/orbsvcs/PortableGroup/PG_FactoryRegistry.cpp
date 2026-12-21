@@ -114,7 +114,7 @@ void TAO::PG_FactoryRegistry::_remove_ref ()
 int TAO::PG_FactoryRegistry::idle (int &result)
 {
   result = 0;
-  int quit = 0;
+  int quit {};
   if (this->quit_state_ == GONE)
   {
     if (linger_ < 2)
@@ -342,7 +342,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (char const *role, PortableGrou
   if (this->registry_.find(role, role_info) == 0)
   {
     PortableGroup::FactoryInfos & infos = role_info->infos_;
-    int found = 0;
+    int found {};
     CORBA::ULong const length = infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
@@ -483,7 +483,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
     PortableGroup::FactoryInfos & infos = role_info->infos_;
     // ORBSVCS_ERROR((LM_INFO,  "unregister_factory_by_location: Checking role %s\n", role.c_str()  ));
 
-    int found = 0;
+    int found {};
     CORBA::ULong const length = infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {
@@ -534,7 +534,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
 
   // now remove any roles that became empty
 
-  for (size_t nRole = 0; nRole < emptyRoles.size(); ++nRole)
+  for (size_t nRole {}; nRole < emptyRoles.size(); ++nRole)
   {
     ORBSVCS_ERROR((LM_INFO,
       "%s: Remove role %s\n",
@@ -624,7 +624,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
 
     PortableGroup::FactoryInfos & found_infos = role_info->infos_;
     // iterate through the entry for this type
-    int found = 0;
+    int found {};
     CORBA::ULong const length = found_infos.length();
     for (CORBA::ULong nInfo = 0u; !found && nInfo < length; ++nInfo)
     {

@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (int i = 0; i != options.niterations; ++i)
+      for (int i {}; i != options.niterations; ++i)
         {
           CORBA::Long const r = server->test_method (i);
 

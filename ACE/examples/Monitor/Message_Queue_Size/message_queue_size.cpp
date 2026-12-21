@@ -49,7 +49,7 @@ public:
 
         /// Query the monitor for its data every second, and call the
         /// appropriate display function.
-        for (int i = 0; i < 10; ++i)
+        for (int i {}; i < 10; ++i)
           {
             ACE_OS::sleep (1);
 
@@ -87,7 +87,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   Monitor_Checker monitor_checker (std::addressof (monitored_queue));
   monitor_checker.activate ();
 
-  for (int i = 0; i < 10; ++i)
+  for (int i {}; i < 10; ++i)
     {
       ACE_OS::sleep (1);
 

@@ -82,7 +82,7 @@ TAO_ORBInitInfo::arguments ()
   // Copy the argument vector to the string sequence.
 
   args->length (this->argc_);   // Not a problem if argc is zero.
-  for (int i = 0; i < this->argc_; ++i)
+  for (int i {}; i < this->argc_; ++i)
     {
       (*args)[i] = CORBA::string_dup (this->argv_[i]);
     }

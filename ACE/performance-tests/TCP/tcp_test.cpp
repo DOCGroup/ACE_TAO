@@ -205,7 +205,7 @@ Client::run ()
   ACE_OS::memset (sbuf, 0, bufsz);
   ACE_OS::memset (rbuf, 0, bufsz);
 
-  for (int j = 0; j != 100; ++j)
+  for (int j {}; j != 100; ++j)
     {
       if (this->send (sbuf, bufsz) <= 0)
       {
@@ -222,7 +222,7 @@ Client::run ()
   ACE_Sample_History history (nsamples);
 
   ACE_hrtime_t const test_start = ACE_OS::gethrtime ();
-  for (int i = 0; i != nsamples; ++i)
+  for (int i {}; i != nsamples; ++i)
     {
       if (usecs != 0)
         {

@@ -283,7 +283,7 @@ lookup_all_subtypes (char const *type,
   // being considered, then perform a search on that type.
   CORBA::ULong const num_types = all_types->length ();
   CosTradingRepos::ServiceTypeRepository::TypeStruct_var type_struct;
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < num_types && offer_filter.ok_to_consider_more ();
        i++)
     {
@@ -294,7 +294,7 @@ lookup_all_subtypes (char const *type,
         super_types = type_struct->super_types;
       CORBA::ULong const num_super_types = super_types.length ();
 
-      for (CORBA::ULong j = 0; j < num_super_types; j++)
+      for (CORBA::ULong j {}; j < num_super_types; j++)
         {
           if (std::strcmp (type_struct->super_types[j], type) == 0)
             {
@@ -364,7 +364,7 @@ fill_receptacles (char const */* type */,
   for (i = 0; i < offers_in_sequence; i++)
     {
       CosTrading::Offer* offer {};
-      CosTrading::OfferId offer_id = 0;
+      CosTrading::OfferId offer_id {};
 
       // Pull the next ordered offer out of the preference
       // interpreter.
@@ -391,7 +391,7 @@ fill_receptacles (char const */* type */,
       for (i = 0; i < offers_in_iterator; i++)
         {
           CosTrading::Offer* offer {};
-          CosTrading::OfferId offer_id = 0;
+          CosTrading::OfferId offer_id {};
 
           // Pull the next ordered offer out of the preference
           // intrerpreter and add it to the offer iterator.
@@ -402,10 +402,10 @@ fill_receptacles (char const */* type */,
 
   // Clear the preference intrerpreter of superfluous items.
   size_t const num_offers = pref_inter.num_offers ();
-  for (size_t j = 0; j < num_offers; j++)
+  for (size_t j {}; j < num_offers; j++)
     {
       CosTrading::Offer* offer {};
-      CosTrading::OfferId offer_id = 0;
+      CosTrading::OfferId offer_id {};
 
       pref_inter.remove_offer (offer, offer_id);
       CORBA::string_free (offer_id);
@@ -1089,7 +1089,7 @@ validate_properties (char const *type,
   // Perform property validation
   length = prop_types.length ();
 
-  for (CORBA::ULong i = 0; i < length; i++)
+  for (CORBA::ULong i {}; i < length; i++)
     {
       CosTradingRepos::ServiceTypeRepository::PropStruct const&
         prop_struct = prop_types[i];
