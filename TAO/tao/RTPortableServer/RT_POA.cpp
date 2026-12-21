@@ -157,7 +157,7 @@ TAO_RT_POA::validate_priority (RTCORBA::Priority priority)
           RTCORBA::PriorityBands &bands =
             priority_bands_i->priority_bands_rep ();
 
-          for (CORBA::ULong i = 0;
+          for (CORBA::ULong i {};
                i < bands.length ();
                ++i)
             {
@@ -411,7 +411,7 @@ TAO_RT_POA::lane_required (TAO_Thread_Lane *lane,
   RTCORBA::PriorityBands &bands =
     priority_bands->priority_bands_rep ();
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < bands.length ();
        ++i)
     {

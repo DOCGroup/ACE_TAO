@@ -13,7 +13,7 @@
 static ACE_TCHAR *program_name {};
 
 // debug state on or off
-static int debug = 0;
+static int debug {};
 
 static ACE_TCHAR const *rendezvous_fifo = ACE_TEXT("/tmp/foo_fifo");
 

@@ -9,7 +9,7 @@
 static ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
 static int ior_count = 1;
 static CORBA::ULong static_threads = 1;
-static CORBA::ULong dynamic_threads = 0;
+static CORBA::ULong dynamic_threads {};
 static RTCORBA::Priority low_priority;
 static RTCORBA::Priority high_priority;
 
@@ -119,7 +119,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
                           policies);
 
   // Creation of POAs is over. Destroy the Policy objects.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < policies.length ();
        ++i)
     {

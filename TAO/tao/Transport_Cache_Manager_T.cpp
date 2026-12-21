@@ -768,9 +768,9 @@ namespace TAO
                 sorted_size));
             }
 
-          int count = 0;
+          int count {};
 
-          for (int i = 0; count < amount && i < sorted_size; ++i)
+          for (int i {}; count < amount && i < sorted_size; ++i)
             {
               if (this->is_entry_purgable_i (*sorted_set[i]))
                 {
@@ -884,7 +884,7 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::
     fill_set_i (DESCRIPTOR_SET& sorted_set)
   {
-    int current_size = 0;
+    int current_size {};
     int const cache_maximum = this->purging_strategy_->cache_maximum ();
 
     // Set sorted_set to nullptr. This signifies nothing to purge.
@@ -909,7 +909,7 @@ namespace TAO
 
             HASH_MAP_ITER iter = this->cache_map_.begin ();
 
-            for (int i = 0; i < current_size; ++i)
+            for (int i {}; i < current_size; ++i)
               {
                 sorted_set[i] = std::addressof (*iter);
                 ++iter;

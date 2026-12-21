@@ -17,7 +17,7 @@
 #include "ace/Log_Msg.h"
 #include <memory>
 
-static int stop_test = 0;
+static int stop_test {};
 static ACE_TCHAR const *directory = ACE_TEXT (".");
 static ACE_TCHAR const *temp_file = ACE_TEXT ("foo");
 

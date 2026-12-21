@@ -198,7 +198,7 @@ namespace
               const CosNaming::BindingList &bl,
               size_t level)
   {
-    for (CORBA::ULong i = 0;
+    for (CORBA::ULong i {};
          i < bl.length ();
          ++i)
       {

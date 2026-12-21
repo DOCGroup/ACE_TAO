@@ -67,7 +67,7 @@ TAO_NT_Notify_Service::report_error (ACE_TCHAR const *format,
 void
 TAO_NT_Notify_Service::arg_manip (char *args, DWORD arglen, bool query)
 {
-  HKEY hkey = 0;
+  HKEY hkey {};
 
   // It looks in the NT Registry under
   // \\HKEY_LOCAL_MACHINE\SOFTWARE\ACE\TAO for the value of
@@ -167,7 +167,7 @@ int
 TAO_NT_Notify_Service::init (int argc,
                              ACE_TCHAR *argv[])
 {
-  HKEY hkey = 0;
+  HKEY hkey {};
   BYTE buf[ACE_DEFAULT_ARGV_BUFSIZ];
 
   *buf = '\0';

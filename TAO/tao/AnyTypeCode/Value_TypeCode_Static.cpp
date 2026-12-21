@@ -141,7 +141,7 @@ TAO::TypeCode::Value<char const *,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
       Value_Field<char const *, CORBA::TypeCode_ptr const *> const & lhs_field =
         this->fields_[i];
@@ -215,7 +215,7 @@ TAO::TypeCode::Value<char const *,
       return false;
     }
 
-  for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+  for (CORBA::ULong i {}; i < this->nfields_; ++i)
     {
       Value_Field<char const *,
                   CORBA::TypeCode_ptr const *> const & lhs_field =
@@ -261,7 +261,7 @@ TAO::TypeCode::Value<char const *,
 
       static char const empty_name[] = "";
 
-      for (CORBA::ULong i = 0; i < this->nfields_; ++i)
+      for (CORBA::ULong i {}; i < this->nfields_; ++i)
         {
           // Member names will be stripped, i.e. not embedded within
           // the compact TypeCode.

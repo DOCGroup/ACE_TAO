@@ -162,7 +162,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
               }
             case 'f':
               {
-                int have_some_input = 0;
+                int have_some_input {};
                 int decode_pass_count {};
 
                 //  Read the file into a CORBA::String_var.
@@ -295,7 +295,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
               break;
             case 'x':
               {
-                int have_some_input = 0;
+                int have_some_input {};
                 int decode_pass_count {};
 
                 //  Read the input into a CORBA::String_var.

@@ -14,7 +14,7 @@
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
 int shutdown_flag = 0;
-int debug = 0;
+int debug {};
 int result = 0;
 
 int
@@ -219,7 +219,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Long l = 931247;
 
-      for (ssize_t ni = 0; ni < niterations; ni++)
+      for (ssize_t ni {}; ni < niterations; ni++)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Sending asynch message: %d\n",
@@ -256,7 +256,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                               l,
                                               "Let's talk SMI.");
 
-      for (ssize_t ni = 0; ni < niterations; ni++)
+      for (ssize_t ni {}; ni < niterations; ni++)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Sending another asynch message: %d\n",

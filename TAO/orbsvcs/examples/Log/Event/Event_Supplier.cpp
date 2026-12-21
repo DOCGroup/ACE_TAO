@@ -63,7 +63,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       DsLogAdmin::CapacityAlarmThresholdList threshold {};
       CORBA::ULongLong const max_size {}; // 0 means "infinite"
 
-      DsLogAdmin::LogId logid = 0;
+      DsLogAdmin::LogId logid {};
 
       DsEventLogAdmin::EventLog_var const event_log =
       // DsLogAdmin::Log_var event_log =
@@ -114,7 +114,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       DsLogAdmin::RecordList_var rec_list =
         event_log->query (QUERY_LANG, QUERY_1, iter_out);
 
-      CORBA::ULong j = 0;
+      CORBA::ULong j {};
       for (; j < rec_list->length();++j)
       ACE_DEBUG ((LM_DEBUG,
                   "id = %Q, time= %Q\n",

@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       */
 
       {
-        RTCORBA::ThreadpoolId const poolid = 0;
+        RTCORBA::ThreadpoolId const poolid {};
 
         RTCORBA::ThreadpoolPolicy_var policy1 =
           rtorb->create_threadpool_policy (poolid);

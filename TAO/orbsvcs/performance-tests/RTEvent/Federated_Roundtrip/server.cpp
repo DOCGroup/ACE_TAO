@@ -15,8 +15,8 @@ ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 int iterations = 10000;
 int nthreads   = 1;
 int peer_count = 2;
-int do_dump_history = 0;
-int use_rt_corba = 0;
+int do_dump_history {};
+int use_rt_corba {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

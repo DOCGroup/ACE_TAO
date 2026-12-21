@@ -143,7 +143,7 @@ Identity_Client::run ()
   ACE_DEBUG ((LM_DEBUG,
               "Identity_Client: The Group contains %d members:\n",
               id_list->length ()));
-  for (CORBA::ULong i = 0; i < id_list->length (); ++i)
+  for (CORBA::ULong i {}; i < id_list->length (); ++i)
     ACE_DEBUG ((LM_DEBUG, "                 <%C>\n",
                 static_cast<char const*>((id_list[i]))));
 
@@ -162,7 +162,7 @@ Identity_Client::run ()
               this->number_of_invocations_,
               group_name));
 
-  for (size_t ind = 0; ind < this->number_of_invocations_; ++ind)
+  for (size_t ind {}; ind < this->number_of_invocations_; ++ind)
     {
       obj = object_group->resolve ();
 

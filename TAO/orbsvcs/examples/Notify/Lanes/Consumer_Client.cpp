@@ -75,7 +75,7 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
     }
 
   // Create a Consumer Admin
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP, adminid);

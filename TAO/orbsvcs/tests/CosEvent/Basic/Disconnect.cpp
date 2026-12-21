@@ -72,7 +72,7 @@ run_test (PortableServer::POA_ptr poa,
   CEC_Counting_Consumer consumer_0 ("Consumer/0");
   CEC_Counting_Consumer consumer_1 ("Consumer/1");
 
-  for (int i = 0; i != iterations; ++i)
+  for (int i {}; i != iterations; ++i)
     {
       supplier_0.connect (supplier_admin.in ());
       consumer_0.connect (consumer_admin.in ());
