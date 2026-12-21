@@ -8,7 +8,6 @@
  */
 
 #include "helper.h"
-#include <cstdlib>
 #include "ace/OS_NS_ctype.h"
 
 CORBA::ULong const TEST_BUFSIZE = 128;
@@ -24,7 +23,7 @@ Generator::~Generator ()
 CORBA::Short
 Generator::gen_short ()
 {
-  return (CORBA::Short) (std::rand () % TEST_BUFSIZE);
+  return (CORBA::Short) (ACE_OS::rand () % TEST_BUFSIZE);
 }
 
 CORBA::Long
@@ -48,7 +47,7 @@ Generator::gen_string (int max_length)
 
   while (i < len)
     {
-      int const c = std::rand () % 128;
+      int const c = ACE_OS::rand () % 128;
       if (ACE_OS::ace_isprint (c) && !ACE_OS::ace_isspace (c))
         {
           buf [i] = c;
@@ -90,13 +89,13 @@ Generator::gen_wstring (int max_length)
 const Param_Test::Fixed_Struct
 Generator::gen_fixed_struct ()
 {
-  this->fixed_struct_.l = std::rand ();
-  this->fixed_struct_.c = std::rand () % 128;
-  this->fixed_struct_.s = (CORBA::Short) std::rand ();
-  this->fixed_struct_.o = std::rand () % 128;
-  this->fixed_struct_.f = (CORBA::Float) (std::rand () * 1.0);
-  this->fixed_struct_.b = (CORBA::Boolean) (std::rand () % 2);
-  this->fixed_struct_.d = (std::rand () * 1.0);
+  this->fixed_struct_.l = ACE_OS::rand ();
+  this->fixed_struct_.c = ACE_OS::rand () % 128;
+  this->fixed_struct_.s = (CORBA::Short) ACE_OS::rand ();
+  this->fixed_struct_.o = ACE_OS::rand () % 128;
+  this->fixed_struct_.f = (CORBA::Float) (ACE_OS::rand () * 1.0);
+  this->fixed_struct_.b = (CORBA::Boolean) (ACE_OS::rand () % 2);
+  this->fixed_struct_.d = (ACE_OS::rand () * 1.0);
   return this->fixed_struct_;
 }
 
@@ -105,7 +104,7 @@ Generator::gen_step ()
 {
   this->step_.name.id = this->gen_string ();
   this->step_.name.kind = this->gen_string ();
-  this->step_.process = (CORBA::Boolean) (std::rand () % 2);
+  this->step_.process = (CORBA::Boolean) (ACE_OS::rand () % 2);
   return this->step_;
 }
 

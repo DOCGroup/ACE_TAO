@@ -4,7 +4,6 @@
  */
 
 #include "Load_Balancer_i.h"
-#include <cstdlib>
 #include <memory>
 #include "ace/OS_NS_time.h"
 
@@ -368,7 +367,7 @@ Random_Object_Group::resolve ()
   }
 
   // Generate random number in the range [0, group_size - 1]
-  size_t const member = std::rand() % group_size;
+  size_t const member = ACE_OS::rand() % group_size;
 
   // Get the id of the member to return to the client.
   ACE_CString *id = 0;

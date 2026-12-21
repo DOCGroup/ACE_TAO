@@ -1,5 +1,4 @@
 #include "FT_TestReplicaC.h"
-#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <ace/Vector_T.h>
@@ -232,7 +231,7 @@ int FTClientMain::pass (
     if (! retry || command.length () == 0 )
     {
       char buffer[1000];
-      char *str_ = std::fgets (buffer, sizeof(buffer)-1, this->commandIn_);
+      char *str_ = ACE_OS::fgets (buffer, sizeof(buffer)-1, this->commandIn_);
       if ( str_ )
       {
         str_ = std::strrchr (str_, '\n');

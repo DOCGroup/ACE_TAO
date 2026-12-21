@@ -5,7 +5,6 @@
 
 
 #include "orbsvcs/Log_Macros.h"
-#include <cstdio>
 #include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -3140,7 +3139,7 @@ TAO_MMDevice::create_A_B (MMDevice_Type type,
                   //static int blah = 0; if(blah == 1){blah=0; abort();}else{blah=1;}
                   CORBA::Object_var flowconnection_obj =
                     streamctrl->get_flow_connection (forward_entry.flowname ());
-                  std::printf("successfully called get_flow_connection\n");
+                  ACE_OS::printf("successfully called get_flow_connection\n");
                   if (!CORBA::is_nil (flowconnection_obj.in ()))
                     {
                       flowconnection = AVStreams::FlowConnection::_narrow (flowconnection_obj.in ());

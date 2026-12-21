@@ -2658,7 +2658,7 @@ bool ACE_Log_Formatter::process_conversion ()
 
     // %D and %T with # in the conversion spec do take an arg (ACE_Time_Value*)
     case 'D': case 'T':
-      ACE_OS::strcpy (this->fp_, "s");
+      std::strcpy (this->fp_, "s");
       if (ACE_OS::memchr (this->fmt_out_, '#', this->fp_ - this->fmt_out_))
         return false;
       {
@@ -2705,10 +2705,10 @@ bool ACE_Log_Formatter::process_conversion ()
       return false;
 
     case 'b':
-      std::strcpy (this->fp_, ACE_SSIZE_T_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
     case 'B':
-      std::strcpy (this->fp_, ACE_SIZE_T_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_SIZE_T_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
 
     case 'H':
@@ -2725,10 +2725,10 @@ bool ACE_Log_Formatter::process_conversion ()
       return false;
 
     case 'q':
-      std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
     case 'Q':
-      std::strcpy (this->fp_, ACE_UINT64_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_UINT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
 
     case 'r':
@@ -2765,7 +2765,7 @@ bool ACE_Log_Formatter::process_conversion ()
       return false;
     case ':':
       if (sizeof (time_t) == 8)
-        ACE_OS::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
+        std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
       else
         {
           std::strcpy (this->fp_, "d");

@@ -305,7 +305,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
   ACE_CString str_group_id (string, pos - string);
 
   // Convert the group_id into numerical form.
-  PortableGroup::ObjectGroupId group_id = std::strtoull (str_group_id.c_str (), nullptr, 10);
+  PortableGroup::ObjectGroupId group_id = ACE_OS::strtoull (str_group_id.c_str (), nullptr, 10);
 
   bool has_ref_version {};
   PortableGroup::ObjectGroupRefVersion ref_version = 0;

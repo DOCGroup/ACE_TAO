@@ -26,7 +26,10 @@ public:
 protected:
   int max_key_length {};
 
+  static char const *next_field (char const *cp, char const *end);
+
   virtual char *handle_protocol_entries (char const *cp,
+                                         char const *end,
                                          char const *key_name1,
                                          char const *key_name2 = nullptr);
 

@@ -5121,7 +5121,7 @@ add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
             {
               // The next character is automatically skipped because
               // of the memmove().
-              std::memmove (string + i, string + i + 1, length);
+              std::memmove (string + i, string + i + 1, length - i);
               --length;
             }
           else if (!indouble &&

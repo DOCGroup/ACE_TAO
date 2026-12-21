@@ -1,5 +1,5 @@
 #include "ace/Get_Opt.h"
-#include <cstdlib>
+#include "ace/OS_NS_math.h"
 //FUZZ: disable check_for_math_include/
 #include <math.h>
 
@@ -131,7 +131,7 @@ poidev (float xm)
       do
         {
           ++em;
-          t *= (1.0 + std::rand ())/RAND_MAX;
+          t *= (1.0 + ACE_OS::rand ())/RAND_MAX;
         }
       while (t > g);
     }
@@ -155,7 +155,7 @@ poidev (float xm)
           fem = ACE_OS::floor (em);
           t = 0.9 * (1.0 + y * y) * ::exp (fem * alxm - gammln (fem + 1.0) - g);
         }
-      while ((1.0 + std::rand ())/RAND_MAX > t);
+      while ((1.0 + ACE_OS::rand ())/RAND_MAX > t);
     }
 
   return em;

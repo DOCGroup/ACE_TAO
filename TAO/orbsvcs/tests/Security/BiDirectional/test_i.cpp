@@ -1,5 +1,4 @@
 #include "test_i.h"
-#include <cstdlib>
 
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
@@ -66,7 +65,7 @@ Simple_Server_i::call_client ()
                           pre_call_connections,
                           cur_connections));
 
-              std::abort ();
+              ACE_OS::abort ();
             }
         }
 

@@ -17,6 +17,8 @@
 #include    <stdlib.h>
 #include    <iostream>
 #include    "icp.h"
+#include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_string.h"
 
 using namespace std;
 
@@ -131,7 +133,7 @@ vary_temp (long temp)
       {
         delta = 0;
       }
-    if (std::rand() % 2)
+    if (ACE_OS::rand() % 2)
       {
         delta = -delta;
       }
@@ -309,7 +311,7 @@ ICP_Persist (char const *file) : m_filename (file)
     std::ifstream db (m_filename.c_str (), std::ios::in|std::ios::out);//, 0666);
     if (!db) {
         std::cerr << "Error opening " << m_filename << std::endl;
-        std::exit(1);
+        ACE_OS::exit(1);
     }
 
     // Read device details, one attribute per line.
@@ -348,7 +350,7 @@ ICP_Persist::
     std::ofstream db (m_filename.c_str ());
     if (!db) {
         std::cerr << "Error opening " << m_filename << std::endl;
-        std::exit(1);
+        ACE_OS::exit(1);
     }
 
     // Write the state details for each device.
@@ -364,7 +366,7 @@ ICP_Persist::
     }
     if (!db) {
         std::cerr << "Error writing " << m_filename << std::endl;
-        std::exit(1);
+        ACE_OS::exit(1);
     }
 
     // db.close();

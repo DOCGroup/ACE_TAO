@@ -1,5 +1,4 @@
 #include "orbsvcs/Log_Macros.h"
-#include <cstdio>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/XML_Saver.h"
 
@@ -112,7 +111,7 @@ namespace TAO_Notify
     {
       FILE * const out = this->output_;
 
-      std::fprintf (out, "<?xml version=\"1.0\"?>\n");
+      ACE_OS::fprintf (out, "<?xml version=\"1.0\"?>\n");
 
       try
       {
@@ -162,12 +161,12 @@ namespace TAO_Notify
 
     FILE * const out = this->output_;
 
-    std::fprintf (out, "%s%s%s", indent_.c_str(), "<", type.c_str());
+    ACE_OS::fprintf (out, "%s%s%s", indent_.c_str(), "<", type.c_str());
     if (id != 0)
     {
       // not all ostreams know what to do with a CORBA::Long
       long const lid = id;
-      std::fprintf (out, " %s%s%ld%s", TOPOLOGY_ID_NAME, "=\"", lid, "\"");
+      ACE_OS::fprintf (out, " %s%s%ld%s", TOPOLOGY_ID_NAME, "=\"", lid, "\"");
     }
 
     ACE_TString::size_type const BUF_SIZE = 512;
@@ -176,9 +175,9 @@ namespace TAO_Notify
     {
       ACE_TString valuetmp (ACE_TEXT_CHAR_TO_TCHAR (attrs[idx].value.c_str()));
       ACEXML_escape_string(valuetmp, tmp);
-      std::fprintf (out, "%s%s%s%s%s"," ", attrs[idx].name.c_str (), "=\"", ACE_TEXT_ALWAYS_CHAR (tmp.c_str()), "\"");
+      ACE_OS::fprintf (out, "%s%s%s%s%s"," ", attrs[idx].name.c_str (), "=\"", ACE_TEXT_ALWAYS_CHAR (tmp.c_str()), "\"");
     }
-    std::fprintf (out, ">\n");
+    ACE_OS::fprintf (out, ">\n");
     this->indent_ += "  ";
     return true;
   }
@@ -192,7 +191,7 @@ namespace TAO_Notify
     {
       this->indent_ = this->indent_.substr(2);
     }
-    std::fprintf (out, "%s%s%s%s", indent_.c_str(), "</", type.c_str(), ">\n");
+    ACE_OS::fprintf (out, "%s%s%s%s", indent_.c_str(), "</", type.c_str(), ">\n");
   }
 } /* namespace TAO_Notify */
 

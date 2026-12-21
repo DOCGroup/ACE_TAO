@@ -1,5 +1,4 @@
 #include "ace/Get_Opt.h"
-#include <cstdlib>
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
 #include <memory>
@@ -117,7 +116,7 @@ void test_colocal (ForwardRequestTest::test_ptr server)
           ACE_ERROR ((LM_ERROR,
                       "(%P|%t) ERROR: colocal invocation returned invalid"
                       " value, location-forwarding must have failed.\n"));
-          std::abort ();
+          ACE_OS::abort ();
         }
 
       number += retval;
@@ -131,7 +130,7 @@ void test_colocal (ForwardRequestTest::test_ptr server)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P|%t) ERROR: Did not forward to new location\n"));
-      std::abort ();
+      ACE_OS::abort ();
     }
 }
 

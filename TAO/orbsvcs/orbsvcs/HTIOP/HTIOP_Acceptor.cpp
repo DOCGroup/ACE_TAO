@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
+#include <string>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/HTIOP/HTIOP_Acceptor.h"
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
@@ -320,7 +321,17 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
   // @ Mostly the address is just a host:port but in case it is
   // host:port#token, remove the #token before this is processed
   // - priyanka
-  address = std::strtok (const_cast<char *> (address), "#");
+  std::string endpoint (address);
+  size_t const token_separator = endpoint.find ('#');
+  if (token_separator != std::string::npos)
+    {
+      endpoint.erase (token_separator);
+    }
+  if (endpoint.empty ())
+    {
+      return -1;
+    }
+  address = endpoint.c_str ();
 
   // In the common scenario, Acceptor is in the server that is
   // outside the firewall. It means the address that is sent to
@@ -384,7 +395,11 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
       }
 
       // Extract out just the host part of the address.
-      size_t len = port_separator_loc - address;
+      size_t const len = port_separator_loc - address;
+      if (len >= sizeof tmp_host)
+        {
+          return -1;
+        }
       std::memcpy (tmp_host, address, len);
       tmp_host[len] = '\0';
 

@@ -10,12 +10,13 @@
 
 
 #include    <string>
-#include <cstdlib>
 #include <cstring>
 #include    <map>
 #include    <algorithm>
 //#include    <stdlib.h>
 #include    "icp.h"
+#include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_string.h"
 
 using namespace std;
 
@@ -130,7 +131,7 @@ vary_temp (long temp)
       {
         delta = 0;
       }
-    if (std::rand() % 2)
+    if (ACE_OS::rand() % 2)
       {
         delta = -delta;
       }
