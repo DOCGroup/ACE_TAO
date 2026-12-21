@@ -2,7 +2,10 @@
 #include "ace/Get_Opt.h"
 #include "tao/Messaging/Messaging.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+};
 
 namespace
 {
@@ -14,7 +17,7 @@ namespace
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c;
@@ -23,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
   {
     case 'k':
-      ior = get_opts.opt_arg ();
+      options.ior = get_opts.opt_arg ();
       break;
 
     case '?':
@@ -42,18 +45,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   ACE_DEBUG ((LM_DEBUG, "(%P) Starting client\n"));
 
   try
   {
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    if (parse_args (argc, argv) != 0)
+    if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-    CORBA::Object_var const tmp = orb->string_to_object(ior);
+    CORBA::Object_var const tmp = orb->string_to_object(options.ior);
 
     Test::Payload_Receiver_var const payload_receiver = Test::Payload_Receiver::_narrow (tmp.in ());
 
@@ -61,7 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
         "(%P) Nil coordinator reference <%s>\n",
-        ior),
+        options.ior),
         1);
     }
 

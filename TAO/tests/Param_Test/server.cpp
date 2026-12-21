@@ -12,10 +12,13 @@
 
 // Parses the command line arguments and returns an error status.
 static FILE *ior_output_file = 0;
-static const ACE_TCHAR *ior_output_filename = ACE_TEXT("test.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_filename {ACE_TEXT ("test.ior")};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("do:"));
   int c;
@@ -27,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         TAO_debug_level++;
         break;
       case 'o':
-        ior_output_filename = get_opts.opt_arg ();
+        options.ior_output_filename = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -45,6 +48,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   Param_Test_i *param_test = 0;
 
   try
@@ -82,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var const good_poa = oa_ptr->create_POA ("child_poa", poa_manager.in (), policies);
 
       // Parse remaining command line and verify parameters.
-      parse_args (argc, argv);
+      parse_args (argc, argv, options);
 
       // initialize a param_test target object and register it with the object
       // adapter
@@ -112,13 +116,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       str.in ()));
         }
 
-      ior_output_file = ACE_OS::fopen (ior_output_filename, "w");
+      ior_output_file = ACE_OS::fopen (options.ior_output_filename, "w");
 
       if (ior_output_file == 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Unable to open %s for writing: %p\n",
-                             ior_output_filename),
+                             options.ior_output_filename),
                             -1);
         }
 
