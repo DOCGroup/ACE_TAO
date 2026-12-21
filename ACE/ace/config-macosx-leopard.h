@@ -6,7 +6,6 @@
 #include <Availability.h>
 
 #define ACE_HAS_MAC_OSX
-#define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
 #define ACE_HAS_NET_IF_DL_H
 
 #define ACE_HAS_VOID_UNSETENV

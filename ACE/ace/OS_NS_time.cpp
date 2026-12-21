@@ -28,7 +28,8 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
 #else
   constexpr int ctime_buf_size = 26;
 
-# if defined (ACE_HAS_REENTRANT_FUNCTIONS) || defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
+# if !defined (ACE_LACKS_CTIME_R) && \
+     (defined (ACE_HAS_REENTRANT_FUNCTIONS) || defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R))
 
   char *bufp {};
 #   if defined (ACE_USES_WCHAR)
@@ -119,7 +120,7 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
   ACE_OS::strsncpy (buf, result, buflen);
 #  endif /* ACE_USES_WCHAR */
   return buf;
-# endif /* ACE_HAS_REENTRANT_FUNCTIONS || ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
+# endif /* !ACE_LACKS_CTIME_R && native ctime_r support */
 #endif /* ACE_LACKS_CTIME */
 }
 
