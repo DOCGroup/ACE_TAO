@@ -705,10 +705,49 @@ version_test ()
 }
 
 static int
+ctime_test ()
+{
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ctime\n")));
+
+  time_t const secs = ACE_OS::gettimeofday ().sec ();
+  ACE_TCHAR const * const text = ACE_OS::ctime (&secs);
+#if defined (ACE_LACKS_CTIME)
+  if (text != nullptr || errno != ENOTSUP)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime did not report unsupported operation\n")), -1);
+    }
+#else
+  if (text == nullptr || ACE_OS::strlen (text) != 25)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime returned an invalid time string\n")), -1);
+    }
+
+  ACE_TCHAR expected[26] {};
+  ACE_OS::strsncpy (expected, text, 26);
+  ACE_TCHAR actual[26] {};
+  if (ACE_OS::ctime_r (&secs, actual, 26) == nullptr || ACE_OS::strcmp (expected, actual) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime and ctime_r returned different results\n")), -1);
+    }
+#endif
+  return 0;
+}
+
+static int
 ctime_r_test ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ctime_r\n")));
 
+#if defined (ACE_LACKS_CTIME)
+  time_t const secs {};
+  ACE_TCHAR buf[26] {};
+  buf[0] = ACE_TEXT ('Z');
+  if (ACE_OS::ctime_r (&secs, buf, 26) != nullptr || errno != ENOTSUP || buf[0] != ACE_TEXT ('Z'))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime_r did not report unsupported operation\n")), -1);
+    }
+  return 0;
+#else
   int result = 0;
 
   // test 'normal' buffer
@@ -782,6 +821,7 @@ ctime_r_test ()
 #endif
 
   return result;
+#endif /* ACE_LACKS_CTIME */
 }
 
 int
@@ -1665,6 +1705,11 @@ run_main (int, ACE_TCHAR *[])
 #endif
 
   if ((result = getpwnam_r_test ()) != 0)
+  {
+    status = result;
+  }
+
+  if ((result = ctime_test ()) != 0)
   {
     status = result;
   }

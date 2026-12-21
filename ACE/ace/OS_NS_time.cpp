@@ -20,9 +20,15 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
 {
   ACE_OS_TRACE ("ACE_OS::ctime_r");
 
+#if defined (ACE_LACKS_CTIME)
+  ACE_UNUSED_ARG (t);
+  ACE_UNUSED_ARG (buf);
+  ACE_UNUSED_ARG (buflen);
+  ACE_NOTSUP_RETURN (nullptr);
+#else
   constexpr int ctime_buf_size = 26;
 
-#if defined (ACE_HAS_REENTRANT_FUNCTIONS)
+# if defined (ACE_HAS_REENTRANT_FUNCTIONS) || defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
 
   char *bufp {};
 #   if defined (ACE_USES_WCHAR)
@@ -41,10 +47,16 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
   ACE_OSCALL (::ctime_r (t, bufp), char *, bufp);
 #   else /* ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
 
+#      if defined (ACE_USES_WCHAR)
+  int const native_buflen = ctime_buf_size;
+#      else
+  int const native_buflen = buflen;
+#      endif
 #      if defined (ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R)
-  bufp = ::ctime_r (t, bufp, reinterpret_cast<size_t*>(&buflen));
+  size_t native_size = static_cast<size_t> (native_buflen);
+  bufp = ::ctime_r (t, bufp, &native_size);
 #      else /* ACE_CTIME_R_RETURNS_INT */
-  bufp = ::ctime_r (t, bufp, buflen);
+  bufp = ::ctime_r (t, bufp, native_buflen);
 #      endif /* ACE_CTIME_R_RETURNS_INT */
 
 #   endif /* ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
@@ -56,13 +68,18 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
 
 #   if defined (ACE_USES_WCHAR)
   ACE_Ascii_To_Wide wide_buf (bufp);
-  ACE_OS::strcpy (buf, wide_buf.wchar_rep ());
+  wchar_t const *wide_result = wide_buf.wchar_rep ();
+  if (wide_result == nullptr)
+    {
+      return nullptr;
+    }
+  ACE_OS::strsncpy (buf, wide_result, buflen);
   return buf;
 #   else
   return bufp;
 #   endif /* ACE_USES_WCHAR */
 
-#elif defined (ACE_HAS_TR24731_2005_CRT)
+# elif defined (ACE_HAS_TR24731_2005_CRT)
   if (buflen < ctime_buf_size)
     {
       errno = ERANGE;
@@ -76,13 +93,14 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
 #  endif
   return result;
 
-#else /* ACE_HAS_REENTRANT_FUNCTIONS */
+# else
   if (buflen < ctime_buf_size)
     {
       errno = ERANGE;
       return nullptr;
     }
 
+  ACE_OS_GUARD
   char const *result = std::ctime (t);
   if (result == nullptr)
     {
@@ -101,7 +119,8 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
   ACE_OS::strsncpy (buf, result, buflen);
 #  endif /* ACE_USES_WCHAR */
   return buf;
-#endif /* ACE_HAS_REENTRANT_FUNCTIONS */
+# endif /* ACE_HAS_REENTRANT_FUNCTIONS || ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
+#endif /* ACE_LACKS_CTIME */
 }
 
 struct tm *
