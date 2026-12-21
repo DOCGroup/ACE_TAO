@@ -15,6 +15,7 @@
 //   Priyanka Gontla <pgontla@ece.uci.edu>
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 #include "orbsvcs/Log_Macros.h"
@@ -393,7 +394,7 @@ TAO_Trading_Loader::init_multicast_server ()
 
       if (port_number != nullptr)
         {
-          port = static_cast<u_short> (ACE_OS::atoi (port_number));
+          port = static_cast<u_short> (std::atoi (port_number));
         }
       else
         {
