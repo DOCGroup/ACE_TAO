@@ -705,10 +705,91 @@ version_test ()
 }
 
 static int
+asctime_test ()
+{
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing asctime and asctime_r\n")));
+
+  struct tm value {};
+  value.tm_year = 124;
+  value.tm_mon = 0;
+  value.tm_mday = 1;
+  value.tm_wday = 1;
+  char const * const text = ACE_OS::asctime (&value);
+  char actual[27] {};
+  actual[26] = 'Z';
+#if defined (ACE_LACKS_ASCTIME)
+  if (text != nullptr || errno != ENOTSUP)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime did not report unsupported operation\n")), -1);
+    }
+  if (ACE_OS::asctime_r (&value, actual, 26) != nullptr || errno != ENOTSUP || actual[26] != 'Z')
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r did not report unsupported operation\n")), -1);
+    }
+#else
+  if (text == nullptr || std::strlen (text) != 25)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime returned an invalid time string\n")), -1);
+    }
+
+  char expected[26] {};
+  ACE_OS::strsncpy (expected, text, 26);
+  if (ACE_OS::asctime_r (&value, actual, 26) == nullptr || std::strcmp (expected, actual) != 0 || actual[26] != 'Z')
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r returned an invalid time string\n")), -1);
+    }
+  if (ACE_OS::asctime_r (&value, actual, 10) != nullptr || errno != ERANGE || std::strcmp (expected, actual) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r did not reject a short buffer\n")), -1);
+    }
+#endif
+  return 0;
+}
+
+static int
+ctime_test ()
+{
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ctime\n")));
+
+  time_t const secs = ACE_OS::gettimeofday ().sec ();
+  ACE_TCHAR const * const text = ACE_OS::ctime (&secs);
+#if defined (ACE_LACKS_CTIME)
+  if (text != nullptr || errno != ENOTSUP)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime did not report unsupported operation\n")), -1);
+    }
+#else
+  if (text == nullptr || ACE_OS::strlen (text) != 25)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime returned an invalid time string\n")), -1);
+    }
+
+  ACE_TCHAR expected[26] {};
+  ACE_OS::strsncpy (expected, text, 26);
+  ACE_TCHAR actual[26] {};
+  if (ACE_OS::ctime_r (&secs, actual, 26) == nullptr || ACE_OS::strcmp (expected, actual) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime and ctime_r returned different results\n")), -1);
+    }
+#endif
+  return 0;
+}
+
+static int
 ctime_r_test ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ctime_r\n")));
 
+#if defined (ACE_LACKS_CTIME)
+  time_t const secs {};
+  ACE_TCHAR buf[26] {};
+  buf[0] = ACE_TEXT ('Z');
+  if (ACE_OS::ctime_r (&secs, buf, 26) != nullptr || errno != ENOTSUP || buf[0] != ACE_TEXT ('Z'))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime_r did not report unsupported operation\n")), -1);
+    }
+  return 0;
+#else
   int result = 0;
 
   // test 'normal' buffer
@@ -765,7 +846,27 @@ ctime_r_test ()
       }
     }
 
+#if !defined (ACE_HAS_TR24731_2005_CRT) && \
+    (defined (ACE_LACKS_CTIME_R) || \
+     (!defined (ACE_HAS_REENTRANT_FUNCTIONS) && !defined (ACE_HAS_2_PARAM_CTIME_R) && \
+      !defined (ACE_HAS_SIZET_PTR_CTIME_R)))
+  // Some time_t values cannot be represented by ctime(). Verify that the
+  // fallback reports that error and leaves the caller's buffer untouched.
+  time_t const invalid_time = (std::numeric_limits<time_t>::max) ();
+  if (ACE_OS::ctime (&invalid_time) == nullptr)
+    {
+      ACE_TCHAR invalid_buf[26] {};
+      invalid_buf[0] = ACE_TEXT ('Z');
+      if (ACE_OS::ctime_r (&invalid_time, invalid_buf, 26) != nullptr || invalid_buf[0] != ACE_TEXT ('Z'))
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("ctime_r failed to report an invalid time\n")));
+          result = -1;
+        }
+    }
+#endif
+
   return result;
+#endif /* ACE_LACKS_CTIME */
 }
 
 int
@@ -1649,6 +1750,16 @@ run_main (int, ACE_TCHAR *[])
 #endif
 
   if ((result = getpwnam_r_test ()) != 0)
+  {
+    status = result;
+  }
+
+  if ((result = asctime_test ()) != 0)
+  {
+    status = result;
+  }
+
+  if ((result = ctime_test ()) != 0)
   {
     status = result;
   }

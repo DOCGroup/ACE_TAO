@@ -104,7 +104,7 @@
 #define MAX_POS_ERROR                    SNMP_ERROR_INCONSIS_NAME
 #define MAX_NEG_ERROR                    SNMP_CLASS_SHUTDOWN
 
-static char const * pErrs[] = {
+inline constexpr char const *pErrs[] = {
   "Success",                                                  // 0
   "SNMP: Response PDU Too Big",                               // 1
   "SNMP: Variable does not exist",                            // 2
@@ -127,7 +127,7 @@ static char const * pErrs[] = {
   "SNMP: Unknown error code",                                 // Always last
 };
 
-static char const * nErrs[] = {
+inline constexpr char const *nErrs[] = {
   // General:
   // 0  SNMP_CLASS_SUCCESS
   "ASNMP: Success",
