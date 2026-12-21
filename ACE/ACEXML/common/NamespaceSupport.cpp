@@ -12,9 +12,7 @@ static const ACEXML_Char ACEXML_TABOO_NS_PREFIX[] = ACE_TEXT ("xml");
 static ACEXML_Char const ACEXML_XMLNS_URI_name[] = ACE_TEXT ("http://www.w3.org/XML/1998/namespace");
 ACEXML_Char const *ACEXML_NamespaceSupport::XMLNS = ACEXML_XMLNS_URI_name;
 
-ACEXML_Namespace_Context_Stack::ACEXML_Namespace_Context_Stack ()
-{
-}
+ACEXML_Namespace_Context_Stack::ACEXML_Namespace_Context_Stack () = default;
 
 ACEXML_Namespace_Context_Stack::~ACEXML_Namespace_Context_Stack ()
 {

@@ -5,10 +5,6 @@
 
 #include "Echo_Callback.h"
 
-Echo_Callback::Echo_Callback()
-{
-}
-
 void
 Echo_Callback::echo_payload (Test::Payload const &)
 {

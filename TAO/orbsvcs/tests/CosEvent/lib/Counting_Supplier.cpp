@@ -2,11 +2,7 @@
 #include "ace/OS_NS_unistd.h"
 
 
-CEC_Counting_Supplier::CEC_Counting_Supplier ()
-  :  event_count (0),
-     disconnect_count (0)
-{
-}
+CEC_Counting_Supplier::CEC_Counting_Supplier () = default;
 
 void
 CEC_Counting_Supplier::connect (
@@ -131,11 +127,7 @@ CEC_Counting_Supplier_Task::run ()
   } while (stop == 0);
 }
 
-CEC_Pull_Counting_Supplier::CEC_Pull_Counting_Supplier ()
-  :  event_count (0),
-     disconnect_count (0)
-{
-}
+CEC_Pull_Counting_Supplier::CEC_Pull_Counting_Supplier () = default;
 
 void
 CEC_Pull_Counting_Supplier::connect (

@@ -13,10 +13,6 @@ ClientInterceptor ()
   std::cout << "Calling ClientInterceptor constructor." << std::endl;
 }
 
-ClientInterceptor::~ClientInterceptor ()
-{
-}
-
 char *
 ClientInterceptor::name ()
 {

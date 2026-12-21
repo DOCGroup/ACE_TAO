@@ -19,7 +19,7 @@
 class sum_server_i : public virtual POA_ORT::sum_server
 {
  public:
-  sum_server_i ();
+  sum_server_i () = default;
   sum_server_i (sum_server_i const &) = delete;
   sum_server_i (sum_server_i &&) = delete;
   sum_server_i &operator= (sum_server_i const &) = delete;

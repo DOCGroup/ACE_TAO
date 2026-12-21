@@ -7,9 +7,7 @@
 #include "ace/CORBA_macros.h"
 #include "ace/OS_NS_unistd.h"
 
-OrbShutdownTask::OrbShutdownTask()
-{
-}
+OrbShutdownTask::OrbShutdownTask() = default;
 
 void
 OrbShutdownTask::orb (CORBA::ORB_ptr orb)

@@ -9,10 +9,6 @@ MT_AMH_Server::MT_AMH_Server (int &argc, ACE_TCHAR **argv)
 {
 }
 
-MT_AMH_Server::~MT_AMH_Server ()
-{
-}
-
 void
 MT_AMH_Server::usage (char const *message)
 {

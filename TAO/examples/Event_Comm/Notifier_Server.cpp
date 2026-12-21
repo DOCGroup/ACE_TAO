@@ -4,14 +4,6 @@
 #include "tao/ORB_Core.h"
 #include <memory>
 
-Notifier_Server::Notifier_Server ()
-{
-}
-
-Notifier_Server::~Notifier_Server ()
-{
-}
-
 int
 Notifier_Server::close ()
 {

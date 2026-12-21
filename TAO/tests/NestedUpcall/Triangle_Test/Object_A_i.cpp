@@ -15,10 +15,6 @@ Object_A_i::Object_A_i ()
 {
 }
 
-Object_A_i::~Object_A_i ()
-{
-}
-
 
 void
 Object_A_i::foo (Initiator_ptr theInitiator_ptr)

@@ -18,10 +18,6 @@ Base_Server::Base_Server (int &argc, ACE_TCHAR **argv)
 {
 }
 
-Base_Server::~Base_Server ()
-{
-}
-
 int
 Base_Server::parse_args ()
 {

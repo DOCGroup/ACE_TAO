@@ -23,10 +23,6 @@ Log::Log (Session &session)
 {
 }
 
-Log::~Log ()
-{
-}
-
 bool
 Log::process_file (const ACE_TCHAR *filename, const char *alias)
 {

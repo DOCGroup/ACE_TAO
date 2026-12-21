@@ -197,11 +197,6 @@ Ping_Recv::get_callback (char const *,
   return 0;
 }
 
-Ping_Recv_Callback::Ping_Recv_Callback ()
-  : count_ (0)
-{
-}
-
 int
 Ping_Recv_Callback::handle_stop ()
 {

@@ -6,10 +6,6 @@ server_i::server_i (CORBA::ORB_ptr orb)
 {
 }
 
-server_i::~server_i ()
-{
-}
-
 void
 server_i::set_client (client_ptr c)
 {

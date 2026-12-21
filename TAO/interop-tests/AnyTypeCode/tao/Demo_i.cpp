@@ -31,14 +31,10 @@
 #include "ace/Log_Msg.h"
 
 // Implementation skeleton constructor
-ATC_Test_i::ATC_Test_i ()
-{
-}
+ATC_Test_i::ATC_Test_i () = default;
 
 // Implementation skeleton destructor
-ATC_Test_i::~ATC_Test_i ()
-{
-}
+ATC_Test_i::~ATC_Test_i () = default;
 
 char *
 ATC_Test_i::do_union (::CORBA::Any const &a)

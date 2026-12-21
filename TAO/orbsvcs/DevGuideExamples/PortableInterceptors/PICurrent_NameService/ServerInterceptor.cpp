@@ -15,10 +15,6 @@ ServerInterceptor::ServerInterceptor ()
   std::cout << "Calling ServerInterceptor constructor." << std::endl;
 }
 
-ServerInterceptor::~ServerInterceptor ()
-{
-}
-
 char *
 ServerInterceptor::name ()
 {

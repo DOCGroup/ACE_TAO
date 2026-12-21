@@ -142,9 +142,7 @@ ACEXML_Debug_Attribute_Builder::dump ()
 }
 // ========================================
 
-ACEXML_Debug_Attributes_Builder::ACEXML_Debug_Attributes_Builder ()
-{
-}
+ACEXML_Debug_Attributes_Builder::ACEXML_Debug_Attributes_Builder () = default;
 
 ACEXML_Debug_Attributes_Builder::~ACEXML_Debug_Attributes_Builder () = default;
 

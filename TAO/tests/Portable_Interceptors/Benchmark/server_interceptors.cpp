@@ -14,10 +14,6 @@ Vault_Server_Request_Interceptor::Vault_Server_Request_Interceptor ()
 {
 }
 
-Vault_Server_Request_Interceptor::~Vault_Server_Request_Interceptor ()
-{
-}
-
 char *
 Vault_Server_Request_Interceptor::name ()
 {
@@ -105,10 +101,6 @@ Vault_Server_Request_Context_Interceptor::Vault_Server_Request_Context_Intercept
 {
 }
 
-Vault_Server_Request_Context_Interceptor::~Vault_Server_Request_Context_Interceptor ()
-{
-}
-
 char *
 Vault_Server_Request_Context_Interceptor::name ()
 {
@@ -165,10 +157,6 @@ Vault_Server_Request_Context_Interceptor::send_other (
 
 Vault_Server_Request_Dynamic_Interceptor::Vault_Server_Request_Dynamic_Interceptor ()
   : myname_ ("Vault_Server_Dynamic_Interceptor")
-{
-}
-
-Vault_Server_Request_Dynamic_Interceptor::~Vault_Server_Request_Dynamic_Interceptor ()
 {
 }
 
@@ -260,10 +248,6 @@ Vault_Server_Request_Dynamic_Interceptor::send_other (
 
 Vault_Server_Request_NOOP_Interceptor::Vault_Server_Request_NOOP_Interceptor ()
   : myname_ ("Vault_Server_NOOP_Interceptor")
-{
-}
-
-Vault_Server_Request_NOOP_Interceptor::~Vault_Server_Request_NOOP_Interceptor ()
 {
 }
 

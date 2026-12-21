@@ -39,7 +39,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Thread_Flags
 {
 public:
-  TAO_EC_Thread_Flags () { }
+  TAO_EC_Thread_Flags () = default;
   /*! \brief See \a operator=() */
   TAO_EC_Thread_Flags (char const* symbolic_flags)
     { this->parse_symbols(symbolic_flags); }

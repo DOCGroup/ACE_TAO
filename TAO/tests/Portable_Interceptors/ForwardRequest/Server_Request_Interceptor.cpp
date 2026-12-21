@@ -11,10 +11,6 @@ Server_Request_Interceptor::Server_Request_Interceptor ()
   this->obj_[1] = CORBA::Object::_nil ();
 }
 
-Server_Request_Interceptor::~Server_Request_Interceptor ()
-{
-}
-
 void
 Server_Request_Interceptor::forward_references (
   CORBA::Object_ptr obj1,

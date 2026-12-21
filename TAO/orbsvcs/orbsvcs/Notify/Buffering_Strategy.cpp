@@ -36,9 +36,7 @@ TAO_Notify_Buffering_Strategy::TAO_Notify_Buffering_Strategy (
 {
 }
 
-TAO_Notify_Buffering_Strategy::~TAO_Notify_Buffering_Strategy ()
-{
-}
+TAO_Notify_Buffering_Strategy::~TAO_Notify_Buffering_Strategy () = default;
 
 void
 TAO_Notify_Buffering_Strategy::update_qos_properties

@@ -4,10 +4,6 @@
 
 #include "Activity.h"
 
-Job_i::Job_i ()
-{
-}
-
 ACE_CString const &
 Job_i::name ()
 {

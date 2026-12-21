@@ -42,9 +42,7 @@ private:
   CosNotifyChannelAdmin::AdminID id_;
 };
 
-TAO_MonitorSupplierAdmin::TAO_MonitorSupplierAdmin ()
-{
-}
+TAO_MonitorSupplierAdmin::TAO_MonitorSupplierAdmin () = default;
 
 TAO_MonitorSupplierAdmin::~TAO_MonitorSupplierAdmin ()
 {

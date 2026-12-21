@@ -39,9 +39,7 @@ state_slot_id (PortableInterceptor::SlotId slot_id)
 }
 
 Checkpointable::
-~Checkpointable ()
-{
-}
+~Checkpointable () = default;
 
 CORBA::Any* Checkpointable::
 get_state ()

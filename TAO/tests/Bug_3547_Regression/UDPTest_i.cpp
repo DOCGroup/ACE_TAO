@@ -7,10 +7,6 @@ UDPTest_i::UDPTest_i () : received_send_ (false)
 {
 }
 
-UDPTest_i::~UDPTest_i ()
-{
-}
-
 void UDPTest_i::send (::UDPTestI::BufferT const Msg)
 {
   ACE_OS::memcpy (buf, Msg, 1000);

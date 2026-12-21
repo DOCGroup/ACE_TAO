@@ -18,8 +18,7 @@ public:
   test_i () : n_(0)
   {
   }
-  ~test_i () override {
-  }
+  ~test_i () override = default;
   test_i (test_i const &) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i (test_i &&) = delete;

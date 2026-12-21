@@ -12,8 +12,8 @@
 class SML_Client : public SM_Client
 {
 public:
-  SML_Client ();
-  ~SML_Client () override;
+  SML_Client () = default;
+  ~SML_Client () override = default;
   int receive (int timeout = 0) override;
   int send () override;
 

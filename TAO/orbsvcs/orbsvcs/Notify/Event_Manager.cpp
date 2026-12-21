@@ -47,9 +47,7 @@ protected:
   TAO_Notify_EventTypeSeq const& removed_;
 };
 
-TAO_Notify_Event_Manager::TAO_Notify_Event_Manager ()
-{
-}
+TAO_Notify_Event_Manager::TAO_Notify_Event_Manager () = default;
 
 TAO_Notify_Event_Manager::~TAO_Notify_Event_Manager ()
 {

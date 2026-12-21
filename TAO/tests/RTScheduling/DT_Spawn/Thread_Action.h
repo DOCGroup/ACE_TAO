@@ -26,9 +26,7 @@ public RTScheduling::ThreadAction
 #endif /*Thread_Action_H*/
 
 
-Test_Thread_Action::Test_Thread_Action ()
-{
-}
+Test_Thread_Action::Test_Thread_Action () = default;
 
 void
 Test_Thread_Action::_cxx_do (CORBA::VoidData data)

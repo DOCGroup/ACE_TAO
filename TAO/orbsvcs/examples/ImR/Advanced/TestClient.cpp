@@ -25,10 +25,6 @@ TestClient::TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
   parseCommands (argc, argv);
 }
 
-TestClient::~TestClient()
-{
-}
-
 int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("s:t:i:r:x:e:z:k:"));

@@ -2,13 +2,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_SupplierControl::TAO_EC_SupplierControl ()
-{
-}
+TAO_EC_SupplierControl::TAO_EC_SupplierControl () = default;
 
-TAO_EC_SupplierControl::~TAO_EC_SupplierControl ()
-{
-}
+TAO_EC_SupplierControl::~TAO_EC_SupplierControl () = default;
 
 int
 TAO_EC_SupplierControl::activate ()

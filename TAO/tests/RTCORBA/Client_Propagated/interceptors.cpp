@@ -9,10 +9,6 @@ Client_Request_Interceptor (char const *id)
 {
 }
 
-Client_Request_Interceptor::~Client_Request_Interceptor ()
-{
-}
-
 char *
 Client_Request_Interceptor::name ()
 {

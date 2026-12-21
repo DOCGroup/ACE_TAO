@@ -13,9 +13,7 @@ TAO_EC_RTCORBA_Factory::
 {
 }
 
-TAO_EC_RTCORBA_Factory::~TAO_EC_RTCORBA_Factory ()
-{
-}
+TAO_EC_RTCORBA_Factory::~TAO_EC_RTCORBA_Factory () = default;
 
 
 int

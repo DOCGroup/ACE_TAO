@@ -106,10 +106,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   s_proxy_consumer_->offer_change (added, removed);
 }
 
-Messenger_i::~Messenger_i ()
-{
-}
-
 CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   std::cout << "Message from: " << user_name << std::endl;
