@@ -33,11 +33,11 @@ string deleteLeaf(const string& dir)
   return temp;
 }
 
-string getWorkingPath(char delim, bool toLower)
+string getWorkingPath (char delim, bool toLower)
 {
   char buffer[PATH_MAX + 2] {};
-  ACE_OS::getcwd(buffer, PATH_MAX);
-  return normalizePath(buffer, delim, toLower);
+  ACE_OS::getcwd (buffer, PATH_MAX);
+  return normalizePath (buffer, delim, toLower);
 }
 
 string normalizePath (string const &dir, char delim, bool toLower)
@@ -186,7 +186,7 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case 'e':
       {
-        string name = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg());
+        string name = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
         string::size_type const i = name.find_first_of("=");
         string const value = name.substr(i +  1, name.length() - 1);
         name.resize(i);
@@ -294,7 +294,7 @@ bool TestServer::verifyEnvironment () const
   bool err {};
 
   // Check paths
-  string const currentDir = getWorkingPath();
+  string const currentDir = getWorkingPath ();
   if (expectedDir_.empty() == false && currentDir != expectedDir_)
   {
     ACE_DEBUG((LM_DEBUG, "Error: directory paths (%C,%C) do not match.\n",
