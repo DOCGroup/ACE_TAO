@@ -39,7 +39,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                          "-p <port> "
                          "-v "
                          "\n",
-                         argv [0]),
+                         argv[0]),
                         -1);
   }
   // Indicates successful parsing of the command line
@@ -166,5 +166,4 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (as_server)
     return gen_objref(argc, argv);
   return parse_objref(argc, argv);
-
 }

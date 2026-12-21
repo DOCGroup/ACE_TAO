@@ -218,8 +218,8 @@ CORBA::Object::_is_a (char const *type_id)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
-                      type_id));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
+                         type_id));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -390,8 +390,8 @@ CORBA::Object::_create_request (CORBA::Context_ptr ctx,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
-                      operation));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
+                         operation));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -436,8 +436,8 @@ CORBA::Object::_create_request (CORBA::Context_ptr ctx,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
-                      operation));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
+                         operation));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -481,8 +481,8 @@ CORBA::Object::_request (char const *operation)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
-                      operation));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy for %C\n"),
+                         operation));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -558,7 +558,7 @@ CORBA::Object::_get_policy (CORBA::PolicyType type)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -579,7 +579,7 @@ CORBA::Object::_get_cached_policy (TAO_Cached_Policy_Type type)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -596,7 +596,7 @@ CORBA::Object::_set_policy_overrides (CORBA::PolicyList const &policies, CORBA::
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -643,7 +643,7 @@ CORBA::Object::_get_policy_overrides (CORBA::PolicyTypeSeq const &types)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                         ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
         }
 
       throw ::CORBA::NO_IMPLEMENT ();
@@ -666,7 +666,7 @@ CORBA::Object::_validate_connection (
   // with the non-collocated case.
   if (this->_is_collocated ())
   {
-      return !(this->proxy_broker ()->_non_existent (this));
+    return !(this->proxy_broker ()->_non_existent (this));
   }
 
   TAO::LocateRequest_Invocation_Adapter tao_call (this);
@@ -707,7 +707,7 @@ CORBA::Object::_get_orb ()
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
+                             ACE_TEXT ("TAO (%P|%t) - No protocol proxy in _get_policy\n")));
             }
 
           throw ::CORBA::NO_IMPLEMENT ();

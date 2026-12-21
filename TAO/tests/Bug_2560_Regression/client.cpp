@@ -37,7 +37,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // Now get the price
         CORBA::Double const price = stock->price ();
 
-        Quoter::Stock::StockHistory_var const history = stock->history();
+        Quoter::Stock::StockHistory_var const history = stock->history ();
 
         cout << "The price of a stock in \"" << full_name.in () << "\" is $" << price << endl;
         cout << "  history: " << history[0] << " " << history[1] << " ... " << history[history->length()-1] << endl;

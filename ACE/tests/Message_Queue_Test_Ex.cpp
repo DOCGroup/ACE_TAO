@@ -147,8 +147,8 @@ struct Send_Messages
     delete [] this->send_block_;
   }
 
-  User_Class *  head_send_block_ {};
-  User_Class ** send_block_ {};
+  User_Class *head_send_block_ {};
+  User_Class **send_block_ {};
   int           number_of_messages_;
   int           chain_limit_;
 };

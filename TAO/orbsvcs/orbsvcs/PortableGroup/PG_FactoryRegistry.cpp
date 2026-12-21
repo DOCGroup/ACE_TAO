@@ -45,7 +45,7 @@ TAO::PG_FactoryRegistry::PG_FactoryRegistry (char const *name)
   , object_id_ (nullptr)
   , this_obj_ (nullptr)
   , ns_name_("")
-  , naming_context_(nullptr)
+  , naming_context_ (nullptr)
   , this_name_(1)
   , quit_on_idle_(0)
   , quit_state_(LIVE)
@@ -177,8 +177,8 @@ int TAO::PG_FactoryRegistry::init (CORBA::ORB_ptr orb)
   if (CORBA::is_nil (poa_object.in ()))
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                        -1);
+                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
+                            -1);
     }
 
   // Get the POA object.
@@ -541,7 +541,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
       this->identity_.c_str(),
       emptyRoles[nRole].c_str()
       ));
-    RoleInfo * role_info {};
+    RoleInfo *role_info {};
     if (this->registry_.unbind(emptyRoles[nRole], role_info) == 0)
     {
       delete role_info;
@@ -583,7 +583,6 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
   ACE_NEW_THROW_EX (result, ::PortableGroup::FactoryInfos(),
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
 
-
   RoleInfo * role_info {};
   if (this->registry_.find(role, role_info) == 0)
   {
@@ -612,7 +611,6 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
     ::PortableGroup::FactoryInfos(
       static_cast<CORBA::ULong> (this->registry_.current_size())),
     CORBA::NO_MEMORY (TAO::VMCID, CORBA::COMPLETED_NO));
-
 
   size_t result_length {};
 
@@ -650,7 +648,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
 int TAO::PG_FactoryRegistry::write_ior_file (ACE_TCHAR const *outputFile, char const *ior)
 {
   int result = -1;
-  FILE* const out = ACE_OS::fopen (outputFile, "w");
+  FILE * const out = ACE_OS::fopen (outputFile, "w");
   if (out)
   {
     ACE_OS::fprintf (out, "%s", ior);

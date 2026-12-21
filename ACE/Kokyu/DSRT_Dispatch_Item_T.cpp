@@ -24,7 +24,6 @@ DSRT_Dispatch_Item_var (DSRT_Dispatch_Item_var const &r)
                         ACE_SYNCH_MUTEX> (r)
 {
 }
-
 }
 
 #endif /* DSRT_DISPATCH_ITEM_T_CPP */

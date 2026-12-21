@@ -2517,7 +2517,6 @@ TAO_CodeGen::gen_stub_src_includes ()
           this->gen_standard_include (this->client_stubs_.get (), "tao/AnyTypeCode/Vector_AnyOp_T.h");
         }
     }
-
 }
 
 void
@@ -3273,7 +3272,6 @@ TAO_CodeGen::gen_conn_hdr_includes ()
 
       this->gen_standard_include (this->ciao_conn_header_.get (),
                                   BE_GlobalData::be_get_server_hdr (idl_name, true));
-
     }
 
   this->gen_standard_include (

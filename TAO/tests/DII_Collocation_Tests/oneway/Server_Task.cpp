@@ -42,7 +42,7 @@ Server_Task::svc ()
                             ACE_Thread::self ()),
                      1);
 
-     PortableServer::ServantBase_var const owner_transfer(hello_impl);
+     PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
      PortableServer::ObjectId_var id =
        root_poa->activate_object (hello_impl);
@@ -71,7 +71,7 @@ Server_Task::svc ()
                      Test_Simple_Test_i (),
                      1);
 
-     PortableServer::ServantBase_var const owner_transfer_simple(simple_impl);
+     PortableServer::ServantBase_var const owner_transfer_simple (simple_impl);
 
      id = root_poa->activate_object (simple_impl);
 

@@ -15,7 +15,7 @@ JAWS_Parse_Headers::parse_headers (JAWS_Header_Info *info,
     {
       if (mb.rd_ptr () == mb.wr_ptr ())
       {
-          break;
+        break;
       }
 
       char *p = mb.rd_ptr ();
@@ -347,7 +347,6 @@ JAWS_Header_Info::append_last_header_value (char c)
       this->last_header_length_++;
       this->header_buf_[this->last_header_length_] = '\0';
     }
-
 }
 
 int

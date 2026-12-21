@@ -30,10 +30,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Usage:  %s "
                            "-d\n",
-                           argv[0]),
+                           argv [0]),
                           -1);
       }
-
   return 0;
 }
 
@@ -46,7 +45,6 @@ void test_colocal (Collocated_ForwardRequestTest::test_ptr server)
                   "CLIENT: Issuing colocal request %d.\n",
                   i));
       CORBA::ULong const retval = server->collocated_call ();
-
       number += retval;
     }
 

@@ -39,7 +39,7 @@ ACE_SV_Message_Queue::ACE_SV_Message_Queue (key_t external_id,
   if (this->open (external_id, create, perms) == -1)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SV_Message_Queue::ACE_SV_Message_Queue")));
+                     ACE_TEXT ("ACE_SV_Message_Queue::ACE_SV_Message_Queue")));
     }
 }
 

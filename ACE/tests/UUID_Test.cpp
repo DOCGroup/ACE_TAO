@@ -46,7 +46,7 @@ Tester::test ()
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Error: UUIDs are not the same\n")),
-                         -1);
+                        -1);
     }
 
   // Check the hash value of the 2 UUIDs
@@ -56,7 +56,7 @@ Tester::test ()
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Error: hash value of UUIDs are ")
                          ACE_TEXT ("not the same")),
-                         -1);
+                        -1);
     }
 
 #else
@@ -75,7 +75,7 @@ Tester::test ()
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Error: UUIDs are not the same ")
                          ACE_TEXT ("with copy\n")),
-                         -1);
+                        -1);
     }
 
 #ifndef ACE_LACKS_SSCANF
@@ -90,7 +90,7 @@ Tester::test ()
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Error: UUIDs are not the same with ")
                          ACE_TEXT ("NIL_UUID string copy\n")),
-                         -1);
+                        -1);
     }
 #endif
 
@@ -107,7 +107,7 @@ Tester::test ()
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Error: UUIDs are not the same "
                          ACE_TEXT ("with assignment\n"))),
-                         -1);
+                        -1);
     }
 
   // Generate UUID with process and thread ids.
@@ -122,7 +122,7 @@ Tester::test ()
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Error: UUIDs are the same\n")),
-                         -1);
+                        -1);
     }
 
 #ifndef ACE_LACKS_SSCANF

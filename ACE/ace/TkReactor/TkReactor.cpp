@@ -81,7 +81,7 @@ ACE_TkReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_TkReactor::TimerCallbackProc (ClientData cd)
 {
-  ACE_TkReactor * const self = static_cast<ACE_TkReactor *> (cd);
+  ACE_TkReactor *const self = static_cast<ACE_TkReactor *> (cd);
   self->timeout_ = nullptr;
 
   // Deal with any timer events
@@ -102,8 +102,8 @@ void
 ACE_TkReactor::InputCallbackProc (ClientData cd,
                                   int /* mask */)
 {
-  ACE_TkReactor_Input_Callback * const callback = static_cast<ACE_TkReactor_Input_Callback *> (cd);
-  ACE_TkReactor * const self = callback->reactor_;
+  ACE_TkReactor_Input_Callback *const callback = static_cast<ACE_TkReactor_Input_Callback *> (cd);
+  ACE_TkReactor *const self = callback->reactor_;
   ACE_HANDLE const handle = callback->handle_;
 
   ACE_Select_Reactor_Handle_Set wait_set;
@@ -204,7 +204,8 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
     {
       ACE_SET_BITS (condition, TK_READABLE);
     }
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
+    {
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
     }
@@ -225,7 +226,8 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
     {
       ACE_SET_BITS (condition, TK_READABLE);
     }
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
+    {
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
     }

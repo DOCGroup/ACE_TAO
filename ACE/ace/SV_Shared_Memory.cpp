@@ -60,7 +60,7 @@ ACE_SV_Shared_Memory::ACE_SV_Shared_Memory (key_t external_id,
                              perms, virtual_addr, flags) == -1)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SV_Shared_Memory::ACE_SV_Shared_Memory")));
+                     ACE_TEXT ("ACE_SV_Shared_Memory::ACE_SV_Shared_Memory")));
     }
 }
 
@@ -90,7 +90,7 @@ ACE_SV_Shared_Memory::ACE_SV_Shared_Memory (ACE_HANDLE int_id,
   if (this->attach (nullptr, flags) == -1)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SV_Shared_Memory::ACE_SV_Shared_Memory")));
+                     ACE_TEXT ("ACE_SV_Shared_Memory::ACE_SV_Shared_Memory")));
     }
 }
 

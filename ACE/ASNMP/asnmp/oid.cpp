@@ -637,7 +637,6 @@ int Oid::left_comparison( const unsigned long n, Oid const &o) const
       }
   }
   return 0;                                 // equal
-
 }
 
 

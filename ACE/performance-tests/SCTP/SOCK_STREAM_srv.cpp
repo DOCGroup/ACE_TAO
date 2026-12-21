@@ -226,7 +226,6 @@ static void run_server (ACE_HANDLE handle)
 #else
   (*unmarshalledOctetServer) (reinterpret_cast<void *> (args));
 #endif /* ACE_HAS_THREADS */
-
 }
 
 int ACE_TMAIN (int argc, ACE_TCHAR **argv){
@@ -313,7 +312,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   handle_set.set_bit(acceptor_socket.get_handle());
 
   for (;;){
-    ACE_Time_Value const timeout(ACE_DEFAULT_TIMEOUT);
+    ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
     ACE_Handle_Set temp = handle_set;
 
     // wait for connect() call from client. In the original test there
@@ -358,9 +357,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
         // Run the server.
         run_server (new_stream.get_handle ());
       }
-
     }
-
   }
   ACE_NOTREACHED (return 0;)
 }

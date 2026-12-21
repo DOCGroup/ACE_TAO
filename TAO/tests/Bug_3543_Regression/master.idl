@@ -13,7 +13,6 @@ module MasterClient
   {
     void registerServer(in Server c);
   };
-
 };
 
 #endif // __MASTERCLIENT_IDL_DEFINE_D

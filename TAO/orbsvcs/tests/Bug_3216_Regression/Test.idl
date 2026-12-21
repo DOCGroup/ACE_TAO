@@ -16,6 +16,5 @@ module Test
 
     /// check the extended version of the context
     void check_extended_context () raises (MyException);
-
   };
 };

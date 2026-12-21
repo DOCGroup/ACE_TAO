@@ -26,9 +26,9 @@ TAO_Notify_Tests_Command_Builder::init (int argc, ACE_TCHAR *argv[])
 
       // obtain the factory
       if (this->factory_map_.find (current_arg, factory) == -1)
-        {
-          ACE_DEBUG ((LM_DEBUG, "NS Command: %s not recognized!\n", current_arg.c_str ()));
-        }
+          {
+            ACE_DEBUG ((LM_DEBUG, "NS Command: %s not recognized!\n", current_arg.c_str ()));
+          }
       else
         {
           TAO_Notify_Tests_Command* new_command = factory->create ();

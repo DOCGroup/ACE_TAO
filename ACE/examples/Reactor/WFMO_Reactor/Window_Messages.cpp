@@ -53,7 +53,7 @@ timer_callback (HWND,
 }
 
 int
-ACE_TMAIN (int, ACE_TCHAR*[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Manage memory automagically.
   ACE_Reactor_Impl *impl = new ACE_Msg_WFMO_Reactor;
@@ -72,7 +72,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
   ACE_Time_Value const timeout (1);
   result =
     ACE_Utils::truncate_cast<int> (
-      ::SetTimer (nullptr,                         // handle of window for timer messages
+      ::SetTimer (nullptr,           // handle of window for timer messages
                   0,                 // timer identifier
                   timeout.msec (),   // time-out value
                   (TIMERPROC) &timer_callback)); // address of timer procedure

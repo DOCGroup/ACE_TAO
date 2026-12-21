@@ -1,4 +1,5 @@
 #include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE
@@ -23,7 +24,6 @@ namespace ACE
       {
         this->rdbuf ()->set_interceptor (interceptor);
       }
-
   }
 }
 

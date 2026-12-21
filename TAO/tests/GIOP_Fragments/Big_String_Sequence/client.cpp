@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Object_var const tmp = orb->string_to_object(ior);
 
-    Echo_var const echo = Echo::_narrow(tmp.in ());
+    Echo_var const echo = Echo::_narrow (tmp.in ());
 
     if (CORBA::is_nil (echo.in ()))
     {
@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_DEBUG ((LM_DEBUG,
                 "Received list of length %u\n",
-                list->length()));
+                list->length ()));
     if (list->length () != 2)
     {
        ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
@@ -86,11 +86,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);
     }
 
-    Echo::WList_var const wlist = echo->return_wlist();
+      Echo::WList_var const wlist = echo->return_wlist ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "Received wide list of length %u\n",
-                  wlist->length()));
+                  wlist->length ()));
       if (wlist->length () != 2)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);

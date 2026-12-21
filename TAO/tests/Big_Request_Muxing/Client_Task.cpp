@@ -97,7 +97,7 @@ Client_Task::svc ()
                   if (transient_count == TRANSIENT_LIMIT / 2)
                     {
                       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Client_Task %s large TRANSIENTS encountered at payload %d/%d.\n",
-                                  this->ID (), i+1, this->event_count_));
+                                  this->ID (), i + 1, this->event_count_));
                     }
                   ACE_OS::sleep (TRANSIENT_HOLDOFF);
                   --i; // Re-try the same message
@@ -156,7 +156,7 @@ Client_Task::validate_connection ()
                     {
                       ACE_DEBUG ((LM_DEBUG,
                                   "(%P|%t) Client Task %s large TRANSIENTS encountered at validation %d%%.\n",
-                                  this->ID (), i+1));
+                                  this->ID (), i + 1));
                     }
                   ACE_OS::sleep (TRANSIENT_HOLDOFF);
                   --i; // Re-try the same message

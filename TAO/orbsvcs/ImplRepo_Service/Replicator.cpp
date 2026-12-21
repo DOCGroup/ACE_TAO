@@ -236,7 +236,7 @@ Replicator::send_access_state (char const *name, ImplementationRepository::AAM_S
     }
   if (!found && !prev)
     {
-      this->to_send_.length (len+1);
+      this->to_send_.length (len + 1);
       this->to_send_[len].name = CORBA::string_dup (name);
       this->to_send_[len].action.state (state);
     }
@@ -312,7 +312,7 @@ Replicator::send_entity (ImplementationRepository::UpdateInfo &info)
     }
   if (!found)
     {
-      this->to_send_.length (len+1);
+      this->to_send_.length (len + 1);
       this->to_send_[len] = info;
     }
   if (this->notified_)

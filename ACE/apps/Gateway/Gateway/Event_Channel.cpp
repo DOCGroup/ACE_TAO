@@ -160,8 +160,7 @@ Event_Channel::subscription_event (ACE_Message_Block *data)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) consumers_[%d] = %d\n",
-                  i,
-                  subscription->consumers_[i]));
+                  i, subscription->consumers_[i]));
     }
 }
 
@@ -299,7 +298,7 @@ Event_Channel::complete_connection_connection (Connection_Handler *connection_ha
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "(%t) %p\n",
-                        n == 0 ? "peer has closed down unexpectedly" : "send"),
+                         n == 0 ? "peer has closed down unexpectedly" : "send"),
                         -1);
     }
   return 0;

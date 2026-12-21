@@ -1,6 +1,5 @@
 #include "Notify_Sequence_Push_Consumer.h"
 #include "goC.h"
-
 #include "Notify_Test_Client.h"
 
 #include "orbsvcs/CosNotifyCommC.h"
@@ -115,7 +114,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->_connect (admin);
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try
   {

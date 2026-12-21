@@ -98,8 +98,8 @@ class TAO_Export TAO_OutputCDR : public ACE_OutputCDR
 public:
   TAO_OutputCDR (const TAO_OutputCDR&rhs) = delete;
   TAO_OutputCDR& operator= (const TAO_OutputCDR&) = delete;
-  TAO_OutputCDR (TAO_OutputCDR&&) = delete;
-  TAO_OutputCDR& operator= (TAO_OutputCDR&&) = delete;
+  TAO_OutputCDR (TAO_OutputCDR &&) = delete;
+  TAO_OutputCDR &operator= (TAO_OutputCDR &&) = delete;
   /// For reading from a output CDR stream.
   friend class TAO_InputCDR;
   using VALUEBASE_HASH = ACE_Pointer_Hash<CORBA::ValueBase *>;

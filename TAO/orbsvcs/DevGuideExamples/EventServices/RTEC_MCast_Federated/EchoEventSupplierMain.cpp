@@ -36,7 +36,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     TAO_EC_Default_Factory::init_svcs ();
 
     // Initialize the ORB.
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     ACE_TCHAR const * ecname = ACE_TEXT ("EventService");
     ACE_TCHAR const * address = ACE_TEXT ("localhost");
@@ -95,27 +95,27 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl = new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
     PortableServer::ObjectId_var oid = poa->activate_object (ec_impl.in ());
-    CORBA::Object_var const ec_obj = poa->id_to_reference(oid.in());
+    CORBA::Object_var const ec_obj = poa->id_to_reference (oid.in ());
     RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow(obj.in());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
     // Bind the Event Channel using Naming Services
     CosNaming::Name_var const name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
     root_context->rebind (name.in (), ec.in ());
 
     // Get a proxy push consumer from the EventChannel.
-    RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers();
-    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer();
+    RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers ();
+    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();
 
     // Instantiate an EchoEventSupplier_i servant.
     PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
     oid = poa->activate_object (servant.in ());
-    CORBA::Object_var const supplier_obj = poa->id_to_reference(oid.in());
+    CORBA::Object_var const supplier_obj = poa->id_to_reference (oid.in ());
     RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Connect to the EC.
@@ -132,7 +132,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PortableServer::ObjectId_var addr_srv_oid =
       poa->activate_object (addr_srv_impl.in ());
-    CORBA::Object_var const addr_srv_obj = poa->id_to_reference(addr_srv_oid.in());
+    CORBA::Object_var const addr_srv_obj = poa->id_to_reference (addr_srv_oid.in ());
     RtecUDPAdmin::AddrServer_var const addr_srv = RtecUDPAdmin::AddrServer::_narrow (addr_srv_obj.in ());
 
     // Create and initialize the sender object
@@ -205,7 +205,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     event[0].data.any_value <<= eventData;
 
     if (iorfile != nullptr) {
-      CORBA::String_var const str = orb->object_to_string( ec.in() );
+      CORBA::String_var const str = orb->object_to_string (ec.in ());
       std::ofstream iorFile( ACE_TEXT_ALWAYS_CHAR(iorfile) );
       iorFile << str.in() << std::endl;
       iorFile.close();

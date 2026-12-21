@@ -159,7 +159,6 @@ private:
  */
 class Object_Group_i
   : public virtual POA_Load_Balancer::Object_Group
-
 {
 public:
   Object_Group_i (char const * id,

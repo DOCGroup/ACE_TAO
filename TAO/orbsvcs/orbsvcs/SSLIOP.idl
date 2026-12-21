@@ -87,7 +87,6 @@ module SSLIOP {
   };
 
 # pragma prefix "omg.org"
-
 };
 
 #pragma prefix ""

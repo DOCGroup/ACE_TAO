@@ -121,9 +121,9 @@ run_thread (void *)
               if (global_wlock->renew () == -1)
                 {
                   if (ACE_Log_Msg::instance ()->errnum () == EDEADLK)
-                  {
-                    ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected during renew\n"));
-                  }
+                    {
+                      ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected during renew\n"));
+                    }
                   else
                     {
                       return ACE_THR_FUNC_RETURN_NULL;
@@ -219,7 +219,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 #endif
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (parse_args (argc, argv) == -1)
     {
@@ -265,7 +265,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 #else
 int
-ACE_TMAIN(int, ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_ERROR_RETURN ((LM_ERROR,
                      "threads not supported on this platform\n"), -1);

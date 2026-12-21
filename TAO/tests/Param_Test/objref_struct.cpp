@@ -138,7 +138,6 @@ Test_Objref_Struct::check_validity ()
     return false;
   }
 
-
   try
     {
       if (CORBA::is_nil (this->in_.y.in ())

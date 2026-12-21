@@ -32,10 +32,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run ();
   }
   catch (...)
-  {
-    report_exception ();
-    return 1;
-  }
+    {
+      report_exception ();
+      return 1;
+    }
   return 0;
 }
 

@@ -67,7 +67,6 @@ namespace TAO
     PortableGroup::Name fault_monitoring_granularity_;
     PortableGroup::Name factories_;
     /// @}
-
   };
 } // namespace TAO
 

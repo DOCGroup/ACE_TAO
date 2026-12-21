@@ -648,7 +648,7 @@ Test_DynAny::run_test ()
       analyzer.analyze (ftc3.in ());
       CORBA::Any_var out_any3 = ftc3->to_any ();
 
-      CORBA::ShortSeq const *outseq {};
+      CORBA::ShortSeq const* outseq {};
       out_any3.in () >>= outseq;
 
       good =
@@ -732,7 +732,6 @@ Test_DynAny::run_test ()
         {
           ++this->error_count_;
         }
-
     }
   catch (CORBA::Exception const & ex)
     {

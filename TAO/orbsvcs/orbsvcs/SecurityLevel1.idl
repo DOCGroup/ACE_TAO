@@ -18,7 +18,6 @@ module SecurityLevel1 {
     Security::AttributeList get_attributes (
        in    Security::AttributeTypeList  attributes
     );
-
   };
 };
 

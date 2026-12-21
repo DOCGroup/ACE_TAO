@@ -74,7 +74,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Init the orb
-      CORBA::ORB_var const orb= CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get IOR from command line (or file)
       if (parse_args (argc, argv) != 0)
@@ -116,6 +116,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ++error_count;
         }
+
 #if defined (ACE_HAS_WCHAR)
       wchar_t *wide_string = ACE_OS::strdup(ACE_TEXT_ALWAYS_WCHAR(ACE_TEXT ("Wide String")));
       wchar_t *wide_reply = server->op2 (wide_string);

@@ -282,7 +282,6 @@ module FT
 
     void push_sequence_fault(
         in CosNotification::EventBatch events);
-
     };
 
   /// Specifications for Logging and Recovery
@@ -306,5 +305,4 @@ module FT
                                             raises(NoUpdateAvailable);
   void set_update(in State s) raises(InvalidUpdate);
   };
-
 };

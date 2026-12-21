@@ -15,7 +15,6 @@ Receiver_StreamEndPoint::get_callback (char const *,
   // Return the receiver application callback to the AVStreams for
   // future upcalls.
   callback = std::addressof (this->callback_);
-
   return 0;
 }
 
@@ -68,7 +67,6 @@ Receiver_Callback::handle_destroy ()
       ex._tao_print_exception ("Receiver_Callback::handle_destroy Failed\n");
       return -1;
     }
-
   return 0;
 }
 

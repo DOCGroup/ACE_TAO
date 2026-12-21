@@ -31,5 +31,4 @@ module test {
       angle_t degrees;
       temperature_t celsius;
    };
-
 };

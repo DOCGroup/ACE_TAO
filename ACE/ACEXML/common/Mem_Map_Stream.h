@@ -173,5 +173,4 @@ private:
 };
 
 #include /**/ "ace/post.h"
-
 #endif /* _ACEXML_MEM_MAP_STREAM_H */

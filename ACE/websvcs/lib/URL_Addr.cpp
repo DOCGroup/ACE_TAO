@@ -404,7 +404,7 @@ ACE_HTTP_Addr::create_relative_address (const ACE_TCHAR *url) const
     return ACE_URL_Addr::create_address (url);
   }
 
-  ACE_HTTP_Addr* addr {};
+  ACE_HTTP_Addr *addr {};
   if (url[0] == '/')
     {
       ACE_NEW_RETURN (addr, ACE_HTTP_Addr (this->get_hostname (),

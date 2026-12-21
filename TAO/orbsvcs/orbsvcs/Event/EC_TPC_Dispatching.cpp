@@ -71,7 +71,7 @@ TAO_EC_TPC_Dispatching::add_consumer (RtecEventComm::PushConsumer_ptr consumer)
     }
 
   int const bindresult = this->consumer_task_map_.bind (RtecEventComm::PushConsumer::_duplicate(pc.in()), dtask);
-  char const* explanation {};
+  char const *explanation {};
   if (bindresult == -1)
     {
       explanation = "general failure";

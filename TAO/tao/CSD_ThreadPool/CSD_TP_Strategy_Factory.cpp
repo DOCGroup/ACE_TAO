@@ -47,7 +47,7 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
       return -1;
     }
 
-  repo->init(0,nullptr);
+  repo->init (0, nullptr);
 
   // Parse any service configurator parameters.
   for (int curarg = 0; curarg < argc; curarg++)

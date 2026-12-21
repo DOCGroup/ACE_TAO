@@ -37,7 +37,7 @@ TAO_Time_Service_Server::universal_time ()
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "Returning a UTO\n"));
+                      "Returning a UTO\n"));
     }
 
   return uto->_this ();

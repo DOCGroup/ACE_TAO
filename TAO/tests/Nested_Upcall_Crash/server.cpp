@@ -36,9 +36,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
-
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
@@ -49,9 +47,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
-
       CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
-
       CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
@@ -59,6 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR ((LM_ERROR, "ERROR: Nil policy current\n"));
           return 1;
         }
+
       CORBA::Any scope_as_any;
       scope_as_any <<= Messaging::SYNC_WITH_SERVER;
       CORBA::PolicyList policies (1);
@@ -106,21 +103,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
 
       poa_manager->activate ();
-
       Sleeper sleeper (orb.in ());
 
-      ACE_Time_Value const interval(0, 500000);
-      ACE_Reactor * const reactor = orb->orb_core()->reactor();
+      ACE_Time_Value const interval (0, 500000);
+      ACE_Reactor *const reactor = orb->orb_core ()->reactor ();
       reactor->schedule_timer(std::addressof (sleeper), 0, interval, interval);
 
       // ACE_Time_Value run_time(600, 0);
       // orb->run (run_time);
       orb->run ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

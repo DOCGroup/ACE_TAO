@@ -243,7 +243,6 @@ CORBA::NVList::item (CORBA::ULong n)
     }
 
   CORBA::NamedValue_ptr *nv {};
-
   this->values_.get (nv, n);
   return *nv;
 }
@@ -308,9 +307,7 @@ CORBA::NVList::_tao_encode (TAO_OutputCDR &cdr, int flag)
         {
           CORBA::NamedValue_ptr *item {};
           (void) i.next (item);
-
           CORBA::NamedValue_ptr const nv = *item;
-
           if (ACE_BIT_DISABLED (nv->flags (), flag))
             {
               continue;
@@ -350,9 +347,7 @@ CORBA::NVList::_tao_encode (TAO_OutputCDR &cdr, int flag)
     {
       CORBA::NamedValue_ptr *item {};
       (void) i.next (item);
-
       CORBA::NamedValue_ptr const nv = *item;
-
       if (ACE_BIT_DISABLED (nv->flags (), flag))
         {
           continue;
@@ -378,9 +373,7 @@ CORBA::NVList::_tao_decode (TAO_InputCDR &incoming, int flag)
     {
       CORBA::NamedValue_ptr *item {};
       (void) i.next (item);
-
       CORBA::NamedValue_ptr const nv = *item;
-
       // check if it is an in or inout parameter
       // @@ this is where we assume that the NVList is coming from
       //    a Server-side request, we could probably handle both

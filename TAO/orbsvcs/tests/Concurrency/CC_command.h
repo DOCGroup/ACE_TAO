@@ -121,7 +121,7 @@ private:
 class CC_Lock_Cmd:public CC_Command
 {
  public:
-  CC_Lock_Cmd(char const *lock_set_name,
+  CC_Lock_Cmd(char const* lock_set_name,
               CosConcurrencyControl::lock_mode mode);
   ~CC_Lock_Cmd() override;
 
@@ -148,7 +148,7 @@ private:
 class CC_UnLock_Cmd:public CC_Command
 {
  public:
-  CC_UnLock_Cmd(char const *lock_set_name,
+  CC_UnLock_Cmd(char const* lock_set_name,
                 CosConcurrencyControl::lock_mode mode);
   ~CC_UnLock_Cmd() override;
 
@@ -178,7 +178,7 @@ private:
 class CC_TryLock_Cmd:public CC_Command
 {
  public:
-  CC_TryLock_Cmd(char const *lock_set_name,
+  CC_TryLock_Cmd(char const* lock_set_name,
                  CosConcurrencyControl::lock_mode mode);
   ~CC_TryLock_Cmd() override;
 
@@ -208,7 +208,7 @@ private:
 class CC_ChangeMode_Cmd:public CC_Command
 {
  public:
-  CC_ChangeMode_Cmd (char const *lock_set_name,
+  CC_ChangeMode_Cmd (char const* lock_set_name,
                      CosConcurrencyControl::lock_mode held_mode,
                      CosConcurrencyControl::lock_mode new_mode);
   ~CC_ChangeMode_Cmd() override;

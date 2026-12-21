@@ -123,8 +123,8 @@ class TAO_ESF_RefCountedRef
 public:
   TAO_ESF_RefCountedRef (TAO_ESF_RefCountedRef const &) = delete;
   TAO_ESF_RefCountedRef (TAO_ESF_RefCountedRef &&) = delete;
-  TAO_ESF_RefCountedRef& operator= (TAO_ESF_RefCountedRef const &) = delete;
-  TAO_ESF_RefCountedRef& operator= (TAO_ESF_RefCountedRef &&) = delete;
+  TAO_ESF_RefCountedRef &operator= (TAO_ESF_RefCountedRef const &) = delete;
+  TAO_ESF_RefCountedRef &operator= (TAO_ESF_RefCountedRef &&) = delete;
   TAO_ESF_RefCountedRef (COUNTED *counted);
   ~TAO_ESF_RefCountedRef ();
 

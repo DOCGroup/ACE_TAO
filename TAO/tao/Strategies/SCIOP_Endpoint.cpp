@@ -91,10 +91,10 @@ TAO_SCIOP_Endpoint::set (ACE_INET_Addr const &addr,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("SCIOP_Endpoint::set ")
-                          ACE_TEXT ("- %p\n\n"),
-                          ACE_TEXT ("cannot determine hostname")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) ")
+                        ACE_TEXT ("SCIOP_Endpoint::set ")
+                        ACE_TEXT ("- %p\n\n"),
+                        ACE_TEXT ("cannot determine hostname")));
             }
           return -1;
         }
@@ -310,9 +310,9 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
       if (TAO_debug_level > 3)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "(%P|%t) Adding path [%C] "
-                      " as preferred path for [%C]\n",
-                      path.c_str (), this->host_.in ()));
+                    "(%P|%t) Adding path [%C] "
+                    " as preferred path for [%C]\n",
+                    path.c_str (), this->host_.in ()));
         }
 
       pos = tmp.find (latest->host_.in (),

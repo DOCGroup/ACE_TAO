@@ -557,7 +557,6 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::resize_i (ACE_UINT32 new_size)
       temp[i].free_ = false;
 
 #endif /* ACE_HAS_LAZY_MAP_MANAGER */
-
     }
 
   // Add new entries to the free list.

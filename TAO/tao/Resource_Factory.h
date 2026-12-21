@@ -46,9 +46,9 @@ class TAO_Export TAO_Protocol_Item
 {
 public:
   TAO_Protocol_Item () = delete;
-  TAO_Protocol_Item (TAO_Protocol_Item const&) = delete;
+  TAO_Protocol_Item (TAO_Protocol_Item const &) = delete;
   void operator= (TAO_Protocol_Item const&) = delete;
-  TAO_Protocol_Item (TAO_Protocol_Item&&) = delete;
+  TAO_Protocol_Item (TAO_Protocol_Item &&) = delete;
   void operator= (TAO_Protocol_Item&&) = delete;
   /// Creator method, the protocol name can only be set when the
   /// object is created.

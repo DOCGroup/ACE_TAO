@@ -310,9 +310,9 @@ TAO_UIOP_Acceptor::open_i (char const *rendezvous,
   if (TAO_debug_level > 5)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "\nTAO (%P|%t) - UIOP_Acceptor::open_i - "
-                  "listening on: <%C>\n",
-                  addr.get_path_name ()));
+                "\nTAO (%P|%t) - UIOP_Acceptor::open_i - "
+                "listening on: <%C>\n",
+                addr.get_path_name ()));
     }
 
   // In the event that an accept() fails, we can examine the reason.  If

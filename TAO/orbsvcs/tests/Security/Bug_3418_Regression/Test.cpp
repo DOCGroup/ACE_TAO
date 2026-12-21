@@ -23,7 +23,7 @@ ACE_TMAIN (int, ACE_TCHAR **)
       if (CORBA::is_nil (ORBM.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             ACE_TEXT("Expected to get an ORB\n")),
+                             ACE_TEXT ("Expected to get an ORB\n")),
                             -1);
         }
 
@@ -36,7 +36,7 @@ ACE_TMAIN (int, ACE_TCHAR **)
       if (CORBA::is_nil (ORBB.in ()))
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                             ACE_TEXT("Expected to get an ORB\n")),
+                             ACE_TEXT ("Expected to get an ORB\n")),
                             -1);
         }
 
@@ -45,13 +45,13 @@ ACE_TMAIN (int, ACE_TCHAR **)
       // global service repo
 
       // SSLIOP
-      ACE_Service_Object * const ssliop_so = ACE_Dynamic_Service<ACE_Service_Object>::instance ("SSLIOP_Factory");
+      ACE_Service_Object *const ssliop_so = ACE_Dynamic_Service<ACE_Service_Object>::instance ("SSLIOP_Factory");
       if (ssliop_so != nullptr)
         {
           ++error;
           ACE_ERROR ((LM_DEBUG,
-                      ACE_TEXT("Unexpected to find ")
-                      ACE_TEXT("SSLIOP_Factory globally\n")));
+                      ACE_TEXT ("Unexpected to find ")
+                      ACE_TEXT ("SSLIOP_Factory globally\n")));
         }
 
       ORBM->destroy();

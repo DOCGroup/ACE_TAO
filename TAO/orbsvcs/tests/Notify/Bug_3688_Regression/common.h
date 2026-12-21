@@ -14,21 +14,21 @@ get_event_channel(CORBA::ORB_ptr orb)
 
   std::cout << "Get CosNotifyChannelAdmin::EventChannelFactory" << std::endl;
   std::cout << "IorEventChannelFactory=" << ior << std::endl;
-  CORBA::Object_var const obj = orb->string_to_object(ior);
+  CORBA::Object_var const obj = orb->string_to_object (ior);
 
-  if (CORBA::is_nil(obj.in ()))
-  {
-    std::cerr << "Bad ec_fact.ior " << std::endl;
-    ACE_OS::exit (1);
-  }
+  if (CORBA::is_nil (obj.in ()))
+    {
+      std::cerr << "Bad ec_fact.ior " << std::endl;
+      ACE_OS::exit (1);
+    }
 
   CosNotifyChannelAdmin::EventChannelFactory_var const factory =
-    CosNotifyChannelAdmin::EventChannelFactory::_narrow(obj.in ());
-  if (CORBA::is_nil(factory.in()))
-  {
-    std::cerr << "Could not _narrow object to type CosNotifyChannelAdmin::EventChannelFactory" << std::endl;
-    ACE_OS::exit(1);
-  }
+    CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
+  if (CORBA::is_nil (factory.in ()))
+    {
+      std::cerr << "Could not _narrow object to type CosNotifyChannelAdmin::EventChannelFactory" << std::endl;
+      ACE_OS::exit (1);
+    }
 
   //Get the first ec
   CosNotifyChannelAdmin::ChannelIDSeq_var channelIdSeq;

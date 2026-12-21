@@ -135,7 +135,6 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-
 using MT_TASK = ACE_Task<ACE_MT_SYNCH>;
 
 /**
@@ -161,7 +160,7 @@ public:
    * hostname was specified from the command line.
    *FUZZ: enable check_for_lack_ACE_OS
    */
-  int open (void * =nullptr);
+  int open (void * = nullptr);
 
   /**
    * This method will be called when an asynchronous read completes on a stream.

@@ -28,8 +28,7 @@ public:
   Test_impl& operator= (Test_impl const&) = delete;
   Test_impl& operator= (Test_impl&&) = delete;
 
-  TreeController * reflect (
-      TreeController * tc) override;
+  TreeController *reflect (TreeController *tc) override;
 
   void shutdown () override;
 

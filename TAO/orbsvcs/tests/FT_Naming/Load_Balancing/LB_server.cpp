@@ -86,7 +86,7 @@ LB_server::parse_args (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("usage:  %s ")
                            ACE_TEXT ("-o <iorfile>")
                            ACE_TEXT ("\n"),
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -122,7 +122,7 @@ LB_server::start_orb_and_poa ()
           ACE_ERROR_RETURN ((LM_DEBUG,
                              ACE_TEXT ("LB_server: Could not connect to naming ")
                              ACE_TEXT ("service.\n")),
-                             -1);
+                            -1);
         }
 
       CORBA::Object_var const obj = this->orb_->resolve_initial_references ("NamingManager");

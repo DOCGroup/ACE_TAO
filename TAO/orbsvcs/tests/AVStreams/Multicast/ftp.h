@@ -88,6 +88,7 @@ public:
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
   int bind_to_server (char const *name);
+
   Endpoint_Reactive_Strategy endpoint_strategy_;
   AVStreams::MMDevice_var server_mmdevice_;
   TAO_MMDevice client_mmdevice_;

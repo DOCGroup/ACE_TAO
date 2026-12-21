@@ -88,8 +88,8 @@ ACE_Token_Collection::acquire (int notify,
       if (debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("collection acquiring %s\n"),
-                      temp->int_id_->name ()));
+                         ACE_TEXT ("collection acquiring %s\n"),
+                         temp->int_id_->name ()));
         }
       if (temp->int_id_->acquire (notify,
                                   sleep_hook,
@@ -158,7 +158,7 @@ ACE_Token_Collection::tryacquire (void (*sleep_hook)(void *))
       if (debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("collection acquiring %s\n"),
-                      temp->int_id_->name ()));
+                         temp->int_id_->name ()));
         }
       // We will fail if _any_ token is not free.
       if (temp->int_id_->tryacquire (sleep_hook) == -1)
@@ -185,7 +185,7 @@ ACE_Token_Collection::renew (int requeue_position,
       if (debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("collection renewing %s\n"),
-                      temp->int_id_->name ()));
+                         temp->int_id_->name ()));
         }
       if (temp->int_id_->renew (requeue_position, options) == -1)
         {
@@ -212,8 +212,8 @@ ACE_Token_Collection::renew (ACE_TCHAR const *token_name,
   if (result == -1)
     {
       ACELIB_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("%p %s\n"),
-                         ACE_TEXT ("not in collection "),
-                         token_name), -1);
+                            ACE_TEXT ("not in collection "),
+                            token_name), -1);
     }
   // perform the operation
   return temp->renew (requeue_position, options);
@@ -233,7 +233,7 @@ ACE_Token_Collection::release (ACE_Synch_Options &)
       if (debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("collection releasing %s\n"),
-                      temp->int_id_->name ()));
+                         temp->int_id_->name ()));
         }
       temp->int_id_->release ();
     }

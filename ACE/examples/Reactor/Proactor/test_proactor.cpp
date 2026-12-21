@@ -30,7 +30,6 @@
 #include "ace/OS_NS_fcntl.h"
 #include <memory>
 
-
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on Win32 platforms and on Unix platforms supporting
   // POSIX aio calls.
@@ -347,7 +346,7 @@ Sender::Sender ()
     transmit_file_done_ (0)
 {
   // Moment of inspiration... :-)
-  static char const * const data = "Welcome to Irfan World! Irfan RULES here !!\n";
+  static char const *const data = "Welcome to Irfan World! Irfan RULES here !!\n";
   this->welcome_message_.init (data,
                                std::strlen (data));
   this->welcome_message_.wr_ptr (std::strlen (data));
@@ -465,8 +464,7 @@ Sender::transmit_file ()
                                                 this->welcome_message_.length ());
 
   // Send the entire file in one fell swoop!
-  if (this->tf_.transmit_file (file_handle,
-                               std::addressof (this->header_and_trailer_)) == -1)
+  if (this->tf_.transmit_file (file_handle, std::addressof (this->header_and_trailer_)) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

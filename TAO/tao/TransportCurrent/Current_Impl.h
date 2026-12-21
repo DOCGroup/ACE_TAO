@@ -85,7 +85,6 @@ namespace TAO
         size_t tss_slot_id_;
       };
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

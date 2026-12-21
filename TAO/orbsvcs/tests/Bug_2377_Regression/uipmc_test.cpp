@@ -76,8 +76,7 @@ public:
   ORBThread &operator= (ORBThread const &) = delete;
   ORBThread &operator= (ORBThread &&) = delete;
 
-  int
-  svc () override
+  int svc () override
   {
     try
       {
@@ -114,8 +113,7 @@ public:
   ClientThread &operator= (ClientThread const &) = delete;
   ClientThread &operator= (ClientThread &&) = delete;
 
-  int
-  svc () override
+  int svc () override
   {
     try
       {
@@ -179,7 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      Hello_Impl* hello_impl {};
+      Hello_Impl *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
                       Hello_Impl (orb.in (), &logger),
                       1);
@@ -229,7 +227,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // more or less sure that server actually received that call
         for (int i = 0; i < 10; i++)
         {
-          hello->shutdown ();
+            hello->shutdown ();
         }
         orb_thr.wait ();
       }
