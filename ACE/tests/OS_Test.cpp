@@ -704,6 +704,11 @@ version_test ()
   return 1;
 }
 
+static constexpr size_t time_buf_size = 26;
+#if !defined (ACE_LACKS_ASCTIME) || !defined (ACE_LACKS_CTIME)
+static constexpr size_t short_time_buf_sizes[] = {10, 0};
+#endif
+
 static int
 asctime_test ()
 {
@@ -715,32 +720,39 @@ asctime_test ()
   value.tm_mday = 1;
   value.tm_wday = 1;
   char const * const text = ACE_OS::asctime (&value);
-  char actual[27] {};
-  actual[26] = 'Z';
+  char actual[time_buf_size + 1] {};
+  actual[time_buf_size] = 'Z';
 #if defined (ACE_LACKS_ASCTIME)
   if (text != nullptr || errno != ENOTSUP)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime did not report unsupported operation\n")), -1);
     }
-  if (ACE_OS::asctime_r (&value, actual, 26) != nullptr || errno != ENOTSUP || actual[26] != 'Z')
+  if (ACE_OS::asctime_r (&value, actual, time_buf_size) != nullptr || errno != ENOTSUP || actual[time_buf_size] != 'Z')
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r did not report unsupported operation\n")), -1);
     }
 #else
-  if (text == nullptr || std::strlen (text) != 25)
+  if (text == nullptr || std::strlen (text) != time_buf_size - 1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime returned an invalid time string\n")), -1);
     }
 
-  char expected[26] {};
-  ACE_OS::strsncpy (expected, text, 26);
-  if (ACE_OS::asctime_r (&value, actual, 26) == nullptr || std::strcmp (expected, actual) != 0 || actual[26] != 'Z')
+  char expected[time_buf_size] {};
+  ACE_OS::strsncpy (expected, text, time_buf_size);
+  if (ACE_OS::asctime_r (&value, actual, time_buf_size) == nullptr || std::strcmp (expected, actual) != 0 || actual[time_buf_size] != 'Z')
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r returned an invalid time string\n")), -1);
     }
-  if (ACE_OS::asctime_r (&value, actual, 10) != nullptr || errno != ERANGE || std::strcmp (expected, actual) != 0)
+  for (size_t len : short_time_buf_sizes)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r did not reject a short buffer\n")), -1);
+      errno = 0;
+      if (ACE_OS::asctime_r (&value, actual, len) != nullptr
+          || errno != ERANGE
+          || ACE_OS::memcmp (expected, actual, sizeof (expected)) != 0
+          || actual[time_buf_size] != 'Z')
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r failed for buffer length %B\n"), len), -1);
+        }
     }
 #endif
   return 0;
@@ -759,15 +771,15 @@ ctime_test ()
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime did not report unsupported operation\n")), -1);
     }
 #else
-  if (text == nullptr || ACE_OS::strlen (text) != 25)
+  if (text == nullptr || ACE_OS::strlen (text) != time_buf_size - 1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime returned an invalid time string\n")), -1);
     }
 
-  ACE_TCHAR expected[26] {};
-  ACE_OS::strsncpy (expected, text, 26);
-  ACE_TCHAR actual[26] {};
-  if (ACE_OS::ctime_r (&secs, actual, 26) == nullptr || ACE_OS::strcmp (expected, actual) != 0)
+  ACE_TCHAR expected[time_buf_size] {};
+  ACE_OS::strsncpy (expected, text, time_buf_size);
+  ACE_TCHAR actual[time_buf_size] {};
+  if (ACE_OS::ctime_r (&secs, actual, time_buf_size) == nullptr || ACE_OS::strcmp (expected, actual) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime and ctime_r returned different results\n")), -1);
     }
@@ -782,9 +794,9 @@ ctime_r_test ()
 
 #if defined (ACE_LACKS_CTIME)
   time_t const secs {};
-  ACE_TCHAR buf[26] {};
+  ACE_TCHAR buf[time_buf_size] {};
   buf[0] = ACE_TEXT ('Z');
-  if (ACE_OS::ctime_r (&secs, buf, 26) != nullptr || errno != ENOTSUP || buf[0] != ACE_TEXT ('Z'))
+  if (ACE_OS::ctime_r (&secs, buf, time_buf_size) != nullptr || errno != ENOTSUP || buf[0] != ACE_TEXT ('Z'))
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime_r did not report unsupported operation\n")), -1);
     }
@@ -793,16 +805,16 @@ ctime_r_test ()
   int result = 0;
 
   // test 'normal' buffer
-  ACE_TCHAR buf[27];
-  buf[26] = 'Z';
+  ACE_TCHAR buf[time_buf_size + 1] {};
+  buf[time_buf_size] = 'Z';
 
   ACE_Time_Value const cur_time = ACE_OS::gettimeofday ();
 
   time_t const secs = cur_time.sec ();
-  if (ACE_OS::ctime_r (&secs, buf, 26) == nullptr)
+  if (ACE_OS::ctime_r (&secs, buf, time_buf_size) == nullptr)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ctime_r with 26 bytes")));
+                  ACE_TEXT ("ctime_r with 26 characters")));
       result = -1;
     }
   else if (buf[0] == '\0')
@@ -811,39 +823,27 @@ ctime_r_test ()
 
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Truncated input buffer\n")));
     }
-  else if (buf[26] != 'Z')
+  else if (buf[time_buf_size] != 'Z')
     {
       result = -1;
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Wrote past end of input buffer\n")));
     }
 
-  // test small buffer - should not do anything unless 3rd arg is at least 26.
   if (result == 0)
     {
-      ACE_TCHAR bufcheck[27];
-      ACE_OS::strcpy (bufcheck, buf);
-      if (ACE_OS::ctime_r (&secs, buf, 10) != nullptr)
+      ACE_TCHAR bufcheck[time_buf_size + 1];
+      ACE_OS::memcpy (bufcheck, buf, sizeof (buf));
+      for (size_t len : short_time_buf_sizes)
         {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ctime_r with short len returned %s\n"),
-                      buf));
-          result = -1;
+          errno = 0;
+          if (ACE_OS::ctime_r (&secs, buf, len) != nullptr
+              || errno != ERANGE
+              || ACE_OS::memcmp (buf, bufcheck, sizeof (buf)) != 0)
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("ctime_r failed for buffer length %B\n"), len));
+              result = -1;
+            }
         }
-      else if (errno != ERANGE)
-        {
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("ctime_r short; wrong error")));
-          result = -1;
-        }
-      // Make sure it didn't scribble
-      else if (ACE_OS::strcmp (buf, bufcheck) != 0)
-      {
-        result = -1;
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ctime_r short; got %s, expected %s\n"),
-                    buf, bufcheck));
-      }
     }
 
 #if !defined (ACE_HAS_TR24731_2005_CRT) && \
@@ -854,9 +854,9 @@ ctime_r_test ()
   time_t const invalid_time = (std::numeric_limits<time_t>::max) ();
   if (ACE_OS::ctime (&invalid_time) == nullptr)
     {
-      ACE_TCHAR invalid_buf[26] {};
+      ACE_TCHAR invalid_buf[time_buf_size] {};
       invalid_buf[0] = ACE_TEXT ('Z');
-      if (ACE_OS::ctime_r (&invalid_time, invalid_buf, 26) != nullptr || invalid_buf[0] != ACE_TEXT ('Z'))
+      if (ACE_OS::ctime_r (&invalid_time, invalid_buf, time_buf_size) != nullptr || invalid_buf[0] != ACE_TEXT ('Z'))
         {
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("ctime_r failed to report an invalid time\n")));
           result = -1;
