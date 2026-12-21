@@ -74,7 +74,6 @@ Service_Config_DLL::init (int argc, ACE_TCHAR *argv[])
       return this->activate ();
 
 #endif  /* ACE_HAS_THREADS */
-
     }
   else if (argc == 1)
     {

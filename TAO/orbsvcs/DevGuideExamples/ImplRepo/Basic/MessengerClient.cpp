@@ -23,7 +23,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -32,20 +32,21 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
   try {
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-    CORBA::Object_var const obj = orb->string_to_object(ior);
+    CORBA::Object_var const obj = orb->string_to_object (ior);
 
-    Messenger_var const messenger = Messenger::_narrow(obj.in());
-    if (CORBA::is_nil(messenger.in())) {
-      std::cerr << "Unable to get a Messenger reference." << std::endl;
-      return 1;
-    }
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
+    if (CORBA::is_nil (messenger.in ()))
+      {
+        std::cerr << "Unable to get a Messenger reference." << std::endl;
+        return 1;
+      }
 
     CORBA::String_var message = CORBA::string_dup ("Hello!");
     messenger->send_message ("TAO User", "TAO Test", message.inout ());

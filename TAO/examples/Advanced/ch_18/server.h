@@ -33,7 +33,7 @@ public:
     void remove () override;
 
     Thermometer_impl(CCS::AssetType anum);
-    ~Thermometer_impl() override;
+    ~Thermometer_impl () override;
     Thermometer_impl (Thermometer_impl&&) = delete;
     Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
@@ -98,10 +98,7 @@ public:
     Controller_impl& operator= (Controller_impl&&) = delete;
 
     // Helper functions to allow access to the object map
-    void                add_impl(
-                            CCS::AssetType      anum,
-                            Thermometer_impl *  tip
-                        );
+    void add_impl (CCS::AssetType anum, Thermometer_impl *tip);
     void remove_impl (CCS::AssetType anum);
     bool                exists(CCS::AssetType anum);
 

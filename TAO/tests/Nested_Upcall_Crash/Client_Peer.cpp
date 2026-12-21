@@ -28,23 +28,21 @@ void
 Client_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payload const &)
 {
   if (max_depth > 0)
-  {
-    Test::Peer_var const me = this->_this ();
-
-    Test::Payload return_data;
-
-    callback->callme (me.in (), max_depth - 1, return_data);
-  }
+    {
+      Test::Peer_var const me = this->_this ();
+      Test::Payload return_data;
+      callback->callme (me.in (), max_depth - 1, return_data);
+    }
 }
 
 void
 Client_Peer::crash ()
 {
-  Crasher * const crasher = new Crasher;
+  Crasher *const crasher = new Crasher;
 
   ACE_Time_Value const clk_tck (0, Clock_Ticks::get_usecs_per_tick ());
-  ACE_Reactor * const reactor = this->orb_->orb_core()->reactor();
-  reactor->schedule_timer(crasher, nullptr, clk_tck);
+  ACE_Reactor *const reactor = this->orb_->orb_core ()->reactor ();
+  reactor->schedule_timer (crasher, nullptr, clk_tck);
 }
 
 void

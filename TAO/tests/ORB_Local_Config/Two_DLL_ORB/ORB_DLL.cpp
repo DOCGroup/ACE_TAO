@@ -42,7 +42,7 @@ Service_Config_ORB_DLL::init (int argc, ACE_TCHAR *argv[])
         }
       else
       {
-        arg_shifter.ignore_arg();
+        arg_shifter.ignore_arg ();
       }
     }
 
@@ -57,14 +57,14 @@ Service_Config_ORB_DLL::init (int argc, ACE_TCHAR *argv[])
     }
   temp_argv[argc] = 0;
 
-  ACE_ARGV* tmp {};
+  ACE_ARGV *tmp {};
   ACE_NEW_RETURN (tmp, ACE_ARGV (temp_argv), -1);
   this->argv_.reset (tmp);
   for (int i = 0; i < argc; i++)
     delete [] temp_argv[i];
   delete [] temp_argv;
 
-  Abstract_Worker* worker {};
+  Abstract_Worker *worker {};
   if (this->is_server_)
   {
     ACE_NEW_RETURN (worker, Server_Worker, -1);
@@ -98,23 +98,21 @@ Service_Config_ORB_DLL::svc ()
   ACE_ASSERT (this->argv_.get () != nullptr);
 
   try
-  {
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) %@ %s is active, argv[%d]=\'%s\'\n"),
-                this,
-                this->worker_->kind (),
-                this->argv_->argc (),
-                this->argv_->buf ()));
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) %@ %s is active, argv[%d]=\'%s\'\n"),
+                  this, this->worker_->kind (),
+                  this->argv_->argc (),
+                  this->argv_->buf ()));
 
-    int const ret = this->worker_->test_main (this->argv_->argc (), this->argv_->argv ());
+      int const ret = this->worker_->test_main (this->argv_->argc (), this->argv_->argv ());
 
-    ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%P|%t) %@ %s bows out - so long, cruel world! (%d)\n"),
-                this,
-                this->worker_->kind (),
-                ret));
-    return ret;
-  }
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("(%P|%t) %@ %s bows out - so long, cruel world! (%d)\n"),
+                  this, this->worker_->kind (),
+                  ret));
+      return ret;
+    }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Failure:"));

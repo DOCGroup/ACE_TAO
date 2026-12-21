@@ -11,7 +11,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
-
   while ((c = get_opts ()) != -1)
     switch (c)
       {
@@ -24,7 +23,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "Usage:  %s "
                            "-o <iorfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -60,11 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Foo_i *server_impl {};
-
-      ACE_NEW_RETURN (server_impl,
-                      Foo_i (orb.in ()),
-                      -1);
-
+      ACE_NEW_RETURN (server_impl, Foo_i (orb.in ()), -1);
       PortableServer::ServantBase_var owner_transfer (server_impl);
 
       Foo_var server =
@@ -89,7 +84,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       poa_manager->activate ();
-
       orb->run ();
 
       ACE_DEBUG ((LM_DEBUG,
@@ -97,7 +91,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   "Event loop finished.\n"));
 
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

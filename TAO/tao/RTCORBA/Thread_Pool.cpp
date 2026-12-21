@@ -200,15 +200,15 @@ TAO_Thread_Lane::new_dynamic_thread ()
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO Process %P Pool %d Lane %d Thread %t\n")
-                      ACE_TEXT ("Current number of dynamic threads = %d; ")
-                      ACE_TEXT ("static threads = %d; max dynamic threads = %d\n")
-                      ACE_TEXT ("No leaders available; creating new leader!\n"),
-                      this->pool_.id (),
-                      this->id_,
-                      this->dynamic_threads_.thr_count (),
-                      this->static_threads_number_,
-                      this->dynamic_threads_number_));
+                    ACE_TEXT ("TAO Process %P Pool %d Lane %d Thread %t\n")
+                    ACE_TEXT ("Current number of dynamic threads = %d; ")
+                    ACE_TEXT ("static threads = %d; max dynamic threads = %d\n")
+                    ACE_TEXT ("No leaders available; creating new leader!\n"),
+                    this->pool_.id (),
+                    this->id_,
+                    this->dynamic_threads_.thr_count (),
+                    this->static_threads_number_,
+                    this->dynamic_threads_number_));
         }
 
       int const result = this->create_threads_i (this->dynamic_threads_, 1, THR_BOUND | THR_DETACHED);
@@ -216,11 +216,11 @@ TAO_Thread_Lane::new_dynamic_thread ()
       if (result != 0)
         {
           TAOLIB_ERROR_RETURN ((LM_ERROR,
-                            ACE_TEXT ("Pool %d Lane %d Thread %t: ")
-                            ACE_TEXT ("cannot create dynamic thread\n"),
-                            this->pool_.id (),
-                            this->id_),
-                            false);
+                          ACE_TEXT ("Pool %d Lane %d Thread %t: ")
+                          ACE_TEXT ("cannot create dynamic thread\n"),
+                          this->pool_.id (),
+                          this->id_),
+                          false);
         }
     }
 
@@ -355,10 +355,10 @@ TAO_Thread_Lane::open ()
   if (result == -1)
     {
       throw ::CORBA::INTERNAL (
-                   CORBA::SystemException::_tao_minor_code (
-                     TAO_ACCEPTOR_REGISTRY_OPEN_LOCATION_CODE,
-                     0),
-                   CORBA::COMPLETED_NO);
+                 CORBA::SystemException::_tao_minor_code (
+                   TAO_ACCEPTOR_REGISTRY_OPEN_LOCATION_CODE,
+                   0),
+                 CORBA::COMPLETED_NO);
     }
 }
 

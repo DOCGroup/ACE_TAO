@@ -34,7 +34,7 @@ TAO_NotifyLogFactory_i::TAO_NotifyLogFactory_i (
   this->consumer_admin_->subscription_change (added, removed);
 
     ACE_NEW_THROW_EX (this->notifier_,
-                  TAO_NotifyLogNotification(this->event_channel_.in ()),
+                  TAO_NotifyLogNotification (this->event_channel_.in ()),
                    CORBA::NO_MEMORY ());
 }
 
@@ -48,7 +48,6 @@ TAO_NotifyLogFactory_i::activate (CORBA::ORB_ptr orb,
                                   PortableServer::POA_ptr poa)
 {
   TAO_LogMgr_i::init (orb, poa);
-
 
   PortableServer::ObjectId_var const oid = this->factory_poa_->activate_object (this);
 

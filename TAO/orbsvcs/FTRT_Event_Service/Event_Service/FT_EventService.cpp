@@ -155,8 +155,8 @@ FT_EventService::parse_args (int argc, ACE_TCHAR *argv [])
       else
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-          ACE_TEXT("Unknown scheduling type <%s> ")
-          ACE_TEXT("defaulting to local\n"),
+          ACE_TEXT ("Unknown scheduling type <%s> ")
+          ACE_TEXT ("defaulting to local\n"),
           get_opt.opt_arg ()));
         this->global_scheduler_ = 0;
       }
@@ -165,9 +165,9 @@ FT_EventService::parse_args (int argc, ACE_TCHAR *argv [])
     case '?':
     default:
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT("Usage: %s\n")
-        ACE_TEXT("  -j join the object group\n")
-        ACE_TEXT("  -p set as primary\n")
+        ACE_TEXT ("Usage: %s\n")
+        ACE_TEXT ("  -j join the object group\n")
+        ACE_TEXT ("  -p set as primary\n")
         ACE_TEXT("  -s <global|local>\n")
         ACE_TEXT("\n"),
         argv[0]));
@@ -190,13 +190,13 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
     if (CORBA::is_nil(naming_context)) {
         ACE_NEW_THROW_EX (this->sched_impl_,
             ACE_Config_Scheduler,
-            CORBA::NO_MEMORY());
+            CORBA::NO_MEMORY ());
 
         scheduler = this->sched_impl_->_this ();
 
         if (ACE_Scheduler_Factory::server (scheduler.in ()) == -1)
         {
-            ORBSVCS_ERROR ((LM_ERROR,"Unable to install scheduler\n"));
+            ORBSVCS_ERROR ((LM_ERROR, "Unable to install scheduler\n"));
         }
     }
     else {
@@ -215,7 +215,7 @@ FT_EventService::setup_scheduler (CosNaming::NamingContext_ptr naming_context)
             {
                 ACE_NEW_THROW_EX (this->sched_impl_,
                     ACE_Config_Scheduler,
-                    CORBA::NO_MEMORY());
+                    CORBA::NO_MEMORY ());
 
                 scheduler = this->sched_impl_->_this ();
 
@@ -251,7 +251,7 @@ FT_EventService::report_factory (CORBA::ORB_ptr orb, FtRtecEventChannelAdmin::Ev
         ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Invalid Factory Address\n"), -1);
       }
 
-      ORBSVCS_DEBUG ((LM_DEBUG,"Factory connected\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "Factory connected\n"));
       CORBA::String_var my_ior_string = orb->object_to_string(ec);
 
       size_t const len = std::strlen (my_ior_string.in ());

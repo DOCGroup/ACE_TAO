@@ -16,9 +16,9 @@ ACE_UPIPE_Connector::ACE_UPIPE_Connector (ACE_UPIPE_Stream &new_stream,
       && timeout != nullptr && !(errno == EWOULDBLOCK || errno == ETIME))
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("address %s, %p\n"),
-                  addr.get_path_name (),
-                  ACE_TEXT ("ACE_UPIPE_Connector")));
+                     ACE_TEXT ("address %s, %p\n"),
+                     addr.get_path_name (),
+                     ACE_TEXT ("ACE_UPIPE_Connector")));
     }
 }
 

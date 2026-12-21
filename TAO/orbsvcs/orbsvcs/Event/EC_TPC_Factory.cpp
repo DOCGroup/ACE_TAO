@@ -64,7 +64,6 @@ TAO_EC_TPC_Factory::init (int argc, ACE_TCHAR* argv[])
         {
           arg_shifter.ignore_arg ();
         }
-
     }
 
   return TAO_EC_Default_Factory::init (argc, argv);

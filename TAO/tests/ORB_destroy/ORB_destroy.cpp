@@ -140,7 +140,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       return 1;
     }
-
   // Check that Server_Main can be constructed with a null name.
   TAO::Utils::Server_Main<PortableServer::ServantBase> const null_name_server (nullptr);
 

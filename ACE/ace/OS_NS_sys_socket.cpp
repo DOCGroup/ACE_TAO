@@ -192,7 +192,6 @@ ACE_OS::sendv_partial_i (ACE_HANDLE handle,
         {
           break;
         }
-
       ACE_OS::set_errno_to_wsa_last_error ();
       // if ENOBUFS is received, we apply a divide and
       // conquer strategy, but if bytes are sent we
@@ -239,7 +238,6 @@ ACE_OS::send_partial_i (ACE_HANDLE handle,
         {
           break;
         }
-
       ACE_OS::set_errno_to_wsa_last_error ();
       // if ENOBUFS is received, we apply a divide and
       // conquer strategy, but if bytes are sent we

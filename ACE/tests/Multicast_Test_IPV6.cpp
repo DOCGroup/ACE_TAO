@@ -914,7 +914,6 @@ int producer (MCT_Config &config)
     }
 #endif /* ACE_HAS_IPV6 */
 
-
   int const iterations = config.iterations ();
   // we add an extra 5 groups for noise.
   int const groups = config.groups () + 5;

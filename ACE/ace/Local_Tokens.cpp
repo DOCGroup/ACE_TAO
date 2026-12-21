@@ -373,8 +373,8 @@ ACE_Token_Proxy_Queue::dequeue ()
   if (this->head_ == nullptr && this->size_ != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("incorrect size = %d\n"),
-                  this->size_));
+                     ACE_TEXT ("incorrect size = %d\n"),
+                     this->size_));
     }
 }
 
@@ -1309,11 +1309,11 @@ ACE_Token_Proxy::acquire (int notify,
           if (this->debug_)
             {
               ACELIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("(%t) waiting for %s, owner is %s, ")
-                          ACE_TEXT ("total waiters == %d\n"),
-                          this->name (),
-                          this->token_->owner_id (),
-                          token_->no_of_waiters ()));
+                            ACE_TEXT ("(%t) waiting for %s, owner is %s, ")
+                            ACE_TEXT ("total waiters == %d\n"),
+                            this->name (),
+                            this->token_->owner_id (),
+                            token_->no_of_waiters ()));
             }
 
           // no error, but would block, if error, return error (-1),
@@ -1346,8 +1346,8 @@ ACE_Token_Proxy::acquire (int notify,
       if (debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) acquired %s\n"),
-                      this->name ()));
+                        ACE_TEXT ("(%t) acquired %s\n"),
+                        this->name ()));
         }
       waiter_->cond_var_.mutex ().release ();
     }
@@ -1395,14 +1395,14 @@ ACE_Token_Proxy::renew (int requeue_position,
       if (errno != EWOULDBLOCK)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p renew failed\n"), ACE_TEXT ("ACE_Token_Proxy")), -1);
+                               ACE_TEXT ("%p renew failed\n"), ACE_TEXT ("ACE_Token_Proxy")), -1);
         }
 
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) renew blocking for %s, owner is %s\n"),
-                      this->name (),
-                      token_->owner_id ()));
+                        this->name (),
+                        token_->owner_id ()));
         }
 
       // no error, but would block, so block or return
@@ -1414,7 +1414,7 @@ ACE_Token_Proxy::renew (int requeue_position,
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) renewed %s\n"),
-                      this->name ()));
+                        this->name ()));
         }
       waiter_->cond_var_.mutex ().release ();
       return 0;
@@ -1458,7 +1458,7 @@ ACE_Token_Proxy::handle_options (ACE_Synch_Options &options,
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) unblocking %s.\n"),
-                      this->client_id ()));
+                        this->client_id ()));
         }
       cv.mutex ().release ();
       return 0;       // operation succeeded
@@ -1495,8 +1495,8 @@ ACE_Token_Proxy::release (ACE_Synch_Options &)
       if (this->debug_)
         {
           ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%t) released %s, owner is %s\n"),
-                      this->name (),
-                      token_->owner_id ()));
+                         this->name (),
+                         token_->owner_id ()));
         }
 
       return 0;

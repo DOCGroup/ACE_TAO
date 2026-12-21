@@ -19,7 +19,7 @@ TAO_RTScheduler_Loader::init (int, ACE_TCHAR* [])
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "In RTScheduler_Loader::init\n"));
+                "In RTScheduler_Loader::init\n"));
     }
 
   // Only allow initialization once.

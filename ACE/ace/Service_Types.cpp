@@ -132,7 +132,7 @@ ACE_Service_Object_Type::fini () const
   // maintain the ctor/dtor-like semantics for init/fini.
   if (so != nullptr && this->initialized_ == 0)
   {
-      so->fini ();
+    so->fini ();
   }
 
   return ACE_Service_Type_Impl::fini ();

@@ -434,7 +434,6 @@ TAO::PG_Object_Group::remove_member (
         {
           this->distribute_iogr ();
         }
-
     }
   else
     {

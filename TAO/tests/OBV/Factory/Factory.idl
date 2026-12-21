@@ -72,7 +72,5 @@ module OBV_FactoryTest
 
     /// Shutdown the romote ORB
     oneway void shutdown ();
-
   };
-
 };

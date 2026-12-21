@@ -517,7 +517,7 @@ static int yygrowstack(YYSTACKDATA *data)
     newss = (YYINT *)realloc(data->s_base, newsize * sizeof(*newss));
     if (newss == 0)
     {
-        return YYENOMEM;
+      return YYENOMEM;
     }
 
     data->s_base = newss;
@@ -526,7 +526,7 @@ static int yygrowstack(YYSTACKDATA *data)
     newvs = (YYSTYPE *)realloc(data->l_base, newsize * sizeof(*newvs));
     if (newvs == 0)
     {
-        return YYENOMEM;
+      return YYENOMEM;
     }
 
     data->l_base = newvs;
@@ -1162,7 +1162,7 @@ yyreduce:
         yyval = yystack.l_mark[1-yym];
     else
     {
-        memset(&yyval, 0, sizeof yyval);
+      memset(&yyval, 0, sizeof yyval);
     }
 #if defined(YYLTYPE) || defined(YYLTYPE_IS_DECLARED)
 
@@ -1402,7 +1402,7 @@ break;
         yystate = yytable[yyn];
     else
     {
-        yystate = yydgoto[yym];
+      yystate = yydgoto[yym];
     }
 #if YYDEBUG
     if (yydebug)

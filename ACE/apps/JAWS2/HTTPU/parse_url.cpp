@@ -38,18 +38,18 @@ HTTP_Parse_URL::init( char const *url )
 {
    // Should really reset completely and cleanly here before
    // doing anything else!
-   if ( url == nullptr )
+   if (url == nullptr)
    {
-      return;
+     return;
    }
 
    if ( url_ )
    {
-      ACE_OS::free( url_ );
+     ACE_OS::free( url_ );
    }
 
    url_ = ACE_OS::strdup( url );
-   if ( url_ == nullptr )
+   if (url_ == nullptr)
    {
       error_ = URL_ERROR_STRDUP;
       return;

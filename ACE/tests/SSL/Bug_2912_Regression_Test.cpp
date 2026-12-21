@@ -145,7 +145,7 @@ Server_Proactor_Task::svc ()
 /**
  * This test depends on ADH since the error is related to a missing cert.pem
  */
-static DH* dh1024 {};
+static DH *dh1024 {};
 
 DH*
 get_dh1024 ()

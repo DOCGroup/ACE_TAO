@@ -193,13 +193,13 @@ Client_Test::handle_input (ACE_HANDLE)
       else
         result = this->list_types (buf1);
       break;
-    case 'c' :
+    case 'c':
       if (::scanf ("%s", buf1) <= 0)
         break;
       else
         result = this->list_name_entries (buf1);
       break;
-    case 'd' :
+    case 'd':
       if (::scanf ("%s", buf1) <= 0)
         break;
       else

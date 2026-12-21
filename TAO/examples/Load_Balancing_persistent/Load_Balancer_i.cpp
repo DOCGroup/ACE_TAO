@@ -541,7 +541,7 @@ void
 Object_Group_Factory_i::update_objects ()
 {
   // Create an appropriate servant.
-  Object_Group_i * group_servant {};
+  Object_Group_i *group_servant {};
   Object_Group_i *group_servant_rep {};
 
   // Check the value of of flags_ & do the instantiation and
@@ -578,7 +578,6 @@ Object_Group_Factory_i::update_objects ()
       group_servant->_this ();
       break;
     }
-
 }
 
 Object_Group_i::Object_Group_i (char const *id, PortableServer::POA_ptr poa)
@@ -674,7 +673,7 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
 
   if (mem_alloc == nullptr)
   {
-     throw CORBA::NO_MEMORY ();
+    throw CORBA::NO_MEMORY ();
   }
 
   char **id_ptr = (char **)this->allocator_->malloc (sizeof (char *));
@@ -703,7 +702,6 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
 
   ACE_CString id = dll_name_bind;
   id += this->id ();
-
 
   void *tmp_id_list (nullptr);
 
@@ -795,9 +793,9 @@ Object_Group_i::unbind (char const *id)
   Object_Group_i::ITERATOR iter (*(this->member_id_list_));
 
   while (std::strcmp (id, *(iter.next ())))
-    {
+        {
       iter.advance ();
-    }
+        }
 
   this->allocator_->free (static_cast<void *> (iter.next ()));
 
@@ -823,7 +821,7 @@ Object_Group_i::resolve_with_id (char const *id)
 Load_Balancer::Member_ID_List *
 Object_Group_i::members ()
 {
-  Load_Balancer::Member_ID_List * list {};
+  Load_Balancer::Member_ID_List *list {};
 
   this->read_from_memory ();
 
@@ -906,7 +904,6 @@ Object_Group_i::read_from_memory ()
                       "Unable to find tha HASH MAP  in the MMAP file\n"));
         }
     }
-
 }
 
 Random_Object_Group::Random_Object_Group (char const *id,

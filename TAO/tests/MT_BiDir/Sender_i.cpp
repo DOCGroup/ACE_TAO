@@ -29,7 +29,7 @@ Sender_i::receiver_object (Receiver_ptr recv)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     ace_mon,
-                    this->mutex_,-1);
+                    this->mutex_, -1);
 
   if (this->no_clients_ == this->last_index_)
   {

@@ -99,7 +99,6 @@ namespace TAO
     public:
       SecurityCurrent (SecurityCurrent const &) = delete;
       SecurityCurrent (SecurityCurrent &&) = delete;
-
     private:
       /// Thread-specific storage slot assigned to this object.
       size_t const tss_slot_;

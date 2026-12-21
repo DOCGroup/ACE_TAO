@@ -150,7 +150,6 @@ Server (void *arg)
                   ACE_TEXT ("(%P|%t) Negative test fail: Association")
                   ACE_TEXT(".send_n succeeded after abort()\n")));
       //FUZZ: enable check_for_lack_ACE_OS
-
   }
 
   //
@@ -201,7 +200,6 @@ Client(void *arg)
                 ACE_TEXT ("(%P|%t) %p\n"),
                 ACE_TEXT ("Association.disable (ACE_NONBLOCK)")));
   }
-
 
   if (-1 == Stream.recv_n (&b, 1, std::addressof (tv), &bytes))
   {

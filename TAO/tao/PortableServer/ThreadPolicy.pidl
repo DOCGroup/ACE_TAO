@@ -36,7 +36,6 @@ module PortableServer
     readonly attribute ThreadPolicyValue value;
   };
 #endif
-
 };
 
 #endif // _PORTABLESERVER_THREAD_POLICY_IDL_

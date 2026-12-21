@@ -21,10 +21,8 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
   if (std::strcmp ("shutdown", request->operation ()) == 0)
     {
       this->orb_->shutdown (false);
-
       return;
     }
-
   else if (std::strcmp ("_is_a", request->operation ()) == 0)
     {
       CORBA::NVList_ptr list;
@@ -56,12 +54,11 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
       // AMH way of replying
       CORBA::NamedValue_var result = 0;
       this->orb_->create_named_value (result.out ());
-      *(result->value()) = result_any;
+      *(result->value ()) = result_any;
       rh->invoke_reply (list, result.in ());
 
       return;
     }
-
   else if (std::strcmp ("test_method", request->operation ()) == 0)
     {
       CORBA::NVList_ptr list; // will become property of the arguments list
@@ -127,7 +124,7 @@ Roundtrip::_dispatch (TAO_ServerRequest &request,
   try
     {
       TAO_AMH_DSI_Response_Handler_ptr rh_ptr {};
-      ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler(request));
+      ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler (request));
       TAO_AMH_DSI_Response_Handler_var rh (rh_ptr);
       rh->init (request, nullptr);
       // Delegate to user.

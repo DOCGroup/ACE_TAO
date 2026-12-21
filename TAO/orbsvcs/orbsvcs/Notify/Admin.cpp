@@ -166,7 +166,7 @@ void
 TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
-  char const* value {};
+  char const *value {};
   if (attrs.find ("InterFilterGroupOperator", value))
     {
       this->filter_operator_ = static_cast <CosNotifyChannelAdmin::InterFilterGroupOperator> (ACE_OS::atoi (value));
@@ -188,9 +188,9 @@ TAO_Notify_Admin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notif
       if (DEBUG_LEVEL)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) Admin reload subscription %d\n"),
-                      static_cast<int> (id)
-                      ));
+                          ACE_TEXT ("(%P|%t) Admin reload subscription %d\n"),
+                          static_cast<int> (id)
+                          ));
         }
       // since we initialized our subscribed types to everything
       // in the constructor. we have to clear it out first.
@@ -202,9 +202,9 @@ TAO_Notify_Admin::load_child (ACE_CString const &type, CORBA::Long id, TAO_Notif
       if (DEBUG_LEVEL)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) Admin reload filter_admin %d\n"),
-                      static_cast<int> (id)
-                      ));
+                          ACE_TEXT ("(%P|%t) Admin reload filter_admin %d\n"),
+                          static_cast<int> (id)
+                          ));
         }
       result = std::addressof (this->filter_admin_);
     }

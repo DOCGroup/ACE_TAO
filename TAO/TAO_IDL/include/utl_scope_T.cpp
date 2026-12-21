@@ -57,7 +57,6 @@ UTL_Scope::fe_add_full_intf_decl (DECL *t)
 
               return nullptr;
             }
-
         }
       else if (!FE_Utils::can_be_redefined (predef, t))
         {

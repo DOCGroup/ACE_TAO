@@ -100,7 +100,7 @@ protected:
   CosNaming::NamingContextExt_var naming_;
 
   // Priority Mapping.
-  TAO_Notify_Tests_Priority_Mapping *priority_mapping_ {};
+  TAO_Notify_Tests_Priority_Mapping* priority_mapping_ {};
 };
 
 TAO_NOTIFY_TEST_SINGLETON_DECLARE (ACE_Singleton, TAO_Notify_Tests_LookupManager, TAO_SYNCH_MUTEX)

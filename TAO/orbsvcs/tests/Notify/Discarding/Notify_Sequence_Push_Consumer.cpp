@@ -89,7 +89,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
                   BATCH_SIZE));
       this->client_.consumer_done (this);
     }
-  ACE_ASSERT (std::strcmp(events[0].header.variable_header[0].name.in(), "Id") == 0);
+  ACE_ASSERT (std::strcmp (events[0].header.variable_header[0].name.in (), "Id") == 0);
 
   CORBA::Long id1 {};
   CORBA::Long id2 {};
@@ -115,7 +115,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
     events[i].header.variable_header[0].value >>= id;
     if (id != id1 + i)
     {
-      ACE_ERROR((LM_ERROR, "Error: Invalid batch. Expected %d, Was %d\n", id1 + i, id));
+      ACE_ERROR ((LM_ERROR, "Error: Invalid batch. Expected %d, Was %d\n", id1 + i, id));
       this->client_.consumer_done (this);
       return;
     }

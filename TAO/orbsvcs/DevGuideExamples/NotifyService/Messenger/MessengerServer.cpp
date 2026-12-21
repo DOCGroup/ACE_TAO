@@ -28,24 +28,24 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const obj = orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
       PortableServer::POAManager_var mgr = poa->the_POAManager();
       mgr->activate();
 
       PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i (orb.in ());
-      PortableServer::ObjectId_var const oid = poa->activate_object (messenger_servant.in());
+      PortableServer::ObjectId_var const oid = poa->activate_object (messenger_servant.in ());
       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
       CORBA::String_var str = orb->object_to_string (messenger_obj.in());
 

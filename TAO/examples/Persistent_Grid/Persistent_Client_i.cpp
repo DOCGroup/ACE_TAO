@@ -58,8 +58,6 @@ Persistent_Client_i::run (char const *name,
   {
     return -1;
   }
-
-
   try
     {
       // Make the Grid.

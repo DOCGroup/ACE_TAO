@@ -69,15 +69,11 @@ namespace Kokyu
    * DSRT_Dispatch_Item </code> objects.
    */
   template <class DSRT_Scheduler_Traits>
-  class DSRT_Dispatch_Item_var :
-    public ACE_Strong_Bound_Ptr<
-                              DSRT_Dispatch_Item<DSRT_Scheduler_Traits>,
-                              ACE_SYNCH_MUTEX>
+  class DSRT_Dispatch_Item_var
+    : public ACE_Strong_Bound_Ptr<DSRT_Dispatch_Item<DSRT_Scheduler_Traits>, ACE_SYNCH_MUTEX>
   {
   public:
-    explicit
-    DSRT_Dispatch_Item_var (DSRT_Dispatch_Item<DSRT_Scheduler_Traits>
-                            *p = nullptr);
+    explicit DSRT_Dispatch_Item_var (DSRT_Dispatch_Item<DSRT_Scheduler_Traits> *p = nullptr);
 
     DSRT_Dispatch_Item_var (
          DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> const &r);

@@ -102,7 +102,7 @@ Consumer::push (RtecEventComm::EventSet const &events)
         }
       else
         {
-          char const* mystring {};
+          char const *mystring {};
           if (events[i].data.any_value >>= mystring)
             {
               ACE_DEBUG ((LM_DEBUG, "Consumer (%P|%t): Received message <%d>: %C\n",

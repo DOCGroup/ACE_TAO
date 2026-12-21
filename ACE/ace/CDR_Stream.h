@@ -82,10 +82,10 @@ class ACE_InputCDR;
 class ACE_Export ACE_OutputCDR
 {
 public:
-  ACE_OutputCDR (ACE_OutputCDR const&) = delete;
-  ACE_OutputCDR& operator= (ACE_OutputCDR const&) = delete;
-  ACE_OutputCDR (ACE_OutputCDR&&) = delete;
-  ACE_OutputCDR& operator= (ACE_OutputCDR&&) = delete;
+  ACE_OutputCDR (ACE_OutputCDR const &) = delete;
+  ACE_OutputCDR &operator= (ACE_OutputCDR const &) = delete;
+  ACE_OutputCDR (ACE_OutputCDR &&) = delete;
+  ACE_OutputCDR &operator= (ACE_OutputCDR &&) = delete;
   /**
    * The Codeset translators need access to some private members to
    * efficiently marshal arrays

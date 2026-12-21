@@ -24,7 +24,7 @@ Client_Task::svc ()
 
       CORBA::Object_var const tmp = root_context_->resolve (name);
 
-      Test::Hello_var const hello = Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {

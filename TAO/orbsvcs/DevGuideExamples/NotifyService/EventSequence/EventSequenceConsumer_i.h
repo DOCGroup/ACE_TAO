@@ -18,6 +18,7 @@ public:
   void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
 
   void disconnect_sequence_push_consumer () override;
+
 private:
   CORBA::ORB_var orb_;
 };

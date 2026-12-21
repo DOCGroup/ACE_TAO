@@ -28,7 +28,7 @@ TAO_Bind_Dispatcher_Guard::~TAO_Bind_Dispatcher_Guard ()
   // it..
   if (this->status_ == TAO_Bind_Dispatcher_Guard::UNBIND)
   {
-    (void)this->tms_->unbind_dispatcher (this->request_id_);
+    (void) this->tms_->unbind_dispatcher (this->request_id_);
   }
 }
 

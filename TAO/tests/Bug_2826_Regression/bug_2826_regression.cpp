@@ -33,8 +33,8 @@ vc_check (foo_ptr ff, bool active = true)
       if (!active)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                               " (%P|%t) unexpect inlaid policies\n"),
-                                2);
+                             " (%P|%t) unexpect inlaid policies\n"),
+                            2);
         }
     }
   catch (CORBA::OBJECT_NOT_EXIST const &)
@@ -42,8 +42,8 @@ vc_check (foo_ptr ff, bool active = true)
       if (active)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                               " (%P|%t) unexpect object not exists\n"),
-                                3);
+                             " (%P|%t) unexpect object not exists\n"),
+                            3);
         }
     }
   catch (CORBA::Exception const &)
@@ -98,7 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Foo_i servant;
       PortableServer::ObjectId_var const oid = fooPoa->activate_object (std::addressof (servant));
 
-    CORBA::Object_var const obj = fooPoa->id_to_reference (oid.in ());
+      CORBA::Object_var const obj = fooPoa->id_to_reference (oid.in ());
 
       foo_var const client = foo::_narrow (obj.in ());
 

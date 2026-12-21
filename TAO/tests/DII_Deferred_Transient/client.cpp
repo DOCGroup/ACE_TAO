@@ -25,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -46,7 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const obj = orb->string_to_object(ior);
 
-      char const* the_string {};
+      char const *the_string {};
 
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
 
@@ -81,7 +81,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           req = obj->_request ("get_string");
           req->set_return_type (CORBA::_tc_string);
-
           req->send_deferred ();
               // Discard reply.
 

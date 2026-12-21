@@ -229,7 +229,7 @@ sender (void *arg)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%t) h %H sent %b\n"),
-                          socks[i].get_handle(),
+                          socks[i].get_handle (),
                           cnt));
             }
           if (cnt > 0)

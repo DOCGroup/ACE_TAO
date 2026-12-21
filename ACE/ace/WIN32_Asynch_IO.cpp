@@ -1007,7 +1007,6 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
                         -1);
     }
 
-
   ACE_WIN32_Asynch_Write_Stream_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Write_Stream_Result (this->handler_proxy_,
@@ -1314,7 +1313,6 @@ ACE_WIN32_Asynch_Read_File::read (ACE_Message_Block &message_block,
          -1);
     }
 
-
   ACE_WIN32_Asynch_Read_File_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Read_File_Result (this->handler_proxy_,
@@ -1586,7 +1584,6 @@ ACE_WIN32_Asynch_Write_File_Result::complete (size_t bytes_transferred,
 
       bytes_transferred -= len_part;
     }
-
   }
 
   // Create the interface result class.
@@ -3481,7 +3478,6 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
         initiate_result = -1;
         break;
     }
-
   }
   else
   {
@@ -3806,7 +3802,6 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
         initiate_result = -1;
         break;
     }
-
   }
   else
   {

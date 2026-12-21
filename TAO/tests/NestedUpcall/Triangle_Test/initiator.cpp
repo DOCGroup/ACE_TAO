@@ -31,7 +31,7 @@ int
 Initiator_Server::read_ior (ACE_TCHAR *filename, unsigned int A_B)
 {
   // Open the file for reading.
-  ACE_HANDLE const f_handle = ACE_OS::open (filename,0);
+  ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
     {
@@ -132,14 +132,14 @@ Initiator_Server::init (int argc,
   if (this->object_A_key_ == 0 || this->object_B_key_ == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                        "%s: The two objects A and B are missing\n",
-                        this->argv_[0]),
+                         "%s: The two objects A and B are missing\n",
+                         this->argv_[0]),
                         -1);
     }
 
   try
     {
-      CORBA::ORB_var const orb = this->orb_manager_.orb();
+      CORBA::ORB_var const orb = this->orb_manager_.orb ();
       // Get Object A
 
       CORBA::Object_var const object_A_obj_var = orb->string_to_object (this->object_A_key_);

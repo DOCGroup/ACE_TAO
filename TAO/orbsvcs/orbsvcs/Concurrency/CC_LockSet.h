@@ -137,7 +137,7 @@ private:
   /// Locks access to the data and determines if the semaphore should
   /// be locked. Returns true if the semaphore should be locked.
   bool change_mode_i (CC_LockModeEnum lm_held,
-                     CC_LockModeEnum lm_new);
+                      CC_LockModeEnum lm_new);
 
   /// Locks access ti the data and checks whether the lock is held.
   bool lock_held (CC_LockModeEnum lm);

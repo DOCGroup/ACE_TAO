@@ -1082,7 +1082,6 @@ ACE_POSIX_Asynch_Result * ACE_POSIX_AIOCB_Proactor::getq_result ()
 {
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr));
 
-
   ACE_POSIX_Asynch_Result* result {};
 
   if (!this->completed_.empty ())
@@ -1644,7 +1643,6 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
               num_cancelled++;     //it is OS responsiblity
           }
       }
-
   } // release mutex_
 
   if (num_total == 0)

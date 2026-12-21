@@ -33,10 +33,10 @@ namespace TAO
     if (stub == nullptr)
       {
         throw ::CORBA::INTERNAL (
-                       CORBA::SystemException::_tao_minor_code (
-                         0,
-                           EINVAL),
-                          CORBA::COMPLETED_NO);
+                     CORBA::SystemException::_tao_minor_code (
+                       0,
+                         EINVAL),
+                        CORBA::COMPLETED_NO);
       }
 
     // The invocation has got to be within the context of the
@@ -168,7 +168,6 @@ namespace TAO
     // Reset the profile in the stubs
     stub->add_forward_profiles (stubobj->base_profiles (), permanent_forward);
   }
-
 } // End namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL

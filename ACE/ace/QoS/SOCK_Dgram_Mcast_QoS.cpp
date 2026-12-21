@@ -233,8 +233,8 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
           if (this->qos_manager_.join_qos_session (qos_session) == -1)
             {
               ACELIB_ERROR_RETURN ((LM_ERROR,
-                                 ACE_TEXT ("Unable to join QoS Session\n")),
-                                -1);
+                                    ACE_TEXT ("Unable to join QoS Session\n")),
+                                   -1);
             }
         }
       else
@@ -242,7 +242,7 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
           if (this->close () != 0)
             {
               ACELIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("Unable to close socket\n")));
+                            ACE_TEXT ("Unable to close socket\n")));
             }
             ACELIB_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Dest Addr in the QoS Session does")
@@ -263,12 +263,10 @@ ACE_SOCK_Dgram_Mcast_QoS::subscribe (ACE_INET_Addr const &mcast_addr,
         {
           return -1;
         }
-
-      else
-        if (qos_params.socket_qos () != nullptr && qos_session != nullptr)
-          {
-            qos_session->qos (*(qos_params.socket_qos ()));
-          }
+      else if (qos_params.socket_qos () != nullptr && qos_session != nullptr)
+        {
+          qos_session->qos (*(qos_params.socket_qos ()));
+        }
 
       return 0;
     }

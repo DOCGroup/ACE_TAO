@@ -35,7 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_ATM_Addr addr;
   if (selector_specified)
     {
-      addr.set_selector(selector);
+      addr.set_selector (selector);
     }
 
   // Create a server, reuse the addr.

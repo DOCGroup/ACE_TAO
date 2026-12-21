@@ -75,7 +75,6 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   id =
     childPOA->activate_object (std::addressof (this->right_servant_));
 
-
   CORBA::String_var str =
     this->orb_->object_to_string (this->diamond_obj_.in ());
 
@@ -83,7 +82,6 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
               str.in()));
 
   return 0;
-
 }
 
 int

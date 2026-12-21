@@ -6,6 +6,5 @@ module Test
   {
     /// Return a simple string
     oneway void get_string ();
-
   };
 };

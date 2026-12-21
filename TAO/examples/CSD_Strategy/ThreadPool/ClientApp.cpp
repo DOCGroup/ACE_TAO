@@ -3,9 +3,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 
-
-
-
 int
 ClientApp::run (int argc, ACE_TCHAR *argv[])
 {
@@ -43,7 +40,7 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
     {
       foo->op1 ();
       foo->op2 (i);
-      CORBA::Long const value = foo->op3();
+      CORBA::Long const value = foo->op3 ();
 
       ACE_DEBUG ((LM_DEBUG,
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",

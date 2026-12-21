@@ -78,7 +78,7 @@ TAO_HTTP_Parser::parse_string (char const *nior,
     }
   }
 
-  ACE_Message_Block* mb {};
+  ACE_Message_Block *mb {};
   ACE_NEW_THROW_EX (mb,
                     ACE_Message_Block (),
                     CORBA::INTERNAL ());

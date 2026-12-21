@@ -221,7 +221,6 @@ Sender::init (int argc,
                         -1);
     }
 
-
   // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 

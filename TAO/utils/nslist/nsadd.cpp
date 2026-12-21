@@ -269,13 +269,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   if (the_name[index].kind && the_name[index].kind[0])
                     {
                       ACE_DEBUG ((LM_DEBUG, "Found ID: %C  (Kind: %C)\n",
-                                 the_name[index].id.in(),
-                                 the_name[index].kind.in()));
+                                  the_name[index].id.in(),
+                                  the_name[index].kind.in()));
                     }
                   else
                     {
                       ACE_DEBUG ((LM_DEBUG, "Found ID: %C\n",
-                                 the_name[index].id.in()));
+                                  the_name[index].id.in()));
                     }
                 }
               if (!ior)
@@ -291,7 +291,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               if (the_name[index].kind && the_name[index].kind[0])
                 {
                   ACE_DEBUG ((LM_DEBUG, "  (Kind: %C)\n",
-                             the_name[index].kind.in()));
+                              the_name[index].kind.in()));
                 }
               ACE_DEBUG ((LM_DEBUG, "\n"));
             }
@@ -317,13 +317,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   if (the_name[index].kind && the_name[index].kind[0])
                     {
                       ACE_DEBUG ((LM_DEBUG, "Found ID: %C  (Kind: %C)\n",
-                                 the_name[index].id.in(),
-                                 the_name[index].kind.in()));
+                                  the_name[index].id.in(),
+                                  the_name[index].kind.in()));
                     }
                   else
                     {
                       ACE_DEBUG ((LM_DEBUG, "Found ID: %C\n",
-                                 the_name[index].id.in()));
+                                  the_name[index].id.in()));
                     }
                 }
             }
@@ -343,13 +343,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   if (the_name[index].kind && the_name[index].kind[0])
                     {
                       ACE_DEBUG ((LM_DEBUG, "Creating sub-context ID: %C  (Kind: %C)\n",
-                                 the_name[index].id.in(),
-                                 the_name[index].kind.in()));
+                                  the_name[index].id.in(),
+                                  the_name[index].kind.in()));
                     }
                   else
                     {
                       ACE_DEBUG ((LM_DEBUG, "Creating sub-context ID: %C\n",
-                                 the_name[index].id.in()));
+                                  the_name[index].id.in()));
                     }
                 }
 
@@ -377,7 +377,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   if (the_name[index].kind && the_name[index].kind[0])
                     {
                       ACE_DEBUG ((LM_DEBUG, "  (Kind: %C)\n",
-                                 the_name[index].kind.in()));
+                                  the_name[index].kind.in()));
                     }
                   ACE_DEBUG ((LM_DEBUG, "\n"));
                 }
@@ -415,13 +415,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (the_name[index].kind && the_name[index].kind[0])
             {
               ACE_DEBUG ((LM_DEBUG, "ID: %C  (Kind: %C)\n",
-                the_name[index].id.in(),
-                the_name[index].kind.in()));
+                          the_name[index].id.in(),
+                          the_name[index].kind.in()));
             }
           else
             {
               ACE_DEBUG ((LM_DEBUG, "ID: %C\n",
-                the_name[index].id.in()));
+                          the_name[index].id.in()));
             }
         }
       const char *why= "Unknown reason";
@@ -443,13 +443,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           if (nf.rest_of_name[index].kind && nf.rest_of_name[index].kind[0])
             {
               ACE_DEBUG ((LM_DEBUG, "ID: %C  (Kind: %C)\n",
-                nf.rest_of_name[index].id.in(),
-                nf.rest_of_name[index].kind.in()));
+                          nf.rest_of_name[index].id.in(),
+                          nf.rest_of_name[index].kind.in()));
             }
           else
             {
               ACE_DEBUG ((LM_DEBUG, "ID: %C\n",
-                nf.rest_of_name[index].id.in()));
+                          nf.rest_of_name[index].id.in()));
             }
         }
       ++err;

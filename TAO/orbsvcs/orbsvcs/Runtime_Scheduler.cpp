@@ -118,8 +118,8 @@ ACE_Runtime_Scheduler::set (::RtecScheduler::handle_t handle,
       || rt_info_[handle - 1].threads != static_cast<CORBA::Long> (threads))
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  "invalid data for RT_Info: %s\n",
-                  (char const*)rt_info_[handle - 1].entry_point));
+                      "invalid data for RT_Info: %s\n",
+                      (char const *)rt_info_[handle - 1].entry_point));
     }
   // TODO: throw something here.
 }
@@ -254,7 +254,7 @@ ACE_Runtime_Scheduler::add_dependency (RtecScheduler::handle_t handle,
         }
     }
   ORBSVCS_ERROR ((LM_ERROR, "unmatched dependency on %s\n",
-              (char const*)rt_info_[handle - 1]->entry_point));
+              (char const *)rt_info_[handle - 1]->entry_point));
 #endif
 }
 

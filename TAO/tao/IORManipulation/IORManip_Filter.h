@@ -45,9 +45,9 @@ public:
 
 protected:
   /// This will be the bulk of the filtering code.
-  virtual void filter_and_add (TAO_Profile* profile,
-                               TAO_MProfile& profiles,
-                               TAO_Profile* guideline = nullptr) = 0;
+  virtual void filter_and_add (TAO_Profile *profile,
+                               TAO_MProfile &profiles,
+                               TAO_Profile *guideline = nullptr) = 0;
 
 private:
   /// The sanitize_profiles() methods call this to do the work.

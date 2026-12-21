@@ -471,5 +471,4 @@ PeerProcess::dump_invocation_detail (ostream &strm)
       i.next(inv);
       inv->dump_detail(strm, 0, Invocation::Dump_Thread, show_handle);
     }
-
 }

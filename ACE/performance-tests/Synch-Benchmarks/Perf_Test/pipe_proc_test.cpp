@@ -45,7 +45,7 @@ Pipe_Proc_Test::init (int, ACE_TCHAR **)
 void
 Pipe_Proc_Test::reader (ACE_HANDLE handle)
 {
-  int  const ni = this->thr_id ();
+  int const ni = this->thr_id ();
   int const length = performance_test_options.msg_size ();
   char *to;
 

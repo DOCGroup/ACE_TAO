@@ -66,9 +66,9 @@ Server_Request_Interceptor::receive_request (
       if (!request_forwarded_)
         {
           int argc = 0;
-          ACE_TCHAR** argv {};
+          ACE_TCHAR **argv {};
           CORBA::String_var const orb_id = ri->orb_id ();
-          CORBA::ORB_var const orb = CORBA::ORB_init(argc,argv,orb_id.in ());
+          CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, orb_id.in ());
 
           CORBA::Object_var const obj = orb->string_to_object (iorstr_.in());
 
@@ -79,7 +79,7 @@ Server_Request_Interceptor::receive_request (
                     "receive_request_service_contexts().\n"));
           request_forwarded_ = 1;
           // Throw forward exception
-          throw PortableInterceptor::ForwardRequest (obj.in());
+          throw PortableInterceptor::ForwardRequest (obj.in ());
         }
       else
         {

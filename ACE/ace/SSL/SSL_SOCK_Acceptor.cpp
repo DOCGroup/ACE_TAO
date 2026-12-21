@@ -168,7 +168,6 @@ ACE_SSL_SOCK_Acceptor::ssl_accept (ACE_SSL_SOCK_Stream &new_stream,
               status = -1;
             }
         }
-
     } while (status == 1 && !SSL_is_init_finished (ssl_session));
 
   if (reset_blocking_mode)

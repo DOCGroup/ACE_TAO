@@ -9,7 +9,6 @@ namespace ACE
     SSL_PasswordCallback::SSL_PasswordCallback () = default;
 
     SSL_PasswordCallback::~SSL_PasswordCallback () = default;
-
   }
 }
 

@@ -64,7 +64,7 @@ TAO_Leader_Follower::allocate_follower ()
     return this->follower_free_list_.pop_front ();
   }
 
-  TAO_LF_Follower* ptr {};
+  TAO_LF_Follower *ptr {};
   ACE_NEW_RETURN (ptr,
                   TAO_LF_Follower (*this),
                   nullptr);
@@ -125,9 +125,9 @@ TAO_Leader_Follower::wait_for_client_leader_to_complete (ACE_Time_Value *max_wai
               if (errno != ETIME)
                 {
                   TAOLIB_ERROR ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::")
-                              ACE_TEXT ("wait_for_client_leader_to_complete - ")
-                              ACE_TEXT ("Condition variable wait failed\n")));
+                                 ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::")
+                                 ACE_TEXT ("wait_for_client_leader_to_complete - ")
+                                 ACE_TEXT ("Condition variable wait failed\n")));
                 }
 
               result = -1;
@@ -221,11 +221,11 @@ TAO_Leader_Follower::defer_event (ACE_Event_Handler *eh)
   if (TAO_debug_level > 7)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::defer_event, ")
-                  ACE_TEXT ("deferring event handler[%H]\n"),
-                  eh->get_handle ()));
+                     ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::defer_event, ")
+                     ACE_TEXT ("deferring event handler[%H]\n"),
+                     eh->get_handle ()));
     }
-  Deferred_Event* ptr {};
+  Deferred_Event *ptr {};
   ACE_NEW_RETURN (ptr,
                   Deferred_Event (eh),
                   -1);
@@ -318,9 +318,9 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         if (TAO_debug_level >= 5)
           {
             TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                        ACE_TEXT (" (follower), cond <%@>\n"),
-                        t_id, follower.get ()));
+                           ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                           ACE_TEXT (" (follower), cond <%@>\n"),
+                           t_id, follower.get ()));
           }
 
         // Bound the follower and the LF_Event, this is important to
@@ -437,10 +437,10 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         if (TAO_debug_level >= 5)
           {
             TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                        ACE_TEXT (" done (follower), successful %d\n"),
-                        t_id,
-                        event->successful_i ()));
+                           ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                           ACE_TEXT (" done (follower), successful %d\n"),
+                           t_id,
+                           event->successful_i ()));
           }
 
         // Now somebody woke us up to become a leader or to handle our
@@ -519,9 +519,9 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
           if (TAO_debug_level >= 5)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                          ACE_TEXT (" (leader) enter reactor event loop\n"),
-                          t_id));
+                             ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                             ACE_TEXT (" (leader) enter reactor event loop\n"),
+                             t_id));
             }
 
           // If we got our event, no need to run the event loop any
@@ -564,15 +564,14 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
           if (TAO_debug_level >= 5)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                          ACE_TEXT (" (leader) exit reactor event loop\n"),
-                          t_id));
+                             ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                             ACE_TEXT (" (leader) exit reactor event loop\n"),
+                             t_id));
             }
         } // End Scope #6: we should now hold the lock again
 
         // End artificial scope for auto_ptr like helpers calling:
         // this->reset_client_leader_thread ().
-
       } // End Scope #5: we are no longer a client-leader
       // We only get here if we were the client leader and either our
       // event completed or an event loop thread has become available to
@@ -607,7 +606,6 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
                           this->reverse_lock (), -1);
         ACE_OS::thr_yield ();
       }
-
     } // End Scope #2: we loop here if our event is incomplete
 
 
@@ -627,19 +625,19 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
   if (this->elect_new_leader () == -1)
     {
       TAOLIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                         ACE_TEXT (" failed to elect new leader\n"),
-                         t_id),
-                        -1);
+                           ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                           ACE_TEXT (" failed to elect new leader\n"),
+                           t_id),
+                          -1);
     }
 
   if (result == -1 && !this->reactor_->reactor_event_loop_done ())
     {
       TAOLIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
-                         ACE_TEXT (" handle_events failed\n"),
-                         t_id),
-                        -1);
+                           ACE_TEXT ("TAO (%P|%t) - Leader_Follower[%B]::wait_for_event,")
+                           ACE_TEXT (" handle_events failed\n"),
+                           t_id),
+                          -1);
     }
 
   // Return an error if there was a problem receiving the reply...

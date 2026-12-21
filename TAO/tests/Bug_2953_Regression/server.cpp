@@ -82,8 +82,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 RTCORBA::ThreadpoolId
 createThreadpool (CORBA::ORB_ptr orb, RTCORBA::RTORB_ptr rtorb, CORBA::ULong nthreads)
 {
-  CORBA::Object_var const obj = orb->resolve_initial_references("RTCurrent");
-  RTCORBA::Current_var const rtcurrent = RTCORBA::Current::_narrow(obj.in());
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RTCurrent");
+  RTCORBA::Current_var const rtcurrent = RTCORBA::Current::_narrow (obj.in ());
 
   CORBA::ULong const stacksize = 0; // default
   CORBA::ULong const minThreads = 1;
@@ -128,7 +128,7 @@ void destroyThreadpool(RTCORBA::RTORB_ptr rtorb, RTCORBA::ThreadpoolId id)
 
 RTCORBA::RTORB_ptr getRTORB(CORBA::ORB_ptr orb, char const *id)
 {
-  CORBA::Object_var const obj = orb->resolve_initial_references("RTORB");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RTORB");
   RTCORBA::RTORB_ptr rtorb = RTCORBA::RTORB::_narrow(obj.in());
   if (CORBA::is_nil(rtorb))
     {
@@ -141,7 +141,7 @@ RTCORBA::RTORB_ptr getRTORB(CORBA::ORB_ptr orb, char const *id)
 
 PortableServer::POA_ptr getRootPoa(CORBA::ORB_ptr orb, char const *id)
 {
-  CORBA::Object_var const obj = orb->resolve_initial_references("RootPOA");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
   PortableServer::POA_ptr poa = PortableServer::POA::_narrow(obj.in());
   if (CORBA::is_nil(poa))
     {
@@ -180,7 +180,7 @@ addServant (
   policies[i++] = rtorb->create_threadpool_policy (id);
 
   PortableServer::ObjectId_var dummy = poa->activate_object(servant);
-  CORBA::Object_var const ref = poa->servant_to_reference(servant);
+  CORBA::Object_var const ref = poa->servant_to_reference (servant);
   CORBA::String_var str = orb->object_to_string (ref.in ());
 
   return str._retn();
@@ -193,7 +193,7 @@ removeServant (
   PortableServer::ServantBase *servant,
   RTCORBA::ThreadpoolId id)
 {
-  PortableServer::ObjectId_var const oid = poa->servant_to_id(servant);
+  PortableServer::ObjectId_var const oid = poa->servant_to_id (servant);
   poa->deactivate_object (oid.in ());
   rtorb->destroy_threadpool (id);
   ACE_DEBUG ((LM_DEBUG,

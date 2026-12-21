@@ -5,7 +5,6 @@ ACEXML_Parser_Context::ACEXML_Parser_Context()
   : instream_ (0),
     locator_ (0)
 {
-
 }
 
 ACEXML_INLINE
@@ -14,7 +13,6 @@ ACEXML_Parser_Context::ACEXML_Parser_Context (ACEXML_InputSource* instream,
   : instream_ (instream),
     locator_ (locator)
 {
-
 }
 
 ACEXML_INLINE
@@ -22,7 +20,6 @@ ACEXML_Parser_Context::ACEXML_Parser_Context (const ACEXML_Parser_Context& src)
   : instream_ (src.instream_),
     locator_ (src.locator_)
 {
-
 }
 
 ACEXML_INLINE bool

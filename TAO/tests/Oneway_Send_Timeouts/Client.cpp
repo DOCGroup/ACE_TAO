@@ -10,7 +10,7 @@
 #include "Client.h"
 #include "TestC.h"
 
-Client::Client (int argc, ACE_TCHAR* argv[])
+Client::Client (int argc, ACE_TCHAR *argv[])
   : init_ (false), one_way_test_ (false)
 {
   if (this->init (argc, argv)) {
@@ -30,7 +30,7 @@ Client::~Client ()
 }
 
 bool
-Client::init (int argc, ACE_TCHAR* argv[])
+Client::init (int argc, ACE_TCHAR *argv[])
 {
   try {
     orb_ = CORBA::ORB_init (argc, argv, "Client");
@@ -136,7 +136,7 @@ Client::init (int argc, ACE_TCHAR* argv[])
 }
 
 bool
-Client::parse_args (int argc, ACE_TCHAR* argv[])
+Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("b:k:1::f:"), 0);
   int c;
@@ -264,7 +264,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_NONE\n"));
     }
   }
-  catch (CORBA::TIMEOUT const&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood && flush_strategy_ == BLOCKING) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected a timeout was received for SYNC_NONE.\n"));
     }
@@ -309,7 +309,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_EAGER_BUFFERING\n"));
     }
   }
-  catch (CORBA::TIMEOUT const&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood && flush_strategy_ == BLOCKING) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected a timeout was received for SYNC_EAGER_BUFFERING\n"));
     }
@@ -345,7 +345,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_DELAYED_BUFFERING\n"));
     }
   }
-  catch (CORBA::TIMEOUT const&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood && flush_strategy_ == BLOCKING) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Expected timeout received for SYNC_DELAYED_BUFFERING\n"));
     }
@@ -389,7 +389,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_WITH_TRANSPORT\n"));
     }
   }
-  catch (CORBA::TIMEOUT const&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Expected Timeout received for SYNC_WITH_TRANSPORT\n"));
     }
@@ -426,7 +426,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_WITH_SERVER\n"));
     }
   }
-  catch (CORBA::TIMEOUT const&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Expected Timeout received for SYNC_WITH_SERVER\n"));
     }
@@ -463,7 +463,7 @@ Client::test_oneway_timeout (bool flood)
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) As expected no Timeout received for SYNC_WITH_TARGET\n"));
     }
   }
-  catch (CORBA::TIMEOUT const&) {
+  catch (CORBA::TIMEOUT const &) {
     if (flood) {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) Expected Timeout received for SYNC_WITH_TARGET\n"));
     }
@@ -482,7 +482,7 @@ Client::test_oneway_timeout (bool flood)
 }
 
 bool
-Client::flood_connection (ACE_Time_Value& tv)
+Client::flood_connection (ACE_Time_Value &tv)
 {
   // Block flushing currently blocks even on SYNC_DELAYED_BUFFERING
   //  so we can't use it to flood connections.

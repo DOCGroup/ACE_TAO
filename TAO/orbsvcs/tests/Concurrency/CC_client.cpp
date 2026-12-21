@@ -258,7 +258,7 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
       switch(state)
         {
         case TAO_START:
-          if(ACE_OS::ace_isdigit(*cp))
+          if (ACE_OS::ace_isdigit (*cp))
             {
               state = TAO_NUMBER;
             }
@@ -275,7 +275,7 @@ CC_Client::check_extended_test_params(ACE_TCHAR *params)
               no_of_params++;
             }
           else
-            if(!ACE_OS::ace_isdigit(*cp))
+            if (!ACE_OS::ace_isdigit (*cp))
               {
                 state = TAO_ERROR;
               }
@@ -327,8 +327,8 @@ CC_Client::run_extended_tests (ACE_TCHAR *params)
 
   ACE_DEBUG((LM_DEBUG, "Number of arguments: %i\n", no_of_args));
 
-  char * const cmd  = ACE_OS::strtok (ACE_TEXT_ALWAYS_CHAR(params), ";");
-  char * const arg1 = ACE_OS::strtok (nullptr, ";");
+  char *const cmd = ACE_OS::strtok (ACE_TEXT_ALWAYS_CHAR(params), ";");
+  char *const arg1 = ACE_OS::strtok (nullptr, ";");
   //  char *arg2 = ACE_OS::strtok (0, ";");
 
   // A possible scenario using test 1,2, and 3 Create and lock the
@@ -431,7 +431,6 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
                                  this->argv_[0]),
                                 -1);
             }
-
 
           CORBA::Object_var factory_object =
             this->orb_->string_to_object (this->cc_factory_key_);

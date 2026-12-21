@@ -7,7 +7,7 @@ project(*IDL): taoidldefaults {
   custom_only = 1
 }
 
-project(*Server) : taoserver, portablegroup {
+project (*Server): taoserver, portablegroup {
   exename = bug4080_server
   after += *IDL
 
@@ -21,7 +21,7 @@ project(*Server) : taoserver, portablegroup {
   }
 }
 
-project(*Client) : taoclient, portablegroup {
+project (*Client): taoclient, portablegroup {
   exename = bug4080_client
   after += *IDL
 

@@ -43,7 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-n <server_id> -o <group_ior_file> -k <group_ior> "
                            "-j <direct_obj_file> -l <pong_delay>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -100,7 +100,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       Basic *basic_servant {};
-
       ACE_NEW_RETURN (basic_servant,
                       Basic (lb_server.object_group (),
                              lb_server.load_manager (),
@@ -148,7 +147,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       lb_server.orb ()->run ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T server - event loop finished\n"));
 
       if (lb_server.destroy () == -1)

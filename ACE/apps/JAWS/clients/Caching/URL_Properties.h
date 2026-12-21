@@ -56,7 +56,7 @@ class ACE_Svc_Export ACE_URL_Property
 public:
   /// Create a new property.
   ACE_URL_Property (char const *name = nullptr,
-                    char const *value=nullptr);
+                    char const *value = nullptr);
 
   /// Create a new property using wchar strings.  This is mostly used
   /// to support DBCS or UNICODE.

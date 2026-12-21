@@ -9,7 +9,6 @@ namespace ACE
     Response::Response () = default;
 
     Response::~Response () = default;
-
   }
 }
 

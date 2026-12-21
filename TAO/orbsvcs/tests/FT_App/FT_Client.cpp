@@ -70,7 +70,7 @@ private:
 };
 
 FTClientMain::FTClientMain ()
-  : inFile_(nullptr)
+  : inFile_ (nullptr)
   , commandIn_(stdin)
   , verbose_(NORMAL)
   , replica_pos_(0)

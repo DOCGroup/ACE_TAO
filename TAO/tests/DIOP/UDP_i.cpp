@@ -1,7 +1,7 @@
 #include "UDP_i.h"
 
-UDP_i::UDP_i (CORBA::ORB_ptr o) :
-  orb_(CORBA::ORB::_duplicate (o))
+UDP_i::UDP_i (CORBA::ORB_ptr o)
+  : orb_ (CORBA::ORB::_duplicate (o))
 {
 }
 
@@ -38,7 +38,6 @@ UDP_i::invoke (char const *client_name, UDP_ptr udpHandler, CORBA::Long request_
                               UDP::_nil (),
                               request_id);
         }
-
     }
   catch (CORBA::Exception const &)
     {

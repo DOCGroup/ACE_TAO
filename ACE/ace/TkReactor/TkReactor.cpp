@@ -217,7 +217,8 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
     {
       ACE_SET_BITS (condition, TK_READABLE);
     }
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
+    {
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
     }
@@ -238,7 +239,8 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
     {
       ACE_SET_BITS (condition, TK_READABLE);
     }
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)){
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
+    {
       ACE_SET_BITS (condition, TK_READABLE); // connected, you may write
       ACE_SET_BITS (condition, TK_WRITABLE);  // connected, you have data/err
     }

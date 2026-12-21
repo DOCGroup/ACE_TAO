@@ -338,7 +338,6 @@ TAO_AnyTypeCode_Export CORBA::Boolean operator>>= (CORBA::Any const &,
 TAO_AnyTypeCode_Export CORBA::Boolean operator>>= (CORBA::Any const &,
                                        std::wstring &);
 #endif
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

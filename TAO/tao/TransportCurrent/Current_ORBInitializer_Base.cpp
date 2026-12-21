@@ -50,9 +50,7 @@ namespace TAO
       PortableInterceptor::ORBInitInfo_ptr)
     {
     }
-
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -210,7 +210,6 @@ static void run_server (ACE_HANDLE handle)
 #else
   (*unmarshalledOctetServer) (reinterpret_cast<void *> (args));
 #endif /* ACE_HAS_THREADS */
-
 }
 
 #endif
@@ -351,9 +350,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
         // Run the server.
         run_server (new_stream.get_handle ());
       }
-
     }
-
   }
   return 0;
 #endif /* ACE_HAS_SCTP */

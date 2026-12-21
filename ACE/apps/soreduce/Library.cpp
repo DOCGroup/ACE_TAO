@@ -230,7 +230,6 @@ comparator (dirent const **d1, dirent const **d2)
 {
   return std::strcmp ((*d1)->d_name, (*d2)->d_name);
 }
-
 } /* extern "C" */
 
 void
@@ -309,7 +308,7 @@ Library::write_export_list (int show_ref_counts)
 
   if (show_ref_counts) {
     ACE_DEBUG ((LM_DEBUG, "Making directory %s\n",rcpath.c_str()));
-    if (ACE_OS::mkdir (ACE_TEXT_CHAR_TO_TCHAR (rcpath.c_str())) == -1 &&
+    if (ACE_OS::mkdir (ACE_TEXT_CHAR_TO_TCHAR (rcpath.c_str ())) == -1 &&
         errno != EEXIST)
     {
       ACE_ERROR ((LM_ERROR, "%p\n", "mkdir"));
@@ -324,7 +323,7 @@ Library::write_export_list (int show_ref_counts)
   for (int i = 0; i < num_modules_ ; i++)
     if (modules_[i]->extref()) {
       if (show_ref_counts) {
-        ACE_CString const fname = rcpath + "/" +  modules_[i]->name();
+        ACE_CString const fname = rcpath + "/" + modules_[i]->name ();
         ofstream countfile (fname.c_str ());
         countfile << "Exported symbols:" << endl;
         for (Signature const *sig = modules_[i]->exports ().first ();
@@ -335,11 +334,11 @@ Library::write_export_list (int show_ref_counts)
             countfile << sig->used_count () << " " << sig->name () << endl;
           }
         countfile << "\nImported symbols:" << endl;
-        for (Signature const *n_sig = modules_[i]->imports().first();
-             modules_[i]->imports().hasmore();
-             n_sig = modules_[i]->imports().next())
+        for (Signature const *n_sig = modules_[i]->imports ().first ();
+             modules_[i]->imports ().hasmore ();
+             n_sig = modules_[i]->imports ().next ())
           {
-            countfile << n_sig->name() << endl;
+            countfile << n_sig->name () << endl;
           }
       }
       mpcfile_->write_file (modules_[i]->name ().substring (0, modules_[i]->name ().length () - 2));

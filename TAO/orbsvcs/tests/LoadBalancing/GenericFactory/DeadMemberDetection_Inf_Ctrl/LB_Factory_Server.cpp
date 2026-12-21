@@ -112,7 +112,7 @@ LB_Factory_Server::parse_args (int& argc, ACE_TCHAR **& argv)
                            "usage:  %s "
                            "-n <server_id> -o <factory_ior_file> -l <pong_delay>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 
