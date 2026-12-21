@@ -37,6 +37,7 @@ public:
   ACE_Event_T (ACE_Event_T &&) = delete;
   ACE_Event_T &operator= (ACE_Event_T const &) = delete;
   ACE_Event_T &operator= (ACE_Event_T &&) = delete;
+
   /// Constructor that creates event.
   ACE_Event_T (int manual_reset = 0,
                int initial_state = 0,

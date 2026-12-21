@@ -18,6 +18,7 @@
 #include "ace/Codeset_Registry.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Service_Config.h"
+
 #include <memory>
 
 // These numbers are assigned by the OpenGroup, a database is
@@ -103,16 +104,16 @@ TAO_Codeset_Manager_i::set_tcs (TAO_Profile &theProfile,
           if(TAO_debug_level > 2)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::set_tcs, ")
-                          ACE_TEXT ("transport already set\n")));
+                        ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::set_tcs, ")
+                        ACE_TEXT ("transport already set\n")));
             }
           return;
         }
       if (TAO_debug_level > 2)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::set_tcs, ")
-                      ACE_TEXT ("No codeset component in profile\n")));
+                    ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::set_tcs, ")
+                    ACE_TEXT ("No codeset component in profile\n")));
         }
 
        // These are the "fallback" codeset ids for use if no context is
@@ -137,9 +138,9 @@ TAO_Codeset_Manager_i::set_tcs (TAO_Profile &theProfile,
        if (TAO_debug_level > 2)
          {
            TAOLIB_DEBUG ((LM_DEBUG,
-                       ACE_TEXT("TAO (%P|%t) - Codeset_Manager_i::set_tcs, ")
-                       ACE_TEXT("setting char translator (%08x)\n"),
-                       tcs));
+                     ACE_TEXT("TAO (%P|%t) - Codeset_Manager_i::set_tcs, ")
+                     ACE_TEXT("setting char translator (%08x)\n"),
+                     tcs));
          }
        trans.char_translator(this->get_char_trans (tcs));
 
@@ -149,9 +150,9 @@ TAO_Codeset_Manager_i::set_tcs (TAO_Profile &theProfile,
        if (TAO_debug_level > 2)
          {
            TAOLIB_DEBUG ((LM_DEBUG,
-                       ACE_TEXT("TAO (%P|%t) - Codeset_Manager_i::set_tcs, ")
-                       ACE_TEXT("setting wchar translator (%08x)\n"),
-                       tcs));
+                     ACE_TEXT("TAO (%P|%t) - Codeset_Manager_i::set_tcs, ")
+                     ACE_TEXT("setting wchar translator (%08x)\n"),
+                     tcs));
          }
        trans.wchar_translator(this->get_wchar_trans (tcs));
      }
@@ -196,9 +197,9 @@ TAO_Codeset_Manager_i::process_service_context (TAO_ServerRequest &request)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("TAO (%P|%t) - ")
-                      ACE_TEXT("Codeset_Manager_i::process_service_context, ")
-                      ACE_TEXT("no codeset context in request, using defaults\n")));
+                    ACE_TEXT("TAO (%P|%t) - ")
+                    ACE_TEXT("Codeset_Manager_i::process_service_context, ")
+                    ACE_TEXT("no codeset context in request, using defaults\n")));
         }
       tcs_c = TAO_Codeset_Manager_i::default_char_codeset;
       tcs_w = TAO_Codeset_Manager_i::default_wchar_codeset;
@@ -358,19 +359,19 @@ TAO_Codeset_Manager_i::open(TAO_ORB_Core& core)
     {
       ACE_Service_Config::process_directive
         (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("UTF8_Latin1_Factory",
-                                        "TAO_Codeset",
-                                        TAO_VERSION,
-                                        "_make_TAO_UTF8_Latin1_Factory",
-                                        ""));
+                                      "TAO_Codeset",
+                                      TAO_VERSION,
+                                      "_make_TAO_UTF8_Latin1_Factory",
+                                      ""));
     }
   else
     {
       if (TAO_debug_level > 2)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("TAO (%P|%t) - Codeset_Manager_i::open skipping ")
-                      ACE_TEXT("redundant load of UTF8_Latin1_Factory\n")
-                      ));
+                    ACE_TEXT("TAO (%P|%t) - Codeset_Manager_i::open skipping ")
+                    ACE_TEXT("redundant load of UTF8_Latin1_Factory\n")
+                    ));
         }
     }
 
@@ -380,19 +381,19 @@ TAO_Codeset_Manager_i::open(TAO_ORB_Core& core)
     {
       ACE_Service_Config::process_directive
         (ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE ("UTF16_BOM_Factory",
-                                        "TAO_Codeset",
-                                        TAO_VERSION,
-                                        "_make_TAO_UTF16_BOM_Factory",
-                                        ""));
+                                      "TAO_Codeset",
+                                      TAO_VERSION,
+                                      "_make_TAO_UTF16_BOM_Factory",
+                                      ""));
     }
   else
     {
       if (TAO_debug_level > 2)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("TAO (%P|%t) - Codeset_Manager_i::open skipping ")
-                      ACE_TEXT("redundant load of UTF16_BOM_Factory\n")
-                      ));
+                    ACE_TEXT("TAO (%P|%t) - Codeset_Manager_i::open skipping ")
+                    ACE_TEXT("redundant load of UTF16_BOM_Factory\n")
+                    ));
         }
     }
 #endif
@@ -415,9 +416,9 @@ TAO_Codeset_Manager_i::open(TAO_ORB_Core& core)
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
-                      ACE_TEXT ("configure_codeset_factories, failed to init ")
-                      ACE_TEXT ("char codeset factories\n")));
+                    ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
+                    ACE_TEXT ("configure_codeset_factories, failed to init ")
+                    ACE_TEXT ("char codeset factories\n")));
         }
     }
 
@@ -427,9 +428,9 @@ TAO_Codeset_Manager_i::open(TAO_ORB_Core& core)
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
-                      ACE_TEXT ("configure_codeset_factories, failed to init ")
-                      ACE_TEXT ("wchar codeset factories\n")));
+                    ACE_TEXT ("TAO (%P|%t) - Codeset_Manager_i::")
+                    ACE_TEXT ("configure_codeset_factories, failed to init ")
+                    ACE_TEXT ("wchar codeset factories\n")));
         }
     }
 }

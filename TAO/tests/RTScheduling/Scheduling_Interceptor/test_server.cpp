@@ -3,6 +3,7 @@
 #include "testS.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+
 #include <memory>
 
 ACE_TCHAR const * filename = ACE_TEXT("test.ior");
@@ -143,7 +144,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Print ior to the file.
       if (filename != nullptr)
         {
-          FILE* const output_file = ACE_OS::fopen (filename, "w");
+          FILE * const output_file = ACE_OS::fopen (filename, "w");
           if (output_file == nullptr)
             {
               ACE_ERROR_RETURN ((LM_ERROR,

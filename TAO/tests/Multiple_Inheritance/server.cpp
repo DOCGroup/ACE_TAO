@@ -1,5 +1,6 @@
 #include "ace/Get_Opt.h"
 #include <memory>
+
 #include "Multiple_Inheritance_i.h"
 #include "tao/Utils/ORB_Manager.h"
 #include "ace/OS_NS_stdio.h"

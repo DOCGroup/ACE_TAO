@@ -27,6 +27,7 @@ class Client_Request_Interceptor
 {
 public:
   Client_Request_Interceptor () = default;
+
   Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
   Client_Request_Interceptor (Client_Request_Interceptor &&) = delete;
   Client_Request_Interceptor &operator= (Client_Request_Interceptor const &) = delete;

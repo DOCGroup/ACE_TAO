@@ -1,6 +1,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Task.h"
 #include "ace/Log_Msg.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_PTHREADS) && !defined (ACE_LACKS_PTHREAD_CANCEL)

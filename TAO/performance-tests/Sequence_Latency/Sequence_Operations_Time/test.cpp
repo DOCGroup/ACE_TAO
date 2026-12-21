@@ -1,5 +1,6 @@
 // Test of raw copy performance when using different sequence allocations
 #include "sequenceC.h"
+
 #include "ace/Time_Value.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/OS_NS_strings.h"
@@ -40,7 +41,7 @@ void stringseq_time_test (CORBA::ULong num_loops, bool use_long_str)
       ACE_DEBUG ((LM_INFO,
                  ACE_TEXT("1, 0, 0, %u, %s, %Q\n"),
                  num_loops,
-                 use_long_str ? ACE_TEXT("long"): ACE_TEXT("short"),
+                 use_long_str ? ACE_TEXT("long") : ACE_TEXT("short"),
                  time ));
     }
   else
@@ -48,7 +49,7 @@ void stringseq_time_test (CORBA::ULong num_loops, bool use_long_str)
       ACE_DEBUG ((LM_INFO,
                  ACE_TEXT("String sequence (%u, %s) = %Q ns\n"),
                  num_loops,
-                 use_long_str ? ACE_TEXT("long"): ACE_TEXT("short"),
+                 use_long_str ? ACE_TEXT("long") : ACE_TEXT("short"),
                  time ));
     }
 }
@@ -92,7 +93,7 @@ void seqstrseq_time_test (CORBA::ULong num_seq_loops,
                  ACE_TEXT("2, 0, %u, %u, %s, %Q\n"),
                  num_string_loops,
                  num_seq_loops,
-                 use_long_str ? ACE_TEXT("long"): ACE_TEXT("short"),
+                 use_long_str ? ACE_TEXT("long") : ACE_TEXT("short"),
                  time ));
     }
   else
@@ -101,7 +102,7 @@ void seqstrseq_time_test (CORBA::ULong num_seq_loops,
                  ACE_TEXT("Sequence of string seq (%u, %u, %s) = %Q ns\n"),
                  num_string_loops,
                  num_seq_loops,
-                 use_long_str ? ACE_TEXT("long"): ACE_TEXT("short"),
+                 use_long_str ? ACE_TEXT("long") : ACE_TEXT("short"),
                  time ));
     }
 }
@@ -114,7 +115,6 @@ void big_time_test (CORBA::ULong num_list_loops,
 {
   ACE_High_Res_Timer timer;
   ACE_hrtime_t time {};
-
   Seq_Structs big_list;
   big_list.seq.length(0);
 
@@ -167,7 +167,7 @@ void big_time_test (CORBA::ULong num_list_loops,
                   num_list_loops,
                   num_string_loops,
                   num_seq_loops,
-                  use_long_str ? ACE_TEXT("long"): ACE_TEXT("short"),
+                  use_long_str ? ACE_TEXT("long") : ACE_TEXT("short"),
                   time));
     }
   else
@@ -177,8 +177,8 @@ void big_time_test (CORBA::ULong num_list_loops,
                  num_list_loops,
                  num_string_loops,
                  num_seq_loops,
-                 use_long_str ? ACE_TEXT("long"): ACE_TEXT("short"),
-                 time ));
+                 use_long_str ? ACE_TEXT("long") : ACE_TEXT("short"),
+                 time));
     }
 }
 

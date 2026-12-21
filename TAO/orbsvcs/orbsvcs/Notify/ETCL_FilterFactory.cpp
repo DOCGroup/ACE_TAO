@@ -219,16 +219,16 @@ TAO_Notify_ETCL_FilterFactory::load_child (ACE_CString const &type, CORBA::Long 
   TAO_Notify::Topology_Object* result = this;
   if (type == "filter")
   {
-    char const* value {};
+    char const *value {};
     if (attrs.find ("FilterId", value))
     {
       TAO_Notify_Object::ID const id = ACE_OS::atoi (value);
       if (DEBUG_LEVEL)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P|%t) reload filter %d\n"),
-                      static_cast<int> (id)
-                      ));
+                          ACE_TEXT ("(%P|%t) reload filter %d\n"),
+                          static_cast<int> (id)
+                          ));
         }
 
       filter_ids_.set_last_used (id);

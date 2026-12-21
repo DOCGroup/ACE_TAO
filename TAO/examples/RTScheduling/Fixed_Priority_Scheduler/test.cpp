@@ -8,6 +8,7 @@
 
 #include "ace/Event_Handler.h"
 #include "ace/Sig_Handler.h"
+
 #include <memory>
 
 class TestShutdown : public ACE_Event_Handler
@@ -164,7 +165,6 @@ DT_Test::run (int argc, ACE_TCHAR* argv [])
     {
       return;
     }
-
 
   //TASK_STATS::instance ()->init (this->dt_creator_->dt_count () * 100);
 

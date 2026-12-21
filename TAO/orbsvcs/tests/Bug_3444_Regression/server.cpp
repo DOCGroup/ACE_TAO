@@ -50,7 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Server_impl *server_obj {};
       ACE_NEW_RETURN (server_obj,
-                      Server_impl(orb.in()),
+                      Server_impl (orb.in ()),
                       -1);
       PortableServer::ServantBase_var const owner (server_obj);
 

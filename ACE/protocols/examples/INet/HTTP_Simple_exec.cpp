@@ -108,25 +108,26 @@ class My_HTTP_RequestHandler
   public:
     My_HTTP_RequestHandler () : in_length_ (0), read_length_ (0) {}
     ~My_HTTP_RequestHandler () override = default;
+
     My_HTTP_RequestHandler (My_HTTP_RequestHandler const &) = delete;
     My_HTTP_RequestHandler (My_HTTP_RequestHandler &&) = delete;
     My_HTTP_RequestHandler &operator= (My_HTTP_RequestHandler const &) = delete;
     My_HTTP_RequestHandler &operator= (My_HTTP_RequestHandler &&) = delete;
 
   protected:
-    void handle_request_error (ACE::HTTP::URL const& url) override
+    void handle_request_error (ACE::HTTP::URL const &url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle request for " << url.to_string ().c_str () << std::endl;
       }
 
-    void handle_connection_error (ACE::HTTP::URL const& url) override
+    void handle_connection_error (ACE::HTTP::URL const &url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    void after_read (char_type const* /*buffer*/, int length_read) override
+    void after_read (char_type const * /*buffer*/, int length_read) override
       {
         if (this->read_length_ == 0)
           {
@@ -161,7 +162,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   std::unique_ptr<std::ofstream> fout;
-  std::ostream* sout = &std::cout;
+  std::ostream *sout = &std::cout;
 
   if (!parse_args (argc, argv))
     {
@@ -193,7 +194,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           std::cerr << "ERROR: failed to load trusted CA from [" << ca_location << "]." << std::endl;
           return 1;
         }
-      INET_DEBUG (6, (LM_INFO, DLINFO ACE_TEXT ("loaded [%d] trusted CA\n"), ACE::HTTPS::Context::instance ().has_trusted_ca ()));
+      INET_DEBUG (6, (LM_INFO, DLINFO ACE_TEXT ("loaded [%d] trusted CA\n"),
+                      ACE::HTTPS::Context::instance ().has_trusted_ca ()));
     }
   if (ignore_verify)
   {

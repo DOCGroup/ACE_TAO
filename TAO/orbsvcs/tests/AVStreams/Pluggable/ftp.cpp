@@ -1,4 +1,5 @@
 #include "ftp.h"
+
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
@@ -271,7 +272,7 @@ Client::init (int argc,
 
   if (bind_result == 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,"streamctrl::bind_devs failed\n"),-1);
+    ACE_ERROR_RETURN ((LM_ERROR, "streamctrl::bind_devs failed\n"), -1);
   }
 
   return 0;
@@ -374,7 +375,7 @@ Client::pace_data ()
             ACE_ERROR_RETURN ((LM_ERROR,
                                "send failed:%p","FTP_Client_Flow_Handler::send\n"),
                               -1);
-          ACE_DEBUG ((LM_DEBUG,"Client::pace_data buffer sent successfully\n"));
+          ACE_DEBUG ((LM_DEBUG, "Client::pace_data buffer sent successfully\n"));
 
           // Reset the mb.
           this->mb.reset ();
@@ -392,6 +393,7 @@ Client::pace_data ()
       ex._tao_print_exception ("Client::pace_data Failed");
       return -1;
     }
+
   return 0;
 }
 

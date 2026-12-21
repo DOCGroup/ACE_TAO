@@ -9,6 +9,7 @@
 #include "ace/Reactor.h"
 #include "ace/os_include/sys/os_socket.h"
 #include "ace/Svc_Handler.h"
+
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -59,9 +60,9 @@ TAO_Connection_Handler::set_socket_option (ACE_SOCK &sock,
     if (TAO_debug_level)
       {
         TAOLIB_DEBUG ((LM_ERROR,
-                    ACE_TEXT ("TAO (%P|%t) - Connection_Handler::")
-                    ACE_TEXT ("set_socket_option, setting SO_SNDBUF failed ")
-                    ACE_TEXT ("'%m'\n")));
+                       ACE_TEXT ("TAO (%P|%t) - Connection_Handler::")
+                       ACE_TEXT ("set_socket_option, setting SO_SNDBUF failed ")
+                       ACE_TEXT ("'%m'\n")));
       }
 
     if (errno != ENOTSUP)
@@ -78,13 +79,13 @@ TAO_Connection_Handler::set_socket_option (ACE_SOCK &sock,
                           (void *) std::addressof (rcv_size),
                           sizeof (int)) == -1)
   {
-      if (TAO_debug_level)
-        {
-          TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - Connection_Handler::")
-                      ACE_TEXT ("set_socket_option, setting SO_RCVBUF failed ")
-                      ACE_TEXT ("'%m'\n")));
-        }
+    if (TAO_debug_level)
+      {
+        TAOLIB_ERROR ((LM_ERROR,
+                       ACE_TEXT ("TAO (%P|%t) - Connection_Handler::")
+                       ACE_TEXT ("set_socket_option, setting SO_RCVBUF failed ")
+                       ACE_TEXT ("'%m'\n")));
+      }
 
     if (errno != ENOTSUP)
       {
@@ -114,7 +115,7 @@ TAO_Connection_Handler::svc_i ()
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - Connection_Handler::svc_i begin\n")));
+                     ACE_TEXT ("TAO (%P|%t) - Connection_Handler::svc_i begin\n")));
     }
 
   // Here we simply synthesize the "typical" event loop one might find
@@ -179,7 +180,7 @@ TAO_Connection_Handler::svc_i ()
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG  ((LM_DEBUG,
-                   "TAO (%P|%t) - Connection_Handler::svc_i - end\n"));
+                     "TAO (%P|%t) - Connection_Handler::svc_i - end\n"));
     }
 
   return result;
@@ -239,10 +240,10 @@ TAO_Connection_Handler::handle_input_eh (ACE_HANDLE h, ACE_Event_Handler *eh)
       if (TAO_debug_level > 6)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "TAO (%P|%t) - Connection_Handler[%B]::handle_input_eh, "
-                      "not going to handle_input on transport "
-                      "because upcalls temporarily suspended on this thread\n",
-                      this->transport()->id()));
+                         "TAO (%P|%t) - Connection_Handler[%B]::handle_input_eh, "
+                         "not going to handle_input on transport "
+                         "because upcalls temporarily suspended on this thread\n",
+                         this->transport ()->id ()));
         }
 
       // defer upcall at leader_follower
@@ -251,10 +252,10 @@ TAO_Connection_Handler::handle_input_eh (ACE_HANDLE h, ACE_Event_Handler *eh)
           if (TAO_debug_level > 5)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                        "TAO (%P|%t) - Connection_Handler[%B]::handle_input_eh, "
-                        "Error deferring upcall handler[%H]\n",
-                        this->transport ()->id (),
-                        eh->get_handle ()));
+                             "TAO (%P|%t) - Connection_Handler[%B]::handle_input_eh, "
+                             "Error deferring upcall handler[%H]\n",
+                             this->transport ()->id (),
+                             eh->get_handle ()));
             }
           return -1;
         }
@@ -342,7 +343,6 @@ TAO_Connection_Handler::close_connection_eh (ACE_Event_Handler *eh)
   this->is_closed_ = true;
 
   ACE_HANDLE const handle = eh->get_handle ();
-
   size_t const id = this->transport ()->id ();
   if (TAO_debug_level)
     {

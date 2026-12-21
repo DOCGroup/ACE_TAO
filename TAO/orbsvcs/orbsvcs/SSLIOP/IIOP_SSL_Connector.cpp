@@ -12,6 +12,7 @@
 #include "tao/Transport.h"
 #include "tao/Transport_Descriptor_Interface.h"
 #include "ace/Strategies_T.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -127,8 +128,8 @@ TAO::IIOP_SSL_Connector::make_connection (
   if (TAO_debug_level > 4)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) IIOP_SSL_Connector::connect ")
-                  ACE_TEXT ("making a new connection\n")));
+                ACE_TEXT ("(%P|%t) IIOP_SSL_Connector::connect ")
+                ACE_TEXT ("making a new connection\n")));
     }
 
   // Get the right synch options
@@ -144,7 +145,6 @@ TAO::IIOP_SSL_Connector::make_connection (
       synch_options.timeout (ACE_Time_Value::zero);
       max_wait_time = &tmp_zero;
     }
-
 
   IIOP_SSL_Connection_Handler *svc_handler {};
 
@@ -174,8 +174,8 @@ TAO::IIOP_SSL_Connector::make_connection (
               if (TAO_debug_level > 2)
                 {
                   ORBSVCS_ERROR ((LM_ERROR, "TAO (%P|%t) - IIOP_SSL_Connector::"
-                                        "make_connection, "
-                                        "wait for completion failed\n"));
+                                      "make_connection, "
+                                      "wait for completion failed\n"));
                 }
             }
         }
@@ -255,10 +255,10 @@ TAO::IIOP_SSL_Connector::make_connection (
       if (TAO_debug_level > 0)
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "TAO (%P|%t) - IIOP_SSL_Connector [%B]::make_connection, "
-                      "could not register the transport "
-                      "in the reactor.\n",
-                      transport->id ()));
+                    "TAO (%P|%t) - IIOP_SSL_Connector [%B]::make_connection, "
+                    "could not register the transport "
+                    "in the reactor.\n",
+                    transport->id ()));
         }
 
       return nullptr;

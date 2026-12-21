@@ -222,7 +222,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
         }
 
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CORBA Exception Raised");
     }

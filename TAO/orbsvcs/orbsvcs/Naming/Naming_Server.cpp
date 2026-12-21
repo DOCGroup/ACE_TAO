@@ -163,7 +163,7 @@ TAO_Naming_Server::init (CORBA::ORB_ptr orb,
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "\nWe'll become a NameService\n"));
+                      "\nWe'll become a NameService\n"));
     }
 
   // Become a Naming Service.
@@ -242,8 +242,8 @@ TAO_Naming_Server::parse_args (int argc,
         if (result == 0 || result == EOF)
           {
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               "Unable to process <-b> option"),
-                              -1);
+                                   "Unable to process <-b> option"),
+                                  -1);
           }
         this->base_address_ = (void *) address;
         break;
@@ -303,9 +303,9 @@ TAO_Naming_Server::parse_args (int argc,
   if (f_opt_used + u_opt_used + r_opt_used > 1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Only one persistence option can be passed")
-                         ACE_TEXT ("\n")),
-                        -1);
+                             ACE_TEXT ("Only one persistence option can be passed")
+                             ACE_TEXT ("\n")),
+                            -1);
     }
 
   return 0;
@@ -613,7 +613,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
               if (TAO_debug_level >0)
                 {
                   ORBSVCS_DEBUG ((LM_DEBUG,
-                              "TAO_Naming_Server: context_index initialization failed\n"));
+                                  "TAO_Naming_Server: context_index initialization failed\n"));
                 }
               return -1;
             }
@@ -731,7 +731,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
               if (TAO_debug_level > 0)
                 {
                   ORBSVCS_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("TAO_Naming_Server: cannot register Event handler\n")));
+                                  ACE_TEXT ("TAO_Naming_Server: cannot register Event handler\n")));
                 }
               return -1;
             }
@@ -739,7 +739,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO_Naming_Server: The multicast server setup is done.\n")));
+                              ACE_TEXT ("TAO_Naming_Server: The multicast server setup is done.\n")));
             }
         }
 #else

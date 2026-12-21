@@ -184,8 +184,6 @@ Receiver::init (int argc,
   {
     return result;
   }
-
-
   // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
                   TAO_MMDevice (std::addressof (this->reactive_strategy_)),
@@ -276,7 +274,6 @@ ACE_TMAIN (int argc,
       ex._tao_print_exception ("receiver::init");
       return -1;
     }
-
   RECEIVER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 
   return 0;

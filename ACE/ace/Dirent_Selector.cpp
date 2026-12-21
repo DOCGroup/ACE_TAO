@@ -6,6 +6,7 @@
 
 #include "ace/OS_NS_dirent.h"
 #include "ace/OS_NS_stdlib.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)

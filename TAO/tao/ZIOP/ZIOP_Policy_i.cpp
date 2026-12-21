@@ -3,6 +3,7 @@
 #include "tao/Stub.h"
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

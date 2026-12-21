@@ -1,6 +1,5 @@
 #include "Notify_StructuredPushSupplier.h"
 #include "goS.h"
-
 #include "Notify_Test_Client.h"
 
 #include "orbsvcs/CosNotifyChannelAdminS.h"
@@ -12,6 +11,7 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;
@@ -146,19 +146,15 @@ static void
 SendEvent (int id)
 {
   CosNotification::StructuredEvent event {};
-
   event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
   event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
   event.header.fixed_header.event_name = CORBA::string_dup ("test");
-
   event.header.variable_header.length (3);
   event.header.variable_header[0].name = CORBA::string_dup ("id");
   event.header.variable_header[0].value <<= static_cast<CORBA::Long> (id);
-  event.header.variable_header[1].name =
-    CORBA::string_dup (CosNotification::Priority);
+  event.header.variable_header[1].name = CORBA::string_dup (CosNotification::Priority);
   event.header.variable_header[1].value <<= static_cast<CORBA::Short> (id);
-  event.header.variable_header[2].name =
-    CORBA::string_dup (CosNotification::Timeout);
+  event.header.variable_header[2].name = CORBA::string_dup (CosNotification::Timeout);
   event.header.variable_header[2].value <<= static_cast<TimeBase::TimeT> (num_events - id);
 
   try
@@ -185,7 +181,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   supplier_1->connect (admin);
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   std::unique_ptr<sig_i> sig_impl;
   try

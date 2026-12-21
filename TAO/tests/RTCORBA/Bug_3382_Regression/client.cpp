@@ -7,6 +7,7 @@
 #include "tao/RTCORBA/Priority_Mapping_Manager.h"
 #include "ace/Get_Opt.h"
 #include "../check_supported_priorities.cpp"
+
 #include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");

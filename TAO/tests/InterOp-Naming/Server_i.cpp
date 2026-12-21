@@ -2,6 +2,7 @@
 #include "tao/debug.h"
 #include "tao/IORTable/IORTable.h"
 #include "ace/OS_NS_stdio.h"
+
 #include <memory>
 
 Server_i::Server_i ()
@@ -131,7 +132,6 @@ Server_i::init (int argc, ACE_TCHAR *argv[])
                            str.in ());
           ACE_OS::fclose (this->ior_output_file_);
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

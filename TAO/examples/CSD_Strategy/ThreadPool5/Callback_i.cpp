@@ -1,8 +1,5 @@
 #include "Callback_i.h"
 
-
-
-
 void
 Callback_i::test_method ()
 {

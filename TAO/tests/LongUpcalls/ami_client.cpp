@@ -1,6 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "Controller.h"
 #include "Manager_Handler.h"
+
 #include <memory>
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");

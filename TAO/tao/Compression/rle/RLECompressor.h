@@ -21,9 +21,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-    class TAO_RLECOMPRESSOR_Export RLECompressor : public ::TAO::BaseCompressor
-    {
-    public:
+  class TAO_RLECOMPRESSOR_Export RLECompressor : public ::TAO::BaseCompressor
+  {
+  public:
         RLECompressor () = delete;
         RLECompressor (RLECompressor const &) = delete;
         RLECompressor &operator= (RLECompressor const &) = delete;

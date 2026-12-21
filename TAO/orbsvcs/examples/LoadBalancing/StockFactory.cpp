@@ -1,4 +1,5 @@
 #include "StockFactory.h"
+
 #include <cstring>
 #include "ace/streams.h"
 

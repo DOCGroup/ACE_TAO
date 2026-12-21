@@ -49,7 +49,7 @@ Message::AddrList *MessageImpl::getAddresses ()
 
 void MessageImpl::addAddress(char const* s) {
   AddrList &al = addrs_ ();
-  CORBA::ULong const idx = al.length();
+  CORBA::ULong const idx = al.length ();
   al.length (idx + 1);
   al[idx] = s;
 }

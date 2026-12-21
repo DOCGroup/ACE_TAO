@@ -1,4 +1,5 @@
 #include "tao/AnyTypeCode/Empty_Param_TypeCode.h"
+
 #include <memory>
 
 #ifndef __ACE_INLINE__

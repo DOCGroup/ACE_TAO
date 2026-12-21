@@ -223,6 +223,7 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          FILE * ior_output_file);
+
   ~Persistent_Test_Begin () override = default;
 
   /// Execute the persistent test (part 1) code.
@@ -254,7 +255,7 @@ public:
   /// Constructor.  Takes in an orb pointer and the ior received from
   /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
-                       ACE_TCHAR const * ior);
+                       ACE_TCHAR const *ior);
   ~Persistent_Test_End () override = default;
 
   /// Execute the persistent test (part 2).

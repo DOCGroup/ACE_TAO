@@ -2,6 +2,7 @@
 
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_signal.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -23,9 +24,9 @@ ACE_Asynch_Pseudo_Task::start ()
   if (this->reactor_.initialized () == 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%N:%l:%p\n"),
-                         ACE_TEXT ("start reactor is not initialized")),
-                         -1);
+                            ACE_TEXT ("%N:%l:%p\n"),
+                            ACE_TEXT ("start reactor is not initialized")),
+                           -1);
     }
 
   return this->activate () == -1 ? -1 : 0;   // If started, return 0
@@ -65,8 +66,8 @@ ACE_Asynch_Pseudo_Task::svc ()
   if (ACE_OS::pthread_sigmask (SIG_BLOCK, &RT_signals, nullptr) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Error:(%P | %t):%p\n"),
-                  ACE_TEXT ("pthread_sigmask")));
+                     ACE_TEXT ("Error:(%P | %t):%p\n"),
+                     ACE_TEXT ("pthread_sigmask")));
     }
 #endif
 

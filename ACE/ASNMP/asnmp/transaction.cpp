@@ -30,7 +30,7 @@ transaction::transaction (Pdu const &pdu, UdpTarget const &target,
   UdpAddress udp;
   target.get_address (udp);
   // via string conversion "dotted-quad:port"
-  ACE_INET_Addr const tmp(udp);
+  ACE_INET_Addr const tmp (udp);
   addr_ = tmp;
   reset_receive_buffer(receive_iovec_);
 }
@@ -53,7 +53,7 @@ int transaction::run ()
 
   // 1. register io port for read access
   if (reactor->register_handler (session_.get_handle (), this,
-                                ACE_Event_Handler::READ_MASK) == -1)
+                                 ACE_Event_Handler::READ_MASK) == -1)
   {
     return SNMP_CLASS_INTERNAL_ERROR;
   }
@@ -64,7 +64,7 @@ int transaction::run ()
     if ((rc = this->send()) < 0)      // send pkt to agent
         return rc;
     else {
-      if (retry_counter++ > params_.get_retry())
+      if (retry_counter++ > params_.get_retry ())
       {
         return SNMP_CLASS_TIMEOUT;
       }
@@ -75,7 +75,7 @@ int transaction::run ()
       return 0;
     else {
       if (rc == 0) {
-         to.set(params_.get_timeout(), 0);
+         to.set (params_.get_timeout (), 0);
       }
       else
       {
@@ -93,21 +93,21 @@ int transaction::run (transaction_result *r)
     int rc;
 
     // 1. register io port for read access
-    ACE_Reactor * const reactor = ACE_Reactor::instance();
+    ACE_Reactor * const reactor = ACE_Reactor::instance ();
     if (reactor->register_handler (session_.get_handle (),
                                   this,
                                   READ_MASK) == -1)
     {
-        return SNMP_CLASS_INTERNAL_ERROR;
+      return SNMP_CLASS_INTERNAL_ERROR;
     }
 
     retry_counter_ = 0;
 
     // register a time handler and a socket with this
-    ACE_Time_Value const to (params_.get_timeout());
-    if (reactor->schedule_timer(this, nullptr, to, to) == -1)
+    ACE_Time_Value const to (params_.get_timeout ());
+    if (reactor->schedule_timer (this, nullptr, to, to) == -1)
     {
-        return SNMP_CLASS_INTERNAL_ERROR;
+      return SNMP_CLASS_INTERNAL_ERROR;
     }
 
     if ((rc = this->send()) < 0)      // send pkt to agent
@@ -121,7 +121,7 @@ int transaction::handle_input (ACE_HANDLE)
   // OS allocates iovec_.iov_base ptr and len
   delete [] static_cast<char *> (receive_iovec_.iov_base);
   reset_receive_buffer(receive_iovec_);
-  int const rc = session_.recv(&receive_iovec_, receive_addr_, 0);
+  int const rc = session_.recv (&receive_iovec_, receive_addr_, 0);
   if (rc == -1)
     {
       delete [] (char*) receive_iovec_.iov_base;
@@ -138,14 +138,14 @@ int transaction::handle_input (ACE_HANDLE)
 
 int transaction::handle_timeout (ACE_Time_Value const &, void const *)
 {
-    if (this->send() < 0)      // send pkt to agent
+    if (this->send () < 0) // send pkt to agent
       {
-        result_->result(this, 0);
+        result_->result (this, 0);
       }
     else
         if (retry_counter_++ > params_.get_retry())
         {
-            result_->result (this, SNMP_CLASS_TIMEOUT);
+          result_->result (this, SNMP_CLASS_TIMEOUT);
         }
 
     return 0;

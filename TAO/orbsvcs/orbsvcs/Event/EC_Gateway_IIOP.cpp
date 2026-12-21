@@ -8,6 +8,7 @@
 #include "orbsvcs/Event/ECG_ConsumerEC_Control.h"
 
 #include "ace/Dynamic_Service.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -86,9 +87,9 @@ TAO_EC_Gateway_IIOP::init_i (RtecEventChannelAdmin::EventChannel_ptr supplier_ec
   else
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "TAO_EC_Gateway_IIOP - init_i "
-                         "Supplier and consumer event channel reference "
-                         "should be nil.\n"), -1);
+                             "TAO_EC_Gateway_IIOP - init_i "
+                             "Supplier and consumer event channel reference "
+                             "should be nil.\n"), -1);
     }
 }
 

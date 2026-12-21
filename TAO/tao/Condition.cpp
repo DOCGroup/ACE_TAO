@@ -2,6 +2,7 @@
 #define TAO_CONDITION_CPP
 #include "tao/Condition.h"
 #include "tao/debug.h"
+
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -44,8 +45,8 @@ TAO_Condition<MUTEX>::~TAO_Condition ()
   if (this->remove () == -1)
     {
       TAOLIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("TAO_Condition::~TAO_Condition")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("TAO_Condition::~TAO_Condition")));
     }
 
   delete this->cond_;

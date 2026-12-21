@@ -1,6 +1,5 @@
 #include "UDP_i.h"
 
-
 // Set the ORB pointer.
 
 void
@@ -44,7 +43,7 @@ UDP_i::invoke (char const *client_name, CORBA::Long request_id)
               ACE_DEBUG ((LM_DEBUG,
                           "(%P) UDP_i::invoke: failure on %s expected id = %d, got %d\n",
                           client_name,
-                          last_request_id+1,
+                          last_request_id + 1,
                           request_id));
 
               wrong_messages_count_++;

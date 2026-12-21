@@ -26,6 +26,7 @@ public:
   Session (Session &&) = delete;
   Session &operator= (Session const &) = delete;
   Session &operator= (Session &&) = delete;
+
   ~Session () override = default;
 
   /// Run one of the experiment threads

@@ -3880,13 +3880,13 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
             {
               sparam.sched_priority =
                 (std::min) (ACE_THR_PRI_FIFO_MAX,
-                         (std::max) (ACE_THR_PRI_FIFO_MIN, priority));
+                            (std::max) (ACE_THR_PRI_FIFO_MIN, priority));
             }
           else if (ACE_BIT_ENABLED(flags, THR_SCHED_RR))
             {
               sparam.sched_priority =
                 (std::min) (ACE_THR_PRI_RR_MAX,
-                         (std::max) (ACE_THR_PRI_RR_MIN, priority));
+                            (std::max) (ACE_THR_PRI_RR_MIN, priority));
             }
           else // Default policy, whether set or not
             sparam.sched_priority =
@@ -5093,7 +5093,7 @@ add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
 {
   char indouble   = 0;
   size_t previous = 0;
-  size_t length   = std::strlen (string);
+  size_t length = std::strlen (string);
 
   if (length > 0)
     {

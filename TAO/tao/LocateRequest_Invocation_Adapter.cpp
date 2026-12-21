@@ -9,6 +9,7 @@
 #include "tao/Stub.h"
 #include "tao/SystemException.h"
 #include "ace/Service_Config.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -33,10 +34,10 @@ namespace TAO
     if (stub == nullptr)
       {
         throw ::CORBA::INTERNAL (
-                       CORBA::SystemException::_tao_minor_code (
-                         0,
-                           EINVAL),
-                          CORBA::COMPLETED_NO);
+                     CORBA::SystemException::_tao_minor_code (
+                       0,
+                         EINVAL),
+                        CORBA::COMPLETED_NO);
       }
 
     // The invocation has got to be within the context of the

@@ -58,9 +58,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
-      {
-        ACE_ERROR_RETURN ((LM_ERROR," (%P|%t) Nil RootPOA\n"), 1);
-      }
+    {
+      ACE_ERROR_RETURN ((LM_ERROR," (%P|%t) Nil RootPOA\n"), 1);
+    }
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       /* Create, register factories */
 
-      Supports_Test::Node_init * node_factory {};
+      Supports_Test::Node_init *node_factory {};
 
       ACE_NEW_RETURN (node_factory, node_init_impl, 1);
 
@@ -81,8 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       node_factory->_remove_ref ();
 
-
-      Supports_Test::vt_graph_init * vt_graph_factory {};
+      Supports_Test::vt_graph_init *vt_graph_factory {};
 
       ACE_NEW_RETURN (vt_graph_factory, vt_graph_init_impl, 1);
 
@@ -96,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       /* Check return values for register_value_factory */
 
-      Supports_Test::Node_init * node_factory2 {};
+      Supports_Test::Node_init *node_factory2 {};
 
       ACE_NEW_RETURN (node_factory2, node_init_impl, 1);
 
@@ -129,16 +128,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // vt_graph_var. Then register the instance with the POA to obtain an
           // object reference, stored as a graph_var. Increment the reference count
           // of the vt_graph_impl instance.
-          vt_graph_impl * the_vt_graph {};
+          vt_graph_impl *the_vt_graph {};
           ACE_NEW_RETURN (the_vt_graph, vt_graph_impl (3), 1);
           Supports_Test::vt_graph_var test_vt_graph = the_vt_graph;
 
           Supports_Test::graph_var test_graph =
             the_vt_graph->_this ();
           if (CORBA::is_nil (test_graph.in ()))
-          {
-            ACE_ERROR_RETURN ((LM_DEBUG, "Nil Supports_Test::graph obj ref\n"), 1);
-          }
+    {
+      ACE_ERROR_RETURN ((LM_DEBUG, "Nil Supports_Test::graph obj ref\n"), 1);
+    }
           the_vt_graph->DefaultValueRefCountBase::_add_ref ();
 
           // At this point, test_vt_graph and test_graph refer to the same object.

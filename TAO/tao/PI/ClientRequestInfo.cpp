@@ -20,6 +20,7 @@
 #include "tao/Exception_Data.h"
 
 #include "ace/CORBA_macros.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -388,9 +389,9 @@ TAO_ClientRequestInfo::request_id ()
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "(%P|%t) ClientRequestInfo::request_id() failed\n"
-                      "(%P|%t) since its request ID generator is not\n"
-                      "(%P|%t) supported on this platform.\n"));
+                    "(%P|%t) ClientRequestInfo::request_id() failed\n"
+                    "(%P|%t) since its request ID generator is not\n"
+                    "(%P|%t) supported on this platform.\n"));
         }
 
       throw ::CORBA::INTERNAL ();

@@ -26,23 +26,20 @@ public:
   Test_impl& operator= (Test_impl const&) = delete;
   Test_impl& operator= (Test_impl&&) = delete;
 
-  void op1 (
-        char const * id,
-        ::OBV_TruncatableTest::BaseValue * iv,
-        ::OBV_TruncatableTest::BaseValue_out ov,
-        char *& desc) override;
+  void op1 (char const *id,
+            ::OBV_TruncatableTest::BaseValue *iv,
+            ::OBV_TruncatableTest::BaseValue_out ov,
+            char *&desc) override;
 
-  void op2 (
-        ::OBV_TruncatableTest::TValue1 * iv,
-        char const * id,
-        ::OBV_TruncatableTest::TValue1_out ov,
-        char *&desc) override;
+  void op2 (::OBV_TruncatableTest::TValue1 *iv,
+            char const *id,
+            ::OBV_TruncatableTest::TValue1_out ov,
+            char *&desc) override;
 
-  void op3 (
-        char const *id,
-        ::OBV_TruncatableTest::TValue4 *iv,
-        ::OBV_TruncatableTest::TValue4_out ov,
-        char *&desc) override;
+  void op3 (char const *id,
+            ::OBV_TruncatableTest::TValue4 *iv,
+            ::OBV_TruncatableTest::TValue4_out ov,
+            char *&desc) override;
 
   ::OBV_TruncatableTest::BaseValue *op4 (
       char const *id,

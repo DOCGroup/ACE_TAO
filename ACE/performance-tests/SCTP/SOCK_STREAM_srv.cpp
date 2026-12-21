@@ -313,7 +313,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   handle_set.set_bit(acceptor_socket.get_handle());
 
   for (;;){
-    ACE_Time_Value const timeout(ACE_DEFAULT_TIMEOUT);
+    ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
     ACE_Handle_Set temp = handle_set;
 
     // wait for connect() call from client. In the original test there

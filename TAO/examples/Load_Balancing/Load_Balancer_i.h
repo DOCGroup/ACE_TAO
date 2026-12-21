@@ -30,6 +30,7 @@ class Object_Group_Factory_i :
 {
 public:
   Object_Group_Factory_i () = default;
+
   ~Object_Group_Factory_i () override = default;
   Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
@@ -129,7 +130,6 @@ private:
  * different policies.
  */
 class Object_Group_i : public virtual POA_Load_Balancer::Object_Group
-
 {
 public:
   Object_Group_i (char const * id,
@@ -227,7 +227,9 @@ class Random_Object_Group : public Object_Group_i
 public:
   Random_Object_Group (char const *id,
                        Object_Group_Factory_i *my_factory);
+
   ~Random_Object_Group () override = default;
+
   Random_Object_Group (Random_Object_Group const &) = delete;
   Random_Object_Group (Random_Object_Group &&) = delete;
   Random_Object_Group &operator= (Random_Object_Group const &) = delete;
@@ -257,7 +259,9 @@ class RR_Object_Group: public Object_Group_i
 public:
   RR_Object_Group (char const *id,
                    Object_Group_Factory_i *my_factory);
+
   ~RR_Object_Group () override = default;
+
   RR_Object_Group (RR_Object_Group const &) = delete;
   RR_Object_Group (RR_Object_Group &&) = delete;
   RR_Object_Group &operator= (RR_Object_Group const &) = delete;

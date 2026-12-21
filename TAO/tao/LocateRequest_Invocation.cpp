@@ -1,4 +1,5 @@
 #include "tao/LocateRequest_Invocation.h"
+
 #include <memory>
 #include "tao/Profile_Transport_Resolver.h"
 #include "tao/operation_details.h"

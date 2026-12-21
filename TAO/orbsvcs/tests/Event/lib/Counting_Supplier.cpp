@@ -1,6 +1,7 @@
 #include "Counting_Supplier.h"
 #include "orbsvcs/Event_Utilities.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 EC_Counting_Supplier::EC_Counting_Supplier ()

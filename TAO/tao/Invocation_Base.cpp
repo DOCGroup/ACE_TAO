@@ -6,6 +6,7 @@
 #include "tao/PortableInterceptor.h"  /* Must always be visible. */
 
 #include "ace/Dynamic_Service.h"
+
 #include <memory>
 
 #if TAO_HAS_INTERCEPTORS == 1

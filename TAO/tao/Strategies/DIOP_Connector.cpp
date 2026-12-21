@@ -16,6 +16,7 @@
 
 #include "tao/Strategies/DIOP_Profile.h"
 #include <cstring>
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -166,9 +167,9 @@ TAO_DIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - DIOP_Connector::connect, ")
-                  ACE_TEXT ("new connection on HANDLE %H\n"),
-                  svc_handler->peer ().get_handle ()));
+                ACE_TEXT ("TAO (%P|%t) - DIOP_Connector::connect, ")
+                ACE_TEXT ("new connection on HANDLE %H\n"),
+                svc_handler->peer ().get_handle ()));
     }
 
   TAO_DIOP_Transport *transport =
@@ -183,11 +184,11 @@ TAO_DIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
       if (TAO_debug_level > 3)
         {
           TAOLIB_DEBUG ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - DIOP_Connector::make_connection, ")
-                      ACE_TEXT ("connection to <%C:%u> failed (%p)\n"),
-                      diop_endpoint->host (),
-                      diop_endpoint->port (),
-                      ACE_TEXT ("errno")));
+                    ACE_TEXT ("TAO (%P|%t) - DIOP_Connector::make_connection, ")
+                    ACE_TEXT ("connection to <%C:%u> failed (%p)\n"),
+                    diop_endpoint->host (),
+                    diop_endpoint->port (),
+                    ACE_TEXT ("errno")));
         }
 
       return nullptr;

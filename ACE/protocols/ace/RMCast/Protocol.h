@@ -111,8 +111,7 @@ namespace ACE_RMCast
     };
 
   public:
-    virtual
-    ~Profile () = default;
+    virtual ~Profile () = default;
 
     Profile_ptr
     clone ()
@@ -744,7 +743,6 @@ namespace ACE_RMCast
 
       size_t const addr_size (ss.total_length ());
 
-
       is >> addr;
       is >> port;
 
@@ -929,7 +927,6 @@ namespace ACE_RMCast
       ss << port;
 
       size_t const block_size (ss.total_length ());
-
 
       // num_of_blocks = size / block_size
       //

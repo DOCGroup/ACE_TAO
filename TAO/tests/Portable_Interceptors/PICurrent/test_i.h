@@ -28,6 +28,7 @@ public:
   test_i (PortableInterceptor::Current_ptr current,
           PortableInterceptor::SlotId id,
           CORBA::ORB_ptr orb);
+
   ~test_i () override = default;
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;

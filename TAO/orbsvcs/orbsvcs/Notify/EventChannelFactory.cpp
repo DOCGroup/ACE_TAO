@@ -18,6 +18,7 @@
 #include "orbsvcs/Notify/FilterFactory.h"
 
 #include "ace/Dynamic_Service.h"
+
 #include <memory>
 
 #include "tao/debug.h"
@@ -67,7 +68,7 @@ TAO_Notify_EventChannelFactory::destroy ()
   properties->orb (CORBA::ORB::_nil ());
   properties->default_poa (PortableServer::POA::_nil ());
 
-  ec_container_.reset( nullptr );
+  ec_container_.reset (nullptr);
 }
 
 void

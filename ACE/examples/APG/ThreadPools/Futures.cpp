@@ -188,7 +188,7 @@ public:
           }
 
         // Choose a worker.
-        Worker * const worker = choose_worker ();
+        Worker *const worker = choose_worker ();
 
         // Ask the worker to do the job.
         worker->perform (request);
@@ -275,7 +275,7 @@ Manager::shut_down ()
                   thread_id (worker)));
 
       Exit *req {};
-      ACE_NEW_RETURN (req, Exit(), -1);
+      ACE_NEW_RETURN (req, Exit (), -1);
 
       // Send the hangup message
       worker->perform (req);

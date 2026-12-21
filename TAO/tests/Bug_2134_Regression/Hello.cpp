@@ -6,6 +6,7 @@
 #include "ace/SString.h"
 
 #include "HelloS.h"
+
 #include <memory>
 
 namespace Test

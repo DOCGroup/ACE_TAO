@@ -36,6 +36,7 @@
 #include "ace/Lock_Adapter_T.h"
 #include "ace/TSS_T.h"
 #include "ace/Service_Config.h"
+
 #include <atomic>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -1110,6 +1111,7 @@ protected:
    * @name Service Level Hooks
    */
   /// @{
+
   /// Fault Tolerant service hook.
   TAO_Fault_Tolerance_Service ft_service_;
 

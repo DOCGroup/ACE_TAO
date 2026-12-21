@@ -11,6 +11,7 @@ class ClientInterceptor
 {
 public:
   ClientInterceptor ();
+
   ~ClientInterceptor () override = default;
   ClientInterceptor (ClientInterceptor const &) = delete;
   ClientInterceptor (ClientInterceptor &&) = delete;

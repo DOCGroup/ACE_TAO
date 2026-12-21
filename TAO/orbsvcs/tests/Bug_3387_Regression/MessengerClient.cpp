@@ -33,7 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR * argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     if (parse_args (argc, argv) != 0)
     {
         return 1;
-    }
+      }
 
 
     CORBA::Object_var obj = orb->string_to_object(ACE_TEXT_ALWAYS_CHAR(ior_file));

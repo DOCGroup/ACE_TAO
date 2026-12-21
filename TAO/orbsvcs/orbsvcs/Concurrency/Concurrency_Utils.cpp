@@ -8,6 +8,7 @@
 #include "orbsvcs/CosConcurrencyControlC.h"
 #include "tao/debug.h"
 #include "orbsvcs/Concurrency/Concurrency_Utils.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

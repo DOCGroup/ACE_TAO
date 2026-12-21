@@ -15,12 +15,13 @@
 #include "tao/Resume_Handle.h"
 #include "tao/Thread_Lane_Resources.h"
 #include "tao/Protocols_Hooks.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_UIOP_Connection_Handler::TAO_UIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_UIOP_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_UIOP_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr)
 {
   // This constructor should *never* get called, it is just here to
@@ -128,9 +129,9 @@ TAO_UIOP_Connection_Handler::open (void*)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - UIOP_Connection_Handler::open, connection to server ")
-                  ACE_TEXT ("<%C> on %H\n"),
-                  addr.get_path_name (), this->peer ().get_handle ()));
+                ACE_TEXT ("TAO (%P|%t) - UIOP_Connection_Handler::open, connection to server ")
+                ACE_TEXT ("<%C> on %H\n"),
+                addr.get_path_name (), this->peer ().get_handle ()));
     }
 
   // Set that the transport is now connected, if fails we return -1

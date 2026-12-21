@@ -10,6 +10,7 @@
 #include "orbsvcs/Notify/Method_Request_Event.h"
 #include "orbsvcs/Notify/QoSProperties.h"
 #include "orbsvcs/Notify/Properties.h"
+
 #include <memory>
 
 #include "orbsvcs/Time_Utilities.h"

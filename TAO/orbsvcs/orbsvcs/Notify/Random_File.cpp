@@ -60,7 +60,7 @@ Random_File::open(ACE_TCHAR const* filename, size_t block_size)
       ACE_TEXT ("(%P|%t) Opening file %s\n")
       , filename
       ));
-    ACE_HANDLE const handle = ACE_OS::open(filename, O_CREAT | O_RDWR | O_BINARY, ACE_DEFAULT_FILE_PERMS);
+    ACE_HANDLE const handle = ACE_OS::open (filename, O_CREAT | O_RDWR | O_BINARY, ACE_DEFAULT_FILE_PERMS);
 
     if (handle == ACE_INVALID_HANDLE)
     {

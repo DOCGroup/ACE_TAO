@@ -32,6 +32,7 @@ class MT_Object_Server
 public:
   MT_Object_Server ();
   ~MT_Object_Server () = default;
+
   MT_Object_Server (MT_Object_Server const &) = delete;
   MT_Object_Server (MT_Object_Server &&) = delete;
   MT_Object_Server &operator= (MT_Object_Server const &) = delete;

@@ -76,7 +76,7 @@ void MessengerServer::schedule_shutdown_timer (int seconds)
   std::cout << "Scheduling shutdown timer" << std::endl;
   orb_->orb_core ()->reactor ()->schedule_timer (
     timer, // handler : ACE_Event_Handler *
-    nullptr,     // args : void *
+    nullptr, // args : void *
     tv     // relative timeout value : ACE_Time_Value &
     );
 }
@@ -144,7 +144,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize the ORB.
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Create a MessengerServer object.
     MessengerServer * server = new MessengerServer (orb.in());
@@ -158,10 +158,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     //Get reference to the RootPOA.
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var const poa = PortableServer::POA::_narrow( obj.in() );
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate the POAManager.
-    PortableServer::POAManager_var const mgr = poa->the_POAManager();
+    PortableServer::POAManager_var const mgr = poa->the_POAManager ();
     mgr->activate();
 
     // Create a servant.
@@ -170,8 +170,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
     PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (messenger_servant));
-    CORBA::Object_var const messenger_obj = poa->id_to_reference( oid.in() );
-    CORBA::String_var const str = orb->object_to_string( messenger_obj.in() );
+    CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
+    CORBA::String_var const str = orb->object_to_string (messenger_obj.in ());
     std::ofstream iorFile(ACE_TEXT_ALWAYS_CHAR (ior_output_file.c_str ()));
     iorFile << str.in() << std::endl;
     iorFile.close();

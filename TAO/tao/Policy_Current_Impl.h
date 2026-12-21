@@ -38,7 +38,6 @@ public:
 
   CORBA::PolicyList *get_policy_overrides (CORBA::PolicyTypeSeq const &ts);
   void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add);
-
 private:
   /// The implementation.
   TAO_Policy_Set manager_impl_;

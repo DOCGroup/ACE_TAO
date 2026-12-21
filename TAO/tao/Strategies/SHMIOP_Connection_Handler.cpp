@@ -17,12 +17,13 @@
 
 #include "ace/os_include/netinet/os_tcp.h"
 #include "ace/os_include/os_netdb.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_SHMIOP_Connection_Handler::TAO_SHMIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_SHMIOP_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_SHMIOP_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr)
 {
   // This constructor should *never* get called, it is just here to

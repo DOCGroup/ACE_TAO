@@ -17,6 +17,7 @@ public:
   Client (CORBA::ORB_ptr orb);
   ///Dtor..
   ~Client () = default;
+
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;
@@ -38,6 +39,7 @@ public:
   void add_callback (Control &);
 
   void parse_args (int argc, ACE_TCHAR *argv[]);
+
 private:
   /// The ORB
   CORBA::ORB_var orb_ {};

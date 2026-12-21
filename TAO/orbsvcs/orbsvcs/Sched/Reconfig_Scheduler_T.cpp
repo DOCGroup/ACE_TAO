@@ -106,7 +106,7 @@ TAO_Reconfig_Scheduler (int config_count,
                   dependency_count, dependency_infos,
                   stability_flags);
     }
-  catch (CORBA::SystemException const &)
+  catch (CORBA::SystemException const & )
     {
        ORBSVCS_ERROR ((LM_ERROR, "TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, "
                              "ACE_LOCK>::TAO_Reconfig_Scheduler "
@@ -127,7 +127,7 @@ TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
     {
       this->close ();
     }
-  catch (CORBA::SystemException const &)
+  catch (CORBA::SystemException const & )
     {
       ORBSVCS_ERROR ((LM_ERROR, "TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, "
                             "ACE_LOCK>::~TAO_Reconfig_Scheduler "
@@ -717,7 +717,7 @@ reset_seq (RtecScheduler::RT_Info_Set const & infos)
         }
 
       if (rt_info_ptr == nullptr)
-    {
+        {
           throw RtecScheduler::INTERNAL ();
         }
 
@@ -805,7 +805,7 @@ replace_seq (RtecScheduler::RT_Info_Set const & infos)
         }
 
       if (rt_info_ptr == nullptr)
-    {
+        {
           throw RtecScheduler::INTERNAL ();
         }
 
@@ -1103,7 +1103,7 @@ compute_scheduling (CORBA::Long minimum_priority,
   ORBSVCS_DEBUG ((LM_TRACE, "Schedule prepared.\n"));
   ORBSVCS_DEBUG ((LM_TRACE, "Dumping to stdout.\n"));
   ACE_Scheduler_Factory::dump_schedule (*(infos.ptr()), *(dependencies.ptr()), *(configs.ptr()),
-                                            *(anomalies.ptr()), nullptr);
+                                        *(anomalies.ptr()), nullptr);
   ORBSVCS_DEBUG ((LM_TRACE, "Dump done.\n"));
 #endif // SCHEDULER_DUMP
 

@@ -13,6 +13,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 static ACE_TCHAR const *ior_file = ACE_TEXT ("supplier.ior");
@@ -150,7 +151,6 @@ static void create_supplier (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                     CORBA::NO_MEMORY ());
 
   supplier->init (poa);
-
   supplier->connect (admin);
 }
 

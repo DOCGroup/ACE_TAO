@@ -5,6 +5,7 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Log_Msg.h"
 #include "ace/Time_Value.h"
+
 #include <memory>
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
@@ -66,7 +67,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                           ACE_TEXT ("waiting for connection\n")));
             }
           else
-            if (ACE_OS::last_error() == ETIMEDOUT)
+            if (ACE_OS::last_error () == ETIMEDOUT)
               {
                 ACE_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("(%P|%t) Timeout while ")

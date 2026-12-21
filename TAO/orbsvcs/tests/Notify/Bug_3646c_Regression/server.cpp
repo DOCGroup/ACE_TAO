@@ -147,7 +147,7 @@ void loadunloadcycle()
   ACE_DEBUG((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading NotifyService ...\n")));
   result = ACE_Service_Config::process_directive(scpc_unloadNotifyService);
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading NotifyService done. Result: <%d>\n"),
              result));
 
@@ -155,11 +155,11 @@ void loadunloadcycle()
              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB ...\n")));
   result = ACE_Service_Config::process_directive(scpc_unloadOrb);
   ACE_DEBUG ((LM_DEBUG,
-             ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB done. Result: <%d>\n"),
-             result));
+              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB done. Result: <%d>\n"),
+              result));
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) main - entered\n")));
 

@@ -1,5 +1,6 @@
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/CosEvent/CEC_MT_Dispatching.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -41,7 +42,7 @@ TAO_CEC_MT_Dispatching::activate ()
           if (this->task_.activate (THR_BOUND, this->nthreads_) == -1)
             {
               ORBSVCS_ERROR ((LM_ERROR,
-                          "EC (%P|%t) cannot activate dispatching queue"));
+                              "EC (%P|%t) cannot activate dispatching queue"));
             }
         }
     }

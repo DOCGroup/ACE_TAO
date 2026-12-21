@@ -21,6 +21,7 @@
 
 #include "ace/Unbounded_Queue.h"
 #include "ace/Thread_Mutex.h"
+
 #include <atomic>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -95,6 +96,7 @@ namespace CORBA
 
     /// @name Reference counting
     /// @{
+
     ULong _incr_refcount ();
     ULong _decr_refcount ();
     /// @}

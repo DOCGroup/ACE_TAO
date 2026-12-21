@@ -35,6 +35,7 @@ public:
   ACE_Locked_Data_Block (ACE_Locked_Data_Block &&) = delete;
   ACE_Locked_Data_Block &operator= (ACE_Locked_Data_Block const &) = delete;
   ACE_Locked_Data_Block &operator= (ACE_Locked_Data_Block &&) = delete;
+
   /// Default "do-nothing" constructor.
   ACE_Locked_Data_Block ();
 

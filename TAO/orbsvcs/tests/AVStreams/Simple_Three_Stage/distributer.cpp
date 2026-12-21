@@ -1,6 +1,7 @@
 #include "distributer.h"
 #include "ace/Get_Opt.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
+
 #include <memory>
 
 // An Unmanaged_Singleton is used to avoid static object destruction
@@ -243,7 +244,7 @@ Distributer::init (int /*argc*/,
                                            this->protocol_.c_str (),
                                            0);
 
-  TAO_StreamCtrl* sender_streamctrl {};
+  TAO_StreamCtrl *sender_streamctrl {};
   // Video stream controller for the stream between sender and distributer
 
   ACE_NEW_RETURN (sender_streamctrl,

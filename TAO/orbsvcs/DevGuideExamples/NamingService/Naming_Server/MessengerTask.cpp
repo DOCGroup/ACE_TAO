@@ -1,6 +1,7 @@
 #include "MessengerTask.h"
 #include "Messenger_i.h"
 #include "orbsvcs/CosNamingC.h"
+
 #include <iostream>
 
 MessengerTask::MessengerTask()
@@ -19,10 +20,11 @@ void MessengerTask::end()
 
 int MessengerTask::svc ()
 {
-  try {
-    // Get reference to Root POA
-    CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
+  try
+    {
+      // Get reference to Root POA
+      CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate POA Manager
     PortableServer::POAManager_var mgr = poa->the_POAManager();
@@ -53,10 +55,10 @@ int MessengerTask::svc ()
       name[1].id = CORBA::string_dup ("Messenger");
 
       // Create an object
-    PortableServer::Servant_var<Messenger_i> const servant = new Messenger_i;
-    PortableServer::ObjectId_var const oid = poa->activate_object(servant.in());
-    obj = poa->id_to_reference (oid.in ());
-    root->rebind (name, obj.in ());
+      PortableServer::Servant_var<Messenger_i> const servant = new Messenger_i;
+      PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
+      obj = poa->id_to_reference (oid.in ());
+      root->rebind (name, obj.in ());
 
       std::cout << "Messenger object bound in Naming Service" << std::endl;
 

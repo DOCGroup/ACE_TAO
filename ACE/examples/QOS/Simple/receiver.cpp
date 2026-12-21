@@ -14,6 +14,7 @@
 #include "Fill_ACE_QoS.h"
 #include "QoS_Signal_Handler.h"
 #include "Receiver_QoS_Event_Handler.h"
+
 #include <memory>
 
 // To open QOS sockets administrative access is required on the
@@ -295,7 +296,6 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                              "Error in registering the Decorator with the Reactor\n"),
                             -1);
         }
-
 
       // Start the event loop.
       ACE_DEBUG ((LM_DEBUG,

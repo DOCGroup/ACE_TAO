@@ -1,4 +1,5 @@
 #include "TimeStamp.h"
+
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/OS_NS_strings.h"
@@ -170,7 +171,6 @@ TimeStamp_Protocol_Object::destroy ()
   this->callback_->handle_destroy ();
   return 0;
 }
-
 
 TimeStamp_Protocol_Factory::TimeStamp_Protocol_Factory () = default;
 

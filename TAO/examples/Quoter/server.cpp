@@ -93,7 +93,7 @@ Quoter_Server::init (int argc,
 
       ACE_NEW_RETURN (quoter_Factory_i_ptr_,
                       Quoter_Factory_i(this->num_of_objs_,
-                                       root_poa.in()),
+                                       root_poa.in ()),
                       0);
 
       exception_message = "While initing the quoter factory";

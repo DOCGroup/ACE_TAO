@@ -178,15 +178,15 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
       DLL_ORB *orb =
         ACE_Dynamic_Service<DLL_ORB>::instance (this->orb_.c_str ());
 
-      if (orb == nullptr)
-        {
+  if (orb == nullptr)
+    {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("can't find %C in the Service Repository\n"),
                              this->orb_.c_str ()),
                             -1);
-        }
+    }
 
-      Time_Date_i * servant {};
+      Time_Date_i *servant {};
       ACE_NEW_THROW_EX (servant,
                         Time_Date_i,
                         CORBA::NO_MEMORY ());

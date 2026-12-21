@@ -6,6 +6,7 @@
 
 #include "test_config.h"
 #include "ace/Notification_Queue.h"
+
 #include <memory>
 
 #define TEST_LIST \

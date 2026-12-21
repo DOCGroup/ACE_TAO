@@ -84,7 +84,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
     }
 
   // Create the servant object.
-  Foo_i* const servant = new Foo_i(this->num_clients_);
+  Foo_i *const servant = new Foo_i (this->num_clients_);
 
   // local smart pointer variable to deal with releasing the reference
   // to the servant object when the smart pointer object falls out of scope.
@@ -115,7 +115,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
     {
       ACE_ERROR ((LM_ERROR,
                  "(%P|%t) Cannot open output file for writing IOR: %s",
-                 this->ior_filename_.c_str()));
+                 this->ior_filename_.c_str ()));
       throw TestException ();
     }
 
@@ -179,7 +179,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
         case 'n':
           {
-            int const tmp = ACE_OS::atoi(get_opts.opt_arg());
+            int const tmp = ACE_OS::atoi (get_opts.opt_arg ());
             if (tmp < 1)
               {
                 this->usage_statement ();

@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
 #include "ub_any_seq.h"
 #include "tao/debug.h"
@@ -46,7 +47,7 @@ Test_AnySeq::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  CORBA::AnySeq const* tmp {};
+  CORBA::AnySeq const *tmp {};
   req->return_value () >>= tmp;
   this->ret_ = new CORBA::AnySeq (*tmp);
 

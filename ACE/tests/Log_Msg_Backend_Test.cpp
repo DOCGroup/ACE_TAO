@@ -13,6 +13,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Log_Msg_Backend.h"
 #include "ace/Log_Record.h"
+
 #include <memory>
 
 class Backend : public ACE_Log_Msg_Backend

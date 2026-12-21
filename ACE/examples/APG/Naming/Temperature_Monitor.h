@@ -9,13 +9,13 @@ class Temperature_Monitor
   {
   public:
     Temperature_Monitor( Temperature_Monitor_Options & opt,
-                         Naming_Context & naming_context );
+                         Naming_Context &naming_context);
     Temperature_Monitor (Temperature_Monitor const &) = delete;
     Temperature_Monitor &operator= (Temperature_Monitor const &) = delete;
     Temperature_Monitor (Temperature_Monitor &&) = delete;
     Temperature_Monitor &operator= (Temperature_Monitor &&) = delete;
 
-    void monitor ();
+  void monitor ();
 
   protected:
     void record_temperature (float temp);

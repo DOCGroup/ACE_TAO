@@ -12,11 +12,11 @@
 #include "tao/Codeset/Codeset.h"
 #endif /* TAO_EXPLICIT_NEGOTIATE_CODESETS */
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT("IOR");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("IOR");
 int verbose = 0;
 
 int
-parse_args (int argc, ACE_TCHAR* argv[])
+parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:v"));
   int c;
@@ -45,9 +45,9 @@ parse_args (int argc, ACE_TCHAR* argv[])
 }
 
 int
-ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Argv_Type_Converter const command_line(argc, argv);
+  ACE_Argv_Type_Converter const command_line (argc, argv);
 
 #if (!defined ACE_HAS_WCHAR) && (!defined ACE_HAS_XPG4_MULTIBYTE_CHAR)
   // the run_test script looks for the ior file. By touching it here, the
@@ -69,7 +69,7 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
   try
     {
         // Initialize orb
-        CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+        CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
         if (parse_args(argc, argv))
           {
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -114,12 +114,12 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
         orb->run( );
         orb->destroy( );
       }
-    catch (CORBA::Exception const& ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("uncaught exception");
         return 1;
       }
 
-    return 0;
+  return 0;
 #endif /* ACE_HAS_WCHAR */
 }

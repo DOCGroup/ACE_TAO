@@ -14,10 +14,10 @@
 
 #include "ace/os_include/netinet/os_tcp.h"
 #include "ace/os_include/os_netdb.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
 
 #ifdef TAO_LOG_CH_REF_COUNTS
 ACE_Event_Handler::Reference_Count
@@ -293,10 +293,10 @@ TAO_IIOP_Connection_Handler::open (void*)
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
-                  ACE_TEXT("The local addr is <%C:%d>\n"),
-                  local_addr.get_host_addr (),
-                  local_addr.get_port_number()));
+                     ACE_TEXT("TAO (%P|%t) - IIOP_Connection_Handler::open, ")
+                     ACE_TEXT("The local addr is <%C:%d>\n"),
+                     local_addr.get_host_addr (),
+                     local_addr.get_port_number()));
     }
 
   if (local_addr == remote_addr)

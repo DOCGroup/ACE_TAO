@@ -36,6 +36,7 @@ public:
   ACE_RW_Mutex (ACE_RW_Mutex &&) = delete;
   ACE_RW_Mutex &operator= (ACE_RW_Mutex const &) = delete;
   ACE_RW_Mutex &operator= (ACE_RW_Mutex &&) = delete;
+
   /// Initialize a readers/writer lock.
   ACE_RW_Mutex (int type = USYNC_THREAD,
                 ACE_TCHAR const *name = nullptr,

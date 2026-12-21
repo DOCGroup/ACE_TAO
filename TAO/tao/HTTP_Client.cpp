@@ -6,6 +6,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
 #include "tao/debug.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

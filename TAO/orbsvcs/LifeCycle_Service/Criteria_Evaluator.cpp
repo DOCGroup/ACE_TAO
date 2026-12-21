@@ -5,6 +5,7 @@
  */
 
 #include "Criteria_Evaluator.h"
+
 #include <cstring>
 #include "ace/OS_NS_string.h"
 
@@ -26,7 +27,7 @@ Criteria_Evaluator::getInitialization ()
 
   if (any_ptr == nullptr)
     {
-      throw LifeCycleService::Criteria_Evaluator::NotAvailable(
+      throw LifeCycleService::Criteria_Evaluator::NotAvailable (
         "No initialization member found.\n");
     }
 
@@ -44,7 +45,7 @@ Criteria_Evaluator::getFilter ()
 
   if (any_ptr == nullptr)
     {
-      throw LifeCycleService::Criteria_Evaluator::NotAvailable(
+      throw LifeCycleService::Criteria_Evaluator::NotAvailable (
         "No filter member found.\n");
     }
   *any_ptr >>= string;

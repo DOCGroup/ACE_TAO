@@ -17,6 +17,7 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_sys_stat.h"
+
 #include <memory>
 
 // For timer_queue_
@@ -1424,7 +1425,6 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::dispatch
       // Next dispatch the notification handlers (if there are any to
       // dispatch).  These are required to handle multi-threads that
       // are trying to update the <Reactor>.
-
       else if (this->dispatch_notification_handlers
                (dispatch_set,
                 active_handle_count,

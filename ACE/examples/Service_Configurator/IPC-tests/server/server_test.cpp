@@ -6,6 +6,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Adapter.h"
+
 #include <memory>
 
 static void

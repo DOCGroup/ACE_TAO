@@ -10,6 +10,7 @@
 #include "tao/ORB_Core.h"
 #include "orbsvcs/NotifyExtC.h"
 #include "tao/debug.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -502,7 +503,7 @@ TAO_CosNotify_Service::create_builder ()
 
 CosNotifyChannelAdmin::EventChannelFactory_ptr
 TAO_CosNotify_Service::create (PortableServer::POA_ptr poa,
-                               char const* factory_name)
+                               char const *factory_name)
 {
   return this->builder().build_event_channel_factory (poa, factory_name);
 }

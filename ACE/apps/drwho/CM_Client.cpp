@@ -7,6 +7,7 @@
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_arpa_inet.h"
+
 #include <memory>
 #include "ace/os_include/os_string.h"
 
@@ -97,11 +98,11 @@ CM_Client::receive (int timeout)
   for (char const *host_name;
        Multicast_Manager::get_next_non_responding_host (host_name);
        )
-    {
+                {
       ACE_DEBUG ((LM_DEBUG,
                   "%s did not respond\n",
                   host_name));
-    }
+                }
   return 1;
 }
 

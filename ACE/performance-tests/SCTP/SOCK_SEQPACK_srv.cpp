@@ -282,7 +282,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                 ACE_TEXT ("port %u on interfaces %C"),
                (optsMgr.test_transport_protocol == IPPROTO_SCTP) ? "IPPROTO_SCTP" : "IPPROTO_TCP",
                serverAddr.get_port_number(),
-               ACE_OS::inet_ntoa( addresses[0].sin_addr)  ));
+               ACE_OS::inet_ntoa (addresses[0].sin_addr)));
 
    unsigned int i;
    for(i=1; i <= serverAddr.get_num_secondary_addresses() ; ++i ) {
@@ -305,7 +305,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   handle_set.set_bit(acceptor_socket.get_handle());
 
   for (;;){
-    ACE_Time_Value const timeout(ACE_DEFAULT_TIMEOUT);
+    ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
     ACE_Handle_Set temp = handle_set;
 
     // wait for connect() call from client. In the original test there

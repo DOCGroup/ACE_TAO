@@ -3,6 +3,7 @@
 #include "Echo_Server_ORBInitializer.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/ORBInitializer_Registry.h"
+
 #include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");

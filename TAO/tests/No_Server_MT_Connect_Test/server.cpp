@@ -1,6 +1,7 @@
 #include "ace/Get_Opt.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
+
 #include <memory>
 
 const ACE_TCHAR *ior_output_file {};
@@ -85,13 +86,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       poa_manager->activate ();
-
       orb->run ();
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
 
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

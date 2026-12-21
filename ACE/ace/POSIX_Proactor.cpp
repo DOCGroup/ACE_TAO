@@ -14,6 +14,7 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -583,9 +584,9 @@ ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Pr
   if (this->pipe_.open () == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT("%N:%l:%p\n"),
-                  ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
-                  ACE_TEXT("Open of pipe failed")));
+                     ACE_TEXT("%N:%l:%p\n"),
+                     ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
+                     ACE_TEXT("Open of pipe failed")));
     }
 
   // Set write side in NONBLOCK mode
@@ -887,7 +888,7 @@ void ACE_POSIX_AIOCB_Proactor::check_max_aio_num ()
   if (max_os_aio_num > 0 &&
       aiocb_list_max_size_ > (unsigned long) max_os_aio_num)
   {
-     aiocb_list_max_size_ = max_os_aio_num;
+    aiocb_list_max_size_ = max_os_aio_num;
   }
 #endif
 
@@ -904,7 +905,7 @@ void ACE_POSIX_AIOCB_Proactor::check_max_aio_num ()
   if (aiocb_list_max_size_ <= 0
      || aiocb_list_max_size_ > ACE_AIO_MAX_SIZE)
   {
-     aiocb_list_max_size_ = ACE_AIO_MAX_SIZE;
+    aiocb_list_max_size_ = ACE_AIO_MAX_SIZE;
   }
 
   // check for max number files to open
@@ -1001,8 +1002,8 @@ ACE_POSIX_AIOCB_Proactor::putq_result (ACE_POSIX_Asynch_Result *result)
   if (ret_val == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "%N:%l:ACE_POSIX_AIOCB_Proactor::putq_result failed\n"),
-                        -1);
+                            "%N:%l:ACE_POSIX_AIOCB_Proactor::putq_result failed\n"),
+                           -1);
     }
 
   this->notify_completion (sig_num);
@@ -1013,7 +1014,6 @@ ACE_POSIX_AIOCB_Proactor::putq_result (ACE_POSIX_Asynch_Result *result)
 ACE_POSIX_Asynch_Result * ACE_POSIX_AIOCB_Proactor::getq_result ()
 {
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr));
-
 
   ACE_POSIX_Asynch_Result* result {};
 
@@ -1309,10 +1309,10 @@ ACE_POSIX_AIOCB_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
   if (i >= this->aiocb_list_max_size_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                "%N:%l:(%P | %t)::\n"
-                "ACE_POSIX_AIOCB_Proactor::allocate_aio_slot:"
-                "internal Proactor error 1\n"),
-                -1);
+                           "%N:%l:(%P | %t)::\n"
+                           "ACE_POSIX_AIOCB_Proactor::allocate_aio_slot:"
+                           "internal Proactor error 1\n"),
+                           -1);
     }
 
   //setup OS notification methods for this aio
@@ -1365,9 +1365,9 @@ ACE_POSIX_AIOCB_Proactor::start_aio_i (ACE_POSIX_Asynch_Result *result)
       else
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%N:%l:(%P | %t)::start_aio_i: aio_%s %p\n"),
-                      ptype,
-                      ACE_TEXT ("queueing failed")));
+                         ACE_TEXT ("%N:%l:(%P | %t)::start_aio_i: aio_%s %p\n"),
+                         ptype,
+                         ACE_TEXT ("queueing failed")));
         }
     }
 
@@ -1400,10 +1400,10 @@ ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
   if (i >= this->aiocb_list_max_size_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                   "%N:%l:(%P | %t)::\n"
-                   "start_deferred_aio:"
-                   "internal Proactor error 3\n"),
-                   -1);
+                           "%N:%l:(%P | %t)::\n"
+                           "start_deferred_aio:"
+                           "internal Proactor error 3\n"),
+                           -1);
     }
 
   ACE_POSIX_Asynch_Result *result = result_list_[i];
@@ -1547,7 +1547,7 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (size_t max_aio_operations)
   if (ACE_OS::sigaddset (&this->RT_completion_signals_, ACE_SIGRTMIN) == -1)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("ACE_POSIX_SIG_Proactor: %p\n"),
-                  ACE_TEXT ("sigaddset")));
+                     ACE_TEXT ("sigaddset")));
     }
   this->block_signals ();
   // Set up the signal action for SIGRTMIN.
@@ -1573,8 +1573,8 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (const sigset_t signal_set,
   if (sigemptyset (&this->RT_completion_signals_) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT("Error:(%P | %t):%p\n"),
-                  ACE_TEXT("sigemptyset failed")));
+                     ACE_TEXT("Error:(%P | %t):%p\n"),
+                     ACE_TEXT("sigemptyset failed")));
     }
 
   // For each signal number present in the <signal_set>, add it to
@@ -1588,9 +1588,9 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (const sigset_t signal_set,
       if (member == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT("%N:%l:(%P | %t)::%p\n"),
-                      ACE_TEXT("ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor:")
-                      ACE_TEXT("sigismember failed")));
+                         ACE_TEXT("%N:%l:(%P | %t)::%p\n"),
+                         ACE_TEXT("ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor:")
+                         ACE_TEXT("sigismember failed")));
         }
       else if (member == 1)
         {
@@ -1645,9 +1645,9 @@ ACE_POSIX_SIG_Proactor::notify_completion (int sig_num)
   if (pid == (pid_t) -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("Error:%N:%l(%P | %t):%p"),
-                         ACE_TEXT("<getpid> failed")),
-                        -1);
+                           ACE_TEXT("Error:%N:%l(%P | %t):%p"),
+                           ACE_TEXT("<getpid> failed")),
+                           -1);
     }
 
   // Set the signal information.
@@ -1667,9 +1667,9 @@ ACE_POSIX_SIG_Proactor::notify_completion (int sig_num)
   if (errno != EAGAIN)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("Error:%N:%l:(%P | %t):%p\n"),
-                         ACE_TEXT("<sigqueue> failed")),
-                        -1);
+                            ACE_TEXT("Error:%N:%l:(%P | %t):%p\n"),
+                            ACE_TEXT("<sigqueue> failed")),
+                            -1);
     }
   return -1;
 }
@@ -1698,20 +1698,20 @@ ACE_POSIX_SIG_Proactor::create_asynch_timer
           if (is_member == -1)
             {
               ACELIB_ERROR_RETURN ((LM_ERROR,
-                                 "%N:%l:(%P | %t)::%s\n",
-                                 "ACE_POSIX_SIG_Proactor::create_asynch_timer:"
-                                 "sigismember failed"),
-                                0);
+                                    "%N:%l:(%P | %t)::%s\n",
+                                    "ACE_POSIX_SIG_Proactor::create_asynch_timer:"
+                                    "sigismember failed"),
+                                   0);
             }
         }
 
       if (is_member == 0)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             "Error:%N:%l:(%P | %t)::%s\n",
-                             "ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor:"
-                             "Signal mask set empty"),
-                            0);
+                                "Error:%N:%l:(%P | %t)::%s\n",
+                                "ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor:"
+                                "Signal mask set empty"),
+                               0);
         }
       else
         // + 1 to nullify loop increment.
@@ -1794,10 +1794,10 @@ ACE_POSIX_SIG_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
   if (i >= this->aiocb_list_max_size_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                "%N:%l:(%P | %t)::\n"
-                "ACE_POSIX_SIG_Proactor::allocate_aio_slot "
-                "internal Proactor error 1\n"),
-                -1);
+                           "%N:%l:(%P | %t)::\n"
+                           "ACE_POSIX_SIG_Proactor::allocate_aio_slot "
+                           "internal Proactor error 1\n"),
+                           -1);
     }
 
   // setup OS notification methods for this aio

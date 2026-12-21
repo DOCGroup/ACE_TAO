@@ -48,7 +48,7 @@ first_request_flag (CORBA::Object_ptr obj)
 
   resolver.resolve (nullptr);
 
-  TAO_Transport * const transport = resolver.transport ();
+  TAO_Transport *const transport = resolver.transport ();
   if (transport == nullptr)
     {
       ACE_ERROR_RETURN ((LM_DEBUG,

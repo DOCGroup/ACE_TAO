@@ -100,7 +100,7 @@ int ReadHandler::handle_input(ACE_HANDLE) {
               }
             else
             {
-                response = 'K';
+              response = 'K';
             }
         }
 

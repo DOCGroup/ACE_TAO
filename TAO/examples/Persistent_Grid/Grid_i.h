@@ -71,7 +71,9 @@ public:
   Grid_i ();
 
   Grid_i (CORBA::Short, CORBA::Short, pool_t *);
+
   ~Grid_i () override = default;
+
   Grid_i (Grid_i const&) = delete;
   Grid_i (Grid_i&&) = delete;
   Grid_i& operator= (Grid_i const&) = delete;

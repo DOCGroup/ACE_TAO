@@ -2,6 +2,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/RTCORBA/Thread_Pool.h"
 #include "ace/Countdown_Time.h"
+
 #include <memory>
 
 test_i::test_i (CORBA::ORB_ptr orb,

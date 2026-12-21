@@ -61,19 +61,19 @@ TAO_AV_Endpoint_Reactive_Strategy <T_StreamEndpoint, T_VDev, T_MediaCtrl>::activ
       this->activate_stream_endpoint ();
       if (TAO_debug_level > 0)
         {
-          ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)TAO_AV_Endpoint_Reactive_Strategy::activated stream_endpoint\n"));
+          ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)TAO_AV_Endpoint_Reactive_Strategy::activated stream_endpoint\n"));
         }
 
       this->activate_vdev ();
       if (TAO_debug_level > 0)
         {
-          ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)TAO_AV_Endpoint_Reactive_Strategy::activated vdev\n"));
+          ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)TAO_AV_Endpoint_Reactive_Strategy::activated vdev\n"));
         }
 
       this->activate_mediactrl ();
       if (TAO_debug_level > 0)
         {
-          ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t)TAO_AV_Endpoint_Reactive_Strategy::activated mediactrl\n"));
+          ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)TAO_AV_Endpoint_Reactive_Strategy::activated mediactrl\n"));
         }
     }
   catch (CORBA::Exception const &ex)
@@ -141,7 +141,7 @@ TAO_AV_Endpoint_Reactive_Strategy <T_StreamEndpoint, T_VDev, T_MediaCtrl>::activ
   try
     {
       // Bridge pattern. Subclasses can override this
-      if (this->make_mediactrl ( media_ctrl_servant_ ) == -1)
+      if (this->make_mediactrl (media_ctrl_servant_) == -1)
         {
           return -1;
         }
@@ -227,9 +227,7 @@ TAO_AV_Endpoint_Reactive_Strategy_A<T_StreamEndpoint, T_VDev, T_MediaCtrl>::crea
 {
   if (this->activate () == -1)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "(%P|%t) TAO_AV_Endpoint_Reactive_Strategy_A: Error in activate ()\n"),
-                        -1);
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) TAO_AV_Endpoint_Reactive_Strategy_A: Error in activate ()\n"), -1);
     }
 
   stream_endpoint = AVStreams::StreamEndPoint_A::_duplicate( this->stream_endpoint_a_.in() );
@@ -288,7 +286,7 @@ TAO_AV_Endpoint_Reactive_Strategy_B <T_StreamEndpoint, T_VDev, T_MediaCtrl>::act
 {
   try
     {
-      if (this->make_stream_endpoint ( this->stream_endpoint_b_servant_ ) == -1)
+      if (this->make_stream_endpoint (this->stream_endpoint_b_servant_) == -1)
         {
           return -1;
         }
@@ -312,9 +310,7 @@ TAO_AV_Endpoint_Reactive_Strategy_B<T_StreamEndpoint, T_VDev, T_MediaCtrl>::crea
 {
   if (this->activate () == -1)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "(%P|%t) TAO_AV_Endpoint_Reactive_Strategy_B: Error in activate ()\n"),
-                        -1);
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) TAO_AV_Endpoint_Reactive_Strategy_B: Error in activate ()\n"), -1);
     }
 
   stream_endpoint = AVStreams::StreamEndPoint_B::_duplicate( this->stream_endpoint_b_.in() );
@@ -336,7 +332,7 @@ TAO_AV_Child_Process <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::TAO_AV_Child_Pro
   this->pid_ = ACE_OS::getpid ();
   if (this->pid_ == 0)
     {
-      ORBSVCS_ERROR ((LM_ERROR,"getpid () failed\n"));
+      ORBSVCS_ERROR ((LM_ERROR, "getpid () failed\n"));
     }
   ACE_OS::hostname (this->host_,
                     sizeof this->host_);
@@ -378,9 +374,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::init (int argc,
   // release the semaphore the parent is waiting on
   if (this->release_semaphore () == -1)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "(%P|%t) Error releasing semaphores\n"),
-                        -1);
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) Error releasing semaphores\n"), -1);
     }
 
   return 0;
@@ -464,9 +458,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::bind_to_naming_se
         this->orb_->resolve_initial_references ("NameService");
       if (CORBA::is_nil (naming_obj.in ()))
         {
-          ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to resolve the Name Service.\n"),
-                            -1);
+          ORBSVCS_ERROR_RETURN ((LM_ERROR, " (%P|%t) Unable to resolve the Name Service.\n"), -1);
         }
       //  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) %s:%d\n", __FILE__, __LINE__));
       this->naming_context_ =
@@ -516,7 +508,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::register_vdev ()
           this->naming_context_->bind (this->vdev_name_,
                                        vdev_obj_.in());
         }
-      catch (CosNaming::NamingContext::AlreadyBound const &)
+      catch (CosNaming::NamingContext::AlreadyBound const & )
         {
           // If the object was already there, replace the older reference
           // with this one
@@ -607,7 +599,7 @@ TAO_AV_Child_Process  <T_StreamEndpoint, T_VDev, T_MediaCtrl>::register_stream_e
       this->naming_context_->bind (this->stream_endpoint_name_,
                                    stream_endpoint_obj);
     }
-  catch (CosNaming::NamingContext::AlreadyBound const &)
+  catch (CosNaming::NamingContext::AlreadyBound const & )
     {
       // if the name was already there, replace the reference with the new one
       this->naming_context_->rebind (this->stream_endpoint_name_,
@@ -651,7 +643,7 @@ TAO_AV_Child_Process<T_StreamEndpoint, T_VDev, T_MediaCtrl>::make_mediactrl (T_M
 {
   if (TAO_debug_level > 0)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,"(%P|%t) TAO_AV_Child_Process::make_mediactrl ()\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) TAO_AV_Child_Process::make_mediactrl ()\n"));
     }
   ACE_NEW_RETURN (media_ctrl,
                   T_MediaCtrl,

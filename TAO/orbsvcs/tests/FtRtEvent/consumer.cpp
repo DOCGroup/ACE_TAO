@@ -30,7 +30,7 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       {
       case 'i':
         {
-          CORBA::Object_var const obj = orb->string_to_object(get_opt.opt_arg ());
+          CORBA::Object_var const obj = orb->string_to_object (get_opt.opt_arg ());
           channel = FtRtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
         }
         break;
@@ -40,13 +40,13 @@ get_event_channel(int argc, ACE_TCHAR** argv)
       case 'h':
       case '?':
         ACE_DEBUG ((LM_DEBUG,
-                   ACE_TEXT("Usage: %s ")
-                   ACE_TEXT("-i ftrt_eventchannel_ior\n")
-                   ACE_TEXT("-n       do not use gateway\n")
-                   ACE_TEXT("\n"),
+                   ACE_TEXT ("Usage: %s ")
+                   ACE_TEXT ("-i ftrt_eventchannel_ior\n")
+                   ACE_TEXT ("-n       do not use gateway\n")
+                   ACE_TEXT ("\n"),
                       argv[0]));
-        return nullptr;
-      }
+          return nullptr;
+        }
     }
 
   if (CORBA::is_nil (channel.in ()))
@@ -87,12 +87,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var poa =
       resolve_init<PortableServer::POA> (orb.in (), "RootPOA");
 
-    PortableServer::POAManager_var const mgr = poa->the_POAManager();
+    PortableServer::POAManager_var const mgr = poa->the_POAManager ();
 
       mgr->activate ();
 
-    PushConsumer_impl push_consumer_impl (orb.in ());
-    RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin = channel->for_consumers();
+      PushConsumer_impl push_consumer_impl (orb.in ());
+      RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin = channel->for_consumers ();
 
     RtecEventChannelAdmin::ProxyPushSupplier_var const supplier = consumer_admin->obtain_push_supplier ();
 
@@ -105,7 +105,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
     h0.source = ACE_ES_EVENT_SOURCE_ANY;
 
-    RtecEventComm::PushConsumer_var const push_consumer = push_consumer_impl._this();
+    RtecEventComm::PushConsumer_var const push_consumer = push_consumer_impl._this ();
 
       supplier->connect_push_consumer (push_consumer.in (), qos);
 

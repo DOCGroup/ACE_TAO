@@ -6,7 +6,6 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Persistent_Client_i client;
-
   ACE_DEBUG ((LM_DEBUG,
               "\nGrid client\n\n"));
 

@@ -58,7 +58,6 @@ public:
   TAO_Thread_Lane_Resources &default_lane_resources () override;
 
   /// @}
-
 protected:
   /// Default lane resources.
   TAO_Thread_Lane_Resources * const lane_resources_;

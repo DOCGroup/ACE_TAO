@@ -539,7 +539,6 @@ TAO_AV_SCTP_SEQ_Connector::connect (TAO_FlowSpec_Entry *entry,
                       entry->num_peer_sec_addrs ());
     }
 
-
   int result = this->connector_.connector_connect (handler,
                                                    remote_multi_addr,
                                                    local_addr);

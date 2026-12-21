@@ -31,6 +31,7 @@ class Object_A_Server
 public:
   Object_A_Server ();
   ~Object_A_Server () = default;
+
   Object_A_Server (Object_A_Server const &) = delete;
   Object_A_Server (Object_A_Server &&) = delete;
   Object_A_Server &operator= (Object_A_Server const &) = delete;

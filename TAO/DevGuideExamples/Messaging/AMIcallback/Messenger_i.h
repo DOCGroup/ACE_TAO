@@ -25,12 +25,11 @@ public:
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-CORBA::Boolean send_message (
+  CORBA::Boolean send_message (
     char const *user_name,
     char const *subject,
     char *&message,
-    CORBA::Long_out time_sent
-  ) override;
+    CORBA::Long_out time_sent) override;
 
 private:
   // Specify an amount of time to wait inside

@@ -39,6 +39,7 @@ class TAO_Notify_Serv_Export TAO_Notify_CosEC_ProxyPushSupplier
   : public virtual TAO_Notify_ProxySupplier_T <POA_CosEventChannelAdmin::ProxyPushSupplier>
 {
   friend class TAO_Notify_Builder;
+
 public:
   TAO_Notify_CosEC_ProxyPushSupplier ();
   ~TAO_Notify_CosEC_ProxyPushSupplier () override;

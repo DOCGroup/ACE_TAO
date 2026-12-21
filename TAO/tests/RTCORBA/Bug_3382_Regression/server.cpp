@@ -5,6 +5,7 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
+
 #include <memory>
 
 /// Implements the Test interface defined in test.idl.
@@ -142,7 +143,6 @@ Task::svc ()
       object = this->orb_->resolve_initial_references ("RTORB");
 
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
-
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");

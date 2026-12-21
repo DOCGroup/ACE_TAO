@@ -20,6 +20,7 @@ TAO_Cleanup_Func_Registry::register_cleanup_function (ACE_CLEANUP_FUNC func,
   }
 
   this->cleanup_funcs_[slot] = func;
+
   slot_id = slot;
 
   return 0;

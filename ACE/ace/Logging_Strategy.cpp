@@ -594,8 +594,8 @@ ACE_Logging_Strategy::handle_timeout (ACE_Time_Value const &, void const *)
       else
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ACE_Logging_Strategy::handle_timeout, Backup file name too long; ")
-                      ACE_TEXT ("backup logfile not saved.\n")));
+                         ACE_TEXT ("ACE_Logging_Strategy::handle_timeout, Backup file name too long; ")
+                         ACE_TEXT ("backup logfile not saved.\n")));
         }
 
       // Open a new log file by the same name

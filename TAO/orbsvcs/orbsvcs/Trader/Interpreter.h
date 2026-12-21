@@ -27,6 +27,7 @@ class TAO_Trading_Serv_Export TAO_Interpreter
 {
 protected:
   TAO_Interpreter ();
+
   ~TAO_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree
@@ -73,6 +74,7 @@ class TAO_Lex_String_Input
 {
 public:
   TAO_Lex_String_Input () = delete;
+
   /// Reset the lex input.
   static void reset (char* input_string);
 

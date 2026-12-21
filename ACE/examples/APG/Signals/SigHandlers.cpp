@@ -2,6 +2,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
+
 #include <memory>
 
 class MySignalHandler : public ACE_Event_Handler

@@ -11,6 +11,7 @@
 #include "ace/Activation_Queue.h"
 #include "ace/Condition_T.h"
 #include "test_config.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)

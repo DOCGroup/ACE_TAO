@@ -1,4 +1,5 @@
 #include "tao/GIOP_Message_Version.h"
+
 #include <memory>
 
 class mock_transport;

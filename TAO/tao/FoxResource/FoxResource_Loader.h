@@ -47,6 +47,7 @@ namespace TAO
     FoxResource_Loader &operator= (FoxResource_Loader &&) = delete;
     FoxResource_Loader (FXApp *app);
     virtual ~FoxResource_Loader ();
+
   };
 }
 

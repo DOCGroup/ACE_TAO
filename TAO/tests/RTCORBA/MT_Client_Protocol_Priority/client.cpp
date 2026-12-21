@@ -9,6 +9,7 @@
 #include "tao/Policy_CurrentC.h"
 #include "../check_supported_priorities.cpp"
 #include "tao/Strategies/advanced_resource.h"
+
 #include <memory>
 
 class Worker_Thread : public ACE_Task_Base

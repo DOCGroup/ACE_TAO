@@ -2,6 +2,7 @@
 #define ACE_TIMER_HASH_T_CPP
 
 #include "ace/Timer_Hash_T.h"
+
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -365,7 +366,6 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::~ACE_Timer_Hash_
     {
       delete this->table_[i];
     }
-
 
   delete [] this->table_;
 }

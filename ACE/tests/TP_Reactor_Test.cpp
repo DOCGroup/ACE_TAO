@@ -57,6 +57,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Synch_Traits.h"
 #include "ace/Thread_Semaphore.h"
+
 #include <memory>
 
 //  Some debug helper functions
@@ -350,7 +351,7 @@ Acceptor::start (ACE_INET_Addr const &addr)
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT("%p\n"),
                          ACE_TEXT("Acceptor::start () - open failed")),
-                         0);
+                        0);
     }
   return 1;
 }
@@ -618,7 +619,6 @@ Receiver::handle_output (ACE_HANDLE h)
         {
           this->total_snd_ += res;
         }
-
 
       if (loglevel == 0 || res <= 0 || err!= 0)
         {

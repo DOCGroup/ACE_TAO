@@ -55,8 +55,8 @@ ACE_TLI::ACE_TLI (const char device[], int oflag, struct t_info *info)
   if (this->open (device, oflag, info) == ACE_INVALID_HANDLE)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_TLI::ACE_TLI")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_TLI::ACE_TLI")));
     }
 }
 

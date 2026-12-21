@@ -1,5 +1,6 @@
 #include "ace/Get_Opt.h"
 #include "Controller.h"
+
 #include <memory>
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
@@ -73,8 +74,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "Manager is nil\n"),
                             1);
         }
-
-
       poa_manager->activate ();
 
       CORBA::Short const worker_count = 10;

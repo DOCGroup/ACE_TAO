@@ -36,8 +36,8 @@ u_int TAO_SFP_Base::credit_len;
 u_int TAO_SFP_Base::fragment_len;
 
 bool
-operator< (TAO_SFP_Fragment_Node const& left,
-           TAO_SFP_Fragment_Node const& right)
+operator< (TAO_SFP_Fragment_Node const &left,
+           TAO_SFP_Fragment_Node const &right)
 {
   return left.fragment_info_.frag_number < right.fragment_info_.frag_number;
 }
@@ -258,17 +258,17 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
                                 message_block->length ());
             // print the buffer.
             //          this->dump_buf (message_block->rd_ptr (),16);
-            TAO_InputCDR frame_info_cdr (std::addressof (frame_info_mb),byte_order);
+            TAO_InputCDR frame_info_cdr (std::addressof (frame_info_mb), byte_order);
             frame_info_cdr >> state.frame_;
             if (TAO_debug_level > 0)
               {
                 ORBSVCS_DEBUG ((LM_DEBUG,
-                            "frame.timestamp = %d, "
-                            "frame.synchsource = %d, "
-                            "frame.sequence_num = %d\n",
-                            state.frame_.timestamp,
-                            state.frame_.synchSource,
-                            state.frame_.sequence_num));
+                                "frame.timestamp = %d, "
+                                "frame.synchsource = %d, "
+                                "frame.sequence_num = %d\n",
+                                state.frame_.timestamp,
+                                state.frame_.synchSource,
+                                state.frame_.sequence_num));
               }
             ssrc = state.frame_.synchSource;
             // The remaining message in the CDR stream is the fragment
@@ -301,8 +301,8 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
           if (result < 0)
           {
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               "TAO_SFP_Base::read_frame: "
-                               "fragment_table_map:bind failed\n"),-1);
+                                   "TAO_SFP_Base::read_frame: "
+                                   "fragment_table_map:bind failed\n"), -1);
           }
         }
 
@@ -314,7 +314,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
       new_node->fragment_info_.frag_number = 0;
       if (state.frame_.source_ids.length () > 0)
         {
-          new_node->fragment_info_.source_id = state.frame_.source_ids [0];
+          new_node->fragment_info_.source_id = state.frame_.source_ids[0];
         }
       else
         {
@@ -328,14 +328,12 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
           // received before the 0th fragment.
           if (TAO_debug_level > 0)
           {
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        "fragment table entry found for 0th fragment:\n"));
+            ORBSVCS_DEBUG ((LM_DEBUG, "fragment table entry found for 0th fragment:\n"));
           }
           result = fragment_entry->fragment_set_.insert (*new_node);
           if (result != 0)
           {
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               "insert for 0th fragment failed\n"),0);
+            ORBSVCS_ERROR_RETURN ((LM_ERROR, "insert for 0th fragment failed\n"), 0);
           }
           //  enter the frame info.
 
@@ -351,8 +349,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
         {
           if (TAO_debug_level > 0)
           {
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        "fragment table entry not found for 0th fragment\n"));
+            ORBSVCS_DEBUG ((LM_DEBUG, "fragment table entry not found for 0th fragment\n"));
           }
           TAO_SFP_Fragment_Table_Entry *new_entry;
           ACE_NEW_RETURN (new_entry,
@@ -476,8 +473,7 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
       result = fragment_table->bind (fragment.sequence_num,fragment_entry);
       if (result != 0)
       {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,"bind for %dth fragment failed\n",
-                           fragment.frag_number),-1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, "bind for %dth fragment failed\n", fragment.frag_number), -1);
       }
     }
   if (!(fragment.flags & 0x2))
@@ -524,11 +520,11 @@ TAO_SFP_Base::check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry)
       TAO_SFP_Fragment_Node *node;
       for (;frag_iterator.next (node) != 0;frag_iterator.advance ())
         {
-          if (!head)
+        if (!head)
             {
-              head = frame = node->data_;
+            head = frame = node->data_;
             }
-          else
+        else
             {
               frame->cont (node->data_);
               frame = node->data_;
@@ -668,9 +664,9 @@ TAO_SFP_Base::send_message (TAO_AV_Transport *transport,
   CORBA::ULong total_len = static_cast<CORBA::ULong> (stream.total_length ());
   if (mb != nullptr)
     {
-      for (ACE_Message_Block *temp = mb; temp != nullptr; temp = temp->cont ())
+    for (ACE_Message_Block* temp = mb; temp != nullptr; temp = temp->cont ())
         {
-          total_len += static_cast<CORBA::ULong> (temp->length ());
+        total_len += static_cast<CORBA::ULong> (temp->length ());
         }
 
       char *buf = const_cast<char *> (stream.buffer ());
@@ -716,8 +712,8 @@ TAO_SFP_Base::send_message (TAO_AV_Transport *transport,
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "TAO: (%P|%t) GIOP::send_request () "
-                      "EOF, closing conn:\n"));
+                          "TAO: (%P|%t) GIOP::send_request () "
+                          "EOF, closing conn:\n"));
         }
       return -1;
     }
@@ -730,7 +726,7 @@ TAO_SFP_Base::peek_message_type (TAO_AV_Transport *transport,
 {
   char peek_buffer [TAO_SFP_MAGIC_NUMBER_LEN+2];// 2 is for flags + message_type.
   int peek_len = TAO_SFP_MAGIC_NUMBER_LEN +2;
-  char magic_number [TAO_SFP_MAGIC_NUMBER_LEN+1];
+  char magic_number[TAO_SFP_MAGIC_NUMBER_LEN + 1];
   ssize_t const n =transport->recv (peek_buffer, peek_len, MSG_PEEK);
   ACE_OS::strncpy (magic_number,
                    peek_buffer,
@@ -991,7 +987,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
     {
       // if we have enough credit then we send.
       size_t total_length = 0;
-      for (ACE_Message_Block *temp = frame; temp != nullptr; temp = temp->cont ())
+      for (ACE_Message_Block* temp = frame; temp != nullptr; temp = temp->cont ())
       {
         total_length += temp->length ();
       }
@@ -1164,7 +1160,7 @@ TAO_SFP_Object::send_frame (iovec const * /*iov*/,
 }
 
 int
-TAO_SFP_Object::send_frame (char const* /*buf*/,
+TAO_SFP_Object::send_frame (char const * /*buf*/,
                                size_t /*len*/)
 {
   return 0;
@@ -1216,7 +1212,7 @@ TAO_SFP_Object::get_fragment (ACE_Message_Block *&mb,
 }
 
 int
-TAO_SFP_Object::set_policies (TAO_AV_PolicyList const& policies)
+TAO_SFP_Object::set_policies (TAO_AV_PolicyList const &policies)
 {
   TAO_AV_Policy *policy {};
   for (CORBA::ULong i=0;i<policies.length ();i++)
@@ -1341,11 +1337,11 @@ TAO_SFP_Producer_Object::handle_input ()
         {
           return result;
         }
-      if (!this->credit_sequence_num_)
-      {
-        this->credit_sequence_num_ = credit.cred_num;
-      }
-      else
+        if (!this->credit_sequence_num_)
+        {
+          this->credit_sequence_num_ = credit.cred_num;
+        }
+        else
         {
           // check that the sequence number is above the last sequence number
           // else its a duplicate credit message so we can ignore it.

@@ -422,7 +422,7 @@ namespace ACE_Utils
       Noop_Truncator<FROM, TO>,
       Truncator<FROM, TO> >::result_type;
 
-    return truncator() (val);
+    return truncator () (val);
   }
 
 } // namespace ACE_Utils

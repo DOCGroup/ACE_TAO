@@ -19,7 +19,7 @@ main_orb (void *)
   catch (...)
     {
       result = 1;
-      ACE_ERROR ((LM_ERROR, ACE_TEXT("(%P|%t) Unknown error\n")));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Unknown error\n")));
     }
 
   return ACE_THR_FUNC_RETURN_NULL;

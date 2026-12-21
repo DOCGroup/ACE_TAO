@@ -15,6 +15,7 @@
 #include "tao/Invocation_Retry_State.h"
 #include "ace/Service_Config.h"
 #include "ace/Truncate.h"
+
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -256,8 +257,8 @@ namespace TAO
         if (max_wait_time && *max_wait_time == ACE_Time_Value::zero)
           {
             TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Invocation_Adapter::invoke_remote_i, ")
-                        ACE_TEXT ("max wait time consumed during transport resolution\n")));
+                           ACE_TEXT ("TAO (%P|%t) - Invocation_Adapter::invoke_remote_i, ")
+                           ACE_TEXT ("max wait time consumed during transport resolution\n")));
           }
       }
     // Update the request id now that we have a transport

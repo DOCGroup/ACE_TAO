@@ -4,10 +4,10 @@
 
 #include "jaws3/Protocol_Handler.h"
 #include "jaws3/Concurrency.h"
+
 #include <memory>
 
 JAWS_Protocol_State::~JAWS_Protocol_State () = default;
-
 
 JAWS_Protocol_Handler::JAWS_Protocol_Handler ( JAWS_Protocol_State *state
                                              , void *data

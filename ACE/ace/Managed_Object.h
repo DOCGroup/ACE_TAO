@@ -127,6 +127,7 @@ public:
     // on the type of the function template parameter.
     return &(static_cast<ACE_Cleanup_Adapter<TYPE> *> (ACE_Object_Manager::preallocated_array[identifier]))->object ();
   }
+
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

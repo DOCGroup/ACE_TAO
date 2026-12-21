@@ -23,6 +23,7 @@ public:
     for (int i = 0; i < N_DEVICES; i++)
       delete tokens_[i];
   }
+
   HA_Device_Repository (HA_Device_Repository const &) = delete;
   HA_Device_Repository (HA_Device_Repository &&) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;
@@ -54,7 +55,7 @@ HA_Device_Repository::internal_do (Device *device)
 {
   ACE_UNUSED_ARG (device);    // Real code would use this.
   ACE_Time_Value const tv (0, ACE_OS::rand_r (&this->seed_) % 10000);
-  timespec_t t  = static_cast<timespec_t> (tv);
+  timespec_t t = static_cast<timespec_t> (tv);
   ACE_OS::nanosleep (&t);
 }
 

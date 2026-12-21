@@ -2,6 +2,7 @@
 #include "tao/PortableServer/Upcall_Command.h"
 #include "tao/PortableServer/Collocated_Arguments_Converter.h"
 #include "tao/SystemException.h"
+
 #include <memory>
 
 #if TAO_HAS_INTERCEPTORS == 1

@@ -2,6 +2,7 @@
 #include "test_i.h"
 
 #include "tao/Strategies/advanced_resource.h"
+
 #include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");

@@ -38,8 +38,8 @@ public:
   Agent (Agent &&) = delete;
   Agent &operator= (Agent const &) = delete;
   Agent &operator= (Agent &&) = delete;
-  Agent (char const* space_craft_name,
-         char const* agent_name,
+  Agent (char const *space_craft_name,
+         char const *agent_name,
          EventChannel_ptr ch)
       : space_craft_name_ (space_craft_name),
         agent_name_ (agent_name),
@@ -157,8 +157,8 @@ private:
   {
     // Extract space_craft_name and agent_name.
     //
-    Char const* space_craft_name {};
-    Char const* agent_name {};
+    Char const *space_craft_name {};
+    Char const *agent_name {};
 
     e.header.variable_header[0].value >>= space_craft_name;
     e.header.variable_header[1].value >>= agent_name;
@@ -223,7 +223,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Initialize Notification Service.
     //
-    TAO_Notify_Service* const ns = TAO_Notify_Service::load_default ();
+    TAO_Notify_Service * const ns = TAO_Notify_Service::load_default ();
 
     if (ns == nullptr)
     {

@@ -120,7 +120,6 @@ void test_colocal (ForwardRequestTest::test_ptr server)
         }
 
       number += retval;
-
       ACE_DEBUG ((LM_INFO,
                   "CLIENT: Number %d .\n",
                   number));
@@ -173,7 +172,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_i servant2 (317, orb.in ());
 
       PortableServer::POA_var const first_poa = root_poa->create_POA ("first POA", poa_manager.in (), policies);
-
 
       PortableServer::ObjectId_var const oid1 = first_poa->activate_object (std::addressof (servant1));
 

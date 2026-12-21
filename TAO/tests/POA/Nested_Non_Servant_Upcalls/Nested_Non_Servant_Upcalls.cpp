@@ -11,6 +11,7 @@
 #include "ace/Task.h"
 #include "ace/Auto_Event.h"
 #include "tao/PortableServer/ServantActivatorC.h"
+
 #include <memory>
 
 class test_i :

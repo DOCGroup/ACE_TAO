@@ -13,6 +13,7 @@
 #include "orbsvcs/Event/EC_Default_Factory.h"
 
 #include "ace/Thread_Manager.h"
+
 #include <iostream>
 #include <fstream>
 
@@ -23,8 +24,8 @@ constexpr int EVENT_DELAY_MS = 10;
 
 ACE_THR_FUNC_RETURN orb_thread (void *orb_ptr)
 {
-  CORBA::ORB_var const orb = CORBA::ORB::_duplicate(static_cast<CORBA::ORB_ptr> (orb_ptr));
-  orb->run();
+  CORBA::ORB_var const orb = CORBA::ORB::_duplicate (static_cast<CORBA::ORB_ptr> (orb_ptr));
+  orb->run ();
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
@@ -36,7 +37,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     TAO_EC_Default_Factory::init_svcs ();
 
     // Initialize the ORB.
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     ACE_TCHAR const * ecname = ACE_TEXT ("EventService");
     ACE_TCHAR const * remote_ecname = nullptr;
@@ -73,7 +74,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     poa_manager->activate ();
 
     // Spawn a thread for the orb
-    ACE_Thread_Manager * const thread_mgr = ACE_Thread_Manager::instance();
+    ACE_Thread_Manager * const thread_mgr = ACE_Thread_Manager::instance ();
     thread_mgr->spawn (orb_thread, orb.in ());
 
     // Create a local event channel and register it with the RootPOA.
@@ -86,12 +87,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Find the Naming Service.
     object = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow(object.in());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (object.in ());
     CosNaming::Name_var const name = root_context->to_name (ACE_TEXT_ALWAYS_CHAR (ecname));
     root_context->rebind (name.in (), ec.in ());
 
     // Get a SupplierAdmin object from the EventChannel.
-    RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers();
+    RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers ();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
     RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();

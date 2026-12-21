@@ -3,6 +3,7 @@
 #if defined (ACE_HAS_WIN32_PDH)
 
 #include "ace/Log_Category.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

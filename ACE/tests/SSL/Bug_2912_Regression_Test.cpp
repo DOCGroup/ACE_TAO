@@ -34,6 +34,7 @@
 #include "ace/Asynch_Connector.h"
 #include "ace/Manual_Event.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 /* Linux kernels can't hack multiple outstanding I/O, which this
@@ -145,7 +146,7 @@ Server_Proactor_Task::svc ()
 /**
  * This test depends on ADH since the error is related to a missing cert.pem
  */
-static DH* dh1024 {};
+static DH *dh1024 {};
 
 DH*
 get_dh1024 ()

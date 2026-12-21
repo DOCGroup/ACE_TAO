@@ -73,7 +73,7 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
                 }
         else
         {
-                break;
+          break;
         }
             } /* while -- lane values */
 

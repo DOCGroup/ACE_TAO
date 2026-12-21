@@ -3,6 +3,7 @@
 #include "orbsvcs/Notify/Consumer.h"
 #include "tao/corba.h"
 #include "tao/debug.h"
+
 #include <memory>
 
 //#define DEBUG_LEVEL 10
@@ -39,7 +40,7 @@ TAO_Notify_AnyEvent_No_Copy::do_match (CosNotifyFilter::Filter_ptr filter) const
   if (DEBUG_LEVEL > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
-                  "TAO_Notify_AnyEvent::do_match ()\n"));
+                      "TAO_Notify_AnyEvent::do_match ()\n"));
     }
 
   return filter->match (*this->event_);
@@ -51,7 +52,7 @@ TAO_Notify_AnyEvent_No_Copy::push (TAO_Notify_Consumer *consumer) const
   if (DEBUG_LEVEL > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG, "Notify (%P|%t) - "
-                  "TAO_Notify_AnyEvent::push\n"));
+                      "TAO_Notify_AnyEvent::push\n"));
     }
 
   consumer->push (*this->event_);
@@ -101,7 +102,7 @@ TAO_Notify_AnyEvent_No_Copy::marshal (TAO_OutputCDR & cdr) const
 TAO_Notify_AnyEvent *
 TAO_Notify_AnyEvent_No_Copy::unmarshal (TAO_InputCDR & cdr)
 {
-  TAO_Notify_AnyEvent * event {};
+  TAO_Notify_AnyEvent *event {};
   CORBA::Any body;
   if (cdr >> body)
   {
@@ -113,7 +114,7 @@ TAO_Notify_AnyEvent_No_Copy::unmarshal (TAO_InputCDR & cdr)
 TAO_Notify_Event *
 TAO_Notify_AnyEvent_No_Copy::copy () const
 {
-  TAO_Notify_Event * new_event {};
+  TAO_Notify_Event *new_event {};
   ACE_NEW_THROW_EX (new_event,
                     TAO_Notify_AnyEvent (*this->event_),
                     CORBA::NO_MEMORY ());

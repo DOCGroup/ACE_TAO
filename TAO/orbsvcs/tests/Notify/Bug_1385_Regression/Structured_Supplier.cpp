@@ -13,6 +13,7 @@
 #include "goS.h"
 #include "Notify_StructuredPushSupplier.h"
 #include "Notify_Test_Client.h"
+
 #include <memory>
 
 // Data Section
@@ -96,7 +97,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "usage:  %s "
         "-o <iorfile> -e <# of events> -d"
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
 

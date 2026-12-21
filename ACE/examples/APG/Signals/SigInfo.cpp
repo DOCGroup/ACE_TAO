@@ -4,6 +4,7 @@
 #include "ace/Signal.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
+
 #include <memory>
 
 #if !defined (ACE_LACKS_UNIX_SIGNALS)

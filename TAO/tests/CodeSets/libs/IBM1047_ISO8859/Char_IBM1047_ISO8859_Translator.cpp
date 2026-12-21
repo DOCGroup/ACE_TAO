@@ -9,6 +9,7 @@
 
 #include "Char_IBM1047_ISO8859_Translator.h"
 #include "ace/OS_Memory.h"
+
 #include <cstring>
 #include "ace/OS_NS_string.h"
 

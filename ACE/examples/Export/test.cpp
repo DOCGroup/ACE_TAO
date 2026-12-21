@@ -49,7 +49,6 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     cout << "Succeeded" << endl;
   }
 
-
   // Test out the ACE_Singleton export by checking to see
   // that we have the same instance pointer as the DLL does.
   // This can fail at runtime.

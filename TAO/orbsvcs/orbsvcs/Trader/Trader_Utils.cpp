@@ -270,7 +270,7 @@ TAO_Property_Evaluator::property_value (int index)
   else if (this->supports_dp_)
     {
       // Property is defined at this point.
-      CosTradingDynamic::DynamicProp const* dp_struct {};
+  CosTradingDynamic::DynamicProp const* dp_struct {};
       CORBA::String_var const name = this->props_[index].name.in ();
       CORBA::Any const& value = this->props_[index].value;
 
@@ -321,7 +321,7 @@ TAO_Property_Evaluator::property_type (int index)
     {
       // Extract type information from the DP_Struct.
       CORBA::Any const& value = this->props_[index].value;
-      CosTradingDynamic::DynamicProp const* dp_struct {};
+  CosTradingDynamic::DynamicProp const* dp_struct {};
       value >>= dp_struct;
 
       // Grab a pointer to the returned_type description

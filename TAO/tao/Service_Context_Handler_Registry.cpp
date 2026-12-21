@@ -13,8 +13,8 @@ TAO_Service_Context_Registry::process_service_contexts (
   for (CORBA::ULong index = 0;
        index != sc.length ();
        ++index)
-  {
-    IOP::ServiceContext const &context = sc[index];
+    {
+      IOP::ServiceContext const &context = sc[index];
 
     iterator const handler_iter = this->registry_.find (context.context_id);
 

@@ -81,16 +81,16 @@ TAO_ECG_Simple_Mcast_EH::shutdown ()
   if (result != 0)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to deregister handler from reactor "
-                  "on shutdown.\n"));
+                      "Unable to deregister handler from reactor "
+                      "on shutdown.\n"));
     }
 
   result = this->dgram_.close ();
   if (result != 0)
     {
       ORBSVCS_ERROR ((LM_ERROR,
-                  "Unable to close mcast receiving dgram "
-                  "on shutdown.\n"));
+                      "Unable to close mcast receiving dgram "
+                      "on shutdown.\n"));
     }
 
   this->receiver_ = nullptr;

@@ -193,6 +193,7 @@ protected:
   void associate_group_with_ref (
         CORBA::Object_ptr group_ref,
         CORBA::Object_ptr obj_ref);
+
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

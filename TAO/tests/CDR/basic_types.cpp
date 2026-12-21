@@ -407,9 +407,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 if (TAO_debug_level > 0)
                   {
                     ACE_DEBUG ((LM_DEBUG, "Output CDR:\n"));
-                    ACE_HEX_DUMP ((LM_DEBUG, input.rd_ptr(), 64));
+                    ACE_HEX_DUMP ((LM_DEBUG, input.rd_ptr (), 64));
                     ACE_DEBUG ((LM_DEBUG, "Input CDR:\n"));
-                    ACE_HEX_DUMP ((LM_DEBUG, input.rd_ptr(), 64));
+                    ACE_HEX_DUMP ((LM_DEBUG, input.rd_ptr (), 64));
                   }
 
                 if (test_get (input, test_types) != 0)

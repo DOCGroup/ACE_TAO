@@ -9,6 +9,7 @@ namespace ACE_RMCast
 {
   struct Out_Element
   {
+
     virtual
     ~Out_Element ();
     Out_Element ();
@@ -32,6 +33,7 @@ namespace ACE_RMCast
 
   struct In_Element
   {
+
     virtual
     ~In_Element ();
     In_Element ();

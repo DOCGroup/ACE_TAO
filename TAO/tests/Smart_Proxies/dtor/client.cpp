@@ -45,11 +45,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var obj = orb->string_to_object (ior);
 
       // Force a scope to observe destruction of the smart proxy.
-    {
-      Test_Smart_Factory *test_factory {};
-      ACE_NEW_RETURN (test_factory,
-                      Test_Smart_Factory,
-                      -1);
+      {
+        Test_Smart_Factory *test_factory {};
+        ACE_NEW_RETURN (test_factory,
+                        Test_Smart_Factory,
+                        -1);
 
         ACE_UNUSED_ARG (test_factory);
 
@@ -67,7 +67,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #if (TAO_HAS_MINIMUM_CORBA == 0)
         // Test the _non_existent function.
       ACE_DEBUG ((LM_DEBUG, "Testing _non_existent()\n"));
-      CORBA::Boolean const ne = server->_non_existent();
+      CORBA::Boolean const ne = server->_non_existent ();
       if (ne)
         {
           ACE_ERROR_RETURN ((LM_ERROR,

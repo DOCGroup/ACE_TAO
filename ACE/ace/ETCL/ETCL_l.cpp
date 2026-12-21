@@ -1572,7 +1572,6 @@ YY_BUFFER_STATE b;
   }
   }
 
-
 #ifndef YY_NO_SCAN_BUFFER
 #ifdef YY_USE_PROTOS
 YY_BUFFER_STATE yy_scan_buffer( char *base, yy_size_t size )

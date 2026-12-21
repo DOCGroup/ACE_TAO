@@ -20,7 +20,6 @@ Quoter_Factory_Finder_i::Quoter_Factory_Finder_i (int debug_level)
   // Nothing
 }
 
-
 CosLifeCycle::Factories *
 Quoter_Factory_Finder_i::find_factories (CosLifeCycle::Key const &factory_key)
 {

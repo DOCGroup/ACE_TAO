@@ -13,6 +13,7 @@ class Smart_Messenger_Proxy_Factory : public TAO_Messenger_Default_Proxy_Factory
     Smart_Messenger_Proxy_Factory &operator= (Smart_Messenger_Proxy_Factory &&) = delete;
     Messenger_ptr create_proxy (
       Messenger_ptr proxy) override;
+
   private:
     Logger_var logger_;
 };

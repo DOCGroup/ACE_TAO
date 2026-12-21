@@ -102,14 +102,14 @@ TAO_RT_Servant_Dispatcher::pre_invoke_remote_request (
               CORBA::Boolean byte_order;
               if (!(cdr >> ACE_InputCDR::to_boolean (byte_order)))
                 {
-                  throw ::CORBA::MARSHAL ();
-                }
+                throw ::CORBA::MARSHAL ();
+              }
               cdr.reset_byte_order (static_cast<int> (byte_order));
 
               if (!(cdr >> target_priority))
                 {
-                  throw ::CORBA::MARSHAL ();
-                }
+                throw ::CORBA::MARSHAL ();
+              }
 
               // Save the target priority in the response service
               // context to propagate back to the client as specified

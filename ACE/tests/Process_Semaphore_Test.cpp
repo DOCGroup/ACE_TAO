@@ -112,7 +112,7 @@ acquire_release ()
 
     if (sema_pong.acquire (wait))
       {
-        ACE_TEST_ASSERT(errno == ETIME);
+        ACE_TEST_ASSERT (errno == ETIME);
       }
     else
       {

@@ -56,7 +56,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "-e <expected events> "
         "-t <relative blocking timeout milliseconds> "
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
   // Indicates successful parsing of the command line
@@ -126,7 +126,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (CORBA::is_nil (admin.in ()))
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "Error: nil ConsumerAdmin.\n"),1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: nil ConsumerAdmin.\n"), 1);
     }
 
     create_consumers (admin.in (), &client);
@@ -135,7 +135,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
-    client.ORB_run ();
+      client.ORB_run ();
 
     ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
     consumer_1->disconnect();
@@ -143,10 +143,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     sig->done ();
   }
   catch (CORBA::Exception const& e)
-  {
-    e._tao_print_exception ("Error: ");
-    status = 1;
-  }
+    {
+      e._tao_print_exception ("Error: ");
+      status = 1;
+    }
 
   return status;
 }

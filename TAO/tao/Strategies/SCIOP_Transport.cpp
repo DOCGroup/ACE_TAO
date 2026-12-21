@@ -84,7 +84,6 @@ TAO_SCIOP_Transport::recv (char *buf,
           return 0;
         }
 
-
       return -1;
     }
 
@@ -109,7 +108,6 @@ TAO_SCIOP_Transport::send_request (TAO_Stub *stub,
 {
   if (this->ws_->sending_request (orb_core,
                                   message_semantics) == -1)
-
     {
       return -1;
     }
@@ -149,9 +147,9 @@ TAO_SCIOP_Transport::send_message (TAO_OutputCDR &stream,
       if (TAO_debug_level)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - SCIOP_Transport[%B]::send_message, ")
-                      ACE_TEXT (" write failure - %m\n"),
-                      this->id ()));
+                    ACE_TEXT ("TAO (%P|%t) - SCIOP_Transport[%B]::send_message, ")
+                    ACE_TEXT (" write failure - %m\n"),
+                    this->id ()));
         }
       return -1;
     }

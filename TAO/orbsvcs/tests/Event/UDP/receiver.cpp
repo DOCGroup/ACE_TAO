@@ -10,6 +10,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "TestC.h"
+
 #include <memory>
 
 ACE_TCHAR const *udp_mcast_address =
@@ -57,7 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (valuetype)
         {
-          Hello::ValueTypeData_init *vb_factory {};
+          Hello::ValueTypeData_init* vb_factory {};
           ACE_NEW_RETURN (vb_factory,
                           Hello::ValueTypeData_init,
                           1); // supplied by mapping

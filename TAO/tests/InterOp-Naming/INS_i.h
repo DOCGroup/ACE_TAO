@@ -13,6 +13,7 @@ class INS_i : public POA_INS
 {
 public:
   INS_i () = default;
+
   ~INS_i () override = default;
   INS_i (INS_i const &) = delete;
   INS_i &operator= (INS_i const &) = delete;
@@ -20,7 +21,7 @@ public:
   INS_i &operator= (INS_i &&) = delete;
 
   /// test the INS.
-  char * test_ins () override;
+  char *test_ins () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

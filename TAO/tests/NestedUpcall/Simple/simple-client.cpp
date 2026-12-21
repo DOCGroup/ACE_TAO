@@ -1,6 +1,7 @@
 #include "client_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+
 #include <memory>
 
 static ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
@@ -159,7 +160,6 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
                                 server.in ());
 
       client_tasks.svc ();
-
       if (shutdown_server)
         {
           server->shutdown ();

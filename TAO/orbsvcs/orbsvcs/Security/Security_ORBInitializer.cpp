@@ -29,10 +29,10 @@ TAO::Security::ORBInitializer::pre_init (
       if (TAO_debug_level > 0)
         {
           ORBSVCS_ERROR ((LM_ERROR,
-                      "(%P|%t) Security_ORBInitializer::pre_init:\n"
-                      "(%P|%t)    Unable to narrow "
-                      "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
-                      "(%P|%t)   \"TAO_ORBInitInfo_ptr.\"\n"));
+                          "(%P|%t) Security_ORBInitializer::pre_init:\n"
+                          "(%P|%t)    Unable to narrow "
+                          "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
+                          "(%P|%t)   \"TAO_ORBInitInfo_ptr.\"\n"));
         }
 
       throw CORBA::INTERNAL ();

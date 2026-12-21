@@ -267,7 +267,7 @@ public:
   /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
                        PortableServer::POA_ptr poa,
-                       ACE_TCHAR const* ior);
+                       ACE_TCHAR const *ior);
   ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
@@ -352,7 +352,7 @@ private:
   int argc_ {};
 
   /// arguments from command line.
-  ACE_TCHAR** argv_ {};
+  ACE_TCHAR **argv_ {};
 
   /// A pointer to the specific Naming Service test a client will
   /// execute.

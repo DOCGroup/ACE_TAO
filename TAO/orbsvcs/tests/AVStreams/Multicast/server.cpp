@@ -133,8 +133,8 @@ Server::run ()
         if (wp)
          {
               orb->perform_work ();
-         }
-      }
+            }
+        }
 
       orb->shutdown (true);
     }
@@ -143,7 +143,6 @@ Server::run ()
       ex._tao_print_exception ("server::init");
       return -1;
     }
-
   return 0;
 }
 
@@ -184,9 +183,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result {};
-  CORBA::ORB_var orb = CORBA::ORB_init (argc,
-                                        argv);
-
+  CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
   try
     {

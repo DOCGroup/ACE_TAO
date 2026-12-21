@@ -1,5 +1,6 @@
 #include "ftp.h"
 #include "tao/debug.h"
+
 #include <memory>
 
 int
@@ -296,7 +297,7 @@ Client::run ()
                                         flow_protocol_str,
                                         this->protocol_,
                                         addr);
-      ACE_DEBUG ((LM_DEBUG, "(%N,%l) flowspec: %C\n", entry.entry_to_string() ));
+      ACE_DEBUG ((LM_DEBUG, "(%N,%l) flowspec: %C\n", entry.entry_to_string ()));
       flow_spec.length (1);
       flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
 

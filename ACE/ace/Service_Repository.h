@@ -112,15 +112,18 @@ public:
   /// deleted before return. Otherwise, the record is returned through @a sr
   /// and the caller is responsible for disposing of it.
   int remove (ACE_TCHAR const name[], ACE_Service_Type **sr = nullptr);
+
   /// @}
 
   /// @name Service suspension and resumption
   /// @{
+
   /// Resume a service record.
   int resume (ACE_TCHAR const name[], ACE_Service_Type const **srp = nullptr);
 
   /// Suspend a service record.
   int suspend (ACE_TCHAR const name[], ACE_Service_Type const **srp = nullptr);
+
   /// @}
 
   /// Return the current size of the repository.
@@ -230,6 +233,7 @@ public:
 public:
   /// @name Iteration methods
   /// @{
+
   /// Pass back the @a next_item that hasn't been seen in the repository.
   /// Returns 0 when all items have been seen, else 1.
   int next (ACE_Service_Type const *&next_item);

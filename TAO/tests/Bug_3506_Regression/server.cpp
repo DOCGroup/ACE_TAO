@@ -52,10 +52,10 @@ public:
     IF_EXE_M_R::CORBA_FOOIInPlan const *anUnion_p = new IF_EXE_M_R::CORBA_FOOIInPlan;
     if (ts.whatEver >>= anUnion_p)
       {
-        ACE_DEBUG ((LM_DEBUG, "Any successfully marshalled\nAny is %@\nID: %C\nNAME: %C\nKIND: %d\n", &ts.whatEver,
-                    ts.whatEver._tao_get_typecode()->id(),
-                    ts.whatEver._tao_get_typecode()->name(),
-                    ts.whatEver._tao_get_typecode()->kind()));
+        ACE_DEBUG ((LM_DEBUG, "Any successfully marshalled\nAny is %@\nID: %C\nNAME: %C\nKIND: %d\n",
+                    &ts.whatEver, ts.whatEver._tao_get_typecode ()->id (),
+                    ts.whatEver._tao_get_typecode ()->name (),
+                    ts.whatEver._tao_get_typecode ()->kind ()));
       }
     else
       {
@@ -63,14 +63,14 @@ public:
         if (ts.whatEver._tao_get_typecode ()->kind () != CORBA::tk_null)
           {
             ACE_ERROR ((LM_ERROR, "ID: %C\nNAME: %C\nKIND: %d\n",
-                        ts.whatEver._tao_get_typecode()->id(),
-                        ts.whatEver._tao_get_typecode()->name(),
-                        ts.whatEver._tao_get_typecode()->kind()));
+                        ts.whatEver._tao_get_typecode ()->id (),
+                        ts.whatEver._tao_get_typecode ()->name (),
+                        ts.whatEver._tao_get_typecode ()->kind ()));
           }
         else
           {
             ACE_ERROR ((LM_ERROR, "Typecode is NULL\nKIND: %d\n",
-                        ts.whatEver._tao_get_typecode()->kind()));
+                        ts.whatEver._tao_get_typecode ()->kind ()));
           }
       }
   }
@@ -96,7 +96,6 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
       }
 
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
-
       PortableServer::POAManager_var const mgr = poa->the_POAManager ();
       mgr->activate ();
 
@@ -105,7 +104,6 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
       PortableServer::ServantBase_var owner_transfer (servant);
 
       PortableServer::ObjectId_var const id = poa->activate_object (servant);
-
       CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
       IF_EXE_M_R::IF_ExeCtrlData_var hello = IF_EXE_M_R::IF_ExeCtrlData::_narrow (object.in ());
@@ -135,7 +133,7 @@ Main_C::Create (int argc, ACE_TCHAR * argv[])
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR * argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   m_ORB_p = CORBA::ORB_init (argc, argv);
 

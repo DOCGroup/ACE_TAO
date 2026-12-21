@@ -1,6 +1,7 @@
 #include "tao/TSS_Resources.h"
 #include "tao/GUIResource_Factory.h"
 #include "tao/TAO_Singleton.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

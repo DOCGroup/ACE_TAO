@@ -10,6 +10,7 @@
 #include "tao/PortableServer/Root_POA.h"
 #include "tao/PortableServer/Active_Object_Map.h"
 #include "tao/PortableServer/Active_Object_Map_Entry.h"
+
 #include <memory>
 
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
@@ -351,7 +352,7 @@ namespace TAO
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("(%t) TAO_Root_POA::is_servant_in_map: waiting for servant to deactivate\n")));
+                            ACE_TEXT ("(%t) TAO_Root_POA::is_servant_in_map: waiting for servant to deactivate\n")));
                 }
 
               // We are going to wait on this condition variable; the POA
@@ -400,7 +401,7 @@ namespace TAO
               if (TAO_debug_level > 0)
                 {
                   TAOLIB_DEBUG ((LM_DEBUG,
-                              ACE_TEXT ("(%t) TAO_Root_POA::is_user_id_in_map: waiting for servant to deactivate\n")));
+                            ACE_TEXT ("(%t) TAO_Root_POA::is_user_id_in_map: waiting for servant to deactivate\n")));
                 }
 
               // We are going to wait on this condition variable; the POA

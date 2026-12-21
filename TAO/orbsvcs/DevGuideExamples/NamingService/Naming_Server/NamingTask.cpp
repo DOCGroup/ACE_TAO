@@ -1,6 +1,7 @@
 #include "NamingTask.h"
 #include "orbsvcs/Naming/Naming_Server.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <iostream>
 
 NamingTask::NamingTask (int argc, ACE_TCHAR** argv)
@@ -29,8 +30,8 @@ int NamingTask::svc ()
 {
   try {
     // Get reference to Root POA
-    CORBA::Object_var const obj = orb_->resolve_initial_references("RootPOA");
-    PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
+    CORBA::Object_var const obj = orb_->resolve_initial_references ("RootPOA");
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Activate POA Manager
     PortableServer::POAManager_var poaManager = poa->the_POAManager();

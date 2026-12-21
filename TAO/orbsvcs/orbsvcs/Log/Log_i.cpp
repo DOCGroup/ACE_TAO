@@ -624,7 +624,7 @@ TAO_Log_i::set_capacity_alarm_thresholds (const
   // only sent when the value has changed.
   if (threshs == old_threshs.in ())
   {
-      return;
+    return;
   }
 
   this->recordstore_->set_capacity_alarm_thresholds (threshs);
@@ -1120,8 +1120,8 @@ TAO_Log_i::check_capacity_alarm_threshold ()
               if (TAO_debug_level > 0)
                 {
                   ORBSVCS_DEBUG ((LM_DEBUG,
-                              "threshold of %d breached\n",
-                              this->thresholds_[this->current_threshold_]));
+                                  "threshold of %d breached\n",
+                                  this->thresholds_[this->current_threshold_]));
                 }
             }
 

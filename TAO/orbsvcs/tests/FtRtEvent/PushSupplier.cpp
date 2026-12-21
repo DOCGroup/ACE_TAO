@@ -6,6 +6,7 @@
 #include "tao/MProfile.h"
 #include "tao/Stub.h"
 #include "orbsvcs/FtRtEvent/Utils/resolve_init.h"
+
 #include <memory>
 
 int
@@ -17,14 +18,13 @@ PushSupplier_impl::ReactorTask::svc ()
 
   extern ACE_Time_Value timer_interval;
 
-  if (reactor_->schedule_timer(handler_, nullptr, ACE_Time_Value::zero, timer_interval)== -1)
+  if (reactor_->schedule_timer (handler_, nullptr, ACE_Time_Value::zero, timer_interval) == -1)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,"Cannot schedule timer\n"),-1);
+    ACE_ERROR_RETURN ((LM_ERROR, "Cannot schedule timer\n"), -1);
   }
 
-  reactor_->run_reactor_event_loop();
-  ACE_DEBUG((LM_DEBUG, "Reactor Thread ended\n"));
-
+  reactor_->run_reactor_event_loop ();
+  ACE_DEBUG ((LM_DEBUG, "Reactor Thread ended\n"));
   return 0;
 }
 
@@ -72,9 +72,7 @@ int PushSupplier_impl::init(RtecEventChannelAdmin::EventChannel_ptr channel)
   if (!reactor_task_.thr_count() &&
     reactor_task_.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
   {
-        ACE_ERROR_RETURN ((LM_ERROR,
-    "Cannot activate reactor thread\n"),
-    -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "Cannot activate reactor thread\n"), -1);
   }
 
   return 0;
@@ -84,12 +82,9 @@ void PushSupplier_impl::disconnect_push_supplier ()
 {
   reactor_task_.reactor_->end_reactor_event_loop ();
 
-  PortableServer::Current_var const current = resolve_init<PortableServer::Current>(orb_.in(), "POACurrent");
-
-  PortableServer::POA_var const poa = current->get_POA();
-
-  PortableServer::ObjectId_var const oid = current->get_object_id();
-
+  PortableServer::Current_var const current = resolve_init<PortableServer::Current> (orb_.in (), "POACurrent");
+  PortableServer::POA_var const poa = current->get_POA ();
+  PortableServer::ObjectId_var const oid = current->get_object_id ();
   poa->deactivate_object (oid.in ());
 }
 
@@ -98,22 +93,22 @@ int PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time, void 
   ACE_UNUSED_ARG (act);
   ACE_UNUSED_ARG (current_time);
 
-  try{
-    RtecEventComm::EventSet event (1);
-    event.length (1);
-    event[0].header.type = ACE_ES_EVENT_UNDEFINED;
-    event[0].header.source = 1;
-    event[0].header.ttl = 1;
+  try
+    {
+      RtecEventComm::EventSet event (1);
+      event.length (1);
+      event[0].header.type = ACE_ES_EVENT_UNDEFINED;
+      event[0].header.source = 1;
+      event[0].header.ttl = 1;
 
-    ACE_Time_Value const time_val = ACE_OS::gettimeofday ();
+      ACE_Time_Value const time_val = ACE_OS::gettimeofday ();
+      event[0].header.ec_send_time = time_val.sec () * 10000000 + time_val.usec () * 10;
+      event[0].data.any_value <<= seq_no_;
 
-    event[0].header.ec_send_time = time_val.sec () * 10000000 + time_val.usec () * 10;
-    event[0].data.any_value <<= seq_no_;
-
-    consumer_->push (event);
-    ACE_DEBUG ((LM_DEBUG, "sending data %d\n", seq_no_));
-    ++seq_no_;
-  }
+      consumer_->push (event);
+      ACE_DEBUG ((LM_DEBUG, "sending data %d\n", seq_no_));
+      ++seq_no_;
+    }
   catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("A CORBA Exception occurred.");

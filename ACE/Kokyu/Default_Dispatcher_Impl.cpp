@@ -47,7 +47,7 @@ Default_Dispatcher_Impl::init_i (Dispatcher_Attributes const &attrs)
   for (;i<size && iter.next (config);iter.advance ())
     {
       //ACE_DEBUG ((LM_DEBUG, "iter = %d\n", i));
-      Dispatcher_Task* task {};
+      Dispatcher_Task *task {};
       ACE_NEW_RETURN (task,
                       Dispatcher_Task (*config,
                                        ACE_Thread_Manager::instance()),

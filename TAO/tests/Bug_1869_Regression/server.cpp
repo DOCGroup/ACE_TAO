@@ -1,5 +1,6 @@
 #include "AMIS.h"
 #include "tao/IORTable/IORTable.h"
+
 #include <memory>
 
 class AdderServant

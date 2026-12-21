@@ -22,8 +22,7 @@ RTCP_Packet::RTCP_Packet(char* buffer)
 
   if (this->chd_.ver_ != RTP_VERSION)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "RTCP_Packet::RTCP_Packet version incorrect"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "RTCP_Packet::RTCP_Packet version incorrect"));
     }
 
   this->chd_.pad_ = (buffer[0] & 0x20) >> 5;
@@ -107,7 +106,7 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(ACE_UINT32 *ssrc_list,
   if (text)
     {
       size_t text_length = std::strlen(text);
-      std::memcpy(this->reason_, text, text_length);
+      std::memcpy (this->reason_, text, text_length);
       this->reason_length_ = static_cast<unsigned char> (text_length);
     }
   else
@@ -151,7 +150,7 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(char* buffer, int *len)
     {
       this->reason_length_ = buffer[index];
       index++;
-      std::memcpy(this->reason_, &buffer[index], this->reason_length_);
+      std::memcpy (this->reason_, &buffer[index], this->reason_length_);
       index+=this->reason_length_;
     }
   else
@@ -236,7 +235,7 @@ RTCP_BYE_Packet::build_packet()
     {
       this->packet_data_[index] = this->reason_length_;
       index++;
-      std::memcpy(&this->packet_data_[index], this->reason_, this->reason_length_);
+      std::memcpy (&this->packet_data_[index], this->reason_, this->reason_length_);
       index += this->reason_length_;
       while (index < this->packet_size())
         {
@@ -253,9 +252,7 @@ RTCP_BYE_Packet::dump ()
               "\nRTCP_BYE_Packet:: from ssrc(s) "));
   for (int i=0; i< this->ssrc_list_length_; i++)
     {
-      ORBSVCS_DEBUG ((LM_DEBUG,
-                  "%u ",
-                  this->ssrc_list_[i]));
+      ORBSVCS_DEBUG ((LM_DEBUG, "%u ", this->ssrc_list_[i]));
     }
   ORBSVCS_DEBUG ((LM_DEBUG,
               "\n    Reason '%s'\n",

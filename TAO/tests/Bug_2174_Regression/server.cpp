@@ -73,8 +73,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       if (remove_object)
-      {
-          PortableServer::ObjectId_var const oid = root_poa->reference_to_id(server.in());
+        {
+          PortableServer::ObjectId_var const oid = root_poa->reference_to_id (server.in ());
           root_poa->deactivate_object (oid.in ());
           ACE_DEBUG ((LM_DEBUG,
                       "server (%P) deactivated object immediately\n"

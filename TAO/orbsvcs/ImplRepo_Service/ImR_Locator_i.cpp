@@ -20,6 +20,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Vector_T.h"
 #include "ace/Task.h"
+
 #include <memory>
 
 /// We want to give shutdown a little more time to work, so that we
@@ -294,12 +295,12 @@ ImR_Locator_i::shutdown
       for (;it.next (entry) != 0; it.advance ())
         {
           Activator_Info_Ptr info = entry->int_id_;
-          ACE_ASSERT (! info.null ());
+          ACE_ASSERT (!info.null ());
           this->connect_activator (*info);
-          if (! CORBA::is_nil (info->activator.in ()))
-          {
-            acts.push_back (info->activator);
-          }
+          if (!CORBA::is_nil (info->activator.in ()))
+            {
+              acts.push_back (info->activator);
+            }
         }
 
       int shutdown_errs {};

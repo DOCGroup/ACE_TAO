@@ -30,8 +30,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get the "RootPOA"
-      CORBA::Object_var const obj = orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in ());
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
       // activate its managers so it can handle incoming requests
       poa->the_POAManager ()->activate ();

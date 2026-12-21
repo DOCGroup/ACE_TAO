@@ -55,9 +55,9 @@ TAO_Codeset_Descriptor::ncs (ACE_CDR::ULong n)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR((LM_ERROR,
-                     ACE_TEXT("(%P|%t) TAO_Codeset_Descriptor::ncs, ")
-                     ACE_TEXT("unknown codeset id 0x%x\n"),
-                     n));
+                   ACE_TEXT ("(%P|%t) TAO_Codeset_Descriptor::ncs, ")
+                   ACE_TEXT ("unknown codeset id 0x%x\n"),
+                   n));
         }
       this->ncs_ = 0;
     }

@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           tmp = root->resolve (name);
           ACE_DEBUG ((LM_INFO, "**** Resolved #example/Hello\n"));
 
-          Test::Hello_var const hello = Test::Hello::_narrow(tmp.in ());
+          Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
           if (CORBA::is_nil (hello.in ()))
             {
@@ -91,7 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           CORBA::Object_var const shutdowntmp = orb->string_to_object(ior);
 
-          Test::NsShutdown_var const shutdown = Test::NsShutdown::_narrow(shutdowntmp.in ());
+          Test::NsShutdown_var const shutdown = Test::NsShutdown::_narrow (shutdowntmp.in ());
 
           ACE_DEBUG ((LM_DEBUG, "Shutdown nsmain\n"));
           shutdown->shutdown ();

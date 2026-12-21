@@ -494,7 +494,7 @@ int run_main (int argc, ACE_TCHAR *argv [])
       ACE_ERROR_RETURN
         ((LM_ERROR,
           "Error initializing the ACE_Logging_Strategy.\n"),
-                        1);
+         1);
     }
 #endif /* !ACE_AS_STATIC_LIBS && (ACE_WIN32 ACE_HAS_SVR4_DYNAMIC_LINKING) */
 

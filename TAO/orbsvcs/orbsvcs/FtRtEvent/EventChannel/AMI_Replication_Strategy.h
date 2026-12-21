@@ -35,6 +35,7 @@ public:
    */
   AMI_Replication_Strategy(bool mt);
   ~AMI_Replication_Strategy() override = default;
+
   void replicate_request(FTRT::State const& state,
     RollbackOperation rollback,
     FtRtecEventChannelAdmin::ObjectId const& oid) override;

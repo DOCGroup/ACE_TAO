@@ -14,6 +14,7 @@
 #include "Notify_Test_Client.h"
 
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 // Data Section
@@ -68,6 +69,7 @@ private:
   CORBA::ORB_ptr orb_ {};
   bool started_ {};
 };
+
 class Supplier_Client : public Notify_Test_Client
 {
 public:
@@ -97,7 +99,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "usage:  %s "
         "-o <iorfile> -e <# of events> -d"
         "\n",
-        argv [0]),
+        argv[0]),
         -1);
   }
 

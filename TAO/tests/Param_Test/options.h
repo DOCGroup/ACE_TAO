@@ -68,6 +68,7 @@ public:
   };
 
   Options ();
+
   ~Options () = default;
 
   /// Parses the arguments passed on the command line.

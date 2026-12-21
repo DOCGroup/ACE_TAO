@@ -22,6 +22,7 @@
 #include "ace/Signal.h"
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_string.h"
+
 #include <memory>
 
 ACE_Time_Value const MAX_CLIENT_TIMEOUT (30);  // 30 secs
@@ -110,7 +111,7 @@ ClientSvcHandler::open (void* factory)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("%t: client h %H, %p\n"),
-                             this->peer ().get_handle(),
+                             this->peer ().get_handle (),
                              ACE_TEXT ("send")),
                             -1);
         }
@@ -211,8 +212,8 @@ ClientSvcHandler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask)
   // Else shut down and delete.
   if (this->iter_ >= ACE_MAX_ITERATIONS)
     {
-      return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::handle_close(handle,
-                                                                            mask);
+      return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::handle_close (handle,
+                                                                             mask);
     }
   this->shutdown ();
   ClientSvcHandler *p = const_cast<ClientSvcHandler *>(this);

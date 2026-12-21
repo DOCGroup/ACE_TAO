@@ -34,7 +34,7 @@ namespace {
     {
     }
 
-    Lockable_File (ACE_TString const& file,
+    Lockable_File (ACE_TString const &file,
                    const int flags,
                    bool unlink_in_destructor = false)
       : file_lock_ (),
@@ -166,7 +166,7 @@ namespace {
 #endif
     }
 
-    std::unique_ptr <ACE_File_Lock> file_lock_;
+    std::unique_ptr<ACE_File_Lock> file_lock_;
     FILE* file_;
     int flags_;
     bool locked_;
@@ -1286,7 +1286,7 @@ Shared_Backing_Store::LocatorListings_XMLHandler::remove_unmatched(
 }
 
 ACE_Vector<ACE_TString> const&
-Shared_Backing_Store::LocatorListings_XMLHandler::filenames() const
+Shared_Backing_Store::LocatorListings_XMLHandler::filenames () const
 {
   return this->filenames_;
 }

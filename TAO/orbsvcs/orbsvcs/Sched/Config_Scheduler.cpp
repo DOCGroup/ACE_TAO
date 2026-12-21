@@ -32,7 +32,7 @@ ACE_Config_Scheduler::create (char const * entry_point)
 
   ACE_NEW_RETURN (rt_info[0], RtecScheduler::RT_Info, -1);
 
-  rt_info[0]->entry_point = CORBA::string_dup(entry_point);
+  rt_info[0]->entry_point = CORBA::string_dup (entry_point);
   rt_info[0]->handle = -1;
   rt_info[0]->worst_case_execution_time = ORBSVCS_Time::zero ();
   rt_info[0]->typical_execution_time = ORBSVCS_Time::zero ();
@@ -470,14 +470,14 @@ void ACE_Config_Scheduler::reset (RtecScheduler::handle_t,
 
 /// Sets characteristics of the RT_Infos corresponding to the passed handles.
 /// Tuples are added in the case of existing and/or multiple definitions.
-void ACE_Config_Scheduler::set_seq (RtecScheduler::RT_Info_Set const&)
+void ACE_Config_Scheduler::set_seq (RtecScheduler::RT_Info_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
 /// Resets characteristics of the RT_Infos corresponding to the passed handles.
 /// Tuples are replaced in the case of existing and/or multiple definitions.
-void ACE_Config_Scheduler::reset_seq (RtecScheduler::RT_Info_Set const&)
+void ACE_Config_Scheduler::reset_seq (RtecScheduler::RT_Info_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -485,7 +485,7 @@ void ACE_Config_Scheduler::reset_seq (RtecScheduler::RT_Info_Set const&)
 /// Replaces all RT_Infos, resetting characteristics of the RT_Infos
 /// corresponding to the passed handles. All other RT_Infos are reset to
 /// their uninitialized values, as they were just after the create call.
-void ACE_Config_Scheduler::replace_seq (RtecScheduler::RT_Info_Set const&)
+void ACE_Config_Scheduler::replace_seq (RtecScheduler::RT_Info_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }

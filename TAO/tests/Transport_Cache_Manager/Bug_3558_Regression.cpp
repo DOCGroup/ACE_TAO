@@ -6,6 +6,7 @@
 #include "tao/Transport_Cache_Manager_T.h"
 #include "tao/ORB.h"
 #include "tao/ORB_Core.h"
+
 #include <memory>
 
 class mock_transport;
@@ -21,7 +22,7 @@ using TCM = TAO::Transport_Cache_Manager_T<mock_transport, mock_tdi, mock_ps>;
 #include "mock_ps.h"
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   int result = 0;
 

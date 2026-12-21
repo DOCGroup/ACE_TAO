@@ -165,7 +165,7 @@ ACE::HTBP::Session::outbound () const
   {
     this->reconnect();
   }
-  if ( this->outbound_ == nullptr)
+  if (this->outbound_ == nullptr)
   {
     return 0;
   }

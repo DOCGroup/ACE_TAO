@@ -15,6 +15,7 @@ class Supplier : public ACE_Event_Handler, public ShutdownCallback
 {
 public:
   Supplier () = default;
+
   ~Supplier () override = default;
   Supplier (Supplier const &) = delete;
   Supplier &operator= (Supplier const &) = delete;

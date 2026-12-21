@@ -26,7 +26,7 @@ TAO_DTP_POA_Strategy::custom_synch_request (TAO::CSD::TP_Custom_Request_Operatio
 
   TAO::CSD::TP_Custom_Synch_Request *req_ptr {};
   ACE_NEW_RETURN (req_ptr,
-                  TAO::CSD::TP_Custom_Synch_Request(op, servant_state.in ()),
+                  TAO::CSD::TP_Custom_Synch_Request (op, servant_state.in ()),
                   REQUEST_REJECTED);
 
   TAO::CSD::TP_Custom_Synch_Request_Handle const request = req_ptr;

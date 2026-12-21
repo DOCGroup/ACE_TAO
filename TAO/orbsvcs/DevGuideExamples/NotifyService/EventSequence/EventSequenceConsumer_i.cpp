@@ -1,5 +1,6 @@
 #include "EventSequenceConsumer_i.h"
 #include "tao/PortableServer/PS_CurrentC.h"
+
 #include <iostream>
 
 EventSequenceConsumer_i::EventSequenceConsumer_i (CORBA::ORB_ptr orb)
@@ -12,7 +13,7 @@ EventSequenceConsumer_i::push_structured_events (CosNotification::EventBatch con
 {
   std::cout << "events received " << std::endl;
 
-  char const* value {};
+  char const *value {};
 
   for (unsigned int n = 0; n < events.length(); ++n) {
     for (unsigned int i = 0; i < events[n].filterable_data.length(); ++i) {

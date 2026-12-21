@@ -284,8 +284,8 @@ ACE_Framework_Repository::ACE_Framework_Repository (int size)
   if (this->open (size) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Framework_Repository")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Framework_Repository")));
     }
 }
 

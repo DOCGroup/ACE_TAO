@@ -4,6 +4,7 @@
 
 #include "ace/Reactor.h"
 #include "ace/Monitor_Point_Registry.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

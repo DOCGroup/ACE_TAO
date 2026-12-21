@@ -30,7 +30,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("-k <ior> ")
                            ACE_TEXT ("-t <number of threads server has> ")
                            ACE_TEXT ("\n"),
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 

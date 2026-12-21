@@ -344,8 +344,8 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
           if (TAO_debug_level > 4)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - Did not find default ")
-                          ACE_TEXT ("svc.conf\n")));
+                             ACE_TEXT ("TAO (%P|%t) - Did not find default ")
+                             ACE_TEXT ("svc.conf\n")));
             }
           status = 0;
         }
@@ -366,14 +366,14 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - Completed initializing the ")
-                  ACE_TEXT ("process-wide service context\n")));
+                     ACE_TEXT ("TAO (%P|%t) - Completed initializing the ")
+                     ACE_TEXT ("process-wide service context\n")));
     }
 
   if (TAO_debug_level > 4)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - Default ORB services initialization begins\n")));
+                     ACE_TEXT ("TAO (%P|%t) - Default ORB services initialization begins\n")));
     }
 
   // Load more ORB-related services
@@ -382,7 +382,7 @@ TAO::ORB::open_global_services (int argc, ACE_TCHAR **argv)
   if (TAO_debug_level > 4)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - Default ORB services initialization completed\n")));
+                     ACE_TEXT ("TAO (%P|%t) - Default ORB services initialization completed\n")));
     }
 
   // Notify all other threads that may be waiting, that the global
@@ -413,9 +413,9 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
         if (TAO_debug_level > 4)
           {
             TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - Waiting for the default ")
-                        ACE_TEXT ("ORB to complete the global ")
-                        ACE_TEXT ("initialization\n")));
+                           ACE_TEXT ("TAO (%P|%t) - Waiting for the default ")
+                           ACE_TEXT ("ORB to complete the global ")
+                           ACE_TEXT ("initialization\n")));
           }
 
       ACE_MT (while (!is_ubergestalt_ready)
@@ -424,9 +424,9 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
         if (TAO_debug_level > 4)
           {
             TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - The default ")
-                        ACE_TEXT ("ORB must have completed the global ")
-                        ACE_TEXT ("initialization...\n")));
+                           ACE_TEXT ("TAO (%P|%t) - The default ")
+                           ACE_TEXT ("ORB must have completed the global ")
+                           ACE_TEXT ("initialization...\n")));
           }
       }
     else
@@ -434,10 +434,10 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
         if (TAO_debug_level > 4)
           {
             TAOLIB_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("TAO (%P|%t) - We are%Cthe default ")
-                        ACE_TEXT ("%C ORB ...\n"),
-                        (service_open_count == 0) ? " " : " not ",
-                        TAO_VERSION));
+                           ACE_TEXT ("TAO (%P|%t) - We are%Cthe default ")
+                           ACE_TEXT ("%C ORB ...\n"),
+                           (service_open_count == 0) ? " " : " not ",
+                           TAO_VERSION));
           }
       }
 
@@ -480,18 +480,18 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
   if (status == -1 && TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("TAO (%P|%t) - Skipping the process-wide ")
-      ACE_TEXT ("service configuration, service_open_count ")
-      ACE_TEXT ("= %d, status = %d\n"),
-      service_open_count,
-      status));
+                     ACE_TEXT ("TAO (%P|%t) - Skipping the process-wide ")
+                     ACE_TEXT ("service configuration, service_open_count ")
+                     ACE_TEXT ("= %d, status = %d\n"),
+                     service_open_count,
+                     status));
     }
 
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("TAO (%P|%t) - Initializing the ")
-      ACE_TEXT ("orb-specific services\n")));
+                     ACE_TEXT ("TAO (%P|%t) - Initializing the ")
+                     ACE_TEXT ("orb-specific services\n")));
     }
 
   if (parse_svcconf_args_i (argc, argv, svc_config_argv) == -1)
@@ -518,8 +518,8 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - Failed to open ORB-specific ")
-                          ACE_TEXT ("service configuration\n")));
+                             ACE_TEXT ("TAO (%P|%t) - Failed to open ORB-specific ")
+                             ACE_TEXT ("service configuration\n")));
             }
           return -1;
         }
@@ -528,8 +528,8 @@ TAO::ORB::open_services (ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> pcfg,
           if (TAO_debug_level > 4)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - Did not find default ")
-                          ACE_TEXT ("svc.conf\n")));
+                             ACE_TEXT ("TAO (%P|%t) - Did not find default ")
+                             ACE_TEXT ("svc.conf\n")));
             }
           status = 0;
         }

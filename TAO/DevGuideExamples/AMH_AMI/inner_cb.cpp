@@ -1,6 +1,7 @@
 #include "amh_ami_pch.h"
 #include "inner_cb.h"
 #include <iostream>
+
 #include <memory>
 // Implementation skeleton constructor
 Inner_callback_i::Inner_callback_i (PortableServer::POA_ptr p,
@@ -38,7 +39,7 @@ Inner_callback_i::answer_excep (Messaging::ExceptionHolder *excep_holder)
     }
   catch (CORBA::Exception const &ex)
     {
-      CORBA::Exception * const local_ex = ex._tao_duplicate();
+      CORBA::Exception * const local_ex = ex._tao_duplicate ();
       AMH_MiddleExceptionHolder amh_excep_holder (local_ex);
       this->response_handler_->get_the_answer_excep (std::addressof (amh_excep_holder));
     }

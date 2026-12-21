@@ -7,6 +7,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
+
 #include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT ("messenger.ior");

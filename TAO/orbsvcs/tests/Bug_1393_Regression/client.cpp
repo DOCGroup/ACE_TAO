@@ -13,8 +13,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const object = orb_->resolve_initial_references ("InterfaceRepository");
 
       CORBA::Repository_var const repo_ = CORBA::Repository::_narrow (object.in ());
-
-
       CORBA::ContainedSeq_var interfaces =
         repo_->contents (CORBA::dk_Interface, // Any type of contained object.
                          1); // Exclude parents of interfaces.
@@ -37,7 +35,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (std::strcmp (name.in(), "int"))
       {
         ACE_DEBUG ((LM_DEBUG, "CLIENT (%P): Interface name has been munged - it is now %C\n",
-                      name.in()));
+                      name.in ()));
         return -1;
       }
 

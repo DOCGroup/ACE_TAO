@@ -42,7 +42,9 @@ class Heartbeat_Application :
 {
 public:
   Heartbeat_Application ();
+
   ~Heartbeat_Application () override = default;
+
   Heartbeat_Application (Heartbeat_Application const &) = delete;
   Heartbeat_Application (Heartbeat_Application &&) = delete;
   Heartbeat_Application &operator= (Heartbeat_Application const &) = delete;
@@ -96,7 +98,7 @@ private:
     int handle_timeout (ACE_Time_Value const &tv, void const *act) override;
   private:
     /// We callback to this object when a message arrives.
-    Heartbeat_Application* receiver_ {};
+    Heartbeat_Application *receiver_ {};
   };
 
   /// Helpers.
@@ -364,8 +366,8 @@ Heartbeat_Application::handle_timeout (ACE_Time_Value const &, void const *)
 
           // Store our hostname and process id in the data portion of
           // the event.
-          events[0].data.payload.replace (MAXHOSTNAMELEN+11,
-                                          MAXHOSTNAMELEN+11,
+          events[0].data.payload.replace (MAXHOSTNAMELEN + 11,
+                                          MAXHOSTNAMELEN + 11,
                                           reinterpret_cast<u_char *> (this->hostname_and_pid_),
                                           0);
 

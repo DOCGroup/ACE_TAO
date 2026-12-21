@@ -167,6 +167,7 @@ class MT_Priority
 {
 public:
   MT_Priority () = default;
+
   virtual ~MT_Priority () = default;
 
   /// Sets the priority of the high priority thread.

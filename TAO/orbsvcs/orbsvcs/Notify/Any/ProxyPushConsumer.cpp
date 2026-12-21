@@ -26,7 +26,7 @@ TAO_Notify_ProxyPushConsumer::MyType ()
 }
 
 void
-TAO_Notify_ProxyPushConsumer::push (CORBA::Any const& any)
+TAO_Notify_ProxyPushConsumer::push (CORBA::Any const &any)
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == true
@@ -61,7 +61,7 @@ TAO_Notify_ProxyPushConsumer::connect_any_push_supplier (CosEventComm::PushSuppl
 
 void TAO_Notify_ProxyPushConsumer::disconnect_push_consumer ()
 {
-  TAO_Notify_ProxyPushConsumer::Ptr guard( this );
+  TAO_Notify_ProxyPushConsumer::Ptr guard (this);
   this->destroy ();
   this->self_change ();
 }
@@ -75,7 +75,7 @@ TAO_Notify_ProxyPushConsumer::get_proxy_type_name () const
 void
 TAO_Notify_ProxyPushConsumer::validate ()
 {
-  TAO_Notify_Supplier* const sup = this->supplier ();
+  TAO_Notify_Supplier * const sup = this->supplier ();
   if (sup != nullptr && ! sup->is_alive (true))
   {
     if (TAO_debug_level > 0)
@@ -89,20 +89,20 @@ TAO_Notify_ProxyPushConsumer::validate ()
 }
 
 void
-TAO_Notify_ProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& attrs)
+TAO_Notify_ProxyPushConsumer::load_attrs (TAO_Notify::NVPList const &attrs)
 {
   SuperClass::load_attrs(attrs);
   ACE_CString ior;
   if (attrs.load("PeerIOR", ior))
     {
-      CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance()->orb();
+      CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
       try
         {
-          CosNotifyComm::PushSupplier_var ps = CosNotifyComm::PushSupplier::_nil();
+          CosNotifyComm::PushSupplier_var ps = CosNotifyComm::PushSupplier::_nil ();
           if ( ior.length() > 0 )
             {
-              CORBA::Object_var const obj = orb->string_to_object(ior.c_str());
-              ps = CosNotifyComm::PushSupplier::_unchecked_narrow(obj.in());
+              CORBA::Object_var const obj = orb->string_to_object (ior.c_str ());
+              ps = CosNotifyComm::PushSupplier::_unchecked_narrow (obj.in ());
             }
           // minor hack: suppress generating subscription updates during reload.
           bool const save_updates = this->updates_off_;

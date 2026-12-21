@@ -776,6 +776,7 @@ public:
    * does not support these functions.
    */
   /// @{
+
   /// Suspend all threads
   int suspend_all ();
 

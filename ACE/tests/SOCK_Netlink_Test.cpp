@@ -23,10 +23,10 @@
 
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_time.h"
+
 #include <memory>
 
 #include <linux/rtnetlink.h>
-
 
 /**
  * NETLINK SOCKET INTERFACE is a socket API communication

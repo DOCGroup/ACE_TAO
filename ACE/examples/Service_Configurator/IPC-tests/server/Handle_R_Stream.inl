@@ -87,7 +87,6 @@ Handle_R_Stream::init (int argc, ACE_TCHAR *argv[])
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "open"), -1);
     }
-
   else if (ACE_Reactor::instance ()->register_handler
            (this, ACE_Event_Handler::ACCEPT_MASK) == -1)
     {
@@ -135,7 +134,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
   else
     {
       ACE_DEBUG ((LM_INFO, "new_remote_stream fd = %H\n",
-                 this->new_remote_stream.get_handle ()));
+                  this->new_remote_stream.get_handle ()));
     }
 
   ACE_INET_Addr sa;

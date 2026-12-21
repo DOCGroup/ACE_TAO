@@ -7,6 +7,7 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Thread.h"
 #include "ace/Get_Opt.h"
+
 #include <memory>
 
 TAO_SYNCH_MUTEX test_lock;
@@ -35,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line

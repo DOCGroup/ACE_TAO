@@ -217,7 +217,7 @@ TAO::Storable_File_Guard::load ()
                      ACE_TEXT ("TAO: (%P|%t) ERROR: State %s ")
                      ACE_TEXT ("encountered reading persistent ")
                      ACE_TEXT ("state from file\n%s\n"),
-                     state_str.c_str (), ex.get_file_name().c_str ()));
+                     state_str.c_str (), ex.get_file_name ().c_str ()));
 
       // The following opens the backup file, and copies it
       // to the primary file location.

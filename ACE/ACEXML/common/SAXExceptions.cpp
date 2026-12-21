@@ -1,5 +1,7 @@
 #include "ACEXML/common/SAXExceptions.h"
+
 #include <memory>
+
 #include "ace/Log_Msg.h"
 #include "ace/ACE.h"
 #include "ace/OS_Memory.h"

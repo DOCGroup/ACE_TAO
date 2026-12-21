@@ -36,8 +36,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   TheOrbShutdownTask::instance ()->orb (orb.in ());
 
-  CORBA::Object_var const obj
-    = orb->resolve_initial_references("RootPOA");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (obj.in ()))
     {
@@ -46,8 +45,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var const root_poa
-    = PortableServer::POA::_narrow(obj.in());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
   if (CORBA::is_nil (root_poa.in ()))
     {
@@ -56,8 +54,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POAManager_var const poa_manager
-    = root_poa->the_POAManager();
+  PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
   // Create the child POA.
   CORBA::PolicyList policies (1);
@@ -65,10 +62,10 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-  PortableServer::POA_var const child_poa
-    = root_poa->create_POA("ChildPoa",
-                           poa_manager.in (),
-                           policies);
+  PortableServer::POA_var const child_poa = root_poa->create_POA (
+    "ChildPoa",
+    poa_manager.in (),
+    policies);
 
   if (CORBA::is_nil (child_poa.in ()))
     {
@@ -204,6 +201,6 @@ ServerApp::usage_statement()
              "Default ior_filename_prefix is 'foo'.\n"
              "Default num_servants is 1.\n"
              "Default num_clients is 1.\n\n",
-             this->exe_name_.c_str()));
+             this->exe_name_.c_str ()));
 }
 

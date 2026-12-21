@@ -6,6 +6,7 @@
 #endif /* __ACE_INLINE__ */
 
 #include "orbsvcs/ESF/ESF_Shutdown_Proxy.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

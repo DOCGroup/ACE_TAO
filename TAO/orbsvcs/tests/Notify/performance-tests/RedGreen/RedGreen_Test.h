@@ -37,6 +37,7 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker () = default;
+
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;

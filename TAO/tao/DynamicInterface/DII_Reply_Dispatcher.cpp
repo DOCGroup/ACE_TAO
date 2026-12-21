@@ -4,6 +4,7 @@
 #include "tao/ORB_Core.h"
 #include "tao/Pluggable_Messaging_Utils.h"
 #include "tao/SystemException.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

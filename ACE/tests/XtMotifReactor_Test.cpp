@@ -24,6 +24,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Service_Config.h"
 #include "ace/Thread_Manager.h"
+
 #include <memory>
 
 #include "ace/OS_NS_unistd.h"
@@ -41,7 +42,7 @@ static void set_label(Widget w, const char *p)
 {
   XtVaSetValues (w,
                  XmNlabelString,
-                 XmStringCreateLocalized( const_cast<char *> (p)),
+                 XmStringCreateLocalized (const_cast<char *> (p)),
                  static_cast<void *>(0));
 }
 #define LABEL_WIDGET xmLabelWidgetClass
@@ -236,7 +237,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   digits_rc = create_box(topLevel, "digits_rc");
 
   //"Stop Test" button.
-  goodbye = XtCreateWidget ( const_cast<char *> ("goodbye"),
+  goodbye = XtCreateWidget (const_cast<char *> ("goodbye"),
                              BUTTON_WIDGET,
                              digits_rc,
                              0,

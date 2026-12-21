@@ -102,6 +102,7 @@ public:
    *
    */
   /// @{
+
   /// Set/get the next element in the list
   TAO_Queued_Message *next () const;
 

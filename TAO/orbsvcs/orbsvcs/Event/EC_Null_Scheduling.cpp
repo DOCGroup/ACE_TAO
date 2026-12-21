@@ -1,6 +1,7 @@
 #include "orbsvcs/Event/EC_Null_Scheduling.h"
 #include "orbsvcs/Event/EC_QOS_Info.h"
 #include "orbsvcs/Event/EC_Supplier_Filter.h"
+
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)

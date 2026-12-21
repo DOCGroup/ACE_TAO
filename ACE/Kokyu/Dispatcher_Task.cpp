@@ -55,7 +55,7 @@ Dispatcher_Task::initialize ()
   if (this->allocator_ == nullptr)
     {
       ACE_NEW_RETURN (this->allocator_,
-                      Dispatch_Queue_Item_Allocator(ALLOC_POOL_CHUNKS),
+                      Dispatch_Queue_Item_Allocator (ALLOC_POOL_CHUNKS),
                       -1);
       own_allocator_ = 1;
     }
@@ -116,7 +116,7 @@ Dispatcher_Task::svc ()
           continue;
         }
 
-      Dispatch_Command* const command = qitem->command ();
+      Dispatch_Command * const command = qitem->command ();
 
       ACE_ASSERT(command != 0);
       int const result = command->execute ();
@@ -139,7 +139,7 @@ Dispatcher_Task::svc ()
 int
 Dispatcher_Task::enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info)
 {
-  void* const buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
+  void * const buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
 
   if (buf == nullptr)
   {

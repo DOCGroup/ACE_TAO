@@ -134,7 +134,9 @@ public:
   TAO_Offer_Iterator_Collection& operator= (TAO_Offer_Iterator_Collection const&) = delete;
   TAO_Offer_Iterator_Collection (TAO_Offer_Iterator_Collection&&) = delete;
   TAO_Offer_Iterator_Collection& operator= (TAO_Offer_Iterator_Collection&&) = delete;
+
   TAO_Offer_Iterator_Collection () = default;
+
   ~TAO_Offer_Iterator_Collection () override;
 
   /// Retrieve n offers from the set of iterators.
@@ -172,7 +174,7 @@ class TAO_Offer_Id_Iterator :
   TAO_Offer_Id_Iterator (TAO_Offer_Id_Iterator&&) = delete;
   TAO_Offer_Id_Iterator& operator= (TAO_Offer_Id_Iterator&&) = delete;
   /// No op constructor
-  TAO_Offer_Id_Iterator() = default;
+  TAO_Offer_Id_Iterator () = default;
   ~TAO_Offer_Id_Iterator () override;
 
   /**

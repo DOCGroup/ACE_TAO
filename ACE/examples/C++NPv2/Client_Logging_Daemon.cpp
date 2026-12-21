@@ -22,7 +22,9 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/Thread_Manager.h"
 #include "Logging_Acceptor.h"
+
 #include "CLD_export.h"
+
 #include <memory>
 
 #if !defined (FLUSH_TIMEOUT)
@@ -318,7 +320,8 @@ int CLD_Connector::reconnect () {
     {
       timeout *= 2; // Exponential backoff.
     }
-    else {
+    else
+    {
       int bufsiz = ACE_DEFAULT_MAX_SOCKET_BUFSIZ;
       handler_->peer ().set_option (SOL_SOCKET, SO_SNDBUF,
                                     &bufsiz, sizeof bufsiz);

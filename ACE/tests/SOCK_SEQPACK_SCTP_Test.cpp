@@ -28,6 +28,7 @@
 #include "ace/SOCK_SEQPACK_Acceptor.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Handle_Set.h"
+
 #include <memory>
 
 #define TTCPPORT 5001
@@ -93,7 +94,7 @@ Server (void *arg)
   if (0 == result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("(%P|%t) select timed out, shutting down\n")),
+                         ACE_TEXT ("(%P|%t) select timed out, shutting down\n")),
                         0);
     }
 
@@ -144,7 +145,7 @@ Server (void *arg)
       //FUZZ: disable check_for_lack_ACE_OS
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) Negative test fail: Association")
-                  ACE_TEXT(".send_n succeeded after abort()\n")));
+                  ACE_TEXT (".send_n succeeded after abort()\n")));
       //FUZZ: enable check_for_lack_ACE_OS
 
   }
@@ -197,7 +198,6 @@ Client(void *arg)
                 ACE_TEXT ("(%P|%t) %p\n"),
                 ACE_TEXT ("Association.disable (ACE_NONBLOCK)")));
   }
-
 
   if (-1 == Stream.recv_n (&b, 1, std::addressof (tv), &bytes))
   {

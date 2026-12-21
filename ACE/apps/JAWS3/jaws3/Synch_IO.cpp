@@ -7,13 +7,13 @@
 #include "jaws3/Jaws_IO.h"
 #include "jaws3/Synch_IO.h"
 #include "jaws3/Event_Completer.h"
+
 #include <memory>
 
 static JAWS_Event_Result
 JAWS_synch_send ( ACE_HANDLE handle
                 , ACE_Message_Block *mb
-                , ACE_Time_Value const *tv = nullptr
-                )
+                , ACE_Time_Value const *tv = nullptr)
 {
   JAWS_Event_Result io_result;
 

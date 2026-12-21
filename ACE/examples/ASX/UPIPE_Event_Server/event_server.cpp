@@ -132,10 +132,10 @@ consumer (void *)
 
   secs = par2 - par1;
 
-    if (secs <= 0)
-    {
-      secs=1;
-    }
+  if (secs <= 0)
+  {
+    secs = 1;
+  }
 
     ACE_DEBUG ((LM_INFO,
                 ACE_TEXT ("consumer got %d messages of size %d ")

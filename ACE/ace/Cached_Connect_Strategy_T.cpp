@@ -12,6 +12,7 @@
 #include "ace/Service_Types.h"
 #include "ace/Thread_Manager.h"
 #include "ace/WFMO_Reactor.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -578,10 +579,10 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           // assign next iter
           iter  = next_iter;
         }
-     else
-       {
-         ++iter;
-       }
+      else
+        {
+          ++iter;
+        }
     }
 }
 

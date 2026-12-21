@@ -206,7 +206,6 @@ namespace ACE_RMCast
         ACE_Time_Value t (params_.tick ());
         ssize_t r = rsock_.recv (data, 4, addr, MSG_PEEK, std::addressof (t));
 
-
         // Check for cancellation request.
         //
         {

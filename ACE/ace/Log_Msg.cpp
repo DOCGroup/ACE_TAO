@@ -19,6 +19,7 @@
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/os_include/os_typeinfo.h"
+
 #include <memory>
 
 #if !defined (ACE_MT_SAFE) || (ACE_MT_SAFE != 0)
@@ -1784,13 +1785,11 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                     ACE_OS::strcpy (fp, ACE_TEXT ("s"));
                     if (can_check)
                       {
-                        this_len = ACE_OS::snprintf
-                          (bp, bspace, format, ACE_OS::strsignal(sig));
+                        this_len = ACE_OS::snprintf (bp, bspace, format, ACE_OS::strsignal(sig));
                       }
                     else
                       {
-                        this_len = ACE_OS::sprintf
-                          (bp, format, ACE_OS::strsignal(sig));
+                        this_len = ACE_OS::sprintf (bp, format, ACE_OS::strsignal(sig));
                       }
                     ACE_UPDATE_COUNT (bspace, this_len);
                     break;
@@ -2301,7 +2300,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                   // Stack trace up to this point
                   {
                     // skip the frame that we're currently in
-                    ACE_Stack_Trace const t(2);
+                    ACE_Stack_Trace const t (2);
 #if defined (ACE_WIN32) && defined (ACE_USES_WCHAR)
                     ACE_OS::strcpy (fp, ACE_TEXT ("S"));
 #else /* ACE_WIN32 && ACE_USES_WCHAR */
@@ -3191,9 +3190,9 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
   if (text)
     {
       wr_ptr += ACE_OS::snprintf (wr_ptr,
-                                    end_ptr - wr_ptr,
-                                    ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" - "),
-                                    text);
+                                  end_ptr - wr_ptr,
+                                  ACE_TEXT ("%") ACE_TEXT_PRIs ACE_TEXT (" - "),
+                                  text);
     }
 
   wr_ptr += ACE_OS::snprintf (wr_ptr,
@@ -3300,7 +3299,7 @@ ACE_Log_Msg::dump () const
   if (this->thr_desc_ != 0 && this->thr_desc_->state () != 0)
     {
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthr_state_ = %d\n"),
-                  this->thr_desc_->state ()));
+                     this->thr_desc_->state ()));
     }
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_off_ = %d\n"), this->msg_off_));
 

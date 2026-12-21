@@ -221,19 +221,19 @@ NSGROUP::run_cmd ()
 
     case NSGROUP_GROUP_CREATE:
       rc = svc_.group_create (group_arg (), policy_arg ());
-    break;
+      break;
 
     case NSGROUP_GROUP_BIND:
       rc = svc_.group_bind (group_arg (), namepath_arg ());
-    break;
+      break;
 
     case NSGROUP_GROUP_UNBIND:
       rc = svc_.group_unbind (namepath_arg ());
-    break;
+      break;
 
     case NSGROUP_GROUP_MODIFY:
       rc = svc_.group_modify (group_arg (), policy_arg ());
-    break;
+      break;
 
     case NSGROUP_GROUP_LIST:
       rc = svc_.group_list ();
@@ -241,23 +241,23 @@ NSGROUP::run_cmd ()
 
     case NSGROUP_GROUP_REMOVE:
       rc = svc_.group_remove (group_arg ());
-    break;
+      break;
 
     case NSGROUP_MEMBER_LIST:
       rc = svc_.member_list (group_arg ());
-    break;
+      break;
 
     case NSGROUP_MEMBER_ADD:
       rc = svc_.member_add (group_arg (), location_arg (), ior_arg ());
-    break;
+      break;
 
     case NSGROUP_MEMBER_REMOVE:
       rc = svc_.member_remove (group_arg (), location_arg ());
-    break;
+      break;
 
     case NSGROUP_MEMBER_SHOW:
       rc = svc_.member_show (group_arg (), location_arg ());
-    break;
+      break;
 
     default:
       show_usage ();

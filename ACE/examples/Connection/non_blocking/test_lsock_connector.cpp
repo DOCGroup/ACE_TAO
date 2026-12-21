@@ -1,6 +1,5 @@
 #include "ace/LSOCK_Connector.h"
 #include "ace/Log_Msg.h"
-
 #if defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
 int
 ACE_TMAIN (int, ACE_TCHAR *argv[])

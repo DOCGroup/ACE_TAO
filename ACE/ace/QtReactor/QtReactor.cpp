@@ -1,4 +1,5 @@
 #include "ace/QtReactor/QtReactor.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -351,7 +352,7 @@ ACE_QtReactor::bit_ops (ACE_HANDLE handle,
 void
 ACE_QtReactor::create_notifiers_for_handle (ACE_HANDLE handle)
 {
-    QSocketNotifier *qsock_notifier {};
+  QSocketNotifier *qsock_notifier {};
 
     // if there is already a read socket notifier for this handle, do nothing
     // otherwise create read notifier
@@ -476,7 +477,7 @@ ACE_QtReactor::register_handler_i (ACE_HANDLE handle, ACE_Event_Handler *handler
       == -1)
     {
         // destroy notifiers only when there is no handler for handle
-        if ( !ACE_Select_Reactor::find_handler( handle ) )
+        if (!ACE_Select_Reactor::find_handler (handle))
           {
             this->destroy_notifiers_for_handle (handle);
           }
@@ -502,7 +503,7 @@ int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 
   int const result = ACE_Select_Reactor::remove_handler_i (handle, mask);
   // Destroy notifiers only when there is no handler for the handle.
-  if ( !ACE_Select_Reactor::find_handler( handle ) )
+  if (!ACE_Select_Reactor::find_handler (handle))
     {
       this->destroy_notifiers_for_handle (handle);
     }
@@ -529,7 +530,7 @@ ACE_QtReactor::reset_timeout ()
     }
 
   ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (nullptr) ;
+    this->timer_queue_->calculate_timeout (nullptr);
 
   if (max_wait_time)
   {
@@ -584,9 +585,9 @@ ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler,
   ACE_TRACE ("ACE_QtReactor::cancel_timer");
 
   if (ACE_Select_Reactor::cancel_timer (handler,
-                                        dont_call_handle_close ) == -1 )
+                                        dont_call_handle_close) == -1)
     {
-      return -1 ;
+      return -1;
     }
   else
   {
@@ -601,9 +602,9 @@ int ACE_QtReactor::cancel_timer (long timer_id, void const **arg, int dont_call_
 
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
-                                        dont_call_handle_close ) == -1 )
+                                        dont_call_handle_close) == -1)
     {
-      return -1 ;
+      return -1;
     }
   else
   {

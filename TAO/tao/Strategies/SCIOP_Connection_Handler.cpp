@@ -28,12 +28,13 @@
 #include "tao/Protocols_Hooks.h"
 #include "tao/Wait_Strategy.h"
 #include "ace/os_include/os_netdb.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_SCIOP_Connection_Handler::TAO_SCIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_SCIOP_SVC_HANDLER (t, nullptr , 0),
+  : TAO_SCIOP_SVC_HANDLER (t, nullptr, 0),
     TAO_Connection_Handler (nullptr),
     dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2)
 {
@@ -216,9 +217,9 @@ TAO_SCIOP_Connection_Handler::open (void*)
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT("TAO(%P|%t) - SCIOP_Connection_Handler::open, ")
-                  ACE_TEXT("The local addr is (%C)\n"),
-                  local_addr.get_host_addr ()));
+                ACE_TEXT("TAO(%P|%t) - SCIOP_Connection_Handler::open, ")
+                ACE_TEXT("The local addr is (%C)\n"),
+                local_addr.get_host_addr ()));
     }
 
   if (local_addr.get_ip_address () == remote_addr.get_ip_address ()

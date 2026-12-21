@@ -138,7 +138,7 @@ Consumer_Handler::parse_args ()
                            " [-a stock_name]"
                            " [-t threshold]"
                            "\n",
-                           this->argv_ [0]),
+                           this->argv_[0]),
                           -1);
       }
 

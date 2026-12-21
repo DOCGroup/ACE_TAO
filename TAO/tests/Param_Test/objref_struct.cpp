@@ -5,6 +5,7 @@
  */
 
 #include "helper.h"
+
 #include <cstring>
 #include "objref_struct.h"
 
@@ -137,7 +138,6 @@ Test_Objref_Struct::check_validity ()
   {
     return false;
   }
-
 
   try
     {

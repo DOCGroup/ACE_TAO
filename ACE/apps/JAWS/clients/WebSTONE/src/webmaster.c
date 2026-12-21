@@ -1422,7 +1422,7 @@ void
 HostEntCpy(struct hostent *dest, struct hostent *src)
 {
 
-  dest->h_name = (char *)malloc(strlen(src->h_name)+1);
+  dest->h_name = (char *)malloc(strlen(src->h_name) + 1);
   strcpy(dest->h_name, src->h_name);
   printf("WebMaster name = %s\n", dest->h_name);
   dest->h_aliases = src->h_aliases;

@@ -123,7 +123,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
     ACE_DEBUG ((LM_DEBUG, "TAO_Notify_Tests_RT_Test_Filter (%x) ::match_structured (%t)\n", this));
   }
 
-  TAO_Root_POA * const poa = dynamic_cast<TAO_Root_POA*>(this->_default_POA ());
+  TAO_Root_POA* const poa = dynamic_cast<TAO_Root_POA*> (this->_default_POA ());
 
   ACE_ASSERT (poa != nullptr);
 
@@ -134,10 +134,10 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
   RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources * const tss = orb->orb_core ()->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources* const tss = orb->orb_core ()->get_tss_resources ();
 
   // Get the lane attribute in TSS.
-  TAO_Thread_Lane * const lane = static_cast<TAO_Thread_Lane*> (tss->lane_);
+  TAO_Thread_Lane* const lane = static_cast<TAO_Thread_Lane*> (tss->lane_);
 
   // Check if the event carries a Priority.
   CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
@@ -151,13 +151,13 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
           if (TAO_debug_level > 0)
             {
-              ACE_DEBUG ((LM_DEBUG,"(%P, %t) Event at %d priority, expected at %d\n",
+              ACE_DEBUG ((LM_DEBUG, "(%P, %t) Event at %d priority, expected at %d\n",
                           current->the_priority (), event_priority));
             }
 
           if (current->the_priority () != event_priority)
             {
-              ACE_DEBUG ((LM_DEBUG,"(%t) Error: Event at %d priority, expected at %d\n",
+              ACE_DEBUG ((LM_DEBUG, "(%t) Error: Event at %d priority, expected at %d\n",
                           current->the_priority (), event_priority));
             }
 
@@ -177,8 +177,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
                       lane->id ()));
         }
 
-      if (this->expected_lane_id_ != lane->id ()
-          ||
+      if (this->expected_lane_id_ != lane->id () ||
           this->expected_pool_id_ != lane->pool ().id ())
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -199,9 +198,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
                       this->expected_lane_id_));
         }
 
-      if (this->expected_lane_id_ != 0
-          ||
-          this->expected_pool_id_ != 0)
+      if (this->expected_lane_id_ != 0 || this->expected_pool_id_ != 0)
         {
           ACE_DEBUG ((LM_DEBUG,
                       " (%t) Error: (default thread pool) Expected (pool = %d; lane = %d)\n",

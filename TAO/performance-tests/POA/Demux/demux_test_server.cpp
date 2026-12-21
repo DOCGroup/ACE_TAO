@@ -211,7 +211,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
               // activate the object
               try
                 {
-                  Demux_Test_i * demux_test_i_ptr {};
+                  Demux_Test_i *demux_test_i_ptr {};
                   ACE_NEW_RETURN (demux_test_i_ptr,
                                   Demux_Test_i,
                                   -1);
@@ -252,7 +252,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
 
               try
                 {
-                  Demux_Test_i * demux_test_i_ptr {};
+                  Demux_Test_i *demux_test_i_ptr {};
                   ACE_NEW_RETURN (demux_test_i_ptr,
                                   Demux_Test_i (this->child_poa_[i].in ()),
                                   -1);

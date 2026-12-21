@@ -1,4 +1,5 @@
 #include "tao/debug.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -64,8 +65,8 @@ TAO::CSD::Strategy_Base::dispatch_request
         if (TAO_debug_level > 0)
           {
             TAOLIB_ERROR((LM_ERROR,
-                       ACE_TEXT("(%P|%t) Unknown result (%d) from call to ")
-                       ACE_TEXT("dispatch_remote_request_i().\n"), result));
+                          ACE_TEXT("(%P|%t) Unknown result (%d) from call to ")
+                          ACE_TEXT("dispatch_remote_request_i().\n"), result));
           }
         // Since we do not know what to do here, just do the minimum, which
         // treats this case just like the DISPATCH_HANDLED case, for better

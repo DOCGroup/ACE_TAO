@@ -7,6 +7,7 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ami_test_i.h"
+
 #include <memory>
 
 ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");

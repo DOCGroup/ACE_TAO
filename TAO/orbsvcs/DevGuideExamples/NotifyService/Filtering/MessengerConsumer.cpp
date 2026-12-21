@@ -3,8 +3,8 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
-
 #include "StructuredEventConsumer_i.h"
+
 #include <iostream>
 
 #define CA_FILTER "($.From == 'sysadmin@company.com') and ($.Subject == 'urgent') "
@@ -14,7 +14,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     CORBA::Object_var naming_obj =
       orb->resolve_initial_references ("NameService");

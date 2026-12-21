@@ -68,7 +68,7 @@ ACE_Message_Queue_Ex<ACE_MESSAGE_TYPE, ACE_SYNCH_USE, TIME_POLICY>::ACE_Message_
   if (this->queue_.open (high_water_mark, low_water_mark, ns) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("ACE_Message_Queue_Ex")));
+                     ACE_TEXT ("ACE_Message_Queue_Ex")));
     }
 }
 
@@ -1072,7 +1072,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::ACE_Message_Queue (size_t hwm,
   if (this->open (hwm, lwm, ns) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("open")));
+                     ACE_TEXT ("open")));
     }
 
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
@@ -1105,7 +1105,7 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::~ACE_Message_Queue ()
   if (this->head_ != nullptr && this->close () == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("close")));
+                     ACE_TEXT ("close")));
     }
 
 #if defined (ACE_HAS_MONITOR_POINTS) && (ACE_HAS_MONITOR_POINTS == 1)
@@ -1746,8 +1746,8 @@ ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_deadline_i (ACE_Message_B
   if (this->head_ == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Attempting to dequeue from empty queue")),
-                        -1);
+                           ACE_TEXT ("Attempting to dequeue from empty queue")),
+                          -1);
     }
   ACE_TRACE ("ACE_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::dequeue_deadline_i");
 

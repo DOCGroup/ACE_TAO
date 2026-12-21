@@ -5,6 +5,7 @@
 
 #include "Load_Balancer_i.h"
 #include <memory>
+
 #include "ace/OS_NS_time.h"
 
 void
@@ -55,7 +56,7 @@ Object_Group_Factory_i::make_group (bool random,
       Load_Balancer::Object_Group_var group;
 
       // Create an appropriate servant.
-      Object_Group_i * group_servant {};
+      Object_Group_i *group_servant {};
       if (random)
       {
         ACE_NEW_THROW_EX (group_servant,
@@ -125,7 +126,7 @@ Object_Group_Factory_i::resolve (char const * id)
 Load_Balancer::Group_List *
 Object_Group_Factory_i::list_groups (bool random)
 {
-  Load_Balancer::Group_List * list {};
+  Load_Balancer::Group_List *list {};
 
   // Figure out the length of the list.
   CORBA::ULong len;
@@ -284,7 +285,7 @@ Object_Group_i::resolve_with_id (char const * id)
 Load_Balancer::Member_ID_List *
 Object_Group_i::members ()
 {
-  Load_Balancer::Member_ID_List * list {};
+  Load_Balancer::Member_ID_List *list {};
 
   // Figure out the length of the list.
   CORBA::ULong len = members_.current_size ();
@@ -363,7 +364,7 @@ Random_Object_Group::resolve ()
 
   ACE_DEBUG ((LM_DEBUG, "Load_Balancer: In <%C> Group resolved to <%C>\n",
               id_.c_str (),
-              id->c_str()));
+              id->c_str ()));
 
   // Return the object reference corresponding to the found id to the client.
   members_.find (*id, obj);

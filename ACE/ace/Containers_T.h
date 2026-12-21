@@ -437,6 +437,7 @@ public:
 
   /// Always returns false since the stack is unbounded.
   bool is_full () const;
+
   /// @}
   /// @name Auxiliary methods (not strictly part of the Stack ADT)
   /// @{

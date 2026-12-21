@@ -43,6 +43,7 @@ public:
   ACE_Errno_Guard (ACE_Errno_Guard &&) = delete;
   ACE_Errno_Guard &operator= (ACE_Errno_Guard const &) = delete;
   ACE_Errno_Guard &operator= (ACE_Errno_Guard &&) = delete;
+
   ///  Stash the value of @a error into @c error_ and initialize the
   ///  @c errno_ptr_ to the address of @a errno_ref.
   ACE_Errno_Guard (ACE_ERRNO_TYPE &errno_ref,

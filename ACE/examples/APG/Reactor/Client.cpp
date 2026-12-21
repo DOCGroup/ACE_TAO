@@ -7,6 +7,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
 #include "Client.h"
+
 #include <memory>
 
 // Listing 2 code/ch07

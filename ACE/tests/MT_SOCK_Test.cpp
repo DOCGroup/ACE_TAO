@@ -21,6 +21,7 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
 #include "ace/Time_Value.h"
+
 #include <memory>
 
 static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";
@@ -133,7 +134,7 @@ client (void *arg)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
-      ACE_TEXT ("client: recv_n")));
+                  ACE_TEXT ("client: recv_n")));
     }
 
   ACE_DEBUG

@@ -54,6 +54,7 @@ public:
   /// Encodes the endpoints in the profiles into the TAO_TAG_ENDPOINTS
   /// tag component of profiles.
   virtual int encode_endpoints (TAO_MProfile &mprofile) = 0;
+
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

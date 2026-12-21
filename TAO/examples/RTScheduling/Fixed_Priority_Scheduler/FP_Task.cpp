@@ -5,6 +5,7 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/Countdown_Time.h"
+
 #include <memory>
 
 FP_Task::FP_Task (int importance,
@@ -147,7 +148,6 @@ FP_Task::perform_task ()
                   ACE_DEBUG ((LM_DEBUG,
                               "Waiting on count down\n"));
                 }
-
 
               ACE::is_prime (prime_number,
                              2,

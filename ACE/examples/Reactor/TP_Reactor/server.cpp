@@ -11,6 +11,7 @@
 #include <ace/streams.h>
 #include <ace/Thread_Manager.h>
 #include <ace/TP_Reactor.h>
+
 #include <memory>
 
 #include "AcceptHandler.h"
@@ -23,7 +24,7 @@
 ACE_THR_FUNC_RETURN threadFunc(void *arg) {
     ACE_TRACE("threadFunc(void *)");
 
-    ACE_Reactor * const reactor = static_cast<ACE_Reactor *> (arg);
+    ACE_Reactor *const reactor = static_cast<ACE_Reactor *> (arg);
     reactor->run_reactor_event_loop();
 
     return ACE_THR_FUNC_RETURN_NULL;

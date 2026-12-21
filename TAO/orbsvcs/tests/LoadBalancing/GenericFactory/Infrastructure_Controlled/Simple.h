@@ -13,6 +13,7 @@ class Simple
 {
 public:
   Simple () = default;
+
   Simple (Simple const &) = delete;
   Simple &operator= (Simple const &) = delete;
   Simple (Simple &&) = delete;

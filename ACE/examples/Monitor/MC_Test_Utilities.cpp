@@ -67,6 +67,7 @@ MC_Test_Utilities::display_bytes_sent (
   display_timestamp (data);
   cout << static_cast<ACE_UINT64> (data.value_) << endl;
 }
+
 void
 MC_Test_Utilities::display_bytes_received (
   Monitor_Control_Types::Data const &data)
@@ -84,6 +85,7 @@ MC_Test_Utilities::display_packets_sent (
   display_timestamp (data);
   cout << static_cast<ACE_UINT64> (data.value_) << endl;
 }
+
 void
 MC_Test_Utilities::display_packets_received (
   Monitor_Control_Types::Data const &data)

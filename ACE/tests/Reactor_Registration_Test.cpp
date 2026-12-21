@@ -11,6 +11,7 @@
 #include "ace/TP_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/ACE.h"
+
 #include <memory>
 
 static const char message[] = "abcdefghijklmnopqrstuvwxyz";

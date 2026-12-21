@@ -16,6 +16,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Timer_Heap.h"
 #include "ace/Timer_Queue_Adapters.h"
+
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)

@@ -1034,8 +1034,8 @@ Persistent_Test_Begin::execute (TAO_Naming_Client &root_context)
 
 Persistent_Test_End::Persistent_Test_End (CORBA::ORB_ptr orb,
                                           ACE_TCHAR const *ior)
-  : orb_ (orb),
-    ior_ (ior)
+  : orb_ (orb)
+  , ior_ (ior)
 {
 }
 

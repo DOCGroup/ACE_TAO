@@ -2,9 +2,10 @@
 #include "Test_i.h"
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/Shutdown_Utilities.h"
+
 #include <memory>
 
-ACE_TCHAR const * ior_output_file {};
+ACE_TCHAR const *ior_output_file {};
 
 class Service_Shutdown_Functor : public Shutdown_Functor
 {

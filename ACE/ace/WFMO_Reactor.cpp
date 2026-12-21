@@ -1150,8 +1150,8 @@ ACE_WFMO_Reactor::ACE_WFMO_Reactor (ACE_Sig_Handler *sh,
   if (this->open (ACE_WFMO_Reactor::DEFAULT_SIZE, 0, sh, tq, 0, notify) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("WFMO_Reactor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("WFMO_Reactor")));
     }
 }
 
@@ -1183,8 +1183,8 @@ ACE_WFMO_Reactor::ACE_WFMO_Reactor (size_t size,
   if (this->open (size, 0, sh, tq, 0, notify) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("WFMO_Reactor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("WFMO_Reactor")));
     }
 }
 #if defined (_MSC_VER)
@@ -1280,8 +1280,8 @@ ACE_WFMO_Reactor::open (size_t size,
   if (this->handler_rep_.open (size + 2) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("opening handler repository")),
-                        -1);
+                            ACE_TEXT ("opening handler repository")),
+                           -1);
     }
   else
     {
@@ -1317,9 +1317,9 @@ ACE_WFMO_Reactor::open (size_t size,
   if (this->notify_handler_->open (this, this->timer_queue_) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("opening notify handler ")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("opening notify handler ")),
+                           -1);
     }
 
   // Register for <wakeup_all_threads> event
@@ -1327,9 +1327,9 @@ ACE_WFMO_Reactor::open (size_t size,
                               this->wakeup_all_threads_.handle ()) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("registering thread wakeup handler")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("registering thread wakeup handler")),
+                           -1);
     }
 
   // Since we have added two handles into the handler repository,

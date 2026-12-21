@@ -11,6 +11,7 @@
 #include "orbsvcs/Notify/Properties.h"
 #include "orbsvcs/Notify/POA_Helper.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
+
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -106,7 +107,7 @@ TAO_Notify_Proxy::obtain_types (CosNotifyChannelAdmin::ObtainInfoMode mode, TAO_
 }
 
 void
-TAO_Notify_Proxy::qos_changed (TAO_Notify_QoSProperties const& qos_properties)
+TAO_Notify_Proxy::qos_changed (TAO_Notify_QoSProperties const &qos_properties)
 {
   //Inform Peers of qos changes.
   TAO_Notify_Peer* peer = this->peer ();
@@ -129,7 +130,7 @@ TAO_Notify_Proxy::save_persistent (TAO_Notify::Topology_Saver& saver)
     TAO_Notify::NVPList attrs;
     this->save_attrs(attrs);
 
-    char const * type_name = this->get_proxy_type_name ();
+    char const *type_name = this->get_proxy_type_name ();
     bool want_all_children = saver.begin_object(this->id(), type_name, attrs, changed);
 
     if (want_all_children || this->filter_admin_.is_changed ())
@@ -161,7 +162,7 @@ TAO_Notify_Proxy::save_attrs (TAO_Notify::NVPList& attrs)
 
 TAO_Notify::Topology_Object*
 TAO_Notify_Proxy::load_child (ACE_CString const &type, CORBA::Long id,
-  TAO_Notify::NVPList const& attrs)
+  TAO_Notify::NVPList const &attrs)
 {
   ACE_UNUSED_ARG (id);
   ACE_UNUSED_ARG (attrs);

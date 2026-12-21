@@ -23,6 +23,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Service_Config.h"
 #include "ace/Thread_Manager.h"
+
 #include <memory>
 
 #include "ace/OS_NS_unistd.h"
@@ -51,7 +52,7 @@ static void set_label(Widget w, const char *p)
 #define PRESS_ME_CALLBACK XtNcallback
 static Widget create_box(Widget parent, const char * name)
 {
-    return XtCreateWidget( const_cast<char *> (name), boxWidgetClass, parent, 0, 0);
+    return XtCreateWidget (const_cast<char *> (name), boxWidgetClass, parent, 0, 0);
 }
 
 // Port we listen on.
@@ -233,7 +234,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   digits_rc = create_box(topLevel, "digits_rc");
 
   //"Stop Test" button.
-  goodbye = XtCreateWidget ( const_cast<char *> ("goodbye"),
+  goodbye = XtCreateWidget (const_cast<char *> ("goodbye"),
                              BUTTON_WIDGET,
                              digits_rc,
                              0,

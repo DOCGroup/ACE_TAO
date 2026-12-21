@@ -369,15 +369,15 @@ IdAssignment::destroy_supplier_admin (
 void
 IdAssignment::run_test()
 {
-  CosNotifyChannelAdmin::ChannelID* ec_id {};
+  CosNotifyChannelAdmin::ChannelID *ec_id {};
   ACE_NEW (ec_id,
            CosNotifyChannelAdmin::ChannelID [this->ec_count_]);
 
-  CosNotifyChannelAdmin::AdminID* consumer_admin_id {};
+  CosNotifyChannelAdmin::AdminID *consumer_admin_id {};
   ACE_NEW (consumer_admin_id,
            CosNotifyChannelAdmin::AdminID [this->consumer_admin_count_]);
 
-  CosNotifyChannelAdmin::AdminID* supplier_admin_id {};
+  CosNotifyChannelAdmin::AdminID *supplier_admin_id {};
   ACE_NEW (supplier_admin_id,
            CosNotifyChannelAdmin::AdminID [this->supplier_admin_count_]);
 

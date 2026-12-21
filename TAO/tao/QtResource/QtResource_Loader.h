@@ -53,6 +53,7 @@ namespace TAO
     QtResource_Loader &operator= (QtResource_Loader &&) = delete;
     QtResource_Loader (QApplication *qapp);
     virtual ~QtResource_Loader ();
+
   };
 }
 

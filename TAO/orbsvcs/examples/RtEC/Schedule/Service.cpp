@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #endif /* 0 */
 
       // Create an scheduling service
-      POA_RtecScheduler::Scheduler* sched_impl {};
+      POA_RtecScheduler::Scheduler *sched_impl {};
       if (config_run)
         {
           ACE_NEW_RETURN (sched_impl,

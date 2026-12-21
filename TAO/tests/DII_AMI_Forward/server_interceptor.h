@@ -17,7 +17,6 @@
 /// Server-side echo interceptor used for visual checks.
 class ForwardTest_Request_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor
-
 {
   // = Server-side echo interceptor.  For checking interceptor visually only.
 public:

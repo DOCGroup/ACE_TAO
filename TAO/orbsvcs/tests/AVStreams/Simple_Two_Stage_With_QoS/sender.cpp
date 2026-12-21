@@ -1,4 +1,5 @@
 #include "sender.h"
+
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
@@ -43,7 +44,6 @@ Sender_StreamEndPoint::get_callback (char const *,
     negotiator->_this ();
 
   this->set_negotiator (negotiator_obj.in ());
-
   return 0;
 }
 
@@ -180,7 +180,6 @@ Sender::fill_qos (AVStreams::streamQoS &qos)
   qos[0].QoSParams[0].property_name = CORBA::string_dup ("Diffserv_Codepoint");
   qos [0].QoSParams [0].property_value <<= (CORBA::Long) 63;
 #endif
-
 }
 
 // Method to get the object reference of the receiver
@@ -205,7 +204,6 @@ Sender::bind_to_receiver ()
                          "Could not resolve Receiver_MMdevice in Naming service\n"),
                         -1);
     }
-
   return 0;
 }
 

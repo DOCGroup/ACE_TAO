@@ -8,6 +8,7 @@
 #include "tao/Network_Priority_Protocols_Hooks.h"
 #include "tao/debug.h"
 #include "tao/SystemException.h"
+
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

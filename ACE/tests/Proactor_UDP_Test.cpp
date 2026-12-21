@@ -8,6 +8,7 @@
  */
 
 #include "test_config.h"
+
 #include <memory>
 #include <cstring>
 

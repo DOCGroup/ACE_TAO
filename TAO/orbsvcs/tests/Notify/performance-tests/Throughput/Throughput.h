@@ -66,7 +66,7 @@ public:
         const CosNotification::StructuredEvent & notification) override;
 
   /// Accumulate the throughput statistics into <throughput>
-  void accumulate_into (ACE_Throughput_Stats &throughput) const;
+  void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
   /// Report the collected throughput statistics using @a msg and @a gsf.
   void dump_stats (ACE_TCHAR const* msg,

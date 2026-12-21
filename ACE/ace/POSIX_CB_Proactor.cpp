@@ -6,6 +6,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Object_Manager.h"
 #include "ace/OS_NS_sys_time.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -125,8 +126,8 @@ ACE_POSIX_CB_Proactor::handle_events_i (u_long milli_seconds)
       if (lerror != ETIME &&   // timeout
           lerror != EINTR )    // interrupted system call
         ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT("%N:%l:(%P | %t)::%p\n"),
-                    ACE_TEXT("ACE_POSIX_CB_Proactor::handle_events:")
+                    ACE_TEXT ("%N:%l:(%P | %t)::%p\n"),
+                    ACE_TEXT ("ACE_POSIX_CB_Proactor::handle_events:")
                     ACE_TEXT("semaphore acquire failed")
                   ));
     }
@@ -150,7 +151,7 @@ ACE_POSIX_CB_Proactor::handle_events_i (u_long milli_seconds)
 
       if (asynch_result == nullptr)
       {
-          break;
+        break;
       }
 
       // Call the application code.

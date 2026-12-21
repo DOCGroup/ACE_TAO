@@ -15,6 +15,7 @@
 #include "tests/RTCORBA/common_args.cpp"
 #include "tests/RTCORBA/check_supported_priorities.cpp"
 #include "ace/Event.h"
+
 #include <memory>
 
 enum Priority_Setting
@@ -533,8 +534,7 @@ Paced_Worker::print_stats (ACE_hrtime_t test_end)
                   made_total_deadlines,
                   missed_total_deadlines,
                   this->missed_start_deadlines_,
-                  this->missed_end_deadlines_,
-                  made_total_deadlines * 100 / (double) this->history_.max_samples (),
+                  this->missed_end_deadlines_, made_total_deadlines * 100 / (double) this->history_.max_samples (),
                   made_total_deadlines / to_seconds (test_end - test_start, gsf)));
     }
   else
@@ -546,7 +546,6 @@ Paced_Worker::print_stats (ACE_hrtime_t test_end)
                   made_total_deadlines * 100 / (double) this->history_.max_samples (),
                   made_total_deadlines / to_seconds (test_end - test_start, gsf)));
     }
-
 
   if (do_dump_history)
     {

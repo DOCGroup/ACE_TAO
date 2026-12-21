@@ -2,6 +2,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
+
 #include <memory>
 
 // Create a singleton instance of the Sender.
@@ -220,7 +221,6 @@ Sender::init (int argc,
                          "(%P|%t) Error binding to the naming service\n"),
                         -1);
     }
-
 
   // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);

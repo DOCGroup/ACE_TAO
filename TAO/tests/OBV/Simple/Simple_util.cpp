@@ -93,7 +93,7 @@ Server<Servant>::init (char const *servant_name,
   // macros?!
   try
     {
-      CORBA::String_var const str  =
+      CORBA::String_var const str =
         this->orb_manager_.activate_under_child_poa (servant_name,
                                                      std::addressof (this->servant_));
 

@@ -1,7 +1,7 @@
 #include "UDP_i.h"
 
-UDP_i::UDP_i (CORBA::ORB_ptr o) :
-  orb_(CORBA::ORB::_duplicate (o))
+UDP_i::UDP_i (CORBA::ORB_ptr o)
+  : orb_ (CORBA::ORB::_duplicate (o))
 {
 }
 

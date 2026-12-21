@@ -436,10 +436,10 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
   // called "TAO_USE_IMR". Do it here so that it can be overridden by
   // the "-ORBUseIMR" command line argument.
   //
-  char* const use_IMR_env_var_value = ACE_OS::getenv  ("TAO_USE_IMR") ;
-  if  (use_IMR_env_var_value != nullptr)
+  char * const use_IMR_env_var_value = ACE_OS::getenv ("TAO_USE_IMR");
+  if (use_IMR_env_var_value != nullptr)
     {
-      this->use_implrepo_ = ACE_OS::atoi  (use_IMR_env_var_value) ;
+      this->use_implrepo_ = ACE_OS::atoi (use_IMR_env_var_value);
     }
 
   while (arg_shifter.is_anything_left ())
@@ -1455,16 +1455,16 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
   this->orb_params ()->negotiate_codesets (negotiate_codesets);
 
-  if (this->codeset_manager())
+  if (this->codeset_manager ())
     {
-      this->codeset_manager_->open(*this);
+      this->codeset_manager_->open (*this);
     }
   else
-    if  (TAO_debug_level > 0)
+    if (TAO_debug_level > 0)
       {
         TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("TAO (%P|%t) - ORB_Core: ")
-                    ACE_TEXT("Codeset Manager not available\n")));
+                    ACE_TEXT ("TAO (%P|%t) - ORB_Core: ")
+                    ACE_TEXT ("Codeset Manager not available\n")));
       }
 
   // Set up the pluggable protocol infrastructure.  First get a
@@ -1873,7 +1873,7 @@ TAO_ORB_Core::endpoint_selector_factory ()
     }
 
   // If not, look in the service repository for an instance.
-  char const* endpoint_selector_factory_name =
+  char const *endpoint_selector_factory_name =
     this->orb_params ()->endpoint_selector_factory_name ();
 
   this->endpoint_selector_factory_ =
@@ -2950,7 +2950,7 @@ TAO_ORB_Core::resolve_rir (char const *name)
       if (list_of_profiles[list_of_profiles.length() - 1] !=
           object_key_delimiter)
       {
-            list_of_profiles += ACE_CString (object_key_delimiter);
+        list_of_profiles += ACE_CString (object_key_delimiter);
       }
 
       list_of_profiles += object_id;
@@ -3479,8 +3479,7 @@ TAO_ORB_Core::ior_interceptor_adapter ()
 
 void
 TAO_ORB_Core::add_interceptor (
-   PortableInterceptor::ClientRequestInterceptor_ptr interceptor
-   )
+   PortableInterceptor::ClientRequestInterceptor_ptr interceptor)
 {
   if (this->clientrequestinterceptor_adapter_i ())
     {
@@ -3528,8 +3527,7 @@ TAO_ORB_Core::clientrequestinterceptor_adapter_i ()
 
 void
 TAO_ORB_Core::add_interceptor (
-   PortableInterceptor::ServerRequestInterceptor_ptr interceptor
-   )
+   PortableInterceptor::ServerRequestInterceptor_ptr interceptor)
 {
   if (this->serverrequestinterceptor_adapter_i ())
     {
@@ -3550,7 +3548,7 @@ TAO_ORB_Core::add_interceptor (
 void
 TAO_ORB_Core::add_interceptor (
    PortableInterceptor::ClientRequestInterceptor_ptr interceptor,
-   CORBA::PolicyList const& policies)
+   CORBA::PolicyList const &policies)
 {
   if (this->clientrequestinterceptor_adapter_i ())
     {
@@ -3573,7 +3571,7 @@ TAO_ORB_Core::add_interceptor (
 void
 TAO_ORB_Core::add_interceptor (
    PortableInterceptor::ServerRequestInterceptor_ptr interceptor,
-   CORBA::PolicyList const& policies)
+   CORBA::PolicyList const &policies)
 {
   if (this->serverrequestinterceptor_adapter_i ())
     {

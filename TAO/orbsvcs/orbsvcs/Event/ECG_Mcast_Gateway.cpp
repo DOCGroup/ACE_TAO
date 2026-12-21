@@ -14,6 +14,7 @@
 #include "ace/Arg_Shifter.h"
 #include "tao/ORB_Core.h"
 #include "ace/OS_NS_strings.h"
+
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)

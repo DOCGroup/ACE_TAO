@@ -15,7 +15,7 @@ JAWS_Parse_Headers::parse_headers (JAWS_Header_Info *info,
     {
       if (mb.rd_ptr () == mb.wr_ptr ())
       {
-          break;
+        break;
       }
 
       char *p = mb.rd_ptr ();

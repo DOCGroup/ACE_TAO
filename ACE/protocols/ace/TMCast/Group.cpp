@@ -1,9 +1,9 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 
 #include "Group.hpp"
+
 #include <cstring>
 #include <memory>
-
 #include <typeinfo>
 
 // OS primitives

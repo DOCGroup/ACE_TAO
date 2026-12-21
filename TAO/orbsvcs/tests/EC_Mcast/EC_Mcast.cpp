@@ -57,10 +57,10 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
         return 1;
       }
 
-     if (this->parse_config_file ())
-     {
-       return 1;
-     }
+      if (this->parse_config_file ())
+      {
+        return 1;
+      }
 
       ACE_DEBUG ((LM_DEBUG,
                   "Execution parameters:\n"
@@ -164,7 +164,7 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
       while (this->federations_running_ > 0)
         {
           this->orb_->perform_work ();
-        }
+            }
 
       this->dump_results ();
 
@@ -400,7 +400,7 @@ ECM_Driver::parse_config_file ()
       {
         return -1;
       }
-      ACE_Read_Buffer reader(cfg);
+      ACE_Read_Buffer reader (cfg);
       char* buf = reader.read (' ', ' ', '\0');
       char* name = CORBA::string_dup (buf);
       reader.alloc()->free (buf);
@@ -804,7 +804,6 @@ ECM_Consumer::disconnect ()
   {
     return;
   }
-
 
   RtecEventChannelAdmin::ProxyPushSupplier_var tmp =
     this->supplier_proxy_._retn ();

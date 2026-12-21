@@ -46,6 +46,7 @@ class DII_Cubit_Client
 public:
   DII_Cubit_Client ();
   ~DII_Cubit_Client () = default;
+
   DII_Cubit_Client (DII_Cubit_Client const &) = delete;
   DII_Cubit_Client (DII_Cubit_Client &&) = delete;
   DII_Cubit_Client &operator= (DII_Cubit_Client const &) = delete;
@@ -364,7 +365,6 @@ DII_Cubit_Client::cube_short_dii ()
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_short"));
 
-
       CORBA::Short ret_short {};
       CORBA::Short const arg_short = -3;
 
@@ -403,7 +403,6 @@ DII_Cubit_Client::cube_long_dii ()
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_long"));
 
-
       CORBA::Long ret_long {};
       CORBA::Long const arg_long = -7;
 
@@ -441,7 +440,6 @@ DII_Cubit_Client::cube_octet_dii ()
     {
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_octet"));
-
 
       CORBA::Octet ret_octet {};
       CORBA::Octet const arg_octet = 5;
@@ -504,7 +502,7 @@ DII_Cubit_Client::cube_union_dii ()
       req->invoke ();
 
       // Extract the result and check validity.
-      Cubit::oneof const* ret_ptr {};
+      Cubit::oneof const *ret_ptr {};
       req->return_value () >>= ret_ptr;
 
       if (ret_ptr->cm ().l != arg_union.cm ().l * arg_union.cm ().l * arg_union.cm ().l
@@ -534,7 +532,7 @@ DII_Cubit_Client::cube_struct_dii ()
       CORBA::Request_var req (this->obj_var_->_request ("cube_struct"));
 
       Cubit::Many arg_struct;
-      Cubit::Many const*ret_struct_ptr {};
+      Cubit::Many const *ret_struct_ptr {};
 
       arg_struct.l = 5;
       arg_struct.s = -7;

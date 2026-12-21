@@ -53,7 +53,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -62,8 +62,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  try {
-    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
+  try
+    {
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -134,10 +135,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->destroy ();
   }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception ("Client: main block");
-    return 1;
-  }
+    {
+      ex._tao_print_exception ("Client: main block");
+      return 1;
+    }
 
   return 0;
 }

@@ -2,6 +2,7 @@
 #include "Event_CommC.h"
 #include "tao/debug.h"
 #include "tao/ORB_Core.h"
+
 #include <memory>
 
 int

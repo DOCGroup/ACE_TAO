@@ -10,7 +10,6 @@
 #include "Object_B_i.h"
 #include "ace/OS_NS_unistd.h"
 
-
 void
 Object_B_i::foo (Object_A_ptr theObject_A_ptr)
 {
@@ -24,7 +23,7 @@ Object_B_i::foo (Object_A_ptr theObject_A_ptr)
       // Start to wait on this variable, it is set to true
       // by the method finish ()
       long int const usecs = 500000;
-      ACE_Time_Value const pause(0, usecs);
+      ACE_Time_Value const pause (0, usecs);
 
       ACE_OS::sleep (pause);
     }

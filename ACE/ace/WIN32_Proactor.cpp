@@ -9,6 +9,7 @@
 #include "ace/Object_Manager.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
+
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -53,8 +54,8 @@ ACE_WIN32_Proactor::ACE_WIN32_Proactor (size_t number_of_threads,
   if (this->completion_port_ == nullptr)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("CreateIoCompletionPort")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("CreateIoCompletionPort")));
     }
 
   this->get_asynch_pseudo_task ().start ();
@@ -394,7 +395,7 @@ ACE_WIN32_Proactor::create_asynch_write_dgram_result
                                                       event,
                                                       priority,
                                                       signal_number),
-                 nullptr);
+                  nullptr);
   return implementation;
 }
 
@@ -596,8 +597,8 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
           if (ACE::debug ())
             {
               ACELIB_DEBUG ((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("GetQueuedCompletionStatus")));
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("GetQueuedCompletionStatus")));
             }
           return -1;
         }
@@ -680,7 +681,7 @@ ACE_WIN32_Proactor::post_completion (ACE_WIN32_Asynch_Result *result)
   //   error will be extracted later in handle_events()
 
   DWORD bytes_transferred = 0;
-  void const * completion_key {};
+  void const *completion_key {};
 
   if (result != nullptr)
     {

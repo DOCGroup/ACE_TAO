@@ -6,6 +6,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Reactor.h"
+
 #include <memory>
 
 class ClientAcceptor : public ACE_Event_Handler
@@ -302,7 +303,7 @@ private:
 
   int on_sig_;       // Signal to turn logging on
   int off_sig_;      // Signal to turn logging off
-  int on_off_ {};       // 1 == turn on, 0 == turn off
+  int on_off_ {};    // 1 == turn on, 0 == turn off
 };
 
 LogSwitcher::LogSwitcher (int on_sig, int off_sig)

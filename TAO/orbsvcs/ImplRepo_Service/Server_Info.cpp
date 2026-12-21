@@ -1,4 +1,5 @@
 #include "Server_Info.h"
+
 #include <cstring>
 #include <memory>
 
@@ -12,7 +13,7 @@ Server_Info::Server_Info (Server_Info const &other)
   *this = other;
 }
 
-Server_Info&
+Server_Info &
 Server_Info::operator= (Server_Info const &other)
 {
   if (this != std::addressof (other))
@@ -55,7 +56,7 @@ Server_Info::Server_Info (ACE_CString const& fqname,
   , is_jacorb (false)
   , key_name_ ()
   , activator (aname)
-  , cmdline( cmdline)
+  , cmdline (cmdline)
   , env_vars (env)
   , dir (working_dir)
   , activation_mode_ (amode)
@@ -63,7 +64,7 @@ Server_Info::Server_Info (ACE_CString const& fqname,
   , start_count_ (0)
   , partial_ior (partial_ior)
   , ior (server_ior)
-  , server(ImplementationRepository::ServerObject::_duplicate (svrobj))
+  , server (ImplementationRepository::ServerObject::_duplicate (svrobj))
   , peers ()
   , alt_info_ ()
   , pid (0)
