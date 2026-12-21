@@ -311,9 +311,7 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
 
 
 
-TAO_SSLIOP_Synthetic_Endpoint::~TAO_SSLIOP_Synthetic_Endpoint ()
-{
-}
+TAO_SSLIOP_Synthetic_Endpoint::~TAO_SSLIOP_Synthetic_Endpoint () = default;
 
 TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL const *ssl)
   : TAO_SSLIOP_Endpoint (ssl, nullptr)

@@ -16,7 +16,7 @@ public:
                  TimeoutHandler_i *timeoutHandler_i,
                  unsigned long timeToWait);
 
-  ~TimeoutClient ();
+  ~TimeoutClient () = default;
   TimeoutClient (TimeoutClient const &) = delete;
   TimeoutClient &operator= (TimeoutClient const &) = delete;
   TimeoutClient (TimeoutClient &&) = delete;

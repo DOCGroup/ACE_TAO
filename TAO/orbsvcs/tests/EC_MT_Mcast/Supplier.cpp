@@ -4,10 +4,6 @@
 #include "orbsvcs/RtecEventChannelAdminS.h"
 #include "orbsvcs/Event_Service_Constants.h"
 
-Supplier::Supplier ()
-{
-}
-
 void
 Supplier::connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {

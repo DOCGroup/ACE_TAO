@@ -23,10 +23,6 @@ ServerInterceptor::ServerInterceptor (IOP::CodecFactory_var cf)
   this->codec = cf->create_codec (encoding);
 }
 
-ServerInterceptor::~ServerInterceptor ()
-{
-}
-
 char *
 ServerInterceptor::name ()
 {

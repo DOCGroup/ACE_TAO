@@ -1,9 +1,7 @@
 #include "Loader.h"
 #include "Test_i.h"
 
-Loader::Loader ()
-{
-}
+Loader::Loader () = default;
 
 CORBA::Object_ptr
 Loader::create_object (CORBA::ORB_ptr orb,

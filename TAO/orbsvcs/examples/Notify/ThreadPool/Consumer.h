@@ -42,7 +42,7 @@ public:
 
 protected:
   // = Methods
-  ~TAO_Notify_ThreadPool_Consumer () override;
+  ~TAO_Notify_ThreadPool_Consumer () override = default;
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.

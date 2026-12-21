@@ -16,7 +16,7 @@ class JAWS_Timer_Impl;
 class JAWS_Export JAWS_Timer_Impl
 {
 public:
-  virtual ~JAWS_Timer_Impl () {}
+  virtual ~JAWS_Timer_Impl () = default;
 
   /// Schedules a timer to expire at the current time plus delta.
   virtual void schedule_timer ( long *timer_id

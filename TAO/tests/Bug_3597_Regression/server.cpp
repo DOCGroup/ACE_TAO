@@ -10,8 +10,7 @@ ACE_TCHAR const *mykey = ACE_TEXT ("KEY");
 class Backend : public ACE_Log_Msg_Backend
 {
 public:
-  Backend ()
-    : ok_ (false) {}
+  Backend () = default;
   Backend (Backend const &) = delete;
   Backend (Backend &&) = delete;
   Backend &operator= (Backend const &) = delete;

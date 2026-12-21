@@ -19,8 +19,8 @@
 class Object_B_i : public POA_Object_B
 {
 public:
-  Object_B_i ();
-  ~Object_B_i () override;
+  Object_B_i () = default;
+  ~Object_B_i () override = default;
   Object_B_i (Object_B_i const &) = delete;
   Object_B_i (Object_B_i &&) = delete;
   Object_B_i &operator= (Object_B_i const &) = delete;

@@ -10,10 +10,6 @@ Tie_i::Tie_i (CORBA::Long value)
 {
 }
 
-Tie_i::~Tie_i ()
-{
-}
-
 // Return this->value
 CORBA::Long
 Tie_i::doit ()

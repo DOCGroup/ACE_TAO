@@ -11,9 +11,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Kokyu_Scheduling::~TAO_EC_Kokyu_Scheduling ()
-{
-}
+TAO_EC_Kokyu_Scheduling::~TAO_EC_Kokyu_Scheduling () = default;
 
 void
 TAO_EC_Kokyu_Scheduling::add_proxy_supplier_dependencies (

@@ -29,7 +29,7 @@ class UDP_i: public POA_UDP
 {
 public:
   UDP_i (CORBA::ORB_ptr o);
-  ~UDP_i () override;
+  ~UDP_i () override = default;
   UDP_i (UDP_i const &) = delete;
   UDP_i (UDP_i &&) = delete;
   UDP_i &operator= (UDP_i const &) = delete;

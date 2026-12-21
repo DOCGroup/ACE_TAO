@@ -141,7 +141,7 @@ struct Tester
     status += this->test_freebuf_bounded();
      return status;
   }
-  Tester() {}
+  Tester() = default;
 };
 
 struct Foo { int y; };

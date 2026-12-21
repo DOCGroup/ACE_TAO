@@ -5,10 +5,6 @@ UDP_i::UDP_i (CORBA::ORB_ptr o) :
 {
 }
 
-UDP_i::~UDP_i ()
-{
-}
-
 void
 UDP_i::invoke (char const *client_name, UDP_ptr udpHandler, CORBA::Long request_id)
 {

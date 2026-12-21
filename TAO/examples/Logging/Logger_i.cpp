@@ -6,14 +6,6 @@
 #include "ace/Log_Record.h"
 #include "ace/os_include/os_netdb.h"
 
-Logger_Factory_i::Logger_Factory_i ()
-{
-}
-
-Logger_Factory_i::~Logger_Factory_i ()
-{
-}
-
 Logger_ptr
 Logger_Factory_i::make_logger (char const *name)
 {

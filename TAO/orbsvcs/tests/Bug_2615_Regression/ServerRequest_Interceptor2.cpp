@@ -22,10 +22,6 @@ ServerRequest_Interceptor2::ServerRequest_Interceptor2 ()
 {
 }
 
-ServerRequest_Interceptor2::~ServerRequest_Interceptor2 ()
-{
-}
-
 char *
 ServerRequest_Interceptor2::name ()
 {

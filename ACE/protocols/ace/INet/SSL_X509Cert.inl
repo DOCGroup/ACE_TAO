@@ -6,10 +6,7 @@ namespace ACE
   {
 
     ACE_INLINE
-    SSL_X509Cert::SSL_X509Cert ()
-      : ssl_cert_ (0)
-      {
-      }
+    SSL_X509Cert::SSL_X509Cert () = default;
 
     ACE_INLINE
     SSL_X509Cert::SSL_X509Cert (::X509* ssl_cert)

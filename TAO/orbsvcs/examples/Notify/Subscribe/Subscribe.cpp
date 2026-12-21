@@ -260,10 +260,6 @@ Subscribe_StructuredPushConsumer::Subscribe_StructuredPushConsumer (Subscribe* s
 {
 }
 
-Subscribe_StructuredPushConsumer::~Subscribe_StructuredPushConsumer ()
-{
-}
-
 void
 Subscribe_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
@@ -339,14 +335,6 @@ CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr
 Subscribe_StructuredPushConsumer::get_proxy_supplier ()
 {
   return proxy_supplier_.in ();
-}
-
-Subscribe_StructuredPushSupplier::Subscribe_StructuredPushSupplier ()
-{
-}
-
-Subscribe_StructuredPushSupplier::~Subscribe_StructuredPushSupplier ()
-{
 }
 
 void

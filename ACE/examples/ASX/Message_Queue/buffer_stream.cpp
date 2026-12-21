@@ -34,7 +34,7 @@ using MT_Task = ACE_Task<ACE_MT_SYNCH>;
 class Common_Task : public MT_Task
 {
 public:
-  Common_Task () {}
+  Common_Task () = default;
   Common_Task (Common_Task const &) = delete;
   Common_Task (Common_Task &&) = delete;
   Common_Task &operator= (Common_Task const &) = delete;
@@ -51,7 +51,7 @@ public:
 class Producer : public Common_Task
 {
 public:
-  Producer () {}
+  Producer () = default;
   Producer (Producer const &) = delete;
   Producer (Producer &&) = delete;
   Producer &operator= (Producer const &) = delete;
@@ -68,7 +68,7 @@ public:
 class Consumer : public Common_Task
 {
 public:
-  Consumer () {}
+  Consumer () = default;
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;

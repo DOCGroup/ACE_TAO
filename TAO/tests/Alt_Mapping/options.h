@@ -33,7 +33,7 @@ public:
   };
 
   Options ();
-  ~Options ();
+  ~Options () = default;
   Options (Options const &) = delete;
   Options (Options &&) = delete;
   Options &operator= (Options const &) = delete;

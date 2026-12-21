@@ -14,10 +14,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE(ACE_Event_Base)
 
-ACE_Event_Base::ACE_Event_Base ()
-  : removed_ (false)
-{
-}
+ACE_Event_Base::ACE_Event_Base () = default;
 
 ACE_Event_Base::~ACE_Event_Base ()
 {

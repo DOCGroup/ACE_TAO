@@ -8,10 +8,6 @@
 #include "Smart_Proxy_Impl.h"
 #include <memory>
 
-Collocation_Test::Collocation_Test ()
-{
-}
-
 int
 Collocation_Test::init (int argc, ACE_TCHAR *argv[])
 {
