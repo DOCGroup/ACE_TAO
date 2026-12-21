@@ -27,9 +27,7 @@ TAO::SSLIOP::Transport::Transport (
 {
 }
 
-TAO::SSLIOP::Transport::~Transport ()
-{
-}
+TAO::SSLIOP::Transport::~Transport () = default;
 
 ACE_Event_Handler *
 TAO::SSLIOP::Transport::event_handler_i ()

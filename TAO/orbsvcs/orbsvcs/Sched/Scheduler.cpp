@@ -111,9 +111,7 @@ ACE_Scheduler::ACE_Scheduler () :
 }
 
 
-ACE_Scheduler::~ACE_Scheduler ()
-{
-}
+ACE_Scheduler::~ACE_Scheduler () = default;
 
 
 ACE_Scheduler::status_t

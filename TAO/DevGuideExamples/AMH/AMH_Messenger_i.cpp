@@ -10,14 +10,10 @@
 #include "AMH_Messenger_i.h"
 #include <iostream>
 // Implementation skeleton constructor
-AMH_Messenger_i::AMH_Messenger_i ()
-{
-}
+AMH_Messenger_i::AMH_Messenger_i () = default;
 
 // Implementation skeleton destructor
-AMH_Messenger_i::~AMH_Messenger_i ()
-{
-}
+AMH_Messenger_i::~AMH_Messenger_i () = default;
 
 void
 AMH_Messenger_i::send_message (

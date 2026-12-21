@@ -15,10 +15,6 @@ Foo_i::Foo_i(const char* servant_name,FooServantList* mgr)
 }
 
 
-Foo_i::~Foo_i()
-{
-}
-
 
 void
 Foo_i::op1()

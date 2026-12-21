@@ -36,9 +36,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  NVP::NVP()
-  {
-  }
+  NVP::NVP() = default;
 
   NVP::NVP(TAO_Notify_Property_Short const& p)
     : name(p.name())

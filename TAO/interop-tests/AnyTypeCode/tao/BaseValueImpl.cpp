@@ -1,13 +1,5 @@
 #include "BaseValueImpl.h"
 
-Demo_BaseValueImpl::Demo_BaseValueImpl()
-{
-}
-
-Demo_BaseValueImpl::~Demo_BaseValueImpl()
-{
-}
-
 CORBA::ValueBase*
 Demo_BaseValueImpl::_copy_value()
 {

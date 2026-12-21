@@ -301,7 +301,7 @@ protected:
 class TAO_IMR_Op_ShutdownRepo : public TAO_IMR_Op
 {
 public:
-  TAO_IMR_Op_ShutdownRepo();
+  TAO_IMR_Op_ShutdownRepo() = default;
   int parse (int argc, ACE_TCHAR **argv) override;
   int run () override;
 

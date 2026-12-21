@@ -17,7 +17,7 @@ class AMH_Servant
 {
 public:
   AMH_Servant (CORBA::ORB_ptr orb);
-  ~AMH_Servant () override;
+  ~AMH_Servant () override = default;
   AMH_Servant (AMH_Servant const &) = delete;
   AMH_Servant (AMH_Servant &&) = delete;
   AMH_Servant &operator= (AMH_Servant const &) = delete;

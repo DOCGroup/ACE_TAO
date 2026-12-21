@@ -8,9 +8,7 @@ TAO::SL3::ObjectCredentialsPolicy::ObjectCredentialsPolicy (
 {
 }
 
-TAO::SL3::ObjectCredentialsPolicy::~ObjectCredentialsPolicy ()
-{
-}
+TAO::SL3::ObjectCredentialsPolicy::~ObjectCredentialsPolicy () = default;
 
 SecurityLevel3::OwnCredentialsList *
 TAO::SL3::ObjectCredentialsPolicy::creds_list ()

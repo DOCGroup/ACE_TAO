@@ -114,10 +114,6 @@ CM_Server::send ()
   return 1;
 }
 
-CM_Server::CM_Server ()
-{
-}
-
 CM_Server::~CM_Server ()
 {
   if (Options::get_opt (Options::DEBUGGING))

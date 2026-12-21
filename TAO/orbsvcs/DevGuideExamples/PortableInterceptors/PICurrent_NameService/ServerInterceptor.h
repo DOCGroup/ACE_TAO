@@ -9,7 +9,7 @@ class ServerInterceptor : public PortableInterceptor::ServerRequestInterceptor
  public:
   ServerInterceptor ();
 
-  ~ServerInterceptor () override;
+  ~ServerInterceptor () override = default;
 
   ServerInterceptor (ServerInterceptor const &) = delete;
   ServerInterceptor (ServerInterceptor &&) = delete;

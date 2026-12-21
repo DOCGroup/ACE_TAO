@@ -9,7 +9,7 @@ class MessageImpl : public virtual OBV_Message,
                     public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  MessageImpl();
+  MessageImpl() = default;
 
   MessageImpl (char const *address, char const *user, char const *subject, char const *txt);
 
@@ -41,7 +41,7 @@ public:
   void print () override;
 
 protected:
-  ~MessageImpl() override;
+  ~MessageImpl() override = default;
 };
 
 class MessageFactory

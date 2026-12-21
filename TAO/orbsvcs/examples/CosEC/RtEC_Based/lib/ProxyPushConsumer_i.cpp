@@ -77,9 +77,7 @@ TAO_CosEC_ProxyPushConsumer_i::TAO_CosEC_ProxyPushConsumer_i (RtecEventChannelAd
 {
 }
 
-TAO_CosEC_ProxyPushConsumer_i::~TAO_CosEC_ProxyPushConsumer_i ()
-{
-}
+TAO_CosEC_ProxyPushConsumer_i::~TAO_CosEC_ProxyPushConsumer_i () = default;
 
 void
 TAO_CosEC_ProxyPushConsumer_i::push (CORBA::Any const &data)

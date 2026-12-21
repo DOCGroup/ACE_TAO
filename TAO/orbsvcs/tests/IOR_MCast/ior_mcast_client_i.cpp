@@ -2,10 +2,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 
-ior_mcast_Client_i::ior_mcast_Client_i ()
-{
-}
-
 int
 ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
 {

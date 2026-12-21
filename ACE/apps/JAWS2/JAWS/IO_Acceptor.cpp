@@ -4,9 +4,7 @@
 #include "ace/OS_NS_sys_socket.h"
 
 
-JAWS_IO_Acceptor::JAWS_IO_Acceptor ()
-{
-}
+JAWS_IO_Acceptor::JAWS_IO_Acceptor () = default;
 
 JAWS_IO_Acceptor::~JAWS_IO_Acceptor () = default;
 

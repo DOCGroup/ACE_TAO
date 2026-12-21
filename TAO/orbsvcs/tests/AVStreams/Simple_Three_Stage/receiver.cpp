@@ -74,11 +74,6 @@ Receiver_Callback::handle_destroy ()
   return 0;
 }
 
-Receiver::Receiver ()
-  : mmdevice_ (0)
-{
-}
-
 Receiver::~Receiver ()
 {
 }

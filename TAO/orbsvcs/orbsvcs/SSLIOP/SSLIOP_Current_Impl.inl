@@ -1,9 +1,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-TAO::SSLIOP::Current_Impl::Current_Impl ()
-{
-}
+TAO::SSLIOP::Current_Impl::Current_Impl () = default;
 
 ACE_INLINE void
 TAO::SSLIOP::Current_Impl::ssl (SSL *s)

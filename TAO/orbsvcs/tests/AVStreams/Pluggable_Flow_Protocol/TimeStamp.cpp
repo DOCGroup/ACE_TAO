@@ -172,9 +172,7 @@ TimeStamp_Protocol_Object::destroy ()
 }
 
 
-TimeStamp_Protocol_Factory::TimeStamp_Protocol_Factory ()
-{
-}
+TimeStamp_Protocol_Factory::TimeStamp_Protocol_Factory () = default;
 
 TimeStamp_Protocol_Factory::~TimeStamp_Protocol_Factory () = default;
 

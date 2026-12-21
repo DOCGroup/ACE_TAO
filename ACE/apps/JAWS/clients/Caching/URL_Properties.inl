@@ -27,9 +27,7 @@ ACE_URL_Property::ACE_URL_Property (const ACE_URL_Property &p)
 }
 
 ACE_INLINE
-ACE_URL_Property::~ACE_URL_Property ()
-{
-}
+ACE_URL_Property::~ACE_URL_Property () = default;
 
 ACE_INLINE ACE_URL_Property &
 ACE_URL_Property::operator= (const ACE_URL_Property &rhs)
@@ -130,9 +128,7 @@ ACE_URL_Offer::ACE_URL_Offer (const ACE_URL_Offer &o)
 }
 
 ACE_INLINE
-ACE_URL_Offer::~ACE_URL_Offer ()
-{
-}
+ACE_URL_Offer::~ACE_URL_Offer () = default;
 
 ACE_INLINE ACE_URL_Offer &
 ACE_URL_Offer::operator= (const ACE_URL_Offer &rhs)

@@ -20,7 +20,7 @@ namespace ACE
     class ACE_INET_Export INet_Log
     {
       public:
-        INet_Log () {}
+        INet_Log () = default;
 
         static unsigned int debug_level_;
 

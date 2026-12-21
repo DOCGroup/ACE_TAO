@@ -40,9 +40,7 @@ private:
 };
 
 template<class LOCK>
-Baseline_Lock_Test<LOCK>::Baseline_Lock_Test ()
-{
-}
+Baseline_Lock_Test<LOCK>::Baseline_Lock_Test () = default;
 
 template<class LOCK>
 Baseline_Lock_Test<LOCK>::~Baseline_Lock_Test ()

@@ -40,10 +40,6 @@ Peer_i::Peer_i ()
 {
 }
 
-Peer_i::~Peer_i ()
-{
-}
-
 void
 Peer_i::init (CORBA::ORB_ptr orb, Progress_ptr progress, ACE_Time_Value const& delay)
 {

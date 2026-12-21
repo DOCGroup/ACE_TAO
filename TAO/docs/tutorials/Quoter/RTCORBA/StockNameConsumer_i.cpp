@@ -10,9 +10,7 @@ Stock_StockNameConsumer_i::Stock_StockNameConsumer_i (Stock_StockBroker_i &conte
 }
 
 // Implementation skeleton destructor
-Stock_StockNameConsumer_i::~Stock_StockNameConsumer_i ()
-{
-}
+Stock_StockNameConsumer_i::~Stock_StockNameConsumer_i () = default;
 
 void Stock_StockNameConsumer_i::push_StockName (::Stock::StockNames *the_stockname)
 {

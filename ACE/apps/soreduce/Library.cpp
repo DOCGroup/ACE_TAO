@@ -26,10 +26,6 @@ MPC_Generator::MPC_Generator (ACE_CString const &libname)
   mpcfilename_ = libname_ + "_subset.mpc";
 }
 
-MPC_Generator::~MPC_Generator ()
-{
-}
-
 void
 MPC_Generator::write_file (ACE_CString const &file)
 {

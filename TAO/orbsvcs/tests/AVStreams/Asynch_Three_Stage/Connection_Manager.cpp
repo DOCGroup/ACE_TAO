@@ -1,10 +1,6 @@
 #include "Connection_Manager.h"
 #include <memory>
 
-Connection_Manager::Connection_Manager ()
-{
-}
-
 Connection_Manager::~Connection_Manager ()
 {
 }

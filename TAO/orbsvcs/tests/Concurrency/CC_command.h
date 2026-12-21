@@ -244,7 +244,7 @@ class CC_Sleep_Cmd:public CC_Command
 {
  public:
   CC_Sleep_Cmd(int seconds);
-  ~CC_Sleep_Cmd() override;
+  ~CC_Sleep_Cmd() override = default;
 
   /// Executes the command.
   int execute() override;
@@ -267,7 +267,7 @@ class CC_Repeat_Cmd:public CC_Command
 {
  public:
   CC_Repeat_Cmd(int times);
-  ~CC_Repeat_Cmd() override;
+  ~CC_Repeat_Cmd() override = default;
 
   /// Executes the command.
   int execute() override;
@@ -337,8 +337,8 @@ private:
 class CC_Dummy_Cmd: public CC_Command
 {
  public:
-  CC_Dummy_Cmd();
-  ~CC_Dummy_Cmd() override;
+  CC_Dummy_Cmd() = default;
+  ~CC_Dummy_Cmd() override = default;
 
   /// Executes the command, i.e. does nothing.
   int execute() override;
@@ -437,7 +437,7 @@ class CC_CommandList
 {
  public:
   CC_CommandList();
-  ~CC_CommandList();
+  ~CC_CommandList() = default;
   CC_CommandList (CC_CommandList const&) = delete;
   CC_CommandList (CC_CommandList&&) = delete;
   CC_CommandList& operator= (CC_CommandList const&) = delete;
