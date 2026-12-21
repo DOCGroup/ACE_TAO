@@ -1,5 +1,3 @@
-
-
 Description:
 
 	This is a simple test for SSLIOP, it sends a file,
@@ -8,7 +6,7 @@ buffers and verify that they are giberish.
 
 Expected output:
 	The server prints out the IOR of the object it serves. Later
-it prints all the lines sent by the client.  The client shouldn't
+it prints all the lines sent by the client. The client shouldn't
 print out anything, it returns 0 on success.
 
 How to run:

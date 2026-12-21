@@ -1,5 +1,3 @@
-
-
 INTERFACE DEFINITION LANGUAGE COMPILER FRONT END
 -==============================================-
 
@@ -20,7 +18,7 @@ three parts:
 WARNINGS
 
 This is a preliminary version. This software is made available AS IS and
-WITH NO GUARANTEES. Please read  the copyright notice attached at the
+WITH NO GUARANTEES. Please read the copyright notice attached at the
 bottom of this file.
 
 IMPORTANT NOTICE FOR USERS OF OMG IDL CFE VERSION 1.2.
@@ -176,8 +174,8 @@ COPYRIGHT
 
 This copyright notice appears on all files. Please read it!
 
-Copyright 1992, 1993, 1994 Sun Microsystems, Inc.  Printed in the United
-States of America.  All Rights Reserved.
+Copyright 1992, 1993, 1994 Sun Microsystems, Inc. Printed in the United
+States of America. All Rights Reserved.
 
 This product is protected by copyright and distributed under the following
 license restricting its use.
@@ -197,7 +195,7 @@ affiliates may not be used in advertising or publicity pertaining to
 distribution of Interface Definition Language CFE as permitted herein.
 
 This license is effective until terminated by Sun for failure to comply
-with this license.  Upon termination, you shall destroy or return all code
+with this license. Upon termination, you shall destroy or return all code
 and documentation for the Interface Definition Language CFE.
 
 INTERFACE DEFINITION LANGUAGE CFE IS PROVIDED AS IS WITH NO WARRANTIES OF

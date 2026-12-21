@@ -29,9 +29,9 @@ Windows NT version will be out soon.
 2b. General information.
 
         When the program runs, the client offers a ``*'' as a prompt.
-At the prompt, you may enter a URL.  The client will check to see if
-the filename portion of the URL has already been cached.  If so, a
-message appears saying so.  If not, the client will fetch the file
+At the prompt, you may enter a URL. The client will check to see if
+the filename portion of the URL has already been cached. If so, a
+message appears saying so. If not, the client will fetch the file
 from the HTTP server and then cache it.
 
         Furthermore, the client supports the ``!'' shell escape
@@ -65,8 +65,8 @@ command.  The content after the ``!'' will be executed by a shell.
 
         The caching mechanism as currently implemented requires a
 ``Content-length:'' to appear in the response header of the HTTP
-response.  This is because the caching utilizes mmap () to allocate
-space for the file to be cached before the file is received.  Unitl
+response. This is because the caching utilizes mmap () to allocate
+space for the file to be cached before the file is received. Unitl
 the caching mecahnism is extended, you are limited to using servers
 which will report the size of the file being transmitted.
 

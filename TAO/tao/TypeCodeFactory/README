@@ -1,5 +1,3 @@
-
-
 TypeCodeFactory -------
 
 This library is used by the Interface Repository and
@@ -24,4 +22,3 @@ homes, eventtypes and recursive types. For an example
 of how to create a typecode for a recursive type, see
 the OMG CORBA specification section on typecode creation
 (in version 3.0, section 4.11.3).
-

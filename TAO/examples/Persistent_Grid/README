@@ -1,10 +1,10 @@
 This example shows how to store the state of CORBA servants in
-persistent memory.  The example is a variation of the Grid example in
+persistent memory. The example is a variation of the Grid example in
 $TAO_ROOT/examples/Simple/grid.
 
-The server hosts the Grid servant.  A client sets some values in the
-grid.  These values are written out by the server in to a
-memory-mapped file, at which point the server shuts down.  A new
+The server hosts the Grid servant. A client sets some values in the
+grid. These values are written out by the server in to a
+memory-mapped file, at which point the server shuts down. A new
 server is then started, which reads from the same memory-mapped file.
 Another client (named persistent_client) then reads and prints the
 values from the locations where the original client stored the values.
@@ -20,7 +20,6 @@ Options:
       The ior is the reference using which the client can interact with
       the target server object.
 -m    Name of the memory pool.
-
 
 When the server is started, you should see as the first line of output
 something that looks like
