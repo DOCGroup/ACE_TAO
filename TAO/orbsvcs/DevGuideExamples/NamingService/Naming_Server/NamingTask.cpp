@@ -39,16 +39,16 @@ int NamingTask::svc ()
     // Initialize the naming service
     // We are not going to look for other naming servers
     TAO_Naming_Server naming;
-    if (naming.init(orb_.in(),
-                    poa.in(),
+    if (naming.init (orb_.in (),
+                    poa.in (),
                     ACE_DEFAULT_MAP_SIZE,
                     nullptr,
                     0) == 0) {
       std::cout << "The Naming Service Task is ready." << std::endl;
       initialized_ = true;
       // Accept requests
-      orb_->run();
-      orb_->destroy();
+      orb_->run ();
+      orb_->destroy ();
       return 0;
     }
     else {

@@ -132,8 +132,8 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
           if (TAO_debug_level > 2)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT("(%P|%t) EndpointPolicy filter ")
-                          ACE_TEXT("removing profile\n")));
+                          ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
+                          ACE_TEXT ("removing profile\n")));
             }
         }
       else if (ep_count != 0)
@@ -152,8 +152,8 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
     if (TAO_debug_level > 0)
       {
         TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT("(%P|%t) EndpointPolicy filter ")
-                    ACE_TEXT("eliminated all profiles\n")));
+                    ACE_TEXT ("(%P|%t) EndpointPolicy filter ")
+                    ACE_TEXT ("eliminated all profiles\n")));
       }
 
     return -1;

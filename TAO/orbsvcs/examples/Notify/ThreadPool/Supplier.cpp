@@ -3,7 +3,7 @@
 
 #include "tao/ORB_Core.h"
 
-TAO_Notify_ThreadPool_Supplier::TAO_Notify_ThreadPool_Supplier  (TAO_Notify_ORB_Objects& orb_objects)
+TAO_Notify_ThreadPool_Supplier::TAO_Notify_ThreadPool_Supplier (TAO_Notify_ORB_Objects& orb_objects)
   : orb_objects_ (orb_objects)
     , proxy_consumer_id_ (0)
     , expected_consumer_count_ (2)

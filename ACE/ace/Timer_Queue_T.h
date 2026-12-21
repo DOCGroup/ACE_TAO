@@ -79,7 +79,7 @@ public:
    * timer nodes.  If nullptr, then a default freelist will be created.
    */
   ACE_Timer_Queue_T (FUNCTOR *upcall_functor = nullptr,
-                    ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
+                    ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = nullptr,
                     TIME_POLICY const &time_policy = TIME_POLICY());
   /// Destructor - make virtual for proper destruction of inherited
   /// classes.
@@ -213,7 +213,7 @@ protected:
   ACE_LOCK mutex_;
 
   /// Class that implements a free list
-  ACE_Free_List<ACE_Timer_Node_T<TYPE> > *free_list_ {};
+  ACE_Free_List<ACE_Timer_Node_T<TYPE>> *free_list_ {};
 
   /// The policy to return the current time of day
   TIME_POLICY time_policy_;

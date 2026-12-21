@@ -14,8 +14,8 @@ public:
 
     void disconnect_sequence_push_supplier () override;
 
-    void subscription_change (CosNotification::EventTypeSeq const & added,
-                              CosNotification::EventTypeSeq const & removed) override;
+    void subscription_change (CosNotification::EventTypeSeq const &added,
+                              CosNotification::EventTypeSeq const &removed) override;
 private:
     CORBA::ORB_var orb_;
 };

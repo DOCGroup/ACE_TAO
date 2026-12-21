@@ -107,7 +107,7 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
   ior += std::strlen(prefix);
 
   //  First check for rir
-  if (std::strncmp (ior,rir_token,rir_token_len) == 0)
+  if (std::strncmp (ior, rir_token, rir_token_len) == 0)
     {
       return this->parse_string_rir_helper (ior,orb);
     }
@@ -245,7 +245,7 @@ TAO_CORBALOC_Parser::make_canonical (char const *ior,
   char const *separator = std::strchr (ior, ':');
 
   // A special case for handling iiop
-  if (ior[0] != ':' && std::strncmp (ior,iiop_token,iiop_token_len) != 0)
+  if (ior[0] != ':' && std::strncmp (ior, iiop_token, iiop_token_len) != 0)
     {
       canonical_endpoint.set (separator+1,
                               prot_addr_len - (separator - ior) - 1,1);

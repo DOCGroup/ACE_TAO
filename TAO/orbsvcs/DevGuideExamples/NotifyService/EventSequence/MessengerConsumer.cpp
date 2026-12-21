@@ -68,11 +68,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PortableServer::POAManager_var poa_manager = poa->the_POAManager();
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
-    orb->run();
+    orb->run ();
 
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   }

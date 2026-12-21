@@ -100,7 +100,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,"Server calling hello->sleep_sec()\n"));
       // Set the sleep time for the Hello object
-      hello->sleep_sec(options.sleep_sec);
+      hello->sleep_sec (options.sleep_sec);
 
       ACE_DEBUG ((LM_DEBUG,"Server calling orb::run()\n"));
       orb->run ();

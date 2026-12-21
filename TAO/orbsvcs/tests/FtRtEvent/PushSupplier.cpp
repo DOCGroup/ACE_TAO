@@ -28,28 +28,26 @@ PushSupplier_impl::ReactorTask::svc ()
 }
 
 
-PushSupplier_impl::PushSupplier_impl(CORBA::ORB_ptr orb)
+PushSupplier_impl::PushSupplier_impl (CORBA::ORB_ptr orb)
 : orb_(orb), seq_no_(0), reactor_task_(this)
 {
 }
 
-PushSupplier_impl::~PushSupplier_impl()
+PushSupplier_impl::~PushSupplier_impl ()
 {
-  reactor_task_.wait();
+  reactor_task_.wait ();
 }
 
-int PushSupplier_impl::init(RtecEventChannelAdmin::EventChannel_ptr channel)
+int PushSupplier_impl::init (RtecEventChannelAdmin::EventChannel_ptr channel)
 {
-  ACE_DEBUG((LM_DEBUG, "for_suppliers\n"));
+  ACE_DEBUG ((LM_DEBUG, "for_suppliers\n"));
   RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
     channel->for_suppliers();
 
-  ACE_DEBUG((LM_DEBUG, "obtain_push_consumer\n"));
-  consumer_ =
-    supplier_admin->obtain_push_consumer();
+  ACE_DEBUG ((LM_DEBUG, "obtain_push_consumer\n"));
+  consumer_ = supplier_admin->obtain_push_consumer ();
 
-
-  ACE_DEBUG((LM_DEBUG, "got push_consumer with %d profiles\n",
+  ACE_DEBUG ((LM_DEBUG, "got push_consumer with %d profiles\n",
                         consumer_->_stubobj ()->base_profiles ().profile_count ()));
 
     RtecEventChannelAdmin::SupplierQOS qos;
@@ -59,13 +57,11 @@ int PushSupplier_impl::init(RtecEventChannelAdmin::EventChannel_ptr channel)
     h0.type   = ACE_ES_EVENT_UNDEFINED; // first free event type
     h0.source = 1;                      // first free event source
 
-  RtecEventComm::PushSupplier_var const supplier = _this();
+  RtecEventComm::PushSupplier_var const supplier = _this ();
 
-    ACE_DEBUG((LM_DEBUG, "connect_push_supplier\n"));
-  consumer_->connect_push_supplier(supplier.in(),
-    qos);
-
-  ACE_DEBUG((LM_DEBUG, "push_consumer connected\n"));
+    ACE_DEBUG ((LM_DEBUG, "connect_push_supplier\n"));
+  consumer_->connect_push_supplier (supplier.in (), qos);
+  ACE_DEBUG ((LM_DEBUG, "push_consumer connected\n"));
 
 
   if (!reactor_task_.thr_count() &&

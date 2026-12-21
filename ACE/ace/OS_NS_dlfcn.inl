@@ -116,7 +116,7 @@ ACE_OS::dlopen (ACE_TCHAR const *fname,
 
   if (filehandle != ACE_INVALID_HANDLE)
     {
-      ACE_OS::last_error(0);
+      ACE_OS::last_error (0);
       ACE_OSCALL ( ::loadModule (filehandle, LOAD_GLOBAL_SYMBOLS|LOAD_COMMON_MATCH_ALL ), MODULE *, handle);
       int loaderror = ACE_OS::last_error();
       ACE_OS::close (filehandle);
@@ -125,7 +125,7 @@ ACE_OS::dlopen (ACE_TCHAR const *fname,
         {
           // ouch something went wrong most likely unresolved externals
           if (handle)
-            ::unldByModuleId ( handle, 0 );
+            ::unldByModuleId (handle, 0);
           handle = nullptr;
         }
     }

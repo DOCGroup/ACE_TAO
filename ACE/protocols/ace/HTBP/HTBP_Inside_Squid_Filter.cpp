@@ -145,8 +145,8 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     }
   char *start = ch->leftovers().rd_ptr();
   ACE_CString const token = "Content-Length: ";
-  char *tpos = std::strstr(start,token.c_str());
-  char *nl = std::strchr (start,'\n');
+  char *tpos = std::strstr (start, token.c_str ());
+  char *nl = std::strchr (start, '\n');
   if (tpos != nullptr)
     {
       tpos += token.length();
@@ -227,8 +227,8 @@ ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
 
   char *start = ch->leftovers().rd_ptr();
   ACE_CString const token = "Content-Length: ";
-  char *tpos = std::strstr(start,token.c_str());
-  char *nl = std::strchr (start,'\n');
+  char *tpos = std::strstr (start, token.c_str ());
+  char *nl = std::strchr (start, '\n');
   if (tpos != nullptr)
     {
       tpos += token.length();

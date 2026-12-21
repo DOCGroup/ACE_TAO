@@ -31,8 +31,7 @@ void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
 }
 
 Hello::Hello (CORBA::ORB_ptr orb,
-              ACE_thread_t thrid,
-              bool debug)
+              ACE_thread_t thrid, bool debug)
   : orb_ (CORBA::ORB::_duplicate (orb))
     , thr_id_ (thrid)
     , error_count_ (0)

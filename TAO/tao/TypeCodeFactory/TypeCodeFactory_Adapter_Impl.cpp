@@ -234,9 +234,8 @@ TAO_TypeCodeFactory_Adapter_Impl::create_struct_except_tc (
   char const * /* name */,
   ACE_Array_Base<
     TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                CORBA::TypeCode_var> > const & /* fields */,
-  CORBA::ULong /* nfields */
-  )
+                                CORBA::TypeCode_var>> const & /* fields */,
+  CORBA::ULong /* nfields */)
 {
   throw ::CORBA::NO_IMPLEMENT ();
 }
@@ -247,7 +246,7 @@ TAO_TypeCodeFactory_Adapter_Impl::create_union_tc (
   char const * /* name */,
   CORBA::TypeCode_ptr /* discriminant_type */,
   ACE_Array_Base<TAO::TypeCode::Case<CORBA::String_var,
-                                     CORBA::TypeCode_var> > const & /* cases */,
+                                     CORBA::TypeCode_var>> const & /* cases */,
   CORBA::ULong /* ncases */,
   CORBA::Long /* default_index */,
   char const * /* default_case_name */,
@@ -265,9 +264,8 @@ TAO_TypeCodeFactory_Adapter_Impl::create_value_event_tc (
   CORBA::TypeCode_ptr /* concrete_base */,
   ACE_Array_Base<
     TAO::TypeCode::Value_Field<CORBA::String_var,
-                               CORBA::TypeCode_var> > const & /* fields */,
-  CORBA::ULong /* nfields */
-  )
+                               CORBA::TypeCode_var>> const & /* fields */,
+  CORBA::ULong /* nfields */)
 {
   throw ::CORBA::NO_IMPLEMENT ();
 }
