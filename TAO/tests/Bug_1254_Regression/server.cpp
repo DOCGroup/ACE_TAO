@@ -63,7 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (blob_impl,
                       BlobServerImpl (orb.in ()),
                       1);
-      PortableServer::ServantBase_var const owner_transfer(blob_impl);
+      PortableServer::ServantBase_var const owner_transfer (blob_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (blob_impl);
 

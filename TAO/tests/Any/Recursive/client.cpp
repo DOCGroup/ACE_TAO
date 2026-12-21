@@ -32,7 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   return 0;

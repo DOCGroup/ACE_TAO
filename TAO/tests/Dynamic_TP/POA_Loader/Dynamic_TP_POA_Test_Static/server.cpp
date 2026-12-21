@@ -125,12 +125,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //dtp_config.timeout_.set(10,0);
       //dtp_config.queue_depth_ = 10;
 
-      ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : min_threads_ = %d\n"),dtp_config.min_threads_));
-      ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : init_threads_ = %d\n"),dtp_config.init_threads_));
-      ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : max_threads_ = %d\n"),dtp_config.max_threads_));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : min_threads_ = %d\n"), dtp_config.min_threads_));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : init_threads_ = %d\n"), dtp_config.init_threads_));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : max_threads_ = %d\n"), dtp_config.max_threads_));
       ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : stack_size_ = %d\n"),dtp_config.stack_size_));
       ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : timeout_ = %d\n"),dtp_config.timeout_.sec()));
-      ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : queue_depth_ = %d\n"),dtp_config.queue_depth_));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : queue_depth_ = %d\n"), dtp_config.queue_depth_));
       ACE_DEBUG((LM_INFO,ACE_TEXT("TAO (%P|%t) - Server : sleep_sec = %d\n"),options.sleep_sec));
 
   // Create the thread pool servant dispatching strategy object, and

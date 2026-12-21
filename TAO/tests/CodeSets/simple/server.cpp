@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
                            "usage:  %s "
                            "-o <iorfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -106,7 +106,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb= CORBA::ORB_init (argc, argv);
 
       // Initialize POA
-      CORBA::Object_var const poa_object= orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       // Check POA
       if (CORBA::is_nil (poa_object.in ()))
@@ -126,7 +126,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
 
       // Create a C++ implementation of CORBA object
-      SimpleImpl* my_impl {};
+      SimpleImpl *my_impl {};
       ACE_NEW_RETURN (my_impl,
                       SimpleImpl (orb.in ()),
                       -1);

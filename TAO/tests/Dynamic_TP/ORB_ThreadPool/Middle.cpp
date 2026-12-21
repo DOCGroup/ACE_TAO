@@ -71,7 +71,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       obj = orb->string_to_object (options.upstream_ior);
       Test::Sleeper_var sleeper = Test::Sleeper::_narrow (obj.in ());
 
-      if (CORBA::is_nil (sleeper.in()))
+      if (CORBA::is_nil (sleeper.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              " (%P|%t) Middle panic: nil sleeper reference\n"),

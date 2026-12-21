@@ -51,7 +51,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                            "-k <ior> "
                            "-i <niterations> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 
@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               the_in_structure.i = i;
               CORBA::String_var name = CORBA::string_dup ("the name");
 
-             Structure_var the_out_structure {};
+              Structure_var the_out_structure {};
 
               CORBA::Long const r =
                 server->test_method (i,

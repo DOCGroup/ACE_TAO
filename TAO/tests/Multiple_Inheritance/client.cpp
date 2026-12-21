@@ -64,7 +64,7 @@ parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 }
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   Client_Options options {};
   try
@@ -138,7 +138,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       string = d->method4 ();
       ACE_DEBUG ((LM_DEBUG, "%C\n", string.in ()));
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("client");
       return 1;

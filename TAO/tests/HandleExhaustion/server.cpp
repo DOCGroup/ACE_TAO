@@ -193,11 +193,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      Test_i* test_i {};
+      Test_i *test_i {};
       ACE_NEW_RETURN (test_i,
                       Test_i (orb.in ()),
                       1);
-      PortableServer::ServantBase_var const owner_transfer(test_i);
+      PortableServer::ServantBase_var const owner_transfer (test_i);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (test_i);
 

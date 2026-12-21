@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::PolicyList const policies (0);
 
-      PortableServer::POA_var const mp2 = root_poa->create_POA ("MyPOA2", poa_manager.in(), policies);
+      PortableServer::POA_var const mp2 = root_poa->create_POA ("MyPOA2", poa_manager.in (), policies);
 
 
       if (parse_args (argc, argv, options) != 0)

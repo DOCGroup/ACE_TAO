@@ -31,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
                            "-o <iorfile>"
                            "-s <file_in_servant>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 

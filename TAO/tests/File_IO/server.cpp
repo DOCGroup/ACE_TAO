@@ -141,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Get the IOR for the "FileSystem" object
       CORBA::String_var const file_system_ior = orb->object_to_string (file_system.in ());
 
-      ACE_DEBUG ((LM_DEBUG,"%C\n",
+      ACE_DEBUG ((LM_DEBUG, "%C\n",
                   file_system_ior.in ()));
 
       FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");

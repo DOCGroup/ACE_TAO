@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       Test_impl (orb.in ()),
                       1);
 
-      PortableServer::ServantBase_var const owner_transfer(test_impl);
+      PortableServer::ServantBase_var const owner_transfer (test_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
 

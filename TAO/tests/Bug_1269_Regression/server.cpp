@@ -41,13 +41,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::Servant_var<Echo_Caller> impl;
       {
-        Echo_Caller * tmp {};
+        Echo_Caller *tmp {};
         // ACE_NEW_RETURN is the worst possible way to handle
         // exceptions (think: what if the constructor allocates memory
         // and fails?), but I'm not in the mood to fight for a more
         // reasonable way to handle allocation errors in ACE.
         ACE_NEW_RETURN (tmp,
-                        Echo_Caller(orb.in()),
+                        Echo_Caller (orb.in ()),
                         1);
         impl = tmp;
       }

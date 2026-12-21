@@ -199,7 +199,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
         case TAO::Transport_Cache_Manager::CACHE_FOUND_CONNECTING:
           {
-            ACE_DEBUG (( LM_DEBUG,
+            ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("Transport Cache contains connecting entry as expected.\n")));
             break; // that's what we expected
           }

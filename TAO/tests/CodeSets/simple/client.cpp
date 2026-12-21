@@ -78,7 +78,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Init the orb
-      CORBA::ORB_var const orb= CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get IOR from command line (or file)
       if (parse_args (argc, argv, options) != 0)

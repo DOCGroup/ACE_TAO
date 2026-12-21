@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
                            "-k <ior> "
                            "-i <niterations> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line

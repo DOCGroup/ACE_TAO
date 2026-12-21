@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (ping_service_impl,
                       Ping_Service (orb.in ()),
                       1);
-      PortableServer::ServantBase_var const owner_transfer(ping_service_impl);
+      PortableServer::ServantBase_var const owner_transfer (ping_service_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (ping_service_impl);
 

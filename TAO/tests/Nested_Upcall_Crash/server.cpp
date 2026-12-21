@@ -109,8 +109,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
       Sleeper sleeper (orb.in ());
 
-      ACE_Time_Value const interval(0, 500000);
-      ACE_Reactor * const reactor = orb->orb_core()->reactor();
+      ACE_Time_Value const interval (0, 500000);
+      ACE_Reactor *const reactor = orb->orb_core ()->reactor ();
       reactor->schedule_timer(std::addressof (sleeper), 0, interval, interval);
 
       // ACE_Time_Value run_time(600, 0);

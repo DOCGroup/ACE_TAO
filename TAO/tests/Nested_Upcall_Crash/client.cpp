@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const tmp = orb->string_to_object(options.ior);
 
-      Test::Peer_var const peer = Test::Peer::_narrow(tmp.in ());
+      Test::Peer_var const peer = Test::Peer::_narrow (tmp.in ());
 
       if (CORBA::is_nil (peer.in ()))
         {
@@ -99,7 +99,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
       Timer timer (local_peer.in (), peer.in ());
       ACE_Time_Value interval (0, 50 * Clock_Ticks::get_usecs_per_tick ());
-      ACE_Reactor * const reactor = orb->orb_core()->reactor();
+      ACE_Reactor *const reactor = orb->orb_core ()->reactor ();
       reactor->schedule_timer(std::addressof (timer), 0, interval, interval);
 
       ACE_Time_Value run_time (120, 0);

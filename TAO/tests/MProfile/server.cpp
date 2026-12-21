@@ -27,7 +27,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
                            "usage:  %s "
                            "-o <iorfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
