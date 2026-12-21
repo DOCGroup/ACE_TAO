@@ -292,7 +292,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 
   // Convert the group_id into numerical form.
   PortableGroup::ObjectGroupId group_id =
-    std::strtoull (str_group_id.c_str (), nullptr, 10);
+    ACE_OS::strtoull (str_group_id.c_str (), nullptr, 10);
 
   bool has_ref_version {};
   PortableGroup::ObjectGroupRefVersion ref_version {};
@@ -326,7 +326,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
       ACE_CString str_group_ref_ver (string, pos - string);
 
       ref_version =
-        std::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
+        ACE_OS::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
       has_ref_version = true;
     }
 

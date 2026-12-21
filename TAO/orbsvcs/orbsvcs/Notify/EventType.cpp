@@ -11,6 +11,7 @@
 #include "orbsvcs/Notify/Topology_Saver.h"
 
 #include <cstring>
+#include <string>
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -55,20 +56,9 @@ TAO_Notify_EventType::~TAO_Notify_EventType () = default;
 void
 TAO_Notify_EventType::recompute_hash ()
 {
-  // @@ Pradeep: this code is bound to crash someday if the strings
-  // are too long....  See if the hash_pjw () function can be modified
-  // to take accumulate multiple strings, as in:
-  //   hash = ACE::hash_pjw_accummulate (0, str1);
-  //   hash = ACE::hash_pjw_accummulate (hash, str2);
-  //
-  // @@ Or use grow the buffer when needed, or just add the two hash
-  // values or something, but fix this code!
-  //
-  char buffer[BUFSIZ];
-  std::strcpy (buffer, this->event_type_.domain_name.in ());
-  std::strcat (buffer, this->event_type_.type_name.in ());
-
-  this->hash_value_ =  ACE::hash_pjw (buffer);
+  std::string buffer (this->event_type_.domain_name.in ());
+  buffer += this->event_type_.type_name.in ();
+  this->hash_value_ = ACE::hash_pjw (buffer.c_str ());
 }
 
 TAO_Notify_EventType&

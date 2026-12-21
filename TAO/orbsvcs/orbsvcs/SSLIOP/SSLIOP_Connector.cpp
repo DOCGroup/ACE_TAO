@@ -335,7 +335,12 @@ TAO::SSLIOP::Connector::check_prefix (char const *endpoint)
 
   char const *protocol[] = { "ssliop", "sslioploc" };
 
-  size_t first_slot = std::strchr (endpoint, ':') - endpoint;
+  char const *const separator = std::strchr (endpoint, ':');
+  if (separator == nullptr)
+    {
+      return -1;
+    }
+  size_t const first_slot = separator - endpoint;
 
   size_t const len0 = std::strlen (protocol[0]);
   size_t const len1 = std::strlen (protocol[1]);

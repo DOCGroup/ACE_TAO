@@ -34,7 +34,7 @@ namespace
   void read_integer(char const *format, T & i, TAO::Storable_Base::Storable_State & state, FILE * fl)
   {
     char buf[BUFSIZ];
-    char * result = std::fgets (buf, BUFSIZ, fl);
+    char * result = ACE_OS::fgets (buf, BUFSIZ, fl);
 
     if (result == nullptr)
       {
@@ -51,7 +51,7 @@ namespace
     /// do.
     if (buf[0] == '\n')
       {
-        result = std::fgets (buf, BUFSIZ, fl);
+        result = ACE_OS::fgets (buf, BUFSIZ, fl);
       }
 
     if (result == nullptr)
@@ -455,7 +455,7 @@ TAO::Storable_FlatFileStream::sync ()
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (std::string const &str)
 {
-  int const n = std::fprintf (this->fl_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
+  int const n = ACE_OS::fprintf (this->fl_, ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -490,7 +490,7 @@ TAO::Storable_FlatFileStream::operator >> (std::string &str)
     int const strSize = bufSize + 1; // Account for newline
     std::unique_ptr<char[]> const str_array = std::make_unique<char[]> (strSize);
     str_array[0] = '\0';
-    if (std::fgets (str_array.get (),
+    if (ACE_OS::fgets (str_array.get (),
                     strSize,
                     this->fl_) == nullptr
         && bufSize != 0)
@@ -507,7 +507,7 @@ TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (ACE_UINT32 i)
 {
   int const n =
-    std::fprintf (this->fl_, ACE_UINT32_FORMAT_SPECIFIER_ASCII "\n", i);
+    ACE_OS::fprintf (this->fl_, ACE_UINT32_FORMAT_SPECIFIER_ASCII "\n", i);
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -529,7 +529,7 @@ TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (ACE_UINT64 i)
 {
   int const n =
-    std::fprintf (this->fl_, ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n", i);
+    ACE_OS::fprintf (this->fl_, ACE_UINT64_FORMAT_SPECIFIER_ASCII "\n", i);
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -551,7 +551,7 @@ TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (ACE_INT32 i)
 {
   int const n =
-    std::fprintf (this->fl_, ACE_INT32_FORMAT_SPECIFIER_ASCII "\n", i);
+    ACE_OS::fprintf (this->fl_, ACE_INT32_FORMAT_SPECIFIER_ASCII "\n", i);
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -573,7 +573,7 @@ TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (ACE_INT64 i)
 {
   int const n =
-    std::fprintf (this->fl_, ACE_INT64_FORMAT_SPECIFIER_ASCII "\n", i);
+    ACE_OS::fprintf (this->fl_, ACE_INT64_FORMAT_SPECIFIER_ASCII "\n", i);
   if (n < 0)
     {
       this->throw_on_write_error (badbit);

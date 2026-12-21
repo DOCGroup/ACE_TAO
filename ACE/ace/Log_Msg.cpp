@@ -2740,10 +2740,10 @@ bool ACE_Log_Formatter::process_conversion ()
       return false;
 
     case 'b':
-      std::strcpy (this->fp_, ACE_SSIZE_T_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
     case 'B':
-      std::strcpy (this->fp_, ACE_SIZE_T_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_SIZE_T_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
 
     case 'H':
@@ -2760,10 +2760,10 @@ bool ACE_Log_Formatter::process_conversion ()
       return false;
 
     case 'q':
-      std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
     case 'Q':
-      std::strcpy (this->fp_, ACE_UINT64_FORMAT_SPECIFIER + 1); // skip %
+      std::strcpy (this->fp_, ACE_UINT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
       return false;
 
     case 'r':
@@ -2801,7 +2801,7 @@ bool ACE_Log_Formatter::process_conversion ()
     case ':':
       if (sizeof (time_t) == 8)
         {
-          std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER + 1); // skip %
+          std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
         }
       else
         {

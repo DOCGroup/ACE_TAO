@@ -45,7 +45,7 @@ TimeModule::TimeOfDay Time_impl::get_gmt ()
 void
 Time_impl::Shutdown ()
 {
-  std::exit (0);
+  ACE_OS::exit (0);
 }
 
 int

@@ -46,9 +46,9 @@ Clerk_i::read_ior (ACE_TCHAR const * filename)
 
   try
     {
-      for (char * str = std::strtok (data.get (), "\n");
+      for (char * str = ACE_OS::strtok (data.get (), "\n");
            str != nullptr;
-           str = std::strtok (nullptr, "\n"))
+           str = ACE_OS::strtok (nullptr, "\n"))
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
                       ACE_TEXT("iors -> |%C|\n"),

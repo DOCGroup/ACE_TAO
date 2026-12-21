@@ -127,7 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("but found %B instead.  Aborting.\n"),
                       pre_call_connections,
                       cur_connections));
-          std::abort ();
+          ACE_OS::abort ();
         }
 
       root_poa->destroy (true, true);

@@ -18,7 +18,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   std::srand (static_cast<unsigned> (std::time (nullptr)));
 
-  while (std::fgets (buf, sizeof buf, stdin) != nullptr)
+  while (ACE_OS::fgets (buf, sizeof buf, stdin) != nullptr)
     {
       msg.len = std::strlen (buf) + 1;
       if (client.send (std::rand () % 11, &msg) == -1)

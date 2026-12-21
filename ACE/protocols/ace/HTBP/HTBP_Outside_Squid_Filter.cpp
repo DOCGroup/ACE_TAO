@@ -105,7 +105,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
                          ACE_TEXT("missing sender key")),0);
     }
   *slash = 0;
-  session_id.id_ = std::strtol (start, nullptr, 10);
+  session_id.id_ = ACE_OS::strtol (start, nullptr, 10);
   start = slash + 1;
 
   if (is_inbound)
@@ -117,7 +117,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
           nl = std::strchr (tpos, '\n');
           tpos += token.length();
           *nl = 0;
-          ch->data_len (std::strtol (tpos, nullptr, 10));
+          ch->data_len (ACE_OS::strtol (tpos, nullptr, 10));
           start = nl+1;
         }
     }

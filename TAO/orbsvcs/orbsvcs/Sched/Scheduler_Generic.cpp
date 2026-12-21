@@ -103,7 +103,7 @@ Scheduler_Generic::register_task (RT_Info *rt_info [],
 
           if (output_level () >= 5)
             {
-              std::printf ("registered task \"%s\" with RT_Info starting "
+              ACE_OS::printf ("registered task \"%s\" with RT_Info starting "
                               "at %p\n",
                               static_cast<char const *> (rt_info[0]->entry_point),
                               rt_info[0]);
@@ -177,7 +177,7 @@ Scheduler_Generic::priority (handle_t /* handle */,
 
   if (output_level () >= 3)
     {
-      std::printf ("preemption_prio %d: min %d, pri %d, min_pri %d\n",
+      ACE_OS::printf ("preemption_prio %u: min %d, pri %d, min_pri %d\n",
                       preemption_prio, minimum_priority_queue (),
                       priority, minimum_priority_);
     }

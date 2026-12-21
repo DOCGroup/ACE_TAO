@@ -7,6 +7,7 @@
  */
 
 #include "icp.h"
+#include "ace/OS_NS_stdlib.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -126,7 +127,7 @@ static
 long
 vary_temp (long temp)
 {
-  int const r = std::rand () % 50;
+  int const r = ACE_OS::rand () % 50;
   long delta {};
   if  (r < 5)
     {
@@ -145,7 +146,7 @@ vary_temp (long temp)
       delta = 0;
     }
 
-  if (std::rand () % 2)
+  if (ACE_OS::rand () % 2)
     {
       delta = -delta;
     }
@@ -350,7 +351,7 @@ ICP_Persist (std::string const& file)
   if  (!db)
     {
       std::cerr << "Error opening " << m_filename << std::endl;
-      std::exit (1);
+      ACE_OS::exit (1);
     }
 
   // Read device details, one attribute per line.
@@ -387,7 +388,7 @@ ICP_Persist::
   if  (!db)
     {
       std::cerr << "Error opening " << m_filename << std::endl;
-      std::exit (1);
+      ACE_OS::exit (1);
     }
 
   // Write the state details for each device.
@@ -404,14 +405,14 @@ ICP_Persist::
   if  (!db)
     {
       std::cerr << "Error writing " << m_filename << std::endl;
-      std::exit (1);
+      ACE_OS::exit (1);
     }
 
   db.close ();
   if  (!db)
     {
       std::cerr << "Error closing " << m_filename << std::endl;
-      std::exit (1);
+      ACE_OS::exit (1);
     }
 }
 
