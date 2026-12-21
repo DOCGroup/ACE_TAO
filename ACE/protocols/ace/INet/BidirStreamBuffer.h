@@ -39,7 +39,7 @@ namespace ACE
         * any streamed connection that can be represented by a stream
         * handler.
         */
-        template <class ACE_CHAR_T, class STREAM_HANDLER, class TR = std::char_traits<ACE_CHAR_T> >
+        template <class ACE_CHAR_T, class STREAM_HANDLER, class TR = std::char_traits<ACE_CHAR_T>>
         class BasicBidirStreamBuffer
           : public std::basic_streambuf<ACE_CHAR_T, TR>
           {

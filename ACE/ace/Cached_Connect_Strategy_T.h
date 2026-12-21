@@ -230,7 +230,7 @@ protected:
                                             int flags,
                                             int perms,
                                             ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>,
-                                            std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry,
+                                            std::pair<SVC_HANDLER *, ATTRIBUTES>> *&entry,
                                             int &found);
 
 protected:

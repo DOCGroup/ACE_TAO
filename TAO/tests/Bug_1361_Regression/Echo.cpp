@@ -8,10 +8,10 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_signal.h"
 
-Echo::Echo(CORBA::ORB_ptr orb,
+Echo::Echo (CORBA::ORB_ptr orb,
            int abort_counter)
-  : orb_(CORBA::ORB::_duplicate(orb))
-  , abort_counter_(abort_counter)
+  : orb_ (CORBA::ORB::_duplicate (orb))
+  , abort_counter_ (abort_counter)
 {
 }
 
@@ -34,7 +34,7 @@ Echo::echo_payload_out (Test::Payload_out data)
   int const j = ACE_OS::rand() % 40000;
   data = new Test::Payload(j);
   data->length (j);
-  std::memset(data->get_buffer(), 0, data->length());
+  std::memset (data->get_buffer (), 0, data->length ());
 
   --this->abort_counter_;
 

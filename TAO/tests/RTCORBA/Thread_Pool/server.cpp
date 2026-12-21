@@ -9,10 +9,10 @@
 
 struct Server_Options
 {
-  ACE_TCHAR const *ior_output_file {ACE_TEXT ("ior")};
-  CORBA::ULong static_threads {2};
-  CORBA::ULong dynamic_threads {2};
-  long nap_time {1000};
+  ACE_TCHAR const *ior_output_file { ACE_TEXT ("ior") };
+  CORBA::ULong static_threads { 2 };
+  CORBA::ULong dynamic_threads { 2 };
+  long nap_time { 1000 };
 };
 
 int ior_count = 1;
@@ -165,8 +165,7 @@ private:
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb, Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 

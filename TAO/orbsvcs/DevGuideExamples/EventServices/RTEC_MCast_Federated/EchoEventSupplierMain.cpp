@@ -215,14 +215,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     while (true) {
       consumer->push (event);
 
-      ACE_Time_Value tv(0, 1000 * EVENT_DELAY_MS);
-      orb->run(tv);
+      ACE_Time_Value tv (0, 1000 * EVENT_DELAY_MS);
+      orb->run (tv);
     }
 
     orb->destroy();
     return 0;
   }
-  catch (CORBA::Exception const & exc)
+  catch (CORBA::Exception const &exc)
   {
     std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
   }

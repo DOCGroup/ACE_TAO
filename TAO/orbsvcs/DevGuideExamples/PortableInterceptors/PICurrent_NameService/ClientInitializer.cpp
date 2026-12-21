@@ -30,26 +30,26 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
 
   // Resolve the Messenger object
   CosNaming::Name name;
-  name.length( 1 );
-  name[0].id = CORBA::string_dup( "Messenger" );
+  name.length (1);
+  name[0].id = CORBA::string_dup ("Messenger");
   CORBA::Object_var obj = CORBA::Object::_nil();
   while ( CORBA::is_nil( obj.in() ) ) {
     try {
       obj = root->resolve( name );
     } catch (CosNaming::NamingContext::NotFound const &) {
       // Sleep for a second and try again
-      ACE_OS::sleep(1);
+      ACE_OS::sleep (1);
     }
    }
 
   Messenger_var const messenger = Messenger::_narrow( obj.in() );
   if( CORBA::is_nil( messenger.in() ) ) {
     std::cerr << "Not a Messenger reference" << std::endl;
-    ACE_ASSERT(false);
+    ACE_ASSERT (false);
   }
 
   // allocate slot
-  slot_ = info->allocate_slot_id();
+  slot_ = info->allocate_slot_id ();
 
   // get PICurrent
   CORBA::Object_var current_obj = info->resolve_initial_references("PICurrent");

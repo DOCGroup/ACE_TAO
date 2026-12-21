@@ -113,7 +113,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
   }
   else
   {
-    ACE_DEBUG((LM_DEBUG, "Ignoring first event. id=%d\n", id));
+    ACE_DEBUG ((LM_DEBUG, "Ignoring first event. id=%d\n", id));
     first_ = id;
   }
 }

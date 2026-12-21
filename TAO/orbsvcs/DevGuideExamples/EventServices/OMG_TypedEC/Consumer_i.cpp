@@ -4,7 +4,7 @@
 #include "tao/PortableServer/PS_CurrentC.h"
 #include <iostream>
 
-Consumer_i::Consumer_i(CORBA::ORB_ptr orb,
+Consumer_i::Consumer_i (CORBA::ORB_ptr orb,
                        CORBA::Object_ptr obj)
   : orb_(CORBA::ORB::_duplicate(orb))
   , object_(CORBA::Object::_duplicate(obj))

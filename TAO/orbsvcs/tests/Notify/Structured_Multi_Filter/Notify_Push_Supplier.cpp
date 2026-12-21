@@ -1,8 +1,7 @@
 #include "Notify_Push_Supplier.h"
 
 void
-Notify_Push_Supplier::_connect (
-                CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin,
+Notify_Push_Supplier::_connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin,
                 CosNotifyChannelAdmin::EventChannel_ptr notify_channel,
                 bool useFilter)
 {

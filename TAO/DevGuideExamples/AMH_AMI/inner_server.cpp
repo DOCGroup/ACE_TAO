@@ -74,8 +74,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "IOR written to " << iorname << std::endl;
 
     // Accept requests from clients.
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
 
     return 0;
   }

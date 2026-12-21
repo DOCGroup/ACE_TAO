@@ -11,7 +11,7 @@
 #include "ace/OS_NS_stdio.h"
 
 Custom_Handler::Custom_Handler(ACE_Time_Value const &expiration_time)
-  :  expires_ (expiration_time),
+  : expires_ (expiration_time),
      id_ (0)
 {
 }
