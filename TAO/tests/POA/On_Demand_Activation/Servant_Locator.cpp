@@ -8,6 +8,7 @@
  */
 
 #include "Servant_Locator.h"
+#include <cstring>
 #include "test_i.h"
 #include "ace/OS_NS_string.h"
 
@@ -28,7 +29,7 @@ ServantLocator::preinvoke (PortableServer::ObjectId const &oid,
   // If ObjectID string has a test substring, create and return a
   // test_i.
 
-  if (ACE_OS::strstr (s.in (), "test") != nullptr)
+  if (std::strstr (s.in (), "test") != nullptr)
     {
       PortableServer::Servant servant =
         new test_i (this->orb_.in (), poa);

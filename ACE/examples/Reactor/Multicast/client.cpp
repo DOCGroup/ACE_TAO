@@ -2,6 +2,7 @@
 // Log_Wrapper.
 
 #include "ace/OS_main.h"
+#include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
@@ -78,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // iterations number of times.
   if (iterations)
     {
-      ACE_OS::memset (buf, 1, max_message_size);
+      std::memset (buf, 1, max_message_size);
 
       while (iterations--)
         if (log.log_message (Log_Wrapper::LM_DEBUG, buf) == -1)

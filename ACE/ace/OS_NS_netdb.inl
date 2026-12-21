@@ -153,7 +153,7 @@ ACE_OS::gethostbyaddr_r (char const *addr,
     if (((2*sizeof(char*))+hp->h_length+std::strlen (hp->h_name)+1) <= sizeof (ACE_HOSTENT_DATA))
     {
       result->h_name = (char *) result->h_addr_list[0] + hp->h_length;
-      ACE_OS::strcpy (result->h_name, hp->h_name);
+      std::strcpy (result->h_name, hp->h_name);
     }
     else
     {
@@ -323,7 +323,7 @@ ACE_OS::gethostbyname_r (char const *name,
     if (((2*sizeof(char*))+hp->h_length+std::strlen (hp->h_name)+1) <= sizeof (ACE_HOSTENT_DATA))
     {
       result->h_name = (char *) result->h_addr_list[0] + hp->h_length;
-      ACE_OS::strcpy (result->h_name, hp->h_name);
+      std::strcpy (result->h_name, hp->h_name);
     }
     else
     {

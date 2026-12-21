@@ -1,4 +1,6 @@
 #include "Options.h"
+#include <cstdlib>
+#include <cstring>
 #include "PM_Server.h"
 #include "PM_Client.h"
 #include "ace/ACE.h"
@@ -127,23 +129,51 @@ PM_Client::process ()
               users));
 }
 
+char const *
+PM_Client::next_field (char const *cp, char const *end)
+{
+  if (cp == nullptr || cp >= end)
+    {
+      return nullptr;
+    }
+  char const *const terminator = static_cast<char const *> (std::memchr (cp, '\0', end - cp));
+  return terminator == nullptr ? nullptr : terminator + 1;
+}
+
 char *
 PM_Client::handle_protocol_entries (char const *cp,
+                                    char const *end,
                                     char const *login_name,
                                     char const *real_name)
 {
+  char const *const record_end = next_field (cp, end);
+  if (record_end == nullptr)
+    {
+      return nullptr;
+    }
+  char const *active = std::strchr (cp, ' ');
+  if (active == nullptr)
+    {
+      return nullptr;
+    }
+  ++active;
+  char const *host = std::strchr (active, ' ');
+  if (host == nullptr)
+    {
+      return nullptr;
+    }
+  ++host;
+
   static Protocol_Record protocol_record (1);
   Drwho_Node *current_node = protocol_record.get_drwho_list ();
-
   protocol_record.set_login (login_name);
   protocol_record.set_real (real_name);
-  current_node->set_inactive_count (ACE_OS::atoi (cp));
-  current_node->set_active_count (ACE_OS::atoi (cp = ACE_OS::strchr (cp, ' ') + 1));
-  current_node->set_host_name (cp = ACE_OS::strchr (cp, ' ') + 1);
-
+  current_node->set_inactive_count (std::atoi (cp));
+  current_node->set_active_count (std::atoi (active));
+  current_node->set_host_name (host);
   this->insert_protocol_info (protocol_record);
 
-  return (char *) ACE::strend (cp);
+  return const_cast<char *> (record_end);
 }
 
 PM_Client::~PM_Client () = default;
