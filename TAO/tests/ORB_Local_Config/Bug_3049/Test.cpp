@@ -43,7 +43,7 @@ testBug3049 (int, ACE_TCHAR *[])
       {
         error++;
         ACE_ERROR ((LM_DEBUG,
-                    ACE_TEXT("Unexpected to find SHMIOP_Factory globally\n")));
+                    ACE_TEXT ("Unexpected to find SHMIOP_Factory globally\n")));
       }
 
     so = ACE_Dynamic_Service<ACE_Service_Object>::instance

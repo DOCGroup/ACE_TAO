@@ -13,7 +13,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       client.run();
     }
 
-    orb->destroy();
+    orb->destroy ();
     return 0;
   }
   catch (const CORBA::Exception& ex)

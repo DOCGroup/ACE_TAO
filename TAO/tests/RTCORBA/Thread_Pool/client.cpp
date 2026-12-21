@@ -9,8 +9,8 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://ior_1")};
-  int iterations {6};
+  ACE_TCHAR const *ior { ACE_TEXT ("file://ior_1") };
+  int iterations { 6 };
   int shutdown_server {};
 };
 
@@ -71,8 +71,7 @@ private:
 Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb, Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -81,8 +80,7 @@ Task::svc ()
 {
   try
     {
-      CORBA::Object_var object =
-        this->orb_->string_to_object (this->options_.ior);
+      CORBA::Object_var object = this->orb_->string_to_object (this->options_.ior);
 
       test_var const test = test::_narrow (object.in ());
 

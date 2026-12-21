@@ -80,7 +80,7 @@ Notify_Push_Consumer::push_structured_event (
   event.filterable_data[2].value >>= type;
 
   if (useFilter_)
-    validate(type != 1 && group != 0);
+    validate (type != 1 && group != 0);
 
   if (received_ > expected_)
   {

@@ -21,7 +21,7 @@ AppShutdown::init (CORBA::ORB_ptr orb, unsigned num_clients)
     }
   else
     {
-      this->orb_ = CORBA::ORB::_duplicate(orb);
+      this->orb_ = CORBA::ORB::_duplicate (orb);
       this->num_clients_ = num_clients;
       this->num_clients_shutdown_ = 0;
     }

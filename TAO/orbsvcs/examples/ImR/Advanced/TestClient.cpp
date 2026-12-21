@@ -145,7 +145,7 @@ void TestClient::buildIORList()
   {
     if (ior.length () > 0)
       {
-        iors_.push_back(ior);
+        iors_.push_back (ior);
       }
     else
     {
@@ -190,7 +190,7 @@ int TestClient::svc ()
         if (CORBA::is_nil(obj.in()) == false)
         {
           requestIter = 0;
-          Messenger_var test = Messenger::_narrow(obj.in());
+          Messenger_var test = Messenger::_narrow (obj.in ());
 
           if (CORBA::is_nil(test.in()) == false)
           {

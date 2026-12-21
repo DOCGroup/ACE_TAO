@@ -37,7 +37,7 @@ TAO_Async_IOR_Table_Impl::async_find (::IORTable::Locate_ResponseHandler handler
             try
               {
                 ior = this->locator_->locate (object_key);
-                rh->forward_ior (ior.c_str(), false);
+                rh->forward_ior (ior.c_str (), false);
               }
             catch (CORBA::Exception const &ex)
               {

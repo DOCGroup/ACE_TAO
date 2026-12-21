@@ -104,7 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Test::Echo_var const echo = Test::Echo::_narrow (object_act.in ());
 
-      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior);
 
       Test::Echo_Caller_var const server = Test::Echo_Caller::_narrow (tmp.in ());
 

@@ -18,15 +18,15 @@ class Foo_i : public virtual POA_Foo
 
     void op1 () override;
 
-    void op2(CORBA::Long value) override;
+    void op2 (CORBA::Long value) override;
 
-    CORBA::Long op3() override;
+    CORBA::Long op3 () override;
 
-    void op4(CORBA::Long value) override;
+    void op4 (CORBA::Long value) override;
 
-    void op5() override;
+    void op5 () override;
 
-    void done() override;
+    void done () override;
 
 
   private:

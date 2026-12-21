@@ -25,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
         break;
 
       case 'l':
-        options.message_length = ACE_OS::atoi( get_opts.opt_arg ());
+        options.message_length = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'n':
