@@ -62,10 +62,7 @@ TAO_AV_UDP_MCast_Flow_Handler::set_peer_addr (ACE_INET_Addr *peer_addr)
 
 // TAO_AV_UDP_MCast_Transport
 
-TAO_AV_UDP_MCast_Transport::TAO_AV_UDP_MCast_Transport ()
-  : handler_ (nullptr)
-{
-}
+TAO_AV_UDP_MCast_Transport::TAO_AV_UDP_MCast_Transport () = default;
 
 TAO_AV_UDP_MCast_Transport::TAO_AV_UDP_MCast_Transport (TAO_AV_UDP_MCast_Flow_Handler *handler)
   :handler_ (handler)

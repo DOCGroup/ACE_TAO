@@ -743,11 +743,6 @@ TAO_IMR_Op_Shutdown::parse (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-TAO_IMR_Op_ShutdownRepo::TAO_IMR_Op_ShutdownRepo()
-: activators_(false)
-{
-}
-
 void
 TAO_IMR_Op_ShutdownRepo::print_usage ()
 {

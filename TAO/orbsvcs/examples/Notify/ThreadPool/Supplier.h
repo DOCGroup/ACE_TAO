@@ -53,7 +53,7 @@ protected:
   /// Send one event.
   virtual void send_event (CosNotification::StructuredEvent const& event);
 
-  ~TAO_Notify_ThreadPool_Supplier () override;
+  ~TAO_Notify_ThreadPool_Supplier () override = default;
 
   // = NotifySubscribe
   void subscription_change (

@@ -66,7 +66,7 @@ public:
         char const *    location,
         CCS::TempType   nominal_temp
     );
-    ~Thermostat_impl() override {}
+    ~Thermostat_impl() override = default;
 
 private:
     // Helper functions
@@ -85,8 +85,8 @@ public:
     void find (CCS::Controller::SearchSeq& slist) override;
     void change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta) override;
 
-    Controller_impl() {}
-    ~Controller_impl() override {}
+    Controller_impl() = default;
+    ~Controller_impl() override = default;
     Controller_impl (Controller_impl&&) = delete;
     Controller_impl& operator= (Controller_impl&&) = delete;
 

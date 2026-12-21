@@ -4,15 +4,11 @@
 
 
 template <typename T>
-ServantList<T>::ServantList()
-{
-}
+ServantList<T>::ServantList() = default;
 
 
 template <typename T>
-ServantList<T>::~ServantList()
-{
-}
+ServantList<T>::~ServantList() = default;
 
 
 template <typename T>

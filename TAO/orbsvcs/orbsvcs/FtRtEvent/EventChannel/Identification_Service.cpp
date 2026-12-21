@@ -12,9 +12,7 @@ namespace FTRTEC {
     char const oid[] = "\xF8\xB3\xB1\xFE\xAC\xC6\x07\x11\x02\x0C\x02\x50\xEB\x05\x77\xD0";
   }
 
-  Identification_Service::Identification_Service()
-  {
-  }
+  Identification_Service::Identification_Service() = default;
 
   Identification_Service* Identification_Service::instance()
   {

@@ -8,10 +8,7 @@
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "ace/Null_Mutex.h"
 
-DatabaseImpl::Simpler_Database_Malloc::Simpler_Database_Malloc ()
-  //  : DATABASE_MALLOC ()
-{
-}
+DatabaseImpl::Simpler_Database_Malloc::Simpler_Database_Malloc () = default;
 
 DatabaseImpl::Simpler_Database_Malloc::~Simpler_Database_Malloc ()
 {
@@ -32,9 +29,7 @@ DatabaseImpl::Entry::Entry (CORBA::ORB_ptr orb,
     PortableServer::Current::_narrow (obj.in ());
 }
 
-DatabaseImpl::Entry::~Entry ()
-{
-}
+DatabaseImpl::Entry::~Entry () = default;
 
 void
 DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
@@ -122,9 +117,7 @@ DatabaseImpl::Agent::Agent (CORBA::ORB_ptr orb,
   this->poa_->set_servant (std::addressof (this->common_servant_));
 }
 
-DatabaseImpl::Agent::~Agent ()
-{
-}
+DatabaseImpl::Agent::~Agent () = default;
 
 Database::Entry_ptr
 DatabaseImpl::Agent::create_entry (char const *key,

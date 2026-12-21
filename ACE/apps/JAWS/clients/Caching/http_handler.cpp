@@ -10,10 +10,6 @@
 #include "ace/Filecache.h"
 #include "http_handler.h"
 
-HTTP_Handler::HTTP_Handler ()
-{
-}
-
 HTTP_Handler::HTTP_Handler (const char * path)
 {
   // How long is the request going to be?

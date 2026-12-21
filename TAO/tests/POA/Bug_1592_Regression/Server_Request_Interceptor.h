@@ -71,7 +71,7 @@ public:
   //@}
 
 protected:
-  ~Server_Request_Interceptor () override;
+  ~Server_Request_Interceptor () override = default;
 };
 
 #if defined(_MSC_VER)

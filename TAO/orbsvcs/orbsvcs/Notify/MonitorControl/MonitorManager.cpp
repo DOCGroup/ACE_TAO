@@ -16,11 +16,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_MonitorManager::TAO_MonitorManager ()
-  : run_ (false)
-  , initialized_ (false)
-{
-}
+TAO_MonitorManager::TAO_MonitorManager () = default;
 
 int
 TAO_MonitorManager::init (int argc, ACE_TCHAR* argv[])

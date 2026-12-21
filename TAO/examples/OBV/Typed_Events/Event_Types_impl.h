@@ -46,7 +46,7 @@ class Event_impl : public virtual OBV_Event,
 {
  public:
   Event_impl ();
-  ~Event_impl () override;
+  ~Event_impl () override = default;
   Event_impl (Event_impl const&) = delete;
   Event_impl (Event_impl&&) = delete;
   Event_impl& operator= (Event_impl const&) = delete;
@@ -120,7 +120,7 @@ public:
   Temperature_impl (CORBA::Float temp);
   // Constructor, should regularly be a factory create () method.
   // But it is more simple to do so here.
-  ~Temperature_impl () override;
+  ~Temperature_impl () override = default;
   Temperature_impl (Temperature_impl const&) = delete;
   Temperature_impl (Temperature_impl&&) = delete;
   Temperature_impl& operator= (Temperature_impl const&) = delete;
@@ -140,7 +140,7 @@ public:
   // create (...) would go here
 
 protected:
-  ~Temperature_factory () override;
+  ~Temperature_factory () override = default;
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Temperature) create_for_unmarshal () override;
@@ -154,7 +154,7 @@ class Position_impl : public virtual OBV_Position,
 public:
   Position_impl ();
   Position_impl (Point &p);
-  ~Position_impl () override;
+  ~Position_impl () override = default;
   Position_impl (Position_impl const&) = delete;
   Position_impl (Position_impl&&) = delete;
   Position_impl& operator= (Position_impl const&) = delete;
@@ -180,7 +180,7 @@ public:
   // create (...) would go here
 
 protected:
-  ~Position_factory () override;
+  ~Position_factory () override = default;
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Position)  create_for_unmarshal () override;
@@ -194,7 +194,7 @@ class Log_Msg_impl : public virtual OBV_Log_Msg,
 public:
   Log_Msg_impl ();
   Log_Msg_impl (CORBA::Short urgency_p, char const *message_p);
-  ~Log_Msg_impl () override;
+  ~Log_Msg_impl () override = default;
   Log_Msg_impl (Log_Msg_impl const&) = delete;
   Log_Msg_impl (Log_Msg_impl&&) = delete;
   Log_Msg_impl& operator= (Log_Msg_impl const&) = delete;
@@ -212,7 +212,7 @@ public:
   // create (...) would go here
 
 protected:
-  ~Log_Msg_factory () override;
+  ~Log_Msg_factory () override = default;
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Log_Msg)  create_for_unmarshal () override;
@@ -254,7 +254,7 @@ class Event_List_Link_factory : public CORBA::ValueFactoryBase
   friend class Event_List_Link;
 
 protected:
-  ~Event_List_Link_factory () override;
+  ~Event_List_Link_factory () override = default;
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Event_List_Link)  create_for_unmarshal () override;
@@ -299,7 +299,7 @@ class Event_List_factory : public CORBA::ValueFactoryBase
   friend class Event_List;
 
 protected:
-  ~Event_List_factory () override;
+  ~Event_List_factory () override = default;
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Event_List)  create_for_unmarshal () override;
@@ -351,7 +351,7 @@ class Temperature_Criterion_impl :
 public:
   Temperature_Criterion_impl ();
   Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp);
-  ~Temperature_Criterion_impl () override;
+  ~Temperature_Criterion_impl () override = default;
   Temperature_Criterion_impl (Temperature_Criterion_impl const&) = delete;
   Temperature_Criterion_impl (Temperature_Criterion_impl&&) = delete;
   Temperature_Criterion_impl& operator= (Temperature_Criterion_impl const&) = delete;
@@ -368,7 +368,7 @@ class Temperature_Criterion_factory : public CORBA::ValueFactoryBase
   friend class Temperature;
 
 private:
-  ~Temperature_Criterion_factory () override;
+  ~Temperature_Criterion_factory () override = default;
   TAO_OBV_CREATE_RETURN_TYPE (Temperature_Criterion) create_for_unmarshal () override;
 };
 
@@ -378,11 +378,11 @@ class Position_Criterion_impl :
                             public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  Position_Criterion_impl ();
+  Position_Criterion_impl () = default;
   Position_Criterion_impl (CORBA::ULong origin_id,
                            Position *lb,
                            Position *tr);
-  ~Position_Criterion_impl () override;
+  ~Position_Criterion_impl () override = default;
   Position_Criterion_impl (Position_Criterion_impl const&) = delete;
   Position_Criterion_impl (Position_Criterion_impl&&) = delete;
   Position_Criterion_impl& operator= (Position_Criterion_impl const&) = delete;
@@ -399,7 +399,7 @@ class Position_Criterion_factory : public CORBA::ValueFactoryBase
   friend class Position;
 
 protected:
-  ~Position_Criterion_factory () override;
+  ~Position_Criterion_factory () override = default;
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Position_Criterion)  create_for_unmarshal () override;
@@ -410,8 +410,8 @@ class Log_Msg_Criterion_impl : public virtual OBV_Log_Msg_Criterion,
                                public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  Log_Msg_Criterion_impl ();
-  ~Log_Msg_Criterion_impl () override;
+  Log_Msg_Criterion_impl () = default;
+  ~Log_Msg_Criterion_impl () override = default;
   Log_Msg_Criterion_impl (Log_Msg_Criterion_impl const&) = delete;
   Log_Msg_Criterion_impl (Log_Msg_Criterion_impl&&) = delete;
   Log_Msg_Criterion_impl& operator= (Log_Msg_Criterion_impl const&) = delete;
@@ -428,7 +428,7 @@ class Log_Msg_Criterion_factory : public CORBA::ValueFactoryBase
   friend class Log_Msg;
 
 protected:
-  ~Log_Msg_Criterion_factory () override;
+  ~Log_Msg_Criterion_factory () override = default;
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Log_Msg_Criterion)  create_for_unmarshal () override;
@@ -439,7 +439,7 @@ class Criterion_List_impl : public virtual OBV_Criterion_List,
 {
  public:
   Criterion_List_impl ();
-  ~Criterion_List_impl () override;
+  ~Criterion_List_impl () override = default;
   Criterion_List_impl (Criterion_List_impl const&) = delete;
   Criterion_List_impl (Criterion_List_impl&&) = delete;
   Criterion_List_impl& operator= (Criterion_List_impl const&) = delete;

@@ -20,10 +20,6 @@ ForwardTest_Request_Interceptor::ForwardTest_Request_Interceptor (CORBA::Object_
 {
 }
 
-ForwardTest_Request_Interceptor::~ForwardTest_Request_Interceptor ()
-{
-}
-
 void
 ForwardTest_Request_Interceptor::forward_reference (CORBA::Object_ptr forward_location)
 {

@@ -21,7 +21,7 @@
 class Consumer : public POA_CosEventComm::PushConsumer
 {
 public:
-  Consumer ();
+  Consumer () = default;
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;

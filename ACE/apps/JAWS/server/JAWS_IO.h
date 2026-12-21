@@ -34,7 +34,7 @@ class JAWS_IO
 {
 public:
   JAWS_IO ();
-  virtual ~JAWS_IO ();
+  virtual ~JAWS_IO () = default;
   JAWS_IO (JAWS_IO const &) = delete;
   JAWS_IO (JAWS_IO &&) = delete;
   JAWS_IO &operator= (JAWS_IO const &) = delete;
@@ -81,7 +81,7 @@ protected:
 class JAWS_IO_Handler
 {
 public:
-  virtual ~JAWS_IO_Handler ();
+  virtual ~JAWS_IO_Handler () = default;
 
   /// This method is called by the IO class when new client data shows
   /// up.

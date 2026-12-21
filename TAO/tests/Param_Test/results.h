@@ -27,7 +27,7 @@ class Results
 {
 public:
   /// ctor
-  Results ();
+  Results () = default;
   ~Results ();
 
   /// prints the time stats
@@ -68,7 +68,7 @@ private:
   ACE_Profile_Timer timer_;
 
   /// holds the elapsed time for each iteration
-  ACE_Profile_Timer::ACE_Elapsed_Time *elapsed_time_;
+  ACE_Profile_Timer::ACE_Elapsed_Time *elapsed_time_ {};
 };
 
 #endif /* RESULTS_H */

@@ -70,9 +70,7 @@ TAO::SSLIOP_Credentials::SSLIOP_Credentials (::X509 *cert, ::EVP_PKEY *evp)
     }
 }
 
-TAO::SSLIOP_Credentials::~SSLIOP_Credentials ()
-{
-}
+TAO::SSLIOP_Credentials::~SSLIOP_Credentials () = default;
 
 char *
 TAO::SSLIOP_Credentials::creds_id ()

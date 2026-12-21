@@ -24,13 +24,7 @@ AutoFinalizer::~AutoFinalizer ()
 }
 
 
-TAO_NT_Naming_Service::TAO_NT_Naming_Service ()
-  : argc_ (0),
-    argc_save_ (0),
-    argv_ (0),
-    argv_save_ (0)
-{
-}
+TAO_NT_Naming_Service::TAO_NT_Naming_Service () = default;
 
 TAO_NT_Naming_Service::~TAO_NT_Naming_Service ()
 {

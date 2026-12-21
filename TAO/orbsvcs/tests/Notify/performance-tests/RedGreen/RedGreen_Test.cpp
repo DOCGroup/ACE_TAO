@@ -504,10 +504,6 @@ RedGreen_Test_StructuredPushSupplier::RedGreen_Test_StructuredPushSupplier ()
 {
 }
 
-RedGreen_Test_StructuredPushSupplier::~RedGreen_Test_StructuredPushSupplier ()
-{
-}
-
 void
 RedGreen_Test_StructuredPushSupplier::accumulate_into (ACE_Throughput_Stats& throughput) const
 {
@@ -588,10 +584,6 @@ void
 RedGreen_Test_StructuredPushSupplier::disconnect_structured_push_supplier ()
 {
   // No-Op.
-}
-
-Worker::Worker ()
-{
 }
 
 void

@@ -25,10 +25,6 @@ Demux_Test_Client::Demux_Test_Client ()
 {
 }
 
-Demux_Test_Client::~Demux_Test_Client ()
-{
-}
-
 //
 // initialize the Demux_Test_Client
 //

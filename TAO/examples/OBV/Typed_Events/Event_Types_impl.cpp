@@ -12,10 +12,6 @@ Event_impl::Event_impl ()
   this->time_ (static_cast<CORBA::Long> (now.sec ()));
 }
 
-Event_impl::~Event_impl ()
-{
-}
-
 ::CORBA::ValueBase *
 Event_impl::_copy_value ()
 {
@@ -44,17 +40,11 @@ Event_factory::create_for_unmarshal ()
 
 // Temperature implementation  ===================================
 
-Temperature_impl::Temperature_impl ()
-{
-}
+Temperature_impl::Temperature_impl () = default;
 
 Temperature_impl::Temperature_impl (CORBA::Float temp)
 {
   this->temperature_ (temp);
-}
-
-Temperature_impl::~Temperature_impl ()
-{
 }
 
 ::CORBA::ValueBase *
@@ -74,10 +64,6 @@ Temperature_impl::do_print ()
   ACE_DEBUG((LM_DEBUG, "Temperature is %f\n", this->temperature_() ));
 }
 
-Temperature_factory::~Temperature_factory ()
-{
-}
-
 TAO_OBV_CREATE_RETURN_TYPE (Temperature)
 Temperature_factory::create_for_unmarshal ()
 {
@@ -86,18 +72,12 @@ Temperature_factory::create_for_unmarshal ()
 
 // Position implementation  ======================================
 
-Position_impl::Position_impl ()
-{
-}
+Position_impl::Position_impl () = default;
 
 Position_impl::Position_impl (Point &p)
 {
   this->xyz (p);
   // Does a copy of the p array
-}
-
-Position_impl::~Position_impl ()
-{
 }
 
 ::CORBA::ValueBase *
@@ -154,10 +134,6 @@ void Position_impl::z (CORBA::Float z)
   this->xyz()[2] = z;
 }
 
-Position_factory::~Position_factory ()
-{
-}
-
 TAO_OBV_CREATE_RETURN_TYPE (Position)
 Position_factory::create_for_unmarshal ()
 {
@@ -166,18 +142,12 @@ Position_factory::create_for_unmarshal ()
 
 // Log_Msg implementation  ===================================
 
-Log_Msg_impl::Log_Msg_impl ()
-{
-}
+Log_Msg_impl::Log_Msg_impl () = default;
 
 Log_Msg_impl::Log_Msg_impl (CORBA::Short u, char const *m)
 {
   this->urgency (u);
   this->message (CORBA::string_dup (m));
-}
-
-Log_Msg_impl::~Log_Msg_impl ()
-{
 }
 
 ::CORBA::ValueBase *
@@ -202,10 +172,6 @@ Log_Msg_impl::do_print ()
     {
       ACE_DEBUG((LM_DEBUG, "%C\n", this->message () ));
     }
-}
-
-Log_Msg_factory::~Log_Msg_factory ()
-{
 }
 
 TAO_OBV_CREATE_RETURN_TYPE (Log_Msg)
@@ -261,10 +227,6 @@ void
 Event_List_Link_impl::attach_next_link (Event_List_Link *n)
 {
   this->next (n);
-}
-
-Event_List_Link_factory::~Event_List_Link_factory ()
-{
 }
 
 TAO_OBV_CREATE_RETURN_TYPE (Event_List_Link)
@@ -333,10 +295,6 @@ Event_List_impl::store_event (Event *e)
       this->last_link_cache_->attach_next_link (new_link);
       this->last_link_cache_ = new_link.in ();
     }
-}
-
-Event_List_factory::~Event_List_factory ()
-{
 }
 
 TAO_OBV_CREATE_RETURN_TYPE (Event_List)
@@ -409,9 +367,7 @@ Event_List_Iterator::advance ()
 
 // Criterion classes implementation ----------------------------------
 
-Temperature_Criterion_impl::Temperature_Criterion_impl ()
-{
-}
+Temperature_Criterion_impl::Temperature_Criterion_impl () = default;
 
 Temperature_Criterion_impl::
 Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp)
@@ -419,10 +375,6 @@ Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp)
   this->origin_id_ (origin_id);
   Temperature_var tmp (static_cast<Temperature*> (new Temperature_impl (temp)));
   this->meltingpoint (tmp.in ());
-}
-
-Temperature_Criterion_impl::~Temperature_Criterion_impl ()
-{
 }
 
 ::CORBA::ValueBase *
@@ -457,18 +409,10 @@ Temperature_Criterion_impl::do_print ()
   this->meltingpoint ()->do_print();
 }
 
-Temperature_Criterion_factory::~Temperature_Criterion_factory ()
-{
-}
-
 TAO_OBV_CREATE_RETURN_TYPE (Temperature_Criterion)
 Temperature_Criterion_factory::create_for_unmarshal ()
 {
   return new Temperature_Criterion_impl;
-}
-
-Position_Criterion_impl::Position_Criterion_impl ()
-{
 }
 
 Position_Criterion_impl::Position_Criterion_impl (CORBA::ULong origin_id,
@@ -478,10 +422,6 @@ Position_Criterion_impl::Position_Criterion_impl (CORBA::ULong origin_id,
   this->origin_id_ (origin_id);
   this->leftbottom(lb);
   this->topright(tr);
-}
-
-Position_Criterion_impl::~Position_Criterion_impl ()
-{
 }
 
 ::CORBA::ValueBase *
@@ -522,22 +462,10 @@ Position_Criterion_impl::do_print ( )
   this->topright ()->do_print();
 }
 
-Position_Criterion_factory::~Position_Criterion_factory ()
-{
-}
-
 TAO_OBV_CREATE_RETURN_TYPE (Position_Criterion)
 Position_Criterion_factory::create_for_unmarshal ()
 {
   return new Position_Criterion_impl;
-}
-
-Log_Msg_Criterion_impl::Log_Msg_Criterion_impl ()
-{
-}
-
-Log_Msg_Criterion_impl::~Log_Msg_Criterion_impl ()
-{
 }
 
 ::CORBA::ValueBase *
@@ -568,10 +496,6 @@ Log_Msg_Criterion_impl::do_print ()
              "All log messages with urgency greater zero are registered.\n" ));
 }
 
-Log_Msg_Criterion_factory::~Log_Msg_Criterion_factory ()
-{
-}
-
 TAO_OBV_CREATE_RETURN_TYPE (Log_Msg_Criterion)
 Log_Msg_Criterion_factory::create_for_unmarshal ()
 {
@@ -587,10 +511,6 @@ Criterion_List_impl::Criterion_List_impl ()
   // (That is no weakness of OBV since the instance should be created and
   // initialized through the factory create (),
   // which is not yet implemented %!)
-}
-
-Criterion_List_impl::~Criterion_List_impl ()
-{
 }
 
 ::CORBA::ValueBase *

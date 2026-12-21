@@ -8,9 +8,7 @@ TAO_Notify_SequencePushSupplier::TAO_Notify_SequencePushSupplier (TAO_Notify_Pro
 {
 }
 
-TAO_Notify_SequencePushSupplier::~TAO_Notify_SequencePushSupplier ()
-{
-}
+TAO_Notify_SequencePushSupplier::~TAO_Notify_SequencePushSupplier () = default;
 
 void
 TAO_Notify_SequencePushSupplier::init (CosNotifyComm::SequencePushSupplier_ptr push_supplier)

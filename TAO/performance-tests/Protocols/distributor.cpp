@@ -129,9 +129,7 @@ test_i::test_i (CORBA::ORB_ptr orb,
     this->rtorb_->create_client_protocol_policy (protocols);
 }
 
-test_i::~test_i ()
-{
-}
+test_i::~test_i () = default;
 
 void
 test_i::start_test (CORBA::Long session_id,

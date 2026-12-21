@@ -8,9 +8,7 @@
 #include "Messenger_i.h"
 #include <iostream>
 // Implementation skeleton constructor
-Messenger_i::Messenger_i ()
-{
-}
+Messenger_i::Messenger_i () = default;
 
 // Implementation skeleton destructor
 Messenger_i::~Messenger_i () = default;

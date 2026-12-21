@@ -45,7 +45,7 @@ class DII_Cubit_Client
 {
 public:
   DII_Cubit_Client ();
-  ~DII_Cubit_Client ();
+  ~DII_Cubit_Client () = default;
   DII_Cubit_Client (DII_Cubit_Client const &) = delete;
   DII_Cubit_Client (DII_Cubit_Client &&) = delete;
   DII_Cubit_Client &operator= (DII_Cubit_Client const &) = delete;
@@ -159,10 +159,6 @@ DII_Cubit_Client::DII_Cubit_Client ()
   this->op_array_[7] = &DII_Cubit_Client::cube_small_octet_seq;
   this->op_array_[8] = &DII_Cubit_Client::cube_large_octet_seq;
   this->op_array_[9] = &DII_Cubit_Client::cube_mixin;
-}
-
-DII_Cubit_Client::~DII_Cubit_Client ()
-{
 }
 
 // An array of messages to pass to print_stats, so we can step through

@@ -36,7 +36,7 @@ public:
   // entry in the vtbl) and if, by chance, someone does delete a
   // derived-class though this classes ptr, we are still safe.  The
   // short answer to your question is : I don't know. :)
-  virtual ~Base_Server ();
+  virtual ~Base_Server () = default;
   Base_Server (Base_Server const &) = delete;
   Base_Server (Base_Server &&) = delete;
   Base_Server &operator= (Base_Server const &) = delete;

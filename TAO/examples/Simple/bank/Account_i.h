@@ -21,10 +21,10 @@
 class Account_i : public POA_Bank::Account
 {
 public:
-  Account_i ();
+  Account_i () = default;
 
   Account_i (const char *, CORBA::Float);
-  ~Account_i () override;
+  ~Account_i () override = default;
   Account_i (Account_i const &) = delete;
   Account_i &operator= (Account_i const &) = delete;
   Account_i (Account_i &&) = delete;

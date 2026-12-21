@@ -20,8 +20,8 @@
 class Notifier_Server
 {
 public:
-  Notifier_Server ();
-  ~Notifier_Server ();
+  Notifier_Server () = default;
+  ~Notifier_Server () = default;
   Notifier_Server (Notifier_Server const &) = delete;
   Notifier_Server &operator= (Notifier_Server const &) = delete;
   Notifier_Server (Notifier_Server &&) = delete;
