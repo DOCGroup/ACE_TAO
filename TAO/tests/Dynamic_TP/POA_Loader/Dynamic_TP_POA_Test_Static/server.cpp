@@ -114,7 +114,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_DTP_Definition dtp_config {};
 
       set_parms (dtp_config, options.parms);
-
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : min_threads_ = %d\n"), dtp_config.min_threads_));
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : init_threads_ = %d\n"), dtp_config.init_threads_));
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("TAO (%P|%t) - Server : max_threads_ = %d\n"), dtp_config.max_threads_));

@@ -31,7 +31,6 @@ public:
   Reactive_Logging_Server_Ex (Reactive_Logging_Server_Ex &&) = delete;
   Reactive_Logging_Server_Ex &operator= (Reactive_Logging_Server_Ex const &) = delete;
   Reactive_Logging_Server_Ex &operator= (Reactive_Logging_Server_Ex &&) = delete;
-
 protected:
   /// ACE_FILE_IO values are manually owned by the map after a successful bind.
   LOG_MAP log_map_;

@@ -22,9 +22,7 @@ public:
                          UDP_ptr udp,
                          UDP_i &udpHandler,
                          ACE_UINT32 burst_messages);
-
   ~UDP_PerformanceClient () override = default;
-
   UDP_PerformanceClient (UDP_PerformanceClient const &) = delete;
   UDP_PerformanceClient &operator= (UDP_PerformanceClient const &) = delete;
   UDP_PerformanceClient (UDP_PerformanceClient &&) = delete;

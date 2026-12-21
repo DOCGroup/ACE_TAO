@@ -1,6 +1,5 @@
 #include "Object_Factory_i.h"
 #include "tao/PortableServer/Root_POA.h"
-
 #include <memory>
 
 Object_Factory_i::Object_Factory_i (CORBA::ORB_ptr orb,

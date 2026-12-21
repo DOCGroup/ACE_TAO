@@ -7,7 +7,6 @@
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
-
 #include <memory>
 
 // Listing 1 code/ch13

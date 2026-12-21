@@ -34,7 +34,6 @@ public:
   Param_Test_Client (CORBA::ORB_ptr orb,
                      Param_Test_ptr objref,
                      T *test_object);
-
   ~Param_Test_Client () = default;
   Param_Test_Client (Param_Test_Client const &) = delete;
   Param_Test_Client (Param_Test_Client &&) = delete;

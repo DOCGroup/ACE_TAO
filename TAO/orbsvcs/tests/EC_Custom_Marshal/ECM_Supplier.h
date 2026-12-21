@@ -8,7 +8,6 @@
 
 #include <array>
 #include <memory>
-
 #include "ace/Task.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

@@ -32,9 +32,7 @@ public:
   TAO_Table_Adapter (TAO_Table_Adapter &&) = delete;
   TAO_Table_Adapter &operator= (TAO_Table_Adapter &&) = delete;
   explicit TAO_Table_Adapter (TAO_ORB_Core &orb_core);
-
   ~TAO_Table_Adapter () override = default;
-
   /// @name TAO_Adapter methods
   /// @{
 

@@ -9,7 +9,6 @@
 
 #include <atomic>
 #include <memory>
-
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"

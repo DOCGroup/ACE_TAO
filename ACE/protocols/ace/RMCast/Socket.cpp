@@ -1,6 +1,5 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include <cstring>
-
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_stdlib.h"

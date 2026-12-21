@@ -15,7 +15,6 @@ public:
   PTimer_Dispatcher (PTimer_Dispatcher &&) = delete;
   PTimer_Dispatcher &operator= (PTimer_Dispatcher const &) = delete;
   PTimer_Dispatcher &operator= (PTimer_Dispatcher &&) = delete;
-
   void wait_for_event ();
 
   long schedule (PCB *cb,

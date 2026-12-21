@@ -46,7 +46,6 @@ public:
   /// See comments for @c receiver_ data member on why raw pointer is
   /// used for the @a recv argument.
   explicit TAO_ECG_UDP_EH (TAO_ECG_Dgram_Handler *recv);
-
   ~TAO_ECG_UDP_EH () override = default;
 
   /// Open the datagram and register itself with this->reactor().

@@ -87,9 +87,7 @@ class TAO_Notify_Serv_Export TAO_Notify_AnyEvent : public TAO_Notify_AnyEvent_No
 {
 public:
   explicit TAO_Notify_AnyEvent (CORBA::Any const &event);
-
   ~TAO_Notify_AnyEvent () override = default;
-
   TAO_Notify_AnyEvent (TAO_Notify_AnyEvent const &) = delete;
   TAO_Notify_AnyEvent (TAO_Notify_AnyEvent &&) = delete;
   TAO_Notify_AnyEvent &operator= (TAO_Notify_AnyEvent const &) = delete;

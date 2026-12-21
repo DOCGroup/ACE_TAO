@@ -14,7 +14,6 @@
 #include "ace/os_include/os_netdb.h"
 
 #include <cstring>
-
 #include <memory>
 
 #if defined (ACE_HAS_IP_MULTICAST)

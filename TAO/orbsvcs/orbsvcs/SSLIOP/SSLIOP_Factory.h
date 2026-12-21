@@ -45,7 +45,6 @@ namespace TAO
     {
     public:
       Protocol_Factory ();
-
       ~Protocol_Factory () override = default;
 
       /// @name Service Configurator hooks

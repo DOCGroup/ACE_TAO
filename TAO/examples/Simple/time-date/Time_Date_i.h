@@ -15,7 +15,6 @@ class Time_Date_i
 {
 public:
   Time_Date_i () = default;
-
   /// Obtain the time and date in binary format.
   void bin_date (CORBA::Long_out time_date) override;
 
@@ -29,7 +28,6 @@ public:
   Time_Date_i &operator= (Time_Date_i const &) = delete;
   Time_Date_i (Time_Date_i &&) = delete;
   Time_Date_i &operator= (Time_Date_i &&) = delete;
-
   /// ORB pointer.
   void orb (CORBA::ORB_ptr orb_ptr);
 

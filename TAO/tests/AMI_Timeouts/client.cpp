@@ -9,7 +9,6 @@
 #include "tao/debug.h"
 
 #include "ace/Get_Opt.h"
-
 #include <memory>
 
 struct Options

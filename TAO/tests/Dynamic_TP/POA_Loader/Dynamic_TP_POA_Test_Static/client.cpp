@@ -75,7 +75,6 @@ public:
       next_client_num_ (client_num)
   {
   }
-
   ClientTask (ClientTask const &) = delete;
   ClientTask (ClientTask &&) = delete;
   ClientTask &operator= (ClientTask const &) = delete;

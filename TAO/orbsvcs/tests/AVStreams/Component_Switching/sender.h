@@ -36,7 +36,6 @@ public:
   Sender_Callback &operator= (Sender_Callback const &) = delete;
   Sender_Callback (Sender_Callback &&) = delete;
   Sender_Callback &operator= (Sender_Callback &&) = delete;
-
   /**
    * Called when the sender has finished reading the file and wants
    * to close down the connection. Also called when the distributer
@@ -66,7 +65,6 @@ public:
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
   Sender_StreamEndPoint (Sender_StreamEndPoint &&) = delete;
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
-
   /// Return the sender callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;

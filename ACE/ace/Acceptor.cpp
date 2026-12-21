@@ -12,7 +12,6 @@
 #include "ace/WFMO_Reactor.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
-
 #include <memory>
 #include <iterator>
 

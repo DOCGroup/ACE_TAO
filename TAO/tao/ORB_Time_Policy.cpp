@@ -1,5 +1,4 @@
 #include "tao/ORB_Time_Policy.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

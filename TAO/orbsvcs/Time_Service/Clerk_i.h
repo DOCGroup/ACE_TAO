@@ -30,7 +30,6 @@ class Clerk_i
 {
 public:
   static constexpr size_t DEFAULT_SERVER_COUNT {8};
-
   Clerk_i () = default;
 
   ~Clerk_i () = default;

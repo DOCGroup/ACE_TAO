@@ -32,7 +32,6 @@ DAMAGES.
 
 #include <cstring>
 #include <iostream>
-
 #include "ace/OS_main.h"
 #include "asnmp/ctr64.h"
 #include "test_config.h"

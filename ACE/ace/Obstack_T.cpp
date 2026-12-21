@@ -3,7 +3,6 @@
 
 #include "ace/Obstack_T.h"
 #include "ace/Malloc_Base.h"
-
 #include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

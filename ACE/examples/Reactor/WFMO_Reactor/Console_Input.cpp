@@ -12,7 +12,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_main.h"
 #include "ace/Log_Msg.h"
-
 #include <memory>
 
 class Event_Handler : public ACE_Event_Handler

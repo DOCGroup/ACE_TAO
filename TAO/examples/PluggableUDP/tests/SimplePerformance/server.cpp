@@ -5,7 +5,6 @@
  */
 
 #include "ace/Get_Opt.h"
-
 #include <cstdio>
 #include <memory>
 

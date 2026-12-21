@@ -26,7 +26,6 @@ public:
 
   /// @name Service handler hooks
   /// @{
-
   /// Initialize the transceiver when it is connected.
   int open (void *) override;
 
@@ -34,7 +33,6 @@ public:
 
   /// @name Reactor hooks
   /// @{
-
   /// Receive data from standard input or the socket.
   int handle_input (ACE_HANDLE) override;
 

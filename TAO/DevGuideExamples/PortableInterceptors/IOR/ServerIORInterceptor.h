@@ -12,7 +12,6 @@ public virtual ::CORBA::LocalObject
   ServerIORInterceptor (ServerIORInterceptor &&) = delete;
   ServerIORInterceptor &operator= (ServerIORInterceptor const &) = delete;
   ServerIORInterceptor &operator= (ServerIORInterceptor &&) = delete;
-
   char * name () override;
 
   void destroy () override;

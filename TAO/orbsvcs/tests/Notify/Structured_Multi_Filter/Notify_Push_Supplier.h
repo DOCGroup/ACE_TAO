@@ -11,7 +11,6 @@ public:
   Notify_Push_Supplier (Notify_Push_Supplier&&) = delete;
   Notify_Push_Supplier& operator= (Notify_Push_Supplier const&) = delete;
   Notify_Push_Supplier& operator= (Notify_Push_Supplier&&) = delete;
-
   void _connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin,
                  CosNotifyChannelAdmin::EventChannel_ptr notify_channel,
                  bool use_filter);

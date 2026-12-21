@@ -1,5 +1,4 @@
 #include "tao/LocateRequest_Invocation.h"
-
 #include <memory>
 #include "tao/Profile_Transport_Resolver.h"
 #include "tao/operation_details.h"
@@ -38,7 +37,6 @@ namespace TAO
     First_Request_Guard (First_Request_Guard &&) = delete;
     First_Request_Guard &operator= (First_Request_Guard &&) = delete;
     explicit First_Request_Guard (TAO_Transport &transport);
-
     ~First_Request_Guard ();
 
   private:

@@ -6,16 +6,13 @@
 #include "ace/Task.h"
 
 #include <vector>
-
 #include "ace/Capabilities.h"
 
 class TestClient : public ACE_Task_Base, public ACE_Capabilities
 {
 public:
   TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[]);
-
   ~TestClient () override = default;
-
   bool run ();
   TestClient (TestClient const &) = delete;
   TestClient (TestClient &&) = delete;

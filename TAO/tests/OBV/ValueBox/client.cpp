@@ -1,5 +1,4 @@
 #include "valueboxC.h"
-
 #include <cstring>
 #include <memory>
 #include "ace/Get_Opt.h"

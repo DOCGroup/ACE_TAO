@@ -34,12 +34,10 @@ class ServerORBInitializer :
 {
 public:
   ServerORBInitializer () = default;
-
   ServerORBInitializer (ServerORBInitializer const &) = delete;
   ServerORBInitializer &operator= (ServerORBInitializer const &) = delete;
   ServerORBInitializer (ServerORBInitializer &&) = delete;
   ServerORBInitializer &operator= (ServerORBInitializer &&) = delete;
-
   /**
    * @name Methods Required by the ORBInitializer Interface
    *

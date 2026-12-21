@@ -1,7 +1,6 @@
 // author    : Boris Kolpackov <boris@dre.vanderbilt.edu>
 
 #include "Group.hpp"
-
 #include <cstring>
 #include <memory>
 #include <typeinfo>
@@ -88,7 +87,6 @@ namespace ACE_TMCast
         ACE_OS::abort ();
       }
     }
-
     ~Scheduler ()
     {
       {
@@ -340,7 +338,6 @@ namespace ACE_TMCast
   {
   public:
     ~GroupImpl () = default;
-
     GroupImpl (ACE_INET_Addr const& addr, char const* id)
         : send_cond_ (mutex_),
           recv_cond_ (mutex_),

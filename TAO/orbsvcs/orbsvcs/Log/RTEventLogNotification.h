@@ -46,7 +46,6 @@ public:
   TAO_RTEventLogNotification & operator= (TAO_RTEventLogNotification const &) = delete;
   TAO_RTEventLogNotification & operator= (TAO_RTEventLogNotification &&) = delete;
   explicit TAO_RTEventLogNotification (RtecEventChannelAdmin::EventChannel_ptr event_channel);
-
   ~TAO_RTEventLogNotification () override;
 
   void disconnect_push_supplier () override;

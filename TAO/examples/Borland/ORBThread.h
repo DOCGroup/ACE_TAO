@@ -9,7 +9,6 @@ public:
   TORBThread (TORBThread&&) = delete;
   TORBThread& operator= (TORBThread const&) = delete;
   TORBThread& operator= (TORBThread&&) = delete;
-
   explicit __fastcall TORBThread (CORBA::ORB_ptr orb);
 
   __fastcall ~TORBThread () override;

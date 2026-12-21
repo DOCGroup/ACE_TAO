@@ -5,7 +5,6 @@
 
 #include <memory>
 #include <utility>
-
 #include "ace/OS_main.h"
 #include "Widget.h"
 #include "Widget_Factory.h"

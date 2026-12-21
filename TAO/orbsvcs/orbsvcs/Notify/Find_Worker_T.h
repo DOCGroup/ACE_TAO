@@ -38,7 +38,6 @@ public:
   TAO_Notify_Find_Worker_T (TAO_Notify_Find_Worker_T &&) = delete;
   TAO_Notify_Find_Worker_T &operator= (TAO_Notify_Find_Worker_T const &) = delete;
   TAO_Notify_Find_Worker_T &operator= (TAO_Notify_Find_Worker_T &&) = delete;
-
   /// Find the Type.
   TYPE* find (TAO_Notify_Object::ID const id, CONTAINER& container);
 

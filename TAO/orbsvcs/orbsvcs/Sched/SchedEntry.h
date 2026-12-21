@@ -45,7 +45,6 @@ public:
   explicit Dispatch_Entry_Link (Dispatch_Entry &d);
 
   Dispatch_Entry_Link (Dispatch_Entry_Link const &d);
-
   ~Dispatch_Entry_Link () = default;
 
   /// Less than comparison operator.
@@ -91,7 +90,6 @@ public:
                            UNRECOGNIZED_INFO_TYPE};
 
   Task_Entry () = default;
-
   ~Task_Entry ();
   Task_Entry (Task_Entry const &) = delete;
   Task_Entry (Task_Entry &&) = delete;

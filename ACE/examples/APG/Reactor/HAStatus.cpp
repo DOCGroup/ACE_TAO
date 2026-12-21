@@ -7,7 +7,6 @@
 #include "ace/Message_Block.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Reactor.h"
-
 #include <memory>
 
 class ClientAcceptor : public ACE_Event_Handler
@@ -18,7 +17,6 @@ public:
   ClientAcceptor (ClientAcceptor &&) = delete;
   ClientAcceptor &operator= (ClientAcceptor const &) = delete;
   ClientAcceptor &operator= (ClientAcceptor &&) = delete;
-
   ~ClientAcceptor () override;
 
   //FUZZ: disable check_for_lack_ACE_OS

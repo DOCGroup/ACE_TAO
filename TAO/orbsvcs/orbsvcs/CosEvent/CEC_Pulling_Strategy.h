@@ -33,12 +33,10 @@ class TAO_Event_Serv_Export TAO_CEC_Pulling_Strategy
 {
 public:
   TAO_CEC_Pulling_Strategy () = default;
-
   TAO_CEC_Pulling_Strategy (TAO_CEC_Pulling_Strategy const &) = delete;
   TAO_CEC_Pulling_Strategy (TAO_CEC_Pulling_Strategy &&) = delete;
   TAO_CEC_Pulling_Strategy &operator= (TAO_CEC_Pulling_Strategy const &) = delete;
   TAO_CEC_Pulling_Strategy &operator= (TAO_CEC_Pulling_Strategy &&) = delete;
-
   virtual ~TAO_CEC_Pulling_Strategy () = default;
 
   /// Initialize all the data structures, activate any internal threads,

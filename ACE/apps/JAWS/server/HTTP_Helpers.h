@@ -21,7 +21,6 @@ class HTTP_Helper
 {
 public:
   HTTP_Helper () = delete;
-
   /// Convert and HTTP-date into a time_t
   static time_t HTTP_mktime (char const *httpdate);
 

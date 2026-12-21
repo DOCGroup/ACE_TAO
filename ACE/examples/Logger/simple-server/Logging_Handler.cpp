@@ -1,5 +1,4 @@
 #include <new>
-
 #include "ace/Log_Msg.h"
 #include "ace/Message_Block.h"
 #include "ace/Log_Record.h"

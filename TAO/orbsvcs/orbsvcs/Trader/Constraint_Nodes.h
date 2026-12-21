@@ -184,9 +184,7 @@ public:
   TAO_Property_Constraint& operator= (TAO_Property_Constraint const&) = delete;
   TAO_Property_Constraint (TAO_Property_Constraint&&) = delete;
   TAO_Property_Constraint& operator= (TAO_Property_Constraint&&) = delete;
-
   explicit TAO_Property_Constraint (char const* name);
-
   ~TAO_Property_Constraint () override;
 
   int accept (TAO_Constraint_Visitor* visitor) override;

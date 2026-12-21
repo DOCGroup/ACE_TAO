@@ -17,7 +17,6 @@ public:
   Thread_Pool &operator= (Thread_Pool const &) = delete;
   Thread_Pool (Thread_Pool &&) = delete;
   Thread_Pool &operator= (Thread_Pool &&) = delete;
-
   ~Thread_Pool () override = default;
   int shutdown ();
 

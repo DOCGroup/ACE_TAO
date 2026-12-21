@@ -42,7 +42,6 @@ public:
 
   /// Creates the lock with the desired mode
   explicit CC_Lock (CosConcurrencyControl::lock_mode mode);
-
   ~CC_Lock () = default;
 
   CC_Lock (CC_Lock const &) = delete;
@@ -117,7 +116,6 @@ class TAO_Concurrency_Serv_Export CC_LockModeIterator
 {
 public:
   CC_LockModeIterator () = default;
-
   ~CC_LockModeIterator () = default;
 
   /// Reset the iterator to the first element

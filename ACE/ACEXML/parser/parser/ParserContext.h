@@ -25,7 +25,6 @@ class ACEXML_PARSER_Export ACEXML_Parser_Context
 {
 public:
   ACEXML_Parser_Context () = default;
-
   ACEXML_Parser_Context (ACEXML_Parser_Context const&) = delete;
   ACEXML_Parser_Context& operator= (ACEXML_Parser_Context const&) = delete;
 

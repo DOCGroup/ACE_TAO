@@ -4,7 +4,6 @@
 #include "tao/PortableServer/Root_POA.h"
 
 #include "tao/TSS_Resources.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

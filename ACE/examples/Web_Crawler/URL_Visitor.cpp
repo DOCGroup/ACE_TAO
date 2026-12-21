@@ -1,6 +1,5 @@
 #include <memory>
 #include <utility>
-
 #include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
 #include "URL_Visitor.h"

@@ -207,7 +207,6 @@ class ACE_Svc_Export Peer_Connector : public ACE_Connector<Peer_Handler, ACE_SOC
 {
 public:
   Peer_Connector () = default;
-
   /**
    * Initialize the @c Peer_Connector.
    * @note The arguments are
@@ -242,7 +241,6 @@ class ACE_Svc_Export Peer_Factory : public ACE_Service_Object
 {
 public:
   Peer_Factory () = default;
-
   Peer_Factory (Peer_Factory const &) = delete;
   Peer_Factory (Peer_Factory &&) = delete;
   Peer_Factory &operator= (Peer_Factory const &) = delete;

@@ -9,7 +9,6 @@
 #include "testS.h"
 
 #include <vector>
-
 #include <FL/Fl_Box.H>
 
 class Progress_Window : public Fl_Box
@@ -20,9 +19,7 @@ public:
                    int x, int y,
                    int w, int h,
                    char const *l = nullptr);
-
   ~Progress_Window () override = default;
-
   Progress_Window (Progress_Window const &) = delete;
   Progress_Window &operator= (Progress_Window const &) = delete;
   Progress_Window (Progress_Window &&) = delete;
@@ -68,7 +65,6 @@ class Progress_i : public POA_Progress
 {
 public:
   explicit Progress_i (Progress_Window *window);
-
   Progress_i (Progress_i const &) = delete;
   Progress_i &operator= (Progress_i const &) = delete;
   Progress_i (Progress_i &&) = delete;

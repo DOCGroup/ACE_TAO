@@ -15,7 +15,6 @@
  */
 
 #include <string>
-
 #include "test_config.h"
 #include "ace/SString.h"
 #include <atomic>

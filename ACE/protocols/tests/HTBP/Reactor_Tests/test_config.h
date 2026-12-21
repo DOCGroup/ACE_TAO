@@ -13,7 +13,6 @@
 #define ACE_TEST_CONFIG_H
 
 #include "ace/config-all.h"
-
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

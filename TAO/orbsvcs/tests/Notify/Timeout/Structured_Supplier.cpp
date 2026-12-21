@@ -4,7 +4,6 @@
 #include "ace/OS_NS_unistd.h"
 
 #include <memory>
-
 #include "tao/ORB_Core.h"
 
 #include "sigS.h"

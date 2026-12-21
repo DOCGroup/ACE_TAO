@@ -15,7 +15,6 @@ class Test_Unbounded_String
 {
 public:
   Test_Unbounded_String () = default;
-
   ~Test_Unbounded_String () = default;
   Test_Unbounded_String (Test_Unbounded_String const &) = delete;
   Test_Unbounded_String (Test_Unbounded_String &&) = delete;

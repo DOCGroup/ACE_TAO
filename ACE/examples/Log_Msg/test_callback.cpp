@@ -42,7 +42,6 @@ private:
 
   /// Flag for testing recursive callback logging.
   bool recursive_;
-
 };
 
 void

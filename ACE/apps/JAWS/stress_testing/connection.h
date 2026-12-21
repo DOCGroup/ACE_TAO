@@ -9,7 +9,6 @@ public:
   connection (connection &&) = delete;
   connection &operator= (connection const &) = delete;
   connection &operator= (connection &&) = delete;
-
   int connect (char const *hostname_opt_port, int tcp_nodelay, int sockbufsiz);
   int read(void *buffer, size_t maxlen, unsigned int timeout_seconds = 60);
   int write(const void *buffer, size_t maxlen, unsigned int timeout_seconds = 60);

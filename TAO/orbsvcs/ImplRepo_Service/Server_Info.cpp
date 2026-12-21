@@ -1,5 +1,4 @@
 #include "Server_Info.h"
-
 #include <cstring>
 
 Server_Info::Server_Info () = default;

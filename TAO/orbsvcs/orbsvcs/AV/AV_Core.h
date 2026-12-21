@@ -16,7 +16,6 @@
 #include "ace/Null_Mutex.h"
 
 #include "ace/Unbounded_Set.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

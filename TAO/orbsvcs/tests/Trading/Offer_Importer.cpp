@@ -1,5 +1,4 @@
 #include "Offer_Importer.h"
-
 #include <cstdlib>
 #include <cstring>
 

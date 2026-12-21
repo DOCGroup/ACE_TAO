@@ -22,7 +22,6 @@
 #include "tao/Object_Loader.h"
 #include "tao/Utils/ORB_Manager.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <memory>
 #include <utility>
 

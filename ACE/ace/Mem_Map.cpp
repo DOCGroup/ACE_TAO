@@ -11,7 +11,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Category.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 #include <limits>
 

@@ -36,7 +36,6 @@ public:
   FTRT_ClientORB_Interceptor (FTRT_ClientORB_Interceptor &&) = delete;
   FTRT_ClientORB_Interceptor &operator= (FTRT_ClientORB_Interceptor &&) = delete;
   explicit FTRT_ClientORB_Interceptor (CORBA::Long transaction_depth);
-
   ~FTRT_ClientORB_Interceptor () override = default;
 
   /// Canonical name of the interceptor.

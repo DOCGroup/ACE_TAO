@@ -32,11 +32,9 @@ class ACE_Timer_List_Iterator_T
 public:
   using List = ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
   explicit ACE_Timer_List_Iterator_T (List &lst);
-
   ACE_Timer_List_Iterator_T (ACE_Timer_List_Iterator_T const &) = default;
   ACE_Timer_List_Iterator_T &operator= (ACE_Timer_List_Iterator_T const &) = delete;
   ACE_Timer_List_Iterator_T &operator= (ACE_Timer_List_Iterator_T &&) = delete;
-
   ~ACE_Timer_List_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue

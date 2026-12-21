@@ -66,7 +66,6 @@ public:
 protected:
   /// @name Register timers and handles with FOX
   /// @{
-
   /// Register a single @a handler.
   int register_handler_i (ACE_HANDLE handle,
                           ACE_Event_Handler *handler,

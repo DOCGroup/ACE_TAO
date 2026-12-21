@@ -1,5 +1,4 @@
 #include "Grid_i.h"
-
 #include <cstring>
 #include <new>
 #include <utility>

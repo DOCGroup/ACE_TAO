@@ -2,7 +2,6 @@
 #define TAO_OFFER_DATABASE_CPP
 
 #include "orbsvcs/Trader/Offer_Database.h"
-
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>

@@ -42,7 +42,6 @@ public:
   TAO_DTP_Thread_Lane_Resources_Manager (TAO_DTP_Thread_Lane_Resources_Manager &&) = delete;
   TAO_DTP_Thread_Lane_Resources_Manager &operator= (TAO_DTP_Thread_Lane_Resources_Manager &&) = delete;
   explicit TAO_DTP_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
-
   ~TAO_DTP_Thread_Lane_Resources_Manager () override;
 
   /// Finalize resources.

@@ -20,7 +20,6 @@
 #include "orbsvcs/Sched/Strategy_Scheduler.h"
 #endif /* defined (TAO_USES_STRATEGY_SCHEDULER) */
 #include "orbsvcs/Sched/Config_Scheduler.h"
-
 #include <optional>
 #include <string>
 

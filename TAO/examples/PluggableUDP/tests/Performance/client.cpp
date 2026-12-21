@@ -8,7 +8,6 @@
 #include "ace/Task.h"
 
 #include <memory>
-
 #include "UDPC.h"
 
 #include "UDP_i.h"

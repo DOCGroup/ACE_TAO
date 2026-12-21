@@ -8,7 +8,6 @@
  *  @author Curt Hibbs <hibbs_c@ociweb.com>
  */
 #include <memory>
-
 #include "orbsvcs/Log_Macros.h"
 #include "FT_ReplicationManager.h"
 #include "FT_Property_Validator.h"

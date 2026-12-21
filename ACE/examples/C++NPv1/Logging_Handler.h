@@ -25,7 +25,6 @@ public:
   Logging_Handler (Logging_Handler &&) = delete;
   Logging_Handler &operator= (Logging_Handler const &) = delete;
   Logging_Handler &operator= (Logging_Handler &&) = delete;
-
   Logging_Handler (ACE_FILE_IO &log_file,
                    ACE_HANDLE handle): log_file_ (log_file)
   { logging_peer_.set_handle (handle); }

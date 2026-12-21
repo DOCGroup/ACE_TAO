@@ -23,7 +23,6 @@
 #include "tao/AnyTypeCode/TypeCode_Value_Field.h"
 
 #include <vector>
-
 #include "tao/CDR.h"
 
 #include "ace/Array_Base.h"

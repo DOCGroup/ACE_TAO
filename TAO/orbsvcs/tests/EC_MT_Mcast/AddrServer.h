@@ -25,7 +25,6 @@ public:
   AddrServer (AddrServer&&) = delete;
   AddrServer& operator= (AddrServer const&) = delete;
   AddrServer& operator= (AddrServer&&) = delete;
-
   /// @name RtecUDPAdmin::AddrServer methods
   /// @{
   void get_addr (RtecEventComm::EventHeader const& header, RtecUDPAdmin::UDP_Addr_out addr) override;

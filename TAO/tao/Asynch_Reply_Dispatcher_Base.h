@@ -12,7 +12,6 @@
 #include "tao/Reply_Dispatcher.h"
 #include "tao/CDR.h"
 #include "tao/Transport.h"
-
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

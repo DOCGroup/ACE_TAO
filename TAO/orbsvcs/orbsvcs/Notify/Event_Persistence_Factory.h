@@ -32,7 +32,6 @@ namespace TAO_Notify
     Event_Persistence_Factory (Event_Persistence_Factory &&) = delete;
     Event_Persistence_Factory &operator= (Event_Persistence_Factory const &) = delete;
     Event_Persistence_Factory &operator= (Event_Persistence_Factory &&) = delete;
-
     virtual ~Event_Persistence_Factory ();
 
     /// Create a Persistence Manager

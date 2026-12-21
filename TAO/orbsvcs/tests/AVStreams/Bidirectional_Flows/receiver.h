@@ -4,7 +4,6 @@
 #include <cstdio>
 #include <memory>
 #include <string>
-
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
@@ -67,7 +66,6 @@ public:
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
   Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
-
   /// Return the receiver callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;

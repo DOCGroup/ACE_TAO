@@ -20,7 +20,6 @@ public:
   test_i &operator= (test_i &&) = delete;
 
   ~test_i () override = default;
-
   /// Initialize the server.
   void initialize (CORBA::ULong total_iterations) override;
 

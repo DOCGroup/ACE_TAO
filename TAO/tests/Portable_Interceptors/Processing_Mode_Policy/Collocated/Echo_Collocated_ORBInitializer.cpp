@@ -2,7 +2,6 @@
 #include "interceptors.h"
 #include "tao/PI/ORBInitInfo.h"
 #include "tao/ORB_Core.h"
-
 #include <cstring>
 
 Echo_Collocated_ORBInitializer::Echo_Collocated_ORBInitializer (

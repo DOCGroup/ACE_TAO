@@ -30,7 +30,6 @@ public:
   TAO_DTP_POA_Loader (TAO_DTP_POA_Loader &&) = delete;
   TAO_DTP_POA_Loader &operator= (TAO_DTP_POA_Loader &&) = delete;
   TAO_DTP_POA_Loader () = default;
-
   ~TAO_DTP_POA_Loader () override = default;
 
   /// Initialize the DynamicTP loader hooks.

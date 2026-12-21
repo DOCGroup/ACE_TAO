@@ -25,9 +25,7 @@ class Basic_Logging_Service
 
 public:
   Basic_Logging_Service () = default;
-
   ~Basic_Logging_Service () override = default;
-
   Basic_Logging_Service (Basic_Logging_Service const &) = delete;
   Basic_Logging_Service (Basic_Logging_Service &&) = delete;
   Basic_Logging_Service &operator= (Basic_Logging_Service const &) = delete;
@@ -59,7 +57,6 @@ protected:
 
   /// @name Data members
   /// @{
-
   /// The Basic Log Factory.
   TAO_BasicLogFactory_i basic_log_factory_;
 

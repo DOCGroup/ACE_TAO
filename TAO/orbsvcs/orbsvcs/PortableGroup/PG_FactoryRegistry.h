@@ -54,7 +54,6 @@ namespace TAO
       PortableGroup::FactoryInfos infos_;
 
       explicit RoleInfo (size_t estimated_number_entries = 5);
-
       RoleInfo (RoleInfo const &) = delete;
       RoleInfo (RoleInfo &&) = delete;
       RoleInfo & operator= (RoleInfo const &) = delete;
@@ -67,7 +66,6 @@ namespace TAO
 
   public:
     explicit PG_FactoryRegistry (char const * name = "FactoryRegistry");
-
     ~PG_FactoryRegistry () override;
     PG_FactoryRegistry (PG_FactoryRegistry const &) = delete;
     PG_FactoryRegistry (PG_FactoryRegistry &&) = delete;

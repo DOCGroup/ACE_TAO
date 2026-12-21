@@ -32,7 +32,6 @@ public:
   Server_Task (Server_Task &&) = delete;
   Server_Task &operator= (Server_Task const &) = delete;
   Server_Task &operator= (Server_Task &&) = delete;
-
 private:
   /// Output file for IOR
   std::basic_string<ACE_TCHAR> const output_;

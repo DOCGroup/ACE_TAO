@@ -8,7 +8,6 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/OS_NS_errno.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

@@ -208,7 +208,6 @@ namespace TAO
     {
     public:
       explicit TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp);
-
       ~TAO_SSLIOP_Synthetic_Endpoint () override = default;
 
       /**

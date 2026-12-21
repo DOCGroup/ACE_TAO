@@ -1,5 +1,4 @@
 #include "tao/Dynamic_TP/DTP_Task.h"
-
 #include <algorithm>
 #include <memory>
 

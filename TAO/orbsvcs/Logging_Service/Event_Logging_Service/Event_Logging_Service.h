@@ -26,9 +26,7 @@ class Event_Logging_Service
 
 public:
   Event_Logging_Service () = default;
-
   ~Event_Logging_Service () override = default;
-
   Event_Logging_Service (Event_Logging_Service const &) = delete;
   Event_Logging_Service (Event_Logging_Service &&) = delete;
   Event_Logging_Service &operator= (Event_Logging_Service const &) = delete;

@@ -1,5 +1,4 @@
 #include "orbsvcs/Event/ECG_Simple_Address_Server.h"
-
 #include <cstring>
 
 #if !defined(__ACE_INLINE__)

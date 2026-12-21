@@ -4,7 +4,6 @@
 #include "ace/INet/String_IOStream.h"
 #include "ace/INet/IOS_util.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 #include <memory>
 

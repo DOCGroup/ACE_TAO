@@ -33,7 +33,6 @@ class Initiator_Server
 {
 public:
   Initiator_Server () = default;
-
   ~Initiator_Server ();
   Initiator_Server (Initiator_Server const &) = delete;
   Initiator_Server (Initiator_Server &&) = delete;

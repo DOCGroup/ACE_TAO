@@ -34,7 +34,6 @@ class MT_Client
 public:
   MT_Client () = default;
   ~MT_Client () = default;
-
   MT_Client (MT_Client const &) = delete;
   MT_Client (MT_Client &&) = delete;
   MT_Client &operator= (MT_Client const &) = delete;

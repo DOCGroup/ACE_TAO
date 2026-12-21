@@ -19,7 +19,6 @@
 #include "ace/ARGV.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Task.h"
-
 #include <memory>
 #include <vector>
 

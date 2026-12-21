@@ -7,7 +7,6 @@ class Callback_i : public virtual POA_Callback
 {
   public:
     Callback_i () = default;
-
     ~Callback_i () override = default;
     Callback_i (Callback_i const &) = delete;
     Callback_i (Callback_i &&) = delete;

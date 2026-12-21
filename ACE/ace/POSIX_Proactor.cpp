@@ -14,7 +14,6 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

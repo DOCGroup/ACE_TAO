@@ -22,9 +22,7 @@ class MT_Object_i : public POA_MT_Object
 {
 public:
   MT_Object_i () = default;
-
   ~MT_Object_i () override = default;
-
   MT_Object_i (MT_Object_i const &) = delete;
   MT_Object_i (MT_Object_i &&) = delete;
   MT_Object_i &operator= (MT_Object_i const &) = delete;

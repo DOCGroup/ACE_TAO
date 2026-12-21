@@ -16,9 +16,7 @@ class Identity_i :
 public:
   /// Constructor - initializes the name of this object.
   explicit Identity_i (char const *name);
-
   ~Identity_i () override = default;
-
   Identity_i (Identity_i const &) = delete;
   Identity_i (Identity_i &&) = delete;
   Identity_i &operator= (Identity_i const &) = delete;

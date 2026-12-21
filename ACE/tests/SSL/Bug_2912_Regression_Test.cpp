@@ -34,7 +34,6 @@
 #include "ace/Asynch_Connector.h"
 #include "ace/Manual_Event.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 /* Linux kernels can't hack multiple outstanding I/O, which this

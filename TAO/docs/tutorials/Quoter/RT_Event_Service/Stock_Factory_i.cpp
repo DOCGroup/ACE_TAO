@@ -1,7 +1,6 @@
 #include "Stock_Factory_i.h"
 #include "Stock_i.h"
 #include "tao/Utils/PolicyList_Destroyer.h"
-
 #include <iostream>
 #include <limits>
 #include <string>

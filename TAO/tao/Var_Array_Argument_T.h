@@ -10,7 +10,6 @@
 
 #include "tao/Argument.h"
 #include "tao/Array_Traits_T.h"
-
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

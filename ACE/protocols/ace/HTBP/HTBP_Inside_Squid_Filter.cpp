@@ -4,7 +4,6 @@
 #include <cstring>
 #include <memory>
 #include <string>
-
 #include "ace/Log_Msg.h"
 #include "HTBP_Session.h"
 #include "HTBP_Inside_Squid_Filter.h"

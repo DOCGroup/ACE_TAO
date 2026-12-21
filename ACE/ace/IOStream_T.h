@@ -117,7 +117,6 @@ public:
 
   /// The streambuf is owned here; the iostream base class only borrows it.
   ~ACE_IOStream () override = default;
-
   ACE_IOStream (ACE_IOStream const &) = delete;
   ACE_IOStream (ACE_IOStream &&) = delete;
   ACE_IOStream &operator= (ACE_IOStream const &) = delete;

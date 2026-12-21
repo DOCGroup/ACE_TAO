@@ -33,7 +33,6 @@ class Consumer_Input_Handler : public ACE_Event_Handler
 {
 public:
   explicit Consumer_Input_Handler (Consumer_Handler *consumer_handler);
-
   Consumer_Input_Handler (Consumer_Input_Handler const &) = delete;
   Consumer_Input_Handler &operator= (Consumer_Input_Handler const &) = delete;
   Consumer_Input_Handler (Consumer_Input_Handler &&) = delete;

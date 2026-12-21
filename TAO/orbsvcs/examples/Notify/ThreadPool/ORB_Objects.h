@@ -21,12 +21,10 @@ class TAO_Notify_ORB_Objects
 {
 public:
   TAO_Notify_ORB_Objects () = default;
-
   TAO_Notify_ORB_Objects (TAO_Notify_ORB_Objects const&) = delete;
   TAO_Notify_ORB_Objects (TAO_Notify_ORB_Objects&&) = delete;
   TAO_Notify_ORB_Objects& operator= (TAO_Notify_ORB_Objects const&) = delete;
   TAO_Notify_ORB_Objects& operator= (TAO_Notify_ORB_Objects&&) = delete;
-
   ~TAO_Notify_ORB_Objects () = default;
 
   /// Resolves all the references.

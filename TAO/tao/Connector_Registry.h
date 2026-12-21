@@ -73,12 +73,10 @@ public:
 
   /// @name Iteration methods
   /// @{
-
   using const_iterator = std::vector<std::unique_ptr<TAO_Connector>>::const_iterator;
 
   const_iterator begin () const;
   const_iterator end () const;
-
   /// @}
 
 private:

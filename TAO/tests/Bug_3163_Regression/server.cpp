@@ -1,7 +1,6 @@
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
-
 #include "tao/corba.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "testS.h"

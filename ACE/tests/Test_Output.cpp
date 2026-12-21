@@ -16,7 +16,6 @@
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/Guard_T.h"
 #include "ace/Object_Manager.h"
-
 #include <memory>
 
 // FUZZ: disable check_for_streams_include

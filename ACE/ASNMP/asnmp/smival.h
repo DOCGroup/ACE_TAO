@@ -60,7 +60,6 @@ class ASNMP_Export SnmpSyntax {
 public:
   SnmpSyntax () = default;
   SnmpSyntax (SnmpSyntax const &) = default;
-
   /// virtual function for getting a printable ASCII value for any SNMP Value
   virtual char const * to_string() = 0;
 

@@ -2,7 +2,6 @@
 #define DSRT_CV_DISPATCHER_IMPL_T_CPP
 
 #include "DSRT_CV_Dispatcher_Impl_T.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

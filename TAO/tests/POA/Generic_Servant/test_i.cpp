@@ -1,6 +1,5 @@
 #include "test_i.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <cstring>
 
 test_i::test_i (CORBA::ORB_ptr orb,

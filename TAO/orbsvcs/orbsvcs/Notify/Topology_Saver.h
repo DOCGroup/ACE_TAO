@@ -30,12 +30,10 @@ namespace TAO_Notify
   {
   public:
     Topology_Saver () = default;
-
     Topology_Saver (Topology_Saver const &) = delete;
     Topology_Saver (Topology_Saver &&) = delete;
     Topology_Saver &operator= (Topology_Saver const &) = delete;
     Topology_Saver &operator= (Topology_Saver &&) = delete;
-
     virtual ~Topology_Saver ();
 
     /** \brief Begin the storage of an object.

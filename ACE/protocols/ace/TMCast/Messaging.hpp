@@ -18,7 +18,6 @@ namespace ACE_TMCast
     Message& operator= (Message const&) = delete;
     Message (Message&&) = delete;
     Message& operator= (Message&&) = delete;
-
     virtual ~Message () = default;
   };
 

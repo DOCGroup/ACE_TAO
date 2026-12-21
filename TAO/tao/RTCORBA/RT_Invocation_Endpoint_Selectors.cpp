@@ -15,7 +15,6 @@
 #include "tao/debug.h"
 #include "tao/Profile_Transport_Resolver.h"
 #include "tao/SystemException.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

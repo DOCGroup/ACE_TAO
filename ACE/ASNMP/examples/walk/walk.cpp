@@ -24,7 +24,6 @@
 #include "asnmp/snmp.h"
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Get_Opt.h"
-
 #include <string>
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"

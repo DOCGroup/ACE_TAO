@@ -12,7 +12,6 @@
 #endif /* __ACE_INLINE__ */
 
 #include "ace/Log_Category.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

@@ -72,7 +72,6 @@ public:
 
   /// @name Connection cache types
   /// @{
-
   using REFCOUNTED_HASH_RECYCLABLE_ADDRESS = ARHR<typename _ACE_PEER_CONNECTOR::PEER_ADDR>;
   using CONNECTION_CACHE =
     ACE_Hash_Cache_Map_Manager<REFCOUNTED_HASH_RECYCLABLE_ADDRESS,
@@ -126,7 +125,6 @@ protected:
 
   /// @name Internal cache operations
   /// @{
-
   /// @name Connection helpers
   /// @{
   int check_hint_i (SVC_HANDLER *&sh,

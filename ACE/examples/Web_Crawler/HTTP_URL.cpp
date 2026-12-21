@@ -1,11 +1,9 @@
 #include <memory>
-
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "URL_Visitor.h"
 #include "Options.h"
 #include "HTTP_URL.h"
-
 #include <cstring>
 
 ACE_URL_Addr const &

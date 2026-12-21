@@ -30,9 +30,7 @@ class Identity_Server
 {
 public:
   Identity_Server () = default;
-
   ~Identity_Server () = default;
-
   Identity_Server (Identity_Server const &) = delete;
   Identity_Server (Identity_Server &&) = delete;
   Identity_Server &operator= (Identity_Server const &) = delete;

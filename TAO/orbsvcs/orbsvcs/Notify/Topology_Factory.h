@@ -36,7 +36,6 @@ namespace TAO_Notify
     Topology_Factory (Topology_Factory &&) = delete;
     Topology_Factory &operator= (Topology_Factory const &) = delete;
     Topology_Factory &operator= (Topology_Factory &&) = delete;
-
     /// Create a Saver.
     /// \return a pointer to a Topology_Saver which must be deleted
     /// by the caller.

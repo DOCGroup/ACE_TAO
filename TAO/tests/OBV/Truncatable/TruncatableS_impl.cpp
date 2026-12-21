@@ -1,5 +1,4 @@
 #include "TruncatableS_impl.h"
-
 #include <cstdio>
 #include <cstring>
 

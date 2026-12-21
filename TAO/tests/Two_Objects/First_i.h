@@ -21,7 +21,6 @@ public:
   First_i (First_i &&) = delete;
   First_i & operator= (First_i const &) = delete;
   First_i & operator= (First_i &&) = delete;
-
 private:
   ACE_Auto_Event &two_way_done_;
 };

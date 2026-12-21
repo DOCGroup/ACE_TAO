@@ -22,7 +22,6 @@
 #include "ace/Signal.h"
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_string.h"
-
 #include <memory>
 
 ACE_Time_Value const MAX_CLIENT_TIMEOUT (30);  // 30 secs

@@ -11,7 +11,6 @@
 #include "tao/debug.h"
 
 #include "ace/Message_Queue.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

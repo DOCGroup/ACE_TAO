@@ -8,9 +8,7 @@
  */
 
 #include "helper.h"
-
 #include <cstdlib>
-
 #include "ace/OS_NS_ctype.h"
 
 CORBA::ULong const TEST_BUFSIZE = 128;

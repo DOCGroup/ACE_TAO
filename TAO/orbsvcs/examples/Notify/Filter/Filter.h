@@ -8,7 +8,6 @@
 #define NOTIFY_FILTER_CLIENT_H
 
 #include <atomic>
-
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"

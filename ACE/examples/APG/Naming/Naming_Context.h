@@ -3,7 +3,6 @@
 
 #include <cstdio>
 #include <memory>
-
 #include "ace/Naming_Context.h"
 #include "Name_Binding.h"
 

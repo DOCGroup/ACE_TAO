@@ -5,7 +5,6 @@
 #include "ace/Assert.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_main.h"
-
 #include <memory>
 
 class Test_Transport final : public TAO_Transport
@@ -15,7 +14,6 @@ public:
     : TAO_Transport (0, orb_core)
   {
   }
-
   ~Test_Transport () override = default;
 
   ssize_t send (iovec *, int, size_t &,
@@ -43,7 +41,6 @@ public:
   {
     return 0;
   }
-
   Test_Transport (Test_Transport const &) = delete;
   Test_Transport (Test_Transport &&) = delete;
   Test_Transport &operator= (Test_Transport const &) = delete;
@@ -69,7 +66,6 @@ public:
     : TAO_Exclusive_TMS (transport)
   {
   }
-
   ~Test_Exclusive_TMS () override = default;
 
   bool request_sent () const
@@ -81,7 +77,6 @@ public:
   {
     return this->transport_idle_;
   }
-
   Test_Exclusive_TMS (Test_Exclusive_TMS const &) = delete;
   Test_Exclusive_TMS (Test_Exclusive_TMS &&) = delete;
   Test_Exclusive_TMS &operator= (Test_Exclusive_TMS const &) = delete;
@@ -106,7 +101,6 @@ public:
   void connection_closed () override
   {
   }
-
   Test_Reply_Dispatcher (Test_Reply_Dispatcher const &) = delete;
   Test_Reply_Dispatcher (Test_Reply_Dispatcher &&) = delete;
   Test_Reply_Dispatcher &operator= (Test_Reply_Dispatcher const &) = delete;
@@ -128,7 +122,6 @@ test_reply_before_send (TAO_ORB_Core *orb_core)
   CORBA::ULong const request_id = strategy.request_id ();
   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd =
     make_reply_dispatcher ();
-
   ACE_TEST_ASSERT (strategy.bind_dispatcher (request_id, rd) == 0);
   ACE_TEST_ASSERT (strategy.unbind_dispatcher (request_id) == 0);
   ACE_TEST_ASSERT (strategy.idle_after_reply ());
@@ -148,7 +141,6 @@ test_send_before_reply (TAO_ORB_Core *orb_core)
   CORBA::ULong const request_id = strategy.request_id ();
   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd =
     make_reply_dispatcher ();
-
   ACE_TEST_ASSERT (strategy.bind_dispatcher (request_id, rd) == 0);
   ACE_TEST_ASSERT (!strategy.idle_after_send ());
   ACE_TEST_ASSERT (strategy.request_sent ());

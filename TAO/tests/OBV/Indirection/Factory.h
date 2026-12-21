@@ -50,7 +50,6 @@ public:
   TValueFactory (TValueFactory&&) = delete;
   TValueFactory& operator= (TValueFactory const&) = delete;
   TValueFactory& operator= (TValueFactory&&) = delete;
-
   static void register_new_factory (CORBA::ORB& orb);
   CORBA::ValueBase *create_for_unmarshal () override;
 };
@@ -63,7 +62,6 @@ public:
   ConfigValueFactory (ConfigValueFactory&&) = delete;
   ConfigValueFactory& operator= (ConfigValueFactory const&) = delete;
   ConfigValueFactory& operator= (ConfigValueFactory&&) = delete;
-
   static void register_new_factory (CORBA::ORB& orb);
   CORBA::ValueBase *create_for_unmarshal () override;
 };

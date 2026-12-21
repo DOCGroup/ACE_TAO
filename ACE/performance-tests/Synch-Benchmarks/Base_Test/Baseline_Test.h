@@ -2,7 +2,6 @@
 #define ACE_BASELINE_TEST_H
 
 #include <cstddef>
-
 #include "Synch_Lib/Benchmark_Base.h"
 
 #if defined (ACE_HAS_THREADS)

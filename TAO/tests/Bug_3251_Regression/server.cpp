@@ -1,5 +1,4 @@
 #include <csignal>
-
 #include "ace/ARGV.h"
 #include "ace/Reactor.h"
 #include "ace/Signal.h"
@@ -84,7 +83,6 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
           return result;
         }
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) serviceConfig.process_file done\n")));
-
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("run_event_loop ...\n")));
       while (bShutdown == 0)
         {

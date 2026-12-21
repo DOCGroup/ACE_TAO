@@ -29,7 +29,6 @@ class Custom_Handler
         Custom_Handler (
           ACE_Time_Value const &expiration_time,
           std::shared_ptr<std::atomic<long>> const &id);
-
         virtual ~Custom_Handler ();
         Custom_Handler (Custom_Handler const &) = delete;
         Custom_Handler (Custom_Handler &&) = delete;
@@ -59,7 +58,6 @@ class ACE_Svc_Export Custom_Handler_Upcall
         using TTimerQueue = ACE_Timer_Queue_T<Custom_Handler *, Custom_Handler_Upcall, ACE_Null_Mutex>;
 
         Custom_Handler_Upcall () = default;
-
         ~Custom_Handler_Upcall () = default;
         Custom_Handler_Upcall (Custom_Handler_Upcall const &) = delete;
         Custom_Handler_Upcall (Custom_Handler_Upcall &&) = delete;

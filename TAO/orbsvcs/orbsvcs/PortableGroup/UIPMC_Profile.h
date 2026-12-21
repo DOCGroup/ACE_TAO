@@ -63,7 +63,6 @@ public:
   TAO_UIPMC_Profile (TAO_UIPMC_Profile &&) = delete;
   TAO_UIPMC_Profile &operator= (TAO_UIPMC_Profile const &) = delete;
   TAO_UIPMC_Profile &operator= (TAO_UIPMC_Profile &&) = delete;
-
   /// Destructor is to be called only through _decr_refcnt.
   ~TAO_UIPMC_Profile () override = default;
 

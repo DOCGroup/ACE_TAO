@@ -57,7 +57,6 @@ namespace TAO_PG
     {
       values_.reserve (10);
     }
-
     ~Properties_Encoder () = default;
     Properties_Encoder (Properties_Encoder &&) = delete;
     Properties_Encoder &operator= (Properties_Encoder &&) = delete;

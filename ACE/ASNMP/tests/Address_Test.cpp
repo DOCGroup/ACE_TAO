@@ -41,7 +41,6 @@ static void TestAddressIter ()
 {
   Address_Iter iter ("localhost");
   ACE_TEST_ASSERT(iter.valid() == 1);
-
   ACE_TEST_ASSERT(iter.how_many_addresses() > 0);
 
   IpAddress address;
@@ -54,7 +53,6 @@ static void TestAddressIter ()
       ++addresses_read;
     }
   while (result == 0);
-
   ACE_TEST_ASSERT(result == 1);
   ACE_TEST_ASSERT(addresses_read == iter.how_many_addresses());
 }
@@ -228,7 +226,6 @@ static void TestIpAddress()
 
    ia4.mask(ia3);  // mask with equal value should return same
    ACE_TEST_ASSERT(ia2 == ia3);
-
    ACE_TEST_ASSERT(ia1.get_type() == type_ip);
    ACE_TEST_ASSERT(ia1.valid() == 0);
    ACE_TEST_ASSERT(ia2.get_type() == type_ip);

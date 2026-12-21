@@ -1,7 +1,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "simple_test_i.h"
-
 #include <memory>
 
 struct Server_Options

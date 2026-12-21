@@ -64,7 +64,6 @@ public:
 
   /// @name State accessors.
   /// @{
-
   enum State
   {
     /// Prior to initialization.
@@ -86,7 +85,6 @@ public:
 
   /// @name Retry timeout accessors.
   /// @{
-
   long timeout ();
   void timeout (long);
 
@@ -194,7 +192,6 @@ public:
 protected:
   /// @name Dynamic linking hooks.
   /// @{
-
   /// Called when service is linked.
   int init (int argc, ACE_TCHAR *argv[]) override;
 

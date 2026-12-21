@@ -12,7 +12,6 @@
 
 #include "ace/Timeprobe.h"
 #include "ace/High_Res_Timer.h"
-
 #include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

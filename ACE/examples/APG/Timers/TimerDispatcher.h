@@ -15,7 +15,6 @@ public:
   Timer_Dispatcher (Timer_Dispatcher &&) = delete;
   Timer_Dispatcher &operator= (Timer_Dispatcher const &) = delete;
   Timer_Dispatcher &operator= (Timer_Dispatcher &&) = delete;
-
   void wait_for_event ();
 
   long schedule (ACE_Event_Handler *cb,

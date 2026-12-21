@@ -9,7 +9,6 @@
 
 #include <cstdio>
 #include <memory>
-
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/SString.h"
@@ -33,7 +32,6 @@ public:
   FTP_Server_Callback &operator= (FTP_Server_Callback const &) = delete;
   FTP_Server_Callback (FTP_Server_Callback &&) = delete;
   FTP_Server_Callback &operator= (FTP_Server_Callback &&) = delete;
-
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
@@ -49,7 +47,6 @@ public:
   FTP_Server_StreamEndPoint &operator= (FTP_Server_StreamEndPoint const &) = delete;
   FTP_Server_StreamEndPoint (FTP_Server_StreamEndPoint &&) = delete;
   FTP_Server_StreamEndPoint &operator= (FTP_Server_StreamEndPoint &&) = delete;
-
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 

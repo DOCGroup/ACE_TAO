@@ -49,7 +49,6 @@ Zlib_CompressorFactory::get_compressor (
                            int (compression_level)));
             return nullptr;
           }
-
     }
 
     return ::Compression::Compressor::_duplicate (compressor.in ());

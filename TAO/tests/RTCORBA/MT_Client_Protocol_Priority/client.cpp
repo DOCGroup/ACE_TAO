@@ -9,7 +9,6 @@
 #include "tao/Policy_CurrentC.h"
 #include "../check_supported_priorities.cpp"
 #include "tao/Strategies/advanced_resource.h"
-
 #include <memory>
 
 #include <cstdio>

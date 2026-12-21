@@ -50,7 +50,6 @@ public:
   TAO_Optimized_Connection_Endpoint_Selector (TAO_Optimized_Connection_Endpoint_Selector &&) = delete;
   TAO_Optimized_Connection_Endpoint_Selector &operator= (TAO_Optimized_Connection_Endpoint_Selector &&) = delete;
   explicit TAO_Optimized_Connection_Endpoint_Selector (ACE_Time_Value const &tv);
-
   ~TAO_Optimized_Connection_Endpoint_Selector () override = default;
 
   static void hook (TAO_ORB_Core *,

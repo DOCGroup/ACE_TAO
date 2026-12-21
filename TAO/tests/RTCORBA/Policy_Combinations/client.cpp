@@ -4,7 +4,6 @@
 #include "tao/ORB_Core.h"
 #include "tao/RTCORBA/RTCORBA.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 struct Client_Options

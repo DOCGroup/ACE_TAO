@@ -6,7 +6,6 @@
 #include "Sender_QoS_Event_Handler.h"
 #include "ace/Log_Msg.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 
 Sender_QoS_Event_Handler::Sender_QoS_Event_Handler (

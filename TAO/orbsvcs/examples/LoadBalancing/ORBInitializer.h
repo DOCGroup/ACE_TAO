@@ -40,7 +40,6 @@ class ORBInitializer
 public:
   ORBInitializer () = default;
   ~ORBInitializer () override = default;
-
   ORBInitializer (ORBInitializer const &) = delete;
   ORBInitializer (ORBInitializer &&) = delete;
   ORBInitializer &operator= (ORBInitializer const &) = delete;

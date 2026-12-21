@@ -29,7 +29,6 @@ public:
   };
 
   explicit MessengerServer (CORBA::ORB_ptr orb);
-
   ~MessengerServer ();
   MessengerServer (MessengerServer const &) = delete;
   MessengerServer (MessengerServer &&) = delete;
@@ -68,7 +67,6 @@ public:
     ConsoleMonitor &operator= (ConsoleMonitor &&) = delete;
 
     ~ConsoleMonitor () override = default;
-
     int svc () override
       {
         char c;

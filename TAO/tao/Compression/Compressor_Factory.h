@@ -31,7 +31,6 @@ namespace TAO
     CompressorFactory &operator= (CompressorFactory const &) = delete;
     CompressorFactory (CompressorFactory &&) = delete;
     CompressorFactory &operator= (CompressorFactory &&) = delete;
-
     explicit CompressorFactory (::Compression::CompressorId compressor_id);
 
     ::Compression::CompressorId compressor_id () override;

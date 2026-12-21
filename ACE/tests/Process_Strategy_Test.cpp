@@ -42,7 +42,6 @@
 #include "ace/Synch_Traits.h"
 #include "ace/File_Lock.h"
 #include "ace/Lib_Find.h"
-
 #include <memory>
 
 // Counting_Service and Options in here

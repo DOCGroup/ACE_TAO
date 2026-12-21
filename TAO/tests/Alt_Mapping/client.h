@@ -37,7 +37,6 @@ public:
   Alt_Mapping_Client &operator= (Alt_Mapping_Client const &) = delete;
   Alt_Mapping_Client &operator= (Alt_Mapping_Client &&) = delete;
                      std::unique_ptr<T>);
-
   ~Alt_Mapping_Client () = default;
 
   /// run the SII test

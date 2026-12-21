@@ -1,6 +1,5 @@
 #include <iomanip>
 #include <iostream>
-
 #include "ace/Date_Time.h"
 
 #include "MC_Test_Utilities.h"

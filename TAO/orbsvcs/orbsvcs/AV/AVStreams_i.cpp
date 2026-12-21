@@ -10,13 +10,11 @@
 #include "orbsvcs/AV/RTCP.h"
 
 #include <cstring>
-
 #include "tao/debug.h"
 #include "tao/ORB_Core.h"
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/OS_NS_arpa_inet.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <cstdio>
 #include <memory>
 #include <new>

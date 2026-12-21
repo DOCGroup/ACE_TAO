@@ -28,7 +28,6 @@ public:
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
-
   /// This method connects the consumer to the EC.
   void open (CosEventChannelAdmin::EventChannel_ptr const event_channel);
 

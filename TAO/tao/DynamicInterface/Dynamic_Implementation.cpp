@@ -10,7 +10,6 @@
 #include "tao/Stub.h"
 
 #include "ace/Dynamic_Service.h"
-
 #include <cstring>
 #include <memory>
 

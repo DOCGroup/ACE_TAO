@@ -21,7 +21,6 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
 #include "ace/Time_Value.h"
-
 #include <memory>
 
 static const char ACE_ALPHABET[] = "abcdefghijklmnopqrstuvwxyz";

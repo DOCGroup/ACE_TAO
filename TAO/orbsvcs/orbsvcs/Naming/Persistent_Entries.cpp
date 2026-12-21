@@ -5,7 +5,6 @@
 
 #include "orbsvcs/Naming/Persistent_Entries.h"
 #include "ace/SString.h"
-
 #include <cstring>
 #include <memory>
 

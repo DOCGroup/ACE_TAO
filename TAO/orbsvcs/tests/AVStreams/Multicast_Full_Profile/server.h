@@ -3,7 +3,6 @@
 
 #include <cstdio>
 #include <memory>
-
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/SString.h"
@@ -24,7 +23,6 @@ public:
   FTP_Server_Callback &operator= (FTP_Server_Callback const &) = delete;
   FTP_Server_Callback (FTP_Server_Callback &&) = delete;
   FTP_Server_Callback &operator= (FTP_Server_Callback &&) = delete;
-
   int handle_stop () override;
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,

@@ -7,7 +7,6 @@ class  MessengerHandler : public virtual POA_AMI_MessengerHandler
 {
 public:
   explicit MessengerHandler (CORBA::ORB_ptr orb);
-
   ~MessengerHandler () override = default;
   MessengerHandler (MessengerHandler const &) = delete;
   MessengerHandler (MessengerHandler &&) = delete;

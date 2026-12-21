@@ -1,6 +1,5 @@
 #include "ServerInterceptor.h"
 #include "tao/PI_Server/ServerRequestInfoA.h"
-
 #include <array>
 #include <cstring>
 #include <iostream>

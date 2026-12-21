@@ -28,9 +28,7 @@ class Notify_Logging_Service
 
  public:
   Notify_Logging_Service () = default;
-
   ~Notify_Logging_Service () override = default;
-
   Notify_Logging_Service (Notify_Logging_Service const &) = delete;
   Notify_Logging_Service (Notify_Logging_Service &&) = delete;
   Notify_Logging_Service &operator= (Notify_Logging_Service const &) = delete;
@@ -95,7 +93,6 @@ protected:
 
   /// Number of worker threads.
   int nthreads_ {};
-
   /// @}
 };
 #endif /* NOTIFY_LOGGING_SERVICE_H */

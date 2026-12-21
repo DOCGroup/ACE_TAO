@@ -2,7 +2,6 @@
 #define EXPLOIT_PUBLISHER_IMPL_H
 
 #include <memory>
-
 #include "publisherS.h"
 #include "subscriberC.h"
 

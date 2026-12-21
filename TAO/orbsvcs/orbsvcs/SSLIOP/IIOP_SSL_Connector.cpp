@@ -12,7 +12,6 @@
 #include "tao/Transport.h"
 #include "tao/Transport_Descriptor_Interface.h"
 #include "ace/Strategies_T.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

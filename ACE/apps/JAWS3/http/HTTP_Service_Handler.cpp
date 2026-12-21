@@ -6,7 +6,6 @@
 
 #include "HTTP_Service_Handler.h"
 #include "HTTP_States.h"
-
 #include <memory>
 
 JAWS_HTTP_Service_Handler::JAWS_HTTP_Service_Handler ()

@@ -115,7 +115,6 @@ public:
 
   ACE_Message_Block (ACE_Message_Block const &) = delete;
   ACE_Message_Block &operator= (ACE_Message_Block const &) = delete;
-
   enum
   {
     /// Don't delete the data on exit since we don't own it.
@@ -717,7 +716,6 @@ class ACE_Export ACE_Data_Block
 public:
   ACE_Data_Block (ACE_Data_Block const &) = delete;
   ACE_Data_Block &operator= (ACE_Data_Block const &) = delete;
-
   /// Default "do-nothing" constructor.
   ACE_Data_Block ();
 

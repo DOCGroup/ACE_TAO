@@ -11,7 +11,6 @@
 #include <fstream>
 #include <memory>
 #include <string>
-
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_main.h"

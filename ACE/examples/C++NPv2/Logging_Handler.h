@@ -38,12 +38,10 @@ public:
     : log_file_ (std::addressof (log_file)), logging_peer_ (logging_peer) {}
   explicit Logging_Handler (ACE_SOCK_Stream const &logging_peer)
     : log_file_ {}, logging_peer_ (logging_peer) {}
-
   Logging_Handler (Logging_Handler const &) = delete;
   Logging_Handler (Logging_Handler &&) = delete;
   Logging_Handler &operator= (Logging_Handler const &) = delete;
   Logging_Handler &operator= (Logging_Handler &&) = delete;
-
   int close () { return logging_peer_.close (); }
 
   /// Receive one log record from a connected client.   Returns

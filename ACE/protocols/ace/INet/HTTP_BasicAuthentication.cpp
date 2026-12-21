@@ -1,6 +1,5 @@
 #include "ace/INet/HTTP_BasicAuthentication.h"
 #include "ace/Codecs.h"
-
 #include <memory>
 #include <new>
 

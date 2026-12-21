@@ -113,7 +113,6 @@ public:
     , state_ (state)
   {
   }
-
   ~Handler () override = default;
 
   void foo (CORBA::Long result,

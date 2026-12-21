@@ -28,7 +28,6 @@ public:
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier &operator= (Supplier &&) = delete;
-
   /// This method connects the supplier to the EC.
   void open (CosEventChannelAdmin::EventChannel_ptr const event_channel);
 

@@ -1,5 +1,4 @@
 #include "StockFactory.h"
-
 #include <cstring>
 #include <iostream>
 

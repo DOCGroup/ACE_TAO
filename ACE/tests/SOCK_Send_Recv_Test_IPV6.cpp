@@ -24,7 +24,6 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Stream.h"
-
 #include <memory>
 
 // Change to non-zero if test fails

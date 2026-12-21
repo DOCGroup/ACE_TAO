@@ -20,7 +20,6 @@ class Callback_i : public POA_Callback
 {
 public:
   explicit Callback_i (CORBA::ORB_ptr orb);
-
   Callback_i (Callback_i const &) = delete;
   Callback_i (Callback_i &&) = delete;
   Callback_i &operator= (Callback_i const &) = delete;

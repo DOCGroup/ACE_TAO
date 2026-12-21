@@ -8,7 +8,6 @@
 #include "ace/Task.h"
 
 #include "ami_testS.h"
-
 #include <atomic>
 #include <memory>
 
@@ -68,7 +67,6 @@ public:
     : debug_ (debug)
   {
   }
-
   ~Handler () override = default;
   Handler (Handler const &) = delete;
   Handler &operator= (Handler const &) = delete;

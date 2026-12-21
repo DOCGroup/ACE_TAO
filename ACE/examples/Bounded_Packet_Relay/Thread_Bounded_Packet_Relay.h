@@ -63,7 +63,6 @@ public:
   Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr,
                              std::string const &text,
                              int logging = 0);
-
   ~Text_Input_Device_Wrapper () override = default;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper const &) = delete;
   Text_Input_Device_Wrapper (Text_Input_Device_Wrapper &&) = delete;
@@ -234,7 +233,6 @@ public:
 
   BPR_Handler_Base (Bounded_Packet_Relay &relay,
                     Thread_Timer_Queue &queue);
-
   BPR_Handler_Base (BPR_Handler_Base const &) = delete;
   BPR_Handler_Base (BPR_Handler_Base &&) = delete;
   BPR_Handler_Base &operator= (BPR_Handler_Base const &) = delete;
@@ -279,7 +277,6 @@ public:
                 Bounded_Packet_Relay &relay,
                 Thread_Timer_Queue &queue,
                 Thread_Bounded_Packet_Relay_Driver &driver);
-
   ~Send_Handler () override = default;
   Send_Handler (Send_Handler const &) = delete;
   Send_Handler (Send_Handler &&) = delete;
@@ -324,7 +321,6 @@ public:
   Termination_Handler (Bounded_Packet_Relay &relay,
                        Thread_Timer_Queue &queue,
                        Thread_Bounded_Packet_Relay_Driver &driver);
-
   ~Termination_Handler () override = default;
   Termination_Handler (Termination_Handler const &) = delete;
   Termination_Handler (Termination_Handler &&) = delete;

@@ -75,7 +75,6 @@ int
 TAO_Exclusive_TMS::unbind_dispatcher (CORBA::ULong request_id)
 {
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-
   if (!this->rd_ || this->request_id_ != request_id)
     {
       return -1;

@@ -10,7 +10,6 @@ class Service
 {
 public:
   explicit Service (CORBA::ORB_ptr orb);
-
   Service (Service const &) = delete;
   Service (Service &&) = delete;
   Service &operator= (Service const &) = delete;

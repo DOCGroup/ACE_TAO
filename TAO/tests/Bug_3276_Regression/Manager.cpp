@@ -1,7 +1,6 @@
 #include <cstdio>
 #include <memory>
 #include <string>
-
 #include "Manager.h"
 #include "test_i.h"
 #include "tao/Utils/PolicyList_Destroyer.h"

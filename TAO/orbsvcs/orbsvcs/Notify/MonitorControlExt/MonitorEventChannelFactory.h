@@ -12,7 +12,6 @@
 #include "ace/Monitor_Base.h"
 
 #include <vector>
-
 #include "orbsvcs/Notify/EventChannelFactory.h"
 #include "orbsvcs/Notify/MonitorControl/Timestamp_Monitor.h"
 #include "orbsvcs/Notify/MonitorControlExt/NotifyMonitoringExtS.h"
@@ -31,12 +30,10 @@ public:
   /// Construct a named event channel factory and associate various
   /// statistic objects with it in the statistic registry
   explicit TAO_MonitorEventChannelFactory (char const *name);
-
   TAO_MonitorEventChannelFactory (TAO_MonitorEventChannelFactory const&) = delete;
   TAO_MonitorEventChannelFactory (TAO_MonitorEventChannelFactory&&) = delete;
   TAO_MonitorEventChannelFactory& operator= (TAO_MonitorEventChannelFactory const&) = delete;
   TAO_MonitorEventChannelFactory& operator= (TAO_MonitorEventChannelFactory&&) = delete;
-
   /// Remove the factory name from the factory names statistic
   ~TAO_MonitorEventChannelFactory () override;
 

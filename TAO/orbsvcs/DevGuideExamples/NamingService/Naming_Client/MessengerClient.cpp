@@ -1,7 +1,6 @@
 #include "MessengerC.h"
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Naming/Naming_Client.h"
-
 #include <chrono>
 #include <iostream>
 #include <thread>

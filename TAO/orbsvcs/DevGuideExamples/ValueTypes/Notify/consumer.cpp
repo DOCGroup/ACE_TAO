@@ -9,7 +9,6 @@
 #include "tao/ORB_Core.h"
 
 #include "ace/Get_Opt.h"
-
 #include <cstdio>
 #include <iostream>
 #include <memory>

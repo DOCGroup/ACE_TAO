@@ -181,7 +181,6 @@ namespace TAO
     }
 
     String_out (String_out<charT> const &) = default;
-
     void operator= (typename s_traits::string_var const &) = delete;
 
     /// Assignment from a string_out.

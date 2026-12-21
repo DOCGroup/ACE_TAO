@@ -40,7 +40,6 @@ public:
 
   /// @name DynamicAnyFactory methods
   /// @{
-
   DynamicAny::DynAny_ptr create_dyn_any (CORBA::Any const& value) override;
 
   DynamicAny::DynAny_ptr create_dyn_any_from_type_code (

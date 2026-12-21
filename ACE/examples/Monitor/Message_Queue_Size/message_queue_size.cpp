@@ -4,7 +4,6 @@
 #include "ace/Monitor_Control/Monitor_Control.h"
 
 #include "examples/Monitor/MC_Test_Utilities.h"
-
 #include <cstddef>
 #include <cstring>
 #include <memory>

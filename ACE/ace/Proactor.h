@@ -154,7 +154,6 @@ public:
   ACE_Proactor (ACE_Proactor &&) = delete;
   ACE_Proactor &operator= (ACE_Proactor const &) = delete;
   ACE_Proactor &operator= (ACE_Proactor &&) = delete;
-
   /// Get pointer to a process-wide ACE_Proactor.  @a threads should
   /// be part of another method.
   static ACE_Proactor *instance (size_t threads = 0);

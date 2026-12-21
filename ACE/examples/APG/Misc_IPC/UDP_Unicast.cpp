@@ -5,7 +5,6 @@
 
 // Listing 1 code/ch09
 #include <array>
-
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
 #include "ace/SOCK_Dgram.h"

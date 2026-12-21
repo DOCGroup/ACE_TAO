@@ -1,7 +1,6 @@
 #include "ServerRequestInterceptor.h"
 
 #include "ace/Log_Msg.h"
-
 #include <cstring>
 
 ServerRequestInterceptor::ServerRequestInterceptor (char const *orb_id, PortableServer::Current_ptr poa_current)

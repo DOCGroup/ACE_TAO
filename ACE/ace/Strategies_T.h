@@ -9,7 +9,6 @@
 #include /**/ "ace/pre.h"
 
 #include <memory>
-
 #include "ace/Hash_Map_Manager_T.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

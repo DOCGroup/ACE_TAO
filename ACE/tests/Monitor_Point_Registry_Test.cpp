@@ -1,5 +1,4 @@
 #include "test_config.h"
-
 #include "ace/Monitor_Admin.h"
 #include "ace/Monitor_Base.h"
 #include "ace/Monitor_Point_Registry.h"
@@ -15,7 +14,6 @@ public:
     : Monitor_Base (name, Monitor_Control_Types::MC_NUMBER)
   {
   }
-
   ~Test_Monitor () override
   {
     ++destructor_count_;

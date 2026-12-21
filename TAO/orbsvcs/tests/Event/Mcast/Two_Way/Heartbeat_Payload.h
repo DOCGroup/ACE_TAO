@@ -5,7 +5,6 @@
 
 #include "orbsvcs/RtecEventCommC.h"
 #include "ace/os_include/os_netdb.h"
-
 #include <cstring>
 
 namespace Heartbeat_Payload

@@ -8,7 +8,6 @@
 #include "ace/Guard_T.h"
 #include "ace/Recursive_Thread_Mutex.h"
 #include "ace/Log_Category.h"  // for ACE_ASSERT
-
 #include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

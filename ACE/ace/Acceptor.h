@@ -587,7 +587,6 @@ public:
 
   /// @name Explicit factory operation
   /// @{
-
   /// Create a {SVC_HANDLER}, accept the connection into the
   /// {SVC_HANDLER}, and activate the {SVC_HANDLER}.
   virtual int accept (SVC_HANDLER * = nullptr,

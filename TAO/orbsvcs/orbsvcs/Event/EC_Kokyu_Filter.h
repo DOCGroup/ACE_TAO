@@ -79,7 +79,6 @@ public:
   int add_dependencies (RtecEventComm::EventHeader const &header,
                         TAO_EC_QOS_Info const &qos_info) override;
   void get_qos_info (TAO_EC_QOS_Info& qos_info) override;
-
   /// @}
 private:
   /// Initialize our RT_Info handle and dependencies

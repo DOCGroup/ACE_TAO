@@ -44,7 +44,6 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 #include <cstdio>
 #include <utility>

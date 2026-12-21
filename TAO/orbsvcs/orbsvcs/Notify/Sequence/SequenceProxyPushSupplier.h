@@ -43,9 +43,7 @@ class TAO_Notify_Serv_Export TAO_Notify_SequenceProxyPushSupplier
 
 public:
   TAO_Notify_SequenceProxyPushSupplier ();
-
   ~TAO_Notify_SequenceProxyPushSupplier () override = default;
-
   TAO_Notify_SequenceProxyPushSupplier (TAO_Notify_SequenceProxyPushSupplier const &) = delete;
   TAO_Notify_SequenceProxyPushSupplier (TAO_Notify_SequenceProxyPushSupplier &&) = delete;
   TAO_Notify_SequenceProxyPushSupplier &operator= (TAO_Notify_SequenceProxyPushSupplier const &) = delete;

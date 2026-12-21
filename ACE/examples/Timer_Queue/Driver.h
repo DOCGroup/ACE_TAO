@@ -40,7 +40,6 @@ public:
   /// Sets the @c receiver_ of the Command to recvr, and the
   /// @c action_ of the Command to @a action.
   Command (RECEIVER &recvr, ACTION action);
-
   ~Command () = default;
   Command (Command const &) = delete;
   Command (Command &&) = delete;
@@ -76,9 +75,7 @@ class Timer_Queue_Test_Driver
 {
 public:
   Timer_Queue_Test_Driver () = default;
-
   virtual ~Timer_Queue_Test_Driver () = default;
-
   Timer_Queue_Test_Driver (Timer_Queue_Test_Driver const &) = delete;
   Timer_Queue_Test_Driver (Timer_Queue_Test_Driver &&) = delete;
   Timer_Queue_Test_Driver &operator= (Timer_Queue_Test_Driver const &) = delete;

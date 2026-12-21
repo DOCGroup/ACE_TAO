@@ -14,7 +14,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "orbsvcs/Notify/EventType.h"
-
 #include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

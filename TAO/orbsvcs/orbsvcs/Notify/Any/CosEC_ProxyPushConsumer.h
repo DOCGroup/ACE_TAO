@@ -39,7 +39,6 @@ public:
   TAO_Notify_CosEC_ProxyPushConsumer ();
 
   ~TAO_Notify_CosEC_ProxyPushConsumer () override = default;
-
   TAO_Notify_CosEC_ProxyPushConsumer (TAO_Notify_CosEC_ProxyPushConsumer const &) = delete;
   TAO_Notify_CosEC_ProxyPushConsumer (TAO_Notify_CosEC_ProxyPushConsumer &&) = delete;
   TAO_Notify_CosEC_ProxyPushConsumer &operator= (TAO_Notify_CosEC_ProxyPushConsumer const &) = delete;

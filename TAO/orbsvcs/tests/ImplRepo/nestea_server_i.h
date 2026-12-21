@@ -13,7 +13,6 @@
 #include "nestea_i.h"
 
 #include "ace/OS_NS_stdio.h"
-
 #include <memory>
 
 /**
@@ -28,9 +27,7 @@ class Nestea_Server_i
 {
 public:
   Nestea_Server_i () = default;
-
   ~Nestea_Server_i () = default;
-
   Nestea_Server_i (Nestea_Server_i const &) = delete;
   Nestea_Server_i &operator= (Nestea_Server_i const &) = delete;
   Nestea_Server_i (Nestea_Server_i &&) = delete;

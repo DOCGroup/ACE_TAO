@@ -4,7 +4,6 @@
 #include <cstdlib>
 #include <string>
 #include <utility>
-
 #include "ace/Log_Msg.h"
 
 class Thermometer

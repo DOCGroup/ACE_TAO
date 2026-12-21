@@ -2,7 +2,6 @@
 #include "tao/OctetSeqC.h"
 
 #include "ace/Log_Msg.h"
-
 #include <cstring>
 
 Ping_Death_Request_Interceptor::Ping_Death_Request_Interceptor (int *counter)

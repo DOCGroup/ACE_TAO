@@ -6,7 +6,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
-
 #include <cstring>
 
 #if !defined (__ACE_INLINE__)

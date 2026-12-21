@@ -12,7 +12,6 @@
 #include "ace/Object_Manager.h"
 #include "ace/Process_Mutex.h"
 #include <memory>
-
 #include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

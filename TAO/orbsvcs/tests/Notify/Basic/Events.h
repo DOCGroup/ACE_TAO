@@ -41,7 +41,6 @@ class Event_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSuppl
 {
 public:
   explicit Event_StructuredPushSupplier (Events *test_client);
-
   ~Event_StructuredPushSupplier () override;
 
 protected:

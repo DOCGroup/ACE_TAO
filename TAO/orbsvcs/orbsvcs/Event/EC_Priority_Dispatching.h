@@ -54,7 +54,6 @@ public:
   /// info.
   explicit TAO_EC_Priority_Dispatching (TAO_EC_Event_Channel_Base* ec);
   ~TAO_EC_Priority_Dispatching () override;
-
   TAO_EC_Priority_Dispatching (TAO_EC_Priority_Dispatching const &) = delete;
   TAO_EC_Priority_Dispatching (TAO_EC_Priority_Dispatching &&) = delete;
   TAO_EC_Priority_Dispatching &operator= (TAO_EC_Priority_Dispatching const &) = delete;

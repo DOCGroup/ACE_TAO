@@ -21,7 +21,6 @@ public:
   RefHolder &operator= (RefHolder &&) = delete;
   explicit RefHolder (T &ref) : ref_ (ref) {}
   RefHolder (RefHolder const &) = default;
-
   operator T &() const
   {
     return ref_;
@@ -62,7 +61,6 @@ protected:
   mutable bool dismissed_ {};
 public:
   ScopeGuardImplBase () noexcept = default;
-
   void Dismiss () const noexcept
   {
     dismissed_ = true;

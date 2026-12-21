@@ -108,7 +108,6 @@ protected:
 
   /// @name Dynamic linking initialization hooks inherited from ACE_Task
   /// @{
-
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
 

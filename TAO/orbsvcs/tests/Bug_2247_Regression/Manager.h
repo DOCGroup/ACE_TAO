@@ -25,7 +25,6 @@ class Manager
 {
 public:
   Manager () = default;
-
   Manager (Manager const &) = delete;
   Manager (Manager &&) = delete;
   Manager &operator= (Manager const &) = delete;

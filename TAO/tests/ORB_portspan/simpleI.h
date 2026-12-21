@@ -12,7 +12,6 @@ class  simple_i : public virtual POA_simple
 {
 public:
   simple_i () = default;
-
   ~simple_i () override = default;
   simple_i (simple_i const&) = delete;
   simple_i (simple_i&&) = delete;
@@ -20,7 +19,6 @@ public:
   simple_i& operator= (simple_i&&) = delete;
 
   void test () override;
-
 };
 
 #endif /* SIMPLEI_H_  */

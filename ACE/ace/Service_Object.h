@@ -177,7 +177,6 @@ public:
 
   /// Release the held ACE_Service_Object by calling its fini() hook.
   ~ACE_Service_Object_Ptr () = default;
-
   ACE_Service_Object_Ptr (ACE_Service_Object_Ptr const &) = delete;
   ACE_Service_Object_Ptr &operator= (ACE_Service_Object_Ptr const &) = delete;
   ACE_Service_Object_Ptr (ACE_Service_Object_Ptr &&) = delete;

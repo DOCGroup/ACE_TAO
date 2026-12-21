@@ -7,10 +7,8 @@
  */
 
 #include "helper.h"
-
 #include <cstring>
 #include <cstdlib>
-
 #include "complex_any.h"
 #include "tao/debug.h"
 

@@ -32,7 +32,6 @@ public:
     Output_Stream &operator= (Output_Stream &&) = default;
     Output_Stream (Output_Stream const &) = delete;
     Output_Stream &operator= (Output_Stream const &) = delete;
-
     std::ostream *get () const;
     std::ostream &operator* () const;
 

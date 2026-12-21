@@ -2,7 +2,6 @@
 #define TEMPERATURE_MONITOR_H
 
 #include <memory>
-
 #include "Naming_Context.h"
 #include "Temperature_Monitor_Options.h"
 #include "Thermometer.h"

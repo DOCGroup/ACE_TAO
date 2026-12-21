@@ -24,7 +24,6 @@ class TAO_PortableGroup_Export TAO_PG_Object_Adapter_Factory : public TAO_Object
 {
 public:
   TAO_PG_Object_Adapter_Factory () = default;
-
   TAO_PG_Object_Adapter_Factory (TAO_PG_Object_Adapter_Factory const &) = delete;
   TAO_PG_Object_Adapter_Factory (TAO_PG_Object_Adapter_Factory &&) = delete;
   TAO_PG_Object_Adapter_Factory & operator= (TAO_PG_Object_Adapter_Factory const &) = delete;

@@ -1,6 +1,5 @@
 #include "EventSequenceConsumer_i.h"
 #include "tao/PortableServer/PS_CurrentC.h"
-
 #include <iostream>
 
 EventSequenceConsumer_i::EventSequenceConsumer_i (CORBA::ORB_ptr orb)

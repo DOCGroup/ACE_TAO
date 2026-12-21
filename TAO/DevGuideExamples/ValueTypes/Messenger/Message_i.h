@@ -49,14 +49,12 @@ class MessageFactory
 {
 public:
   MessageFactory () = default;
-
   static void register_new_factory (CORBA::ORB &orb);
 
   MessageFactory (MessageFactory const &) = delete;
   MessageFactory (MessageFactory &&) = delete;
   MessageFactory &operator= (MessageFactory const &) = delete;
   MessageFactory &operator= (MessageFactory &&) = delete;
-
 private:
   CORBA::ValueBase *create_for_unmarshal () override;
 };

@@ -24,7 +24,6 @@
 #include "ace/Time_Value.h"
 
 #include "Max_Default_Port_Test.h"
-
 #include <memory>
 
 // implement a retry and recuperation mechanism for VxWorks because test will otherwise fail

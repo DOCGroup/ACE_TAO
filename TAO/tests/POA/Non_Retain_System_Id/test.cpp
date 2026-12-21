@@ -20,7 +20,6 @@ class ID_Check_i : public POA_ID_Check
 public:
   ID_Check_i (size_t num, PortableServer::Current_ptr current);
   ~ID_Check_i () override = default;
-
   ID_Check_i (ID_Check_i const &) = delete;
   ID_Check_i &operator= (ID_Check_i const &) = delete;
   ID_Check_i (ID_Check_i &&) = delete;
@@ -67,7 +66,6 @@ ID_Check_i::check_servant_id (CORBA::Short index)
   for (size_t i = 0; i < oid->length () && i < 16; ++i)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02x "), static_cast<unsigned int> (oid[i])));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
-
   if (oid->length () != this->oids_[object_index]->length ())
   {
     return false;

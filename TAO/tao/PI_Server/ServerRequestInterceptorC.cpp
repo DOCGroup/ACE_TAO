@@ -28,7 +28,6 @@
 #include "tao/PI_Server/ServerRequestInterceptorC.h"
 #include "tao/CDR.h"
 #include "tao/ORB_Core.h"
-
 #include <cstring>
 
 // TAO_IDL - Generated from

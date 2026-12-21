@@ -23,7 +23,6 @@ public:
   TAO_EC_TPC_Dispatching_Task (TAO_EC_TPC_Dispatching_Task&&) = delete;
   TAO_EC_TPC_Dispatching_Task& operator= (TAO_EC_TPC_Dispatching_Task const&) = delete;
   TAO_EC_TPC_Dispatching_Task& operator= (TAO_EC_TPC_Dispatching_Task&&) = delete;
-
   int close (u_long flags = 0) override;
 };
 

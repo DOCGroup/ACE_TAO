@@ -7,7 +7,6 @@
 #include "ace/Reactor.h"
 #include "ace/Event_Handler.h"
 #include "ace/Signal.h"
-
 #include <memory>
 
 class MyTimerHandler : public ACE_Event_Handler

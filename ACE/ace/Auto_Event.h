@@ -35,7 +35,6 @@ public:
   ACE_Auto_Event_T (ACE_Auto_Event_T &&) = delete;
   ACE_Auto_Event_T &operator= (ACE_Auto_Event_T const &) = delete;
   ACE_Auto_Event_T &operator= (ACE_Auto_Event_T &&) = delete;
-
   /// Constructor which will create auto event
   ACE_Auto_Event_T (int initial_state = 0,
                     int type = USYNC_THREAD,

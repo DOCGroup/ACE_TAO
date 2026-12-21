@@ -45,7 +45,6 @@ public:
   ACE_Argv_Type_Converter (ACE_Argv_Type_Converter &&) = delete;
   ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter const &) = delete;
   ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter &&) = delete;
-
   /// Returns the pointer of converted command line.
   ACE_TCHAR** get_TCHAR_argv ();
 

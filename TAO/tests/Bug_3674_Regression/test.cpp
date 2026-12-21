@@ -300,7 +300,6 @@ namespace
     ORB_Guard (ORB_Guard &&) = delete;
     ORB_Guard &operator= (ORB_Guard const &) = delete;
     ORB_Guard &operator= (ORB_Guard &&) = delete;
-
     ~ORB_Guard ()
     {
       state_.server = testInterface::_nil ();

@@ -24,7 +24,6 @@ class TAO_Notify_MC_Export Timestamp_Monitor : public Monitor_Base
 {
 public:
   explicit Timestamp_Monitor (char const *name);
-
   Timestamp_Monitor (Timestamp_Monitor const&) = delete;
   Timestamp_Monitor (Timestamp_Monitor&&) = delete;
   Timestamp_Monitor& operator= (Timestamp_Monitor const&) = delete;

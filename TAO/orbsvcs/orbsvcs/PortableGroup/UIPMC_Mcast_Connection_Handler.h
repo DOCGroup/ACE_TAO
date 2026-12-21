@@ -104,7 +104,6 @@ public:
     TAO_UIPMC_Mcast_Connection_Handler const &) = delete;
   TAO_UIPMC_Mcast_Connection_Handler & operator= (
     TAO_UIPMC_Mcast_Connection_Handler &&) = delete;
-
 protected:
   /// This is always the remote address.
   ACE_INET_Addr addr_;

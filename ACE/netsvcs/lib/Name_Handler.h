@@ -100,7 +100,6 @@ protected:
 
   /// @name Timer hook.
   /// @{
-
   /// Enable clients to limit the amount of time they wait for a name.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
   /// @}

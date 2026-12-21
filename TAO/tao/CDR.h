@@ -183,7 +183,6 @@ public:
 
   /// @name TAO-specific methods
   /// @{
-
   static void throw_skel_exception (int error_num);
 
   void get_version (TAO_GIOP_Message_Version& giop_version);
@@ -197,7 +196,6 @@ public:
    * requests and replies.
    */
   /// @{
-
   /// Fragment this output CDR stream if necessary.
   /**
    * Fragmentation will done through GIOP fragments when the length of
@@ -269,7 +267,6 @@ private:
    * requests and replies.
    */
   /// @{
-
   /// Strategy that sends data currently marshaled into this
   /// TAO_OutputCDR stream if necessary.
   TAO_GIOP_Fragmentation_Strategy * const fragmentation_strategy_;
@@ -443,7 +440,6 @@ public:
 
   /// @name Valuetype indirection support
   /// @{
-
   /// Accessor to the indirect maps.
   Repo_Id_Map_Handle& get_repo_id_map ();
   Codebase_URL_Map_Handle& get_codebase_url_map ();

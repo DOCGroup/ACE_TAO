@@ -18,7 +18,6 @@
 #include "ace/Codeset_Registry.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Service_Config.h"
-
 #include <memory>
 #include <new>
 

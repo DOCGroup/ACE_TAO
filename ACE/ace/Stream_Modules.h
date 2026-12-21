@@ -45,12 +45,10 @@ class ACE_Stream_Head : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
   ACE_Stream_Head ();
-
   ACE_Stream_Head (ACE_Stream_Head const &) = delete;
   ACE_Stream_Head (ACE_Stream_Head &&) = delete;
   ACE_Stream_Head &operator= (ACE_Stream_Head const &) = delete;
   ACE_Stream_Head &operator= (ACE_Stream_Head &&) = delete;
-
   ~ACE_Stream_Head () override;
 
   /// @name Task hooks

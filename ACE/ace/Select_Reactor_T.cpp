@@ -18,7 +18,6 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_sys_stat.h"
-
 #include <memory>
 
 // For timer_queue_

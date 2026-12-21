@@ -4,7 +4,6 @@
 #include "ImR_Locator_i.h"
 
 #include "orbsvcs/Log_Macros.h"
-
 #include <memory>
 
 AsyncListManager::AsyncListManager (Locator_Repository const *repo,

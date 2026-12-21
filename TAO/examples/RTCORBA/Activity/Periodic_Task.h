@@ -13,7 +13,6 @@
 #include "ace/Arg_Shifter.h"
 #include "JobC.h"
 #include "Task_Stats.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -30,7 +29,6 @@ class Periodic_Task : public ACE_Task <ACE_SYNCH>
  public:
   Periodic_Task () = default;
   ~Periodic_Task () override = default;
-
   Periodic_Task (Periodic_Task const &) = delete;
   Periodic_Task (Periodic_Task &&) = delete;
   Periodic_Task &operator= (Periodic_Task const &) = delete;

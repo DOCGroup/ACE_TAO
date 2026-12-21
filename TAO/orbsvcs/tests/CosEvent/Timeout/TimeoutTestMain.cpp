@@ -6,7 +6,6 @@
 
 #include <cstring>
 #include <memory>
-
 #include "ace/Task.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_strings.h"

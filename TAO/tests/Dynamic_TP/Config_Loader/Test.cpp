@@ -1,7 +1,6 @@
 #include "tao/Dynamic_TP/DTP_Config.h"
 #include "ace/Dynamic_Service.h"
 #include "ace/Service_Config.h"
-
 #include <array>
 #include <string>
 

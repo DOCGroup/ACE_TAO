@@ -34,7 +34,6 @@ public:
     : options_ (options)
   {
   }
-
   Consumer_Client (Consumer_Client const&) = delete;
   Consumer_Client (Consumer_Client&&) = delete;
   Consumer_Client& operator= (Consumer_Client const&) = delete;

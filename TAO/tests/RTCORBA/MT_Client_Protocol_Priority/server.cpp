@@ -6,7 +6,6 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "tao/Strategies/advanced_resource.h"
 #include "../check_supported_priorities.cpp"
-
 #include <cstdio>
 #include <memory>
 

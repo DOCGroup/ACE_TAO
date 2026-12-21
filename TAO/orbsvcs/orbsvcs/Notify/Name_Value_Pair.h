@@ -12,7 +12,6 @@
 #include "orbsvcs/Notify/notify_serv_export.h"
 
 #include "ace/SString.h"
-
 #include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

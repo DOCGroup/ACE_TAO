@@ -29,7 +29,6 @@ public:
 
   /// @name Timer management
   /// @{
-
   void stop_timer ();
   void start_timer ();
 
@@ -37,10 +36,8 @@ public:
 
   /// @name Thread count
   /// @{
-
   void thr_count (size_t count);
   size_t thr_count () const;
-
   /// @}
 
   /// @name Queue length
@@ -48,7 +45,6 @@ public:
 
   void initial_queue_length (size_t length);
   size_t initial_queue_length () const;
-
   /// @}
 
   /// @name Queue water marks
@@ -59,7 +55,6 @@ public:
 
   void low_water_mark (size_t size);
   size_t low_water_mark () const;
-
   /// @}
 
   /// @name Message size
@@ -67,7 +62,6 @@ public:
 
   void message_size (size_t size);
   size_t message_size () const;
-
   /// @}
 
   /// @name Iteration count
@@ -75,7 +69,6 @@ public:
 
   void iterations (size_t n);
   size_t iterations () const;
-
   /// @}
 
   /// @name Thread flags
@@ -83,7 +76,6 @@ public:
 
   void t_flags (long flag);
   long t_flags () const;
-
   /// @}
 
   /// @name Router ports
@@ -94,7 +86,6 @@ public:
 
   void consumer_port (u_short port);
   u_short consumer_port () const;
-
   /// @}
 
   /// Return true when debugging is enabled.

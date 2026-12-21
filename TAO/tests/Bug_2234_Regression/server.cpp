@@ -63,7 +63,6 @@ public:
     : orb_ (orb)
   {
   }
-
   ~FooImpl () override = default;
   FooImpl (FooImpl const &) = delete;
   FooImpl (FooImpl &&) = delete;

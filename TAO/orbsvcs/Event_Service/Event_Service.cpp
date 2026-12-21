@@ -8,7 +8,6 @@
 
 #include <memory>
 #include <utility>
-
 #include "orbsvcs/Daemon_Utilities.h"
 
 #include "orbsvcs/CosNamingC.h"

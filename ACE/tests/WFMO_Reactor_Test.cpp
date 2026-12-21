@@ -11,7 +11,6 @@
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Pipe.h"
-
 #include <array>
 #include <memory>
 

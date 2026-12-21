@@ -6,7 +6,6 @@
 
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_string.h"
-
 #include <cstring>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)

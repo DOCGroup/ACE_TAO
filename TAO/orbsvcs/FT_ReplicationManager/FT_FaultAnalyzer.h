@@ -33,7 +33,6 @@ namespace TAO
     FT_FaultAnalyzer & operator= (FT_FaultAnalyzer const &) = delete;
     FT_FaultAnalyzer & operator= (FT_FaultAnalyzer &&) = delete;
     FT_FaultAnalyzer () = default;
-
     virtual ~FT_FaultAnalyzer ();
 
   public:

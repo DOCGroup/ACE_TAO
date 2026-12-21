@@ -46,7 +46,6 @@ public:
                          TAO_EC_QOS_Info const &qos_info,
                          RtecEventComm::EventType type,
                          RtecEventComm::Time period);
-
   ~TAO_EC_Timeout_Filter () override;
 
   /// Return the QOS_Info for this Timeout filter.
@@ -72,7 +71,6 @@ public:
   int can_match (RtecEventComm::EventHeader const &header) const override;
   int add_dependencies (RtecEventComm::EventHeader const &header,
                         TAO_EC_QOS_Info const &qos_info) override;
-
   /// @}
 private:
   /// The event channel.

@@ -69,7 +69,6 @@ public:
   Bounded_Packet_Relay (ACE_Thread_Manager *input_task_mgr,
                         Input_Device_Wrapper_Base *input_wrapper,
                         Output_Device_Wrapper_Base *output_wrapper);
-
   ~Bounded_Packet_Relay ();
   Bounded_Packet_Relay (Bounded_Packet_Relay const &) = delete;
   Bounded_Packet_Relay (Bounded_Packet_Relay &&) = delete;
@@ -269,12 +268,10 @@ class Output_Device_Wrapper_Base
 {
 public:
   Output_Device_Wrapper_Base () = default;
-
   Output_Device_Wrapper_Base (Output_Device_Wrapper_Base const &) = delete;
   Output_Device_Wrapper_Base (Output_Device_Wrapper_Base &&) = delete;
   Output_Device_Wrapper_Base &operator= (Output_Device_Wrapper_Base const &) = delete;
   Output_Device_Wrapper_Base &operator= (Output_Device_Wrapper_Base &&) = delete;
-
   virtual ~Output_Device_Wrapper_Base () = default;
 
   /// Consumes the passed message block and writes it to the output device.

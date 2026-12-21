@@ -33,7 +33,6 @@ public:
     Entry (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
     ~Entry () override = default;
-
     Entry (Entry const &) = delete;
     Entry &operator= (Entry const &) = delete;
     Entry (Entry &&) = delete;

@@ -2,7 +2,6 @@
 #include "ace/OS_NS_unistd.h"
 
 #include "test_i.h"
-
 #include <memory>
 
 struct Client_Options

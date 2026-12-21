@@ -8,7 +8,6 @@
 #include "tao/debug.h"
 
 #include "ace/Dynamic_Service.h"
-
 #include <cstring>
 #include <memory>
 

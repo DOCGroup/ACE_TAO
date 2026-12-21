@@ -66,7 +66,6 @@ public:
                                        ACE_Time_Value const &timeout,
                                        TAO_EC_Gateway_IIOP* gateway,
                                        CORBA::ORB_ptr orb);
-
   ~TAO_ECG_Reactive_ConsumerEC_Control () override = default;
 
   /// Receive the timeout from the adapter

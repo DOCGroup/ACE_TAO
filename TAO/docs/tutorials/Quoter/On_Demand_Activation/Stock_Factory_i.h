@@ -12,7 +12,6 @@ public:
   Quoter_Stock_Factory_i &operator= (Quoter_Stock_Factory_i &&) = delete;
 
   Quoter::Stock_ptr get_stock (char const *symbol) override;
-
 };
 
 #endif /* TAO_TUTORIAL_QUOTER_SIMPLE_SERVER_STOCK_FACTORY_I_H */

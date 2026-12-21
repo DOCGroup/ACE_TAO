@@ -15,7 +15,6 @@
 #include "ace/Dev_Poll_Reactor.h"
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
-
 #include <memory>
 
 static const char message[] = "abcdefghijklmnopqrstuvwxyz";

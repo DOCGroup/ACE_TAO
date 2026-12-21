@@ -83,7 +83,6 @@ public:
   TAO_DTP_Config (TAO_DTP_Config &&) = delete;
   TAO_DTP_Config &operator= (TAO_DTP_Config &&) = delete;
   TAO_DTP_Config () = default;
-
   ~TAO_DTP_Config () override = default;
 
   /// Read a definition parameter set from the supplied args.

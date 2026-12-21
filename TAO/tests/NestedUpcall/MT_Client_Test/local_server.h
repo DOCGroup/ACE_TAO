@@ -38,14 +38,12 @@ class MT_Server
 {
 public:
   MT_Server () = default;
-
   ~MT_Server ();
 
   MT_Server (MT_Server const &) = delete;
   MT_Server (MT_Server &&) = delete;
   MT_Server &operator= (MT_Server const &) = delete;
   MT_Server &operator= (MT_Server &&) = delete;
-
   /// Initialize the MT_Server state - parsing arguments and ...
   int init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr);
 

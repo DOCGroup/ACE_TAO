@@ -1,6 +1,5 @@
 #include "Offer_Exporter.h"
 #include "ace/INET_Addr.h"
-
 #include <string>
 #include <utility>
 

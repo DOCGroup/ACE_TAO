@@ -159,7 +159,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       ACE_Time_Value timeout (runtime);
       orb->run (timeout);
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Consumer done.\n")));
-
       if (consumer_impl->received_events ())
         {
           std::cerr << "Test failed - should not receive test events." << std::endl;

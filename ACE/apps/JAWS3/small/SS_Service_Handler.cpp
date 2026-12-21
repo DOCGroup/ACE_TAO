@@ -3,7 +3,6 @@
 #include "ace/Get_Opt.h"
 
 #include "jaws3/Concurrency.h"
-
 #include <memory>
 
 #include "SS_Service_Handler.h"

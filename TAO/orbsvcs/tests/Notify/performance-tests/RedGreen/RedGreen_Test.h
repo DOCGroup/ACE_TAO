@@ -38,7 +38,6 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker () = default;
-
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;
@@ -65,7 +64,6 @@ class RedGreen_Test
 {
  public:
   RedGreen_Test () = default;
-
   RedGreen_Test (RedGreen_Test const&) = delete;
   RedGreen_Test (RedGreen_Test&&) = delete;
   RedGreen_Test& operator= (RedGreen_Test const&) = delete;
@@ -126,7 +124,6 @@ protected:
 
   /// @name Data members
   /// @{
-
   /// Reference to the root poa.
   PortableServer::POA_var root_poa_ {};
 
@@ -163,7 +160,6 @@ protected:
 
   /// Non-owning pointer; its reference is held by the POA.
   RedGreen_Test_StructuredPushSupplier* supplier_ {};
-
   /// @}
 
 private:
@@ -177,7 +173,6 @@ class RedGreen_Test_StructuredPushConsumer
 {
 public:
   explicit RedGreen_Test_StructuredPushConsumer (RedGreen_Test& test_client);
-
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer const&) = delete;
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer&&) = delete;
   RedGreen_Test_StructuredPushConsumer& operator= (RedGreen_Test_StructuredPushConsumer const&) = delete;
@@ -203,7 +198,6 @@ public:
 protected:
   /// @name Data members
   /// @{
-
   /// The proxy that we are connected to.
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_ {};
 
@@ -222,7 +216,6 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   /// @}
-
   ~RedGreen_Test_StructuredPushConsumer () override = default;
 
   void offer_change (
@@ -245,7 +238,6 @@ public:
   SlowConsumer& operator= (SlowConsumer&&) = delete;
 
   ~SlowConsumer () override = default;
-
   void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 };
 
@@ -255,7 +247,6 @@ class RedGreen_Test_StructuredPushSupplier
 {
 public:
   explicit RedGreen_Test_StructuredPushSupplier (RedGreen_Test& test_client);
-
   RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier const&) = delete;
   RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier&&) = delete;
   RedGreen_Test_StructuredPushSupplier& operator= (RedGreen_Test_StructuredPushSupplier const&) = delete;
@@ -281,7 +272,6 @@ public:
 protected:
   /// @name Data members
   /// @{
-
   /// The proxy that we are connected to.
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_ {};
 
@@ -294,7 +284,6 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   /// @}
-
   ~RedGreen_Test_StructuredPushSupplier () override = default;
 
   void subscription_change (

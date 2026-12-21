@@ -15,7 +15,6 @@
 #include "tao/Invocation_Retry_State.h"
 #include "ace/Service_Config.h"
 #include "ace/Truncate.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

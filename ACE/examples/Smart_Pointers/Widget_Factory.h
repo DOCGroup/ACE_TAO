@@ -7,7 +7,6 @@
 #define WIDGET_FACTORY_H
 
 #include <memory>
-
 #include "Widget.h"
 
 /**

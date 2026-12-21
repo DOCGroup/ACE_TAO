@@ -28,7 +28,6 @@ class Results
 {
 public:
   Results () = default;
-
   ~Results () = default;
 
   /// prints the time stats

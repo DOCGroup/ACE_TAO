@@ -2,7 +2,6 @@
 #include "testS.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <cstring>
 #include <memory>
 

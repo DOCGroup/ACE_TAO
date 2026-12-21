@@ -34,7 +34,6 @@ public:
   Server_Task (Server_Task &&) = delete;
   Server_Task & operator= (Server_Task const &) = delete;
   Server_Task & operator= (Server_Task &&) = delete;
-
 private:
   /// Sender object, borrowed because the POA servant outlives this task.
   Sender_i * const sender_;

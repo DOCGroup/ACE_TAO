@@ -2,7 +2,6 @@
 #include "tao/IFR_Client/IFR_Client_Adapter_Impl.h"
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/ORB.h"
-
 #include <cstring>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

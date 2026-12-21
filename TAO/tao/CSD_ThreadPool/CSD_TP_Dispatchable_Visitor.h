@@ -43,7 +43,6 @@ namespace TAO
     {
     public:
       TP_Dispatchable_Visitor() = default;
-
       ~TP_Dispatchable_Visitor() override = default;
       TP_Dispatchable_Visitor (TP_Dispatchable_Visitor const &) = default;
       TP_Dispatchable_Visitor (TP_Dispatchable_Visitor &&) = default;

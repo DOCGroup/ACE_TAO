@@ -23,7 +23,6 @@ public:
   test_i &operator= (test_i &&) = delete;
 
   ~test_i () override = default;
-
   /// @name Test interface methods
   /// @{
   void method (CORBA::ULong request_number) override;

@@ -18,7 +18,6 @@ class BS_Server : public Binary_Search
 {
 public:
   explicit BS_Server (char const *packet);
-
   BS_Server (BS_Server const &) = delete;
   BS_Server &operator= (BS_Server const &) = delete;
   BS_Server (BS_Server &&) = delete;

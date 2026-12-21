@@ -4,7 +4,6 @@
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Malloc_Base.h"
-
 #include <cstring>
 #include <memory>
 #include <iterator>

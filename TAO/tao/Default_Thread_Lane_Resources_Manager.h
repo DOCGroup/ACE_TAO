@@ -39,7 +39,6 @@ public:
   TAO_Default_Thread_Lane_Resources_Manager (TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
   TAO_Default_Thread_Lane_Resources_Manager &operator= (TAO_Default_Thread_Lane_Resources_Manager const &) = delete;
   explicit TAO_Default_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
-
   ~TAO_Default_Thread_Lane_Resources_Manager () override;
 
   /// Finalize resources.
@@ -82,7 +81,6 @@ class TAO_Export TAO_Default_Thread_Lane_Resources_Manager_Factory
 {
 public:
   TAO_Default_Thread_Lane_Resources_Manager_Factory () = default;
-
   TAO_Default_Thread_Lane_Resources_Manager_Factory (
     TAO_Default_Thread_Lane_Resources_Manager_Factory const &) = delete;
   TAO_Default_Thread_Lane_Resources_Manager_Factory &operator= (
@@ -91,7 +89,6 @@ public:
     TAO_Default_Thread_Lane_Resources_Manager_Factory &&) = delete;
   TAO_Default_Thread_Lane_Resources_Manager_Factory &operator= (
     TAO_Default_Thread_Lane_Resources_Manager_Factory &&) = delete;
-
   ~TAO_Default_Thread_Lane_Resources_Manager_Factory () override;
 
   /// Factory method.

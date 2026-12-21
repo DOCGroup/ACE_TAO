@@ -7,7 +7,6 @@
 #define _ACEXML_SAXEXCEPTIONS_H_
 
 #include <memory>
-
 #include /**/ "ace/pre.h"
 #include "ACEXML/common/ACEXML_Export.h"
 
@@ -31,7 +30,6 @@ public:
 
   /// Constructor initializing the exception message.
   explicit ACEXML_SAXException (ACEXML_Char const *msg);
-
   ACEXML_SAXException& operator= (ACEXML_SAXException const& src);
   ACEXML_SAXException (ACEXML_SAXException const &ex);
   ~ACEXML_SAXException () override;
@@ -76,7 +74,6 @@ public:
 
   /// Constructor which accepts an informational message
   explicit ACEXML_SAXNotSupportedException (ACEXML_Char const * msg);
-
   ~ACEXML_SAXNotSupportedException () override;
 
   /// Throw the exception.
@@ -110,7 +107,6 @@ public:
 
   /// Constructor with an initializing exception message.
   explicit ACEXML_SAXNotRecognizedException (ACEXML_Char const *msg);
-
   ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &ex);
   ACEXML_SAXNotRecognizedException& operator= (ACEXML_SAXNotRecognizedException const &ex);
   ~ACEXML_SAXNotRecognizedException () override;
@@ -146,7 +142,6 @@ public:
 
   /// Constructor with an initializing exception message.
   explicit ACEXML_SAXParseException (ACEXML_Char const *msg);
-
   ACEXML_SAXParseException (ACEXML_SAXParseException const &ex);
   ACEXML_SAXParseException& operator= (ACEXML_SAXParseException const &ex);
   ~ACEXML_SAXParseException () override;

@@ -33,7 +33,6 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/CORBA_macros.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 #include <chrono>
 

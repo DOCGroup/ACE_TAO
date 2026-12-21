@@ -41,7 +41,6 @@ public:
 
   /// @name LocalObject methods
   /// @{
-
   static TAO_DynValueCommon_i *_narrow (CORBA::Object_ptr obj);
 
   /// @}
@@ -51,7 +50,6 @@ public:
 
   /// @name Functions specific to DynValueCommon
   /// @{
-
   CORBA::Boolean is_null () override;
 
   void set_to_null () override;

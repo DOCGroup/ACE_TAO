@@ -7,7 +7,6 @@
 #include "tao/ORB_Core.h"
 #include "tao/TAO_Server_Request.h"
 #include "tao/CDR.h"
-
 #include <memory>
 
 class Test_Scheduler : public TAO_Scheduler

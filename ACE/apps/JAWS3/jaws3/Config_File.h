@@ -49,7 +49,6 @@ public:
 
   /// Dumps the values of all configuration variables.
   void dump ();
-
   /// @}
 
 private:

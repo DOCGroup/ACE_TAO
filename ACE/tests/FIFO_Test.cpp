@@ -21,7 +21,6 @@
 #include "ace/Lib_Find.h"
 #include "ace/Thread.h"
 #include "ace/Thread_Manager.h"
-
 #include <memory>
 
 #include <cstring>

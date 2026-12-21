@@ -22,7 +22,6 @@ class Time_i: public POA_Time
 {
 public:
   Time_i () = default;
-
   ~Time_i () override = default;
   Time_i &operator= (Time_i const &) = delete;
   Time_i (Time_i const &) = delete;

@@ -55,7 +55,6 @@ public:
   int close (u_long flags = 0) override;
 
   ~ACE_Blob_Handler () override = default;
-
   ACE_Blob_Handler (ACE_Blob_Handler const &) = delete;
   ACE_Blob_Handler (ACE_Blob_Handler &&) = delete;
   ACE_Blob_Handler &operator= (ACE_Blob_Handler const &) = delete;

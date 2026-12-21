@@ -99,7 +99,6 @@ public:
 
   /// @name Utility operations
   /// @{
-
   /// true if locked, false if couldn't acquire the lock
   /// (errno will contain the reason for this).
   bool locked () const;
@@ -274,7 +273,6 @@ public:
 
   /// @name Utility operations
   /// @{
-
   /// Explicitly release the thread-specific lock.
   int remove ();
 
@@ -393,7 +391,6 @@ public:
 
   /// @name Utility operations
   /// @{
-
   /// Dump the state of an object.
   void dump () const;
 

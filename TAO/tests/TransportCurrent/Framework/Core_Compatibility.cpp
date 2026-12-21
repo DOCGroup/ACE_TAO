@@ -14,7 +14,6 @@
 #include "tao/Resource_Factory.h"
 #include "tao/Service_Context_Handler.h"
 #include "tao/Transport_Acceptor.h"
-
 #include <type_traits>
 #include <utility>
 

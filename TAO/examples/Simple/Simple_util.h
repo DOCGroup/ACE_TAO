@@ -97,7 +97,6 @@ class Client
 {
 public:
   Client () = default;
-
   ~Client ();
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;

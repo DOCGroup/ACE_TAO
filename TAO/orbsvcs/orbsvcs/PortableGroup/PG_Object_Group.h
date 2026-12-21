@@ -29,7 +29,6 @@
 #include "orbsvcs/PortableGroupC.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "ace/Hash_Map_Manager_T.h"
-
 #include <optional>
 #include <string>
 

@@ -16,7 +16,6 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
 #include <atomic>
-
 #include <memory>
 
 // msec that times are allowed to differ before test fails.

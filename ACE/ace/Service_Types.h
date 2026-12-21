@@ -45,7 +45,6 @@ public:
   ACE_Service_Type_Impl (ACE_Service_Type_Impl &&) = delete;
   ACE_Service_Type_Impl &operator= (ACE_Service_Type_Impl const &) = delete;
   ACE_Service_Type_Impl &operator= (ACE_Service_Type_Impl &&) = delete;
-
   /// @name Service interface
   /// @{
   virtual int suspend () const = 0;

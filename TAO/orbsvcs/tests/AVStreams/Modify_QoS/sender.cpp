@@ -1,6 +1,5 @@
 #include <cstring>
 #include <memory>
-
 #include "sender.h"
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"

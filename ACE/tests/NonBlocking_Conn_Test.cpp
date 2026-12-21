@@ -19,7 +19,6 @@
 #include "ace/TP_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Get_Opt.h"
-
 #include <memory>
 #include <vector>
 #include <iterator>

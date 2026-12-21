@@ -7,7 +7,6 @@
 #include "ace/Guard_T.h"
 #include "ace/Log_Category.h"
 #include "ace/Malloc_Base.h"
-
 #include <cstring>
 
 //#define ACE_ENABLE_TIMEPROBES

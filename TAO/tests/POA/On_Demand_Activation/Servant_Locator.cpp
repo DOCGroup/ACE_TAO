@@ -9,7 +9,6 @@
 
 #include "Servant_Locator.h"
 #include "test_i.h"
-
 #include <cstring>
 #include <memory>
 

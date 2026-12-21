@@ -3,7 +3,6 @@
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
-
 #include "ace/Get_Opt.h"
 
 static float gammln (float xx);

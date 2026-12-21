@@ -6,7 +6,6 @@
 
 #include "test_config.h"
 #include "ace/Array_Base.h"
-
 #include <type_traits>
 
 static_assert (!std::is_move_constructible_v<ACE_Array_Base<int>>);

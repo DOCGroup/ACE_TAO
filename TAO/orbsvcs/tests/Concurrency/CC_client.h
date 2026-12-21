@@ -46,7 +46,6 @@ class CC_Client
 {
 public:
   CC_Client () = default;
-
   ~CC_Client ();
   CC_Client (CC_Client const &) = delete;
   CC_Client (CC_Client &&) = delete;

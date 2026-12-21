@@ -20,7 +20,6 @@
 #include "ace/ACE.h"
 
 #include <cstring>
-
 #include <memory>
 
 int number_of_event_loop_threads = 3;

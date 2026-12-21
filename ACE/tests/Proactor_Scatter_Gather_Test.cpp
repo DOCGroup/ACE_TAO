@@ -41,7 +41,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/SOCK_Connector.h"
 #include <algorithm>
-
 #include <cstring>
 #include <memory>
 

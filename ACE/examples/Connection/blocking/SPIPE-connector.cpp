@@ -9,7 +9,6 @@
 #include "ace/Truncate.h"
 #include "ace/OS_NS_unistd.h"
 #include "SPIPE-connector.h"
-
 #include <memory>
 
 static void

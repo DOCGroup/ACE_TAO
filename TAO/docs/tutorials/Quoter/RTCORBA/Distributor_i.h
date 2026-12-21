@@ -137,9 +137,7 @@ class  StockQuoter_i
 {
 public:
   StockQuoter_i () = default;
-
   ~StockQuoter_i () override = default;
-
   StockQuoter_i (StockQuoter_i const &) = delete;
   StockQuoter_i (StockQuoter_i &&) = delete;
   StockQuoter_i &operator= (StockQuoter_i const &) = delete;

@@ -41,7 +41,6 @@ namespace ACE
       Windows_Monitor (Windows_Monitor &&) = delete;
       Windows_Monitor &operator= (Windows_Monitor const &) = delete;
       Windows_Monitor &operator= (Windows_Monitor &&) = delete;
-
     protected:
       explicit Windows_Monitor (ACE_TCHAR const *path);
 

@@ -51,7 +51,6 @@ public:
   HTTP_Server (HTTP_Server &&) = delete;
   HTTP_Server &operator= (HTTP_Server const &) = delete;
   HTTP_Server &operator= (HTTP_Server &&) = delete;
-
   /// Initialization
   int init (int argc, ACE_TCHAR *argv[]) override;
 

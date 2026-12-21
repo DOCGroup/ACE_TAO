@@ -4,7 +4,6 @@
 #include <memory>
 #include <string>
 #include <vector>
-
 #include "ace/Get_Opt.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Reactor.h"
@@ -71,7 +70,6 @@ public:
     ACE_Reactor::instance ()->schedule_wakeup (handle, ACE_Event_Handler::READ_MASK);
     return 0;
   }
-
   HTTP_Sink_Svc_Handler (HTTP_Sink_Svc_Handler const &) = delete;
   HTTP_Sink_Svc_Handler (HTTP_Sink_Svc_Handler &&) = delete;
   HTTP_Sink_Svc_Handler &operator= (HTTP_Sink_Svc_Handler const &) = delete;
@@ -98,7 +96,6 @@ public:
   {
     number_of_outstanding_requests = number_of_requests;
   }
-
   ~HTTP_Make_Request_Event_Handler () override
   {
     if (this->timer_id_ != -1)
@@ -152,7 +149,6 @@ private:
   ACE_INET_Addr addr_;
 
   long timer_id_;
-
 };
 
 class Signal_Handler
@@ -175,7 +171,6 @@ public:
 
     return 0;
   }
-
   Signal_Handler (Signal_Handler const &) = delete;
   Signal_Handler (Signal_Handler &&) = delete;
   Signal_Handler &operator= (Signal_Handler const &) = delete;

@@ -4,7 +4,6 @@
 
 #include <cstdio>
 #include <memory>
-
 #include "Notify_Structured_Push_Consumer.h"
 #include "MonitorTestInterfaceC.h"
 

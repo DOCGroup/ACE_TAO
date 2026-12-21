@@ -18,7 +18,6 @@ public:
   TAO_DistributableThread &operator= (TAO_DistributableThread const &) = delete;
   TAO_DistributableThread (TAO_DistributableThread &&) = delete;
   TAO_DistributableThread &operator= (TAO_DistributableThread &&) = delete;
-
   void cancel () override;
 
   RTScheduling::DistributableThread::DT_State state () override;

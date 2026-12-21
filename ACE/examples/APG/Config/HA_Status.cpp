@@ -4,7 +4,6 @@
  */
 
 #include <string>
-
 #include "ace/Configuration.h"
 #include "ace/Configuration_Import_Export.h"
 #include "ace/Get_Opt.h"

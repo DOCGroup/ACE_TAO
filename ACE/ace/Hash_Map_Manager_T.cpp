@@ -17,7 +17,6 @@
 #endif /* __ACE_INLINE__ */
 
 #include "ace/Malloc_Base.h"
-
 #include <cerrno>
 #include <limits>
 #include <memory>

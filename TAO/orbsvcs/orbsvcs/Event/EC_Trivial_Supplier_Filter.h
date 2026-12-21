@@ -56,7 +56,6 @@ public:
                              TAO_EC_QOS_Info const &event_info) override;
   CORBA::ULong _decr_refcnt () override;
   CORBA::ULong _incr_refcnt () override;
-
   /// @}
 private:
   /// The event channel, used to locate the set of consumers.

@@ -66,7 +66,6 @@ protected:
 
   /// @name Demultiplexing hooks.
   /// @{
-
   /// Return the underlying @c ACE_HANDLE.
   ACE_HANDLE get_handle () const override;
 

@@ -22,7 +22,6 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG, "~test_i called\n"));
   }
-
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;
@@ -42,7 +41,6 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG, "~test_i_with_reference_counting called\n"));
   }
-
   test_i_with_reference_counting (test_i_with_reference_counting const &) = delete;
   test_i_with_reference_counting (test_i_with_reference_counting &&) = delete;
   test_i_with_reference_counting &operator= (test_i_with_reference_counting const &) = delete;

@@ -8,7 +8,6 @@
  */
 
 #include "test_config.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_THREADS) && (defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS))
@@ -37,7 +36,6 @@
 #include "ace/os_include/netinet/os_tcp.h"
 
 #include <cstring>
-
 #include <atomic>
 #include "ace/Synch_Traits.h"
 

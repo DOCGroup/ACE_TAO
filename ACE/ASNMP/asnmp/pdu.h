@@ -46,7 +46,6 @@ public:
   Pdu();
 
   Pdu (Vb *pvbs, int pvb_count);
-
   Pdu (Pdu const &pdu);
   Pdu (Pdu &&pdu);
 

@@ -1,5 +1,4 @@
 #include "ace/Truncate.h"
-
 #include <limits>
 #include <memory>
 

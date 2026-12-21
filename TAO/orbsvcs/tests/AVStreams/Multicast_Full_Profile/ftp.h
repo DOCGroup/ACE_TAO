@@ -4,7 +4,6 @@
 #include <cstdio>
 #include <memory>
 #include <string>
-
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/SString.h"

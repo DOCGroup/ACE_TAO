@@ -13,7 +13,6 @@ public:
   factory_id (factory_id &&) = delete;
   factory_id &operator= (factory_id const &) = delete;
   factory_id &operator= (factory_id &&) = delete;
-
   virtual char const * id () const = 0;
 };
 

@@ -2,7 +2,6 @@
 #define ACE_BUFFERED_STREAM_BUFFER_CPP
 
 #include "ace/INet/BufferedStreamBuffer.h"
-
 #include <cstring>
 #include <stdexcept>
 

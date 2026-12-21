@@ -28,7 +28,6 @@ class Server_i
 {
 public:
   Server_i () = default;
-
   ~Server_i () = default;
 
   Server_i (Server_i const &) = delete;

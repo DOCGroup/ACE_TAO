@@ -38,7 +38,6 @@
 #include "ace/Signal.h"
 #include "ace/SSL/SSL_SOCK_Connector.h"
 #include "ace/SSL/SSL_SOCK_Acceptor.h"
-
 #include <cstring>
 #include <memory>
 

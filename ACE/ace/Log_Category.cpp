@@ -2,7 +2,6 @@
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_Thread.h"
 #include "ace/Guard_T.h"
-
 #include <atomic>
 #include <memory>
 

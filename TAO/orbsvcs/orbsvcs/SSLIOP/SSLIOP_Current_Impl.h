@@ -41,7 +41,6 @@ namespace TAO
       Current_Impl (Current_Impl const &) = delete;
       Current_Impl &operator= (Current_Impl const &) = delete;
       Current_Impl () = default;
-
       ~Current_Impl () override = default;
       Current_Impl (Current_Impl &&) = delete;
       Current_Impl &operator= (Current_Impl &&) = delete;

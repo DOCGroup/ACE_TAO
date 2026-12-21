@@ -6,7 +6,6 @@
 
 #include "ace/Codeset_Registry.h"
 #include "ace/OS_Memory.h"
-
 #include <cstring>
 #include <memory>
 

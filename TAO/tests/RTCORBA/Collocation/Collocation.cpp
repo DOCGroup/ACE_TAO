@@ -6,7 +6,6 @@
 #include "testS.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 RTCORBA::Priority default_thread_priority;

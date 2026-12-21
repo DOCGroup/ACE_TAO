@@ -20,7 +20,6 @@ public:
   Logging_Server (Logging_Server &&) = delete;
   Logging_Server &operator= (Logging_Server const &) = delete;
   Logging_Server &operator= (Logging_Server &&) = delete;
-
   /// Template Method that runs logging server's event loop.
   virtual int run (int argc, ACE_TCHAR *argv[]);
 

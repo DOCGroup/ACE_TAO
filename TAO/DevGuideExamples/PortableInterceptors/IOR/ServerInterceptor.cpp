@@ -1,7 +1,6 @@
 #include "ServerInterceptor.h"
 #include "tao/PI_Server/ServerRequestInfoA.h"
 #include "tao/OctetSeqC.h"
-
 #include <algorithm>
 #include <array>
 #include <iostream>

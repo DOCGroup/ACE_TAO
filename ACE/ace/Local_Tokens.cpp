@@ -6,7 +6,6 @@
 #include "ace/Thread.h"
 #include "ace/Token_Manager.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

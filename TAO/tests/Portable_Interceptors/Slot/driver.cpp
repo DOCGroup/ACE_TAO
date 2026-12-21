@@ -20,7 +20,6 @@ public:
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
   }
-
   ORB_Initializer (ORB_Initializer const &) = delete;
   ORB_Initializer (ORB_Initializer &&) = delete;
   ORB_Initializer & operator = (ORB_Initializer const &) = delete;

@@ -11,7 +11,6 @@
  */
 
 #include <string>
-
 #include "orbsvcs/Log_Macros.h"
 #include "FT_FaultEventDescriptor.h"
 

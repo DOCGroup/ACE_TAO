@@ -25,7 +25,6 @@ public:
   ClientHandler (ClientHandler &&) = delete;
   ClientHandler &operator= (ClientHandler const &) = delete;
   ClientHandler &operator= (ClientHandler &&) = delete;
-
   // ... Same as previous examples.
 };
 

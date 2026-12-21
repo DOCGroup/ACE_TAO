@@ -29,9 +29,7 @@ class TAO_Notify_Serv_Export TAO_Notify_StructuredPushSupplier : public TAO_Noti
 {
 public:
   explicit TAO_Notify_StructuredPushSupplier (TAO_Notify_ProxyConsumer* proxy);
-
   ~TAO_Notify_StructuredPushSupplier () override = default;
-
   TAO_Notify_StructuredPushSupplier (TAO_Notify_StructuredPushSupplier const &) = delete;
   TAO_Notify_StructuredPushSupplier (TAO_Notify_StructuredPushSupplier &&) = delete;
   TAO_Notify_StructuredPushSupplier &operator= (TAO_Notify_StructuredPushSupplier const &) = delete;

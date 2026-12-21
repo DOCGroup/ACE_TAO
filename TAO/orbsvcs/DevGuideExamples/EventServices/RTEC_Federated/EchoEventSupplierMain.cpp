@@ -14,7 +14,6 @@
 #include "orbsvcs/Event/EC_Default_Factory.h"
 
 #include "ace/Thread_Manager.h"
-
 #include <iostream>
 #include <fstream>
 

@@ -13,7 +13,6 @@
 #include <cstddef>
 #include <cstdio>
 #include <memory>
-
 #include "ace/OS_NS_stdio.h"
 #include "ace/Singleton.h"
 #include "ace/SString.h"
@@ -52,7 +51,6 @@ public:
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
   Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
-
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -69,7 +67,6 @@ class Receiver
 public:
   Receiver () = default;
   ~Receiver () = default;
-
   int init (int argc, ACE_TCHAR *argv[]);
   int run ();
   int receive_frame (ACE_Message_Block *frame);

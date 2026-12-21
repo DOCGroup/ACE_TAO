@@ -9,7 +9,6 @@
 #include "ace/OS_NS_ctype.h"
 #include "ace/os_include/net/os_if.h"
 #include "ace/Truncate.h"
-
 #include <algorithm>
 #include <cstring>
 #include <limits>

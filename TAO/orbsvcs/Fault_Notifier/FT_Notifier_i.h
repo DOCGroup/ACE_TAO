@@ -41,7 +41,6 @@ namespace TAO
     FT_FaultNotifier_i & operator= (FT_FaultNotifier_i const &) = delete;
     FT_FaultNotifier_i & operator= (FT_FaultNotifier_i &&) = delete;
     FT_FaultNotifier_i () = default;
-
     ~FT_FaultNotifier_i () override;
 
     /**
@@ -115,7 +114,6 @@ namespace TAO
   private:
     /// @name Implementation methods
     /// @{
-
     /**
      * Write this notifier's IOR to a file
      */

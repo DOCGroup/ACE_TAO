@@ -34,12 +34,10 @@ class ACE_TkReactor_Export ACE_TkReactorID
 public:
   ACE_TkReactorID () = default;
   ~ACE_TkReactorID ();
-
   ACE_TkReactorID (ACE_TkReactorID const &) = delete;
   ACE_TkReactorID (ACE_TkReactorID &&) = delete;
   ACE_TkReactorID &operator = (ACE_TkReactorID const &) = delete;
   ACE_TkReactorID &operator = (ACE_TkReactorID &&) = delete;
-
   /// Underlying handle.
   ACE_HANDLE handle_ {};
 
@@ -93,7 +91,6 @@ public:
 protected:
   /// @name Timer and handle registration
   /// @{
-
   /// Register a single @a handler.
   int register_handler_i (ACE_HANDLE handle,
                           ACE_Event_Handler *handler,

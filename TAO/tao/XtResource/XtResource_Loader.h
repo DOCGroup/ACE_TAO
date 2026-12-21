@@ -44,7 +44,6 @@ namespace TAO
     XtResource_Loader &operator= (XtResource_Loader &&) = delete;
     explicit XtResource_Loader (XtAppContext context);
     virtual ~XtResource_Loader ();
-
   };
 }
 

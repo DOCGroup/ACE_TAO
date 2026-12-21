@@ -23,7 +23,6 @@ public:
 
   void test_oneway () override;
   /// @}
-
 };
 
 #include /**/ "ace/post.h"

@@ -14,9 +14,7 @@ class Client
 {
 public:
   explicit Client (CORBA::ORB_ptr orb);
-
   ~Client () = default;
-
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;

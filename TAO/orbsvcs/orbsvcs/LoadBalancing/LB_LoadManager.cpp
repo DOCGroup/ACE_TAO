@@ -21,7 +21,6 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <cstring>
 #include <cstdio>
 #include <memory>

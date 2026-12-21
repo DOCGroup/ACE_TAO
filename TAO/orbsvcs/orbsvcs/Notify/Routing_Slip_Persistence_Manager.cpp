@@ -3,7 +3,6 @@
 #include "orbsvcs/Notify/Standard_Event_Persistence.h"
 #include "orbsvcs/Notify/Persistent_File_Allocator.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 #include <memory>
 #include <new>

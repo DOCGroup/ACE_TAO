@@ -35,7 +35,6 @@ public:
   { }
 
   ~Name_Binding () = default;
-
   Name_Binding (Name_Binding const &) = delete;
   Name_Binding &operator= (Name_Binding const &) = delete;
   Name_Binding (Name_Binding &&) = delete;

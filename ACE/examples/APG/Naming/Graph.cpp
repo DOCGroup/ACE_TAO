@@ -1,5 +1,4 @@
 #include <array>
-
 #include "ace/Log_Msg.h"
 #include "Graph.h"
 

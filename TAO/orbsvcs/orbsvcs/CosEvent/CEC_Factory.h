@@ -77,9 +77,7 @@ class TAO_Event_Serv_Export TAO_CEC_Factory : public ACE_Service_Object
 {
 public:
   TAO_CEC_Factory () = default;
-
   ~TAO_CEC_Factory () override = default;
-
   TAO_CEC_Factory (TAO_CEC_Factory const &) = delete;
   TAO_CEC_Factory (TAO_CEC_Factory &&) = delete;
   TAO_CEC_Factory &operator= (TAO_CEC_Factory const &) = delete;

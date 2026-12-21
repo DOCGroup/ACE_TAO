@@ -11,7 +11,6 @@
 #include /**/ "ace/pre.h"
 
 #include "ace/Hash_Map_Manager.h"
-
 #include <deque>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

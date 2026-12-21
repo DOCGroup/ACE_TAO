@@ -5,7 +5,6 @@
  */
 
 #include "helper.h"
-
 #include <cstring>
 #include "ub_any_seq.h"
 #include "tao/debug.h"

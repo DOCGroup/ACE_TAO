@@ -9,7 +9,6 @@
 
 #include <cstdio>
 #include <memory>
-
 #include "UDP_i.h"
 
 // The following include file forces DIOP to be linked into the

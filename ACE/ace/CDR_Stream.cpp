@@ -2,7 +2,6 @@
 #include "ace/Malloc_Base.h"
 #include "ace/SString.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 #include <memory>
 

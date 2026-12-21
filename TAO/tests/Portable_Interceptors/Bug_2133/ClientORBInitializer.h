@@ -30,7 +30,6 @@ class ClientORBInitializer :
 {
 public:
   ClientORBInitializer () = default;
-
   ClientORBInitializer (ClientORBInitializer const &) = delete;
   ClientORBInitializer (ClientORBInitializer &&) = delete;
   ClientORBInitializer &operator= (ClientORBInitializer const &) = delete;

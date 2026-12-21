@@ -2,7 +2,6 @@
 #include "orbsvcs/AV/MCast.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "tao/debug.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

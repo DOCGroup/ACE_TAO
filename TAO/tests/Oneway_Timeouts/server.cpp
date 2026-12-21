@@ -8,7 +8,6 @@
 #include "ace/streams.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/Reactor.h"
-
 #include <memory>
 
 int activate_delay = 0000;

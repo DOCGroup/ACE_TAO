@@ -7,7 +7,6 @@
 #define ECM_CONSUMER_H
 
 #include <array>
-
 #include "ace/Task.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

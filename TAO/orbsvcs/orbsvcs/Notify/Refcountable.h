@@ -19,7 +19,6 @@
 #include "tao/Basic_Types.h"
 #include "ace/Synch_Traits.h"
 #include "ace/Thread_Mutex.h"
-
 #include <atomic>
 
 // Debugging macros

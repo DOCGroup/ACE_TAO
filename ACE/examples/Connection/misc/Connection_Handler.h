@@ -13,7 +13,6 @@ public:
   Connection_Handler (Connection_Handler &&) = delete;
   Connection_Handler &operator= (Connection_Handler const &) = delete;
   Connection_Handler &operator= (Connection_Handler &&) = delete;
-
   /// Initializes the handler and makes it an active object.
   int open (void *) override;
 

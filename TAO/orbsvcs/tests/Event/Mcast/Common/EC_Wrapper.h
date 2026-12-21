@@ -39,7 +39,6 @@ public:
   EC_Wrapper (EC_Wrapper&&) = delete;
   EC_Wrapper& operator= (EC_Wrapper const&) = delete;
   EC_Wrapper& operator= (EC_Wrapper&&) = delete;
-
   /// Create and initialize underlying EC servant.
   int init (CORBA::ORB_ptr orb,
             PortableServer::POA_ptr poa);

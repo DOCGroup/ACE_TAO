@@ -22,7 +22,6 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
-
 #include <memory>
 
 #if !defined (ACE_LACKS_FORK)
@@ -220,7 +219,6 @@ server (void *arg)
               select_result = ACE_OS::select (stream_select_width, handle_set, nullptr, nullptr, nullptr);
             }
           while (select_result == -1 && errno == EINTR);
-
           if (select_result == -1)
             {
               ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("select")));

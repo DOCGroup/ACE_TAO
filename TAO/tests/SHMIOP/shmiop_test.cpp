@@ -49,7 +49,6 @@ public:
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
-
   Servant (Servant const &) = delete;
   Servant &operator= (Servant const &) = delete;
   Servant (Servant &&) = delete;
@@ -76,7 +75,6 @@ public:
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }
-
   ORB_Task (ORB_Task const &) = delete;
   ORB_Task &operator= (ORB_Task const &) = delete;
   ORB_Task (ORB_Task &&) = delete;

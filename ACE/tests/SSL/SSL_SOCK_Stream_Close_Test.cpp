@@ -9,7 +9,6 @@
 #include "ace/Semaphore.h"
 #include "ace/Signal.h"
 #include "ace/Thread_Manager.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)
@@ -73,7 +72,6 @@ namespace
               {
                 state.data_received_ = data[i] == 'x';
               }
-
           }
       }
     state.release_.acquire ();

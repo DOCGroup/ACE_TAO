@@ -2,7 +2,6 @@
 #include "ace/Log_Msg.h"
 #include "Log_Msg_MFC.h"
 #include "ace/Init_ACE.h"
-
 #include <memory>
 
 #if defined (ACE_WIN32)

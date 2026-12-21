@@ -1,7 +1,6 @@
 #include "tao/ORB.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "fooS.h"
-
 #include <memory>
 
 namespace

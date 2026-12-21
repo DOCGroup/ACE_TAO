@@ -27,7 +27,6 @@
 #include <memory>
 #include <string>
 #include <utility>
-
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_math.h"
 #include "hist.h"

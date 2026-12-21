@@ -18,7 +18,6 @@ class  Messenger_i : public virtual POA_Messenger
 {
 public:
   explicit Messenger_i (CORBA::ORB_ptr orb);
-
   ~Messenger_i () override = default;
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;

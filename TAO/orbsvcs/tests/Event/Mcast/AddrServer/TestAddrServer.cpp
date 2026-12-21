@@ -3,7 +3,6 @@
 #include "TestAddrServer.h"
 #include "tao/SystemException.h"
 #include "ace/Log_Msg.h"
-
 #include <array>
 #include <cstring>
 

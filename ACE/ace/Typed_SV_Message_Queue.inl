@@ -1,6 +1,5 @@
 #include "ace/SV_Message_Queue.h"
 #include "ace/OS_NS_sys_msg.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

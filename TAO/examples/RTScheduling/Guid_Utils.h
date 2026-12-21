@@ -3,7 +3,6 @@
 
 #include "tao/RTScheduling/RTScheduler.h"
 #include "tao/SystemException.h"
-
 #include <cstring>
 
 template <typename Sequence>

@@ -50,7 +50,6 @@ namespace TAO
       ORBInitializer_Registry_Adapter &operator= (
         ORBInitializer_Registry_Adapter &&) = delete;
       ORBInitializer_Registry_Adapter () = default;
-
       ~ORBInitializer_Registry_Adapter () override;
 
       /// Register an ORBInitializer with the underlying ORBInitializer

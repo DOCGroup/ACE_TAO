@@ -1,5 +1,4 @@
 #include "ace/INet/ConnectionCache.h"
-
 #include <memory>
 #include <new>
 #include <utility>
@@ -203,7 +202,6 @@ namespace ACE
                       {
                         INET_DEBUG (9, (LM_INFO, DLINFO ACE_TEXT ("ConnectionCache::claim_connection - ")
                                                  ACE_TEXT ("successfully created new connection\n")));
-
                         ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX,
                                                   guard_,
                                                   this->lock_,

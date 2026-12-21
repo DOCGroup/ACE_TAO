@@ -32,9 +32,7 @@ class TAO_Concurrency_Serv_Export CC_LockSetFactory
 {
 public:
   CC_LockSetFactory () = default;
-
   ~CC_LockSetFactory () override = default;
-
   CC_LockSetFactory (CC_LockSetFactory const &) = delete;
   CC_LockSetFactory &operator = (CC_LockSetFactory const &) = delete;
   CC_LockSetFactory (CC_LockSetFactory &&) = delete;

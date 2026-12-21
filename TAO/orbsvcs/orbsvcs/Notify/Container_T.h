@@ -39,7 +39,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Container_T
   TAO_Notify_Container_T (TAO_Notify_Container_T &&) = delete;
   TAO_Notify_Container_T &operator= (TAO_Notify_Container_T const &) = delete;
   TAO_Notify_Container_T &operator= (TAO_Notify_Container_T &&) = delete;
-
   /// Init this object.
   void init ();
 

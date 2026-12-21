@@ -29,7 +29,6 @@ class TAO_ESF_Peer_Connected : public TAO_ESF_Worker<PROXY>
 {
 public:
   explicit TAO_ESF_Peer_Connected (PEER *peer);
-
   TAO_ESF_Peer_Connected (TAO_ESF_Peer_Connected const &) = delete;
   TAO_ESF_Peer_Connected (TAO_ESF_Peer_Connected &&) = delete;
   TAO_ESF_Peer_Connected &operator= (TAO_ESF_Peer_Connected const &) = delete;
@@ -54,7 +53,6 @@ class TAO_ESF_Peer_Reconnected : public TAO_ESF_Worker<PROXY>
 {
 public:
   explicit TAO_ESF_Peer_Reconnected (PEER *peer);
-
   TAO_ESF_Peer_Reconnected (TAO_ESF_Peer_Reconnected const &) = delete;
   TAO_ESF_Peer_Reconnected (TAO_ESF_Peer_Reconnected &&) = delete;
   TAO_ESF_Peer_Reconnected &operator= (TAO_ESF_Peer_Reconnected const &) = delete;
@@ -79,7 +77,6 @@ class TAO_ESF_Peer_Disconnected : public TAO_ESF_Worker<PROXY>
 {
 public:
   explicit TAO_ESF_Peer_Disconnected (PEER *peer);
-
   TAO_ESF_Peer_Disconnected (TAO_ESF_Peer_Disconnected const &) = delete;
   TAO_ESF_Peer_Disconnected (TAO_ESF_Peer_Disconnected &&) = delete;
   TAO_ESF_Peer_Disconnected &operator= (TAO_ESF_Peer_Disconnected const &) = delete;

@@ -10,7 +10,6 @@
 #include "orbsvcs/CosLoadBalancingC.h"
 #include "orbsvcs/PortableGroupC.h"
 #include "tao/PortableServer/PortableServer.h"
-
 #include <string>
 
 // Forward Declaration of the kind of servant we would like to handle

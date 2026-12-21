@@ -1,7 +1,6 @@
 #include "orbsvcs/Security/CSI_Utils.h"
 #include "orbsvcs/CSIC.h"
 #include "tao/CDR.h"
-
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

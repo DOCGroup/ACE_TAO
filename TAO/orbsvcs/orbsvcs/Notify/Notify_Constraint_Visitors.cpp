@@ -1,5 +1,4 @@
 #include "orbsvcs/Notify/Notify_Constraint_Visitors.h"
-
 #include <memory>
 
 #include "ace/ETCL/ETCL_y.h"
@@ -15,7 +14,6 @@
 #include "tao/DynamicAny/DynAnyUtils_T.h"
 
 #include <cstring>
-
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/CDR.h"
 

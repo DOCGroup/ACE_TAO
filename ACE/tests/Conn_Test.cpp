@@ -167,7 +167,6 @@ Svc_Handler::recv_data ()
           result = ACE_OS::select (select_width, handle_set);
         }
       while (result == -1 && errno == EINTR);
-
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,

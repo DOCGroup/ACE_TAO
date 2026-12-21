@@ -11,7 +11,6 @@ class TeraSS_Data
 {
 public:
   explicit TeraSS_Data (TeraSS_Service_Handler &handler);
-
   TeraSS_Data (TeraSS_Data const &) = delete;
   TeraSS_Data (TeraSS_Data &&) = delete;
   TeraSS_Data &operator= (TeraSS_Data const &) = delete;

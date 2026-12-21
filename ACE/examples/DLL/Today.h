@@ -30,12 +30,10 @@ class Today : public Magazine
 {
 public:
   Today () = default;
-
   Today (Today const &) = delete;
   Today (Today &&) = delete;
   Today &operator= (Today const &) = delete;
   Today &operator= (Today &&) = delete;
-
   /// The virtual abstract class method which returns the title of the
   /// magazine.
   void title () override;

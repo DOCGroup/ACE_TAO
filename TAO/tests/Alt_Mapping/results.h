@@ -27,7 +27,6 @@ class Results
 {
 public:
   Results () = default;
-
   ~Results () = default;
   Results (Results const &) = delete;
   Results (Results &&) = delete;

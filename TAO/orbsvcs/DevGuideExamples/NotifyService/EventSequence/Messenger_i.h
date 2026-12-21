@@ -4,7 +4,6 @@
 #include "MessengerS.h"
 
 #include "orbsvcs/CosNotifyChannelAdminC.h"
-
 #include <memory>
 
 class EventSequenceSupplier_i;
@@ -14,7 +13,6 @@ class Messenger_i : public POA_Messenger
 public:
   explicit Messenger_i (CORBA::ORB_ptr orb);
   ~Messenger_i () override = default;
-
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;
   Messenger_i &operator= (Messenger_i const &) = delete;

@@ -10,7 +10,6 @@
 #include /**/ "ace/pre.h"
 
 #include <memory>
-
 #include "ace/Thread_Mutex.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -43,7 +42,6 @@ public:
   ETCL_Interpreter &operator= (ETCL_Interpreter const &) = delete;
   ETCL_Interpreter (ETCL_Interpreter &&) = delete;
   ETCL_Interpreter &operator= (ETCL_Interpreter &&) = delete;
-
 protected:
   ETCL_Interpreter ();
   virtual ~ETCL_Interpreter ();

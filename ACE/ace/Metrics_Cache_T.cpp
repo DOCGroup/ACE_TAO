@@ -7,7 +7,6 @@
 
 #include <cstring>
 #include <iterator>
-
 #include "ace/Metrics_Cache.h"
 
 #if !defined (__ACE_INLINE__)

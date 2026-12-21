@@ -6,7 +6,6 @@
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_stropts.h"
 #include "ace/OS_Memory.h"
-
 #include <cstring>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"

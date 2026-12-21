@@ -18,7 +18,6 @@ namespace Persistent_Grid_Detail
       : handle_ (handle)
     {
     }
-
     ~Handle_Guard ()
     {
       if (this->handle_ != ACE_INVALID_HANDLE)
@@ -35,7 +34,6 @@ namespace Persistent_Grid_Detail
   private:
     ACE_HANDLE handle_;
   };
-
 }
 
 // Parse the command-line arguments and set options.

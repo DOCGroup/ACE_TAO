@@ -53,7 +53,6 @@ namespace TAO
     PolicyFactory_Registry_Adapter (PolicyFactory_Registry_Adapter &&) = default;
     PolicyFactory_Registry_Adapter &operator= (PolicyFactory_Registry_Adapter const &) = default;
     PolicyFactory_Registry_Adapter &operator= (PolicyFactory_Registry_Adapter &&) = default;
-
     virtual ~PolicyFactory_Registry_Adapter ();
 
     /// Register a PolicyFactory with the underlying PolicyFactory

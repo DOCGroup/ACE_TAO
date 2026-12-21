@@ -7,7 +7,6 @@
 #include "ace/Message_Block.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 #include <Xm/PushB.h>
@@ -37,7 +36,6 @@ public:
                 static_cast<double> (tv.msec () / 1000.)));
     return 0;
   }
-
   Stdin (Stdin const &) = delete;
   Stdin (Stdin &&) = delete;
   Stdin &operator= (Stdin const &) = delete;

@@ -22,7 +22,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/Timer_Heap.h"
-
 #include <cstring>
 #include <memory>
 #include <new>

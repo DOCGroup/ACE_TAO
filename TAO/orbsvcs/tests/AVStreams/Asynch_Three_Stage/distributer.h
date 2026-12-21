@@ -59,7 +59,6 @@ public:
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint const &) = delete;
   Distributer_Receiver_StreamEndPoint (Distributer_Receiver_StreamEndPoint &&) = delete;
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint &&) = delete;
-
   /// Return the receiver's application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
@@ -82,7 +81,6 @@ public:
   Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint const &) = delete;
   Distributer_Sender_StreamEndPoint (Distributer_Sender_StreamEndPoint &&) = delete;
   Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint &&) = delete;
-
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 

@@ -12,7 +12,6 @@
 
 #include <array>
 #include <cstddef>
-
 #include "ace/Time_Value.h"
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -76,7 +75,6 @@ public:
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
   Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
-
   /// Return the receiver's application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
@@ -98,7 +96,6 @@ class Receiver
 {
 public:
   Receiver () = default;
-
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;

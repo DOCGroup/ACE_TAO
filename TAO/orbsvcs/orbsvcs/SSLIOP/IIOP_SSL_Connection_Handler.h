@@ -42,7 +42,6 @@ namespace TAO
   public:
     explicit IIOP_SSL_Connection_Handler (ACE_Thread_Manager* t = nullptr);
     explicit IIOP_SSL_Connection_Handler (TAO_ORB_Core *orb_core);
-
     ~IIOP_SSL_Connection_Handler () override = default;
   };
 

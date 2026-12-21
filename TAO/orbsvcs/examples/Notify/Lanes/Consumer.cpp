@@ -1,5 +1,4 @@
 #include "Consumer.h"
-
 #include <cstring>
 
 TAO_Notify_Lanes_Consumer::TAO_Notify_Lanes_Consumer (TAO_Notify_ORB_Objects& orb_objects)

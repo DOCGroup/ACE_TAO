@@ -46,7 +46,6 @@ private:
   /// Prevent default constructor used.
 
   /// Prevent copying/assignment.
-
   std::unique_ptr<OBJ> obj_;
 };
 

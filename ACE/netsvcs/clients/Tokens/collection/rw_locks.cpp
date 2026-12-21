@@ -95,7 +95,6 @@ run_thread (void *argument)
           return ACE_THR_FUNC_RETURN_NULL;
         }
       ACE_DEBUG ((LM_DEBUG, "\t\t(%t) w-released.\n"));
-
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));

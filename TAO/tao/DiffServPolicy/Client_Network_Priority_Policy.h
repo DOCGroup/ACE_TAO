@@ -79,7 +79,6 @@ public:
   TAO_Client_Network_Priority_Policy &operator= (
     TAO_Client_Network_Priority_Policy const &) = delete;
   TAO_Client_Network_Priority_Policy &operator= (TAO_Client_Network_Priority_Policy &&) = delete;
-
 private:
   TAO::DiffservCodepoint request_diffserv_codepoint_ {};
   TAO::DiffservCodepoint reply_diffserv_codepoint_ {};

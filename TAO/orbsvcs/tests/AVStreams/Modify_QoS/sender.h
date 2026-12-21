@@ -10,7 +10,6 @@
 #include <cstddef>
 #include <memory>
 #include <string>
-
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -26,7 +25,6 @@ public:
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
   Sender_StreamEndPoint (Sender_StreamEndPoint &&) = delete;
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
-
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
   int get_callback (char const *flowname,

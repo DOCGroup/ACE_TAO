@@ -488,7 +488,6 @@ public:
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
   explicit Server (ACE_INET_Addr const &addr);
-
   ~Server () override;
 
   // Overrides ACE_Event_Handler methods.

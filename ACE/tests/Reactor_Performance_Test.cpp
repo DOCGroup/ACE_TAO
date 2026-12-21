@@ -10,7 +10,6 @@
 #include "Reactor_Performance_Test.h"
 
 #include <memory>
-
 #include "ace/Acceptor.h"
 #include "ace/Connector.h"
 #include "ace/Get_Opt.h"

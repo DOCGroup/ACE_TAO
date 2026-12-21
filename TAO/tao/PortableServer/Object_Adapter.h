@@ -237,7 +237,6 @@ public:
   {
   public:
     explicit Active_Hint_Strategy (CORBA::ULong map_size);
-
     ~Active_Hint_Strategy () override = default;
 
     int find_persistent_poa (poa_name const &system_name, TAO_Root_POA *&poa) override;

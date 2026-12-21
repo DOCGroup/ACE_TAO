@@ -1,7 +1,6 @@
 #include <cstdio>
 #include <memory>
 #include <string>
-
 #include "Hello.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"

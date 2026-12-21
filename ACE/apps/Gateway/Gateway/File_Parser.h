@@ -7,7 +7,6 @@
 #define _FILE_PARSER
 
 #include <memory>
-
 #include "ace/Basic_Types.h"
 #include "ace/OS_NS_stdio.h"
 
@@ -56,7 +55,6 @@ class File_Parser
 
 public:
   File_Parser () = default;
-
   virtual ~File_Parser () = default;
   File_Parser (File_Parser const &) = delete;
   File_Parser (File_Parser &&) = delete;

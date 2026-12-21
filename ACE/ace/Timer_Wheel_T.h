@@ -39,11 +39,9 @@ public:
   using Node = ACE_Timer_Node_T<TYPE>;
 
   explicit ACE_Timer_Wheel_Iterator_T (Wheel &);
-
   ACE_Timer_Wheel_Iterator_T (ACE_Timer_Wheel_Iterator_T const &) = default;
   ACE_Timer_Wheel_Iterator_T &operator= (ACE_Timer_Wheel_Iterator_T const &) = delete;
   ACE_Timer_Wheel_Iterator_T &operator= (ACE_Timer_Wheel_Iterator_T &&) = delete;
-
   ~ACE_Timer_Wheel_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue

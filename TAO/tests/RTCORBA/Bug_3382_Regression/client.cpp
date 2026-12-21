@@ -7,7 +7,6 @@
 #include "tao/RTCORBA/Priority_Mapping_Manager.h"
 #include "ace/Get_Opt.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 struct Client_Options

@@ -2,7 +2,6 @@
 #include "ace/SString.h"
 #include "Controller.h"
 #include "Manager_Handler.h"
-
 #include <memory>
 
 struct Client_Options

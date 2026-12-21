@@ -27,11 +27,9 @@ class Client_ORBInitializer :
 {
 public:
   Client_ORBInitializer () = default;
-
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-
   Client_ORBInitializer (Client_ORBInitializer const &) = delete;
   Client_ORBInitializer (Client_ORBInitializer &&) = delete;
   Client_ORBInitializer &operator= (Client_ORBInitializer const &) = delete;

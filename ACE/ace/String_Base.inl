@@ -1,7 +1,6 @@
 #include "ace/Malloc_Base.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

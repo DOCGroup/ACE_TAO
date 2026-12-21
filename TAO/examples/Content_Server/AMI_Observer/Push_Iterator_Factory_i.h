@@ -37,7 +37,6 @@ public:
   Push_Iterator_Factory_i (Push_Iterator_Factory_i&&) = delete;
   Push_Iterator_Factory_i& operator= (Push_Iterator_Factory_i const&) = delete;
   Push_Iterator_Factory_i& operator= (Push_Iterator_Factory_i&&) = delete;
-
   /**
    * This registration method passes a @c Callback that the Web server
    * uses to ``push'' data associated with @a pathname one ``chunk'' at

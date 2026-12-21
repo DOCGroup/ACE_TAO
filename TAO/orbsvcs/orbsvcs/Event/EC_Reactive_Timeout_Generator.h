@@ -38,7 +38,6 @@ public:
   TAO_EC_Reactive_Timeout_Generator (ACE_Reactor *reactor = nullptr);
 
   ~TAO_EC_Reactive_Timeout_Generator () override = default;
-
   /// @name The TAO_EC_Timeout_Generator methods
   /// @{
   void activate () override;

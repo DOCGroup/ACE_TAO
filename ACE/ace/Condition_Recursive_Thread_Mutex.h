@@ -36,7 +36,6 @@ public:
   ACE_Condition (ACE_Condition const &) = delete;
   ACE_Condition (ACE_Condition &&) = delete;
   ACE_Condition &operator= (ACE_Condition &&) = delete;
-
   /// Initialize the condition variable with a recursive mutex.
   explicit ACE_Condition (ACE_Recursive_Thread_Mutex &m);
 

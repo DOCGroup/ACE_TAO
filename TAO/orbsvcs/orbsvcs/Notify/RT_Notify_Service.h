@@ -32,7 +32,6 @@ public:
   TAO_RT_Notify_Service (TAO_RT_Notify_Service &&) = delete;
   TAO_RT_Notify_Service &operator= (TAO_RT_Notify_Service const &) = delete;
   TAO_RT_Notify_Service &operator= (TAO_RT_Notify_Service &&) = delete;
-
   /// Init the service.
   void init_service (CORBA::ORB_ptr orb) override;
 

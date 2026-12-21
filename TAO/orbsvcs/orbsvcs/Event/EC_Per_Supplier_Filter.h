@@ -41,7 +41,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Per_Supplier_Filter : public TAO_EC_Supplie
 {
 public:
   explicit TAO_EC_Per_Supplier_Filter (TAO_EC_Event_Channel_Base* ec);
-
   ~TAO_EC_Per_Supplier_Filter () override;
 
   /// @name The TAO_EC_Supplier_Filter methods
@@ -58,7 +57,6 @@ public:
                              TAO_EC_QOS_Info const &event_info) override;
   CORBA::ULong _decr_refcnt () override;
   CORBA::ULong _incr_refcnt () override;
-
   /// @}
 private:
   /// The event channel, used to locate the set of consumers.

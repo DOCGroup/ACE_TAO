@@ -41,7 +41,6 @@ public:
   ACE_Abstract_Timer_Queue (ACE_Abstract_Timer_Queue &&) = default;
   ACE_Abstract_Timer_Queue &operator= (ACE_Abstract_Timer_Queue const &) = default;
   ACE_Abstract_Timer_Queue &operator= (ACE_Abstract_Timer_Queue &&) = default;
-
   virtual ~ACE_Abstract_Timer_Queue () = 0;
 
   /// True if queue is empty, else false.

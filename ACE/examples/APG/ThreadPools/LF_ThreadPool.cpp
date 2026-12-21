@@ -64,7 +64,6 @@ public:
     ACE_GUARD (ACE_Thread_Mutex, leader_mon, this->leader_lock_);
     this->shutdown_.store (true);
     leader_active (ACE_thread_t {});
-
     ACE_GUARD (ACE_Thread_Mutex, follower_mon, this->followers_lock_);
     while (!this->followers_.is_empty ())
       {

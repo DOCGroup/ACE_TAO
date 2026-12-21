@@ -14,7 +14,6 @@
 #include "ace/Reactor.h"
 #include "ace/Auto_Event.h"
 #include "ace/Log_Msg.h"
-
 #include <memory>
 
 class Event_Handler : public ACE_Event_Handler

@@ -2,7 +2,6 @@
 #define DLLORB_H
 
 #include <memory>
-
 #include "ace/Task.h"
 #include "tao/ORB.h"
 #include "tao/PortableServer/PortableServer.h"

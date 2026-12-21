@@ -2,14 +2,12 @@
 #define STATUS_I_H
 
 #include "corbalocS.h"
-
 #include <string>
 
 class corbaloc_Status_i : public POA_corbaloc::Status
 {
 public:
   corbaloc_Status_i () = default;
-
   corbaloc_Status_i (corbaloc_Status_i const &) = delete;
   corbaloc_Status_i &operator= (corbaloc_Status_i const &) = delete;
   corbaloc_Status_i (corbaloc_Status_i &&) = delete;

@@ -8,7 +8,6 @@
 #include "ace/ACE.h"
 #include "ace/Reactor.h"
 #include "ace/Lock_Adapter_T.h"
-
 #include <cerrno>
 #include <algorithm>
 #include <memory>

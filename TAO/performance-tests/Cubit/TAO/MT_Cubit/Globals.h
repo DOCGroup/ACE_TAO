@@ -23,7 +23,6 @@
 #include "ace/Condition_Thread_Mutex.h"
 
 #include <memory>
-
 #include "tao/orbconf.h"
 
 #if defined (VXWORKS) && defined (VME_DRIVER)
@@ -104,7 +103,6 @@ public:
   Globals (Globals &&) = delete;
   Globals &operator= (Globals const &) = delete;
   Globals &operator= (Globals &&) = delete;
-
   /**
    * Enables fifo scheduling.
    * Returns 0 on success, 1 if insufficient permission, or -1
@@ -171,7 +169,6 @@ class MT_Priority
 {
 public:
   MT_Priority () = default;
-
   virtual ~MT_Priority () = default;
 
   /// Sets the priority of the high priority thread.

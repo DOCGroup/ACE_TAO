@@ -144,7 +144,6 @@ public:
   TAO_Support_Attributes_i& operator= (TAO_Support_Attributes_i const&) = delete;
   TAO_Support_Attributes_i (TAO_Support_Attributes_i&&) = delete;
   TAO_Support_Attributes_i& operator= (TAO_Support_Attributes_i&&) = delete;
-
   explicit TAO_Support_Attributes_i (TAO_Lockable &locker);
   ~TAO_Support_Attributes_i ();
 
@@ -201,7 +200,6 @@ public:
   TAO_Link_Attributes_i& operator= (TAO_Link_Attributes_i const&) = delete;
   TAO_Link_Attributes_i (TAO_Link_Attributes_i&&) = delete;
   TAO_Link_Attributes_i& operator= (TAO_Link_Attributes_i&&) = delete;
-
   explicit TAO_Link_Attributes_i (TAO_Lockable &locker);
   ~TAO_Link_Attributes_i ();
 
@@ -232,7 +230,6 @@ public:
   TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i const&) = delete;
   TAO_Import_Attributes_i (TAO_Import_Attributes_i&&) = delete;
   TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i&&) = delete;
-
   explicit TAO_Import_Attributes_i (TAO_Lockable &locker);
   ~TAO_Import_Attributes_i ();
 
@@ -329,7 +326,6 @@ public:
   TAO_Trading_Components_i& operator= (TAO_Trading_Components_i const&) = delete;
   TAO_Trading_Components_i (TAO_Trading_Components_i&&) = delete;
   TAO_Trading_Components_i& operator= (TAO_Trading_Components_i&&) = delete;
-
   explicit TAO_Trading_Components_i (TAO_Lockable &locker);
   ~TAO_Trading_Components_i ();
 

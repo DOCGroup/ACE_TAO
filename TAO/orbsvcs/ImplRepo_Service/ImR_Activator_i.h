@@ -16,7 +16,6 @@
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
 #include "ace/SString.h"
-
 #include <string>
 #include <unordered_set>
 #if defined (ACE_WIN32)

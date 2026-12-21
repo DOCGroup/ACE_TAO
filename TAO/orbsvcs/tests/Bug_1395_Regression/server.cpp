@@ -2,7 +2,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/Shutdown_Utilities.h"
-
 #include <memory>
 
 struct Server_Options

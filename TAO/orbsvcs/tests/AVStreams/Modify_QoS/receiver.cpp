@@ -1,6 +1,5 @@
 #include <cstdio>
 #include <memory>
-
 #include "receiver.h"
 #include "ace/Get_Opt.h"
 

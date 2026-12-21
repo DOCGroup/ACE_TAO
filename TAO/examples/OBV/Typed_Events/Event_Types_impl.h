@@ -115,7 +115,6 @@ class Temperature_impl : public virtual OBV_Temperature,
 {
 public:
   Temperature_impl () = default;
-
   /// Constructor, should regularly be a factory create () method.
   /// But it is more simple to do so here.
   explicit Temperature_impl (CORBA::Float temp);
@@ -142,7 +141,6 @@ public:
   Temperature_factory (Temperature_factory&&) = delete;
   Temperature_factory& operator= (Temperature_factory const&) = delete;
   Temperature_factory& operator= (Temperature_factory&&) = delete;
-
   // create (...) would go here
 
 protected:
@@ -188,7 +186,6 @@ public:
   Position_factory (Position_factory&&) = delete;
   Position_factory& operator= (Position_factory const&) = delete;
   Position_factory& operator= (Position_factory&&) = delete;
-
   // create (...) would go here
 
 protected:
@@ -226,7 +223,6 @@ public:
   Log_Msg_factory (Log_Msg_factory&&) = delete;
   Log_Msg_factory& operator= (Log_Msg_factory const&) = delete;
   Log_Msg_factory& operator= (Log_Msg_factory&&) = delete;
-
   // create (...) would go here
 
 protected:
@@ -277,7 +273,6 @@ public:
   Event_List_Link_factory (Event_List_Link_factory&&) = delete;
   Event_List_Link_factory& operator= (Event_List_Link_factory const&) = delete;
   Event_List_Link_factory& operator= (Event_List_Link_factory&&) = delete;
-
 protected:
   ~Event_List_Link_factory () override = default;
 
@@ -329,7 +324,6 @@ public:
   Event_List_factory (Event_List_factory&&) = delete;
   Event_List_factory& operator= (Event_List_factory const&) = delete;
   Event_List_factory& operator= (Event_List_factory&&) = delete;
-
 protected:
   ~Event_List_factory () override = default;
 
@@ -405,7 +399,6 @@ public:
   Temperature_Criterion_factory (Temperature_Criterion_factory&&) = delete;
   Temperature_Criterion_factory& operator= (Temperature_Criterion_factory const&) = delete;
   Temperature_Criterion_factory& operator= (Temperature_Criterion_factory&&) = delete;
-
 private:
   ~Temperature_Criterion_factory () override = default;
   TAO_OBV_CREATE_RETURN_TYPE (Temperature_Criterion) create_for_unmarshal () override;
@@ -443,7 +436,6 @@ public:
   Position_Criterion_factory (Position_Criterion_factory&&) = delete;
   Position_Criterion_factory& operator= (Position_Criterion_factory const&) = delete;
   Position_Criterion_factory& operator= (Position_Criterion_factory&&) = delete;
-
 protected:
   ~Position_Criterion_factory () override = default;
 
@@ -479,7 +471,6 @@ public:
   Log_Msg_Criterion_factory (Log_Msg_Criterion_factory&&) = delete;
   Log_Msg_Criterion_factory& operator= (Log_Msg_Criterion_factory const&) = delete;
   Log_Msg_Criterion_factory& operator= (Log_Msg_Criterion_factory&&) = delete;
-
 protected:
   ~Log_Msg_Criterion_factory () override = default;
 

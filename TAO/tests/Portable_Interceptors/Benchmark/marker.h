@@ -18,7 +18,6 @@ public:
   Marker (Marker &&) = delete;
   Marker &operator= (Marker const &) = delete;
   Marker &operator= (Marker &&) = delete;
-
   /// Accumulate the throughput statistics into @a throughput.
   void accumulate_into (ACE_Throughput_Stats &throughput,
                         Benchmark_Method method) const;

@@ -1,6 +1,5 @@
 #include <cstdio>
 #include <memory>
-
 #include "tao/ORB.h"
 #include "tao/Object.h"
 #include "tao/SystemException.h"
@@ -309,7 +308,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       removeServant (rtorb_a.in (), root_poa_a.in (), impl_a, tpid_a);
       shutdownORB (orb_a.in (), orbid_a);
-
       removeServant (rtorb_b.in (), root_poa_b.in (), impl_b, tpid_b);
       shutdownORB (orb_b.in (), orbid_b);
 

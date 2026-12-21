@@ -2,7 +2,6 @@
 #pragma hdrstop
 #include "ChatClientWnd.h"
 #include "ReceiverImpl.h"
-
 #include <memory>
 void TReceiverImplementation::message (char const *msg)
 {

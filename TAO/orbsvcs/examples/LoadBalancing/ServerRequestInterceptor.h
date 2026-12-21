@@ -42,7 +42,6 @@ class ServerRequestInterceptor
 {
 public:
   ServerRequestInterceptor () = default;
-
   ServerRequestInterceptor (ServerRequestInterceptor const &) = delete;
   ServerRequestInterceptor (ServerRequestInterceptor &&) = delete;
   ServerRequestInterceptor &operator= (ServerRequestInterceptor const &) = delete;

@@ -58,7 +58,6 @@ public:
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint const &) = delete;
   Sender_StreamEndPoint (Sender_StreamEndPoint &&) = delete;
   Sender_StreamEndPoint &operator= (Sender_StreamEndPoint &&) = delete;
-
   /// Return the sender callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;

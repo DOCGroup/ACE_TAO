@@ -9,7 +9,6 @@
 #include /**/ "ace/pre.h"
 
 #include "ace/config-all.h"
-
 #include <atomic>
 #include <memory>
 

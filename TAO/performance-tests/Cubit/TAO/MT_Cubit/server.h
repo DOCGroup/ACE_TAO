@@ -54,7 +54,6 @@ class Server
 {
 public:
   Server () = default;
-
   Server (Server const &) = delete;
   Server (Server &&) = delete;
   Server &operator= (Server const &) = delete;

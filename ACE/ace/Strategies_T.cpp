@@ -16,7 +16,6 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Errno.h"
 #include "ace/Svc_Handler.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

@@ -40,7 +40,6 @@ public:
    * Construct an XML filter with the specified parent.
    */
   explicit ACEXML_XMLFilterImpl (ACEXML_XMLReader *parent);
-
   ~ACEXML_XMLFilterImpl () override;
   ACEXML_XMLFilterImpl (ACEXML_XMLFilterImpl const &) = delete;
   ACEXML_XMLFilterImpl (ACEXML_XMLFilterImpl &&) = delete;

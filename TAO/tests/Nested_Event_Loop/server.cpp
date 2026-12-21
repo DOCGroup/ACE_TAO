@@ -2,7 +2,6 @@
 #include "test_i.h"
 
 #include "tao/Strategies/advanced_resource.h"
-
 #include <memory>
 
 struct Options

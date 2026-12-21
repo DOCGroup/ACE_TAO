@@ -10,7 +10,6 @@
 #include "tao/ORB_Core.h"
 #include "tao/Server_Strategy_Factory.h"
 #include "tao/PortableServer/PortableServer_WFunctions.h"
-
 #include <memory>
 
 class test_i : public POA_test

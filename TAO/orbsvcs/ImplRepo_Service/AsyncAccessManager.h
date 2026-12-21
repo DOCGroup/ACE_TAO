@@ -7,7 +7,6 @@
 #define IMR_ASYNCACCESSMANAGER_H_
 
 #include <vector>
-
 #include "locator_export.h"
 
 #include "ImR_ActivatorS.h" // ImR_Activator_AMIS.h

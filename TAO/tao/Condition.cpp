@@ -2,7 +2,6 @@
 #define TAO_CONDITION_CPP
 #include "tao/Condition.h"
 #include "tao/debug.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

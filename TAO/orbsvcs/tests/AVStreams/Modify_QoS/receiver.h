@@ -8,7 +8,6 @@
 #define TAO_ORBsvcs_AVSTREAMS_TESTS_MODIFY_QOS_RECEIVER_H
 
 #include <cstddef>
-
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"
@@ -54,7 +53,6 @@ public:
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
   Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
   Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
-
   /// Create a receiver application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
@@ -70,7 +68,6 @@ class Receiver
 public:
   Receiver () = default;
   ~Receiver () = default;
-
   Receiver (Receiver const &) = delete;
   Receiver &operator= (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;

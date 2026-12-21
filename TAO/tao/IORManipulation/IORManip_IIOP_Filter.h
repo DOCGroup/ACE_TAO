@@ -16,7 +16,6 @@
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
 
 #include "tao/IIOP_EndpointsC.h"
-
 #include <string>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

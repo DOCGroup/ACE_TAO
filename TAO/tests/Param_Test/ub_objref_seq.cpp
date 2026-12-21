@@ -5,7 +5,6 @@
  */
 
 #include "helper.h"
-
 #include <cstring>
 #include "ub_objref_seq.h"
 

@@ -193,7 +193,6 @@ public:
 
   /// construct an IP address with a GenAddress
   explicit IpAddress (GenAddress const &genaddr);
-
   ~IpAddress() override;
 
   /// copy an instance of this Value
@@ -331,7 +330,6 @@ public:
   /// construct a Udp address with an IpAddress
   /// default port # to zero
   explicit UdpAddress (IpAddress const &ipaddr);
-
   ~UdpAddress() override;
 
   /// syntax type
@@ -389,7 +387,6 @@ public:
 
   /// construct a MacAddress with a GenAddress
   explicit MacAddress (GenAddress const &genaddr);
-
   ~MacAddress() override;
 
   /// syntax type
@@ -447,7 +444,6 @@ public:
 
    /// construct with a GenAddress
    explicit NetbiosAddress (GenAddress const &genaddr);
-
    ~NetbiosAddress() override;
 
    char const *to_string() override;
@@ -499,7 +495,6 @@ public:
 
   /// construct with a GenAddress
   explicit DecNetAddress (GenAddress const &genaddr);
-
   ~DecNetAddress() override;
 
   char const *to_string() override;
@@ -542,7 +537,6 @@ public:
 
   /// construct with a GenAddress
   explicit AppleTalkAddress (GenAddress const &genaddr);
-
   ~AppleTalkAddress() override;
 
   char const *to_string() override;
@@ -597,7 +591,6 @@ public:
 
   /// construct with a GenAddress
   explicit IpxAddress (GenAddress const &genaddr);
-
   ~IpxAddress() override;
 
   /// syntax type
@@ -658,7 +651,6 @@ public:
 
   /// default socket # is 0
   explicit IpxSockAddress (IpxAddress const &ipxaddr);
-
   ~IpxSockAddress() override;
 
   /// syntax type
@@ -711,7 +703,6 @@ public:
   GenAddress (char const *addr = "");
 
   explicit GenAddress (Address const &addr);
-
   GenAddress (GenAddress const &addr);
 
   ~GenAddress() override;

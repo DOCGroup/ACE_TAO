@@ -22,7 +22,6 @@ public:
   StructuredPushSupplier_i (StructuredPushSupplier_i&&) = delete;
   StructuredPushSupplier_i& operator= (StructuredPushSupplier_i const&) = delete;
   StructuredPushSupplier_i& operator= (StructuredPushSupplier_i&&) = delete;
-
 private:
   void subscription_change (
       CosNotification::EventTypeSeq const& added,
@@ -39,7 +38,6 @@ public:
   SequencePushSupplier_i (SequencePushSupplier_i&&) = delete;
   SequencePushSupplier_i& operator= (SequencePushSupplier_i const&) = delete;
   SequencePushSupplier_i& operator= (SequencePushSupplier_i&&) = delete;
-
 private:
   void subscription_change (
       CosNotification::EventTypeSeq const& added,
@@ -56,7 +54,6 @@ public:
   AnyPushSupplier_i (AnyPushSupplier_i&&) = delete;
   AnyPushSupplier_i& operator= (AnyPushSupplier_i const&) = delete;
   AnyPushSupplier_i& operator= (AnyPushSupplier_i&&) = delete;
-
 private:
   void subscription_change (
       CosNotification::EventTypeSeq const& added,
@@ -69,7 +66,6 @@ class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallbac
 {
 public:
   explicit ReconnectionCallback_i (Supplier_Main& supplier_main);
-
   ~ReconnectionCallback_i () override;
   ReconnectionCallback_i (ReconnectionCallback_i const&) = delete;
   ReconnectionCallback_i (ReconnectionCallback_i&&) = delete;
@@ -101,7 +97,6 @@ class Supplier_Main
  public:
   Supplier_Main ();
   ~Supplier_Main () = default;
-
   Supplier_Main (Supplier_Main const&) = delete;
   Supplier_Main& operator= (Supplier_Main const&) = delete;
   Supplier_Main (Supplier_Main&&) = delete;

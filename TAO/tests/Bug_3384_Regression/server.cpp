@@ -1,6 +1,5 @@
 #include <cstdio>
 #include <memory>
-
 #include "Server_i.h"
 #include "tao/Messaging/Messaging.h"
 #include "tao/AnyTypeCode/Any.h"

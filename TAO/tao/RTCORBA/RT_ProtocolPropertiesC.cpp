@@ -27,7 +27,6 @@
 
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/CDR.h"
-
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

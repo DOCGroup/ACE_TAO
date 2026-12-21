@@ -11,7 +11,6 @@ class  Test_i : public virtual POA_Test
 {
 public:
   explicit Test_i (CORBA::ORB_ptr orb);
-
   ~Test_i () override;
 
   void arm () override;

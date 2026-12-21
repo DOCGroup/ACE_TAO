@@ -39,7 +39,6 @@ class ASNMP_Export Gauge32: public SnmpUInt32
 {
 public:
   explicit Gauge32 (unsigned long i = 0);
-
   Gauge32 (Gauge32 const &g);
 
   ~Gauge32 () override = default;

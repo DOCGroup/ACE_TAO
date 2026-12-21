@@ -78,7 +78,6 @@ public:
   TAO_Notify_Method_Request_Lookup_Queueable (
     TAO_Notify::Delivery_Request_Ptr & request,
     TAO_Notify_ProxyConsumer * proxy_consumer);
-
   ~TAO_Notify_Method_Request_Lookup_Queueable () override = default;
 
   /// Execute the Request
@@ -102,7 +101,6 @@ public:
   TAO_Notify_Method_Request_Lookup_No_Copy (
     TAO_Notify_Event const* event,
     TAO_Notify_ProxyConsumer* proxy_consumer);
-
   ~TAO_Notify_Method_Request_Lookup_No_Copy () override = default;
 
   /// Execute the Request

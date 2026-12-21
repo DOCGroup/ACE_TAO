@@ -53,7 +53,6 @@ public:
   Pong_Send_Callback &operator= (Pong_Send_Callback const &) = delete;
   Pong_Send_Callback (Pong_Send_Callback &&) = delete;
   Pong_Send_Callback &operator= (Pong_Send_Callback &&) = delete;
-
   /// Ad-hoc method to send a response outside the context of a
   /// handle_timeout.
   int send_response (ACE_hrtime_t stamp);

@@ -65,7 +65,6 @@ public:
     , state_ (state)
   {
   }
-
   ~Handler () override = default;
   Handler (Handler const &) = delete;
   Handler &operator= (Handler const &) = delete;

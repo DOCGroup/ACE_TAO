@@ -111,7 +111,6 @@ namespace TAO
 
     /// @name Public methods
     /// @{
-
     /// Add the transport to the cache and record transport activity.
     /**
      * The transport has the property definition based on which caching

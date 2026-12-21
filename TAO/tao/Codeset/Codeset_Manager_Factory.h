@@ -34,11 +34,9 @@ public:
   TAO_Codeset_Manager_Factory (TAO_Codeset_Manager_Factory &&) = delete;
   TAO_Codeset_Manager_Factory &operator= (TAO_Codeset_Manager_Factory &&) = delete;
   TAO_Codeset_Manager_Factory () = default;
-
   ~TAO_Codeset_Manager_Factory () override = default;
   TAO_Codeset_Manager *create () override;
   bool is_default () const override;
-
 };
 
 ACE_STATIC_SVC_DECLARE (TAO_Codeset_Manager_Factory)

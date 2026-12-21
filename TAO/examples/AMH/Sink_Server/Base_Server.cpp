@@ -1,7 +1,6 @@
 #include "ace/Sched_Params.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <memory>
 
 #include "AMH_Servant.h"

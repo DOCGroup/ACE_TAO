@@ -5,7 +5,6 @@
 #include <memory>
 #include <cstdio>
 #include <string>
-
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
 #include "orbsvcs/AV/AVStreams_i.h"

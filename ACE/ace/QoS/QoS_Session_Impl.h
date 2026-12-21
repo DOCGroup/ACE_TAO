@@ -37,7 +37,6 @@ public:
   ACE_RAPI_Session &operator= (ACE_RAPI_Session const &) = delete;
   ACE_RAPI_Session (ACE_RAPI_Session &&) = delete;
   ACE_RAPI_Session &operator= (ACE_RAPI_Session &&) = delete;
-
   /// Error handling for RSVP callback
   static int rsvp_error;
 
@@ -160,7 +159,6 @@ public:
   ACE_GQoS_Session &operator= (ACE_GQoS_Session const &) = delete;
   ACE_GQoS_Session (ACE_GQoS_Session &&) = delete;
   ACE_GQoS_Session &operator= (ACE_GQoS_Session &&) = delete;
-
   /// This is a session ID generator. It does a lot more than expected
   /// from an int!.
   static int GQoS_session_id;

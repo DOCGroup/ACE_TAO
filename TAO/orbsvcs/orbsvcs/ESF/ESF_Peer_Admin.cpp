@@ -2,7 +2,6 @@
 #define TAO_ESF_PEER_ADMIN_CPP
 
 #include "orbsvcs/ESF/ESF_Peer_Workers.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

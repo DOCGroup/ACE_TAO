@@ -5,7 +5,6 @@
 #if defined (ACE_HAS_ATM)
 
 #include "ace/Log_Category.h"
-
 #include <cstring>
 #include <memory>
 

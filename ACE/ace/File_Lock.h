@@ -32,7 +32,6 @@ public:
   ACE_File_Lock (ACE_File_Lock const &) = delete;
   ACE_File_Lock (ACE_File_Lock &&) = delete;
   ACE_File_Lock &operator= (ACE_File_Lock &&) = delete;
-
   /**
    * Set the @c handle_ of the File_Lock to @a handle.  Note that this
    * constructor assumes ownership of the @a handle and will close it

@@ -35,7 +35,6 @@ public:
   TAO_Notify_ID_Factory (TAO_Notify_ID_Factory &&) = delete;
   TAO_Notify_ID_Factory &operator= (TAO_Notify_ID_Factory const &) = delete;
   TAO_Notify_ID_Factory &operator= (TAO_Notify_ID_Factory &&) = delete;
-
   TAO_Notify_Object::ID id ();
 
   void set_last_used (const TAO_Notify_Object::ID id);

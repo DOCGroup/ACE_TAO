@@ -21,6 +21,5 @@ public:
   Test_Smart_Factory (Test_Smart_Factory &&) = delete;
   Test_Smart_Factory &operator= (Test_Smart_Factory const &) = delete;
   Test_Smart_Factory &operator= (Test_Smart_Factory &&) = delete;
-
   Test_ptr create_proxy (Test_ptr proxy) override;
 };

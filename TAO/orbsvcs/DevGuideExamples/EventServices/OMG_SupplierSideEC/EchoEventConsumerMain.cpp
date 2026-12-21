@@ -8,7 +8,6 @@
 #include "orbsvcs/CosNamingC.h"
 
 #include <iostream>
-
 #include "ace/OS_NS_unistd.h"
 
 constexpr int EVENT_LIMIT = 10;

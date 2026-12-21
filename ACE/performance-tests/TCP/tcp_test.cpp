@@ -25,7 +25,6 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <array>
 #include <cstring>
 #include <memory>
@@ -93,7 +92,6 @@ public:
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   explicit Client (ACE_INET_Addr const &remote_addr);
-
   ~Client () override;
 
   // Overrides ACE_Event_Handler methods.
@@ -304,7 +302,6 @@ public:
   Server (Server const &) = delete;
   Server &operator= (Server const &) = delete;
   explicit Server (ACE_INET_Addr const &addr);
-
   ~Server () override;
 
   // Overrides ACE_Event_Handler methods.

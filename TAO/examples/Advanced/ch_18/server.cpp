@@ -13,7 +13,6 @@
 #include <memory>
 #include <sstream>
 #include <string>
-
 #include "server.h"
 #include "icp.h"
 #include "orbsvcs/CosNamingC.h"

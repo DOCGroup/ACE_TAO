@@ -1,9 +1,6 @@
 #include <cstdio>
-
 #include "ftp.h"
-
 #include "ace/OS_NS_sys_socket.h"
-
 #include <memory>
 
 int

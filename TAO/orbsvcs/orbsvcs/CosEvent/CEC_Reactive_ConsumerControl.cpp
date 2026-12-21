@@ -24,7 +24,6 @@
 #include "tao/ORB_Core.h"
 #include "tao/debug.h"
 #include "ace/Reactor.h"
-
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)

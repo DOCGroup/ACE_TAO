@@ -51,9 +51,7 @@ namespace TAO_Notify
      *  simultaneously by the persistent store.
      */
     explicit Routing_Slip_Queue (size_t allowed = 1);
-
     ~Routing_Slip_Queue () = default;
-
     Routing_Slip_Queue (Routing_Slip_Queue const &) = delete;
     Routing_Slip_Queue &operator= (Routing_Slip_Queue const &) = delete;
     Routing_Slip_Queue (Routing_Slip_Queue &&) = delete;

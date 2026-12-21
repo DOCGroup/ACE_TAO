@@ -14,7 +14,6 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/SString.h"
-
 #include <memory>
 
 /**

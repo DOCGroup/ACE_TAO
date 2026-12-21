@@ -180,7 +180,6 @@ static void TestOctet()
   ACE_TEST_ASSERT (extension != "a" && extension > "a");
   ACE_TEST_ASSERT (extension < "aa" && high_byte > "z");
   ACE_TEST_ASSERT (OctetStr () == nullptr);
-
    ACE_TEST_ASSERT(!(o3 < o3));
    ACE_TEST_ASSERT(!(o3 > o3));
    ACE_TEST_ASSERT(o3 >= o3);

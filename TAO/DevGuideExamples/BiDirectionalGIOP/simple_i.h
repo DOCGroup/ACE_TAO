@@ -7,7 +7,6 @@ class  Simple_i : public virtual POA_Simple
 {
 public:
   Simple_i (CORBA::ORB_ptr orb, int callback_count);
-
   ~Simple_i () override = default;
   Simple_i (Simple_i const &) = delete;
   Simple_i (Simple_i &&) = delete;

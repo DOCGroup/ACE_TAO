@@ -62,7 +62,6 @@ class Dispatcher_Task : public ACE_Task<ACE_SYNCH>
 public:
   explicit Dispatcher_Task (ConfigInfo const &config_info,
                             ACE_Thread_Manager *thr_manager = nullptr);
-
   ~Dispatcher_Task () override = default;
   Dispatcher_Task (Dispatcher_Task const &) = delete;
   Dispatcher_Task (Dispatcher_Task &&) = delete;

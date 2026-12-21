@@ -1,6 +1,5 @@
 #include "test_config.h"
 #include "ace/CDR_Base.h"
-
 #include <cstring>
 #include <stdexcept>
 

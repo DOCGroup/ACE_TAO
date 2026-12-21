@@ -5,7 +5,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_fcntl.h"
-
 #include <memory>
 
 // Change to the RWHO directory to speed up and simplify later

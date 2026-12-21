@@ -6,7 +6,6 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "ace/OS_NS_stdio.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 struct Server_Options

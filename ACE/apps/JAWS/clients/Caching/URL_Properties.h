@@ -63,11 +63,8 @@ public:
   /// to support DBCS or UNICODE.
   ACE_URL_Property (ACE_UINT16 const *name,
                     ACE_UINT16 const *value);
-
   ACE_URL_Property (ACE_URL_Property const &) = default;
-
   ~ACE_URL_Property () = default;
-
   ACE_URL_Property &operator= (ACE_URL_Property const &) = default;
 
   /// Equals operator.
@@ -142,9 +139,7 @@ class ACE_Svc_Export ACE_URL_Offer
 public:
   /// Create an offer.
   explicit ACE_URL_Offer (size_t size = 1, char const *url = nullptr);
-
   ACE_URL_Offer (ACE_URL_Offer const &) = default;
-
   ~ACE_URL_Offer () = default;
 
   ACE_URL_Offer &operator= (ACE_URL_Offer const &) = default;

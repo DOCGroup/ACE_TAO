@@ -444,7 +444,6 @@ public:
    * Always resturns 0 since the stack is unbounded.
    */
   bool is_full () const;
-
   /// @}
   /// @name Auxiliary methods (not strictly part of the Stack ADT)
   /// @{
@@ -878,7 +877,6 @@ public:
    * Since the list is unbounded, the method simply returns false.
    */
   bool is_full () const;
-
   /// @}
   /// @name Classic queue operations
   /// @{
@@ -1442,7 +1440,6 @@ public:
    * Performs a constant time check to see if the set is full.
    */
   bool is_full () const;
-
   /// @}
   /// @name Classic unordered set operations
   /// @{
@@ -1649,7 +1646,6 @@ public:
    * capacity.
    */
   bool is_full () const;
-
   /// @}
   /// @name Classic unordered set operations
   /// @{

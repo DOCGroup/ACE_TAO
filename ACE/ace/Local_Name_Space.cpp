@@ -3,7 +3,6 @@
 #include "ace/RW_Process_Mutex.h"
 #include "ace/SString.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

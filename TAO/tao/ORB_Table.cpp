@@ -7,7 +7,6 @@
 #endif /* ! __ACE_INLINE__ */
 
 #include "ace/SString.h"
-
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

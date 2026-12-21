@@ -41,7 +41,6 @@ public:
   TAO_UTO (TimeBase::TimeT time,
            TimeBase::InaccuracyT inaccuracy,
            TimeBase::TdfT tdf);
-
   ~TAO_UTO () override = default;
 
   /// For the readonly attribute @c time.

@@ -14,7 +14,6 @@ class Simple
 {
 public:
   explicit Simple (int server_id, int pong_delay = 0);
-
   Simple (Simple const &) = delete;
   Simple &operator= (Simple const &) = delete;
   Simple (Simple &&) = delete;

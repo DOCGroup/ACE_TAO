@@ -8,7 +8,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Truncate.h"
-
 #include <memory>
 #include <iterator>
 

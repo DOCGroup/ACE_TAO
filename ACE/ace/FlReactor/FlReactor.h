@@ -47,7 +47,6 @@ public:
   ACE_FlReactor (ACE_FlReactor &&) = delete;
   ACE_FlReactor &operator = (ACE_FlReactor const &) = delete;
   ACE_FlReactor &operator = (ACE_FlReactor &&) = delete;
-
   /// @name Timer operations
   /// @{
   long schedule_timer (ACE_Event_Handler *event_handler,
@@ -66,7 +65,6 @@ public:
 protected:
   /// @name Timer and handle registration
   /// @{
-
   /// Register a single @a handler.
   int register_handler_i (ACE_HANDLE handle,
                           ACE_Event_Handler *handler,

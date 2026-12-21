@@ -17,7 +17,6 @@ namespace Test
     test_i (test_i &&) = delete;
     test_i &operator= (test_i const &) = delete;
     test_i &operator= (test_i &&) = delete;
-
     /// @name Skeleton methods
     /// @{
     void send_stuff (char const *str, CORBA::Boolean flag) override

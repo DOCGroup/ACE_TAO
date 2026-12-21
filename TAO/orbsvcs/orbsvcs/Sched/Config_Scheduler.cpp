@@ -231,7 +231,6 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
       : anomalies_ (anomalies)
     {
     }
-
     ~Anomaly_Set_Owner ()
     {
       ACE_Unbounded_Set_Iterator<RtecScheduler::Scheduling_Anomaly *>

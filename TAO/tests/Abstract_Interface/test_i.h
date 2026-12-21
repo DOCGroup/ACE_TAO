@@ -11,7 +11,6 @@ public:
   foo_i (foo_i &&) = delete;
   foo_i &operator= (foo_i const &) = delete;
   foo_i &operator= (foo_i &&) = delete;
-
   char * foo_op (char const *inarg) override;
 
   char * base_op (char const *inarg) override;

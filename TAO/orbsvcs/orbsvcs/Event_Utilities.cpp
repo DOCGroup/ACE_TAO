@@ -1,6 +1,5 @@
 #include "orbsvcs/Event_Utilities.h"
 #include "orbsvcs/Log_Macros.h"
-
 #include <cstdio>
 #include <cstring>
 

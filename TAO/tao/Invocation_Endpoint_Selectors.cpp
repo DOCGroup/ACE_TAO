@@ -7,7 +7,6 @@
 #include "tao/Profile_Transport_Resolver.h"
 #include "tao/ORB_Constants.h"
 #include "tao/SystemException.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

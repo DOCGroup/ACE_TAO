@@ -6,7 +6,6 @@
  */
 
 #include <cstring>
-
 #include "tao/ORB.h"
 #include "tao/Object.h"
 #include "tao/ObjectIdListC.h"

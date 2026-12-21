@@ -38,7 +38,6 @@ public:
   TAO_MonitorManager (TAO_MonitorManager&&) = delete;
   TAO_MonitorManager& operator= (TAO_MonitorManager const&) = delete;
   TAO_MonitorManager& operator= (TAO_MonitorManager&&) = delete;
-
   /// Get the dynamic instance of the TAO_MonitorManager and
   /// shut it down
   static void shutdown ();

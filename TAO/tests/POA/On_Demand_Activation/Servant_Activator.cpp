@@ -9,7 +9,6 @@
 
 #include "Servant_Activator.h"
 #include "test_i.h"
-
 #include <cstring>
 #include <memory>
 

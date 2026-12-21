@@ -11,7 +11,6 @@
 #include "ace/Service_Config.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

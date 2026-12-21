@@ -97,7 +97,6 @@ public:
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory const &) = delete;
   TAO_PropertySetFactory &operator= (TAO_PropertySetFactory &&) = delete;
   TAO_PropertySetFactory () = default;
-
   ~TAO_PropertySetFactory () override;
 
   /// Creates a property set without initial properties.
@@ -130,7 +129,6 @@ public:
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory const &) = delete;
   TAO_PropertySetDefFactory &operator= (TAO_PropertySetDefFactory &&) = delete;
   TAO_PropertySetDefFactory () = default;
-
   ~TAO_PropertySetDefFactory () override;
 
   /// Creates a property-set definition without initial properties.
@@ -163,7 +161,6 @@ public:
   friend class TAO_PropertiesIterator;
 
   TAO_PropertySet () = default;
-
   /// Initializes the property set with factory-specified values.
   TAO_PropertySet (CosPropertyService::PropertyTypes const &allowed_property_types,
                    CosPropertyService::Properties const &allowed_properties);
@@ -262,7 +259,6 @@ public:
 
   /// Constructs a definition set with initial property definitions.
   explicit TAO_PropertySetDef (CosPropertyService::PropertyDefs const &initial_property_defs);
-
   ~TAO_PropertySetDef () override = default;
 
   /// Returns the property types supported by this set. An empty sequence
@@ -314,7 +310,6 @@ public:
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator const &) = delete;
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator &&) = delete;
   explicit TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
-
   ~TAO_PropertyNamesIterator () override = default;
 
   /// Resets the iterator to the first property name, if one exists.
@@ -353,7 +348,6 @@ public:
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator const &) = delete;
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator &&) = delete;
   explicit TAO_PropertiesIterator (TAO_PropertySet &property_set);
-
   ~TAO_PropertiesIterator () override = default;
 
   /// Resets the iterator to the first property, if one exists.

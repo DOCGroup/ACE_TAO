@@ -45,7 +45,6 @@ public:
                              CORBA::ULong type_value);
 
   ~TAO_EC_Masked_Type_Filter () override = default;
-
   /// @name The TAO_EC_Filter methods
   /// @{
   ChildrenIterator begin () const override;

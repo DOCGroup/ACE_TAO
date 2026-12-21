@@ -14,7 +14,6 @@
 #include "goS.h"
 
 #include "Notify_Test_Client.h"
-
 #include <memory>
 
 // Data Section

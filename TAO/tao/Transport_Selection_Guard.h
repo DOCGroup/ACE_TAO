@@ -60,7 +60,6 @@ namespace TAO
                                                size_t tss_slot_id);
 
     explicit Transport_Selection_Guard (TAO_Transport *t);
-
     ~Transport_Selection_Guard ();
 
     // CSD server-request cloning copies the selected transport state.

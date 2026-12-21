@@ -7,7 +7,6 @@
 #include "ace/Task.h"
 #include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <atomic>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

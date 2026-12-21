@@ -34,7 +34,6 @@ public:
   TAO_DynValueBox_i (TAO_DynValueBox_i &&) = delete;
   TAO_DynValueBox_i &operator= (TAO_DynValueBox_i &&) = delete;
   explicit TAO_DynValueBox_i (CORBA::Boolean allow_truncation = true);
-
   ~TAO_DynValueBox_i () override = default;
 
   /// Use copy() or assign() instead of these.

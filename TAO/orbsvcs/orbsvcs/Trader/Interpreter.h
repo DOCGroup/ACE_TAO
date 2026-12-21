@@ -32,10 +32,8 @@ public:
   TAO_Interpreter& operator= (TAO_Interpreter const&) = delete;
   TAO_Interpreter (TAO_Interpreter&&) = delete;
   TAO_Interpreter& operator= (TAO_Interpreter&&) = delete;
-
 protected:
   TAO_Interpreter ();
-
   ~TAO_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree
@@ -76,7 +74,6 @@ class TAO_Lex_String_Input
 {
 public:
   TAO_Lex_String_Input () = delete;
-
   /// Reset the lex input.
   static void reset (char* input_string);
 

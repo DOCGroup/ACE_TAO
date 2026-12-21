@@ -9,7 +9,6 @@
 #include <orbsvcs/Event_Utilities.h>
 #include <orbsvcs/CosNamingC.h>
 #include "ace/OS_NS_string.h"
-
 #include <memory>
 
 constexpr RtecEventComm::EventSourceID MY_SOURCE_ID {ACE_ES_EVENT_SOURCE_ANY + 1};

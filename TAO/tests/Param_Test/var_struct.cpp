@@ -5,7 +5,6 @@
  */
 
 #include "helper.h"
-
 #include <cstring>
 #include "var_struct.h"
 

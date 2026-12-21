@@ -16,9 +16,7 @@ class Peer_Handler_i : public POA_AMI_PeerHandler
 public:
   /// The peer
   explicit Peer_Handler_i (Peer_i *peer);
-
   ~Peer_Handler_i () override = default;
-
   Peer_Handler_i (Peer_Handler_i const &) = delete;
   Peer_Handler_i &operator= (Peer_Handler_i const &) = delete;
   Peer_Handler_i (Peer_Handler_i &&) = delete;
@@ -41,9 +39,7 @@ class Peer_i : public POA_Peer
 {
 public:
   Peer_i ();
-
   ~Peer_i () override = default;
-
   Peer_i (Peer_i const &) = delete;
   Peer_i &operator= (Peer_i const &) = delete;
   Peer_i (Peer_i &&) = delete;

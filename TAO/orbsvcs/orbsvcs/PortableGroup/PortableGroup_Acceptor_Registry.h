@@ -18,7 +18,6 @@
 #include "orbsvcs/PortableGroup/portablegroup_export.h"
 
 #include "ace/Unbounded_Queue.h"
-
 #include "tao/Transport_Acceptor.h"
 #include "tao/Resource_Factory.h"
 
@@ -68,7 +67,6 @@ public:
     TAO_PortableGroup_Acceptor_Registry const &) = delete;
   TAO_PortableGroup_Acceptor_Registry &operator= (
     TAO_PortableGroup_Acceptor_Registry &&) = delete;
-
   /// Open an acceptor based on a tagged profile.
   void open (TAO_Profile const *profile, TAO_ORB_Core &orb_core);
 

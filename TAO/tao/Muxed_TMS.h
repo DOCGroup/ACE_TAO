@@ -49,7 +49,6 @@ public:
   TAO_Muxed_TMS (TAO_Muxed_TMS const &) = delete;
   TAO_Muxed_TMS &operator= (TAO_Muxed_TMS const &) = delete;
   explicit TAO_Muxed_TMS (TAO_Transport *transport);
-
   ~TAO_Muxed_TMS () override;
 
   /// Generate and return an unique request id for the current

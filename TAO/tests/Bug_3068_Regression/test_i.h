@@ -7,7 +7,6 @@
 #define TAO_BIDIRECTIONAL_TEST_I_H
 
 #include <memory>
-
 #include "testS.h"
 #include "ace/Task.h"
 #include "ace/Synch.h"

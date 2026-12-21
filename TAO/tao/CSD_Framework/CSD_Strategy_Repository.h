@@ -10,10 +10,8 @@
 
 #include "tao/CSD_Framework/CSD_FW_Export.h"
 #include "tao/CSD_Framework/CSD_FrameworkC.h"
-
 #include <memory>
 #include <string>
-
 #include "ace/Service_Object.h"
 #include "ace/Service_Config.h"
 #include "ace/Synch.h"

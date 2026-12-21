@@ -3,7 +3,6 @@
 #include "orbsvcs/Notify/Consumer.h"
 #include "tao/corba.h"
 #include "tao/debug.h"
-
 #include <memory>
 
 //#define DEBUG_LEVEL 10

@@ -3,7 +3,6 @@
 #include "ace/FILE_IO.h"
 
 #include "jaws3/Jaws_IO.h"
-
 #include <memory>
 
 #include "SS_State_WRITE.h"

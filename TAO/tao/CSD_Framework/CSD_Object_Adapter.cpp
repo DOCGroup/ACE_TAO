@@ -1,7 +1,6 @@
 #include "tao/CSD_Framework/CSD_Object_Adapter.h"
 #include "tao/CSD_Framework/CSD_Strategy_Proxy.h"
 #include "tao/CSD_Framework/CSD_POA.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

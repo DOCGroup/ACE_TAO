@@ -28,12 +28,10 @@ class TAO_Notify_ProxySupplier_T : public virtual TAO_Notify_Proxy_T <SERVANT_TY
 {
 public:
   TAO_Notify_ProxySupplier_T () = default;
-
   TAO_Notify_ProxySupplier_T (TAO_Notify_ProxySupplier_T const &) = delete;
   TAO_Notify_ProxySupplier_T (TAO_Notify_ProxySupplier_T &&) = delete;
   TAO_Notify_ProxySupplier_T &operator= (TAO_Notify_ProxySupplier_T const &) = delete;
   TAO_Notify_ProxySupplier_T &operator= (TAO_Notify_ProxySupplier_T &&) = delete;
-
   virtual ~TAO_Notify_ProxySupplier_T () = default;
 
   /// Notification of subscriptions set at the admin.

@@ -21,7 +21,6 @@ public:
 
   /// Construct a heap that manages at most maxsize objects.
   explicit JAWS_Cache_Heap (ACE_Allocator *alloc = nullptr, size_t maxsize = 8192);
-
   ~JAWS_Cache_Heap ();
   JAWS_Cache_Heap (JAWS_Cache_Heap const &) = delete;
   JAWS_Cache_Heap (JAWS_Cache_Heap &&) = delete;

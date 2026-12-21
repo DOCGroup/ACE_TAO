@@ -34,7 +34,6 @@ class Quoter_Client
 public:
   Quoter_Client () = default;
   ~Quoter_Client () = default;
-
   Quoter_Client (Quoter_Client const &) = delete;
   Quoter_Client &operator= (Quoter_Client const &) = delete;
   Quoter_Client (Quoter_Client &&) = delete;

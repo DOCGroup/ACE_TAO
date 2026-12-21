@@ -25,7 +25,6 @@ class Client_ORBInitializer :
 {
 public:
   explicit Client_ORBInitializer (Interceptor_Type interceptor_type);
-
   Client_ORBInitializer (Client_ORBInitializer const &) = delete;
   Client_ORBInitializer (Client_ORBInitializer &&) = delete;
   Client_ORBInitializer &operator= (Client_ORBInitializer const &) = delete;

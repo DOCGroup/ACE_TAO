@@ -7,7 +7,6 @@
 // suggesting this and providing the initial code.
 
 #include <atomic>
-
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"

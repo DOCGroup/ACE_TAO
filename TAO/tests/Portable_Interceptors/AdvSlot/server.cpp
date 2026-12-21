@@ -166,7 +166,6 @@ public:
     ServerRequestInterceptor_var const interceptor (new ReplicaController ());
     info->add_server_request_interceptor (interceptor.in ());
   }
-
   ORB_Initializer (ORB_Initializer const &) = delete;
   ORB_Initializer (ORB_Initializer &&) = delete;
   ORB_Initializer & operator = (ORB_Initializer const &) = delete;

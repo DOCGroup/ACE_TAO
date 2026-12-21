@@ -2,7 +2,6 @@
 // This version uses the Implementation Repository.
 
 #include <string>
-
 #include "Test_i.h"
 #include "Server_ORBInitializer.h"
 

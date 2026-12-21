@@ -50,7 +50,6 @@ namespace Kokyu
     Sched_Ready_Queue (Sched_Ready_Queue &&) = delete;
     Sched_Ready_Queue &operator= (Sched_Ready_Queue const &) = delete;
     Sched_Ready_Queue &operator= (Sched_Ready_Queue &&) = delete;
-
     /**
      * Given a guid, find an item in the priority queue.
      *

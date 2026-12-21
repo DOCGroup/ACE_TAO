@@ -64,12 +64,10 @@ public:
                          u_int id = 0,
                          char const *name = nullptr,
                          u_long size = METRICS_DEFAULT_TIMEPROBE_TABLE_SIZE);
-
   ACE_Metrics_Timeprobe (ACE_Metrics_Timeprobe const &) = delete;
   ACE_Metrics_Timeprobe &operator= (ACE_Metrics_Timeprobe const &) = delete;
   ACE_Metrics_Timeprobe (ACE_Metrics_Timeprobe &&) = delete;
   ACE_Metrics_Timeprobe &operator= (ACE_Metrics_Timeprobe &&) = delete;
-
   virtual ~ACE_Metrics_Timeprobe ();
 
   /// Returns true if a timeprobe event matches the passed id.

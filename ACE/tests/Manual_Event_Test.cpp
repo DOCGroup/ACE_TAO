@@ -16,7 +16,6 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
 #include <atomic>
-
 #include <memory>
 
 // Test results, 'success' is 0

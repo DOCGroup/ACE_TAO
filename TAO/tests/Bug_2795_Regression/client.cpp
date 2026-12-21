@@ -1,5 +1,4 @@
 #include <cstring>
-
 #include "tao/ORB.h"
 #include "tao/StringSeqC.h"
 

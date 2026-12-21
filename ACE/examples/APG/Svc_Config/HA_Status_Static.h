@@ -24,7 +24,6 @@ public:
   ClientHandler (ClientHandler &&) = delete;
   ClientHandler &operator= (ClientHandler const &) = delete;
   ClientHandler &operator= (ClientHandler &&) = delete;
-
   // ... Same as previous examples.
 };
 
@@ -36,7 +35,6 @@ public:
   HA_Status (HA_Status &&) = delete;
   HA_Status &operator= (HA_Status const &) = delete;
   HA_Status &operator= (HA_Status &&) = delete;
-
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;
   int info (ACE_TCHAR **str, size_t len) const override;

@@ -31,7 +31,6 @@ public:
 
   bool operator!= (DataElement const &element) const
   { return !(*this == element); }
-
   ~DataElement () { --count_; }
 
   int getData () const { return data_; }

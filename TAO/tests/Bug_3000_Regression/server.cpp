@@ -1,6 +1,5 @@
 #include <cstdio>
 #include <memory>
-
 #include "Service.h"
 
 #include "tao/Messaging/Messaging.h"

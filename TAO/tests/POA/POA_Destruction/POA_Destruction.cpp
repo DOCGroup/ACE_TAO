@@ -7,7 +7,6 @@
  *  @author  Irfan Pyarali
  */
 #include "testS.h"
-
 #include <memory>
 
 class test_i : public POA_test

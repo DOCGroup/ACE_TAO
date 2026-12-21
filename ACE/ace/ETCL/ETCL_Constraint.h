@@ -11,7 +11,6 @@
 
 #include <memory>
 #include <variant>
-
 #include "ace/SString.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -55,7 +54,6 @@ class ACE_ETCL_Export ETCL_Literal_Constraint
 {
 public:
   ETCL_Literal_Constraint () = default;
-
   /// @name Constructors for literal values
   /// @{
 
@@ -68,7 +66,6 @@ public:
   /// @}
 
   ETCL_Literal_Constraint (ETCL_Literal_Constraint const &lit);
-
   ~ETCL_Literal_Constraint () override;
 
   /// Visitor accept method.

@@ -2,7 +2,6 @@
 #define EXPLOIT_PUBLISHER_IMPL_H
 
 #include <atomic>
-
 #include "subscriberS.h"
 
 class Subscriber_impl : public POA_Subscriber

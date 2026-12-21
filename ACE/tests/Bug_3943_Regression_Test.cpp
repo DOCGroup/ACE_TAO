@@ -21,7 +21,6 @@
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
-
 #include <cstring>
 #include <memory>
 #include <new>

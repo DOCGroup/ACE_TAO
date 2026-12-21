@@ -1,5 +1,4 @@
 #include "jaws3/Jaws_IO.h"
-
 #include <memory>
 
 #include "SS_State_ERROR.h"

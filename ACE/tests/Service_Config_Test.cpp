@@ -21,7 +21,6 @@
 #include "ace/Reactor.h"
 #include "ace/Thread_Manager.h"
 #include "ace/ARGV.h"
-
 #include <memory>
 #include <iterator>
 

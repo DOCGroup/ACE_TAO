@@ -4,10 +4,8 @@
  */
 
 #include "Load_Balancer_i.h"
-
 #include <cstdlib>
 #include <memory>
-
 #include "ace/OS_NS_time.h"
 
 void

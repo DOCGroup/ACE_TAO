@@ -3,7 +3,6 @@
 #include <string>
 #include <utility>
 #include <vector>
-
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "tao/corba.h"

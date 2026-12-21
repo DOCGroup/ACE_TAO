@@ -27,7 +27,6 @@ public:
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor const &) = delete;
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor &&) = delete;
   explicit Echo_Server_Request_Interceptor (CORBA::Object_ptr forward_location);
-
   ~Echo_Server_Request_Interceptor () override = default;
 
   void forward_reference (CORBA::Object_ptr forward_location);

@@ -36,7 +36,6 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_Adapter_Impl
 public:
   TAO_TypeCodeFactory_Adapter_Impl () = default;
   ~TAO_TypeCodeFactory_Adapter_Impl () override = default;
-
   TAO_TypeCodeFactory_Adapter_Impl (TAO_TypeCodeFactory_Adapter_Impl const &) = delete;
   TAO_TypeCodeFactory_Adapter_Impl &operator= (TAO_TypeCodeFactory_Adapter_Impl const &) = delete;
   TAO_TypeCodeFactory_Adapter_Impl (TAO_TypeCodeFactory_Adapter_Impl &&) = delete;
@@ -184,7 +183,6 @@ public:
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();
-
 };
 
 static int

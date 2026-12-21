@@ -30,7 +30,6 @@ public:
   TAO_FTEC_ProxyPushConsumer(TAO_FTEC_ProxyPushConsumer&&) = delete;
   TAO_FTEC_ProxyPushConsumer& operator=(TAO_FTEC_ProxyPushConsumer const&) = delete;
   TAO_FTEC_ProxyPushConsumer& operator=(TAO_FTEC_ProxyPushConsumer&&) = delete;
-
   void activate (
      RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
 

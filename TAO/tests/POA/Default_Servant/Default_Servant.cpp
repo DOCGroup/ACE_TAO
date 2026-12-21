@@ -8,7 +8,6 @@
  */
 #include "testS.h"
 #include "tao/PortableServer/ServantManagerC.h"
-
 #include <memory>
 
 class test_i : public POA_test

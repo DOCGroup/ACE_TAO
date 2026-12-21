@@ -32,7 +32,6 @@ public:
   TAO_Notify_Default_Factory (TAO_Notify_Default_Factory &&) = delete;
   TAO_Notify_Default_Factory &operator= (TAO_Notify_Default_Factory const &) = delete;
   TAO_Notify_Default_Factory &operator= (TAO_Notify_Default_Factory &&) = delete;
-
   /// Create ProxySupplier Collection
   void create (TAO_Notify_ProxySupplier_Collection*& collection) override;
 

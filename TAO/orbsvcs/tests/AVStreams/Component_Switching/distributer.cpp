@@ -5,7 +5,6 @@
 #include "orbsvcs/AV/FlowSpec_Entry.h"
 
 #include "tao/Strategies/advanced_resource.h"
-
 #include <memory>
 
 using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;

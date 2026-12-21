@@ -19,7 +19,6 @@ public:
   Notify_Sequence_Push_Consumer (unsigned int low,
                                  unsigned int high,
                                  Notify_Test_Client& client);
-
   ~Notify_Sequence_Push_Consumer () override = default;
   Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer const&) = delete;
   Notify_Sequence_Push_Consumer (Notify_Sequence_Push_Consumer&&) = delete;

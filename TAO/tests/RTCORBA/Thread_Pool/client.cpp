@@ -5,7 +5,6 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "testC.h"
 #include "tests/RTCORBA/check_supported_priorities.cpp"
-
 #include <memory>
 
 struct Client_Options

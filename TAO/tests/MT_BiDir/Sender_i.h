@@ -31,7 +31,6 @@ public:
   Sender_i (Sender_i &&) = delete;
   Sender_i & operator= (Sender_i const &) = delete;
   Sender_i & operator= (Sender_i &&) = delete;
-
 private:
   /// Synchronizing acces to this class
   TAO_SYNCH_MUTEX mutex_;

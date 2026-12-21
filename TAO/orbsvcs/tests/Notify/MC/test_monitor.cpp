@@ -4,7 +4,6 @@
 #include <cstdio>
 #include <cstring>
 #include <memory>
-
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMCC.h"
 #include "orbsvcs/Notify/MonitorControlExt/NotifyMonitoringExtC.h"
 

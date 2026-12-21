@@ -23,7 +23,6 @@
 #include "ace/Signal.h"
 #include "ace/Svc_Handler.h"
 #include "ace/Thread_Manager.h"
-
 #include <memory>
 #include "ace/os_include/os_netdb.h"
 #include "Logging_Handler.h"

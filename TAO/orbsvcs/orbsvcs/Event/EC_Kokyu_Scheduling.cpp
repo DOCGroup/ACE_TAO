@@ -3,7 +3,6 @@
 #include "orbsvcs/Event/EC_ProxyConsumer.h"
 #include "orbsvcs/Event/EC_ProxySupplier.h"
 #include "orbsvcs/Event/EC_Supplier_Filter.h"
-
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)

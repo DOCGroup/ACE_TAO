@@ -1,7 +1,6 @@
 #include <cstdio>
 #include <cstring>
 #include <memory>
-
 #include "HTBP_ID_Requestor.h"
 #include "HTBP_Environment.h"
 

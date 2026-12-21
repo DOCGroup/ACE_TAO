@@ -7,7 +7,6 @@
 #include "orbsvcs/NotifyExtC.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <memory>
 
 TAO_Notify_ThreadPool_Supplier_Client::TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ORB_Objects& orb_objects)

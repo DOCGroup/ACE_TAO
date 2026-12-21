@@ -229,7 +229,6 @@ static void VbTest()
   move_packet_assigned = std::move (empty_packet);
   ACE_TEST_ASSERT (move_packet_assigned.get_vb_count () == 0);
   ACE_TEST_ASSERT (empty_packet.get_vb_count () == 0);
-
   ACE_TEST_ASSERT(copied_pdu.delete_vb (0) == 1);
   ACE_TEST_ASSERT(copied_pdu.get_vb_count() == 1);
   ACE_TEST_ASSERT(copied_pdu.get_vb (copied_vb, 0) == 1);

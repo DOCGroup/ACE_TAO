@@ -44,7 +44,6 @@ public:
   TAO_Notify_AdminProperties (TAO_Notify_AdminProperties &&) = delete;
   TAO_Notify_AdminProperties &operator= (TAO_Notify_AdminProperties const &) = delete;
   TAO_Notify_AdminProperties &operator= (TAO_Notify_AdminProperties &&) = delete;
-
   /// Init
   int init (CosNotification::PropertySeq const& prop_seq);
 

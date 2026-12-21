@@ -62,7 +62,6 @@ public:
    * in enumerated type above.
    */
   explicit TAO_Trader (Trader_Components components = LOOKUP);
-
   ~TAO_Trader () override;
 
   /// Accessor for the structure with all the service offers.
@@ -97,7 +96,6 @@ public:
   TAO_Trader_Components& operator= (TAO_Trader_Components const&) = delete;
   TAO_Trader_Components (TAO_Trader_Components&&) = delete;
   TAO_Trader_Components& operator= (TAO_Trader_Components&&) = delete;
-
   explicit TAO_Trader_Components (TAO_Trading_Components_i const& comps);
 
   /// @name CosTrading::TraderComponents operations

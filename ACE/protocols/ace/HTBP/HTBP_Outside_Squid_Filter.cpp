@@ -1,7 +1,6 @@
 #include <cstring>
 #include <cstdlib>
 #include <string>
-
 #include "ace/Log_Msg.h"
 
 #include "HTBP_Session.h"

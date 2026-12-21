@@ -7,7 +7,6 @@
 #include <memory>
 #include <string>
 #include <utility>
-
 #include "ace/OS_NS_time.h"
 #include "ace/Log_Msg.h"
 #include "ace/Reactor.h"

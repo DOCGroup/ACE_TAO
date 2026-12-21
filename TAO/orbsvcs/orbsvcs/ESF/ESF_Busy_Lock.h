@@ -37,7 +37,6 @@ class TAO_ESF_Busy_Lock_Adapter
 {
 public:
   explicit TAO_ESF_Busy_Lock_Adapter (Adaptee *adaptee);
-
   TAO_ESF_Busy_Lock_Adapter (TAO_ESF_Busy_Lock_Adapter const &) = delete;
   TAO_ESF_Busy_Lock_Adapter (TAO_ESF_Busy_Lock_Adapter &&) = delete;
   TAO_ESF_Busy_Lock_Adapter &operator= (TAO_ESF_Busy_Lock_Adapter const &) = delete;

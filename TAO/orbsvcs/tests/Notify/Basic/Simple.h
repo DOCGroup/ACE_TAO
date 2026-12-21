@@ -38,7 +38,6 @@ class Event_AnyPushSupplier : public TAO_Notify_Tests_PushSupplier
 {
 public:
   explicit Event_AnyPushSupplier (Simple_Test *test_client);
-
   ~Event_AnyPushSupplier () override;
 
 protected:

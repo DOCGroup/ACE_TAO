@@ -43,7 +43,6 @@ public:
   TAO_EC_RTCORBA_Dispatching (TAO_EC_RTCORBA_Dispatching &&) = delete;
   TAO_EC_RTCORBA_Dispatching &operator= (TAO_EC_RTCORBA_Dispatching const &) = delete;
   TAO_EC_RTCORBA_Dispatching &operator= (TAO_EC_RTCORBA_Dispatching &&) = delete;
-
   /// @name The EC_Dispatching methods
   /// @{
   void activate () override;

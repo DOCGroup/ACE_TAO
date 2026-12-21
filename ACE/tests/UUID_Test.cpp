@@ -133,7 +133,6 @@ Tester::test ()
   ACE_TEST_ASSERT (*assigned_extended.to_string () != *uuid_with_tp_id->to_string ());
   assigned_extended = *uuid_with_tp_id;
   ACE_TEST_ASSERT (*assigned_extended.to_string () == *uuid_with_tp_id->to_string ());
-
   if (new_uuid == *uuid_with_tp_id)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

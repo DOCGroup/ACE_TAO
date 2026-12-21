@@ -3,7 +3,6 @@
 #include "testS.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <memory>
 
 ACE_TCHAR const * filename = ACE_TEXT("test.ior");

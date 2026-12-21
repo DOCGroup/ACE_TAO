@@ -99,7 +99,6 @@ protected:
 
   /// @name Demultiplexing hooks.
   /// @{
-
   /// Callback method invoked by the @c ACE_Reactor when client events
   /// arrive.
   virtual int handle_input (ACE_HANDLE);

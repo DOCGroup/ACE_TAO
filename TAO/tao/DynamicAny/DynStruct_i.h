@@ -14,7 +14,6 @@
 
 #include "tao/DynamicAny/DynCommon.h"
 #include "tao/LocalObject.h"
-
 #include "ace/Array_Base.h"
 
 #if defined (_MSC_VER)
@@ -40,7 +39,6 @@ public:
   TAO_DynStruct_i (TAO_DynStruct_i &&) = delete;
   TAO_DynStruct_i &operator= (TAO_DynStruct_i &&) = delete;
   explicit TAO_DynStruct_i (CORBA::Boolean allow_truncation = true);
-
   ~TAO_DynStruct_i () override = default;
 
   /// Use copy() or assign() instead of these.

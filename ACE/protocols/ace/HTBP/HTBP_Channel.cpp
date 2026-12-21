@@ -3,7 +3,6 @@
  *  @author Phil Mesnier, Priyanka Gontla
  */
 #include <cstring>
-
 #include "HTBP_Channel.h"
 
 #if !defined (__ACE_INLINE__)

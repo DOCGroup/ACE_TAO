@@ -17,7 +17,6 @@
 #include "ace/Connector.h"
 #include "ace/Trace.h"
 #include "ace/Thread_Semaphore.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)

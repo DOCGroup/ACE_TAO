@@ -8,7 +8,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Malloc_Base.h"
-
 #include <cerrno>
 #include <limits>
 #include <memory>

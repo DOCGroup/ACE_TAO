@@ -54,7 +54,6 @@ public:
     , iteration_count_ (iteration_count)
   {
   }
-
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;

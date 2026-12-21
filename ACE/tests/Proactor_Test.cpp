@@ -10,7 +10,6 @@
 
 #include "test_config.h"
 #include <iterator>
-
 #include <cstring>
 #include <memory>
 

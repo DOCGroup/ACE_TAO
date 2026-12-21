@@ -44,7 +44,6 @@
 #include "asnmp/asn1.h"
 #include "asnmp/snmp.h"
 #include "ace/Global_Macros.h"
-
 #include <cstring>
 
 /*

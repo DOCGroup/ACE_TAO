@@ -3,12 +3,10 @@
 #include "Task_Stats.h"
 
 #include "tao/ORB_Core.h"
-
 #include <atomic>
 #include <cerrno>
 #include <new>
 #include <utility>
-
 #include "tao/RTScheduling/Current.h"
 
 #include "ace/High_Res_Timer.h"

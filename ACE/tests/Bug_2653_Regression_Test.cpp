@@ -17,7 +17,6 @@
 #include "ace/ACE.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 #include <cstring>

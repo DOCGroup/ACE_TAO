@@ -18,7 +18,6 @@
 #include "ACEXML/common/XML_Util.h"
 #include "tao/IORManipulation/IORManip_Loader.h"
 #include "tao/ORB_Core.h"
-
 #include <cstdio>
 #include <cstdlib>
 #include <memory>

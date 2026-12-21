@@ -11,7 +11,6 @@
 #include "orbsvcs/Notify/Name_Value_Pair.h"
 
 #include "ace/SString.h"
-
 #include <vector>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

@@ -34,7 +34,6 @@
 
 #include "ace/Thread_Mutex.h"
 #include "ace/Token.h"
-
 #include <deque>
 
 #include "orbsvcs/CosConcurrencyControlS.h"
@@ -71,9 +70,7 @@ public:
   /// Constructor used if create_related is used to create the lock
   /// set.
   explicit CC_LockSet (CosConcurrencyControl::LockSet_ptr related);
-
   ~CC_LockSet () override = default;
-
   CC_LockSet (CC_LockSet const &) = delete;
   CC_LockSet &operator = (CC_LockSet const &) = delete;
   CC_LockSet (CC_LockSet &&) = delete;

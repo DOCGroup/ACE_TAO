@@ -56,7 +56,6 @@ public:    // User declarations
   TChatClientWindow (TChatClientWindow&&) = delete;
   TChatClientWindow& operator= (TChatClientWindow const&) = delete;
   TChatClientWindow& operator= (TChatClientWindow&&) = delete;
-
   explicit __fastcall TChatClientWindow (TComponent *Owner);
 
 protected: // Message handlers

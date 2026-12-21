@@ -44,7 +44,6 @@ public:
   TAO_EventLogNotification & operator= (TAO_EventLogNotification const &) = delete;
   TAO_EventLogNotification & operator= (TAO_EventLogNotification &&) = delete;
   explicit TAO_EventLogNotification (CosEventChannelAdmin::EventChannel_ptr event_channel);
-
   ~TAO_EventLogNotification () override;
 
   void disconnect_push_supplier () override;

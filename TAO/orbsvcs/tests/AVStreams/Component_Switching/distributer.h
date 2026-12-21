@@ -88,7 +88,6 @@ public:
   Distributer_Sender_Callback &operator= (Distributer_Sender_Callback const &) = delete;
   Distributer_Sender_Callback (Distributer_Sender_Callback &&) = delete;
   Distributer_Sender_Callback &operator= (Distributer_Sender_Callback &&) = delete;
-
   /// Handle sender-initiated stream shutdown.
   int handle_destroy () override;
 
@@ -115,7 +114,6 @@ public:
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint const &) = delete;
   Distributer_Receiver_StreamEndPoint (Distributer_Receiver_StreamEndPoint &&) = delete;
   Distributer_Receiver_StreamEndPoint &operator= (Distributer_Receiver_StreamEndPoint &&) = delete;
-
   /// Return the receiver callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
@@ -145,7 +143,6 @@ public:
   Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint const &) = delete;
   Distributer_Sender_StreamEndPoint (Distributer_Sender_StreamEndPoint &&) = delete;
   Distributer_Sender_StreamEndPoint &operator= (Distributer_Sender_StreamEndPoint &&) = delete;
-
   /// Return the sender callback for AVStreams upcalls.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;

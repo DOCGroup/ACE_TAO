@@ -1,7 +1,6 @@
 #include "orbsvcs/AV/sfp.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_sys_socket.h"
-
 #include <cstring>
 #include <memory>
 

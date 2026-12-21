@@ -24,9 +24,7 @@ class RTEvent_Logging_Service
 
 public:
   RTEvent_Logging_Service () = default;
-
   ~RTEvent_Logging_Service () override = default;
-
   RTEvent_Logging_Service (RTEvent_Logging_Service const &) = delete;
   RTEvent_Logging_Service (RTEvent_Logging_Service &&) = delete;
   RTEvent_Logging_Service &operator= (RTEvent_Logging_Service const &) = delete;
@@ -58,7 +56,6 @@ protected:
 private:
   /// @name Data members
   /// @{
-
   /// The ORB used by this service.
   CORBA::ORB_var orb_ {};
 

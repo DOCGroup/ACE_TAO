@@ -6,7 +6,6 @@
 #include "tao/Policy_Set.h"
 #include "ace/Get_Opt.h"
 #include "tao/PortableServer/Root_POA.h"
-
 #include <cstdio>
 #include <memory>
 

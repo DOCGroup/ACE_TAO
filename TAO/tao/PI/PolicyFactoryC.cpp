@@ -27,7 +27,6 @@
 
 #include "tao/PI/PolicyFactoryC.h"
 #include "tao/CDR.h"
-
 #include <cstring>
 
 // TAO_IDL - Generated from

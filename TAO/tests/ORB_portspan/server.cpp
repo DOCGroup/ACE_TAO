@@ -1,5 +1,4 @@
 #include "simpleI.h"
-
 #include <memory>
 
 int

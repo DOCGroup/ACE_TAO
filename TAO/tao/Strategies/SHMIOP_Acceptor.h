@@ -23,7 +23,6 @@
 #include "ace/Acceptor.h"
 #include "ace/MEM_Acceptor.h"
 #include "tao/GIOP_Message_Version.h"
-
 #include <memory>
 #include <string>
 

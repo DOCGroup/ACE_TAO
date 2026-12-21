@@ -4,7 +4,6 @@
 
 #include "Messenger_i.h"
 #include "StructuredEventSupplier_i.h"
-
 #include <iostream>
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)

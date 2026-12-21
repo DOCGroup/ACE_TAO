@@ -5,7 +5,6 @@
 #include "ace/OS_NS_stdio.h"
 #include "orbsvcs/FaultTolerance/FT_Service_Activate.h"
 #include "tao/ORBInitializer_Registry.h"
-
 #include <cstdio>
 #include <memory>
 

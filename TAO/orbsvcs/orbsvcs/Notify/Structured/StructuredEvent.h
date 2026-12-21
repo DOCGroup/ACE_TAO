@@ -30,7 +30,6 @@ class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent_No_Copy : public TAO_Not
 {
 public:
   explicit TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const &notification);
-
   ~TAO_Notify_StructuredEvent_No_Copy () override = default;
   TAO_Notify_StructuredEvent_No_Copy (TAO_Notify_StructuredEvent_No_Copy const &) = delete;
   TAO_Notify_StructuredEvent_No_Copy (TAO_Notify_StructuredEvent_No_Copy &&) = delete;
@@ -88,9 +87,7 @@ class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent : public TAO_Notify_Stru
 {
 public:
   explicit TAO_Notify_StructuredEvent (CosNotification::StructuredEvent const &notification);
-
   ~TAO_Notify_StructuredEvent () override = default;
-
   TAO_Notify_StructuredEvent (TAO_Notify_StructuredEvent const &) = delete;
   TAO_Notify_StructuredEvent (TAO_Notify_StructuredEvent &&) = delete;
   TAO_Notify_StructuredEvent &operator= (TAO_Notify_StructuredEvent const &) = delete;

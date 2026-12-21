@@ -56,12 +56,10 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Activation_Manager : public TAO_No
 
 public:
   TAO_Notify_Tests_Activation_Manager ();
-
   TAO_Notify_Tests_Activation_Manager (TAO_Notify_Tests_Activation_Manager const &) = delete;
   TAO_Notify_Tests_Activation_Manager &operator=(TAO_Notify_Tests_Activation_Manager const &) = delete;
   TAO_Notify_Tests_Activation_Manager (TAO_Notify_Tests_Activation_Manager &&) = delete;
   TAO_Notify_Tests_Activation_Manager &operator=(TAO_Notify_Tests_Activation_Manager &&) = delete;
-
   virtual ~TAO_Notify_Tests_Activation_Manager ();
 
   void start () override;

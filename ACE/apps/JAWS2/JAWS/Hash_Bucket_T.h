@@ -27,7 +27,6 @@ public:
   JAWS_Hash_Bucket_Item &operator= (JAWS_Hash_Bucket_Item &&) = delete;
 
   ~JAWS_Hash_Bucket_Item () = default;
-
   /// Key used to look up an entry.
   EXT_ID ext_id_;
 

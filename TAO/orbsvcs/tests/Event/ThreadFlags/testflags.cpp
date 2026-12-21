@@ -49,7 +49,6 @@ struct ThreadFlagsTest
       expected_values_ (ev)
   {
   }
-
   ThreadFlagsTest (ThreadFlagsTest const &) = delete;
   ThreadFlagsTest &operator= (ThreadFlagsTest const &) = delete;
   ThreadFlagsTest (ThreadFlagsTest &&) = delete;

@@ -38,7 +38,6 @@ public:
   Iterator_Factory_i (Iterator_Factory_i&&) = delete;
   Iterator_Factory_i& operator= (Iterator_Factory_i const&) = delete;
   Iterator_Factory_i& operator= (Iterator_Factory_i&&) = delete;
-
   /**
    * This factory method returns a @c Content_Iterator that can be used
    * to read the @a contents associated with @a pathname one ``chunk''

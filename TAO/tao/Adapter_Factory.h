@@ -31,7 +31,6 @@ public:
   TAO_Adapter_Factory (TAO_Adapter_Factory &&) = delete;
   TAO_Adapter_Factory &operator= (TAO_Adapter_Factory &&) = delete;
   TAO_Adapter_Factory () = default;
-
   ~TAO_Adapter_Factory () override;
 
   /// Create a new adapter

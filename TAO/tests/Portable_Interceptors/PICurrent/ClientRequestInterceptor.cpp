@@ -1,7 +1,6 @@
 #include "ClientRequestInterceptor.h"
 #include "tao/CORBA_String.h"
 #include "ace/Log_Msg.h"
-
 #include <cstring>
 
 ClientRequestInterceptor::ClientRequestInterceptor (

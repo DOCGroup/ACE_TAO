@@ -469,7 +469,6 @@ namespace CORBA
 
   private:
     /// Copying and assignment are disabled.
-
   protected:
     /// The kind of TypeCode, resolved after construction for recursive types.
     TCKind kind_;

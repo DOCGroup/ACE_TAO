@@ -1,7 +1,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
 #include "Controller.h"
-
 #include <memory>
 
 struct Client_Options

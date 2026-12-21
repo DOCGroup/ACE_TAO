@@ -65,7 +65,6 @@ public:
   int respond(Pdu& pdu, UdpTarget& tgt);
 
   sagent (sagent const &) = delete;
-
 protected:
   explicit sagent (unsigned short port = DEF_AGENT_PORT);
   ~sagent() override;

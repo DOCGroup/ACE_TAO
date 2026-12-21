@@ -42,7 +42,6 @@ public:
   TAO_EC_Reactive_Dispatching (TAO_EC_Reactive_Dispatching &&) = delete;
   TAO_EC_Reactive_Dispatching &operator= (TAO_EC_Reactive_Dispatching const &) = delete;
   TAO_EC_Reactive_Dispatching &operator= (TAO_EC_Reactive_Dispatching &&) = delete;
-
   /// @name The EC_Dispatching methods
   /// @{
   void activate () override;

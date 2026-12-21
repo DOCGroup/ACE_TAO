@@ -12,14 +12,12 @@ class Messenger_i : public virtual POA_Messenger
 {
 public:
   explicit Messenger_i (CORBA::ORB_var orb);
-
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
   ~Messenger_i () override = default;
-
   CORBA::Boolean send_message (char const *user_name,
                                char const *subject,
                                char *&message) override;

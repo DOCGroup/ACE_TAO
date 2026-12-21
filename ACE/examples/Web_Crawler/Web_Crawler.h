@@ -7,7 +7,6 @@
 #define _WEB_CRAWLER_H
 
 #include <memory>
-
 #include "URL_Addr.h"
 #include "HTTP_URL.h"
 

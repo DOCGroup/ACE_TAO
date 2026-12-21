@@ -121,7 +121,6 @@ test_caching_utility_ownership ()
     MAP_CACHING_UTILITY utility (owned_strategy, true);
   }
   ACE_TEST_ASSERT (cleanup_strategy_destruction_count == initial_destruction_count + 1);
-
 }
 
 static void

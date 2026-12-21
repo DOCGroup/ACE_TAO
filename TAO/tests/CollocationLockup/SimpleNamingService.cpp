@@ -59,7 +59,6 @@ class SimpleNamingService_i : public virtual POA_SimpleNamingService
 {
 public:
   SimpleNamingService_i () = default;
-
   SimpleNamingService_i (SimpleNamingService_i const &) = delete;
   SimpleNamingService_i (SimpleNamingService_i &&) = delete;
   SimpleNamingService_i &operator= (SimpleNamingService_i const &) = delete;

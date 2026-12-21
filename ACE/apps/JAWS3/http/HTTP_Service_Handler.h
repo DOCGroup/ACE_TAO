@@ -44,7 +44,6 @@ public:
   JAWS_HTTP_Acceptor (JAWS_HTTP_Acceptor &&) = delete;
   JAWS_HTTP_Acceptor &operator= (JAWS_HTTP_Acceptor const &) = delete;
   JAWS_HTTP_Acceptor &operator= (JAWS_HTTP_Acceptor &&) = delete;
-
   int init (int argc, ACE_TCHAR *argv[]) override;
 };
 

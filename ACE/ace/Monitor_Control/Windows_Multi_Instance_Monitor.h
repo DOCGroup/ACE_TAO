@@ -38,7 +38,6 @@ namespace ACE
       Windows_Multi_Instance_Monitor (Windows_Multi_Instance_Monitor &&) = delete;
       Windows_Multi_Instance_Monitor &operator= (Windows_Multi_Instance_Monitor const &) = delete;
       Windows_Multi_Instance_Monitor &operator= (Windows_Multi_Instance_Monitor &&) = delete;
-
     protected:
       explicit Windows_Multi_Instance_Monitor (ACE_TCHAR const *wildcard_path);
       virtual ~Windows_Multi_Instance_Monitor ();

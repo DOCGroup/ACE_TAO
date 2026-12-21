@@ -4,7 +4,6 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/Utils/PolicyList_Destroyer.h"
 #include "orbsvcs/CosNamingC.h"
-
 #include <cstdlib>
 #include <ctime>
 #include <memory>

@@ -7,7 +7,6 @@
 #include "tao/PortableServer/Root_POA.h"
 
 #include "ace/Log_Msg.h"
-
 #include <atomic>
 
 using namespace CORBA;

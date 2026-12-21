@@ -1,5 +1,4 @@
 #include "Stock_Factory_i.h"
-
 #include <cstring>
 
 Quoter_Stock_Factory_i::Quoter_Stock_Factory_i ()

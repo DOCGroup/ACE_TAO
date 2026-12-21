@@ -32,7 +32,6 @@ public:
   explicit Counting_Protocol_Factory (bool &destroyed) : destroyed_ (destroyed)
   {
   }
-
   ~Counting_Protocol_Factory () override
   {
     this->destroyed_ = true;

@@ -6,7 +6,6 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 struct Server_Options

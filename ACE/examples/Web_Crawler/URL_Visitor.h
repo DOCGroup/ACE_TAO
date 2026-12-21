@@ -8,7 +8,6 @@
 #include /**/ "ace/pre.h"
 
 #include <memory>
-
 #include "ace/Strategies_T.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -119,7 +118,6 @@ class URL_Visitation_Strategy_Factory
 {
 public:
   explicit URL_Visitation_Strategy_Factory (URL *);
-
   virtual ~URL_Visitation_Strategy_Factory ();
 
   /// @name Factory methods
@@ -174,7 +172,6 @@ public:
 
   /// Close down the resources.
   int destroy () override;
-
   /// @}
 };
 

@@ -5,7 +5,6 @@
 #endif /* __ACE_INLINE__ */
 
 #include "ace/Log_Category.h"
-
 #include <cstring>
 
 #if defined (ACE_HAS_GETRUSAGE) && !defined (ACE_WIN32)

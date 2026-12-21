@@ -86,7 +86,6 @@ namespace TAO
     ObjectKey_Table &operator= (ObjectKey_Table &&) = delete;
     /// Default Constructor and destructor..
     ObjectKey_Table () = default;
-
     ~ObjectKey_Table ();
 
     /// Iterates and unbinds the contents of the table.

@@ -3,7 +3,6 @@
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/Read_Buffer.h"
-
 #include <memory>
 
 using MT_IOR_File = std::unique_ptr<FILE, int (*) (FILE *)>;

@@ -22,7 +22,6 @@
 #include "orbsvcs/Notify/Timer.h"
 #include "ace/Event_Handler.h"
 #include "ace/Unbounded_Queue.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

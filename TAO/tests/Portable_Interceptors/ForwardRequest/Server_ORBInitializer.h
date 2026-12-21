@@ -39,7 +39,6 @@ class Server_ORBInitializer :
 {
 public:
   Server_ORBInitializer () = default;
-
   Server_ORBInitializer (Server_ORBInitializer const &) = delete;
   Server_ORBInitializer (Server_ORBInitializer &&) = delete;
   Server_ORBInitializer & operator = (Server_ORBInitializer const &) = delete;

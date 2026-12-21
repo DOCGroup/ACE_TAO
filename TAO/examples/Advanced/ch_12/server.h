@@ -30,7 +30,6 @@ class Thermometer_impl : public virtual POA_CCS::Thermometer
 public:
   Thermometer_impl (Thermometer_impl const&) = delete;
   Thermometer_impl& operator= (Thermometer_impl const&) = delete;
-
   // CORBA attributes
   CCS::ModelType model () override;
   CCS::AssetType asset_num () override;
@@ -63,7 +62,6 @@ class Thermostat_impl : public virtual POA_CCS::Thermostat,
 public:
   Thermostat_impl (Thermostat_impl const&) = delete;
   Thermostat_impl& operator= (Thermostat_impl const&) = delete;
-
   // CORBA operations
   CCS::TempType get_nominal () override;
   CCS::TempType set_nominal (CCS::TempType new_temp) override;
@@ -84,7 +82,6 @@ class Controller_impl : public virtual POA_CCS::Controller
 public:
   Controller_impl (Controller_impl const&) = delete;
   Controller_impl& operator= (Controller_impl const&) = delete;
-
   // CORBA operations
   CCS::Controller::ThermometerSeq* list () override;
   void
@@ -154,7 +151,6 @@ class DeviceLocator_impl :
 public:
   DeviceLocator_impl (DeviceLocator_impl const&) = delete;
   DeviceLocator_impl& operator= (DeviceLocator_impl const&) = delete;
-
   explicit DeviceLocator_impl (Controller_impl *ctrl);
   DeviceLocator_impl (DeviceLocator_impl&&) = delete;
   DeviceLocator_impl& operator= (DeviceLocator_impl&&) = delete;

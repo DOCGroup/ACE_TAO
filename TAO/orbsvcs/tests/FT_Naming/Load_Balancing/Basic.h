@@ -2,7 +2,6 @@
 #define BASIC_H
 
 #include <string>
-
 #include "TestS.h"
 #include "orbsvcs/FT_NamingManagerC.h"
 #include "orbsvcs/PortableGroupC.h"

@@ -132,7 +132,6 @@ private:
   __attribute__ ((noinline))
 #endif
   static void delete_element (T *element);
-
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

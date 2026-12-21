@@ -53,7 +53,6 @@ public:
   ACE_Service_Manager &operator= (ACE_Service_Manager const &) = delete;
   ACE_Service_Manager (ACE_Service_Manager &&) = delete;
   ACE_Service_Manager &operator= (ACE_Service_Manager &&) = delete;
-
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 

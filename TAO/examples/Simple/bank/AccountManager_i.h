@@ -38,14 +38,12 @@ class AccountManager_i : public POA_Bank::AccountManager
 {
 public:
   AccountManager_i () = default;
-
   ~AccountManager_i () override = default;
 
   AccountManager_i (AccountManager_i const &) = delete;
   AccountManager_i &operator= (AccountManager_i const &) = delete;
   AccountManager_i (AccountManager_i &&) = delete;
   AccountManager_i &operator= (AccountManager_i &&) = delete;
-
   /// Return the Account interface with the given name from the server.
   /// Put the initial balance specified in the new account.
   Bank::Account_ptr open (char const *name,

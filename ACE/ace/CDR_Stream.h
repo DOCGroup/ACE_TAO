@@ -768,7 +768,6 @@ public:
   };
   /// Transfer the contents from @a rhs to a new CDR
   explicit ACE_InputCDR (Transfer_Contents rhs);
-
   virtual ~ACE_InputCDR ();
 
   /// Disambiguate overloading when extracting octets, chars,

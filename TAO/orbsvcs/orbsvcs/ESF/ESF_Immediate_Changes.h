@@ -32,7 +32,6 @@ public:
   TAO_ESF_Immediate_Changes (TAO_ESF_Immediate_Changes &&) = delete;
   TAO_ESF_Immediate_Changes &operator= (TAO_ESF_Immediate_Changes const &) = delete;
   TAO_ESF_Immediate_Changes &operator= (TAO_ESF_Immediate_Changes &&) = delete;
-
   /// @name The TAO_ESF_Proxy methods
   /// @{
   void for_each (TAO_ESF_Worker<PROXY> *worker) override;

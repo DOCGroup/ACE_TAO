@@ -2,7 +2,6 @@
 
 #include <cstdlib>
 #include <memory>
-
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdlib.h"

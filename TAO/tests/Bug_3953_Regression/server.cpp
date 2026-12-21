@@ -3,7 +3,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "tao/Messaging/Messaging.h"
-
 #include <cstring>
 #include <memory>
 #include <string>

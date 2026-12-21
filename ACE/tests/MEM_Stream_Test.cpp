@@ -490,7 +490,6 @@ run_main (int argc, ACE_TCHAR *argv[])
       ACE_MEM_Stream stream;
       ACE_TEST_ASSERT (unopened.accept (stream, &address) == -1);
       ACE_TEST_ASSERT (address.get_port_number () == 1234);
-
       create_reactor ();
       ACE_MEM_Addr server_addr (port);
 

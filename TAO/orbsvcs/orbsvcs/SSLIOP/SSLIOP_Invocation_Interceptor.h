@@ -69,7 +69,6 @@ namespace TAO
       Server_Invocation_Interceptor (Server_Invocation_Interceptor &&) = delete;
       Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor const &) = delete;
       Server_Invocation_Interceptor &operator= (Server_Invocation_Interceptor &&) = delete;
-
       /**
        * @name PortableInterceptor::ServerRequestInterceptor Methods
        *

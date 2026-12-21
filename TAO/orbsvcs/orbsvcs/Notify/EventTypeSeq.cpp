@@ -3,7 +3,6 @@
 #include "orbsvcs/Notify/Topology_Saver.h"
 
 #include "tao/debug.h"
-
 #include <algorithm>
 #include <memory>
 #include <new>

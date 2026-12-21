@@ -6,7 +6,6 @@
 #include "orbsvcs/Notify/Event_Map_Entry_T.h"
 #include "orbsvcs/Notify/Properties.h"
 #include "orbsvcs/Notify/Factory.h"
-
 #include <memory>
 
 #if ! defined (__ACE_INLINE__)

@@ -10,7 +10,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "TestC.h"
-
 #include <memory>
 
 static ACE_TCHAR const* udp_mcast_address =

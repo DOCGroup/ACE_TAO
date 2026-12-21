@@ -17,7 +17,6 @@
 #include "ace/Dev_Poll_Reactor.h"
 #include "ace/Task.h"
 #include "ace/Get_Opt.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)

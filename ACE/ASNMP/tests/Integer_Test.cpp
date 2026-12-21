@@ -100,7 +100,6 @@ static void TestInteger32()
    ACE_TEST_ASSERT(i7 == static_cast<long> (ui));
    std::unique_ptr<SnmpInt32> const i8 = std::make_unique<SnmpInt32> (i5);
    ACE_TEST_ASSERT(i8 != nullptr);
-
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) i1(\"\") [%Ld]\n",
     static_cast<long> (i1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) i2(\"%Ld\") [%Ld]\n",
@@ -164,7 +163,6 @@ static void TestUnsignedInteger32()
    ACE_TEST_ASSERT(u7 == ui);
    std::unique_ptr<SnmpUInt32> const u8 = std::make_unique<SnmpUInt32> (u5);
    ACE_TEST_ASSERT(u8 != nullptr);
-
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u1(\"\") [%Lu]\n",
     static_cast<unsigned long> (u1)));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) u2(\"%Ld\") [%Lu]\n",

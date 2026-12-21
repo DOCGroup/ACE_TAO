@@ -39,7 +39,6 @@ public:
   PolicyFactory (PolicyFactory &&) = delete;
   PolicyFactory &operator= (PolicyFactory const &) = delete;
   PolicyFactory &operator= (PolicyFactory &&) = delete;
-
   /**
    * @name Methods Required by the PolicyFactory Interface
    *

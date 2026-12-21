@@ -20,7 +20,6 @@
 
 #include "ace/Refcounted_Auto_Ptr.h"
 #include "ace/SOCK_Dgram.h"
-
 #include <atomic>
 #include <memory>
 

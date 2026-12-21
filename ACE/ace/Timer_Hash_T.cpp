@@ -2,7 +2,6 @@
 #define ACE_TIMER_HASH_T_CPP
 
 #include "ace/Timer_Hash_T.h"
-
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -21,7 +20,6 @@ class Hash_Token
 public:
   // This constructor is required by ACE_Locked_Free_List::alloc.
   Hash_Token () = default;
-
   Hash_Token (Hash_Token const &) = delete;
   Hash_Token (Hash_Token &&) = delete;
   Hash_Token &operator= (Hash_Token const &) = delete;

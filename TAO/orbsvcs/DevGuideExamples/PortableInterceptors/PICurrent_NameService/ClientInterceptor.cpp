@@ -2,7 +2,6 @@
 #include "tao/OctetSeqC.h"
 #include "tao/PI/ClientRequestInfo.h"
 #include "MessengerC.h"
-
 #include <cstring>
 #include <iostream>
 #include <memory>

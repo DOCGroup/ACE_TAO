@@ -5,7 +5,6 @@
  */
 
 #include "Criteria_Evaluator.h"
-
 #include <cstring>
 #include <memory>
 

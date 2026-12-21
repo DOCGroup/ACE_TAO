@@ -28,7 +28,6 @@ public:
   Server_Task (Server_Task&&) = delete;
   Server_Task& operator= (Server_Task const&) = delete;
   Server_Task& operator= (Server_Task&&) = delete;
-
   /// Thread entry point
   int svc () override;
 

@@ -3,7 +3,6 @@
 #include "orbsvcs/CosNamingC.h"
 #include "StructuredEventConsumer_i.h"
 #include "ace/Get_Opt.h"
-
 #include <cstdio>
 #include <iostream>
 #include <memory>

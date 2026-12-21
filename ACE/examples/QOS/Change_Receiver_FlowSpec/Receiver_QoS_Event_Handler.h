@@ -21,7 +21,6 @@ public:
   Receiver_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,
                               ACE_QoS_Session *qos_session,
                               Fill_ACE_QoS &flow_spec_list);
-
   ~Receiver_QoS_Event_Handler () override = default;
   Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler const &) = delete;
   Receiver_QoS_Event_Handler (Receiver_QoS_Event_Handler &&) = delete;

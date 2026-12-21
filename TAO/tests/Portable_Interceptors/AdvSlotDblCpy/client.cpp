@@ -7,7 +7,6 @@ namespace
   {
   public:
     explicit always (InvokeMe_ptr server) : server_ (server) {}
-
     ~always ()
     {
       ACE_DEBUG ((LM_DEBUG, "\n"));

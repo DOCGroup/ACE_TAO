@@ -236,7 +236,6 @@ class ACE_Map
 public:
   ACE_Map &operator= (ACE_Map const &) = delete;
   ACE_Map (ACE_Map const &) = delete;
-
   /// Type aliases.
   using key_type = KEY;
   using mapped_type = VALUE;
@@ -499,7 +498,6 @@ class ACE_Map_Impl : public ACE_Map<KEY, VALUE>
 public:
   ACE_Map_Impl &operator= (ACE_Map_Impl const &) = delete;
   ACE_Map_Impl (ACE_Map_Impl const &) = delete;
-
   /// Type aliases.
   using iterator_impl = ACE_Map_Impl_Iterator_Adapter<typename ACE_Map<KEY, VALUE>::value_type, ITERATOR, ENTRY>;
   using reverse_iterator_impl = ACE_Map_Impl_Reverse_Iterator_Adapter<typename ACE_Map<KEY, VALUE>::value_type, REVERSE_ITERATOR, ENTRY>;
@@ -762,7 +760,6 @@ class ACE_Active_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
 public:
   ACE_Active_Map_Manager_Adapter &operator= (ACE_Active_Map_Manager_Adapter const &) = delete;
   ACE_Active_Map_Manager_Adapter (ACE_Active_Map_Manager_Adapter const &) = delete;
-
   /// Type aliases.
   using expanded_value = std::pair<KEY, VALUE>;
   using iterator_impl = ACE_Active_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, expanded_value>;
@@ -1038,7 +1035,6 @@ class ACE_Hash_Map_Manager_Ex_Adapter : public ACE_Map<KEY, VALUE>
 public:
   ACE_Hash_Map_Manager_Ex_Adapter &operator= (ACE_Hash_Map_Manager_Ex_Adapter const &) = delete;
   ACE_Hash_Map_Manager_Ex_Adapter (ACE_Hash_Map_Manager_Ex_Adapter const &) = delete;
-
   /// Type aliases.
   using iterator_impl = ACE_Hash_Map_Manager_Ex_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
   using reverse_iterator_impl = ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
@@ -1306,7 +1302,6 @@ class ACE_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
 public:
   ACE_Map_Manager_Adapter &operator= (ACE_Map_Manager_Adapter const &) = delete;
   ACE_Map_Manager_Adapter (ACE_Map_Manager_Adapter const &) = delete;
-
   /// Type aliases.
   using iterator_impl = ACE_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE>;
   using reverse_iterator_impl = ACE_Map_Manager_Reverse_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE>;

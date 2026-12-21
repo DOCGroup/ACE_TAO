@@ -24,7 +24,6 @@ class Policy
 {
 public:
   explicit Policy (CORBA::ULong val);
-
   Policy (Policy const &) = delete;
   Policy (Policy &&) = delete;
   Policy &operator= (Policy const &) = delete;

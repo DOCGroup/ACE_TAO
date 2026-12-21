@@ -7,7 +7,6 @@ class Manager
 {
 public:
   Manager () = default;
-
   ~Manager ();
 
   Manager (Manager const &) = delete;

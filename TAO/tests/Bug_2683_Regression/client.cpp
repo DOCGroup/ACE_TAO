@@ -1,7 +1,6 @@
 #include "TestC.h"
 #include <atomic>
 #include <string>
-
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"

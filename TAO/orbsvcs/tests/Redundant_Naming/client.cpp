@@ -65,7 +65,6 @@ indexed_name (std::string const &prefix, int value)
 }
 
 /// Runs the test.
-
 struct Client_Options
 {
   int context_breadth {4};

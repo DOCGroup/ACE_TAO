@@ -12,7 +12,6 @@
 #include "orbsvcs/Notify/EventChannel.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
 #include "orbsvcs/Notify/Save_Persist_Worker_T.h"
-
 #include <cstring>
 #include <cstdlib>
 #include "orbsvcs/Notify/Reconnect_Worker_T.h"
@@ -20,7 +19,6 @@
 #include "orbsvcs/Notify/Supplier_Map.h"
 #include "orbsvcs/Notify/ConsumerAdmin.h"
 #include "orbsvcs/Notify/SupplierAdmin.h"
-
 #include <memory>
 
 #include "tao/debug.h"

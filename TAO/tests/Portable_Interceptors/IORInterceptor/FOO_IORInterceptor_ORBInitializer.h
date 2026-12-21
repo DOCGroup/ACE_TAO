@@ -42,7 +42,6 @@ public:
   FOO_IORInterceptor_ORBInitializer (FOO_IORInterceptor_ORBInitializer &&) = delete;
   FOO_IORInterceptor_ORBInitializer &operator= (FOO_IORInterceptor_ORBInitializer const &) = delete;
   FOO_IORInterceptor_ORBInitializer &operator= (FOO_IORInterceptor_ORBInitializer &&) = delete;
-
   /**
    * @name Methods Required by the ORBInitializer Interface
    *

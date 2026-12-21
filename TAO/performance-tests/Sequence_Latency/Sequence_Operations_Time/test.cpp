@@ -1,6 +1,5 @@
 // Test of raw copy performance when using different sequence allocations
 #include "sequenceC.h"
-
 #include "ace/Time_Value.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/OS_NS_strings.h"
@@ -178,14 +177,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       stringseq_time_test (1000, false, use_csv);
       stringseq_time_test (100, true, use_csv);
       stringseq_time_test (1000, true, use_csv);
-
       seqstrseq_time_test (100, 1, false, use_csv);
       seqstrseq_time_test (100, 10, false, use_csv);
       seqstrseq_time_test (1000, 10, false, use_csv);
       seqstrseq_time_test (100, 1, true, use_csv);
       seqstrseq_time_test (100, 10, true, use_csv);
       seqstrseq_time_test (1000, 10, true, use_csv);
-
       big_time_test (10, 1, 10, false, use_csv);
       big_time_test (10, 1, 10, false, use_csv);
       big_time_test (10, 10, 10, false, use_csv);

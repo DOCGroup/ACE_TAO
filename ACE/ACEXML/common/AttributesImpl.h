@@ -36,7 +36,6 @@ public:
   friend class ACEXML_AttributesImpl;
 
   ACEXML_Attribute () = default;
-
   ACEXML_Attribute (ACEXML_Attribute const &attr);
   ACEXML_Attribute (ACEXML_Attribute &&) = default;
 
@@ -46,7 +45,6 @@ public:
                     ACEXML_Char const *qName,
                     ACEXML_Char const *type,
                     ACEXML_Char const *value);
-
   ~ACEXML_Attribute () = default;
 
   /// Set all members.

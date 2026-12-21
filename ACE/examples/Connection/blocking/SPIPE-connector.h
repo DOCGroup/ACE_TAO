@@ -23,7 +23,6 @@ public:
   /// @a iterations is the number of buffers to send.  If @a iterations
   /// == 0, then read from stdin.
   explicit Peer_Handler (int iterations = 0);
-
   ~Peer_Handler () override = default;
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;

@@ -31,7 +31,6 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/Asynch_IO.h" // for ACE_INFINITE
 #include "ace/Time_Value.h"
-
 #include <memory>
 
 static ACE_HANDLE file_handle = ACE_INVALID_HANDLE;

@@ -84,72 +84,56 @@ Simple_Window::draw_cube ()
   glVertex3fv (this->vertices_[1].data ());
   glVertex3fv (this->vertices_[2].data ());
   glVertex3fv (this->vertices_[3].data ());
-
   glColor4f (1.0f, 1.0f, 0.0f, alpha);
   glVertex3fv (this->vertices_[0].data ());
   glVertex3fv (this->vertices_[4].data ());
   glVertex3fv (this->vertices_[5].data ());
   glVertex3fv (this->vertices_[1].data ());
-
   glColor4f (0.0f, 1.0f, 1.0f, alpha);
   glVertex3fv (this->vertices_[2].data ());
   glVertex3fv (this->vertices_[6].data ());
   glVertex3fv (this->vertices_[7].data ());
   glVertex3fv (this->vertices_[3].data ());
-
   glColor4f (1.0f, 0.0f, 0.0f, alpha);
   glVertex3fv (this->vertices_[4].data ());
   glVertex3fv (this->vertices_[5].data ());
   glVertex3fv (this->vertices_[6].data ());
   glVertex3fv (this->vertices_[7].data ());
-
   glColor4f (1.0f, 0.0f, 1.0f, alpha);
   glVertex3fv (this->vertices_[0].data ());
   glVertex3fv (this->vertices_[3].data ());
   glVertex3fv (this->vertices_[7].data ());
   glVertex3fv (this->vertices_[4].data ());
-
   glColor4f (0.0f, 1.0f, 0.0f, alpha);
   glVertex3fv (this->vertices_[1].data ());
   glVertex3fv (this->vertices_[5].data ());
   glVertex3fv (this->vertices_[6].data ());
   glVertex3fv (this->vertices_[2].data ());
   glEnd ();
-
   glColor3f (1.0f, 1.0f, 1.0f);
   glBegin (GL_LINES);
   glVertex3fv (this->vertices_[0].data ());
   glVertex3fv (this->vertices_[1].data ());
-
   glVertex3fv (this->vertices_[1].data ());
   glVertex3fv (this->vertices_[2].data ());
-
   glVertex3fv (this->vertices_[2].data ());
   glVertex3fv (this->vertices_[3].data ());
-
   glVertex3fv (this->vertices_[3].data ());
   glVertex3fv (this->vertices_[0].data ());
-
   glVertex3fv (this->vertices_[4].data ());
   glVertex3fv (this->vertices_[5].data ());
-
   glVertex3fv (this->vertices_[5].data ());
   glVertex3fv (this->vertices_[6].data ());
-
   glVertex3fv (this->vertices_[6].data ());
   glVertex3fv (this->vertices_[7].data ());
   glVertex3fv (this->vertices_[7].data ());
   glVertex3fv (this->vertices_[4].data ());
-
   glVertex3fv (this->vertices_[0].data ());
   glVertex3fv (this->vertices_[4].data ());
-
   glVertex3fv (this->vertices_[1].data ());
   glVertex3fv (this->vertices_[5].data ());
-
   glVertex3fv (this->vertices_[2].data ());
   glVertex3fv (this->vertices_[6].data ());
-
   glVertex3fv (this->vertices_[3].data ());
   glVertex3fv (this->vertices_[7].data ());
   glEnd ();

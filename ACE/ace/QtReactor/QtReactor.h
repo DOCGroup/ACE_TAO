@@ -123,7 +123,6 @@ public:
     ACE_QtReactor (ACE_QtReactor &&) = delete;
     ACE_QtReactor &operator = (ACE_QtReactor const &) = delete;
     ACE_QtReactor &operator = (ACE_QtReactor &&) = delete;
-
     void qapplication (QApplication *qapp);
 
     /// @name Timer operations

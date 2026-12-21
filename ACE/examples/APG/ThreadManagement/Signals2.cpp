@@ -6,7 +6,6 @@
 #include "ace/Task.h"
 #include "ace/Log_Msg.h"
 #include "ace/Signal.h"
-
 #include <memory>
 #include "ace/Sig_Handler.h"
 

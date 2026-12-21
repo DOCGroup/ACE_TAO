@@ -24,7 +24,6 @@
 #include "ace/Singleton.h"
 #include "ace/Task.h"
 #include "ace/Thread_Manager.h"
-
 #include <memory>
 #include "ace/Unbounded_Set.h"
 #include "ace/os_include/os_netdb.h"

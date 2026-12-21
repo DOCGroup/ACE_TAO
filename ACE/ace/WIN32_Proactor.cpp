@@ -9,7 +9,6 @@
 #include "ace/Object_Manager.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

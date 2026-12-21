@@ -52,7 +52,6 @@ public:
   Process_Per_Connection_Logging_Server (Process_Per_Connection_Logging_Server &&) = delete;
   Process_Per_Connection_Logging_Server &operator= (Process_Per_Connection_Logging_Server const &) = delete;
   Process_Per_Connection_Logging_Server &operator= (Process_Per_Connection_Logging_Server &&) = delete;
-
   int run (int argc, ACE_TCHAR *argv[]) override;
 };
 

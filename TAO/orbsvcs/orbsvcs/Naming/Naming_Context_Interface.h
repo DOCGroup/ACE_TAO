@@ -44,7 +44,6 @@ class TAO_Naming_Serv_Export TAO_Naming_Context :
 public:
   /// Constructor.  Initializes @c impl_ with a concrete implementation.
   explicit TAO_Naming_Context (TAO_Naming_Context_Impl *impl);
-
   ~TAO_Naming_Context () override;
   TAO_Naming_Context (TAO_Naming_Context const &) = delete;
   TAO_Naming_Context &operator= (TAO_Naming_Context const &) = delete;

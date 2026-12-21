@@ -23,7 +23,6 @@ public:
                 UDP_ptr udpHandler,
                 unsigned int msec,
                 size_t iterations);
-
   ~UDP_Client_i () override = default;
   UDP_Client_i (UDP_Client_i const &) = delete;
   UDP_Client_i (UDP_Client_i &&) = delete;

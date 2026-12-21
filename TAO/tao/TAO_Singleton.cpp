@@ -13,7 +13,6 @@
 #include "ace/Object_Manager.h"
 #include "tao/debug.h"
 #include "ace/os_include/os_typeinfo.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

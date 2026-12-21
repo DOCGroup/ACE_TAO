@@ -85,7 +85,6 @@ public:
   TAO_Server_Network_Priority_Policy &operator= (
     TAO_Server_Network_Priority_Policy const &) = delete;
   TAO_Server_Network_Priority_Policy &operator= (TAO_Server_Network_Priority_Policy &&) = delete;
-
 protected:
   ~TAO_Server_Network_Priority_Policy () override;
 

@@ -14,7 +14,6 @@
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Functor.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

@@ -21,7 +21,6 @@ class Adapter_Activator
 {
 public:
   explicit Adapter_Activator (PortableServer::POAManager_ptr poa_manager);
-
   Adapter_Activator (Adapter_Activator const &) = delete;
   Adapter_Activator &operator= (Adapter_Activator const &) = delete;
   Adapter_Activator (Adapter_Activator &&) = delete;

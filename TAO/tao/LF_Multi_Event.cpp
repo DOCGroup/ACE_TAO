@@ -1,6 +1,5 @@
 #include "tao/LF_Multi_Event.h"
 #include "tao/Connection_Handler.h"
-
 #include <cerrno>
 #include <new>
 #include <utility>

@@ -38,9 +38,7 @@ public:
   /// implementation object.
   TAO_Concurrency_Server (CORBA::ORB_ptr orb,
                           PortableServer::POA_ptr poa);
-
   ~TAO_Concurrency_Server () = default;
-
   TAO_Concurrency_Server (TAO_Concurrency_Server const &) = delete;
   TAO_Concurrency_Server &operator = (TAO_Concurrency_Server const &) = delete;
   TAO_Concurrency_Server (TAO_Concurrency_Server &&) = delete;

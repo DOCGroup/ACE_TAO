@@ -282,7 +282,6 @@ Task::svc ()
       int const wait_result = thread_manager.wait ();
       ACE_TEST_ASSERT (wait_result != -1);
       ACE_UNUSED_ARG (wait_result);
-
       if (this->options_.shutdown_server)
         {
           test->shutdown ();

@@ -348,7 +348,6 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
       : set_ (set)
     {
     }
-
     ~Proxy_Iterator_Set_Cleanup ()
     {
       ACE_Ordered_MultiSet_Iterator<Dispatch_Proxy_Iterator *> iter (set_);
@@ -361,7 +360,6 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
           }
         }
     }
-
     Proxy_Iterator_Set_Cleanup (Proxy_Iterator_Set_Cleanup const &) = delete;
     Proxy_Iterator_Set_Cleanup (Proxy_Iterator_Set_Cleanup &&) = delete;
     Proxy_Iterator_Set_Cleanup &operator= (Proxy_Iterator_Set_Cleanup const &) = delete;

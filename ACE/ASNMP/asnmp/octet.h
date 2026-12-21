@@ -43,7 +43,6 @@ public:
 
   OctetStr (OctetStr const &octet);
   OctetStr (OctetStr &&octet) noexcept;
-
   ~OctetStr ();
 
   /// syntax type

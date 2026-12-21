@@ -32,7 +32,6 @@ public:
   /// Construct a monitor service.  If the orb parameter is provided,
   /// it is possible that shutdown() will be called on it.
   explicit NotificationServiceMonitor_i (CORBA::ORB_ptr orb = nullptr);
-
   NotificationServiceMonitor_i (NotificationServiceMonitor_i const&) = delete;
   NotificationServiceMonitor_i (NotificationServiceMonitor_i&&) = delete;
   NotificationServiceMonitor_i& operator= (NotificationServiceMonitor_i const&) = delete;

@@ -28,7 +28,6 @@ class ReplicaController
 {
 public:
   explicit ReplicaController (CORBA::ORB_ptr orb);
-
   ReplicaController (ReplicaController const &) = delete;
   ReplicaController (ReplicaController &&) = delete;
   ReplicaController &operator= (ReplicaController const &) = delete;

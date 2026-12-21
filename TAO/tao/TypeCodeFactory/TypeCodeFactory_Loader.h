@@ -28,7 +28,6 @@ class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_Loader
 {
 public:
   TAO_TypeCodeFactory_Loader () = default;
-
   TAO_TypeCodeFactory_Loader (TAO_TypeCodeFactory_Loader const &) = delete;
   TAO_TypeCodeFactory_Loader &operator= (TAO_TypeCodeFactory_Loader const &) = delete;
   TAO_TypeCodeFactory_Loader (TAO_TypeCodeFactory_Loader &&) = delete;

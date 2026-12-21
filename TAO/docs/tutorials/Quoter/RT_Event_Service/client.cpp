@@ -1,5 +1,4 @@
 #include "Stock_Consumer.h"
-
 #include "ace/OS_NS_string.h"
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Event_Utilities.h"

@@ -37,7 +37,6 @@ class ACE_QoS_Export ACE_QoS_Decorator_Base : public ACE_Event_Handler
 {
 public:
   ACE_QoS_Decorator_Base () = default;
-
   explicit ACE_QoS_Decorator_Base (ACE_Event_Handler *event_handler);
 
   ~ACE_QoS_Decorator_Base () override;
@@ -46,7 +45,6 @@ public:
   ACE_QoS_Decorator_Base &operator= (ACE_QoS_Decorator_Base const &) = delete;
   ACE_QoS_Decorator_Base (ACE_QoS_Decorator_Base &&) = delete;
   ACE_QoS_Decorator_Base &operator= (ACE_QoS_Decorator_Base &&) = delete;
-
   /// Forwards the request to its event_handler_ component.
   ACE_HANDLE get_handle () const override;
 
@@ -81,7 +79,6 @@ public:
   ACE_QoS_Event_Handler &operator= (ACE_QoS_Event_Handler const &) = delete;
   ACE_QoS_Event_Handler (ACE_QoS_Event_Handler &&) = delete;
   ACE_QoS_Event_Handler &operator= (ACE_QoS_Event_Handler &&) = delete;
-
 private:
   ~ACE_QoS_Event_Handler () override;
 

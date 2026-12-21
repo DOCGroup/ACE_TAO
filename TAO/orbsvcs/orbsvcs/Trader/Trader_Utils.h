@@ -207,7 +207,6 @@ public:
   TAO_Policies& operator= (TAO_Policies const&) = delete;
   TAO_Policies (TAO_Policies&&) = delete;
   TAO_Policies& operator= (TAO_Policies&&) = delete;
-
   /**
     * This enum represents the relative order that properties are
     * passed from one trader to another. Hence, as recommended by the
@@ -250,10 +249,8 @@ public:
   /// InvalidPolicyValue exception is raised. If the same policy name
   /// is included two or more times in this parameter, then the
   /// DuplicatePolicyName exception is raised.
-
   TAO_Policies (TAO_Trader_Base& trader,
                 CosTrading::PolicySeq const& policies);
-
   ~TAO_Policies ();
 
   /// The "search_card" policy indicates to the trader the maximum

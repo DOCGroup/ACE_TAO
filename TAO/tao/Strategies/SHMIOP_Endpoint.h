@@ -62,7 +62,6 @@ public:
   TAO_SHMIOP_Endpoint (char const *host,
                        CORBA::UShort port,
                        CORBA::Short priority);
-
   ~TAO_SHMIOP_Endpoint () override = default;
 
   // See Endpoint.h for the base interface.

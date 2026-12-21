@@ -40,7 +40,6 @@ public:
   TAO_Notify_StructuredProxyPushConsumer ();
 
   ~TAO_Notify_StructuredProxyPushConsumer () override = default;
-
   TAO_Notify_StructuredProxyPushConsumer (TAO_Notify_StructuredProxyPushConsumer const &) = delete;
   TAO_Notify_StructuredProxyPushConsumer (TAO_Notify_StructuredProxyPushConsumer &&) = delete;
   TAO_Notify_StructuredProxyPushConsumer &operator= (TAO_Notify_StructuredProxyPushConsumer const &) = delete;

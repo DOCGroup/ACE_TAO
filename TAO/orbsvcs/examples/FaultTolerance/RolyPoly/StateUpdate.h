@@ -13,7 +13,6 @@ public:
   Checkpointable (Checkpointable &&) = delete;
   Checkpointable &operator= (Checkpointable const &) = delete;
   Checkpointable &operator= (Checkpointable &&) = delete;
-
   virtual ~Checkpointable () = default;
 
   virtual CORBA::Any*

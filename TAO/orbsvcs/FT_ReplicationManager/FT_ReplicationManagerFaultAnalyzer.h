@@ -51,7 +51,6 @@ namespace TAO
     */
     explicit FT_ReplicationManagerFaultAnalyzer (
       TAO::FT_ReplicationManager * replication_manager);
-
     ~FT_ReplicationManagerFaultAnalyzer () override;
 
   public:

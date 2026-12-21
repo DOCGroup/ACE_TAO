@@ -11,7 +11,6 @@
 
 #include <string>
 #include <vector>
-
 #include "ace/Default_Constants.h"
 #include "ace/Profile_Timer.h"
 #include "ace/svc_export.h"

@@ -25,7 +25,6 @@ public:
          std::string const &location,
          int server_id,
          int pong_delay);
-
   Basic (Basic const &) = delete;
   Basic &operator= (Basic const &) = delete;
   Basic (Basic &&) = delete;

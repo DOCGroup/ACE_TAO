@@ -22,7 +22,6 @@ public:
   HA_Proactive_Service (HA_Proactive_Service &&) = delete;
   HA_Proactive_Service &operator= (HA_Proactive_Service const &) = delete;
   HA_Proactive_Service &operator= (HA_Proactive_Service &&) = delete;
-
   ~HA_Proactive_Service () override
   {
     if (this->handle () != ACE_INVALID_HANDLE)
@@ -62,7 +61,6 @@ public:
   HA_Proactive_Acceptor (HA_Proactive_Acceptor &&) = delete;
   HA_Proactive_Acceptor &operator= (HA_Proactive_Acceptor const &) = delete;
   HA_Proactive_Acceptor &operator= (HA_Proactive_Acceptor &&) = delete;
-
   int validate_connection
     (ACE_Asynch_Accept::Result const &result,
      ACE_INET_Addr const &remote,

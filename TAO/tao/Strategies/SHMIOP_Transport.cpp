@@ -13,7 +13,6 @@
 #include "tao/debug.h"
 #include "tao/Resume_Handle.h"
 #include "tao/GIOP_Message_Base.h"
-
 #include <cstring>
 #include <memory>
 

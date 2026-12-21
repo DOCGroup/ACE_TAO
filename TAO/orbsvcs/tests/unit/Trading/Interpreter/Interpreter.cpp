@@ -1,6 +1,5 @@
 #include "orbsvcs/Trader/Interpreter.h"
 #include "orbsvcs/Trader/Constraint_Visitors.h"
-
 #include <cstring>
 #include <memory>
 
@@ -78,7 +77,6 @@ class Literal_Interpreter: public TAO_Interpreter
 public:
   Literal_Interpreter () = default;
   ~Literal_Interpreter () = default;
-
   Literal_Interpreter (Literal_Interpreter const &) = delete;
   Literal_Interpreter (Literal_Interpreter &&) = delete;
   Literal_Interpreter &operator= (Literal_Interpreter const &) = delete;

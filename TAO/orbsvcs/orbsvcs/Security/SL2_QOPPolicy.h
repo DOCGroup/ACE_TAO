@@ -46,7 +46,6 @@ namespace TAO
     {
     public:
       explicit QOPPolicy (::Security::QOP qop);
-
       QOPPolicy (QOPPolicy const &) = delete;
       QOPPolicy (QOPPolicy &&) = delete;
       QOPPolicy &operator= (QOPPolicy const &) = delete;

@@ -29,7 +29,6 @@ public:
   ECT_Driver (ECT_Driver&&) = delete;
   ECT_Driver& operator= (ECT_Driver const&) = delete;
   ECT_Driver& operator= (ECT_Driver&&) = delete;
-
   /// Called after a consumer receives shutdown events from all suppliers.
   virtual void shutdown_consumer () = 0;
 };

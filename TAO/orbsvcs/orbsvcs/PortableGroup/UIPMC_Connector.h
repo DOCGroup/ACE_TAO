@@ -65,7 +65,6 @@ protected:
   /// Cancel the passed cvs handler from the connector
   int cancel_svc_handler (TAO_Connection_Handler * svc_handler) override;
   /// @}
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

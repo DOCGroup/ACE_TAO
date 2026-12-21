@@ -11,7 +11,6 @@
 #include "tao/IORTable/IORTable.h"
 #include "tao/Utils/PolicyList_Destroyer.h"
 #include "ace/Log_Msg.h"
-
 #include <memory>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

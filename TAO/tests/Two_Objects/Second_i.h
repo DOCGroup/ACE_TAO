@@ -23,7 +23,6 @@ public:
   Second_i (Second_i &&) = delete;
   Second_i & operator= (Second_i const &) = delete;
   Second_i & operator= (Second_i &&) = delete;
-
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.

@@ -14,7 +14,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "ace/SString.h"
-
 #include <memory>
 
 // The following include file forces DIOP to be linked into the

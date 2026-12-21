@@ -28,7 +28,6 @@ public:
       }
     return 0;
   }
-
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;

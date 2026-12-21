@@ -37,9 +37,7 @@ class Cubit_Server
 {
 public:
   Cubit_Server () = default;
-
   ~Cubit_Server () = default;
-
   Cubit_Server (Cubit_Server const &) = delete;
   Cubit_Server (Cubit_Server &&) = delete;
   Cubit_Server &operator= (Cubit_Server const &) = delete;

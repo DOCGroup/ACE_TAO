@@ -40,7 +40,6 @@
 #include "ace/Test_and_Set.h"
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <cstring>
 #include <memory>
 #if defined (ACE_WIN32)

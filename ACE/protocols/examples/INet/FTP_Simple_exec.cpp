@@ -74,7 +74,6 @@ class My_Authenticator
       : options_ (options)
     {
     }
-
     My_Authenticator (My_Authenticator const &) = delete;
     My_Authenticator (My_Authenticator &&) = delete;
     My_Authenticator &operator= (My_Authenticator const &) = delete;
@@ -117,7 +116,6 @@ class My_FTP_RequestHandler
   public:
     My_FTP_RequestHandler () = default;
     ~My_FTP_RequestHandler () override = default;
-
     My_FTP_RequestHandler (My_FTP_RequestHandler const &) = delete;
     My_FTP_RequestHandler (My_FTP_RequestHandler &&) = delete;
     My_FTP_RequestHandler &operator= (My_FTP_RequestHandler const &) = delete;

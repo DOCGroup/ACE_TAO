@@ -146,7 +146,6 @@ public:
   Reactor_Timer_Handler &operator= (Reactor_Timer_Handler const &) = delete;
   Reactor_Timer_Handler &operator= (Reactor_Timer_Handler &&) = delete;
   Reactor_Timer_Handler () = default;
-
   /// Hook method that is called by the reactor when a timer expires.
   /// It prints the timer ID and the time it expired.
   int handle_timeout (ACE_Time_Value const &tv,
@@ -158,7 +157,6 @@ public:
 private:
   /// timer ID.
   long tid_ {};
-
 };
 
 #endif /* _REACTOR_TIMER_QUEUE_TEST_H_ */

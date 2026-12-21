@@ -14,7 +14,6 @@ namespace
       : ACE_RMCast::From (address)
     {
     }
-
     ~Derived_From () override
     {
       ++destructions;

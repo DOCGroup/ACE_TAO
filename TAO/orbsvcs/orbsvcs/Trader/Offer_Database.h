@@ -85,7 +85,6 @@ public:
     Offer_Map_Entry& operator= (Offer_Map_Entry const&) = delete;
     Offer_Map_Entry (Offer_Map_Entry&&) = delete;
     Offer_Map_Entry& operator= (Offer_Map_Entry&&) = delete;
-
     std::unique_ptr<TAO_Offer_Map> offer_map_;
     CORBA::ULong counter_;
     LOCK_TYPE lock_;

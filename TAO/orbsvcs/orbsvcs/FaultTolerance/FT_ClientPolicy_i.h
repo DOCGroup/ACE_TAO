@@ -40,7 +40,6 @@ class TAO_FT_Request_Duration_Policy
 {
 public:
   explicit TAO_FT_Request_Duration_Policy (TimeBase::TimeT const &relative_expiry);
-
   TAO_FT_Request_Duration_Policy (TAO_FT_Request_Duration_Policy const &rhs);
 
   /// Helper method for the implementation of

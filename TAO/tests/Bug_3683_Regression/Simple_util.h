@@ -34,7 +34,6 @@ public:
   Server &operator= (Server const &) = delete;
   Server &operator= (Server &&) = delete;
   Server ();
-
   ~Server () = default;
 
   /// Initialize the Server state - parsing arguments and waiting.
@@ -93,7 +92,6 @@ public:
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
   Client () = default;
-
   ~Client ();
 
   /// Initialize the client communication endpoint with server.

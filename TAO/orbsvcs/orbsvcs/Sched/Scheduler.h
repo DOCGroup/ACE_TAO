@@ -282,7 +282,6 @@ private:
   mode_t mode_ {};
   status_t status_ {NOT_SCHEDULED};
   u_int output_level_ {};
-
 };
 
 using Scheduler = ACE_Scheduler;

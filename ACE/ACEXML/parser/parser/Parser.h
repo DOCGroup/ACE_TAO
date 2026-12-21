@@ -8,7 +8,6 @@
 #define _ACEXML_BASIC_PARSER_H_
 
 #include <memory>
-
 #include /**/ "ace/pre.h"
 #include "ACEXML/parser/parser/Parser_export.h"
 

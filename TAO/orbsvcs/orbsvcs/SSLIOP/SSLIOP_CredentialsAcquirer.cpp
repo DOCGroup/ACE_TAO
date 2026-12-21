@@ -11,7 +11,6 @@
 
 #include <cstring>
 #include <memory>
-
 #include <openssl/x509.h>
 #include <openssl/pem.h>
 

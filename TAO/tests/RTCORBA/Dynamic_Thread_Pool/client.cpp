@@ -5,7 +5,6 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "tests/RTCORBA/check_supported_priorities.cpp"
-
 #include <memory>
 
 struct Client_Options

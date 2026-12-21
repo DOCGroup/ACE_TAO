@@ -76,7 +76,6 @@ public:
     : options_ (options)
   {
   }
-
   Supplier_Client (Supplier_Client const&) = delete;
   Supplier_Client (Supplier_Client&&) = delete;
   Supplier_Client& operator= (Supplier_Client const&) = delete;

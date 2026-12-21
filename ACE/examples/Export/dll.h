@@ -31,7 +31,6 @@ public:
   test_class (test_class &&) = delete;
   test_class &operator= (test_class const &) = delete;
   test_class &operator= (test_class &&) = delete;
-
   int method () const;
 };
 

@@ -1,7 +1,6 @@
 // Include Section
 
 #include <memory>
-
 #include "ace/Get_Opt.h"
 
 #include "tao/ORB_Core.h"

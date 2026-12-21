@@ -42,7 +42,6 @@ public:
   explicit TAO_EC_Kokyu_Scheduling (RtecScheduler::Scheduler_ptr scheduler);
 
   ~TAO_EC_Kokyu_Scheduling () override = default;
-
   void add_proxy_supplier_dependencies (
       TAO_EC_ProxyPushSupplier *supplier,
       TAO_EC_ProxyPushConsumer *consumer) override;

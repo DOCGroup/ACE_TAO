@@ -231,7 +231,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Reactive_ObserverStrategy :
 public:
   TAO_EC_Reactive_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                     ACE_Lock* lock);
-
   ~TAO_EC_Reactive_ObserverStrategy () override = default;
 
 protected:

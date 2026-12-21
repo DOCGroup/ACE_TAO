@@ -10,7 +10,6 @@
 #include "tao/CDR.h"
 
 #include "ace/Log_Msg.h"
-
 #include <memory>
 
 int ACE_TMAIN (int, ACE_TCHAR *[])

@@ -39,9 +39,7 @@ class TAO_ESF_Worker
 {
 public:
   TAO_ESF_Worker () = default;
-
   virtual ~TAO_ESF_Worker () = default;
-
   TAO_ESF_Worker (TAO_ESF_Worker const &) = delete;
   TAO_ESF_Worker (TAO_ESF_Worker &&) = delete;
   TAO_ESF_Worker &operator= (TAO_ESF_Worker const &) = delete;

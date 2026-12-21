@@ -6,7 +6,6 @@
 #include "TestCompressor/TestCompressor_Factory.h"
 
 #include "common.h"
-
 #include <cstring>
 
 static ACE_TCHAR const *ior = ACE_TEXT("file://") DEFAULT_IOR_FILENAME;

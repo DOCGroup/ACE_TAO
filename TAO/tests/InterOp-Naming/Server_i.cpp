@@ -3,7 +3,6 @@
 #include "tao/IORTable/IORTable.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <memory>
 
 struct Server_Options

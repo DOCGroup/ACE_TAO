@@ -116,7 +116,6 @@ long ACE_FoxReactor::onFileEvents (FXObject * /* ob */, FXSelector se, void *han
   bool recognized {};
   ACE_HANDLE const ace_handle =
     static_cast<ACE_HANDLE> (reinterpret_cast<FXival> (handle));
-
   if (sel == SEL_IO_READ)
     {
       recognized = dispatch_set.rd_mask_.set_bit_checked (ace_handle) == 0;

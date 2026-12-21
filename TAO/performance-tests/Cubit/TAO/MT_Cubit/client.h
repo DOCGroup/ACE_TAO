@@ -37,7 +37,6 @@ class Client_i : public virtual MT_Priority
 {
 public:
   Client_i () = default;
-
   ~Client_i () override;
   Client_i (Client_i const &) = delete;
   Client_i (Client_i &&) = delete;

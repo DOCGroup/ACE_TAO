@@ -4,7 +4,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "tao/AnyTypeCode/TypeCode.h"
-
 #include <iostream>
 #include <memory>
 
@@ -65,7 +64,6 @@ public:
     current_balance -= amount;
     balance (current_balance);
   }
-
   Person_i (Person_i const &) = delete;
   Person_i (Person_i &&) = delete;
   Person_i &operator= (Person_i const &) = delete;
@@ -77,7 +75,6 @@ class PersonFactory
 {
 public:
   PersonFactory () = default;
-
   PersonFactory (PersonFactory const &) = delete;
   PersonFactory (PersonFactory &&) = delete;
   PersonFactory &operator= (PersonFactory const &) = delete;
@@ -114,7 +111,6 @@ public:
     person->debit (150);
     return person->balance ();
   }
-
   Transaction_i (Transaction_i const &) = delete;
   Transaction_i (Transaction_i &&) = delete;
   Transaction_i &operator= (Transaction_i const &) = delete;

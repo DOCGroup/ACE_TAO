@@ -1,5 +1,4 @@
 #include "test_i.h"
-
 #include <cstring>
 
 server_i::server_i (CORBA::ORB_ptr orb)

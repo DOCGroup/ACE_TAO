@@ -7,7 +7,6 @@
 #define WIDGET_H
 
 #include <memory>
-
 #include "Widget_Part.h"
 
 /**
@@ -19,14 +18,12 @@ class Widget
 {
 public:
   Widget () = default;
-
   virtual ~Widget ();
 
   Widget (Widget const &) = delete;
   Widget (Widget &&) = delete;
   Widget &operator= (Widget const &) = delete;
   Widget &operator= (Widget &&) = delete;
-
   /// Add a new part to the widget. The widget takes ownership of the part
   /// object.
   virtual void add_part (std::unique_ptr<Widget_Part> part) = 0;

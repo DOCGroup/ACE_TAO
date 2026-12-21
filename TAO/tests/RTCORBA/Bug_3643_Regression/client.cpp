@@ -5,7 +5,6 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
-
 #include <memory>
 
 struct Client_Options

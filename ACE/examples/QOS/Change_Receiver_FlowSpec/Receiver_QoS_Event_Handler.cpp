@@ -7,7 +7,6 @@
 #include "ace/Log_Msg.h"
 #include "ace/SString.h"
 #include "Fill_ACE_QoS.h"
-
 #include <memory>
 
 Receiver_QoS_Event_Handler::Receiver_QoS_Event_Handler (ACE_SOCK_Dgram_Mcast_QoS &dgram_mcast_qos,

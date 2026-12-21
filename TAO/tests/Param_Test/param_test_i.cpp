@@ -6,7 +6,6 @@
 #include "param_test_i.h"
 
 #include <string>
-
 #include "tao/debug.h"
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_string.h"

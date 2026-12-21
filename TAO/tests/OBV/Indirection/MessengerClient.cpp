@@ -91,7 +91,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       result = tst->receive_sequence (configs);
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)Passing sequence: %C\n", result.in ()));
-
       while (orb->work_pending ())
         {
           orb->perform_work ();

@@ -5,7 +5,6 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_Thread.h"
 #include "ace/Sched_Params.h"
-
 #include <stddef.h>
 
 class Latency_Stats

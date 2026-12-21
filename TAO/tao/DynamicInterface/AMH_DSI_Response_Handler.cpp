@@ -13,7 +13,6 @@
 #include "tao/AnyTypeCode/Any_Impl.h"
 
 #include "ace/Truncate.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

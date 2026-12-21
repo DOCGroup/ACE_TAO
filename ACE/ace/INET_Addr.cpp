@@ -18,7 +18,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 #include <iterator>
 

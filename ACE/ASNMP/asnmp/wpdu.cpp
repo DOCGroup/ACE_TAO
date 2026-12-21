@@ -11,7 +11,6 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
 #include <cstring>
-
 #include <memory>
 
 #define DEFINE_TRAP_CONSTANTS_

@@ -2,7 +2,6 @@
 #define ACE_EXAMPLES_QOS_SESSION_PTR_H
 
 #include "ace/QoS/QoS_Session_Factory.h"
-
 #include <memory>
 
 struct QoS_Session_Deleter

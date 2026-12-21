@@ -1390,7 +1390,6 @@ int ACE_POSIX_Asynch_Connect::post_result (ACE_POSIX_Asynch_Connect_Result * res
     };
   std::unique_ptr<ACE_POSIX_Asynch_Connect_Result, decltype (result_deleter)>
     result_owner (result, result_deleter);
-
   if (this->flg_open_ && post_enable)
     {
       if (this->posix_proactor ()->post_completion (result_owner.get ()) == 0)

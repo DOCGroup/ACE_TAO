@@ -64,7 +64,6 @@ namespace CORBA
     Any () = default;
     Any (Any const &);
     Any (Any &&) noexcept;
-
     ~Any ();
 
     Any &operator= (Any const &);

@@ -2,7 +2,6 @@
 #pragma hdrstop
 
 #include <memory>
-
 #include "ChatClientWnd.h"
 #pragma package(smart_init)
 #pragma resource "*.dfm"

@@ -34,7 +34,6 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker () = default;
-
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;
@@ -99,7 +98,6 @@ class Throughput_StructuredPushSupplier
 {
 public:
   explicit Throughput_StructuredPushSupplier (Notify_Throughput& test_client);
-
   ~Throughput_StructuredPushSupplier () override = default;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier&&) = delete;

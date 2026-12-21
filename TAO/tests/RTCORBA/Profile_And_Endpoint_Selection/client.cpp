@@ -12,7 +12,6 @@
 #include "../check_supported_priorities.cpp"
 #include "../common_args.cpp"
 #include "testC.h"
-
 #include <cstddef>
 #include <memory>
 #include <new>

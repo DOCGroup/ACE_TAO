@@ -16,7 +16,6 @@ public:
   /// Construct the hash table with at least size buckets; the default 521 is
   /// the smallest prime greater than 512.
   explicit JAWS_Cache_Hash (ACE_Allocator *alloc = nullptr, size_t size = 521);
-
   virtual ~JAWS_Cache_Hash ();
   JAWS_Cache_Hash (JAWS_Cache_Hash const &) = delete;
   JAWS_Cache_Hash (JAWS_Cache_Hash &&) = delete;

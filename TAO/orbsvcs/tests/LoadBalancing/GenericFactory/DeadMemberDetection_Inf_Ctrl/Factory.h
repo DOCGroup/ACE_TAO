@@ -15,7 +15,6 @@ class Factory
 {
 public:
   explicit Factory (int id, int pong_delay = 0);
-
   Factory (Factory const &) = delete;
   Factory &operator= (Factory const &) = delete;
   Factory (Factory &&) = delete;

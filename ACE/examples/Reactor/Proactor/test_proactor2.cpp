@@ -759,7 +759,6 @@ int PrintSigMask ()
               COUT ( i )
               COUT ( " is " )
               COUT (member )
-
               if (member == -1)
                 {
                   break ;

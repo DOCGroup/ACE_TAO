@@ -74,7 +74,6 @@ public:
   using Replica_ptr = FT_Naming::UpdatePushNotifier_ptr;
 
   explicit TAO_FT_Naming_Replication_Manager (TAO_FT_Naming_Server &owner);
-
   ~TAO_FT_Naming_Replication_Manager () override = default;
 
   int svc () override;

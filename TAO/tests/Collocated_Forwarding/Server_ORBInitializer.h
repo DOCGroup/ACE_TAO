@@ -30,7 +30,6 @@ class Server_ORBInitializer :
 {
 public:
   explicit Server_ORBInitializer (CORBA::ULong request_pass_count);
-
   Server_ORBInitializer (Server_ORBInitializer const &) = delete;
   Server_ORBInitializer (Server_ORBInitializer &&) = delete;
   Server_ORBInitializer &operator= (Server_ORBInitializer const &) = delete;

@@ -27,7 +27,6 @@
 #include "tao/debug.h"
 #include "tao/default_ports.h"
 #include "tao/Storable_FlatFileStream.h"
-
 #include <array>
 #include <memory>
 #include <string>

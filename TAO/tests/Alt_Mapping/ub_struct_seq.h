@@ -15,7 +15,6 @@ class Test_Unbounded_Struct_Sequence
 {
 public:
   Test_Unbounded_Struct_Sequence () = default;
-
   ~Test_Unbounded_Struct_Sequence () = default;
   Test_Unbounded_Struct_Sequence (Test_Unbounded_Struct_Sequence const &) = delete;
   Test_Unbounded_Struct_Sequence (Test_Unbounded_Struct_Sequence &&) = delete;

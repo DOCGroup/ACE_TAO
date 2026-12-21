@@ -84,7 +84,6 @@ namespace ACE_RMCast
     Profile (Profile const&) = default;
     Profile (Profile&&) = delete;
     Profile& operator= (Profile&&) = delete;
-
     class Header
     {
     public:
@@ -250,7 +249,6 @@ namespace ACE_RMCast
 
   public:
     Message& operator= (Message const&) = delete;
-
     Message ()
         : profiles_ (4)
     {
@@ -524,7 +522,6 @@ namespace ACE_RMCast
 
   public:
     ~Data () override = default;
-
     Data (Header const& h, istream& is)
         : Profile (h),
           size_ (h.size ()),

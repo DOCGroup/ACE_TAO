@@ -303,7 +303,6 @@ mmap_remap_test()
           reinterpret_cast<uintptr_t> (pool_base[i]);
         uintptr_t const next_address =
           reinterpret_cast<uintptr_t> (pool_base[i + 1]);
-
         if (current_address < next_address)
           {
             void * const tmp1 = pool_base[ i ];

@@ -8,7 +8,6 @@
 #include "tao/TSS_Resources.h"
 #include "tao/debug.h"
 #include "tao/ORB_Constants.h"
-
 #include <cstring>
 #include <memory>
 

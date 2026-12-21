@@ -21,7 +21,6 @@ public:
 
   /// Construct a list that manages at most maxsize objects.
   explicit JAWS_Cache_List (ACE_Allocator *alloc = nullptr, size_t maxsize = 8192);
-
   ~JAWS_Cache_List ();
   JAWS_Cache_List (JAWS_Cache_List const &) = delete;
   JAWS_Cache_List (JAWS_Cache_List &&) = delete;

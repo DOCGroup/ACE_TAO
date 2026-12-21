@@ -36,7 +36,6 @@ public:
 protected:
   /// @name ACE_Task hooks
   /// @{
-
   /// Initialize the router when it is added to the stream.
   int open (void *a = nullptr) override;
 
@@ -53,9 +52,7 @@ protected:
 
   /// @name Dynamic linking hooks
   /// @{
-
   int info (ACE_TCHAR **info_string, size_t length) const override;
-
   /// @}
 };
 

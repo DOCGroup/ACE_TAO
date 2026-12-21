@@ -704,7 +704,6 @@ class ACE_Export ACE_Service_Config_Guard
 public:
   ACE_Service_Config_Guard (ACE_Service_Config_Guard const &) = delete;
   ACE_Service_Config_Guard &operator= (ACE_Service_Config_Guard const &) = delete;
-
   explicit ACE_Service_Config_Guard (ACE_Service_Gestalt *psg);
   ~ACE_Service_Config_Guard ();
   ACE_Service_Config_Guard (ACE_Service_Config_Guard &&) = delete;

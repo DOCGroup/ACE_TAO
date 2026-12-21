@@ -38,10 +38,8 @@ public:
   ACE_SOCK_Dgram_Mcast_QoS &operator= (ACE_SOCK_Dgram_Mcast_QoS const &) = delete;
   ACE_SOCK_Dgram_Mcast_QoS (ACE_SOCK_Dgram_Mcast_QoS &&) = delete;
   ACE_SOCK_Dgram_Mcast_QoS &operator= (ACE_SOCK_Dgram_Mcast_QoS &&) = delete;
-
   /// @name Multicast group management
   /// @{
-
   /**
    * This is a QoS-enabled method for joining a multicast group, which
    * passes @a qos_params via @c ACE_OS::join_leaf(). The network
@@ -78,7 +76,6 @@ public:
 
   /// @name Data transfer
   /// @{
-
   /// Send @a buffer_count buffers from @a buffers to @a addr using overlapped
   /// I/O (uses @c WSASendTo()). Returns 0 on success.
   ssize_t send (iovec const buffers[],

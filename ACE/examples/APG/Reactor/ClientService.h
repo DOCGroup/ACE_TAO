@@ -26,7 +26,6 @@ public:
   ClientService (ClientService &&) = delete;
   ClientService &operator= (ClientService const &) = delete;
   ClientService &operator= (ClientService &&) = delete;
-
   int open (void * = nullptr) override;
 
   /// Called when input is available from the client.

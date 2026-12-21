@@ -9,7 +9,6 @@
 #include "ace/Asynch_IO_Impl.h"
 #include "ace/os_include/os_errno.h"
 #include "ace/Truncate.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

@@ -26,7 +26,6 @@ class Airplane_Client_i
 public:
   Airplane_Client_i () = default;
   ~Airplane_Client_i () = default;
-
   Airplane_Client_i (Airplane_Client_i const &) = delete;
   Airplane_Client_i &operator= (Airplane_Client_i const &) = delete;
   Airplane_Client_i (Airplane_Client_i &&) = delete;

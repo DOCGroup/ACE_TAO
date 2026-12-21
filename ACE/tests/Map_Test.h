@@ -17,7 +17,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "ace/Containers.h"
-
 #include <cstring>
 #include <memory>
 

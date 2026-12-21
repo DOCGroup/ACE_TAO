@@ -1,5 +1,4 @@
 #include "RLECompressor.h"
-
 #include <cstring>
 #include <limits>
 

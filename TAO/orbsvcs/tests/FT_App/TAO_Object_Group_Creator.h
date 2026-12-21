@@ -18,7 +18,6 @@
 #include <orbsvcs/FT_ReplicationManagerC.h>
 #include <orbsvcs/PortableGroupC.h>
 #include <ace/SString.h>
-
 #include <vector>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

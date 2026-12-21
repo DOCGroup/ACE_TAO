@@ -40,7 +40,6 @@ public:
   TAO_Exclusive_TMS &operator= (TAO_Exclusive_TMS &&) = delete;
   TAO_Exclusive_TMS () = delete;
   explicit TAO_Exclusive_TMS (TAO_Transport *transport);
-
   ~TAO_Exclusive_TMS () override;
 
   /**

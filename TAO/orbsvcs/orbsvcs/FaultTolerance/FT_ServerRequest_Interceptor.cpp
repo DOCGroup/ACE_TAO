@@ -6,7 +6,6 @@
 #include "tao/CDR.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "orbsvcs/Log_Macros.h"
-
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

@@ -5,7 +5,6 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
 #include "../common_args.cpp"
-
 #include <cstring>
 #include <memory>
 

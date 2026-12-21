@@ -58,9 +58,7 @@ public:
   TAO_Lookup& operator= (TAO_Lookup const&) = delete;
   TAO_Lookup (TAO_Lookup&&) = delete;
   TAO_Lookup& operator= (TAO_Lookup&&) = delete;
-
   explicit TAO_Lookup (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Lookup ();
 
   /// The query operation is the means by which an object can obtain
@@ -130,7 +128,6 @@ public:
   /// "limits_applied" from any federated or proxy queries must be
   /// concatenated onto the names of limits applied locally and
   /// returned.
-
   void
     query (char const* type,
            char const* constr,
@@ -257,9 +254,7 @@ public:
   TAO_Register& operator= (TAO_Register const&) = delete;
   TAO_Register (TAO_Register&&) = delete;
   TAO_Register& operator= (TAO_Register&&) = delete;
-
   explicit TAO_Register (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Register () override;
 
   /// The export operation is the means by which a service is
@@ -306,7 +301,6 @@ public:
   /// MissingMandatoryProperty exception is raised. If two or more
   /// properties with the same property name are included in this
   /// parameter, the DuplicatePropertyName exception is raised.
-
   CosTrading::OfferId _cxx_export (CORBA::Object_ptr reference,
                                    char const* type,
                                    CosTrading::PropertySeq const& properties) override;
@@ -478,9 +472,7 @@ public:
   TAO_Admin& operator= (TAO_Admin const&) = delete;
   TAO_Admin (TAO_Admin&&) = delete;
   TAO_Admin& operator= (TAO_Admin&&) = delete;
-
   explicit TAO_Admin (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Admin ();
 
   /// Search card is the cardinality of the offers searched for
@@ -569,9 +561,7 @@ public:
   TAO_Link& operator= (TAO_Link const&) = delete;
   TAO_Link (TAO_Link&&) = delete;
   TAO_Link& operator= (TAO_Link&&) = delete;
-
   explicit TAO_Link (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Link ();
 
   /// The add_link operation allows a trader subsequently to use the
@@ -683,9 +673,7 @@ public:
   TAO_Proxy& operator= (TAO_Proxy const&) = delete;
   TAO_Proxy (TAO_Proxy&&) = delete;
   TAO_Proxy& operator= (TAO_Proxy&&) = delete;
-
   explicit TAO_Proxy (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
-
   ~TAO_Proxy ();
 
   CosTrading::OfferId

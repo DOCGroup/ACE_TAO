@@ -6,7 +6,6 @@
 #include "tao/MProfile.h"
 #include "tao/Stub.h"
 #include "orbsvcs/FtRtEvent/Utils/resolve_init.h"
-
 #include <memory>
 
 int

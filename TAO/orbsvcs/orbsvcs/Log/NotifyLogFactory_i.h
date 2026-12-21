@@ -50,7 +50,6 @@ public:
   TAO_NotifyLogFactory_i ();
 
   explicit TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChannelFactory_ptr ecf);
-
   ~TAO_NotifyLogFactory_i () override;
   /// @}
 

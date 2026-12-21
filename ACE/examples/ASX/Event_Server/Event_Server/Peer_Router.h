@@ -122,7 +122,6 @@ private:
 
   /// Friend used to avoid compiler warnings for the private destructor.
   friend class Friend_Of_Peer_Router_Context;
-
 };
 
 /**

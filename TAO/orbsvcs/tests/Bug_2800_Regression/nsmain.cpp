@@ -130,7 +130,6 @@ int TestTask::svc ()
       root->bind_context (name, example_nc.in ());
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("'example' context of NS B bound in Naming Service A\n")));
-
       if (options_.shutdown_ns)
         {
           namingServiceB_.end ();

@@ -24,7 +24,6 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_stdlib.h"
-
 #include <cstdio>
 #include <cstring>
 #include <string>

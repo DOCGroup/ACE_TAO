@@ -1,8 +1,6 @@
 #include <cstdio>
-
 #include "ftp.h"
 #include "tao/debug.h"
-
 #include <memory>
 
 int

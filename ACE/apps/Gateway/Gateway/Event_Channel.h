@@ -7,7 +7,6 @@
 #define ACE_EVENT_CHANNEL
 
 #include <memory>
-
 #include "Connection_Handler_Connector.h"
 #include "Connection_Handler_Acceptor.h"
 #include "Consumer_Dispatch_Set.h"

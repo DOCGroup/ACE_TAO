@@ -23,7 +23,6 @@ public:
   Reactive_Logging_Server (Reactive_Logging_Server &&) = delete;
   Reactive_Logging_Server &operator= (Reactive_Logging_Server const &) = delete;
   Reactive_Logging_Server &operator= (Reactive_Logging_Server &&) = delete;
-
 protected:
   /// Keep track of the acceptor socket handle and all the
   /// connected stream socket handles.

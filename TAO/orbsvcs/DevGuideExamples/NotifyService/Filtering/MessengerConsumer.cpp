@@ -2,7 +2,6 @@
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
 #include "StructuredEventConsumer_i.h"
-
 #include <iostream>
 
 constexpr char ca_filter_expression[] =

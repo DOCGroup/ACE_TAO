@@ -19,7 +19,6 @@
 
 #include "ace/Unbounded_Queue.h"
 #include "ace/Thread_Mutex.h"
-
 #include <atomic>
 #include <memory>
 
@@ -95,7 +94,6 @@ namespace CORBA
 
     /// @name Reference counting
     /// @{
-
     ULong _incr_refcount ();
     ULong _decr_refcount ();
     /// @}

@@ -2,7 +2,6 @@
 #include "tests/Portable_Interceptors/context_match.h"
 
 #include "ace/Log_Msg.h"
-
 #include <cstring>
 
 const IOP::ServiceId service_id = 0xdeadbeef;

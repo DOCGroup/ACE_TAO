@@ -132,7 +132,6 @@ namespace TAO
   public:
     Storable_Exception () = delete;
     explicit Storable_Exception (std::string const &file_name);
-
     virtual ~Storable_Exception ();
 
     std::string const & get_file_name () const;

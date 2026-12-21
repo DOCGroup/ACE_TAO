@@ -5,7 +5,6 @@
 #include "ace/Log_Category.h"
 #include "ace/Functor_T.h"
 #include "ace/OS_NS_sys_time.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

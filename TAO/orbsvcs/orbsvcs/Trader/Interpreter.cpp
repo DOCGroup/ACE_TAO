@@ -1,5 +1,4 @@
 #include "orbsvcs/Trader/Interpreter.h"
-
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

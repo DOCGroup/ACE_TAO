@@ -22,7 +22,6 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 // Number of iterations to run the test.

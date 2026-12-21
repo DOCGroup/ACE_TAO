@@ -45,7 +45,6 @@ namespace
       : previous_ (ACE_Allocator::instance (this))
     {
     }
-
     ~Queue_Test_Allocator () override
     {
       ACE_Allocator::instance (this->previous_);

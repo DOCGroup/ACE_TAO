@@ -21,7 +21,6 @@ class ACEXML_SAXPrint_Handler : public ACEXML_DefaultHandler
 {
 public:
   explicit ACEXML_SAXPrint_Handler (ACEXML_Char const *name);
-
   ~ACEXML_SAXPrint_Handler () override = default;
   ACEXML_SAXPrint_Handler (ACEXML_SAXPrint_Handler const &) = delete;
   ACEXML_SAXPrint_Handler (ACEXML_SAXPrint_Handler &&) = delete;

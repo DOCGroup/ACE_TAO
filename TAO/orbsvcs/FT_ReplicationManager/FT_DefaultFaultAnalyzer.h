@@ -35,7 +35,6 @@ namespace TAO
   {
   public:
     FT_DefaultFaultAnalyzer () = default;
-
     ~FT_DefaultFaultAnalyzer () override;
 
   public:

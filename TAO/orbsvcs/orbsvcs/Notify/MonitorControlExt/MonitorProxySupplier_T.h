@@ -43,7 +43,6 @@ class TAO_MonitorProxySupplier_T
 public:
   /// Construct a monitor supplier admin
   TAO_MonitorProxySupplier_T () = default;
-
   /// Remove the statistics for this event channel
   ~TAO_MonitorProxySupplier_T () override;
   TAO_MonitorProxySupplier_T (TAO_MonitorProxySupplier_T const&) = delete;

@@ -83,19 +83,16 @@ int ACE_TMAIN (int, ACE_TCHAR **)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - entered\n")));
-
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - cycle 1 ...\n")));
   loadunloadcycle ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - cycle 1 done\n")));
-
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - cycle 2 ...\n")));
   loadunloadcycle ();
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - cycle 2 done\n")));
-
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) main - leaving\n")));
 

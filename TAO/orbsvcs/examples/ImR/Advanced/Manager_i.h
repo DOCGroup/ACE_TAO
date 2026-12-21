@@ -12,7 +12,6 @@ class  Manager_i
 {
 public:
   explicit Manager_i (long retry_count);
-
   ~Manager_i () override = default;
   Manager_i (Manager_i const &) = delete;
   Manager_i (Manager_i &&) = delete;

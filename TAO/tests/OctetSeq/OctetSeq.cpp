@@ -15,7 +15,6 @@
 #include "tao/ORB.h"
 #include "tao/CDR.h"
 #include "testC.h"
-
 #include <cstddef>
 #include <cstring>
 #include <memory>

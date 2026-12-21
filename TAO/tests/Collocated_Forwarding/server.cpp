@@ -1,7 +1,6 @@
 #include "ace/Get_Opt.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdlib.h"
-
 #include <memory>
 
 #if TAO_HAS_INTERCEPTORS

@@ -9,7 +9,6 @@
 #define TAO_ORBSVCS_LOGGER_I_H
 
 #include <string>
-
 #include "LoggerS.h"
 #include "ace/Hash_Map_Manager.h"
 #include "ace/SString.h"

@@ -461,7 +461,6 @@ public:
 protected:
   /// @name Dynamic linking hooks.
   /// @{
-
   /// Called when service is linked.
   int init (int argc, ACE_TCHAR *argv[]) override;
 

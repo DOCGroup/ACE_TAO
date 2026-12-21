@@ -1,8 +1,6 @@
 #include "MT_AMH_Server.h"
 #include "AMH_Servant.h"
-
 #include "ace/OS_NS_stdlib.h"
-
 #include <memory>
 
 int

@@ -22,7 +22,6 @@ class Echo_Client_Request_Interceptor
 {
 public:
   explicit Echo_Client_Request_Interceptor (char const *orb_id);
-
   ~Echo_Client_Request_Interceptor () override = default;
 
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;

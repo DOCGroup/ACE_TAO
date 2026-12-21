@@ -1,6 +1,5 @@
 #include <cstdio>
 #include <memory>
-
 #include "test_i.h"
 #include "tao/ORB_Core.h"
 #include "ace/Get_Opt.h"
