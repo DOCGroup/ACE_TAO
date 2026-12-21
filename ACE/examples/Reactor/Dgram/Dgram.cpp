@@ -54,7 +54,6 @@ public:
   //FUZZ: disable check_for_lack_ACE_OS
   /// Send the @a buf to the peer.
   int send (char const *buf, size_t len, ACE_INET_Addr const &);
-  // Send the <buf> to the peer.
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:

@@ -1050,7 +1050,6 @@ TAO_AV_UDP_QoS_Acceptor::close ()
 }
 
 // TAO_AV_UDP_Connector
-//------------------------------------------------------------
 TAO_AV_UDP_QoS_Connector::TAO_AV_UDP_QoS_Connector () = default;
 
 TAO_AV_UDP_QoS_Connector::~TAO_AV_UDP_QoS_Connector () = default;

@@ -22,7 +22,6 @@ public:
   Big_Reply_i &operator= (Big_Reply_i const &) = delete;
   Big_Reply_i &operator= (Big_Reply_i &&) = delete;
 
-  ///Destructor
   ~Big_Reply_i () override = default;
 
   /// @name Skeleton methods

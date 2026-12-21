@@ -133,8 +133,8 @@ private:
   /// @}
 
 protected:
-  /// =CosNotifyChannelAdmin::EventChannel methods
-
+  /// @name CosNotifyChannelAdmin::EventChannel methods
+  /// @{
   ::CosNotifyChannelAdmin::EventChannelFactory_ptr MyFactory () override;
 
   ::CosNotifyChannelAdmin::ConsumerAdmin_ptr default_consumer_admin () override;
@@ -167,6 +167,7 @@ protected:
   ::CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
   ::CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
+  /// @}
 
 private:
   TAO_Notify_ConsumerAdmin_Container& ca_container();
