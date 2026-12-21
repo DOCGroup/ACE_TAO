@@ -12,6 +12,7 @@
  */
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/Thread.h"
 #include "ace/Thread_Manager.h"
 #include "ace/SPIPE_Addr.h"
@@ -180,7 +181,7 @@ server (void *)
     }
   else
     {
-      ACE_TEST_ASSERT(ACE_OS::memcmp(ACE_ALPHABET, buf, ACE_OS::strlen (ACE_ALPHABET)) == 0);
+      ACE_TEST_ASSERT(std::memcmp(ACE_ALPHABET, buf, ACE_OS::strlen (ACE_ALPHABET)) == 0);
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("End of connection. Closing handle\n")));
