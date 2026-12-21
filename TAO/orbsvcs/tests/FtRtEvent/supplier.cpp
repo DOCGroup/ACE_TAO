@@ -97,8 +97,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       mgr->activate ();
 
-    PushSupplier_impl push_supplier(orb.in ());
-    if (push_supplier.init(channel.in ()) == -1)
+    PushSupplier_impl push_supplier (orb.in ());
+    if (push_supplier.init (channel.in ()) == -1)
     {
       return -1;
     }

@@ -187,7 +187,7 @@ namespace
     char buf[256]= {'\0'};
     if (endpoint->addr_to_string (buf, sizeof(buf)-1u) < 0)
     {
-      std::strcpy( buf, "{Endpoint too long}" );
+      std::strcpy (buf, "{Endpoint too long}");
     }
     ACE_DEBUG ((LM_DEBUG, " Endpoint: %C\n", buf));
   }

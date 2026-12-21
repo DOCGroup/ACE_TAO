@@ -120,7 +120,7 @@ getapp::getapp(int argc, char *argv[]): valid_(0)
   Vb vb;                                  // construct a Vb object
   if (req.valid ())
     {
-      vb.set_oid( req);                    // set the Oid portion of the Vb
+      vb.set_oid (req); // set the Oid portion of the Vb
     }
   else {
      vb.set_oid (def_oid); // set the Oid portion of the Vb

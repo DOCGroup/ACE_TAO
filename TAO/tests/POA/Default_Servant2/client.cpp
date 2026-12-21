@@ -16,8 +16,8 @@
 struct Client_Options
 {
   ACE_TCHAR const *ior_file {};
-  ACE_TCHAR const *filename {ACE_TEXT ("test")};
-  ACE_TCHAR const *message {ACE_TEXT ("POA rules!!")};
+  ACE_TCHAR const *filename { ACE_TEXT ("test") };
+  ACE_TCHAR const *message { ACE_TEXT ("POA rules!!") };
 };
 
 static int

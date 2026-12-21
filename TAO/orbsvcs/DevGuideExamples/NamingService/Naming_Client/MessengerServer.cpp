@@ -7,7 +7,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     //Get reference to Root POA
     CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA" );
@@ -37,8 +37,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     }
 
     // Bind the Messenger object
-    name.length( 2 );
-    name[1].id = CORBA::string_dup( "Messenger" );
+    name.length (2);
+    name[1].id = CORBA::string_dup ("Messenger");
 
     // Create an object
     PortableServer::Servant_var<Messenger_i> servant = new Messenger_i;
@@ -49,8 +49,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     std::cout << "Messenger object bound in Naming Service" << std::endl;
 
     // Accept requests
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
   }
   catch(const CORBA::Exception& ex) {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;

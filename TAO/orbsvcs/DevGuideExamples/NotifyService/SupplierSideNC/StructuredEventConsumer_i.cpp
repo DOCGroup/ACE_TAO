@@ -14,7 +14,7 @@ StructuredEventConsumer_i::push_structured_event (CosNotification::StructuredEve
 
    for (unsigned int i=0; i<event.filterable_data.length(); i++) {
      event.filterable_data[i].value >>= value;
-     std::cout << event.filterable_data[i].name << "\t" <<value<< std::endl;
+     std::cout << event.filterable_data[i].name << "\t" << value << std::endl;
   }
 
    std::cerr << "MessengerConsumer: success" << std::endl;

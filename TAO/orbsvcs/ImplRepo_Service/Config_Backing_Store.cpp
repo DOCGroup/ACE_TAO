@@ -5,23 +5,23 @@
 #include "utils.h"
 #include "ace/OS_NS_unistd.h"
 
-static ACE_TCHAR const* STARTUP_COMMAND = ACE_TEXT("StartupCommand");
-static ACE_TCHAR const* WORKING_DIR = ACE_TEXT("WorkingDir");
-static ACE_TCHAR const* ENVIRONMENT = ACE_TEXT("Environment");
-static ACE_TCHAR const* ACTIVATION = ACE_TEXT("Activation");
-static ACE_TCHAR const* PARTIAL_IOR = ACE_TEXT("Location");
-static ACE_TCHAR const* IOR = ACE_TEXT("IOR");
-static ACE_TCHAR const* START_LIMIT = ACE_TEXT("StartLimit");
-static ACE_TCHAR const* ACTIVATOR = ACE_TEXT("Activator");
-static ACE_TCHAR const* SERVERS_ROOT_KEY = ACE_TEXT("Servers");
-static ACE_TCHAR const* ACTIVATORS_ROOT_KEY = ACE_TEXT("Activators");
-static ACE_TCHAR const* TOKEN = ACE_TEXT("Token");
-static ACE_TCHAR const* SERVER_ID = ACE_TEXT("ServerId");
-static ACE_TCHAR const* JACORB_SERVER = ACE_TEXT("JacORBServer");
-static ACE_TCHAR const* ALTKEY = ACE_TEXT("AltKey");
-static ACE_TCHAR const* POA = ACE_TEXT("POA");
-static ACE_TCHAR const* PEERS = ACE_TEXT("Peers");
-static ACE_TCHAR const* CONFIG_PID = ACE_TEXT("Pid");
+static ACE_TCHAR const *STARTUP_COMMAND = ACE_TEXT("StartupCommand");
+static ACE_TCHAR const *WORKING_DIR = ACE_TEXT("WorkingDir");
+static ACE_TCHAR const *ENVIRONMENT = ACE_TEXT("Environment");
+static ACE_TCHAR const *ACTIVATION = ACE_TEXT("Activation");
+static ACE_TCHAR const *PARTIAL_IOR = ACE_TEXT("Location");
+static ACE_TCHAR const *IOR = ACE_TEXT("IOR");
+static ACE_TCHAR const *START_LIMIT = ACE_TEXT("StartLimit");
+static ACE_TCHAR const *ACTIVATOR = ACE_TEXT("Activator");
+static ACE_TCHAR const *SERVERS_ROOT_KEY = ACE_TEXT("Servers");
+static ACE_TCHAR const *ACTIVATORS_ROOT_KEY = ACE_TEXT("Activators");
+static ACE_TCHAR const *TOKEN = ACE_TEXT("Token");
+static ACE_TCHAR const *SERVER_ID = ACE_TEXT("ServerId");
+static ACE_TCHAR const *JACORB_SERVER = ACE_TEXT("JacORBServer");
+static ACE_TCHAR const *ALTKEY = ACE_TEXT("AltKey");
+static ACE_TCHAR const *POA = ACE_TEXT("POA");
+static ACE_TCHAR const *PEERS = ACE_TEXT("Peers");
+static ACE_TCHAR const *CONFIG_PID = ACE_TEXT("Pid");
 #if defined (ACE_WIN32) && !defined (ACE_LACKS_WIN32_REGISTRY)
 static ACE_TCHAR const WIN32_REG_KEY[] = ACE_TEXT ("Software\\TAO\\ImplementationRepository");
 #endif

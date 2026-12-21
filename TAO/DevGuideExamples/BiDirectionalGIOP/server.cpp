@@ -14,7 +14,7 @@ int callback_count = 10;
 int
 parse_args(int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts(argc, argv, ACE_TEXT("o:i:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:i:"));
   int c;
 
   while((c = get_opts()) != -1)
@@ -51,8 +51,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POA_var root_poa = PortableServer::POA::_narrow(obj.in());
     PortableServer::POAManager_var poa_manager = root_poa->the_POAManager();
     // Policies for the childPOA to be created.
-    CORBA::PolicyList policies(1);
-    policies.length(1);
+    CORBA::PolicyList policies (1);
+    policies.length (1);
     CORBA::Any pol;
     pol <<= BiDirPolicy::BOTH;
     policies[0] =
@@ -79,7 +79,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::ofstream outfile(ACE_TEXT_ALWAYS_CHAR(ior_output_file.c_str()));
       outfile << ior.in();
     }
-    std::cout << "Activated as " << ior.in() << std::endl;
+    std::cout << "Activated as " << ior.in () << std::endl;
 
     // Our own special orb->run() that knows how to callback clients
     while (true) {
@@ -98,7 +98,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::Boolean etherealize = true, wait = true;
     poa->destroy(etherealize, wait);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   }

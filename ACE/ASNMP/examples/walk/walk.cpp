@@ -101,16 +101,16 @@ walkapp::walkapp(int argc, char *argv[]): valid_(0)
          break;
 
        case 'c':
-         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
-         target_.set_read_community(community_);
+         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
+         target_.set_read_community (community_);
          break;
 
        case 'r':
-         target_.set_retry(ACE_OS::atoi (get_opt.opt_arg()));
+         target_.set_retry (ACE_OS::atoi (get_opt.opt_arg ()));
          break;
 
        case 't':
-         target_.set_timeout(ACE_OS::atoi (get_opt.opt_arg()));
+         target_.set_timeout (ACE_OS::atoi (get_opt.opt_arg ()));
          break;
 
        default:
@@ -118,12 +118,12 @@ walkapp::walkapp(int argc, char *argv[]): valid_(0)
        }
 
   Vb vb;                                  // construct a Vb object
-  if (req.valid())
+  if (req.valid ())
     {
       vb.set_oid (req); // set the Oid portion of the Vb
     }
   else {
-     vb.set_oid( def_oid);               // set the Oid portion of the Vb
+     vb.set_oid (def_oid); // set the Oid portion of the Vb
   }
   pdu_ += vb;
   vb.get_oid (oid_); // store for later use

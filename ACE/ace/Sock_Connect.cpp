@@ -395,7 +395,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
      }
 
    // check if the canonical name is the FQDN
-   if (!std::strchr(hp->h_name, '.'))
+   if (!std::strchr (hp->h_name, '.'))
      {
        // list of address
        char** p;
@@ -408,7 +408,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
          {
            for (q = hp->h_aliases; *q != 0; ++q)
              {
-               if (std::strchr(*q, '.'))
+               if (std::strchr (*q, '.'))
                  {
                    // we got an FQDN from an alias. use this
                    if (std::strlen (*q) >= len)

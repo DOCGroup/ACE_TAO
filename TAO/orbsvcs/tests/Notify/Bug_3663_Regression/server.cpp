@@ -10,8 +10,7 @@ ACE_TCHAR const * const scpc_loadOrb = ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE(
   "bug3663",
   TAO_VERSION,
   "_make_DllORB",
-  "testDllOrb -ORBDebugLevel 0 -ORBId testDllOrb -ORBDottedDecimalAddresses 1"
-);
+  "testDllOrb -ORBDebugLevel 0 -ORBId testDllOrb -ORBDottedDecimalAddresses 1");
 
 ACE_TCHAR const * const scpc_unloadOrb = ACE_REMOVE_SERVICE_DIRECTIVE("testDllOrb");
 
@@ -20,17 +19,13 @@ ACE_TCHAR const * const scpc_loadNotifyService = ACE_DYNAMIC_VERSIONED_SERVICE_D
   "TAO_Notify_Service",
   TAO_VERSION,
   "_make_TAO_Notify_Service_Driver_INCORRECT",
-  "-NoNameSvc -RunThreads 0"
-);
+  "-NoNameSvc -RunThreads 0");
 
 ACE_TCHAR const * const scpc_unloadNotifyService = ACE_REMOVE_SERVICE_DIRECTIVE("testNotifyService");
 
 void loadunloadcycle()
 {
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 
   int result = ACE_Service_Config::process_directive(scpc_loadOrb);
   ACE_DEBUG((
@@ -104,10 +99,7 @@ void loadunloadcycle()
 
 int ACE_TMAIN (int, ACE_TCHAR**)
 {
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) main - entered\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) main - entered\n")));
 
   ACE_DEBUG((
     LM_DEBUG,

@@ -5,24 +5,24 @@
 class NodeFactory : public CORBA::ValueFactoryBase
 {
  public:
-  static void register_new_factory(CORBA::ORB& orb);
-  CORBA::ValueBase* create_for_unmarshal() override;
+  static void register_new_factory (CORBA::ORB& orb);
+  CORBA::ValueBase *create_for_unmarshal () override;
 };
 
 
 class BoxedValueFactory : public CORBA::ValueFactoryBase
 {
  public:
-  static void register_new_factory(CORBA::ORB& orb);
-  CORBA::ValueBase* create_for_unmarshal() override;
+  static void register_new_factory (CORBA::ORB& orb);
+  CORBA::ValueBase *create_for_unmarshal () override;
 };
 
 
 class BaseValueFactory : public CORBA::ValueFactoryBase
 {
  public:
-  static void register_new_factory(CORBA::ORB& orb);
-  CORBA::ValueBase* create_for_unmarshal() override;
+  static void register_new_factory (CORBA::ORB& orb);
+  CORBA::ValueBase *create_for_unmarshal () override;
 };
 
 

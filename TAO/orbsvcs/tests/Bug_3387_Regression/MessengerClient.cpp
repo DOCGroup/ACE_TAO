@@ -38,7 +38,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     // Initialize orb
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
     {
@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     // Narrow
-    Messenger_var const messenger = Messenger::_narrow( obj.in());
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
     if (CORBA::is_nil(messenger.in())) {
       std::cerr << "Argument is not a Messenger reference" << std::endl;
       return 1;
@@ -62,10 +62,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::String_var message = CORBA::string_dup(
       "Where can I get TAO?");
     for (int i=0; i<120; i++) {
-      ACE_OS::sleep(1);
+      ACE_OS::sleep (1);
       messenger->send_message ("person@company.com",
                                "OCI's Distribution of TAO",
-                               message.inout());
+                               message.inout ());
     }
   }
   catch(const CORBA::Exception& ex)

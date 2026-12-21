@@ -27,7 +27,7 @@ void
 parse_filename (Session &session, char * buffer)
 {
   Log log(session);
-  if (std::strchr(buffer,'=') == nullptr)
+  if (std::strchr (buffer, '=') == nullptr)
     {
       log.process_file (ACE_TEXT_CHAR_TO_TCHAR(buffer));
     }

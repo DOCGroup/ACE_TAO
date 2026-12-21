@@ -30,19 +30,19 @@ namespace ACE_SCTP
   hist_t *histogram(char *name, unsigned int num_bins, double first,
                     double last);
 
-  void set_outer(unsigned int max_num_outer, hist_t *hist);
+  void set_outer (unsigned int max_num_outer, hist_t *hist);
 
-  void enable_skew(hist_t *hist);
+  void enable_skew (hist_t *hist);
 
   void add_field(char *key, char *value, hist_t *hist);
 
   void add_field_n(char *key, int value, hist_t *hist);
 
-  void record(double point, hist_t *hist);
+  void record (double point, hist_t *hist);
 
   void report_to(FILE *strm, hist_t *hist);
 
-  void report();
+  void report ();
 
   void stats_init();
 
