@@ -198,7 +198,8 @@
   #if !defined (ACE_AS_STATIC_LIBS)
   #  define ACE_HAS_SVR4_DYNAMIC_LINKING
   #endif
-  #define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
+  #define ACE_HAS_2_PARAM_ASCTIME_R
+  #define ACE_HAS_2_PARAM_CTIME_R
   #define ACE_LACKS_REGEX_H
   #if defined ACE_HAS_PENTIUM
   // Bug to workaround VxWorks 6.4 x86
@@ -235,7 +236,8 @@
   #define ACE_LACKS_SYS_TIME_H
   #define ACE_LACKS_SYS_SELECT_H
   #define ACE_MKDIR_LACKS_MODE
-  #define ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R
+  #define ACE_HAS_SIZET_PTR_ASCTIME_R
+  #define ACE_HAS_SIZET_PTR_CTIME_R
   #define ACE_LACKS_SEARCH_H
   #define ACE_LACKS_SYSCONF
   #define ACE_LACKS_GETPPID
