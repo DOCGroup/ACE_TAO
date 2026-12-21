@@ -65,7 +65,7 @@ operator<< (std::ostream& os, CCS::Thermostat::BtData const& btd)
 static std::ostream &
 operator<< (std::ostream& os, CCS::Controller::EChange const& ec)
 {
-    for (CORBA::ULong i = 0; i < ec.errors.length(); i++) {
+    for (CORBA::ULong i {}; i < ec.errors.length(); i++) {
         os << "Change failed:" << endl;
         os << ec.errors[i].tmstat_ref.in(); // Overloaded <<
         os << ec.errors[i].info << endl;    // Overloaded <<
@@ -187,7 +187,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
         // Show details for each device.
-        for (CORBA::ULong i = 0; i < list->length(); i++)
+        for (CORBA::ULong i {}; i < list->length(); i++)
           std::cout << list[i].in();
         std::cout << std::endl;
 
@@ -204,7 +204,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
         // Find first thermostat in list.
         CCS::Thermostat_var tmstat;
-        for (   CORBA::ULong j = 0;
+        for (   CORBA::ULong j {};
                 j < list->length () && CORBA::is_nil (tmstat.in ());
                 j++)
         {
@@ -239,7 +239,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ctrl->find (ss);
 
         // Show the devices found in that room.
-        for (CORBA::ULong k = 0; k < ss.length(); k++)
+        for (CORBA::ULong k {}; k < ss.length(); k++)
           std::cout << ss[k].device.in();      // Overloaded <<
         std::cout << std::endl;
 
@@ -248,7 +248,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // containing only thermostats.
         std::cout << "Increasing thermostats by 40 degrees." << std::endl;
         CCS::Controller::ThermostatSeq tss;
-        for (CORBA::ULong l = 0; l < list->length(); l++)
+        for (CORBA::ULong l {}; l < list->length(); l++)
         {
             tmstat = CCS::Thermostat::_narrow (list[l]);
             if (CORBA::is_nil (tmstat.in ()))

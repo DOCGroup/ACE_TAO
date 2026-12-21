@@ -27,7 +27,7 @@ static int run_tests(ACEXML_String test_strings[NUM_TEST_STRS], int iterations)
 {
   // Test 1 - Escape the strings using a new temporary string each iteration.
   ACE_Time_Value start = ACE_OS::gettimeofday();
-  int i = 0;
+  int i {};
   for (i = 0; i < iterations; ++i)
   {
     ACEXML_String const tmp = ACEXML_escape_string (test_strings[i % NUM_TEST_STRS]);
@@ -101,9 +101,9 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   }
 
   ACE_DEBUG ((LM_DEBUG, "Rerun tests with larger strings\n"));
-  for (int i = 0; i < NUM_TEST_STRS; ++i)
+  for (int i {}; i < NUM_TEST_STRS; ++i)
   {
-    for (int j = 0; j < 5; ++j)
+    for (int j {}; j < 5; ++j)
     {
       test_strings[i] += test_strings[i];
     }

@@ -128,7 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Testing: make several invocations on test objects.
-      for (int i = 0; i < 5; ++i)
+      for (int i {}; i < 5; ++i)
         {
           server1->test_method (server1_priority);
           server2->test_method (server2_priority);

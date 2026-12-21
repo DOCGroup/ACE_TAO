@@ -54,7 +54,7 @@ EC_Consumer::EC_Consumer (CORBA::ORB_var orb,
 void
 EC_Consumer::push (RtecEventComm::EventSet const &events)
 {
-  for (CORBA::ULong i = 0; i < events.length (); ++i)
+  for (CORBA::ULong i {}; i < events.length (); ++i)
     {
       switch (events[i].header.type)
         {

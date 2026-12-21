@@ -33,7 +33,7 @@ operator>> (TAO_InputCDR& cdr, ECM_Data& x)
     {
       // ACE_DEBUG ((LM_DEBUG, "Decoding <%d> elements\n", count));
 
-      for (CORBA::ULong i = 0; i < count && cdr.good_bit (); ++i)
+      for (CORBA::ULong i {}; i < count && cdr.good_bit (); ++i)
         {
           CORBA::ULong ext_id {};
           CORBA::Double int_id {};

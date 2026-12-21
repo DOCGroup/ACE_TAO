@@ -14,7 +14,7 @@
 // Data Section
 
 static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
-static CORBA::Boolean filter = 0;
+static CORBA::Boolean filter {};
 static unsigned int consumers = 2;
 static unsigned int batch_size = 10;
 static unsigned int expected = 100;  // 100 sets of 10
@@ -73,7 +73,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 static CosNotifyChannelAdmin::ConsumerAdmin_ptr
 create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::ConsumerAdmin_var admin =
     ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP,
                            adminid);
@@ -108,7 +108,7 @@ static void
 create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
-  for(unsigned int i = 0; i < consumers; i++)
+  for(unsigned int i {}; i < consumers; i++)
     {
       // startup the first consumer
       char name[64] = "";

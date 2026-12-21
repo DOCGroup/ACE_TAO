@@ -112,7 +112,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       for (int j = 0; j < 100; ++j)
         {
-          ACE_hrtime_t const start = 0;
+          ACE_hrtime_t const start {};
           (void) roundtrip->test_method (start);
         }
 
