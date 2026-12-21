@@ -46,14 +46,14 @@ twoway_server (void *arg)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "disable"),
-                         0);
+                        0);
     }
   else if (new_stream->get_remote_addr (cli_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "get_remote_addr"),
-                         0);
+                        0);
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -167,14 +167,14 @@ oneway_server (void *arg)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "disable"),
-                         0);
+                        0);
     }
   else if (new_stream->get_remote_addr (cli_addr) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "get_remote_addr"),
-                         0);
+                        0);
     }
 
   ACE_DEBUG ((LM_DEBUG,

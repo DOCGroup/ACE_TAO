@@ -107,11 +107,11 @@ CM_Client::receive (int timeout)
   for (char const *host_name;
        Multicast_Manager::get_next_non_responding_host (host_name);
        )
-    {
+                {
       ACE_DEBUG ((LM_DEBUG,
                   "%s did not respond\n",
                   host_name));
-    }
+                }
   return 1;
 }
 

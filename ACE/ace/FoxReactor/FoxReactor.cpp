@@ -103,7 +103,7 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
 
 long ACE_FoxReactor::onFileEvents (FXObject * /* ob */, FXSelector se, void *handle)
 {
-  FXSelector const sel=FXSELTYPE(se);
+  FXSelector const sel = FXSELTYPE (se);
   ACE_Select_Reactor_Handle_Set dispatch_set;
   bool f=false;
   if(sel==SEL_IO_READ){

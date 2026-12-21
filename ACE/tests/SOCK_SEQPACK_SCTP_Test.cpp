@@ -97,7 +97,7 @@ Server (void *arg)
   if (0 == result)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("(%P|%t) select timed out, shutting down\n")),
+                         ACE_TEXT ("(%P|%t) select timed out, shutting down\n")),
                         0);
     }
 
@@ -148,7 +148,7 @@ Server (void *arg)
       //FUZZ: disable check_for_lack_ACE_OS
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) Negative test fail: Association")
-                  ACE_TEXT(".send_n succeeded after abort()\n")));
+                  ACE_TEXT (".send_n succeeded after abort()\n")));
       //FUZZ: enable check_for_lack_ACE_OS
   }
 

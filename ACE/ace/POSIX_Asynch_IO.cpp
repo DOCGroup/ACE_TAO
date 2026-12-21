@@ -412,7 +412,7 @@ ACE_POSIX_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
         ((LM_ERROR,
           ACE_TEXT ("ACE_POSIX_Asynch_Write_Stream::write:")
           ACE_TEXT ("Attempt to write 0 bytes\n")),
-        -1);
+         -1);
     }
 
   ACE_POSIX_Asynch_Write_Stream_Result *result {};
@@ -646,7 +646,7 @@ ACE_POSIX_Asynch_Write_File::write (ACE_Message_Block &message_block,
         ((LM_ERROR,
           ACE_TEXT ("ACE_POSIX_Asynch_Write_File::write:")
           ACE_TEXT ("Attempt to write 0 bytes\n")),
-        -1);
+         -1);
     }
 
   ACE_POSIX_Asynch_Write_File_Result *result {};
@@ -797,9 +797,9 @@ ACE_POSIX_Asynch_Accept::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
   if (this->flg_open_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("%N:%l:ACE_POSIX_Asynch_Accept::open:")
-                         ACE_TEXT("acceptor already open\n")),
-                        -1);
+                            ACE_TEXT("%N:%l:ACE_POSIX_Asynch_Accept::open:")
+                            ACE_TEXT("acceptor already open\n")),
+                           -1);
     }
 
   if (-1 == ACE_POSIX_Asynch_Operation::open (handler_proxy,
@@ -842,9 +842,9 @@ ACE_POSIX_Asynch_Accept::accept (ACE_Message_Block &message_block,
   if (!this->flg_open_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("%N:%l:ACE_POSIX_Asynch_Accept::accept")
-                         ACE_TEXT("acceptor was not opened before\n")),
-                        -1);
+                            ACE_TEXT("%N:%l:ACE_POSIX_Asynch_Accept::accept")
+                            ACE_TEXT("acceptor was not opened before\n")),
+                           -1);
     }
 
   // Sanity check: make sure that enough space has been allocated by
@@ -1084,9 +1084,9 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
     if (this->result_queue_.dequeue_head (result) != 0)
       {
         ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT("%N:%l:(%P | %t):%p\n"),
-                    ACE_TEXT("ACE_POSIX_Asynch_Accept::handle_input:")
-                    ACE_TEXT( " dequeueing failed")));
+                       ACE_TEXT("%N:%l:(%P | %t):%p\n"),
+                       ACE_TEXT("ACE_POSIX_Asynch_Accept::handle_input:")
+                       ACE_TEXT( " dequeueing failed")));
       }
 
     // Disable the handle in the reactor if no more accepts are pending.
@@ -1820,8 +1820,8 @@ ACE_POSIX_Asynch_Transmit_Handler::transmit ()
                       nullptr) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "ACE_Asynch_Transmit_Handler:read_file open failed\n"),
-                        -1);
+                           "ACE_Asynch_Transmit_Handler:read_file open failed\n"),
+                           -1);
     }
 
   // Open Asynch_Write_Stream.
@@ -1831,8 +1831,8 @@ ACE_POSIX_Asynch_Transmit_Handler::transmit ()
                       nullptr) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "ACE_Asynch_Transmit_Handler:write_stream open failed\n"),
-                        -1);
+                           "ACE_Asynch_Transmit_Handler:write_stream open failed\n"),
+                           -1);
     }
 
   // Transmit the header.
@@ -1842,8 +1842,8 @@ ACE_POSIX_Asynch_Transmit_Handler::transmit ()
                        0) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         "Asynch_Transmit_Handler:transmitting header:write_stream failed\n"),
-                        -1);
+                           "Asynch_Transmit_Handler:transmitting header:write_stream failed\n"),
+                           -1);
     }
   return 0;
 }
@@ -1999,8 +1999,8 @@ ACE_POSIX_Asynch_Transmit_Handler::initiate_read_file ()
                            this->result_->signal_number ()) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             "Error:Asynch_Transmit_Handler:write_stream writing trailer failed\n"),
-                            -1);
+                                "Error:Asynch_Transmit_Handler:write_stream writing trailer failed\n"),
+                               -1);
         }
       return 0;
     }
@@ -2050,9 +2050,9 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
   if (file_size == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("Error:%N:%l:%p\n"),
-                         ACE_TEXT("POSIX_Asynch_Transmit_File:filesize failed")),
-                        -1);
+                            ACE_TEXT("Error:%N:%l:%p\n"),
+                            ACE_TEXT("POSIX_Asynch_Transmit_File:filesize failed")),
+                           -1);
     }
 
   if (bytes_to_write == 0)
@@ -2063,9 +2063,9 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
   if (offset > (size_t) file_size)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("Error:%p\n"),
-                         ACE_TEXT("Asynch_Transmit_File:File size is less than offset")),
-                        -1);
+                            ACE_TEXT("Error:%p\n"),
+                            ACE_TEXT("Asynch_Transmit_File:File size is less than offset")),
+                           -1);
     }
 
   if (offset != 0)
@@ -2361,7 +2361,7 @@ ACE_POSIX_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
         ((LM_ERROR,
           ACE_TEXT ("ACE_POSIX_Asynch_Write_Stream::write:")
           ACE_TEXT ("Attempt to write 0 bytes\n")),
-        -1);
+         -1);
     }
 
   ACE_POSIX_Asynch_Write_Dgram_Result *result {};

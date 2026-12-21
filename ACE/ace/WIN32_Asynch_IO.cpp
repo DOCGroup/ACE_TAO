@@ -85,8 +85,8 @@ ACE_WIN32_Asynch_Result::post_completion (ACE_Proactor_Impl *proactor)
   if (win32_proactor == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Dynamic cast to WIN32 Proactor failed\n")),
-                        -1);
+                            ACE_TEXT ("Dynamic cast to WIN32 Proactor failed\n")),
+                           -1);
     }
 
   // Post myself.
@@ -158,7 +158,7 @@ ACE_WIN32_Asynch_Operation::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
       return -1;
     }
 
-  if (this->proactor_!= nullptr)
+  if (this->proactor_ != nullptr)
     // update implementation.
     this->win32_proactor_ =
       dynamic_cast <ACE_WIN32_Proactor *>(this->proactor_->implementation ());
@@ -502,9 +502,9 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
   if (bytes_to_read == 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE_WIN32_Asynch_Read_Stream::readv:")
-                         ACE_TEXT ("Attempt to read 0 bytes\n")),
-                        -1);
+                            ACE_TEXT ("ACE_WIN32_Asynch_Read_Stream::readv:")
+                            ACE_TEXT ("Attempt to read 0 bytes\n")),
+                           -1);
     }
 
   // Create the Asynch_Result.
@@ -918,8 +918,8 @@ ACE_WIN32_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
       if (ACE::debug ())
         {
           ACELIB_DEBUG ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("Initiating write")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Initiating write")));
         }
       delete result;
       initiate_result = -1;
@@ -1002,9 +1002,9 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
   if ( bytes_to_write == 0 )
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE_WIN32_Asynch_Write_Stream::writev:")
-                         ACE_TEXT ("Attempt to write 0 bytes\n")),
-                        -1);
+                            ACE_TEXT ("ACE_WIN32_Asynch_Write_Stream::writev:")
+                            ACE_TEXT ("Attempt to write 0 bytes\n")),
+                           -1);
     }
 
   ACE_WIN32_Asynch_Write_Stream_Result *result {};
@@ -1371,9 +1371,9 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
     if (msg_space < page_size)
       {
         ACELIB_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("ACE_WIN32_Asynch_Read_File::readv:")
-                           ACE_TEXT ("Invalid message block size\n")),
-                          -1);
+                             ACE_TEXT ("ACE_WIN32_Asynch_Read_File::readv:")
+                             ACE_TEXT ("Invalid message block size\n")),
+                            -1);
       }
 
     buffer_pointers[buffer_pointers_count].Buffer = msg->wr_ptr ();
@@ -1777,8 +1777,8 @@ ACE_WIN32_Asynch_Write_File::write (ACE_Message_Block &message_block,
       if (ACE::debug ())
         {
           ACELIB_DEBUG ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("Initiating write")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("Initiating write")));
         }
       delete result;
       initiate_result = -1;
@@ -2455,9 +2455,9 @@ ACE_WIN32_Asynch_Connect::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
   if (this->flg_open_)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%N:%l:ACE_WIN32_Asynch_Connect::open:")
-                         ACE_TEXT ("connector already open\n")),
-                        -1);
+                            ACE_TEXT ("%N:%l:ACE_WIN32_Asynch_Connect::open:")
+                            ACE_TEXT ("connector already open\n")),
+                           -1);
     }
 
   //int result =
@@ -2805,7 +2805,7 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
   ACE_OS::getsockopt (fd,
                       SOL_SOCKET,
                       SO_ERROR,
-                      reinterpret_cast<char *> (& sockerror),
+                      reinterpret_cast<char *> (&sockerror),
                       & lsockerror);
 
   // This previously just did a "return -1" and let handle_close() clean
@@ -3417,9 +3417,9 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
   if (bytes_to_read == 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE_WIN32_Asynch_Read_Dgram::recv:")
-                         ACE_TEXT ("Attempt to read 0 bytes\n")),
-                        -1);
+                            ACE_TEXT ("ACE_WIN32_Asynch_Read_Dgram::recv:")
+                            ACE_TEXT ("Attempt to read 0 bytes\n")),
+                           -1);
     }
 
   // Create the Asynch_Result.
