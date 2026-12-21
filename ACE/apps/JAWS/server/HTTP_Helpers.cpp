@@ -169,7 +169,7 @@ int
 HTTP_Helper::HTTP_month (char const *month)
 {
   for (size_t i = 0; i < 12; i++)
-    if (std::strcmp(month, HTTP_Helper::months_[i]) == 0)
+    if (std::strcmp (month, HTTP_Helper::months_[i]) == 0)
       {
         return i;
       }
@@ -335,7 +335,7 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
         }
       else
       {
-          bits <<= 8;
+        bits <<= 8;
       }
     }
 

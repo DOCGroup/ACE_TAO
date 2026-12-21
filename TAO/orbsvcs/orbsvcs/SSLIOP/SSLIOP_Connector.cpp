@@ -418,10 +418,10 @@ TAO::SSLIOP::Connector::ssliop_connect (
                        ::Security::NoProtection))
     {
       throw CORBA::NO_PERMISSION (
-        CORBA::SystemException::_tao_minor_code (
-          TAO::VMCID,
-          EPERM),
-        CORBA::COMPLETED_NO);
+      CORBA::SystemException::_tao_minor_code (
+        TAO::VMCID,
+        EPERM),
+      CORBA::COMPLETED_NO);
     }
 
   // If the invocation wants integrity without confidentiality but the
@@ -476,8 +476,8 @@ TAO::SSLIOP::Connector::ssliop_connect (
       if (TAO_debug_level > 2)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) Initializing SSLIOP_Endpoint\n")
-                      ));
+                    ACE_TEXT ("TAO (%P|%t) Initializing SSLIOP_Endpoint\n")
+                    ));
         }
 
       if (this->base_connector_.creation_strategy ()->make_svc_handler (
@@ -486,8 +486,8 @@ TAO::SSLIOP::Connector::ssliop_connect (
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) Unable to create SSLIOP ")
-                          ACE_TEXT ("service handler.\n")));
+                        ACE_TEXT ("TAO (%P|%t) Unable to create SSLIOP ")
+                        ACE_TEXT ("service handler.\n")));
             }
 
           return nullptr;
@@ -521,9 +521,9 @@ TAO::SSLIOP::Connector::ssliop_connect (
       if (TAO_debug_level > 2)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - SSLIOP_Connector::ssliop_connect, ")
-                      ACE_TEXT ("got existing transport[%B]\n"),
-                      transport->id ()));
+                    ACE_TEXT ("TAO (%P|%t) - SSLIOP_Connector::ssliop_connect, ")
+                    ACE_TEXT ("got existing transport[%B]\n"),
+                    transport->id ()));
         }
 
       // When the transport is not connected wait for completion
@@ -552,8 +552,8 @@ TAO::SSLIOP::Connector::ssliop_connect (
           if (TAO_debug_level > 4)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - SSLIOP_Connector::ssliop_connect, ")
-                          ACE_TEXT ("making a new connection\n")));
+                        ACE_TEXT ("TAO (%P|%t) - SSLIOP_Connector::ssliop_connect, ")
+                        ACE_TEXT ("making a new connection\n")));
             }
 
           // Purge connections (if necessary)
@@ -572,8 +572,8 @@ TAO::SSLIOP::Connector::ssliop_connect (
               if (TAO_debug_level > 0)
                 {
                   ORBSVCS_DEBUG ((LM_ERROR,
-                              ACE_TEXT ("TAO (%P|%t) Unable to create SSLIOP ")
-                              ACE_TEXT ("service handler.\n")));
+                            ACE_TEXT ("TAO (%P|%t) Unable to create SSLIOP ")
+                            ACE_TEXT ("service handler.\n")));
                 }
 
               return nullptr;
@@ -625,8 +625,8 @@ TAO::SSLIOP::Connector::ssliop_connect (
               if (TAO_debug_level > 0)
                 {
                   ORBSVCS_DEBUG ((LM_ERROR,
-                              ACE_TEXT ("(%P|%t) Unable to set eNULL ")
-                              ACE_TEXT ("SSL cipher.\n")));
+                            ACE_TEXT ("(%P|%t) Unable to set eNULL ")
+                            ACE_TEXT ("SSL cipher.\n")));
                 }
 
               throw CORBA::INV_POLICY ();
@@ -674,8 +674,8 @@ TAO::SSLIOP::Connector::ssliop_connect (
                       if (TAO_debug_level > 2)
                         {
                           ORBSVCS_ERROR ((LM_ERROR, "TAO (%P|%t) - SSLIOP_Connector::"
-                                                "ssliop_connect, "
-                                                "wait for completion failed\n"));
+                                              "ssliop_connect, "
+                                              "wait for completion failed\n"));
                         }
                     }
                 }
@@ -792,10 +792,10 @@ TAO::SSLIOP::Connector::ssliop_connect (
               if (TAO_debug_level > 0)
                 {
                   ORBSVCS_ERROR ((LM_ERROR,
-                              "TAO (%P|%t) - SSLIOP_Connector [%B]::ssliop_connect, "
-                              "could not register the transport "
-                              "in the reactor.\n",
-                              transport->id ()));
+                            "TAO (%P|%t) - SSLIOP_Connector [%B]::ssliop_connect, "
+                            "could not register the transport "
+                            "in the reactor.\n",
+                            transport->id ()));
                 }
 
               return nullptr;

@@ -496,8 +496,8 @@ TAO_Profile::get_policies (CORBA::PolicyList &pl)
                       if (TAO_debug_level >= 5)
                         {
                           TAOLIB_DEBUG ((LM_DEBUG,
-                                      ACE_TEXT ("The IOR contains unsupported ")
-                                      ACE_TEXT ("policies.\n")));
+                                         ACE_TEXT ("The IOR contains unsupported ")
+                                         ACE_TEXT ("policies.\n")));
                         }
                     }
                 }
@@ -716,9 +716,9 @@ TAO_Profile::next_filtered_endpoint (TAO_Endpoint *source)
 {
   if (source == nullptr)
   {
-    return this->first_filtered_endpoint();
+    return this->first_filtered_endpoint ();
   }
-  return source->next_filtered(this->orb_core_,this->endpoint());
+  return source->next_filtered (this->orb_core_, this->endpoint ());
 }
 
 void

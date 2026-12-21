@@ -36,7 +36,7 @@ Locator_Repository::shutdown ()
 int
 Locator_Repository::init (PortableServer::POA_ptr root_poa,
                           PortableServer::POA_ptr imr_poa,
-                          char const* this_ior)
+                          char const *this_ior)
 {
   this->imr_ior_ = this_ior;
   int err = init_repo(imr_poa);
@@ -199,7 +199,7 @@ Locator_Repository::recover_ior ()
 }
 
 int
-Locator_Repository::setup_multicast (ACE_Reactor* reactor, char const* ior)
+Locator_Repository::setup_multicast (ACE_Reactor* reactor, char const *ior)
 {
   ACE_ASSERT (reactor != nullptr);
 #if defined (ACE_HAS_IP_MULTICAST)
@@ -224,7 +224,7 @@ Locator_Repository::setup_multicast (ACE_Reactor* reactor, char const* ior)
       if (port == 0)
         {
           // Check environment var. for multicast port.
-          char const* port_number = ACE_OS::getenv ("ImplRepoServicePort");
+          char const *port_number = ACE_OS::getenv ("ImplRepoServicePort");
 
           if (port_number != nullptr)
           {
@@ -289,7 +289,7 @@ Locator_Repository::lcase (ACE_CString const& s)
 
 int
 Locator_Repository::unregister_if_address_reused (ACE_CString const& fqname,
-                                                  char const* partial_ior,
+                                                  char const *partial_ior,
                                                   ImR_Locator_i* imr_locator)
 
 {
@@ -396,7 +396,7 @@ Locator_Repository::add_server
 int
 Locator_Repository::add_server_i (Server_Info *si)
 {
-  Server_Info_Ptr info(si);
+  Server_Info_Ptr info (si);
 
   int err = sync_load ();
   if (err != 0)
@@ -598,7 +598,7 @@ Locator_Repository::link_peers (Server_Info_Ptr base,
       ACE_NEW_RETURN (si,
                       Server_Info (base->server_id, peer, base->is_jacorb, base),
                       -1);
-      Server_Info_Ptr sip(si);
+      Server_Info_Ptr sip (si);
       servers ().bind (si->key_name_, sip);
       this->persistent_update (sip, true);
     }
@@ -700,7 +700,7 @@ No_Backing_Store::No_Backing_Store (const Options& opts,
 
 No_Backing_Store::~No_Backing_Store () = default;
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 No_Backing_Store::repo_mode () const
 {
   return ACE_TEXT ("Disabled");

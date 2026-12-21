@@ -32,7 +32,7 @@ Event_Supplier::Event_Supplier (int argc, ACE_TCHAR** argv)
 : argc_(argc),
   argv_(argv),
   total_messages_(10),
-  input_file_name_(nullptr)
+  input_file_name_ (nullptr)
 {
   navigation_.roll = navigation_.pitch = 0;
 }
@@ -387,7 +387,7 @@ Event_Supplier::get_options (int argc, ACE_TCHAR *argv [])
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%s: count must be > 0",
                                  argv[0]),
-                                 1);
+                                1);
             }
           break;
         case 'f':

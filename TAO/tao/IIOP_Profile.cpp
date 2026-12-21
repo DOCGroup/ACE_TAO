@@ -99,8 +99,8 @@ TAO_IIOP_Profile::decode_profile (TAO_InputCDR &cdr)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) IIOP_Profile::decode - ")
-                      ACE_TEXT ("error while decoding host/port\n")));
+                         ACE_TEXT ("TAO (%P|%t) IIOP_Profile::decode - ")
+                         ACE_TEXT ("error while decoding host/port\n")));
         }
       return -1;
     }
@@ -293,10 +293,10 @@ TAO_IIOP_Profile::parse_string_i (char const *ior)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) ")
-                          ACE_TEXT ("IIOP_Profile::parse_string ")
-                          ACE_TEXT ("- %p\n\n"),
-                          ACE_TEXT ("cannot determine hostname")));
+                             ACE_TEXT ("\n\nTAO (%P|%t) ")
+                             ACE_TEXT ("IIOP_Profile::parse_string ")
+                             ACE_TEXT ("- %p\n\n"),
+                             ACE_TEXT ("cannot determine hostname")));
             }
 
           // @@ What's the right exception to throw here?
@@ -456,14 +456,14 @@ TAO_IIOP_Profile::remove_endpoint (TAO_IIOP_Endpoint *endp)
   TAO_IIOP_Endpoint *cur = this->endpoint_.next_;
 
   while (cur != nullptr)
-  {
-    if (cur == endp)
-      {
-        break;
-      }
-    prev = cur;
-    cur = cur->next_;
-  }
+    {
+      if (cur == endp)
+        {
+          break;
+        }
+      prev = cur;
+      cur = cur->next_;
+    }
 
   if (cur != nullptr)
   {
@@ -549,7 +549,7 @@ TAO_IIOP_Profile::to_string () const
         {
           // Don't publish scopeid if included.
           ACE_CString tmp (endp->host ());
-          ACE_CString::size_type const pos = tmp.find('%');
+          ACE_CString::size_type const pos = tmp.find ('%');
           if (pos != ACE_CString::npos)
             {
               tmp = tmp.substr (0, pos + 1);

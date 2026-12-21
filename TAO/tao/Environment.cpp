@@ -199,7 +199,7 @@ CORBA::Environment::print_exception (char const *info,
   else
     {
       TAOLIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("TAO: (%P|%t) no exception, %C\n"), info));
+                    ACE_TEXT ("TAO: (%P|%t) no exception, %C\n"), info));
     }
 }
 

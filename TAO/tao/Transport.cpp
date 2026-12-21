@@ -443,9 +443,9 @@ TAO_Transport::remove_handler ()
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - Transport[%B]::remove_handler - ")
-                      ACE_TEXT ("reactor->remove_handler failed\n"),
-                      this->id ()));
+                         ACE_TEXT ("TAO (%P|%t) - Transport[%B]::remove_handler - ")
+                         ACE_TEXT ("reactor->remove_handler failed\n"),
+                         this->id ()));
         }
       return -1;
     }

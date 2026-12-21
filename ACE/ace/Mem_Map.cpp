@@ -286,8 +286,8 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_TCHAR const *file_name,
                  sa) < 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Mem_Map::ACE_Mem_Map")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Mem_Map::ACE_Mem_Map")));
     }
 }
 
@@ -318,8 +318,8 @@ ACE_Mem_Map::ACE_Mem_Map (ACE_HANDLE handle,
                  sa) < 0)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Mem_Map::ACE_Mem_Map")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Mem_Map::ACE_Mem_Map")));
     }
 }
 

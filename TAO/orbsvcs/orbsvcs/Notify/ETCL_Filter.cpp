@@ -37,7 +37,7 @@ void
 TAO_Notify_Constraint_Expr::load_attrs(TAO_Notify::NVPList const &attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
-  char const* expr {};
+  char const *expr {};
   if (attrs.find ("Expression", expr))
   {
     this->constr_expr.constraint_expr = CORBA::string_dup (expr);
@@ -51,8 +51,8 @@ TAO_Notify_Constraint_Expr::load_child (ACE_CString const &type, CORBA::Long id,
   TAO_Notify::Topology_Object* result = this;
   if (type == "EventType")
   {
-    char const* domain {};
-    char const* type {};
+    char const *domain {};
+    char const *type {};
     attrs.find ("Domain", domain);
     attrs.find ("Type", type);
 
@@ -559,7 +559,7 @@ TAO_Notify_ETCL_Filter::release ()
 void
 TAO_Notify_ETCL_Filter::load_attrs(TAO_Notify::NVPList const &attrs)
 {
-  char const* value {};
+  char const *value {};
   TAO_Notify_Object::load_attrs (attrs);
   if (attrs.find ("FilterId", value))
   {
@@ -578,7 +578,7 @@ TAO_Notify_ETCL_Filter::load_child (ACE_CString const &type, CORBA::Long, TAO_No
   TAO_Notify::Topology_Object* result = this;
   if (type == "constraint")
   {
-    char const* value {};
+    char const *value {};
     if (attrs.find ("ConstraintId", value))
     {
       TAO_Notify_Object::ID id = std::atoi (value);

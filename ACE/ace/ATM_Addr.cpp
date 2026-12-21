@@ -330,7 +330,7 @@ ACE_ATM_Addr::string_to_addr (ACE_TCHAR const sap[])
       return -1;
    }
 #elif defined (ACE_HAS_LINUX_ATM)
-   if (sap == nullptr || !ACE_OS::strcmp (sap,"")) {
+   if (sap == nullptr || !ACE_OS::strcmp (sap, "")) {
      errno = EINVAL;
      return -1;
    }
@@ -391,7 +391,7 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
 
   if (addrlen < ATM_ADDR_SIZE + 1)
     {
-          return -1;
+      return -1;
     }
 
   for (i = 0; i < ATM_ADDR_SIZE; i++) {
@@ -422,7 +422,7 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
   else
     {
       ACE_OS::strcpy (addr,
-                     buffer);
+                      buffer);
     }
 
   return 0;

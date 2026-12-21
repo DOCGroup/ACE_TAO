@@ -829,7 +829,7 @@ Writer::initiate_write_file ()
       pre_odd = new_odd_chain_head;
       if (new_odd_chain_head)
         {
-          new_odd_chain_head  = new_odd_chain_head->cont ();
+          new_odd_chain_head = new_odd_chain_head->cont ();
         }
       pre_even = new_even_chain_head;
       if (new_even_chain_head)

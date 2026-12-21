@@ -785,10 +785,10 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m)
     {
       // If there's no contention, just grab the lock immediately
       // (since this is the common case we'll optimize for it).
-    if (m->nesting_level_ == 0)
-      {
-        m->owner_id_ = t_id;
-      }
+      if (m->nesting_level_ == 0)
+        {
+          m->owner_id_ = t_id;
+        }
       // If we already own the lock, then increment the nesting level
       // and return.
     else if (ACE_OS::thr_equal (t_id, m->owner_id_) == 0)

@@ -145,7 +145,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
 
       // Set the address if multicast_discovery_endpoint option
       // is specified for the Naming Service.
-      ACE_CString const mde (orb->orb_core ()->orb_params () ->mcast_discovery_endpoint ());
+      ACE_CString const mde (orb->orb_core ()->orb_params ()->mcast_discovery_endpoint ());
 
       if (ACE_OS::strcasecmp (service_name,
                               "NameService") == 0
@@ -153,7 +153,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
         if (multicast_addr.set (mde.c_str ()) == -1)
           {
             TAOLIB_ERROR ((LM_ERROR,
-                        ACE_TEXT("ORB.cpp: Multicast address setting failed\n")));
+                        ACE_TEXT ("ORB.cpp: Multicast address setting failed\n")));
             stream.close ();
             dgram.close ();
             acceptor.close ();
@@ -236,15 +236,15 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\nsent multicast request.")));
+                             ACE_TEXT ("\nsent multicast request.")));
             }
 
           // Check for errors.
           if (result == -1)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("error sending IIOP multicast")));
+                             ACE_TEXT ("%p\n"),
+                             ACE_TEXT ("error sending IIOP multicast")));
             }
           else
             {
@@ -326,14 +326,14 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                           if (result == -1)
                             {
                               TAOLIB_ERROR ((LM_ERROR,
-                                          ACE_TEXT ( "%p\n"),
-                                          ACE_TEXT ("error reading ior")));
+                                             ACE_TEXT ( "%p\n"),
+                                             ACE_TEXT ("error reading ior")));
                             }
                           else if (TAO_debug_level > 0)
                             {
                               TAOLIB_DEBUG ((LM_DEBUG,
-                                          ACE_TEXT ("%N: service resolved to IOR <%C>\n"),
-                                          buf));
+                                             ACE_TEXT ("%N: service resolved to IOR <%C>\n"),
+                                             buf));
                             }
                         }
                     }

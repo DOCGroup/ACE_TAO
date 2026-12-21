@@ -406,7 +406,7 @@ TAO_IIOP_Endpoint::add_local_endpoint (TAO_IIOP_Endpoint *ep,
 static void
 TAO_IIOP_Endpoint_get_ip_interfaces (ACE_Vector<ACE_CString> &local_ips)
 {
-  ACE_INET_Addr* tmp {};
+  ACE_INET_Addr *tmp {};
   size_t cnt {};
   int const err = ACE::get_ip_interfaces (cnt, tmp);
   if (err != 0)

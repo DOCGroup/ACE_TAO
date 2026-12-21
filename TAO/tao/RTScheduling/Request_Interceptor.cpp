@@ -23,7 +23,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "Client_Interceptor::send_request\n"));
+                "Client_Interceptor::send_request\n"));
     }
 
   // Temporary current.
@@ -191,8 +191,8 @@ Client_Interceptor::receive_exception (PortableInterceptor::ClientRequestInfo_pt
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "Received Exception %C\n",
-                      id));
+                    "Received Exception %C\n",
+                    id));
         }
 
       // If the remote host threw a THREAD_CANCELLED
@@ -286,7 +286,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      "Invalid Service Request\n"));
+                    "Invalid Service Request\n"));
         }
       return;
     }
@@ -294,7 +294,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "Request from Distributable Thread\n"));
+                "Request from Distributable Thread\n"));
     }
 
   RTScheduling::Current::IdType_var guid_var;

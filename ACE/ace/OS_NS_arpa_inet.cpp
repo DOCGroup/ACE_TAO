@@ -113,7 +113,7 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
 #elif defined (ACE_VXWORKS) && (ACE_VXWORKS < 0x700)
   // inet_aton() returns OK (0) on success and ERROR (-1) on failure.
   // Must reset errno first. Refer to WindRiver SPR# 34949, SPR# 36026
-  ::errnoSet(0);
+  ::errnoSet (0);
   int result = ERROR;
   ACE_OSCALL (::inet_aton (const_cast <char*>(host_name), addr), int, result);
   return (result == ERROR) ? 0 : 1;

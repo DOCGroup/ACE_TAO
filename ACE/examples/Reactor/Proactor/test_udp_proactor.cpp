@@ -102,7 +102,7 @@ Receiver::open_addr (ACE_INET_Addr const &localAddr)
   // read the message header and message body into 2 buffers
 
   // create a message block to read the message header
-  ACE_Message_Block* msg {};
+  ACE_Message_Block *msg {};
   ACE_NEW_RETURN (msg, ACE_Message_Block (1024), -1);
 
   // the next line sets the size of the header, even though we
@@ -112,7 +112,7 @@ Receiver::open_addr (ACE_INET_Addr const &localAddr)
   msg->size (20); // size of header to read is 20 bytes
 
   // create a message block to read the message body
-  ACE_Message_Block* body {};
+  ACE_Message_Block *body {};
   ACE_NEW_RETURN (body, ACE_Message_Block (1024), -1);
   // The message body will not exceed 1024 bytes, at least not in this test.
 
@@ -285,14 +285,14 @@ Sender::open (ACE_TCHAR const *host,
   // message body using 2 buffers
 
   // create a message block for the message header
-  ACE_Message_Block* msg {};
+  ACE_Message_Block *msg {};
   ACE_NEW_RETURN (msg, ACE_Message_Block (100), -1);
   char const raw_msg [] = "To be or not to be.";
   // Copy buf into the Message_Block and update the wr_ptr ().
   msg->copy (raw_msg, std::strlen (raw_msg) + 1);
 
   // create a message block for the message body
-  ACE_Message_Block* body {};
+  ACE_Message_Block *body {};
   ACE_NEW_RETURN (body, ACE_Message_Block (100), -1);
   std::memset (body->wr_ptr (), 'X', 100);
   body->wr_ptr (100); // always remember to update the wr_ptr ()

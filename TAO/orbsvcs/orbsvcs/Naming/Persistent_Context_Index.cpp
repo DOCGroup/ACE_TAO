@@ -232,7 +232,7 @@ TAO_Persistent_Context_Index::recreate_all ()
       // If this is the root Naming Context, take a note of it.
       if (context_impl->root ())
       {
-          this->root_context_= result._retn ();
+        this->root_context_= result._retn ();
       }
     } while (index_iter->advance ());
 
@@ -274,8 +274,8 @@ TAO_Persistent_Context_Index::create_index ()
   if (ACE_OS::access (this->index_file_, F_OK) != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "create_index\n"),
-                        -1);
+                             "create_index\n"),
+                            -1);
     }
 #endif /* ACE_LACKS_ACCESS */
 

@@ -537,8 +537,8 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
       if (this->bad_flag_ == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
         }
     }
 }
@@ -563,8 +563,8 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
       if (this->bad_flag_ == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n"),
-                      ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
         }
     }
 }
@@ -592,8 +592,8 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T (ACE_TCHAR const *p
   if (this->bad_flag_ == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::ACE_Malloc_T")));
     }
 }
 
@@ -1014,13 +1014,13 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::avail_chunks (size_t size) const
   // Calculate how many will fit in this block.
   do
     {
-    size_t avail_size = currp->size_ == 0 ? 0 : currp->size_ - 1;
-    if (avail_size * sizeof (MALLOC_HEADER) >= size)
-      {
-        count += avail_size * sizeof (MALLOC_HEADER) / size;
-      }
-    currp = currp->next_block_;
-  }
+      size_t avail_size = currp->size_ == 0 ? 0 : currp->size_ - 1;
+      if (avail_size * sizeof (MALLOC_HEADER) >= size)
+        {
+          count += avail_size * sizeof (MALLOC_HEADER) / size;
+        }
+      currp = currp->next_block_;
+    }
   while (currp != this->cb_ptr_->freep_);
 
   return count;

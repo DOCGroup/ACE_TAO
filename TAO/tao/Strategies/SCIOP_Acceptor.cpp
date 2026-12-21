@@ -548,9 +548,9 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
-                          ACE_TEXT ("- %p\n\n"),
-                          ACE_TEXT ("cannot open acceptor")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
+                        ACE_TEXT ("- %p\n\n"),
+                        ACE_TEXT ("cannot open acceptor")));
             }
           return -1;
         }
@@ -567,8 +567,8 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
           if (TAO_debug_level > 5)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) SCIOP_Acceptor::open_i() ")
-                          ACE_TEXT ("trying to listen on port %d\n"), p));
+                        ACE_TEXT ("TAO (%P|%t) SCIOP_Acceptor::open_i() ")
+                        ACE_TEXT ("trying to listen on port %d\n"), p));
             }
 
           // Now try to actually open on that port
@@ -590,10 +590,10 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
-                          ACE_TEXT ("cannot open acceptor in port range (%d,%d)")
-                          ACE_TEXT ("- %p\n\n"),
-                          requested_port, last_port, ACE_TEXT("")));
+                        ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
+                        ACE_TEXT ("cannot open acceptor in port range (%d,%d)")
+                        ACE_TEXT ("- %p\n\n"),
+                        requested_port, last_port, ACE_TEXT("")));
             }
           return -1;
         }
@@ -609,9 +609,9 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
-                      ACE_TEXT ("- %p\n\n"),
-                      ACE_TEXT ("cannot get local addr")));
+                    ACE_TEXT ("\n\nTAO (%P|%t) SCIOP_Acceptor::open_i ")
+                    ACE_TEXT ("- %p\n\n"),
+                    ACE_TEXT ("cannot get local addr")));
         }
       return -1;
     }
@@ -717,10 +717,10 @@ TAO_SCIOP_Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("\n\nTAO (%P|%t) ")
-                      ACE_TEXT ("SCIOP_Acceptor::dotted_decimal_address ")
-                      ACE_TEXT ("- %p\n\n"),
-                      ACE_TEXT ("cannot determine hostname")));
+                    ACE_TEXT ("\n\nTAO (%P|%t) ")
+                    ACE_TEXT ("SCIOP_Acceptor::dotted_decimal_address ")
+                    ACE_TEXT ("- %p\n\n"),
+                    ACE_TEXT ("cannot determine hostname")));
         }
       return -1;
     }

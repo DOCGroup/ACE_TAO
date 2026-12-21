@@ -221,7 +221,7 @@ static int test256_compressor (::Compression::Compressor_var const& compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<char const*>(test256_array),
+                    reinterpret_cast<char const *>(test256_array),
                     BUFF_256_SIZE,
                     ACE_TEXT("Original (test256) Buffer")
                     ));
@@ -233,7 +233,7 @@ static int test256_compressor (::Compression::Compressor_var const& compressor)
 
     ::Compression::Buffer comp_out;
 
-    comp_out.length(static_cast< ::CORBA::ULong>(in_len * 1.1));
+    comp_out.length(static_cast<::CORBA::ULong>(in_len * 1.1));
 
     {
       HRTimer _hrt(ACE_TEXT("Compress Time - "));
@@ -241,7 +241,7 @@ static int test256_compressor (::Compression::Compressor_var const& compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<char const*>(comp_out.get_buffer()),
+                    reinterpret_cast<char const *>(comp_out.get_buffer()),
                     comp_out.length(),
                     ACE_TEXT("Compressed Buffer")
                     ));
@@ -378,7 +378,7 @@ static int test128_compressor (::Compression::Compressor_var const& compressor)
 
     ::Compression::Buffer comp_out;
 
-    comp_out.length(static_cast< ::CORBA::ULong>(sizeof(comp_128_out)));  // SHould Compress to 2
+    comp_out.length(static_cast<::CORBA::ULong>(sizeof(comp_128_out)));  // SHould Compress to 2
 
     {
       HRTimer _hrt(ACE_TEXT("Compress Time - "));
@@ -386,7 +386,7 @@ static int test128_compressor (::Compression::Compressor_var const& compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<char const*>(comp_out.get_buffer()),
+                    reinterpret_cast<char const *>(comp_out.get_buffer()),
                     comp_out.length(),
                     ACE_TEXT("Compressed (test128) Buffer")
                     ));
@@ -441,7 +441,7 @@ static int test129A_compressor (::Compression::Compressor_var const& compressor)
 
     ::Compression::Buffer comp_out;
 
-    comp_out.length(static_cast< ::CORBA::ULong>(sizeof(comp_129A_out)));
+    comp_out.length(static_cast<::CORBA::ULong>(sizeof(comp_129A_out)));
 
     {
       HRTimer _hrt(ACE_TEXT("Compress Time - "));
@@ -449,7 +449,7 @@ static int test129A_compressor (::Compression::Compressor_var const& compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                reinterpret_cast<char const*>(comp_out.get_buffer()),
+                reinterpret_cast<char const *>(comp_out.get_buffer()),
                 comp_out.length(),
                 ACE_TEXT("Compressed (test129A) Buffer")
                 ));
@@ -506,7 +506,7 @@ static int test129B_compressor (::Compression::Compressor_var const& compressor)
 
     ::Compression::Buffer comp_out;
 
-    comp_out.length(static_cast< ::CORBA::ULong>(sizeof(comp_129B_out)));
+    comp_out.length(static_cast<::CORBA::ULong>(sizeof(comp_129B_out)));
 
     {
       HRTimer _hrt(ACE_TEXT("Compress Time - "));
@@ -514,7 +514,7 @@ static int test129B_compressor (::Compression::Compressor_var const& compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                reinterpret_cast<char const*>(comp_out.get_buffer()),
+                reinterpret_cast<char const *>(comp_out.get_buffer()),
                 comp_out.length(),
                 ACE_TEXT("Compressed (test129B) Buffer")
                 ));
@@ -573,19 +573,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("ERROR: Unable to locate TAO::RLECompressor - exiting.\n")),-1);
         } else if (test256_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test256) - exiting.\n")),-1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test256) - exiting.\n")), -1);
         } else if (testArray_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (testArray) - exiting.\n")),-1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (testArray) - exiting.\n")), -1);
         } else if (test128_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test128) - exiting.\n")),-1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test128) - exiting.\n")), -1);
         } else if (test129A_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test129A) - exiting.\n")),-1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test129A) - exiting.\n")), -1);
         } else if (test129B_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT("ERROR: TAO::RLECompressor reported an error (test129B) - exiting.\n")),-1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test129B) - exiting.\n")), -1);
         }
 
         ACE_DEBUG((LM_INFO, ACE_TEXT("\n********* END TEST RLE ************\n")));

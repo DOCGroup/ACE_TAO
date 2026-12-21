@@ -21,7 +21,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int
-ACE::ldfind (ACE_TCHAR const* filename,
+ACE::ldfind (ACE_TCHAR const * filename,
              ACE_TCHAR pathname[],
              size_t maxpathnamelen)
 {

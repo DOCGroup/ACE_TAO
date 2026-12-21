@@ -110,7 +110,7 @@ GIOP_Buffer::GIOP_Buffer()
   : cdr_ {},
     preamble_(),
     log_offset_(0),
-    thr_(nullptr),
+    thr_ (nullptr),
     time_(),
     expected_req_id_(0),
     expected_size_(0),
@@ -471,7 +471,7 @@ GIOP_Buffer::parse_header ()
   ACE_CDR::ULong len_ulong;
   if (!(*this->cdr_ >> len_ulong))
   {
-      return false;
+    return false;
   }
   this->msg_size_ = len_ulong;
 

@@ -37,9 +37,9 @@ Logging_Supplier::Logging_Supplier (int argc, ACE_TCHAR** argv)
 : argc_(argc),
   argv_(argv),
   total_messages_(10),
-  input_file_name_(nullptr),
+  input_file_name_ (nullptr),
   update_data_ (1),
-  schedule_file_name_(nullptr)
+  schedule_file_name_ (nullptr)
 {
   navigation_.roll = navigation_.pitch = 0;
 }
@@ -132,9 +132,9 @@ Logging_Supplier::load_schedule_data
               // Run through leading whitespace.
               char *temp = input_buf;
               while (*temp && ACE_OS::ace_isspace (*temp))
-              {
-                ++temp;
-              }
+        {
+                  ++temp;
+        }
 
               // If there is anything besides whitespace in the line
               // read, scan its fields into the scheduling data

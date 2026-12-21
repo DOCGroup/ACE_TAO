@@ -126,10 +126,10 @@ Client::Client (ACE_INET_Addr const &addr,
     {
       if (ACE_Reactor::instance ()->register_handler
           (this, ACE_Event_Handler::READ_MASK) == -1)
-        {
-          ACE_ERROR ((LM_ERROR,
+            {
+              ACE_ERROR ((LM_ERROR,
                       "ACE_Reactor::register_handler: Client\n"));
-        }
+            }
     }
 }
 
@@ -463,11 +463,11 @@ Client::shutdown ()
     {
       if (ACE_Reactor::instance ()->remove_handler
           (this, ACE_Event_Handler::READ_MASK) == -1)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
                              "ACE_Reactor::remove_handler: Client\n"),
                             -1);
-        }
+            }
     }
 
   return n;
@@ -503,10 +503,10 @@ Server::Server (ACE_INET_Addr const &addr)
       if (ACE_Reactor::instance ()->register_handler
           (this,
            ACE_Event_Handler::READ_MASK) == -1)
-        {
-          ACE_ERROR ((LM_ERROR,
+             {
+               ACE_ERROR ((LM_ERROR,
                       "ACE_Reactor::register_handler: Server\n"));
-        }
+             }
     }
 }
 
@@ -544,11 +544,11 @@ Server::handle_input (ACE_HANDLE)
             {
               if (ACE_Reactor::instance ()->remove_handler
                   (this, ACE_Event_Handler::READ_MASK) == -1)
-                {
-                  ACE_ERROR_RETURN ((LM_ERROR,
+                    {
+                      ACE_ERROR_RETURN ((LM_ERROR,
                                      "ACE_Reactor::remove_handler: server\n"),
                                     -1);
-                }
+                    }
 
               ACE_Reactor::end_event_loop ();
             }

@@ -209,10 +209,10 @@ TAO_SHMIOP_Profile::parse_string_i (char const *string)
             if (TAO_debug_level > 0)
               {
                 TAOLIB_DEBUG ((LM_DEBUG,
-                            ACE_TEXT ("\n\nTAO (%P|%t) ")
-                            ACE_TEXT ("SHMIOP_Profile::parse_string ")
-                            ACE_TEXT ("- %p\n\n"),
-                            ACE_TEXT ("cannot determine hostname")));
+                          ACE_TEXT ("\n\nTAO (%P|%t) ")
+                          ACE_TEXT ("SHMIOP_Profile::parse_string ")
+                          ACE_TEXT ("- %p\n\n"),
+                          ACE_TEXT ("cannot determine hostname")));
               }
 
             // @@ What's the right exception to throw here?

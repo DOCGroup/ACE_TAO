@@ -416,7 +416,7 @@ TAO::HTIOP::Connector::remote_endpoint (TAO_Endpoint *endpoint)
 
  if (htiop_endpoint == nullptr)
  {
-    return nullptr;
+   return nullptr;
  }
 
   return htiop_endpoint;
