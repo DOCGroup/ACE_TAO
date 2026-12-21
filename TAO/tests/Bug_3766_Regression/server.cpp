@@ -74,9 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         if (!ior_file)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) could not open server.ior\n"),
-                            1);
+          ACE_ERROR_RETURN ((LM_ERROR, " (%P|%t) could not open server.ior\n"), 1);
         }
 
         ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());

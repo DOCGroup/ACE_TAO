@@ -71,11 +71,9 @@ Server_i::write_iors_to_file (char const *first_ior,
                    ior_output_file_);
 
   std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_1 (
-    ACE_OS::fopen (ior_output_file_1,
-                                       "w"), &ACE_OS::fclose);
+    ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
   std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file_2 (
-    ACE_OS::fopen (ior_output_file_2,
-                                       "w"), &ACE_OS::fclose);
+    ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
   if (!output_file_1
       || !output_file_2)
     ACE_ERROR_RETURN ((LM_ERROR,

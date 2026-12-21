@@ -46,6 +46,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
   if (!buffer)
     {
       ACE_Errno_Guard guard (errno);
+      // Close before the guard restores the allocation error.
       input_file.reset ();
       return -1;
     }
@@ -74,6 +75,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 #else
               delete [] buffer;
 #endif /* ACE_HAS_ALLOC_HOOKS */
+              // Close before the guard restores the allocation error.
               input_file.reset ();
               return -1;
             }

@@ -102,9 +102,7 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
             ACE_OS::fopen (this->ior_file_name_.rep (), "w"), &ACE_OS::fclose);
           if (ior_file)
             {
-              ACE_OS::fprintf (ior_file.get (),
-                               "%s\n",
-                               scheduler_ior_string.in ());
+              ACE_OS::fprintf (ior_file.get (), "%s\n", scheduler_ior_string.in ());
             }
         }
 
@@ -114,9 +112,7 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
             ACE_OS::fopen (this->pid_file_name_.rep (), "w"), &ACE_OS::fclose);
           if (pid_file)
             {
-              ACE_OS::fprintf (pid_file.get (),
-                               ACE_TEXT("%ld\n"),
-                               static_cast<long> (ACE_OS::getpid ()));
+              ACE_OS::fprintf (pid_file.get (), ACE_TEXT("%ld\n"), static_cast<long> (ACE_OS::getpid ()));
             }
         }
     }

@@ -160,9 +160,7 @@ TAO_Notify_ThreadPool_Supplier_Client::write_ior ()
       CORBA::String_var str =
         this->orb_objects_.orb_->object_to_string (objref.in ());
 
-      ACE_OS::fprintf (ior_output_file.get (),
-                       "%s",
-                       str.in ());
+      ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
     }
 }
 

@@ -112,15 +112,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
         if (!ior_output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Unable to open %s for writing: %p\n",
-                               ior_output_filename),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Unable to open %s for writing: %p\n", ior_output_filename), -1);
           }
 
-        ACE_OS::fprintf (ior_output_file.get (),
-                         "%s",
-                         str.in ());
+        ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
       }
 
 

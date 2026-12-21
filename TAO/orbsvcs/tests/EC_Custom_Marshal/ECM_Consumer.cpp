@@ -83,8 +83,7 @@ Driver::run (int argc, ACE_TCHAR* argv[])
             ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
           if (pid_file)
             {
-              ACE_OS::fprintf (pid_file.get (), "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 

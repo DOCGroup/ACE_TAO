@@ -113,8 +113,7 @@ Locator_Repository::report_ior (PortableServer::POA_ptr )
       if (write_data)
         {
           std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
-            ACE_OS::fopen (this->opts_.ior_filename ().c_str (),
-                                    ACE_TEXT("w")), &ACE_OS::fclose);
+            ACE_OS::fopen (this->opts_.ior_filename ().c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
           if (!ior_file)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,

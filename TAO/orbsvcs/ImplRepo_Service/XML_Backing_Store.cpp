@@ -56,8 +56,7 @@ XML_Backing_Store::persist ()
       ACE_OS::fopen (this->filename_.c_str (), "w"), &ACE_OS::fclose);
     if (!output_file)
       {
-        ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %C\n"),
-          this->filename_.c_str()));
+        ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %C\n"), this->filename_.c_str()));
         return -1;
       }
     ACE_OS::fprintf (output_file.get (),"<?xml version=\"1.0\"?>\n");

@@ -57,13 +57,9 @@ Server_Task::svc ()
      // Output the IOR to the <this->output_>
      {
        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-         ACE_OS::fopen (this->output_,
-                                         "w"), &ACE_OS::fclose);
+         ACE_OS::fopen (this->output_, "w"), &ACE_OS::fclose);
        if (!output_file)
-         ACE_ERROR_RETURN ((LM_ERROR,
-                            "Cannot open output file for writing Hello IOR: %s",
-                            this->output_),
-                           1);
+         ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing Hello IOR: %s", this->output_), 1);
 
        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
      }
@@ -86,8 +82,7 @@ Server_Task::svc ()
      // Output the IOR to the <this->output_>
      {
        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const simple_test_output_file (
-         ACE_OS::fopen (this->simple_test_output_,
-                                                     "w"), &ACE_OS::fclose);
+         ACE_OS::fopen (this->simple_test_output_, "w"), &ACE_OS::fclose);
        if (!simple_test_output_file)
          ACE_ERROR_RETURN ((LM_ERROR,
                             "Cannot open output file for writing Simple_Test IOR: %s",

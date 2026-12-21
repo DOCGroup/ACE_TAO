@@ -116,9 +116,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
     if (!ior_file)
       {
-        ACE_ERROR ((LM_ERROR,
-                   "(%P|%t) Cannot open output file for writing IOR: %s",
-                   this->ior_filename_.c_str ()));
+        ACE_ERROR ((LM_ERROR, "(%P|%t) Cannot open output file for writing IOR: %s", this->ior_filename_.c_str ()));
         throw TestException ();
       }
 

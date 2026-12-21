@@ -117,9 +117,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          ACE_OS::fprintf (output_file.get (),
-                           "%s",
-                           ior.in ());
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       poa_manager->activate ();

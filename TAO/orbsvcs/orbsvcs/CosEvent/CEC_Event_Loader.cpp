@@ -211,9 +211,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
             ACE_OS::fopen (pid_file, ACE_TEXT("w")), &ACE_OS::fclose);
           if (pid_file_stream)
             {
-              ACE_OS::fprintf (pid_file_stream.get (),
-                               "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
+              ACE_OS::fprintf (pid_file_stream.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 
@@ -333,9 +331,7 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
                 ACE_OS::fopen (pid_file, ACE_TEXT("w")), &ACE_OS::fclose);
               if (pid_file_stream)
                 {
-                  ACE_OS::fprintf (pid_file_stream.get (),
-                                   "%ld\n",
-                                   static_cast<long> (ACE_OS::getpid ()));
+                  ACE_OS::fprintf (pid_file_stream.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
                 }
             }
 

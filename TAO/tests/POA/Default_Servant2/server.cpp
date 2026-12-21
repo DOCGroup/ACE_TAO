@@ -127,10 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
         if (!output_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open output file %s for writing IOR",
-                               ior_output_file),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file %s for writing IOR", ior_output_file), -1);
           }
         ACE_OS::fprintf (output_file.get (), "%s", file_system_ior.in ());
       }

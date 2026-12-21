@@ -80,8 +80,7 @@ Receiver_Callback::dump_samples (const char* file)
 
     if (!stats_file)
       {
-        ACE_ERROR ((LM_ERROR,
-                    "Stats.dat cannot be opened\n"));
+        ACE_ERROR ((LM_ERROR, "Stats.dat cannot be opened\n"));
       }
 
     int i;
@@ -90,9 +89,7 @@ Receiver_Callback::dump_samples (const char* file)
         stats_.sample ((ACE_UINT64)stats [i]);
       }
 
-    stats_.dump_results (ACE_TEXT("Inter Frame Arrival Time Statistics "),
-                         stats_file.get (),
-                         1);
+    stats_.dump_results (ACE_TEXT("Inter Frame Arrival Time Statistics "), stats_file.get (), 1);
     //  ACE_High_Res_Timer::global_scale_factor ());
 
     for (i = 0; i < stats_index; i++)

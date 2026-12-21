@@ -839,9 +839,7 @@ Shared_Backing_Store::persist_listings (Lockable_File& listing_lf)
       ACE_OS::fopen (bfname.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
     if (!backup_file)
       {
-        ORBSVCS_ERROR ((LM_ERROR,
-                        ACE_TEXT ("Couldn't write to file %s\n"),
-                        bfname.c_str()));
+        ORBSVCS_ERROR ((LM_ERROR, ACE_TEXT ("Couldn't write to file %s\n"), bfname.c_str()));
         return -1;
       }
 

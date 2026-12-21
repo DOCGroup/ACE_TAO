@@ -128,9 +128,7 @@ Concurrency_Service::init (int argc,
         ACE_OS::fopen (pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
       if (pid_file)
         {
-          ACE_OS::fprintf (pid_file.get (),
-                           "%ld\n",
-                           static_cast<long> (ACE_OS::getpid ()));
+          ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
         }
     }
 

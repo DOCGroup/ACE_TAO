@@ -51,9 +51,7 @@ write_iors_to_file (char const *first_ior, Server_Options const &options)
       ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
 
     if (!output_file)
-      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
-                         options.ior_output_file),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n", options.ior_output_file), -1);
 
     result = ACE_OS::fprintf (output_file.get (),
                               "%s",

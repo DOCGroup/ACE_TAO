@@ -914,8 +914,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
 
   {
     std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const configuration_file (
-      ACE_OS::fopen (file,
-                              ACE_TEXT ("r")), &ACE_OS::fclose);
+      ACE_OS::fopen (file, ACE_TEXT ("r")), &ACE_OS::fclose);
 
     if (!configuration_file)
       {
@@ -923,9 +922,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
         // the method.
         if (ACE::debug ())
         {
-          ACELIB_DEBUG ((LM_ERROR,
-                      ACE_TEXT ("ACE (%P|%t): %p\n"),
-                      file));
+          ACELIB_DEBUG ((LM_ERROR, ACE_TEXT ("ACE (%P|%t): %p\n"), file));
         }
 
         // Use stat to find out if the file exists.  I didn't use access()

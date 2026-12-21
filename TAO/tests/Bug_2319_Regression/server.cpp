@@ -221,9 +221,7 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
       ACE_OS::fopen (ior_file, "w"), &ACE_OS::fclose);
     if (!output_file)
       {
-        ACE_ERROR ((LM_ERROR,
-                    "Cannot open output file for writing IOR: %s",
-                    ior_file));
+        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_file));
         return -1;
       }
 

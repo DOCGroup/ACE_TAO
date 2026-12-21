@@ -143,15 +143,11 @@ create_servant_manager (CORBA::ORB_ptr orb,
       ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
     if (!output_file)
       {
-        ACE_ERROR ((LM_ERROR,
-                    "Cannot open output file for writing IOR: %s\n",
-                    options.ior_output_file));
+        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", options.ior_output_file));
       }
     else
       {
-        ACE_OS::fprintf (output_file.get (),
-                        "%s",
-                        ior.in ());
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
       }
   }
 

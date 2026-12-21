@@ -106,8 +106,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       if (ACE_OS::strcmp(output.c_str(), ACE_TEXT("")) != 0)
       {
         std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-          ACE_OS::fopen (output.c_str(),
-          ACE_TEXT("w")), &ACE_OS::fclose);
+          ACE_OS::fopen (output.c_str(), ACE_TEXT("w")), &ACE_OS::fclose);
         if (!output_file)
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
           "Cannot open output file for writing IOR: %s",

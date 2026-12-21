@@ -266,9 +266,7 @@ create_object (PortableServer::POA_ptr poa,
                              filename),
                             -1);
         }
-      ACE_OS::fprintf (output_file.get (),
-                       "%s",
-                       ior.in ());
+      ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
     }
 
   return 0;

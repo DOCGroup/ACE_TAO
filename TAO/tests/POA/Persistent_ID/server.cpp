@@ -173,9 +173,7 @@ write_ior_to_file (char const *ior)
 
     if (!output_file)
       {
-        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n",
-                           ior_file),
-                          -1);
+        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IOR: %s\n", ior_file), -1);
       }
 
     u_int result = 0;
@@ -184,11 +182,7 @@ write_ior_to_file (char const *ior)
                               "%s",
                               ior);
     if (result != std::strlen (ior))
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "ACE_OS::fprintf failed while writing %C to %s\n",
-                         ior,
-                         ior_file),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "ACE_OS::fprintf failed while writing %C to %s\n", ior, ior_file), -1);
   }
 
   return 0;

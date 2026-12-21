@@ -245,8 +245,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
       if (ACE_OS::strcmp (this->ior_file_name_.c_str (), ACE_TEXT("")) != 0)
         {
           std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
-            ACE_OS::fopen (this->ior_file_name_.c_str (),
-                           ACE_TEXT("w")), &ACE_OS::fclose);
+            ACE_OS::fopen (this->ior_file_name_.c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
           if (!output_file)
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
@@ -258,13 +257,10 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
       if (ACE_OS::strcmp (this->pid_file_name_.c_str (), ACE_TEXT("")) != 0)
         {
           std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
-            ACE_OS::fopen (this->pid_file_name_.c_str (),
-                           ACE_TEXT("w")), &ACE_OS::fclose);
+            ACE_OS::fopen (this->pid_file_name_.c_str (), ACE_TEXT("w")), &ACE_OS::fclose);
           if (pid_file)
             {
-              ACE_OS::fprintf (pid_file.get (),
-                               "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 

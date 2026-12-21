@@ -63,9 +63,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg)
 
     if (!output_file)
       {
-        ACE_ERROR ((LM_ERROR,
-                    "%s cannot be opened\n",
-                    file_name));
+        ACE_ERROR ((LM_ERROR, "%s cannot be opened\n", file_name));
         return;
       }
 

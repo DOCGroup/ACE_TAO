@@ -150,9 +150,7 @@ int failure = 0;
           }
         else
           {
-            ACE_DEBUG ((LM_WARNING,
-                        ACE_TEXT("Unable to open %s for output.\n"),
-                        done_file));
+            ACE_DEBUG ((LM_WARNING, ACE_TEXT("Unable to open %s for output.\n"), done_file));
           }
       }
 

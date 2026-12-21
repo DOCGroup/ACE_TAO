@@ -187,33 +187,25 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         if (output_file_1)
         {
-          ACE_OS::fprintf (output_file_1.get (),
-                           "%s",
-                           first_ior.in ());
+          ACE_OS::fprintf (output_file_1.get (), "%s", first_ior.in ());
           output_file_1.reset ();
         }
 
         if (output_file_2)
         {
-          ACE_OS::fprintf (output_file_2.get (),
-                           "%s",
-                           second_ior.in ());
+          ACE_OS::fprintf (output_file_2.get (), "%s", second_ior.in ());
           output_file_2.reset ();
         }
 
         if (output_file_3)
         {
-          ACE_OS::fprintf (output_file_3.get (),
-                           "%s",
-                           third_ior.in ());
+          ACE_OS::fprintf (output_file_3.get (), "%s", third_ior.in ());
           output_file_3.reset ();
         }
 
         if (output_file_4)
         {
-          ACE_OS::fprintf (output_file_4.get (),
-                           "%s",
-                           forth_ior.in ());
+          ACE_OS::fprintf (output_file_4.get (), "%s", forth_ior.in ());
         }
       }
 
@@ -231,17 +223,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         if (output_file_5)
         {
-          ACE_OS::fprintf (output_file_5.get (),
-                           "%s",
-                           fifth_ior.in ());
+          ACE_OS::fprintf (output_file_5.get (), "%s", fifth_ior.in ());
           output_file_5.reset ();
         }
 
         if (output_file_6)
         {
-          ACE_OS::fprintf (output_file_6.get (),
-                           "%s",
-                           sixth_ior.in ());
+          ACE_OS::fprintf (output_file_6.get (), "%s", sixth_ior.in ());
         }
       }
 

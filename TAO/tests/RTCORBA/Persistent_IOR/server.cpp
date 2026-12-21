@@ -144,9 +144,7 @@ write_iors_to_file (CORBA::Object_ptr object,
 
   u_int result = 0;
   result =
-    ACE_OS::fprintf (ior_file.get (),
-                     "%s",
-                     ior.in ());
+    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
 
   ACE_ASSERT (result == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);

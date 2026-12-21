@@ -93,10 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_OS::fopen (ior_input_file, "r"), &ACE_OS::fclose);
         if (!input_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open input IOR file: %s",
-                               ior_input_file),
-                              -1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open input IOR file: %s", ior_input_file), -1);
           }
         ACE_OS::fread (input_ior, 1, sizeof(input_ior), input_file.get ());
       }
@@ -138,10 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
             if (!output_file)
               {
-                ACE_ERROR_RETURN ((LM_ERROR,
-                                   "Cannot open output file for writing IOR: %s",
-                                   ior_output_file),
-                                  -1);
+                ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", ior_output_file), -1);
               }
             ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
           }

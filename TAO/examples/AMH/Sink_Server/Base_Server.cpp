@@ -199,9 +199,7 @@ Base_Server::write_ior_to_file (char const *ior)
 
     if (!output_file)
       {
-        ACE_ERROR ((LM_ERROR,
-                    "Cannot open output file for writing IOR: %s",
-                    this->ior_output_file_));
+        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->ior_output_file_));
         return -1;
       }
 

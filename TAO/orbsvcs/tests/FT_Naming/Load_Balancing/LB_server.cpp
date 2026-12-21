@@ -59,8 +59,7 @@ LB_server::write_ior_to_file (char const *ior)
 
     if (!output_file)
       {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Cannot open output file for writing IOR:")));
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR:")));
         return -1;
       }
 

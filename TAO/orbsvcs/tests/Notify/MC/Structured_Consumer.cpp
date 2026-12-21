@@ -150,9 +150,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
         if (!ready_file)
           {
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "Cannot open ready file for writing\n"),
-                              1);
+            ACE_ERROR_RETURN ((LM_ERROR, "Cannot open ready file for writing\n"), 1);
           }
 
         ACE_OS::fprintf (ready_file.get (), "ready\n");

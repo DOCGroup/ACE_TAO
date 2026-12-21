@@ -32,8 +32,7 @@ check_logging ()
 {
   ACE_TCHAR buf[1024] {};
   std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const log_file (
-    ACE_OS::fopen (log_file_,
-                            ACE_TEXT ("r")), &ACE_OS::fclose);
+    ACE_OS::fopen (log_file_, ACE_TEXT ("r")), &ACE_OS::fclose);
 
   if (!log_file)
     {

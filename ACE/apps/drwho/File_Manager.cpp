@@ -106,10 +106,7 @@ File_Manager::open_passwd_file ()
             *cp = '\0';
           }
 
-          ACE_OS::fprintf (passwd_file.get (),
-                           "%-8.8s %s\n",
-                           pwent->pw_name,
-                           pwent->pw_gecos);
+          ACE_OS::fprintf (passwd_file.get (), "%-8.8s %s\n", pwent->pw_name, pwent->pw_gecos);
           this->number_of_friends++;
         }
 

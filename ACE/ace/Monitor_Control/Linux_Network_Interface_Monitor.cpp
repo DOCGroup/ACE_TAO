@@ -26,8 +26,7 @@ namespace ACE
     {
       char buf[1024] {};
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const network_stats_file (
-        ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"),
-                                ACE_TEXT ("r")), &ACE_OS::fclose);
+        ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"), ACE_TEXT ("r")), &ACE_OS::fclose);
 
       if (!network_stats_file)
         {
@@ -85,8 +84,7 @@ namespace ACE
       /// monitoring.
       char buf[1024] {};
       std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const network_stats_file (
-        ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"),
-                                ACE_TEXT ("r")), &ACE_OS::fclose);
+        ACE_OS::fopen (ACE_TEXT ("/proc/net/dev"), ACE_TEXT ("r")), &ACE_OS::fclose);
 
       if (!network_stats_file)
         {
