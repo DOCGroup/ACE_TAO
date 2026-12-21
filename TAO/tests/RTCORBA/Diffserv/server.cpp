@@ -47,10 +47,13 @@ Test_i::shutdown ()
 
 static const ACE_TCHAR *simple_servant_ior_file = ACE_TEXT("simple_servant.ior");
 static const ACE_TCHAR *diffserv_servant_ior_file = ACE_TEXT("diffserv_servant.ior");
-static RTCORBA::Priority corba_priority = RTCORBA::minPriority;
+struct Server_Options
+{
+  RTCORBA::Priority corba_priority {RTCORBA::minPriority};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("p:"));
   int c;
@@ -59,7 +62,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'p':
-        corba_priority = ACE_OS::atoi (get_opts.opt_arg ());
+        options.corba_priority = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       default:
@@ -68,7 +71,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "\t-p <corba priority> [defaults to %d]\n"
                            "\n",
                            argv [0],
-                           corba_priority),
+                           options.corba_priority),
                           -1);
       }
 
@@ -96,6 +99,7 @@ create_object (PortableServer::POA_ptr poa,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       CORBA::Object_var object;
@@ -104,7 +108,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -138,7 +142,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                        Custom_Network_Priority_Mapping,
                        -1);
 
-      cnpm->corba_priority (corba_priority);
+      cnpm->corba_priority (options.corba_priority);
 
       mapping_manager->mapping (cnpm);
 

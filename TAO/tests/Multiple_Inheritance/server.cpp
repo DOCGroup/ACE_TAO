@@ -5,7 +5,10 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 
-static ACE_TCHAR *ior_output_file = 0;
+struct Server_Options
+{
+  ACE_TCHAR *ior_output_file {};
+};
 
 Multiple_Inheritance_i::Multiple_Inheritance_i ()
 {
@@ -15,7 +18,7 @@ Multiple_Inheritance_i::Multiple_Inheritance_i ()
 }
 
 int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("f:"));
   int c;
@@ -24,7 +27,7 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'f':
-        ior_output_file = ACE_OS::strdup (get_opts.opt_arg ());
+        options.ior_output_file = ACE_OS::strdup (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -42,6 +45,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   Multiple_Inheritance_i servant;
   TAO_ORB_Manager orb_manager;
 
@@ -52,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                   argv,
                                   "child_poa");
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -65,13 +69,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (options.ior_output_file != 0)
         {
-          FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+          FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
           if (output_file == 0)
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot open output file for writing IOR: %s",
-                               ior_output_file),
+                               options.ior_output_file),
                               -1);
           ACE_OS::fprintf (output_file, "%s", ior.in ());
           ACE_OS::fclose (output_file);
