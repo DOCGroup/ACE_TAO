@@ -29,7 +29,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO
 {
   /// Tag for storing multiple ssl endpoints within a single profile.
-  constexpr ACE_UINT32 TAG_SSL_ENDPOINTS = 0x54414f01U;
+  inline constexpr ACE_UINT32 TAG_SSL_ENDPOINTS = 0x54414f01U;
 }
 
 // namespace TAO

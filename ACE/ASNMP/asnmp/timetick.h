@@ -24,7 +24,7 @@
 
 #include "asnmp/integer.h"
 
-#define TICKOUTBUF 30 // max formatted time string
+inline constexpr size_t TICKOUTBUF = 30; // max formatted time string
 
 //------------[ TimeTicks Class ]-----------------------------------
 // The timeticks class allows all the functionality of unsigned
