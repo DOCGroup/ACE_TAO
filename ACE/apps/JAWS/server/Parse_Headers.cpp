@@ -31,8 +31,8 @@ Headers::parse_header_line (char * const header_line)
 
   if (ptr > header_line && ptr[-1] == '\r')
     {
-      ptr--;
-      offset++;
+      --ptr;
+      ++offset;
     }
 
   if (ptr == header_line)
@@ -54,7 +54,7 @@ Headers::parse_header_line (char * const header_line)
     {
       while (ACE_OS::ace_isspace (*value))
         {
-          value++;
+          ++value;
         }
 
       this->map_[header] = value;

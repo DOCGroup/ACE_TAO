@@ -59,7 +59,7 @@ TAO::CSD::TP_Strategy_Factory::init (int argc,
           unsigned long num_threads = 1;
           bool serialize_servants = true;
 
-          curarg++;
+          ++curarg;
           if (curarg >= argc)
             {
               return -1;

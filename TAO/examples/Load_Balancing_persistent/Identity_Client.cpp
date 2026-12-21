@@ -29,7 +29,7 @@ Identity_Client::parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'i': // ior of the <Object_Group_Factory> object.
         this->group_factory_ior_ = get_opts.opt_arg ();
@@ -141,7 +141,7 @@ Identity_Client::run ()
   ACE_High_Res_Timer::global_scale_factor_type gsf =
     ACE_High_Res_Timer::global_scale_factor ();
 
-  for (int i = 0; i < this->iterations_; i++)
+  for (int i = 0; i < this->iterations_; ++i)
     {
       // Record current time.
       ACE_hrtime_t latency_base = ACE_OS::gethrtime ();

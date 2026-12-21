@@ -1,9 +1,9 @@
 #include "Server_Request_Interceptor.h"
 #include <cstring>
 
-CORBA::Boolean receive_request_service_contexts_called = 0;
-CORBA::Boolean receive_request_called = 0;
-CORBA::Boolean ending_interception_point_called = 0;
+CORBA::Boolean receive_request_service_contexts_called = false;
+CORBA::Boolean receive_request_called = false;
+CORBA::Boolean ending_interception_point_called = false;
 
 
 Server_Request_Interceptor::Server_Request_Interceptor () = default;

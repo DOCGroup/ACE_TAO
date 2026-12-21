@@ -102,7 +102,7 @@ test_reference_to_servant_active_object (PortableServer::POA_ptr root_poa)
   CORBA::ULong expected_refcount = 1;
 
   PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (test));
-  expected_refcount++;
+  ++expected_refcount;
 
   CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -186,7 +186,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Register default servant.
       default_servant_poa->set_servant (std::addressof (test));
-      expected_refcount++;
+      ++expected_refcount;
 
       // Create dummy id.
       PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("id");
@@ -198,7 +198,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Invoke id_to_servant(). Should retrieve default servant.
       PortableServer::ServantBase_var servant =
         default_servant_poa->id_to_servant (id.in ());
-      expected_refcount++;
+      ++expected_refcount;
 
       // Assert correctness.
       ACE_ASSERT (std::addressof (test) == servant.in ());
@@ -206,7 +206,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Invoke reference_to_servant(). Should retrieve default servant.
       servant =
         default_servant_poa->reference_to_servant (object.in ());
-      expected_refcount++;
+      ++expected_refcount;
 
       // Assert correctness.
       ACE_ASSERT (std::addressof (test) == servant.in ());

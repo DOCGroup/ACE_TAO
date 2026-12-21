@@ -56,7 +56,7 @@ public:
   {
     cout << "Server: closing " << (this->max_close_ - this->min_close_) + 1
          << " fds" << endl;
-    for (size_t i = this->min_close_; i <= this->max_close_; i++)
+    for (size_t i = this->min_close_; i <= this->max_close_; ++i)
       {
         ACE_OS::close (this->openfds_[i]);
       }

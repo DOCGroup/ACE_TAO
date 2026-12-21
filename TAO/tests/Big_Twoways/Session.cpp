@@ -111,7 +111,7 @@ Session::start (Test::Session_List const &other_sessions)
             else
               {
                 this->running_ = 1;
-                this->active_thread_count_++;
+                ++this->active_thread_count_;
               }
           }
         catch (CORBA::Exception const &ex)

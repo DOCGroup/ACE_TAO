@@ -138,7 +138,7 @@ TAO_Policy_Creator::fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type)
       // Expand the policy sequence, and copy in the policy name into
       // the new element.
       CORBA::ULong const length = this->policies_.length ();
-      this->num_policies_++;
+      ++this->num_policies_;
 
       if (length < this->num_policies_)
       {
@@ -936,14 +936,14 @@ copy_to_pass (CosTrading::PolicySeq& policy_seq,
           // Set the new request id.
           new_policy.name = POLICY_NAMES[REQUEST_ID];
           new_policy.value <<= request_id;
-          counter++;
+          ++counter;
         }
        else if (this->policies_[i] != nullptr)
         {
           // Copy in the existing policies.
           new_policy.name = POLICY_NAMES[i];
           new_policy.value = this->policies_[i]->value;
-          counter++;
+          ++counter;
         }
 
       // We always require a hop count.
@@ -957,7 +957,7 @@ copy_to_pass (CosTrading::PolicySeq& policy_seq,
           // Don't count hop count twice.
           if (this->policies_[i] == nullptr)
           {
-            counter++;
+            ++counter;
           }
         }
     }
@@ -1006,7 +1006,7 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
 
               if (buf != nullptr)
                 {
-                  for (CORBA::ULong j = 1; j < length; j++)
+                  for (CORBA::ULong j = 1; j < length; ++j)
                     buf[j - 1] = CORBA::string_dup (trader_name[j]);
 
                   new_policy.name = this->policies_[i]->name;
@@ -1016,14 +1016,14 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
                                                    true);
 
                   new_policy.value <<= new_name;
-                  counter++;
+                  ++counter;
                 }
             }
           else if (i != STARTING_TRADER)
             {
               new_policy.name = this->policies_[i]->name;
               new_policy.value = this->policies_[i]->value;
-              counter++;
+              ++counter;
             }
         }
     }
@@ -1049,7 +1049,7 @@ TAO_Offer_Modifier (char const *type_name,
     i = 0;
 
   // Create a mapping of property names to their types.
-  for (i = 0; i < pstructs_length; i++)
+  for (i = 0; i < pstructs_length; ++i)
     {
       CORBA::String_var prop_name = pstructs[i].name.in ();
       CORBA::TypeCode_ptr type_code =
@@ -1058,7 +1058,7 @@ TAO_Offer_Modifier (char const *type_name,
     }
 
   // Separate the type defined properties into mandatory and readonly
-  for (i = 0; i < pstructs_length; i++)
+  for (i = 0; i < pstructs_length; ++i)
     {
       char const *pname = pstructs[i].name;
 
@@ -1077,7 +1077,7 @@ TAO_Offer_Modifier (char const *type_name,
     }
 
   // Insert the indices of the offer properties into a map.
-  for (i = 0; i < props_length; i++)
+  for (i = 0; i < props_length; ++i)
     {
       CORBA::String_var prop_name =
         static_cast<char const*> (prop_seq[i].name);
@@ -1089,7 +1089,7 @@ TAO_Offer_Modifier::~TAO_Offer_Modifier ()
 {
   for (TAO_Typecode_Table::iterator type_iter (this->prop_types_);
        ! type_iter.done ();
-       type_iter++)
+       ++type_iter)
     {
       CORBA::TypeCode_ptr corba_type = (*type_iter).int_id_;
       CORBA::release (corba_type);
@@ -1105,7 +1105,7 @@ delete_properties (CosTrading::PropertyNameSeq const& deletes)
     length = deletes.length ();
   TAO_String_Set delete_me;
 
-  for (i = 0; i < length; i++)
+  for (i = 0; i < length; ++i)
     {
       char const* dname = static_cast<char const*> (deletes[i]);
       if (! TAO_Trader_Base::is_valid_property_name (dname))
@@ -1131,7 +1131,7 @@ delete_properties (CosTrading::PropertyNameSeq const& deletes)
     }
 
   // Delete those properties from the offer.
-  for (i = 0; i < length; i++)
+  for (i = 0; i < length; ++i)
     {
       CORBA::String_var prop_name =
         static_cast<char const *> (deletes[i]);
@@ -1149,7 +1149,7 @@ merge_properties (CosTrading::PropertySeq const& modifies)
   // Ensure that the proposed changes aren't to readonly properties or
   // otherwise invalid.
   TAO_Property_Evaluator prop_eval (modifies);
-  for (i = 0, length = modifies.length (); i < length; i++)
+  for (i = 0, length = modifies.length (); i < length; ++i)
     {
       char const *mname = modifies[i].name;
       if (TAO_Trader_Base::is_valid_property_name (mname))
@@ -1219,7 +1219,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
   CORBA::ULong i = 0,
     merge_length = modifies.length ();
 
-  for (i = 0; i < merge_length; i++)
+  for (i = 0; i < merge_length; ++i)
     {
       Property_Table::ENTRY* entry {};
       CORBA::String_var prop_name = modifies[i].name.in ();
@@ -1243,7 +1243,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
   // Copy in the unaffected and modified props into the offer,
   // excluding those that were deleted. Let's try and retain their
   // relative ordering.
-  for (i = 0; i < original_length; i++)
+  for (i = 0; i < original_length; ++i)
     {
       CosTrading::Property* prop_value {};
       char const *name = this->offer_->properties[i].name;
@@ -1254,7 +1254,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
       }
     }
 
-  for (i = 0; i < merge_length; i++)
+  for (i = 0; i < merge_length; ++i)
     {
       CosTrading::Property* prop_value {};
       char const *name = modifies[i].name;
@@ -1266,7 +1266,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
     }
 
   this->offer_->properties.length (total_length);
-  for (i = 0; i < total_length; i++)
+  for (i = 0; i < total_length; ++i)
     this->offer_->properties[i] = prop_seq[i];
   // Free the old, orphaned sequence.
   //  CosTrading::PropertySeq::freebuf (prop_buf);
@@ -1304,7 +1304,7 @@ configure_type (CosTradingRepos::ServiceTypeRepository::TypeStruct* type_struct)
 
   // Take note of non-modifiable properties in the type_struct
   this->not_mod_props_.reset ();
-  for (int i = prop_seq.length () - 1; i >= 0; i--)
+  for (int i = prop_seq.length () - 1; i >= 0; --i)
     {
       CosTradingRepos::ServiceTypeRepository::PropertyMode mode = prop_seq[i].mode;
       if (mode == CosTradingRepos::ServiceTypeRepository::PROP_MANDATORY_READONLY ||
@@ -1332,7 +1332,7 @@ TAO_Offer_Filter::ok_to_consider (CosTrading::Offer* offer)
     {
       for (int i = offer->properties.length () - 1;
            i >= 0 && return_value;
-           i--)
+           --i)
         {
           // Winnow away the unwanted offers with modifiable or
           // dynamic properties.
@@ -1390,8 +1390,8 @@ TAO_Offer_Filter::ok_to_consider_more ()
 void
 TAO_Offer_Filter::matched_offer ()
 {
-  this->match_card_--;
-  this->return_card_--;
+  --this->match_card_;
+  --this->return_card_;
 
   if (this->match_card_ == 0)
     {

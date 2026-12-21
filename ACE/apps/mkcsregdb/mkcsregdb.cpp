@@ -140,7 +140,7 @@ csdb_generator::read_from (char const *srcfile)
   inf_ = new ifstream(srcfile);
   char *ptr;
   while (inf_->good() && !inf_->eof()) {
-    linecounter_++;
+    ++linecounter_;
     switch (read_line ()) {
     case -1: // bogus line
       fail ("unknown field tag");
@@ -205,7 +205,7 @@ csdb_generator::read_from (char const *srcfile)
       ptr = line_data_;
       do {
         if (*ptr == ':')
-          ptr++;
+          ++ptr;
         ACE_CDR::UShort tmp =
           static_cast<ACE_CDR::UShort> (ACE_OS::strtoul(ptr,&ptr,16));
         if (*ptr != 0 && *ptr != ':')

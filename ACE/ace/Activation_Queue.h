@@ -116,10 +116,10 @@ public:
   size_t method_count () const;
 
   /// Returns 1 if the queue is empty, 0 otherwise.
-  int is_empty () const;
+  bool is_empty () const;
 
   /// Returns 1 if the queue is full, 0 otherwise.
-  int is_full () const;
+  bool is_full () const;
 
   /// Dump the state of an request.
   void dump () const;

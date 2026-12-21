@@ -129,7 +129,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
            || e.header.type == ACE_ES_EVENT_INTERVAL_TIMEOUT
            || e.header.type == ACE_ES_EVENT_DEADLINE_TIMEOUT)
     {
-      pos++;
+      ++pos;
 
       // @@ We need a unique name for each timeout, assigned by the
       //    application?
@@ -180,7 +180,7 @@ TAO_EC_Sched_Filter_Builder::recursive_build (
   RtecScheduler::handle_t rt_info =
     scheduler->create (name.c_str ());
 
-  pos++;
+  ++pos;
   TAO_EC_Sched_Filter *filter {};
   ACE_NEW_RETURN (filter,
                   TAO_EC_Sched_Filter (name.c_str (),
@@ -264,7 +264,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
            || e.header.type == ACE_ES_EVENT_INTERVAL_TIMEOUT
            || e.header.type == ACE_ES_EVENT_DEADLINE_TIMEOUT)
     {
-      pos++;
+      ++pos;
 
       char buf[64];
       ACE_OS::sprintf (buf, "TIMEOUT:%u",
@@ -282,7 +282,7 @@ TAO_EC_Sched_Filter_Builder:: recursive_name (
   name = info->entry_point.in ();
   name += "#rep";
 
-  pos++;
+  ++pos;
 }
 
 CORBA::ULong

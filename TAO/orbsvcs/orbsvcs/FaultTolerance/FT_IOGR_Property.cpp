@@ -155,7 +155,7 @@ TAO_FT_IOGR_Property::set_primary (
 
   for (CORBA::ULong i = 0;
        i < mprofile.profile_count ();
-       i++)
+       ++i)
     {
       TAO_Tagged_Components &tag_comp =
         mprofile.get_profile (i)->tagged_components ();
@@ -299,7 +299,7 @@ TAO_FT_IOGR_Property::get_primary_profile (
 
   for (CORBA::ULong i = 0;
        i < mprofile.profile_count ();
-       i++)
+       ++i)
     {
       // Get the Tagged Components
       TAO_Tagged_Components const &pfile_tagged =
@@ -335,7 +335,7 @@ TAO_FT_IOGR_Property::get_tagged_component (CORBA::Object_ptr const iogr, FT::Ta
 
   for (CORBA::ULong i = 0;
        i < mprofile.profile_count ();
-       i++)
+       ++i)
     {
       // Get the Tagged Components
       TAO_Tagged_Components const &pfile_tagged =

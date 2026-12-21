@@ -117,7 +117,7 @@ ACE_OS::wcscspn_emulation (const wchar_t *s, const wchar_t *reject)
             return count;
           }
 
-      count++;
+      ++count;
     }
   return count;
 }

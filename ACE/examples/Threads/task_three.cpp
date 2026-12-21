@@ -108,7 +108,7 @@ Test_Task::svc ()
       ACE_LOG_MSG->msg_ostream (out_stream);
     }
 
-  for (size_t index = 0; index < NUM_INVOCATIONS; index++)
+  for (size_t index = 0; index < NUM_INVOCATIONS; ++index)
     {
       ACE_OS::thr_yield ();
 
@@ -130,7 +130,7 @@ Test_Task::svc ()
 int
 Test_Task::handle_input (ACE_HANDLE)
 {
-  this->handled_++;
+  ++this->handled_;
 
   if (this->handled_ == NUM_INVOCATIONS)
     {
@@ -218,7 +218,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
 
   reactor1->owner (ACE_OS::thr_self ());
 
-  for (size_t index = 0; index < TASK_COUNT; index++)
+  for (size_t index = 0; index < TASK_COUNT; ++index)
     {
       t1[index].open (reactor1);
       t2[index].open (reactor2);

@@ -375,7 +375,7 @@ NSGROUP::parse_command_line ()
   int non_option_arg_count {};
   for( int i = get_opts.opt_ind (); i < this->argc_; ++i)
   {
-    non_option_arg_count++;
+    ++non_option_arg_count;
 
 
     if( ACE_OS::strncmp (this->argv_[i],ACE_TEXT("group_create"),

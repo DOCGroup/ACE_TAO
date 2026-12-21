@@ -284,7 +284,7 @@ Library::resolve (Sig_List &undefs)
                   undefs.add (needed->name ());
                 }
             modules_[i]->add_extref ();
-            num_extrefs_++;
+            ++num_extrefs_;
             break;
           }
   }

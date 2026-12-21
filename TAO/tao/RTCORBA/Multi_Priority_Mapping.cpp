@@ -217,7 +217,7 @@ TAO_Multi_Priority_Mapping::to_CORBA (RTCORBA::NativePriority native_priority,
                                                                         last_priority,
                                                                         ACE_SCOPE_THREAD);
            last_priority = previous_priority;
-           priority_ndx++;
+           ++priority_ndx;
         }
 
         corba_priority = static_cast<RTCORBA::Priority>

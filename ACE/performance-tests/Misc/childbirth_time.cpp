@@ -103,7 +103,7 @@ prof_ace_process (size_t iteration)
       double time {};
       pid_t result;
 
-      for (size_t c = 0; c < iteration; c++)
+      for (size_t c = 0; c < iteration; ++c)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
@@ -145,7 +145,7 @@ prof_fork (size_t iteration)
 
       iteration *= MULTIPLY_FACTOR;
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
@@ -186,7 +186,7 @@ prof_native_thread (size_t iteration)
       ACE_Profile_Timer::ACE_Elapsed_Time et;
       double time {};
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
@@ -230,7 +230,7 @@ prof_ace_os_thread (size_t iteration)
       ACE_Profile_Timer::ACE_Elapsed_Time et;
       double time {};
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
@@ -271,7 +271,7 @@ prof_tm_thread (size_t iteration)
       ACE_Profile_Timer::ACE_Elapsed_Time et;
       double time {};
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();
@@ -312,7 +312,7 @@ prof_mutex_base (size_t iteration)
       ACE_Profile_Timer::ACE_Elapsed_Time et;
       double time {};
 
-      for (size_t i = 0; i < iteration; i++)
+      for (size_t i = 0; i < iteration; ++i)
         {
           ACE_STOP_SIGN;
           ptimer.start ();

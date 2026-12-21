@@ -448,37 +448,37 @@ protected:
   int parse_pubid_literal (ACEXML_Char*& str);
 
   /// @return 1 if @a c is XML whitespace, otherwise 0.
-  int is_whitespace (ACEXML_Char const c) const;
+  bool is_whitespace (ACEXML_Char const c) const;
 
   /// @return 1 if @a c is an XML character, otherwise 0.
-  int isChar (ACEXML_UCS4 c) const;
+  bool isChar (ACEXML_UCS4 c) const;
 
   /// @return 1 if @a c is a hexadecimal letter (A-F or a-f), otherwise 0.
-  int isCharRef (ACEXML_Char const c) const;
+  bool isCharRef (ACEXML_Char const c) const;
 
   /// @return 1 if @a c matches the XML BaseChar production, otherwise 0.
-  int isBasechar (ACEXML_Char const c) const;
+  bool isBasechar (ACEXML_Char const c) const;
 
   /// @return 1 if @a c matches the XML Ideographic production, otherwise 0.
-  int isIdeographic (ACEXML_Char const c) const;
+  bool isIdeographic (ACEXML_Char const c) const;
 
   /// @return 1 if @a c matches the XML CombiningChar production, otherwise 0.
-  int isCombiningchar (ACEXML_Char const c) const;
+  bool isCombiningchar (ACEXML_Char const c) const;
 
   /// @return 1 if @a c matches the XML Digit production, otherwise 0.
-  int isDigit (ACEXML_Char const c) const;
+  bool isDigit (ACEXML_Char const c) const;
 
   /// @return 1 if @a c matches the XML Extender production, otherwise 0.
-  int isExtender (ACEXML_Char const c) const;
+  bool isExtender (ACEXML_Char const c) const;
 
   /// @return 1 if @a c matches the XML Letter production, otherwise 0.
-  int isLetter (ACEXML_Char const c) const;
+  bool isLetter (ACEXML_Char const c) const;
 
   /// @return 1 if @a c matches the XML NameChar production, otherwise 0.
-  int isNameChar (ACEXML_Char const c) const;
+  bool isNameChar (ACEXML_Char const c) const;
 
   /// @return 1 if @a c matches the XML PubidChar production, otherwise 0.
-  int isPubidChar (ACEXML_Char const c) const;
+  bool isPubidChar (ACEXML_Char const c) const;
 
   /// Get a character.
   virtual ACEXML_Char get ();
@@ -535,7 +535,7 @@ private:
   int get_quoted_string (ACEXML_Char *&str);
 
   /// @return 1 if @a c is an ASCII decimal digit, otherwise 0.
-  int isNormalDigit (ACEXML_Char const c) const;
+  bool isNormalDigit (ACEXML_Char const c) const;
 
   /**
    * Dispatch errors to ErrorHandler.

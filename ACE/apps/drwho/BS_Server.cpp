@@ -23,7 +23,7 @@ BS_Server::BS_Server (char const *packet)
   ACE_NEW (this->sorted_record_,
            Protocol_Record *[this->count_]);
 
-  for (int i = 0; i < this->count_; i++)
+  for (int i = 0; i < this->count_; ++i)
     {
       Protocol_Record * const rec_ptr = std::addressof (this->protocol_record_[i]);
 

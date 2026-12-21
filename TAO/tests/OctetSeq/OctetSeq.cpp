@@ -137,7 +137,7 @@ run (char *buf, size_t bufsize,
       double const write_average = ACE_HRTIME_CONVERSION(wusecs) / m;
       double const read_average = ACE_HRTIME_CONVERSION(rusecs) / m;
 
-      count++;
+      ++count;
       sum_read += read_average;
       sum_write += write_average;
       if (quiet == 0)

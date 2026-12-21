@@ -723,7 +723,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
   for (size_t j = 0; j < if_cnt; ++j)
     if (inet_addrs[j].is_loopback ())
     {
-      lo_cnt++;
+      ++lo_cnt;
     }
 
   // The instantiation for this template is in
@@ -800,7 +800,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
         return -1;
       }
 
-      host_cnt++;
+      ++host_cnt;
     }
 
   return 0;
@@ -893,7 +893,7 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
   for (size_t i = 0; i < len; ++i)
     if (options[i] == option_delimiter)
     {
-      option_count++;
+      ++option_count;
     }
 
   // The idea behind the following loop is to split the options into

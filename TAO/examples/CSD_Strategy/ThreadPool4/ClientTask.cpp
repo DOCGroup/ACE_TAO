@@ -36,7 +36,7 @@ ClientTask::svc ()
 
   try
   {
-    for (CORBA::Long i = 1; i <= 100; i++)
+    for (CORBA::Long i = 1; i <= 100; ++i)
     {
           // Simple two-way calls.
       this->foo_->op1();
@@ -48,7 +48,7 @@ ClientTask::svc ()
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",
                  value));
 
-      for (CORBA::Long j = 1; j <= 5; j++)
+      for (CORBA::Long j = 1; j <= 5; ++j)
         {
           this->foo_->op4 (495 + (i * 5) + j);
         }

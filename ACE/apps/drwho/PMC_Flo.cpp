@@ -91,7 +91,7 @@ PMC_Flo::decode (char *packet, int &packet_length)
 
   for (cp = const_cast<char *> (ACE::strend (cp));
        *cp != '\n';
-       cp++)
+       ++cp)
     {
       char *login_name = cp;
 

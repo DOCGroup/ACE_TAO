@@ -168,7 +168,7 @@ HTTP_Helper::HTTP_date (char *s)
 int
 HTTP_Helper::HTTP_month (char const *month)
 {
-  for (size_t i = 0; i < 12; i++)
+  for (size_t i = 0; i < 12; ++i)
     if (std::strcmp (month, HTTP_Helper::months_[i]) == 0)
       {
         return i;
@@ -252,7 +252,7 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
         continue;
       }
       bits += decoder[c];
-      char_count++;
+      ++char_count;
       if (char_count == 4)
         {
           *outdata++ = (bits >> 16);
@@ -274,7 +274,7 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
           ACE_DEBUG ((LM_DEBUG,
                      "base64 encoding incomplete: at least %d bits truncated\n",
                      ((4 - char_count) * 6)));
-            errors++;
+            ++errors;
         }
     }
   else
@@ -285,7 +285,7 @@ HTTP_Helper::HTTP_decode_base64 (char *data)
         case 1:
           ACE_DEBUG ((LM_DEBUG,
                       "base64 encoding incomplete: at least 2 bits missing\n"));
-          errors++;
+          ++errors;
           break;
         case 2:
           *outdata++ = (bits >> 10);
@@ -318,11 +318,11 @@ HTTP_Helper::HTTP_encode_base64 (char *data)
       if (c > (int)ASCII_MAX)
         {
           ACE_DEBUG ((LM_DEBUG, "encountered char > 255 (decimal %d)\n", c));
-          error++;
+          ++error;
           break;
         }
       bits += c;
-      char_count++;
+      ++char_count;
 
       if (char_count == 3)
         {
@@ -419,7 +419,7 @@ HTTP_Status_Code::instance ()
         {
           for (size_t i = 0;
                i < HTTP_Status_Code::MAX_STATUS_CODE + 1;
-               i++)
+               ++i)
             {
               switch (i)
                 {

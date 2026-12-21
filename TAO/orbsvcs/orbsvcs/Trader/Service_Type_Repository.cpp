@@ -26,7 +26,7 @@ TAO_Service_Type_Repository::~TAO_Service_Type_Repository ()
 
     for (Service_Type_Map_Iterator service_map_iterator (this->type_map_);
          service_map_iterator.done () == 0;
-         service_map_iterator++)
+         ++service_map_iterator)
       {
         Type_Info* type_info = (*service_map_iterator).int_id_;
         delete type_info;
@@ -121,12 +121,12 @@ add_type (char const *name,
     this->incarnation_;
 
   // Increment incarnation number.
-  this->incarnation_.low++;
+  ++this->incarnation_.low;
 
   // If we wrapped around in lows...
   if (this->incarnation_.low == 0)
   {
-    this->incarnation_.high++;
+    ++this->incarnation_.high;
   }
 
   return return_value;
@@ -188,7 +188,7 @@ list_types (CosTradingRepos::ServiceTypeRepository::SpecifiedServiceTypes const 
 
   for (Service_Type_Map_Iterator itr (this->type_map_);
        itr.done () == 0;
-       itr++)
+       ++itr)
     {
       Type_Info* type_info = (*itr).int_id_;
       char const *type_name = (*itr).ext_id_.in ();
@@ -404,7 +404,7 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
 
   for (i = type_struct.props.length () - 1;
        i >= 0;
-       i--)
+       --i)
     props[prop_index++] = type_struct.props[i];
 
   for (iterator.first ();
@@ -427,7 +427,7 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
 
           for (i = tstruct.props.length () - 1;
                i >= 0;
-               i--)
+               --i)
             props[prop_index++] = tstruct.props[i];
 
           super_types[type_index++] = hash_key.in ();
@@ -443,7 +443,7 @@ collect_inheritance_hierarchy (CosTradingRepos::ServiceTypeRepository::TypeStruc
   // Recurse for each super_type
   for (int i = type_struct.super_types.length () - 1;
        i >= 0;
-       i--)
+       --i)
     {
       Service_Type_Map::ENTRY* next_type_entry {};
       CORBA::String_var next_type_name (type_struct.super_types[i]);
@@ -470,7 +470,7 @@ validate_properties (Prop_Map &prop_map,
 {
   for (CORBA::ULong i = 0;
        i < props.length ();
-       i++)
+       ++i)
     {
       char const *n = props[i].name;
       if (TAO_Trader_Base::is_valid_property_name (n) == 0)
@@ -499,7 +499,7 @@ validate_supertypes (Service_Type_Map &super_map,
 {
   for (CORBA::ULong i = 0;
        i < super_types.length ();
-       i++)
+       ++i)
     {
       char const *type =
         super_types[i];
@@ -540,7 +540,7 @@ validate_inheritance (Prop_Map &prop_map,
 
   for (CORBA::ULong i = 0;
        i < num_super_types;
-       i++)
+       ++i)
     {
       Service_Type_Map::ENTRY* super_type_entry {};
       CORBA::String_var super_type (super_types[i]);
@@ -565,7 +565,7 @@ validate_inheritance (Prop_Map &prop_map,
 
       for (CORBA::ULong j = 0;
            j < num_props;
-           j++)
+           ++j)
         {
           Prop_Map::ENTRY* existing_prop {};
           CORBA::String_var prop_name (super_props[j].name);
@@ -624,7 +624,7 @@ update_type_map (char const *name,
 
   for (Service_Type_Map_Iterator super_map_iterator (super_map);
        super_map_iterator.done () == 0;
-       super_map_iterator++)
+       ++super_map_iterator)
     {
       Type_Info *super_type_info =
         (*super_map_iterator).int_id_;

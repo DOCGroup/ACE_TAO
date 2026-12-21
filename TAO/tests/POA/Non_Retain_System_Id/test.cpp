@@ -72,7 +72,7 @@ ID_Check_i::check_servant_id (CORBA::Short index)
               ACE_TEXT ("check_servant_id: index = %d current objectid ")
               ACE_TEXT ("len %d octets: "),
               index, oid->length()));
-  for (size_t i = 0; i < oid->length () && i < 16; i++)
+  for (size_t i = 0; i < oid->length () && i < 16; ++i)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT("%02x "), oid[i]));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
 
@@ -80,7 +80,7 @@ ID_Check_i::check_servant_id (CORBA::Short index)
   {
     return false;
   }
-  for (size_t i = 0; i < oid->length(); i++)
+  for (size_t i = 0; i < oid->length(); ++i)
     {
       if (oid[i] != this->oids_[index][i])
         {

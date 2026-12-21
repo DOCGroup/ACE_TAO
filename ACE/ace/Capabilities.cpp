@@ -66,7 +66,7 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
               int oc {};
               for (int i = 0;
                    i < 3 && *buf && ACE_OS::ace_isdigit (*buf);
-                   i++)
+                   ++i)
                 {
                   oc = oc * 8 + (*buf++ - ACE_TEXT ('0'));
                 }
@@ -135,11 +135,11 @@ ACE_Capabilities::fillent (ACE_TCHAR const *buf)
         {
           while (*buf && *buf != ACE_TEXT ('\n'))
             {
-              buf++;
+              ++buf;
             }
           if (*buf == ACE_TEXT ('\n'))
             {
-              buf++;
+              ++buf;
             }
           continue;
         }

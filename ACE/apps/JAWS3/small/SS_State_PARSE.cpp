@@ -15,7 +15,7 @@ TeraSS_State_PARSE::service (JAWS_Event_Completer *ec, void *data)
   TeraSS_Data * const tdata = static_cast<TeraSS_Data *> (data);
   char *p = tdata->mb ().rd_ptr ();
   while (p < tdata->mb ().wr_ptr () && *p != '\r' && *p != '\n')
-    p++;
+    ++p;
   if (p == tdata->mb ().wr_ptr ())
     {
       // Return to the READ state.

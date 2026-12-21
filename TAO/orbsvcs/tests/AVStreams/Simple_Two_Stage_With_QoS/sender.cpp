@@ -113,7 +113,7 @@ Sender::parse_args (int argc,
           this->frame_rate_ = (double)ACE_OS::atoi (opts.opt_arg ());
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         case 'l':
           this->address_ = opts.opt_arg ();

@@ -342,7 +342,7 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
                 RtecBase::TWO_WAY_CALL;
               pub.publications[c].dependency_info.number_of_calls = 1;
               pub.publications[c].dependency_info.rt_info = this->consumer_info_;
-              c++;
+              ++c;
             }
           //ORBSVCS_DEBUG ((LM_DEBUG,
           //            "ECG (%t) supplier id %d has %d elements\n",
@@ -392,7 +392,7 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
         RtecBase::TWO_WAY_CALL;
       pub.publications[c].dependency_info.number_of_calls = 1;
       pub.publications[c].dependency_info.rt_info = this->consumer_info_;
-      c++;
+      ++c;
     }
 
   if (c > 0)
@@ -466,7 +466,7 @@ TAO_EC_Gateway_IIOP::push (RtecEventComm::EventSet const &events)
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
-    this->busy_count_++;
+    ++this->busy_count_;
   }
 
   // ORBSVCS_DEBUG ((LM_DEBUG, "ECG: %u event(s)\n", events.length ()));

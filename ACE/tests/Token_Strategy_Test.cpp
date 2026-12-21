@@ -115,10 +115,10 @@ Token_Strategy_Test::svc ()
   this->barrier_.wait ();
 
   //ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) starting loop\n")));
-  for (int i = 0; i < this->invocations_; i++)
+  for (int i = 0; i < this->invocations_; ++i)
     {
       ACE_GUARD_RETURN (ACE_Token, lock, this->token_, -1);
-      this->vec_token_count_[current]++;
+      ++this->vec_token_count_[current];
       ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int> > token_count_counter (this->counter_);
 
       // Turn this on to watch each thread grab the token.  LIFO has the interesting
@@ -173,7 +173,7 @@ Token_Strategy_Test::svc ()
                 {
                   ACE_DEBUG ((LM_ERROR,
                               ACE_TEXT (" (tid = %t) LIFO: mean greater than std_dev.\n")));
-                  this->errors_++;
+                  ++this->errors_;
                 }
               if (this->strategy_ == ACE_Token::FIFO &&
                   (mean.whole () < std_dev.whole () &&
@@ -181,7 +181,7 @@ Token_Strategy_Test::svc ()
                 {
                   ACE_DEBUG ((LM_ERROR,
                               ACE_TEXT (" (tid = %t) FIFO: mean less than std_dev.\n")));
-                  this->errors_++;
+                  ++this->errors_;
                 }
             }
         }

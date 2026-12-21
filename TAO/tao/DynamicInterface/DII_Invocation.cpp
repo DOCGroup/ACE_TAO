@@ -101,7 +101,7 @@ namespace TAO
 
     for (CORBA::ULong i = 0;
          this->excp_list_ != nullptr && i < this->excp_list_->count ();
-         i++)
+         ++i)
       {
           CORBA::TypeCode_var const tc = this->excp_list_->item (i);
 

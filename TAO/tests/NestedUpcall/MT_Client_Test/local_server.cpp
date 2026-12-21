@@ -82,7 +82,7 @@ MT_Server::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'h': // read the IOR from the file.
         int result;
@@ -259,7 +259,7 @@ MT_Server::run_ORB_briefly ()
           PortableServer::POA_var root_poa =
             this->orb_manager_ptr_->root_poa ();
 
-          for (unsigned int i = 0; i < this->iterations_; i++)
+          for (unsigned int i = 0; i < this->iterations_; ++i)
             {
               PortableServer::ObjectId_var id =
                 root_poa->activate_object (&mT_Object_i_);

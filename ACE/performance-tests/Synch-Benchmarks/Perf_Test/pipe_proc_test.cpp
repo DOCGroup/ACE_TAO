@@ -52,7 +52,7 @@ Pipe_Proc_Test::reader (ACE_HANDLE handle)
   ACE_NEW (to, char[length]);
 
   while (ACE_OS::read (handle, to, length) > 0)
-    performance_test_options.thr_work_count[ni]++;
+    ++performance_test_options.thr_work_count[ni];
 }
 
 int
@@ -67,7 +67,7 @@ Pipe_Proc_Test::svc ()
 
   while (!this->done ())
     if (ACE_OS::write (handle, from, length) == length)
-      performance_test_options.thr_work_count[ni]++;
+      ++performance_test_options.thr_work_count[ni];
     else
       {
         ACE_OS::perror (ACE_TEXT("write"));

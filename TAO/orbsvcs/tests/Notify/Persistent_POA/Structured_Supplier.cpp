@@ -179,7 +179,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       while(ACE_OS::access(ACE_TEXT_ALWAYS_CHAR(notify2ior), R_OK) == -1 && count < max)
         {
           ACE_OS::sleep (1);
-          count++;
+          ++count;
         }
       if (count >= max)
         {

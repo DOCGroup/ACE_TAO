@@ -32,7 +32,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_OS::fputs ("\n", outfile);
         }
-      count++;
+      ++count;
     }
 
   ACE_OS::fclose (outfile);

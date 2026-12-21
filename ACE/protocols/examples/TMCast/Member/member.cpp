@@ -77,18 +77,18 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
   {
     ACE_ERROR ((LM_ERROR,
                 "Usage: member {r|s} <id> <IPv4 mcast address>:<port>\n"));
-    status++;
+    ++status;
   }
   catch (ACE_TMCast::Group::Failed const&)
   {
     ACE_ERROR ((LM_ERROR,
                 "Group failure. Perhaps I am alone in the group.\n"));
-    status++;
+    ++status;
   }
   catch (ACE_TMCast::Group::InsufficienSpace const&)
   {
     ACE_ERROR ((LM_ERROR, "Insufficient space in receive buffer.\n"));
-    status++;
+    ++status;
   }
   return status;
 }

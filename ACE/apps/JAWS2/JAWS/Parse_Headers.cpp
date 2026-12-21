@@ -92,7 +92,7 @@ JAWS_Parse_Headers::skipset (char const *set, char *start, char *end)
       {
         break;
       }
-      p++;
+      ++p;
     }
   return p;
 }
@@ -107,7 +107,7 @@ JAWS_Parse_Headers::skipcset (char const *set, char *start, char *end)
       {
         break;
       }
-      p++;
+      ++p;
     }
   return p;
 }
@@ -208,7 +208,7 @@ JAWS_Parse_Headers::parse_header_value (JAWS_Header_Info *info,
       if (*q == '\n')
         {
           info->end_of_line (1);
-          q++;
+          ++q;
         }
       mb.rd_ptr (q);
 
@@ -242,7 +242,7 @@ JAWS_Parse_Headers::parse_header_value (JAWS_Header_Info *info,
               break;
             }
           info->append_last_header_value (*q);
-          q++;
+          ++q;
         }
 
       // Need more input
@@ -344,7 +344,7 @@ JAWS_Header_Info::append_last_header_value (char c)
   if (this->last_header_length_ < MAX_HEADER_LENGTH-1)
     {
       this->header_buf_[this->last_header_length_] = c;
-      this->last_header_length_++;
+      ++this->last_header_length_;
       this->header_buf_[this->last_header_length_] = '\0';
     }
 }
@@ -376,8 +376,8 @@ JAWS_Header_Info::append_last_header_value (char const *begin, char const *end)
       }
 
       this->header_buf_[this->last_header_length_] = *begin;
-      this->last_header_length_++;
-      begin++;
+      ++this->last_header_length_;
+      ++begin;
     }
 
   this->header_buf_[this->last_header_length_] = '\0';

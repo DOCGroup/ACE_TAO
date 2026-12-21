@@ -428,7 +428,7 @@ private:
   ACE_TString *optstring_;
 
   /// Treat all options as long options.
-  int long_only_;
+  bool long_only_;
 
   /// Keeps track of whether or not a colon was passed in @c optstring.
   /// This is used to determine the return value when required

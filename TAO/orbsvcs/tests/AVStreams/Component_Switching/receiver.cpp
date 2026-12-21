@@ -56,7 +56,7 @@ Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &flows
 
   for (CORBA::ULong i = 0;
        i < flowspec.length ();
-       i++)
+       ++i)
     {
       TAO_Forward_FlowSpec_Entry entry;
       entry.parse (flowspec[i]);
@@ -114,7 +114,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   //
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::receive_frame for frame %d\n",
-              this->frame_count_++));
+              ++this->frame_count_));
 
   while (frame != nullptr)
     {

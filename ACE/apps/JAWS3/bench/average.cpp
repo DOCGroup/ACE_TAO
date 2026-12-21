@@ -10,7 +10,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
     {
       input = ACE_OS::atoi (buf);
       sum += input;
-      count++;
+      ++count;
     }
 
   ACE_OS::printf ("sum of input is: %f\n", sum);

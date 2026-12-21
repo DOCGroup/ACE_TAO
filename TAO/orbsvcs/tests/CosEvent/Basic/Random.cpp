@@ -212,7 +212,7 @@ RND_Driver::timer (CORBA::Any const & e)
         if (recursion < this->max_recursion_)
           {
             CORBA::Any new_event;
-            recursion++;
+            ++recursion;
             new_event <<= recursion;
             this->supplier_.push (new_event);
           }

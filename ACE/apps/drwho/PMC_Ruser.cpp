@@ -64,7 +64,7 @@ PMC_Ruser::decode (char *packet, int &packet_length)
 
   for (cp = const_cast<char *> (ACE::strend (cp));
        *cp != '\n';
-       cp++)
+       ++cp)
     {
       char *host_name = cp;
 

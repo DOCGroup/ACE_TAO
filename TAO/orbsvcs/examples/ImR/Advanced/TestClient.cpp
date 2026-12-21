@@ -67,7 +67,7 @@ int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
         {
           if (*opt == 'h') expectHolding_ = true;
           else if (*opt == 'n') expectNoProfile_ = true;
-          opt++;
+          ++opt;
         }
         break;
       }

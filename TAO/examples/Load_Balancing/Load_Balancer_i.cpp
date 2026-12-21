@@ -439,7 +439,7 @@ RR_Object_Group::unbind (char const *id)
   while (member_id != *(iter.next ()))
     {
       iter.advance ();
-      position++;
+      ++position;
     }
   delete (iter.next ());
   iter.remove ();

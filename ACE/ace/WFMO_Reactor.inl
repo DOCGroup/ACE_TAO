@@ -714,7 +714,7 @@ ACE_WFMO_Reactor::suspend_handlers ()
   // by ACE_WFMO_Reactor::open(), not by users, and should not be suspended.
   for (size_t i = 2;
        i < this->handler_rep_.max_handlep1_ && !error;
-       i++)
+       ++i)
     {
       result =
         this->handler_rep_.suspend_handler_i (this->handler_rep_.current_handles_[i],
@@ -728,7 +728,7 @@ ACE_WFMO_Reactor::suspend_handlers ()
   // Then suspend all to_be_added_handles
   for (size_t i = 0;
        i < this->handler_rep_.handles_to_be_added_ && !error;
-       i++)
+       ++i)
     {
       if (this->handler_rep_.to_be_added_info_[i].io_entry_)
         {
@@ -810,7 +810,7 @@ ACE_WFMO_Reactor::resume_handlers ()
   bool changes_required = false;
   for (size_t i = 0;
        i < this->handler_rep_.suspended_handles_ && !error;
-       i++)
+       ++i)
     {
       result =
         this->handler_rep_.resume_handler_i (this->handler_rep_.current_suspended_info_[i].event_handle_,
@@ -824,7 +824,7 @@ ACE_WFMO_Reactor::resume_handlers ()
   // Then resume all to_be_added_handles
   for (size_t i = 0;
         i < this->handler_rep_.handles_to_be_added_ && !error;
-        i++)
+        ++i)
     {
       if (this->handler_rep_.to_be_added_info_[i].io_entry_)
         {
@@ -998,7 +998,7 @@ ACE_WFMO_Reactor::register_handler (ACE_Sig_Set const &sigset,
   int result = 0;
 
 #if (ACE_NSIG > 0)
-  for (int s = 1; s < ACE_NSIG; s++)
+  for (int s = 1; s < ACE_NSIG; ++s)
     if (sigset.is_member (s)
         && this->signal_handler_->register_handler (s,
                                                     new_sh,
@@ -1031,7 +1031,7 @@ ACE_WFMO_Reactor::remove_handler (ACE_Sig_Set const &sigset)
   int result = 0;
 
 #if (ACE_NSIG > 0)
-  for (int s = 1; s < ACE_NSIG; s++)
+  for (int s = 1; s < ACE_NSIG; ++s)
     if (sigset.is_member (s)
         && this->signal_handler_->remove_handler (s) == -1)
       result = -1;

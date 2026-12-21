@@ -144,7 +144,7 @@ TAO_LB_RoundRobin::next_member (
                                       locations[i]);
 
       // Increment index to point to next location.
-      i++;
+      ++i;
 
       // Keep a copy of location list for use in next next_member call.
       this->copy_locations (locations);
