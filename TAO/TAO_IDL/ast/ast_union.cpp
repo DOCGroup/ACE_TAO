@@ -677,7 +677,6 @@ AST_Union::compute_default_value ()
         {
           this->default_value_.computed_ = true;
         }
-
     } // End of outer while (default_value.computed == -2).
 
   return 0;

@@ -147,10 +147,10 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   if (TAO_debug_level > 2)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
-                  "making a new connection to <%C:%d>\n",
-                  shmiop_endpoint->host (),
-                  shmiop_endpoint->port ()));
+                "TAO (%P|%t) - SHMIOP_Connector::make_connection, "
+                "making a new connection to <%C:%d>\n",
+                shmiop_endpoint->host (),
+                shmiop_endpoint->port ()));
     }
 
   // Get the right synch options
@@ -254,9 +254,9 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "TAO (%P|%t) - SHMIOP_Connector [%B]::make_connection, "
-                      "could not register the transport in the reactor.\n",
-                      transport->id ()));
+                    "TAO (%P|%t) - SHMIOP_Connector [%B]::make_connection, "
+                    "could not register the transport in the reactor.\n",
+                    transport->id ()));
         }
 
       return nullptr;

@@ -46,7 +46,6 @@ comparator (ACE_DIRENT const **d1, ACE_DIRENT const **d2)
 {
   return ACE_OS::alphasort (d1, d2);
 }
-
 } /* extern "C" */
 
 static int
@@ -157,11 +156,11 @@ dirent_test ()
 {
   ACE_Dirent dir;
 
-   if (dir.open (TestDir.c_str ()) == -1)
-     {
-       ACE_ERROR_RETURN
-         ((LM_ERROR, ACE_TEXT ("open of dir %s failed\n"), TestDir.c_str()), -1);
-     }
+  if (dir.open (TestDir.c_str ()) == -1)
+    {
+      ACE_ERROR_RETURN
+        ((LM_ERROR, ACE_TEXT ("open of dir %s failed\n"), TestDir.c_str()), -1);
+    }
 
   for (ACE_DIRENT *directory = nullptr;
        (directory = dir.read ()) != nullptr;
@@ -219,11 +218,11 @@ dirent_count (ACE_TCHAR const *dir_path,
 #endif /* !ACE_LACKS_CHDIR */
 
   ACE_Dirent dir;
-   if (dir.open (ACE_TEXT (".")) == -1)
-     {
-       ACE_ERROR_RETURN
-         ((LM_ERROR, ACE_TEXT ("open of dir . failed\n")), -1);
-     }
+  if (dir.open (ACE_TEXT (".")) == -1)
+    {
+      ACE_ERROR_RETURN
+        ((LM_ERROR, ACE_TEXT ("open of dir . failed\n")), -1);
+    }
 
   // Since the dir struct d_name type changes depending on the setting
   // of ACE_LACKS_STRUCT_DIR, copy each name into a neutral format

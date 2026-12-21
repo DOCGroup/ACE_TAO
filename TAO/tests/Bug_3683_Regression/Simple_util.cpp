@@ -122,7 +122,7 @@ Server<Servant>::init (char const *servant_name,
   // Make sure that you check for failures here via the try?!
   try
     {
-      CORBA::String_var const str  = this->orb_manager_.activate_under_child_poa (servant_name, this->servant_.in ());
+      CORBA::String_var const str = this->orb_manager_.activate_under_child_poa (servant_name, this->servant_.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("The IOR is: <%C>\n"),

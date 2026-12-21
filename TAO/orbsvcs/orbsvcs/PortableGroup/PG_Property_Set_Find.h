@@ -33,7 +33,6 @@ namespace TAO
     }
     return result;
   }
-
 } //namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL

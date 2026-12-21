@@ -24,7 +24,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Usage:  %s "
                            "-o IOR\n",
-                           argv[0]),
+                           argv [0]),
                           -1);
       }
 
@@ -80,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               poa_manager.in (),
                               policies);
 
-      ServantLocator* sl {};
+      ServantLocator *sl {};
       ACE_NEW_THROW_EX (sl,
                         ServantLocator (orb.in ()),
                         CORBA::NO_MEMORY ());

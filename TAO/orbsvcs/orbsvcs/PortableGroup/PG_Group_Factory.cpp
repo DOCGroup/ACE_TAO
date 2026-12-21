@@ -155,7 +155,7 @@ TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
           type_id,
           the_criteria,
           typeid_properties),
-        CORBA::NO_MEMORY());
+        CORBA::NO_MEMORY ());
     }
 
   if (this->group_map_.bind (group_id, objectGroup) != 0)
@@ -227,7 +227,7 @@ int TAO::PG_Group_Factory::find_group_with_name (char const * target_group_name,
     TAO::PG_Object_Group * a_group = (*it).int_id_;
     // If the group has the group name in the property
     //
-    char const* const a_group_name = a_group->get_name ();
+    char const * const a_group_name = a_group->get_name ();
     if (a_group_name != nullptr && std::strcmp (target_group_name, a_group_name) == 0)
       { // This is the group we were looking for
         group_target = a_group;
@@ -262,7 +262,6 @@ int TAO::PG_Group_Factory::destroy_group (PortableGroup::ObjectGroupId group_id)
             result = (this->list_store_->remove (group->get_object_group_id ())
                       == 0);
           }
-
       }
     if (result)
     {
@@ -417,7 +416,6 @@ TAO::PG_Group_Factory::get_group_map ()
 
           this->groups_read_ = true;
         }
-
     }
 
   return group_map_;

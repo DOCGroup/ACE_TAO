@@ -49,7 +49,7 @@ static void del_message (TAO_Queued_Message *&head,
                          TAO_Queued_Message *&tail)
 {
   // ACE_DEBUG ((LM_DEBUG, "Removing message\n"));
-  TAO_Queued_Message * const current = head;
+  TAO_Queued_Message *const current = head;
   current->remove_from_list (head, tail);
 
   // Simulate message writing: each message is 'sent' using

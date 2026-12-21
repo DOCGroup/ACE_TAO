@@ -55,7 +55,6 @@ module Supports_Test
     void remove_edge (in Node neighbor);
 
     factory create ();
-
   };
 
   /**
@@ -70,7 +69,6 @@ module Supports_Test
     long size ();
     void add_node (in string name);
     void print ();
-
   };
 
   valuetype vt_graph supports graph
@@ -78,7 +76,6 @@ module Supports_Test
 
     private Node_List nodes_;
     factory create ();
-
   };
 
   /// Operations used to run the test.
@@ -93,7 +90,5 @@ module Supports_Test
     void pass_obj_graph_inout (inout graph graph_param);
     void start ();
     oneway void finish ();
-
   };
-
 };

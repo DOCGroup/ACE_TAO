@@ -67,15 +67,16 @@ public:
   }
 
 private:
-  void debit(CORBA::Long) override
+  void debit (CORBA::Long) override
   {
-    throw std::runtime_error("Not supported.");
+    throw std::runtime_error ("Not supported.");
   }
 };
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+{
   try {
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
     {
@@ -83,34 +84,37 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
     }
 
     CORBA::Object_var const obj = orb->string_to_object(ior);
-    Transaction_var const trans = Transaction::_narrow(obj.in());
-    if (CORBA::is_nil(trans.in()))
+    Transaction_var const trans = Transaction::_narrow (obj.in ());
+    if (CORBA::is_nil (trans.in ()))
     {
-      throw std::runtime_error("failed to find a valid Transaction IOR");
+      throw std::runtime_error ("failed to find a valid Transaction IOR");
     }
 
-    Person_var const p = new Person_i("TAOUser", 1000);
+    Person_var const p = new Person_i ("TAOUser", 1000);
 
-    char const* const n = p->name();
-    double const bal = p->balance() / 100.0;
+    char const * const n = p->name ();
+    double const bal = p->balance () / 100.0;
     std::cout << "Client: Sending person:" << n
               << " starting_balance:$" << bal
               << std::endl;
 
-    CORBA::Long const b = trans->update(p.in());
+    CORBA::Long const b = trans->update (p.in ());
 
-    while (orb->work_pending()) {
-      orb->perform_work();
+    while (orb->work_pending ()) {
+      orb->perform_work ();
     }
 
-    std::cout << "Client: Ending balance: " << b/100.0 << std::endl;
+    std::cout << "Client: Ending balance: " << b / 100.0 << std::endl;
 
-    orb->destroy();
-  } catch(CORBA::Exception const& e) {
+    orb->destroy ();
+  }
+  catch (CORBA::Exception const& e)
+  {
     std::cerr << e << std::endl;
     return 1;
   }
-  catch (std::runtime_error const &e) {
+  catch (std::runtime_error const& e)
+  {
     std::cerr << e.what() << std::endl;
   }
 

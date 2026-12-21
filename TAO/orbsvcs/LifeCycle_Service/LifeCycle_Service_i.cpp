@@ -63,8 +63,8 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
       if (CORBA::is_nil (genericFactoryObj_ptr))
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "Life_Cycle_Service_i::create_object: Factory is nil!\n"),
-                            0);
+                                 "Life_Cycle_Service_i::create_object: Factory is nil!\n"),
+                                0);
         }
       else // everyting is ok
         if (this->debug_level_ >= 2)
@@ -98,8 +98,8 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
           if (CORBA::is_nil (genericFactory_var.in()))
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 "Life_Cycle_Service_i::create_object: Invalid Generic Factory.\n"),
-                                0);
+                                     "Life_Cycle_Service_i::create_object: Invalid Generic Factory.\n"),
+                                    0);
             }
 
           if (this->debug_level_ >= 2)
@@ -114,7 +114,7 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
           if (this->debug_level_ >= 2)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          "Life_Cycle_Service_i::create_object: Forwarded request.\n"));
+                              "Life_Cycle_Service_i::create_object: Forwarded request.\n"));
             }
 
           if (CORBA::is_nil (object_var.in()))
@@ -127,7 +127,7 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
           if (this->debug_level_ >= 2)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                         "Life_Cycle_Service_i::create_object: Return a object reference to a new object.\n"));
+                              "Life_Cycle_Service_i::create_object: Return a object reference to a new object.\n"));
             }
 
           return CORBA::Object::_duplicate (object_var.in());

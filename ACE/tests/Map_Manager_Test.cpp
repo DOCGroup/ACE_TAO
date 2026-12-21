@@ -150,7 +150,6 @@ test_cache_map_manager (size_t table_size,
                     ACE_TEXT ("\n")));
         ACE_TEST_ASSERT (k == -1);
       }
-
     }
 
   for (i = 0; i < iterations; ++i)
@@ -276,7 +275,6 @@ test_hash_cache_map_manager (size_t table_size,
                     ACE_TEXT ("\n")));
         ACE_TEST_ASSERT (k == -1);
       }
-
     }
 
   for (i = 0; i < iterations; ++i)

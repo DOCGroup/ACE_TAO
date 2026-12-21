@@ -13,5 +13,4 @@ module Test
   {
           RecursiveUnion3 uni;
   };
-
 };

@@ -181,7 +181,7 @@ TAO_AV_Core::init_forward_flows (TAO_Base_StreamEndPoint *endpoint,
   if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO_AV_Core::init_forward_flows\n"));
+                      "TAO_AV_Core::init_forward_flows\n"));
     }
 
   TAO_AV_FlowSpecSet address_flow_set;
@@ -256,8 +256,8 @@ TAO_AV_Core::init_forward_flows (TAO_Base_StreamEndPoint *endpoint,
           if (result < 0)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                                 "TAO_AV_Core::init_forward_flows::acceptor_registry::open failed\n"),
-                                -1);
+                                     "TAO_AV_Core::init_forward_flows::acceptor_registry::open failed\n"),
+                                    -1);
             }
           TAO_AV_FlowSpecSetItor end = address_flow_set.end ();
           for (TAO_AV_FlowSpecSetItor start = address_flow_set.begin ();
@@ -865,7 +865,7 @@ TAO_AV_Core::init_transport_factories ()
       if (TAO_debug_level > 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,
-                      "Loading default transport protocols\n"));
+                          "Loading default transport protocols\n"));
         }
       this->load_default_transport_factories ();
     }

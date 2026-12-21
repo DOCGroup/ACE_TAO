@@ -190,7 +190,6 @@ TAO_Asynch_Reply_Dispatcher::connection_closed ()
           ex._tao_print_exception (
             "Asynch_Reply_Dispatcher::connection_closed");
         }
-
     }
 
   this->intrusive_remove_ref (this);

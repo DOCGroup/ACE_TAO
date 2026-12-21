@@ -548,7 +548,6 @@ string_emulation_test ()
                                 ACE_TEXT_WIDE ("tokens") ) == 0);
     THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (ACE_OS::strtok (nullptr, ACE_TEXT_WIDE (" ")) == nullptr);
 #  endif /* ACE_LACKS_WCSTOK */
-
   }
 #endif /* ACE_HAS_WCHAR */
 
@@ -972,7 +971,7 @@ strsignal_test ()
 
   int test_status = 0;
 
-  char const* result {};
+  char const * result {};
 
   for (int i=-1; i < (ACE_NSIG + 1); ++i)
     {
@@ -1661,87 +1660,87 @@ run_main (int, ACE_TCHAR *[])
 
   if ((result = string_strsncpy_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = strsignal_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = cpu_info_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = pagesize_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = ceilf_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = floorf_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = ceil_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = floor_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = ceill_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = floorl_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = log2_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = last_error_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = ace_ctype_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = swab_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = compiler_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = version_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   if ((result = gai_strerror_test   ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   ACE_END_TEST;

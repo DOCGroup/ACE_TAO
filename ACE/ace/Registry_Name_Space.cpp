@@ -10,7 +10,7 @@ ACE_Registry_Name_Space::ACE_Registry_Name_Space (ACE_Name_Options *name_options
   if (this->open (name_options) != 0)
     {
       ACELIB_ERROR ((LM_ERROR,  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Registry_Name_Space::open")));
+                     ACE_TEXT ("ACE_Registry_Name_Space::open")));
     }
 }
 
@@ -26,8 +26,8 @@ ACE_Registry_Name_Space::open (ACE_Name_Options *name_options)
   if (result != 0)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,  ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("ACE_Predefined_Naming_Context::connect")),
-                        result);
+                            ACE_TEXT ("ACE_Predefined_Naming_Context::connect")),
+                           result);
     }
   else
     {
@@ -252,9 +252,9 @@ ACE_Registry_Name_Space::list_name_entries (ACE_BINDING_SET &set,
           if (result != 0)
             {
               ACELIB_ERROR_RETURN ((LM_ERROR,
-                                ACE_TEXT ("%p\n"),
-                                ACE_TEXT ("ACE_Registry::Naming_Context::resolve")),
-                                result);
+                                    ACE_TEXT ("%p\n"),
+                                    ACE_TEXT ("ACE_Registry::Naming_Context::resolve")),
+                                   result);
             }
 
           // Complete binding

@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-i <niterations> "
                            "-x (disable shutdown) "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -70,14 +70,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int i = 0; i < niterations; ++i)
         {
           ACE_hrtime_t const start = ACE_OS::gethrtime ();
-          ACE_hrtime_t const retval =  roundtrip->test_method (start);
+          ACE_hrtime_t const retval = roundtrip->test_method (start);
 
           if (TAO_debug_level > 0)
           {
             ACE_DEBUG ((LM_DEBUG, "test return value: %Q\n", retval));
           }
         }
-
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 
 

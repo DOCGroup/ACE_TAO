@@ -13,7 +13,7 @@
 #include "ace/Truncate.h"
 
 // Name of the program.
-static ACE_TCHAR const *program_name {};
+static ACE_TCHAR const * program_name {};
 
 // Port number to use.
 static u_short port_number = ACE_DEFAULT_SERVER_PORT;

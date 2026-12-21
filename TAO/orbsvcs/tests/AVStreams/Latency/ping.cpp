@@ -192,7 +192,7 @@ int
 Ping_Recv::get_callback (char const *,
                          TAO_AV_Callback *&callback)
 {
-  ACE_DEBUG ((LM_DEBUG,"Ping_Recv::get_callback\n"));
+  ACE_DEBUG ((LM_DEBUG, "Ping_Recv::get_callback\n"));
   callback = std::addressof (this->callback_);
   return 0;
 }
@@ -200,7 +200,7 @@ Ping_Recv::get_callback (char const *,
 int
 Ping_Recv_Callback::handle_stop ()
 {
-  ACE_DEBUG ((LM_DEBUG,"Ping_Recv_Callback::stop"));
+  ACE_DEBUG ((LM_DEBUG, "Ping_Recv_Callback::stop"));
   TAO_AV_CORE::instance ()->orb ()->shutdown ();
 
   return 0;
@@ -213,7 +213,7 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
 {
   this->count_++;
 
-  ACE_DEBUG ((LM_DEBUG,"Ping_Recv_Callback::receive_frame %d\n", this->count_));
+  ACE_DEBUG ((LM_DEBUG, "Ping_Recv_Callback::receive_frame %d\n", this->count_));
 
   if (this->count_ < 10)
     {
@@ -223,12 +223,12 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
         {
           ACE_hrtime_t stamp {};
 
-          if (i->length () < sizeof(stamp))
+          if (i->length () < sizeof (stamp))
             {
               return 0;
             }
 
-          std::memcpy (std::addressof (stamp), i->rd_ptr (), sizeof(stamp));
+          std::memcpy (std::addressof (stamp), i->rd_ptr (), sizeof (stamp));
 
           ACE_hrtime_t const now = ACE_OS::gethrtime ();
           if (recv_base == 0)
@@ -257,7 +257,7 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
 int
 Ping_Recv_Callback::handle_destroy ()
 {
-  ACE_DEBUG ((LM_DEBUG,"Ping_Recv_Callback::destroy\n"));
+  ACE_DEBUG ((LM_DEBUG, "Ping_Recv_Callback::destroy\n"));
   return 0;
 }
 
@@ -272,7 +272,7 @@ int
 Pong_Send::get_callback (char const *,
                          TAO_AV_Callback *&callback)
 {
-  ACE_DEBUG ((LM_DEBUG,"Pong_Send::get_callback\n"));
+  ACE_DEBUG ((LM_DEBUG, "Pong_Send::get_callback\n"));
   callback = std::addressof (pong_callback);
   return 0;
 }
@@ -281,7 +281,7 @@ void
 Pong_Send_Callback::get_timeout (ACE_Time_Value *&tv,
                                  void *&)
 {
-  ACE_DEBUG ((LM_DEBUG,"Pong_Send_Callback::get_timeout\n"));
+  ACE_DEBUG ((LM_DEBUG, "Pong_Send_Callback::get_timeout\n"));
   tv = nullptr;
 }
 

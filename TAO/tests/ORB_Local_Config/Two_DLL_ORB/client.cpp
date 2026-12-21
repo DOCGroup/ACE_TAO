@@ -48,7 +48,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
-                            ACE_TEXT ("(%P|%t) Could not parse the arguments\n")),
+                             ACE_TEXT ("(%P|%t) Could not parse the arguments\n")),
                             1);
         }
 
@@ -94,7 +94,6 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
               hello->shutdown ();
 
               attempts_left = 0; // We're done here!
-
             }
           catch (CORBA::TRANSIENT const& ex)
             {

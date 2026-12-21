@@ -683,8 +683,8 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream (void * a,
   if (this->open (a, head, tail) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::open (%s, %s)\n"),
-                 head->name (), tail->name ()));
+                     ACE_TEXT ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::open (%s, %s)\n"),
+                     head->name (), tail->name ()));
     }
 }
 

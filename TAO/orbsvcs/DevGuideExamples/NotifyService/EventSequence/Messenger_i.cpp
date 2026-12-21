@@ -11,11 +11,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb)), supplier_ (new EventSequenceSupplier_i (orb))
 {
   CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
-
   CosNaming::NamingContextExt_var const naming_context = CosNaming::NamingContextExt::_narrow (naming_obj.in ());
-
-  CORBA::Object_var const obj = naming_context->resolve_str("NotifyEventChannelFactory");
-
+  CORBA::Object_var const obj = naming_context->resolve_str ("NotifyEventChannelFactory");
   CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
@@ -55,10 +52,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CosNotifyComm::SequencePushSupplier_var const supplier =
     CosNotifyComm::SequencePushSupplier::_narrow (supplier_obj.in ());
-
-  consumer_proxy_ =
-    CosNotifyChannelAdmin::SequenceProxyPushConsumer::_narrow(proxy_consumer.in());
-
+  consumer_proxy_ = CosNotifyChannelAdmin::SequenceProxyPushConsumer::_narrow (proxy_consumer.in ());
   consumer_proxy_->connect_sequence_push_supplier (supplier.in ());
 }
 

@@ -41,5 +41,4 @@ ACE_Proper_Export_Flag int capi_dosomething()
   ACE_END_TEST;
   return 0;
 }
-
 }

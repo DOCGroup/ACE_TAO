@@ -32,11 +32,11 @@ namespace TAO
     TAO_Transport const *
     Current_Impl::transport () const
     {
-      Transport_Selection_Guard* const topguard = Transport_Selection_Guard::current (this->core_, this->tss_slot_id_);
+      Transport_Selection_Guard * const topguard = Transport_Selection_Guard::current (this->core_, this->tss_slot_id_);
 
       if (topguard == nullptr)
       {
-        throw NoContext();
+        throw NoContext ();
       }
 
       return topguard->get ();
@@ -50,14 +50,14 @@ namespace TAO
     {
       static const TAO::Transport::Stats dummy;
 
-      TAO_Transport const* const t = this->transport ();
+      TAO_Transport const * const t = this->transport ();
 
       return (t == nullptr || t->stats () == nullptr) ? std::addressof (dummy_transport_stats) : t->stats ();
     }
 
     CORBA::Long Current_Impl::id ()
     {
-      TAO_Transport const* const t = this->transport ();
+      TAO_Transport const * const t = this->transport ();
 
       return (t == nullptr) ? 0 : static_cast<CORBA::Long> (t->id ());
     }
@@ -88,9 +88,7 @@ namespace TAO
       transport_stats ()->opened_since ().msec (msecs);
       return msecs;
     }
-
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

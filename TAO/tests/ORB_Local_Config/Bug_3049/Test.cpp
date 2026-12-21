@@ -72,7 +72,7 @@ testBug3049 (int, ACE_TCHAR *[])
     }
   catch (...)
     {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Unexpected exception\n")), -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Unexpected exception\n")), -1);
     }
 
   return 0;

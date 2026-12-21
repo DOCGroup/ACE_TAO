@@ -53,7 +53,7 @@ private:
   ACE_Reactor *reactor_ {};
 
   /// The file handle of the file from where the stock input is obtained.
-  FILE* file_ptr_ {};
+  FILE *file_ptr_ {};
 
   /// The name of the stock.
   char stockname_[BUFSIZ] {};

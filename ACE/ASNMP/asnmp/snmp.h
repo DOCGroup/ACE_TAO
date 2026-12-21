@@ -63,30 +63,30 @@ public:
  */
 class ASNMP_Export Snmp : public transaction_result
 {
-  Snmp_Result * result_ {};
-  Pdu * pdu_ {};
+  Snmp_Result *result_ {};
+  Pdu *pdu_ {};
   unsigned hold_req_id_ {};
 public:
   Snmp(unsigned short port = INADDR_ANY);
-  ~Snmp() override;
+  ~Snmp () override;
   Snmp (Snmp &&) = delete;
   Snmp &operator= (Snmp const &) = delete;
   Snmp &operator= (Snmp &&) = delete;
 
   /// retrieve data from a peer agent for a given list of oid values
   /// default port 161
-  int get( Pdu &pdu, UdpTarget &target, Snmp_Result * cb = nullptr);
+  int get (Pdu &pdu, UdpTarget &target, Snmp_Result *cb = nullptr);
 
   /**
    * retrieve data lexically adjacent to the oids specified in the pdu
    * from the peer agent
    * default port 161
    */
-  int get_next( Pdu &pdu, UdpTarget &target, Snmp_Result * cb = nullptr);
+  int get_next (Pdu &pdu, UdpTarget &target, Snmp_Result *cb = nullptr);
 
   /// set data in the agent from the list of oids in the pdu
   /// default port 161
-  int set( Pdu &pdu, UdpTarget &target, Snmp_Result * cb = nullptr);
+  int set (Pdu &pdu, UdpTarget &target, Snmp_Result *cb = nullptr);
 
   /// send an SNMPv1 trap (unreliable) to a remote system (def port 162)
   int trap (Pdu &pdu, UdpTarget &target);

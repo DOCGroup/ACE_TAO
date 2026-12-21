@@ -139,7 +139,6 @@ module CSIIOP {
     AssociationOptions target_requires;
     TransportAddressList addresses;
   };
-
 }; //CSIIOP
 
 #endif

@@ -31,7 +31,7 @@ server (void *arg)
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("disable")),
-                         0);
+                        0);
     }
 
   if (new_stream.get_remote_addr (cli_addr) == -1)
@@ -115,7 +115,7 @@ run_event_loop (ACE_TCHAR const rendezvous[])
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("get_local_addr")),
-                         -1);
+                        -1);
     }
 
   ACE_DEBUG ((LM_DEBUG,

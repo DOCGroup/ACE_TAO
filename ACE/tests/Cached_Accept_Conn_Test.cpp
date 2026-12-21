@@ -77,7 +77,7 @@ Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_HANDL
                                                nullptr, // timeout
                                                true, // restart
                                                reset_new_handle  // reset new handler
-                                               );
+                                         );
   if (result == 0)
     {
       if (debug)
@@ -317,14 +317,13 @@ test_connection_management (CACHING_STRATEGY &caching_strategy)
                           ACE_TEXT ("get_local_addr")));
               break;
             }
-
         }
 
       if (debug)
         {
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("starting server at port %d\n"),
-                        server_addr.get_port_number ()));
+          ACE_DEBUG ((LM_DEBUG,
+                      ACE_TEXT ("starting server at port %d\n"),
+                      server_addr.get_port_number ()));
         }
 
       // Run the cached blocking test.

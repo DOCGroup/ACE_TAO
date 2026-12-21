@@ -143,7 +143,6 @@ TAO::HTIOP::Connector::make_connection (TAO::Profile_Transport_Resolver *,
     return nullptr;
   }
 
-
   ACE::HTBP::Session_Id_t session_id;
   ACE_TString proxy_host;
   unsigned proxy_port;
@@ -412,7 +411,7 @@ TAO::HTIOP::Connector::remote_endpoint (TAO_Endpoint *endpoint)
 
  if (htiop_endpoint == nullptr)
  {
-    return nullptr;
+   return nullptr;
  }
 
   return htiop_endpoint;

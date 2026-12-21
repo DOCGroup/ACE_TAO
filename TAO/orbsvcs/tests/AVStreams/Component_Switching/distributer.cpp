@@ -396,7 +396,6 @@ Distributer::shut_down ()
 
       DISTRIBUTER::instance ()->connection_manager ().unbind_sender (this->distributer_name_,
                                                                      sender_mmdevice.in ());
-
     }
   catch (CORBA::Exception const &ex)
     {
@@ -450,7 +449,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       DISTRIBUTER::instance ()->shut_down ();
-
     }
   catch (CORBA::Exception const &ex)
     {

@@ -11,7 +11,6 @@ Client_Task::Client_Task (Test::Roundtrip_ptr reference,
   : ACE_Task_Base (thr_mgr),
     niterations (iterations),
     remote_ref_ (Test::Roundtrip::_duplicate (reference))
-
 {
 }
 

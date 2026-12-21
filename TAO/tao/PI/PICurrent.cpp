@@ -108,10 +108,10 @@ TAO::PICurrent::initialize (PortableInterceptor::SlotId sc)
     if (0 != orb_core_.add_tss_cleanup_func (CleanUpPICurrent, this->tss_slot_))
       {
         throw ::CORBA::NO_MEMORY (
-                     CORBA::SystemException::_tao_minor_code (
-                       TAO::VMCID,
-                       ENOMEM),
-                     CORBA::COMPLETED_NO);
+                   CORBA::SystemException::_tao_minor_code (
+                     TAO::VMCID,
+                     ENOMEM),
+                   CORBA::COMPLETED_NO);
       }
 
     this->slot_count_ = sc;

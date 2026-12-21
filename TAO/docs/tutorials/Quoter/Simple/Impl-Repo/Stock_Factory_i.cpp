@@ -16,5 +16,6 @@ Quoter_Stock_Factory_i::get_stock (char const *symbol)
   } else if (std::strcmp (symbol, "MSFT") == 0) {
     return this->msft_._this ();
   }
+
   throw Quoter::Invalid_Stock_Symbol ();
 }

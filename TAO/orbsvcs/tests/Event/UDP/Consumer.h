@@ -42,6 +42,7 @@ public:
   void disconnect_push_consumer () override;
 
   CORBA::ULong event_count () const;
+
 private:
   /// Keep track of the number of events received.
   CORBA::ULong event_count_ {};

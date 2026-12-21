@@ -9,12 +9,12 @@
 ReplicationManagerFaultConsumerAdapter::ReplicationManagerFaultConsumerAdapter()
   : orb_(CORBA::ORB::_nil())
   , quit_(0)
-  , readyFile_(nullptr)
-  , detector_ior_(nullptr)
+  , readyFile_ (nullptr)
+  , detector_ior_ (nullptr)
   , factory_(FT::FaultDetectorFactory::_nil())
-  , notifier_ior_(nullptr)
+  , notifier_ior_ (nullptr)
   , notifier_(FT::FaultNotifier::_nil())
-  , p_fault_consumer_(nullptr)
+  , p_fault_consumer_ (nullptr)
   , consumer_servant_(0)
 {
 }
@@ -188,7 +188,7 @@ int ReplicationManagerFaultConsumerAdapter::init (
     poa_obj.in());
 
   // Create a fault analyzer.
-  TAO::FT_FaultAnalyzer * analyzer {};
+  TAO::FT_FaultAnalyzer *analyzer {};
   ACE_NEW_RETURN (analyzer, TAO::FT_DefaultFaultAnalyzer (), -1);
 
   // Initialize the FaultConsumer.

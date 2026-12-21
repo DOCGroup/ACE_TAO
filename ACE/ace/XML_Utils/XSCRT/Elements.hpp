@@ -458,7 +458,6 @@ namespace XSCRT
   {
     x_ = (a.value () == L"true") || (a.value () == L"1");
   }
-
 }
 
 #endif // XSCRT_ELEMENTS_HPP

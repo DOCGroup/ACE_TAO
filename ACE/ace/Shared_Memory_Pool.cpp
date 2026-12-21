@@ -49,9 +49,9 @@ ACE_Shared_Memory_Pool::in_use (ACE_OFF_T &offset,
       if (ACE_OS::shmctl (st[counter].shmid_, IPC_STAT, &buf) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::in_use, %p\n"),
-                             ACE_TEXT ("shmctl")),
-                            -1);
+                                ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::in_use, %p\n"),
+                                ACE_TEXT ("shmctl")),
+                               -1);
         }
       offset += buf.shm_segsz;
       // ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::in_use, segment size = %d, offset = %d\n"), buf.shm_segsz, offset));
@@ -78,9 +78,9 @@ ACE_Shared_Memory_Pool::find_seg (void const * const searchPtr, ACE_OFF_T &offse
       if (ACE_OS::shmctl (st[counter].shmid_, IPC_STAT, &buf) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::find_seg, %p\n"),
-                             ACE_TEXT ("shmctl")),
-                            -1);
+                                ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::find_seg, %p\n"),
+                                ACE_TEXT ("shmctl")),
+                               -1);
         }
       offset += buf.shm_segsz;
 
@@ -138,9 +138,9 @@ ACE_Shared_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
       if (shmid == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::commit_backing_store_name, %p\n"),
-                             ACE_TEXT ("shmget")),
-                            -1);
+                                ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::commit_backing_store_name, %p\n"),
+                                ACE_TEXT ("shmget")),
+                               -1);
         }
       st[counter].shmid_ = shmid;
       st[counter].used_ = 1;
@@ -209,9 +209,9 @@ ACE_Shared_Memory_Pool::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
   if (this->find_seg (siginfo->si_addr, offset, counter) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::handle_signal, %p\n"),
-                         ACE_TEXT ("in_use")),
-                        -1);
+                            ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::handle_signal, %p\n"),
+                            ACE_TEXT ("in_use")),
+                           -1);
     }
 
   void *address = (void *) ((static_cast<char *> (this->shm_addr_table_[0])) + offset);
@@ -345,9 +345,9 @@ ACE_Shared_Memory_Pool::init_acquire (size_t nbytes,
       if (errno != EEXIST)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::init_acquire, %p\n"),
-                             ACE_TEXT ("shmget")),
-                            0);
+                                ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::init_acquire, %p\n"),
+                                ACE_TEXT ("shmget")),
+                               0);
         }
       first_time = 0;
 
@@ -356,9 +356,9 @@ ACE_Shared_Memory_Pool::init_acquire (size_t nbytes,
       if (shmid == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::init_acquire, %p\n"),
-                             ACE_TEXT ("shmget")),
-                            0);
+                                ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::init_acquire, %p\n"),
+                                ACE_TEXT ("shmget")),
+                               0);
         }
 
       // This implementation doesn't care if we don't get the key we want...

@@ -32,5 +32,4 @@ module OBV_AnyTest
     /// Shutdown the romote ORB
     oneway void shutdown ();
   };
-
 };

@@ -60,7 +60,7 @@ schedule_i (Guid_t id, DSRT_QoSDescriptor const &qos)
               "(%t|%T):schedule_i enter\n"));
 #endif
 
-  DSRT_Dispatch_Item<DSRT_Scheduler_Traits>* item {};
+  DSRT_Dispatch_Item<DSRT_Scheduler_Traits> *item {};
   ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
 
@@ -281,7 +281,6 @@ shutdown_i ()
   this->shutdown_flagged_ = 1;
   return 0;
 }
-
 }
 
 #endif /* DSRT_CV_DISPATCHER_IMPL_T_CPP */

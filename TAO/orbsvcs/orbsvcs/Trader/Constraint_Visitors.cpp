@@ -60,7 +60,7 @@ TAO_Constraint_Evaluator::evaluate_constraint (TAO_Constraint* root)
       if ((root->accept (this) == 0) &&
           (! this->queue_.is_empty ()))
         {
-          result = static_cast<CORBA::Boolean> (this->queue_.get_operand());
+          result = static_cast<CORBA::Boolean> (this->queue_.get_operand ());
           this->queue_.dequeue_operand ();
         }
     }
@@ -157,7 +157,7 @@ visit_and (TAO_Binary_Constraint* boolean_and)
         {
           if (right->accept(this) == 0)
             {
-              result = static_cast<CORBA::Boolean> (this->queue_.get_operand());
+              result = static_cast<CORBA::Boolean> (this->queue_.get_operand ());
               this->queue_.dequeue_operand ();
 
               return_value = 0;
@@ -408,7 +408,7 @@ visit_in(TAO_Binary_Constraint* binary_in)
       if (this->visit_property (static_cast<TAO_Property_Constraint*> (right)) == 0)
         {
           TAO_Literal_Constraint& left_value = this->queue_.get_left_operand();
-          CORBA::Any const* any = static_cast<CORBA::Any const*> (this->queue_.get_right_operand());
+          CORBA::Any const* any = static_cast<CORBA::Any const*> (this->queue_.get_right_operand ());
 
           if (any != nullptr)
             {

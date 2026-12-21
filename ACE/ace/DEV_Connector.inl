@@ -17,7 +17,7 @@ ACE_DEV_Connector::ACE_DEV_Connector (ACE_DEV_IO &new_io,
       && timeout != nullptr && !(errno == EWOULDBLOCK || errno == ETIME))
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("address %s, %p\n"),
-                      remote_sap.get_path_name (), ACE_TEXT ("ACE_DEV_IO")));
+                     remote_sap.get_path_name (), ACE_TEXT ("ACE_DEV_IO")));
     }
 }
 

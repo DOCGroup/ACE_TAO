@@ -202,7 +202,6 @@ TAO_GIOP_Message_Generator_Parser_10::write_reply_header (
             return false;
           }
         }
-
     }
 
   if (reply.is_dsi_ == true)
@@ -458,7 +457,6 @@ TAO_GIOP_Message_Generator_Parser_10::parse_locate_reply (
 {
   if (TAO_GIOP_Message_Generator_Parser::parse_locate_reply (cdr,
                                                              params) == -1)
-
     {
       return -1;
     }

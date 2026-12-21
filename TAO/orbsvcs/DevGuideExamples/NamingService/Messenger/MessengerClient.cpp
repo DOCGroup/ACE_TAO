@@ -2,21 +2,23 @@
 #include "orbsvcs/CosNamingC.h"
 #include "ace/OS_NS_unistd.h"
 #include <iostream>
+
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
   {
     // Initialize orb
-    CORBA::ORB_var const orb = CORBA::ORB_init( argc, argv );
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Find the Naming Service
-    CORBA::Object_var const naming_obj = orb->resolve_initial_references("NameService");
+    CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
     CosNaming::NamingContextExt_var const root = CosNaming::NamingContextExt::_narrow (naming_obj.in ());
-    if (CORBA::is_nil(root.in())) {
-      std::cerr << "Nil Naming Context reference" << std::endl;
-      return 1;
-    }
+    if (CORBA::is_nil (root.in ()))
+      {
+        std::cerr << "Nil Naming Context reference" << std::endl;
+        return 1;
+      }
 
     // Resolve the Messenger object
     CosNaming::Name name;
@@ -34,11 +36,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     // Narrow the Messenger object reference
-    Messenger_var const messenger = Messenger::_narrow(obj.in());
-    if (CORBA::is_nil(messenger.in())) {
-      std::cerr << "Not a Messenger reference" << std::endl;
-      return 1;
-    }
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
+    if (CORBA::is_nil (messenger.in ()))
+      {
+        std::cerr << "Not a Messenger reference" << std::endl;
+        return 1;
+      }
 
     CORBA::String_var message = CORBA::string_dup ("Hello!");
 

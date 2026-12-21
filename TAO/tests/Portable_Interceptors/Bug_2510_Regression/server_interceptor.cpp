@@ -77,7 +77,6 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
           "Exception thrown in receive_request_service_contexts()\n");
         throw CORBA::INTERNAL ();
     }
-
     }
 }
 

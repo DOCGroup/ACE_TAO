@@ -43,7 +43,6 @@ namespace ACE
     void StreamInterceptorBase<ACE_CHAR_T, TR>::on_eof ()
       {
       }
-
   }
 }
 

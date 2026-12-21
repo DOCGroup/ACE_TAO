@@ -71,7 +71,7 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR *argv[])
         return result;
 
       // Create, ref. count, and activate the servant.
-      Object_Group_Factory_i * factory_servant {};
+      Object_Group_Factory_i *factory_servant {};
       ACE_NEW_RETURN (factory_servant,
                       Object_Group_Factory_i (),
                       -1);

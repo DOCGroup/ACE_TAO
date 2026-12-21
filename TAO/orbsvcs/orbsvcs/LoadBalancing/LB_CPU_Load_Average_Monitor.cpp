@@ -185,7 +185,7 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
       mib[1] = HW_NCPU;
       len = sizeof(num_processors);
 
-      sysctl(mib, 2, &num_processors, &len, nullptr, 0);
+      sysctl (mib, 2, &num_processors, &len, nullptr, 0);
 
       ACE_ASSERT (num_processors > 0);
 
@@ -225,7 +225,6 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
   throw CORBA::NO_IMPLEMENT ();
 
 #endif  /* linux || __NetBSD__ || __APPLE__ */
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

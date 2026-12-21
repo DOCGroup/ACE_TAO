@@ -26,7 +26,7 @@ Simple_Server_i::test_method (Simple_Server_ptr objref)
               {
                 ACE_DEBUG ((LM_DEBUG, "(%P|%t) Scheduling timeout...\n"));
                 ACE_Time_Value timeout (2, 0);
-                ACE_Reactor * const reactor = this->orb_->orb_core ()->reactor ();
+                ACE_Reactor *const reactor = this->orb_->orb_core ()->reactor ();
                 reactor->schedule_timer (this, (void*)0, timeout);
                 this->timer_registed_ = true;
               }
@@ -60,7 +60,7 @@ Simple_Server_i::handle_timeout (ACE_Time_Value const &,
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
   // We are the (client) leader.  Signal the leader-follower pattern to
   // elect a new leader
-  TAO_ORB_Core * const oc = orb_->orb_core();
+  TAO_ORB_Core *const oc = orb_->orb_core ();
   oc->lf_strategy ().set_upcall_thread (oc->leader_follower ());
   // Block until another thread is elected leader and handles a *new* event.
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) handle_timeout () called - waiting...\n"));

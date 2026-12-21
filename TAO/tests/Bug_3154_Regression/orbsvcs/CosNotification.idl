@@ -382,7 +382,6 @@ module CosNotification
     void set_admin (in AdminProperties admin)
       raises (UnsupportedAdmin);
   };
-
 };
 
 #pragma prefix ""

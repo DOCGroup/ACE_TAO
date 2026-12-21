@@ -129,8 +129,8 @@ TAO_LB_LoadMinimum::push_loads (
               if (TAO_debug_level > 0)
                 {
                   ORBSVCS_ERROR ((LM_ERROR,
-                              "ERROR: TAO_LB_LoadMinimum - "
-                              "Unable to push loads\n"));
+                                  "ERROR: TAO_LB_LoadMinimum - "
+                                  "Unable to push loads\n"));
                 }
 
               throw CORBA::INTERNAL ();
@@ -283,7 +283,6 @@ TAO_LB_LoadMinimum::analyze_loads (
                        "TOTAL == %f\n",
                        total_load.value));
           */
-
         }
       catch (CosLoadBalancing::LocationNotFound const&)
         {
@@ -364,7 +363,6 @@ TAO_LB_LoadMinimum::analyze_loads (
           //
         }
     }
-
 }
 
 PortableServer::POA_ptr

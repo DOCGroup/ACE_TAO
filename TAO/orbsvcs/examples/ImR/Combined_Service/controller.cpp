@@ -53,11 +53,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     Object_var obj = orb->resolve_initial_references ("ServiceConfig");
     ServiceConfigurator_var sc = ServiceConfigurator::_narrow (obj.in ());
-    ACE_ASSERT (! is_nil(sc.in()));
+    ACE_ASSERT (!is_nil (sc.in ()));
 
     if (directive.length() > 0) {
       ACE_DEBUG((LM_DEBUG, "Controller: sending directive <%s>...\n", directive.c_str()));
-      sc->process_directive (ACE_TEXT_ALWAYS_CHAR (directive.c_str()));
+      sc->process_directive (ACE_TEXT_ALWAYS_CHAR (directive.c_str ()));
     } else {
       ACE_DEBUG((LM_DEBUG, "Controller: reloading config file...\n"));
       sc->reconfigure ();
