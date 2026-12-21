@@ -102,7 +102,7 @@ ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::cr
   // Initialize each entry in the hash table to be a circular linked
   // list with the dummy node in the front serving as the anchor of
   // the list.
-  for (size_t i = 0; i < size; i++)
+  for (size_t i {}; i < size; i++)
     {
       new (std::addressof (this->table_[i])) ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> (std::addressof (this->table_[i]),
                                                                        std::addressof (this->table_[i]));
@@ -158,7 +158,7 @@ ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::cl
       this->unbind_all_i ();
 
       // Iterate through the buckets cleaning up the sentinels.
-      for (size_t i = 0; i < this->total_size_; i++)
+      for (size_t i {}; i < this->total_size_; i++)
         {
           // Destroy the dummy entry.
           ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> *entry = std::addressof (this->table_[i]);
@@ -187,7 +187,7 @@ ACE_Hash_Multi_Map_Manager<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::un
 {
   // Iterate through the entire map calling the destuctor of each
   // <ACE_Hash_Multi_Map_Entry>.
-  for (size_t i = 0; i < this->total_size_; i++)
+  for (size_t i {}; i < this->total_size_; i++)
     {
       for (ACE_Hash_Multi_Map_Entry<EXT_ID, INT_ID> *temp_ptr = this->table_[i].next_;
            temp_ptr != std::addressof (this->table_[i]);

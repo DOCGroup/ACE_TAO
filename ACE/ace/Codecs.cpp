@@ -62,7 +62,7 @@ ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *outpu
   size_t pos {};
   int cols {};
 
-  for (size_t i = 0; i < input_len; ++i)
+  for (size_t i {}; i < input_len; ++i)
     {
       bits += input[i];
       ++char_count;

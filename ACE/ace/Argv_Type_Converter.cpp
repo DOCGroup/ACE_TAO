@@ -22,7 +22,7 @@ ACE_Argv_Type_Converter::ACE_Argv_Type_Converter (int &argc, wchar_t** argv)
 {
   this->initialize ();
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       this->char_argv_[i] = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (argv[i]));
     }
@@ -41,7 +41,7 @@ ACE_Argv_Type_Converter::ACE_Argv_Type_Converter (int &argc, char **argv)
 {
   this->initialize();
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       this->wchar_argv_[i] = ACE_OS::strdup (ACE_TEXT_ANTI_TO_TCHAR (argv[i]));
     }
@@ -63,7 +63,7 @@ ACE_Argv_Type_Converter::~ACE_Argv_Type_Converter ()
           this->align_wchar_with_char ();
         }
 
-      for (int i = 0; i < this->before_pass_argc_; ++i)
+      for (int i {}; i < this->before_pass_argc_; ++i)
         {
           ACE_OS::free (this->char_argv_[i]);
         }
@@ -78,7 +78,7 @@ ACE_Argv_Type_Converter::~ACE_Argv_Type_Converter ()
           this->align_char_with_wchar ();
         }
 
-      for (int i = 0; i < this->before_pass_argc_; ++i)
+      for (int i {}; i < this->before_pass_argc_; ++i)
         {
           ACE_OS::free (this->wchar_argv_[i]);
         }
@@ -113,7 +113,7 @@ ACE_Argv_Type_Converter::initialize ()
 void
 ACE_Argv_Type_Converter::align_char_with_wchar ()
 {
-  for (int wchar_argv_index = 0; wchar_argv_index < this->saved_argc_;
+  for (int wchar_argv_index {}; wchar_argv_index < this->saved_argc_;
        ++wchar_argv_index)
     {
       wchar_t *match_argv = this->wchar_argv_[wchar_argv_index];
@@ -142,7 +142,7 @@ ACE_Argv_Type_Converter::align_char_with_wchar ()
 void
 ACE_Argv_Type_Converter::align_wchar_with_char ()
 {
-  for (int char_argv_index = 0; char_argv_index < saved_argc_;
+  for (int char_argv_index {}; char_argv_index < saved_argc_;
        ++char_argv_index)
     {
       char* match_argv = this->char_argv_[char_argv_index];

@@ -13,7 +13,7 @@
 #include "tao/CDR.h"
 
 int postCount = 0;
-int errorCount = 0;
+int errorCount {};
 
 class test_i :
   public virtual POA_test

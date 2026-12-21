@@ -92,7 +92,7 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       qos.insert (MY_SOURCE_ID,   // Source ID
                   MY_EVENT_TYPE,  // Event Type
                   0);             // handle to the rt_info
-      for (int i = 0; i < 10; i++)
+      for (int i {}; i < 10; i++)
         {
           qos.insert (MY_SOURCE_ID  + i,   // Source ID
                       MY_EVENT_TYPE + i,  // Event Type

@@ -67,7 +67,7 @@ HTTP_Handler::svc ()
   this->peer ().send_n (this->request_, this->request_size_);
 
   // Read in characters until encounter \r\n\r\n
-  int done = 0;
+  int done {};
   char *contentlength {};
 
   do

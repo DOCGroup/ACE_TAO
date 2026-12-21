@@ -1168,7 +1168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
   ACE_Stats yield_test_stats;
   ACE_Stats synchronized_suspend_resume_test_stats;
 
-  int suspend_resume_supported = 0;
+  int suspend_resume_supported {};
   // Check to see if thr_continue (), and therefore thr_suspend (),
   // probably, are supported.
   if (ACE_OS::thr_continue (self) == 0  ||  errno != ENOTSUP)

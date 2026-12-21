@@ -135,7 +135,7 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
   // should return ':' if a parameter is missing for an option.
   // We use a loop here, since a combination of "{+|-}:" in any
   // order should be legal.
-  int done  = 0;
+  int done {};
   int offset {};
   while (!done)
     {

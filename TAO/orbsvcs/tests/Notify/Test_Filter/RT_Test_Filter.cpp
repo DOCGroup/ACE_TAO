@@ -25,7 +25,7 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExp
   char const* LaneId_prefix = "LaneId = ";
   size_t laneId_index = std::strlen (LaneId_prefix);
 
-  for (CORBA::ULong i = 0; i < constraint_list.length (); ++i)
+  for (CORBA::ULong i {}; i < constraint_list.length (); ++i)
     {
       if (TAO_debug_level > 0)
       {
@@ -142,7 +142,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
   // Check if the event carries a Priority.
   CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
 
-  for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
+  for (CORBA::ULong i {}; i < prop_seq.length (); ++i)
     {
       if (std::strcmp (prop_seq[i].name.in (), CosNotification::Priority) == 0)
         {

@@ -39,7 +39,7 @@ TAO_Notify_Lanes_Supplier::run ()
 
   // Send an event each to each consumer.
   // Each Consumer expects a different priority.
-  for (int i = 0; i < this->expected_consumer_count_; ++i, ++priority)
+  for (int i {}; i < this->expected_consumer_count_; ++i, ++priority)
     {
       // Set this threads priority.
       this->orb_objects_.current_->the_priority (priority);

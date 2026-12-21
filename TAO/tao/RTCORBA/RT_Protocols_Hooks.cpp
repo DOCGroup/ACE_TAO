@@ -84,7 +84,7 @@ TAO_RT_Protocols_Hooks::server_protocol_properties (IOP::ProfileId protocol_tag,
   RTCORBA::ProtocolList &protocols =
     server_protocols->protocols_rep ();
 
-  for (CORBA::ULong j = 0; j < protocols.length (); ++j)
+  for (CORBA::ULong j {}; j < protocols.length (); ++j)
     {
       if (protocols[j].protocol_type == protocol_tag)
         {
@@ -124,7 +124,7 @@ TAO_RT_Protocols_Hooks::client_protocol_properties (IOP::ProfileId protocol_tag,
   RTCORBA::ProtocolList &protocols =
     client_protocols->protocols_rep ();
 
-  for (CORBA::ULong j = 0; j < protocols.length (); ++j)
+  for (CORBA::ULong j {}; j < protocols.length (); ++j)
     {
       if (protocols[j].protocol_type == protocol_tag)
         {
@@ -510,7 +510,7 @@ TAO_RT_Protocols_Hooks::get_selector_bands_policy_hook (
   RTCORBA::PriorityBands &bands =
     priority_bands_policy->priority_bands_rep ();
 
-  for (CORBA::ULong i = 0; i < bands.length (); ++i)
+  for (CORBA::ULong i {}; i < bands.length (); ++i)
     {
       if (bands[i].low <= priority && bands[i].high >= priority)
         {

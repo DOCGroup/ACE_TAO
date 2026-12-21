@@ -52,7 +52,7 @@ TAO_Query_Only_Offer_Iterator::next_n (CORBA::ULong n,
   offers->length (offers_in_sequence);
 
   // populate the sequence.
-  for (CORBA::ULong i = 0; i < offers_in_sequence; i++)
+  for (CORBA::ULong i {}; i < offers_in_sequence; i++)
     {
       CosTrading::Offer* source = nullptr;
       this->offers_.dequeue_head (source);
@@ -231,7 +231,7 @@ TAO_Offer_Id_Iterator::next_n (CORBA::ULong n,
   _ids->length(returnable_items);
 
   // Transfer OfferIds chunk.
-  for (CORBA::ULong i = 0; i < returnable_items; i++)
+  for (CORBA::ULong i {}; i < returnable_items; i++)
     {
       CosTrading::OfferId offer_id = 0;
       this->ids_.dequeue_head (offer_id);

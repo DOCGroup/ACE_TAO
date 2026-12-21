@@ -120,7 +120,7 @@ int
 Request_Handler::handle_input (ACE_HANDLE fd)
 {
   ACE_TCHAR buffer[BUFSIZ];
-  ACE_TCHAR len = 0;
+  ACE_TCHAR len {};
   ssize_t const result = this->peer ().recv (std::addressof (len), sizeof (ACE_TCHAR));
 
   if (result > 0

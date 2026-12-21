@@ -65,7 +65,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     PortableServer::POA_var childPOA = rootPOA->create_POA("childPOA", mgr.in(), policies);
 
     // Destroy the policy objects
-    for (CORBA::ULong i = 0; i != policies.length(); ++i) {
+    for (CORBA::ULong i {}; i != policies.length(); ++i) {
       policies[i]->destroy ();
     }
 

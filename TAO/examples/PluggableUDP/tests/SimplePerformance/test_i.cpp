@@ -1,6 +1,6 @@
 #include "test_i.h"
 
-int Simple_Server_count=0;
+int Simple_Server_count {};
 
 Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))

@@ -353,7 +353,7 @@ MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
 }
 
 static ACE_TCHAR const* ior_output_file = ACE_TEXT ("test_monitor.ior");
-static ACE_TCHAR const* monitor_ior = 0;
+static ACE_TCHAR const* monitor_ior {};
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
