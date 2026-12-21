@@ -23,7 +23,8 @@ public:
                ACE_TCHAR const *simple_test_output,
                CORBA::ORB_ptr sorb,
                ACE_Manual_Event &me,
-               ACE_Thread_Manager *thr_mgr);
+               ACE_Thread_Manager *thr_mgr,
+               bool debug);
 
   /// Thread entry point
   int svc () override;
@@ -44,6 +45,7 @@ private:
   CORBA::ORB_var sorb_;
 
   CORBA::ULong error_count_;
+  bool const debug_;
 };
 
 #include /**/ "ace/post.h"

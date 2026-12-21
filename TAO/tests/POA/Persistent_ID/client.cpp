@@ -8,11 +8,14 @@
 #include "testC.h"
 #include "ace/OS_NS_string.h"
 
-static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
-static int shutdown_server = 0;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://ior")};
+  int shutdown_server {};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:x"));
   int c;
@@ -21,11 +24,11 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'k':
-        IOR = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'x':
-        shutdown_server = 1;
+        options.shutdown_server = 1;
         break;
 
       case '?':
@@ -39,7 +42,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                           -1);
       }
 
-  if (IOR == 0)
+  if (options.ior == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Please specify the IOR\n")), -1);
@@ -51,18 +54,19 @@ parse_args (int argc, ACE_TCHAR **argv)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      int const parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
       {
         return parse_args_result;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (IOR);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       test_var const test1 = test::_narrow (object.in ());
 
@@ -91,7 +95,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test3->method ();
 
-      if (shutdown_server)
+      if (options.shutdown_server)
         {
           test1->shutdown ();
         }

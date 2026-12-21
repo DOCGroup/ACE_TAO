@@ -3,10 +3,13 @@
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 
-ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
@@ -15,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-              ior_output_file = get_opts.optarg;
+              options.ior_output_file = get_opts.optarg;
               break;
       case '?':
       default:
@@ -34,6 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -81,7 +85,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
@@ -100,15 +104,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   ior.in ()));
 
       // If the ior_output_file exists, output the ior to it
-      if (ior_output_file != 0)
+      if (options.ior_output_file != 0)
         {
-          FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
+          FILE *output_file = ACE_OS::fopen (options.ior_output_file, "w");
 
           if (output_file == 0)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "Can't open output file for writing IOR: %s",
-                                 ior_output_file),
+                                 options.ior_output_file),
                                 1);
             }
 

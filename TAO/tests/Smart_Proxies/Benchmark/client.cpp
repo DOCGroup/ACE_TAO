@@ -15,9 +15,12 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_errno.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int niterations = 5;
-int register_smart_proxy = 1;
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int iterations {5};
+  int register_smart_proxy {1};
+};
 
 class Marker
 {
@@ -46,7 +49,7 @@ class Marker
 
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:n:r:"));
   int c;
@@ -55,13 +58,13 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'i':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
       break;
       case 'n':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'r':
-        register_smart_proxy = ACE_OS::atoi (get_opts.opt_arg ());
+        options.register_smart_proxy = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -78,6 +81,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
@@ -106,14 +110,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc,
                          argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
        CORBA::Object_var object =
-        orb->string_to_object (ior);
-      if (register_smart_proxy == 1)
+        orb->string_to_object (options.ior);
+      if (options.register_smart_proxy == 1)
         {
           // To use the smart proxy it is necessary to allocate the
           // user-defined smart factory on the heap as the smart proxy
@@ -137,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (CORBA::is_nil (server.in ()))
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Object reference <%s> is nil.\n",
-                           ior),
+                           options.ior),
                           1);
        Marker marker;
        ACE_Throughput_Stats throughput;
@@ -150,7 +154,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        CORBA::Short price =0;
        CORBA::Long cost =0;
        ACE_hrtime_t const throughput_base = ACE_OS::gethrtime ();
-       for (i = 0; i < niterations ; ++i)
+       for (i = 0; i < options.iterations ; ++i)
          {
            // Record current time.
            ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();

@@ -1,9 +1,6 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_input_file = ACE_TEXT ("file://test.ior");
-int debug = 0;
-
 enum test_select
 {
   TEST_STATE,
@@ -12,10 +9,17 @@ enum test_select
   TEST_ALL
 };
 
-test_select which_test = TEST_ALL;
+struct Options
+{
+  ACE_TCHAR const *ior_input_file {ACE_TEXT ("file://test.ior")};
+  int debug {};
+  test_select which_test {TEST_ALL};
+};
+
+
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:dsoe"));
   int c;
@@ -24,19 +28,19 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-              ior_input_file = get_opts.optarg;
+              options.ior_input_file = get_opts.optarg;
               break;
       case 'd':
-              debug = 1;
+              options.debug = 1;
               break;
       case 's':
-              which_test = TEST_STATE;
+              options.which_test = TEST_STATE;
               break;
       case 'o':
-              which_test = TEST_OPERATION;
+              options.which_test = TEST_OPERATION;
               break;
       case 'e':
-              which_test = TEST_EXCEPTION;
+              options.which_test = TEST_EXCEPTION;
               break;
       case '?':
       default:
@@ -52,7 +56,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-dump_node (BaseNode* bn, int indent)
+dump_node (BaseNode* bn, int indent, Options const &options)
 {
   if (bn == nullptr)
     {
@@ -61,7 +65,7 @@ dump_node (BaseNode* bn, int indent)
 
   StringNode* sn = StringNode::_downcast (bn);
 
-  if (debug)
+  if (options.debug)
     {
       // This is ugly I know
       int i = indent;
@@ -82,15 +86,15 @@ dump_node (BaseNode* bn, int indent)
     }
 
   dump_node (bn->left (),
-             indent + 1);
+             indent + 1, options);
   dump_node (bn->right (),
-             indent + 1);
+             indent + 1, options);
 }
 
 void
-dump_tree (TreeController *tc)
+dump_tree (TreeController *tc, Options const &options)
 {
-  if (debug)
+  if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) start tree dump <%x>\n",
@@ -98,9 +102,9 @@ dump_tree (TreeController *tc)
     }
 
   dump_node (tc->root (),
-             1);
+             1, options);
 
-  if (debug)
+  if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) end tree dump <%x>\n",
@@ -109,19 +113,19 @@ dump_tree (TreeController *tc)
 }
 
 void
-test_state (base_ptr abs)
+test_state (base_ptr abs, Options const &options)
 {
   CORBA::ValueBase_var const vbase = abs->_to_value ();
   TreeController * const tc = TreeController::_downcast (vbase.in ());
-  dump_tree (tc);
+  dump_tree (tc, options);
 }
 
 void
-test_operation (base_ptr abs)
+test_operation (base_ptr abs, Options const &options)
 {
   CORBA::String_var retval = abs->base_op ("base_op");
 
-  if (debug)
+  if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "%C\n",
@@ -134,7 +138,7 @@ test_operation (base_ptr abs)
 
   retval = concrete->foo_op ("foo_op");
 
-  if (debug)
+  if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "%C\n",
@@ -143,7 +147,7 @@ test_operation (base_ptr abs)
 
   retval = concrete->base_op ("base_op");
 
-  if (debug)
+  if (options.debug)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "%C\n",
@@ -152,13 +156,13 @@ test_operation (base_ptr abs)
 }
 
 void
-test_exception (base_ptr abs)
+test_exception (base_ptr abs, Options const &options)
 {
   try
     {
       CORBA::String_var const retval = abs->base_op ("bad_name");
 
-      if (debug)
+      if (options.debug)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "%C\n",
@@ -167,7 +171,7 @@ test_exception (base_ptr abs)
     }
   catch (BadInput const &ex)
     {
-      if (debug)
+      if (options.debug)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "%C\n",
@@ -179,18 +183,19 @@ test_exception (base_ptr abs)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   CORBA::String_var retval;
 
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
 
-      CORBA::Object_var const obj = orb->string_to_object (ior_input_file);
+      CORBA::Object_var const obj = orb->string_to_object (options.ior_input_file);
 
       if (CORBA::is_nil (obj.in ()))
         {
@@ -210,7 +215,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       base_var package = base::_nil ();
 
-      if (which_test == TEST_STATE || which_test == TEST_ALL)
+      if (options.which_test == TEST_STATE || options.which_test == TEST_ALL)
         {
           // Create and register factory for BaseNode.
           BaseNode_init *bn_factory = 0;
@@ -251,10 +256,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 -1);
             }
 
-          test_state (package.in ());
+          test_state (package.in (), options);
         }
 
-      if (which_test != TEST_STATE)
+      if (options.which_test != TEST_STATE)
         {
           objref->pass_ops (package.out ());
 
@@ -266,17 +271,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      if (which_test == TEST_OPERATION || which_test == TEST_ALL)
+      if (options.which_test == TEST_OPERATION || options.which_test == TEST_ALL)
         {
-          test_operation (package.in ());
+          test_operation (package.in (), options);
         }
 
-      if (which_test == TEST_EXCEPTION || which_test == TEST_ALL)
+      if (options.which_test == TEST_EXCEPTION || options.which_test == TEST_ALL)
         {
-          test_exception (package.in ());
+          test_exception (package.in (), options);
         }
 
-      if (which_test == TEST_ALL)
+      if (options.which_test == TEST_ALL)
         {
           objref->pass_nil (package.out ());
 

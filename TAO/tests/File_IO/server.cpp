@@ -6,7 +6,10 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("ior")};
+};
 static const int nthreads = 2;
 
 
@@ -33,7 +36,7 @@ private:
 };
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:d"));
   int c;
@@ -42,7 +45,7 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
       case 'd':
         TAO_debug_level++;
@@ -65,6 +68,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   ACE_HANDLE const handle = ACE_OS::open ("big.txt", O_RDWR | O_CREAT, ACE_DEFAULT_FILE_PERMS);
 
   ACE_OS::lseek (handle, 1024*1024*10, SEEK_SET);
@@ -76,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      int const result = parse_args (argc, argv);
+      int const result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -140,11 +144,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "%C\n",
                   file_system_ior.in ()));
 
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
+                           options.ior_output_file),
                           -1);
       ACE_OS::fprintf (output_file, "%s", file_system_ior.in ());
       ACE_OS::fclose (output_file);
