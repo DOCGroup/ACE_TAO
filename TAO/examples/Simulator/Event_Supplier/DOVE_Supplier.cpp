@@ -80,7 +80,7 @@ DOVE_Supplier::init ()
     if (CORBA::is_nil (namingObj_var.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                          " (%P|%t) Unable to get the Naming Service.\n"),
+                           " (%P|%t) Unable to get the Naming Service.\n"),
                           -1);
       }
 
@@ -134,8 +134,8 @@ DOVE_Supplier::connect (char const *MIB_name,
 
   // Populate the known fields of the new connection params struct.
   cp_temp->pod_rt_info_ = *pod_rt_info;
-  cp_temp->es_name_ = (es_name == nullptr) ?  "EventService" : es_name;
-  cp_temp->ss_name_ = (ss_name == nullptr) ?  "ScheduleService" : ss_name;
+  cp_temp->es_name_ = (es_name == nullptr) ? "EventService" : es_name;
+  cp_temp->ss_name_ = (ss_name == nullptr) ? "ScheduleService" : ss_name;
 
   // Allocate a new connection parameters pointer array.
   // Cannot use ACE_NEW_RETURN here, as we need to clean up
@@ -347,7 +347,7 @@ DOVE_Supplier::get_EventChannel ()
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "The reference to the event channel is nil!"),
-                           1);
+                          1);
       }
   }
   catch (CORBA::Exception const &ex)

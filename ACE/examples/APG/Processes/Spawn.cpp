@@ -32,8 +32,8 @@ public:
     pid_t const pid = this->spawn (options);
     if (pid == ACE_INVALID_PID)
       {
-        ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("spawn")), -1);
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("spawn")), -1);
       }
 
     // Wait forever for my child to exit.

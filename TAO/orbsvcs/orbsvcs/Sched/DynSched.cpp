@@ -470,7 +470,6 @@ void ACE_DynScheduler::export_to_file (RT_Info& info, FILE* file)
   (void) ACE_OS::fprintf (file, "# end calls\n%d\n%d\n\n",
                           info.priority,
                           info.preemption_subpriority);
-
 }
 
 /// Provides the thread priority and queue type for the given priority level.
@@ -505,7 +504,7 @@ ACE_DynScheduler::lookup_rt_info (handle_t handle,
     return ST_UNKNOWN_TASK;
   }
 
-  RT_Info** entry;
+  RT_Info **entry;
   ACE_Unbounded_Set_Iterator <RT_Info *> i (rt_info_entries_);
   while (i.next (entry) != 0)
     {
@@ -1045,7 +1044,6 @@ ACE_DynScheduler::schedule (
             }
         }
 
-
       temp_status = output_timeline (timeline_filename_, nullptr);
       if (temp_status != SUCCEEDED)
         {
@@ -1328,13 +1326,14 @@ ACE_DynScheduler::setup_task_entries ()
   ACE_Unbounded_Set_Iterator <RT_Info *> iter (rt_info_entries_);
   for (u_int i = 0; i < tasks (); ++i, iter.advance ())
   {
-    RT_Info** info_entry;
+    RT_Info **info_entry;
 
     // tie task entry to corresponding rt_info
     if (! iter.next (info_entry))
     {
       return ST_BAD_INTERNAL_POINTER;
     }
+
     task_entries_ [i].rt_info (*info_entry);
 
     // Tie rt_info to corresponding task entry: the double cast is
@@ -2322,7 +2321,7 @@ ACE_DynScheduler::output_timeline (char const *filename, char const *heading)
   {
     // open the file
     file = ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR(filename), ACE_TEXT("w"));
-    if (! file)
+    if (!file)
     {
       status = UNABLE_TO_OPEN_SCHEDULE_FILE;
       ORBSVCS_ERROR ((LM_ERROR,

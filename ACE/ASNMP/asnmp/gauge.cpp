@@ -32,9 +32,10 @@ Gauge32::Gauge32( const unsigned long i):SnmpUInt32(i)
 
 Gauge32::Gauge32 (Gauge32 const &g)
   : SnmpUInt32 (g)
-{ this->smival.value.uNumber = g.smival.value.uNumber;
-     smival.syntax = sNMP_SYNTAX_GAUGE32;
-     valid_flag = true;
+{
+  this->smival.value.uNumber = g.smival.value.uNumber;
+  smival.syntax = sNMP_SYNTAX_GAUGE32;
+  valid_flag = true;
 }
 
 Gauge32::~Gauge32() = default;
@@ -63,12 +64,12 @@ Gauge32& Gauge32::operator=( const unsigned long int i)
 // TODO: this is broken if not inherited from UInt32 (see UInt32 code).
 SnmpSyntax& Gauge32::operator=( SnmpSyntax &in_val)
 {
-  if ( this == std::addressof (in_val) )        // handle assignment from itself
+  if (this == std::addressof (in_val))        // handle assignment from itself
     {
       return *this;
     }
 
-  valid_flag = false;               // will get set true if really valid
+  valid_flag = false;           // will get set true if really valid
   if (in_val.valid())
   {
     switch (in_val.get_syntax())

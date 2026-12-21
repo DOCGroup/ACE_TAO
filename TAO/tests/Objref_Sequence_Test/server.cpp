@@ -16,7 +16,6 @@ public:
 
   void CreateExtra (CORBA::ULong length,
                     ServerSequence_out seq) override;
-
   void DeleteExtra (ServerSequence const &seq) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -132,7 +131,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
-
 {
   try
     {
@@ -195,11 +193,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       pRootPOAManager->activate ();
 
       orb->run ();
-
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
-
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)
@@ -207,6 +202,5 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Exception caught:");
       return 1;
     }
-
   return 0;
 }

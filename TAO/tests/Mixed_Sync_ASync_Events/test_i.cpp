@@ -12,7 +12,7 @@
 Test_i::Test_i (CORBA::ORB_ptr orb,
                 A::AMI_TestHandler_ptr rh,
                 A::RunMode mode)
-  :  orb_ (CORBA::ORB::_duplicate (orb)),
+  : orb_ (CORBA::ORB::_duplicate (orb)),
      rh_ (A::AMI_TestHandler::_duplicate (rh)),
      mode_(mode)
 {
@@ -40,7 +40,7 @@ Test_i::request (
               (this->mode_ == A::RM_MASTER ? "master" : "slave"),
               counter));
 
-  char const* follow_up_str {};
+  char const *follow_up_str {};
   switch (ACE_OS::rand_r (&this->seed_) % 2)
   {
   case 0:
@@ -72,8 +72,7 @@ Test_i::request (
 }
 
 void
-Test_i::report (
-  char const * msg)
+Test_i::report (char const *msg)
 {
   ACE_DEBUG ((LM_DEBUG,
               "%N:%l:(%P:%t):Test_i::report: %C - %C\n",
@@ -188,7 +187,7 @@ TestHandler::set_reply_handler (A::AMI_TestHandler_ptr rh)
 
 int
 TestHandler::handle_timeout (ACE_Time_Value const &,
-                            void const *)
+                             void const *)
 {
   this->orb_->orb_core ()->reactor ()->cancel_timer (this);
   if ((ACE_OS::rand_r (&this->seed_) % 2) == 0)
@@ -196,7 +195,7 @@ TestHandler::handle_timeout (ACE_Time_Value const &,
     A::FollowUp followup;
     if (!CORBA::is_nil (this->opponent_.in ()))
     {
-      this->opponent_->request(A::RQM_SYNCH, this->counter_, followup);
+      this->opponent_->request (A::RQM_SYNCH, this->counter_, followup);
       this->handle_followup (followup, this->counter_);
     }
   }
@@ -204,7 +203,7 @@ TestHandler::handle_timeout (ACE_Time_Value const &,
   {
     if (!CORBA::is_nil (this->opponent_.in ()))
     {
-      this->opponent_->sendc_request(this->rh_.in (), A::RQM_ASYNCH, this->counter_);
+      this->opponent_->sendc_request (this->rh_.in (), A::RQM_ASYNCH, this->counter_);
     }
   }
   return 0;
@@ -218,7 +217,7 @@ TestHandler::handle_exception (ACE_HANDLE)
     A::FollowUp followup;
     if (!CORBA::is_nil (this->opponent_.in ()))
     {
-      this->opponent_->request(A::RQM_SYNCH, this->counter_, followup);
+      this->opponent_->request (A::RQM_SYNCH, this->counter_, followup);
       this->handle_followup (followup, this->counter_);
     }
   }
@@ -226,7 +225,7 @@ TestHandler::handle_exception (ACE_HANDLE)
   {
     if (!CORBA::is_nil (this->opponent_.in ()))
     {
-      this->opponent_->sendc_request(this->rh_.in (), A::RQM_ASYNCH, this->counter_);
+      this->opponent_->sendc_request (this->rh_.in (), A::RQM_ASYNCH, this->counter_);
     }
   }
   return 0;

@@ -17,8 +17,8 @@ class RefHolder
 {
   T &ref_;
 public:
-  RefHolder& operator=(RefHolder const&) = delete;
-  RefHolder& operator=(RefHolder&&) = delete;
+  RefHolder &operator= (RefHolder const &) = delete;
+  RefHolder &operator= (RefHolder &&) = delete;
   RefHolder(T& ref) : ref_(ref) {}
   operator T &() const
   {

@@ -14,8 +14,6 @@ Foo::func ()
   DO_SOMETHING
 }
 
-
-
 void
 Foo_v::func ()
 {
@@ -33,5 +31,4 @@ Foo_d_v::v_func ()
 {
   DO_SOMETHING
 }
-
 // EOF

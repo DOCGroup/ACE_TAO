@@ -1023,7 +1023,6 @@ protected:
   /// The pollfd array that `/dev/poll' will feed its results to.
   struct pollfd *dp_fds_ {};
 
-
   /// Pointer to the next pollfd array element that contains the next
   /// event to be dispatched.
   struct pollfd *start_pfds_ {};

@@ -96,7 +96,6 @@ namespace TAO
       {
         return tc.in ();
       }
-
     };
   }  // End namespace TypeCode
 }  // End namespace TAO

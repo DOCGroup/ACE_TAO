@@ -71,9 +71,8 @@ Mem_Map_Stream::recv (size_t &len)
     return nullptr;
   }
 
-
   char const * const s = this->recv_pos_;
-  ACE_OFF_T const olen = static_cast <ACE_OFF_T> (len);
+  ACE_OFF_T const olen = static_cast<ACE_OFF_T> (len);
   this->seek (olen, SEEK_CUR);
   len = this->get_pos_ - s;
   return s;
@@ -164,8 +163,8 @@ Mem_Map_Stream::open (STRAT_CONNECTOR *connector,
 
   // Create the temporary file via the <ACE_Mem_Map> class API.
   if (this->mem_map_.open (file.get_path_name (),
-                          O_RDWR | O_CREAT | O_APPEND,
-                          ACE_DEFAULT_FILE_PERMS) == -1)
+                           O_RDWR | O_CREAT | O_APPEND,
+                           ACE_DEFAULT_FILE_PERMS) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",

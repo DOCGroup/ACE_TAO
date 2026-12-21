@@ -17,8 +17,7 @@ namespace CosNotifyCommImpl{
     StructuredPushConsumer& operator= (StructuredPushConsumer&&) = delete;
     ~ StructuredPushConsumer () override {};
 
-    void push_structured_event(
-      CosNotification::StructuredEvent const &event) override
+    void push_structured_event (CosNotification::StructuredEvent const& event) override
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;
@@ -60,14 +59,14 @@ int parse_args (int argc, ACE_TCHAR *argv[])
     default:
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("usage:  %s -t <runtime>\n"),
-                         argv [0]),
+                         argv[0]),
                         -1);
   }
 
   return 0; // successful parse
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 {
   try
   {

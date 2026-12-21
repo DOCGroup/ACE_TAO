@@ -87,7 +87,6 @@ namespace ACE
                                   false));
         return this->cache_map_.current_size ();
       }
-
   }
 }
 

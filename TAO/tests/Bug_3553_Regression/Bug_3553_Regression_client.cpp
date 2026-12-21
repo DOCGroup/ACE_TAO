@@ -47,7 +47,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (parse_args (argc, argv) != 0)
       {
-          return 1;
+        return 1;
       }
 
       // Get the RTORB.
@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           orb->register_initial_reference (reference_string, hello_obj.in ());
 
           CORBA::String_var const ior_string = orb->object_to_string (hello_obj.in ());
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("IOR string for reference %d : %C\n"),
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("IOR string for reference %d : %C\n"),
             iter, ior_string.in ()));
           hello_array[iter - 1] = Test::Hello::_narrow (hello_obj.in ());
         }

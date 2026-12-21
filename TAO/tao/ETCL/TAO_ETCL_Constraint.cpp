@@ -120,7 +120,7 @@ TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (CORBA::Any * any)
       break;
     case ACE_ETCL_STRING:
       {
-        char const* s {};
+        char const *s {};
         any_ref >>= s;
         this->op_.str_ = CORBA::string_dup (s);
       }

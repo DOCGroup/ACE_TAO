@@ -53,7 +53,7 @@ public:
         catch (CORBA::Exception const &ex)
           {
             ACE_DEBUG ((LM_DEBUG,
-                        "(%P|%t) caught an exception - %C\n",ex._name()));
+                        "(%P|%t) caught an exception - %C\n", ex._name ()));
             keep_going = false;
           }
       }
@@ -123,26 +123,26 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_OS::sleep (1);
 
-      ACE_DEBUG ((LM_DEBUG,"(%P|%t) client - starting client threads\n"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - starting client threads\n"));
 
       pinger.activate (THR_NEW_LWP | THR_JOINABLE, 5);
 
       ACE_OS::sleep (1);
 
-      ACE_DEBUG ((LM_DEBUG,"(%P|%t) client - All running, time to shutdown server\n"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - All running, time to shutdown server\n"));
       pinger.killit ();
 
       ACE_OS::sleep (2);
 
-      ACE_DEBUG ((LM_DEBUG,"(%P|%t) client - Stopping client threads\n"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - Stopping client threads\n"));
       pinger.stop ();
 
       pinger.wait ();
-      ACE_DEBUG ((LM_DEBUG,"(%P|%t) client done\n"));
+      ACE_DEBUG ((LM_DEBUG, "(%P|%t) client done\n"));
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_DEBUG ((LM_DEBUG,"Main caught %s\n",ex._name()));
+      ACE_DEBUG ((LM_DEBUG, "Main caught %s\n", ex._name ()));
       return 1;
     }
 

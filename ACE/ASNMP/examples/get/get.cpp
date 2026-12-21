@@ -37,7 +37,7 @@ public:
   getapp (getapp &&) = delete;
   getapp &operator= (getapp const &) = delete;
   getapp &operator= (getapp &&) = delete;
-  getapp(int argc, char **argv); // process command line args
+  getapp (int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
   static void usage ();           // operator help message
@@ -101,7 +101,7 @@ getapp::getapp(int argc, char *argv[]): valid_(0)
          break;
 
        case 'c':
-         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
+         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
          target_.set_read_community (community_);
          break;
 
@@ -118,9 +118,9 @@ getapp::getapp(int argc, char *argv[]): valid_(0)
        }
 
   Vb vb;                                  // construct a Vb object
-  if (req.valid())
+  if (req.valid ())
     {
-      vb.set_oid( req);                    // set the Oid portion of the Vb
+      vb.set_oid (req); // set the Oid portion of the Vb
     }
   else {
      vb.set_oid (def_oid); // set the Oid portion of the Vb
@@ -150,18 +150,18 @@ int getapp::run ()
    }
 
    // Build the required ASNMP objects.
-   if (address_.get_port() == 0)
+   if (address_.get_port () == 0)
    {
-     address_.set_port(DEF_AGENT_PORT);
+     address_.set_port (DEF_AGENT_PORT);
    }
-   target_.set_address( address_);         // make a target using the address
+   target_.set_address (address_); // make a target using the address
 
    //-------[ issue the request, blocked mode ]-----------------------------
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
        " GET SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
-   target_.get_address(address_); // target updates port used
+   target_.get_address (address_); // target updates port used
    int rc {};
-   char const * const name = address_.resolve_hostname(rc);
+   char const * const name = address_.resolve_hostname (rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -189,7 +189,7 @@ int getapp::run ()
      }
    }
    else {
-    char const * const ptr = snmp_.error_string();
+    char const * const ptr = snmp_.error_string ();
     cout << "ASNMP:ERROR: get command failed reason: " << ptr << endl;
   }
 

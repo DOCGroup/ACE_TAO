@@ -155,11 +155,8 @@ Task_Entry::prohibit_dispatches (Dependency_Type dt)
        iter.advance ())
     {
       Task_Entry_Link **link {};
-
-      if (iter.next (link) == 0
-          || link == nullptr
-          || *link == nullptr
-          || (*link)->dependency_type () == dt)
+      if (iter.next (link) == 0 || link == nullptr || *link == nullptr ||
+          (*link)->dependency_type () == dt)
       {
         return -1;
       }
@@ -187,10 +184,7 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
        iter.advance ())
     {
       Task_Entry_Link **link;
-
-      if (iter.next (link) == 0
-          || link == nullptr
-          || *link == nullptr)
+      if (iter.next (link) == 0 || link == nullptr || *link == nullptr)
       {
         return -1;
       }
@@ -282,16 +276,12 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
   u_long frame_size = 1;
 
   ACE_Unbounded_Set_Iterator <Task_Entry_Link *> dep_iter (callers_);
-
   for (dep_iter.first ();
        dep_iter.done () == 0;
        dep_iter.advance ())
     {
       Task_Entry_Link **link;
-
-      if (dep_iter.next (link) == 0
-          || link == nullptr
-          || *link == nullptr)
+      if (dep_iter.next (link) == 0 || link == nullptr || *link == nullptr)
       {
         return -1;
       }
@@ -373,9 +363,7 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
        dep_iter.advance ())
     {
       Task_Entry_Link **link;
-      if (dep_iter.next (link) == 0
-          || link == nullptr
-          || *link == nullptr)
+      if (dep_iter.next (link) == 0 || link == nullptr || *link == nullptr)
       {
         return -1;
       }
@@ -601,7 +589,7 @@ Task_Entry::merge_frames (ACE_Unbounded_Set <Dispatch_Entry *> &dispatch_entries
                ACE::minimum_frame_size (dest_period,
                                         src_period)) < 0)
   {
-      return -1;
+    return -1;
   }
 
   // use iterator for efficient insertion into the destination set

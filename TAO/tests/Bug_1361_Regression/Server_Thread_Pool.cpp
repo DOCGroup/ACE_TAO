@@ -120,7 +120,7 @@ Thread_Pool::svc ()
         }
 #endif
 
-      Test::Echo_var const echo = reinterpret_cast<Test::Echo_ptr> (mb->base());
+      Test::Echo_var const echo = reinterpret_cast<Test::Echo_ptr> (mb->base ());
 
       mb->release ();
 
@@ -165,7 +165,6 @@ Thread_Pool::svc ()
               // Just forget the exception and continue
             }
         }
-
     }
 
   --nt_;

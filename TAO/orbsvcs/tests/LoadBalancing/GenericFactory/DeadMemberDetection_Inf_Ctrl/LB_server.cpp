@@ -112,7 +112,7 @@ LB_server::parse_args (int& argc, ACE_TCHAR **& argv)
                            "-n <server_id> -o <group_ior_file> -x <factory1_ior> "
                            "-y <factory2_ior> -z <factory3_ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
 
@@ -176,7 +176,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
 {
   try
     {
-      char const * const repository_id = "IDL:Test/Simple:1.0";
+      char const *const repository_id = "IDL:Test/Simple:1.0";
 
       CORBA::Object_var obj = this->orb_->string_to_object (factory1_ior);
       PortableGroup::GenericFactory_var factory1_obj =
@@ -190,7 +190,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
       PortableGroup::GenericFactory_var factory3_obj =
         PortableGroup::GenericFactory::_narrow (obj.in ());
 
-      PortableGroup::FactoriesValue  factory_infos {};
+      PortableGroup::FactoriesValue factory_infos {};
       factory_infos.length (3);
 
       PortableGroup::Criteria criteria {};

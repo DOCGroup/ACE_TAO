@@ -97,10 +97,10 @@ TAO_SHMIOP_Endpoint::set (ACE_INET_Addr const &addr,
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - ")
-                          ACE_TEXT ("SHMIOP_Endpoint::set ")
-                          ACE_TEXT ("- %p\n"),
-                          ACE_TEXT ("cannot determine hostname")));
+                        ACE_TEXT ("TAO (%P|%t) - ")
+                        ACE_TEXT ("SHMIOP_Endpoint::set ")
+                        ACE_TEXT ("- %p\n"),
+                        ACE_TEXT ("cannot determine hostname")));
             }
           return -1;
         }

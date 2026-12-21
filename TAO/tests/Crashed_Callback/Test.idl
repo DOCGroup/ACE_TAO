@@ -34,5 +34,4 @@ module Test
     /// Invoke the callback object from the server
     oneway void run_test (in Crashed_Callback the_callback);
   };
-
 };

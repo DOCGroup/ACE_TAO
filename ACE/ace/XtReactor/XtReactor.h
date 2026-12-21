@@ -127,7 +127,7 @@ private:
 
   // = Integrate with the X callback function mechanism.
   static void TimerCallbackProc (XtPointer closure, XtIntervalId *id);
-  static void InputCallbackProc (XtPointer closure, int* source, XtInputId *id);
+  static void InputCallbackProc (XtPointer closure, int *source, XtInputId *id);
 
   /// Deny access since member-wise won't work...
   ACE_XtReactor (const ACE_XtReactor &);

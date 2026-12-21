@@ -51,10 +51,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, "Server ORB");
 
-    if (parse_args (argc, argv) != 0)
-    {
+      if (parse_args (argc, argv) != 0)
+      {
         return 1;
-    }
+      }
 
       //Get reference to Root POA
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
@@ -75,7 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::ofstream iorFile ( ACE_TEXT_ALWAYS_CHAR(ior_output_file) );
       iorFile << str.in() << std::endl;
       iorFile.close();
-      std::cout << std::endl << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR(ior_output_file) << std::endl;
+      std::cout << std::endl << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR (ior_output_file) << std::endl;
 
       // Accept requests
       orb->run();

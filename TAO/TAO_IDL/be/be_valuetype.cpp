@@ -220,7 +220,6 @@ be_valuetype::determine_factory_style ()
               have_factory = true;
               break;
             }
-
         } // end of for loop
     } // end of if
 

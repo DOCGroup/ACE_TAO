@@ -172,9 +172,9 @@ ACE_Pipe::open (int buffer_size)
   if (ACE_OS::pipe (this->handles_) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("pipe")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("pipe")),
+                           -1);
     }
 
 # if !defined(__QNX__)
@@ -203,9 +203,9 @@ ACE_Pipe::open (int buffer_size)
                           this->handles_) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("socketpair")),
-                        -1);
+                           ACE_TEXT ("%p\n"),
+                           ACE_TEXT ("socketpair")),
+                          -1);
     }
 # if defined (ACE_LACKS_SO_SNDBUF) && defined (ACE_LACKS_SO_RCVBUF)
   ACE_UNUSED_ARG (buffer_size);
@@ -275,7 +275,7 @@ ACE_Pipe::ACE_Pipe (ACE_HANDLE handles[2])
   if (this->open (handles) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("ACE_Pipe::ACE_Pipe")));
+                     ACE_TEXT ("ACE_Pipe::ACE_Pipe")));
     }
 }
 

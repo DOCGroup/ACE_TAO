@@ -12,7 +12,7 @@ public:
   NamingTask (NamingTask &&) = delete;
   NamingTask &operator= (NamingTask const &) = delete;
   NamingTask &operator= (NamingTask &&) = delete;
-  int svc() override;
+  int svc () override;
   void waitInit ();
   void end ();
 

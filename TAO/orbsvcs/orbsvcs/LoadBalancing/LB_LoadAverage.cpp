@@ -128,8 +128,8 @@ TAO_LB_LoadAverage::push_loads (
               if (TAO_debug_level > 0)
                 {
                   ORBSVCS_ERROR ((LM_ERROR,
-                              "ERROR: TAO_LB_LoadAverage - "
-                              "Unable to push loads\n"));
+                                  "ERROR: TAO_LB_LoadAverage - "
+                                  "Unable to push loads\n"));
                 }
 
               throw CORBA::INTERNAL ();
@@ -320,7 +320,6 @@ TAO_LB_LoadAverage::analyze_loads (
 
                 load_manager->enable_alert (loc);
               }
-
             }
         }
       catch (CosLoadBalancing::LocationNotFound const&)
@@ -329,7 +328,6 @@ TAO_LB_LoadAverage::analyze_loads (
           //
         }
     }
-
 }
 
 PortableServer::POA_ptr

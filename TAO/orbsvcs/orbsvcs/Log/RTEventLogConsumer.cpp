@@ -45,7 +45,6 @@ TAO_Rtec_LogConsumer::push (RtecEventComm::EventSet const & events)
   recList [0].info <<= events;
 
   this->log_->write_recordlist (recList);
-
 }
 
 void

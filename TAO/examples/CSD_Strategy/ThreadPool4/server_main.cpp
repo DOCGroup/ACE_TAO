@@ -19,14 +19,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ServerApp app;
 
   try
-  {
-    int const ret = app.run(argc,argv);
-    return ret == 1 ? 0 : ret;
-  }
+    {
+      int const ret = app.run (argc, argv);
+      return ret == 1 ? 0 : ret;
+    }
   catch (CORBA::Exception const &ex)
-  {
-     ex._tao_print_exception ("Caught exception:");
-  }
+    {
+      ex._tao_print_exception ("Caught exception:");
+    }
   catch (...)
     {
       ACE_ERROR ((LM_ERROR,

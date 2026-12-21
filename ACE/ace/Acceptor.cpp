@@ -139,8 +139,8 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Acceptor
                   reuse_addr) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Acceptor::ACE_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Acceptor::ACE_Acceptor")));
     }
 }
 
@@ -260,7 +260,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
       if (this->peer_acceptor_.close () == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("close\n")));
+                         ACE_TEXT ("close\n")));
         }
       // Set the Reactor to 0 so that we don't try to close down
       // again.
@@ -757,8 +757,8 @@ ACE_Strategy_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Strategy_Acceptor
                   reuse_addr) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Strategy_Acceptor::ACE_Strategy_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Strategy_Acceptor::ACE_Strategy_Acceptor")));
     }
 }
 
@@ -1003,8 +1003,8 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::ACE_Oneshot_Acceptor
   if (this->open (local_addr, reactor, cs) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Oneshot_Acceptor::ACE_Oneshot_Acceptor")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Oneshot_Acceptor::ACE_Oneshot_Acceptor")));
     }
 }
 
@@ -1048,7 +1048,7 @@ ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_close (ACE_HANDLE,
   if (this->peer_acceptor_.close () == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("close\n")));
+                     ACE_TEXT ("close\n")));
     }
   return 0;
 }

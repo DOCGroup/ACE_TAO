@@ -52,7 +52,7 @@ TAO_Offer_Importer::perform_directed_queries ()
       if (this->verbose_)
         {
           ACE_DEBUG ((LM_DEBUG, "Getting link information for %C\n",
-                      static_cast<char const*> (link_name_seq[0u])));
+                      static_cast<char const *> (link_name_seq[0u])));
         }
 
       CosTrading::Link::LinkInfo_var const link_info = link_if->describe_link (link_name_seq[0u]);
@@ -80,8 +80,8 @@ TAO_Offer_Importer::perform_directed_queries ()
                 CosTrading::TraderName::allocbuf (2);
 
               ACE_DEBUG ((LM_DEBUG, "*** Query through %C to destination %C.\n",
-                          static_cast<char const*> (link_name_seq[0u]),
-                          static_cast<char const*> (link_name_seq2[i])));
+                          static_cast<char const *> (link_name_seq[0u]),
+                          static_cast<char const *> (link_name_seq2[i])));
 
               trader_name[0] = CORBA::string_dup (link_name_seq[0u]);
               trader_name[1] = CORBA::string_dup (link_name_seq2[i]);
@@ -150,8 +150,8 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
                                 offer_iterator.out(),
                                 limits_applied.out());
 
-          CORBA::ULong const seqlen = (offer_seq.ptr() == nullptr ? 0 : offer_seq->length ());
-          CORBA::ULong const itrlen = (CORBA::is_nil(offer_iterator.in()) ? 0 : offer_iterator->max_left ());
+          CORBA::ULong const seqlen = (offer_seq.ptr () == nullptr ? 0 : offer_seq->length ());
+          CORBA::ULong const itrlen = (CORBA::is_nil (offer_iterator.in ()) ? 0 : offer_iterator->max_left ());
           CORBA::ULong const total = seqlen + itrlen;
           CORBA::ULong const expected = ACE_OS::atoi (TT_Info::QUERIES[i][3]);
 
@@ -259,7 +259,6 @@ TAO_Offer_Importer::display_results (CosTrading::OfferSeq const & offer_seq,
 
                   ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
                 }
-
             } while (any_left);
 
           offer_iterator->destroy ();

@@ -19,7 +19,6 @@ module FtRtecEventComm {
     void push(in ObjectId oid, in RtecEventComm::EventSet data)
       raises(InvalidObjectID);
   };
-
 };
 
 #endif

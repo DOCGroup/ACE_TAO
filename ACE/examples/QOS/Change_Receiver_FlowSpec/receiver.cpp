@@ -295,7 +295,6 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                             -1);
         }
 
-
       // Start the event loop.
       ACE_DEBUG ((LM_DEBUG,
                   "Running the Event Loop ...\n"));

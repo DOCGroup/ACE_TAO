@@ -11,15 +11,12 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
   CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
-
   CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
   CosNaming::Name name;
   name.length (1);
   name[0].id = CORBA::string_dup ("NotifyEventChannelFactory");
-
   CORBA::Object_var const obj = naming_context->resolve (name);
-
   CosNotifyChannelAdmin::EventChannelFactory_var const notify_factory =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
 
@@ -52,7 +49,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   StructuredEventSupplier_i *servant =
     new StructuredEventSupplier_i (orb_.in ());
-
   CORBA::Object_var const poa_obj = orb_->resolve_initial_references ("RootPOA");
   PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
   PortableServer::POAManager_var mgr = poa->the_POAManager ();
@@ -70,8 +66,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
 CORBA::Boolean Messenger_i::send_message (
     char const * user_name,
-    char const * subject,
-    char *& message)
+    char const *subject,
+    char *&message)
 {
   ACE_OS::printf("Message from: %s\nSubject:      %s\nMessage:      %s\n",
                  user_name, subject, message);

@@ -58,7 +58,6 @@ TAO_ZIOP_Stub::parse_policies ()
              }
              break;
          }
-
     }
 
   this->are_policies_parsed_ = true;

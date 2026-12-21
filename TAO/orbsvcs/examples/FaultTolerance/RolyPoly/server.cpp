@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      RolyPoly_i* roly_poly_impl {};
+      RolyPoly_i *roly_poly_impl {};
 
       ACE_NEW_RETURN (roly_poly_impl,
                       RolyPoly_i (orb.in ()),

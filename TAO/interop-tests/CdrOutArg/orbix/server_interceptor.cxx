@@ -56,7 +56,6 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
                     request_msg);
         _exit(1);
     }
-
 }
 
 

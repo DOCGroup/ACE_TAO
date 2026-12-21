@@ -219,7 +219,6 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
               }
             return -1;
           }
-
       }
 
     // As this used for transports where things are available in one
@@ -314,9 +313,9 @@ TAO_SHMIOP_Transport::send_message (TAO_OutputCDR &stream,
       if (TAO_debug_level)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) closing transport %B after fault %p\n"),
-                      this->id (),
-                      ACE_TEXT ("send_message ()\n")));
+                    ACE_TEXT ("TAO (%P|%t) closing transport %B after fault %p\n"),
+                    this->id (),
+                    ACE_TEXT ("send_message ()\n")));
         }
 
       return -1;

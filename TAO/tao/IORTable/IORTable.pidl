@@ -60,7 +60,6 @@ module IORTable
     string locate (in string object_key)
       raises (NotFound);
   };
-
 };
 
 #endif /* TAO_IORTABLE_IORTABLE_PIDL */

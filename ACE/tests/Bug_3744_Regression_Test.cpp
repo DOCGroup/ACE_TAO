@@ -56,7 +56,7 @@ run_main (int, ACE_TCHAR *[])
 
   if ((result = getmacaddress_test ()) != 0)
   {
-      status = result;
+    status = result;
   }
 
   ACE_END_TEST;

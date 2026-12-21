@@ -69,9 +69,9 @@ TAO_GIOP_Message_State::parse_message_header_i (ACE_Message_Block &incoming)
           if (TAO_debug_level > 0)
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO (%P|%t) - ")
-                          ACE_TEXT ("TAO_GIOP_Message_State::parse_magic_bytes, ")
-                          ACE_TEXT ("Message of size zero recd.\n")));
+                             ACE_TEXT ("TAO (%P|%t) - ")
+                             ACE_TEXT ("TAO_GIOP_Message_State::parse_magic_bytes, ")
+                             ACE_TEXT ("Message of size zero recd.\n")));
             }
           return -1;
         }
@@ -91,15 +91,15 @@ TAO_GIOP_Message_State::parse_magic_bytes (char *buf)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - ")
-                      ACE_TEXT ("TAO_GIOP_Message_State::parse_magic_bytes, ")
-                      ACE_TEXT ("bad %cIOP header: ")
-                      ACE_TEXT ("magic word [%02x,%02x,%02x,%02x]\n"),
-                      buf[0],
-                      buf[0],
-                      buf[1],
-                      buf[2],
-                      buf[3]));
+                         ACE_TEXT ("TAO (%P|%t) - ")
+                         ACE_TEXT ("TAO_GIOP_Message_State::parse_magic_bytes, ")
+                         ACE_TEXT ("bad %cIOP header: ")
+                         ACE_TEXT ("magic word [%02x,%02x,%02x,%02x]\n"),
+                         buf[0],
+                         buf[0],
+                         buf[1],
+                         buf[2],
+                         buf[3]));
         }
       return -1;
     }
@@ -172,7 +172,7 @@ TAO_GIOP_Message_State::get_byte_order_info (char *buf)
     {
       // Read the byte ORDER
       this->byte_order_ =
-        static_cast<CORBA::Octet> (buf[TAO_GIOP_MESSAGE_FLAGS_OFFSET]& 0x01);
+        static_cast<CORBA::Octet> (buf[TAO_GIOP_MESSAGE_FLAGS_OFFSET] & 0x01);
 
       // Read the fragment bit
       this->more_fragments_ =

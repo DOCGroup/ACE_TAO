@@ -13,9 +13,8 @@
 class ClientTask : public ACE_Task_Base
 {
 public:
-  ClientTask(Foo_ptr foo,
-              Callback_ptr callback);
-  ~ClientTask() override = default;
+  ClientTask (Foo_ptr foo, Callback_ptr callback);
+  ~ClientTask () override = default;
   ClientTask (ClientTask const &) = delete;
   ClientTask (ClientTask &&) = delete;
   ClientTask & operator= (ClientTask const &) = delete;

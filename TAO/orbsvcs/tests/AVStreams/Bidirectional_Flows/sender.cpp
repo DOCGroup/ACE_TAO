@@ -234,7 +234,6 @@ Sender::init (int argc,
                         -1);
     }
 
-
   // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
@@ -337,7 +336,7 @@ Sender::pace_data ()
           if (n == 0)
             {
               // At end of file break the loop and end the sender.
-              ACE_DEBUG ((LM_DEBUG,"Handle_Start:End of file\n"));
+              ACE_DEBUG ((LM_DEBUG, "Handle_Start:End of file\n"));
               this->eof_ = 1;
               break;
             }

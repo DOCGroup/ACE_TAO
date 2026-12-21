@@ -53,7 +53,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     policies[0] = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
     policies[1] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-    PortableServer::POA_var const poa = root_poa->create_POA ("MyPOA", poa_manager.in(), policies);
+    PortableServer::POA_var const poa = root_poa->create_POA ("MyPOA", poa_manager.in (), policies);
 
     // Creation of the new POAs over, so destroy the Policy_ptr's.
     for (CORBA::ULong i = 0; i < policies.length (); ++i) {

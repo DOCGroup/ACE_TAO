@@ -31,7 +31,7 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
   while (*data != '\0')
     {
       // Extract lookup value (it is followed by '@').
-      char const * location {};
+      char const *location {};
       location = ACE_OS::strchr (data, '@');
       if (!location)
         {
@@ -185,7 +185,7 @@ TAO_ECG_Complex_Address_Server::get_address (
       RtecUDPAdmin::UDP_Addr_v6 v6;
       sockaddr_in6 *in6 =
         reinterpret_cast<sockaddr_in6 *>(src_addr.get_addr());
-      std::memcpy (v6.ipaddr,&in6->sin6_addr,16);
+      std::memcpy (v6.ipaddr, &in6->sin6_addr, 16);
       v6.port = src_addr.get_port_number();
       addr.v6_addr (v6);
       return;

@@ -861,9 +861,9 @@ ACE_Service_Gestalt::get_xml_svc_conf (ACE_DLL &xmldll)
   if (xmldll.open (ACE_TEXT ("ACEXML_XML_Svc_Conf_Parser")) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE (%P|%t) Failure to open ACEXML_XML_Svc_Conf_Parser: %p\n"),
-                         ACE_TEXT("ACE_Service_Config::get_xml_svc_conf")),
-                        0);
+                            ACE_TEXT ("ACE (%P|%t) Failure to open ACEXML_XML_Svc_Conf_Parser: %p\n"),
+                            ACE_TEXT("ACE_Service_Config::get_xml_svc_conf")),
+                           0);
     }
 
   void * const foo = xmldll.symbol (ACE_TEXT ("_ACEXML_create_XML_Svc_Conf_Object"));
@@ -874,9 +874,9 @@ ACE_Service_Gestalt::get_xml_svc_conf (ACE_DLL &xmldll)
   if (factory == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ACE (%P|%t) Unable to resolve factory: %p\n"),
-                         xmldll.error ()),
-                        0);
+                            ACE_TEXT ("ACE (%P|%t) Unable to resolve factory: %p\n"),
+                            xmldll.error ()),
+                           0);
     }
 
   return factory ();
@@ -1004,7 +1004,6 @@ ACE_Service_Gestalt::process_directive (ACE_TCHAR const directive[])
 
   return xml_svc_conf->parse_string (directive);
 #endif /* ACE_USES_CLASSIC_SVC_CONF == 1 */
-
 } /* process_directive () */
 
 int

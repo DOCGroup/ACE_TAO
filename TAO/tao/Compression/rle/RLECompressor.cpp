@@ -72,7 +72,6 @@ RLECompressor::decompress(const ::Compression::Buffer &source, ::Compression::Bu
 
     target.length(static_cast<CORBA::ULong>(out_len));
 }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

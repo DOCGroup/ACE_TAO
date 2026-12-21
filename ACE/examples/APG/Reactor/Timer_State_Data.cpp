@@ -67,7 +67,7 @@ public:
 
     TemperatureSensor const *const_sensor =
       reinterpret_cast<TemperatureSensor const *> (arg);
-    TemperatureSensor * const sensor = const_cast<TemperatureSensor *> (const_sensor);
+    TemperatureSensor *const sensor = const_cast<TemperatureSensor *> (const_sensor);
 
     int queryCount = sensor->querySensor ();
     this->updateAverageTemperature (sensor);
@@ -82,7 +82,7 @@ public:
                 queryCount,
                 this->averageTemperature_,
                 sensor->temperature (),
-                ACE_OS::ctime(&epoch)));
+                ACE_OS::ctime (&epoch)));
     return 0;
   }
 

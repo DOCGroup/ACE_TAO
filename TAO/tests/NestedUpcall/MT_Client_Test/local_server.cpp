@@ -28,9 +28,7 @@ MT_Server_Task::MT_Server_Task (ACE_Thread_Manager* thr_mgr_ptr,
 int
 MT_Server_Task::svc ()
 {
-  if (this->mT_Server_.init (this->argc_,
-                             this->argv_,
-                             this->orb_manager_ptr_) == -1)
+  if (this->mT_Server_.init (this->argc_, this->argv_, this->orb_manager_ptr_) == -1)
   {
     return 1;
   }
@@ -52,7 +50,7 @@ int
 MT_Server::read_ior (ACE_TCHAR *filename)
 {
   // Open the file for reading.
-  ACE_HANDLE const f_handle = ACE_OS::open (filename,0);
+  ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
   {
@@ -267,7 +265,6 @@ MT_Server::run_ORB_briefly ()
                 root_poa->activate_object (&mT_Object_i_);
 
               CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
-
               MT_Object_var tmp =
                 MT_Object::_narrow (object_act.in ());
 

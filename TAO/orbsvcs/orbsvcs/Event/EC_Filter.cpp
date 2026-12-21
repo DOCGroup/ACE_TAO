@@ -105,7 +105,6 @@ int
 TAO_EC_Null_Filter::add_dependencies (
       RtecEventComm::EventHeader const &,
       TAO_EC_QOS_Info const &)
-
 {
   return 0;
 }

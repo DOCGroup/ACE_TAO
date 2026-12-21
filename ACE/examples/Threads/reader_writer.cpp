@@ -178,7 +178,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (thr_mgr.spawn_n (n_readers, (ACE_THR_FUNC) reader, nullptr, THR_NEW_LWP) == -1 ||
       thr_mgr.spawn_n (n_writers, (ACE_THR_FUNC) writer, nullptr, THR_NEW_LWP) == -1)
   {
-     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn_n"), 1);
+    ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn_n"), 1);
   }
 
   thr_mgr.wait ();

@@ -72,7 +72,7 @@ Quoter_Factory_Finder_Server::init (int argc,
 
 
       ACE_NEW_RETURN (this->quoter_Factory_Finder_i_ptr_,
-                      Quoter_Factory_Finder_i(this->debug_level_),
+                      Quoter_Factory_Finder_i (this->debug_level_),
                       -1);
 
       // Activate the object.

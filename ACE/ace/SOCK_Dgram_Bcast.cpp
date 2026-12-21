@@ -84,8 +84,8 @@ ACE_SOCK_Dgram_Bcast::ACE_SOCK_Dgram_Bcast (ACE_Addr const &local,
   if (this->mk_broadcast (host_name) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Dgram_Bcast")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Dgram_Bcast")));
     }
 }
 
@@ -125,8 +125,8 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
                           sizeof one) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"),
-                        ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: setsockopt failed")),
-                        -1);
+                            ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: setsockopt failed")),
+                           -1);
     }
 
 #if !defined (ACE_WIN32)
@@ -145,8 +145,8 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
                      (char *) &ifc) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT("%p\n"),
-                        ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: ioctl (get interface configuration)")),
-                        ACE_INVALID_HANDLE);
+                            ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: ioctl (get interface configuration)")),
+                           ACE_INVALID_HANDLE);
     }
 
   struct ifreq *ifr = ifc.ifc_req;
@@ -263,8 +263,8 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
                              (char *) &if_req) == -1)
             {
               ACELIB_ERROR ((LM_ERROR, ACE_TEXT("%p [%C]\n"),
-                         ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: ioctl (get broadaddr)"),
-                         flags.ifr_name));
+                             ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: ioctl (get broadaddr)"),
+                             flags.ifr_name));
             }
           else
             {

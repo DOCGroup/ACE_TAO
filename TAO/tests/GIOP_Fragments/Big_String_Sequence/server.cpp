@@ -60,7 +60,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (echo_impl,
                       Echo_i (orb.in ()),
                       1);
-      PortableServer::ServantBase_var const owner_transfer(echo_impl);
+      PortableServer::ServantBase_var const owner_transfer (echo_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (echo_impl);
 

@@ -28,7 +28,6 @@ IFR_Service::init (int argc,
         {
           return result;
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

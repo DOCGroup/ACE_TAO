@@ -1049,7 +1049,7 @@ TAO_Storable_Naming_Context::list (CORBA::ULong how_many,
 
       if (ITER_SERVANT::populate_binding (hash_entry, bl[i]) == 0)
       {
-          throw CORBA::NO_MEMORY();
+        throw CORBA::NO_MEMORY();
       }
     }
 

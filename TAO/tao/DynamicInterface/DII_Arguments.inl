@@ -27,7 +27,6 @@ namespace TAO
   {
     return this->x_;
   }
-
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

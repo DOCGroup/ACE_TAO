@@ -101,7 +101,6 @@ IPC_Server::init (int argc, ACE_TCHAR *argv[])
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("open")), 1);
     }
-
   // Register to receive shutdowns using this handler.
   else if (ACE_Reactor::instance ()->register_handler
       (SIGINT, this) == -1)

@@ -133,7 +133,7 @@ int TestTask::svc()
                            ACE_TEXT ("IOR: %C\n"),
                            ior_output_file,
                            ior.in ()),
-                           1);
+                          1);
       }
     ACE_OS::fprintf (output_file, ACE_TEXT ("%s"), ior.in ());
     ACE_OS::fclose (output_file);

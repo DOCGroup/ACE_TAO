@@ -74,8 +74,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var const root_poa
-    = PortableServer::POA::_narrow(obj.in());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
   if (CORBA::is_nil (root_poa.in ()))
     {
@@ -83,8 +82,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  PortableServer::POAManager_var const poa_manager
-    = root_poa->the_POAManager();
+  PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
   // Create the child POA.
   CORBA::PolicyList policies (1);
@@ -92,7 +90,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-  PortableServer::POA_var const child_poa_1 = root_poa->create_POA("ChildPoa_1", poa_manager.in (), policies);
+  PortableServer::POA_var const child_poa_1 = root_poa->create_POA ("ChildPoa_1", poa_manager.in (), policies);
 
   if (CORBA::is_nil (child_poa_1.in ()))
     {
@@ -101,7 +99,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var const child_poa_2 = root_poa->create_POA("ChildPoa_2", poa_manager.in (), policies);
+  PortableServer::POA_var const child_poa_2 = root_poa->create_POA ("ChildPoa_2", poa_manager.in (), policies);
 
   if (CORBA::is_nil (child_poa_2.in ()))
     {
@@ -128,17 +126,15 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  Foo_var const foo1 = this->create_foo(child_poa_1.in(), "foo_applied_strategy");
+  Foo_var const foo1 = this->create_foo (child_poa_1.in (), "foo_applied_strategy");
 
-  Foo_var const foo2 = this->create_foo(child_poa_2.in(), "foo_not_applied_strategy");
+  Foo_var const foo2 = this->create_foo (child_poa_2.in (), "foo_not_applied_strategy");
 
   Callback_var const callback1
-    = this->create_callback(child_poa_1.in(),
-                            "callback_applied_strategy");
+    = this->create_callback (child_poa_1.in (), "callback_applied_strategy");
 
   Callback_var const callback2
-    = this->create_callback(child_poa_2.in(),
-                            "callback_not_applied_strategy");
+    = this->create_callback (child_poa_2.in (), "callback_not_applied_strategy");
 
   // Activate the POA Manager
   poa_manager->activate ();
@@ -280,6 +276,6 @@ ServerApp::usage_statement()
              "OPTIONS:\n\n"
              "\t[-s <synch_with_server>]\n"
              "\t[-?]\n\n",
-             this->exe_name_.c_str()));
+             this->exe_name_.c_str ()));
 }
 

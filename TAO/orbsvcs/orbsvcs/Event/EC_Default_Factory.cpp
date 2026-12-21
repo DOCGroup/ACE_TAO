@@ -93,7 +93,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECDispatching"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECDispatching"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -165,7 +165,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECFiltering"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECFiltering"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -190,7 +190,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECSupplierFilter"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECSupplierFilter"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -209,7 +209,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECTimeout"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECTimeout"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -236,7 +236,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECObserver"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECObserver"), opt);
               }
               arg_shifter.consume_arg ();
             }
@@ -259,7 +259,7 @@ TAO_EC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
               }
               else
               {
-                  this->unsupported_option_value (ACE_TEXT("-ECScheduling"), opt);
+                this->unsupported_option_value (ACE_TEXT("-ECScheduling"), opt);
               }
               arg_shifter.consume_arg ();
             }

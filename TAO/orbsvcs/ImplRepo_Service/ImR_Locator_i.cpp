@@ -294,12 +294,12 @@ ImR_Locator_i::shutdown
       for (;it.next (entry) != 0; it.advance ())
         {
           Activator_Info_Ptr info = entry->int_id_;
-          ACE_ASSERT (! info.null ());
+          ACE_ASSERT (!info.null ());
           this->connect_activator (*info);
-          if (! CORBA::is_nil (info->activator.in ()))
-          {
-            acts.push_back (info->activator);
-          }
+          if (!CORBA::is_nil (info->activator.in ()))
+            {
+              acts.push_back (info->activator);
+            }
         }
 
       int shutdown_errs {};

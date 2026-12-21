@@ -98,7 +98,7 @@ Counter64 &Counter64::assign (long double ld)
    smival.syntax = sNMP_SYNTAX_CNTR64;
    unsigned long h = smival.value.hNumber.hipart = static_cast<unsigned long> (ld / MAX32);
    smival.value.hNumber.lopart = static_cast<unsigned long> (ld - h);
-   return  *this;
+   return *this;
 }
 
 SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
@@ -106,7 +106,7 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
   // protect against assignment from itself
   if (this == std::addressof (val))
   {
-      return *this;
+    return *this;
   }
 
   smival.value.hNumber.lopart = 0;      // pessimsitic - assume no mapping
@@ -139,7 +139,7 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 /// Overloaded assignment.
 Counter64& Counter64::operator=( const ACE_UINT64 rhs)
 {
-   smival.value.hNumber.hipart =  static_cast<unsigned long> (rhs >> 32);
+   smival.value.hNumber.hipart = static_cast<unsigned long> (rhs >> 32);
    smival.value.hNumber.lopart = static_cast<unsigned long> (rhs);
    return *this;
 }

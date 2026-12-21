@@ -28,9 +28,9 @@ PushConsumer_impl::disconnect_push_consumer ()
 {
   PortableServer::Current_var const current = resolve_init<PortableServer::Current> (orb_.in (), "POACurrent");
 
-  PortableServer::POA_var const poa = current->get_POA();
+  PortableServer::POA_var const poa = current->get_POA ();
 
-  PortableServer::ObjectId_var const oid = current->get_object_id();
+  PortableServer::ObjectId_var const oid = current->get_object_id ();
 
   poa->deactivate_object (oid.in ());
 }

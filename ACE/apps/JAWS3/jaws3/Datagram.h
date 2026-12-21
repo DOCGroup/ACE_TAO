@@ -85,43 +85,37 @@ public:
   void accept ( ACE_Addr const &local_sap
               , ACE_SOCK_Dgram &new_dgram
               , JAWS_Event_Completer *completer
-              , void *act = nullptr
-              );
+              , void *act = nullptr);
 
   void connect ( ACE_Addr const &remote_sap
                , ACE_SOCK_Dgram &new_dgram
                , JAWS_Event_Completer *completer
-               , void *act = nullptr
-               );
+               , void *act = nullptr);
 
   void connect ( ACE_Addr const &remote_sap
                , ACE_SOCK_Dgram &new_dgram
                , ACE_Addr const &local_sap
                , JAWS_Event_Completer *completer
-               , void *act = nullptr
-               );
+               , void *act = nullptr);
 
   void accept ( ACE_Addr const &local_sap
               , ACE_SOCK_Dgram &new_dgram
               , JAWS_Event_Completer *completer
               , ACE_Time_Value const &timeout
-              , void *act = nullptr
-              );
+              , void *act = nullptr);
 
   void connect ( ACE_Addr const &remote_sap
                , ACE_SOCK_Dgram &new_dgram
                , JAWS_Event_Completer *completer
                , ACE_Time_Value const &timeout
-               , void *act = nullptr
-               );
+               , void *act = nullptr);
 
   void connect ( ACE_Addr const &remote_sap
                , ACE_SOCK_Dgram &new_dgram
                , ACE_Addr const &local_sap
                , JAWS_Event_Completer *completer
                , ACE_Time_Value const &timeout
-               , void *act = nullptr
-               );
+               , void *act = nullptr);
 
 private:
   JAWS_Datagram_Impl *impl_;
