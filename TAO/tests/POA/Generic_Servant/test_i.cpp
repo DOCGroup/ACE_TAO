@@ -1,4 +1,5 @@
 #include "test_i.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
 
@@ -92,7 +93,7 @@ supply_servant (const PortableServer::ObjectId &oid,
   // Convert ObjectId to string.
   CORBA::String_var s = PortableServer::ObjectId_to_string (oid);
 
-  if (ACE_OS::strstr (s.in (), "test") != nullptr)
+  if (std::strstr (s.in (), "test") != nullptr)
     {
       ACE_NEW_RETURN (servant,
                       test_i (orb,

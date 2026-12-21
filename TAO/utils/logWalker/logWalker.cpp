@@ -9,6 +9,7 @@
 // that traverse many processes could be tracked.
 
 #include "ace/OS_NS_stdio.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/streams.h"
 #include "ace/OS_NS_strings.h"
@@ -26,7 +27,7 @@ void
 parse_filename (Session &session, char * buffer)
 {
   Log log(session);
-  if (ACE_OS::strchr(buffer,'=') == nullptr)
+  if (std::strchr(buffer,'=') == nullptr)
     {
       log.process_file (ACE_TEXT_CHAR_TO_TCHAR(buffer));
     }

@@ -10,12 +10,15 @@
 
 
 #include    <string>
+#include <cstdlib>
 #include <cstring>
 #include    <map>
 #include    <algorithm>
 #include    <stdlib.h>
 #include    <iostream>
 #include    "icp.h"
+#include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_string.h"
 
 using namespace std;
 

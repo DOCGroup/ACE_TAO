@@ -1,4 +1,5 @@
 #include "ace/Log_Msg.h"
+#include <cstring>
 #include "ace/High_Res_Timer.h"
 #include "ace/Compression/rle/RLECompressor.h"
 
@@ -253,7 +254,7 @@ static int test256_compressor (::Compression::Compressor_var const& compressor)
     }
 
     // Make sure we got back the original OK.
-    if (ACE_OS::memcmp( in_data.get_buffer(), decomp_out.get_buffer(), in_data.length()))
+    if (std::memcmp( in_data.get_buffer(), decomp_out.get_buffer(), in_data.length()))
     {
         ACE_ERROR_RETURN((LM_ERROR,
             ACE_TEXT("ERROR: Did not Compress/Decompress (test256) correctly.\n")),-1);
@@ -338,7 +339,7 @@ static int testArray_compressor (::Compression::Compressor_var const& compressor
                 Compression::Buffer out_buf(i);     // Set maximum out space (exactly -> Ignored by TAO)
                 compressor->decompress(out_data, out_buf);
                 if (out_buf.length() == i) {        // Make sure we got our length back
-                    if (ACE_OS::memcmp(comp_data, out_buf.get_buffer(), i) == 0) {
+                    if (std::memcmp(comp_data, out_buf.get_buffer(), i) == 0) {
                         continue; // It is what we expected.
                     }
                 }
@@ -391,7 +392,7 @@ static int test128_compressor (::Compression::Compressor_var const& compressor)
                     ));
 
     if (comp_out.length() != sizeof(comp_128_out)  // Size must equal
-        || ACE_OS::memcmp(comp_out.get_buffer(), comp_128_out, comp_out.length()))
+        || std::memcmp(comp_out.get_buffer(), comp_128_out, comp_out.length()))
     {
         ACE_ERROR_RETURN((LM_ERROR,
             ACE_TEXT("ERROR: Did not Compress/Decompress (test128) correctly.\n")),-1);
@@ -405,7 +406,7 @@ static int test128_compressor (::Compression::Compressor_var const& compressor)
     }
 
     // Make sure we got back the original OK.
-    if (ACE_OS::memcmp( in_data.get_buffer(), decomp_out.get_buffer(), in_data.length()))
+    if (std::memcmp( in_data.get_buffer(), decomp_out.get_buffer(), in_data.length()))
     {
         ACE_ERROR_RETURN((LM_ERROR,
             ACE_TEXT("ERROR: Did not Compress/Decompress (test128) correctly.\n")),-1);
@@ -454,7 +455,7 @@ static int test129A_compressor (::Compression::Compressor_var const& compressor)
                 ));
 
     if (comp_out.length() != sizeof(comp_129A_out)  // Size must equal
-        || ACE_OS::memcmp(comp_out.get_buffer(), comp_129A_out, comp_out.length()))
+        || std::memcmp(comp_out.get_buffer(), comp_129A_out, comp_out.length()))
     {
         ACE_ERROR_RETURN((LM_ERROR,
             ACE_TEXT("ERROR: Did not Compress/Decompress (test129A) correctly.\n")),-1);
@@ -468,7 +469,7 @@ static int test129A_compressor (::Compression::Compressor_var const& compressor)
     }
 
     // Make sure we got back the original OK.
-    if (ACE_OS::memcmp( in_data.get_buffer(), decomp_out.get_buffer(), in_data.length()))
+    if (std::memcmp( in_data.get_buffer(), decomp_out.get_buffer(), in_data.length()))
     {
         ACE_ERROR_RETURN((LM_ERROR,
             ACE_TEXT("ERROR: Did not Compress/Decompress (test129A) correctly.\n")),-1);
@@ -519,7 +520,7 @@ static int test129B_compressor (::Compression::Compressor_var const& compressor)
                 ));
 
     if (comp_out.length() != sizeof(comp_129B_out)  // Size must equal
-        || ACE_OS::memcmp(comp_out.get_buffer(), comp_129B_out, comp_out.length()))
+        || std::memcmp(comp_out.get_buffer(), comp_129B_out, comp_out.length()))
     {
         ACE_ERROR_RETURN((LM_ERROR,
             ACE_TEXT("ERROR: Did not Compress/Decompress (test129B) correctly.\n")),-1);
@@ -533,7 +534,7 @@ static int test129B_compressor (::Compression::Compressor_var const& compressor)
     }
 
     // Make sure we got back the original OK.
-    if (ACE_OS::memcmp( in_data.get_buffer(), decomp_out.get_buffer(), in_data.length()))
+    if (std::memcmp( in_data.get_buffer(), decomp_out.get_buffer(), in_data.length()))
     {
         ACE_ERROR_RETURN((LM_ERROR,
             ACE_TEXT("ERROR: Did not Compress/Decompress (test129B) correctly.\n")),-1);
