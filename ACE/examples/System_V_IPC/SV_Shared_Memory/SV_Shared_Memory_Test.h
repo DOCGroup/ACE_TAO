@@ -4,6 +4,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-inline constexpr int SHMSZ = 27;
-inline constexpr int SEM_KEY = 1234;
-inline constexpr int SHM_KEY = 5678;
+#define SHMSZ 27
+#define SEM_KEY 1234
+#define SHM_KEY 5678

@@ -22,30 +22,30 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// The maximum number of object groups to be managed by the
 /// ObjectGroupManager.  This number is also equal to the number of
 /// factory sets managed by the GenericFactory.
-inline constexpr size_t TAO_PG_MAX_OBJECT_GROUPS = 1024;
+size_t const TAO_PG_MAX_OBJECT_GROUPS = 1024;
 #endif  /* TAO_PG_MAX_NUMBER_OF_OBJECT_GROUPS */
 
 #ifndef TAO_PG_MAX_LOCATIONS      // @@ why create arbitrary limits?
 /// The maximum number of locations to be managed by the
 /// ObjectGroupManager.
-inline constexpr size_t TAO_PG_MAX_LOCATIONS = 1024;
+size_t const TAO_PG_MAX_LOCATIONS = 1024;
 #endif  /* TAO_PG_MAX_LOCATIONS */
 
 #ifndef TAO_PG_MEMBERSHIP_STYLE
 /// The default object group membership style.
-inline constexpr PortableGroup::MembershipStyleValue TAO_PG_MEMBERSHIP_STYLE =
+const PortableGroup::MembershipStyleValue TAO_PG_MEMBERSHIP_STYLE =
   PortableGroup::MEMB_INF_CTRL;
 #endif  /* TAO_PG_INITIAL_NUMBER_MEMBERS */
 
 #ifndef TAO_PG_INITIAL_NUMBER_MEMBERS
 /// The default initial number of object group members.
-inline constexpr PortableGroup::InitialNumberMembersValue TAO_PG_INITIAL_NUMBER_MEMBERS =
+const PortableGroup::InitialNumberMembersValue TAO_PG_INITIAL_NUMBER_MEMBERS =
   2;
 #endif  /* TAO_PG_INITIAL_NUMBER_MEMBERS */
 
 #ifndef TAO_PG_MINIMUM_NUMBER_MEMBERS
 /// The default minimum number of object group members.
-inline constexpr PortableGroup::MinimumNumberMembersValue TAO_PG_MINIMUM_NUMBER_MEMBERS =
+const PortableGroup::MinimumNumberMembersValue TAO_PG_MINIMUM_NUMBER_MEMBERS =
   TAO_PG_INITIAL_NUMBER_MEMBERS;
 #endif  /* TAO_PG_MINIMUM_NUMBER_MEMBERS */
 
