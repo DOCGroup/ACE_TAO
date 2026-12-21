@@ -1,13 +1,5 @@
 #include "INS_i.h"
 
-INS_i::INS_i ()
-{
-}
-
-INS_i::~INS_i ()
-{
-}
-
 // Set the ORB pointer.
 void
 INS_i::orb (CORBA::ORB_ptr o)

@@ -31,9 +31,7 @@ char const *designator (long dsgn)
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_Kokyu_Filter_Builder::~TAO_EC_Kokyu_Filter_Builder ()
-{
-}
+TAO_EC_Kokyu_Filter_Builder::~TAO_EC_Kokyu_Filter_Builder () = default;
 
 TAO_EC_Filter*
 TAO_EC_Kokyu_Filter_Builder::build (

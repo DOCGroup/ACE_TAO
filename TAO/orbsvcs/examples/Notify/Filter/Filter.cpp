@@ -288,10 +288,6 @@ Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient *filt
 {
 }
 
-Filter_StructuredPushConsumer::~Filter_StructuredPushConsumer ()
-{
-}
-
 void
 Filter_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
@@ -357,10 +353,6 @@ Filter_StructuredPushConsumer::disconnect_structured_push_consumer
 
 Filter_StructuredPushSupplier::Filter_StructuredPushSupplier  (const char* my_name)
     :my_name_ (my_name)
-{
-}
-
-Filter_StructuredPushSupplier::~Filter_StructuredPushSupplier ()
 {
 }
 

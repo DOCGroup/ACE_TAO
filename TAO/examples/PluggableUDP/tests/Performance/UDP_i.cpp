@@ -1,16 +1,6 @@
 #include "UDP_i.h"
 
 
-UDP_i::UDP_i ()
-  : messages_count_ (0)
-  , wrong_messages_count_ (0)
-{
-}
-
-UDP_i::~UDP_i ()
-{
-}
-
 // Set the ORB pointer.
 
 void

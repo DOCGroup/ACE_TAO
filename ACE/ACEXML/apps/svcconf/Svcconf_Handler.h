@@ -89,7 +89,7 @@ public:
   /*
    * Default destructor.
    */
-  ~ACEXML_Svcconf_Handler () override;
+  ~ACEXML_Svcconf_Handler () override = default;
   ACEXML_Svcconf_Handler (ACEXML_Svcconf_Handler const &) = delete;
   ACEXML_Svcconf_Handler (ACEXML_Svcconf_Handler &&) = delete;
   ACEXML_Svcconf_Handler &operator= (ACEXML_Svcconf_Handler const &) = delete;

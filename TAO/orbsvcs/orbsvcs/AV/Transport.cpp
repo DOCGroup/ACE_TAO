@@ -674,10 +674,7 @@ TAO_AV_Acceptor::TAO_AV_Acceptor () = default;
 
 TAO_AV_Acceptor::~TAO_AV_Acceptor () = default;
 
-TAO_AV_Transport_Factory::TAO_AV_Transport_Factory ()
- : ref_count (0)
-{
-}
+TAO_AV_Transport_Factory::TAO_AV_Transport_Factory () = default;
 
 TAO_AV_Transport_Factory::~TAO_AV_Transport_Factory () = default;
 

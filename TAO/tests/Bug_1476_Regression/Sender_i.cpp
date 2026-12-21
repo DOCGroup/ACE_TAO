@@ -7,10 +7,6 @@ Sender_i::Sender_i (CORBA::ORB_ptr orb)
 {
 }
 
-Sender_i::~Sender_i ()
-{
-}
-
 void
 Sender_i::active_objects (CORBA::ULong no_threads)
 {

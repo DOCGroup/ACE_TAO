@@ -61,9 +61,7 @@ Event_Handler::Event_Handler (ACE_Reactor &reactor)
     }
 }
 
-Event_Handler::~Event_Handler ()
-{
-}
+Event_Handler::~Event_Handler () = default;
 
 int
 Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)

@@ -6,9 +6,7 @@
 #include "tao/CodecFactory/CodecFactory.h"
 #include "tao/ORB_Constants.h"
 
-MUF_Sched_Param_Policy::MUF_Sched_Param_Policy ()
-{
-}
+MUF_Sched_Param_Policy::MUF_Sched_Param_Policy () = default;
 
 MUF_Sched_Param_Policy::MUF_Sched_Param_Policy (
     MUF_Sched_Param_Policy const &rhs

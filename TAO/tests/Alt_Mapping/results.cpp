@@ -8,10 +8,6 @@
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
 
-Results::Results ()
-{
-}
-
 Results::~Results ()
 {
   delete [] this->elapsed_time_;

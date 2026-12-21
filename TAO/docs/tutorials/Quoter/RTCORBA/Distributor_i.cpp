@@ -243,14 +243,10 @@ StockDistributor_i::operator () (std::vector <std::string> &stocks)
 }
 
 // Implementation skeleton constructor
-StockQuoter_i::StockQuoter_i ()
-{
-}
+StockQuoter_i::StockQuoter_i () = default;
 
 // Implementation skeleton destructor
-StockQuoter_i::~StockQuoter_i ()
-{
-}
+StockQuoter_i::~StockQuoter_i () = default;
 
 ::Stock::StockInfo *
 StockQuoter_i::get_stock_info (char const * stock_name)

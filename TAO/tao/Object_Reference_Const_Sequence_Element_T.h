@@ -41,9 +41,7 @@ public:
     , release_(rhs.release_)
   {
   }
-  ~object_reference_const_sequence_element()
-  {
-  }
+  ~object_reference_const_sequence_element() = default;
 
   inline operator object_reference_type * () const
   {

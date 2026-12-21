@@ -1,10 +1,6 @@
 #include "Stock_Factory_i.h"
 #include <cstring>
 
-Quoter_Stock_Factory_i::Quoter_Stock_Factory_i ()
-{
-}
-
 Quoter::Stock_ptr
 Quoter_Stock_Factory_i::get_stock (char const *symbol)
 {

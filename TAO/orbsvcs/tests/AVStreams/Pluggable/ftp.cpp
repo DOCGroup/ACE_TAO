@@ -10,13 +10,9 @@ ACE_High_Res_Timer last_frame_sent_time;
 ACE_Time_Value inter_frame_time;
 // The time that should lapse between two consecutive frames sent.
 
-FTP_Client_Callback::FTP_Client_Callback ()
-{
-}
+FTP_Client_Callback::FTP_Client_Callback () = default;
 
-FTP_Client_StreamEndPoint::FTP_Client_StreamEndPoint ()
-{
-}
+FTP_Client_StreamEndPoint::FTP_Client_StreamEndPoint () = default;
 
 int
 FTP_Client_StreamEndPoint::get_callback (char const *,

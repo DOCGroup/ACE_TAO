@@ -37,9 +37,7 @@ TimeTicks::TimeTicks (TimeTicks const &t)
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }
 
-TimeTicks::~TimeTicks()
-{
-}
+TimeTicks::~TimeTicks() = default;
 
 // syntax type
 SmiUINT32 TimeTicks::get_syntax()

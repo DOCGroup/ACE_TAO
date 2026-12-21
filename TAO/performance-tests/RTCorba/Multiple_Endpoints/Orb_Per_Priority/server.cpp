@@ -12,7 +12,7 @@
 class Server : public ACE_Task_Base
 {
 public:
-  Server ();
+  Server () = default;
 
   /// Sets the server and thread attributes.
   void set (Test_i *server, int priority, int argc, ACE_TCHAR *argv[]);
@@ -165,10 +165,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager::instance ()->wait ();
 
   return 0;
-}
-
-Server::Server ()
-{
 }
 
 void

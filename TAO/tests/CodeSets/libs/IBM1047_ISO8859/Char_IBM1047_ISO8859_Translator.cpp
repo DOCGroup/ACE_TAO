@@ -12,9 +12,7 @@
 #include <cstring>
 #include "ace/OS_NS_string.h"
 
-IBM1047_ISO8859::IBM1047_ISO8859 ()
-{
-}
+IBM1047_ISO8859::IBM1047_ISO8859 () = default;
 
 IBM1047_ISO8859::~IBM1047_ISO8859 () = default;
 

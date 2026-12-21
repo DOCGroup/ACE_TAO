@@ -13,10 +13,6 @@ Identity_i::Identity_i (char const *name,
 {
 }
 
-Identity_i::~Identity_i ()
-{
-}
-
 void
 Identity_i::get_name (CORBA::String_out name)
 {
