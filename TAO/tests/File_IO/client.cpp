@@ -13,16 +13,24 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_unistd.h"
 
-static const ACE_TCHAR *iorfile = ACE_TEXT("ior");
-static const ACE_TCHAR *filename = ACE_TEXT("big.txt");
+struct Client_Options
+{
+  ACE_TCHAR const *ior_file {ACE_TEXT ("ior")};
+  ACE_TCHAR const *file_name {ACE_TEXT ("big.txt")};
+  int thread_count {4};
+  int iterations {100};
+};
 
-static int NUM_THREADS = 4;
-static int iterations = 100;
+struct Client_Context
+{
+  ACE_CString const &ior;
+  Client_Options const &options;
+};
 
 static CORBA::ORB_var orb;
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("t:dk:f:i:"));
   int c;
@@ -34,16 +42,16 @@ parse_args (int argc, ACE_TCHAR **argv)
         TAO_debug_level++;
         break;
       case 'k':
-        iorfile = get_opts.opt_arg ();
+        options.ior_file = get_opts.opt_arg ();
         break;
       case 'f':
-        filename = get_opts.opt_arg ();
+        options.file_name = get_opts.opt_arg ();
         break;
       case 't':
-        NUM_THREADS = ACE_OS::atoi (get_opts.opt_arg ());
+        options.thread_count = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -59,7 +67,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                           -1);
       }
 
-  if (iorfile == 0)
+  if (options.ior_file == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Please specify the IOR for the servant"), -1);
 
@@ -94,10 +102,11 @@ validate_connection (CORBA::Object_ptr object)
 static ACE_THR_FUNC_RETURN
 MTTEST (void *args)
 {
-  ACE_CString &ior = *(ACE_CString*)args;
+  Client_Context const &context = *static_cast<Client_Context const *> (args);
+  Client_Options const &options = context.options;
   try
     {
-      CORBA::Object_var const object = orb->string_to_object (ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (context.ior.c_str ());
 
       validate_connection (object.in ());
 
@@ -105,9 +114,10 @@ MTTEST (void *args)
       File::System_var const file_system = File::System::_narrow (object.in ());
 
       // Create the file filename i.e "test"
-      File::Descriptor_var const fd = file_system->open (ACE_TEXT_ALWAYS_CHAR(filename), O_RDONLY);
+      File::Descriptor_var const fd = file_system->open (ACE_TEXT_ALWAYS_CHAR(options.file_name),
+                                                   O_RDONLY);
 
-      for( int i {}; i < iterations; ++i)
+      for( int i {}; i < options.iterations; ++i)
         {
           //seek to the beginning of the file
 #if 0
@@ -136,25 +146,25 @@ MTTEST (void *args)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       // Initialize the ORB
       orb = CORBA::ORB_init (argc, argv);
 
       // Parse the command-line arguments to get the IOR
-      parse_args (argc, argv);
-
-      // parse args should catch this, but just in case...
-      if (iorfile == 0)
-        return 0;
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return -1;
+        }
 
       // Read the file, and get the IOR
-      ACE_HANDLE const input_file = ACE_OS::open (iorfile, 0);
+      ACE_HANDLE const input_file = ACE_OS::open (options.ior_file, 0);
       if (input_file == ACE_INVALID_HANDLE)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open input file for reading IOR: %s\n",
-                           iorfile),
+                           options.ior_file),
                           -1);
       }
       ACE_Read_Buffer ior_buffer (input_file);
@@ -170,16 +180,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ior_buffer.alloc ()->free (data);
       ACE_OS::close (input_file);
 
-      if (ACE_Thread_Manager::instance ()->spawn_n (NUM_THREADS,
-                                                    ACE_THR_FUNC (MTTEST),
-                                                    &ior,
-                                                    THR_NEW_LWP | THR_DETACHED) == -1)
+      Client_Context context {ior, options};
+      ACE_Thread_Manager *const thread_manager = ACE_Thread_Manager::instance ();
+      if (thread_manager->spawn_n (options.thread_count, MTTEST, &context, THR_NEW_LWP | THR_DETACHED) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n%a"),
+                      ACE_TEXT ("%p\n"),
                       ACE_TEXT ("thread create failed")));
+          thread_manager->wait ();
+          return -1;
         }
-      ACE_Thread_Manager::instance()->wait();
+      thread_manager->wait ();
     }
   catch (CORBA::Exception const &ex)
     {

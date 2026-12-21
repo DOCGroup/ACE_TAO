@@ -2,11 +2,14 @@
 #include "ace/Get_Opt.h"
 #include "tao/RTCORBA/RTCORBA.h"
 
-ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
-ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior1 {ACE_TEXT ("file://test1.ior")};
+  ACE_TCHAR const *ior2 {ACE_TEXT ("file://test2.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("p:o:"));
   int c;
@@ -15,11 +18,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'p':
-        ior1 = get_opts.opt_arg ();
+        options.ior1 = get_opts.opt_arg ();
         break;
 
       case 'o':
-        ior2 = get_opts.opt_arg ();
+        options.ior2 = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -74,6 +77,7 @@ check_policy (Test_ptr server)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       // Initialize the ORB, resolve references and parse arguments.
@@ -82,14 +86,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
 
       // Test object 1.
       CORBA::Object_var object =
-        orb->string_to_object (ior1);
+        orb->string_to_object (options.ior1);
 
       Test_var const server1 = Test::_narrow (object.in ());
       if (check_for_nil (server1.in (), "server1") == -1)
@@ -98,7 +102,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Test object 2.
-      object = orb->string_to_object (ior2);
+      object = orb->string_to_object (options.ior2);
 
       Test_var const server2 = Test::_narrow (object.in ());
       if (check_for_nil (server2.in (), "server2") == -1)

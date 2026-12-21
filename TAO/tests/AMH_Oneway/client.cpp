@@ -2,11 +2,14 @@
 #include "TestC.h"
 #include "ace/OS_NS_unistd.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int num_calls = 10;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int num_calls {10};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("n:"));
   int c;
@@ -15,7 +18,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'n':
-        num_calls = ACE_OS::atoi (get_opts.opt_arg ());
+        options.num_calls = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       default:
         break;
@@ -26,16 +29,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       Test::Roundtrip_var const roundtrip = Test::Roundtrip::_narrow (object.in ());
 
@@ -43,7 +47,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Nil Test::Roundtrip reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
@@ -51,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // do something stupid like sending an exception to us, then it
       // won't be able to handle more than 1 request from us.
       Test::Timestamp const time = 10;
-      for (int i {}; i < num_calls; i++)
+      for (int i {}; i < options.num_calls; i++)
         {
           roundtrip->test_method (time);
 
@@ -68,7 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // handles the requests (a good thing).
       // I'm still trying to decide whether this should be a bugzilla entry.
       // wilsond@ociweb.com
-      ACE_OS::sleep (num_calls / 2);
+      ACE_OS::sleep (options.num_calls / 2);
     }
   catch (CORBA::Exception const &ex)
     {

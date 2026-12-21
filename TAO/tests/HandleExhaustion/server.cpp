@@ -7,7 +7,10 @@
 #include "ace/OS_NS_sys_resource.h"
 #include "ace/streams.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("server.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("server.ior")};
+};
 
 class Test_i : public virtual POA_Test
 {
@@ -103,7 +106,7 @@ private:
 };
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
@@ -112,7 +115,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -131,6 +134,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
 #if defined (ACE_WIN32)
   ACE_UNUSED_ARG (argc);
   ACE_UNUSED_ARG (argv);
@@ -184,7 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -204,11 +208,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ior = orb->object_to_string (test.in ());
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file %s for writing IOR: %C\n",
-                           ior_output_file,
+                           options.ior_output_file,
                            ior.in ()),
                            1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());

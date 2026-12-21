@@ -3,15 +3,16 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTCORBA/Priority_Mapping_Manager.h"
 
-ACE_TCHAR const *orb1_args =
-  ACE_TEXT ("AAA -ORBGestalt LOCAL -ORBSvcConf MY_TEST_ORB_1.conf");
-ACE_TCHAR const *orb2_args =
-  ACE_TEXT ("BBB -ORBGestalt LOCAL -ORBSvcConf MY_TEST_ORB_2.conf");
-ACE_TCHAR const *mapping_file1 = ACE_TEXT ("TAO_PRIORITY_MAPPING1.dat");
-ACE_TCHAR const *mapping_file2 = ACE_TEXT ("TAO_PRIORITY_MAPPING2.dat");
+struct Server_Options
+{
+  ACE_TCHAR const *orb1_args {ACE_TEXT ("AAA -ORBGestalt LOCAL -ORBSvcConf MY_TEST_ORB_1.conf")};
+  ACE_TCHAR const *orb2_args {ACE_TEXT ("BBB -ORBGestalt LOCAL -ORBSvcConf MY_TEST_ORB_2.conf")};
+  ACE_TCHAR const *mapping_file1 {ACE_TEXT ("TAO_PRIORITY_MAPPING1.dat")};
+  ACE_TCHAR const *mapping_file2 {ACE_TEXT ("TAO_PRIORITY_MAPPING2.dat")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("a:b:y:z:"));
   int c {};
@@ -20,16 +21,16 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'a':
-        orb1_args = get_opts.opt_arg ();
+        options.orb1_args = get_opts.opt_arg ();
         break;
       case 'b':
-        orb2_args = get_opts.opt_arg ();
+        options.orb2_args = get_opts.opt_arg ();
         break;
       case 'y':
-        mapping_file1 = get_opts.opt_arg ();
+        options.mapping_file1 = get_opts.opt_arg ();
         break;
       case 'z':
-        mapping_file2 = get_opts.opt_arg ();
+        options.mapping_file2 = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -50,27 +51,28 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Cannot process args\n"),
                             1);
         }
 
-      ACE_ARGV orb1_argv (orb1_args);
+      ACE_ARGV orb1_argv (options.orb1_args);
       int orb1_argc = orb1_argv.argc ();
 
-      ACE_ARGV orb2_argv (orb2_args);
+      ACE_ARGV orb2_argv (options.orb2_args);
       int orb2_argc = orb2_argv.argc ();
 
       ACE_DEBUG ((LM_DEBUG,
                   "Initialize ORB instances...\n"));
 
-      CORBA::ORB_var const orb1 = CORBA::ORB_init (orb1_argc, orb1_argv.argv (), mapping_file1);
+      CORBA::ORB_var const orb1 = CORBA::ORB_init (orb1_argc, orb1_argv.argv (), options.mapping_file1);
 
-      CORBA::ORB_var const orb2 = CORBA::ORB_init (orb2_argc, orb2_argv.argv (), mapping_file2);
+      CORBA::ORB_var const orb2 = CORBA::ORB_init (orb2_argc, orb2_argv.argv (), options.mapping_file2);
 
       ACE_DEBUG ((LM_DEBUG,
                   "After ORB_init...\n"));
@@ -91,9 +93,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Write the mapping to a file
       FILE *output_file = nullptr;
-      if (mapping_file1 != nullptr)
+      if (options.mapping_file1 != nullptr)
         {
-          output_file = ACE_OS::fopen (mapping_file1, "w");
+          output_file = ACE_OS::fopen (options.mapping_file1, "w");
 
           if (output_file == nullptr)
             {
@@ -109,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "Sending mapped priorities to %s...\n",
-                  mapping_file1));
+                  options.mapping_file1));
 
       while (rtCorbaPriority1 < RTCORBA::maxPriority)
         {
@@ -148,9 +150,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Write the mapping to a file
       output_file = nullptr;
-      if (mapping_file2 != nullptr)
+      if (options.mapping_file2 != nullptr)
         {
-          output_file = ACE_OS::fopen (mapping_file2, "w");
+          output_file = ACE_OS::fopen (options.mapping_file2, "w");
 
           if (output_file == nullptr)
             {
@@ -166,7 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "Sending mapped priorities to %s...\n",
-                  mapping_file2));
+                  options.mapping_file2));
 
       while (rtCorbaPriority2 < RTCORBA::maxPriority)
         {

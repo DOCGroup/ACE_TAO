@@ -6,31 +6,29 @@
 #include "tao/Messaging/Messaging.h"
 #include "tao/AnyTypeCode/Any.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int do_shutdown = 0;
+struct Client_Options
+{
+  ACE_TCHAR const *primary_ior {ACE_TEXT ("file://test.ior")};
+  ACE_TCHAR const *secondary_ior {ACE_TEXT ("file://amba.ior")};
+};
 
-const ACE_TCHAR *name = ACE_TEXT("file://amba.ior");
 TimeBase::TimeT timeout_period = 1000000;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:m:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:m:"));
   int c;
 
   while ((c = get_opts ()) != -1)
     switch (c)
       {
-      case 'x':
-        do_shutdown = 1;
-        break;
-
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.primary_ior = get_opts.opt_arg ();
         break;
 
       case 'm':
-        name = get_opts.opt_arg ();
+        options.secondary_ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -38,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "-k <ior> "
-                           "-i <niterations> "
+                           "-m <secondary ior> "
                            "\n",
                            argv [0]),
                           -1);
@@ -53,20 +51,21 @@ run_test (Simple_Server_ptr server);
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
       // Primary server
-      CORBA::Object_var const object_primary = orb->string_to_object (ior);
+      CORBA::Object_var const object_primary = orb->string_to_object (options.primary_ior);
 
       //Secondary server
-      CORBA::Object_var const object_secondary = orb->string_to_object (name);
+      CORBA::Object_var const object_secondary = orb->string_to_object (options.secondary_ior);
 
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_var IORM =
@@ -113,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.primary_ior),
                             1);
         }
 

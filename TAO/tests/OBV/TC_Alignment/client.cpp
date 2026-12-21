@@ -1,15 +1,18 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 
-static ACE_TCHAR const *ior_input_file = ACE_TEXT("file://test.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *ior_input_file {ACE_TEXT ("file://test.ior")};
+  int debug {};
+  int do_shutdown {};
+};
 
 static obvmod::tcOffset1 *vt1 = 0;
 static obvmod::tcOffset003 *vt3 = 0;
 static obvmod::tcOffset00005 *vt5 = 0;
 static obvmod::tcOffset0000007 *vt7 = 0;
 
-int debug {};
-int do_shutdown {};
 
 int
 register_factories (CORBA::ORB_ptr orb)
@@ -60,7 +63,7 @@ register_factories (CORBA::ORB_ptr orb)
 
 int
 run_test (test_ptr objref,
-          CORBA::Long offset)
+          CORBA::Long offset, Client_Options const &options)
 {
   CORBA::Any_var result = objref->get_value (offset);
 
@@ -91,7 +94,7 @@ run_test (test_ptr objref,
 
   if (status == 0)
     {
-      if (debug)
+      if (options.debug)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Any extraction failed for repo id length offset"
@@ -106,7 +109,7 @@ run_test (test_ptr objref,
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("dk:x"));
   int c;
@@ -115,15 +118,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'd':
-        debug = 1;
+        options.debug = 1;
         break;
 
       case 'k':
-        ior_input_file = get_opts.optarg;
+        options.ior_input_file = get_opts.optarg;
         break;
 
       case 'x':
-        do_shutdown = 1;
+        options.do_shutdown = 1;
         break;
 
       case '?':
@@ -144,22 +147,23 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
         {
           return 1;
         }
 
-      CORBA::Object_var const obj = orb->string_to_object (ior_input_file);
+      CORBA::Object_var const obj = orb->string_to_object (options.ior_input_file);
 
       int status = register_factories (orb.in ());
 
       if (status != 0)
         {
-          if (debug)
+          if (options.debug)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "OBV factory registration failed\n"));
@@ -172,11 +176,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       for (CORBA::Long i = 1; i < 8; i += 2)
         {
-          status = run_test (objref.in (), i);
+          status = run_test (objref.in (), i, options);
 
           if (status == 0)
             {
-              if (debug)
+              if (options.debug)
                 {
                   ACE_DEBUG ((LM_DEBUG,
                               "Incorrect member value - expected %d\n",
@@ -187,7 +191,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      if (do_shutdown)
+      if (options.do_shutdown)
         {
           objref->shutdown ();
         }

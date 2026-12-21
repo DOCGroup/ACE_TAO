@@ -1,11 +1,14 @@
 #include "TestC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int do_shutdown {};
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int do_shutdown {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:x"));
   int c;
@@ -14,11 +17,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'x':
-        do_shutdown = 1;
+        options.do_shutdown = 1;
         break;
 
       case '?':
@@ -38,16 +41,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const tmp = orb->string_to_object(ior);
+      CORBA::Object_var const tmp = orb->string_to_object(options.ior);
 
       Test::Ping_Service_var const ping_service = Test::Ping_Service::_narrow (tmp.in ());
 
@@ -55,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil process reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
@@ -64,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ping_service->ping ();
         }
 
-      if (do_shutdown)
+      if (options.do_shutdown)
         {
           ping_service->shutdown ();
         }

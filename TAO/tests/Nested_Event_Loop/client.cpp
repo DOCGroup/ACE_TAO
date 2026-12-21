@@ -5,20 +5,23 @@
 #include "tao/Strategies/advanced_resource.h"
 
 // Name of file contains ior.
-static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://ior")};
+  CORBA::ULong event_loop_depth {6};
+  CORBA::ULong event_loop_iterations {6};
+  int shutdown_server {};
+};
 
 // Default event_loop_depth.
-static CORBA::ULong event_loop_depth = 6;
 
 // Default event_loop_iterations.
-static CORBA::ULong event_loop_iterations = 6;
 
 // Flag indicates whether to shutdown remote server or not upon client
 // shutdown.
-static int shutdown_server {};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:d:i:x"));
   int c;
@@ -27,19 +30,19 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'k':
-        IOR = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        event_loop_iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.event_loop_iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'd':
-        event_loop_depth = ACE_OS::atoi (get_opts.opt_arg ());
+        options.event_loop_depth = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case 'x':
-        shutdown_server = 1;
+        options.shutdown_server = 1;
         break;
 
       case '?':
@@ -55,7 +58,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                           -1);
       }
 
-  if (IOR == 0)
+  if (options.ior == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR for the servant\n"), -1);
@@ -68,6 +71,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       // Initialize the ORB.
@@ -75,7 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
-      int const parse_args_result = parse_args (argc, argv);
+      int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
       {
         return parse_args_result;
@@ -93,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Get an object reference from the argument string.
-      object = orb->string_to_object (IOR);
+      object = orb->string_to_object (options.ior);
 
       // Try to narrow the object reference to a <server> reference.
       server_var server_object = server::_narrow (object.in ());
@@ -104,11 +108,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var client_transfer (servant);
 
-      servant->loop (event_loop_depth,
-                     event_loop_iterations);
+      servant->loop (options.event_loop_depth,
+                     options.event_loop_iterations);
 
       // Shutdown server.
-      if (shutdown_server)
+      if (options.shutdown_server)
         {
           server_object->shutdown ();
         }

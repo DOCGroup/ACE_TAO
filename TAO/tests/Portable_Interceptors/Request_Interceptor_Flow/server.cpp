@@ -5,10 +5,13 @@
 #include "ace/OS_NS_stdio.h"
 #include <memory>
 
-const ACE_TCHAR *ior_file {};
+struct Options
+{
+  ACE_TCHAR const *ior_file {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   if (argc != 3)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -23,7 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       {
       case 'o':
 
-        ior_file = get_opts.opt_arg ();
+        options.ior_file = get_opts.opt_arg ();
         break;
 
       default:
@@ -40,6 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       Server_ORBInitializer *temp_initializer {};
@@ -65,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (::parse_args (argc, argv) != 0)
+      if (::parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -87,12 +91,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Write IOR to a file.
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file <%s> for writing "
                            "IOR: %C",
-                           ior_file,
+                           options.ior_file,
                            ior.in ()),
                           1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());

@@ -7,12 +7,15 @@
  #include "../check_supported_priorities.cpp"
 #include <memory>
 
-ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
-int iterations = 6;
-int shutdown_server {};
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://ior_1")};
+  int iterations {6};
+  int shutdown_server {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:i:"));
   int c;
@@ -21,15 +24,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'x':
-        shutdown_server = 1;
+        options.shutdown_server = 1;
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        iterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -52,7 +55,7 @@ class Task : public ACE_Task_Base
 {
 public:
   Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+        CORBA::ORB_ptr orb, Client_Options const &options);
   Task (Task const &) = delete;
   Task (Task &&) = delete;
   Task &operator= (Task const &) = delete;
@@ -61,12 +64,15 @@ public:
   int svc () override;
 
   CORBA::ORB_var orb_;
+private:
+  Client_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb, Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)),
+    options_ (options)
 {
 }
 
@@ -76,7 +82,7 @@ Task::svc ()
   try
     {
       CORBA::Object_var object =
-        this->orb_->string_to_object (ior);
+        this->orb_->string_to_object (this->options_.ior);
 
       test_var const test = test::_narrow (object.in ());
 
@@ -90,7 +96,7 @@ Task::svc ()
 
       pid_t const pid = ACE_OS::getpid ();
 
-      for (int i = 0; i != iterations; ++i)
+      for (int i = 0; i != this->options_.iterations; ++i)
         {
           CORBA::Long const r = test->method (pid, i);
 
@@ -99,7 +105,7 @@ Task::svc ()
           ACE_UNUSED_ARG (r);
         }
 
-      if (shutdown_server)
+      if (this->options_.shutdown_server)
         {
           test->shutdown ();
         }
@@ -116,12 +122,13 @@ Task::svc ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int result =
-        parse_args (argc, argv);
+        parse_args (argc, argv, options);
       if (result != 0)
         return result;
 
@@ -130,7 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Create task.
       Task task (thread_manager,
-                 orb.in ());
+                 orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
