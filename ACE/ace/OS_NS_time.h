@@ -75,7 +75,7 @@ inline long ace_timezone ()
  * be usable later as there is no way to save the macro definition
  * using the pre-processor.
  */
-#if !defined (ACE_LACKS_ASCTIME_R)
+#if !defined (ACE_LACKS_ASCTIME) && !defined (ACE_LACKS_ASCTIME_R) && defined (ACE_HAS_2_PARAM_ASCTIME_R)
 inline char *ace_asctime_r_helper (const struct tm *t, char *buf)
 {
 #  if defined (asctime_r)
@@ -85,7 +85,7 @@ inline char *ace_asctime_r_helper (const struct tm *t, char *buf)
   return ::asctime_r (t, buf);
 #  endif /* asctime_r */
 }
-#endif /* !ACE_LACKS_ASCTIME_R */
+#endif /* !ACE_LACKS_ASCTIME && !ACE_LACKS_ASCTIME_R && ACE_HAS_2_PARAM_ASCTIME_R */
 
 #if !defined (ACE_LACKS_GMTIME_R)
 inline struct tm *ace_gmtime_r_helper (const time_t *clock, struct tm *res)
@@ -162,7 +162,7 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   char *asctime (const struct tm *tm);
 
-  ACE_NAMESPACE_INLINE_FUNCTION
+  extern ACE_Export
   char *asctime_r (const struct tm *tm,
                    char *buf, int buflen);
 

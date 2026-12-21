@@ -705,6 +705,48 @@ version_test ()
 }
 
 static int
+asctime_test ()
+{
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing asctime and asctime_r\n")));
+
+  struct tm value {};
+  value.tm_year = 124;
+  value.tm_mon = 0;
+  value.tm_mday = 1;
+  value.tm_wday = 1;
+  char const * const text = ACE_OS::asctime (&value);
+  char actual[27] {};
+  actual[26] = 'Z';
+#if defined (ACE_LACKS_ASCTIME)
+  if (text != nullptr || errno != ENOTSUP)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime did not report unsupported operation\n")), -1);
+    }
+  if (ACE_OS::asctime_r (&value, actual, 26) != nullptr || errno != ENOTSUP || actual[26] != 'Z')
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r did not report unsupported operation\n")), -1);
+    }
+#else
+  if (text == nullptr || std::strlen (text) != 25)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime returned an invalid time string\n")), -1);
+    }
+
+  char expected[26] {};
+  ACE_OS::strsncpy (expected, text, 26);
+  if (ACE_OS::asctime_r (&value, actual, 26) == nullptr || std::strcmp (expected, actual) != 0 || actual[26] != 'Z')
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r returned an invalid time string\n")), -1);
+    }
+  if (ACE_OS::asctime_r (&value, actual, 10) != nullptr || errno != ERANGE || std::strcmp (expected, actual) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r did not reject a short buffer\n")), -1);
+    }
+#endif
+  return 0;
+}
+
+static int
 ctime_test ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ctime\n")));
@@ -806,7 +848,8 @@ ctime_r_test ()
 
 #if !defined (ACE_HAS_TR24731_2005_CRT) && \
     (defined (ACE_LACKS_CTIME_R) || \
-     (!defined (ACE_HAS_REENTRANT_FUNCTIONS) && !defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)))
+     (!defined (ACE_HAS_REENTRANT_FUNCTIONS) && !defined (ACE_HAS_2_PARAM_CTIME_R) && \
+      !defined (ACE_HAS_SIZET_PTR_CTIME_R)))
   // Some time_t values cannot be represented by ctime(). Verify that the
   // fallback reports that error and leaves the caller's buffer untouched.
   time_t const invalid_time = (std::numeric_limits<time_t>::max) ();
@@ -1707,6 +1750,11 @@ run_main (int, ACE_TCHAR *[])
 #endif
 
   if ((result = getpwnam_r_test ()) != 0)
+  {
+    status = result;
+  }
+
+  if ((result = asctime_test ()) != 0)
   {
     status = result;
   }
