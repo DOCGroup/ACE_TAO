@@ -47,15 +47,15 @@
 
 #define ACE_LOG_FILE_EXT_NAME ACE_TEXT (".log")
 
-size_t const ACE_MAX_CLIENTS = 30;
-size_t const ACE_NS_MAX_ENTRIES = 1000;
-size_t const ACE_DEFAULT_USECS = 1000;
-size_t const ACE_MAX_TIMERS = 4;
-size_t const ACE_MAX_DELAY = 10;
-size_t const ACE_MAX_INTERVAL = 0;
-size_t const ACE_MAX_ITERATIONS = 10;
-size_t const ACE_MAX_PROCESSES = 10;
-size_t const ACE_MAX_THREADS = 4;
+inline constexpr size_t ACE_MAX_CLIENTS = 30;
+inline constexpr size_t ACE_NS_MAX_ENTRIES = 1000;
+inline constexpr size_t ACE_DEFAULT_USECS = 1000;
+inline constexpr size_t ACE_MAX_TIMERS = 4;
+inline constexpr size_t ACE_MAX_DELAY = 10;
+inline constexpr size_t ACE_MAX_INTERVAL = 0;
+inline constexpr size_t ACE_MAX_ITERATIONS = 10;
+inline constexpr size_t ACE_MAX_PROCESSES = 10;
+inline constexpr size_t ACE_MAX_THREADS = 4;
 
 #ifndef ACE_START_TEST
 #define ACE_START_TEST(NAME) \

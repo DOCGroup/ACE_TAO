@@ -18,6 +18,11 @@ void
 TAO_Notify_ThreadPool_Supplier::init (CosNotifyChannelAdmin::SupplierAdmin_var& admin, int expected_consumer_count ,int max_events,
                        int proxy_consumer_thread_count)
 {
+  if (expected_consumer_count < 0 || static_cast<size_t> (expected_consumer_count) > test_max_consumers)
+    {
+      throw CORBA::BAD_PARAM ();
+    }
+
   // First initialize the class members.
   this->admin_ = admin;
   this->expected_consumer_count_ = expected_consumer_count;
@@ -137,7 +142,7 @@ TAO_Notify_ThreadPool_Supplier::subscription_change (CosNotification::EventTypeS
 
   // Count connected consumers and signal the supplier thread when all are ready.
   // Only 1 consumer connects at a time.
-  if (added.length () > 0)
+  if (added.length () > 0 && this->consumer_count_ < this->expected_consumer_count_)
     {
       // Set the domain and type nams in the event's fixed header.
       this->event_[consumer_count_].header.fixed_header.event_type.domain_name = CORBA::string_dup(added[0].domain_name);
