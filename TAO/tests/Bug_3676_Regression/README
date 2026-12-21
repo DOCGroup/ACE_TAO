@@ -1,5 +1,3 @@
-
-
 Codeset information is sent only in the first request in the service_context
 field of GIOP request message. However, CORBA::Object::_validate_connection()
 uses LocateRequest message and this kind of message doesn't have

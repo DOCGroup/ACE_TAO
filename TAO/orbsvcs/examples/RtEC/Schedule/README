@@ -1,7 +1,5 @@
-
-
   Shows how to use the scheduling service in conjunction with
-the real-time event channel.  The test has a single consumer that
+the real-time event channel. The test has a single consumer that
 subscribes for two event types, using different RT_Infos for each. A
 supplier pushes those events also using different RT_Infos.
   The event-channel cooperates with the scheduling service to
@@ -16,7 +14,6 @@ $ ./Service
 	or it can generate the schedule again:
 
 $ ./Service -c
-
 
 	NOTE: the current version uses the old event channel because
 we haven't coimpleted the integration between the new EC and the

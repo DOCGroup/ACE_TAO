@@ -1,9 +1,7 @@
-
-
 This program illustrates how to implement a simple client and server
-using CORBA, IIOP, and synchronous method invocations (SMI).  Client
+using CORBA, IIOP, and synchronous method invocations (SMI). Client
 applications can use this service to download and display files from a
-CORBA server on the network.  The core functionality of this program
+CORBA server on the network. The core functionality of this program
 is as follows:
 
         * Client applications will use an iterator to download and display
@@ -55,7 +53,6 @@ The example can be run as follows:
 
 This particular example can only service one file at a time.
 
-
 Server output should look like the following:
 
 $ ./server -ORBInitRef NameService=file:///tmp/ns.ior
@@ -67,7 +64,6 @@ Sending chunk 2 at offset <8192> of size <8192>
 Sending chunk 3 at offset <16384> of size <8192>
 Sending chunk 4 at offset <24576> of size <8192>
 Sending chunk 5 at offset <32768> of size <4573>
-
 
 Client output should look similar to:
 

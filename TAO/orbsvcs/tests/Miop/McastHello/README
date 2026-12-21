@@ -1,12 +1,10 @@
 /**
 
-
-
 @page McastHello Test README File
 
 This test verifies basic functionality of the MIOP support in TAO.
 It creates two servers that listen on the same group id for requests.
-A client then sends a few requests using MIOP.  If both servers
+A client then sends a few requests using MIOP. If both servers
 receive the multicast requests as expected, the test is successful.
 The most likely failure of the test is if the servers don't receive
 the requests and subsequently time out.

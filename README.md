@@ -10,7 +10,7 @@
 
 # ACE/TAO #
 
-See [Douglas C. Schmidt website](https://www.cs.wm.edu/~dcschmidt/)  for more information about ACE/TAO. The quality of ACE/TAO is monitored through our distributed [scoreboard](https://www.dre.vanderbilt.edu/scoreboard/)
+See [Douglas C. Schmidt website](https://www.cs.wm.edu/~dcschmidt/) for more information about ACE/TAO. The quality of ACE/TAO is monitored through our distributed [scoreboard](https://www.dre.vanderbilt.edu/scoreboard/)
 
 [ACE](https://www.cs.wm.edu/~dcschmidt/ACE.html) is a C++ framework for implementing distributed and
 networked applications, [TAO](https://www.cs.wm.edu/~dcschmidt/TAO.html) is a C++

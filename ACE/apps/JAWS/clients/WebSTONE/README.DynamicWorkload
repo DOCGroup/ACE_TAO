@@ -22,7 +22,7 @@ Example configuration (Netscape server, executable is "nsapi-send"):
 		type=magnus-internal/dyn-send        exts=dyn-send
 	restart the Web server
 
-	Example code for CGI and NS-API is included as src/cgi-send.c 
+	Example code for CGI and NS-API is included as src/cgi-send.c
 and src/nsapi-send.c - if you implement other APIs, please forward a copy
 of your code to the WebStone mailing list or to the WebStone authors.
 

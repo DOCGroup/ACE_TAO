@@ -2,7 +2,7 @@
 
 @page Oneway_Buffering Test README File
 
-A regression test for oneway buffering.  The test verifies
+A regression test for oneway buffering. The test verifies
 that the TAO::BufferingConstraint policies are respected by the
 ORB. Three separate tests are possible:
 
@@ -20,7 +20,7 @@ To run the test use run_test.pl script:
 $ ./run_test.pl
 
 The nightly regression builds impose severe constraints on the
-maximum time allowed for a single test.  Three separate scripts are
+maximum time allowed for a single test. Three separate scripts are
 used to stay within those bounds:
 
 $ ./run_message_count.pl
