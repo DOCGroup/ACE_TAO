@@ -3,8 +3,8 @@
 #ifndef PROTOCOL_H
 #define PROTOCOL_H
 
-inline constexpr unsigned short payload_size = 200;
-inline constexpr unsigned long message_count = 100;
+constexpr unsigned short payload_size = 200;
+constexpr unsigned long message_count = 100;
 
 struct Message
 {
