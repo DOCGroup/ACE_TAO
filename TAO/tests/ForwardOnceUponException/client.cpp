@@ -2,8 +2,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "ace/Guard_T.h"
-#include "ace/Synch_Traits.h"
-#include "ace/Thread_Mutex.h"
 #include "ace/streams.h"
 #include "tao/Invocation_Utils.h"
 #include "tao/orbconf.h"
