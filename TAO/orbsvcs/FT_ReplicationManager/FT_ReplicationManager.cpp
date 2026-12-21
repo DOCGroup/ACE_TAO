@@ -724,7 +724,7 @@ PortableGroup::ObjectGroupId
 TAO::FT_ReplicationManager::get_object_group_id (
     PortableGroup::ObjectGroup_ptr object_group)
 {
-  PortableGroup::ObjectGroupId result = 0;
+  PortableGroup::ObjectGroupId result {};
   TAO::PG_Object_Group * group {};
   if (this->group_factory_.find_group (object_group, group))
   {
@@ -875,7 +875,7 @@ void
 TAO::FT_ReplicationManager::delete_object (
   PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id)
 {
-  PortableGroup::ObjectGroupId group_id = 0;
+  PortableGroup::ObjectGroupId group_id {};
   if (factory_creation_id >>= group_id)
   {
     this->group_factory_.delete_group (

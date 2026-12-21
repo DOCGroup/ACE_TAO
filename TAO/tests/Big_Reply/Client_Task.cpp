@@ -23,7 +23,7 @@ Client_Task::svc ()
   // Now get the big replies..
   try
     {
-      for (int i = 0; i != this->event_count_; ++i)
+      for (int i {}; i != this->event_count_; ++i)
         {
           Test::Octet_Seq_var dummy =
           this->reply_gen_->get_big_reply ();
@@ -49,7 +49,7 @@ Client_Task::validate_connection ()
   // exceptions that are expected (see bug 189 on why it is so). We
   // could use a a validate_connection for it . But we want this test
   // to work with Minimum CORBA builds too..
-  for (int i = 0; i != 100; ++i)
+  for (int i {}; i != 100; ++i)
     {
       try
         {

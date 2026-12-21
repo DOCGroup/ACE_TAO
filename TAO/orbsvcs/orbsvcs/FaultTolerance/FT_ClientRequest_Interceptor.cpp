@@ -371,7 +371,7 @@ namespace TAO
         p =  FT::RequestDurationPolicy::_narrow (policy);
       }
 
-    TimeBase::TimeT t = 0;
+    TimeBase::TimeT t {};
 
     if (p.in ())
       {

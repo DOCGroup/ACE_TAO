@@ -16,7 +16,7 @@
 
 static int iterations = 1;
 static int debug = 1;
-static int shutdown_server = 0;
+static int shutdown_server {};
 static ACE_TCHAR const *ior = ACE_TEXT ("file://ior");
 static ACE_TCHAR const *invocation_priorities_file = ACE_TEXT ("empty_file");
 static ACE_TCHAR const *protocols_file = ACE_TEXT ("empty_file");

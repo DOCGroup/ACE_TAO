@@ -237,7 +237,7 @@ mutex_test_thread (void *args)
 
   try
     {
-      for (size_t i = 0; i < MAX_ITERATIONS / 2; i++)
+      for (size_t i {}; i < MAX_ITERATIONS / 2; i++)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) = trying to lock on iteration %d\n"),

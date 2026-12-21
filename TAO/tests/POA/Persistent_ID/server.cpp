@@ -99,7 +99,7 @@ test_i::create_POA ()
                             policies);
 
   // Destroy the policies
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < policies.length ();
        ++i)
     {

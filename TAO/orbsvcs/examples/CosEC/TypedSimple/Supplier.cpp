@@ -40,7 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Country_var const typed_supplier = Country::_narrow (typed_consumer.in ());
 
       // Invoke the events...
-      for (int i = 0; i != 100; ++i)
+      for (int i {}; i != 100; ++i)
         {
           typed_supplier->update_population ("England", i);
         }

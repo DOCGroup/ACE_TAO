@@ -88,7 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           data_input[i] = i % 9;
         }
 
-      for (int iteration = 0; iteration < number_iterations; ++iteration)
+      for (int iteration {}; iteration < number_iterations; ++iteration)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Sending octet sequence of length:\t%u\n",

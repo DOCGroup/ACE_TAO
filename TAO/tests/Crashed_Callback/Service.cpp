@@ -65,7 +65,7 @@ Service::call_are_you_there (Test::Crashed_Callback_ptr callback)
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, calling are_you_there\n"));
   const int iterations = 50;
 
-  int exception_count = 0;
+  int exception_count {};
   for (int i = 0; i != iterations; ++i)
     {
       try
@@ -86,7 +86,7 @@ Service::call_test_oneway (Test::Crashed_Callback_ptr callback)
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Service, calling test_oneway\n"));
   const int iterations = 50;
 
-  int exception_count = 0;
+  int exception_count {};
   for (int i = 0; i != iterations; ++i)
     {
       try

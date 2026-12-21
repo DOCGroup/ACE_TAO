@@ -221,7 +221,7 @@ ACE_ATM_Stream::get_vpi_vci (ACE_UINT16 &vpi,
   return 0;
 #elif defined (ACE_HAS_FORE_ATM_WS2)
   ATM_CONNECTION_ID connID;
-  DWORD bytes = 0;
+  DWORD bytes {};
 
   if (::WSAIoctl ((int) this -> get_handle (),
                   SIO_GET_ATM_CONNECTION_ID,

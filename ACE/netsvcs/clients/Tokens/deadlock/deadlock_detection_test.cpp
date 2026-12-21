@@ -44,12 +44,12 @@ public:
   ACE_Thread_Manager *thr_mgr_;
 };
 
-static int ignore_deadlock = 0;
-static int remote_mutexes = 0;
+static int ignore_deadlock {};
+static int remote_mutexes {};
 static const char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
 static int iterations = 100;
-static int rwlocks = 0;
+static int rwlocks {};
 
 static ACE_THR_FUNC_RETURN
 two_token_thread (void *vp)
@@ -99,7 +99,7 @@ static ACE_THR_FUNC_RETURN
 run_writer (void *vp)
 {
   Four_Tokens *ft = (Four_Tokens *) vp;
-  int acquire_number = 0;
+  int acquire_number {};
 
   for (int x = 0; x < iterations; x++)
     {

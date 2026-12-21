@@ -232,7 +232,7 @@ Events::run_test ()
 
   CORBA::Short prio = CosNotification::LowestPriority;
 
-  for (int i = 0; i < this->event_count_; ++i)
+  for (int i {}; i < this->event_count_; ++i)
     {
       event.filterable_data[0].value <<= (CORBA::Long)i;
 

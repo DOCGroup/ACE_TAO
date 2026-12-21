@@ -86,7 +86,7 @@ char * Messenger_i::receive_list (::demo::value::idl::Node *node)
 
   os << "list of length: " << len << " -- ";
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
   {
     os << l[i]->id ();
     if (l[i]->next () != 0)
@@ -114,7 +114,7 @@ Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const &v)
   std::ostringstream os;
   os << "valuetype sequence: " << std::endl;
   CORBA::ULong const len = v.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
   {
     os << v[i]->name();
     char const *str {};

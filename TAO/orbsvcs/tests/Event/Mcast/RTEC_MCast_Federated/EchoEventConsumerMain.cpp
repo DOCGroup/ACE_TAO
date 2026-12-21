@@ -23,7 +23,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     ACE_TCHAR const *ecname = ACE_TEXT ("EventService");
-    for (int i = 0; argv[i] != nullptr; i++) {
+    for (int i {}; argv[i] != nullptr; i++) {
       if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-ecname")) == 0) {
         if (argv[i + 1] != nullptr) {
           ecname = argv[i + 1];

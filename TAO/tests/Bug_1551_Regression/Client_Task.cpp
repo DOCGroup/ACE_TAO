@@ -39,7 +39,7 @@ Client_Task::svc ()
       policy_list[0]->destroy ();
 
       // Start 25 separate concurrent request streams
-      for (CORBA::Short i = 0; i != 25; ++i)
+      for (CORBA::Short i {}; i != 25; ++i)
       {
         this->receiver_->sendc_short_sleep (this->handler_var_.in ());
       }
