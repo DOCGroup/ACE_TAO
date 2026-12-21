@@ -453,11 +453,7 @@ ACE_OS::strtod (const wchar_t *s, wchar_t **endptr)
 ACE_INLINE long
 ACE_OS::strtol (char const *s, char **ptr, int base)
 {
-#if defined (ACE_LACKS_STRTOL)
-  return ACE_OS::strtol_emulation (s, ptr, base);
-#else  /* ACE_LACKS_STRTOL */
-  return ::strtol (s, ptr, base);
-#endif /* ACE_LACKS_STRTOL */
+  return std::strtol (s, ptr, base);
 }
 
 #if defined (ACE_HAS_WCHAR)
@@ -475,11 +471,7 @@ ACE_OS::strtol (const wchar_t *s, wchar_t **ptr, int base)
 ACE_INLINE unsigned long
 ACE_OS::strtoul (char const *s, char **ptr, int base)
 {
-#if defined (ACE_LACKS_STRTOUL)
-  return ACE_OS::strtoul_emulation (s, ptr, base);
-#else /* ACE_LACKS_STRTOUL */
-  return ::strtoul (s, ptr, base);
-#endif /* ACE_LACKS_STRTOUL */
+  return std::strtoul (s, ptr, base);
 }
 
 #if defined (ACE_HAS_WCHAR)

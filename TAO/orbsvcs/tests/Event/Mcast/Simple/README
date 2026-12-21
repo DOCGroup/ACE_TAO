@@ -1,12 +1,12 @@
 Goals:
 ------
 This is the most basic test for federating Event Channels via
-multicast or udp.  Two Event Channels participate: one sends out its events
+multicast or udp. Two Event Channels participate: one sends out its events
 via multicast (or udp), while the second one listens for events on
 multicast (or udp).
 
 This test can be run with two different configurations: multicast is used
-for federating event channels in one and udp is used in another.  The
+for federating event channels in one and udp is used in another. The
 test uses ECG_Mcast_Gateway configured with Simple Address Server and
 Simple Mcast Handler or UDP Handler components.
 
@@ -16,7 +16,7 @@ There are three executables: event supplier, event consumer,
 and federation-enabled Event Channel, of which we run two instances -
 one for supplier and one for consumer.
 Supplier pushes 100 events to its Event Channel while the consumer
-waits for events from its EC.  Once the consumer receives 100 events
+waits for events from its EC. Once the consumer receives 100 events
 it expects, it destroys its EC and exits.
 
 Command-line Options:

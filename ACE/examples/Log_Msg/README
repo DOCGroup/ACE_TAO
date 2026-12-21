@@ -1,5 +1,3 @@
-
-
 This directory contains program(s) that demonstrate how to use ACE's
 Log_Msg class to record various information.
 
@@ -64,4 +62,3 @@ Log_Msg class to record various information.
     If you look into the program, there is also a demonstration
     showing how to disable certain priorities of error message
     temporarily.
-
