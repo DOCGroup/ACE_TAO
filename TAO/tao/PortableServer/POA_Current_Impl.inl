@@ -93,7 +93,6 @@ namespace TAO
     {
       return this->priority_;
     }
-
   }
 }
 

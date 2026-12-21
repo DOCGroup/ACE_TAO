@@ -43,5 +43,4 @@ create_dispatcher (Dispatcher_Attributes const &attrs)
   tmp->init (attrs);
   return disp;
 }
-
 }

@@ -33,7 +33,6 @@ namespace ACE
       }
 
     Header::~Header() = default;
-
   }
 }
 

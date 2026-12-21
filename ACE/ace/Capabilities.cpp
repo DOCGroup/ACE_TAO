@@ -344,9 +344,9 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
   if (fp == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Can't open %s file\n"),
-                         fname),
-                        -1);
+                            ACE_TEXT ("Can't open %s file\n"),
+                            fname),
+                           -1);
     }
 
   int done;

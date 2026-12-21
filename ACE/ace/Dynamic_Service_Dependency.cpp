@@ -22,8 +22,8 @@ ACE_Dynamic_Service_Dependency::~ACE_Dynamic_Service_Dependency ()
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) DSD, this=%@ - destroying\n"),
-                  this));
+                     ACE_TEXT ("(%P|%t) DSD, this=%@ - destroying\n"),
+                     this));
     }
 }
 

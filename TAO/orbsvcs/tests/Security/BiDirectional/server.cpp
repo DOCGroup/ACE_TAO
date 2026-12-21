@@ -44,7 +44,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
@@ -55,7 +54,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
-
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Policies for the childPOA to be created.
@@ -123,7 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           // Just process one upcall. We know that we would get the
           // clients IOR in that call.
-          CORBA::Boolean const pending = orb->work_pending();
+          CORBA::Boolean const pending = orb->work_pending ();
 
           if (pending)
           {
@@ -137,7 +135,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("event loop finished\n")));
 
       root_poa->destroy (true, true);
-
       orb->destroy ();
     }
   catch (CORBA::Exception const &ex)

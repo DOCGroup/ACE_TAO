@@ -99,14 +99,12 @@ Sender::bind_to_receiver ()
 
   this->receiver_mmdevice_ =
     AVStreams::MMDevice::_narrow (receiver_mmdevice_obj.in ());
-
   if (CORBA::is_nil (this->receiver_mmdevice_.in ()))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Could not resolve Receiver_MMdevice in Naming service\n"),
                         -1);
     }
-
   return 0;
 }
 
@@ -158,7 +156,6 @@ Sender::init (int argc,
                         -1);
     }
 
-
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
   // Create the forward flow specification to describe the flow.
@@ -168,7 +165,6 @@ Sender::init (int argc,
                                     "TS",
                                     this->protocol_.c_str (),
                                     nullptr);
-
   AVStreams::flowSpec flow_spec (1);
   flow_spec.length (1);
   flow_spec[0] = CORBA::string_dup (entry.entry_to_string ());
@@ -201,11 +197,8 @@ Sender::init (int argc,
 
   if (bind_result == 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "streamctrl::bind_devs failed\n"),
-                      -1);
+    ACE_ERROR_RETURN ((LM_ERROR, "streamctrl::bind_devs failed\n"), -1);
   }
-
   return 0;
 }
 

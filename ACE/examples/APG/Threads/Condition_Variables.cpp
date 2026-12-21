@@ -31,7 +31,7 @@ public:
   int update_device (int device_id);
 
 private:
-  ACE_Task_Base * owner_ {};
+  ACE_Task_Base *owner_ {};
 };
 // Listing 1
 

@@ -26,5 +26,4 @@ interface Test
 
   /// Shutdown the server.
   oneway void shutdown ();
-
 };

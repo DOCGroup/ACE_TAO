@@ -116,7 +116,6 @@ namespace TAO
       FieldArrayType fields_;
 
       /// @}
-
     };
   }  // End namespace TypeCode
 }  // End namespace TAO

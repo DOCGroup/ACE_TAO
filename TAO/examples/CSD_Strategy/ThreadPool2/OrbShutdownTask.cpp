@@ -7,7 +7,6 @@
 #include "ace/CORBA_macros.h"
 #include "ace/OS_NS_unistd.h"
 
-
 void
 OrbShutdownTask::orb (CORBA::ORB_ptr orb)
 {

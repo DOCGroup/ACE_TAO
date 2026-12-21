@@ -46,7 +46,6 @@ namespace ACE
       {
         this->ignore_err_ = f;
       }
-
   }
 }
 

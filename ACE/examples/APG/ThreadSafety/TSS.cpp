@@ -8,7 +8,7 @@
 void*
 ClientContext::get_attribute (char const *name)
 {
-  void * value {};
+  void *value {};
   attributeMap_.find (name, value);
   return value;
 }

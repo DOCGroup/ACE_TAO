@@ -5,6 +5,5 @@ interface Test
   void arm ();
 
   void trigger ();
-
 };
 

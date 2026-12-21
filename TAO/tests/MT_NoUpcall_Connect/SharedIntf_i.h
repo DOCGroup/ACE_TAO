@@ -21,6 +21,7 @@ public:
   void do_upcall () override;
   void ping () override;
   void farewell () override;
+
 private:
   CORBA::String_var upper_ior;
   CORBA::ORB_ptr orb_;

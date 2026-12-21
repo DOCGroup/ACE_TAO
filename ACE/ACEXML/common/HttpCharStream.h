@@ -81,7 +81,7 @@ public:
   /*
    * Get the systemId for the underlying CharStream
    */
-  ACEXML_Char const* getSystemId () override;
+  ACEXML_Char const *getSystemId () override;
 
 
 private:

@@ -39,7 +39,7 @@ public:
   trapapp (trapapp &&) = delete;
   trapapp &operator= (trapapp const &) = delete;
   trapapp &operator= (trapapp &&) = delete;
-  trapapp(int argc, char **argv); // process command line args
+  trapapp (int argc, char **argv); // process command line args
   int valid() const;             // verify transaction can proceed
   int run();                     //  issue transaction
   static void usage ();           // operator help message
@@ -77,7 +77,7 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
    Oid const def_ent_oid("1.3.6.1.2.1.1.1.2.0.1");      // def enterprise oid
    Oid ent, trap; // user specified values
 
-   if ( argc < 2)  // hostname mandatory
+   if (argc < 2) // hostname mandatory
      return;
 
    address_ = argv[argc - 1];
@@ -95,16 +95,16 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
      switch (c)
        {
        case 'c': // community string
-         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
+         community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
          target_.set_read_community (community_);
          break;
 
        case 'e': // trap oid to send
-         ent = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
+         ent = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
          break;
 
        case 't': // trap oid
-         trap = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg());
+         trap = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
          break;;
 
        default:
@@ -123,8 +123,8 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
   else
      pdu_.set_notify_id (coldStart); // set the id of the trap
 
-  Oid const detail_oid("1.3.6.1.4.1.11.2.16.2");
-  OctetStr const detail_value("SNMP++ Trap Send Test");
+  Oid const detail_oid ("1.3.6.1.4.1.11.2.16.2");
+  OctetStr const detail_value ("SNMP++ Trap Send Test");
   Vb vb (detail_oid, detail_value);
   pdu_ += vb;
 
@@ -160,9 +160,9 @@ int trapapp::run ()
    //-------[ issue the request, blocked mode ]-----------------------------
    cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
        " TRAP GENERATOR SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
-   target_.get_address(address_); // target updates port used
+   target_.get_address (address_); // target updates port used
    int rc {};
-   char const * const name = address_.resolve_hostname(rc);
+   char const * const name = address_.resolve_hostname (rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -176,7 +176,7 @@ int trapapp::run ()
      cout << "Trap was written to network...\n";
    }
    else {
-    char const * const ptr = snmp_.error_string();
+    char const * const ptr = snmp_.error_string ();
     cout << "ASNMP:ERROR: trap command failed reason: " << ptr << endl;
   }
 

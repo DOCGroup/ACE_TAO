@@ -10,8 +10,8 @@ ACE_Singleton_Strategy<SVC_HANDLER>::ACE_Singleton_Strategy (SVC_HANDLER *sh,
   if (this->open (sh, tm) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Singleton_Strategy")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Singleton_Strategy")));
     }
 }
 
@@ -33,8 +33,8 @@ ACE_Creation_Strategy<SVC_HANDLER>::ACE_Creation_Strategy (ACE_Thread_Manager *t
   if (this->open (thr_mgr, reactor) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Creation_Strategy")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Creation_Strategy")));
     }
 }
 
@@ -53,8 +53,8 @@ ACE_DLL_Strategy<SVC_HANDLER>::ACE_DLL_Strategy (ACE_TCHAR const dll_name[],
                   thr_mgr) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("open")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("open")));
     }
 }
 
@@ -83,8 +83,8 @@ ACE_Reactive_Strategy<SVC_HANDLER>::ACE_Reactive_Strategy (ACE_Reactor *reactor,
                   flags) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Reactive_Strategy<SVC_HANDLER>::ACE_Reactive_Strategy")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Reactive_Strategy<SVC_HANDLER>::ACE_Reactive_Strategy")));
     }
 }
 
@@ -111,8 +111,8 @@ ACE_Thread_Strategy<SVC_HANDLER>::ACE_Thread_Strategy (ACE_Thread_Manager *thr_m
                   flags) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Thread_Strategy<SVC_HANDLER>::ACE_Thread_Strategy")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Thread_Strategy<SVC_HANDLER>::ACE_Thread_Strategy")));
     }
 }
 
@@ -152,8 +152,8 @@ ACE_Process_Strategy<SVC_HANDLER>::ACE_Process_Strategy (size_t n_processes,
                   avoid_zombies) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Process_Strategy")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Process_Strategy")));
     }
 }
 

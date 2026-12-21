@@ -45,7 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (parse_args (argc, argv) != 0)
       {
-            return 1;
+        return 1;
       }
       {
         ACE_Manual_Event me;

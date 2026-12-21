@@ -81,7 +81,6 @@ public:
 
   /// Do we have a request pending
   virtual bool has_request () = 0;
-
 protected:
   /// Cache the transport reference.
   TAO_Transport *transport_;

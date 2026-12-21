@@ -24,8 +24,8 @@ TAO_Acceptor::handle_accept_error (ACE_Event_Handler* base_acceptor)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - "
-                                "TAO_Acceptor::handle_accept_error - "
-                                "Too many files open\n"));
+                                  "TAO_Acceptor::handle_accept_error - "
+                                  "Too many files open\n"));
         }
 
       // If the user has decided to stop accepting when the file handles
@@ -79,8 +79,8 @@ TAO_Acceptor::handle_expiration (ACE_Event_Handler* base_acceptor)
   if (TAO_debug_level > 0)
     {
       TAOLIB_DEBUG ((LM_DEBUG, "TAO (%P|%t) - "
-                            "TAO_Acceptor::handle_expiration - "
-                            "Re-registering the acceptor\n"));
+                              "TAO_Acceptor::handle_expiration - "
+                              "Re-registering the acceptor\n"));
     }
 
   // Try again to allow incoming connections

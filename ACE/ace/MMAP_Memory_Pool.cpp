@@ -215,7 +215,7 @@ ACE_MMAP_Memory_Pool::ACE_MMAP_Memory_Pool (
       if (this->signal_handler_.register_handler (SIGSEGV, this) == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT("%p\n"), this->backing_store_name_));
+                         ACE_TEXT("%p\n"), this->backing_store_name_));
         }
     }
 #endif /* ACE_WIN32 */
@@ -264,9 +264,9 @@ ACE_MMAP_Memory_Pool::commit_backing_store_name (size_t rounded_bytes,
                             1) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("(%P|%t) %p\n"),
-                             this->backing_store_name_),
-                            -1);
+                                ACE_TEXT ("(%P|%t) %p\n"),
+                                this->backing_store_name_),
+                               -1);
         }
     }
 
@@ -415,9 +415,9 @@ ACE_MMAP_Memory_Pool::init_acquire (size_t nbytes,
                            this->sa_) == -1)
         {
           ACELIB_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%p\n"),
-                             ACE_TEXT ("MMAP_Memory_Pool::init_acquire, EEXIST")),
-                            0);
+                                ACE_TEXT ("%p\n"),
+                                ACE_TEXT ("MMAP_Memory_Pool::init_acquire, EEXIST")),
+                               0);
         }
       // After the first time, reset the flag so that subsequent calls
       // will use MAP_FIXED
@@ -436,9 +436,9 @@ ACE_MMAP_Memory_Pool::init_acquire (size_t nbytes,
   else
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("MMAP_Memory_Pool::init_acquire")),
-                        0);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("MMAP_Memory_Pool::init_acquire")),
+                           0);
     }
 }
 

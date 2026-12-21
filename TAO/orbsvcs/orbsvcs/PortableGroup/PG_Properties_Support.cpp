@@ -10,7 +10,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::PG_Properties_Support::PG_Properties_Support ()
 {
-  TAO::PG_Property_Set *props {};
+  TAO::PG_Property_Set * props {};
   ACE_NEW_THROW_EX (props,
                     TAO::PG_Property_Set (),
                     CORBA::NO_MEMORY());
@@ -56,7 +56,7 @@ TAO::PG_Properties_Support::set_type_properties (char const * type_id, PortableG
   TAO::PG_Property_Set_var typeid_properties;
   if ( 0 != this->properties_map_.find (type_id, typeid_properties))
   {
-    TAO::PG_Property_Set *props {};
+    TAO::PG_Property_Set * props {};
     ACE_NEW_THROW_EX (props,
                       TAO::PG_Property_Set (overrides,
                                             this->default_properties_),

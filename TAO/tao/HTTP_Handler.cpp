@@ -128,7 +128,7 @@ TAO_HTTP_Reader::receive_reply ()
       if (ACE_OS::strstr (buf,"200 OK") == nullptr)
         {
           TAOLIB_ERROR_RETURN ((LM_ERROR,
-                              "TAO (%P|%t) - HTTP_Reader::receive_reply, Response is not 200 OK\n" ), -1);
+                                "TAO (%P|%t) - HTTP_Reader::receive_reply, Response is not 200 OK\n" ), -1);
         }
 
       // Search for the header termination string "\r\n\r\n", or "\n\n". If

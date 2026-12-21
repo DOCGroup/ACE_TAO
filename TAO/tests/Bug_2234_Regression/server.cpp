@@ -63,7 +63,7 @@ class FooImpl : public POA_Test::Foo
 {
 public:
   FooImpl() = default;
-  ~FooImpl() override = default;
+  ~FooImpl () override = default;
   FooImpl (FooImpl const &) = delete;
   FooImpl (FooImpl &&) = delete;
   FooImpl & operator= (FooImpl const &) = delete;
@@ -511,7 +511,7 @@ public:
     CORBA::Any const           *holding {};
     Test::MyVarStruct const    *vS {};
     Test::MyNonVarStruct const *fS {};
-    char const                 *pString {};
+    char const *pString {};
     CORBA::Long                theLong;
     Test::MyVarUnion const     *vU {};
     Test::MyNonVarUnion const  *fU {};
@@ -569,7 +569,7 @@ public:
         break;
 
         case 2:
-          ACE_DEBUG ((LM_INFO, "Short %d", fU->valShort ()));
+          ACE_DEBUG( (LM_INFO, "Short %d", fU->valShort()) );
           break;
 
       default:
@@ -590,7 +590,7 @@ public:
         break;
 
         case 2:
-          ACE_DEBUG ((LM_INFO, "String %C", vU->valString ()));
+          ACE_DEBUG( (LM_INFO, "String %C", vU->valString()));
           break;
 
       default:

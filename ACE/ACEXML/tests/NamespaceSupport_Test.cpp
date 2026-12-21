@@ -46,7 +46,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
     }
 
   ACEXML_Char const * const n3 = ACE_TEXT ("xml:title");
-  if (xmlns.processName(n3, uri, lName, false) != 0)
+  if (xmlns.processName (n3, uri, lName, false) != 0)
     ACE_DEBUG ((LM_ERROR,
                 ACE_TEXT ("Fail to resolve namespace name %S\n"),
                 n3));

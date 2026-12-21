@@ -78,7 +78,7 @@ supplier (void *)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "(%t) %p\n",
                          "send failed"),
-                            0);
+                        0);
     }
   s_stream.close ();
   return ACE_THR_FUNC_RETURN_NULL;

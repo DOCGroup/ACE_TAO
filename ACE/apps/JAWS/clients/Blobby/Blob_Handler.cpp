@@ -96,7 +96,7 @@ ACE_Blob_Reader::send_request ()
                          + ACE_OS::strlen (filename_)
                          + std::strlen (request_suffix_) + 4))
     {
-      ACE_ERROR_RETURN ((LM_ERROR,"Request too large!"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Request too large!"), -1);
     }
 
   // Create a message to send to the server requesting retrieval of the file
@@ -108,9 +108,8 @@ ACE_Blob_Reader::send_request ()
   // Send the message to server
   if (peer ().send_n (mesg, len) != len)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,"Error sending request"), -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Error sending request"), -1);
     }
-
 
   return 0;
 }
@@ -189,7 +188,7 @@ ACE_Blob_Reader::receive_reply ()
       if (mb_->copy (buf_ptr, data_bytes) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                             "ACE_Blob_Reader::receiveReply():Error copying data into Message_Block" ), -1);
+                             "ACE_Blob_Reader::receiveReply():Error copying data into Message_Block"), -1);
         }
 
       // Adjust bytes left
@@ -219,7 +218,7 @@ ACE_Blob_Reader::receive_reply ()
       if (peer().recv_n (buf, len) != len)
         {
           ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                             "ACE_Blob_Reader::receiveReply():Read error" ),
+                             "ACE_Blob_Reader::receiveReply():Read error"),
                             -1);
         }
       offset_left -= len;
@@ -235,7 +234,7 @@ ACE_Blob_Reader::receive_reply ()
   if (len < 0 || static_cast<size_t> (len) != bytes_left)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                         "ACE_Blob_Reader::receiveReply():Read error" ),
+                         "ACE_Blob_Reader::receiveReply():Read error"),
                         -1);
     }
 
@@ -268,7 +267,7 @@ ACE_Blob_Writer::send_request ()
   if (offset_+ length_ > mb_->length ())
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n",
-                        "ACE_Blob_Writer::sendRequest():Invalid offset/length"), -1);
+                         "ACE_Blob_Writer::sendRequest():Invalid offset/length"), -1);
     }
 
   // Determine the length of the header message we will be sending to
@@ -336,7 +335,7 @@ ACE_Blob_Writer::receive_reply ()
   // First check if this was a valid header -- HTTP/1.0
   char * const token = ACE_OS::strtok_r (buf, " \t", std::addressof (lasts));
 
-  if ( (token == nullptr) || (ACE_OS::strcasecmp (token, "HTTP/1.0") != 0))
+  if ((token == nullptr) || (ACE_OS::strcasecmp (token, "HTTP/1.0") != 0))
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Did not receive a HTTP/1.0 response"), -1);
     }

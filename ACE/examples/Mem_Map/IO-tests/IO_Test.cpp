@@ -8,7 +8,6 @@
 
 #if !defined(ACE_WIN32)
 
-
 IO_Test::IO_Test (char const *name,
                   ACE_Profile_Timer &tm)
   : name_ (name), tm_ (tm)

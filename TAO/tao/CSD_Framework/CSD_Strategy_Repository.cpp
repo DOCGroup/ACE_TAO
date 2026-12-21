@@ -42,7 +42,7 @@ TAO_CSD_Strategy_Repository::add_strategy (ACE_CString const &name,
                                            CSD_Framework::Strategy_ptr strat)
 {
   Strategy_Node *node {};
-  ACE_NEW_RETURN (node, Strategy_Node(name,strat),-1);
+  ACE_NEW_RETURN (node, Strategy_Node (name, strat), -1);
   if (this->strategy_list_head_ == nullptr)
     this->strategy_list_head_ = node;
   else

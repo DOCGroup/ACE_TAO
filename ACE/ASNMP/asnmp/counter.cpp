@@ -45,12 +45,12 @@ SmiUINT32 Counter32::get_syntax()
 
 /// General assignment from any value.
 SnmpSyntax& Counter32::operator=( SnmpSyntax &in_val){
-  if ( this == std::addressof (in_val) )        // handle assignment from itself
+  if (this == std::addressof (in_val))        // handle assignment from itself
     {
       return *this;
     }
 
-  valid_flag = false;               // will get set true if really valid
+  valid_flag = false;           // will get set true if really valid
   if (in_val.valid())
   {
     switch (in_val.get_syntax())

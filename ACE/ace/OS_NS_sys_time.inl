@@ -26,7 +26,7 @@ ACE_OS::gettimeofday ()
 
   return ACE_Time_Value (ts);
 #elif defined (ACE_WIN32)
-  FILETIME   tfile;
+  FILETIME tfile;
   ::GetSystemTimeAsFileTime (&tfile);
   return ACE_Time_Value (tfile);
 #else

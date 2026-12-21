@@ -54,8 +54,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
   IOP::ServiceContext_var sc =
     ri->get_request_service_context (IOP::FT_REQUEST);
 
-  TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()),
-                    sc->context_data.length ());
+  TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()), sc->context_data.length ());
 
   CORBA::Boolean byte_order {};
 
@@ -82,8 +81,8 @@ TAO249_ServerRequest_Interceptor2::receive_request (
         {
           // The client has retried after the expiration time. This is a regression
           ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Client ORB is still retrying LOCATION_FORWARDs after the expiration time!!\n"));
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Expiration time  : %Q\n"), ftrsc.expiration_time));
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Time now         : %Q\n"), now));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), ftrsc.expiration_time));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
 
           // Let the request 'succeed' rather than throwing a forward exception.
           return;
@@ -95,8 +94,8 @@ TAO249_ServerRequest_Interceptor2::receive_request (
           // the client keeps on retrying after now. We set a flag so we can check for this.
           expired_ = 1;
           ACE_DEBUG ((LM_DEBUG, "The expiration time has now passed !!\n"));
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Expiration time  : %Q\n"), ftrsc.expiration_time));
-          ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Time now         : %Q\n"), now));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), ftrsc.expiration_time));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
         }
     }
 

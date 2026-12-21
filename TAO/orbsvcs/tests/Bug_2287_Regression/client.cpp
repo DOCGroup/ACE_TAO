@@ -27,7 +27,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-k <ior> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -61,7 +61,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Check this isn't generating transients for any other reason
       hello->ping ();
-
       try
         {
           hello->throw_location_forward ();

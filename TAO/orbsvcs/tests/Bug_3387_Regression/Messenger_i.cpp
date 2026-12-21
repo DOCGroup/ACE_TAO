@@ -42,8 +42,8 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
 
   CosNotifyChannelAdmin::ProxyConsumer_var const proxy_consumer =
     supplier_admin->obtain_notification_push_consumer (
-                                 CosNotifyChannelAdmin::STRUCTURED_EVENT,
-                                 supplieradmin_proxy_id);
+      CosNotifyChannelAdmin::STRUCTURED_EVENT,
+      supplieradmin_proxy_id);
 
   StructuredEventSupplier_i *servant =
     new StructuredEventSupplier_i(orb_.in());

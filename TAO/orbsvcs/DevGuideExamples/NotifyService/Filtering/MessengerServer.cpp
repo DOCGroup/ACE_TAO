@@ -26,17 +26,18 @@ parse_args (int argc, ACE_TCHAR *argv[])
           return -1;
           break;
       }
+
   return 0;
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
      {
        // Initialize orb
        ACE_Argv_Type_Converter conv (argc, argv);
-       CORBA::ORB_var const orb = CORBA::ORB_init(conv.get_argc(), conv.get_TCHAR_argv());
+       CORBA::ORB_var const orb = CORBA::ORB_init (conv.get_argc (), conv.get_TCHAR_argv ());
 
        if (parse_args(argc, argv) != 0) {
          return 1;
@@ -87,5 +88,6 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       std::cerr << ex << std::endl;
       return 1;
     }
+
   return 0;
 }

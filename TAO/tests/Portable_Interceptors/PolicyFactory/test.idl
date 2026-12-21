@@ -18,5 +18,4 @@ module Test
     /// Returns value passed to PolicyFactory.
     readonly attribute unsigned long value;
   };
-
 };

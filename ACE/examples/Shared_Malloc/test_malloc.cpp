@@ -50,7 +50,7 @@ malloc_recurse (int count)
   else
     {
       int const alloc_size = gen_size ();
-      void * const ptr = Malloc::instance ()->malloc (alloc_size);
+      void *const ptr = Malloc::instance ()->malloc (alloc_size);
 
       if (ptr == nullptr)
       {
@@ -144,7 +144,7 @@ spawn ()
           else
             cp = "";
 
-          char const * const argv[] =
+          char const *const argv[] =
           {
             Options::instance ()->slave_name (),
             "-p",

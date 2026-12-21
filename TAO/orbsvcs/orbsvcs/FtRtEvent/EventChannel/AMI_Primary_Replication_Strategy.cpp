@@ -148,7 +148,6 @@ AMI_Primary_Replication_Strategy::replicate_request(
      TAO_FTRTEC::Log(3, ACE_TEXT("Throwing FTRT::TransactionDepthTooHigh\n"));
      throw FTRT::TransactionDepthTooHigh();
    }
-
 }
 
 void

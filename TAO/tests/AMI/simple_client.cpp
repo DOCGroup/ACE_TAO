@@ -20,7 +20,7 @@ int result = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("dk:i:x"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("dk:i:x"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -89,7 +89,7 @@ public:
         }
     };
 
-  void foo_excep (::Messaging::ExceptionHolder * excep_holder) override
+  void foo_excep (::Messaging::ExceptionHolder *excep_holder) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <foo_excep> called:\n"
@@ -98,7 +98,7 @@ public:
         {
           excep_holder->raise_exception ();
         }
-      catch (A::DidTheRightThing const& ex)
+      catch (A::DidTheRightThing const &ex)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "... exception received successfully\n"));
@@ -117,7 +117,7 @@ public:
               result = 1;
             }
         }
-      catch (CORBA::Exception const& ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("ERROR");
           ACE_ERROR ((LM_ERROR,
@@ -163,7 +163,7 @@ public:
 };
 
 int
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -280,9 +280,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "Issuing a synchronous method to collect the AMI replies again\n"));
         }
 
-      number = ami_test_var->foo (l,
-                                  l,
-                                  "Let's talk SMI.");
+      number = ami_test_var->foo (l, l, "Let's talk SMI.");
 
       if (debug)
         {
@@ -301,7 +299,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

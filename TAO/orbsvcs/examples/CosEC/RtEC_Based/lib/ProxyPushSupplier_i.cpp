@@ -115,7 +115,7 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
     throw CosEventChannelAdmin::AlreadyConnected ();
   }
 
-  if (push_consumer == CosEventComm::PushConsumer::_nil())
+  if (push_consumer == CosEventComm::PushConsumer::_nil ())
   {
     throw CORBA::BAD_PARAM ();
   }
@@ -128,7 +128,7 @@ TAO_CosEC_ProxyPushSupplier_i::connect_push_consumer (CosEventComm::PushConsumer
   std::unique_ptr<TAO_CosEC_PushConsumerWrapper> auto_wrapper (wrapper);
 
   // @@ This code is not exception safe.
-  RtecEventComm::PushConsumer_ptr  const rtecpushconsumer = auto_wrapper.get ()->_this ();
+  RtecEventComm::PushConsumer_ptr const rtecpushconsumer = auto_wrapper.get ()->_this ();
 
   // give the ownership to the POA.
   auto_wrapper.get ()->_remove_ref ();

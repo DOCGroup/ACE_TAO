@@ -15,6 +15,7 @@ public:
   ORB_Killer &operator= (ORB_Killer &&) = delete;
 
   int svc () override;
+
 private:
   CORBA::ORB_var orb_;
 };

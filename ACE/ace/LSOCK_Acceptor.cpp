@@ -74,7 +74,7 @@ ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor (ACE_Addr const &remote_sap,
                   protocol) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  "ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor"));
+                     "ACE_LSOCK_Acceptor::ACE_LSOCK_Acceptor"));
     }
 }
 

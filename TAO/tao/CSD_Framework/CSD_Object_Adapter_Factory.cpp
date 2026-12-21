@@ -37,7 +37,7 @@ TAO_CSD_Object_Adapter_Factory::init (int /* argc */, ACE_TCHAR * /* argv */ [])
 
   if (repo != nullptr)
   {
-    repo->init(0, nullptr);
+    repo->init (0, nullptr);
   }
 
   return 0;

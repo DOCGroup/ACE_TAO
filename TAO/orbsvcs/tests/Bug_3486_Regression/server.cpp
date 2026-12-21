@@ -27,17 +27,13 @@ ACE_TCHAR const * const scpc_unloadNamingService = ACE_REMOVE_SERVICE_DIRECTIVE(
 
 void loadunloadcycle ()
 {
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 
   int result = ACE_Service_Config::process_directive (scpc_loadOrb);
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - loading ORB done. Result: <%d>\n"),
-    result
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - loading ORB done. Result: <%d>\n"),
+              result));
 
   DllORB * const p_orb = ACE_Dynamic_Service<DllORB>::instance ("testDllOrb");
 
@@ -50,89 +46,61 @@ void loadunloadcycle ()
 
   CORBA::Object_var v_poa =
     v_orb->resolve_initial_references ("RootPOA");
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) loadunloadcycle - v_poa OK\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - v_poa OK\n")));
 
   PortableServer::POA_var v_rootPOA =
     PortableServer::POA::_narrow (v_poa.in ());
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - v_rootPOA OK\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - v_rootPOA OK\n")));
 
   result = ACE_Service_Config::process_directive (scpc_loadNamingService);
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - loading NamingService done. Result: <%d>\n"),
-    result
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - loading NamingService done. Result: <%d>\n"),
+              result));
 
   TAO_Naming_Loader * p_NamingService =
     ACE_Dynamic_Service<TAO_Naming_Loader>::instance ("testNamingService");
 
   ACE_UNUSED_ARG (p_NamingService);
 
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - unloading\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading\n")));
 
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - unloading NamingService ...\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading NamingService ...\n")));
   result = ACE_Service_Config::process_directive (scpc_unloadNamingService);
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - unloading NamingService done. Result: <%d>\n"),
-    result
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading NamingService done. Result: <%d>\n"),
+              result));
 
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB ...\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB ...\n")));
   result = ACE_Service_Config::process_directive (scpc_unloadOrb);
-  ACE_DEBUG((
-    LM_DEBUG,
-    ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB done. Result: <%d>\n"),
-    result
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) loadunloadcycle - unloading ORB done. Result: <%d>\n"),
+              result));
 }
 
-int ACE_TMAIN (int , ACE_TCHAR **)
+int ACE_TMAIN (int, ACE_TCHAR **)
 {
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) main - entered\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) main - entered\n")));
 
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) main - cycle 1 ...\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) main - cycle 1 ...\n")));
   loadunloadcycle ();
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) main - cycle 1 done\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) main - cycle 1 done\n")));
 
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) main - cycle 2 ...\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) main - cycle 2 ...\n")));
   loadunloadcycle ();
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) main - cycle 2 done\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) main - cycle 2 done\n")));
 
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) main - leaving\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) main - leaving\n")));
 
   return 0;
 }

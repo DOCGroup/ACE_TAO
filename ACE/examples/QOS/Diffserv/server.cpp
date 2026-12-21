@@ -139,7 +139,7 @@ run_test (u_short localport)
                           -1);
       }
     /* We have timed out without handling an event, break out of loop */
-    if(ret == 0)
+    if (ret == 0)
       {
         break;
       }

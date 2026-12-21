@@ -165,7 +165,6 @@ TAO_Notify_ProxyConsumer::shutdown ()
     return 1;
   }
 
-
   this->disconnect ();
 
   if (this->supplier_.get() != nullptr)

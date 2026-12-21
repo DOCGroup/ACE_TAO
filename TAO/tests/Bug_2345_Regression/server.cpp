@@ -35,7 +35,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     return 0;
   }
   catch (CORBA::Exception const &)
-  {
+    {
       // ... normally print an error here
     }
 

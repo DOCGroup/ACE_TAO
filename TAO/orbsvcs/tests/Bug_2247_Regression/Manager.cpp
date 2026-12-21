@@ -67,7 +67,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-b <iorfile2> -l <key2> "
                            "-c <output ior file>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -157,7 +157,7 @@ Manager::make_merged_iors ()
       // Get an object reference for the ORBs IORManipultion object!
       CORBA::Object_var IORM =
         this->orb_->resolve_initial_references (TAO_OBJID_IORMANIPULATION,
-                                              nullptr);
+                                                nullptr);
 
       iorm =
         TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
@@ -311,7 +311,7 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-               ACE_TEXT("CLIENT> REMOTE   expected: '%C'"),
+               ACE_TEXT ("CLIENT> REMOTE   expected: '%C'"),
                expected));
 
   if (ACE_OS::strcmp (expected, received))
@@ -323,12 +323,12 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("... OK\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("... OK\n")));
   return 0;
 }
 
 int run_abort_test (Simple_Server_ptr server,
-            ACE_TCHAR const* request_key, ACE_TCHAR const* execute_key)
+            ACE_TCHAR const *request_key, ACE_TCHAR const *execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -369,7 +369,7 @@ int run_abort_test (Simple_Server_ptr server,
     }
 
   ACE_DEBUG ((LM_DEBUG,
-          ACE_TEXT("CLIENT> ABORT    expected: '%C'"),
+          ACE_TEXT ("CLIENT> ABORT    expected: '%C'"),
                expected));
   if (ACE_OS::strcmp (expected, received))
     {
@@ -380,7 +380,7 @@ int run_abort_test (Simple_Server_ptr server,
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("... OK\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("... OK\n")));
   return 0;
 }
 
@@ -417,7 +417,7 @@ int run_shutdown_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, A
     }
 
   ACE_DEBUG ((LM_DEBUG,
-          ACE_TEXT("CLIENT> SHUTDOWN expected: '%C'"),
+          ACE_TEXT ("CLIENT> SHUTDOWN expected: '%C'"),
                expected));
   if (ACE_OS::strcmp (expected, received))
     {
@@ -428,7 +428,7 @@ int run_shutdown_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, A
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("... OK\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("... OK\n")));
   return 0;
 }
 

@@ -36,7 +36,7 @@ public:
     void remove () override;
 
     Thermometer_impl(CCS::AssetType anum);
-    ~Thermometer_impl() override;
+    ~Thermometer_impl () override;
     Thermometer_impl (Thermometer_impl&&) = delete;
     Thermometer_impl& operator= (Thermometer_impl&&) = delete;
 
@@ -55,7 +55,7 @@ private:
 
     ACE_Mutex    m_count_mutex;
     CORBA::ULong m_ref_count {};
-    bool         m_removed {};
+    bool m_removed {};
 
     // Copy and assignment not supported
     Thermometer_impl(const Thermometer_impl &);

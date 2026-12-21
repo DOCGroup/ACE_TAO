@@ -76,8 +76,8 @@ TAO_COIOP_Profile::decode_profile (TAO_InputCDR& cdr)
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) COIOP_Profile::decode - ")
-                      ACE_TEXT ("error while uuid")));
+                    ACE_TEXT ("TAO (%P|%t) COIOP_Profile::decode - ")
+                    ACE_TEXT ("error while uuid")));
         }
       return -1;
     }

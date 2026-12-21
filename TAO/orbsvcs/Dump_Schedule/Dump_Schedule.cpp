@@ -9,7 +9,7 @@
 
 /// Dumps the results of one scheduling run as C++ source code.
 int
-ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -24,8 +24,8 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       if (CORBA::is_nil (naming_obj.in ()))
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             " (%P|%t) Unable to find the Naming Service\n"),
-                            1);
+                                 " (%P|%t) Unable to find the Naming Service\n"),
+                                1);
         }
 
       CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());

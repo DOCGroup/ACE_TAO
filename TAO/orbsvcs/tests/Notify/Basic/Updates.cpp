@@ -286,7 +286,6 @@ Updates::test_subscription_change ()
         this->print_event_types (obtained.in ());
       }
   }
-
 }
 
 void
@@ -398,7 +397,6 @@ Updates::test_offer_change ()
         this->print_event_types (obtained.in ());
       }
   }
-
 }
 
 int

@@ -35,9 +35,7 @@ struct Array_Traits<my_array_forany>
   // TODO This is a new function
   static void zero(
       my_array_slice * _tao_slice);
-
 };
-
 }
 TAO_END_VERSIONED_NAMESPACE_DECL
 

@@ -23,8 +23,8 @@ public:
     int nummsgs ();
 
 private:
-    CORBA::ORB_var orb_;
-    int count_ {};
+  CORBA::ORB_var orb_;
+  int count_ {};
 };
 
 #endif

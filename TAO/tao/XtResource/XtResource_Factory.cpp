@@ -18,8 +18,8 @@ namespace TAO
     if (!this->context_)
     {
       TAOLIB_ERROR ((LM_ERROR,
-                  ACE_TEXT("TAO (%P|%t) - XtAppContext is undefined.")
-                  ACE_TEXT(" Cannot create ACE_XtReactor\n")));
+                  ACE_TEXT ("TAO (%P|%t) - XtAppContext is undefined.")
+                  ACE_TEXT (" Cannot create ACE_XtReactor\n")));
       return nullptr; // Private and undefined;
     }
 

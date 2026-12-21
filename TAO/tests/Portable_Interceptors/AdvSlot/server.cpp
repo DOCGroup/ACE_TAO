@@ -45,7 +45,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 //
 PortableInterceptor::SlotId slot_id {};
 
-
 //
 class StateTransferImpl : public virtual POA_StateTransfer
 {
@@ -182,7 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       POA_var const root_poa (POA::_narrow (obj.in ()));
       POAManager_var const poa_manager (root_poa->the_POAManager ());
 
-      StateTransferImpl* const impl = new StateTransferImpl (orb.in ());
+      StateTransferImpl * const impl = new StateTransferImpl (orb.in ());
       ServantBase_var const impl_var (impl);
 
       PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);

@@ -25,7 +25,7 @@
 #include "ace/OS_NS_stdio.h"
 
 // constructor with a value
-TimeTicks::TimeTicks( unsigned long const i):SnmpUInt32(i)
+TimeTicks::TimeTicks (unsigned long const i): SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }
@@ -68,7 +68,7 @@ TimeTicks &TimeTicks::operator= (TimeTicks const &uli)
 /// General assignment from any value.
 SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
 {
-  if ( this == std::addressof (in_val) )        // handle assignment from itself
+  if (this == std::addressof (in_val))        // handle assignment from itself
     {
       return *this;
     }

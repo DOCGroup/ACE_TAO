@@ -133,7 +133,7 @@ client (void *arg)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
-      ACE_TEXT ("client: recv_n")));
+                  ACE_TEXT ("client: recv_n")));
     }
 
   ACE_DEBUG

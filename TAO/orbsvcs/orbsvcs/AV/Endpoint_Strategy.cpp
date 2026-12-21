@@ -103,8 +103,7 @@ TAO_AV_Endpoint_Process_Strategy::activate ()
       if (semaphore.acquire () == -1)
         {
           // See if my child process is still alive -- if not, return an error
-          if (ACE_OS::kill (this->pid_,
-                            0) == -1)
+          if (ACE_OS::kill (this->pid_, 0) == -1)
             {
               ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                  "(%P|%t) Process_Strategy: Process being waited on died unexpectedly.\n"),
@@ -167,9 +166,7 @@ TAO_AV_Endpoint_Process_Strategy::bind_to_naming_service ()
 
       if (CORBA::is_nil (naming_obj.in ()))
       {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                           " (%P|%t) Unable to resolve the Name Service.\n"),
-                          -1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, " (%P|%t) Unable to resolve the Name Service.\n"), -1);
       }
       this->naming_context_ =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
@@ -245,9 +242,7 @@ TAO_AV_Endpoint_Process_Strategy_A::create_A (AVStreams::StreamEndPoint_A_ptr &s
   // use the baseclass activate
   if (this->activate () == -1)
     {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "(%P|%t) TAO_AV_Endpoint_Process_Strategy: Error in activate ()\n"),
-                        -1);
+      ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) TAO_AV_Endpoint_Process_Strategy: Error in activate ()\n"), -1);
     }
 
   // return the object references
@@ -318,12 +313,10 @@ TAO_AV_Endpoint_Process_Strategy_B::create_B (AVStreams::StreamEndPoint_B_ptr &s
 {
   try
     {
-    if (this->activate () == -1)
-    {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "(%P|%t) TAO_AV_Endpoint_Process_Strategy: Error in activate ()\n"),
-                        -1);
-    }
+      if (this->activate () == -1)
+      {
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%P|%t) TAO_AV_Endpoint_Process_Strategy: Error in activate ()\n"), -1);
+      }
 
     if (TAO_debug_level > 0)
       {

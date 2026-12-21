@@ -20,7 +20,7 @@ public:
   INS_i &operator= (INS_i &&) = delete;
 
   /// test the INS.
-  char * test_ins () override;
+  char *test_ins () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

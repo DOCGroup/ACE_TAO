@@ -2,7 +2,6 @@
 
 Receiver_i::Receiver_i () = default;
 
-
 void
 Receiver_i::receive_payload (Receiver::Payload const &payload)
 {

@@ -22,7 +22,6 @@ namespace ACE
       {
         this->passwd_callback_.reset (cb);
       }
-
   }
 }
 

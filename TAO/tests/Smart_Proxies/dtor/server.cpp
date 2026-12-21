@@ -127,10 +127,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->destroy ();
   }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception ("Exception in setting up server");
-    return 1;
-  }
+    {
+      ex._tao_print_exception ("Exception in setting up server");
+      return 1;
+    }
 
   return 0;
 }

@@ -42,7 +42,6 @@ TAO_Notify_RT_StructuredProxyPushSupplier::deliver (TAO_Notify_Method_Request_Di
           ex._tao_print_exception (
             "(%P|%t) TAO_Notify_RT_StructuredProxyPushSupplier::push failed\n");
         }
-
     }
 }
 
@@ -60,7 +59,6 @@ TAO_Notify_RT_StructuredProxyPushSupplier::push_no_filtering (TAO_Notify_Event c
           ex._tao_print_exception (
             "(%P|%t) TAO_Notify_RT_StructuredProxyPushSupplier::push failed\n");
         }
-
     }
 }
 

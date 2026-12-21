@@ -28,7 +28,7 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
   int c;
   int thr_strategy {};
   int io_strategy {};
-  ACE_TCHAR const * const prog = argc > 0 ? argv[0] : ACE_TEXT ("HTTP_Server");
+  ACE_TCHAR const *const prog = argc > 0 ? argv[0] : ACE_TEXT ("HTTP_Server");
 
   // Set some defaults
   this->port_ = 0;

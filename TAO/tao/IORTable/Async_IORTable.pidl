@@ -22,7 +22,6 @@ module IORTable
     /// Uses AMH semantics to send IOR for @a object_key via the supplied
     /// response handler
     void async_locate (in Locate_ResponseHandler rh, in string object_key);
-
   };
 };
 

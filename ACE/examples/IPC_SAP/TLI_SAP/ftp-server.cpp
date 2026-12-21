@@ -30,7 +30,7 @@ read_file (void *fd)
 
   ACE_UNUSED_ARG (n);
 
-  ACE_DEBUG ((LM_DEBUG,"finish (tid = %t, fd = %H)\n",
+  ACE_DEBUG ((LM_DEBUG, "finish (tid = %t, fd = %H)\n",
               stream.get_handle ()));
 
   if (stream.close () == -1)

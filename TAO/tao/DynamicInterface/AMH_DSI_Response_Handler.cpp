@@ -412,7 +412,6 @@ TAO_AMH_DSI_Response_Handler::gateway_exception_reply (
     {
       // TODO:
     }
-
 }
 
 void
@@ -457,7 +456,6 @@ TAO_AMH_DSI_Response_Handler::gateway_exception_reply (
   {
     // TODO:
   }
-
 }
 
 void *

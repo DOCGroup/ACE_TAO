@@ -145,7 +145,6 @@ recursive_union_test ()
                   "> External Indirected_Type typecode reference destructed\n"));
     }
 
-
   ACE_DEBUG ((LM_INFO,
               "* Marshaling -> demarshaling -> marshaling -> demarshaling\n"));
   {
@@ -281,7 +280,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #else
 
 int
-ACE_TMAIN (int , ACE_TCHAR *[])
+ACE_TMAIN (int, ACE_TCHAR *[])
 {
   return 0;
 }

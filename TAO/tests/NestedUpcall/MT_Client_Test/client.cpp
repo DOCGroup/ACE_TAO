@@ -29,9 +29,7 @@ MT_Client_Task::MT_Client_Task (int argc, ACE_TCHAR **argv,
 int
 MT_Client_Task::svc ()
 {
-  if (this->mT_Client_.init (this->argc_,
-                             this->argv_,
-                             this->client_number_) == -1)
+  if (this->mT_Client_.init (this->argc_, this->argv_, this->client_number_) == -1)
   {
     return 1;
   }
@@ -52,7 +50,7 @@ int
 MT_Client::read_ior (ACE_TCHAR *filename)
 {
   // Open the file for reading.
-  ACE_HANDLE const f_handle = ACE_OS::open (filename,0);
+  ACE_HANDLE const f_handle = ACE_OS::open (filename, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
     {
@@ -136,7 +134,7 @@ MT_Client::parse_args ()
                            " [-i] client iterations\n"
                            " [-n] number of client threads\n"
                            " [-s] number of server iterations\n",
-                           this->argv_ [0]),
+                           this->argv_[0]),
                           -1);
       }
 
@@ -160,8 +158,7 @@ MT_Client::run ()
 
           // call the recursive object MT_Object for nested upcalls
           // testing
-          this->mT_Object_var_->yadda (0,
-                                       nullptr);
+          this->mT_Object_var_->yadda (0, nullptr);
         }
     }
   catch (CORBA::Exception const &ex)
@@ -290,15 +287,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      ACE_DEBUG ((LM_DEBUG,"\n\tMT_Client: client\n\n"));
+      ACE_DEBUG ((LM_DEBUG, "\n\tMT_Client: client\n\n"));
 
       int i;
       int threads = 1;
 
       for (i = 0; i < argc; i++)
-        if (ACE_OS::strcmp (argv[i], ACE_TEXT("-n")) == 0)
+        if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-n")) == 0)
         {
-          threads = ACE_OS::atoi(argv[i + 1]);
+          threads = ACE_OS::atoi (argv[i + 1]);
         }
 
       // create a separate server thread
