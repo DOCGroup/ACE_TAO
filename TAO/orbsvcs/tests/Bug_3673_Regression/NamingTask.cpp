@@ -57,7 +57,7 @@ int NamingTask::svc ()
     // We are not going to look for other naming servers
     TAO_Naming_Server naming;
     if (naming.init(orb_.in(),
-                    poa.in(),
+                    poa.in (),
                     ACE_DEFAULT_MAP_SIZE,
                     0,
                     0,

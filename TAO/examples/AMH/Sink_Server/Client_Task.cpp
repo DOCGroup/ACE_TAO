@@ -32,7 +32,7 @@ Client_Task::parse_args ()
           case 'n':
             {
               int const iterations = ACE_OS::atoi (get_opts.opt_arg ());
-              if (iterations >= 0 )
+              if (iterations >= 0)
               {
                 this->iterations_ = iterations;
               }

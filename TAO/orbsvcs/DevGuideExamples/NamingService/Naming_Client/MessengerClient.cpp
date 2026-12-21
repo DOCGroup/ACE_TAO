@@ -20,9 +20,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
     // Resolve the Messenger object
     CosNaming::Name name;
-    name.length( 2 );
-    name[0].id = CORBA::string_dup( "example" );
-    name[1].id = CORBA::string_dup( "Messenger" );
+    name.length (2);
+    name[0].id = CORBA::string_dup ("example");
+    name[1].id = CORBA::string_dup ("Messenger");
     CORBA::Object_var obj = CORBA::Object::_nil();
     while (CORBA::is_nil(obj.in())) {
       try {
@@ -40,8 +40,8 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       return 1;
     }
 
-    CORBA::String_var message = CORBA::string_dup( "Hello!" );
-    messenger->send_message( "TAO User", "TAO Test", message.inout() );
+    CORBA::String_var message = CORBA::string_dup ("Hello!");
+    messenger->send_message ("TAO User", "TAO Test", message.inout ());
 
     std::cout << "Message was sent" << std::endl;
   }

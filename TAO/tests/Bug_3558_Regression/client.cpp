@@ -89,14 +89,14 @@ test_server (void *arg)
           return ACE_THR_FUNC_RETURN_NULL;
         }
 
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("%D Transport data before invocation to server %d: current size: %d\n"),
                  server_nr,
                  orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
 
       CORBA::String_var the_string = hello->get_string ();
 
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  ACE_TEXT ("%D Transport data after invocation to server %d: current size: %d\n"),
                  server_nr,
                  orb->orb_core ()->lane_resources ().transport_cache ().current_size ()));
@@ -210,7 +210,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ACE_OS::sleep(2);
+      ACE_OS::sleep (2);
 
       if (ACE_Thread_Manager::instance ()->spawn
           (test_server,

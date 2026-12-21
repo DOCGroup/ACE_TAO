@@ -121,9 +121,9 @@ Test_i::shutdown ()
 
 struct Server_Options
 {
-  ACE_TCHAR const *bands_file {ACE_TEXT ("bands")};
-  ACE_TCHAR const *client_propagated_ior {ACE_TEXT ("test1.ior")};
-  ACE_TCHAR const *server_declared_ior {ACE_TEXT ("test2.ior")};
+  ACE_TCHAR const *bands_file {ACE_TEXT("bands")};
+  ACE_TCHAR const *client_propagated_ior {ACE_TEXT("test1.ior")};
+  ACE_TCHAR const *server_declared_ior {ACE_TEXT("test2.ior")};
 };
 
 // Parse command-line arguments.
@@ -350,8 +350,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Parse arguments.
       int result =
-        parse_args (argc,
-                    argv, options);
+        parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;

@@ -79,7 +79,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_bool (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPOverwrite"),
+                                      ACE_TEXT ("-DTPOverwrite"),
                                       overwrite )) != 0)
         {
           if (r < 0)
@@ -150,7 +150,7 @@ TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
       else if ((r = this->parse_long (curarg,
                                       argc,
                                       argv,
-                                      ACE_TEXT("-DTPQueue"),
+                                      ACE_TEXT ("-DTPQueue"),
                                       val )) != 0)
         {
           if (r < 0)

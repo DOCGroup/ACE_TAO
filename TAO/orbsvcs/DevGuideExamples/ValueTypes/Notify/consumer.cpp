@@ -139,8 +139,8 @@ public:
     try {
       if (connected_) {
         connected_ = false;
-        poa_->deactivate_object(id_.in());
-        supplier_->disconnect_push_supplier();
+        poa_->deactivate_object (id_.in ());
+        supplier_->disconnect_push_supplier ();
         orb_->shutdown(0);
         std::cout << "Consumer disconnected." << std::endl;
       }
@@ -197,7 +197,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
     }
 
     poa->destroy(1, 1);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   } catch (CORBA::Exception const & e) {
