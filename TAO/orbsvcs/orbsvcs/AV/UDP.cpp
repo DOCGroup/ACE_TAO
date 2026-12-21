@@ -75,7 +75,7 @@ TAO_AV_UDP_Flow_Handler::get_handle () const
   if (TAO_debug_level > 0)
   {
     ORBSVCS_DEBUG ((LM_DEBUG, "TAO_AV_UDP_Flow_Handler::get_handle:%H\n",
-                this->sock_dgram_.get_handle ()));
+                    this->sock_dgram_.get_handle ()));
   }
 
   return this->sock_dgram_.get_handle () ;
@@ -697,7 +697,7 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
 
                   if (entry->is_multicast ())
                     {
-                      control_inet_addr =  dynamic_cast<ACE_INET_Addr*> (entry->control_address ()) ;
+                      control_inet_addr = dynamic_cast<ACE_INET_Addr*> (entry->control_address ());
                     }
                   else
                     {
