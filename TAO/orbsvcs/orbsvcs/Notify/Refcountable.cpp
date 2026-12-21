@@ -177,7 +177,10 @@ TAO_Notify_Tracker::get_instance ()
 void
 TAO_Notify_Tracker::add (TAO_Notify_Refcountable *p)
 {
-  if ( p == nullptr ) return;
+  if ( p == nullptr )
+    {
+      return;
+    }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   int id = ++id_counter_;
@@ -200,7 +203,10 @@ TAO_Notify_Tracker::add (TAO_Notify_Refcountable *p)
 void
 TAO_Notify_Tracker::remove (TAO_Notify_Refcountable const *p)
 {
-  if ( p == nullptr ) return;
+  if ( p == nullptr )
+    {
+      return;
+    }
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
   int ref_id = p->ref_id_;

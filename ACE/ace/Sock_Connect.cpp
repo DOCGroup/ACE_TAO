@@ -422,10 +422,12 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
                      continue;
 
                    if (ACE::debug ())
-                     ACELIB_DEBUG ((LM_DEBUG,
-                                 ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
-                                 ACE_TEXT ("found fqdn within alias as %C\n"),
-                                 *q));
+                     {
+                       ACELIB_DEBUG ((LM_DEBUG,
+                                   ACE_TEXT ("(%P|%t) - ACE::get_fqdn, ")
+                                   ACE_TEXT ("found fqdn within alias as %C\n"),
+                                   *q));
+                     }
                    ACE_OS::strcpy (hostname, *q);
 
                    return 0;

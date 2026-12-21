@@ -101,8 +101,10 @@ child (char *shm)
   // semaphore wrappers.
   while ((result = mutex.tryacquire ()) == -1)
     if (errno == EAGAIN)
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P) spinning in child!\n")));
+      {
+        ACE_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("(%P) spinning in child!\n")));
+      }
     else
       {
         ACE_ERROR ((LM_ERROR,

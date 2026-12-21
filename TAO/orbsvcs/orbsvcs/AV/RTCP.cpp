@@ -75,9 +75,11 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
                               std::addressof (more));
 
             if (!sr.is_valid (first_rtcp_packet))
-              ORBSVCS_DEBUG ((LM_DEBUG,
-                          "TAO_AV_RTCP_Callback::receive_control_frame - "
-                          "warning invalid rtcp packet\n"));
+              {
+                ORBSVCS_DEBUG ((LM_DEBUG,
+                            "TAO_AV_RTCP_Callback::receive_control_frame - "
+                            "warning invalid rtcp packet\n"));
+              }
 
             if (this->inputs_.find (sr.ssrc (), c) == -1)
               {

@@ -175,7 +175,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           ++count;
         }
         else
-          break; // Seen first ok message.
+          {
+            break; // Seen first ok message.
+          }
       }
 
       if (lost_count != count)

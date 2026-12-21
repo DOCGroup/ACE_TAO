@@ -474,7 +474,9 @@ ACE_SOCK_SEQPACK_Acceptor::open (ACE_Addr const &local_sap,
                       g,
                       flags,
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return this->shared_open (local_sap, protocol_family, backlog);
@@ -538,7 +540,9 @@ ACE_SOCK_SEQPACK_Acceptor::open (ACE_Addr const &local_sap,
                       protocol_family,
                       protocol,
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return this->shared_open (local_sap,
@@ -579,7 +583,9 @@ ACE_SOCK_SEQPACK_Acceptor::open (ACE_Multihomed_INET_Addr const &local_sap,
                       protocol_family,
                       protocol,
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       return this->shared_open (local_sap,

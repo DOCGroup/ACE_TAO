@@ -120,7 +120,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fclose (output_file);
       }
     else
-      ACE_ERROR_RETURN ((LM_ERROR, "ior file name is null\n"), 1);
+      {
+        ACE_ERROR_RETURN ((LM_ERROR, "ior file name is null\n"), 1);
+      }
 
     orb->run ();
 

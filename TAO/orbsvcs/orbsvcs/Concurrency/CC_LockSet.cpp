@@ -64,7 +64,9 @@ CORBA::Boolean CC_LockSet::compatible (CC_LockModeEnum mr)
   for (size_t i = CC_IR; i <= CC_W; i++)
     if (this->lock_[i] > 0)
       if (!this->compatible_[i][mr])
-        return false;
+        {
+          return false;
+        }
 
   return true;
 }

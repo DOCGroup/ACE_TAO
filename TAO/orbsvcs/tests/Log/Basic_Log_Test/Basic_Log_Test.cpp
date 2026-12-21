@@ -289,7 +289,9 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
         record[0] <<= t.in ();
         basicLog_->write_records(record);
         if (l == 0)
-          break; // silence an 'infinite loop' warning
+          {
+            break; // silence an 'infinite loop' warning
+          }
     }
   }
   else

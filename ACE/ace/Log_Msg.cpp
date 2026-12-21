@@ -352,7 +352,9 @@ ACE_Log_Msg::instance ()
 
   // Get the tss_log_msg from thread-specific storage.
   if (ACE_Thread::getspecific (*(log_msg_tss_key ()), &temp) == -1)
-    return nullptr; // This should not happen!
+    {
+      return nullptr; // This should not happen!
+    }
 
   tss_log_msg = static_cast <ACE_Log_Msg *> (temp);
 
@@ -373,7 +375,9 @@ ACE_Log_Msg::instance ()
       if (ACE_Thread::setspecific (*(log_msg_tss_key()),
                                     reinterpret_cast<void *> (tss_log_msg))
           != 0)
-        return nullptr; // Major problems, this should *never* happen!
+        {
+          return nullptr; // Major problems, this should *never* happen!
+        }
     }
 
   return tss_log_msg;
@@ -1742,7 +1746,9 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                   for (tmp_indent = wp;
                        tmp_indent;
                        --tmp_indent)
-                    *bp++ = ' ';
+                    {
+                      *bp++ = ' ';
+                    }
 
                   *bp = '\0';
                   bspace -= static_cast<size_t> (wp);
@@ -2126,8 +2132,10 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                   fp[0] = *format_str;
                   fp[1] = '\0';
                   if (can_check)
-                    this_len = ACE_OS::snprintf
-                      (bp, bspace, format, va_arg (argp, int));
+                    {
+                      this_len = ACE_OS::snprintf
+                        (bp, bspace, format, va_arg (argp, int));
+                    }
                   else
                     {
                       this_len = ACE_OS::sprintf
@@ -2405,7 +2413,10 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt)
   this->logger_->conditional_values_.is_set_ = false;
 
   this->enabled_ = this->logger_->log_priority_enabled (prio);
-  if (!this->enabled_) return;
+  if (!this->enabled_)
+    {
+      return;
+    }
 
   if (conditional_values)
     {
@@ -2763,7 +2774,9 @@ bool ACE_Log_Formatter::process_conversion ()
       return false;
     case ':':
       if (sizeof (time_t) == 8)
-        std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
+        {
+          std::strcpy (this->fp_, ACE_INT64_FORMAT_SPECIFIER_ASCII + 1); // skip %
+        }
       else
         {
           std::strcpy (this->fp_, "d");
@@ -2797,7 +2810,10 @@ void ACE_Log_Formatter::insert_pct_S (int sig)
 template <typename ArgT>
 void ACE_Log_Formatter::insert_arg (ArgT arg, bool allow_star)
 {
-  if (!this->enabled_) return;
+  if (!this->enabled_)
+    {
+      return;
+    }
 
   this->prepare_format ();
 
@@ -2829,7 +2845,10 @@ void ACE_Log_Formatter::insert_arg (ArgT arg, bool allow_star)
 template <typename ArgT>
 void ACE_Log_Formatter::insert_arg (ArgT *arg)
 {
-  if (!this->enabled_) return;
+  if (!this->enabled_)
+    {
+      return;
+    }
 
   this->prepare_format ();
 
@@ -2972,7 +2991,10 @@ bool ACE_Log_Formatter::to_record (ACE_Log_Record &record)
     }
 
   this->prepare_format ();
-  if (this->bspace_) *this->bp_ = 0;
+  if (this->bspace_)
+    {
+      *this->bp_ = 0;
+    }
 
   record.priority (this->priority_);
   record.time_stamp (ACE_OS::gettimeofday ());

@@ -97,8 +97,11 @@ DT_Test::check_supported_priorities ()
                       " to run the test, aborting\n"));
           ACE_OS::exit (2);
         }
-      else ACE_DEBUG ((LM_DEBUG, "max_priority = %d, min_priority = %d\n",
-                       max_priority_, min_priority_));
+      else
+        {
+          ACE_DEBUG ((LM_DEBUG, "max_priority = %d, min_priority = %d\n",
+                         max_priority_, min_priority_));
+        }
     }
 }
 

@@ -135,9 +135,11 @@ CosNaming_Client::parse_args ()
               ACE_OS::fopen (get_opts.opt_arg (), "w");
 
             if (ior_output_file == nullptr)
-              ACE_ERROR_RETURN ((LM_ERROR,
-                                 "Unable to open %s for writing: %p\n",
-                                 get_opts.opt_arg ()), -1);
+              {
+                ACE_ERROR_RETURN ((LM_ERROR,
+                                   "Unable to open %s for writing: %p\n",
+                                   get_opts.opt_arg ()), -1);
+              }
 
             ACE_NEW_RETURN (this->test_,
                             Persistent_Test_Begin (this->orbmgr_.orb (),

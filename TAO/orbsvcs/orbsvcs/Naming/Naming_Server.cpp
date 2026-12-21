@@ -720,7 +720,9 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
                                               ACE_DEFAULT_MULTICAST_ADDR,
 #endif /* ACE_HAS_IPV6 */
                                               TAO_SERVICEID_NAMESERVICE) == -1)
-                return -1;
+                {
+                  return -1;
+                }
             }
 
           // Register event handler for the ior multicast.

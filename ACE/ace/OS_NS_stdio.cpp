@@ -533,7 +533,9 @@ ACE_OS::vasprintf_emulation(char **bufp, char const *format, va_list argptr)
       va_end (aq);
 
       if (size != -1)
-        *bufp = buf;
+        {
+          *bufp = buf;
+        }
     }
 
   return size;
@@ -565,7 +567,9 @@ ACE_OS::vaswprintf_emulation(wchar_t **bufp, const wchar_t *format, va_list argp
       va_end (aq);
 
       if (size != -1)
-        *bufp = buf;
+        {
+          *bufp = buf;
+        }
     }
 
   return size;
@@ -898,7 +902,9 @@ namespace { // helpers for vsnprintf_emulation
         }
 
       if (flags.has (SNPRINTF_NEGATIVE))
-        *--it = '-';
+        {
+          *--it = '-';
+        }
       else if (flags.has (SNPRINTF_SPACE) && !flags.has (SNPRINTF_UNSIGNED))
         *--it = ' ';
       else if (flags.has (SNPRINTF_SIGN) && !flags.has (SNPRINTF_UNSIGNED))
@@ -1032,7 +1038,9 @@ namespace { // helpers for vsnprintf_emulation
           char const a = flags.has (SNPRINTF_UCASE) ? 'A' : 'a';
           *it++ = hex_digit (mant, a);
           if (precision >= 0 || flags.has (SNPRINTF_ALT) || mant > 0)
-            *it++ = radix;
+            {
+              *it++ = radix;
+            }
           for (int i = 0; i < precision || precision == -1; ++i)
             {
               if ((precision == -1 && mant == 0) || it == buf + sizeof buf - 8)
@@ -1074,7 +1082,9 @@ namespace { // helpers for vsnprintf_emulation
               precision = 6;
             }
           if (precision > 0 || flags.has (SNPRINTF_ALT))
-            *it++ = radix;
+            {
+              *it++ = radix;
+            }
 
           for (int i = 0; i < precision && it < buf + sizeof buf; ++i)
             {
@@ -1590,7 +1600,9 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
       // Check if positional args are used (%1$d)
       const int posn = snprintf_positional (fmt);
       if (posn && !pos_arg.scanned_)
-        pos_arg.scan (posn, fmt, ap); // POSIX extension
+        {
+          pos_arg.scan (posn, fmt, ap); // POSIX extension
+        }
 
       // Parse flags (+- #'0)
       Snprintf_Flags flags (fmt);
@@ -1799,7 +1811,9 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
 
         case 'n':
           if (flags.has (SNPRINTF_LONGLONG))
-            *GET_ARG (p, long long *) = sb.written_;
+            {
+              *GET_ARG (p, long long *) = sb.written_;
+            }
           else if (flags.has (SNPRINTF_LONG))
             *GET_ARG (p, long *) = static_cast<long> (sb.written_);
 #ifndef ACE_LACKS_STDINT_H
@@ -1816,7 +1830,9 @@ ACE_OS::vsnprintf_emulation (char *buf, size_t max, char const *fmt, va_list ap)
             *GET_ARG (p, signed char *) =
               static_cast<signed char> (sb.written_);
           else
-            *GET_ARG (p, int *) = static_cast<int> (sb.written_);
+            {
+              *GET_ARG (p, int *) = static_cast<int> (sb.written_);
+            }
           break;
 
         default:

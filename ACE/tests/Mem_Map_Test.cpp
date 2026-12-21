@@ -234,8 +234,9 @@ run_main (int, ACE_TCHAR *[])
                                    ACE_DEFAULT_FILE_PERMS);
 #endif
   if ( temp_file_handle == ACE_INVALID_HANDLE)
-
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Open failed\n")), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Open failed\n")), -1);
+    }
 
   // Now reverse the temporary file and write everything to the second
   // temporary file.

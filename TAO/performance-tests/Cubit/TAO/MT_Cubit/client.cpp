@@ -424,10 +424,12 @@ Client_i::activate_low_client ()
           0,                   // size_t stack_size[] = 0,
           0,
           &t_name) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "%p; priority is %d\n",
-                    "activate failed",
-                    this->low_priority_));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "%p; priority is %d\n",
+                      "activate failed",
+                      this->low_priority_));
+        }
 
       if (this->ts_->use_multiple_priority_ == 1)
         {

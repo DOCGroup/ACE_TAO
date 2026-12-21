@@ -96,7 +96,9 @@ namespace
 
     if (!(cdr.skip_ulong () // Skip encapsulation length.
           && cdr >> TAO_InputCDR::to_boolean (byte_order)))
-      return false;
+      {
+        return false;
+      }
 
     cdr.reset_byte_order (byte_order);
 
@@ -533,7 +535,9 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
             dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
 
           if (!rtc)
-            return false;  // Should never occur.
+            {
+              return false;  // Should never occur.
+            }
 
           rtc->set_recursive_tc (master_tc);
         }
@@ -840,7 +844,9 @@ TAO::TypeCodeFactory::tc_union_factory (CORBA::TCKind /* kind */,
             dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
 
           if (!rtc)
-            return false;  // Should never occur.
+            {
+              return false;  // Should never occur.
+            }
 
           rtc->set_recursive_tc (master_tc);
         }
@@ -1245,7 +1251,9 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
             dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
 
           if (!rtc)
-            return false;  // Should never occur.
+            {
+              return false;  // Should never occur.
+            }
 
           rtc->set_recursive_tc (master_tc);
         }
@@ -1613,7 +1621,9 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
                   dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
 
               if (!rtc)
-                return false;  // Should never occur.
+                {
+                  return false;  // Should never occur.
+                }
 
               rtc->set_recursive_tc (tc_struct);
             }
@@ -1638,7 +1648,9 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
                 dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
 
               if (!rtc)
-                return false;  // Should never occur.
+                {
+                  return false;  // Should never occur.
+                }
 
               rtc->set_recursive_tc (tc_union);
             }
@@ -1665,7 +1677,9 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
                 dynamic_cast<TAO::TypeCode::Indirected_Type *> (info.type);
 
               if (!rtc)
-                return false;  // Should never occur.
+                {
+                  return false;  // Should never occur.
+                }
 
               rtc->set_recursive_tc (tc_value);
             }

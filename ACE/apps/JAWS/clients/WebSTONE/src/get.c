@@ -200,7 +200,9 @@ get(char *loc, NETPORT port, char *url, rqst_timer_t *timer)
     offset = headerbuffer;
     while (offset < headerbuffer+headerlen && *offset) {
         if (*offset++ != '\n')
+          {
             continue;
+          }
 
         if (mystrincmp(offset, CONTENT_LENGTH_STRING, strlen( CONTENT_LENGTH_STRING)) == 0) {
             sscanf(offset+strlen(CONTENT_LENGTH_STRING), "%d", &contentlength);
@@ -304,9 +306,13 @@ get(char *loc, NETPORT port, char *url, rqst_timer_t *timer)
 
 error:
     if (!BADSOCKET(sock))
+      {
         NETCLOSE(sock);
+      }
     if (outputfile != -1)
+      {
         close(outputfile);
+      }
     GETTIMEOFDAY(&timer->exittime, &timer->exittimezone);   /* needed? */
     return -1;
 }

@@ -94,7 +94,9 @@ ACE_SV_Semaphore_Complex::open (key_t k,
              perms | ACE_SV_Semaphore_Complex::ACE_CREATE);
 
           if (this->internal_id_ == -1)
-            return -1; // permission problem or tables full
+            {
+              return -1; // permission problem or tables full
+            }
 
           // When the <ACE_SV_Semaphore_Complex> is created, we know
           // that the value of all 3 members is 0.  Get a lock on the
@@ -160,7 +162,9 @@ ACE_SV_Semaphore_Complex::open (key_t k,
     {
       this->internal_id_ = ACE_OS::semget (this->key_, 2 + nsems, 0);
       if (this->internal_id_ == -1)
-        return -1;                      // doesn't exist or tables full
+        {
+          return -1;                      // doesn't exist or tables full
+        }
 
       // Decrement the process counter. We don't need a lock to do this.
       if (ACE_OS::semop (this->internal_id_,

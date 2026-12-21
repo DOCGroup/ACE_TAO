@@ -77,10 +77,11 @@ TAO::HTIOP::Acceptor::create_profile (TAO::ObjectKey const &object_key,
 
   if (priority == TAO_INVALID_PRIORITY
       /* && this->orb_core_->orb_params()->shared_profile () == 0 */)
-
-    return this->create_new_profile (object_key,
-                                     mprofile,
-                                     priority);
+    {
+      return this->create_new_profile (object_key,
+                                       mprofile,
+                                       priority);
+    }
   else
     {
       return this->create_shared_profile (object_key,
@@ -889,7 +890,9 @@ int
 TAO::HTIOP::Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    return 0;  // No options to parse.  Not a problem.
+    {
+      return 0;  // No options to parse.  Not a problem.
+    }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -980,7 +983,9 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
           begin = end + 1;
         }
       else
-        break;  // No other options.
+        {
+          break;  // No other options.
+        }
     }
   return 0;
 }

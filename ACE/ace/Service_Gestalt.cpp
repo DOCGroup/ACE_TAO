@@ -287,7 +287,9 @@ ACE_Service_Gestalt::load_static_svcs ()
   ACE_TRACE ("ACE_Service_Gestalt::load_static_svcs");
 
   if (this->static_svcs_ == nullptr)
-    return 0; // Nothing to do
+    {
+      return 0; // Nothing to do
+    }
 
   ACE_Static_Svc_Descriptor **ssdp {};
   for (ACE_STATIC_SVCS_ITERATOR iter (*this->static_svcs_);
@@ -323,7 +325,9 @@ ACE_Service_Gestalt::find_static_svc_descriptor (ACE_TCHAR const * name, ACE_Sta
       if (ACE_OS::strcmp ((*ssdp)->name_, name) == 0)
         {
           if (ssd != nullptr)
-            *ssd = *ssdp;
+            {
+              *ssd = *ssdp;
+            }
 
           return 0;
         }

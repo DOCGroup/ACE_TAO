@@ -169,10 +169,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     for ( ;; ) {
       s_bytes = atm_stream.send_n( buf, BUFSIZ, 0 );
       if ( s_bytes == -1 )
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "%p\n",
-                           "send_n"),
-                           1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "%p\n",
+                             "send_n"),
+                             1);
+        }
 
       total += s_bytes;
 

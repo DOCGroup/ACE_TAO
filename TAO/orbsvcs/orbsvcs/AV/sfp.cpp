@@ -702,9 +702,12 @@ TAO_SFP_Base::send_message (TAO_AV_Transport *transport,
   ssize_t n = transport->send (stream.begin ());
   if (n == -1)
     {
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
-                  "TAO: (%P|%t) closing conn after fault %p\n",
-                  "GIOP::send_request ()"));
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG,
+                    "TAO: (%P|%t) closing conn after fault %p\n",
+                    "GIOP::send_request ()"));
+        }
       return -1;
     }
   // EOF.
@@ -922,13 +925,19 @@ void
 TAO_SFP_Base::dump_buf (char *buffer,int size)
 {
   char *buf = buffer;
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"\n========================================\n"));
+  if (TAO_debug_level > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"\n========================================\n"));
+    }
   for (int i {};i<size;i++)
     if (TAO_debug_level > 0)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,"%d ",buf[i]));
     }
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"\n========================================\n"));
+  if (TAO_debug_level > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,"\n========================================\n"));
+    }
 }
 
 // TAO_SFP_Object

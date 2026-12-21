@@ -33,7 +33,9 @@ ACE::ldfind (ACE_TCHAR const * filename,
                                          expanded_filename,
                                          sizeof expanded_filename
                                          / sizeof (ACE_TCHAR)))
-    filename = expanded_filename;
+    {
+      filename = expanded_filename;
+    }
 #endif /* ACE_WIN32 */
 
   ACE_TCHAR tempcopy[MAXPATHLEN + 1];

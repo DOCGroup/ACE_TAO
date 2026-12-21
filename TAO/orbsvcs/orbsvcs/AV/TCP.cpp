@@ -664,7 +664,9 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
   if (this->peer ().get_option (SOL_SOCKET, /*IPPROTO_TCP,*/
                                 SO_RCVBUF,
                                 (void *) &buf_size, &s) == -1)
-       buf_size = BUFSIZ;
+    {
+      buf_size = BUFSIZ;
+    }
 
     ((TAO_AV_TCP_Object*)(this->protocol_object_))->frame_.size (buf_size);
 
@@ -682,9 +684,12 @@ TAO_AV_TCP_Flow_Handler::open (void * /*arg*/)
   (void) addr.addr_to_string (server, sizeof (server));
 
   if (TAO_debug_level > 0)
-    if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
-                "(%P|%t) connection to server <%s> on %H\n",
-                server, this->peer ().get_handle ()));
+    if (TAO_debug_level > 0)
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG,
+                  "(%P|%t) connection to server <%s> on %H\n",
+                  server, this->peer ().get_handle ()));
+      }
 
   this->peer ().enable (ACE_NONBLOCK);
   // Register the handler with the reactor.

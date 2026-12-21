@@ -240,7 +240,9 @@ ACE_URL_Local_Locator::modify_offer (ACE_WString const &offer_id,
         item->offer_->url_properties ()[i] = working[i];
 
       if (url != nullptr)
-        item->offer_->url (url->fast_rep ()); // replace URL location.
+        {
+          item->offer_->url (url->fast_rep ()); // replace URL location.
+        }
       return 0;
     }
   errno = ACE_URL_Locator::NO_SUCH_OFFER;

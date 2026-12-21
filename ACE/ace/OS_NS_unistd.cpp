@@ -917,7 +917,9 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
               }
           }
         else
-          *cp++ = *ptr++;
+          {
+            *cp++ = *ptr++;
+          }
 
       *cp = ACE_TEXT ('\0');
 

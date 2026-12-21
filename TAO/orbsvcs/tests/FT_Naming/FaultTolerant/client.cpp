@@ -695,8 +695,10 @@ do_failover_name_test (
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR (( LM_ERROR,
-                       ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          {
+            ACE_ERROR (( LM_ERROR,
+                         ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          }
       }
 
     // Remove the second to last context from the wide root Naming Context
@@ -772,8 +774,10 @@ do_failover_name_test (
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR (( LM_ERROR,
-                       ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          {
+            ACE_ERROR (( LM_ERROR,
+                         ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          }
       }
   }
   catch (CORBA::Exception const & ex)
@@ -1895,8 +1899,10 @@ do_equivalence_name_test (
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          }
       }
 
     // Remove the second to last context from the wide root Naming Context
@@ -1968,8 +1974,10 @@ do_equivalence_name_test (
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR (( LM_ERROR,
-                       ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          {
+            ACE_ERROR (( LM_ERROR,
+                         ACE_TEXT ("INFO: Was removed after short wait.\n")));
+          }
       }
   }
   catch (CORBA::Exception const & ex)

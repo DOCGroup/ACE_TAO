@@ -230,7 +230,9 @@ void echo_client(void *stream)
   FD_ZERO(&readfds);
   for (i = 0; i < num_rexecs; i++)
       if (sockarr[i] != BADSOCKET_VALUE)
-    FD_SET(sockarr[i], &readfds);
+        {
+          FD_SET(sockarr[i], &readfds);
+        }
   rv = select(num_rexecs, &readfds, 0, 0, &timeout);
   if ( rv == 0)
     {
@@ -253,9 +255,13 @@ void echo_client(void *stream)
         /* mark connection closed */
         sockarr[i] = BADSOCKET_VALUE;
         if (len < 0 && WSAGetLastError() == WSANOTINITIALISED)
-      return;
+          {
+            return;
+          }
         if (len < 0)
-      fprintf(stderr, "Error in echo_client() after NETREAD(): %s\n", neterrstr());
+          {
+            fprintf(stderr, "Error in echo_client() after NETREAD(): %s\n", neterrstr());
+          }
         continue;
     }
 
@@ -403,7 +409,9 @@ extern int  optind;
       } /* end while */
 
     if (numloops && testtime)
-  errexit("Can't have both -l and -t\n");
+      {
+        errexit("Can't have both -l and -t\n");
+      }
 
     if(!havewebserver && !servaddrin_config)
     {

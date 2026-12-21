@@ -471,7 +471,9 @@ ACE_OS::realpath (char const *file_name,
       if (start == dest) // Are we done?
         {
           if (dest - rpath > 1)
-            --dest; // Remove trailing separator if not at root
+            {
+              --dest; // Remove trailing separator if not at root
+            }
           break;
         }
       else if (dest - start == 1 && *start == '.')

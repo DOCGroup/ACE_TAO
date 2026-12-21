@@ -199,9 +199,11 @@ RTCP_Channel_In::update_seq(ACE_UINT16 seq)
           this->init_seq (seq);
 
           if (TAO_debug_level > 0)
-          ORBSVCS_DEBUG ((LM_DEBUG,
-                      "RTCP_Channel_In: large jump in sequence number",
-                      "; init seq\n"));
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                          "RTCP_Channel_In: large jump in sequence number",
+                          "; init seq\n"));
+            }
         }
       else
         {

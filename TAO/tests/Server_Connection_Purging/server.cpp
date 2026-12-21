@@ -56,7 +56,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv, options) != 0)
-        return 1;
+        {
+          return 1;
+        }
 
       test_i *test_impl {};
       ACE_NEW_RETURN (test_impl, test_i (orb.in ()), 1);

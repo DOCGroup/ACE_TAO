@@ -182,7 +182,9 @@ RTCP_BYE_Packet::packet_size()
     {
       size += this->reason_length_ + 1;
       if (size%4)
-        size += 4 - size%4; // pad with zeros to even 32 bit bound
+        {
+          size += 4 - size%4; // pad with zeros to even 32 bit bound
+        }
     }
 
   return size;

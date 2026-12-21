@@ -80,8 +80,10 @@ Test_AnySeq::init_parameters (Param_Test_ptr objref)
             CORBA::Short s;
             s = gen->gen_short ();
                   if (TAO_debug_level > 0)
-              ACE_DEBUG ((LM_DEBUG,
-                          "setting short = %d\n", s));
+                    {
+                      ACE_DEBUG ((LM_DEBUG,
+                                  "setting short = %d\n", s));
+                    }
             this->in_[i] <<= s;
             this->inout_[i] <<= 0; // different from in_
           }

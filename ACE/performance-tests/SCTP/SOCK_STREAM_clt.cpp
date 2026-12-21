@@ -88,10 +88,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                          serverAddr,
                          nullptr,clientAddr, 0, 0, 0, // ALL DEFAULT ARGUMENTS
                          Options_Manager::test_transport_protocol) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) %p\n"),
-                       ACE_TEXT ("connection failed")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("(%P|%t) %p\n"),
+                         ACE_TEXT ("connection failed")),
+                        1);
+    }
 
   // run the test
   ACE_SCTP::HIST testResultsHistogram {};

@@ -151,7 +151,9 @@ ACE_TSS_Emulation::tss_base (void* ts_storage[], u_int *ts_created)
   if (old_ts_storage == 0)
     {
       if (ts_created)
-        *ts_created = 1u;
+        {
+          *ts_created = 1u;
+        }
 
       // Use the ts_storage passed as argument, if non-zero.  It is
       // possible that this has been implemented in the stack. At the
@@ -1307,7 +1309,9 @@ ACE_OS::cond_signal (ACE_cond_t *cv)
       return ACE_OS::sema_post (&cv->sema_);
     }
   else
-    return 0; // No-op
+    {
+      return 0; // No-op
+    }
 # else
   ACE_UNUSED_ARG (cv);
   ACE_NOTSUP_RETURN (-1);
@@ -1957,7 +1961,9 @@ ACE_OS::mutex_init (ACE_mutex_t *m,
           result = 0;
         }
       else
-        result = -1;        // ACE_ADAPT_RETVAL used it for intermediate status
+        {
+          result = -1;        // ACE_ADAPT_RETVAL used it for intermediate status
+        }
     }
 
   // Only do the deletions if the <attributes> parameter wasn't
@@ -4018,7 +4024,9 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
   // assume that ACE_thread_t and ACE_hthread_t are the same.  If this
   // *isn't* correct on some platform, please let us know.
   if (result != -1)
-    *thr_handle = *thr_id;
+    {
+      *thr_handle = *thr_id;
+    }
 
   auto_thread_args.release ();
 
@@ -4218,13 +4226,19 @@ ACE_OS::thr_create (ACE_THR_FUNC func,
   else
     {
       if (thr_id)
-        *thr_id = tid;
+        {
+          *thr_id = tid;
+        }
 
       if (thr_handle)
-        *thr_handle = tid;
+        {
+          *thr_handle = tid;
+        }
 
       if (thr_name && !(*thr_name))
-        *thr_name = ::taskName (tid);
+        {
+          *thr_name = ::taskName (tid);
+        }
 
       auto_thread_args.release ();
       return 0;

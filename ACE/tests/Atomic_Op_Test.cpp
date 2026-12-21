@@ -275,10 +275,22 @@ int test (ACE_TCHAR const * type, int iterations)
   diff = ACE_OS::gettimeofday ();
   for (i = 0; i < iterations; ++i)
     {
-      if (foo != true) ++retval;
-      if (foo == false) ++retval;
-      if (foo != true) ++retval;
-      if (foo == false) ++retval;
+      if (foo != true)
+        {
+          ++retval;
+        }
+      if (foo == false)
+        {
+          ++retval;
+        }
+      if (foo != true)
+        {
+          ++retval;
+        }
+      if (foo == false)
+        {
+          ++retval;
+        }
     }
   diff = ACE_OS::gettimeofday () - diff;
   diff.to_usec (usec);

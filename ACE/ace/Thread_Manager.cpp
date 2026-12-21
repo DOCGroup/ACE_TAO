@@ -686,7 +686,9 @@ ACE_Thread_Manager::spawn_i (ACE_THR_FUNC func,
 # endif /* ! ACE_LACKS_DUP */
 #else  /* ! ACE_HAS_WTHREADS */
   if (t_handle != nullptr)
-    *t_handle = thr_handle;
+    {
+      *t_handle = thr_handle;
+    }
 #endif /* ! ACE_HAS_WTHREADS */
 
   // append_thr also put the <new_thr_desc> into Thread_Manager's
@@ -718,7 +720,9 @@ ACE_Thread_Manager::spawn (ACE_THR_FUNC func,
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   if (grp_id == -1)
-    grp_id = this->grp_id_++; // Increment the group id.
+    {
+      grp_id = this->grp_id_++; // Increment the group id.
+    }
 
   if (priority != ACE_DEFAULT_THREAD_PRIORITY)
     {
@@ -762,7 +766,9 @@ ACE_Thread_Manager::spawn_n (size_t n,
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   if (grp_id == -1)
-    grp_id = this->grp_id_++; // Increment the group id.
+    {
+      grp_id = this->grp_id_++; // Increment the group id.
+    }
 
   for (size_t i = 0; i < n; i++)
     {
@@ -807,7 +813,9 @@ ACE_Thread_Manager::spawn_n (ACE_thread_t thread_ids[],
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
   if (grp_id == -1)
-    grp_id = this->grp_id_++; // Increment the group id.
+    {
+      grp_id = this->grp_id_++; // Increment the group id.
+    }
 
   for (size_t i = 0; i < n; i++)
     {
@@ -1248,7 +1256,9 @@ ACE_Thread_Manager::check_state (ACE_UINT32 state,
     {
       ACE_Thread_Descriptor *desc = ACE_LOG_MSG->thr_desc ();
       if (desc == nullptr)
-        return 0;               // Always return false.
+        {
+          return 0;               // Always return false.
+        }
       thr_state = desc->thr_state_;
     }
   else

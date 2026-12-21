@@ -726,10 +726,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           if (remote_addr.set (dstport, argv[getopt.opt_ind ()]) == -1)
-            ACE_ERROR_RETURN ((LM_ERROR,
-                               "invalid IP address: %s\n",
-                               argv[getopt.opt_ind ()]),
-                              1);
+            {
+              ACE_ERROR_RETURN ((LM_ERROR,
+                                 "invalid IP address: %s\n",
+                                 argv[getopt.opt_ind ()]),
+                                1);
+            }
         }
       getopt.opt_ind ()++;
 

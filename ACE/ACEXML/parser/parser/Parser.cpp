@@ -2923,7 +2923,9 @@ ACEXML_Parser::parse_comment ()
           state += 1;
         }
       else
-        state = 0;              // Reset parse state.
+        {
+          state = 0;              // Reset parse state.
+        }
     }
   return 0;
 }

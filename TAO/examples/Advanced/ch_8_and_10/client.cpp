@@ -252,7 +252,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
             tmstat = CCS::Thermostat::_narrow (list[l]);
             if (CORBA::is_nil (tmstat.in ()))
+              {
                 continue;                   // Skip thermometers
+              }
             len = tss.length();
             tss.length(len + 1);
             tss[len] = tmstat;

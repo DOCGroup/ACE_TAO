@@ -123,7 +123,9 @@ int wpdu::set_trap_info (snmp_pdu *raw_pdu, Pdu const &pdu) const
 
   // TODO: object should emit numeric instead of this kind of mess...
   if ( trapid == coldStart)
-    raw_pdu->trap_type = V1_COLD_START;  // cold start
+    {
+      raw_pdu->trap_type = V1_COLD_START;  // cold start
+    }
   else if ( trapid == warmStart)
     raw_pdu->trap_type = V1_WARM_START;  // warm start
   else if( trapid == linkDown)
@@ -377,7 +379,9 @@ iovec const &wpdu::get_buffer () const
 int wpdu::get_pdu (Pdu &pdu, snmp_version &version)
 {
   if (iovec_.iov_len == 0)
-    return -1; // NO DATA
+    {
+      return -1; // NO DATA
+    }
 
   snmp_pdu *raw_pdu = cmu_snmp::pdu_create(0);
   if (!raw_pdu) {

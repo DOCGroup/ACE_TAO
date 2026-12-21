@@ -206,7 +206,9 @@ TAO_PG_GenericFactory::delete_object (PortableGroup::GenericFactory::FactoryCrea
         }
     }
   else
-    throw PortableGroup::ObjectNotFound ();  // @@
+    {
+      throw PortableGroup::ObjectNotFound ();  // @@
+    }
                                                    //    CORBA::BAD_PARAM
                                                    //    instead?
 

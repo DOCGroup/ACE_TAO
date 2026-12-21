@@ -340,7 +340,9 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
           if (!(*i)->factory ()->requires_explicit_endpoint ())
             {
               if ((*i)->factory ()->tag () == IOP::TAG_INTERNET_IOP)
-                acceptor_count += 2; // IPv4 AND IPv6 endpoints
+                {
+                  acceptor_count += 2; // IPv4 AND IPv6 endpoints
+                }
               else
                 {
                   acceptor_count += 1;
