@@ -118,15 +118,15 @@ Command_Processor::insert (Command *command)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("%p\n"), ACE_TEXT ("enqueue_tail")),
-                              - 1);
+                              -1);
           }
         }
       if (ACE_OS::strcmp (OPTIONS::instance ()->order (), ACE_TEXT ("LIFO")) == 0)
         {
-          if (this->url_queue_.enqueue_head (command) !=0)
+          if (this->url_queue_.enqueue_head (command) != 0)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("%p\n"), ACE_TEXT ("enqueue_head")),
-                              - 1);
+                              -1);
         }
     }
   return 0;

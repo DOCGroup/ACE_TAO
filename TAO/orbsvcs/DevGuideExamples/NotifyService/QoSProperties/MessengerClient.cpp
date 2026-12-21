@@ -41,14 +41,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (parse_args (argc, argv) != 0)
       return 1;
 
-    CORBA::Object_var obj = orb->string_to_object( ior );
+    CORBA::Object_var obj = orb->string_to_object (ior);
     if (CORBA::is_nil(obj.in())) {
       std::cerr << "Nil Messenger reference" << std::endl;
       return 1;
     }
 
     // Narrow
-    Messenger_var messenger = Messenger::_narrow( obj.in() );
+    Messenger_var messenger = Messenger::_narrow (obj.in ());
     if (CORBA::is_nil(messenger.in())) {
       std::cerr << "Argument is not a Messenger reference" << std::endl;
       return 1;
@@ -59,7 +59,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     for (int i=0; i<3; i++) {
       messenger->send_message ("person@company.com",
                                "OCI's Distribution of TAO",
-                               message.inout());
+                               message.inout ());
     }
   }
   catch(const CORBA::Exception& ex)

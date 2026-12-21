@@ -57,7 +57,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-    CORBA::Object_var const tmp = orb->string_to_object(options.ior);
+    CORBA::Object_var const tmp = orb->string_to_object (options.ior);
 
     Test::Payload_Receiver_var const payload_receiver = Test::Payload_Receiver::_narrow (tmp.in ());
 

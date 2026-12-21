@@ -369,14 +369,14 @@ Activator_Options::load_registry_options ()
     }
   this->notify_imr_ = tmpint != 0;
 
-  err = ACE_TEXT_RegQueryValueEx(key, ACE_TEXT("EnvBufLen"), 0, &type,
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("EnvBufLen"), 0, &type,
     (LPBYTE) &tmpint , &sz);
   if (err == ERROR_SUCCESS) {
     ACE_ASSERT(type == REG_DWORD);
   }
   this->env_buf_len_ = tmpint;
 
-  err = ACE_TEXT_RegQueryValueEx(key, ACE_TEXT("MaxEnvArgs"), 0, &type,
+  err = ACE_TEXT_RegQueryValueEx (key, ACE_TEXT ("MaxEnvArgs"), 0, &type,
     (LPBYTE) &tmpint , &sz);
   if (err == ERROR_SUCCESS) {
     ACE_ASSERT(type == REG_DWORD);

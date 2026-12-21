@@ -264,7 +264,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
       this->fp_ = ACE_OS::fopen (this->filename_, "r");
       if (this->fp_ != 0)
         {
-          ACE_DEBUG ((LM_DEBUG,"file opened successfully\n"));
+          ACE_DEBUG ((LM_DEBUG, "file opened successfully\n"));
         }
     }
   catch (CORBA::Exception const &ex)

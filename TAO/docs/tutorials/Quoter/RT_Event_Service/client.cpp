@@ -5,7 +5,7 @@
 #include "ace/OS_NS_string.h"
 #include "tao/Exception.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // First initialize the ORB, that will remove some arguments...

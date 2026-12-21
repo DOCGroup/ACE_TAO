@@ -105,7 +105,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
   if (count_ > events_length) // Ignore the very first batch
   {
     // First check that the sequences are ordered correctly
-    for (CORBA::ULong idx = 1; idx < events.length(); ++idx)
+    for (CORBA::ULong idx = 1; idx < events.length (); ++idx)
     {
       CORBA::Long id = 0;
 

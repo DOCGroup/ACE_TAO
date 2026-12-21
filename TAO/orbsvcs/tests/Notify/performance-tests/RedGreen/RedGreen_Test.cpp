@@ -122,8 +122,8 @@ RedGreen_Test::run ()
 
     while (! consumer_is_done)
     {
-      ACE_Time_Value tv(0, 10 * 1000);
-      this->orb_->run(tv);
+      ACE_Time_Value tv (0, 10 * 1000);
+      this->orb_->run (tv);
     }
 
     this->destroy_ec ();

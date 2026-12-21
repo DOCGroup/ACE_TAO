@@ -128,7 +128,7 @@ public:
   virtual ACE_INET_Addr *source_addr () const = 0;
 
   /// Set the source port for this session.
-  virtual void source_addr (ACE_INET_Addr* source_addr) = 0;
+  virtual void source_addr (ACE_INET_Addr *source_addr) = 0;
 
 
   /**
