@@ -47,7 +47,7 @@ client_thread (void *data)
       latency = et.real_time;
       first_time = 0;
     }
-    if(num_read <= 0)
+    if (num_read <= 0)
       {
         break;
       }

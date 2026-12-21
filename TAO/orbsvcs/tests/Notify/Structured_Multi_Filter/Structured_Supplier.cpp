@@ -202,7 +202,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::EventChannel_var ec =
       client.create_event_channel ("Struct_Multi_Filter", 0);
 
-    ACE_ASSERT(! CORBA::is_nil(ec.in()));
+    ACE_ASSERT (!CORBA::is_nil (ec.in ()));
 
     CORBA::ORB_ptr orb = client.orb ();
 
@@ -232,7 +232,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
     }
 
-    ACE_DEBUG((LM_DEBUG, "Supplier ready...\n"));
+    ACE_DEBUG ((LM_DEBUG, "Supplier ready...\n"));
 
     sig_impl->wait_for_startup ();
 
@@ -244,11 +244,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
     ACE_DEBUG((LM_DEBUG, "\nSupplier sent %d events.\n", num_events));
 
-    sig_impl->wait_for_completion();
+    sig_impl->wait_for_completion ();
 
     ACE_OS::unlink (ior_output_file);
 
-    ec->destroy();
+    ec->destroy ();
 
     return 0;
   }

@@ -14,7 +14,7 @@
 #include "ace/OS_main.h"
 #include "ace/OS_NS_strings.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   FT_EventService event_service;
   return event_service.run (argc, argv);

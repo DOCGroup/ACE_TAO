@@ -30,7 +30,7 @@ private:
   CORBA::Boolean catiiop (char* string);
 
 
-  CORBA::Boolean catior (char const* str);
+  CORBA::Boolean catior (char const *str);
 
   CORBA::Boolean catpoop (char* string);
 

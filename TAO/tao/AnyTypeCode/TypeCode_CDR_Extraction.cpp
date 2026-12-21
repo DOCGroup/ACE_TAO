@@ -69,7 +69,7 @@ namespace
         return false;
       }
 
-    TAO::TypeCodeFactory::TC_Info & info = infos [old_size];
+    TAO::TypeCodeFactory::TC_Info & info = infos[old_size];
 
     try
       {
@@ -126,7 +126,7 @@ namespace
   // Use an ACE::Value_Ptr to provide exception safety and proper
   // copying semantics.
   using union_elem_type = ACE::Value_Ptr<TAO::TypeCode::Case<CORBA::String_var,
-                                                              CORBA::TypeCode_var> >;
+                                                              CORBA::TypeCode_var>>;
   using union_case_array_type = ACE_Array_Base<union_elem_type>;
 
   // ------------------------------------------------------------
@@ -477,7 +477,7 @@ TAO::TypeCodeFactory::tc_struct_factory (CORBA::TCKind kind,
   }
 
   using member_array_type = ACE_Array_Base<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                                                        CORBA::TypeCode_var> >;
+                                                                        CORBA::TypeCode_var>>;
 
   member_array_type fields (nfields);
 
@@ -1187,7 +1187,7 @@ TAO::TypeCodeFactory::tc_value_factory (CORBA::TCKind kind,
   }
 
   using member_array_type = ACE_Array_Base<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                                                       CORBA::TypeCode_var> >;
+                                                                       CORBA::TypeCode_var>>;
 
   member_array_type fields (nfields);
 
@@ -1596,7 +1596,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
         {
           // Set remaining parameters.
           using member_array_type = ACE_Array_Base<TAO::TypeCode::Struct_Field<CORBA::String_var,
-                                                                                CORBA::TypeCode_var> >;
+                                                                                CORBA::TypeCode_var>>;
 
           using typecode_type = TAO::TypeCode::Struct<
             CORBA::String_var,
@@ -1649,7 +1649,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc)
         {
           // Set remaining parameters.
           using member_array_type = ACE_Array_Base<TAO::TypeCode::Value_Field<CORBA::String_var,
-                                                                               CORBA::TypeCode_var> >;
+                                                                               CORBA::TypeCode_var>>;
 
           using typecode_type = TAO::TypeCode::Value<CORBA::String_var,
                                                       CORBA::TypeCode_var,

@@ -4,7 +4,7 @@
 const char *ior = "file://ecf.ior";
 
 CosNotifyChannelAdmin::EventChannel_var
-get_event_channel(CORBA::ORB_ptr orb)
+get_event_channel (CORBA::ORB_ptr orb)
 
 {
   CosNotifyChannelAdmin::EventChannel_var ec;

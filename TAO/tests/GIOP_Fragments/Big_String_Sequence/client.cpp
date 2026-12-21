@@ -67,7 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
        ACE_ERROR_RETURN ((LM_ERROR, "Expected length 2\n"), -1);
     }
     const char* value = (*list)[0].in();
-    size_t length = std::strlen(value);
+    size_t length = std::strlen (value);
     ACE_DEBUG ((LM_DEBUG,
                 "First element has length %u\n",
                 length));

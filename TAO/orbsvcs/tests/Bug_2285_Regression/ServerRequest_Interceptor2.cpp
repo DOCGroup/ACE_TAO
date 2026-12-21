@@ -97,8 +97,8 @@ TAO249_ServerRequest_Interceptor2::receive_request (
     if (last_exp_time != ftrsc.expiration_time)
       {
         ACE_DEBUG ((LM_DEBUG, "Test Failed - REGRESSION !!! Different expiration times used on consecutive retries of the same op!!\n"));
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Previous expiration: %Q\n"), last_exp_time));
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Current expiration : %Q\n"), ftrsc.expiration_time));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Previous expiration: %Q\n"), last_exp_time));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Current expiration : %Q\n"), ftrsc.expiration_time));
         return;
       }
 
@@ -135,9 +135,9 @@ TAO249_ServerRequest_Interceptor2::receive_request (
 
             // There has already been an attempt after the last server passed the expiration time
             ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Client ORB is still retrying after the expiration time!!\n"));
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Expiration time  : %Q\n"), last_exp_time));
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Previous attempt : %Q\n"), last_expired_attempt));
-            ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Time now         : %Q\n"), now));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Expiration time  : %Q\n"), last_exp_time));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Previous attempt : %Q\n"), last_expired_attempt));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Time now         : %Q\n"), now));
             return;
           }
         else

@@ -143,7 +143,7 @@ public:
       if (event_count_ >= num_events_ && num_events_ > 0) {
         std::cout << "Supplier stopping after sending "
                   << event_count_ << " events." << std::endl;
-        disconnect();
+        disconnect ();
       } else {
         schedule_next_event(EVENT_DELAY);
       }
@@ -238,13 +238,13 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
 
     {
       TestSupplier supplier(num_events, ecf.in(), orb.in(), poa.in());
-      orb->run();
+      orb->run ();
     }
 
     event_ = nullptr;
 
     poa->destroy(1, 1);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   } catch (CORBA::Exception const & e) {

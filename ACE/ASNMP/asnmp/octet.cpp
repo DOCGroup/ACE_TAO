@@ -184,7 +184,7 @@ OctetStr &OctetStr::operator= (OctetStr const &octet)
 
    // free up previous memory if needed
    if ( smival.value.string.len ) {
-     reset_octet_smi(smival);
+     reset_octet_smi (smival);
    }
 
    if (!octet.smival.value.string.len) {

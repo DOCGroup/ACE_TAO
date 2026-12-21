@@ -271,7 +271,7 @@ Library::resolve (Sig_List &undefs)
     }
     else
       for (int i = 0; i < num_modules_; i++)
-        if (modules_[i]->extref() == 0 &&
+        if (modules_[i]->extref () == 0 &&
             modules_[i]->exports().index_of(uname) != -1)
           {
             undefs.remove_current ();

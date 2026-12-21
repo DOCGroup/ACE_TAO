@@ -54,7 +54,7 @@ Log::process_file (const ACE_TCHAR *filename, const char *alias)
   size_t maxline = 1000;
   char *buffer = new char[maxline];
   this->offset_ = 1;
-  while ((text = std::strchr(base,'\n')) != nullptr)
+  while ((text = std::strchr (base, '\n')) != nullptr)
     {
       linelen = text - base;
       if (linelen >= maxline)
@@ -257,12 +257,12 @@ Log::parse_HEXDUMP_i ()
 void
 Log::parse_dump_giop_msg_i ()
 {
-  int sending = std::strstr (this->info_,"send") != nullptr ? 0 : 1;
-  int type =  std::strstr (this->info_,"Request") != nullptr ? 0 : 1;
+  int sending = std::strstr (this->info_, "send") != nullptr ? 0 : 1;
+  int type =  std::strstr (this->info_, "Request") != nullptr ? 0 : 1;
   int mode = sending + type * 2;
 
   char *pos = strrchr (this->info_,'[');
-  long rid = std::strtol (pos + 1, nullptr, 10);
+  long rid = std::strtol(pos + 1, nullptr, 10);
   PeerProcess *pp = this->thr_->incoming();
   if (pp == nullptr)
     {
@@ -367,8 +367,8 @@ Log::parse_dump_giop_msg_i ()
 void
 Log::parse_open_listener_i ()
 {
-  char *addr = std::strchr(this->info_,'<') +1;
-  char *c = std::strchr(addr,'>');
+  char *addr = std::strchr (this->info_, '<') + 1;
+  char *c = std::strchr (addr, '>');
   *c = '\0';
   Endpoint server_addr(addr);
   this->hostproc_->add_listen_endpoint(server_addr);
@@ -377,8 +377,8 @@ Log::parse_open_listener_i ()
 void
 Log::parse_got_existing_i ()
 {
-  char *hpos = std::strchr(this->info_,'[');
-  long handle = std::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr (this->info_, '[');
+  long handle = std::strtol (hpos + 1, nullptr, 10);
 
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
@@ -395,10 +395,10 @@ Log::parse_got_existing_i ()
 void
 Log::parse_muxed_tms_i ()
 {
-  char *hpos = std::strchr(this->info_,'[');
-  long handle = std::strtol(hpos+1,nullptr,10);
-  hpos = std::strchr(hpos, '<');
-  long req_id = std::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr (this->info_, '[');
+  long handle = std::strtol (hpos + 1, nullptr, 10);
+  hpos = std::strchr (hpos, '<');
+  long req_id = std::strtol (hpos + 1, nullptr, 10);
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
     {
@@ -432,8 +432,8 @@ Log::parse_exclusive_tms_i ()
                   this->offset_, this->origin_.c_str(), handle, this->info_));
       return;
     }
-  char *rpos = std::strchr(this->info_, '<');
-  long req_id = std::strtol(rpos+1,nullptr,10);
+  char *rpos = std::strchr (this->info_, '<');
+  long req_id = std::strtol (rpos + 1, nullptr, 10);
 
   Invocation *inv = pp->new_invocation(req_id, this->thr_);
   if (inv == nullptr)
@@ -447,8 +447,8 @@ Log::parse_exclusive_tms_i ()
 void
 Log::parse_process_parsed_msgs_i ()
 {
-  char *hpos = std::strchr(this->info_, '[');
-  long handle = std::strtol(hpos+1, nullptr, 10);
+  char *hpos = std::strchr (this->info_, '[');
+  long handle = std::strtol (hpos + 1, nullptr, 10);
 
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
@@ -474,8 +474,8 @@ Log::parse_wait_for_event_i ()
 //   char *pos = ACE_OS::strchr (this->info_,'[');
 //   long rid = ACE_OS::strtol(pos+1, 0, 10);
 
-  bool done = (std::strstr (this->info_,"done (follower)") != nullptr) ||
-    (std::strstr(this->info_,"(leader) exit") != nullptr);
+  bool done = (std::strstr (this->info_, "done (follower)") != nullptr) ||
+    (std::strstr (this->info_, "(leader) exit") != nullptr);
 
   PeerProcess *pp = this->thr_->incoming();
   if (pp == nullptr)
@@ -498,8 +498,8 @@ Log::parse_wait_on_read_i ()
 void
 Log::parse_make_idle_i ()
 {
-  char *hpos = std::strchr(this->info_,'[');
-  long handle = std::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr (this->info_, '[');
+  long handle = std::strtol (hpos + 1, nullptr, 10);
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
     {
@@ -515,8 +515,8 @@ Log::parse_make_idle_i ()
 void
 Log::parse_cleanup_queue_i ()
 {
-  char *hpos = std::strchr(this->info_,'[');
-  long handle = std::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr (this->info_, '[');
+  long handle = std::strtol (hpos + 1, nullptr, 10);
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
     {
@@ -591,8 +591,8 @@ Log::parse_complete_connection_i ()
   {
     return;
   }
-  char *addr = std::strrchr(this->info_,'<') +1;
-  char *c = std::strchr(addr,'>');
+  char *addr = std::strrchr (this->info_, '<') + 1;
+  char *c = std::strchr (addr, '>');
   *c = '\0';
   //  ACE_DEBUG ((LM_DEBUG, "%d, complete_connection, failed for addr %s\n", this->offset_, addr));
 
@@ -620,8 +620,8 @@ Log::parse_complete_connection_i ()
 void
 Log::parse_close_connection_i ()
 {
-  char *hpos = std::strchr(this->info_,'[');
-  long handle = std::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr (this->info_, '[');
+  long handle = std::strtol (hpos + 1, nullptr, 10);
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp != nullptr)
     {
@@ -638,10 +638,10 @@ Log::parse_close_connection_i ()
 void
 Log::parse_handler_open_i (bool is_ssl)
 {
-  char *addr = std::strrchr(this->info_,'<') +1;
-  char *c = std::strchr(addr,'>');
+  char *addr = std::strrchr (this->info_, '<') + 1;
+  char *c = std::strchr (addr, '>');
   *c = '\0';
-  c = std::strstr(c+1,"on ");
+  c = std::strstr (c + 1, "on ");
   c += 3;
   if (*c == '[')
   {
@@ -747,8 +747,8 @@ Log::parse_handler_open_i (bool is_ssl)
 void
 Log::parse_begin_connection_i ()
 {
-  char *addr = std::strchr(this->info_,'<') +1;
-  char *c = std::strchr(addr,'>');
+  char *addr = std::strchr (this->info_, '<') + 1;
+  char *c = std::strchr (addr, '>');
   *c = '\0';
   PeerProcess *pp = this->hostproc_->find_peer(addr);
   if (pp == nullptr)
@@ -773,8 +773,8 @@ Log::parse_connection_handler_ctor_i ()
 void
 Log::parse_local_addr_i ()
 {
-  char *addr = std::strchr(this->info_,'<') +1;
-  char *c = std::strchr(addr,'>');
+  char *addr = std::strchr (this->info_, '<') + 1;
+  char *c = std::strchr (addr, '>');
   *c = '\0';
 
   PeerProcess *peer = this->thr_->peek_new_connection();
@@ -834,7 +834,7 @@ Log::parse_iiop_connection_handler_ctor_i ()
     }
 
 #if 0
-  char *pos = std::strchr (this->info_,'[') + 1;
+  char *pos = std::strchr (this->info_, '[') + 1;
   long tmp_handle = std::strtol (pos, nullptr, 10);
   //  pp->set_handle (tmp_handle);
 #endif
@@ -844,11 +844,11 @@ void
 Log::parse_wait_for_connection_i ()
 {
   //  ACE_ERROR ((LM_ERROR,"%d: wait_for_connection, line = %s\n", this->offset_, this->info_));
-  if (std::strstr (this->info_,"Connection not complete") == nullptr)
+  if (std::strstr (this->info_, "Connection not complete") == nullptr)
     {
       return;
     }
-  else if (std::strstr (this->info_,"wait done result =") == nullptr)
+  else if (std::strstr (this->info_, "wait done result =") == nullptr)
     {
 #if 0
       char *pos = std::strchr (this->info_, '=') + 2;

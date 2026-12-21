@@ -514,7 +514,7 @@ ECM_Driver::parse_name_list (FILE* file,
                              "error on item %d while %s\n",
                              i, error_msg), -1);
         }
-      ACE_Read_Buffer tmp(file);
+      ACE_Read_Buffer tmp (file);
       char* buf = tmp.read ('\n', '\n', '\0');
       names[i] = CORBA::string_dup (buf);
       tmp.alloc ()->free (buf);

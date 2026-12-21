@@ -64,8 +64,8 @@ namespace ACE
 
       if (::sysctl(req_name, 5, &ifcount, &ifcount_len, (void *)0, 0) == -1)
       {
-        ACELIB_ERROR((LM_ERROR, ACE_TEXT("(%P|%t) %p\n"),
-                  ACE_TEXT("sysctl failed")));
+        ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("sysctl failed")));
 
         return;
       }
@@ -74,7 +74,7 @@ namespace ACE
       {
         int name[6];
         struct ifmibdata ifmd;
-        size_t len = sizeof(ifmd);
+        size_t len = sizeof (ifmd);
 
         name[0] = CTL_NET;
         name[1] = PF_LINK;
@@ -91,13 +91,13 @@ namespace ACE
           break;
         }
 
-        struct if_data * const ifi = &ifmd.ifmd_data;
+        struct if_data *const ifi = &ifmd.ifmd_data;
 
-        if(this->lookup_str_ == "ibytes")
+        if (this->lookup_str_ == "ibytes")
         {
           count += ifi->ifi_ibytes;
         }
-        else if(this->lookup_str_ == "ipackets")
+        else if (this->lookup_str_ == "ipackets")
         {
           count += ifi->ifi_ipackets;
         }

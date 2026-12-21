@@ -246,14 +246,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
         break;
       case 't':
         {
-          int const tnum = ACE_OS::atoi(get_opts.opt_arg());
+          int const tnum = ACE_OS::atoi (get_opts.opt_arg ());
           if (tnum >= 0 && tnum < LAST_TEST)
             {
               tests_to_run |= (1 << tnum);
             }
           else
             {
-              ACE_ERROR_RETURN ((LM_ERROR,"test %d is out of range\n",tnum),-1);
+              ACE_ERROR_RETURN ((LM_ERROR, "test %d is out of range\n", tnum), -1);
             }
           break;
         }
@@ -307,14 +307,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     // Destringify ior
-    CORBA::Object_var const obj = orb->string_to_object(ior);
-    if( CORBA::is_nil( obj.in() ) )
+    CORBA::Object_var const obj = orb->string_to_object (ior);
+    if (CORBA::is_nil (obj.in ()))
       ACE_ERROR_RETURN ((LM_ERROR,
                          "arg is not a valid ior sting"),
                         -1);
 
     // Narrow
-    interop::WChar_Passer_var const server = interop::WChar_Passer::_narrow( obj.in());
+    interop::WChar_Passer_var const server = interop::WChar_Passer::_narrow (obj.in ());
 
     if (CORBA::is_nil (server.in ()))
       {
@@ -331,7 +331,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 (result ? "passed" : "failed")));
     if (kill_server)
     {
-      server->shutdown();
+      server->shutdown ();
     }
   }
   catch (const CORBA::Exception& ex)

@@ -39,8 +39,8 @@ private:
                 const char* name,
                 int min = 0);
 
-  void usage_statement();
-  int arg_dependency_checks();
+  void usage_statement ();
+  int arg_dependency_checks ();
 
 
   CORBA::ORB_var orb_;

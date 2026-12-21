@@ -48,7 +48,7 @@ Echo_Client_Request_Interceptor::send_request (
     if (isRecursive == 3) {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)Echo_Client_Request_Interceptor::send_request(%d) ")
                             ACE_TEXT ("shutdown server 1 now. \n"), isRecursive));
-      server1_shutdownObj->shutdown();
+      server1_shutdownObj->shutdown ();
     }
 
     CORBA::Object_var helloObj = orb->string_to_object(server2_ior);

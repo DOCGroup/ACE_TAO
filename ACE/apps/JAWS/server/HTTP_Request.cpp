@@ -167,7 +167,7 @@ HTTP_Request::parse_request_line (char *const request_line)
               (this->uri () ? this->uri () : "="),
               (this->version () ? this->version () : "HTTP/0.9")));
 
-  std::memmove (buf, ptr, std::strlen (ptr)+1);
+  std::memmove (buf, ptr, std::strlen (ptr) + 1);
 }
 
 int

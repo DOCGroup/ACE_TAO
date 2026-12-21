@@ -181,7 +181,7 @@ server (void *)
     }
   else
     {
-      ACE_TEST_ASSERT(std::memcmp(ACE_ALPHABET, buf, ACE_OS::strlen (ACE_ALPHABET)) == 0);
+      ACE_TEST_ASSERT(std::memcmp (ACE_ALPHABET, buf, ACE_OS::strlen (ACE_ALPHABET)) == 0);
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("End of connection. Closing handle\n")));

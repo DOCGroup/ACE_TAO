@@ -139,40 +139,40 @@ Sender::fill_qos (AVStreams::streamQoS &qos)
               peak_bandwidth));
 
   qos.length (1);
-  qos [0].QoSType =  CORBA::string_dup ("Data_Receiver");
+  qos[0].QoSType = CORBA::string_dup ("Data_Receiver");
 
 #ifdef ACE_HAS_RAPI
-  qos [0].QoSParams.length (10);
+  qos[0].QoSParams.length (10);
 
-  qos [0].QoSParams [0].property_name = CORBA::string_dup ("Service_Type");
+  qos[0].QoSParams[0].property_name = CORBA::string_dup ("Service_Type");
   qos [0].QoSParams [0].property_value <<= (CORBA::Short) 1;//ACE_SERVICETYPE_CONTROLLEDLOAD;
 
-  qos [0].QoSParams [1].property_name = CORBA::string_dup ("Token_Rate");
+  qos[0].QoSParams[1].property_name = CORBA::string_dup ("Token_Rate");
   qos [0].QoSParams [1].property_value <<= (CORBA::ULong) 9200 ;
 
-  qos [0].QoSParams [2].property_name = CORBA::string_dup ("Token_Bucket_Size");
+  qos[0].QoSParams[2].property_name = CORBA::string_dup ("Token_Bucket_Size");
   qos [0].QoSParams [2].property_value <<= (CORBA::ULong) 708;
 
-  qos [0].QoSParams [3].property_name = CORBA::string_dup ("Peak_Bandwidth");
+  qos[0].QoSParams[3].property_name = CORBA::string_dup ("Peak_Bandwidth");
   qos [0].QoSParams [3].property_value <<= (CORBA::ULong) peak_bandwidth;
 
 
-  qos [0].QoSParams [4].property_name = CORBA::string_dup ("Latency");
+  qos[0].QoSParams[4].property_name = CORBA::string_dup ("Latency");
   qos [0].QoSParams [4].property_value <<= (CORBA::ULong) 0;
 
-  qos [0].QoSParams [5].property_name = CORBA::string_dup ("Delay_Variation");
+  qos[0].QoSParams[5].property_name = CORBA::string_dup ("Delay_Variation");
   qos [0].QoSParams [5].property_value <<= (CORBA::ULong) 0;
 
-  qos [0].QoSParams [6].property_name = CORBA::string_dup ("Max_SDU_Size");
+  qos[0].QoSParams[6].property_name = CORBA::string_dup ("Max_SDU_Size");
   qos [0].QoSParams [6].property_value <<= (CORBA::ULong) 368;
 
-  qos [0].QoSParams [7].property_name = CORBA::string_dup ("Minimum_Policed_Size");
+  qos[0].QoSParams[7].property_name = CORBA::string_dup ("Minimum_Policed_Size");
   qos [0].QoSParams [7].property_value <<= (CORBA::ULong) 368;
 
-  qos [0].QoSParams [8].property_name = CORBA::string_dup ("TTL");
+  qos[0].QoSParams[8].property_name = CORBA::string_dup ("TTL");
   qos [0].QoSParams [8].property_value <<= (CORBA::ULong) 25;
 
-  qos [0].QoSParams [9].property_name = CORBA::string_dup ("Priority");
+  qos[0].QoSParams[9].property_name = CORBA::string_dup ("Priority");
   qos [0].QoSParams [9].property_value <<= (CORBA::ULong) 1;
 #else
   qos[0].QoSParams.length (1);
@@ -187,8 +187,7 @@ Sender::bind_to_receiver ()
 {
   CosNaming::Name name (1);
   name.length (1);
-  name [0].id =
-    CORBA::string_dup ("Receiver");
+  name[0].id = CORBA::string_dup ("Receiver");
 
   // Resolve the receiver object reference from the Naming Service
   CORBA::Object_var receiver_mmdevice_obj =

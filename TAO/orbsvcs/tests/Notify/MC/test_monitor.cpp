@@ -163,7 +163,7 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
 }
 
 void
-MonitorTestInterface_i::consumer_stats_check()
+MonitorTestInterface_i::consumer_stats_check ()
 {
   bool foundConsumerStats = false;
   Monitor::NameList_var names = nsm_->get_statistic_names ();

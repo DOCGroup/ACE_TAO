@@ -130,7 +130,7 @@ vary_temp (long temp)
       delta = 0;
     }
 
-  if (ACE_OS::rand() % 2)
+  if (ACE_OS::rand () % 2)
     {
       delta = -delta;
     }

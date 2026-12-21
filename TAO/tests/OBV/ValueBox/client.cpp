@@ -1428,7 +1428,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Obtain reference to the object.
       CORBA::Object_var tmp =
-        orb->string_to_object(options.ior);
+        orb->string_to_object (options.ior);
 
       test_object = Test::_narrow(tmp.in ());
 

@@ -86,7 +86,7 @@ Session::add_process (HostProcess *proc)
 void
 Session::alternate_address (const char *addrspec)
 {
-  const char *equal = std::strchr(addrspec,'=');
+  const char *equal = std::strchr (addrspec, '=');
   if (equal == nullptr)
   {
     return;
@@ -112,7 +112,7 @@ Session::is_equivalent (const ACE_CString &primary,
 void
 Session::default_service (const char *addrspec)
 {
-   const char *equal = std::strchr(addrspec,'=');
+   const char *equal = std::strchr (addrspec, '=');
   if (equal == nullptr)
   {
     return;

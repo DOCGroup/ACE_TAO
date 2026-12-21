@@ -39,12 +39,12 @@ ClientTask::svc ()
     for (CORBA::Long i = 1; i <= 100; ++i)
     {
           // Simple two-way calls.
-      this->foo_->op1();
+      this->foo_->op1 ();
 
-      this->foo_->op2(i);
-      CORBA::Long const value = this->foo_->op3();
+      this->foo_->op2 (i);
+      CORBA::Long const value = this->foo_->op3 ();
 
-      ACE_DEBUG((LM_DEBUG,
+      ACE_DEBUG ((LM_DEBUG,
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",
                  value));
 
@@ -104,19 +104,19 @@ ClientTask::svc ()
       this->foo_->test_fixed_array_arg (fixed_array);
 
       Var_Array var_array;
-      var_array[0] = CORBA::string_dup( "STRING 1" );
-      var_array[1] = CORBA::string_dup( "STRING 2" );
-      var_array[2] = CORBA::string_dup( "STRING 3" );
+      var_array[0] = CORBA::string_dup ("STRING 1");
+      var_array[1] = CORBA::string_dup ("STRING 2");
+      var_array[2] = CORBA::string_dup ("STRING 3");
       this->foo_->test_var_array_arg (var_array);
 
-      Bounded_Var_Size_var bd_var_size_string = new Bounded_Var_Size();
+      Bounded_Var_Size_var bd_var_size_string = new Bounded_Var_Size ();
       char * buffer1 = CORBA::string_dup ("BOUNDED VAR SIZE CHAR");
       bd_var_size_string->replace (ACE_OS::strlen (buffer1) + 1,
                                    buffer1, true);
       this->foo_->test_bounded_var_size_arg (bd_var_size_string.in ());
 
       char * buffer2 = CORBA::string_dup ("UNBOUNDED VAR SIZE CHAR");
-      Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size(100);
+      Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size (100);
       ub_var_size_string->replace (ub_var_size_string->maximum (),
                                    std::strlen (buffer2) + 1,
                                    buffer2,

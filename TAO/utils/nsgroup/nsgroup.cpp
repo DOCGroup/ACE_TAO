@@ -179,7 +179,7 @@ NSGROUP::start_orb ()
     //
     //////////////////////////////////////////////////////////////////////////
     CORBA::Object_var naming_object =
-      orb_->resolve_initial_references("NameService");
+      orb_->resolve_initial_references ("NameService");
 
     CosNaming::NamingContextExt_var name_service_ =
       CosNaming::NamingContextExt::_narrow (naming_object.in ());
@@ -197,7 +197,7 @@ NSGROUP::start_orb ()
   }
   catch (const CORBA::Exception& ex)
   {
-    ex._tao_print_exception (ACE_TEXT("\nException raised initialising ORB\n"));
+    ex._tao_print_exception (ACE_TEXT ("\nException raised initialising ORB\n"));
     return RC_ERROR;
   }
 

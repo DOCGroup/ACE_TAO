@@ -82,7 +82,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     if (parse_args (argc, argv) != 0)
       return 1;
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
     /*Get event_channel*/
     std::cout << "Get event_channel now"  << std::endl;
@@ -133,15 +133,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     CosNotifyFilter::Filter_var filter = dff->create_filter("EXTENDED_TCL");
 
     CosNotification::EventTypeSeq event_types(1);
-    event_types.length(2);
+    event_types.length (2);
 
     event_types[0].domain_name = CORBA::string_dup("Test_domain");
     event_types[0].type_name = CORBA::string_dup("Test_type_name");
     event_types[1].domain_name = CORBA::string_dup("DomainB");
     event_types[1].type_name = CORBA::string_dup("TypeB");
 
-    CosNotifyFilter::ConstraintExpSeq constraints(1);
-    constraints.length(1);
+    CosNotifyFilter::ConstraintExpSeq constraints (1);
+    constraints.length (1);
 
     constraints[0].event_types = event_types;
     constraints[0].constraint_expr = CORBA::string_dup(
@@ -152,10 +152,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     pps->add_filter(filter.in());
 
     std::cout << "Attached a filter to ProxyPushSupplier" << std::endl;
-    std::cout << "The filter's event_types[0].domain_name = " <<  event_types[0].domain_name << std::endl;
-    std::cout << "The filter's event_types[0].type_name = " <<  event_types[0].type_name << std::endl;
-    std::cout << "The filter's event_types[1].domain_name = " <<  event_types[1].domain_name << std::endl;
-    std::cout << "The filter's event_types[1].type_name = " <<  event_types[1].type_name << std::endl;
+    std::cout << "The filter's event_types[0].domain_name = " << event_types[0].domain_name << std::endl;
+    std::cout << "The filter's event_types[0].type_name = " << event_types[0].type_name << std::endl;
+    std::cout << "The filter's event_types[1].domain_name = " << event_types[1].domain_name << std::endl;
+    std::cout << "The filter's event_types[1].type_name = " << event_types[1].type_name << std::endl;
     std::cout << "The filter's constraint_expr=" << constraints[0].constraint_expr << std::endl;
 
     //Connecting a Supplier to a Proxy Consumer

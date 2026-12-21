@@ -142,7 +142,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       CORBA::Object_var tmp =
-        orb->string_to_object(options.server_ior);
+        orb->string_to_object (options.server_ior);
 
       Test::AMI_Buffering_var const ami_buffering = Test::AMI_Buffering::_narrow(tmp.in ());
 
@@ -155,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       tmp =
-        orb->string_to_object(options.admin_ior);
+        orb->string_to_object (options.admin_ior);
 
       Test::AMI_Buffering_Admin_var const ami_buffering_admin = Test::AMI_Buffering_Admin::_narrow(tmp.in ());
 
