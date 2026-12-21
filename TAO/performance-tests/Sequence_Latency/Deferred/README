@@ -1,11 +1,9 @@
 /**
 
-
-
 @page Deferred Synchronous Latency Test README File
 
 	This test tries to estimate the minimum latency for a deferred
-synchronous request.  The test uses a single threaded client and
+synchronous request. The test uses a single threaded client and
 server, and configures the ORB to eliminate common sources of
 overhead, such as locking. This test uses sequence of various data
 types.

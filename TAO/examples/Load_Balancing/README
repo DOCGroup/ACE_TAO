@@ -1,5 +1,3 @@
-
-
 CONTENT:
 
 INTRO
@@ -9,13 +7,11 @@ EXAMPLE DESCRIPTION
 HOW TO RUN
 COMMAND-LINE OPTIONS
 
-
 INTRO
 
 This directory contains: 1) definition and implementation of a simple
 CORBA Load Balancing Service and 2) client and server illustrating the
 use of this service.
-
 
 SOURCE FILES
 
@@ -40,20 +36,19 @@ Identity_Client.cpp:
                     Client and server example, illustrating the use of the
                     Load Balancing Service.
 
-
 SERVICE DESCRIPTION
 
-For interface and detailed description see Load_Balancer.idl.  Two
+For interface and detailed description see Load_Balancer.idl. Two
 load balancing protocols are supported: random and round-robin.
 Servers register their objects with either random or round robin
 object groups, and clients request object references from those groups.
 
 This is a very basic approach to load balancing: there is no feedback
 mechanism to allow registered servers to notify Load Balancing service of
-how busy they are.  Also, the use of the service is not transparent to
+how busy they are. Also, the use of the service is not transparent to
 client applications.
 
-The service can be used in different ways.  Depending
+The service can be used in different ways. Depending
 on the system and its characteristics, it might make more sense for a
 client to either 1) obtain a new object reference from the Load
 Balancing service for each invocation or 2) obtain new references from
@@ -71,14 +66,13 @@ Related material:
         sophisticated Load Balancing implementation, which is
         distributed as one of TAO's Object Services.
 
-
 EXAMPLE DESCRIPTION
 
 Simple client and server are provided to illustrate the use of the
-Load Balancing service (LB).  The server creates two object groups in
-the LB, one random and one round robin.  It then creates the specified
+Load Balancing service (LB). The server creates two object groups in
+the LB, one random and one round robin. It then creates the specified
 number of <Identity> objects and registers them with the random object
-group in LB.  Same is done with the round robin group.  The client
+group in LB. Same is done with the round robin group. The client
 performs the specified number of invocation on <Identity> object,
 contacting the specified group of LB for a new object reference before
 each invocation.
@@ -92,14 +86,13 @@ client, server and load balancing service.)  Alternatively, the
 example (or just the load balancing service) can be started manually.
 
 First, start the Load Balancing service, specifying the file where to
-store its ior.  Then start the server, and, finally, the client, as
+store its ior. Then start the server, and, finally, the client, as
 shown below. Run each executable in its own window for output readability.
 Command-line options are described in the next section.
 
 $ load_balancer -o balancer.ior
 $ server -i file://balancer.ior
 $ client -i file://balancer.ior
-
 
 COMMAND LINE OPTIONS
 
@@ -109,7 +102,6 @@ Load_Balancing Service:
                 increase debug output
  -o <file_name>
                 output file for the <Object_Group_Factory> ior
-
 
 Server:
 
@@ -123,7 +115,6 @@ Server:
  -o <number>
                 number of objects to create/register with the round
                 robin group (default value is 5))
-
 
 Client:
 

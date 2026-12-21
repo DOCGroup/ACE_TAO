@@ -1,5 +1,3 @@
-
-
 This directory contains a simple file transfer test program for the
 Multicast in the TAO's Audio/Video Streaming Service. This program can
 be run using UDP by default
@@ -34,6 +32,3 @@ server -f <filename1>     (machine 1)
 server -f <filename2>     (machine 2)
 
 ftp -f <filename>         (machine 3)
-
-
-

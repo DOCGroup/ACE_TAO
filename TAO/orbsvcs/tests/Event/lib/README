@@ -1,5 +1,3 @@
-
-
 This directory contains a small framework to write tests for the
-real-time event service.  Check the Basic or Performance directories
+real-time event service. Check the Basic or Performance directories
 for examples of its use.

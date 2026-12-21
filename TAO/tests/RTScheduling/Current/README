@@ -1,5 +1,3 @@
-
-
 Case
 ----
 
@@ -19,7 +17,6 @@ To Run
 ------
 
 ./test
-
 
 Typical Output
 --------------
@@ -59,5 +56,3 @@ The Return of the King
 Two Towers
 Fellowship of the Rings
 DT 4 terminated ...
-
-

@@ -43,7 +43,6 @@ This will produce an executable named ``main''.
 Visual C++, you can use the jaws.mdp file located in
 $ACE_ROOT/apps/JAWS/server to build JAWS.
 
-
 ------------
 2. Executing
 ------------
@@ -52,7 +51,7 @@ $ACE_ROOT/apps/JAWS/server to build JAWS.
 
 	To run JAWS, simply execute "main".  It loads the HTTP server
 from the file named in the ``svc.conf'' file.  The ``svc.conf'' file
-itself contains documentation about the load line.  It supports the
+itself contains documentation about the load line. It supports the
 following command-line arguments:
 
         -p port         Start JAWS on the specified port.
@@ -75,12 +74,12 @@ following command-line arguments:
 2b. General Information
 
 	By default, JAWS will used port 5432 with 5 threads and apply
-the synchronous thread pool strategy.  Unless set, the default backlog
+the synchronous thread pool strategy. Unless set, the default backlog
 value is equal the value of the maximum number of threads.
 
 	JAWS also responds to several environment variables.  This is
 a temporary feature which will be replaced by a more general
-configuration file similar to NCSA httpd's.  The environment variables
+configuration file similar to NCSA httpd's. The environment variables
 are:
 	JAWS_DOCUMENT_ROOT
 	  This is the starting point the server will use to look
@@ -104,7 +103,7 @@ are:
 	  Default value: ``index.html''.
 
 	You may test the server by executing telnet, opening a
-connection to the server machine on the server port.  For instance:
+connection to the server machine on the server port. For instance:
 
 	$ telnet machinename 5432
 	Trying ###.###.###.###...
@@ -115,7 +114,7 @@ connection to the server machine on the server port.  For instance:
 	//...
 
 	Note that if you use an HTTP/1.0 get request, then you have
-to hit return twice before the file will be sent.  E.g.,
+to hit return twice before the file will be sent. E.g.,
 
 	$ telnet machinename 5432
 	Trying ###.###.###.###...
@@ -129,7 +128,6 @@ to hit return twice before the file will be sent.  E.g.,
 	Where applicable, JAWS will perform ``~'' expansion for home
 directories of usernames.
 
-
 -----------
 3. Features
 -----------
@@ -138,7 +136,7 @@ directories of usernames.
 
 (b) JAWS support CGI scripts on UNIX.
 
-(c) JAWS parses request headers.  The mechanism can be used to parse
+(c) JAWS parses request headers. The mechanism can be used to parse
     headers from a variety of text based protocols (e.g., SNMP and
     NNTP).
 
@@ -168,7 +166,7 @@ status|task
       |     support implementation.
       |
 
-Questions, comments, corrections, suggestions are welcome.  Please
+Questions, comments, corrections, suggestions are welcome. Please
 feel free to send me any such correspondence.
 
 James Hu <jxh@cs.wustl.edu>

@@ -1,5 +1,3 @@
-
-
 This test verifies that the ORB's connection management mechanism is
 functioning properly while using SSLIOP as inter-orb protocol.
 It does so by doing the following:
@@ -15,4 +13,3 @@ It does so by doing the following:
 	  tries to connect using the same IOR.
 
 To run the test simply execute run_test.pl
-

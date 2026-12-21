@@ -1,6 +1,4 @@
-
-
-This directory contains a test for the ACE_Name_Server library.  This
+This directory contains a test for the ACE_Name_Server library. This
 test program also illustrates how to use the ACE Service_Config
 mechanism, which enables the client code to be dynamically linked into
 the process at installation-time or run-time.
@@ -73,7 +71,7 @@ types. Note that pattern matching is supported using regular expressions.
 Running the tests:
 
 The test program uses a DLL supported by the svc.conf file, which
-allows them to configure the client-side dynamically.  The client test
+allows them to configure the client-side dynamically. The client test
 program accomplishes this by making use of a Singleton proxy object
 (Name_Service) to provide an interface to the client-side.
 
@@ -95,7 +93,7 @@ dynamic Name_Server_test Service_Object * .shobj/Client_Test.so:_make_Client_Tes
 
 The above example starts the client test application and sets up a
 connection to port 7891 to a Name Server running on tango.cs, which
-has the net local database.  The Client_Test directive must come after
+has the net local database. The Client_Test directive must come after
 ACE_Naming_Context since it relies on the ACE_Naming_Context having
 been dynamically linked.
 
@@ -107,19 +105,17 @@ dynamic ACE_Naming_Context Service_Object * libACE.so:_make_ACE_Naming_Context (
 dynamic Name_Server_test Service_Object * .shobj/Client_Test.so:_make_Client_Test () ""
 
 In this example, $DB and $PORT are environment variables that are
-automatically interpreted and substituted by ACE.  In addition, note
+automatically interpreted and substituted by ACE. In addition, note
 how you can give a relative name for the libACE_svcs.so and ACE will
 locate this for you automatically by reading your LD search path.
 
 server:
 
 The name server is needed only in the case where the net local
-database needs to be accessed.  The server test needs to run on the
-machine that contains the net local database.  To execute the server
+database needs to be accessed. The server test needs to run on the
+machine that contains the net local database. To execute the server
 test, the user has to specify the port number at which the server will
-be listening in the svc.conf file.  An implementation of a name
+be listening in the svc.conf file. An implementation of a name
 service for ACE is available in the $ACE_ROOT/netsvcs/{lib,servers}
-directories.  Please see the README files there for an explanation of
+directories. Please see the README files there for an explanation of
 how to run the server.
-
-

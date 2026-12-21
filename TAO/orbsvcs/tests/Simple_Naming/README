@@ -1,5 +1,3 @@
-
-
 This application tests different features of TAO's Naming Service.
 
 To run all tests automatically -
@@ -91,9 +89,8 @@ Persistent test consists of two parts (below).
         host/port in order for the persistent IORs from the first
         run to be valid for the second run.
 
-If no option is specified, Simple test is run.  If more than one
+If no option is specified, Simple test is run. If more than one
 option is specified, only one test runs.
-
 
 DESCRIPTION AND EXPECTED OUTPUT FOR EACH TEST
 *******************************************
@@ -113,7 +110,7 @@ Unbound name OK
 
 MT Test.
 
-Spawns a specified number of threads.  Threads concurrently attempt to
+Spawns a specified number of threads. Threads concurrently attempt to
 bind (), resolve (), and unbind () the object reference.
 
 Expected Output (produced by the output processing script):
@@ -121,7 +118,7 @@ Expected Output (produced by the output processing script):
 Multithreaded output is ok
 
 The output of the actual test varies from run to run, due to the
-variation in the thread scheduling.  Correct output must have the
+variation in the thread scheduling. Correct output must have the
 following properties (these are the properties that the processing
 script checks for):
 1) number of bind () calls = number of resolve () calls = number of
@@ -153,7 +150,6 @@ root->resolve (level1/level2/foo)
 root->rebind (level1/level2/foo, obj2) to have a different object under the name bar.
 root->resolve (level1/level2/foo) to make sure correct reference is returned.
 
-
 Expected Output:
 
 All functions work properly
@@ -178,7 +174,6 @@ root->unbind (level1/level3/foo) - should get NotFound exception
 root->unbind (level1/foo/foo) -should get NotFound exception
   with why = not_context, rest_of_name = foo/foo.
 
-
 Expected Output:
 
 AlreadyBound exception (case 1) works properly
@@ -202,7 +197,6 @@ iter->next_n (2, bl)
 iter->next_one () - should return false
 iter->destroy ()
 
-
 Expected Output:
 
 First binding: foo1
@@ -223,7 +217,6 @@ Unbind the object and call destroy on the context.
 Attempt to call destroy on the object again - OBJECT_NOT_EXIST
 exception should be raised.
 
-
 Expected Output:
 
 NotEmpty exception works properly
@@ -239,7 +232,6 @@ this test sets things up for part 2
 Creates the Naming Context hierarchy:
 root -> level1_context -> level2_context,
 and prints out the ior of the <level1_context> to the specified file.
-
 
 Expected Output:
 

@@ -1,10 +1,6 @@
-
-
 OMG Event Service
 
-
 File: DevGuideExamples/EventServices/OMG_Basic/README
-
 
 This directory contains a simple example of using the CosEvent service.
 This example uses the push/push model:
@@ -50,15 +46,10 @@ EchoEventConsumer_i.{h,cpp}
 
   Call which implements the CosEventComm::PushConsumer interface.
 
-
-
 Execution via Perl Script
 -------------------------
 
 A Perl script has been created to automate the steps shown
-above.  This script can be run via the following command:
+above. This script can be run via the following command:
 
 ./run_test.pl -ExeSubDir <Release>
-
-
-

@@ -105,7 +105,6 @@ Any Future Plans?
   vehicle for grad students to learn something about network mgmt
   code work a related cousin of general distributed programming.
 
-
 Regards,
 Michael R. MacFaden
 Member of the Technical Staff
@@ -130,7 +129,6 @@ require other SNMP libraries to be present.
 Required Tools:
 ---------------------------------------------------------------------
 
-
 readme.txt ( this file)
 |
 |
@@ -139,7 +137,6 @@ readme.txt ( this file)
 |------ examples ( a variety of apps, .cpp and Makefile included )
 |
 |------ tests - unit test routines
-
 
 src Directory Contents:
 --------------------------------------------------------------------
@@ -172,4 +169,3 @@ next.cpp         - source for SNMP get Next program
 set.cpp          - source for SNMP set program
 trap.cpp         - source for SNMP trap send program
 walk.cpp         - source for SNMP walk program
-

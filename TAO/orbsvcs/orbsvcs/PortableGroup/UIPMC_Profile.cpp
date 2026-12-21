@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstdlib>
 #include <cstring>
 #include "orbsvcs/PortableGroup/UIPMC_Profile.h"
 #include "orbsvcs/PortableGroup/miopconf.h"
@@ -336,7 +337,7 @@ TAO_UIPMC_Profile::parse_string_i (char const *string)
 
       ACE_CString str_group_ref_ver (string, pos - string);
 
-      ref_version = ACE_OS::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
+      ref_version = std::strtoul (str_group_ref_ver.c_str (), nullptr, 10);
       has_ref_version = true;
     }
 

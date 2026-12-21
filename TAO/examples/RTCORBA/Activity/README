@@ -1,4 +1,3 @@
-
 =================== RT CORBA capabilities demo ===================
 
 Table of contents
@@ -12,7 +11,7 @@ Table of contents
 The Real-Time CORBA specification provides a high level API for programmers
 to write distributed applications in which the priority of a distributed
 thread of execution is maintained across separate hosts with potentially
-different operating systems.  It also provides support for explicit
+different operating systems. It also provides support for explicit
 binding, standard synchronizers, the ability to modify transport protocol
 properties and thread pools as a standard.
 
@@ -129,5 +128,3 @@ e.g. ./activity -ORBInitRef NameService=file://naming_ior -ORBSvcConf svc.conf.w
 c) once all the instances exit, the test will generate data files: <job_name>.dat
 
 use gen_graph to generate a .png file to view the results in a graphical viewer.
-
-

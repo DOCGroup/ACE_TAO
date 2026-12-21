@@ -67,7 +67,6 @@ There are some important details:
     ACE_wrappers/ace/Version.h
     ACE_wrappers/TAO/tao/Version.h
 
-
 Building the RPM
 ----------------------------------------------------------------
 
@@ -78,7 +77,6 @@ section.
     rpmbuild -tb your-tarball.tar.gz
 
 Some packages take quite a while to build.
-
 
 Harvesting the Binary RPM
 ----------------------------------------------------------------

@@ -1,5 +1,3 @@
-
-
 Shows how to use the scheduling service in conjunction with
 the real-time event channel. The test also uses the Kokyu
 dispatching module within the RTEC, which provides the
@@ -9,7 +7,6 @@ test has two consumers and two suppliers. The test also
 demonstrates how to use timers in the EC to trigger timeout
 events for timeout consumers which inturn act as suppliers
 to other consumers. The following shows the test setup.
-
 
 LO_CRIT                                                 |-----|
 1Hz   EC Timer1 ----> TimerConsumer1 ---> Supplier1 --->|     |---> Consumer1
@@ -63,4 +60,3 @@ Consumer (28191|2051) we received event type 16
 Consumer (28191|2051) we received event type 16
 Consumer (28191|1026) we received event type 17
 Consumer (28191|2051) we received event type 16
-
