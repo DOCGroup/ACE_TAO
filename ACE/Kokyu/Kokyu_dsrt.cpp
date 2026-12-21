@@ -167,5 +167,4 @@ operator ()(QoSDescriptor const &qos1, QoSDescriptor const &qos2)
       return -1;
     }
 }
-
 }

@@ -29,11 +29,11 @@ operator<< (ostream & os, CORBA::Exception const & e)
     char const *p = tc->name ();
     if (*p != '\0')
     {
-        os << p;
+      os << p;
     }
     else
     {
-        os << tc->id ();
+      os << tc->id ();
     }
     return os;
 }
@@ -276,7 +276,7 @@ void
 Controller_impl::
 change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
 {
-    CCS::Controller::EChange ec {};    // Just in case we need it
+    CCS::Controller::EChange ec {}; // Just in case we need it
 
     // We cannot add a delta value to a thermostat's temperature
     // directly, so for each thermostat, we read the nominal
@@ -306,9 +306,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // If we encountered errors in the above loop,
     // we will have added elements to the errors sequence.
     if (ec.errors.length () != 0)
-      {
-        throw ec;
-      }
+        {
+            throw ec;
+        }
 }
 
 // IDL find operation
@@ -333,9 +333,9 @@ find (CCS::Controller::SearchSeq & slist)
             // Search for matching asset number.
             where = m_assets.find (slist[i].key.asset_num ());
             if (where != m_assets.end ())
-              {
-                slist[i].device = where->second->_this ();
-              }
+                {
+                    slist[i].device = where->second->_this ();
+                }
         } else {
             // Search for model or location string.
             char const * search_str;

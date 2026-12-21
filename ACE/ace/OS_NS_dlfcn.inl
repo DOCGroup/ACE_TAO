@@ -68,7 +68,7 @@ ACE_OS::dlerror ()
   //FUZZ: enable check_for_lack_ACE_OS
 # elif defined (ACE_WIN32)
   static ACE_TCHAR buf[128];
-  ACE_TEXT_FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM, nullptr, ::GetLastError (), 0, buf, std::size (buf), nullptr);
+  ACE_TEXT_FormatMessage (FORMAT_MESSAGE_FROM_SYSTEM, nullptr,::GetLastError (), 0, buf, std::size (buf), nullptr);
   return buf;
 # else
   ACE_NOTSUP_RETURN (nullptr);
@@ -203,7 +203,7 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 
   ACE_OSCALL (::symFind(sysSymTbl, &symbolDesc), int, status);
 
-  return status == OK ? reinterpret_cast <void*>(symbolDesc.value) : nullptr;
+  return status == OK ? reinterpret_cast<void *> (symbolDesc.value) : nullptr;
 #endif /* (ACE_VXWORKS < 0x690) */
 
 # else

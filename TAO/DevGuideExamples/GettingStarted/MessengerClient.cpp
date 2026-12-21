@@ -1,5 +1,4 @@
 #include "started_pch.h"
-
 #include "MessengerC.h"
 #include <iostream>
 #include "ace/Get_Opt.h"
@@ -32,7 +31,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize the ORB.

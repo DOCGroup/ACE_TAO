@@ -101,8 +101,7 @@ public:
   Controller_impl& operator= (Controller_impl&&) = delete;
 
   // Helper functions to allow access to the object map
-  void                add_impl (CCS::AssetType      anum,
-                                Thermometer_impl *  tip);
+  void add_impl (CCS::AssetType anum, Thermometer_impl *tip);
   void remove_impl (CCS::AssetType anum);
   bool                exists (CCS::AssetType anum);
 

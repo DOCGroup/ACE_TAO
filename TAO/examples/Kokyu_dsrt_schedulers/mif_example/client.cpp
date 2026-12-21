@@ -95,11 +95,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  MIF_Scheduler* scheduler {};
+  MIF_Scheduler *scheduler {};
   RTScheduling::Current_var current;
   int prio {};
   int max_prio;
-  ACE_Sched_Params::Policy  const sched_policy = ACE_SCHED_RR;
+  ACE_Sched_Params::Policy const sched_policy = ACE_SCHED_RR;
   int const sched_scope = ACE_SCOPE_THREAD;
   long flags {};
 

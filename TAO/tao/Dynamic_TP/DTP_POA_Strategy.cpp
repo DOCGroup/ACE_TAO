@@ -26,7 +26,7 @@ TAO_DTP_POA_Strategy::custom_synch_request (TAO::CSD::TP_Custom_Request_Operatio
 
   TAO::CSD::TP_Custom_Synch_Request *req_ptr {};
   ACE_NEW_RETURN (req_ptr,
-                  TAO::CSD::TP_Custom_Synch_Request(op, servant_state.in ()),
+                  TAO::CSD::TP_Custom_Synch_Request (op, servant_state.in ()),
                   REQUEST_REJECTED);
 
   TAO::CSD::TP_Custom_Synch_Request_Handle const request = req_ptr;
@@ -99,8 +99,6 @@ TAO_DTP_POA_Strategy::poa_activated_event_i (TAO_ORB_Core& orb_core)
           //this->dtp_task_.set_thread_stack_size(config_entry.stack_size_);
           //this->dtp_task_.set_max_request_queue_depth(config_entry.queue_depth_);
         }
-
-
     }
   return (this->dtp_task_.open () == 0);
 }

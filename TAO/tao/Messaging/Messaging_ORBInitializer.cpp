@@ -24,10 +24,10 @@ TAO_Messaging_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr inf
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "(%P|%t) TAO_Messaging_ORBInitializer::pre_init:\n"
-                      "(%P|%t)    Unable to narrow "
-                      "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
-                      "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+                        "(%P|%t) TAO_Messaging_ORBInitializer::pre_init:\n"
+                        "(%P|%t)    Unable to narrow "
+                        "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
+                        "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
         }
 
       throw ::CORBA::INTERNAL ();
@@ -58,7 +58,6 @@ TAO_Messaging_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr inf
 #if (TAO_HAS_CONNECTION_TIMEOUT_POLICY == 1)
   TAO_ORB_Core::connection_timeout_hook (TAO_ConnectionTimeoutPolicy::hook);
 #endif  /* TAO_HAS_CONNECTION_TIMEOUT_POLICY == 1 */
-
 }
 
 void
@@ -84,10 +83,10 @@ TAO_Messaging_ORBInitializer::register_value_factory (
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      "(%P|%t) TAO_Messaging_ORBInitializer::register_value_factory:\n"
-                      "(%P|%t)    Unable to narrow "
-                      "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
-                      "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
+                        "(%P|%t) TAO_Messaging_ORBInitializer::register_value_factory:\n"
+                        "(%P|%t)    Unable to narrow "
+                        "\"PortableInterceptor::ORBInitInfo_ptr\" to\n"
+                        "(%P|%t)   \"TAO_ORBInitInfo *.\"\n"));
         }
 
       throw ::CORBA::INTERNAL ();

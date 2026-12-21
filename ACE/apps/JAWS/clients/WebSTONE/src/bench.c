@@ -73,7 +73,6 @@ recvdata(SOCKET sock, char *ptr, int nbytes) {
 
   /* return >= 0 */
   return(nbytes - nleft);
-
 } /* end recvdata */
 
 
@@ -100,7 +99,6 @@ senddata(SOCKET sock, char *ptr, int nbytes) {
       ptr += nwritten;
     }
   return(nbytes - nleft);
-
 } /* end senddata */
 
 /* GENERAL NOTE: the conversion routines that follow pass their results
@@ -540,7 +538,6 @@ rqstat_sum(rqst_stats_t *sum, rqst_stats_t *incr)
     sum->totalbodysq   += incr->totalbodysq;
     sum->minbody       =  min(sum->minbody, incr->minbody);
     sum->maxbody       =  max(sum->maxbody, incr->maxbody);
-
 }
 
 

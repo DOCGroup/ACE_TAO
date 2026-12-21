@@ -93,7 +93,6 @@ Echo_Client_Request_Interceptor::send_request (
                     request_msg,
                     buf2));
     }
-
 }
 
 void

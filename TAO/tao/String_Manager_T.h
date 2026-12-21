@@ -158,7 +158,6 @@ namespace std
       return lhs < rhs;
     }
   };
-
 }
 
 #include /**/ "ace/post.h"

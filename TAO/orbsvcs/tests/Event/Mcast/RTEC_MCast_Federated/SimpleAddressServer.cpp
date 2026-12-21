@@ -15,7 +15,7 @@ SimpleAddressServer::get_addr (RtecEventComm::EventHeader const &, RtecUDPAdmin:
 #if defined (ACE_HAS_IPV6)
   if (this->addr_.get_type() == PF_INET6)
     {
-      throw CORBA::DATA_CONVERSION(0, CORBA::COMPLETED_YES);
+      throw CORBA::DATA_CONVERSION (0, CORBA::COMPLETED_YES);
     }
 #endif /* ACE_HAS_IPV6 */
   address.ipaddr = this->addr_.get_ip_address ();
@@ -30,7 +30,7 @@ SimpleAddressServer::get_address (RtecEventComm::EventHeader const &, RtecUDPAdm
     {
       RtecUDPAdmin::UDP_Addr_v6 v6;
       sockaddr_in6 * const in6 = reinterpret_cast<sockaddr_in6 *> (this->addr_.get_addr ());
-      std::memcpy (v6.ipaddr,&in6->sin6_addr,16);
+      std::memcpy (v6.ipaddr, &in6->sin6_addr, 16);
       v6.port = this->addr_.get_port_number ();
       addr.v6_addr (v6);
       return;

@@ -714,7 +714,6 @@ DualEC_Supplier::start_generating_events ()
     {
       ex._tao_print_exception ("SYS_EX");
     }
-
 }
 
 void
@@ -773,7 +772,6 @@ DualEC_Supplier::load_schedule_data ()
                                   "scanned incorrect number of data elements: %d\n", scan_count));
                       return;
                     }
-
 
                   if ((std::strcmp(data.operation_name, "high_20") == 0) ||
                       (std::strcmp(data.operation_name, "low_20") == 0))

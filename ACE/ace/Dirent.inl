@@ -31,8 +31,8 @@ ACE_Dirent::ACE_Dirent (ACE_TCHAR const *dirname)
   if (this->open (dirname) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Dirent::ACE_Dirent")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Dirent::ACE_Dirent")));
     }
 }
 

@@ -14,11 +14,7 @@
 class Messenger_i : public virtual POA_Messenger
 {
 public:
-  Messenger_i (
-      CORBA::ORB_ptr orb,
-      SSLIOP::Current_ptr ssliop_current
-    );
-
+  Messenger_i (CORBA::ORB_ptr orb, SSLIOP::Current_ptr ssliop_current);
   ~Messenger_i () override = default;
 
   Messenger_i (Messenger_i const &) = delete;

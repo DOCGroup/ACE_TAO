@@ -23,5 +23,4 @@ module Test
 
     void shutdown ();
   };
-
 };

@@ -208,7 +208,6 @@ namespace {
     ACE_OS::fprintf (list, " fname=\"%s\"", ACE_TEXT_ALWAYS_CHAR (fname.c_str ()));
     ACE_OS::fprintf (list, " name=\"%s\" />\n", name.c_str ());
   }
-
 } // End anonymous namespace
 
 Shared_Backing_Store::Shared_Backing_Store(const Options& opts,
@@ -951,7 +950,6 @@ Shared_Backing_Store::load_server (Server_Info *info,
                                          si->server.in (),
                                          si->pid);
     }
-
 }
 
 void

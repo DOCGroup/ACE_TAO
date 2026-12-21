@@ -19,12 +19,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, unbounded_value_sequence <CORBA::Short> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::Short>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -40,12 +42,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::Long> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::Long>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -61,12 +65,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::ULong> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::ULong>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -82,12 +88,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::UShort> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::UShort>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -104,12 +112,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::Octet> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::Octet>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     if (ACE_BIT_DISABLED (strm.start ()->flags (), ACE_Message_Block::DONT_DELETE))
@@ -138,12 +148,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::Octet> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::Octet>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -160,12 +172,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::Char> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::Char>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -182,12 +196,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::WChar> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::WChar>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -204,12 +220,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::Float> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::Float>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -225,12 +243,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::Double> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::Double>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -246,12 +266,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::LongLong> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::LongLong>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -267,12 +289,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::ULongLong> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::ULongLong>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -288,12 +312,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::LongDouble> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::LongDouble>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -309,12 +335,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <CORBA::Boolean> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::Boolean>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -331,12 +359,14 @@ namespace TAO {
       TAO::unbounded_value_sequence <CORBA::IDLv4::UInt8, CORBA::IDLv4::UInt8_tag> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::IDLv4::UInt8, CORBA::IDLv4::UInt8_tag>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -353,12 +383,14 @@ namespace TAO {
       TAO::unbounded_value_sequence <CORBA::IDLv4::Int8, CORBA::IDLv4::Int8_tag> & target) {
     using sequence = TAO::unbounded_value_sequence<CORBA::IDLv4::Int8, CORBA::IDLv4::Int8_tag>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -374,12 +406,14 @@ namespace TAO {
   bool demarshal_sequence(stream & strm, TAO::unbounded_value_sequence <value_t> & target) {
     using sequence = TAO::unbounded_value_sequence<value_t>;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length);
     tmp.length(new_length);
     typename sequence::value_type * buffer = tmp.get_buffer();
@@ -398,12 +432,14 @@ namespace TAO {
     using string_var = typename sequence::element_traits::string_var;
     using sequence_allocation_traits = typename sequence::allocation_traits;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length, new_length,
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
@@ -428,12 +464,14 @@ namespace TAO {
     using string_var = typename sequence::element_traits::string_var;
     using sequence_allocation_traits = typename sequence::allocation_traits;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length, new_length,
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);
@@ -459,12 +497,14 @@ namespace TAO {
     using sequence = TAO::unbounded_object_reference_sequence<object_t, object_t_var>;
     using sequence_allocation_traits = typename sequence::allocation_traits;
     ::CORBA::ULong new_length {};
-    if (!(strm >> new_length)) {
-      return false;
-    }
-    if (new_length > strm.length()) {
-      return false;
-    }
+    if (!(strm >> new_length))
+      {
+        return false;
+      }
+    if (new_length > strm.length())
+      {
+        return false;
+      }
     sequence tmp(new_length, new_length,
                  sequence_allocation_traits::allocbuf_noinit(new_length),
                  true);

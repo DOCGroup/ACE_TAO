@@ -285,7 +285,7 @@ CORBA::Object_ptr TAO::Object_Group_Creator::create_group (char const *role, int
       creation_id >>= group_id;
     }
 
-    PortableGroup::Location const * first_location {};
+    PortableGroup::Location const *first_location {};
 
     for (CORBA::ULong nFact = 0; nFact < count; ++nFact)
     {

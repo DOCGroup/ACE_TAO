@@ -20,7 +20,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/CORBA_macros.h"
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
@@ -56,7 +56,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
           ACE_DEBUG ((LM_DEBUG,
                       "The object exists!!!\n"));
         }
-
     }
   catch (CORBA::SystemException const &)
     {

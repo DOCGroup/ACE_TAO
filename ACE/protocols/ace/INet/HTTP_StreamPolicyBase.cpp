@@ -38,7 +38,6 @@ namespace ACE
       {
         this->streambuf_ = streambuf;
       }
-
   }
 }
 

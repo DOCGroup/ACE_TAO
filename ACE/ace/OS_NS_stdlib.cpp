@@ -637,7 +637,8 @@ ACE_OS::strtol_emulation (char const *nptr, char **endptr, int base)
       {
         any = -1;
       }
-    else {
+    else
+      {
       any = 1;
       acc *= base;
       acc += c;
@@ -718,7 +719,8 @@ ACE_OS::wcstol_emulation (const wchar_t *nptr,
       {
         any = -1;
       }
-    else {
+    else
+      {
       any = 1;
       acc *= base;
       acc += c;
@@ -969,7 +971,8 @@ ACE_OS::strtoll_emulation (char const *nptr,
       {
         any = -1;
       }
-    else {
+    else
+      {
       any = 1;
       acc *= base;
       acc += c;
@@ -1050,7 +1053,8 @@ ACE_OS::wcstoll_emulation (const wchar_t *nptr,
       {
         any = -1;
       }
-    else {
+    else
+      {
       any = 1;
       acc *= base;
       acc += c;

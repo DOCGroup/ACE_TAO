@@ -36,9 +36,8 @@ public:
 
   /// Receive notification of character data.
   void characters (ACEXML_Char const *ch,
-                           size_t start,
-                           size_t length) override
-    ;
+                   size_t start,
+                   size_t length) override;
 
   /*
    * Receive notification of the end of a document.
@@ -117,7 +116,7 @@ public:
 private:
   size_t indent_ {};
   ACEXML_Char* fileName_;
-  ACEXML_Locator* locator_ {};
+  ACEXML_Locator *locator_ {};
 };
 
 #if defined (__ACEXML_INLINE__)

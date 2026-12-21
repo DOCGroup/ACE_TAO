@@ -44,7 +44,7 @@ DSI_Simple_Server::_dispatch (TAO_ServerRequest &request, TAO::Portable_Server::
   try
     {
       TAO_AMH_DSI_Response_Handler_ptr rh_ptr {};
-      ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler(request));
+      ACE_NEW (rh_ptr, TAO_AMH_DSI_Response_Handler (request));
 
       TAO_AMH_DSI_Response_Handler_var rh (rh_ptr);
       rh->init (request, nullptr);

@@ -1012,7 +1012,8 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::avail_chunks (size_t size) const
   MALLOC_HEADER *currp = this->cb_ptr_->freep_;
 
   // Calculate how many will fit in this block.
-  do {
+  do
+    {
     size_t avail_size = currp->size_ == 0 ? 0 : currp->size_ - 1;
     if (avail_size * sizeof (MALLOC_HEADER) >= size)
       {

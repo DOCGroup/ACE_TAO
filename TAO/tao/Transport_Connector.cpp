@@ -350,7 +350,7 @@ TAO_Connector::parallel_connect (TAO::Profile_Transport_Resolver *r,
     {
       return nullptr;
     }
-  return this->make_parallel_connection (r,*desc,timeout);
+  return this->make_parallel_connection (r, *desc, timeout);
 }
 
 bool
@@ -936,8 +936,8 @@ TAO_Connector::wait_for_connection_completion (
       for (unsigned int i = 0; i < count; i++)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("%B%C"),transport[i]->id (),
-                      (i < (count -1) ? ", " : "]\n")));
+                         ACE_TEXT("%B%C"), transport[i]->id (),
+                         (i < (count - 1) ? ", " : "]\n")));
         }
     }
 
@@ -1050,7 +1050,7 @@ TAO_Connector::new_connection_is_ok (size_t busy_count)
     return true;
   }
 
-  unsigned int const mux_limit = this->orb_core_->resource_factory () ->max_muxed_connections ();
+  unsigned int const mux_limit = this->orb_core_->resource_factory ()->max_muxed_connections ();
 
   return mux_limit == 0 || busy_count < mux_limit;
 }

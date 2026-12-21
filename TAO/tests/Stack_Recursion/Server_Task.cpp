@@ -22,7 +22,6 @@ Server_Task::svc ()
           ACE_Time_Value tv (240, 0);
           this->orb_->run (tv);
         }
-
     }
   catch (CORBA::Exception const &)
     {

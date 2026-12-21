@@ -921,6 +921,7 @@ TAO_Container_i::create_struct_i (char const *id,
   this->repo_->config ()->set_integer_value (refs_key,
                                              "count",
                                              count);
+
   // Create a section for each member. We just store the
   // member name and the path to its database entry.
   for (CORBA::ULong i {}; i < count; ++i)

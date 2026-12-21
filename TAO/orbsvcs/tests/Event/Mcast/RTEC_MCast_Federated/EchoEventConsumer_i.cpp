@@ -11,8 +11,8 @@
 
 // Constructor duplicates the ORB reference.
 EchoEventConsumer_i::EchoEventConsumer_i (CORBA::ORB_ptr orb, int event_limit)
-  : orb_(CORBA::ORB::_duplicate(orb))
-  , event_limit_(event_limit)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    event_limit_ (event_limit)
 {
 }
 

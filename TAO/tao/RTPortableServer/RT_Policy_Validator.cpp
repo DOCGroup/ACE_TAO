@@ -344,7 +344,6 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
       // Done with checks.
       return;
     }
-
 }
 
 void

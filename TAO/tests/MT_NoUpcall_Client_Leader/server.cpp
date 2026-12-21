@@ -90,9 +90,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     if (output_file == nullptr)
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                            "Cannot open output file for writing IOR: %s\n",
-                            ior_output_file),
-                            1);
+                           "Cannot open output file for writing IOR: %s\n",
+                           ior_output_file),
+                          1);
       }
     ACE_OS::fprintf (output_file, "%s", intfString_var.in ());
     ACE_OS::fclose (output_file);

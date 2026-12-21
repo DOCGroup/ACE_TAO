@@ -60,8 +60,8 @@ public:
   explicit ETCL_Literal_Constraint (ACE_CDR::Double doub);
   explicit ETCL_Literal_Constraint (char const *str);
 
-  ETCL_Literal_Constraint (ETCL_Literal_Constraint const& lit);
-  ~ETCL_Literal_Constraint() override;
+  ETCL_Literal_Constraint (ETCL_Literal_Constraint const &lit);
+  ~ETCL_Literal_Constraint () override;
 
   /// Visitor accept method.
   int accept (ETCL_Constraint_Visitor *visitor) override;

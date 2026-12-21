@@ -230,7 +230,7 @@ TAO_MonitorManager::ORBTask::svc ()
                               1);
           }
 
-        iortable->bind (ACE_TEXT_ALWAYS_CHAR (mc_orb_name_.c_str()), ior.in ());
+        iortable->bind (ACE_TEXT_ALWAYS_CHAR (mc_orb_name_.c_str ()), ior.in ());
 
         if (this->use_name_svc_)
           {
@@ -238,7 +238,7 @@ TAO_MonitorManager::ORBTask::svc ()
             nc.init (this->orb_.in ());
             CosNaming::Name name (1);
             name.length (1);
-            name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (mc_orb_name_.c_str()));
+            name[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (mc_orb_name_.c_str ()));
             nc->rebind (name, monitor.in ());
           }
 

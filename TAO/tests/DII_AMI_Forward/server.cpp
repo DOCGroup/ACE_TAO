@@ -27,7 +27,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                              "usage:  %s "
                              "-o <iorfile>"
                              "\n",
-                             argv [0]),
+                             argv[0]),
                             -1);
       }
   }
@@ -42,12 +42,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       // Create the ORB initializer.
       Server_ORBInitializer *temp_initializer {};
-      ACE_NEW_RETURN (temp_initializer,
-                      Server_ORBInitializer,
-                      -1);
-
+      ACE_NEW_RETURN (temp_initializer, Server_ORBInitializer, -1);
       PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
-
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
       // Now initialize the ORB.
@@ -62,7 +58,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
-
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
@@ -96,9 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::fclose (output_file);
 
       poa_manager->activate ();
-
       orb->run ();
-
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
   catch (CORBA::Exception const &ex)

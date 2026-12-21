@@ -80,7 +80,7 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
                       arg_shifter.get_current ()));
           if (TAO_debug_level > 0)
             ACE_DEBUG ((LM_DEBUG, "name %s, priority %d, period %duS, exec_time %duS, phase %duS, iter %d, load %d\n",
-                        name_.c_str(), task_priority_, period_, exec_time_, phase_, iter_, load_));
+                        name_.c_str (), task_priority_, period_, exec_time_, phase_, iter_, load_));
           break;
         }
     }

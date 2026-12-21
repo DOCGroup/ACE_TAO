@@ -348,7 +348,6 @@ JAWS_Header_Info::append_last_header_value (char c)
       this->last_header_length_++;
       this->header_buf_[this->last_header_length_] = '\0';
     }
-
 }
 
 int

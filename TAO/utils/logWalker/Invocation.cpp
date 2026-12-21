@@ -723,5 +723,4 @@ Invocation::dump_special_details (ostream &strm, size_t indent, const char *opna
           strm << "unparsable";
         }
     }
-
 }

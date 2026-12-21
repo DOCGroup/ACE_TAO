@@ -174,8 +174,10 @@ struct HRTimer : ACE_High_Res_Timer
     HRTimer(ACE_TCHAR const* msg) : msg_(msg) {
         this->reset(); this->start();
     }
-    ~HRTimer() {
-        this->stop(); this->print_ave(this->msg_, 1);
+    ~HRTimer ()
+    {
+      this->stop ();
+      this->print_ave (this->msg_, 1);
     }
     HRTimer (HRTimer const &) = delete;
     HRTimer (HRTimer &&) = delete;

@@ -142,7 +142,6 @@ private:
     tmp.swap(target);
     return true;
   }
-
 } // namespace TAO
 
 TAO_END_VERSIONED_NAMESPACE_DECL

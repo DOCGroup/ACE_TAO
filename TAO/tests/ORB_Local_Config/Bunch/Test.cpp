@@ -21,12 +21,12 @@ testCompatibility (int, ACE_TCHAR *[])
   if (0 != ACE_Service_Config::process_directive
       (ace_svc_desc_TAO_CORBANAME_Parser))
     {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Failed to process %s\n"), ace_svc_desc_TAO_CORBANAME_Parser), -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Failed to process %s\n"), ace_svc_desc_TAO_CORBANAME_Parser), -1);
     }
 
   if(0 != ACE_Service_Config::process_directive
      (ace_svc_desc_TAO_CORBALOC_Parser))
-    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Failed to process %s\n"), ace_svc_desc_TAO_CORBALOC_Parser), -1);
+    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Failed to process %s\n"), ace_svc_desc_TAO_CORBALOC_Parser), -1);
 
   const ACE_TCHAR * svcname = 0;
 
@@ -82,7 +82,7 @@ testCommandLineDirectives (int, ACE_TCHAR *[])
       || new_argv.add (ACE_TEXT ("-S")) == -1
       || new_argv.add (ACE_TEXT ("d2")) == -1)
     {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Unable to create an argv\n")), -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Unable to create an argv\n")), -1);
     }
 
   ACE_Service_Gestalt_Test g(5);
@@ -90,7 +90,7 @@ testCommandLineDirectives (int, ACE_TCHAR *[])
                     new_argv.argv ()) == -1
       && errno != ENOENT)
     {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Failed to parse the argv\n")), -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Failed to parse the argv\n")), -1);
     }
 
   ACE_DEBUG ((LM_DEBUG, "\tg.command_line_directives_count () -> %d\n",
@@ -99,7 +99,7 @@ testCommandLineDirectives (int, ACE_TCHAR *[])
   if (2 != g.command_line_directives_count ())
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
-                         ACE_TEXT("Expected %d, but found %d command line directives\n"),
+                         ACE_TEXT ("Expected %d, but found %d command line directives\n"),
                          2,
                          g.command_line_directives_count ()),
                         -1);
@@ -125,7 +125,7 @@ testTSSGestalt (int, ACE_TCHAR *[])
   // Sanity check
   if (global_instance == &one)
   {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Invalid global gestalt\n")), -1);
+    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Invalid global gestalt\n")), -1);
   }
 
   {
@@ -136,12 +136,12 @@ testTSSGestalt (int, ACE_TCHAR *[])
 
     if (global_instance == global_instance2)
     {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected to see a different global from before\n")), -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Expected to see a different global from before\n")), -1);
     }
 
     if (global_instance2 != &one)
     {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected one to be the global gestalt instance\n")), -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Expected one to be the global gestalt instance\n")), -1);
     }
 
     // The guard is dead! Long live the global gestalt that was previously global!
@@ -149,12 +149,12 @@ testTSSGestalt (int, ACE_TCHAR *[])
 
   if (global_instance != ACE_Service_Config::instance ())
   {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected the original global gestalt\n")), -1);
+    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Expected the original global gestalt\n")), -1);
   }
 
   if (global_instance == &one)
   {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Found the wrong instance is still being global\n")), -1);
+    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Found the wrong instance is still being global\n")), -1);
   }
 
   return 0;

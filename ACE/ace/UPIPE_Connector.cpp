@@ -71,8 +71,8 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
       if (result == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
-                      ACE_TEXT ("write to pipe failed")));
+                         ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
+                         ACE_TEXT ("write to pipe failed")));
         }
 
       // Wait for confirmation of stream linking.
@@ -86,8 +86,8 @@ ACE_UPIPE_Connector::connect (ACE_UPIPE_Stream &new_stream,
       if (result == -1)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
-                      ACE_TEXT ("no confirmation from server")));
+                         ACE_TEXT ("ACE_UPIPE_Connector %p\n"),
+                         ACE_TEXT ("no confirmation from server")));
         }
       else
         {

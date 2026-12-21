@@ -1043,7 +1043,6 @@ ACE_DynScheduler::schedule (
             }
         }
 
-
       temp_status = output_timeline (timeline_filename_, nullptr);
       if (temp_status != SUCCEEDED)
         {
@@ -1333,6 +1332,7 @@ ACE_DynScheduler::setup_task_entries ()
     {
       return ST_BAD_INTERNAL_POINTER;
     }
+
     task_entries_ [i].rt_info (*info_entry);
 
     // Tie rt_info to corresponding task entry: the double cast is

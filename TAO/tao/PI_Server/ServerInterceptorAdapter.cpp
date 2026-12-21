@@ -282,7 +282,6 @@ TAO::ServerRequestInterceptor_Adapter_Impl::receive_request (
                         exceptions,
                         nexceptions);
     }
-
 }
 
 void

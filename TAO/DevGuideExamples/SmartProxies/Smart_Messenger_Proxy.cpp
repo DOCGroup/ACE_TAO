@@ -7,11 +7,12 @@ Smart_Messenger_Proxy_Factory::Smart_Messenger_Proxy_Factory (CORBA::ORB_ptr orb
 {
   std::cout << "Creating smart proxy factory" << std::endl;
   // Convert the contents of the Logger.ior file to an object reference.
-  CORBA::Object_var const obj = orb->string_to_object("file://Logger.ior");
-  if (CORBA::is_nil(obj.in())) {
-    std::cerr << "Nil Logger reference" << std::endl;
-    throw 0;
-  }
+  CORBA::Object_var const obj = orb->string_to_object ("file://Logger.ior");
+  if (CORBA::is_nil (obj.in ()))
+    {
+      std::cerr << "Nil Logger reference" << std::endl;
+      throw 0;
+    }
 
   // Narrow the object reference to a Logger object reference.
   logger_ = Logger::_narrow (obj.in ());

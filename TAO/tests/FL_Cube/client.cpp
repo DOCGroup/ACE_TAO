@@ -49,7 +49,7 @@ private:
   // The server.
 };
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   TAO::FlResource_Loader fl_loader;
 
@@ -117,14 +117,14 @@ Client::show ()
 void
 Client::x_cb (Fl_Widget *, void *cookie)
 {
-  Client * const self = static_cast<Client*> (cookie);
+  Client * const self = static_cast<Client *> (cookie);
   self->x_changed ();
 }
 
 void
 Client::y_cb (Fl_Widget *, void *cookie)
 {
-  Client * const self = static_cast<Client*> (cookie);
+  Client * const self = static_cast<Client *> (cookie);
   self->y_changed ();
 }
 

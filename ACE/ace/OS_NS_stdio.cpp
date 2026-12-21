@@ -83,7 +83,6 @@ ace_flock_t::dump () const
 # endif /* 0 */
 #endif /* ACE_HAS_DUMP */
 }
-
 } /* namespace ACE_OS */
 
 #if defined (ACE_WIN32)

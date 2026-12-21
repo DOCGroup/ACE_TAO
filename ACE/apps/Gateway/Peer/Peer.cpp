@@ -894,8 +894,7 @@ Peer_Factory::init (int argc, ACE_TCHAR *argv[])
     }
 
   if (Options::instance ()->enabled (Options::SUPPLIER_ACCEPTOR)
-      && this->supplier_acceptor_.start
-      (Options::instance ()->supplier_acceptor_port ()) == -1)
+      && this->supplier_acceptor_.start (Options::instance ()->supplier_acceptor_port ()) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -903,8 +902,7 @@ Peer_Factory::init (int argc, ACE_TCHAR *argv[])
                         -1);
     }
   else if (Options::instance ()->enabled (Options::CONSUMER_ACCEPTOR)
-           && this->consumer_acceptor_.start
-           (Options::instance ()->consumer_acceptor_port ()) == -1)
+           && this->consumer_acceptor_.start (Options::instance ()->consumer_acceptor_port ()) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

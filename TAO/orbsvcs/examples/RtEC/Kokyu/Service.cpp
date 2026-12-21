@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Create an scheduling service
-      POA_RtecScheduler::Scheduler* sched_impl {};
+      POA_RtecScheduler::Scheduler *sched_impl {};
 
       if (ACE_OS::strcasecmp (sched_type.c_str (), "rms") == 0)
         {
@@ -404,7 +404,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // We should do a lot of cleanup (disconnect from the EC,
       // deactivate all the objects with the POA, etc.) but this is
       // just a simple demo so we are going to be lazy.
-
     }
   catch (CORBA::Exception const &ex)
     {

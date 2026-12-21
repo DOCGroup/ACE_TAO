@@ -37,7 +37,7 @@ Client_Task::svc ()
       ACE_DEBUG ((LM_DEBUG, "\nConnecting to: %C\n\n", ior.in ()));
       try
         {
-           CORBA::String_var const the_string = test->get_string ();
+          CORBA::String_var const the_string = test->get_string ();
           if (std::strcmp (the_string.in (), "Hello there!") != 0)
              {
                ACE_ERROR ((LM_ERROR, "(%P|%t) - Error, incorrect string returned <%C>\n",

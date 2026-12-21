@@ -578,7 +578,6 @@ Object_Group_Factory_i::update_objects ()
       group_servant->_this ();
       break;
     }
-
 }
 
 Object_Group_i::Object_Group_i (char const *id, PortableServer::POA_ptr poa)
@@ -703,7 +702,6 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
 
   ACE_CString id = dll_name_bind;
   id += this->id ();
-
 
   void *tmp_id_list (nullptr);
 
@@ -906,7 +904,6 @@ Object_Group_i::read_from_memory ()
                       "Unable to find tha HASH MAP  in the MMAP file\n"));
         }
     }
-
 }
 
 Random_Object_Group::Random_Object_Group (char const *id,

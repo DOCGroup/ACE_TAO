@@ -152,7 +152,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           "CRC <%u> matched for element %d\n",
                           crc_remote, idx));
             }
-
         }
 
       server->shutdown ();

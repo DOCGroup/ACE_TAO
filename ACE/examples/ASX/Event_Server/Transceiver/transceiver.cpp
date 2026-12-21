@@ -149,7 +149,7 @@ Event_Transceiver::open (void *)
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("register_handler")),
-                         -1);
+                        -1);
     }
   return 0;
 }
@@ -223,7 +223,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("open")),
-                         -1);
+                        -1);
     }
 
   // Create and initialize the transceiver.
@@ -235,9 +235,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("Event_Transceiver constructor failed")),
-                         -1);
+                        -1);
     }
-
 
   // Run event loop until either the event server shuts down or we get
   // a SIGINT.

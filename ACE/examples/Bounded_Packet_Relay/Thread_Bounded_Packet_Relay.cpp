@@ -568,7 +568,7 @@ Send_Handler::reregister (void *)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Send_Handler::reregister: "
                          "failed to reschedule send handler"),
-                         -1);
+                        -1);
     }
 
   return 0;

@@ -172,13 +172,13 @@ int
 Config_Backing_Store::persistent_remove (ACE_CString const& name,
                                          bool activator)
 {
-  ACE_TCHAR const* const key =
+  ACE_TCHAR const *const key =
     (activator ? ACTIVATORS_ROOT_KEY : SERVERS_ROOT_KEY);
   return remove (name, key);
 }
 
 int
-Config_Backing_Store::remove (ACE_CString const& name, ACE_TCHAR const* key)
+Config_Backing_Store::remove (ACE_CString const& name, ACE_TCHAR const *key)
 {
   ACE_Configuration_Section_Key root;
   int err = config_.open_section (config_.root_section (), key, false, root);
@@ -195,7 +195,7 @@ Config_Backing_Store::remove (ACE_CString const& name, ACE_TCHAR const* key)
 }
 
 static int get_key (ACE_Configuration& cfg, ACE_CString const& name,
-                    ACE_TCHAR const* const sub_section,
+                    ACE_TCHAR const *const sub_section,
                     ACE_Configuration_Section_Key& key)
 {
   ACE_Configuration_Section_Key root;
@@ -314,7 +314,7 @@ Heap_Backing_Store::Heap_Backing_Store (const Options& opts,
 
 Heap_Backing_Store::~Heap_Backing_Store () = default;
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 Heap_Backing_Store::repo_mode() const
 {
   return this->filename_.c_str();
@@ -356,7 +356,7 @@ Registry_Backing_Store::Registry_Backing_Store(const Options& opts,
 
 Registry_Backing_Store::~Registry_Backing_Store () = default;
 
-ACE_TCHAR const*
+ACE_TCHAR const *
 Registry_Backing_Store::repo_mode () const
 {
   return ACE_TEXT("Registry");

@@ -49,7 +49,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     }
 
     // Narrow the object reference to a Messenger object reference
-    Messenger_var const messenger = Messenger::_narrow(obj.in());
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
     if (CORBA::is_nil (messenger.in())) {
       std::cerr << "Not a Messenger object reference" << std::endl;
       return 1;

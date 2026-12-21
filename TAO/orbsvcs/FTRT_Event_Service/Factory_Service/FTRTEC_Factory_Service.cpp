@@ -37,18 +37,18 @@ int parse_args(int argc, ACE_TCHAR* argv[])
   if (result == -1 || (id.length () == 0 && output.length () == 0))
   {
     ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT("Usage: %s\n")
-      ACE_TEXT("  [-i id]  set the id that is used to register to the naming service\n")
-      ACE_TEXT("  [-k kind] set the kind that is used to register to the naming service\n")
-      ACE_TEXT("  [-o filename] set the output file name for the IOR\n")
-      ACE_TEXT("\n"),
-      argv[0]));
+      ACE_TEXT ("Usage: %s\n")
+      ACE_TEXT ("  [-i id]  set the id that is used to register to the naming service\n")
+      ACE_TEXT ("  [-k kind] set the kind that is used to register to the naming service\n")
+      ACE_TEXT ("  [-o filename] set the output file name for the IOR\n")
+      ACE_TEXT ("\n"),
+      argv [0]));
     return -1;
   }
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   try
   {
@@ -90,17 +90,17 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (kind.length())
         name[0].kind = CORBA::string_dup(kind.c_str());
 
-      naming_context->bind(name, event_channel_factory.in());
+      naming_context->bind (name, event_channel_factory.in ());
 
       ORBSVCS_DEBUG((LM_DEBUG, "Register to naming service with %s", id.c_str()));
       if (kind.length())
         ORBSVCS_DEBUG((LM_DEBUG, ", %s", kind.c_str()));
-      ORBSVCS_DEBUG((LM_DEBUG,"\n"));
+      ORBSVCS_DEBUG ((LM_DEBUG, "\n"));
     }
 
     if (output.length()) {
       // get the IOR of factory
-      CORBA::String_var str = orb->object_to_string(event_channel_factory.in());
+      CORBA::String_var str = orb->object_to_string (event_channel_factory.in ());
 
       if (ACE_OS::strcmp(output.c_str(), ACE_TEXT("")) != 0)
       {
@@ -116,7 +116,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_OS::fclose (output_file);
       }
     }
-
 
     orb->run ();
   }

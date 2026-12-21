@@ -24,7 +24,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Get the "RootPOA"
       CORBA::Object_var obj = _orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
       // activate its managers so it can handle incoming requests
       poa->the_POAManager ()->activate ();
@@ -44,7 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // narrow the reference to the particular type we wish to deal with
-      Simple_var const simple = Simple::_narrow(obj.in ());
+      Simple_var const simple = Simple::_narrow (obj.in ());
       if (CORBA::is_nil(simple.in ()))
         {
           ACE_ERROR ((LM_ERROR, "could not get reference\n"));
@@ -109,11 +109,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       iors [0] = name1;
       iors [1] = name2;
 
-      CORBA::Object_var const merged = iorm->merge_iors(iors);
+      CORBA::Object_var const merged = iorm->merge_iors (iors);
         Callee_var doubleCallee = Callee::_unchecked_narrow(merged.in());
 
       ACE_DEBUG ((LM_DEBUG, "Profile count is %d\n",
-                  iorm->get_profile_count(merged.in())));
+                  iorm->get_profile_count (merged.in ())));
 
       simple->registerCallee(doubleCallee.in ());
 

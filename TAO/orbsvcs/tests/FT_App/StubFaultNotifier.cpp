@@ -6,8 +6,8 @@
 #include "ace/streams.h"
 
 StubFaultNotifier::StubFaultNotifier ()
-  : ior_output_file_(nullptr)
-  , detector_ior_(nullptr)
+  : ior_output_file_ (nullptr)
+  , detector_ior_ (nullptr)
   , ns_name_("")
 {
 }

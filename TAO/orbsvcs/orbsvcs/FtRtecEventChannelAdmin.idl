@@ -191,7 +191,6 @@ module FtRtecEventChannelAdmin
   };
 
   typedef sequence<EventChannel> EventChannelList;
-
 };
 
 #endif

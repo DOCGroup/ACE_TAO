@@ -259,7 +259,7 @@ test_log_msg_features (ACE_TCHAR const *program)
   big[ACE_Log_Record::MAXLOGMSGLEN] = ACE_TEXT ('\0');
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("This is too big:%l %s\n"), big));
 
-  ACE_HEX_DUMP((LM_INFO, reinterpret_cast<char const *> (big), ACE_Log_Record::MAXLOGMSGLEN ));
+  ACE_HEX_DUMP ((LM_INFO, reinterpret_cast<char const *> (big), ACE_Log_Record::MAXLOGMSGLEN));
 
   // Exercise many different combinations of OSTREAM.
 
@@ -571,7 +571,7 @@ test_ostream ()
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("unlink failed for %p\n"),
                          file_addr.get_path_name ()),
-                         1);
+                       1);
     }
 #endif
 

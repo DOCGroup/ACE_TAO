@@ -38,7 +38,7 @@ public:
   ACE_FoxReactor (ACE_FoxReactor &&) = delete;
   ACE_FoxReactor &operator = (ACE_FoxReactor &&) = delete;
 
-  void fxapplication(FXApp* a);
+  void fxapplication (FXApp *a);
 
   // = Timer operations.
   long schedule_timer (ACE_Event_Handler *event_handler,

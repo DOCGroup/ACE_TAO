@@ -59,5 +59,4 @@ Session_Control::session_finished (CORBA::Boolean success)
       PortableServer::ObjectId_var const oid = poa->servant_to_id (this);
       poa->deactivate_object (oid.in ());
     }
-
 }

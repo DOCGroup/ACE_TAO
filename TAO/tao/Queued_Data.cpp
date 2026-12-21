@@ -111,8 +111,7 @@ TAO_Queued_Data::make_queued_data (ACE_Allocator *message_buffer_alloc,
         {
           ACE_NEW_MALLOC_RETURN (qd->msg_block_,
                                  static_cast<ACE_Message_Block*> (
-                                   input_cdr_alloc->malloc (sizeof (ACE_Message_Block))),
-                                 ACE_Message_Block (db,
+                                   input_cdr_alloc->malloc (sizeof (ACE_Message_Block))), ACE_Message_Block (db,
                                                     0,
                                                     input_cdr_alloc),
                                  nullptr);
@@ -170,7 +169,6 @@ TAO_Queued_Data::duplicate (TAO_Queued_Data &sqd)
   {
     (void) TAO_Queued_Data::replace_data_block (*sqd.msg_block_);
   }
-
 
   TAO_Queued_Data *qd {};
 

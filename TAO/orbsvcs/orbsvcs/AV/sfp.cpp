@@ -329,14 +329,12 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
           // received before the 0th fragment.
           if (TAO_debug_level > 0)
           {
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        "fragment table entry found for 0th fragment:\n"));
+            ORBSVCS_DEBUG ((LM_DEBUG, "fragment table entry found for 0th fragment:\n"));
           }
           result = fragment_entry->fragment_set_.insert (*new_node);
           if (result != 0)
           {
-            ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               "insert for 0th fragment failed\n"),0);
+            ORBSVCS_ERROR_RETURN ((LM_ERROR, "insert for 0th fragment failed\n"), 0);
           }
           //  enter the frame info.
 
@@ -352,8 +350,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
         {
           if (TAO_debug_level > 0)
           {
-            ORBSVCS_DEBUG ((LM_DEBUG,
-                        "fragment table entry not found for 0th fragment\n"));
+            ORBSVCS_DEBUG ((LM_DEBUG, "fragment table entry not found for 0th fragment\n"));
           }
           TAO_SFP_Fragment_Table_Entry *new_entry;
           ACE_NEW_RETURN (new_entry,
@@ -477,8 +474,7 @@ TAO_SFP_Base::read_fragment (TAO_AV_Transport *transport,
       result = fragment_table->bind (fragment.sequence_num,fragment_entry);
       if (result != 0)
       {
-        ORBSVCS_ERROR_RETURN ((LM_ERROR,"bind for %dth fragment failed\n",
-                           fragment.frag_number),-1);
+        ORBSVCS_ERROR_RETURN ((LM_ERROR, "bind for %dth fragment failed\n", fragment.frag_number), -1);
       }
     }
   if (!(fragment.flags & 0x2))

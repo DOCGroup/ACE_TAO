@@ -7,7 +7,7 @@ template <class X> ACE_INLINE
 ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (X *p, bool addref)
   : rep_ (p)
 {
-  if (rep_ != nullptr  && addref)
+  if (rep_ != nullptr && addref)
     {
       X::intrusive_add_ref (rep_);
     }
@@ -91,7 +91,7 @@ ACE_Intrusive_Auto_Ptr<X>::operator = (ACE_Intrusive_Auto_Ptr<X> const &rhs)
     }
 
   // assign a zero
-  if (rhs.rep_  == nullptr)
+  if (rhs.rep_ == nullptr)
     {
       X::intrusive_remove_ref (this->rep_);
       this->rep_ = nullptr;

@@ -20,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Usage:  %s "
                            "-k IOR\n",
-                           argv[0]),
+                           argv [0]),
                           -1);
       }
 

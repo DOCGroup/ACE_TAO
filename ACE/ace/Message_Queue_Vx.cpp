@@ -75,7 +75,7 @@ ACE_Message_Queue_Vx::~ACE_Message_Queue_Vx ()
 {
   ACE_TRACE ("ACE_Message_Queue_Vx::~ACE_Message_Queue_Vx");
 
-  if (this->tail_ != nullptr  &&  this->close () == -1)
+  if (this->tail_ != nullptr && this->close () == -1)
     {
       ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("close")));
     }
@@ -306,7 +306,7 @@ ACE_Message_Queue_Vx::dequeue_head_i (ACE_Message_Block *&first_item)
   // We don't allocate a new Message_Block:  the caller must provide
   // it, and must ensure that it is big enough (without chaining).
 
-  if (first_item == nullptr  ||  first_item->wr_ptr () == nullptr)
+  if (first_item == nullptr || first_item->wr_ptr () == nullptr)
     {
       return -1;
     }

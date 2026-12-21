@@ -115,7 +115,7 @@ Peer_Router_Context::Peer_Router_Context (u_short port)
                       addr.get_port_number () == Options::instance ()->supplier_port ()
                         ? "Supplier_Handler" : "Consumer_Handler",
                       addr.get_port_number (),
-                      this->acceptor().get_handle (),
+                      this->acceptor ().get_handle (),
                       static_cast<void *> (this)));
         }
       else

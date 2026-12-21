@@ -265,7 +265,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       DynValue_Test::NestedValue *p_myNestedValue =0;
       ACE_NEW_THROW_EX (
         p_myNestedValue,
-        NestedValue_impl(s1, s2),
+        NestedValue_impl (s1, s2),
         CORBA::NO_MEMORY ());
       DynValue_Test::NestedValue_var myNestedValue (p_myNestedValue);
       ACE_DEBUG ((LM_DEBUG,

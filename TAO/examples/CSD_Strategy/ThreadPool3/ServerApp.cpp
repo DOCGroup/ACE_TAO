@@ -45,8 +45,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var const root_poa
-    = PortableServer::POA::_narrow(obj.in());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
   if (CORBA::is_nil (root_poa.in ()))
     {
@@ -55,17 +54,16 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException ();
     }
 
-  PortableServer::POAManager_var const poa_manager
-    = root_poa->the_POAManager();
+  PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
   // Create the child POA.
   CORBA::PolicyList policies(0);
   policies.length(0);
 
-  PortableServer::POA_var const child_poa
-    = root_poa->create_POA("ChildPoa",
-                           poa_manager.in (),
-                           policies);
+  PortableServer::POA_var const child_poa = root_poa->create_POA (
+    "ChildPoa",
+    poa_manager.in (),
+    policies);
 
   if (CORBA::is_nil (child_poa.in ()))
     {
@@ -91,11 +89,10 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   // local smart pointer variable to deal with releasing the reference
   // to the servant object when the smart pointer object falls out of scope.
-  PortableServer::ServantBase_var const owner_transfer(servant);
+  PortableServer::ServantBase_var const owner_transfer (servant);
 
   // Activate the servant using the Child POA.
-  PortableServer::ObjectId_var const oid
-    = child_poa->activate_object(servant);
+  PortableServer::ObjectId_var const oid = child_poa->activate_object (servant);
 
   // Obtain the object reference.
   obj = child_poa->servant_to_reference (servant);
@@ -108,8 +105,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
     }
 
   // Stringify the object reference
-  CORBA::String_var const ior
-    = orb->object_to_string(obj.in());
+  CORBA::String_var const ior = orb->object_to_string (obj.in ());
 
   // Write the stringified object reference to the ior file.
   FILE* ior_file = ACE_OS::fopen(this->ior_filename_.c_str(), "w");
@@ -216,6 +212,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
 
           this->num_orb_threads_ = tmp;
           break;
+
         case '?':
           this->usage_statement ();
           return 1;
@@ -242,6 +239,6 @@ ServerApp::usage_statement()
              "Default ior_filename_prefix is 'foo'.\n"
              "Default num_servants is 1.\n"
              "Default num_clients is 1.\n\n",
-             this->exe_name_.c_str()));
+             this->exe_name_.c_str ()));
 }
 

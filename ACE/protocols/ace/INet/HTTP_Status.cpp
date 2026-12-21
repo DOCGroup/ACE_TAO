@@ -186,7 +186,6 @@ namespace ACE
           return HTTP_REASON_UNKNOWN;
         }
       }
-
   }
 }
 

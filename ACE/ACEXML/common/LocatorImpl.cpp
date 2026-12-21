@@ -21,8 +21,8 @@ ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Char const *systemId, ACEXML_Char
 }
 
 ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Locator const& locator)
-  : publicId_ (locator.getPublicId() ? ACE::strnew(locator.getPublicId ()): nullptr),
-    systemId_ (locator.getSystemId() ? ACE::strnew(locator.getSystemId ()): nullptr),
+  : publicId_ (locator.getPublicId () ? ACE::strnew (locator.getPublicId ()) : nullptr),
+    systemId_ (locator.getSystemId () ? ACE::strnew (locator.getSystemId ()) : nullptr),
     lineNumber_ (locator.getLineNumber ()),
     columnNumber_ (locator.getColumnNumber ())
 {

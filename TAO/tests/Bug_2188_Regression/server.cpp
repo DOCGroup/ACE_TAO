@@ -56,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       ArrayTest_i *target_servant {};
-      ACE_NEW_RETURN (target_servant,ArrayTest_i,1);
+      ACE_NEW_RETURN (target_servant, ArrayTest_i, 1);
 
       PortableServer::ServantBase_var owner_transfer(target_servant);
 
@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ArrayTest_var const atobj = ArrayTest::_narrow (object.in ());
 
       ServerAdmin_i *servant {};
-      ACE_NEW_RETURN (servant, ServerAdmin_i(atobj.in()),1);
+      ACE_NEW_RETURN (servant, ServerAdmin_i (atobj.in ()), 1);
 
       // safely releases previous reference and takes ownership of this one.
       owner_transfer = servant;

@@ -582,7 +582,6 @@ Log::parse_cleanup_queue_i ()
         inv->set_target (oid, len);
       }
     }
-
 }
 
 void
@@ -723,7 +722,6 @@ Log::parse_handler_open_i (bool is_ssl)
   //   ACE_DEBUG ((LM_DEBUG,"%d: handler_open: tid %d, local addr = empty\n",
   //               this->offset_, this->thr_->id () ));
 
-
   Transport *trans {};
   if (pp->is_server())
     {
@@ -736,7 +734,6 @@ Log::parse_handler_open_i (bool is_ssl)
                       this->offset_, this->origin_.c_str()));
           return;
         }
-
     }
   else
     {

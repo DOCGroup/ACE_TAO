@@ -64,7 +64,8 @@ Consumer::run (int argc, ACE_TCHAR *argv[])
       ACE_ASSERT (!CORBA::is_nil (objref.in ()));
 
       CosNotifyChannelAdmin::ProxySupplier_var const proxysupplier =
-        this->notify_log_factory_->obtain_notification_push_supplier (CosNotifyChannelAdmin::ANY_EVENT, proxy_supplier_id_);
+        this->notify_log_factory_->obtain_notification_push_supplier (
+          CosNotifyChannelAdmin::ANY_EVENT, proxy_supplier_id_);
 
       ACE_ASSERT (!CORBA::is_nil (proxysupplier.in ()));
 

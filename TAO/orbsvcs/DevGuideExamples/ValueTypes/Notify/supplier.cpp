@@ -3,11 +3,8 @@
 // at minimum.
 
 #include "Event_i.h"
-
 #include "orbsvcs/CosEventCommS.h"
-
 #include "orbsvcs/CosNotifyChannelAdminC.h"
-
 #include "tao/corba.h"
 #include "tao/ORB_Core.h"
 
@@ -40,7 +37,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'p':
         port = get_opts.opt_arg ();
         break;
-
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -48,7 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-k <ec_ior> "
                            "-h <host> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -170,8 +166,9 @@ public:
     }
   }
 
-  void disconnect_self() {
-    if (! connected_)
+  void disconnect_self ()
+  {
+    if (!connected_)
     {
       return;
     }

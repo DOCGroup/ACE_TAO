@@ -51,7 +51,6 @@ namespace ACE_OS {
               size_t len,
               int flags);
   /// @}
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

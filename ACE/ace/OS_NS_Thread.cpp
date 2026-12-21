@@ -3598,7 +3598,6 @@ extern "C" void integrity_task_adapter ()
   int178_stack_manager.release (curr_task);
 # endif
 }
-
 }
 #endif /* ACE_INTEGRITY && !ACE_HAS_PTHREADS */
 

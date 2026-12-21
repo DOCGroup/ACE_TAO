@@ -78,7 +78,7 @@ public:
 
 private:
   /// Servant for the @c Time_Date object.
-  Time_Date_i * servant_ {};
+  Time_Date_i *servant_ {};
 
   /// File where the IOR of the server object is stored.
   ACE_TCHAR const *ior_output_file_ {};

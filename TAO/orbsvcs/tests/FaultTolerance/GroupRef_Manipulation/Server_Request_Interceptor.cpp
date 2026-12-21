@@ -112,7 +112,6 @@ Server_Request_Interceptor::receive_request_service_contexts (
                       group_component.object_group_ref_version,
                       expected_version));
         }
-
     }
 }
 
@@ -168,7 +167,6 @@ Server_Request_Interceptor::receive_request (
                       group_component.object_group_ref_version,
                       expected_version));
         }
-
     }
 }
 

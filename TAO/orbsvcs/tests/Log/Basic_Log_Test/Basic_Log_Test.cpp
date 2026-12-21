@@ -316,7 +316,7 @@ int BasicLog_Test::write_records (CORBA::ULongLong numberOfRecords)
                basicLog_->get_current_size()));
 
 //dhanvey
-  CORBA::ULongLong const nrecords = basicLog_->get_n_records();
+  CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
 
   ACE_DEBUG ((LM_ERROR,"The number of records in log is %d\n", ACE_U64_TO_U32(nrecords)));
 
@@ -696,7 +696,7 @@ BasicLog_Test::test_capacity_alarm_threshold ()
 
   basicLog_->set_capacity_alarm_thresholds (list);
 
-  CORBA::ULongLong const nrecords = basicLog_->get_n_records();
+  CORBA::ULongLong const nrecords = basicLog_->get_n_records ();
 
   ACE_DEBUG ((LM_ERROR,
               "The number of records is %d\n",

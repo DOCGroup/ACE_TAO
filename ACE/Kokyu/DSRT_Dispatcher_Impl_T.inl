@@ -49,5 +49,4 @@ DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>::shutdown ()
 {
   return this->shutdown_i ();
 }
-
 }

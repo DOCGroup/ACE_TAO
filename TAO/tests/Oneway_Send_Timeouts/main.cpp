@@ -103,13 +103,13 @@ MyMain::MyMain (int argc, ACE_TCHAR *argv[])
 
     if (ACE_OS::strcasecmp (argv[p], ACE_TEXT ("-s")) == 0)
     {
-      ACE_TCHAR const* s_args = (((p + 1) <= argc) ? argv[p + 1] : nullptr);
+      ACE_TCHAR const *s_args = (((p + 1) <= argc) ? argv[p + 1] : nullptr);
       s_init_ = this->init_server (s_args);
       p++;
     }
     else if (ACE_OS::strcasecmp (argv[p], ACE_TEXT ("-c")) == 0)
     {
-      ACE_TCHAR const* s_args = (((p + 1) <= argc) ? argv[p + 1] : nullptr);
+      ACE_TCHAR const *s_args = (((p + 1) <= argc) ? argv[p + 1] : nullptr);
       if (s_init_)
       {
         this->init_client (s_args);
@@ -142,7 +142,7 @@ MyMain::~MyMain ()
   }
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   MyMain my_main (argc, argv);
 

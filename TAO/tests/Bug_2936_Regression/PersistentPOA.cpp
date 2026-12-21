@@ -84,10 +84,8 @@ PersistentPoa::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) init - POA activated\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) init - POA activated\n")));
 
   return result;
 }
@@ -110,10 +108,8 @@ PersistentPoa::fini ()
                   ACE_TEXT ("(%P|%t) init - exception\n")));
       return -1;
     }
-  ACE_DEBUG ((
-    LM_DEBUG,
-              ACE_TEXT ("(%P|%t) fini - POA deactivated\n")
-  ));
+  ACE_DEBUG ((LM_DEBUG,
+              ACE_TEXT ("(%P|%t) fini - POA deactivated\n")));
 
   return result;
 }
