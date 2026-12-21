@@ -1,7 +1,5 @@
 /**
 
-
-
 @page Hello Test README File
 
 Simple Test to test the functionality and usage of HTIOP protocol
@@ -14,7 +12,6 @@ test, if you need to change
 $ ./run_test.pl
 
 	the script returns 0 if the test was successful.
-
 
 This test also demonstrates how one could use HTIOP with the corbaloc
 or corbaname syntax. Note that corbaloc support requires the server register

@@ -1,4 +1,3 @@
-
 ______________________________________________________________________________
 
 These examples have been taken from the book "Advanced CORBA
@@ -18,7 +17,6 @@ http://cseng.aw.com/bookdetail.qry?ISBN=0-201-37927-9&ptype=0
 The following is the README distibuted with the original code:
 ______________________________________________________________________________
 
-
 Each directory contains one of the major code examples of the corresponding
 chapter.
 
@@ -37,7 +35,7 @@ operations. (The easiest way to deal with this is probably to add a
 comments apply to uses of the fstream and strstream classes.)
 
 It is also likely that you will encounter some compiler
-incompatibilities.  If you do and update the source to work for your
+incompatibilities. If you do and update the source to work for your
 compiler, please drop us a note at corba@awl.com. Over time, we hope
 that with your help, we can turn the code into something that will
 work everywhere.

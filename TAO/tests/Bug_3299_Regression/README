@@ -1,5 +1,3 @@
-
-
 This test checks that the client side ORB *doesn't* transparently reinvoke COMPLETED_MAYBE exceptions.
 
 The problem that existed was that TAO *was* doing this when further profiles existed other than the one that the exception was receieved upon. This would happen in the case of a multiprofile IOR or, as in this test case, when the current IOR in use was received as a result of a location forward.
@@ -14,4 +12,3 @@ Error - Regression - Test has failed. ORB has retried a COMPLETED_MAYBE
 ERROR: client returned 1
 ERROR: server timedout
 ERROR: server returned -1
-

@@ -1,10 +1,8 @@
-
-
 This directory contains a battery of "one-button" regression tests
 that exercise many capabilities of ACE on the numerous platforms upon
-which it runs.  In addition to providing an automated regression
+which it runs. In addition to providing an automated regression
 testing facility, these tests also show how to program many of the ACE
-features.  Building and running the tests is straightforward:
+features. Building and running the tests is straightforward:
 
 1. Build all the tests in ACE_ROOT/tests, e.g., by running mwc.pl on
    the tests.mwc file and then using whatever build process you've

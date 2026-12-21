@@ -1,5 +1,3 @@
-
-
 File: DevGuideExamples/Multithreading/README
 
 This directory contains subdirectories containing CORBA examples
@@ -19,4 +17,3 @@ ThreadPool
 
   Contains an example of a multithreaded server that provides a pool
   of threads for concurrent processing of client requests.
-

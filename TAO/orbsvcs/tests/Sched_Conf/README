@@ -1,5 +1,3 @@
-
-
 Overview:
 
  The scheduling service can run in one of two different modes of
@@ -41,4 +39,3 @@ Program operation:
  run Sched_Conf
  build Sched_Conf_Runtime
  run Sched_Conf_Runtime
-

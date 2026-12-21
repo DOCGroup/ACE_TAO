@@ -1,7 +1,5 @@
 /**
 
-
-
 @page CSD_Strategy TestApp README File
 
     This directory contains the test applications. This test tries to
@@ -11,7 +9,6 @@ estimate how fast the CSD strategy can handle requests.
 parameter is the trail id for the server used to identify the test
 results when running same test multiple times using single script.
 The id should be positive integer.
-
 
 $ ./run_test.pl 1
 
@@ -56,7 +53,6 @@ $ ./run_test.pl remote_huge 1
 $ ./run_test.pl collocated_huge 1
 
    40 collocated clients, 10 servants, 1 orb thread (main thread), 20 csd strategy threads
-
 
    The script returns 0 if the test was successful, and prints
 out the number of requests, the total time to dispatch these requests

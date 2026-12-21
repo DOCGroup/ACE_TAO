@@ -262,7 +262,7 @@ Log::parse_dump_giop_msg_i ()
   int mode = sending + type * 2;
 
   char *pos = strrchr (this->info_,'[');
-  long rid = ACE_OS::strtol(pos+1, nullptr, 10);
+  long rid = std::strtol (pos + 1, nullptr, 10);
   PeerProcess *pp = this->thr_->incoming();
   if (pp == nullptr)
     {
@@ -647,7 +647,7 @@ Log::parse_handler_open_i (bool is_ssl)
   {
     ++c;
   }
-  long handle = ACE_OS::strtol(c,nullptr,10);
+  long handle = std::strtol (c, nullptr, 10);
   PeerProcess *pp = this->thr_->peek_new_connection();
   if (this->conn_waiters_.size() > 0)
     {
@@ -974,7 +974,7 @@ Log::parse_notify_object_i ()
   else if (std::strstr (ptr, "incr ") != nullptr)
     {
       ptr = ACE_OS::strchr (ptr, '=');
-      int count = ACE_OS::strtol (ptr + 2, nullptr, 10);
+      int count = std::strtol (ptr + 2, nullptr, 10);
       ::sprintf (note, "increment reference notify object %lx, count now %d",objid, count);
 #if 0
       NotifyObject notobj = this->hostproc_->find_notify_obj (objid);
@@ -989,7 +989,7 @@ Log::parse_notify_object_i ()
   else if (std::strstr (ptr, "decr ") != nullptr)
     {
       ptr = ACE_OS::strchr (ptr, '=');
-      int count = ACE_OS::strtol (ptr + 2, nullptr, 10);
+      int count = std::strtol (ptr + 2, nullptr, 10);
       ::sprintf (note, "decrement reference notify object %lx, count now %d",objid, count);
 #if 0
       NotifyObject notobj = this->hostproc_->find_notify_obj (objid);

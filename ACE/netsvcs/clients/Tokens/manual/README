@@ -1,7 +1,5 @@
-
-
 ./manual gives users a text-based interactive interface to local or
-remote tokens.  This is extremely useful for manually testing the
+remote tokens. This is extremely useful for manually testing the
 token server and setting up deadlock scenarios.
 
 Run it as follows
@@ -42,9 +40,9 @@ BUGS!!!!
 
 When performing remote tests, be careful when using a single running
 ./manual to impersonate two <tid>'s.  The Token Server client
-connection policy is currently, one per thread.  The Token Server
+connection policy is currently, one per thread. The Token Server
 assumes that the same <tid> is always on the other end of a
-connection.  If you do something like the following, you will break
+connection. If you do something like the following, you will break
 it:
 
 lambada:Tokens/manual> ./manual -h tango -p 20202
@@ -60,9 +58,8 @@ Succeeded.
 Violated invariant.             <------  Locally detected badness.
 <tid> <token> <type> <operation>
 
-
 Notice that the local side discovered that this was incorrect.
 However, the Token Server thinks it was a recursive acquisition for
-tid1.  Keep in mind that this is not a problem with the Token library.
+tid1. Keep in mind that this is not a problem with the Token library.
 It is just a problem with how this primitive ./manual application maps
 STDIN to the ACE Token API.
