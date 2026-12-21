@@ -7,7 +7,7 @@
 
 struct Client_Options
 {
-  char const *ior {};
+  ACE_TCHAR const *ior {};
 };
 
 static int

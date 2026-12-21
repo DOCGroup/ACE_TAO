@@ -13,10 +13,9 @@ struct Test_Options
   ACE_TCHAR const *simple_test_input {ACE_TEXT ("file://simple_test.ior")};
   ACE_CString server_orb {};
   ACE_CString client_orb {};
+  bool debug {};
 };
 // static int named_orbs = 0;
-
-CORBA::Boolean debug = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
@@ -39,7 +38,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
         options.client_orb.set ("client_orb");
         break;
       case 'd':
-        debug = true;
+        options.debug = true;
         break;
       case '?':
       default:
@@ -71,7 +70,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                options.simple_test_output,
                                sorb.in (),
                                me,
-                               ACE_Thread_Manager::instance ());
+                               ACE_Thread_Manager::instance (),
+                               options.debug);
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 1,

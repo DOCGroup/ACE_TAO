@@ -1,6 +1,9 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include "ace/Guard_T.h"
+#include "ace/Synch_Traits.h"
+#include "ace/Thread_Mutex.h"
 #include "ace/streams.h"
 #include "tao/Invocation_Utils.h"
 #include "ace/OS_NS_unistd.h"
@@ -83,20 +86,24 @@ public:
   /// Return the number of exceptions received.
   int num_received_ex () const;
 
+  bool matches_expected (int kind, int count) const;
+
   /// Mark the test as done.
   void done ();
 
 private:
+  void record_exception (int kind);
+
   /// The ORB reference.
   CORBA::ORB_var orb_ {};
   // The exceptions caught.
-  int received_ex_kind_;
+  int received_ex_kind_ {TAO::FOE_NON};
   // The number of received exceptions.
-  int num_received_ex_;
+  int num_received_ex_ {};
   // Flag for test completion. The result is
   // collected before done.
-  bool done_;
-private:
+  bool done_ {};
+  mutable ACE_SYNCH_MUTEX lock_;
   Client_Options const options_;
 };
 
@@ -124,10 +131,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       constexpr int timeout = 30;
       int now {};
       while (now < timeout
-        && ((options.expected_exception_kind != TAO::FOE_NON
-             && worker.received_ex_kind () != options.expected_exception_kind
-             && worker.num_received_ex () != options.expected_exceptions)
-            || options.expected_exception_kind == TAO::FOE_NON))
+             && (options.expected_exception_kind == TAO::FOE_NON
+                 || !worker.matches_expected (options.expected_exception_kind, options.expected_exceptions)))
       {
         std::cout << ".";
         now += 1;
@@ -176,10 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 Worker::Worker (CORBA::ORB_ptr orb, Client_Options const &options)
-:    orb_ (CORBA::ORB::_duplicate (orb)),
-     received_ex_kind_ (TAO::FOE_NON),
-     num_received_ex_ (0),
-     done_ (false),
+  : orb_ (CORBA::ORB::_duplicate (orb)),
     options_ (options)
 {
 }
@@ -215,38 +217,22 @@ Worker::svc ()
         catch (CORBA::OBJECT_NOT_EXIST const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received OBJECT_NOT_EXIST \n"));
-            if (!this->done_)
-            {
-              ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_OBJECT_NOT_EXIST;
-            }
+            this->record_exception (TAO::FOE_OBJECT_NOT_EXIST);
           }
           catch (CORBA::COMM_FAILURE const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received COMM_FAILURE \n"));
-            if (!this->done_)
-            {
-              ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_COMM_FAILURE;
-            }
+            this->record_exception (TAO::FOE_COMM_FAILURE);
           }
           catch (CORBA::TRANSIENT const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received TRANSIENT \n"));
-            if (!this->done_)
-            {
-              ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_TRANSIENT;
-            }
+            this->record_exception (TAO::FOE_TRANSIENT);
           }
           catch (CORBA::INV_OBJREF const &)
           {
             //ACE_DEBUG ((LM_DEBUG, "(%P|%t)received INV_OBJREF \n"));
-            if (!this->done_)
-            {
-              ++ this->num_received_ex_;
-              received_ex_kind_ |= TAO::FOE_INV_OBJREF;
-            }
+            this->record_exception (TAO::FOE_INV_OBJREF);
           }
         }
     }
@@ -262,18 +248,39 @@ Worker::svc ()
 int
 Worker::received_ex_kind () const
 {
-  return received_ex_kind_;
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->lock_, -1);
+  return this->received_ex_kind_;
 }
 
 int
 Worker::num_received_ex () const
 {
-  return num_received_ex_;
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->lock_, -1);
+  return this->num_received_ex_;
+}
+
+bool
+Worker::matches_expected (int kind, int count) const
+{
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->lock_, false);
+  return this->received_ex_kind_ == kind && this->num_received_ex_ == count;
+}
+
+void
+Worker::record_exception (int kind)
+{
+  ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->lock_);
+  if (!this->done_)
+    {
+      ++this->num_received_ex_;
+      this->received_ex_kind_ |= kind;
+    }
 }
 
 void
 Worker::done ()
 {
-  done_ = true;
+  ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->lock_);
+  this->done_ = true;
 }
 

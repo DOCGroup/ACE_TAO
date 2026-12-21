@@ -5,10 +5,11 @@
 
 struct Server_Options
 {
+  /// Default length of reply message in bytes.
   int message_length {100};
   int thread_count {2};
   ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
-}; //default length of reply message is 100 bytes
+};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)

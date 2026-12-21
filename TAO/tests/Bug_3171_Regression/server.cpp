@@ -7,6 +7,7 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/PI/PI.h"
 #include "tao/LocalObject.h"
+#include <atomic>
 
 struct Test_Options
 {
@@ -68,6 +69,7 @@ public:
 
 private:
   Test_Options const options_;
+  std::atomic<int> thread_id_ {};
 };
 
 class MyORBinitializer
@@ -149,9 +151,7 @@ Worker::Worker (Test_Options const &options)
 int
 Worker::svc ()
 {
-  static int threadID = 0;
-
-  initORB (++threadID, this->options_);
+  initORB (++this->thread_id_, this->options_);
 
   return 0;
 }

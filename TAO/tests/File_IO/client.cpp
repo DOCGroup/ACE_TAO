@@ -21,7 +21,6 @@ struct Client_Options
   int iterations {100};
 };
 
-
 struct Client_Context
 {
   ACE_CString const &ior;
@@ -154,11 +153,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb = CORBA::ORB_init (argc, argv);
 
       // Parse the command-line arguments to get the IOR
-      parse_args (argc, argv, options);
-
-      // parse args should catch this, but just in case...
-      if (options.ior_file == 0)
-        return 0;
+      if (parse_args (argc, argv, options) != 0)
+        {
+          return -1;
+        }
 
       // Read the file, and get the IOR
       ACE_HANDLE const input_file = ACE_OS::open (options.ior_file, 0);
@@ -187,7 +185,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (thread_manager->spawn_n (options.thread_count, MTTEST, &context, THR_NEW_LWP | THR_DETACHED) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n%a"),
+                      ACE_TEXT ("%p\n"),
                       ACE_TEXT ("thread create failed")));
           thread_manager->wait ();
           return -1;

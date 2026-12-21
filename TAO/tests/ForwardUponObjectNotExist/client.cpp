@@ -1,6 +1,7 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
+#include <atomic>
 
 struct Client_Options
 {
@@ -75,9 +76,8 @@ public:
 
 private:
   CORBA::ORB_var orb_ {};
-  // The ORB reference
-  bool got_object_not_exist_;
-private:
+  /// Whether OBJECT_NOT_EXIST was caught.
+  std::atomic<bool> got_object_not_exist_ {};
   Client_Options const options_;
 };
 
@@ -148,7 +148,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 Worker::Worker (CORBA::ORB_ptr orb, Client_Options const &options)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-     got_object_not_exist_ (false),
     options_ (options)
 {
 }
@@ -162,7 +161,7 @@ Worker::svc ()
     }
   catch (CORBA::OBJECT_NOT_EXIST const &)
     {
-      got_object_not_exist_ = true;
+      this->got_object_not_exist_.store (true);
     }
   catch (...)
     {
@@ -199,5 +198,5 @@ Worker::run_test ()
 bool
 Worker::got_object_not_exist () const
 {
-  return got_object_not_exist_;
+  return this->got_object_not_exist_.load ();
 }

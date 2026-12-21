@@ -17,8 +17,8 @@ struct Options
   ACE_TCHAR const *ior_output_file {};
   ACE_TCHAR const *input_ior {};
   CORBA::ULong max_count {20};
+  A::RunMode mode {A::RM_SLAVE};
 };
-A::RunMode mode_flag = A::RM_SLAVE;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[], Options &options)
@@ -36,7 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
         options.input_ior = get_opts.opt_arg ();
         break;
       case 'm':
-        mode_flag = A::RM_MASTER;
+        options.mode = A::RM_MASTER;
         if (options.ior_output_file == 0)
           options.ior_output_file = ACE_TEXT ("master.ior");
         break;
@@ -61,7 +61,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
     options.ior_output_file = ACE_TEXT ("slave.ior");
 
   if (options.input_ior == 0)
-    options.input_ior = (mode_flag == A::RM_SLAVE ? ACE_TEXT ("file://master.ior") : ACE_TEXT ("file://slave.ior"));
+    options.input_ior = (options.mode == A::RM_SLAVE ? ACE_TEXT ("file://master.ior") : ACE_TEXT ("file://slave.ior"));
 
   // Indicates successful parsing of the command line
   return 0;
@@ -96,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // create, activate and initialize AMI reply handler
       Test_Reply_i test_i_rh_srv(orb.in (),
                                  options.max_count,
-                                 mode_flag);
+                                 options.mode);
       PortableServer::ObjectId_var id =
         root_poa->activate_object (std::addressof (test_i_rh_srv));
 
@@ -107,7 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_i_rh_srv.test_handler ().set_reply_handler (rh.in ());
 
       // create and activate test servant
-      Test_i test_i_srv (orb.in (), rh.in (), mode_flag);
+      Test_i test_i_srv (orb.in (), rh.in (), options.mode);
 
       id = root_poa->activate_object (std::addressof (test_i_srv));
 
@@ -136,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       A::Test_var opponent;
       do {
-        if (mode_flag == A::RM_SLAVE)
+        if (options.mode == A::RM_SLAVE)
         {
           ACE_OS::sleep (ACE_Time_Value (0, 100));
         }
@@ -144,7 +144,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         // get object reference for opponent
         object = orb->string_to_object (options.input_ior);
         opponent = A::Test::_narrow (object.in ());
-      } while (mode_flag == A::RM_SLAVE && CORBA::is_nil (opponent.in ()));
+      } while (options.mode == A::RM_SLAVE && CORBA::is_nil (opponent.in ()));
 
       if (CORBA::is_nil (opponent.in ()))
       {
@@ -159,7 +159,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_i_rh_srv.test_handler ().set_opponent (opponent.in ());
 
       // start the show
-      if (mode_flag == A::RM_MASTER)
+      if (options.mode == A::RM_MASTER)
       {
         test_i_rh_srv.test_handler ().start ();
       }

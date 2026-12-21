@@ -10,8 +10,8 @@ struct Client_Options
 {
   ACE_TCHAR const *primary_ior {ACE_TEXT ("file://test.ior")};
   ACE_TCHAR const *secondary_ior {ACE_TEXT ("file://amba.ior")};
+  bool shutdown {};
 };
-int do_shutdown = 0;
 
 TimeBase::TimeT timeout_period = 1000000;
 
@@ -25,7 +25,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
     switch (c)
       {
       case 'x':
-        do_shutdown = 1;
+        options.shutdown = true;
         break;
 
       case 'k':
