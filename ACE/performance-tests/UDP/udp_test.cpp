@@ -4,6 +4,7 @@
  *  @author Fred Kuhns and David L. Levine
  */
 #include "ace/OS_main.h"
+#include <cstring>
 #include "ace/Reactor.h"
 #include "ace/SOCK_Dgram.h"
 #include "ace/INET_Addr.h"
@@ -219,8 +220,8 @@ Client::run ()
   pid_t *pid = (pid_t *) sbuf;
   int *seq = (int *) (sbuf + sizeof (int));
 
-  ACE_OS::memset (sbuf, 0, bufsz);
-  ACE_OS::memset (rbuf, 0, bufsz);
+  std::memset (sbuf, 0, bufsz);
+  std::memset (rbuf, 0, bufsz);
 
   *pid = ACE_OS::getpid ();
   *seq = 0;

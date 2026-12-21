@@ -215,7 +215,7 @@ IpAddress::IpAddress(IpAddress const &ipaddr)
   valid_flag = ipaddr.valid_flag;
   if (valid_flag) {
     std::memcpy (address_buffer, ipaddr.address_buffer, IPV4LEN);
-    ACE_OS::strcpy( iv_friendly_name_, ipaddr.iv_friendly_name_);
+    std::strcpy( iv_friendly_name_, ipaddr.iv_friendly_name_);
   }
 
   IpAddress::format_output();
@@ -381,7 +381,7 @@ IpAddress& IpAddress::operator=( IpAddress const &ipaddress)
 
   if (valid_flag) {
     std::memcpy (address_buffer, ipaddress.address_buffer, IPV4LEN);
-    ACE_OS::strcpy(iv_friendly_name_, ipaddress.iv_friendly_name_);
+    std::strcpy(iv_friendly_name_, ipaddress.iv_friendly_name_);
   }
   IpAddress::format_output();
   return *this;
@@ -422,7 +422,7 @@ int IpAddress::parse_dotted_ipstring( char const *inaddr)
   {
     return 0;
   }
-  ACE_OS::strcpy( temp, inaddr);
+  std::strcpy( temp, inaddr);
   trim_white_space( temp);
   if (std::strlen (temp) > 15)
   {
@@ -557,8 +557,8 @@ int IpAddress::resolve_to_hostname(in_addr const& quad_addr, char *hostname)
   struct hostent lookupResult;
   int loc_errno = 0;
   ACE_HOSTENT_DATA buffer;
-  ACE_OS::memset(&lookupResult, 0, sizeof(struct hostent));
-  ACE_OS::memset(&buffer, 0, sizeof(ACE_HOSTENT_DATA));
+  std::memset(&lookupResult, 0, sizeof(struct hostent));
+  std::memset(&buffer, 0, sizeof(ACE_HOSTENT_DATA));
 
   // reverse lookup (requires in-addr.arpa to be setup in DNS
   if (ACE_OS::gethostbyaddr_r(reinterpret_cast<char const *> (std::addressof (quad_addr.s_addr)), IPV4LEN,
@@ -584,8 +584,8 @@ int IpAddress::resolve_to_address(char const *hostname, in_addr& quad_addr)
 {
    struct hostent lookupResult;
    ACE_HOSTENT_DATA buffer;
-   ACE_OS::memset(&buffer, 0, sizeof(ACE_HOSTENT_DATA));
-   ACE_OS::memset(&lookupResult, 0, sizeof(struct hostent));
+   std::memset(&buffer, 0, sizeof(ACE_HOSTENT_DATA));
+   std::memset(&lookupResult, 0, sizeof(struct hostent));
    int loc_errno = 0;
    if (ACE_OS::gethostbyname_r( hostname, &lookupResult, buffer, &loc_errno)) {
      if (lookupResult.h_length == (int) sizeof(in_addr) &&
@@ -650,8 +650,8 @@ Address_Iter::Address_Iter (char const *hostname)
     count_(0),
     entry_(0)
 {
-  ACE_OS::memset (&buffer_, 0, sizeof (ACE_HOSTENT_DATA));
-  ACE_OS::memset (&lookupResult_, 0, sizeof (struct hostent));
+  std::memset (&buffer_, 0, sizeof (ACE_HOSTENT_DATA));
+  std::memset (&lookupResult_, 0, sizeof (struct hostent));
 
   if (ACE_OS::inet_addr (hostname) == (unsigned long) -1)
     {
@@ -872,7 +872,7 @@ int UdpAddress::parse_address( char const *inaddr)
   unsigned short port = 0;
   if (inaddr && (std::strlen (inaddr) < MAXHOSTNAMELEN + 1))
     {
-      ACE_OS::strcpy( buffer, inaddr);
+      std::strcpy( buffer, inaddr);
     }
   else {
     valid_flag = 0;
@@ -883,10 +883,10 @@ int UdpAddress::parse_address( char const *inaddr)
   // if neither are present then just treat it
   // like a normal IpAddress
   char *tmp;
-  tmp = ACE_OS::strstr( buffer,":");
+  tmp = std::strstr( buffer,":");
   if (tmp == nullptr)
   {
-    tmp = ACE_OS::strstr(buffer,"/");
+    tmp = std::strstr(buffer,"/");
   }
 
   if (tmp != nullptr) {
@@ -1018,7 +1018,7 @@ int NetbiosAddress::parse_address(char const *address)
   //if (address[15] < nb_workstation || address[15] > nb_server)
   //   return 0; //invalid service type
 
-  ACE_OS::memset(address_buffer, 0, NETBIOSLEN);
+  std::memset(address_buffer, 0, NETBIOSLEN);
   std::memcpy (address_buffer, address, NETBIOSLEN);
 
   return 1; // valid
@@ -1316,7 +1316,7 @@ int IpxAddress::parse_address( char const *inaddr)
   {
     return 0;
   }
-  ACE_OS::strcpy( temp, inaddr);
+  std::strcpy( temp, inaddr);
   trim_white_space( temp);
   tmplen = std::strlen (temp);
 
@@ -1683,7 +1683,7 @@ int IpxSockAddress::parse_address( char const *inaddr)
 
    if (inaddr && (std::strlen (inaddr) < MAXHOSTNAMELEN))
      {
-       ACE_OS::strcpy( buffer, inaddr);
+       std::strcpy( buffer, inaddr);
      }
    else
    {
@@ -1695,7 +1695,7 @@ int IpxSockAddress::parse_address( char const *inaddr)
    // if neither are present then just treat it
    // like a normal IpAddress
    char *tmp;
-   tmp = ACE_OS::strstr( buffer,"/");
+   tmp = std::strstr( buffer,"/");
 
    if (tmp != nullptr)
    {
@@ -1870,7 +1870,7 @@ int MacAddress::parse_address( char const *inaddr)
   {
     return 0;
   }
-  ACE_OS::strcpy( temp, inaddr);
+  std::strcpy( temp, inaddr);
   trim_white_space( temp);
 
   // bad total length check
@@ -2555,7 +2555,7 @@ int DecNetAddress::parse_address( char const *address)
  if (std::strlen (address) > DECNETLEN)
       return 0; // invalid
 
-  ACE_OS::memset(address_buffer, 0, DECNETLEN);
+  std::memset(address_buffer, 0, DECNETLEN);
   std::memcpy (address_buffer, address, DECNETLEN);
 
   return 1; // valid
@@ -2698,7 +2698,7 @@ int AppleTalkAddress::parse_address( char const *address)
  if (std::strlen (address) > APPLETKLEN)
       return 0; // invalid
 
-  ACE_OS::memset(address_buffer, 0, APPLETKLEN);
+  std::memset(address_buffer, 0, APPLETKLEN);
   std::memcpy (address_buffer, address, APPLETKLEN);
 
   return 1; // valid

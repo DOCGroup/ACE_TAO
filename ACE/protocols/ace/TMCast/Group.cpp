@@ -68,7 +68,7 @@ namespace ACE_TMCast
 
           transaction_controller_ (in_data_, out_send_data, out_recv_data)
     {
-      ACE_OS::strncpy (id_, id, Protocol::MEMBER_ID_LENGTH);
+      std::strncpy (id_, id, Protocol::MEMBER_ID_LENGTH);
       id_[Protocol::MEMBER_ID_LENGTH - 1] = '\0';
 
       sock_.set_option (IP_MULTICAST_TTL, 32); // @@ ttl is hardcoded

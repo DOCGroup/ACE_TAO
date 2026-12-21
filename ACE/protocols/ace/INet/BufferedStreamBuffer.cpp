@@ -1,5 +1,6 @@
 #ifndef ACE_BUFFERED_STREAM_BUFFER_CPP
 #define ACE_BUFFERED_STREAM_BUFFER_CPP
+#include <cstring>
 
 #include "ace/INet/BufferedStreamBuffer.h"
 #include "ace/OS_Memory.h"
@@ -72,9 +73,7 @@ namespace ACE
             putback = 4;
           }
 
-        ACE_OS::memmove (this->buffer_.get () + (4 - putback),
-                         this->gptr () - putback,
-                         putback * sizeof (char_type));
+        std::memmove (this->buffer_.get () + (4 - putback), this->gptr () - putback, putback * sizeof (char_type));
 
         if (this->interceptor_)
           {
