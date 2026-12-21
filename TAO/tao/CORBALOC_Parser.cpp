@@ -16,6 +16,7 @@
 #include "ace/os_include/os_netdb.h"
 
 #include <memory>
+
 #if !defined(__ACE_INLINE__)
 #include "tao/CORBALOC_Parser.inl"
 #endif /* __ACE_INLINE__ */

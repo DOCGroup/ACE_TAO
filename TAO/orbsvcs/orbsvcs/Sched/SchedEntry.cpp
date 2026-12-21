@@ -9,6 +9,7 @@
 #include "ace/OS_NS_stdio.h"
 
 #include <memory>
+
 #if ! defined (__ACE_INLINE__)
 #include "orbsvcs/Sched/SchedEntry.inl"
 #endif /* __ACE_INLINE__ */
