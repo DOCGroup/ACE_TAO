@@ -11,10 +11,9 @@
 #ifndef WCHAR_REFERENCE_H
 #define WCHAR_REFERENCE_H
 
-#include "ace/OS_NS_wchar.h"
+#define NUM_KEYS 1
 
-inline constexpr size_t NUM_KEYS = 1;
-inline constexpr size_t WARRAY_LENGTH = 10;
+#include "ace/OS_NS_wchar.h"
 
 class wchar_reference
 {
@@ -37,7 +36,7 @@ class wchar_reference
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
   static ACE_OS::WChar ref_wchar[NUM_KEYS];
   static ACE_OS::WChar const *ref_wstring[NUM_KEYS];
-  static ACE_OS::WChar ref_warray[NUM_KEYS][WARRAY_LENGTH];
+  static ACE_OS::WChar ref_warray[NUM_KEYS][10];
   static ACE_OS::WChar const *ref_except[NUM_KEYS];
 #endif // ACE_HAS_WCHAR
   int verbose_;
