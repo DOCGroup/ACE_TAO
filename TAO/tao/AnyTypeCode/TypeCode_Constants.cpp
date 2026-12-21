@@ -3,7 +3,6 @@
 #include "tao/AnyTypeCode/Empty_Param_TypeCode.h"
 #include "tao/AnyTypeCode/Objref_TypeCode_Static.h"
 #include "tao/AnyTypeCode/String_TypeCode_Static.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

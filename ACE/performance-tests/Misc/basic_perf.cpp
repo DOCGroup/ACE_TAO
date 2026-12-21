@@ -16,7 +16,6 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_sys_utsname.h"
-
 #include <memory>
 
 static const char usage [] = "[-? |\n"

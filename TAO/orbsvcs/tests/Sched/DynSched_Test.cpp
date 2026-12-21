@@ -1,6 +1,5 @@
 #include "orbsvcs/Sched/Strategy_Scheduler.h"
 #include "orbsvcs/Time_Utilities.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_QUANTIFY)

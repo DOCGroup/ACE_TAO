@@ -7,7 +7,6 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Thread.h"
 #include "ace/Get_Opt.h"
-
 #include <memory>
 
 TAO_SYNCH_MUTEX test_lock;

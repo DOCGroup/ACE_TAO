@@ -135,7 +135,6 @@ private:
   ACE_INET_Addr addr_;
 
   long timer_id_;
-
 };
 
 class Signal_Handler

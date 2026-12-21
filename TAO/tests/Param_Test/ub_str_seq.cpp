@@ -5,7 +5,6 @@
  */
 
 #include "helper.h"
-
 #include <cstring>
 #include "ub_str_seq.h"
 

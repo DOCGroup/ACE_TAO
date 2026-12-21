@@ -11,7 +11,6 @@
 #include "tao/PI/PICurrent_Impl.h"
 #include "tao/PortableServer/Upcall_Command.h"
 #include "tao/PortableInterceptor.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

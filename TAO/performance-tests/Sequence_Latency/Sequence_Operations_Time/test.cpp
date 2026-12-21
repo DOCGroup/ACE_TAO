@@ -1,6 +1,5 @@
 // Test of raw copy performance when using different sequence allocations
 #include "sequenceC.h"
-
 #include "ace/Time_Value.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/OS_NS_strings.h"

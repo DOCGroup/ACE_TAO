@@ -3,7 +3,6 @@
 #include /**/"ace/pre.h"
 
 #include "orbsvcs/Notify/notify_export.h"
-
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

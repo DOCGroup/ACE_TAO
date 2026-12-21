@@ -132,7 +132,6 @@ TAO::SSLIOP::Transport::send_request (TAO_Stub *stub,
                           message_semantics,
                           max_wait_time) == -1)
   {
-
     return -1;
   }
 

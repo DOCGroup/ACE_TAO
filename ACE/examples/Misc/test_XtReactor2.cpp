@@ -7,7 +7,6 @@
 #include "ace/Message_Block.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 #include <Xm/PushB.h>

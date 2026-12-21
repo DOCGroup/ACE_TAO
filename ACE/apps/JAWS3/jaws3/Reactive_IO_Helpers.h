@@ -5,7 +5,6 @@
 #include "ace/Message_Block.h"
 #include "ace/Singleton.h"
 #include "ace/Time_Value.h"
-
 #include <memory>
 
 #include "jaws3/Export.h"

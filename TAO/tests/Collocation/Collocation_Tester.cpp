@@ -5,7 +5,6 @@
  */
 
 #include "Collocation_Tester.h"
-
 #include <memory>
 
 void

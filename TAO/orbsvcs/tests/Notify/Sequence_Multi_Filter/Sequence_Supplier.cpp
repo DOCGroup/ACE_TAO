@@ -16,7 +16,6 @@
 #include "Notify_Test_Client.h"
 
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 // Data Section

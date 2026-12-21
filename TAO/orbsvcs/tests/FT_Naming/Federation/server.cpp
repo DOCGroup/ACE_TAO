@@ -2,7 +2,6 @@
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
-
 #include <memory>
 
 ACE_TCHAR const* ior_output_file = ACE_TEXT ("test.ior");

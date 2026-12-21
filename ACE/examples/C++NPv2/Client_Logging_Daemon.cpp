@@ -22,9 +22,7 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/Thread_Manager.h"
 #include "Logging_Acceptor.h"
-
 #include "CLD_export.h"
-
 #include <memory>
 
 #if !defined (FLUSH_TIMEOUT)

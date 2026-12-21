@@ -9,7 +9,6 @@
 #include "ace/Message_Block.h"
 #include "ace/Malloc_Base.h"
 #include "ace/High_Res_Timer.h"
-
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

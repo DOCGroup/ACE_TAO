@@ -102,7 +102,6 @@ private:
   /// transmitted and the time when this was last updated.
   u_long total_bytes_outstanding_ {};
   ACE_Time_Value time_last_sent_;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

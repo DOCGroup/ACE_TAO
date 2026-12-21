@@ -2,7 +2,6 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
-
 #include <memory>
 
 // Create a singleton instance of the Sender.

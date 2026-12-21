@@ -1,5 +1,4 @@
 #include "test_i.h"
-
 #include <cstring>
 #include "ace/OS_NS_string.h"
 

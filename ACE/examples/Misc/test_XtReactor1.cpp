@@ -8,7 +8,6 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
-
 #include <memory>
 
 #include <Xm/PushB.h>
@@ -86,7 +85,6 @@ public:
 private:
   ACE_Reactor *reactor_;
   ACE_Message_Block msg_;
-
 };
 
 class Stdin : public ACE_Event_Handler

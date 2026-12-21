@@ -49,7 +49,6 @@
 #include "ace/Profile_Timer.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_Thread.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)

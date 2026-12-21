@@ -12,7 +12,6 @@
 #include "ace/Reactor.h"
 #include "ace/Atomic_Op.h"
 #include "ace/Recursive_Thread_Mutex.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_THREADS)

@@ -173,7 +173,6 @@ struct HRTimer : ACE_High_Res_Timer
     HRTimer(ACE_TCHAR const* msg) : msg_(msg) {
         this->reset(); this->start();
     }
-
     ~HRTimer ()
     {
       this->stop ();

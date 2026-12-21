@@ -4,7 +4,6 @@
 #include "ace/SString.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
-
 #include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

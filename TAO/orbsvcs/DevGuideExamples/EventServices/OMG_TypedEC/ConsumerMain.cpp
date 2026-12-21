@@ -8,7 +8,6 @@
 #include "orbsvcs/CosNamingC.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <iostream>
 
 constexpr int EVENTS_TILL_SHUTDOWN = 10;

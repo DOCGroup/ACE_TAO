@@ -12,7 +12,6 @@
 #include "ace/Sched_Params.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_errno.h"
-
 #include <memory>
 
 int iterations = 1000;

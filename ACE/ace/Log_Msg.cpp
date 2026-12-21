@@ -19,7 +19,6 @@
 #include "ace/OS_NS_wchar.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/os_include/os_typeinfo.h"
-
 #include <memory>
 
 #if !defined (ACE_MT_SAFE) || (ACE_MT_SAFE != 0)

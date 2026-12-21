@@ -1,5 +1,4 @@
 #include "Grid_i.h"
-
 #include <cstring>
 
 // Some Windows compilers don't have min in std namespaces

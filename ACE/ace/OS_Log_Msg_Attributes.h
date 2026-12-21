@@ -40,7 +40,6 @@ public:
   ACE_OS_Log_Msg_Attributes (ACE_OS_Log_Msg_Attributes &&) = delete;
   ACE_OS_Log_Msg_Attributes &operator= (ACE_OS_Log_Msg_Attributes const &) = delete;
   ACE_OS_Log_Msg_Attributes &operator= (ACE_OS_Log_Msg_Attributes &&) = delete;
-
   ACE_OS_Log_Msg_Attributes ();
 
 protected:

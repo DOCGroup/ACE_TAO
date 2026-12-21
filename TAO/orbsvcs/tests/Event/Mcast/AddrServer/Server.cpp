@@ -5,7 +5,6 @@
 #include "TestAddrServer.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_strings.h"
-
 #include <memory>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

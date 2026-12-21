@@ -5,7 +5,6 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 /// Implements the Test interface defined in test.idl.

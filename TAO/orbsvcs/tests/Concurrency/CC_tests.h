@@ -74,7 +74,6 @@ public:
    */
   Test_Single_Lock_With_Mode (CC_naming_service *naming_service,
                               CosConcurrencyControl::lock_mode mode);
-
   ~Test_Single_Lock_With_Mode () override = default;
   Test_Single_Lock_With_Mode (Test_Single_Lock_With_Mode const &) = delete;
   Test_Single_Lock_With_Mode (Test_Single_Lock_With_Mode &&) = delete;

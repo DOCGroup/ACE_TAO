@@ -4,7 +4,6 @@
 #include "tao/ORB_Core.h"
 #include "ace/Task.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 static ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");

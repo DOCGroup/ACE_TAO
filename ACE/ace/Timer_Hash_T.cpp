@@ -2,7 +2,6 @@
 #define ACE_TIMER_HASH_T_CPP
 
 #include "ace/Timer_Hash_T.h"
-
 #include <memory>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

@@ -22,7 +22,6 @@
 #include "ace/streams.h"
 
 #include "ace/Barrier.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_QUANTIFY)

@@ -2,7 +2,6 @@
 #include "orbsvcs/Notify/Persistent_File_Allocator.h"
 
 #include "tao/debug.h"
-
 #include <cstring>
 #include "ace/OS_NS_string.h"
 

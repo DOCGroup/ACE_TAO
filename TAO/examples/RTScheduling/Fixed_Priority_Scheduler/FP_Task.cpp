@@ -5,7 +5,6 @@
 #include "ace/High_Res_Timer.h"
 #include "ace/OS_NS_errno.h"
 #include "ace/Countdown_Time.h"
-
 #include <memory>
 
 FP_Task::FP_Task (int importance,

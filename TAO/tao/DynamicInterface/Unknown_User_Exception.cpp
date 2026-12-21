@@ -9,7 +9,6 @@
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

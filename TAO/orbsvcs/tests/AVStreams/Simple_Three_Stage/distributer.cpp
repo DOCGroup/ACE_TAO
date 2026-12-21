@@ -1,7 +1,6 @@
 #include "distributer.h"
 #include "ace/Get_Opt.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
-
 #include <memory>
 
 // An Unmanaged_Singleton is used to avoid static object destruction

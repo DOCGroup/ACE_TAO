@@ -1,6 +1,5 @@
 #include "AddrServer.h"
 #include "tao/SystemException.h"
-
 #include <cstring>
 #include <memory>
 

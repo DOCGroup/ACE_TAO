@@ -9,7 +9,6 @@ class ServerInterceptor
 {
 public:
   ServerInterceptor ();
-
   ~ServerInterceptor () override = default;
   ServerInterceptor (ServerInterceptor const &) = delete;
   ServerInterceptor (ServerInterceptor &&) = delete;

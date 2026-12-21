@@ -1,5 +1,4 @@
 #include "ace/ATM_Acceptor.h"
-
 #include <cstring>
 
 #if defined (ACE_HAS_ATM)

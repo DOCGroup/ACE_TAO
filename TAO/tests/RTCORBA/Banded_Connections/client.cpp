@@ -4,7 +4,6 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/ORB_Core.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 // Default IOR files.

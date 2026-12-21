@@ -42,7 +42,6 @@ public:
    */
   /// @{
   /// Return the name of this IORInterceptor.
-
   char *name () override;
 
   /// Cleanup resources acquired by this IORInterceptor.

@@ -6,7 +6,6 @@
 #include "ace/Log_Category.h"
 #include "ace/Object_Manager.h"
 #include "ace/OS_NS_sys_time.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

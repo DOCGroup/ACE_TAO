@@ -20,7 +20,6 @@
 #include "tao/Exception_Data.h"
 
 #include "ace/CORBA_macros.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

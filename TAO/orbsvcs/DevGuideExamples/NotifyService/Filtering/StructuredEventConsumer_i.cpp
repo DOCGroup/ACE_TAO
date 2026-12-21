@@ -1,6 +1,5 @@
 #include "StructuredEventConsumer_i.h"
 #include "tao/PortableServer/PS_CurrentC.h"
-
 #include <iostream>
 
 StructuredEventConsumer_i::StructuredEventConsumer_i (CORBA::ORB_ptr orb)

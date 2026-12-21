@@ -5,7 +5,6 @@
  */
 
 #include "helper.h"
-
 #include <cstring>
 #include "any.h"
 #include "tao/debug.h"

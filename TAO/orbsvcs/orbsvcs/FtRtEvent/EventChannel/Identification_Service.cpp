@@ -2,7 +2,6 @@
 #include "orbsvcs/FtRtEvent/EventChannel/Identification_Service.h"
 #include "../Utils/UUID.h"
 #include "ace/OS_NS_strings.h"
-
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

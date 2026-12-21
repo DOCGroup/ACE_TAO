@@ -19,7 +19,6 @@
 #include "tao/Basic_Types.h"
 
 #include <memory>
-
 #include "ace/Service_Object.h"
 #include "ace/Unbounded_Set.h"
 #include "ace/SString.h"

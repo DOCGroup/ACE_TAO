@@ -27,7 +27,6 @@ public:
   ClientEngine & operator= (ClientEngine &&) = delete;
 
   virtual bool execute() = 0;
-
 };
 
 #endif

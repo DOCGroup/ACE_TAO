@@ -6,7 +6,6 @@
 #include "tao/Transport_Cache_Manager_T.h"
 #include "tao/ORB.h"
 #include "tao/ORB_Core.h"
-
 #include <memory>
 
 class mock_transport;

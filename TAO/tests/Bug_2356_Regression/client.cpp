@@ -7,7 +7,6 @@
 #include "ace/Task.h"
 
 #include "ami_testS.h"
-
 #include <memory>
 #include "tao/Codeset/Codeset.h"
 

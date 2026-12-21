@@ -6,7 +6,6 @@
 
 #include "tao/ORB_Core.h"
 #include "ace/OS_NS_sys_time.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

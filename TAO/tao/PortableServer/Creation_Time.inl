@@ -1,5 +1,4 @@
 #include "tao/orbconf.h"        /* For POA_NO_TIMESTAMP definition. */
-
 #include <cstring>
 #include <memory>
 #include "ace/OS_NS_string.h"

@@ -22,7 +22,6 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
-
 #include <memory>
 
 #if !defined (ACE_LACKS_FORK)

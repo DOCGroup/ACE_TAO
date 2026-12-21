@@ -5,7 +5,6 @@
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_time.h"
-
 #include <memory>
 
 const ACE_TCHAR *ior = ACE_TEXT ("file://ior_1");

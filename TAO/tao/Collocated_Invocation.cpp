@@ -7,7 +7,6 @@
 #include "tao/PortableInterceptor.h"
 #include "tao/SystemException.h"
 #include "tao/Abstract_Servant_Base.h"
-
 #include <memory>
 
 #if TAO_HAS_INTERCEPTORS == 1

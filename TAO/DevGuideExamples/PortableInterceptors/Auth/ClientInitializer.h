@@ -17,7 +17,6 @@ public:
   ClientInitializer &operator= (ClientInitializer &&) = delete;
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-
 };
 
 #endif

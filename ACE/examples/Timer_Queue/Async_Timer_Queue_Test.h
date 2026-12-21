@@ -90,7 +90,6 @@ private:
 
   /// The adapter is instantiated by an @c ACE_Timer_Heap.
   ACE_Async_Timer_Queue_Adapter<ACE_Timer_Heap> tq_;
-
 };
 
 /**

@@ -1,7 +1,5 @@
 #include "orbsvcs/Event/ECG_UDP_Out_Endpoint.h"
-
 #include <memory>
-
 #include "ace/INET_Addr.h"
 #include "ace/Sock_Connect.h"
 #include "ace/OS_NS_string.h"

@@ -38,7 +38,6 @@ public:
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
-
 };
 
 #if defined(_MSC_VER)

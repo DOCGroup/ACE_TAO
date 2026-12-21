@@ -95,7 +95,6 @@ private:
 
   /// Our reference to the synchroniser
   Synchronisers &synch_;
-
 };
 
 #endif /*ACE_HAS_THREADS*/

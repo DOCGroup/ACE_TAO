@@ -7,7 +7,6 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Reactor.h"
 #include "ace/Sig_Adapter.h"
-
 #include <memory>
 
 static void end_reactor_event_loop (int, siginfo_t *, ucontext_t *)

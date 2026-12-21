@@ -7,7 +7,6 @@
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_string.h"
 #include "ace/os_include/os_typeinfo.h"
-
 #include <memory>
 
 #if defined (ACE_HAS_ALLOC_HOOKS)

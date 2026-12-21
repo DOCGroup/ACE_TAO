@@ -23,7 +23,6 @@ public:
 
 protected:
   Benchmark_Performance_Test_Base ();
-
 };
 
 /// Base class for timing tests.

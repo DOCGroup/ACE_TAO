@@ -4,7 +4,6 @@
 #include "MessengerS.h"
 
 #include "orbsvcs/CosNotifyChannelAdminC.h"
-
 #include <memory>
 
 class EventSequenceSupplier_i;

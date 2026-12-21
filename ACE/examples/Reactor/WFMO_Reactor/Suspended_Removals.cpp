@@ -13,7 +13,6 @@
 
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
-
 #include <memory>
 
 class Event_Handler : public ACE_Event_Handler

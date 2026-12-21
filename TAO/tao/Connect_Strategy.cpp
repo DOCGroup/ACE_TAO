@@ -2,7 +2,6 @@
 #include "tao/Transport.h"
 #include "tao/Connection_Handler.h"
 #include "tao/LF_Multi_Event.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

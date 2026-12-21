@@ -9,7 +9,6 @@
 #include "ace/Reactor.h"
 #include "ace/os_include/sys/os_socket.h"
 #include "ace/Svc_Handler.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

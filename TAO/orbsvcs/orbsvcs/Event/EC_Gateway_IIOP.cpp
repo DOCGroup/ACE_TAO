@@ -8,7 +8,6 @@
 #include "orbsvcs/Event/ECG_ConsumerEC_Control.h"
 
 #include "ace/Dynamic_Service.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

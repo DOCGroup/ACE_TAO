@@ -1,6 +1,5 @@
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <memory>
 #include "ace/Get_Opt.h"
 

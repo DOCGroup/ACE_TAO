@@ -2,7 +2,6 @@
 
 #include "Event_Channel.h"
 #include "Connection_Handler_Acceptor.h"
-
 #include <memory>
 
 int

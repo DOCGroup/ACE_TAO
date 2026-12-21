@@ -1,5 +1,4 @@
 #include "test_i.h"
-
 #include <memory>
 
 test_i::test_i (CORBA::ORB_ptr orb)

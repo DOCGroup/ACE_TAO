@@ -28,7 +28,6 @@
 #include "tao/Protocols_Hooks.h"
 #include "tao/Wait_Strategy.h"
 #include "ace/os_include/os_netdb.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

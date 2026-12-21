@@ -5,7 +5,6 @@
 #include "ace/Task.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");

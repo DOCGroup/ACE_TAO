@@ -2,7 +2,6 @@
 
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_signal.h"
-
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

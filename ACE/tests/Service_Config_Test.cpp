@@ -22,7 +22,6 @@
 #include "ace/Reactor.h"
 #include "ace/Thread_Manager.h"
 #include "ace/ARGV.h"
-
 #include <memory>
 
 static const u_int VARIETIES = 3;

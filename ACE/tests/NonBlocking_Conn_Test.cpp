@@ -20,7 +20,6 @@
 #include "ace/TP_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Get_Opt.h"
-
 #include <memory>
 
 static bool test_select_reactor = true;

@@ -2,7 +2,6 @@
 
 #include "SimpleAddressServer.h"
 #include "ace/INET_Addr.h"
-
 #include <cstring>
 #include <memory>
 #include "ace/OS_NS_string.h"

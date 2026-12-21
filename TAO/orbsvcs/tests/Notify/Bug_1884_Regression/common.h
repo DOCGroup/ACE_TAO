@@ -1,6 +1,5 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyChannelAdminS.h"
-
 #include <iostream>
 const char *ior = "file://ecf.ior";
 

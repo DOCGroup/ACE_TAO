@@ -18,7 +18,6 @@
 #include "orbsvcs/Notify/FilterFactory.h"
 
 #include "ace/Dynamic_Service.h"
-
 #include <memory>
 
 #include "tao/debug.h"

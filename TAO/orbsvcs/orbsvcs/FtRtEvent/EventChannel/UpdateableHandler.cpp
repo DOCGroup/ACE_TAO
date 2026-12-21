@@ -3,7 +3,6 @@
 #include "orbsvcs/FtRtEvent/EventChannel/Update_Manager.h"
 #include "orbsvcs/FtRtEvent/EventChannel/AMI_Primary_Replication_Strategy.h"
 #include "../Utils/resolve_init.h"
-
 #include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

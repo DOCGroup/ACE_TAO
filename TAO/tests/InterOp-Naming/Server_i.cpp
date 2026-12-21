@@ -2,7 +2,6 @@
 #include "tao/debug.h"
 #include "tao/IORTable/IORTable.h"
 #include "ace/OS_NS_stdio.h"
-
 #include <memory>
 
 Server_i::Server_i ()

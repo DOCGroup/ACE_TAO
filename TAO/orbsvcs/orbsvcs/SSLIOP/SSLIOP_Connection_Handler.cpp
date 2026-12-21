@@ -16,7 +16,6 @@
 #include "ace/os_include/netinet/os_tcp.h"
 #include "ace/os_include/os_netdb.h"
 #include "ace/SSL/SSL_Context.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

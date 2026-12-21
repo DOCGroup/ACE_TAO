@@ -1,5 +1,4 @@
 #include "ace/INet/ConnectionCache.h"
-
 #include <memory>
 
 #if !defined (__ACE_INLINE__)

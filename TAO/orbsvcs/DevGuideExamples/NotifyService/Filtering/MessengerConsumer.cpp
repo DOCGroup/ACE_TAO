@@ -4,7 +4,6 @@
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
 #include "StructuredEventConsumer_i.h"
-
 #include <iostream>
 
 #define CA_FILTER "($.From == 'sysadmin@company.com') and ($.Subject == 'urgent') "

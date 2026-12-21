@@ -13,7 +13,6 @@
 #include "Fill_ACE_QoS.h"
 #include "QoS_Signal_Handler.h"
 #include "Sender_QoS_Event_Handler.h"
-
 #include <memory>
 
 // To open QOS sockets administrative access is required on the

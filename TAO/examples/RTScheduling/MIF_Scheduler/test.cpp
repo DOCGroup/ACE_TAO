@@ -9,7 +9,6 @@
 
 #include "ace/Event_Handler.h"
 #include "ace/Sig_Handler.h"
-
 #include <memory>
 
 class TestShutdown : public ACE_Event_Handler

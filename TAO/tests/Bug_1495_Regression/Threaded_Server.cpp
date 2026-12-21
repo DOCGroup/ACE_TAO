@@ -4,7 +4,6 @@
 #include "server_interceptor.h"
 #include "Server_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
-
 #include <memory>
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");

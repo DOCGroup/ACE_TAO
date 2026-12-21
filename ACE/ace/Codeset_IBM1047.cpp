@@ -133,7 +133,6 @@ ACE_IBM1047_ISO8859::read_string (ACE_InputCDR& in,
         x.resize (len-1); // drop terminating '\0' read from stream
         return true;
       }
-
     }
 
   x.clear ();
@@ -270,7 +269,6 @@ ACE_ISO8859_IBM1047::read_string (ACE_InputCDR& in,
         x.resize (len-1); // drop terminating '\0' read from stream
         return true;
       }
-
     }
 
   x.clear ();

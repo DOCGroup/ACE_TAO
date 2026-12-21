@@ -23,7 +23,6 @@ public:
     for (int i = 0; i < N_DEVICES; i++)
       delete tokens_[i];
   }
-
   HA_Device_Repository (HA_Device_Repository const &) = delete;
   HA_Device_Repository (HA_Device_Repository &&) = delete;
   HA_Device_Repository &operator= (HA_Device_Repository const &) = delete;

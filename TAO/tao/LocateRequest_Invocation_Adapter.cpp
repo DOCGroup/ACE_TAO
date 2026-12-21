@@ -9,7 +9,6 @@
 #include "tao/Stub.h"
 #include "tao/SystemException.h"
 #include "ace/Service_Config.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

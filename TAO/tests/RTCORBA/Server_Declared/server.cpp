@@ -5,7 +5,6 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
-
 #include <memory>
 
 class Test_i : public POA_Test

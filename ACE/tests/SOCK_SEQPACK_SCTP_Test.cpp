@@ -28,7 +28,6 @@
 #include "ace/SOCK_SEQPACK_Acceptor.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Handle_Set.h"
-
 #include <memory>
 
 #define TTCPPORT 5001

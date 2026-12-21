@@ -338,7 +338,6 @@ class CC_Dummy_Cmd: public CC_Command
 {
  public:
   CC_Dummy_Cmd() = default;
-
   ~CC_Dummy_Cmd() override = default;
 
   /// Executes the command, i.e. does nothing.
@@ -438,9 +437,7 @@ class CC_CommandList
 {
  public:
   CC_CommandList();
-
   ~CC_CommandList() = default;
-
   CC_CommandList (CC_CommandList const&) = delete;
   CC_CommandList (CC_CommandList&&) = delete;
   CC_CommandList& operator= (CC_CommandList const&) = delete;

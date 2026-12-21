@@ -11,7 +11,6 @@
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
-
 #include <memory>
 
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;

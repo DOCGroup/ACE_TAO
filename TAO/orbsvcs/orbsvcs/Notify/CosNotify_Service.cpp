@@ -10,7 +10,6 @@
 #include "tao/ORB_Core.h"
 #include "orbsvcs/NotifyExtC.h"
 #include "tao/debug.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

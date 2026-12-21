@@ -4,7 +4,6 @@
 #include "tao/Transport.h"
 #include "tao/Synch_Reply_Dispatcher.h"
 #include "tao/ORB_Core.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

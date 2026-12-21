@@ -106,7 +106,6 @@ class My_FTP_RequestHandler
   public:
     My_FTP_RequestHandler () : read_length_ (0) {}
     ~My_FTP_RequestHandler () override = default;
-
     My_FTP_RequestHandler (My_FTP_RequestHandler const &) = delete;
     My_FTP_RequestHandler (My_FTP_RequestHandler &&) = delete;
     My_FTP_RequestHandler &operator= (My_FTP_RequestHandler const &) = delete;

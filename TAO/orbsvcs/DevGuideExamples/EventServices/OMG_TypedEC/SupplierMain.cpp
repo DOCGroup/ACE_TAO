@@ -6,7 +6,6 @@
 #include "tao/AnyTypeCode/TypeCode.h"
 
 #include <iostream>
-
 #include "MessengerC.h"
 
 constexpr int EVENT_DELAY_MS = 10;

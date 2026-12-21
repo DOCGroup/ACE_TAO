@@ -5,7 +5,6 @@
 
 #include "Load_Balancer_i.h"
 #include <memory>
-
 #include "ace/OS_NS_time.h"
 
 void

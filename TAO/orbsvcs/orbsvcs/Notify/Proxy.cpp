@@ -11,7 +11,6 @@
 #include "orbsvcs/Notify/Properties.h"
 #include "orbsvcs/Notify/POA_Helper.h"
 #include "orbsvcs/Notify/Topology_Saver.h"
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

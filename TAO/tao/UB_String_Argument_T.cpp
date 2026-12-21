@@ -3,7 +3,6 @@
 
 #include "tao/UB_String_Argument_T.h"
 #include "tao/CDR.h"
-
 #include "ace/OS_NS_string.h"
 
 #if !defined (__ACE_INLINE__)

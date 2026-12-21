@@ -16,7 +16,6 @@
 
 #include "tao/Strategies/DIOP_Profile.h"
 #include <cstring>
-
 #include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

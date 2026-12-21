@@ -17,7 +17,6 @@
 #if defined (ACE_WIN32)
 
 #include "ace/WFMO_Reactor.h"
-
 #include <memory>
 
 class Event_Handler : public ACE_Event_Handler

@@ -105,7 +105,6 @@ public:
   /// Initialize a collocated object using the given stub
   /// pointer for lazily evaluated object references.
   virtual CORBA::Long initialize_collocated_object (TAO_Stub *) = 0;
-
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

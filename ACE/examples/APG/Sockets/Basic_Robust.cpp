@@ -4,7 +4,6 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Log_Msg.h"
 #include "ace/Time_Value.h"
-
 #include <memory>
 
 int ACE_TMAIN (int, ACE_TCHAR *[])

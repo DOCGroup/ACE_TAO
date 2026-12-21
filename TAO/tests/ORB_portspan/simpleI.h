@@ -19,7 +19,6 @@ public:
   simple_i& operator= (simple_i&&) = delete;
 
   void test () override;
-
 };
 
 #endif /* SIMPLEI_H_  */

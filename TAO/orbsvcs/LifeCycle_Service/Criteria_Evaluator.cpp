@@ -5,7 +5,6 @@
  */
 
 #include "Criteria_Evaluator.h"
-
 #include <cstring>
 #include "ace/OS_NS_string.h"
 

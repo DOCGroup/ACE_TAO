@@ -8,7 +8,6 @@
 #include "testS.h"
 #include "tests/RTCORBA/common_args.cpp"
 #include "tests/RTCORBA/check_supported_priorities.cpp"
-
 #include <memory>
 
 class test_i :
