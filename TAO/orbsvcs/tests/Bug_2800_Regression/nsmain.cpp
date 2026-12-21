@@ -174,9 +174,9 @@ int TestTask::svc ()
     return 0;
   }
   catch (CORBA::Exception const &ex)
-  {
-    ex._tao_print_exception ("CORBA exception: ");
-  }
+    {
+      ex._tao_print_exception ("CORBA exception: ");
+    }
 
   return -1;
 }

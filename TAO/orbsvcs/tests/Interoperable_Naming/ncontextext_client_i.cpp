@@ -142,7 +142,7 @@ NContextExt_Client_i::run ()
       name[1].kind = CORBA::string_dup ("factory");
 
       // Get the stringified form of the name
-       CORBA::String_var const str_name = this->naming_context_->to_string (name);
+      CORBA::String_var const str_name = this->naming_context_->to_string (name);
 
       CORBA::Object_var factory_object {};
 
@@ -208,7 +208,7 @@ NContextExt_Client_i::run ()
       ex._tao_print_exception ("A system exception oc client side");
       return -1;
     }
-  catch (CORBA::SystemException const& ex)
+  catch (CORBA::SystemException const &ex)
     {
       ex._tao_print_exception ("A system exception oc client side");
       return -1;
@@ -304,6 +304,6 @@ NContextExt_Client_i::print_values (CosNaming::Name name,
               ACE_TEXT ("and the Object name is \n%C\n"),
               obj_name.in ()));
 
-  ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("The URL form of the string is \n %C\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("The URL form of the string is \n %C\n"),
               url_string.in ()));
 }

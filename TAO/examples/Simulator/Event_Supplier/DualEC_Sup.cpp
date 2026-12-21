@@ -57,7 +57,7 @@ DualEC_Supplier::DualEC_Supplier (int argc, ACE_TCHAR** argv)
   argv_(argv),
   total_messages_ (2000),
   break_count_(-1),
-  input_file_name_(nullptr),
+  input_file_name_ (nullptr),
   update_data_ (1),
   dump_schedule_headers_ (0),
   use_runtime_schedulers_ (0),
@@ -714,7 +714,6 @@ DualEC_Supplier::start_generating_events ()
     {
       ex._tao_print_exception ("SYS_EX");
     }
-
 }
 
 void
@@ -773,7 +772,6 @@ DualEC_Supplier::load_schedule_data ()
                                   "scanned incorrect number of data elements: %d\n", scan_count));
                       return;
                     }
-
 
                   if ((std::strcmp(data.operation_name, "high_20") == 0) ||
                       (std::strcmp(data.operation_name, "low_20") == 0))

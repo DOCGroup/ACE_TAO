@@ -112,9 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var poa_manager =
-        root_poa->the_POAManager ();
-
+      PortableServer::POAManager_var poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies (2);
       policies.length (2);

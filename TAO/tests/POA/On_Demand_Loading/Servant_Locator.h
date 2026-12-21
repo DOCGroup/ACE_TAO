@@ -68,6 +68,7 @@ public:
   /// to be invoked in the dll.
   PortableServer::ObjectId_var create_dll_object_id (char const *dllname,
                                                      char const *factory_function);
+
 private:
   /**
    * The <ServantManager_i> object that provides utility methods.  The

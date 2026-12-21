@@ -26,7 +26,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Simple *simple_servant1 {};
       Simple *simple_servant2 {};
 
-
       ACE_NEW_RETURN (basic_servant1,
                       Basic (lb_server.get_basic_object_group (),
                              lb_server.load_manager (),

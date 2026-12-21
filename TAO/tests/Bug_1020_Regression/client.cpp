@@ -15,7 +15,7 @@ parse_args (int argc, ACE_TCHAR *argv[]);
 class Crasher : public ACE_Event_Handler
 {
 public:
-  Crasher() = default;
+  Crasher () = default;
   Crasher (Crasher const &) = delete;
   Crasher &operator= (Crasher const &) = delete;
   Crasher (Crasher &&) = delete;
@@ -73,7 +73,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::Servant_var<Echo> impl;
       {
-        Echo * tmp {};
+        Echo *tmp {};
         // ACE_NEW_RETURN is the worst possible way to handle
         // exceptions (think: what if the constructor allocates memory
         // and fails?), but I'm not in the mood to fight for a more
@@ -107,9 +107,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Crasher crasher;
 
       // Crash after 15 seconds
-      ACE_Time_Value const interval(15, 0);
-      ACE_Reactor * const reactor = orb->orb_core()->reactor();
-      reactor->schedule_timer(std::addressof (crasher), nullptr, interval, interval);
+      ACE_Time_Value const interval (15, 0);
+      ACE_Reactor * const reactor = orb->orb_core ()->reactor ();
+      reactor->schedule_timer (std::addressof (crasher), nullptr, interval, interval);
 
       ORB_Task task (orb.in ());
       task.activate(THR_NEW_LWP | THR_JOINABLE, 4, 1);

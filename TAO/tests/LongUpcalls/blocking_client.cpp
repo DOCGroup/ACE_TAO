@@ -73,8 +73,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "Manager is nil\n"),
                             1);
         }
-
-
       poa_manager->activate ();
 
       CORBA::Short const worker_count = 10;

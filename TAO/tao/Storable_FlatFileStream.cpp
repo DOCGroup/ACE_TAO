@@ -114,7 +114,6 @@ namespace
       }
     return 0;
   }
-
 }
 
 TAO::Storable_FlatFileStream::Storable_FlatFileStream (const ACE_CString & file,
@@ -193,12 +192,12 @@ TAO::Storable_FlatFileStream::open()
 
 #ifndef ACE_WIN32
   if (ACE_OS::flock_init (std::addressof (filelock_), flags,
-                          ACE_TEXT_CHAR_TO_TCHAR (file_.c_str()), 0666) != 0)
+                          ACE_TEXT_CHAR_TO_TCHAR (file_.c_str ()), 0666) != 0)
     {
       TAOLIB_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT ("(%P|%t) Storable_FFS::open ")
                             ACE_TEXT ("Cannot open file %s for mode %s: %p\n"),
-                            file_.c_str(), mode_.c_str(), ACE_TEXT ("ACE_OS::flock_init")),
+                            file_.c_str (), mode_.c_str (), ACE_TEXT ("ACE_OS::flock_init")),
                            -1);
     }
 #else
@@ -206,7 +205,7 @@ TAO::Storable_FlatFileStream::open()
     TAOLIB_ERROR_RETURN ((LM_ERROR,
                           ACE_TEXT ("(%P|%t) Storable_FFS::open ")
                           ACE_TEXT ("Cannot open file %s for mode %s: %p\n"),
-                          file_.c_str(), mode_.c_str(), ACE_TEXT ("ACE_OS::open")),
+                          file_.c_str (), mode_.c_str (), ACE_TEXT ("ACE_OS::open")),
                          -1);
 #endif
 
@@ -395,7 +394,7 @@ TAO::Storable_FlatFileStream::last_changed ()
                      ACE_TEXT ("TAO (%P|%t) - ")
                      ACE_TEXT ("Storable_FlatFileStream::last_changed, ")
                      ACE_TEXT ("Error getting file information for %C, handle %H, %p\n"),
-                     this->file_.c_str(), filelock_.handle_, ACE_TEXT ("fstat")));
+                     this->file_.c_str (), filelock_.handle_, ACE_TEXT ("fstat")));
       throw Storable_Exception (this->file_);
     }
 

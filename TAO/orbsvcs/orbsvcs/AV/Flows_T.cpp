@@ -111,8 +111,8 @@ TAO_FDev<T_Producer, T_Consumer>::make_consumer (AVStreams::FlowConnection_ptr /
   try
     {
       // Activate the consumer implementation under the Root POA.
-  T_Consumer *consumer_i {};
-      ACE_NEW_RETURN (consumer_i, T_Consumer, nullptr );
+      T_Consumer *consumer_i {};
+      ACE_NEW_RETURN (consumer_i, T_Consumer, nullptr);
 
       this->consumer_list_.insert_tail (consumer_i);
       consumer = consumer_i->_this ();
@@ -195,7 +195,7 @@ TAO_FDev<T_Producer, T_Consumer>::destroy (AVStreams::FlowEndPoint_ptr /* the_ep
   if (result < 0)
     if (TAO_debug_level > 0)
       {
-        ORBSVCS_DEBUG ((LM_DEBUG,"TAO_StreamEndPoint::destroy failed\n"));
+        ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::destroy failed\n"));
       }
 }
 

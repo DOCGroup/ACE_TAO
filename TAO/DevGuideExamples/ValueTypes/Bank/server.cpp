@@ -66,7 +66,7 @@ class PersonFactory
 {
   Person *create (char const *name) override
   {
-    Person_i* const p = new Person_i;
+    Person_i * const p = new Person_i;
     p->name (name);
     return p;
   }
@@ -99,11 +99,11 @@ void write_ior(char const* ior) {
   out << ior;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
@@ -117,16 +117,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       }
 
       CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
-      PortableServer::POAManager_var const poaman = poa->the_POAManager();
+      PortableServer::POAManager_var const poaman = poa->the_POAManager ();
 
       PortableServer::Servant_var<Transaction_i> const svt = new Transaction_i;
 
       {
-        PortableServer::ObjectId_var const id = poa->activate_object(svt.in());
+        PortableServer::ObjectId_var const id = poa->activate_object (svt.in ());
         obj = poa->id_to_reference (id.in ());
-        CORBA::String_var const ior = orb->object_to_string(obj.in());
+        CORBA::String_var const ior = orb->object_to_string (obj.in ());
         write_ior(ior.in());
       }
 

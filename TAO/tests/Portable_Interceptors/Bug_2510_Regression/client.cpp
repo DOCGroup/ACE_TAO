@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
-        CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
         if (parse_args (argc, argv) != 0)
         {
@@ -89,7 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                nullptr,
                                & threadHandle) == -1 )
         {
-           ACE_ERROR_RETURN ((LM_ERROR,"Cannot start thread"), 1);
+           ACE_ERROR_RETURN ((LM_ERROR, "Cannot start thread"), 1);
         }
 
         ACE_Thread::join (threadHandle);

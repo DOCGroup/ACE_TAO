@@ -463,9 +463,9 @@ TAO_AV_RTP_Object::send_frame (ACE_Message_Block *frame,
       ACE_Time_Value const now = ACE_OS::gettimeofday();
 
       ACE_UINT32 const ts = (ACE_UINT32)
-                            (now.sec () * samples_per_sec +
-                             ((double)now.usec () * samples_per_usec) +
-                             this->timestamp_offset_);
+                      (now.sec () * samples_per_sec +
+                       ((double)now.usec () * samples_per_usec) +
+                       this->timestamp_offset_);
 
       ACE_NEW_RETURN (rtp_packet,
                       RTP_Packet (0,                            // padding
@@ -551,7 +551,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
                                   this->ssrc_,                  // ssrc
                                   static_cast<unsigned char> (csrc_count),                   // csrc count
                                   csrc_list,                    // csrc list
-                                  static_cast<char *> (iov[0].iov_base),      // data
+                                  static_cast<char *> (iov[0].iov_base), // data
                                   data_size),                   // data size
                                   -1);
 
@@ -595,9 +595,9 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
       ACE_Time_Value const now = ACE_OS::gettimeofday();
 
       ACE_UINT32 const ts = (ACE_UINT32)
-                            (now.sec () * samples_per_sec +
-                             ((double)now.usec () * samples_per_usec) +
-                             this->timestamp_offset_);
+                      (now.sec () * samples_per_sec +
+                       ((double)now.usec () * samples_per_usec) +
+                       this->timestamp_offset_);
       ACE_UINT16 const data_size = static_cast<ACE_UINT16> (iov[0].iov_len);
 
       ACE_NEW_RETURN (rtp_packet,
@@ -609,7 +609,7 @@ TAO_AV_RTP_Object::send_frame (iovec const *iov,
                                   this->ssrc_,                  // ssrc
                                   static_cast<unsigned char> (csrc_count),                   // csrc count
                                   csrc_list,                    // csrc list
-                                  static_cast<char *> (iov[0].iov_base),      // data
+                                  static_cast<char *> (iov[0].iov_base), // data
                                   data_size),                   // data size
                                   -1);
 
@@ -674,7 +674,7 @@ TAO_AV_RTP_Object::destroy ()
 {
   if(this->control_object_)
   {
-     this->control_object_->destroy ();
+    this->control_object_->destroy ();
   }
 
   this->callback_->handle_destroy ();

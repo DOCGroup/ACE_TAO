@@ -735,7 +735,6 @@ operator >>= (CORBA::Any const &any, std::wstring &str)
   return flag;
 }
 #endif
-
 }
 
 /// Any_Impl_T template specializations.

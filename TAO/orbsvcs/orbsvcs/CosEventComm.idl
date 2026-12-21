@@ -167,7 +167,6 @@ module CosEventComm
      */
     void disconnect_pull_supplier ();
   };
-
 };
 
 #pragma prefix ""

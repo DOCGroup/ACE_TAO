@@ -128,6 +128,5 @@ Sender_QoS_Event_Handler::handle_qos (ACE_HANDLE)
                   "Using ACE_OS::sendto () : Bytes sent : %d",
                   bytes_sent));
     }
-
   return 0;
 }

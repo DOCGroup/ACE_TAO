@@ -38,6 +38,7 @@ public:
                       void const *arg = nullptr) override;
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
+
 private:
   char const *name_ {};
 };

@@ -46,7 +46,7 @@ CC_Command::GetLockSet (char const* lock_set_name)
       else
         {
           // No lock set name was given. Use the global lock set.
-          if(cc_lockset_.in()==nullptr)
+          if(cc_lockset_.in() == nullptr)
             {
               throw CORBA::UNKNOWN ();
             }
@@ -66,7 +66,7 @@ CC_Command::GetLockSet (char const* lock_set_name)
 
 CORBA::Exception *CC_Command::excep_ = 0;
 
-CosConcurrencyControl::LockSet_var CC_Command::cc_lockset_(nullptr);
+CosConcurrencyControl::LockSet_var CC_Command::cc_lockset_ (nullptr);
 
 CC_Start_Cmd::CC_Start_Cmd (char const* config_file_name)
   : cfg_name_ (ACE_OS::strdup (config_file_name))
@@ -430,7 +430,7 @@ CC_Excep_Cmd::execute()
   ACE_OS::printf ("Executing excep command (expected: %s)\n", ex_);
   // First we check to see if an exception has occurred. If not we fail
   // because we expected to see one
-  if(excep_==nullptr)
+  if(excep_ == nullptr)
     return 0; // CC_FAIL
 
   // If there is an exception check that it's the expected one

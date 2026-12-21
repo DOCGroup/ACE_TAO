@@ -27,22 +27,22 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
     {
       ACE_TCHAR buf[32] {};
       ACE_OS::sprintf(buf, ACE_TEXT("%02d"), i + 1);
-      ACE_TString const servant_name = this->prefix_ + ACE_TEXT("_") + buf;
+      ACE_TString const servant_name = this->prefix_ + ACE_TEXT ("_") + buf;
 
       this->servants_[i] = new Foo_i (servant_name.c_str (), this);
 
-      PortableServer::ObjectId_var const id =
-                    PortableServer::string_to_ObjectId(ACE_TEXT_ALWAYS_CHAR(servant_name.c_str()));
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId (
+        ACE_TEXT_ALWAYS_CHAR (servant_name.c_str ()));
 
       poa->activate_object_with_id (id.in (), this->servants_[i].in ());
 
-      CORBA::Object_var const obj = poa->id_to_reference(id.in());
+      CORBA::Object_var const obj = poa->id_to_reference (id.in ());
 
       if (CORBA::is_nil (obj.in ()))
         {
           ACE_ERROR ((LM_ERROR,
                      "(%P|%t) Failed to activate servant (%s).\n",
-                     servant_name.c_str()));
+                     servant_name.c_str ()));
           throw TestException ();
         }
 
@@ -56,7 +56,7 @@ FooServantList::create_and_activate (PortableServer::POA_ptr poa)
         {
           ACE_ERROR ((LM_ERROR,
                      "(%P|%t) Cannot open output file (%s) for writing IOR.",
-                     filename.c_str()));
+                     filename.c_str ()));
           throw TestException ();
         }
 
@@ -72,7 +72,7 @@ FooServantList::client_done ()
 
   if (num_left == 0)
     {
-      if (TheOrbShutdownTask::instance()->open(nullptr) != 0)
+      if (TheOrbShutdownTask::instance ()->open (nullptr) != 0)
         {
           ACE_ERROR((LM_ERROR, "(%P|%t)FooServantList::client_done: "
             "failed to create orb shutdown thread.\n"));

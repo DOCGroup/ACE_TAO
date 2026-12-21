@@ -48,7 +48,7 @@ Database_i::get (Test::Index i)
     throw Test::OutOfRange (0, this->max_range_);
   }
 
-  Test::OctetSeq* copy {};
+  Test::OctetSeq *copy {};
   ACE_NEW_THROW_EX (copy,
                     Test::OctetSeq (this->elements_[i]),
                     CORBA::NO_MEMORY ());

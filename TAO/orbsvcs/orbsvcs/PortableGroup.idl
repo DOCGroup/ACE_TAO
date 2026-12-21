@@ -172,7 +172,6 @@ module PortableGroup
     ObjectGroup get_object_group_ref_from_id (
       in ObjectGroupId group_id)
       raises (ObjectGroupNotFound);
-
   }; // end ObjectGroupManager
 
   /// Specification of GenericFactory Interface
@@ -190,7 +189,6 @@ module PortableGroup
 
     void delete_object (in FactoryCreationId factory_creation_id)
       raises (ObjectNotFound);
-
   }; // end GenericFactory
 
   ///////////////////////
@@ -275,7 +273,6 @@ module PortableGroup
      * @param the_location where the factories create objects.
      */
     FactoryInfos list_factories_by_location(in Location the_location);
-
   }; // end of FactoryRegistry
 
   const string TAO_UPDATE_OBJECT_GROUP_METHOD_NAME = "tao_update_object_group";

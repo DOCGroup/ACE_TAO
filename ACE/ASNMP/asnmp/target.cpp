@@ -147,12 +147,12 @@ bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs)
 {
   if (lhs.timeout_ != rhs.timeout_)
   {
-     return false;
+    return false;
   }
 
   if (lhs.retries_ != rhs.retries_)
   {
-     return false;
+    return false;
   }
 
   if (lhs.max_pdu_size_ != rhs.max_pdu_size_)
@@ -258,7 +258,7 @@ UdpTarget &UdpTarget::operator= (UdpTarget const &lhs)
 {
   if (this == std::addressof (lhs))
   {
-     return *this;
+    return *this;
   }
 
   // assign base part
@@ -276,7 +276,7 @@ char const *UdpTarget::to_string ()
 {
   ACE_OS::sprintf(output_buffer_,"UdpTarget: [ valid: %d addr: %s rd: %s wr: %s \
                   ver: %d, timeout: %d, retries: %d max_pdu_size: %d]",
-                  valid(), udp_address_.to_string(), read_community_.to_string(),
+                  valid (), udp_address_.to_string (), read_community_.to_string (),
                   write_community_.to_string(), version_, (int) timeout_,
                   retries_, max_pdu_size_);
 

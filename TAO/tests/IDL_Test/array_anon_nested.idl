@@ -25,5 +25,4 @@ typedef struct teststruct
   {
     char a[4];
   } estruct;
-
 } tstruct;

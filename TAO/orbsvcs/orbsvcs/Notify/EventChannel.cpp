@@ -233,8 +233,8 @@ TAO_Notify_EventChannel::destroy ()
   this->sa_container ().destroy ();
   this->ca_container ().destroy ();
 
-  this->sa_container_.reset( nullptr );
-  this->ca_container_.reset( nullptr );
+  this->sa_container_.reset (nullptr);
+  this->ca_container_.reset (nullptr);
 
   this->default_filter_factory_ = CosNotifyFilter::FilterFactory::_nil();
 
@@ -510,9 +510,9 @@ TAO_Notify_EventChannel::load_child (ACE_CString const &type, CORBA::Long id, TA
     if (DEBUG_LEVEL)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) EventChannel reload consumer_admin %d\n")
-                    , static_cast<int> (id)
-                    ));
+                        ACE_TEXT ("(%P|%t) EventChannel reload consumer_admin %d\n")
+                        , static_cast<int> (id)
+                        ));
       }
 
     // call special builder method to reload
@@ -535,9 +535,9 @@ TAO_Notify_EventChannel::load_child (ACE_CString const &type, CORBA::Long id, TA
     if (DEBUG_LEVEL)
       {
         ORBSVCS_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%P|%t) EventChannel reload supplier_admin %d\n")
-                    , static_cast<int> (id)
-                    ));
+                        ACE_TEXT ("(%P|%t) EventChannel reload supplier_admin %d\n")
+                        , static_cast<int> (id)
+                        ));
       }
     TAO_Notify_Builder* bld = TAO_Notify_PROPERTIES::instance()->builder();
 

@@ -37,7 +37,6 @@ test_create_object_before_servant_reactivation (
     create_persistent_POA (root_poa,
                           "T1");
 
-
   PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId ("TestServant");
 
   char const * const id = _tc_Test->id ();

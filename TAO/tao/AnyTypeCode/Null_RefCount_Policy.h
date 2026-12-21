@@ -64,7 +64,6 @@ namespace TAO
 
     /// No-op reference decrement.
     void remove_ref () { }
-
   };
 }  // End namespace TAO
 

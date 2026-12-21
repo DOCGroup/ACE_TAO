@@ -125,7 +125,7 @@ public:
   virtual void source_port (const u_short &source_port) = 0;
 
   //Set the source host
-  virtual ACE_INET_Addr* source_addr () const = 0;
+  virtual ACE_INET_Addr *source_addr () const = 0;
 
   /// Set the source port for this session.
   virtual void source_addr (ACE_INET_Addr* source_addr) = 0;

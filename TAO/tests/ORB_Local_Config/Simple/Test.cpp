@@ -20,21 +20,21 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   if (p1 != nullptr)
   {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Unexpected to find IIOP_Factory\n")), -1);
+    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Unexpected to find IIOP_Factory\n")), -1);
   }
 
   ACE_Service_Object* p2 = ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), "CORBANAME_Parser");
 
   if (p2 == nullptr)
   {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected to find CORBANAME_Parser\n")), -1);
+    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Expected to find CORBANAME_Parser\n")), -1);
   }
 
   ACE_Service_Object* p3 = ACE_Dynamic_Service<ACE_Service_Object>::instance (one.get (), "CORBALOC_Parser");
 
   if (p3 == nullptr)
   {
-      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT("Expected to find CORBALOC_Parser\n")), -1);
+    ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Expected to find CORBALOC_Parser\n")), -1);
   }
 
   return 0;

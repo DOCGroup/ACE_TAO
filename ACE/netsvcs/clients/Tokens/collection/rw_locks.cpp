@@ -154,7 +154,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                    (void *) 0,
                     THR_BOUND | THR_SUSPENDED) == -1)
     {
-                    ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, "%p\n", "spawn failed"), -1);
     }
 
   if (mgr.resume_all () == -1)

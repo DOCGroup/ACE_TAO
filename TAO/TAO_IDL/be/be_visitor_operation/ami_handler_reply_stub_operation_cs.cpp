@@ -183,7 +183,6 @@ be_visitor_operation_ami_handler_reply_stub_operation_cs::visit_operation (
             {
               *os << "," << be_nl;
             }
-
         }
 
       *os << be_uidt_nl << "};" << be_nl_2;

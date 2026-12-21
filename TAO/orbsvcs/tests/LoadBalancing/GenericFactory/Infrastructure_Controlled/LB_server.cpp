@@ -94,7 +94,7 @@ LB_server::parse_args (int argc, ACE_TCHAR *argv[])
                            "usage:  %s "
                            "-o <iorfile>"
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -153,7 +153,7 @@ LB_server::create_object_group (char const *loc_1, char const *loc_2)
 {
   try
     {
-      char const * const repository_id = "IDL:Test/Simple:1.0";
+      char const *const repository_id = "IDL:Test/Simple:1.0";
 
       Factory factory_object1;
       Factory factory_object2;

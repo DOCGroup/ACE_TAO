@@ -130,7 +130,7 @@ tracker ()
     OctetSeq seq (seqn);
     seq.length (seqn);
 
-    char* const buffer = reinterpret_cast<char*> (seq.get_buffer ());
+    char *const buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
     if (socket_.recv (buffer, n) != n)
     {
@@ -206,7 +206,7 @@ push_structured_event (StructuredEvent const& e)
   OctetSeq seq (size);
   seq.length (size);
 
-  char* const buffer = reinterpret_cast<char*> (seq.get_buffer ());
+  char *const buffer = reinterpret_cast<char*> (seq.get_buffer ());
 
   {
     char *buf = buffer;

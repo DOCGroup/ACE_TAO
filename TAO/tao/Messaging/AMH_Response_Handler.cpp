@@ -109,7 +109,6 @@ TAO_AMH_Response_Handler::_tao_rh_init_reply ()
     // We are done initialising the reply
     this->rh_reply_status_ = TAO_RS_INITIALIZED;
   }
-
 }
 
 void

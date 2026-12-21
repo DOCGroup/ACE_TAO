@@ -53,7 +53,6 @@ Supplier_Input_Handler::initialize (Notifier_Handler *notifier)
                       -1);
   }
 
-
   return 0;
 }
 

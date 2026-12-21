@@ -125,7 +125,7 @@ ACE_TS_Clerk_Handler::open (void *)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
                          ACE_TEXT ("get_remote_addr")),
-                         -1);
+                        -1);
     }
 
   ACE_DEBUG ((LM_DEBUG,

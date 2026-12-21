@@ -56,7 +56,6 @@ private:
   TAO::CSD::TP_Strategy_Handle tp_strategy_;
 
   ServantListType servants_;
-
   ClientTask collocated_client_task_;
 
   ACE_TString exe_name_;
@@ -65,12 +64,12 @@ private:
   unsigned    num_csd_threads_;
   unsigned    num_orb_threads_;
   unsigned    num_remote_clients_;
-  unsigned    num_collocated_clients_ {};
+  unsigned num_collocated_clients_ {};
   unsigned    num_loops_;
   unsigned    use_csd_;
 
   ACE_CString scenario_id_;
-  unsigned    trial_id_ {};
+  unsigned trial_id_ {};
 
   Foo_Statistics stats_;
 };

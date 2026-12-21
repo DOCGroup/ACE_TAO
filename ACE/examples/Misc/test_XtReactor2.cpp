@@ -33,7 +33,7 @@ public:
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",
-                static_cast<double> (tv.msec ()/1000.)));
+                static_cast<double> (tv.msec () / 1000.)));
     return 0;
   }
 };
@@ -56,7 +56,7 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
                                               &argc,
                                               argv,
                                               nullptr,
-                                              static_cast<void *>(nullptr));
+                                              static_cast<void *> (nullptr));
   char change[] = "change"; // XmCreatePushButton() wants a non-const
                             // string.
   Widget const button = XmCreatePushButton (top_level, change, nullptr, 0);

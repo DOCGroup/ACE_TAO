@@ -38,5 +38,4 @@ module Quoter
   interface Modify_Stock : Stock {
     void set_price (in double new_price);
   };
-
 };

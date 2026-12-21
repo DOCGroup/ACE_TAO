@@ -177,7 +177,7 @@ Request_Handler::handle_input (ACE_HANDLE fd)
                   buffer));
       if (ACE_OS::strcmp (buffer, ACE_TEXT ("shutdown")) == 0)
       {
-          ACE_Reactor::instance()->end_reactor_event_loop ();
+        ACE_Reactor::instance()->end_reactor_event_loop ();
       }
 
       this->reactor ()->resume_handler (fd);
@@ -268,7 +268,7 @@ cli_worker (void *arg)
           ACE_DEBUG ((LM_DEBUG,
                       "(%t) conn_worker handle = %H, req = %d\n",
                       stream.get_handle (),
-                      j+1));
+                      j + 1));
           if (stream.send_n (arg,
                              (len + 1) * sizeof (ACE_TCHAR)) == -1)
             {
@@ -346,7 +346,6 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   // Changed the default
   ACE_TP_Reactor sr;
-
 
   ACE_Reactor new_reactor (std::addressof (sr));
   ACE_Reactor::instance (std::addressof (new_reactor));

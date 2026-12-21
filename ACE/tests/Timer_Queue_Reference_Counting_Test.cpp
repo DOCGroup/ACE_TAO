@@ -80,7 +80,7 @@ Reference_Counted_Event_Handler::~Reference_Counted_Event_Handler ()
   if (this->expected_number_of_handle_close_calls_ != -1)
     {
       ACE_TEST_ASSERT (this->number_of_handle_close_calls_ ==
-                  this->expected_number_of_handle_close_calls_);
+                       this->expected_number_of_handle_close_calls_);
     }
 }
 

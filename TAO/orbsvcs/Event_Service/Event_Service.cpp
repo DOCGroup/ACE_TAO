@@ -300,7 +300,6 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
         {
           naming_context->unbind (schedule_name);
         }
-
     }
   catch (CORBA::Exception const &ex)
     {

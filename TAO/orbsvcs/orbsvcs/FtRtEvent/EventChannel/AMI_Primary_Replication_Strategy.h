@@ -27,15 +27,16 @@ class AMI_Primary_Replication_Strategy : public Replication_Strategy
                                , public ACE_Task_Base
 {
 public:
-  AMI_Primary_Replication_Strategy(AMI_Primary_Replication_Strategy const&) = delete;
-  AMI_Primary_Replication_Strategy(AMI_Primary_Replication_Strategy&&) = delete;
-  AMI_Primary_Replication_Strategy& operator=(AMI_Primary_Replication_Strategy const&) = delete;
-  AMI_Primary_Replication_Strategy& operator=(AMI_Primary_Replication_Strategy&&) = delete;
+  AMI_Primary_Replication_Strategy (AMI_Primary_Replication_Strategy const &) = delete;
+  AMI_Primary_Replication_Strategy (AMI_Primary_Replication_Strategy &&) = delete;
+  AMI_Primary_Replication_Strategy & operator= (AMI_Primary_Replication_Strategy const &) = delete;
+  AMI_Primary_Replication_Strategy & operator= (AMI_Primary_Replication_Strategy &&) = delete;
   /**
    * @param mt Specifies whether multithreaded ORB is used.
    */
   AMI_Primary_Replication_Strategy(bool mt);
   ~AMI_Primary_Replication_Strategy() override;
+
   void replicate_request(FTRT::State const& state,
                                    RollbackOperation rollback,
                                    FtRtecEventChannelAdmin::ObjectId const& oid) override;

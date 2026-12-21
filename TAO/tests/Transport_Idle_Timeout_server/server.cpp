@@ -51,7 +51,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         default:
           ACE_ERROR_RETURN ((LM_ERROR,
                              "usage: %s [-o <iorfile>]\n",
-                             argv[0]),
+                             argv [0]),
                             -1);
         }
     }

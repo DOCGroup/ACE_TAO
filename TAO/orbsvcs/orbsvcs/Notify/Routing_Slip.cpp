@@ -932,7 +932,6 @@ Routing_Slip::should_retry () const
   // @@todo Eventually this should check timeout, discard policy, etc.
   return this->state_ != rssTRANSIENT;
 }
-
 } // namespace
 
 TAO_END_VERSIONED_NAMESPACE_DECL

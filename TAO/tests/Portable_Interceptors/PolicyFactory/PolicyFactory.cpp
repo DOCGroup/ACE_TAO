@@ -8,7 +8,7 @@ PolicyFactory::create_policy (CORBA::PolicyType type, CORBA::Any const &value)
   // TAO_PolicyFactory_Registry.
   if (type != Test::POLICY_TYPE)
   {
-      throw CORBA::PolicyError (CORBA::BAD_POLICY_TYPE);
+    throw CORBA::PolicyError (CORBA::BAD_POLICY_TYPE);
   }
 
   CORBA::ULong val {};
@@ -17,7 +17,7 @@ PolicyFactory::create_policy (CORBA::PolicyType type, CORBA::Any const &value)
     throw CORBA::INTERNAL ();
   }
 
-  Policy * p {};
+  Policy *p {};
   ACE_NEW_THROW_EX (p,
                     Policy (val),
                     CORBA::NO_MEMORY ());

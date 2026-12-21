@@ -20,7 +20,7 @@ RtEC_Based_CosEC::init_ORB (int &argc, ACE_TCHAR *argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var const poa_object  = this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
@@ -75,7 +75,7 @@ RtEC_Based_CosEC::parse_args (int argc, ACE_TCHAR *argv [])
                       "\n\t-o [\"EventSourceID_1, [EventSourceID_2...\"] for ConsumerQOS."
                       "\n\t-p [\"Source, Event\" pairs] for SupplierQOS."
                       "\n",
-                      argv[0]));
+                      argv [0]));
           return -1;
         }
     }

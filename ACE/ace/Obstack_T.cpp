@@ -205,7 +205,7 @@ ACE_Obstack_T<ACE_CHAR_T>::unwind_i (void* obj)
   else if (obj != nullptr)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Deletion of non-existent object.\n%a")));
+                     ACE_TEXT ("Deletion of non-existent object.\n%a")));
     }
 }
 

@@ -86,10 +86,10 @@ TAO::HTIOP::Completion_Handler::handle_input (ACE_HANDLE h)
   if (this->channel_->pre_recv() != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "TAO::HTIOP::Completion_Handler: pre_recv not done, "
-                         "channel state = %d\n",
-                         this->channel_->state()),
-                        0);
+                             "TAO::HTIOP::Completion_Handler: pre_recv not done, "
+                             "channel state = %d\n",
+                             this->channel_->state()),
+                            0);
     }
 
   this->reactor()->remove_handler (this,
@@ -113,8 +113,8 @@ TAO::HTIOP::Completion_Handler::handle_input (ACE_HANDLE h)
           if (TAO_debug_level > 0)
             {
               ORBSVCS_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("TAO::HTIOP::Completion_Handler %p\n"),
-                          ACE_TEXT ("make_svc_handler")));
+                              ACE_TEXT ("TAO::HTIOP::Completion_Handler %p\n"),
+                              ACE_TEXT ("make_svc_handler")));
             }
           return -1;
         }

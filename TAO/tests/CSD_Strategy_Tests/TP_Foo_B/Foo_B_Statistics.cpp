@@ -213,7 +213,6 @@ Foo_B_Statistics::actual_vs_expected()
         default:
           break;
       }
-
     }
 
   return ret;

@@ -24,5 +24,4 @@ int Dispatcher_Impl::activate ()
 {
   return activate_i ();
 }
-
 }

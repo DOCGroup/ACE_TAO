@@ -57,7 +57,6 @@ namespace ACE
       {
         return !this->is_valid ();
       }
-
   }
 }
 

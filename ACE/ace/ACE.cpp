@@ -3499,7 +3499,7 @@ ACE::strnew (char const *s)
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_RETURN (t,
                         static_cast<char*> (ACE_Allocator::instance ()->malloc (sizeof (char) * (std::strlen (s) + 1))),
-    nullptr);
+                        nullptr);
 #else
   ACE_NEW_RETURN (t,
                   char [std::strlen (s) + 1],

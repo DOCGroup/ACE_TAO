@@ -164,7 +164,7 @@ protected:
    *
    */
   int parse_content (ACEXML_Char const *startname, ACEXML_Char const *&ns_uri,
-                     ACEXML_Char const*& ns_lname, bool ns_flag);
+                     ACEXML_Char const *&ns_lname, bool ns_flag);
 
   /**
    * Parse a character reference, i.e., "&#x20;" or "&#30;".   The first
@@ -584,13 +584,13 @@ private:
    *  replace the current input stream with the newly created stream.
    */
   virtual int switch_input (ACEXML_CharStream* cstream, ACEXML_Char const *systemId,
-                            ACEXML_Char const* publicId = nullptr);
+                            ACEXML_Char const *publicId = nullptr);
   /**
    *  Create a new ACEXML_InputSource from @a systemId and @a publicId and
    *  replace the current input source with the newly created InputSource.
    */
   virtual int switch_input (ACEXML_InputSource* input, ACEXML_Char const *systemId,
-                            ACEXML_Char const* publicId = nullptr);
+                            ACEXML_Char const *publicId = nullptr);
 
   /**
    * Check for a parameter entity reference. This is used to check for the

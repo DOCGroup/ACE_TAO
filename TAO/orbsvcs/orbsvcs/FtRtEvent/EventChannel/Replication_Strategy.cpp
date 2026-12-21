@@ -3,8 +3,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-
-
 void
 Replication_Strategy::check_validity()
 {

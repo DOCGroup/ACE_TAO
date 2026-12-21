@@ -1276,7 +1276,6 @@ be_interface::gen_optable_entries (be_interface *derived_interface,
                           << derived_interface->full_direct_proxy_impl_name ()
                           << "::" << d->local_name () << ")";
                     }
-
                 }
               else
                 {

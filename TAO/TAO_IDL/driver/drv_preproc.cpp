@@ -956,7 +956,6 @@ DRV_get_orb_idl_includes ()
       // included IDL file list.
       DRV_check_for_include (drv_line);
     }
-
 }
 
 static void
@@ -1050,7 +1049,6 @@ DRV_copy_input (FILE *fin,
                   orig_filename.c_str ()));
       throw Bailout ();
     }
-
 }
 
 // Strip down a name to the last component,

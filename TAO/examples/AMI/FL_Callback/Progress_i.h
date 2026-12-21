@@ -17,7 +17,7 @@ public:
                    int n_iterations,
                    int x, int y,
                    int w, int h,
-                   char const* l = nullptr);
+                   char const *l = nullptr);
   Progress_Window (Progress_Window const &) = delete;
   Progress_Window &operator= (Progress_Window const &) = delete;
   Progress_Window (Progress_Window &&) = delete;
@@ -77,7 +77,7 @@ public:
 
 private:
   /// Display the graphics...
-  Progress_Window* window_ {};
+  Progress_Window *window_ {};
 };
 
 #endif /* PROGRESS_I_H */

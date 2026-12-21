@@ -67,7 +67,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            "-g <iogr v10 output file> "
                            "-h <iogr v11 output file> "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -152,14 +152,14 @@ Manager::make_merged_iors ()
 
   TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in());
 
-  if (CORBA::is_nil (iorm.in()))
+  if (CORBA::is_nil (iorm.in ()))
   {
     return -1;
   }
 
   CORBA::Object_var first = orb_->string_to_object (first_ior);
 
-  if (CORBA::is_nil (first.in()))
+  if (CORBA::is_nil (first.in ()))
   {
     return -1;
   }
@@ -357,7 +357,7 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("CLIENT> REMOTE   expected: '%C'"),
+              ACE_TEXT ("CLIENT> REMOTE   expected: '%C'"),
               expected));
   if (ACE_OS::strcmp (expected, received))
     {
@@ -368,7 +368,7 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("... OK\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("... OK\n")));
   return 0;
 }
 
@@ -409,7 +409,7 @@ int run_abort_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("CLIENT> ABORT    expected: '%C'"),
+              ACE_TEXT ("CLIENT> ABORT    expected: '%C'"),
               expected));
 
   if (ACE_OS::strcmp (expected, received))
@@ -421,7 +421,7 @@ int run_abort_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_
     return -1;
   }
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("... OK\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("... OK\n")));
   return 0;
 }
 

@@ -367,7 +367,7 @@ private:
 
   /// The TAO_MProfile which contains the profiles for the forwarded
   /// object.
-  TAO_MProfile* forward_to_ {};
+  TAO_MProfile *forward_to_ {};
 
   /// Number of outstanding references to this object.
   std::atomic<uint32_t> refcount_;

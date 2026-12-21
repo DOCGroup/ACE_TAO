@@ -42,7 +42,7 @@ Logging_Svc_Shutdown::operator() (int which_signal)
 // Driver function for the Basic_Logging_Service
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 {
   Basic_Logging_Service service {};
 

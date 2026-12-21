@@ -56,7 +56,6 @@ TAO_LF_Invocation_Event::state_changed_i (LFS_STATE new_state)
     {
       // Other states are final..
     }
-
 }
 
 bool

@@ -11,9 +11,9 @@
 #include "Initiator_i.h"
 
 Initiator_i::Initiator_i (Object_A_ptr object_A_ptr,
-                                Object_B_ptr object_B_ptr)
-: object_A_var_ (Object_A::_duplicate (object_A_ptr)),
-  object_B_var_ (Object_B::_duplicate (object_B_ptr))
+                         Object_B_ptr object_B_ptr)
+  : object_A_var_ (Object_A::_duplicate (object_A_ptr)),
+    object_B_var_ (Object_B::_duplicate (object_B_ptr))
 {
 }
 

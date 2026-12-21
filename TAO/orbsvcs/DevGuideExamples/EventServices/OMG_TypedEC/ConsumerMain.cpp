@@ -1,6 +1,5 @@
 // ConsumerMain.cpp
 // Main program for a TypedPushConsumer of Messenger objects.
-
 #include "Messenger_i.h"
 #include "Consumer_i.h"
 
@@ -18,11 +17,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     // Initialize the ORB.
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow(obj.in());
+    CosNaming::NamingContextExt_var const root_context = CosNaming::NamingContextExt::_narrow (obj.in ());
 
     // Find the EventChannel.
     obj = root_context->resolve_str ("CosEventService");
@@ -30,10 +29,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Downcast the object reference to an TypedEventChannel reference.
     CosTypedEventChannelAdmin::TypedEventChannel_var const ec =
       CosTypedEventChannelAdmin::TypedEventChannel::_narrow (obj.in ());
-    if (CORBA::is_nil(ec.in())) {
-      std::cerr << "Could not narrow TypedEventChannel." << std::endl;
-      return 1;
-    }
+    if (CORBA::is_nil (ec.in ()))
+      {
+        std::cerr << "Could not narrow TypedEventChannel." << std::endl;
+        return 1;
+      }
     std::cout << "Found the TypedEventChannel." << std::endl;
 
     // Get a ConsumerAdmin object from the EventChannel.
@@ -50,16 +50,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Register it with the RootPOA.
     // Activate the POA here before we connect our consumer.
     obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
-    PortableServer::POAManager_var const poa_manager = poa->the_POAManager();
+    PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
+    PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
     poa_manager->activate ();
 
-    PortableServer::ObjectId_var const oid = poa->activate_object(servant.in());
-    CORBA::Object_var const messenger_obj = poa->id_to_reference(oid.in());
+    PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
+    CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
     PortableServer::Servant_var<Consumer_i> const consumer_servant = new Consumer_i (orb.in (), messenger_obj.in ());
     PortableServer::ObjectId_var cons_oid =
       poa->activate_object (consumer_servant.in ());
-    CORBA::Object_var const consumer_obj = poa->id_to_reference(cons_oid.in());
+    CORBA::Object_var const consumer_obj = poa->id_to_reference (cons_oid.in ());
     CosTypedEventComm::TypedPushConsumer_var const consumer =
       CosTypedEventComm::TypedPushConsumer::_narrow (consumer_obj.in ());
 

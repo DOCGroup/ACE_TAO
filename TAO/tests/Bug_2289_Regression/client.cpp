@@ -38,6 +38,7 @@ int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int result {};
+
   try
     {
       CORBA::ORB_var orb =
@@ -97,10 +98,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_DEBUG,
                              "Nil server reference <%s>\n",
-                             ior.in()),
+                             ior.in ()),
                             1);
         }
-
 
       CORBA::Boolean const temp = server->myMethod (MyInterfaceImpl::my_string);
 

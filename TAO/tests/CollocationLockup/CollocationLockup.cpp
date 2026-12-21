@@ -37,12 +37,11 @@ public:
   B_i &operator= (B_i const &) = delete;
   B_i &operator= (B_i &&) = delete;
 
-  A_ptr
-  makeA () override
+  A_ptr makeA () override
   {
     PortableServer::ServantBase_var servant = new A_i;
-    PortableServer::ObjectId_var const tmp = this->poa_->activate_object (servant.in());
-    CORBA::Object_var const obj = this->poa_->servant_to_reference (servant.in());
+    PortableServer::ObjectId_var const tmp = this->poa_->activate_object (servant.in ());
+    CORBA::Object_var const obj = this->poa_->servant_to_reference (servant.in ());
     return A::_narrow (obj.in ());
   }
 

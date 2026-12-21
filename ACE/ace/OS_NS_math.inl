@@ -7,7 +7,6 @@ namespace ACE_OS {
   {
     return ace_log2_helper (x);
   }
-
 } // ACE_OS namespace
 
 ACE_END_VERSIONED_NAMESPACE_DECL

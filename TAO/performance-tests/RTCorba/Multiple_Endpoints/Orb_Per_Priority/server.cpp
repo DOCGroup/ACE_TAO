@@ -177,9 +177,9 @@ Server::set (Test_i *server,
   priority_ = priority;
   argc_ = argc;
   for (int i = 0; i < argc; ++i)
-    {
+        {
       argv_[i] = argv[i];
-    }
+        }
 }
 
 int
