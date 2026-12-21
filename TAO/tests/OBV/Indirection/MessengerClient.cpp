@@ -10,14 +10,14 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
   try {
     CORBA::ORB_var const orb = CORBA::ORB_init(ac, av);
 
-    NodeFactory::register_new_factory(* orb.in());
-    BoxedValueFactory::register_new_factory(* orb.in());
-    BaseValueFactory::register_new_factory(* orb.in());
-    TValueFactory::register_new_factory(* orb.in());
-    ConfigValueFactory::register_new_factory(* orb.in());
+    NodeFactory::register_new_factory (*orb.in ());
+    BoxedValueFactory::register_new_factory (*orb.in ());
+    BaseValueFactory::register_new_factory (*orb.in ());
+    TValueFactory::register_new_factory (*orb.in ());
+    ConfigValueFactory::register_new_factory (*orb.in ());
 
-    CORBA::Object_var const obj = orb->string_to_object(server_ior);
-    ValueServer_var const tst = ValueServer::_narrow(obj.in());
+    CORBA::Object_var const obj = orb->string_to_object (server_ior);
+    ValueServer_var const tst = ValueServer::_narrow (obj.in ());
     ACE_ASSERT(! CORBA::is_nil(tst.in()));
 
     // invoke operations and print the results
@@ -82,10 +82,10 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[]) {
       tst->receive_sequence (configs)));
 
     while (orb->work_pending()) {
-      orb->perform_work();
+      orb->perform_work ();
     }
 
-    orb->destroy();
+    orb->destroy ();
   } catch(const CORBA::Exception& e) {
     std::cerr << e << std::endl;
     return 1;

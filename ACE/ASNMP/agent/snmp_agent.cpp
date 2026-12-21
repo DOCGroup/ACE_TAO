@@ -72,8 +72,8 @@ int snmp_agent::set_args (int argc, char *argv[])
 
 int snmp_agent::run ()
 {
-  ACE_TRACE("snmp_agent::run");
-  ACE_ASSERT(agent_);
+  ACE_TRACE ("snmp_agent::run");
+  ACE_ASSERT (agent_);
 
   // open service port
 #if 0

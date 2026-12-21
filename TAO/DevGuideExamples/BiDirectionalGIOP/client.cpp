@@ -13,7 +13,7 @@ ACE_TString ior = ACE_TEXT ("file://test.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -73,18 +73,18 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     obj = poa->id_to_reference(id.in());
     Callback_var callback = Callback::_narrow(obj.in());
 
-    server->callback_object (callback.in());
+    server->callback_object (callback.in ());
 
     CORBA::Long r = server->test_method(1); // Tell the server to call us back.
     if (r != 0) {
       std::cout << "unexpected result = " << r << std::endl;
     }
 
-    orb->run();
+    orb->run ();
 
     CORBA::Boolean etherealize = true, wait = true;
     poa->destroy(etherealize, wait);
-    orb->destroy();
+    orb->destroy ();
 
     return 0;
   }

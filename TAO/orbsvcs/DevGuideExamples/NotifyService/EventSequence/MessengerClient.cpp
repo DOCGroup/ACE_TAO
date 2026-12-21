@@ -48,7 +48,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
     // Narrow
-    Messenger_var const messenger = Messenger::_narrow(obj.in());
+    Messenger_var const messenger = Messenger::_narrow (obj.in ());
     if (CORBA::is_nil(messenger.in())) {
       std::cerr << "Argument is not a Messenger reference" << std::endl;
       return 1;
@@ -60,7 +60,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     messenger->send_message (
       "person@company.com",
       "OCI's Distribution of TAO",
-      message.inout());
+      message.inout ());
   }
   catch(const CORBA::Exception& ex)
   {

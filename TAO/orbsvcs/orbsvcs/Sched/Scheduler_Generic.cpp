@@ -89,7 +89,7 @@ Scheduler_Generic::lookup_rt_info (handle_t handle,
   while (i.next (entry) != 0)
     {
       i.advance ();
-      RT_Info** array = *entry;
+      RT_Info **array = *entry;
       if (array[0]->handle == handle)
         {
           rtinfo = array[0];

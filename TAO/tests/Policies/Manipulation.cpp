@@ -166,9 +166,9 @@ Manipulation::perform_iteration (unsigned int *seed,
       if (operation == ADD_OBJECT_POLICY
           || operation == ADD_CURRENT_POLICY
           || operation == ADD_MANAGER_POLICY
-          || operation ==  SET_OBJECT_POLICY
-          || operation ==  SET_CURRENT_POLICY
-          || operation ==  SET_MANAGER_POLICY)
+          || operation == SET_OBJECT_POLICY
+          || operation == SET_CURRENT_POLICY
+          || operation == SET_MANAGER_POLICY)
         {
           CORBA::Policy_var policy;
 

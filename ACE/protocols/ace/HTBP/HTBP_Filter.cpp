@@ -28,10 +28,10 @@ ACE::HTBP::Filter::header_complete (ACE::HTBP::Channel *ch)
     *ch->leftovers().wr_ptr() = '\0';
   }
   char *start = ch->leftovers().rd_ptr();
-  char *nl = std::strchr (start,'\n');
+  char *nl = std::strchr (start, '\n');
   if (this->http_code_ == 0)
     {
-      char *code = std::strstr (start,"HTTP/1.");
+      char *code = std::strstr (start, "HTTP/1.");
       if (code && code < nl)
         {
           code += 9; // skip past "HTTP/1.1 "
@@ -45,7 +45,7 @@ ACE::HTBP::Filter::header_complete (ACE::HTBP::Channel *ch)
           (nl == start +1 && *start == '\r'))
         return nl + 1;
       start = nl + 1;
-      nl = std::strchr (start,'\n');
+      nl = std::strchr (start, '\n');
     }
   return nullptr;
 }
