@@ -3,12 +3,15 @@
 #include "ace/High_Res_Timer.h"
 #include "tao/debug.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int niterations = 100;
-int do_shutdown = 1;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int iterations {100};
+  int do_shutdown {1};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:i:"));
   int c;
@@ -17,15 +20,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'x':
-        do_shutdown = 0;
+        options.do_shutdown = 0;
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -46,16 +49,17 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       Test::Roundtrip_var const roundtrip = Test::Roundtrip::_narrow (object.in ());
 
@@ -63,11 +67,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Nil Test::Roundtrip reference <%s>\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
-      for (int i = 0; i < niterations; ++i)
+      for (int i = 0; i < options.iterations; ++i)
         {
           ACE_hrtime_t const start = ACE_OS::gethrtime ();
           ACE_hrtime_t const retval = roundtrip->test_method (start);
@@ -80,7 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));
 
 
-      if (do_shutdown)
+      if (options.do_shutdown)
         {
           roundtrip->shutdown ();
         }

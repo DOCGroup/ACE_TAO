@@ -11,12 +11,15 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
 
-static char *IOR = 0;
-static ACE_TCHAR const *IOR_file = 0;
-static int shutdown_server = 0;
+struct Client_Options
+{
+  char *ior {};
+  ACE_TCHAR const *ior_file {};
+  int shutdown_server {};
+};
 
 static int
-parse_args (int argc, ACE_TCHAR **argv)
+parse_args (int argc, ACE_TCHAR **argv, Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("xk:f:"));
   int c;
@@ -25,15 +28,15 @@ parse_args (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'k':
-        IOR = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
+        options.ior = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ()));
         break;
 
       case 'f':
-        IOR_file = get_opts.opt_arg ();
+        options.ior_file = get_opts.opt_arg ();
         break;
 
       case 'x':
-        shutdown_server = 1;
+        options.shutdown_server = 1;
         break;
 
       case '?':
@@ -48,7 +51,7 @@ parse_args (int argc, ACE_TCHAR **argv)
                           -1);
       }
 
-  if (IOR == 0 && IOR_file == 0)
+  if (options.ior == 0 && options.ior_file == 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Please specify the IOR or IOR_file for the servant\n"),
@@ -60,16 +63,16 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 int
-read_IOR_from_file ()
+read_IOR_from_file (Client_Options &options)
 {
   // Open the file for reading.
-  ACE_HANDLE const f_handle = ACE_OS::open (IOR_file, 0);
+  ACE_HANDLE const f_handle = ACE_OS::open (options.ior_file, 0);
 
   if (f_handle == ACE_INVALID_HANDLE)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Unable to open %s for reading\n",
-                         IOR_file),
+                         options.ior_file),
                         -1);
     }
 
@@ -81,7 +84,7 @@ read_IOR_from_file ()
                        "Unable to read ior\n"),
                       -1);
 
-  IOR = ACE_OS::strdup (data);
+  options.ior = ACE_OS::strdup (data);
   ior_buffer.alloc ()->free (data);
 
   ACE_OS::close (f_handle);
@@ -92,6 +95,7 @@ read_IOR_from_file ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   char str [255];
   // Initialize the ORB
   try
@@ -102,19 +106,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Parse the command-line arguments to get the location of the
       // IOR
-      if (parse_args (argc, argv) == -1)
+      if (parse_args (argc, argv, options) == -1)
       {
         return -1;
       }
 
-      if (IOR == 0)
+      if (options.ior == 0)
         {
-          int const result = read_IOR_from_file ();
+          int const result = read_IOR_from_file (options);
           if (result != 0)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                "Cannot read IOR from %s\n",
-                               IOR_file),
+                               options.ior_file),
                               -1);
           }
         }
@@ -123,7 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "CORBA::ORB::string_to_object");
 
       // Get the object reference with the IOR
-      CORBA::Object_var object = orb->string_to_object (IOR);
+      CORBA::Object_var object = orb->string_to_object (options.ior);
 
       ACE_OS::strcpy (str,
                       "Database::Agent::_narrow");
@@ -181,12 +185,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_OS::strcpy (str, "Shutdown server");
 
-      if (shutdown_server)
+      if (options.shutdown_server)
         {
           database_agent->shutdown ();
         }
 
-      ACE_OS::free (IOR);
+      ACE_OS::free (options.ior);
 
       orb->destroy ();
     }
