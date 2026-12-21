@@ -155,7 +155,7 @@ Vault_Client_Request_Context_Interceptor::send_request (
                     CORBA::Octet [string_len],
                     CORBA::NO_MEMORY ());
 
-  ACE_OS::strcpy (reinterpret_cast<char *> (buf), passwd);
+  std::strcpy (reinterpret_cast<char *> (buf), passwd);
 
   sc.context_data.replace (string_len, string_len, buf, true);
 

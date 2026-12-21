@@ -1,4 +1,6 @@
 #include "ace/FIFO_Send.h"
+#include <cstdio>
+#include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/Truncate.h"
 #include "ace/OS_NS_string.h"

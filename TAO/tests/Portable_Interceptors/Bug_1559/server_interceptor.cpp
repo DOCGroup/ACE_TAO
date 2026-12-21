@@ -92,7 +92,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
       CORBA::ULong const string_len = std::strlen (reply_msg) + 1;
       CORBA::Octet *const buff = CORBA::OctetSeq::allocbuf (string_len);
 
-      ACE_OS::strcpy (reinterpret_cast<char *> (buff), reply_msg);
+      std::strcpy (reinterpret_cast<char *> (buff), reply_msg);
 
       scc.context_data.replace (string_len, string_len, buff, true);
 
