@@ -6,6 +6,7 @@
 #include "ace/Thread_Mutex.h"
 #include "ace/streams.h"
 #include "tao/Invocation_Utils.h"
+#include "tao/orbconf.h"
 #include "ace/OS_NS_unistd.h"
 
 struct Client_Options
@@ -103,7 +104,7 @@ private:
   // Flag for test completion. The result is
   // collected before done.
   bool done_ {};
-  mutable ACE_SYNCH_MUTEX lock_;
+  mutable TAO_SYNCH_MUTEX lock_;
   Client_Options const options_;
 };
 
@@ -248,28 +249,28 @@ Worker::svc ()
 int
 Worker::received_ex_kind () const
 {
-  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, -1);
   return this->received_ex_kind_;
 }
 
 int
 Worker::num_received_ex () const
 {
-  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, -1);
   return this->num_received_ex_;
 }
 
 bool
 Worker::matches_expected (int kind, int count) const
 {
-  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, guard, this->lock_, false);
+  ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, guard, this->lock_, false);
   return this->received_ex_kind_ == kind && this->num_received_ex_ == count;
 }
 
 void
 Worker::record_exception (int kind)
 {
-  ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->lock_);
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->lock_);
   if (!this->done_)
     {
       ++this->num_received_ex_;
@@ -280,7 +281,7 @@ Worker::record_exception (int kind)
 void
 Worker::done ()
 {
-  ACE_GUARD_CONST (ACE_SYNCH_MUTEX, guard, this->lock_);
+  ACE_GUARD_CONST (TAO_SYNCH_MUTEX, guard, this->lock_);
   this->done_ = true;
 }
 
