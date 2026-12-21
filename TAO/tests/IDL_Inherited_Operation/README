@@ -1,7 +1,5 @@
 /**
 
-
-
 @page IDL Inherited Operation Test README File
 
   This test checks that an IDL compiler bug, fixed by

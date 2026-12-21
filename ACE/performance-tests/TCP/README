@@ -1,7 +1,5 @@
-
-
-udp_test sends TCP messages and records round-trip latency.  The client
-records the latencies and provides nice summary statistics.  The server
+udp_test sends TCP messages and records round-trip latency. The client
+records the latencies and provides nice summary statistics. The server
 simply echos packets back to the client.
 
 To run:
@@ -14,4 +12,3 @@ To run:
 The -i option specifies the number of samples (packets to send).
 Other command line options are available:  ./tcp_test -? to
 list them.
-

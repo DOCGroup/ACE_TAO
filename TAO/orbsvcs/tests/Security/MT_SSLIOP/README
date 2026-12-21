@@ -9,7 +9,7 @@ requests are handled in different threads.
 Expected output:
 
 The server prints the thread that handles each request. The Client
-prints the Validation info as well as the  thread pid and iteration
+prints the Validation info as well as the thread pid and iteration
 number.
 
 How to run:

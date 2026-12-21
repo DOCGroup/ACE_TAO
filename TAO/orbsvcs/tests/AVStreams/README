@@ -2,9 +2,9 @@ TAO Audio/Video Streaming service
 ---------------------------------
 
 This directory contains a complete distributed audio/video streaming
-application.  This application uses interfaces and interactions
+application. This application uses interfaces and interactions
 defined in the OMG "Control and Management of A/V streams"
-specification, which is available at the OMG web site.  An
+specification, which is available at the OMG web site. An
 implementation of the A/V Streaming specification is available for TAO
 in the following directory.
 
@@ -23,4 +23,3 @@ Sumedh Mungee <sumedh@cs.wustl.edu>
 Seth Widoff <sbw1@cs.wustl.edu>
 Nagarajan Surendran <naga@cs.wustl.edu>
 Alexander Arulanthu <alex@cs.wustl.edu>
-

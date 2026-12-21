@@ -1,8 +1,5 @@
-
-
 TAO Audio/Video Streaming service
 ---------------------------------
-
 
 This is a prototype implementation of the CORBA "Control and
 Management of A/V streams" specification, that defines various
@@ -21,7 +18,5 @@ available in the following directory:
 
 TAO/orbsvcs/tests/AVStreams/mpeg/source/
 
-
 Sumedh Mungee <sumedh@cs.wustl.edu>
 Nagarajan Surendran <naga@cs.wustl.edu>
-
