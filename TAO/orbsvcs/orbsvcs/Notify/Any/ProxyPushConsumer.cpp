@@ -10,8 +10,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Notify_ProxyPushConsumer::TAO_Notify_ProxyPushConsumer ()
-= default;
+TAO_Notify_ProxyPushConsumer::TAO_Notify_ProxyPushConsumer () = default;
 
 void
 TAO_Notify_ProxyPushConsumer::release ()

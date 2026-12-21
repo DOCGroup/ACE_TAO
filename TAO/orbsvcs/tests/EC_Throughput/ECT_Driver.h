@@ -23,7 +23,7 @@ class ECT_Driver
 {
 public:
   ECT_Driver () = default;
-  virtual ~ECT_Driver () = default;
+  virtual ~ECT_Driver ();
 
   ECT_Driver (ECT_Driver const&) = delete;
   ECT_Driver (ECT_Driver&&) = delete;

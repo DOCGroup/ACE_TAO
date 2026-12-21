@@ -11,8 +11,7 @@ ACEXML_Char const *ACEXML_Exception::null_ = ACE_TEXT ("");
 # include "ACEXML/common/Exception.inl"
 #endif /* __ACEXML_INLINE__ */
 
-ACEXML_Exception::ACEXML_Exception()
-= default;
+ACEXML_Exception::ACEXML_Exception() = default;
 
 ACEXML_Exception::~ACEXML_Exception() = default;
 
