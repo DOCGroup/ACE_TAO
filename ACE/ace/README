@@ -306,9 +306,9 @@ ACE_HAS_NONCONST_WRITEV                 Platform omits const qualifier from
                                         iovec parameter in writev() prototype.
 ACE_HAS_ONLY_SCHED_OTHER                Platform, only supports SCHED_OTHER
                                         POSIX scheduling policy.
-ACE_HAS_2_PARAM_ASCTIME_R                Uses asctime_r with two parameters.
+ACE_HAS_2_PARAM_ASCTIME_R               Uses asctime_r with two parameters.
 ACE_HAS_2_PARAM_CTIME_R                 Uses ctime_r with two parameters.
-ACE_HAS_SIZET_PTR_ASCTIME_R              Uses asctime_r with a size_t pointer as
+ACE_HAS_SIZET_PTR_ASCTIME_R             Uses asctime_r with a size_t pointer as
                                         its third parameter.
 ACE_HAS_SIZET_PTR_CTIME_R               Uses ctime_r with a size_t pointer as its
                                         third parameter.
