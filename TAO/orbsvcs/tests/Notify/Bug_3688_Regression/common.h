@@ -1,7 +1,7 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 #include <iostream>
-inline constexpr char ior[] = "file://ecf.ior";
+const char *ior = "file://ecf.ior";
 
 CosNotifyChannelAdmin::EventChannel_var
 get_event_channel (CORBA::ORB_ptr orb)

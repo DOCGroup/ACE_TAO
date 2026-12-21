@@ -9,7 +9,7 @@
 #include "ace/svc_export.h"
 #include "ace/Barrier.h"
 
-inline constexpr unsigned long DEFAULT_ITERATIONS = 1000000;
+const unsigned long DEFAULT_ITERATIONS = 1000000;
 
 /// Base class for baseline performance tests.
 class ACE_Svc_Export Baseline_Test_Base : public Benchmark_Base
