@@ -237,7 +237,7 @@ Worker_Task<BARRIER>::input (ACE_Message_Block *mb)
 #if !defined (manual)
   static int l = 0;
   char const str[] = "kalle";
-  ACE_OS::strcpy (mb->rd_ptr (), str);
+  std::strcpy (mb->rd_ptr (), str);
 
   size_t n = std::strlen (str);
 

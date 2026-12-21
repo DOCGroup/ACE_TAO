@@ -1,4 +1,6 @@
 #include "GIOP_Buffer.h"
+#include <cstdlib>
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 
@@ -165,14 +167,14 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
     payload_start_ (nullptr),
     payload_size_ (0)
 {
-  const char *size_str = ACE_OS::strstr(text, size_leadin);
+  const char *size_str = std::strstr(text, size_leadin);
   if (size_str != nullptr)
     {
       size_str += leadin_len; //ACE_OS::strlen (size_leadin);
       //      size_str += 3;
-      this->expected_size_ = ACE_OS::strtol(size_str, nullptr, 10);
-      const char *id = ACE_OS::strchr(size_str, '[') + 1;
-      this->expected_req_id_ = ACE_OS::strtol(id, nullptr, 10);
+      this->expected_size_ = std::strtol(size_str, nullptr, 10);
+      const char *id = std::strchr(size_str, '[') + 1;
+      this->expected_req_id_ = std::strtol(id, nullptr, 10);
     }
   this->sending_ = ACE_OS::strstr(text,"send") ? 0 : 1;
   this->expected_type_ = ACE_OS::strstr(text,"Request") ? 0 : 1;
@@ -195,14 +197,14 @@ GIOP_Buffer::init_buf (const char *text, size_t offset)
 {
   // GIOP message -  HEXDUMP
   this->log_offset_ = offset;
-  const char * size_str = ACE_OS::strstr (text,"HEXDUMP ") + 8;
-  this->buffer_size_ = ACE_OS::strtol (size_str, nullptr, 10);
+  const char * size_str = std::strstr (text,"HEXDUMP ") + 8;
+  this->buffer_size_ = std::strtol (size_str, nullptr, 10);
   this->payload_size_ = this->buffer_size_ - 12;
-  size_str =  ACE_OS::strstr (text,"showing first ");
+  size_str =  std::strstr (text,"showing first ");
   if (size_str != nullptr)
     {
       size_str += 14;
-      this->buffer_size_ = ACE_OS::strtol (size_str, nullptr, 10);
+      this->buffer_size_ = std::strtol (size_str, nullptr, 10);
     }
   if (this->octets_ != 0)
     {

@@ -237,7 +237,7 @@ test_reactor_upcall (ACE_Reactor &reactor)
     Message::DATA;
   data_message.size_ =
     std::strlen (message);
-  ACE_OS::strcpy (data_message.data_, message);
+  std::strcpy (data_message.data_, message);
 
   // Send in three pieces because the struct members may not be adjacent
   // in memory.

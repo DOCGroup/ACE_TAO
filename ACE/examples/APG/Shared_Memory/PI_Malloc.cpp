@@ -24,7 +24,7 @@ public:
     size_t const len = std::strlen (name) + 1;
     char *buf =
       reinterpret_cast<char *> (g_allocator->malloc (len));
-    ACE_OS::strcpy (buf, name);
+    std::strcpy (buf, name);
     name_ = buf;
   }
 

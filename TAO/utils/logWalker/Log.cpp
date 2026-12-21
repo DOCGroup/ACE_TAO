@@ -1,4 +1,6 @@
 #include "Log.h"
+#include <cstdlib>
+#include <cstring>
 #include "Invocation.h"
 #include "PeerProcess.h"
 #include "HostProcess.h"
@@ -52,7 +54,7 @@ Log::process_file (const ACE_TCHAR *filename, const char *alias)
   size_t maxline = 1000;
   char *buffer = new char[maxline];
   this->offset_ = 1;
-  while ((text = ACE_OS::strchr(base,'\n')) != nullptr)
+  while ((text = std::strchr(base,'\n')) != nullptr)
     {
       linelen = text - base;
       if (linelen >= maxline)
@@ -88,7 +90,7 @@ Log::process_file (const ACE_TCHAR *filename, const char *alias)
 void
 Log::get_preamble ()
 {
-  char * p = ACE_OS::strstr (this->line_, "(");
+  char * p = std::strstr (this->line_, "(");
   char *t {};
 
   this->info_ = this->line_;
@@ -100,10 +102,10 @@ Log::get_preamble ()
 
   if (p != this->line_)
     {
-      char * x = ACE_OS::strstr (this->line_, "TAO (");
+      char * x = std::strstr (this->line_, "TAO (");
       if (x+4 != p)
         {
-          x = ACE_OS::strstr (this->line_, "@(");
+          x = std::strstr (this->line_, "@(");
           if (x + 1 != p)
           {
             return;
@@ -111,7 +113,7 @@ Log::get_preamble ()
         }
     }
 
-  long pid = ACE_OS::strtol(p + 1, &t, 10);
+  long pid = std::strtol(p + 1, &t, 10);
   if (pid == 0)
   {
     return;
@@ -120,12 +122,12 @@ Log::get_preamble ()
   long tid {};
   if ( *t == '|' )
     {
-      tid = ACE_OS::strtol(t + 1, nullptr, 10);
+      tid = std::strtol(t + 1, nullptr, 10);
     }
   else if ( *t != ')')
     return; // not either (pid) or (pid|tid)
 
-  this->info_ = ACE_OS::strstr (p, ")") + 1;
+  this->info_ = std::strstr (p, ")") + 1;
   this->hostproc_ = nullptr;
   for (ACE_DLList_Iterator<HostProcess> i (this->procs_);
        !i.done();
@@ -255,8 +257,8 @@ Log::parse_HEXDUMP_i ()
 void
 Log::parse_dump_giop_msg_i ()
 {
-  int sending = ACE_OS::strstr (this->info_,"send") != nullptr ? 0 : 1;
-  int type =  ACE_OS::strstr (this->info_,"Request") != nullptr ? 0 : 1;
+  int sending = std::strstr (this->info_,"send") != nullptr ? 0 : 1;
+  int type =  std::strstr (this->info_,"Request") != nullptr ? 0 : 1;
   int mode = sending + type * 2;
 
   char *pos = strrchr (this->info_,'[');
@@ -365,8 +367,8 @@ Log::parse_dump_giop_msg_i ()
 void
 Log::parse_open_listener_i ()
 {
-  char *addr = ACE_OS::strchr(this->info_,'<') +1;
-  char *c = ACE_OS::strchr(addr,'>');
+  char *addr = std::strchr(this->info_,'<') +1;
+  char *c = std::strchr(addr,'>');
   *c = '\0';
   Endpoint server_addr(addr);
   this->hostproc_->add_listen_endpoint(server_addr);
@@ -375,8 +377,8 @@ Log::parse_open_listener_i ()
 void
 Log::parse_got_existing_i ()
 {
-  char *hpos = ACE_OS::strchr(this->info_,'[');
-  long handle = ACE_OS::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr(this->info_,'[');
+  long handle = std::strtol(hpos+1,nullptr,10);
 
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
@@ -393,10 +395,10 @@ Log::parse_got_existing_i ()
 void
 Log::parse_muxed_tms_i ()
 {
-  char *hpos = ACE_OS::strchr(this->info_,'[');
-  long handle = ACE_OS::strtol(hpos+1,nullptr,10);
-  hpos = ACE_OS::strchr(hpos, '<');
-  long req_id = ACE_OS::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr(this->info_,'[');
+  long handle = std::strtol(hpos+1,nullptr,10);
+  hpos = std::strchr(hpos, '<');
+  long req_id = std::strtol(hpos+1,nullptr,10);
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
     {
@@ -430,8 +432,8 @@ Log::parse_exclusive_tms_i ()
                   this->offset_, this->origin_.c_str(), handle, this->info_));
       return;
     }
-  char *rpos = ACE_OS::strchr(this->info_, '<');
-  long req_id = ACE_OS::strtol(rpos+1,nullptr,10);
+  char *rpos = std::strchr(this->info_, '<');
+  long req_id = std::strtol(rpos+1,nullptr,10);
 
   Invocation *inv = pp->new_invocation(req_id, this->thr_);
   if (inv == nullptr)
@@ -445,8 +447,8 @@ Log::parse_exclusive_tms_i ()
 void
 Log::parse_process_parsed_msgs_i ()
 {
-  char *hpos = ACE_OS::strchr(this->info_, '[');
-  long handle = ACE_OS::strtol(hpos+1, nullptr, 10);
+  char *hpos = std::strchr(this->info_, '[');
+  long handle = std::strtol(hpos+1, nullptr, 10);
 
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
@@ -472,8 +474,8 @@ Log::parse_wait_for_event_i ()
 //   char *pos = ACE_OS::strchr (this->info_,'[');
 //   long rid = ACE_OS::strtol(pos+1, 0, 10);
 
-  bool done = (ACE_OS::strstr (this->info_,"done (follower)") != nullptr) ||
-    (ACE_OS::strstr(this->info_,"(leader) exit") != nullptr);
+  bool done = (std::strstr (this->info_,"done (follower)") != nullptr) ||
+    (std::strstr(this->info_,"(leader) exit") != nullptr);
 
   PeerProcess *pp = this->thr_->incoming();
   if (pp == nullptr)
@@ -496,8 +498,8 @@ Log::parse_wait_on_read_i ()
 void
 Log::parse_make_idle_i ()
 {
-  char *hpos = ACE_OS::strchr(this->info_,'[');
-  long handle = ACE_OS::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr(this->info_,'[');
+  long handle = std::strtol(hpos+1,nullptr,10);
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
     {
@@ -513,8 +515,8 @@ Log::parse_make_idle_i ()
 void
 Log::parse_cleanup_queue_i ()
 {
-  char *hpos = ACE_OS::strchr(this->info_,'[');
-  long handle = ACE_OS::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr(this->info_,'[');
+  long handle = std::strtol(hpos+1,nullptr,10);
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp == nullptr)
     {
@@ -585,12 +587,12 @@ Log::parse_cleanup_queue_i ()
 void
 Log::parse_complete_connection_i ()
 {
-  if (ACE_OS::strstr (this->info_, "failed") == nullptr)
+  if (std::strstr (this->info_, "failed") == nullptr)
   {
     return;
   }
-  char *addr = ACE_OS::strrchr(this->info_,'<') +1;
-  char *c = ACE_OS::strchr(addr,'>');
+  char *addr = std::strrchr(this->info_,'<') +1;
+  char *c = std::strchr(addr,'>');
   *c = '\0';
   //  ACE_DEBUG ((LM_DEBUG, "%d, complete_connection, failed for addr %s\n", this->offset_, addr));
 
@@ -618,8 +620,8 @@ Log::parse_complete_connection_i ()
 void
 Log::parse_close_connection_i ()
 {
-  char *hpos = ACE_OS::strchr(this->info_,'[');
-  long handle = ACE_OS::strtol(hpos+1,nullptr,10);
+  char *hpos = std::strchr(this->info_,'[');
+  long handle = std::strtol(hpos+1,nullptr,10);
   PeerProcess *pp = this->hostproc_->find_peer(handle);
   if (pp != nullptr)
     {
@@ -636,10 +638,10 @@ Log::parse_close_connection_i ()
 void
 Log::parse_handler_open_i (bool is_ssl)
 {
-  char *addr = ACE_OS::strrchr(this->info_,'<') +1;
-  char *c = ACE_OS::strchr(addr,'>');
+  char *addr = std::strrchr(this->info_,'<') +1;
+  char *c = std::strchr(addr,'>');
   *c = '\0';
-  c = ACE_OS::strstr(c+1,"on ");
+  c = std::strstr(c+1,"on ");
   c += 3;
   if (*c == '[')
   {
@@ -745,8 +747,8 @@ Log::parse_handler_open_i (bool is_ssl)
 void
 Log::parse_begin_connection_i ()
 {
-  char *addr = ACE_OS::strchr(this->info_,'<') +1;
-  char *c = ACE_OS::strchr(addr,'>');
+  char *addr = std::strchr(this->info_,'<') +1;
+  char *c = std::strchr(addr,'>');
   *c = '\0';
   PeerProcess *pp = this->hostproc_->find_peer(addr);
   if (pp == nullptr)
@@ -771,8 +773,8 @@ Log::parse_connection_handler_ctor_i ()
 void
 Log::parse_local_addr_i ()
 {
-  char *addr = ACE_OS::strchr(this->info_,'<') +1;
-  char *c = ACE_OS::strchr(addr,'>');
+  char *addr = std::strchr(this->info_,'<') +1;
+  char *c = std::strchr(addr,'>');
   *c = '\0';
 
   PeerProcess *peer = this->thr_->peek_new_connection();
@@ -832,8 +834,8 @@ Log::parse_iiop_connection_handler_ctor_i ()
     }
 
 #if 0
-  char *pos = ACE_OS::strchr (this->info_,'[') + 1;
-  long tmp_handle = ACE_OS::strtol (pos, nullptr, 10);
+  char *pos = std::strchr (this->info_,'[') + 1;
+  long tmp_handle = std::strtol (pos, nullptr, 10);
   //  pp->set_handle (tmp_handle);
 #endif
 }
@@ -842,19 +844,19 @@ void
 Log::parse_wait_for_connection_i ()
 {
   //  ACE_ERROR ((LM_ERROR,"%d: wait_for_connection, line = %s\n", this->offset_, this->info_));
-  if (ACE_OS::strstr (this->info_,"Connection not complete") == nullptr)
+  if (std::strstr (this->info_,"Connection not complete") == nullptr)
     {
       return;
     }
-  else if (ACE_OS::strstr (this->info_,"wait done result =") == nullptr)
+  else if (std::strstr (this->info_,"wait done result =") == nullptr)
     {
 #if 0
-      char *pos = ACE_OS::strchr (this->info_, '=') + 2;
-      int result = ACE_OS::strtol (pos, nullptr, 10);
+      char *pos = std::strchr (this->info_, '=') + 2;
+      int result = std::strtol (pos, nullptr, 10);
       if (result == 1)
         return;
-      pos = ACE_OS::strchr (this->info_, '[') + 1;
-      long handle = ACE_OS::strtol (pos, nullptr, 10);
+      pos = std::strchr (this->info_, '[') + 1;
+      long handle = std::strtol (pos, nullptr, 10);
       PeerProcess *pp {};
 
       // ACE_DEBUG ((LM_DEBUG,
@@ -918,11 +920,11 @@ Log::parse_notify_poa_helper_i ()
       ACE_ERROR ((LM_ERROR,"%d: notify_poa_helper line = %s, no current invocation on thread\n", this->offset_, this->info_));
       return;
     }
-  bool activate = ACE_OS::strstr (this->info_, "Activating") != nullptr;
-  char *idpos = ACE_OS::strstr (this->info_, "id = ");
-  long objid = ACE_OS::strtol (idpos + 5, nullptr, 10);
-  idpos = ACE_OS::strstr (idpos + 5, "in  POA : ");
-  long poaid = ACE_OS::strtol (idpos + 10, nullptr, 10);
+  bool activate = std::strstr (this->info_, "Activating") != nullptr;
+  char *idpos = std::strstr (this->info_, "id = ");
+  long objid = std::strtol (idpos + 5, nullptr, 10);
+  idpos = std::strstr (idpos + 5, "in  POA : ");
+  long poaid = std::strtol (idpos + 10, nullptr, 10);
 
   char buffer[100];
   ACE_OS::sprintf (buffer,"Notify object %s, object id %ld, POA %ld on line %ld",
@@ -942,8 +944,8 @@ Log::parse_notify_object_i ()
       // ACE_ERROR ((LM_ERROR,"%d: notify_object line = %s, no current invocation on thread\n", this->offset_, this->info_));
     }
 
-  char *ptr = ACE_OS::strstr (this->info_, "object:") + 7;
-  u_long objid = ACE_OS::strtol (ptr, &ptr, 16);
+  char *ptr = std::strstr (this->info_, "object:") + 7;
+  u_long objid = std::strtol (ptr, &ptr, 16);
   char note[100];
   note[0] = 0;
   if (ACE_OS::strstr (ptr, "created") != nullptr)
@@ -954,7 +956,7 @@ Log::parse_notify_object_i ()
       this->hostproc_->add_notify_obj (notobj);
 #endif
     }
-  else if (ACE_OS::strstr (ptr, "destroyed") != nullptr)
+  else if (std::strstr (ptr, "destroyed") != nullptr)
     {
       ::sprintf (note, "Destroyed notify object %lx",objid);
 #if 0
@@ -969,7 +971,7 @@ Log::parse_notify_object_i ()
         }
 #endif
     }
-  else if (ACE_OS::strstr (ptr, "incr ") != nullptr)
+  else if (std::strstr (ptr, "incr ") != nullptr)
     {
       ptr = ACE_OS::strchr (ptr, '=');
       int count = ACE_OS::strtol (ptr + 2, nullptr, 10);
@@ -984,7 +986,7 @@ Log::parse_notify_object_i ()
       notobj->incr  (this->offset_, this->timestamp_);
 #endif
     }
-  else if (ACE_OS::strstr (ptr, "decr ") != nullptr)
+  else if (std::strstr (ptr, "decr ") != nullptr)
     {
       ptr = ACE_OS::strchr (ptr, '=');
       int count = ACE_OS::strtol (ptr + 2, nullptr, 10);
@@ -1054,103 +1056,103 @@ Log::parse_line ()
   this->get_timestamp();
   this->get_preamble();
 
-  if (ACE_OS::strstr (this->info_, "Handler::open, IIOP connection to peer") != nullptr)
+  if (std::strstr (this->info_, "Handler::open, IIOP connection to peer") != nullptr)
     {
       this->parse_handler_open_i(false);
     }
-  else if (ACE_OS::strstr (this->info_, "GIOP_Message_Base::dump_msg,") != nullptr)
+  else if (std::strstr (this->info_, "GIOP_Message_Base::dump_msg,") != nullptr)
     {
       this->parse_dump_giop_msg_i();
     }
-  else if (ACE_OS::strstr (this->info_, "GIOP message - HEXDUMP") != nullptr)
+  else if (std::strstr (this->info_, "GIOP message - HEXDUMP") != nullptr)
     {
       this->parse_HEXDUMP_i();
     }
-  else if (ACE_OS::strstr (this->info_, "open_i, listening on:") != nullptr)
+  else if (std::strstr (this->info_, "open_i, listening on:") != nullptr)
     {
       this->parse_open_listener_i();
     }
-  else if (ACE_OS::strstr (this->info_, "Muxed_TMS[") != nullptr)
+  else if (std::strstr (this->info_, "Muxed_TMS[") != nullptr)
     {
       this->parse_muxed_tms_i();
     }
-  else if (ACE_OS::strstr (this->info_, "Exclusive_TMS::request_id") != nullptr)
+  else if (std::strstr (this->info_, "Exclusive_TMS::request_id") != nullptr)
     {
       this->parse_exclusive_tms_i();
     }
-  else if (ACE_OS::strstr (this->info_, "process_parsed_messages") != nullptr)
+  else if (std::strstr (this->info_, "process_parsed_messages") != nullptr)
     {
       this->parse_process_parsed_msgs_i();
     }
-  else if (ACE_OS::strstr (this->info_, "wait_for_event") != nullptr)
+  else if (std::strstr (this->info_, "wait_for_event") != nullptr)
     {
       this->parse_wait_for_event_i();
     }
-  else if (ACE_OS::strstr (this->info_, "Wait_On_Read") != nullptr)
+  else if (std::strstr (this->info_, "Wait_On_Read") != nullptr)
     {
       this->parse_wait_on_read_i();
     }
-  else if (ACE_OS::strstr (this->info_, "::make_idle") != nullptr)
+  else if (std::strstr (this->info_, "::make_idle") != nullptr)
     {
       this->parse_make_idle_i();
     }
-  else if (ACE_OS::strstr (this->info_, "::cleanup_queue, byte_count") != nullptr)
+  else if (std::strstr (this->info_, "::cleanup_queue, byte_count") != nullptr)
     {
       this->parse_cleanup_queue_i();
     }
-  else if (ACE_OS::strstr (this->info_, "close_connection_eh") != nullptr)
+  else if (std::strstr (this->info_, "close_connection_eh") != nullptr)
     {
       this->parse_close_connection_i();
     }
-  else if (ACE_OS::strstr (this->info_, "complete_connection, connection to") != nullptr)
+  else if (std::strstr (this->info_, "complete_connection, connection to") != nullptr)
     {
       this->parse_complete_connection_i();
     }
-  else if (ACE_OS::strstr (this->info_, "IIOP_Connector::begin_connection, to ") != nullptr)
+  else if (std::strstr (this->info_, "IIOP_Connector::begin_connection, to ") != nullptr)
     {
       this->parse_begin_connection_i();
     }
-  else if (ACE_OS::strstr (this->info_, "::IIOP_Connection_Handler ") != nullptr)
+  else if (std::strstr (this->info_, "::IIOP_Connection_Handler ") != nullptr)
     {
       this->parse_connection_handler_ctor_i();
     }
-  else if (ACE_OS::strstr (this->info_, "IIOP_Connection_Handler::open, The local addr is") != nullptr)
+  else if (std::strstr (this->info_, "IIOP_Connection_Handler::open, The local addr is") != nullptr)
     {
       this->parse_local_addr_i();
     }
-  else if (ACE_OS::strstr (this->info_, "Connection not complete.") != nullptr)
+  else if (std::strstr (this->info_, "Connection not complete.") != nullptr)
     {
       this->parse_connection_not_complete_i();
     }
-  else if (ACE_OS::strstr (this->info_, "opened as TAO_SERVER_ROLE") != nullptr)
+  else if (std::strstr (this->info_, "opened as TAO_SERVER_ROLE") != nullptr)
     {
       this->parse_open_as_server_i();
     }
-  else if (ACE_OS::strstr (this->info_, "Transport_Connector::connect, got an existing connected") != nullptr)
+  else if (std::strstr (this->info_, "Transport_Connector::connect, got an existing connected") != nullptr)
     {
       this->parse_got_existing_i();
     }
-  else if (ACE_OS::strstr (this->info_, "Transport_Connector::wait_for_connection_completion") != nullptr)
+  else if (std::strstr (this->info_, "Transport_Connector::wait_for_connection_completion") != nullptr)
     {
       this->parse_wait_for_connection_i();
     }
-  else if (ACE_OS::strstr (this->info_, "Transport::post_open, tport") != nullptr)
+  else if (std::strstr (this->info_, "Transport::post_open, tport") != nullptr)
     {
       this->parse_post_open_i();
     }
-  else if (ACE_OS::strstr (this->info_, "SSLIOP connection from client") != nullptr)
+  else if (std::strstr (this->info_, "SSLIOP connection from client") != nullptr)
     {
       this->parse_handler_open_i(true);
     }
-  else if (ACE_OS::strstr (this->info_, "SSLIOP connection accepted from server") != nullptr)
+  else if (std::strstr (this->info_, "SSLIOP connection accepted from server") != nullptr)
     {
       this->parse_local_addr_i();
     }
-  else if (ACE_OS::strstr (this->info_, "POA_Helper") != nullptr)
+  else if (std::strstr (this->info_, "POA_Helper") != nullptr)
     {
       this->parse_notify_poa_helper_i();
     }
-  else if (ACE_OS::strstr (this->info_, "object:") != nullptr)
+  else if (std::strstr (this->info_, "object:") != nullptr)
     {
       this->parse_notify_object_i ();
     }

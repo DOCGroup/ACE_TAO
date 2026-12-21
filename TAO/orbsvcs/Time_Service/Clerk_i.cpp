@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "Clerk_i.h"
 #include "tao/debug.h"
 #include "ace/Read_Buffer.h"

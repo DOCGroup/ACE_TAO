@@ -23,7 +23,7 @@ public:
     size_t const len = std::strlen (name) + 1;
     this->name_ =
       reinterpret_cast<char *> (g_allocator->malloc (len));
-    ACE_OS::strcpy (this->name_, name);
+    std::strcpy (this->name_, name);
   }
 
   ~Record () { g_allocator->free (name_); }

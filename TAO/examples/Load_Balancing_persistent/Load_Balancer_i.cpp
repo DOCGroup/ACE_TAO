@@ -283,8 +283,8 @@ Object_Group_Factory_i::make_group (bool random, char const *id)
   char * id_ptr =  ptr;
   char * ior_ptr = ptr + id_len;
 
-  ACE_OS::strcpy (id_ptr, id);
-  ACE_OS::strcpy (ior_ptr, ior.in ());
+  std::strcpy (id_ptr, id);
+  std::strcpy (ior_ptr, ior.in ());
 
   // Store the results here
   CORBA::Long result = 0;

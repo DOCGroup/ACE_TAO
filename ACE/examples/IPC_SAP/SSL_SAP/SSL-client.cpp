@@ -32,7 +32,7 @@ Options::Options ()
     , barrier_ (nullptr)
 #endif /* ACE_MT_SAFE */
 {
-  ACE_OS::strcpy (quit_string_, "q");
+  std::strcpy (quit_string_, "q");
 }
 
 Options::~Options ()

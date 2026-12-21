@@ -395,7 +395,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
      }
 
    // check if the canonical name is the FQDN
-   if (!ACE_OS::strchr(hp->h_name, '.'))
+   if (!std::strchr(hp->h_name, '.'))
      {
        // list of address
        char** p;
@@ -408,7 +408,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
          {
            for (q = hp->h_aliases; *q != 0; ++q)
              {
-               if (ACE_OS::strchr(*q, '.'))
+               if (std::strchr(*q, '.'))
                  {
                    // we got an FQDN from an alias. use this
                    if (std::strlen (*q) >= len)
@@ -445,7 +445,7 @@ ACE::get_fqdn (ACE_INET_Addr const & addr,
      }
    else
      {
-       ACE_OS::strcpy (hostname, hp->h_name);
+       std::strcpy (hostname, hp->h_name);
      }
 
    return 0;
@@ -722,7 +722,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   ACE_NEW_RETURN (ifs,
                   struct IFREQ[num_ifs],
                   -1);
-  ACE_OS::memset (ifs, 0, num_ifs * sizeof (struct IFREQ));
+  std::memset (ifs, 0, num_ifs * sizeof (struct IFREQ));
 
   std::unique_ptr<struct IFREQ[]> p_ifs (ifs);
 
@@ -734,7 +734,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
     }
 
   struct IFCONF ifcfg;
-  ACE_OS::memset (&ifcfg, 0, sizeof (struct IFCONF));
+  std::memset (&ifcfg, 0, sizeof (struct IFCONF));
 
 # ifdef SETFAMILY
   ifcfg.IFC_FAMILY = AF_UNSPEC;  // request all families be returned
@@ -834,7 +834,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   struct addrinfo hints, *res0;
   int error;
 
-  ACE_OS::memset (&hints, 0, sizeof (hints));
+  std::memset (&hints, 0, sizeof (hints));
   hints.ai_flags = AI_NUMERICHOST;
   hints.ai_family = AF_INET6;
 
@@ -938,8 +938,8 @@ return 0;
       return -1;
     }
 
-  ACE_OS::memset (p_ifs, 0, ifreq_size);
-  ACE_OS::memset (&ifcfg, 0, sizeof (struct ifconf));
+  std::memset (p_ifs, 0, ifreq_size);
+  std::memset (&ifcfg, 0, sizeof (struct ifconf));
 
   ifcfg.ifc_req = p_ifs;
   ifcfg.ifc_len = ifreq_size;

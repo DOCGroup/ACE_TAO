@@ -40,6 +40,11 @@ PMC_All::encode (char *packet, int &packet_length)
 int
 PMC_All::decode (char *packet, int &packet_length)
 {
+  if (packet == nullptr || packet_length <= 0)
+    {
+      return -1;
+    }
+
   if (Options::get_opt (Options::DEBUGGING) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -50,31 +55,38 @@ PMC_All::decode (char *packet, int &packet_length)
       ACE_DEBUG ((LM_DEBUG,
                   "\n"));
     }
-  char *cp = packet;
-  int remote_users = 0;
-
-  sscanf (cp,
-          "Users   %d",
-          &remote_users);
-
+  char const *const end = packet + packet_length;
+  char const *cp = next_field (packet, end);
+  if (cp == nullptr)
+    {
+      return -1;
+    }
+  int remote_users {};
+  if (sscanf (packet, "Users   %d", &remote_users) != 1)
+    {
+      return -1;
+    }
   this->increment_total_users (remote_users);
 
-  for (cp = const_cast<char *> (ACE::strend (cp));
-       *cp != '\n';
-       ++cp)
+  while (cp < end && *cp != '\n')
     {
-      // Skip over the LOGIN_NAME.
-
-      char *login_name = cp;
-      char *real_name = cp = const_cast<char *> (ACE::strend (cp));
-
-      for (cp = const_cast<char *> (ACE::strend (cp));
-           *(cp = this->handle_protocol_entries (cp, login_name, real_name)) != '\t';
-           )
-        continue;
+      char const *const login_name = cp;
+      cp = next_field (cp, end);
+      char const *const real_name = cp;
+      cp = next_field (cp, end);
+      do
+        {
+          cp = this->handle_protocol_entries (cp, end, login_name, real_name);
+          if (cp == nullptr || cp >= end)
+            {
+              return -1;
+            }
+        }
+      while (*cp != '\t');
+      ++cp;
     }
 
-  return 1;
+  return cp < end && *cp == '\n' ? 1 : -1;
 }
 
 Protocol_Record *
