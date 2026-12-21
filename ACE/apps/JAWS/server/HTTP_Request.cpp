@@ -167,7 +167,7 @@ HTTP_Request::parse_request_line (char *const request_line)
               (this->uri () ? this->uri () : "="),
               (this->version () ? this->version () : "HTTP/0.9")));
 
-  ACE_OS::memmove (buf, ptr, std::strlen (ptr)+1);
+  std::memmove (buf, ptr, std::strlen (ptr)+1);
 }
 
 int
@@ -516,13 +516,12 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
             {
               // cgi path next points to an ``absolute'' path
             extra_path_info = uri_string;
-            in_cgi_path =
-              (ACE_OS::strncmp (extra_path_info, cgi_path_next, len) == 0);
+            in_cgi_path = (std::strncmp (extra_path_info, cgi_path_next, len) == 0);
           }
         else
           {
             // cgi path next points to a ``relative'' path
-            extra_path_info = ACE_OS::strstr (uri_string, cgi_path_next);
+            extra_path_info = std::strstr (uri_string, cgi_path_next);
             in_cgi_path = (extra_path_info != nullptr);
           }
 
@@ -562,7 +561,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
 int
 HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
 {
-  extra_path_info = ACE_OS::strstr (uri_string, ".cgi");
+  extra_path_info = std::strstr (uri_string, ".cgi");
 
   ACE_DEBUG ((LM_DEBUG, " (%t) HTTP_Request::cgi_in_extension (%s)\n",
               uri_string));
@@ -581,7 +580,7 @@ HTTP_Request::cgi_in_extension (char *uri_string, char *&extra_path_info)
         case '?':
           break;
         default:
-          extra_path_info = ACE_OS::strstr (extra_path_info, ".cgi");
+          extra_path_info = std::strstr (extra_path_info, ".cgi");
           continue;
         }
       this->cgi_ = 1;
@@ -598,7 +597,7 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
 
   if (extra_path_info)
     {
-      cgi_question = ACE_OS::strchr (extra_path_info, '?');
+      cgi_question = std::strchr (extra_path_info, '?');
     }
 
   if (extra_path_info == cgi_question)
@@ -633,7 +632,7 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
 
           count++;
 
-          if (ACE_OS::strchr (cgi_question, '='))
+          if (std::strchr (cgi_question, '='))
             {
               ACE_NEW (this->cgi_env_, char *[count+1]);
 

@@ -114,9 +114,7 @@ ACE_INET_Addr::operator == (ACE_INET_Addr const &sap) const
       return false;
     }
 
-  return (ACE_OS::memcmp (std::addressof (this->inet_addr_),
-                          &sap.inet_addr_,
-                          this->get_size ()) == 0);
+  return (std::memcmp (std::addressof (this->inet_addr_), &sap.inet_addr_, this->get_size ()) == 0);
 }
 
 bool
@@ -233,13 +231,13 @@ ACE_INET_Addr::string_to_addr (char const s[], int address_family)
                         -1);
   ip_addr = ip_buf;
   // We use strrchr because of IPv6 addresses.
-  char *port_p = ACE_OS::strrchr (ip_addr, ':');
+  char *port_p = std::strrchr (ip_addr, ':');
 #if defined (ACE_HAS_IPV6)
   // Check for extended IPv6 format : '[' <ipv6 address> ']' ':' <port>
   if (ip_addr[0] == '[')
     {
       // find closing bracket
-      char *cp_pos = ACE_OS::strchr (ip_addr, ']');
+      char *cp_pos = std::strchr (ip_addr, ']');
       // check for port separator after closing bracket
       // if not found leave it, error will come later
       if (cp_pos)
@@ -569,7 +567,7 @@ ACE_INET_Addr::ACE_INET_Addr (u_short port_number,
   : ACE_Addr (determine_type (), sizeof (inet_addr_))
 {
   ACE_TRACE ("ACE_INET_Addr::ACE_INET_Addr");
-  ACE_OS::memset (std::addressof (this->inet_addr_), 0, sizeof (this->inet_addr_));
+  std::memset (std::addressof (this->inet_addr_), 0, sizeof (this->inet_addr_));
   if (this->set (port_number,
                  host_name,
                  1,
@@ -589,7 +587,7 @@ ACE_INET_Addr::ACE_INET_Addr (u_short port_number,
   : ACE_Addr (determine_type (), sizeof (inet_addr_))
 {
   ACE_TRACE ("ACE_INET_Addr::ACE_INET_Addr");
-  ACE_OS::memset (std::addressof (this->inet_addr_), 0, sizeof (this->inet_addr_));
+  std::memset (std::addressof (this->inet_addr_), 0, sizeof (this->inet_addr_));
   if (this->set (port_number,
                  host_name,
                  1,
@@ -856,7 +854,7 @@ ACE_INET_Addr::get_host_name () const
   static char name[MAXHOSTNAMELEN + 1];
   if (this->get_host_name (name, MAXHOSTNAMELEN + 1) == -1)
     {
-      ACE_OS::strcpy (name, "<unknown>");
+      std::strcpy (name, "<unknown>");
     }
   return name;
 }
@@ -904,9 +902,9 @@ ACE_INET_Addr::get_host_name_i (char hostname[], size_t len) const
 
 #if defined (ACE_HAS_IPV6)
   if ((this->get_type () == PF_INET6 &&
-       0 == ACE_OS::memcmp (std::addressof (this->inet_addr_.in6_.sin6_addr),
-                            &in6addr_any,
-                            sizeof (this->inet_addr_.in6_.sin6_addr)))
+       0 == std::memcmp (std::addressof (this->inet_addr_.in6_.sin6_addr),
+                         &in6addr_any,
+                         sizeof (this->inet_addr_.in6_.sin6_addr)))
       ||
       (this->get_type () == PF_INET &&
        this->inet_addr_.in4_.sin_addr.s_addr == INADDR_ANY))
@@ -994,7 +992,7 @@ int ACE_INET_Addr::set_address (char const *ip_addr,
               // Build up a 128 bit address.  An IPv4-mapped IPv6 address
               // is defined as 0:0:0:0:0:ffff:IPv4_address.  This is defined
               // in RFC 1884 */
-              ACE_OS::memset (std::addressof (this->inet_addr_.in6_.sin6_addr), 0, 16);
+              std::memset (std::addressof (this->inet_addr_.in6_.sin6_addr), 0, 16);
               this->inet_addr_.in6_.sin6_addr.s6_addr[10] =
                 this->inet_addr_.in6_.sin6_addr.s6_addr[11] = 0xff;
               std::memcpy (std::addressof (this->inet_addr_.in6_.sin6_addr.s6_addr[12]), &ip4, 4);
@@ -1104,7 +1102,7 @@ ACE_INET_Addr::get_host_addr (char *dst, int size) const
                             this->inet_addr_.in6_.sin6_scope_id);
           if ((std::strlen (ch) + std::strlen (scope_buf)) < static_cast<size_t> (size))
             {
-              ACE_OS::strcat (dst, scope_buf);
+              std::strcat (dst, scope_buf);
             }
         }
 #endif
