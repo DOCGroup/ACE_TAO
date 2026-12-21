@@ -101,7 +101,10 @@ int run_main (int, ACE_TCHAR *[])
     // The reference is expected to decrement to 0, so that the object is
     // expected to be released.
     ACE_Intrusive_Auto_Ptr<One> ip3;
+    ACE_TEST_ASSERT (static_cast<bool> (ip2));
+    ACE_TEST_ASSERT (!ip3);
     ip2 = ip3;
+    ACE_TEST_ASSERT (!ip2);
     ACE_TEST_ASSERT (One::was_released ());
   }
 
