@@ -45,7 +45,7 @@ void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
             reinterpret_cast<char const *> (events[i].data.payload.get_buffer());
         }
 #endif  /* !TAO_LACKS_EVENT_CHANNEL_ANY */
-      std::printf("%s\n", out.str().c_str()); // printf is synchronized
+      std::printf ("%s\n", out.str ().c_str ()); // printf is synchronized
     }
   if (--event_limit_ <= 0)
     {

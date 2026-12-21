@@ -185,7 +185,7 @@ TAO::Storable_FlatFileStream::open()
     {
       flags = O_WRONLY, fdmode = "w";
     }
-  if( std::strchr(mode_.c_str(), 'c') )
+  if (std::strchr (mode_.c_str (), 'c'))
     {
       flags |= O_CREAT;
     }
@@ -214,7 +214,7 @@ TAO::Storable_FlatFileStream::open()
        attempts > 0 && this->fl_ == nullptr;
        attempts--)
     {
-      this->fl_ = ACE_OS::fdopen(filelock_.handle_, ACE_TEXT_CHAR_TO_TCHAR (fdmode));
+      this->fl_ = ACE_OS::fdopen (filelock_.handle_, ACE_TEXT_CHAR_TO_TCHAR (fdmode));
 
       if (this->fl_ == nullptr)
         {
@@ -422,7 +422,7 @@ TAO::Storable_FlatFileStream::sync ()
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (const ACE_CString& str)
 {
-  int const n = ACE_OS::fprintf(this->fl_, ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
+  int const n = ACE_OS::fprintf (this->fl_, ACE_SIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
   if (n < 0)
     {
       this->throw_on_write_error (badbit);
@@ -777,7 +777,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
         {
           continue;
         }
-      if (len >= match &&std::strstr (dir, ent->mnt_dir) == dir)
+      if (len >= match && std::strstr (dir, ent->mnt_dir) == dir)
         {
           match = len;
           ret = (ACE_OS::strcasecmp (ent->mnt_type, "nfs") == 0);

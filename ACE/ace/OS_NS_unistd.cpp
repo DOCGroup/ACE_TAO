@@ -120,7 +120,7 @@ ACE_OS::argv_to_string (int argc,
               ACE_OS::memcpy (argv_p, argv, argc * sizeof (ACE_TCHAR *));
             }
           int quotes = 0;
-          ACE_TCHAR * const temp = argv_p[i];
+          ACE_TCHAR *const temp = argv_p[i];
           if (ACE_OS::strchr (temp, ACE_TEXT ('"')) != nullptr)
             {
               for (int j = 0; temp[j] != 0; ++j)

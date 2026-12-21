@@ -97,7 +97,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (CORBA::Exception const & ex)
+  catch (CORBA::Exception const &ex)
   {
     std::cerr << "Supplier::main() Caught CORBA::Exception" << std::endl << ex << std::endl;
   }

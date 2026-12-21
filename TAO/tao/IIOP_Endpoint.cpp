@@ -558,7 +558,7 @@ TAO_IIOP_Endpoint::preferred_interfaces (char const *csv,
   find_preferred_interfaces (this->host_.in (), csv, preferred);
   CORBA::ULong count = static_cast<CORBA::ULong> (preferred.size());
   size_t i {};
-  while (i < count && std::strstr (preferred[i].c_str(), "if=") != nullptr)
+  while (i < count && std::strstr (preferred[i].c_str (), "if=") != nullptr)
     {
       // For now we disregard these with IIOP
       ++i;
@@ -566,8 +566,8 @@ TAO_IIOP_Endpoint::preferred_interfaces (char const *csv,
   if (i < count)
   {
     this->is_encodable_ = true;
-    this->preferred_path_.host = CORBA::string_dup(preferred[i].c_str());
-    TAO_IIOP_Endpoint* ep = this;
+    this->preferred_path_.host = CORBA::string_dup (preferred[i].c_str ());
+    TAO_IIOP_Endpoint *ep = this;
     for (++i; i < count; ++i)
     {
       if (ACE_OS::strstr (preferred[i].c_str(), "if=") == nullptr)

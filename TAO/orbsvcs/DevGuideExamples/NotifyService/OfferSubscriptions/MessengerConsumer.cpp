@@ -85,7 +85,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    supplier_proxy->connect_structured_push_consumer(consumer.in());
+    supplier_proxy->connect_structured_push_consumer (consumer.in ());
     CosNotification::EventTypeSeq added (1);
     CosNotification::EventTypeSeq removed (1);
     added.length (1);
@@ -97,9 +97,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     removed[0].domain_name = CORBA::string_dup ("*");
     removed[0].type_name = CORBA::string_dup ("*");
 
-    supplier_proxy->subscription_change(added, removed);
+    supplier_proxy->subscription_change (added, removed);
 
-    orb->run();
+    orb->run ();
    }
    catch (CORBA::Exception const &ex)
     {

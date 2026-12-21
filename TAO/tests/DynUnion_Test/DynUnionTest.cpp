@@ -71,18 +71,18 @@ int runDynamic(CORBA::ORB_ptr orb)
         CORBA::Any label;
         CORBA::UnionMemberSeq useq;
 
-        useq.length(2);
+        useq.length (2);
 
         label <<= DynAnyTest::ALARM_EVENT;
-        useq[0].name = CORBA::string_dup("ev_data");
+        useq[0].name = CORBA::string_dup ("ev_data");
         useq[0].label = label;
-        useq[0].type = CORBA::TypeCode::_duplicate(CORBA::_tc_any);
+        useq[0].type = CORBA::TypeCode::_duplicate (CORBA::_tc_any);
         useq[0].type_def = CORBA::IDLType::_nil ();
 
         label <<= DynAnyTest::LOG_EVENT;
-        useq[1].name = CORBA::string_dup("ev_desc");
+        useq[1].name = CORBA::string_dup ("ev_desc");
         useq[1].label = label;
-        useq[1].type = CORBA::TypeCode::_duplicate(CORBA::_tc_string);
+        useq[1].type = CORBA::TypeCode::_duplicate (CORBA::_tc_string);
         useq[1].type_def = CORBA::IDLType::_nil ();
 
         CORBA::TypeCode_var eventDataTc;
@@ -97,7 +97,7 @@ int runDynamic(CORBA::ORB_ptr orb)
         CORBA::Object_var obj = orb->resolve_initial_references("DynAnyFactory");
 
         DynamicAny::DynAnyFactory_var dfact =
-                    DynamicAny::DynAnyFactory::_narrow(obj.in ());
+                    DynamicAny::DynAnyFactory::_narrow (obj.in ());
 
         if (CORBA::is_nil (dfact.in ()))
           {

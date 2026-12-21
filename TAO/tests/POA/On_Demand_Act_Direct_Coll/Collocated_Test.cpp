@@ -7,8 +7,8 @@
 
 struct Options
 {
-  ACE_TCHAR const *output {ACE_TEXT ("test.ior")};
-  ACE_TCHAR const *input {ACE_TEXT ("file://test.ior")};
+  ACE_TCHAR const *output {ACE_TEXT("test.ior")};
+  ACE_TCHAR const *input {ACE_TEXT("file://test.ior")};
   CORBA::Boolean exception_occurred {};
   ACE_CString server_orb {};
   ACE_CString client_orb {};
@@ -62,7 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const sorb =
         CORBA::ORB_init (satc.get_argc (),
                          satc.get_TCHAR_argv (),
-                         options.server_orb.c_str());
+                         options.server_orb.c_str ());
 
       ACE_Manual_Event me;
       Server_Task server_task (options.output,
@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const corb =
         CORBA::ORB_init (catc.get_argc (),
                          catc.get_TCHAR_argv (),
-                         options.client_orb.c_str());
+                         options.client_orb.c_str ());
 
       Client_Task client_task (options.input,
                                corb.in (),

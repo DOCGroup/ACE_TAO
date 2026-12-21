@@ -16,7 +16,7 @@ RLE_CompressorFactory::get_compressor(Compression::CompressionLevel)
 {
     if (::CORBA::is_nil(this->compressor_.in())) {
          ::Compression::Compressor_ptr compressor {};
-         ACE_NEW_RETURN( compressor, ::TAO::RLECompressor(this), nullptr );
+         ACE_NEW_RETURN (compressor, ::TAO::RLECompressor (this), nullptr);
          this->compressor_ = compressor;
     }
     return ::Compression::Compressor::_duplicate (this->compressor_.in ());

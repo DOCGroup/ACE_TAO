@@ -56,12 +56,12 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     }
   start += token.length();
   // "http://" is stripped by squid, leaving only "/"
-  start += (std::strncmp (start,"http://",7) == 0) ? 7 : 1;
+  start += (std::strncmp (start, "http://", 7) == 0) ? 7 : 1;
 
   // set up the actual session and stream
   ACE::HTBP::Session_Id_t session_id;
-  char * slash = std::strchr(start,'/');
-  char * nl = std::strchr (start,'\n');
+  char *slash = std::strchr (start, '/');
+  char *nl = std::strchr (start, '\n');
   if (slash == nullptr)
     {
       ch->leftovers().length(0);
@@ -75,7 +75,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   session_id.local_.string_to_addr (start);
   start = slash+1;
 
-  slash =  std::strchr(start,'/');
+  slash = std::strchr (start, '/');
   if (slash == nullptr)
     {
       ch->leftovers().length(0);
@@ -89,7 +89,7 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   session_id.peer_.string_to_addr (start);
   start = slash + 1;
 
-  slash =  std::strchr(start,' ');
+  slash = std::strchr (start, ' ');
   if (slash == nullptr)
     {
       ch->leftovers().length (0);
@@ -106,10 +106,10 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
   if (is_inbound)
     {
       token = "Content-Length: ";
-      char *tpos = std::strstr(start,token.c_str());
+      char *tpos = std::strstr (start, token.c_str ());
       if (tpos != nullptr)
         {
-          nl = std::strchr(tpos,'\n');
+          nl = std::strchr (tpos, '\n');
           tpos += token.length();
           *nl = 0;
           ch->data_len (std::strtol (tpos, nullptr, 10));

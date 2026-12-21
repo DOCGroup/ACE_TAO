@@ -118,7 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 Worker::Worker (CORBA::ORB_ptr orb, Client_Options const &options)
-  :  orb_ (CORBA::ORB::_duplicate (orb)),
+  : orb_ (CORBA::ORB::_duplicate (orb)),
     options_ (options)
 {
 }

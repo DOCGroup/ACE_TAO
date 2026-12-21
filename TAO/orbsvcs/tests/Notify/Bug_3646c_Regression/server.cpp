@@ -19,8 +19,7 @@ ACE_TCHAR scpc_loadOrb[max_length] = ACE_DYNAMIC_VERSIONED_SERVICE_DIRECTIVE(
   "bug3646c",
   TAO_VERSION,
   "_make_DllORB",
-  LOAD_ORB_DIRECTIVE
-);
+  LOAD_ORB_DIRECTIVE);
 
 ACE_TCHAR const * const scpc_unloadOrb = ACE_REMOVE_SERVICE_DIRECTIVE("testDllOrb");
 
@@ -109,7 +108,7 @@ void loadunloadcycle()
     ACE_Dynamic_Service<DllORB>::instance("testDllOrb");
 
   CORBA::ORB_var v_orb = p_orb->orb();
-  ACE_DEBUG((LM_DEBUG,
+  ACE_DEBUG ((LM_DEBUG,
              ACE_TEXT ("(%P|%t) loadunloadcycle - v_orb OK\n")));
 
   CORBA::Object_var v_poa =
@@ -130,7 +129,7 @@ void loadunloadcycle()
              result));
 
   TAO_Notify_Service_Driver * p_notifyService =
-    ACE_Dynamic_Service<TAO_Notify_Service_Driver>::instance("testNotifyService");
+    ACE_Dynamic_Service<TAO_Notify_Service_Driver>::instance ("testNotifyService");
 
   if (p_notifyService == 0)
     {

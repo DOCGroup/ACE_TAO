@@ -15,8 +15,8 @@
 struct Client_Options
 {
   ACE_TCHAR *ior {};
-  int servers {2};
-  int iterations {3};
+  int servers { 2 };
+  int iterations { 3 };
 };
 
 static int

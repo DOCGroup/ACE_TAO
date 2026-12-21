@@ -102,9 +102,9 @@ ACE_RLECompressor::decompress (void const *in_ptr, ACE_UINT64 in_len, void *out_
                 return ACE_UINT64(-1); // Output Exhausted
             }
         } else if (in_len >= cpy_len) {
-            std::memcpy(out_p, in_p, cpy_len);
-            in_p    += cpy_len;
-            in_len  -= cpy_len;
+            std::memcpy (out_p, in_p, cpy_len);
+            in_p += cpy_len;
+            in_len -= cpy_len;
         } else {
             return ACE_UINT64(-1); // Output Exhausted
         }

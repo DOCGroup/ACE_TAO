@@ -25,8 +25,7 @@ ACE_TCHAR const * const scpc_loadNotifyService = ACE_DYNAMIC_VERSIONED_SERVICE_D
   "TAO_CosNotification_Serv",
   TAO_VERSION,
   "_make_TAO_CosNotify_Service",
-  "-UseSeparateDispatchingORB 1"
-);
+  "-UseSeparateDispatchingORB 1");
 
 ACE_TCHAR const * const scpc_unloadNotifyService = ACE_REMOVE_SERVICE_DIRECTIVE("testNotifyService");
 
@@ -48,8 +47,8 @@ loadNotify(ACE_Service_Config & service_config)
 {
   try
   {
-    DllOrb * const p_orb = ACE_Dynamic_Service<DllOrb>::instance ("testDllOrb");
-    CORBA::ORB_var const v_orb = p_orb->orb();
+    DllOrb* const p_orb = ACE_Dynamic_Service<DllOrb>::instance ("testDllOrb");
+    CORBA::ORB_var const v_orb = p_orb->orb ();
 
     CORBA::Object_var const v_poa = v_orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var v_rootPOA = PortableServer::POA::_narrow(v_poa.in ());
@@ -64,7 +63,7 @@ loadNotify(ACE_Service_Config & service_config)
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("Loading NotifyService done.\n")));
 
     TAO_CosNotify_Service * p_notifyService =
-      ACE_Dynamic_Service<TAO_CosNotify_Service>::instance("testNotifyService");
+      ACE_Dynamic_Service<TAO_CosNotify_Service>::instance ("testNotifyService");
 
     p_notifyService->init_service(v_orb.in());
 
@@ -98,7 +97,7 @@ loadNotify(ACE_Service_Config & service_config)
     rc_ex._tao_print_exception ("Unexpected CORBA Exception: ");
     return -1;
   }
-  catch(...)
+  catch (...)
   {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Unexpected C++ Exception\n")));
     return -1;

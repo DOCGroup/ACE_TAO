@@ -14,7 +14,7 @@ void rotate_string(char *s)
    size_t l;
 
    l = std::strlen(s);
-   if (l>1)
+   if (l > 1)
    {
       c = s[l-1];
       ACE_OS::memmove(&s[1], &s[0], l-1);

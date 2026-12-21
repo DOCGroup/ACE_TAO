@@ -871,9 +871,9 @@ ActivatorReceiver::start_server_excep (Messaging::ExceptionHolder *holder)
                           ACE_TEXT ("(%P|%t) ActivatorReceiver(%@)::start_server_excep, reason <%C>\n"),
                           this, ca.reason.in ()));
         }
-      if (std::strstr (ca.reason.in(),"pid:") == ca.reason.in())
+      if (std::strstr (ca.reason.in (), "pid:") == ca.reason.in ())
         {
-          int const pid = std::atoi (ca.reason.in()+4);
+          int const pid = std::atoi (ca.reason.in () + 4);
           this->aam_->activator_replied_start_running (true, pid);
         }
       else

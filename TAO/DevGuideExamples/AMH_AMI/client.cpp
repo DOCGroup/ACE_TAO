@@ -59,14 +59,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     CORBA::String_var question =
       CORBA::string_dup ("How much wood would a woodchuck chuck, if a woodchuck could chuck wood?");
 
-    std::cout << "Question is: " << question.in() << std::endl;
+    std::cout << "Question is: " << question.in () << std::endl;
 
 
     //  trigger the exception via AMI call
     CORBA::String_var answer =
       mid->get_the_answer (question.in());
 
-    std::cout << "Answer is: " << answer.in() << std::endl;
+    std::cout << "Answer is: " << answer.in () << std::endl;
 
     return 0;
   }

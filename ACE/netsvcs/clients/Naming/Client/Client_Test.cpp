@@ -91,7 +91,7 @@ Client_Test::handle_input (ACE_HANDLE)
         break;
       result = this->set_host (buf1, port);
       break;
-    case 'b' :
+    case 'b':
       // get the input from stdin
       ACE_OS::fgets (input, sizeof input, stdin);
 

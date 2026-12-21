@@ -494,7 +494,7 @@ TAO_Offer_Exporter::create_offers ()
                        "%s is a File System. It stores stuff.",
                        name);
 
-      TAO_Dynamic_Property* const space_left = new TAO_Simple_Dynamic_Property<CORBA::ULong> (i * 4434343);
+      TAO_Dynamic_Property *const space_left = new TAO_Simple_Dynamic_Property<CORBA::ULong> (i * 4434343);
 
       this->clean_up_.enqueue_head (space_left);
 

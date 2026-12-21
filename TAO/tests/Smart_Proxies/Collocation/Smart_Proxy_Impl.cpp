@@ -9,8 +9,7 @@ Smart_Diamond_Top_Factory::Smart_Diamond_Top_Factory ()
 }
 
 Diamond::Top_ptr
-Smart_Diamond_Top_Factory::create_proxy (Diamond::Top_ptr proxy
-                                                    )
+Smart_Diamond_Top_Factory::create_proxy (Diamond::Top_ptr proxy)
  {
    ACE_DEBUG ((LM_DEBUG, "create_smart_proxy\n"));
    if (CORBA::is_nil (proxy) == 0)
