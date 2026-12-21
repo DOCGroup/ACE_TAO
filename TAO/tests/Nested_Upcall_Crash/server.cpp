@@ -8,12 +8,15 @@
 #include "ace/OS_NS_time.h"
 #include <memory>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
-unsigned int seed {};
-int payload_size = 4;
+struct Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+  unsigned int seed {};
+  int payload_size {4};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[]);
+parse_args (int argc, ACE_TCHAR *argv[], Options &options);
 
 class Sleeper : public ACE_Event_Handler
 {
@@ -33,6 +36,7 @@ private:
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -66,18 +70,18 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
       policies[0]->destroy ();
 
-      seed = (unsigned int) ACE_OS::gethrtime ();
+      options.seed = (unsigned int) ACE_OS::gethrtime ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      ACE_DEBUG ((LM_DEBUG, "SEED = %u\n", seed));
+      ACE_DEBUG ((LM_DEBUG, "SEED = %u\n", options.seed));
 
       Server_Peer *impl;
       ACE_NEW_RETURN (impl,
-                      Server_Peer (seed, orb.in (), payload_size),
+                      Server_Peer (options.seed, orb.in (), options.payload_size),
                       1);
       PortableServer::ServantBase_var owner_transfer(impl);
 
@@ -93,11 +97,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->object_to_string (peer.in ());
 
       // If the ior_output_file exists, output the ior to it
-      FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
       if (output_file == 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "Cannot open output file for writing IOR: %s",
-                           ior_output_file),
+                           options.ior_output_file),
                               1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
@@ -126,7 +130,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 }
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:s:b:"));
   int c;
@@ -135,15 +139,15 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file = get_opts.opt_arg ();
+        options.ior_output_file = get_opts.opt_arg ();
         break;
 
       case 's':
-        seed = ACE_OS::atoi(get_opts.opt_arg ());
+        options.seed = ACE_OS::atoi(get_opts.opt_arg ());
         break;
 
       case 'b':
-        payload_size = ACE_OS::atoi(get_opts.opt_arg ());
+        options.payload_size = ACE_OS::atoi(get_opts.opt_arg ());
         break;
 
       case '?':

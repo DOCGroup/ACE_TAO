@@ -4,11 +4,14 @@
 
 #include "tao/IORTable/IORTable.h"
 
-ACE_TCHAR const *object_key {};
-ACE_TCHAR const *ior_file = ACE_TEXT ("server.ior");
+struct Options
+{
+  ACE_TCHAR const *object_key {};
+  ACE_TCHAR const *ior_file {ACE_TEXT ("server.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:k"));
   int c;
@@ -17,10 +20,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_file = get_opts.opt_arg ();
+        options.ior_file = get_opts.opt_arg ();
         break;
       case 'k':
-        object_key = get_opts.opt_arg ();
+        options.object_key = get_opts.opt_arg ();
         break;
       case '?':
       default:
@@ -39,6 +42,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   try
     {
       CORBA::ORB_var orb =
@@ -57,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
@@ -82,19 +86,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       adapter->bind ("Name-with-hyphens", ior.in ());
 
-      FILE *output_file= ACE_OS::fopen (ior_file, "w");
+      FILE *output_file= ACE_OS::fopen (options.ior_file, "w");
       if (output_file == nullptr)
          ACE_ERROR_RETURN ((LM_ERROR,
                                "SERVER (%P): Cannot open output file "
                                "for writing IOR: %s",
-                               ior_file),
+                               options.ior_file),
                               1);
       ACE_OS::fprintf (output_file, "%s", ior.in ());
       ACE_OS::fclose (output_file);
 
       ACE_DEBUG ((LM_DEBUG,
                       "SERVER (%P): Activated as file://%s\n",
-                      ior_file));
+                      options.ior_file));
 
       poa_manager->activate ();
 
