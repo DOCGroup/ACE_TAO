@@ -2,7 +2,7 @@
 #include "tao/IORManipulation/IORManip_IIOP_Filter.h"
 #include "tao/Stub.h"
 
-class Filter_Localhost: public TAO_IORManip_IIOP_Filter
+class Filter_Localhost : public TAO_IORManip_IIOP_Filter
 {
 public:
   CORBA::Boolean profile_info_matches (TAO_IORManip_IIOP_Filter::Profile_Info const &pinfo) override;

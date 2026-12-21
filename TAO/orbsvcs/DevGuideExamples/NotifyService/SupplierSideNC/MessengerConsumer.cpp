@@ -77,7 +77,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     added.length (1);
     removed.length (0);
 
-    added[0].domain_name =  CORBA::string_dup ("*");
+    added[0].domain_name = CORBA::string_dup ("*");
     added[0].type_name = CORBA::string_dup ("*");
 
     consumer_admin->subscription_change (added, removed);
@@ -105,7 +105,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CosNotifyChannelAdmin::ProxyID consumeradmin_proxy_id;
 
     CosNotifyChannelAdmin::ProxySupplier_var proxy_supplier =
-      consumer_admin->obtain_notification_push_supplier(
+      consumer_admin->obtain_notification_push_supplier (
       CosNotifyChannelAdmin::STRUCTURED_EVENT,
       consumeradmin_proxy_id);
 
@@ -120,13 +120,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    supplier_proxy->connect_structured_push_consumer(consumer.in());
+    supplier_proxy->connect_structured_push_consumer (consumer.in ());
 
     PortableServer::POAManager_var poa_manager = poa->the_POAManager();
 
-    poa_manager->activate();
+    poa_manager->activate ();
 
-    orb->run();
+    orb->run ();
     orb->destroy ();
    }
    catch(const CORBA::Exception& ex) {

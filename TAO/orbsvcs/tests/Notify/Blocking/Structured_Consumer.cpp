@@ -104,7 +104,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     status = client.init (argc, argv);
     if (status != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "Error: Client init failed.\n"),1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: Client init failed.\n"), 1);
     }
 
     CosNotifyChannelAdmin::EventChannel_var ec =
@@ -118,7 +118,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     if (CORBA::is_nil (sig.in ()))
     {
-      ACE_ERROR_RETURN ((LM_ERROR, "Error: Narrow failed.\n"),1);
+      ACE_ERROR_RETURN ((LM_ERROR, "Error: Narrow failed.\n"), 1);
     }
 
     CosNotifyChannelAdmin::ConsumerAdmin_var admin =

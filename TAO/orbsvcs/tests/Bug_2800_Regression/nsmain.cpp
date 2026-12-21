@@ -68,13 +68,13 @@ int TestTask::svc ()
 {
   try {
     // Start the Naming Service tasks
-    namingServiceA_.activate();
+    namingServiceA_.activate ();
     // Wait for the Naming Service initialized.
-    namingServiceA_.waitInit();
+    namingServiceA_.waitInit ();
 
-    namingServiceB_.activate();
+    namingServiceB_.activate ();
     // Wait for the Naming Service initialized.
-    namingServiceB_.waitInit();
+    namingServiceB_.waitInit ();
 
     FILE *output_file= ACE_OS::fopen (ior_output_file, "w");
     if (output_file == 0)
@@ -85,12 +85,12 @@ int TestTask::svc ()
     ACE_OS::fclose (output_file);
 
     // Get reference to Root POA
-    CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
+    CORBA::Object_var obj = orb_->resolve_initial_references ("RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
 
     // Activate POA Manager
     PortableServer::POAManager_var mgr = poa->the_POAManager();
-    mgr->activate();
+    mgr->activate ();
 
     // Find the Naming Service
     obj = orb_->string_to_object (namingServiceB_.ior ());
@@ -104,40 +104,40 @@ int TestTask::svc ()
     // Bind the example Naming Context, if necessary
     CosNaming::NamingContext_var example_nc;
     CosNaming::Name name;
-    name.length(1);
-    name[0].id = CORBA::string_dup("example");
+    name.length (1);
+    name[0].id = CORBA::string_dup ("example");
     try
     {
-      obj = root->resolve(name);
-      example_nc = CosNaming::NamingContext::_narrow(obj.in());
+      obj = root->resolve (name);
+      example_nc = CosNaming::NamingContext::_narrow (obj.in ());
     }
     catch (const CosNaming::NamingContext::NotFound&)
     {
-      example_nc = root->bind_new_context(name);
+      example_nc = root->bind_new_context (name);
     }
 
     // Bind the Test object
-    name.length(2);
-    name[1].id = CORBA::string_dup("Hello");
+    name.length (2);
+    name[1].id = CORBA::string_dup ("Hello");
 
     // Create an object
-    Hello servant(orb_.in ());
+    Hello servant (orb_.in ());
     PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (servant));
-    obj = poa->id_to_reference(oid.in());
-    root->rebind(name, obj.in());
+    obj = poa->id_to_reference (oid.in ());
+    root->rebind (name, obj.in ());
 
     ACE_DEBUG ((LM_INFO, "Hello object bound in Naming Service B\n"));
 
-    name.length(1);
+    name.length (1);
     obj = orb_->string_to_object (namingServiceA_.ior ());
-    root = CosNaming::NamingContext::_narrow(obj.in());
+    root = CosNaming::NamingContext::_narrow (obj.in ());
     root->bind_context (name, example_nc.in ());
 
     ACE_DEBUG ((LM_INFO, "'example' context of NS B bound in Naming Service A\n"));
 
     if (shutdown_ns_)
     {
-      namingServiceB_.end();
+      namingServiceB_.end ();
 
       ACE_DEBUG ((LM_INFO, "Naming Service B shut down\n"));
     }
@@ -161,14 +161,14 @@ int TestTask::svc ()
     // Normally we run the orb and the orb is shutdown by
     // calling TestTask::end().
     // Accept requests
-    orb_->run();
-    orb_->destroy();
+    orb_->run ();
+    orb_->destroy ();
 
     // Shutdown the Naming Services.
-    namingServiceA_.end();
+    namingServiceA_.end ();
     if (!shutdown_ns_)
       {
-        namingServiceB_.end();
+        namingServiceB_.end ();
       }
 
     return 0;

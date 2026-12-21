@@ -6,8 +6,8 @@
 #include "Thread_Task.h"
 #include "Activity.h"
 
-Builder::Builder()
-  :poa_count_ {},
+Builder::Builder ()
+  : poa_count_ {},
    poa_list_ (0),
    task_count_ (0),
    task_list_ (0),

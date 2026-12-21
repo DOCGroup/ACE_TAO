@@ -14,7 +14,7 @@
 #include "ace/OS_NS_fcntl.h"
 #include "tao/Utils/ORB_Manager.h"
 
-MT_Server_Task::MT_Server_Task (ACE_Thread_Manager* thr_mgr_ptr,
+MT_Server_Task::MT_Server_Task (ACE_Thread_Manager *thr_mgr_ptr,
                                 int argc,
                                 ACE_TCHAR **argv,
                                 TAO_ORB_Manager *orb_manager_ptr)

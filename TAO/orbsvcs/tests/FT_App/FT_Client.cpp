@@ -231,7 +231,7 @@ int FTClientMain::pass (
     if (! retry || command.length () == 0 )
     {
       char buffer[1000];
-      char *str_ = ACE_OS::fgets (buffer, sizeof(buffer)-1, this->commandIn_);
+      char *str_ = ACE_OS::fgets (buffer, sizeof (buffer) - 1, this->commandIn_);
       if ( str_ )
       {
         str_ = std::strrchr (str_, '\n');
@@ -249,7 +249,7 @@ int FTClientMain::pass (
       char op = command[0];
       ACE_CString cdr = command.substr(1);
       char * junque;
-      long operand = std::strtol(cdr.c_str(),&junque, 10);
+      long operand = std::strtol (cdr.c_str (), &junque, 10);
 
       if (this->verbose_ >= NOISY)
       {

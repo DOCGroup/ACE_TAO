@@ -72,7 +72,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       removed[0].domain_name = CORBA::string_dup ("*");
       removed[0].type_name = CORBA::string_dup ("*");
 
-      supplier_proxy->subscription_change(added, removed);
+      supplier_proxy->subscription_change (added, removed);
 
       PortableServer::POAManager_var poa_manager = poa->the_POAManager();
 
