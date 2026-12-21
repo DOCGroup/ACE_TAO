@@ -175,15 +175,15 @@ interop_WChar_Passer_i::any_from_server (CORBA::Short key,
   CORBA::Any *any = new CORBA::Any;
   switch (type) {
   case interop::is_wchar :
-    (*any) <<= CORBA::Any::from_wchar(ref_.get_wchar(key));
+    (*any) <<= CORBA::Any::from_wchar (ref_.get_wchar (key));
     break;
   case interop::is_wstring :
-    (*any) <<= ref_.get_wstring(key);
+    (*any) <<= ref_.get_wstring (key);
     break;
   case interop::is_warray :
     {
-      interop::warray_forany forany(ref_.get_warray(key));
-      (*any) <<= forany.in();
+      interop::warray_forany forany (ref_.get_warray (key));
+      (*any) <<= forany.in ();
       break;
     }
   }

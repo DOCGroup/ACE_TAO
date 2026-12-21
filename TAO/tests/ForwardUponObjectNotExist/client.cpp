@@ -128,9 +128,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (worker.got_object_not_exist () != options.expected_object_not_exist)
       {
-        ACE_ERROR_RETURN ((LM_ERROR,
-          "(%P|%t)client: test failed.\n"),
-                          1);
+        ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t)client: test failed.\n"), 1);
       }
       else
       {

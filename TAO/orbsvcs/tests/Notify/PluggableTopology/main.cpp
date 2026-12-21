@@ -19,7 +19,7 @@ CNCA::EventChannelFactory_var ecf;
 
 namespace {
   void init_qos_props(CN::QoSProperties& qos, bool topology_persist) {
-    qos.length(13);
+    qos.length (13);
     ULong i = 0;
     qos[i].name = "EventReliability";
     qos[i++].value <<= CN::BestEffort;
@@ -42,10 +42,10 @@ namespace {
     qos[i++].value <<= (TimeBase::TimeT) 42000; // 4.2ms
     qos[i].name = "StopTimeSupported";
     qos[i++].value <<= Any::from_boolean(0);
-    qos.length(i);
+    qos.length (i);
   }
   void init_admin_props(CN::AdminProperties& admin) {
-    admin.length(13);
+    admin.length (13);
     ULong i = 0;
     admin[i].name = "MaxQueueLength";
     admin[i++].value <<= (Long) 200;
@@ -85,8 +85,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
     CN::QoSProperties qos;
     CN::AdminProperties admin;
-    init_qos_props(qos, true);
-    init_admin_props(admin);
+    init_qos_props (qos, true);
+    init_admin_props (admin);
 
     CNCA::ChannelID ecid;
     CNCA::EventChannel_var ec = ecf->create_channel(qos, admin, ecid);
@@ -99,8 +99,8 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   }
   catch (Exception& e)
   {
-    ACE_OS::fputs(e._name (), stderr);
-    ACE_OS::fputs("\n", stderr);
+    ACE_OS::fputs (e._name (), stderr);
+    ACE_OS::fputs ("\n", stderr);
   }
   return 1;
 }

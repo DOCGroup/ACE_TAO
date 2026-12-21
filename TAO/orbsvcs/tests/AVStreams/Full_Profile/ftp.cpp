@@ -296,8 +296,8 @@ Client::run ()
       timer.start ();
 
 
-      CORBA::Object_var obj_b = this->orb_->string_to_object("corbaname:rir:#Server_StreamEndPoint_b");
-      AVStreams::StreamEndPoint_B_var sep_b = AVStreams::StreamEndPoint_B::_narrow (obj_b.in());
+      CORBA::Object_var obj_b = this->orb_->string_to_object ("corbaname:rir:#Server_StreamEndPoint_b");
+      AVStreams::StreamEndPoint_B_var sep_b = AVStreams::StreamEndPoint_B::_narrow (obj_b.in ());
 
       CORBA::Boolean const result = this->streamctrl_.bind (sep_a_.in(), sep_b.in (), the_qos.inout (), flow_spec);
 

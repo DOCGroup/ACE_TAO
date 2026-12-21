@@ -108,7 +108,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ? CosNotifyChannelAdmin::OR_OP : CosNotifyChannelAdmin::AND_OP),
       adminid);
 
-    ACE_ASSERT(! CORBA::is_nil (consumer_admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (consumer_admin.in ()));
 
     if (consumerFilter != None)
     {
@@ -143,19 +143,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     sig_var const sig = sig::_narrow (object.in ());
 
-    ACE_ASSERT(! CORBA::is_nil (sig.in ()));
+    ACE_ASSERT (!CORBA::is_nil (sig.in ()));
 
     create_consumer (consumer_admin.in (), ec.in (), &client);
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer waiting for events...\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
 
     sig->go ();
 
-    client.ORB_run();
+    client.ORB_run ();
 
-    ACE_DEBUG((LM_DEBUG, "\nConsumer done.\n"));
+    ACE_DEBUG ((LM_DEBUG, "\nConsumer done.\n"));
 
-    sig->done();
+    sig->done ();
 
     return 0;
   }

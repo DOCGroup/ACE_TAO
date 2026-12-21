@@ -25,7 +25,7 @@ class CSD_PT_TestServant_Export Foo_i : public virtual POA_Foo
 
     void op5 () override;
 
-    void done() override;
+    void done () override;
 
 
   void gather_stats (Foo_Statistics& stats);

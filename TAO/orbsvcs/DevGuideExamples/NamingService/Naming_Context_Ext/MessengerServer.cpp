@@ -48,7 +48,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try {
     // Initialize orb
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
     {
@@ -74,9 +74,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Bind a new context.
     CosNaming::Name name;
-    name.length( 1 );
-    name[0].id = CORBA::string_dup( "root.esc-dot" );
-    name[0].kind = CORBA::string_dup( "kind1" );
+    name.length (1);
+    name[0].id = CORBA::string_dup ("root.esc-dot");
+    name[0].kind = CORBA::string_dup ("kind1");
 
     try {
       obj = root->resolve(name);
@@ -146,7 +146,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::String_var url_string = root->to_url(address.in(), str_simple.in());
 
-    std::cout << "to_url result: " << url_string.in() << std::endl;
+    std::cout << "to_url result: " << url_string.in () << std::endl;
 
 
     // Write NS url to a file to let client read NS URL to get
@@ -157,7 +157,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
          << str_simple.in() << "\")"<< std::endl;
 
     CORBA::String_var url = root->to_url(ns_addr.in(), str_simple.in());
-    std::cout << "to_url result:    " << url.in() << std::endl;
+    std::cout << "to_url result:    " << url.in () << std::endl;
 
 
     std::ofstream iorFile(ACE_TEXT_ALWAYS_CHAR (ior_output_file));
@@ -167,8 +167,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "Naming Service URL written to file " << ior_output_file << std::endl;
 
     // Accept requests
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
   }
   catch(const CORBA::Exception& ex) {
     std::cerr << "Caught a CORBA::Exception: " << ex << std::endl;

@@ -38,7 +38,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try {
     // Initialize the ORB
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
     {
@@ -93,11 +93,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     std::cout << "IOR written to the file " << ACE_TEXT_ALWAYS_CHAR(ior_output_file) << std::endl;
 
     // Accept requests from clients.
-    orb->run();
+    orb->run ();
 
     // Release resources
     rootPOA->destroy(true,true);
-    orb->destroy();
+    orb->destroy ();
   }
   catch(const CORBA::Exception& ex) {
     std::cerr << "Server Caught a CORBA::Exception: " << ex << std::endl;

@@ -12,7 +12,7 @@
 struct Options
 {
   ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
-  int niterations {5};
+  int niterations { 5 };
 };
 int register_interceptor = 1;
 

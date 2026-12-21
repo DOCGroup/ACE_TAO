@@ -139,7 +139,7 @@ ACE_INET_Addr::is_ip_equal (ACE_INET_Addr const &sap) const
     }
   else
 #endif /* ACE_HAS_IPV6 */
-  return this->get_ip_address () == sap.get_ip_address();
+  return this->get_ip_address () == sap.get_ip_address ();
 }
 
 u_long

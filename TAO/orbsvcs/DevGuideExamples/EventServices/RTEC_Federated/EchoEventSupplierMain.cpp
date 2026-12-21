@@ -160,14 +160,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // There is a good remote event channel so initialize the
           // gateway.
           if (ok) {
-            gateway->init(remote_ec.in(), ec.in());
+            gateway->init (remote_ec.in (), ec.in ());
 
             PortableServer::ObjectId_var gateway_oid =
-              poa->activate_object(gateway.in());
+              poa->activate_object (gateway.in ());
             CORBA::Object_var gateway_obj =
-              poa->id_to_reference(gateway_oid.in());
+              poa->id_to_reference (gateway_oid.in ());
             RtecEventChannelAdmin::Observer_var obs =
-              RtecEventChannelAdmin::Observer::_narrow(gateway_obj.in());
+              RtecEventChannelAdmin::Observer::_narrow (gateway_obj.in ());
             RtecEventChannelAdmin::Observer_Handle local_ec_obs_handle =
               ec->append_observer (obs.in ());
             ACE_UNUSED_ARG (local_ec_obs_handle);
@@ -190,7 +190,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (CORBA::Exception const & exc)
+  catch (CORBA::Exception const &exc)
   {
     std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
   }

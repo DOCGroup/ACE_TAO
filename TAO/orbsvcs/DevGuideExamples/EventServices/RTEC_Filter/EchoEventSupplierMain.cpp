@@ -99,15 +99,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       consumer->push (event);
 
-      ACE_Time_Value tv(0, EVENT_DELAY_MS * 1000);
-      orb->run(tv);
+      ACE_Time_Value tv (0, EVENT_DELAY_MS * 1000);
+      orb->run (tv);
     }
 
     orb->destroy();
 
     return 0;
   }
-  catch (CORBA::Exception const & exc)
+  catch (CORBA::Exception const &exc)
   {
     std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
   }
