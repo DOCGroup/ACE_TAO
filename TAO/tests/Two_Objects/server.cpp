@@ -7,6 +7,7 @@
 struct Server_Options
 {
   ACE_TString ior_output_file {ACE_TEXT ("test.ior")};
+  /// Default length of reply message is 100 bytes.
   int message_length {100};
   int thread_count {2};
 };

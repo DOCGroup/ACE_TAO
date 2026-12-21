@@ -24,7 +24,7 @@ class Hello
 {
 public:
   Hello (CORBA::ORB_ptr orb,
-         ACE_thread_t thr_id);
+         ACE_thread_t thr_id, bool debug);
   Hello (Hello const &) = delete;
   Hello (Hello &&) = delete;
   Hello &operator= (Hello const &) = delete;
@@ -82,6 +82,7 @@ private:
   CORBA::ORB_var const orb_;
 
   ACE_thread_t thr_id_;
+  bool const debug_;
 
   CORBA::ULong error_count_;
 };

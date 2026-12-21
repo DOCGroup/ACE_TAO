@@ -175,7 +175,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                    THR_NEW_LWP | THR_DETACHED) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%p\n%a"),
+                      ACE_TEXT ("%p\n"),
                       ACE_TEXT ("thread create failed")));
           thread_manager->wait ();
           return -1;

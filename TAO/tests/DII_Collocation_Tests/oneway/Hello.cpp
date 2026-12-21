@@ -7,7 +7,6 @@
 #include <cstdio>
 #include <cstring>
 
-extern bool debug;
 extern char TEST_STR[];
 extern CORBA::Long TEST_BASIC_VALUE;
 extern CORBA::Char TEST_SPECIAL_VALUE;
@@ -27,9 +26,10 @@ void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
 }
 
 Hello::Hello (CORBA::ORB_ptr orb,
-              ACE_thread_t thrid)
+              ACE_thread_t thrid, bool debug)
   : orb_ (CORBA::ORB::_duplicate (orb))
     , thr_id_ (thrid)
+    , debug_ (debug)
     , error_count_ {}
 {
 }
@@ -44,7 +44,7 @@ Hello::test_basic_arg (::CORBA::Long basic)
 void
 Hello::test_unbounded_string_arg (char const *message)
 {
-  if (debug)
+  if (this->debug_)
     {
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_string_arg ")
                           ACE_TEXT("got unbounded string: %s\n"),
@@ -59,7 +59,7 @@ Hello::test_unbounded_string_arg (char const *message)
 void
 Hello::test_bounded_string_arg (char const *message)
 {
-  if (debug)
+  if (this->debug_)
     {
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_bounded_string_arg ")
                           ACE_TEXT("got bounded string: %s\n"),
@@ -76,7 +76,7 @@ Hello::test_fixed_array_arg (::Test::Fixed_Array const message)
 {
   for (CORBA::ULong i = 0; i < ::Test::FIX_ARRAY_SIZE; ++i)
   {
-    if (debug)
+    if (this->debug_)
       {
         ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_fixed_array_arg ")
           ACE_TEXT("got fixed array: %d\n"),
@@ -90,7 +90,7 @@ Hello::test_fixed_array_arg (::Test::Fixed_Array const message)
 void
 Hello::test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const &message)
 {
-  if (debug)
+  if (this->debug_)
     {
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_bounded_var_size_arg ")
         ACE_TEXT("got bounded var size arg\n")));
@@ -103,7 +103,7 @@ Hello::test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const &message)
 void
 Hello::test_unbounded_var_size_arg (::Test::Unbounded_Var_Size_Arg const &message)
 {
-  if (debug)
+  if (this->debug_)
     {
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_unbounded_var_size_arg ")
                           ACE_TEXT("got unbounded var size arg.\n")));
@@ -116,7 +116,7 @@ Hello::test_unbounded_var_size_arg (::Test::Unbounded_Var_Size_Arg const &messag
 void
 Hello::test_fixed_size_arg (::Test::TimeOfDay const &t)
 {
-  if (debug)
+  if (this->debug_)
     {
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_fixed_size_arg ")
                           ACE_TEXT("got timeofday: %d:%d:%d\n"),
@@ -134,7 +134,7 @@ Hello::test_var_array_arg (Test::Var_Array const messages)
 {
   for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; ++i)
   {
-    if (debug)
+    if (this->debug_)
       {
         ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_var_array_arg ")
                           ACE_TEXT("messages[%d] = %s\n"), i, messages[i].in ()));
@@ -147,7 +147,7 @@ Hello::test_var_array_arg (Test::Var_Array const messages)
 void
 Hello::test_special_basic_arg (CORBA::Char value)
 {
-  if (debug)
+  if (this->debug_)
     {
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_special_basic_arg ")
                             ACE_TEXT(" got special basic arg: %c\n"), value));
@@ -158,7 +158,7 @@ Hello::test_special_basic_arg (CORBA::Char value)
 
 void Hello::test_objref_arg (::Test::Simple_Test_ptr test)
 {
-  if (debug)
+  if (this->debug_)
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_objref_arg\n")));
   }
@@ -181,7 +181,7 @@ void Hello::test_objref_arg (::Test::Simple_Test_ptr test)
 
 void Hello::test_object_arg (::CORBA::Object_ptr o)
 {
-  if (debug)
+  if (this->debug_)
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_object_arg\n")));
   }
@@ -198,7 +198,7 @@ void Hello::test_object_arg (::CORBA::Object_ptr o)
 
 void Hello::test_args_1 (::CORBA::Object_ptr arg1, ::CORBA::Char arg2, ::Test::Simple_Test_ptr arg3)
 {
-  if (debug)
+  if (this->debug_)
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_1\n")));
   }
@@ -221,7 +221,7 @@ void Hello::test_args_1 (::CORBA::Object_ptr arg1, ::CORBA::Char arg2, ::Test::S
 
 void Hello::test_args_2 (char const *arg1, ::Test::Fixed_Array const arg2, ::Test::TimeOfDay const &arg3)
 {
-  if (debug)
+  if (this->debug_)
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_2\n")));
   }
@@ -246,7 +246,7 @@ void Hello::test_args_3 (
     ::Test::Unbounded_Var_Size_Arg const &arg3,
     ::Test::Var_Array const arg4)
 {
-  if (debug)
+  if (this->debug_)
   {
     ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Hello::test_args_3\n")));
   }
@@ -269,7 +269,7 @@ void Hello::test_args_3 (
 char *
 Hello::get_string ()
 {
-  if (debug)
+  if (this->debug_)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Upcall in process ..\n"));

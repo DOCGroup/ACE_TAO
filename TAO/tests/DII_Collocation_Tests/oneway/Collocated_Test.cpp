@@ -13,9 +13,8 @@ struct Test_Options
   ACE_TString simple_test_input {ACE_TEXT ("file://simple_test.ior")};
   std::string server_orb;
   std::string client_orb;
+  bool debug {};
 };
-
-bool debug {};
 
 void
 parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
@@ -38,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
         options.client_orb = "client_orb";
         break;
       case 'd':
-        debug = true;
+        options.debug = true;
         break;
       case '?':
       default:
@@ -66,7 +65,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                options.simple_test_output.c_str (),
                                sorb.in (),
                                me,
-                               ACE_Thread_Manager::instance ());
+                               ACE_Thread_Manager::instance (),
+                               options.debug);
 
       if (server_task.activate (THR_NEW_LWP | THR_JOINABLE,
                                 1,
