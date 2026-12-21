@@ -1,7 +1,5 @@
-
-
 This test verifies that the PortableInterceptor::ForwardRequest
-exception support is working properly.  There are four cases that it
+exception support is working properly. There are four cases that it
 tests:
 
   - PortableInterceptor::ForwardRequest exception thrown from a client
@@ -16,13 +14,13 @@ tests:
 
 The reason why there are two server side cases is because the
 receive_request_service_contexts() interception point occurs before
-the operation is dispatched to the servant.  Hence, the implementation
+the operation is dispatched to the servant. Hence, the implementation
 of the PortableInterceptor::ForwardRequest-to-LOCATION_FORWARD GIOP
 reply conversion in that interception point differs from the
 conversion that occurs in interception points in servant skeletons.
 
-Two servants are activated.  Their corresponding references are then
-passed to the client.  The following sequence of operations then
+Two servants are activated. Their corresponding references are then
+passed to the client. The following sequence of operations then
 occurs:
 
   1) Issue client request.

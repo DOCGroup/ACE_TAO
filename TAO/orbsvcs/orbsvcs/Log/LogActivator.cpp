@@ -1,4 +1,5 @@
 #include "orbsvcs/Log/LogActivator.h"
+#include <cstdlib>
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
 #include "orbsvcs/Log/LogMgr_i.h"
@@ -19,7 +20,7 @@ TAO_LogActivator::incarnate (PortableServer::ObjectId const & oid,
 {
   CORBA::String_var poa_id = PortableServer::ObjectId_to_string (oid);
 
-  DsLogAdmin::LogId const id = ACE_OS::strtoul (poa_id.in (), nullptr, 0);
+  DsLogAdmin::LogId const id = std::strtoul (poa_id.in (), nullptr, 0);
 
   if (!logmgr_i_.exists(id))
   {

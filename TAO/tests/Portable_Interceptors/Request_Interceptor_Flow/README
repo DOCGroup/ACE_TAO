@@ -2,10 +2,10 @@ NOTE: The code in this test is highly specialized and very brittle.
       Do not use it as a model for "real world" interceptor code.
 
 This test verifies that proper request interceptor flow semantics
-occur during a given request/invocation.  It does so by executing a
-canned (hard-coded) set of scenarios.  Each scenario exercises a
-specific flow behavior.  All scenarios correspond to the ones detailed
-in the Portable Interceptor specification (00-04-05).  They are listed
+occur during a given request/invocation. It does so by executing a
+canned (hard-coded) set of scenarios. Each scenario exercises a
+specific flow behavior. All scenarios correspond to the ones detailed
+in the Portable Interceptor specification (00-04-05). They are listed
 below:
 
 Client Request Interceptor Flow
@@ -57,7 +57,7 @@ No ending interception point from interceptor B will be invoked.
 Since B.receive_reply raises an exception, and since B's and C's
 ending interception point (receive_reply) has already been invoked,
 then only A's ending interception point is invoked since it hasn't
-been invoked yet.  In this case, since an exception was raised, A's
+been invoked yet. In this case, since an exception was raised, A's
 receive_exception ending interception point is invoked.
 
 ------------------------------------------------------------------------
@@ -102,7 +102,7 @@ Given server request interceptors A, B and C.
 Each server request interceptor's starting interception point
 (receive_request_service_contexts) was invoked, meaning that each
 server request interceptor's intermediate interception point
-(receive_request) will be invoked.  The operation itself raises an
+(receive_request) will be invoked. The operation itself raises an
 exception, meaning that each server request interceptor's ending
 interception point (send_exception) will be invoked.
 
@@ -136,8 +136,8 @@ invoked.
 
 Each server request interceptor's starting interception point was
 invoked successfully, so each will have one (and only one) of its
-ending interception points (send_reply or send_exception) invoked.  In
-this case, B's send_reply interception point raises an exception.  B's
+ending interception points (send_reply or send_exception) invoked. In
+this case, B's send_reply interception point raises an exception. B's
 and C's ending interception point has already been invoked so only A's
 send_exception (rather thans send_reply) ending interception point is
 invoked.
@@ -160,6 +160,6 @@ invoked.
 Since each server request interceptor's starting interception point
 (receive_request_service_contexts) was invoked, each server request
 interceptor's ending interception point (receive_exception in this
-case) will be invoked.  However, A's send_exception ending
+case) will be invoked. However, A's send_exception ending
 interception point will be handed exception Y exception instead of
 exception X.

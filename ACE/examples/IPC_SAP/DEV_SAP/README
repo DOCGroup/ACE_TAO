@@ -20,4 +20,3 @@ and the writer (in a different window) with "writer /dev/ttyb".
 
 Characters typed in the writer window should now appear as output
 in the reader window. Note that characters are buffered till EOL.
-
