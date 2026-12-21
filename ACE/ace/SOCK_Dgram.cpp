@@ -51,7 +51,7 @@ ACE_SOCK_Dgram::recv (iovec *io_vec,
 {
   ACE_TRACE ("ACE_SOCK_Dgram::recv");
 #if defined (FIONREAD)
-  if( ACE::handle_read_ready (this->get_handle (), timeout) != 1 )
+  if (ACE::handle_read_ready (this->get_handle (), timeout) != 1)
     {
       return -1;
     }
@@ -247,8 +247,8 @@ ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
                   ipv6_only) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Dgram")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Dgram")));
     }
 }
 
@@ -272,8 +272,8 @@ ACE_SOCK_Dgram::ACE_SOCK_Dgram (ACE_Addr const &local,
                   ipv6_only) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_SOCK_Dgram")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_SOCK_Dgram")));
     }
 }
 
