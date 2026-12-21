@@ -8,14 +8,14 @@ Usage: run_test.pl [-u | -s]
        -u for UIOP
        -s for SHMIOP
 
-There are four configurator files, one for each strategy.  Each configurator
+There are four configurator files, one for each strategy. Each configurator
 file sets the -ORBConnectionCacheMax to 10 and the
 -ORBConnectionCachePurgePercentage to 30 (excluding client.null.conf).
 After 10 separate connections are made, 30% of the transport cache is
 purged in a way that corresponds to the chosen purging strategy.
 
 This test is very manual at this point (due to the lack of debug interface
-on the Transport Cache Manager).  It relies on the debug output of level 1.
+on the Transport Cache Manager). It relies on the debug output of level 1.
 Some time, we need to add a debug interface to allow for better (less
 manual) regression testing.
 
@@ -86,7 +86,6 @@ TAO (17539|1) IIOP_Connection_Handler::handle_close (-1, 511)
 .
 .
 .
-
 
 Least Frequently Used
 ---------------------

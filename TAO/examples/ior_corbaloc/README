@@ -1,5 +1,3 @@
-
-
 This is test to exercise the corbaloc: and corbaname: style URL.
 The simple way to test is to run the run_test.pl.
 
@@ -20,7 +18,6 @@ To test manually:
         This will create a corbaloc::Status CORBA object and register
         the object reference in the Naming Service with the name
         STATUS.
-
 
 3. The client takes in a corbaloc style URL for the CORBA
    Naming Service on the command-line.  The client will
@@ -52,7 +49,6 @@ To test manually:
         CORBALOC style URL is used with resolve initial references (rir)
         format.  Since no object key is specified, it defaults
         to "NameService"
-
 
 4.  The corbaname_client will try to look up an object in the
     CORBA Naming Service based on the corbaname URL passed in on the

@@ -1,10 +1,7 @@
-
-
 wxNamingViewer - a wxWindows implementation of NamingViewer
 Author: Charlie Frasch <cfrasch@atdesk.com>
 
 Based on NamingViewer by Chris Hafey (chris@stentorsoft.com)
-
 
 1. This is an (almost) exact port of NamingViewer to wxWindows. There are some
 differences and a few minor improvements. The port was done with
@@ -23,11 +20,9 @@ found
 
 *) added Edit menu with Copy item
 
-
 2. Limitations.
 
 *) (still) does not support circularly defined naming contexts.
-
 
 3. To build.
 
@@ -45,7 +40,6 @@ make -f makefile.b32 (set ACE_ROOT as usual; set BCCDIR to your C++ Builder
 install directory) or use the C++ Builder IDE (double-click on
 wxNamingViewer.bpr. You may need to modify the include and library paths to
 suit your particular installation.
-
 
 For linux/gcc:
 
@@ -71,6 +65,3 @@ For linux/gcc:
    $ACE_ROOT/include/makeinclude/platform_macros.GNU
 
 For others: (TBD)
-
-
-

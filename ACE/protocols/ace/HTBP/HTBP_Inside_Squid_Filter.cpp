@@ -1,5 +1,6 @@
 // ACE_HTBP_Filter.cpp
 #include "ace/Log_Msg.h"
+#include <cstdlib>
 #include <cstring>
 #include "ace/OS_NS_stdio.h"
 #include "HTBP_Session.h"
@@ -150,7 +151,7 @@ ACE::HTBP::Inside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,nullptr,10));
+      ch->data_len (std::strtol (tpos, nullptr, 10));
       start = nl+1;
     }
 
@@ -232,7 +233,7 @@ ACE::HTBP::Inside_Squid_Filter::recv_ack (ACE::HTBP::Channel *ch)
     {
       tpos += token.length();
       *nl = 0;
-      ch->data_len (ACE_OS::strtol(tpos,nullptr,10));
+      ch->data_len (std::strtol (tpos, nullptr, 10));
       start = nl+1;
     }
 

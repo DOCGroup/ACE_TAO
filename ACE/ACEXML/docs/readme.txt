@@ -1,15 +1,13 @@
 /**
 
-
-
 @mainpage ACEXML - A Small and Portable XML Parser
 
 @section acexml_synopsis Synopsis
 ACEXML is a small footprint and portable framework for integrating XML
-parsing ability into user applications.  The framework is based on the
+parsing ability into user applications. The framework is based on the
  <a href="http://www.saxproject.org/"> Simple API for XML
 (SAX 2.0) </A> by David Megginson.  A simple non-conformant XML parser
-is also included in the framework.  Since our original motivation was
+is also included in the framework. Since our original motivation was
 to use the parser for specifying software composition and
 configuration descriptors, at the current stage, the parser does not
 fully support all the features specified in the XML specification.
@@ -27,8 +25,7 @@ dynamically load in the extra features in the future.
   UNICODE before being parsed by ACEXML parser.
 </ul>
 
-
-@section acexml_others  Other Topics
+@section acexml_others Other Topics
 <ol>
   <li>@ref acexml_parser_features
   <li>@ref acexml_guides

@@ -1,5 +1,3 @@
-
-
   This directory contains a very simple example of a
 multicast-based federation of event services.
 
@@ -22,5 +20,5 @@ $ MCast -m 224.100.2.1:12345
 
 	Run the test in multiple machines on the same network.  If
 there is only one process you should only receive 1000 events in the
-local consumer.  If there is more than one machine you should receive
+local consumer. If there is more than one machine you should receive
 more events.

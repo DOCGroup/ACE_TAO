@@ -10,7 +10,7 @@ is available at:
 $TAO_ROOT/docs/rtcorba/index.html
 
 Each individual subdirectory contains a README file with more
-information on the corresponding test.  The list of tests so far
+information on the corresponding test. The list of tests so far
 includes the following:
 
         . Banded_Connections

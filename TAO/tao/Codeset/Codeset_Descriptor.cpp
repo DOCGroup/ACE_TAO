@@ -8,6 +8,7 @@
  */
 
 #include "tao/Codeset/Codeset_Descriptor.h"
+#include <cstdlib>
 #include "tao/Codeset/Codeset_Translator_Factory.h"
 
 #include "ace/Codeset_Registry.h"
@@ -39,7 +40,7 @@ TAO_Codeset_Descriptor::ncs (ACE_TCHAR const *name)
     {
       char **endPtr = nullptr;
       n = static_cast<ACE_CDR::ULong> (
-            ACE_OS::strtoul(ACE_TEXT_ALWAYS_CHAR(name), endPtr, 0));
+            std::strtoul (ACE_TEXT_ALWAYS_CHAR (name), endPtr, 0));
     }
   this->ncs (n);
 }

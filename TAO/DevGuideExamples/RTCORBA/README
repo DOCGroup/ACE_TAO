@@ -11,7 +11,6 @@ To start the server:
 ------------------
 ./MessengerServer
 
-
 To start the client:
 ------------------
 ./MessengerClient

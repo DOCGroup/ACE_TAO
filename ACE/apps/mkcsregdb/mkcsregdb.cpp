@@ -10,6 +10,7 @@
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
+#include <cstdlib>
 
 #include "ace/Codeset_Registry.h"
 #include "ace/Log_Msg.h"
@@ -189,7 +190,7 @@ csdb_generator::read_from (char const *srcfile)
         {
           fail ("duplicate rgy_value");
         }
-      entry_.codeset_id_ = ACE_OS::strtoul(line_data_,&ptr,16);
+      entry_.codeset_id_ = std::strtoul (line_data_, &ptr, 16);
       if (*ptr != 0 || entry_.codeset_id_ == 0)
         {
           char emsg [100];
@@ -207,7 +208,7 @@ csdb_generator::read_from (char const *srcfile)
         if (*ptr == ':')
           ptr++;
         ACE_CDR::UShort tmp =
-          static_cast<ACE_CDR::UShort> (ACE_OS::strtoul(ptr,&ptr,16));
+          static_cast<ACE_CDR::UShort> (std::strtoul (ptr, &ptr, 16));
         if (*ptr != 0 && *ptr != ':')
           {
             char *emsg = new char [100];
@@ -231,7 +232,7 @@ csdb_generator::read_from (char const *srcfile)
           fail ("duplicate max_bytes");
         }
       entry_.max_bytes_ =
-        static_cast<ACE_CDR::UShort> (ACE_OS::strtol(line_data_,&ptr,10));
+        static_cast<ACE_CDR::UShort> (std::strtol (line_data_, &ptr, 10));
       if (*ptr != 0)
         fail ("invalid max_bytes");
       break;
