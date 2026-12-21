@@ -76,7 +76,7 @@ class Supplier_Main
 {
  public:
   Supplier_Main ();
-  ~Supplier_Main ();
+  ~Supplier_Main () = default;
   Supplier_Main (Supplier_Main&&) = delete;
   Supplier_Main& operator= (Supplier_Main&&) = delete;
 

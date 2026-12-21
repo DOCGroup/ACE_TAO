@@ -23,10 +23,6 @@ Echo_Server_Request_Interceptor::Echo_Server_Request_Interceptor (CORBA::Object_
 {
 }
 
-Echo_Server_Request_Interceptor::~Echo_Server_Request_Interceptor ()
-{
-}
-
 void
 Echo_Server_Request_Interceptor::forward_reference (CORBA::Object_ptr forward_location)
 {

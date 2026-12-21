@@ -19,10 +19,6 @@ Quoter_Generic_Factory_i::Quoter_Generic_Factory_i (int debug_level)
 {
 }
 
-Quoter_Generic_Factory_i::~Quoter_Generic_Factory_i ()
-{
-}
-
 CORBA::Boolean
 Quoter_Generic_Factory_i::supports (CosLifeCycle::Key const &)
 {

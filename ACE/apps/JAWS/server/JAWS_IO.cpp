@@ -20,18 +20,10 @@ JAWS_IO::JAWS_IO ()
 {
 }
 
-JAWS_IO::~JAWS_IO ()
-{
-}
-
 void
 JAWS_IO::handler (JAWS_IO_Handler *handler)
 {
   this->handler_ = handler;
-}
-
-JAWS_IO_Handler::~JAWS_IO_Handler ()
-{
 }
 
 JAWS_Synch_IO::JAWS_Synch_IO ()

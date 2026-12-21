@@ -77,7 +77,7 @@ protected:
    * Protected destructor to enforce correct memory management via
    * reference counting.
    */
-  ~ServerRequestInterceptor () override;
+  ~ServerRequestInterceptor () override = default;
 
 private:
   /// The number of requests that have arrived on the server.

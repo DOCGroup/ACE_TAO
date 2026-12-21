@@ -124,9 +124,7 @@ JAWS_TSS_Cached_Allocator<T>::JAWS_TSS_Cached_Allocator (size_t n_chunks)
 }
 
 template <class T>
-JAWS_TSS_Cached_Allocator<T>::~JAWS_TSS_Cached_Allocator ()
-{
-}
+JAWS_TSS_Cached_Allocator<T>::~JAWS_TSS_Cached_Allocator () = default;
 
 template <class T> void *
 JAWS_TSS_Cached_Allocator<T>::malloc (size_t nbytes)

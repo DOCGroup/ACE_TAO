@@ -8,9 +8,7 @@
 #include "tao/debug.h"
 
 
-  Client::Client ()
-{
-}
+  Client::Client () = default;
 
 int
 Client::init (int argc,

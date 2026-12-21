@@ -9,10 +9,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb, long instance)
 {
 }
 
-Messenger_i::~Messenger_i ()
-{
-}
-
 bool Messenger_i::acknowledgeHit()
 {
   bool const isHit = isHit_;

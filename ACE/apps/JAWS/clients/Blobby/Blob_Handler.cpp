@@ -6,9 +6,7 @@
 #include <memory>
 
 // Empty constructor for compliance with new Connector behavior.
-ACE_Blob_Handler::ACE_Blob_Handler ()
-{
-}
+ACE_Blob_Handler::ACE_Blob_Handler () = default;
 
 // Always use this constructor
 ACE_Blob_Handler::ACE_Blob_Handler (ACE_Message_Block * mb,

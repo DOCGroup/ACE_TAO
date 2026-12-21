@@ -3,10 +3,6 @@
 
 #include <iostream>
 
-ServerInitializer::ServerInitializer ()
-{
-}
-
 void
 ServerInitializer::pre_init (
                              PortableInterceptor::ORBInitInfo_ptr)

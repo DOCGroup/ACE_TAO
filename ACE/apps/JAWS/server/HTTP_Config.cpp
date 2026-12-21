@@ -33,10 +33,6 @@ HTTP_Config_Info::HTTP_Config_Info ()
 {
 }
 
-HTTP_Config_Info::~HTTP_Config_Info ()
-{
-}
-
 char const *
 HTTP_Config_Info::document_root () const
 {

@@ -1,10 +1,6 @@
 #include "ORB_Objects.h"
 
 
-TAO_Notify_ORB_Objects::TAO_Notify_ORB_Objects ()
-{
-}
-
 void
 TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
 {
@@ -28,10 +24,6 @@ TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
   object = this->orb_->resolve_initial_references ("NameService");
 
   this->naming_ = CosNaming::NamingContextExt::_narrow (object.in ());
-}
-
-TAO_Notify_ORB_Objects::~TAO_Notify_ORB_Objects ()
-{
 }
 
 CosNotifyChannelAdmin::EventChannelFactory_ptr

@@ -4,11 +4,6 @@
 #include "tao/Exception.h"
 
 
-Server_ORBInitializer2::Server_ORBInitializer2 ()
-  : sri_ (0)
-{
-}
-
 void
 Server_ORBInitializer2::pre_init (
     PortableInterceptor::ORBInitInfo_ptr)

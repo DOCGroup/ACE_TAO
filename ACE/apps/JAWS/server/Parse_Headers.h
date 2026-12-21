@@ -48,7 +48,7 @@ class Headers_Map
 {
 public:
   Headers_Map ();
-  ~Headers_Map ();
+  ~Headers_Map () = default;
   Headers_Map (Headers_Map const &) = delete;
   Headers_Map (Headers_Map &&) = delete;
   Headers_Map &operator= (Headers_Map const &) = delete;
@@ -89,7 +89,7 @@ class Headers
 {
 public:
   Headers ();
-  ~Headers ();
+  ~Headers () = default;
   Headers (Headers const &) = delete;
   Headers (Headers &&) = delete;
   Headers &operator= (Headers const &) = delete;

@@ -19,8 +19,8 @@
 class UDP_i: public POA_UDP
 {
 public:
-  UDP_i ();
-  ~UDP_i () override;
+  UDP_i () = default;
+  ~UDP_i () override = default;
   UDP_i (UDP_i const &) = delete;
   UDP_i &operator= (UDP_i const &) = delete;
   UDP_i (UDP_i &&) = delete;

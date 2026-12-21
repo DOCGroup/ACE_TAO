@@ -16,7 +16,7 @@
 class Client : public ACE_Task_Base
 {
 public:
-  Client ();
+  Client () = default;
 
   /// Sets the test attributes.
   void set (int niterations,
@@ -209,10 +209,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
   return 0;
-}
-
-Client::Client ()
-{
 }
 
 void

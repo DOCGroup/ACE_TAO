@@ -19,10 +19,6 @@ ClientTask::ClientTask(CORBA::ORB_ptr orb,
 {
 }
 
-ClientTask::~ClientTask()
-{
-}
-
 int
 ClientTask::open(void*)
 {

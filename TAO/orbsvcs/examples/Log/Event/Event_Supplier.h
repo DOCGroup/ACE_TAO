@@ -23,7 +23,7 @@
 class Supplier : public POA_CosEventComm::PushSupplier
 {
 public:
-  Supplier ();
+  Supplier () = default;
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;

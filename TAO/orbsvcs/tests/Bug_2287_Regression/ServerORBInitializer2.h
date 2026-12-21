@@ -21,7 +21,7 @@ class Server_ORBInitializer2 :
   public virtual ::CORBA::LocalObject
 {
 public:
-  Server_ORBInitializer2 ();
+  Server_ORBInitializer2 () = default;
 
   Server_ORBInitializer2 (Server_ORBInitializer2 const &) = delete;
   Server_ORBInitializer2 (Server_ORBInitializer2 &&) = delete;

@@ -152,7 +152,7 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
   // = Methods
-  ~Filter_StructuredPushConsumer () override;
+  ~Filter_StructuredPushConsumer () override = default;
 
   // = NotifyPublish method
     void offer_change (
@@ -200,7 +200,7 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
   // = Protected Methods
-  ~Filter_StructuredPushSupplier () override;
+  ~Filter_StructuredPushSupplier () override = default;
 
   // = NotifySubscribe
   void subscription_change (

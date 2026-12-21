@@ -1,8 +1,6 @@
 #include "TestBroadcaster.h"
 
-TestBroadcaster::TestBroadcaster()
-{
-}
+TestBroadcaster::TestBroadcaster() = default;
 
 TestBroadcaster::~TestBroadcaster () noexcept
 {

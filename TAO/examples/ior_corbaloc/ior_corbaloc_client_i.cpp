@@ -12,14 +12,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"
 
-IOR_corbaloc_Client_i::IOR_corbaloc_Client_i ()
-{
-}
-
-IOR_corbaloc_Client_i::~IOR_corbaloc_Client_i ()
-{
-}
-
 int
 IOR_corbaloc_Client_i::run ()
 {

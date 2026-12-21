@@ -6,10 +6,6 @@ client_i::client_i (server_ptr s)
 {
 }
 
-client_i::~client_i ()
-{
-}
-
 void
 client_i::test_reply (char const *msg)
 {

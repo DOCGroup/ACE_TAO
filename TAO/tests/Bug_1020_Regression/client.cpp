@@ -15,7 +15,7 @@ parse_args (int argc, ACE_TCHAR *argv[]);
 class Crasher : public ACE_Event_Handler
 {
 public:
-  Crasher();
+  Crasher() = default;
   Crasher (Crasher const &) = delete;
   Crasher &operator= (Crasher const &) = delete;
   Crasher (Crasher &&) = delete;
@@ -162,10 +162,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       }
   // Indicates successful parsing of the command line
   return 0;
-}
-
-Crasher::Crasher()
-{
 }
 
 int

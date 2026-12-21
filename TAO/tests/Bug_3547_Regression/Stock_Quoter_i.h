@@ -12,7 +12,7 @@ public:
   Stock_Quoter_i (Stock_Quoter_i &&) = delete;
   Stock_Quoter_i &operator= (Stock_Quoter_i const &) = delete;
   Stock_Quoter_i &operator= (Stock_Quoter_i &&) = delete;
-  ~Stock_Quoter_i () override;
+  ~Stock_Quoter_i () override = default;
 
   CORBA::Float get_quote (char const *stock_id) override;
 

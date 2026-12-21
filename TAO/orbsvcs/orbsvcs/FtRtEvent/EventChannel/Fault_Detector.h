@@ -27,7 +27,7 @@ public:
   Fault_Detector& operator=(Fault_Detector const&) = delete;
   Fault_Detector& operator=(Fault_Detector&&) = delete;
   Fault_Detector() = default;
-  virtual ~Fault_Detector();
+  virtual ~Fault_Detector() = default;
 
   static Fault_Detector* instance();
 

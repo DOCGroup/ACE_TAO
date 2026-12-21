@@ -6,9 +6,7 @@
 #include "tao/CodecFactory/CodecFactory.h"
 #include "tao/RTScheduling/Request_Interceptor.h"
 
-FP_Segment_Sched_Param_Policy::FP_Segment_Sched_Param_Policy ()
-{
-}
+FP_Segment_Sched_Param_Policy::FP_Segment_Sched_Param_Policy () = default;
 
 FP_Segment_Sched_Param_Policy::FP_Segment_Sched_Param_Policy (
     FP_Segment_Sched_Param_Policy const &rhs)
