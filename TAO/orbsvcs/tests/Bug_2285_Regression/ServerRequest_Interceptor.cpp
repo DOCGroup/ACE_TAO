@@ -41,8 +41,8 @@ TAO249_ServerRequest_Interceptor::receive_request (
 {
   CORBA::String_var const op = ri->operation ();
   try
-    {
-      IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
+  {
+    IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
       TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()), sc->context_data.length ());
 

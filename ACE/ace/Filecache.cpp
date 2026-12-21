@@ -431,10 +431,10 @@ ACE_Filecache::finish (ACE_Filecache_Object *&file)
 #if 0
         int result = this->hash_.bind (file->filename (), file);
 
-        if (result == 0)
-          {
-            file->acquire ();
-          }
+          if (result == 0)
+            {
+              file->acquire ();
+            }
 #else
         // Last one using a stale file is resposible for deleting it.
         if (file->stale_)

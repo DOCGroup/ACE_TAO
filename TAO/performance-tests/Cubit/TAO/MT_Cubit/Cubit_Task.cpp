@@ -101,7 +101,7 @@ Cubit_Task::svc ()
   for (u_int i = 0; i < num_of_objs_; i++)
     {
       delete this->servants_[i];
-        }
+    }
 
   return 0;
 }

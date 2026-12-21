@@ -20,7 +20,7 @@ RLE_CompressorFactory::get_compressor(Compression::CompressionLevel)
          this->compressor_ = compressor;
     }
     return ::Compression::Compressor::_duplicate (this->compressor_.in ());
-  }
+}
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

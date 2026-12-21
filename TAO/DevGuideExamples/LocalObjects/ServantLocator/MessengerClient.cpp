@@ -39,7 +39,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     if (parse_args (argc, argv) != 0)
     {
         return 1;
-      }
+    }
 
     // Converts the contents of the file to an object reference
     CORBA::Object_var const obj = orb->string_to_object (ior);

@@ -15,7 +15,7 @@ class Temperature_Monitor
     Temperature_Monitor (Temperature_Monitor &&) = delete;
     Temperature_Monitor &operator= (Temperature_Monitor &&) = delete;
 
-  void monitor ();
+    void monitor ();
 
   protected:
     void record_temperature (float temp);

@@ -17,9 +17,9 @@ Server_Task::Server_Task (CosNaming::NamingContext_ptr root_context,
 int
 Server_Task::svc ()
 {
-  try
-    {
-      CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
+ try
+   {
+     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 

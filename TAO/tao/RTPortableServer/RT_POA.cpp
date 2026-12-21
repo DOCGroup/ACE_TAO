@@ -164,8 +164,8 @@ TAO_RT_POA::validate_priority (RTCORBA::Priority priority)
               if (bands[i].low <= priority &&
                   bands[i].high >= priority)
                 {
-                return;
-              }
+                  return;
+                }
             }
 
           throw ::CORBA::BAD_PARAM ();

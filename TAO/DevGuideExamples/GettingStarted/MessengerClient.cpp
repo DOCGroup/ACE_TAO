@@ -40,7 +40,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (parse_args (argc, argv) != 0)
     {
         return 1;
-      }
+    }
 
     // Read and destringify the Messenger object's IOR.
     CORBA::Object_var obj = orb->string_to_object( ior );

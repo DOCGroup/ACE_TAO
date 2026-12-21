@@ -322,7 +322,7 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
   for (i = 0; i < argc; i++)
     {
       this->argv_[i] = argv[i];
-        }
+    }
 
   try
     {

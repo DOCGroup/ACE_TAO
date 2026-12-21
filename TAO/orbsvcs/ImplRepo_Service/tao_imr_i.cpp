@@ -276,7 +276,7 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
       ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
       info.startup.environment[i].name.in (),
       info.startup.environment[i].value.in ()));
-              }
+    }
 
   if (info.startup.activation == ImplementationRepository::PER_CLIENT)
     {

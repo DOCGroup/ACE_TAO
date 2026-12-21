@@ -133,8 +133,8 @@ Server::run ()
         if (wp)
          {
               orb->perform_work ();
-            }
-        }
+         }
+      }
 
       orb->shutdown (true);
     }

@@ -175,7 +175,7 @@ ACE_Pagefile_Memory_Pool::remap (void *addr)
   if (this->shared_cb_ == 0
       || addr < this->local_cb_.mapped_base_
       || addr >= static_cast<void *> (static_cast<char *> (this->local_cb_.mapped_base_)
-        + this->shared_cb_->sh_.mapped_size_))
+                          + this->shared_cb_->sh_.mapped_size_))
     {
       return -1;
     }

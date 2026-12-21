@@ -1164,9 +1164,9 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   // See if we need to load the static services.
   if (this->no_static_svcs_ == 0
       && this->load_static_svcs () == -1)
-      {
-    result = -1;
-      }
+    {
+      result = -1;
+    }
   else
     {
       result = this->process_directives ();

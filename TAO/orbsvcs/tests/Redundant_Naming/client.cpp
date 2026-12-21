@@ -438,7 +438,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("redundant server - nil object ref.\n")),
                         -1);
       }
-    }
+  }
   catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Unable to resolve deep context from redundant server"));
@@ -495,7 +495,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::sprintf(wide_name, "obj_%d", i);
       level1[0].id = CORBA::string_dup (wide_name);
       CORBA::Object_var const result_obj_ref = perf_context->resolve (level1);
-      }
+    }
 
     elapsed_time = ACE_OS::gethrtime () - start;
     // convert to microseconds

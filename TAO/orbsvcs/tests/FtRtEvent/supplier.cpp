@@ -50,8 +50,8 @@ get_event_channel(int argc, ACE_TCHAR** argv)
                    ACE_TEXT ("-t time  Time interval in seconds between events (default 1.0)\n")
                    ACE_TEXT ("\n"),
                       argv[0]));
-          return nullptr;
-        }
+        return nullptr;
+      }
     }
 
   if (CORBA::is_nil (channel.in ()))
@@ -79,9 +79,8 @@ get_event_channel(int argc, ACE_TCHAR** argv)
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  try
-    {
-      orb = CORBA::ORB_init (argc, argv);
+  try{
+    orb = CORBA::ORB_init (argc, argv);
 
 
     RtecEventChannelAdmin::EventChannel_var channel

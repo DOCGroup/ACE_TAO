@@ -164,7 +164,7 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
       while (this->federations_running_ > 0)
         {
           this->orb_->perform_work ();
-            }
+        }
 
       this->dump_results ();
 

@@ -31,8 +31,8 @@ namespace TAO
         RLE_CompressorFactory &operator= (RLE_CompressorFactory &&) = delete;
         RLE_CompressorFactory();
 
-    ::Compression::Compressor_ptr get_compressor (
-      ::Compression::CompressionLevel = 0) override;
+        ::Compression::Compressor_ptr get_compressor (
+            ::Compression::CompressionLevel = 0) override;
 
     private:
         ::Compression::Compressor_var compressor_;

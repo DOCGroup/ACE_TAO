@@ -21,10 +21,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-    class TAO_BZIP2COMPRESSOR_Export Bzip2_CompressorFactory :
-      public ::TAO::CompressorFactory
-    {
-      public:
+  class TAO_BZIP2COMPRESSOR_Export Bzip2_CompressorFactory :
+    public ::TAO::CompressorFactory
+  {
+  public:
     Bzip2_CompressorFactory (Bzip2_CompressorFactory const &) = delete;
     Bzip2_CompressorFactory &operator= (Bzip2_CompressorFactory const &) = delete;
     Bzip2_CompressorFactory (Bzip2_CompressorFactory &&) = delete;

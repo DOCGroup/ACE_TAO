@@ -45,8 +45,8 @@ get_event_channel(int argc, ACE_TCHAR** argv)
                    ACE_TEXT ("-n       do not use gateway\n")
                    ACE_TEXT ("\n"),
                       argv[0]));
-          return nullptr;
-        }
+        return nullptr;
+      }
     }
 
   if (CORBA::is_nil (channel.in ()))

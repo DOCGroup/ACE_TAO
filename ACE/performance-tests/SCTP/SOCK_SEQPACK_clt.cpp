@@ -305,7 +305,8 @@ ACE_SCTP::HIST runTest(ACE_SOCK_SEQPACK_Association & stream)
   for (int i=1; i <= Options_Manager::payload_size_power_of_2; i++)
     {
       msgLen *= 2;
-      }
+    }
+
 
   // send a header to the server that contains test parameters
   if (sendHeader(stream) < 0)

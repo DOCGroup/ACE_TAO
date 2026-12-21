@@ -98,7 +98,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                                "\n",
                                argv[0]),
                               -1);
-          }
+      }
         break;
       case '?':
       default:

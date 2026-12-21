@@ -147,8 +147,8 @@ SendBatch (int batch_id)
   CosNotification::EventBatch events {};
   events.length (BATCH_SIZE);
   for (CORBA::Long i = 0; i < BATCH_SIZE; ++i)
-    {
-      int const id = batch_id * BATCH_SIZE + i + 1;
+  {
+    int const id = batch_id * BATCH_SIZE + i + 1;
 
     CosNotification::StructuredEvent event {};
 
