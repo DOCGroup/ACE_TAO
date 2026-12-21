@@ -91,8 +91,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PushConsumer_impl push_consumer_impl (orb.in ());
       RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin = channel->for_consumers ();
 
-      RtecEventChannelAdmin::ProxyPushSupplier_var const supplier =
-        consumer_admin->obtain_push_supplier ();
+      RtecEventChannelAdmin::ProxyPushSupplier_var const supplier = consumer_admin->obtain_push_supplier ();
 
       RtecEventChannelAdmin::ConsumerQOS qos;
       qos.is_gateway = true;

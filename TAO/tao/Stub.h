@@ -300,8 +300,7 @@ private:
   TAO_Profile *next_forward_profile ();
 
   /// THREAD-SAFE Create the IOR info
-  void get_profile_ior_info (TAO_MProfile &profile,
-                             std::unique_ptr<IOP::IOR> &ior_info);
+  void get_profile_ior_info (TAO_MProfile &profile, std::unique_ptr<IOP::IOR> &ior_info);
 
 protected:
   /// Automatically manage the ORB_Core reference count

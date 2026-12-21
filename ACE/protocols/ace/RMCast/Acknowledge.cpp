@@ -112,8 +112,7 @@ namespace ACE_RMCast
 
           // Send NRTM.
           //
-          unsigned short const max_payload_size (
-            params_.max_packet_size () - max_service_size);
+          unsigned short const max_payload_size (params_.max_packet_size () - max_service_size);
 
           u32 const max_elem (NRTM::max_count (max_payload_size));
 
@@ -177,8 +176,7 @@ namespace ACE_RMCast
   void Acknowledge::
   track_queue (Address const& addr, Queue& q, Messages& msgs)
   {
-    unsigned short const max_payload_size (
-      params_.max_packet_size () - max_service_size);
+    unsigned short const max_payload_size (params_.max_packet_size () - max_service_size);
 
     u32 const max_elem (NAK::max_count (max_payload_size));
     u32 count (0);
@@ -279,8 +277,7 @@ namespace ACE_RMCast
 
     if (m->find (Data::id) || m->find (NoData::id))
     {
-      Address const from (
-        static_cast<From const*> (m->find (From::id))->address ());
+      Address const from (static_cast<From const*> (m->find (From::id))->address ());
 
       u64 const sn (static_cast<SN const*> (m->find (SN::id))->num ());
 
@@ -335,8 +332,7 @@ namespace ACE_RMCast
     Data const *data = static_cast<Data const *> (m->find (Data::id));
     if (data != nullptr)
     {
-      size_t const max_payload_size (
-        params_.max_packet_size () - max_service_size);
+      size_t const max_payload_size (params_.max_packet_size () - max_service_size);
 
       if (max_payload_size > data->size ())
       {

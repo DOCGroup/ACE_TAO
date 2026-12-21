@@ -456,9 +456,7 @@ TAO::Storable_FlatFileStream::sync ()
 TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator << (std::string const &str)
 {
-  int const n =
-    std::fprintf (this->fl_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n",
-                  str.length (), str.c_str ());
+  int const n = std::fprintf (this->fl_, ACE_SSIZE_T_FORMAT_SPECIFIER_ASCII "\n%s\n", str.length (), str.c_str ());
   if (n < 0)
     {
       this->throw_on_write_error (badbit);

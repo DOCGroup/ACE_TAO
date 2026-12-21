@@ -39,17 +39,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       std::basic_string<ACE_TCHAR> ior_output_file {ACE_TEXT ("ior")};
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv, ior_output_file) != 0)
       {
@@ -58,11 +54,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       test_i servant (orb.in ());
 
-      test_var const server =
-        servant._this ();
+      test_var const server = servant._this ();
 
-      CORBA::String_var const ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 

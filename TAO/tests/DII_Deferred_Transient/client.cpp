@@ -49,14 +49,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const obj =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const obj = orb->string_to_object (options.ior.c_str ());
 
       // The string is borrowed from the request's return Any, which owns it.
       char const *the_string {};
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
 
       CORBA::Request_var req = obj->_request ("get_string");
       req->set_return_type (CORBA::_tc_string);
@@ -74,8 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string));
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Oneway DII to initiate crash\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Oneway DII to initiate crash\n"));
 
       req = obj->_request ("crash");
 
@@ -83,8 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_OS::sleep (1); // Give the server time to terminate.
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Deferred twoway DII after server termination\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII after server termination\n"));
 
       bool received_comm_failure {};
       try
@@ -108,8 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           test_result = 1;
         }
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Multiple deferred twoway DII (with discarded replies)\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Multiple deferred twoway DII (with discarded replies)\n"));
 
       constexpr int iterations {10};
       int exceptions {};
@@ -135,15 +130,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (exceptions == 0)
         {
-          ACE_DEBUG ((LM_ERROR,
-                      "(%P|%t) - All requests unexpectedly succeeded\n"));
+          ACE_DEBUG ((LM_ERROR, "(%P|%t) - All requests unexpectedly succeeded\n"));
           test_result = 1;
         }
       else
         {
-          ACE_DEBUG ((LM_INFO,
-                      "(%P|%t) - Caught exceptions from requests as expected (%d)\n",
-                      exceptions));
+          ACE_DEBUG ((LM_INFO, "(%P|%t) - Caught exceptions from requests as expected (%d)\n", exceptions));
         }
 
       orb->destroy ();

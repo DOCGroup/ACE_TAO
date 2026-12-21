@@ -47,9 +47,7 @@ usage (ACE_TCHAR const * cmd)
 }
 
 void
-parse_args (int argc,
-            ACE_TCHAR * argv[],
-            LoadMonitor_Options & options)
+parse_args (int argc, ACE_TCHAR * argv[], LoadMonitor_Options & options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("l:k:t:s:i:m:h"));
 
@@ -143,8 +141,7 @@ get_load_monitor (CORBA::ORB_ptr orb,
 {
   if (options.custom_monitor_ior != nullptr)
     {
-      CORBA::Object_var const obj =
-        orb->string_to_object (options.custom_monitor_ior);
+      CORBA::Object_var const obj = orb->string_to_object (options.custom_monitor_ior);
 
       return CosLoadBalancing::LoadMonitor::_narrow (obj.in ());
     }
@@ -152,8 +149,7 @@ get_load_monitor (CORBA::ORB_ptr orb,
     {
       // The POA is only needed for the built-in load monitors since
       // they must be activated.
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -203,8 +199,7 @@ register_load_monitor (CosLoadBalancing::LoadManager_ptr manager,
 {
   if (ACE_OS::strcasecmp (options.style.c_str (), ACE_TEXT ("PULL")) == 0)
     {
-      PortableGroup::Location_var const location =
-        monitor->the_location ();
+      PortableGroup::Location_var const location = monitor->the_location ();
 
       manager->register_load_monitor (location.in (),
                                       monitor);
@@ -256,23 +251,17 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CORBA::Object_var obj =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
-      CosLoadBalancing::LoadMonitor_var const load_monitor =
-        ::get_load_monitor (orb.in (),
-                            root_poa.in (),
-                            options);
+      CosLoadBalancing::LoadMonitor_var const load_monitor =::get_load_monitor (orb.in (), root_poa.in (), options);
 
-      PortableGroup::Location_var const location =
-        load_monitor->the_location ();
+      PortableGroup::Location_var const location = load_monitor->the_location ();
 
       // The "LoadManager" reference should have already been
       // registered with the ORB by its ORBInitializer.
       obj = orb->resolve_initial_references ("LoadManager");
 
-      CosLoadBalancing::LoadManager_var const load_manager =
-        CosLoadBalancing::LoadManager::_narrow (obj.in ());
+      CosLoadBalancing::LoadManager_var const load_manager = CosLoadBalancing::LoadManager::_narrow (obj.in ());
 
       // This "push" handler will only be used if the load monitor
       // style is "PUSH".

@@ -29,9 +29,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
 
     if (p1 != nullptr)
       {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Not expected to find %s locally\n"),
-                    iiop_factory));
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Not expected to find %s locally\n"), iiop_factory));
         return -1;
       }
 
@@ -41,9 +39,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
 
     if (p2 == nullptr)
       {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Expected to find %s locally\n"),
-                    corbaname_parser));
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected to find %s locally\n"), corbaname_parser));
         return -1;
       }
 
@@ -53,9 +49,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
 
     if (p3 == nullptr)
       {
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("Expected to find %s locally\n"),
-                    corbaloc_parser));
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Expected to find %s locally\n"), corbaloc_parser));
         return -1;
       }
   }
@@ -70,9 +64,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
 
   if (p1 != nullptr)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Not expected to find %s in the global repo\n"),
-                  iiop_factory));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Not expected to find %s in the global repo\n"), iiop_factory));
       return -1;
     }
 
@@ -82,9 +74,7 @@ testReusingGlobals (int, ACE_TCHAR *[])
 
   if (p2 == nullptr)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Not expected to find %s in the global repo\n"),
-                  corbaname_parser));
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("Not expected to find %s in the global repo\n"), corbaname_parser));
       return -1;
     }
 

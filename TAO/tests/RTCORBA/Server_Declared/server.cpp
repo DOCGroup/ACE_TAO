@@ -207,8 +207,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -239,8 +238,7 @@ Task::svc ()
                                                                  this->options_.poa_priority);
       poa_policy_list[1] = root_poa->create_id_uniqueness_policy (PortableServer::MULTIPLE_ID);
 
-      PortableServer::POA_var const child_poa =
-        root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
       RTPortableServer::POA_var const rt_poa = RTPortableServer::POA::_narrow (child_poa.in ());
       if (check_for_nil (rt_poa.in (), "RTPOA") == -1)
       {

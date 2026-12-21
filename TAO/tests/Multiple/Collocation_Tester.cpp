@@ -32,8 +32,7 @@ Collocation_Tester::test_top () const
               ACE_TEXT("\n------------------------<TOP>-------------------------------\n")));
   int failure {};
   int const call_num {1};
-  Multiple::Top_var const top =
-    Multiple::Top::_narrow (this->object_.in ());
+  Multiple::Top_var const top = Multiple::Top::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (top.in ()))
     {
@@ -68,8 +67,7 @@ Collocation_Tester::test_right () const
               ACE_TEXT("\n------------------------<RIGHT>-------------------------------\n")));
   int failure {};
   int const call_num {2};
-  Multiple::Right_var const right =
-    Multiple::Right::_narrow (this->object_.in ());
+  Multiple::Right_var const right = Multiple::Right::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (right.in ()))
     {
@@ -109,8 +107,7 @@ Collocation_Tester::test_left () const
   int failure {};
   int const call_num {2};
 
-  Multiple::Left_var const left =
-    Multiple::Left::_narrow (this->object_.in ());
+  Multiple::Left_var const left = Multiple::Left::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (left.in ()))
     {
@@ -150,8 +147,7 @@ Collocation_Tester::test_bottom () const
   int failure {};
   int const call_num {4};
 
-  Multiple::Bottom_var const bottom =
-    Multiple::Bottom::_narrow (this->object_.in ());
+  Multiple::Bottom_var const bottom = Multiple::Bottom::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (bottom.in ()))
     {
@@ -194,8 +190,7 @@ Collocation_Tester::test_bottom () const
 void
 Collocation_Tester::shutdown () const
 {
-  Multiple::Top_var const top =
-    Multiple::Top::_narrow (this->object_.in ());
+  Multiple::Top_var const top = Multiple::Top::_narrow (this->object_.in ());
 
   if (CORBA::is_nil (top.in ()))
     {

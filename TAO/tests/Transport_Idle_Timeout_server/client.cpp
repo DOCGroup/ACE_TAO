@@ -98,8 +98,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Transport_Idle_Timeout_Test::Test_var const test =
-        Transport_Idle_Timeout_Test::Test::_narrow (object.in ());
+      Transport_Idle_Timeout_Test::Test_var const test = Transport_Idle_Timeout_Test::Test::_narrow (object.in ());
 
       if (CORBA::is_nil (test.in ()))
         {

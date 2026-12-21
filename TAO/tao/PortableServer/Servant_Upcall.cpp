@@ -371,8 +371,7 @@ namespace TAO
       //
       // Note that the object adapter lock is acquired before
       // <POA::outstanding_requests_> is decreased.
-      CORBA::ULong const outstanding_requests =
-        this->poa_->decrement_outstanding_requests ();
+      CORBA::ULong const outstanding_requests = this->poa_->decrement_outstanding_requests ();
 
       // Check if all pending requests are over.
       if (outstanding_requests == 0)

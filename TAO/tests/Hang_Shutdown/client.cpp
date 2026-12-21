@@ -23,8 +23,7 @@ namespace Test
         {
         case 'b':
           {
-            int const tmp =
-              ACE_OS::atoi (get_opts.opt_arg ());
+            int const tmp = ACE_OS::atoi (get_opts.opt_arg ());
             options.blocked = tmp != 0;
           }
           break;
@@ -178,19 +177,16 @@ namespace Test
     try
       {
         Client_Options options;
-        CORBA::ORB_var const orb =
-          CORBA::ORB_init (argc, argv);
+        CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
         if (!parse_args (argc, argv, options))
         {
           return -1;
         }
 
-        CORBA::Object_var const tmp = orb->string_to_object (
-          options.ior.c_str ());
+        CORBA::Object_var const tmp = orb->string_to_object (options.ior.c_str ());
 
-        Hang_var const test =
-          Hang::_narrow (tmp.in ());
+        Hang_var const test = Hang::_narrow (tmp.in ());
 
         if (CORBA::is_nil (test.in ()))
           {

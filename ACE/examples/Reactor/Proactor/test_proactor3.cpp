@@ -228,8 +228,7 @@ Receiver::~Receiver ()
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, mutex_);
   --sessions_;
   ACE_OS::closesocket (this->handle_);
-  ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor sessions_=%Ld\n",
-              sessions_));
+  ACE_DEBUG ((LM_DEBUG, "~Receiver Dtor sessions_=%Ld\n", sessions_));
 }
 
 //  return true if we alive, false  we commited suicide

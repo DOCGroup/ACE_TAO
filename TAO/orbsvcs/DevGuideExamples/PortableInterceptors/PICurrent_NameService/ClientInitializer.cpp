@@ -51,8 +51,7 @@ ClientInitializer::post_init (PortableInterceptor::ORBInitInfo_ptr info)
   CORBA::Object_var const current_object = info->resolve_initial_references ("PICurrent");
   current_ = PortableInterceptor::Current::_narrow (current_object.in ());
 
-  PortableInterceptor::ClientRequestInterceptor_var const ci =
-    new ClientInterceptor (messenger, current_.in (), slot_);
+  PortableInterceptor::ClientRequestInterceptor_var const ci = new ClientInterceptor (messenger, current_.in (), slot_);
   info->add_client_request_interceptor (ci.in ());
 }
 

@@ -41,8 +41,7 @@ Basic::init_ORB (int argc, ACE_TCHAR *argv[])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var const poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object.in ()))
     {
@@ -53,8 +52,7 @@ Basic::init_ORB (int argc, ACE_TCHAR *argv[])
   this->root_poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var const poa_manager =
-    this->root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 }

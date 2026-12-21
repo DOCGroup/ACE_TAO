@@ -89,8 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
@@ -113,8 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // create and activate test servant
       Test_i test_i_srv (orb.in (), rh.in (), options.mode);
 
-      PortableServer::ObjectId_var const test_id =
-        root_poa->activate_object (std::addressof (test_i_srv));
+      PortableServer::ObjectId_var const test_id = root_poa->activate_object (std::addressof (test_i_srv));
 
       CORBA::Object_var const test_object = root_poa->id_to_reference (test_id.in ());
 

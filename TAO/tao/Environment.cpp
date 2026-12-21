@@ -173,8 +173,7 @@ CORBA::Environment::print_exception (char const *info,
                   ACE_TEXT ("TAO: (%P|%t) EXCEPTION, %C\n"),
                   info));
 
-      CORBA::SystemException * const x2 =
-        CORBA::SystemException::_downcast (this->exception_.get ());
+      CORBA::SystemException * const x2 = CORBA::SystemException::_downcast (this->exception_.get ());
 
       if (x2 != nullptr)
         {

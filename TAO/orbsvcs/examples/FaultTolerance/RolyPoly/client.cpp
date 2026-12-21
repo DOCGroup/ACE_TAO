@@ -150,8 +150,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         object = orb->string_to_object (ior_strs.front ().c_str ());
       }
 
-      RolyPoly_var const server =
-        RolyPoly::_narrow (object.in ());
+      RolyPoly_var const server = RolyPoly::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
       {

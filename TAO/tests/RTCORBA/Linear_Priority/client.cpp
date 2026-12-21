@@ -189,8 +189,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -202,28 +201,24 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var const current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       current->the_priority (0);
 
       object =
         this->orb_->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var const policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
       object =
         this->orb_->string_to_object (this->options_.ior);
 
-      test_var const test =
-        test::_narrow (object.in ());
+      test_var const test = test::_narrow (object.in ());
 
       ULong_Array priorities;
       int result =
@@ -313,8 +308,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Client_Options options;
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
@@ -338,10 +332,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  options);
 
       // Task activation flags.
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       int const activate_result = task.activate (flags);

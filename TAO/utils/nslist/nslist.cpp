@@ -57,8 +57,7 @@ namespace
                      size_t level,
                      Options const &options);
 
-  CORBA::Object_ptr set_rtt (CORBA::Object_ptr obj,
-                             ACE_Time_Value const &relative_roundtrip_timeout);
+  CORBA::Object_ptr set_rtt (CORBA::Object_ptr obj, ACE_Time_Value const &relative_roundtrip_timeout);
 
   class NestedNamingContexts
   {
@@ -139,9 +138,7 @@ namespace
   }
 
   void
-  display_endpoint_info (CORBA::Object_ptr obj,
-                         size_t const level,
-                         Options const &options)
+  display_endpoint_info (CORBA::Object_ptr obj, size_t const level, Options const &options)
   {
     TAO_Stub *stub = obj->_stubobj ();
     if (!stub)
@@ -364,15 +361,13 @@ namespace
   }
 
   CORBA::Object_ptr
-  set_rtt (CORBA::Object_ptr obj,
-           ACE_Time_Value const &relative_roundtrip_timeout)
+  set_rtt (CORBA::Object_ptr obj, ACE_Time_Value const &relative_roundtrip_timeout)
   {
     if (relative_roundtrip_timeout != ACE_Time_Value::zero)
     {
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
       TimeBase::TimeT roundTripTimeoutVal;
-      ORBSVCS_Time::Time_Value_to_TimeT (roundTripTimeoutVal,
-                                       relative_roundtrip_timeout);
+      ORBSVCS_Time::Time_Value_to_TimeT (roundTripTimeoutVal, relative_roundtrip_timeout);
 
       CORBA::Any anyObjectVal;
       anyObjectVal <<= roundTripTimeoutVal;

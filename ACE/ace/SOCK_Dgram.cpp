@@ -538,8 +538,7 @@ ACE_SOCK_Dgram::set_nic (ACE_TCHAR const *net_if,
 
       // Only let this attempt to set unknown interface when INET6 is
       // specifically requested. Otherwise we will just try INET.
-      if (ipv6_lookup == 0 &&
-          (send_mreq.ipv6mr_interface != 0 || addr_family == AF_INET6))
+      if (ipv6_lookup == 0 && (send_mreq.ipv6mr_interface != 0 || addr_family == AF_INET6))
         {
           if (this->ACE_SOCK::set_option
                               (IPPROTO_IPV6, IPV6_MULTICAST_IF,

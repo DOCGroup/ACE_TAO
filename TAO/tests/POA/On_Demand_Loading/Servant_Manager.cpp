@@ -67,8 +67,7 @@ ServantManager_i::obtain_servant (ACE_TCHAR const *str,
   void * const symbol = dll->symbol (create_symbol.c_str ());
   intptr_t const function = reinterpret_cast<intptr_t> (symbol);
 
-  SERVANT_FACTORY const servant_creator =
-    reinterpret_cast<SERVANT_FACTORY> (function);
+  SERVANT_FACTORY const servant_creator = reinterpret_cast<SERVANT_FACTORY> (function);
 
   // Checking whether it is possible to create the servant.
   if (servant_creator == nullptr)

@@ -20,11 +20,9 @@ IOR_corbaloc_Client_i::run ()
       name.length (1);
       name[0].id = CORBA::string_dup ("STATUS");
 
-      CORBA::Object_var const factory_object =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var const factory_object = this->naming_context_->resolve (name);
 
-      corbaloc::Status_var const factory =
-        corbaloc::Status::_narrow (factory_object.in ());
+      corbaloc::Status_var const factory = corbaloc::Status::_narrow (factory_object.in ());
 
       if (CORBA::is_nil (factory.in ()))
         {
@@ -34,8 +32,7 @@ IOR_corbaloc_Client_i::run ()
                             1);
         }
 
-      CORBA::Boolean const ret_value =
-        factory->print_status ();
+      CORBA::Boolean const ret_value = factory->print_status ();
 
       if (ret_value)
         {
@@ -68,8 +65,7 @@ IOR_corbaloc_Client_i::init (int &argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (argc < 2)
         {

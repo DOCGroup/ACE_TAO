@@ -17,10 +17,8 @@ Client_Task::svc ()
   bool exception {};
   try
     {
-      CORBA::Object_var const tmp =
-        this->corb_->string_to_object (input_);
-      Test::Hello_var const hello =
-        Test::Hello::_narrow (tmp.in ());
+      CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {

@@ -63,8 +63,7 @@ Network_Handler::get_handle () const
 int
 Network_Handler::handle_input (ACE_HANDLE handle)
 {
-  ACE_DEBUG ((LM_DEBUG, "Network_Handler::handle_input handle = %H\n",
-              handle));
+  ACE_DEBUG ((LM_DEBUG, "Network_Handler::handle_input handle = %H\n", handle));
 
   while (true)
     {
@@ -96,8 +95,7 @@ int
 Network_Handler::handle_close (ACE_HANDLE handle,
                                ACE_Reactor_Mask)
 {
-  ACE_DEBUG ((LM_DEBUG, "Network_Handler::handle_close handle = %H\n",
-              handle));
+  ACE_DEBUG ((LM_DEBUG, "Network_Handler::handle_close handle = %H\n", handle));
 
   this->stream_.close ();
   delete this;
@@ -147,8 +145,7 @@ Network_Listener::get_handle () const
 int
 Network_Listener::handle_input (ACE_HANDLE handle)
 {
-  ACE_DEBUG ((LM_DEBUG, "Network_Listener::handle_input handle = %H\n",
-              handle));
+  ACE_DEBUG ((LM_DEBUG, "Network_Listener::handle_input handle = %H\n", handle));
 
   ACE_INET_Addr remote_address;
   ACE_SOCK_Stream stream;
@@ -182,8 +179,7 @@ int
 Network_Listener::handle_close (ACE_HANDLE handle,
                                 ACE_Reactor_Mask)
 {
-  ACE_DEBUG ((LM_DEBUG, "Network_Listener::handle_close handle = %H\n",
-              handle));
+  ACE_DEBUG ((LM_DEBUG, "Network_Listener::handle_close handle = %H\n", handle));
 
   this->acceptor_.close ();
 

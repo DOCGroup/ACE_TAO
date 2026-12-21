@@ -180,8 +180,7 @@ Worker_Task::svc ()
         }
 
       // Get the flag in the message blok
-      ACE_Message_Block::Message_Flags const flag =
-        mb->self_flags ();
+      ACE_Message_Block::Message_Flags const flag = mb->self_flags ();
 
       // Check for the stop flag
       bool const stop_flag = ACE_BIT_ENABLED (flag,
@@ -584,8 +583,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   test_timer.elapsed_time (elapsed_time);
 
 # if !defined (ACE_WIN32)
-  double const elapsed_time_per_invocation =
-    static_cast<double> (elapsed_time) / number_of_messages;
+  double const elapsed_time_per_invocation = static_cast<double> (elapsed_time) / number_of_messages;
 
   ACE_DEBUG ((LM_DEBUG,
      "(%P|%t) Throughput is [%f]\n",

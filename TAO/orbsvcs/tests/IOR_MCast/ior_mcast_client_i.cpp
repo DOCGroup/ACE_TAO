@@ -6,11 +6,9 @@ ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
   try
     {
       // First initialize the ORB, that will remove some arguments...
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const mcast_server_object =
-        orb->resolve_initial_references ("MCASTServer");
+      CORBA::Object_var const mcast_server_object = orb->resolve_initial_references ("MCASTServer");
 
       if (CORBA::is_nil (mcast_server_object.in ()))
         {
@@ -19,8 +17,7 @@ ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      MCast::Server_var const mcast_srvr =
-        MCast::Server::_narrow (mcast_server_object.in ());
+      MCast::Server_var const mcast_srvr = MCast::Server::_narrow (mcast_server_object.in ());
 
       if (CORBA::is_nil (mcast_srvr.in ()))
         {
@@ -30,8 +27,7 @@ ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
         }
 
       // Invoke a request on the server
-      CORBA::Boolean const ret_value =
-        mcast_srvr->connect_server ();
+      CORBA::Boolean const ret_value = mcast_srvr->connect_server ();
 
       if (ret_value)
         {

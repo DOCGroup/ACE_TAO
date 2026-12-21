@@ -68,8 +68,7 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy (
-    new TAO::CSD::TP_Strategy ());
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy (new TAO::CSD::TP_Strategy ());
 
   csd_tp_strategy->set_num_threads (this->options_.num_servants);
 

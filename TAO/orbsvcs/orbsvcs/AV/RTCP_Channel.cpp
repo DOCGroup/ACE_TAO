@@ -283,8 +283,7 @@ RTCP_Channel_In::getRRBlock()
 
   // calculate the delay since last SR (dlsr)
   ACE_Time_Value const now = ACE_OS::gettimeofday ();
-  ACE_UINT32 const now32 = static_cast<ACE_UINT32> (now.sec () * 65536 +
-                                                   now.usec () * 0.065536);
+  ACE_UINT32 const now32 = static_cast<ACE_UINT32> (now.sec () * 65536 + now.usec () * 0.065536);
 
   local_block_ptr->dlsr_ = now32 - this->last_sr_time_;
 

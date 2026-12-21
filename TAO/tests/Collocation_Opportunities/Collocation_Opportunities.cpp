@@ -140,10 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[0] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-      PortableServer::POA_var const child_poa =
-        root_poa->create_POA ("child_poa",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("child_poa", poa_manager.in (), policies);
 
       // The servant var owns each servant; the raw aliases below are nonowning.
       test_i * const base_servant = new test_i (orb.in (), child_poa.in ());

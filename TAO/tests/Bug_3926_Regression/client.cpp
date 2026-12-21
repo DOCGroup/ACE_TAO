@@ -59,11 +59,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (ior.c_str ());
 
-      hello::GoodDay_var const server =
-        hello::GoodDay::_narrow (object.in ());
+      hello::GoodDay_var const server = hello::GoodDay::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

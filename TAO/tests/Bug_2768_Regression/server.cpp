@@ -57,8 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       IORTable::Table_var const table = IORTable::Table::_narrow (tobj.in ());
 
       // Get an object id for the name.
-      PortableServer::ObjectId_var const oid =
-        PortableServer::string_to_ObjectId ("Messenger");
+      PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId ("Messenger");
 
       // The POA borrows this stack servant for the lifetime of the event loop.
       Messenger_i messenger (orb.in ());

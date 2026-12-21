@@ -46,19 +46,16 @@ Test_i::test_method (CORBA::Short priority)
   // Use RTCurrent to find out the CORBA priority of the current
   // thread.
 
-  CORBA::Object_var const obj =
-    this->orb_->resolve_initial_references ("RTCurrent");
+  CORBA::Object_var const obj = this->orb_->resolve_initial_references ("RTCurrent");
 
-  RTCORBA::Current_var const current =
-    RTCORBA::Current::_narrow (obj.in ());
+  RTCORBA::Current_var const current = RTCORBA::Current::_narrow (obj.in ());
 
   if (CORBA::is_nil (obj.in ()))
   {
     throw CORBA::INTERNAL ();
   }
 
-  CORBA::Short const servant_thread_priority =
-    current->the_priority ();
+  CORBA::Short const servant_thread_priority = current->the_priority ();
 
   // Print out the info.
   if (servant_thread_priority != priority)
@@ -129,8 +126,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             ACE_TCHAR const *ior_output_file)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    ior_output_file_ (ior_output_file)
+    orb_ (CORBA::ORB::_duplicate (orb)), ior_output_file_ (ior_output_file)
 {
 }
 
@@ -142,8 +138,7 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -152,8 +147,7 @@ Task::svc ()
                             -1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       object = this->orb_->resolve_initial_references ("RTORB");
 
@@ -162,8 +156,7 @@ Task::svc ()
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var const current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       // Create POA with CLIENT_PROPAGATED PriorityModelPolicy,
       // and register Test object with it.
@@ -173,22 +166,16 @@ Task::svc ()
         rt_orb->create_priority_model_policy (RTCORBA::CLIENT_PROPAGATED,
                                               0);
 
-      PortableServer::POA_var const child_poa =
-        root_poa->create_POA ("Child_POA",
-                              poa_manager.in (),
-                              poa_policy_list);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("Child_POA", poa_manager.in (), poa_policy_list);
 
       Test_i server_impl (this->orb_.in ());
 
-      PortableServer::ObjectId_var const id =
-        child_poa->activate_object (std::addressof (server_impl));
+      PortableServer::ObjectId_var const id = child_poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var const server =
-        child_poa->id_to_reference (id.in ());
+      CORBA::Object_var const server = child_poa->id_to_reference (id.in ());
 
       // Print Object IOR.
-      CORBA::String_var const ior =
-        this->orb_->object_to_string (server.in ());
+      CORBA::String_var const ior = this->orb_->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n\n", ior.in ()));
 
@@ -207,8 +194,7 @@ Task::svc ()
         }
 
       // Get the initial priority of the current thread.
-      CORBA::Short const initial_thread_priority =
-        get_implicit_thread_CORBA_priority (this->orb_.in ());
+      CORBA::Short const initial_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
       current->the_priority (initial_thread_priority);
 
@@ -220,8 +206,7 @@ Task::svc ()
       ACE_DEBUG ((LM_DEBUG, "Server ORB event loop finished\n"));
 
       // Get the final priority of the current thread.
-      CORBA::Short const final_thread_priority =
-        current->the_priority ();
+      CORBA::Short const final_thread_priority = current->the_priority ();
 
       if (final_thread_priority != initial_thread_priority)
         {
@@ -257,8 +242,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Standard initialization:
       // parse arguments and get all the references (ORB,
       // RootPOA, RTORB, RTCurrent, POAManager).
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Server_Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -280,10 +264,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Task task (thread_manager, orb.in (), options.ior_output_file);
 
       // Task activation flags.
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =

@@ -63,9 +63,7 @@ ACEXML_Transcoder::ucs42utf8 (ACEXML_UCS4 src,
 {
   if (src < 0x10000)
     {
-      int const retv = ACEXML_Transcoder::utf162utf8
-                 (static_cast<ACEXML_UTF16> (src),
-                  dst, len);
+      int const retv = ACEXML_Transcoder::utf162utf8 (static_cast<ACEXML_UTF16> (src), dst, len);
       return (retv == ACEXML_IS_SURROGATE ? ACEXML_NON_UNICODE : retv);
     }
   else if (src >= 0x10000 && src < 0x110000)

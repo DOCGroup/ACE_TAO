@@ -18,8 +18,7 @@ static void const *const RESPONSE_BASE_ADDR {};
 #else
 // Default address for shared memory mapped files and SYSV shared
 // memory (defaults to 64 M).
-static void const *const REQUEST_BASE_ADDR =
-  reinterpret_cast<void const *> (static_cast<intptr_t> (64 * 1024 * 1024));
+static void const *const REQUEST_BASE_ADDR = reinterpret_cast<void const *> (static_cast<intptr_t> (64 * 1024 * 1024));
 
 // Default address for shared memory mapped files and SYSV shared
 // memory (defaults to 64 M).

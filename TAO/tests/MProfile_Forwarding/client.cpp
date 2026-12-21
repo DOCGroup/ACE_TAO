@@ -49,8 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var const objref =
-        orb->string_to_object (options.ior_input_file.c_str ());
+      CORBA::Object_var const objref = orb->string_to_object (options.ior_input_file.c_str ());
 
       if (objref.in () == nullptr)
         {
@@ -59,8 +58,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              -1);
         }
 
-      Simple_Server_var const server =
-        Simple_Server::_narrow (objref.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (objref.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

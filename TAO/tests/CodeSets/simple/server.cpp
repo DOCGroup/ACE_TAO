@@ -111,8 +111,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Initialize POA
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       // Check POA
       if (CORBA::is_nil (poa_object.in ()))
@@ -123,12 +122,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get the ROOT POA
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       // Get the POA manager
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Create a C++ implementation of CORBA object
       SimpleImpl *my_impl {};
@@ -138,8 +135,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var const safe (my_impl);
 
       // Create CORBA object for servant and REGISTER with POA
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (my_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (my_impl);
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 

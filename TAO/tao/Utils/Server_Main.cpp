@@ -65,8 +65,7 @@ TAO::Utils::Server_Main<SERVANT>::run (int argc, ACE_TCHAR *argv[]) const
               if (result == 0)
                 {
                   TAOLIB_ERROR ((LM_INFO,
-                                 "%T %C (%P|%t) Ready %C\n",
-                                 this->name_.c_str (), servant.identity ()));
+                                 "%T %C (%P|%t) Ready %C\n", this->name_.c_str (), servant.identity ()));
 
                   ACE_Time_Value tv (1, 0);
                   orb->run (tv);
@@ -99,8 +98,7 @@ TAO::Utils::Server_Main<SERVANT>::run (int argc, ACE_TCHAR *argv[]) const
           else
             {
               TAOLIB_ERROR ((LM_ERROR,
-                             "%T %C (%P|%t) ORB manager init failed\n",
-                             this->name_.c_str ()));
+                             "%T %C (%P|%t) ORB manager init failed\n", this->name_.c_str ()));
               result = -1;
             }
         }

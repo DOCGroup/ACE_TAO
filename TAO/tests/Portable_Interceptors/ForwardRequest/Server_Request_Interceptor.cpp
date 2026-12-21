@@ -41,8 +41,7 @@ Server_Request_Interceptor::receive_request_service_contexts (
 {
   ++this->request_count_;
 
-  CORBA::Boolean const response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
   if (!response_expected)
     {
@@ -75,8 +74,7 @@ void
 Server_Request_Interceptor::receive_request (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean const response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
   if (!response_expected)
     {
@@ -158,8 +156,7 @@ void
 Server_Request_Interceptor::send_other (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Boolean const response_expected =
-    ri->response_expected ();
+  CORBA::Boolean const response_expected = ri->response_expected ();
 
   if (!response_expected)
     {

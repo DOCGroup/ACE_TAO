@@ -141,8 +141,7 @@ setup_policies (CORBA::ORB_ptr orb, test_ptr object)
       policy_list[0]->destroy ();
     }
 
-  Messaging::SyncScope const sync =
-    eager_buffering ? Messaging::SYNC_NONE : TAO::SYNC_DELAYED_BUFFERING;
+  Messaging::SyncScope const sync = eager_buffering ? Messaging::SYNC_NONE : TAO::SYNC_DELAYED_BUFFERING;
 
   CORBA::Any sync_any;
   sync_any <<= sync;
@@ -169,8 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
       int const parse_args_result = parse_args (argc, argv);
@@ -180,15 +178,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Get an object reference from the argument string.
-      CORBA::Object_var const object =
-        orb->string_to_object (IOR.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (IOR.c_str ());
 
       // Try to narrow the object reference to a <test> reference.
       test_var const test_object_no_policy = test::_narrow (object.in ());
 
       // Setup buffering and timeout
-      test_var const test_object = setup_policies (orb.in (),
-                                                   test_object_no_policy.in ());
+      test_var const test_object = setup_policies (orb.in (), test_object_no_policy.in ());
 
       test::data the_data (data_bytes);
       the_data.length (data_bytes);

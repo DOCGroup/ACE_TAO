@@ -56,11 +56,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -69,17 +67,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
         {
@@ -105,11 +99,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Get the sender reference..
-      CORBA::Object_var const tmp =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior);
 
-      Test::Sender_var const sender =
-        Test::Sender::_narrow (tmp.in ());
+      Test::Sender_var const sender = Test::Sender::_narrow (tmp.in ());
 
       if (CORBA::is_nil (sender.in ()))
         {
@@ -131,8 +123,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // will have two threads that would make invocations..
       // this is the first oneway we do, so after this we would have a queue
       // on one of the transports
-      sender->active_objects (
-        static_cast<CORBA::Short> (options.number_of_client_tasks));
+      sender->active_objects (static_cast<CORBA::Short> (options.number_of_client_tasks));
 
       TAO::Transport_Cache_Manager &manager = orb->orb_core ()->lane_resources ().transport_cache ();
 

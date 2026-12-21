@@ -52,8 +52,7 @@ create_os_monitor (char const* name = nullptr,
       return {};
     }
 
-  char const* const working_name =
-    (name == nullptr ? OS_MP_TYPE::default_name () : name);
+  char const* const working_name = (name == nullptr ? OS_MP_TYPE::default_name () : name);
 
   Monitor_Base_Unique_Ptr retval (mgr->admin ().monitor_point (working_name));
 

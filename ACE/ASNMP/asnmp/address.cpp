@@ -476,9 +476,7 @@ int IpAddress::parse_address( char const *inaddr)
     int rc;
     if ((rc = resolve_to_address(inaddr, ipAddr)) == 0) {
         // now lets check out the dotted string
-        ACE_OS::strsncpy (ds,
-                          ACE_OS::inet_ntoa (ipAddr),
-                          std::size (ds));
+        ACE_OS::strsncpy (ds, ACE_OS::inet_ntoa (ipAddr), std::size (ds));
 
         if ( !parse_dotted_ipstring( ds))
         {
@@ -1217,8 +1215,7 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
   IpxAddress::format_output();
 }
 
-IpxAddress::~IpxAddress()
-= default;
+IpxAddress::~IpxAddress() = default;
 
 SnmpSyntax& IpxAddress::operator=( SnmpSyntax &val)
 {

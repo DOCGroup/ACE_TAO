@@ -115,10 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Supports_Test::test::_narrow (tmp.in ());
 
       if (CORBA::is_nil (my_test.in ()))
-        ACE_ERROR_RETURN ((LM_DEBUG,
-                           "Nil Supports_Test::test obj ref <%s>\n",
-                           options.ior),
-                          1);
+        ACE_ERROR_RETURN ((LM_DEBUG, "Nil Supports_Test::test obj ref <%s>\n", options.ior), 1);
 
       my_test->start ();
 
@@ -184,9 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "Client (%P.%t) completed test %d successfully\n",
-                  options.id));
+      ACE_DEBUG ((LM_DEBUG, "Client (%P.%t) completed test %d successfully\n", options.id));
     }
   catch (CORBA::Exception const& ex)
     {

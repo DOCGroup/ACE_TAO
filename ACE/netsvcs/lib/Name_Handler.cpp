@@ -379,10 +379,8 @@ int
 ACE_Name_Handler::shared_bind (int rebind)
 {
   ACE_TRACE ("ACE_Name_Handler::shared_bind");
-  ACE_NS_WString const a_name (this->name_request_.name (),
-                         this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
-  ACE_NS_WString const a_value (this->name_request_.value (),
-                          this->name_request_.value_len () / sizeof (ACE_WCHAR_T));
+  ACE_NS_WString const a_name (this->name_request_.name (), this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
+  ACE_NS_WString const a_value (this->name_request_.value (), this->name_request_.value_len () / sizeof (ACE_WCHAR_T));
   int result;
   if (rebind == 0)
     {
@@ -425,8 +423,7 @@ ACE_Name_Handler::resolve ()
 #if 0
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("request for RESOLVE\n")));
 #endif /* 0 */
-  ACE_NS_WString const a_name (this->name_request_.name (),
-                         this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
+  ACE_NS_WString const a_name (this->name_request_.name (), this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   // The following will deliver our reply back to client we
   // pre-suppose success (indicated by type RESOLVE).
@@ -458,8 +455,7 @@ ACE_Name_Handler::unbind ()
 #if 0
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("request for UNBIND\n")));
 #endif /* 0 */
-  ACE_NS_WString const a_name (this->name_request_.name (),
-                         this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
+  ACE_NS_WString const a_name (this->name_request_.name (), this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   if (this->naming_context ()->unbind (a_name) == 0)
     {
@@ -512,12 +508,10 @@ ACE_Name_Handler::lists ()
   ACE_TRACE ("ACE_Name_Handler::lists");
 
   ACE_PWSTRING_SET set;
-  ACE_NS_WString const pattern (this->name_request_.name (),
-                          this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
+  ACE_NS_WString const pattern (this->name_request_.name (), this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   // Get the index into the list table
-  int const index = ACE_LIST_MAP (this->name_request_.msg_type (),
-                            ACE_Name_Request::LIST_OP_MASK);
+  int const index = ACE_LIST_MAP (this->name_request_.msg_type (), ACE_Name_Request::LIST_OP_MASK);
 
   // Print the message type
   ACE_DEBUG ((LM_DEBUG, list_table_[index].description_));
@@ -566,8 +560,7 @@ ACE_Name_Handler::lists_entries ()
 {
   ACE_TRACE ("ACE_Name_Handler::lists_entries");
   ACE_BINDING_SET set;
-  ACE_NS_WString const pattern (this->name_request_.name (),
-                          this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
+  ACE_NS_WString const pattern (this->name_request_.name (), this->name_request_.name_len () / sizeof (ACE_WCHAR_T));
 
   int result = -1;
 

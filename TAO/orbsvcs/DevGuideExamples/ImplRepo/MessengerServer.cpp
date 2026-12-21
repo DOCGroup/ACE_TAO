@@ -47,8 +47,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i;
 
-    PortableServer::ObjectId_var const object_id =
-      PortableServer::string_to_ObjectId ("messenger_object");
+    PortableServer::ObjectId_var const object_id = PortableServer::string_to_ObjectId ("messenger_object");
 
     //
     // Activate the servant with the messenger POA,

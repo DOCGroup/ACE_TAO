@@ -70,8 +70,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
   attrs.sched_policy (sched_policy);
 
-  Kokyu::Priority_t const min_prio =
-    ACE_Sched_Params::priority_min (sched_policy);
+  Kokyu::Priority_t const min_prio = ACE_Sched_Params::priority_min (sched_policy);
 
   config_info[0].preemption_priority_ = 1;
   config_info[0].thread_priority_ = min_prio;

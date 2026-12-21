@@ -9,12 +9,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get a reference to the RootPOA
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       // Narrow down to the correct reference
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       // Set a POA Manager
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
@@ -29,8 +27,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       corbaname::Status_var const status = status_i._this ();
 
       // Get a reference to Naming Context
-      CORBA::Object_var const naming_context_object =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_context_object = orb->resolve_initial_references ("NameService");
 
       // Narrow down the reference
       CosNaming::NamingContext_var const naming_context =

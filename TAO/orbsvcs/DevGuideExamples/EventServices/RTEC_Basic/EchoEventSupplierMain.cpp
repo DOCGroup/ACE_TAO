@@ -31,8 +31,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     obj = root_context->resolve_str ("EventService");
 
     // Downcast the object reference to an EventChannel reference.
-    RtecEventChannelAdmin::EventChannel_var const ec =
-      RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
+    RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
     if (CORBA::is_nil (ec.in ()))
       {
         std::cerr << "Could not resolve EchoEventChannel." << std::endl;
@@ -43,22 +42,19 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers ();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
-    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer =
-      admin->obtain_push_consumer ();
+    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();
 
     // Get the RootPOA.
     obj = orb->resolve_initial_references ("RootPOA");
     PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
 
     // Instantiate an EchoEventSupplier_i servant.
-    PortableServer::Servant_var<EchoEventSupplier_i> const servant =
-      new EchoEventSupplier_i (orb.in ());
+    PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
     PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
     CORBA::Object_var const supplier_obj = poa->id_to_reference (oid.in ());
-    RtecEventComm::PushSupplier_var const supplier =
-      RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
+    RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Publish the events the supplier provides.
     ACE_SupplierQOS_Factory qos;

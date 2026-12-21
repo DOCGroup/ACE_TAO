@@ -58,10 +58,7 @@ ServantLocator::preinvoke (PortableServer::ObjectId const &oid,
                            char const * /* operation */,
                            PortableServer::ServantLocator::Cookie &cookie)
 {
-  PortableServer::Servant const servant =
-    (*servant_supplier_) (oid,
-                          poa,
-                          this->orb_.in ());
+  PortableServer::Servant const servant = (*servant_supplier_) (oid, poa, this->orb_.in ());
   if (servant != nullptr)
     {
       // Return the servant as the cookie , used as a check when
@@ -88,8 +85,7 @@ ServantLocator::postinvoke (PortableServer::ObjectId const &oid,
                             PortableServer::Servant servant)
 {
   // Check the passed servant with the cookie.
-  PortableServer::Servant const my_servant =
-    reinterpret_cast<PortableServer::Servant> (cookie);
+  PortableServer::Servant const my_servant = reinterpret_cast<PortableServer::Servant> (cookie);
 
   ACE_ASSERT (servant == my_servant);
 

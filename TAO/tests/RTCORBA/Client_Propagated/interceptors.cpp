@@ -78,8 +78,7 @@ Client_Request_Interceptor::receive_exception (
 
   CORBA::Object_var const target = ri->target ();
 
-  CORBA::String_var const ior =
-    this->orb_->object_to_string (target.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (target.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               "%C.received_exception "

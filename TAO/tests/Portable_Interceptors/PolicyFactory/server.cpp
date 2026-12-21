@@ -213,14 +213,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);  // No CORBA exceptions yet!
-      PortableInterceptor::ORBInitializer_var const orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc,
-                                                  argv,
-                                                  "test_orb");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "test_orb");
 
       // Create the test policy.
 
@@ -228,8 +225,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Any any {};
       any <<= val;
 
-      CORBA::Policy_var const p (orb->create_policy (Test::POLICY_TYPE,
-                                                     any));
+      CORBA::Policy_var const p (orb->create_policy (Test::POLICY_TYPE, any));
 
       CORBA::PolicyType const ptype (p->policy_type ());
 
@@ -249,11 +245,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         throw CORBA::INTERNAL ();
       }
 
-      CORBA::Object_var const obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -268,18 +262,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       check_policy_index (policy.in ());
       check_failed_policy_set_copy (root_poa.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies (1);
       policies.length (1);
 
       policies[0] = policy->copy ();
 
-      PortableServer::POA_var const poa =
-        root_poa->create_POA ("Test POA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const poa = root_poa->create_POA ("Test POA", poa_manager.in (), policies);
 
       policy->destroy ();
 

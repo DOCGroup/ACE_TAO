@@ -26,8 +26,7 @@ Peer_Handler::Peer_Handler (int iterations)
 int
 Peer_Handler::open (void *)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("activating %H\n"),
-              this->get_handle ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("activating %H\n"), this->get_handle ()));
 
   // If iterations_ has not been set, read from stdin.
   if (this->iterations_ == 0)
@@ -77,9 +76,7 @@ Peer_Handler::handle_input (ACE_HANDLE)
 {
   char buf[BUFSIZ] {};
 
-  ssize_t const n = ACE_OS::read (ACE_STDIN,
-                                  buf,
-                                  sizeof buf);
+  ssize_t const n = ACE_OS::read (ACE_STDIN, buf, sizeof buf);
 
   if (n > 0)
     {
@@ -153,9 +150,7 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Opening %s\n"),
-              this->rendezvous_.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), this->rendezvous_.c_str ()));
 
   // ACE_Connector owns this handler and may destroy it through close() on failure.
   Peer_Handler *ph {};

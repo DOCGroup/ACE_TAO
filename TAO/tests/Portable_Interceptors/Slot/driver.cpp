@@ -38,8 +38,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     CORBA::ORB_var const orb (CORBA::ORB_init (argc, argv));
 
     CORBA::Object_var const pic_obj (orb->resolve_initial_references ("PICurrent"));
-    PortableInterceptor::Current_var const pic (
-      PortableInterceptor::Current::_narrow (pic_obj.in ()));
+    PortableInterceptor::Current_var const pic (PortableInterceptor::Current::_narrow (pic_obj.in ()));
 
     CORBA::Any in {};
     CORBA::ULong constexpr slot_value {1};

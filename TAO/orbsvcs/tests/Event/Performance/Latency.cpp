@@ -197,8 +197,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "Calibrating high res timer ...."));
       ACE_High_Res_Timer::calibrate ();
 
-      ACE_High_Res_Timer::global_scale_factor_type const gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
       ACE_DEBUG ((LM_DEBUG, "Done (%d)\n", gsf));
       if (do_dump_history)
         {
@@ -210,8 +209,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       stats.dump_results (ACE_TEXT("Latency"), gsf);
 
       ACE_hrtime_t const elapsed_microseconds = (end - start) / gsf;
-      double const elapsed_seconds =
-        ACE_CU64_TO_CU32(elapsed_microseconds) / 1000000.0;
+      double const elapsed_seconds = ACE_CU64_TO_CU32(elapsed_microseconds) / 1000000.0;
       double const throughput = static_cast<double> (iterations) / elapsed_seconds;
 
       ACE_DEBUG ((LM_DEBUG, "Throughtput: %f\n", throughput));

@@ -23,8 +23,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // First initialize the ORB, that will remove some arguments...
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // There must be at least one argument, the file that has to be
       // retrieved
@@ -38,12 +37,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Use the first argument to create the object reference.
-      CORBA::Object_var const object =
-        orb->string_to_object (argv[1]);
+      CORBA::Object_var const object = orb->string_to_object (argv[1]);
 
       // Check if this object reference is a valid one..
-      CORBA::Boolean const not_exists =
-        object->_non_existent ();
+      CORBA::Boolean const not_exists = object->_non_existent ();
 
       if (not_exists)
         {

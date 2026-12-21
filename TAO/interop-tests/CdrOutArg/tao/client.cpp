@@ -55,8 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Interop::CDR_Out_Arg_var const server =
-        Interop::CDR_Out_Arg::_narrow (object.in ());
+      Interop::CDR_Out_Arg_var const server = Interop::CDR_Out_Arg::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

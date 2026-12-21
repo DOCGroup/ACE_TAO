@@ -40,8 +40,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::ObjectId_var const oid1 = root_poa->activate_object (udp);
     CORBA::Object_var const udp_obj1 = root_poa->id_to_reference (oid1.in ());
 
-    CORBA::String_var const ior =
-        orb->object_to_string (udp_obj1.in ());
+    CORBA::String_var const ior = orb->object_to_string (udp_obj1.in ());
 
     ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

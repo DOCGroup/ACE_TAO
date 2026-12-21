@@ -18,8 +18,7 @@ Oneway_Receiver::destroy ()
 {
   PortableServer::POA_var const poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var const id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 }

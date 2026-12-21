@@ -22,8 +22,7 @@ Notify_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv [])
       return -1;
     }
 
-  CORBA::Object_var const poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   if (CORBA::is_nil (poa_object.in ()))
   {
@@ -35,8 +34,7 @@ Notify_Logging_Service::init_ORB (int & argc, ACE_TCHAR * argv [])
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var const poa_manager =
-    this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
 
   poa_manager->activate ();
 
@@ -121,8 +119,7 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
     notify_log_factory->activate (this->orb_.in (),
                                   this->poa_.in ());
 
-  CORBA::String_var const ior =
-    this->orb_->object_to_string (obj.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
   CORBA::Object_var const table_object =
     this->orb_->resolve_initial_references ("IORTable");
@@ -204,8 +201,7 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 void
 Notify_Logging_Service::resolve_naming_service ()
 {
-  CORBA::Object_var const naming_obj =
-    this->orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references ("NameService");
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))

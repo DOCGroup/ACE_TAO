@@ -849,8 +849,7 @@ run_main (int, ACE_TCHAR *[])
 
     sstr.rep (const_cast<char *>(str));
 
-    ACE_SString const tmp =
-      sstr.substring (2, 300);
+    ACE_SString const tmp = sstr.substring (2, 300);
 
     if (tmp.length () == 300)
     {

@@ -221,8 +221,7 @@ TAO_ZIOP_Loader::decompress (ACE_Data_Block **db, TAO_Queued_Data& qd,
 
           if (decompress (compressor.in (), data.data, myout))
             {
-              size_t const new_data_length = static_cast<size_t> (
-                data.original_length + TAO_GIOP_MESSAGE_HEADER_LEN);
+              size_t const new_data_length = static_cast<size_t> (data.original_length + TAO_GIOP_MESSAGE_HEADER_LEN);
 
               ACE_Message_Block mb (new_data_length);
               qd.msg_block ()->rd_ptr (initial_rd_ptr);

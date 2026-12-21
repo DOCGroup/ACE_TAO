@@ -959,8 +959,7 @@ TAO_Contained_i::move_pre_process (CORBA::Container_ptr container,
                                                 ACE_TEXT("path"),
                                                 path);
 
-      if (ref_name == ACE_TEXT_CHAR_TO_TCHAR (name)
-          && path == ACE_TEXT_CHAR_TO_TCHAR (contained_path))
+      if (ref_name == ACE_TEXT_CHAR_TO_TCHAR (name) && path == ACE_TEXT_CHAR_TO_TCHAR (contained_path))
         {
           ref_name += ACE_TEXT_CHAR_TO_TCHAR (this->repo_->extension ());
           this->repo_->config ()->set_string_value (ref_key,

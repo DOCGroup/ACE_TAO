@@ -49,11 +49,9 @@ Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
 
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -62,8 +60,7 @@ Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (this->parse_args (argc, argv) != 0)
       {
@@ -77,17 +74,13 @@ Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
 
       PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (hello_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
 
-      CORBA::Object_var const hello_obj =
-        root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const hello_obj = root_poa->id_to_reference (id.in ());
 
-      Test::Hello_var const hello =
-        Test::Hello::_narrow (hello_obj.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (hello_obj.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (hello.in ());
+      CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       poa_manager->activate ();
 

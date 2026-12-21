@@ -106,16 +106,13 @@ Manager::init (int& argc,
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var const obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var const root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var const poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 }
@@ -131,16 +128,14 @@ Manager::make_merged_iors (Client_Options const &options)
     return -1;
   }
 
-  TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-    TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+  TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
   if (CORBA::is_nil (iorm.in ()))
   {
     return -1;
   }
 
-  CORBA::Object_var first {this->orb_->string_to_object (
-    ACE_TEXT_ALWAYS_CHAR (options.first_ior))};
+  CORBA::Object_var first {this->orb_->string_to_object (ACE_TEXT_ALWAYS_CHAR (options.first_ior))};
 
   if (CORBA::is_nil (first.in ()))
   {
@@ -170,8 +165,7 @@ Manager::make_merged_iors (Client_Options const &options)
       return -1;
     }
 
-  CORBA::Object_var const second = this->orb_->string_to_object (
-    ACE_TEXT_ALWAYS_CHAR (options.second_ior));
+  CORBA::Object_var const second = this->orb_->string_to_object (ACE_TEXT_ALWAYS_CHAR (options.second_ior));
 
   if (CORBA::is_nil (second.in ()))
     {
@@ -255,8 +249,7 @@ Manager::write_to_files (Client_Options const &options)
 int
 Manager::write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file)
 {
-  CORBA::String_var const iorref =
-    this->orb_->object_to_string (ior);
+  CORBA::String_var const iorref = this->orb_->object_to_string (ior);
 
   if (ior_output_file != nullptr)
     {
@@ -306,8 +299,7 @@ int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const *execute_key)
   try
     {
       // Make a remote call
-      CORBA::String_var const s =
-        server->remote_call ();
+      CORBA::String_var const s = server->remote_call ();
 
       received = s.in () == nullptr ? "(null)" : s.in ();
     }
@@ -383,8 +375,7 @@ int run_abort_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, ACE_
   return 0;
 }
 
-int
-run_test (Simple_Server_ptr server, Client_Options const &options)
+int run_test (Simple_Server_ptr server, Client_Options const &options)
 {
   int rv = run_abort_test (server, options.first_key, options.second_key);
 
@@ -414,8 +405,7 @@ Client_i::init (Client_Options const &options)
   CORBA::Object_var const object =
     this->orb_->string_to_object (iogrstr.c_str ());
 
-  Simple_Server_var const server =
-    Simple_Server::_narrow (object.in ());
+  Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
   if (CORBA::is_nil (server.in ()))
     {

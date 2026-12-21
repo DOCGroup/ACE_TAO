@@ -106,8 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Time_impl time_servant;
 
       // Write its stringified reference to stdout.
-      PortableServer::ObjectId_var const id =
-        poa->activate_object (std::addressof (time_servant));
+      PortableServer::ObjectId_var const id = poa->activate_object (std::addressof (time_servant));
 
       CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
@@ -141,8 +140,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Explicit Event Loop.
       while (!done)
         {
-          CORBA::Boolean const pending =
-            orb->work_pending ();
+          CORBA::Boolean const pending = orb->work_pending ();
 
           if (pending)
             {

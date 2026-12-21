@@ -42,8 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Client_Options options;
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
       {
@@ -56,10 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (test.in ()))
         {
-          ACE_ERROR_RETURN ((LM_DEBUG,
-                             ACE_TEXT ("Nil Test reference <%s>\n"),
-                             options.ior.c_str ()),
-                            1);
+          ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Nil Test reference <%s>\n"), options.ior.c_str ()), 1);
         }
 
       // Try a few times until we run out of "trys" or we no longer get

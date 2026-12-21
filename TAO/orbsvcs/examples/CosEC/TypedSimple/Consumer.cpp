@@ -34,8 +34,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_TCHAR const *ior_output_file = ACE_TEXT ("Consumer.ior");
       if (parse_args (argc, argv, ior_output_file) != 0)
@@ -43,27 +42,21 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const poa_obj =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (poa_obj.in ());
-      PortableServer::POAManager_var const poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const poa_obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Obtain the event channel using the Naming Service.
-      CORBA::Object_var const nam_obj =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const nam_obj = orb->resolve_initial_references ("NameService");
 
-      CosNaming::NamingContext_var const root_context =
-        CosNaming::NamingContext::_narrow (nam_obj.in ());
+      CosNaming::NamingContext_var const root_context = CosNaming::NamingContext::_narrow (nam_obj.in ());
 
       CosNaming::Name channel_name (1);
       channel_name.length (1);
       channel_name[0].id = CORBA::string_dup ("CountryEventChannel");
 
-      CORBA::Object_var const ec_obj =
-        root_context->resolve (channel_name);
+      CORBA::Object_var const ec_obj = root_context->resolve (channel_name);
 
       // Downcast the object reference to a TypedEventChannel reference
       CosTypedEventChannelAdmin::TypedEventChannel_var const typed_event_channel =
@@ -82,8 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       proxy_push_supplier->connect_push_consumer (typed_consumer.in ());
 
-      CORBA::String_var const str =
-        orb->object_to_string (typed_consumer.in ());
+      CORBA::String_var const str = orb->object_to_string (typed_consumer.in ());
 
       {
         std::unique_ptr<FILE, int (*) (FILE *)> const output_file (

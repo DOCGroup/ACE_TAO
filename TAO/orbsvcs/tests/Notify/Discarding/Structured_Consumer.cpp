@@ -164,8 +164,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           if (!CORBA::is_nil (admin.in ()))
             {
-              Notify_Structured_Push_Consumer* consumer =
-                create_consumers (admin.in (), &client, client.options ());
+              Notify_Structured_Push_Consumer* consumer = create_consumers (admin.in (), &client, client.options ());
               // Tell the supplier to go
               sig->go ();
 

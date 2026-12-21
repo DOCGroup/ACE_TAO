@@ -31,8 +31,7 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
       this->orb_ =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -41,11 +40,9 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (this->parse_args (argc, argv))
       {
@@ -905,8 +902,7 @@ ECM_Local_Federation::supplier_timeout (RtecEventComm::PushConsumer_ptr consumer
       this->driver_->federation_has_shutdown (this);
       return;
     }
-  size_t const i = static_cast<size_t> (this->event_count_) %
-    this->federation_->supplier_types ();
+  size_t const i = static_cast<size_t> (this->event_count_) % this->federation_->supplier_types ();
   s.header.type = this->federation_->supplier_ipaddr (i);
 
   consumer->push (sent);

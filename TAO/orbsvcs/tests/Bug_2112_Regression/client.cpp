@@ -14,8 +14,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       constexpr TimeBase::TimeT timeout {5 * 10000000};
 
       CORBA::Object_var obj {orb->resolve_initial_references ("ORBPolicyManager")};
-      CORBA::PolicyManager_var const policy_manager =
-        CORBA::PolicyManager::_narrow (obj.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (obj.in ());
 
       CORBA::PolicyList policy_list {};
       policy_manager->set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);

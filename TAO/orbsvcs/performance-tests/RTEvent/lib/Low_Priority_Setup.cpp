@@ -82,9 +82,7 @@ Low_Priority_Setup (int consumer_count,
                             this->clients_[j].supplier (),
                             barrier);
       this->tasks_[j].thr_mgr (&this->thr_mgr_);
-      this->stoppers_[j] = std::make_unique<Send_Task_Stopper> (thread_priority,
-                                                               thread_sched_class,
-                                                               &this->tasks_[j]);
+      this->stoppers_[j] = std::make_unique<Send_Task_Stopper> (thread_priority, thread_sched_class, &this->tasks_[j]);
     }
 }
 

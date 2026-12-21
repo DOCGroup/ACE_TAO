@@ -47,8 +47,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     obj = root_context->resolve_str (ACE_TEXT_ALWAYS_CHAR (ecname));
 
     // Downcast the object reference to an EventChannel reference.
-    RtecEventChannelAdmin::EventChannel_var const ec =
-      RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
+    RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
     if (CORBA::is_nil (ec.in ()))
       {
         std::cerr << "Could not narrow EchoEventChannel." << std::endl;
@@ -60,8 +59,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     RtecEventChannelAdmin::ConsumerAdmin_var const admin = ec->for_consumers ();
 
     // Obtain a reference to the push supplier proxy.
-    RtecEventChannelAdmin::ProxyPushSupplier_var const supplier =
-      admin->obtain_push_supplier ();
+    RtecEventChannelAdmin::ProxyPushSupplier_var const supplier = admin->obtain_push_supplier ();
 
     // Get the RootPOA.
     obj = orb->resolve_initial_references ("RootPOA");
@@ -73,8 +71,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       new EchoEventConsumer_i (orb.in (), supplier.in (), EVENT_LIMIT);
     PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
     CORBA::Object_var const consumer_obj = poa->id_to_reference (oid.in ());
-    RtecEventComm::PushConsumer_var const consumer =
-      RtecEventComm::PushConsumer::_narrow (consumer_obj.in ());
+    RtecEventComm::PushConsumer_var const consumer = RtecEventComm::PushConsumer::_narrow (consumer_obj.in ());
 
     // Connect as a consumer.
     ACE_ConsumerQOS_Factory qos;

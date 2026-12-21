@@ -183,9 +183,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   TestTask test_ (argc, argv);
   if (test_.activate () == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("Unable to start test task.\n")),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Unable to start test task.\n")), -1);
     }
 
   test_.wait ();

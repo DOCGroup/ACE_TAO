@@ -96,8 +96,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Servant 1
       test_i servant1 (1, orb.in ());
 
-      PortableServer::POA_var const first_poa (
-        root_poa->create_POA ("first POA", poa_manager.in (), policies));
+      PortableServer::POA_var const first_poa (root_poa->create_POA ("first POA", poa_manager.in (), policies));
 
       PortableServer::ObjectId_var const oid1 (first_poa->activate_object (std::addressof (servant1)));
 
@@ -112,8 +111,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Servant 2
       test_i servant2 (2, orb.in ());
 
-      PortableServer::POA_var const second_poa (
-        root_poa->create_POA ("second POA", poa_manager.in (), policies));
+      PortableServer::POA_var const second_poa (root_poa->create_POA ("second POA", poa_manager.in (), policies));
 
       PortableServer::ObjectId_var const oid2 (second_poa->activate_object (std::addressof (servant2)));
 

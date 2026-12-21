@@ -60,8 +60,7 @@ Client_Request_Interceptor::receive_exception (
   if (this->exception_count_ == 1)
     {
       ACE_DEBUG ((LM_DEBUG, "forwarding client to the second server\n"));
-      CORBA::Object_var const first_forward =
-        this->orb_->string_to_object (this->first_forward_str_.in ());
+      CORBA::Object_var const first_forward = this->orb_->string_to_object (this->first_forward_str_.in ());
 
       // Notice that this is not a permanent forward.
       throw PortableInterceptor::ForwardRequest (first_forward.in ());
@@ -69,8 +68,7 @@ Client_Request_Interceptor::receive_exception (
   else if (this->exception_count_ == 2)
     {
       ACE_DEBUG ((LM_DEBUG, "forwarding client to the third server\n"));
-      CORBA::Object_var const second_forward =
-        this->orb_->string_to_object (this->second_forward_str_.in ());
+      CORBA::Object_var const second_forward = this->orb_->string_to_object (this->second_forward_str_.in ());
 
       // Notice that this is not a permanent forward.
       throw PortableInterceptor::ForwardRequest (second_forward.in ());

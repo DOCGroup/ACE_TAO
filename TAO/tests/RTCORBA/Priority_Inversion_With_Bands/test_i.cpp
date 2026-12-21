@@ -14,8 +14,7 @@ test_i::test_i (CORBA::ORB_ptr orb,
     low_priority_ (low_priority),
     high_priority_ (high_priority)
 {
-  CORBA::Object_var const object =
-    this->orb_->resolve_initial_references ("RTCurrent");
+  CORBA::Object_var const object = this->orb_->resolve_initial_references ("RTCurrent");
 
   this->rt_current_ =
     RTCORBA::Current::_narrow (object.in ());
@@ -28,15 +27,12 @@ void
 test_i::method (CORBA::ULong work, char const *iteration)
 {
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources * const tss =
-    this->orb_->orb_core ()->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources * const tss = this->orb_->orb_core ()->get_tss_resources ();
 
   /// Get the lane attribute in TSS.
-  TAO_Thread_Lane * const lane =
-    static_cast<TAO_Thread_Lane *> (tss->lane_);
+  TAO_Thread_Lane * const lane = static_cast<TAO_Thread_Lane *> (tss->lane_);
 
-  RTCORBA::Priority const current_priority =
-    this->rt_current_->the_priority ();
+  RTCORBA::Priority const current_priority = this->rt_current_->the_priority ();
 
   char const *priority_string {"unknown"};
   if (current_priority == this->low_priority_)

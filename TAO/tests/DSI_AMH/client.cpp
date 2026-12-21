@@ -56,11 +56,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Test::Roundtrip_var const roundtrip =
-        Test::Roundtrip::_narrow (object.in ());
+      Test::Roundtrip_var const roundtrip = Test::Roundtrip::_narrow (object.in ());
 
       if (CORBA::is_nil (roundtrip.in ()))
         {
@@ -77,8 +75,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           if (TAO_debug_level > 0)
           {
-            ACE_DEBUG ((LM_DEBUG, "test return value: %Q\n",
-                        static_cast<ACE_UINT64> (retval)));
+            ACE_DEBUG ((LM_DEBUG, "test return value: %Q\n", static_cast<ACE_UINT64> (retval)));
           }
         }
       ACE_DEBUG ((LM_DEBUG, "test finished\n"));

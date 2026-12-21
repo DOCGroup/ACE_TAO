@@ -50,10 +50,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t const result = std::fwrite (frame->rd_ptr (),
-                                              1,
-                                              frame->length (),
-                                              output_file);
+      size_t const result = std::fwrite (frame->rd_ptr (), 1, frame->length (), output_file);
 
       if (result != frame->length ())
         {
@@ -81,8 +78,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
       this->mb_.wr_ptr (n);
 
       // Send frame.
-      int const result =
-        RECEIVER::instance ()->protocol_object ()->send_frame (std::addressof (this->mb_));
+      int const result = RECEIVER::instance ()->protocol_object ()->send_frame (std::addressof (this->mb_));
 
       if (result < 0)
         {

@@ -141,8 +141,7 @@ Test_DynEnum::run_test ()
         ACE_DEBUG ((LM_DEBUG,
                   "testing: equal\n"));
 
-        CORBA::Boolean const equal =
-          de1->equal (de2.in ());
+        CORBA::Boolean const equal = de1->equal (de2.in ());
 
         if (equal)
           {

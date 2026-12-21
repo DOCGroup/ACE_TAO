@@ -68,8 +68,7 @@ public:
     state <<= number;
 
     Object_var const obj (orb_->resolve_initial_references ("PICurrent"));
-    PortableInterceptor::Current_var const pic (
-      PortableInterceptor::Current::_narrow (obj.in ()));
+    PortableInterceptor::Current_var const pic (PortableInterceptor::Current::_narrow (obj.in ()));
 
     pic->set_slot (slot_id, state);
 
@@ -198,8 +197,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Transfer the initial servant reference to the owning var.
       ServantBase_var const impl_var (impl);
 
-      PortableServer::ObjectId_var const id_act =
-        root_poa->activate_object (impl);
+      PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 

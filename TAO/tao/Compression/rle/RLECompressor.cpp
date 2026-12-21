@@ -42,9 +42,7 @@ namespace TAO
   }
 
   void
-  RLECompressor::compress (
-    ::Compression::Buffer const &source,
-    ::Compression::Buffer &target)
+  RLECompressor::compress (::Compression::Buffer const &source,::Compression::Buffer &target)
   {
     // Ensure maximum is at least 1.1 times the input length.
     target.length (static_cast<CORBA::ULong> ((source.length () * 1.1) + 32U));

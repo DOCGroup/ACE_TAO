@@ -161,8 +161,7 @@ TAO_Notify_Tests_Driver::TAO_Notify_Tests_Driver ()
   LOOKUP_MANAGER->_register (this);
 }
 
-TAO_Notify_Tests_Driver::~TAO_Notify_Tests_Driver ()
-= default;
+TAO_Notify_Tests_Driver::~TAO_Notify_Tests_Driver () = default;
 
 int
 TAO_Notify_Tests_Driver::parse_args (int argc, ACE_TCHAR *argv[])

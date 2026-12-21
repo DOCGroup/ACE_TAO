@@ -241,8 +241,7 @@ cached_connect (STRATEGY_CONNECTOR &con,
   // Perform a blocking connect to the server using the Strategy
   // Connector with a connection caching strategy.
   Client_Svc_Handler *svc_handler {};
-  int const result = con.connect (svc_handler,
-                            remote_addr);
+  int const result = con.connect (svc_handler, remote_addr);
   if (result == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

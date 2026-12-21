@@ -75,8 +75,7 @@ TAO_IORInterceptor_Adapter_Impl::establish_components (TAO_Root_POA *poa)
           // IORInterceptors.
           if (TAO_debug_level > 1)
             {
-              CORBA::String_var const name =
-                this->ior_interceptor_list_.interceptor (i)->name ();
+              CORBA::String_var const name = this->ior_interceptor_list_.interceptor (i)->name ();
               // @@ What do we do if we get an exception here?
 
               if (name.in () != nullptr)
@@ -118,8 +117,7 @@ TAO_IORInterceptor_Adapter_Impl::components_established (
     {
       try
         {
-          PortableInterceptor::IORInterceptor_ptr const ior_interceptor =
-            this->ior_interceptor_list_.interceptor (j);
+          PortableInterceptor::IORInterceptor_ptr const ior_interceptor = this->ior_interceptor_list_.interceptor (j);
 
           PortableInterceptor::IORInterceptor_3_0_var const ior_3_interceptor =
             PortableInterceptor::IORInterceptor_3_0::_narrow (ior_interceptor);
@@ -155,8 +153,7 @@ TAO_IORInterceptor_Adapter_Impl::adapter_state_changed (
 
   for (size_t counter {}; counter < array_obj_ref_template.size(); ++counter)
     {
-      PortableInterceptor::ObjectReferenceTemplate * const member =
-        array_obj_ref_template[counter];
+      PortableInterceptor::ObjectReferenceTemplate * const member = array_obj_ref_template[counter];
 
       CORBA::add_ref (member);
 
@@ -165,8 +162,7 @@ TAO_IORInterceptor_Adapter_Impl::adapter_state_changed (
 
   for (size_t i {}; i < interceptor_count; ++i)
     {
-      PortableInterceptor::IORInterceptor_ptr const ior_interceptor =
-        this->ior_interceptor_list_.interceptor (i);
+      PortableInterceptor::IORInterceptor_ptr const ior_interceptor = this->ior_interceptor_list_.interceptor (i);
 
       PortableInterceptor::IORInterceptor_3_0_var const ior_3_interceptor =
         PortableInterceptor::IORInterceptor_3_0::_narrow (ior_interceptor);
@@ -192,8 +188,7 @@ TAO_IORInterceptor_Adapter_Impl::adapter_manager_state_changed (char const *id, 
 
   for (size_t i {}; i < interceptor_count; ++i)
     {
-      PortableInterceptor::IORInterceptor_ptr const ior_interceptor =
-        this->ior_interceptor_list_.interceptor (i);
+      PortableInterceptor::IORInterceptor_ptr const ior_interceptor = this->ior_interceptor_list_.interceptor (i);
 
       PortableInterceptor::IORInterceptor_3_0_var const ior_3_interceptor =
         PortableInterceptor::IORInterceptor_3_0::_narrow (ior_interceptor);

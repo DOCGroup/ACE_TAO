@@ -113,8 +113,7 @@ parse_args (int argc, ACE_TCHAR **argv, Registration_Options &options)
 // Code for printing stats
 //
 void
-print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time,
-             u_long iterations)
+print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time, u_long iterations)
 {
   if (iterations > 0)
     {
@@ -151,8 +150,7 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time,
 // Measures how well the reverse hash map works.
 //
 void
-reverse_map_effectiveness (test_i const *servants,
-                           u_long iterations)
+reverse_map_effectiveness (test_i const *servants, u_long iterations)
 {
   // Size of the active object map
   TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const& parameters =
@@ -225,8 +223,7 @@ public:
     // compute average time.
     ACE_DEBUG ((LM_DEBUG, "\n%C stats...\n",
                 this->test_name_));
-    print_stats (elapsed_time,
-                 this->iterations_);
+    print_stats (elapsed_time, this->iterations_);
   }
   stats (stats const&) = delete;
   stats& operator= (stats const&) = delete;
@@ -242,8 +239,7 @@ private:
 };
 
 void
-child_poa_testing (PortableServer::POA_ptr root_poa,
-                   Registration_Options const& options)
+child_poa_testing (PortableServer::POA_ptr root_poa, Registration_Options const& options)
 {
   // Policies for the child POA.
   CORBA::PolicyList policies (1);

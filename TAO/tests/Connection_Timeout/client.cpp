@@ -43,8 +43,7 @@ test_timeout (CORBA::Object_ptr object, ACE_TString const &ior)
   try
     {
       // First connection happens here..
-      Test::Hello_var const hello =
-        Test::Hello::_narrow (object);
+      Test::Hello_var const hello = Test::Hello::_narrow (object);
 
       if (CORBA::is_nil (hello.in ()))
         {
@@ -54,8 +53,7 @@ test_timeout (CORBA::Object_ptr object, ACE_TString const &ior)
                             1);
         }
 
-      CORBA::String_var const the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string.in ()));
@@ -109,14 +107,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const tmp =
-        orb->string_to_object (ior.c_str ());
+      CORBA::Object_var const tmp = orb->string_to_object (ior.c_str ());
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       constexpr TimeBase::TimeT timeout_period = 1000000;
       CORBA::Any timeout_as_any;

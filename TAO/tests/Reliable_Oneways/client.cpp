@@ -93,8 +93,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       CORBA::Object_var const tmp = orb->string_to_object (context.ior.c_str ());
-      Test::Oneway_Receiver_var const oneway_receiver =
-        Test::Oneway_Receiver::_narrow (tmp.in ());
+      Test::Oneway_Receiver_var const oneway_receiver = Test::Oneway_Receiver::_narrow (tmp.in ());
 
       if (CORBA::is_nil (oneway_receiver.in ()))
         {
@@ -169,10 +168,8 @@ set_sync_scope_policy (Messaging::SyncScope sync_scope)
   int argc {};
   ACE_TCHAR **argv {};
   CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-  CORBA::Object_var const object =
-    orb->resolve_initial_references ("PolicyCurrent");
-  CORBA::PolicyCurrent_var const policy_current =
-    CORBA::PolicyCurrent::_narrow (object.in ());
+  CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
+  CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
   if (CORBA::is_nil (policy_current.in ()))
     {
@@ -221,30 +218,24 @@ run_one_iteration (int iteration,
 
 /// Helper routine to set breakpoints during failures.
 void
-call_failed (CORBA::SystemException const &ex,
-             Test_Context &context)
+call_failed (CORBA::SystemException const &ex, Test_Context &context)
 {
   ++context.failed_calls;
   ex._tao_print_exception ("Exception raised");
 }
 
 void
-run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver,
-                           Test_Context &context)
+run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context)
 {
   set_sync_scope_policy (Messaging::SYNC_WITH_TARGET);
-  Test::Shutdown_Helper_var const shutdown_helper =
-    oneway_receiver->get_shutdown_helper ();
+  Test::Shutdown_Helper_var const shutdown_helper = oneway_receiver->get_shutdown_helper ();
   bool had_comm_failure {};
 
   for (int iteration {}; iteration != context.iterations; ++iteration)
     {
       try
         {
-          run_one_iteration (iteration,
-                             oneway_receiver,
-                             shutdown_helper.in (),
-                             context);
+          run_one_iteration (iteration, oneway_receiver, shutdown_helper.in (), context);
         }
       catch (CORBA::NO_PERMISSION const &ex)
         {
@@ -299,12 +290,10 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver,
 }
 
 void
-run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver,
-                           Test_Context &context)
+run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context)
 {
   set_sync_scope_policy (Messaging::SYNC_WITH_SERVER);
-  Test::Shutdown_Helper_var const shutdown_helper =
-    oneway_receiver->get_shutdown_helper ();
+  Test::Shutdown_Helper_var const shutdown_helper = oneway_receiver->get_shutdown_helper ();
   bool had_comm_failure {};
 
   for (int iteration {}; iteration != context.iterations; ++iteration)
@@ -371,31 +360,26 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver,
 }
 
 void
-run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver,
-                     Test_Context &context);
+run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context);
 
 void
-run_test_sync_with_transport (Test::Oneway_Receiver_ptr oneway_receiver,
-                              Test_Context &context)
+run_test_sync_with_transport (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context)
 {
   set_sync_scope_policy (Messaging::SYNC_WITH_TRANSPORT);
   run_test_unreliable (oneway_receiver, context);
 }
 
 void
-run_test_sync_none (Test::Oneway_Receiver_ptr oneway_receiver,
-                    Test_Context &context)
+run_test_sync_none (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context)
 {
   set_sync_scope_policy (Messaging::SYNC_NONE);
   run_test_unreliable (oneway_receiver, context);
 }
 
 void
-run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver,
-                     Test_Context &context)
+run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver, Test_Context &context)
 {
-  Test::Shutdown_Helper_var const shutdown_helper =
-    oneway_receiver->get_shutdown_helper ();
+  Test::Shutdown_Helper_var const shutdown_helper = oneway_receiver->get_shutdown_helper ();
   int undetected {};
   bool had_transient {};
 
@@ -403,10 +387,7 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver,
     {
       try
         {
-          run_one_iteration (iteration,
-                             oneway_receiver,
-                             shutdown_helper.in (),
-                             context);
+          run_one_iteration (iteration, oneway_receiver, shutdown_helper.in (), context);
 
           // A few failures can go undetected...
           if (context.server_status == Server_Status::shutdown)

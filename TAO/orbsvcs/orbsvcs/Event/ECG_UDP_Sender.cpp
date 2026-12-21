@@ -88,8 +88,7 @@ TAO_ECG_UDP_Sender::new_connect (RtecEventChannelAdmin::ConsumerQOS const &sub)
             deactivator);
 
   // Connect as a consumer to the local EC.
-  RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin =
-    this->lcl_ec_->for_consumers ();
+  RtecEventChannelAdmin::ConsumerAdmin_var const consumer_admin = this->lcl_ec_->for_consumers ();
 
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy =
     consumer_admin->obtain_push_supplier ();

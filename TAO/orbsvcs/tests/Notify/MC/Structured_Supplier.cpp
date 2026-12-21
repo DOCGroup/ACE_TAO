@@ -131,8 +131,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             client.create_event_channel ("MyEventChannel", true);
 
           CORBA::ORB_ptr orb = client.orb ();
-          CORBA::Object_var const object =
-            orb->string_to_object (client.options ().ior);
+          CORBA::Object_var const object = orb->string_to_object (client.options ().ior);
 
           MonitorTestInterface_var sig =
             MonitorTestInterface::_narrow (object.in ());

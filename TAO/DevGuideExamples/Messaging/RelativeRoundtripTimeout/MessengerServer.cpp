@@ -52,8 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     mgr->activate();
 
     // Create an object
-    PortableServer::Servant_var<Messenger_i> const messenger_servant =
-      new Messenger_i;
+    PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i;
 
     // Write its stringified reference to a file
     PortableServer::ObjectId_var const oid = poa->activate_object (messenger_servant.in ());

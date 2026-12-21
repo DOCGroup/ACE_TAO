@@ -181,10 +181,7 @@ ACE_Multihomed_INET_Addr::set (u_short port_number,
 
   for (size_t i = 0; i < size; ++i)
   {
-    int const ret = this->secondaries_[i].set(port_number,
-                                       secondary_host_names[i],
-                                       encode,
-                                       address_family);
+    int const ret = this->secondaries_[i].set(port_number, secondary_host_names[i], encode, address_family);
     if (ret)
     {
       return ret;
@@ -206,9 +203,7 @@ ACE_Multihomed_INET_Addr::set (u_short port_number,
 
   for (size_t i = 0; i < size; ++i)
   {
-    int const ret = this->secondaries_[i].set(port_number,
-                                       secondary_ip_addrs[i],
-                                       encode);
+    int const ret = this->secondaries_[i].set(port_number, secondary_ip_addrs[i], encode);
 
     if (ret)
     {
@@ -235,14 +230,11 @@ int
 ACE_Multihomed_INET_Addr::get_secondary_addresses(ACE_INET_Addr *secondary_addrs,
                                                   size_t size) const
 {
-  size_t const top =
-    size < this->secondaries_.size() ?
-    size : this->secondaries_.size();
+  size_t const top = size < this->secondaries_.size() ? size : this->secondaries_.size();
 
   for (size_t i = 0; i < top; ++i)
     {
-      int const ret =
-        secondary_addrs[i].set (this->secondaries_[i]);
+      int const ret = secondary_addrs[i].set (this->secondaries_[i]);
 
       if (ret)
       {

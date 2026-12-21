@@ -21,8 +21,7 @@ namespace {
 
 Logging_Process::Logging_Process (char const *prog_name,
                                   ACE_SOCK_Stream const &logging_peer)
-  : prog_name_ (prog_name),
-    logging_peer_ (logging_peer.get_handle ())
+  : prog_name_ (prog_name), logging_peer_ (logging_peer.get_handle ())
 {
 }
 

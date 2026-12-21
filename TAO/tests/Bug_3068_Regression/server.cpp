@@ -38,11 +38,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("ORBPolicyManager");
+      CORBA::Object_var const object = orb->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var const policy_mgr =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var const policy_mgr = CORBA::PolicyManager::_narrow (object.in ());
       if (CORBA::is_nil (policy_mgr.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR, "failed to get policy manager\n"), 1);
@@ -50,8 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var const ref_id = policy_mgr->_interface_repository_id ();
       ACE_DEBUG ((LM_DEBUG, "Policy MGR intid = %C\n", ref_id.in ()));
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -60,8 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       PortableServer::POA_var child_poa;
@@ -90,8 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The POA borrows this stack servant until root_poa->destroy() completes.
       Simple_Server_i server_impl (orb.in ());
 
-      PortableServer::ObjectId_var const id =
-        PortableServer::string_to_ObjectId ("simple_server");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("simple_server");
 
       child_poa->activate_object_with_id (id.in (), std::addressof (server_impl));
 

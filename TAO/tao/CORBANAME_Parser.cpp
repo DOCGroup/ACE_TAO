@@ -98,8 +98,7 @@ TAO_CORBANAME_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
                                0);
         }
 
-      CORBA::Boolean const is_a =
-        name_context->_is_a ("IDL:omg.org/CosNaming/NamingContextExt:1.0");
+      CORBA::Boolean const is_a = name_context->_is_a ("IDL:omg.org/CosNaming/NamingContextExt:1.0");
 
       if (!is_a)
         {

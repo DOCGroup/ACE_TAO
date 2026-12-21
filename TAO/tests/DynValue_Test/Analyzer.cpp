@@ -50,8 +50,7 @@ DynAnyAnalyzer::register_factory (
     {
       this->tab ("Registering factory for ValueType ");
       ACE_DEBUG ((LM_DEBUG, "%C\n", new_fact->id ()));
-      CORBA::ValueFactoryBase_var const old_fact (
-        this->orb_->register_value_factory (new_fact->id (), factory.in ()));
+      CORBA::ValueFactoryBase_var const old_fact (this->orb_->register_value_factory (new_fact->id (), factory.in ()));
     }
 }
 

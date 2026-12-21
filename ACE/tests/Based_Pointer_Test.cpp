@@ -89,9 +89,7 @@ int singleton_test ()
     // at exit time if the library is unloaded. Override
     // the default close on destruct.
     ACE_DLL dll;
-    int const retval = dll.open (dll_file.c_str (),
-                                 ACE_DEFAULT_SHLIB_MODE,
-                                 false);
+    int const retval = dll.open (dll_file.c_str (), ACE_DEFAULT_SHLIB_MODE, false);
 
     if (retval != 0)
        {
@@ -106,8 +104,7 @@ int singleton_test ()
 
     // Cast the void* to function* with a long as intermediate.
     ptrdiff_t const tmp = reinterpret_cast<ptrdiff_t> (foo);
-    Get_Bp_Repository_Inst const get_bp_repository_inst =
-       reinterpret_cast<Get_Bp_Repository_Inst> (tmp);
+    Get_Bp_Repository_Inst const get_bp_repository_inst = reinterpret_cast<Get_Bp_Repository_Inst> (tmp);
     if (get_bp_repository_inst == nullptr)
       {
         ACE_ERROR_RETURN ((LM_ERROR,

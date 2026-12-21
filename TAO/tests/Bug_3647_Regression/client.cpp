@@ -99,8 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       tmp = tmp->_set_policy_overrides (plist, CORBA::SET_OVERRIDE);
 
-      Bug_3647_Regression::Middle_var const middle =
-        Bug_3647_Regression::Middle::_narrow (tmp.in ());
+      Bug_3647_Regression::Middle_var const middle = Bug_3647_Regression::Middle::_narrow (tmp.in ());
 
       if (CORBA::is_nil (middle.in ()))
         {

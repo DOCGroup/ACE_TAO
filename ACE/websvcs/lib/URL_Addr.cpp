@@ -45,8 +45,7 @@ constexpr size_t tn3270_size = std::size (tn3270) - 1;
 constexpr ACE_TCHAR gopher[] = ACE_TEXT ("gopher:");
 constexpr size_t gopher_size = std::size (gopher) - 1;
 
-ACE_URL_Addr::ACE_URL_Addr ()
-  = default;
+ACE_URL_Addr::ACE_URL_Addr () = default;
 
 void
 ACE_URL_Addr::URL_Deleter::operator () (ACE_TCHAR *url) const
@@ -274,8 +273,7 @@ ACE_HTTP_Addr::ACE_HTTP_Addr (const ACE_HTTP_Addr &addr)
   this->set (addr);
 }
 
-ACE_HTTP_Addr::~ACE_HTTP_Addr ()
-  = default;
+ACE_HTTP_Addr::~ACE_HTTP_Addr () = default;
 
 int
 ACE_HTTP_Addr::set (const ACE_TCHAR *host_name,
@@ -709,8 +707,7 @@ ACE_FTP_Addr::ACE_FTP_Addr (const ACE_FTP_Addr& addr)
   this->set (addr);
 }
 
-ACE_FTP_Addr::~ACE_FTP_Addr ()
-  = default;
+ACE_FTP_Addr::~ACE_FTP_Addr () = default;
 
 int
 ACE_FTP_Addr::set (const ACE_TCHAR *host_name,
@@ -996,8 +993,7 @@ ACE_Mailto_Addr::ACE_Mailto_Addr (const ACE_Mailto_Addr &addr)
   this->set (addr);
 }
 
-ACE_Mailto_Addr::~ACE_Mailto_Addr ()
-  = default;
+ACE_Mailto_Addr::~ACE_Mailto_Addr () = default;
 
 int
 ACE_Mailto_Addr::set (const ACE_TCHAR *user,

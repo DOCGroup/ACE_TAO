@@ -70,8 +70,7 @@ Basic_Content_Tester::characters (ACEXML_Char const *ch,
                                   size_t length)
 {
   static bool already_called {};
-  static ACEXML_Char const * const expect =
-    ACE_TEXT ("Example\nd'internationalisation");
+  static ACEXML_Char const * const expect = ACE_TEXT ("Example\nd'internationalisation");
 
   if (already_called)
     {

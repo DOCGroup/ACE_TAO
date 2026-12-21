@@ -55,8 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Keep the servant pointer until ServantBase_var takes ownership below.
       PortableServer::ServantBase_var const base_var = intf_i;
-      PortableServer::ObjectId_var const intfId_var =
-        poa->activate_object (base_var.in ());
+      PortableServer::ObjectId_var const intfId_var = poa->activate_object (base_var.in ());
 
       CORBA::Object_var const intf_obj = poa->id_to_reference (intfId_var.in ());
       Test_Idl::SharedIntf_var const intf_var = Test_Idl::SharedIntf::_narrow (intf_obj.in ());

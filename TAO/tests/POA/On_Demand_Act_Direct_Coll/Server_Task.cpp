@@ -6,8 +6,7 @@
 #include "ace/Manual_Event.h"
 
 static int
-write_iors_to_file (ACE_TCHAR const *output_file_name,
-                    char const *first_ior)
+write_iors_to_file (ACE_TCHAR const *output_file_name, char const *first_ior)
 {
   std::unique_ptr<FILE, int (*) (FILE *)> const output_file (
     ACE_OS::fopen (output_file_name, "w"), ACE_OS::fclose);
@@ -47,11 +46,9 @@ Server_Task::svc ()
 {
   try
     {
-      CORBA::Object_var const poa_object =
-        this->sorb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -60,8 +57,7 @@ Server_Task::svc ()
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies;
       policies.length (4);
@@ -105,14 +101,11 @@ Server_Task::svc ()
       ServantActivator activator (this->sorb_.in (), ACE_Thread::self ());
       first_poa->set_servant_manager (&activator);
 
-      PortableServer::ObjectId_var const first_test_oid =
-        PortableServer::string_to_ObjectId ("first test");
+      PortableServer::ObjectId_var const first_test_oid = PortableServer::string_to_ObjectId ("first test");
 
-      CORBA::Object_var const first_test =
-        first_poa->create_reference_with_id (first_test_oid.in (), "IDL:test:1.0");
+      CORBA::Object_var const first_test = first_poa->create_reference_with_id (first_test_oid.in (), "IDL:test:1.0");
 
-      CORBA::String_var const first_test_ior =
-        this->sorb_->object_to_string (first_test.in ());
+      CORBA::String_var const first_test_ior = this->sorb_->object_to_string (first_test.in ());
 
       ACE_DEBUG ((LM_DEBUG, "<%C>\n", first_test_ior.in ()));
 

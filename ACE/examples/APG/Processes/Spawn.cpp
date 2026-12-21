@@ -15,8 +15,7 @@
 class Manager : public ACE_Process
 {
 public:
-  explicit Manager (ACE_TCHAR const *program_name)
-    : program_name_ (program_name)
+  explicit Manager (ACE_TCHAR const *program_name) : program_name_ (program_name)
   {
     ACE_TRACE ("Manager::Manager");
   }

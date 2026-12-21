@@ -893,8 +893,7 @@ int TAO::FT_ReplicationManager::write_ior ()
     ACE_OS::fclose);
   if (out)
   {
-    CORBA::String_var const ior_str = this->orb_->object_to_string (
-      this->replication_manager_ref_.in ());
+    CORBA::String_var const ior_str = this->orb_->object_to_string (this->replication_manager_ref_.in ());
     int const write_result = ACE_OS::fprintf (out.get (), "%s", ior_str.in ());
     int const close_result = ACE_OS::fclose (out.release ());
     if (write_result < 0 || close_result != 0)

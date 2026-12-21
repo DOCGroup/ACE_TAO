@@ -99,8 +99,7 @@ int
 Input_Task::add_timer (void *argument)
 {
   u_int const useconds = *static_cast<u_int const *> (argument);
-  ACE_Time_Value const interval (useconds / usecs_,
-                                useconds % usecs_);
+  ACE_Time_Value const interval (useconds / usecs_, useconds % usecs_);
   ACE_Time_Value const expire_at = ACE_OS::gettimeofday () + interval;
 
   // The callback may run before schedule returns and delete its handler.

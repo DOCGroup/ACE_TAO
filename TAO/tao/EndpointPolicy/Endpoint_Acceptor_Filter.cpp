@@ -84,8 +84,7 @@ TAO_Endpoint_Acceptor_Filter::fill_profile (TAO::ObjectKey const& object_key,
               EndpointPolicy::EndpointValueBase_ptr const evb =
                 endpoints_[ep_ndx];
 
-              TAO_Endpoint_Value_Impl const* const evi =
-                dynamic_cast<TAO_Endpoint_Value_Impl const*> (evb);
+              TAO_Endpoint_Value_Impl const* const evi = dynamic_cast<TAO_Endpoint_Value_Impl const*> (evb);
 
               if (evi == nullptr)
               {

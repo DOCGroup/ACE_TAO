@@ -176,8 +176,7 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
                       CORBA::COMPLETED_NO));
   safe_npm.release ();
 
-  TAO_Network_Priority_Mapping_Manager_var const safe_network_manager =
-    network_manager;
+  TAO_Network_Priority_Mapping_Manager_var const safe_network_manager = network_manager;
 
   info->register_initial_reference ("NetworkPriorityMappingManager",
                                     network_manager);
@@ -253,8 +252,7 @@ TAO_RT_ORBInitializer::register_policy_factories (
     RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE
   };
 
-  CORBA::PolicyType const *end =
-    type + std::size (type);
+  CORBA::PolicyType const *end = type + std::size (type);
 
   for (CORBA::PolicyType const * i = type;
        i != end;

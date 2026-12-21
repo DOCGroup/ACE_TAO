@@ -54,10 +54,7 @@ ServantActivator::incarnate (PortableServer::ObjectId const &oid,
                              PortableServer::POA_ptr poa)
 {
   // Obtain the servant else exception.
-  PortableServer::Servant const servant =
-    (*servant_supplier_) (oid,
-                          poa,
-                          this->orb_.in ());
+  PortableServer::Servant const servant = (*servant_supplier_) (oid, poa, this->orb_.in ());
   if (servant != nullptr)
     {
       return servant;

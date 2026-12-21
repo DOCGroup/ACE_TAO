@@ -35,8 +35,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     // Get a SupplierAdmin object from the EventChannel.
-    CosTypedEventChannelAdmin::TypedSupplierAdmin_var const supplierAdmin =
-      ec->for_suppliers ();
+    CosTypedEventChannelAdmin::TypedSupplierAdmin_var const supplierAdmin = ec->for_suppliers ();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
     CosTypedEventChannelAdmin::TypedProxyPushConsumer_var const consumer =

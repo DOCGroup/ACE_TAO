@@ -97,11 +97,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -111,8 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return -1;
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Run ORB Event loop.
       poa_manager->activate ();
@@ -129,8 +126,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const ior_table_object =
         orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var const local_ior_table =
-        IORTable::Table::_narrow (ior_table_object.in ());
+      IORTable::Table_var const local_ior_table = IORTable::Table::_narrow (ior_table_object.in ());
 
       local_ior_table->set_locator (task);
 
@@ -140,8 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "OK, now try to resolve a co-located "
                       "IORTable entry...\n"));
 
-          CORBA::Object_var const client_object =
-            orb->string_to_object (test_ior.c_str ());
+          CORBA::Object_var const client_object = orb->string_to_object (test_ior.c_str ());
 
           simple::SimpleTest_T_var const simple_test_client =
             simple::SimpleTest_T::_narrow (client_object.in ());

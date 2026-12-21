@@ -60,9 +60,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
       return -1;      // fail to create
     }
 
-  if (!m_wndStatusBar.Create(this) ||
-      !m_wndStatusBar.SetIndicators(indicators,
-                                    std::size (indicators)))
+  if (!m_wndStatusBar.Create(this) || !m_wndStatusBar.SetIndicators(indicators, std::size (indicators)))
     {
       TRACE0("Failed to create status bar\n");
       return -1;      // fail to create

@@ -43,8 +43,7 @@ ACE_ARGV_T<CHAR_TYPE>::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("argc_ = %d"), this->argc_));
 
-  ACE_ARGV_T<CHAR_TYPE> * const this_obj =
-    const_cast<ACE_ARGV_T<CHAR_TYPE> *> (this);
+  ACE_ARGV_T<CHAR_TYPE> * const this_obj = const_cast<ACE_ARGV_T<CHAR_TYPE> *> (this);
 
   for (int i {}; i < this->argc_; ++i)
     {

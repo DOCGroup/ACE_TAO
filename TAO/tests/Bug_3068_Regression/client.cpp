@@ -41,8 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -51,8 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
@@ -93,13 +91,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The POA borrows this stack servant until root_poa->destroy() completes.
       Callback_i callback_impl (orb.in ());
 
-      PortableServer::ObjectId_var const id =
-        PortableServer::string_to_ObjectId ("client_callback");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("client_callback");
 
       child_poa->activate_object_with_id (id.in (), std::addressof (callback_impl));
 
-      CORBA::Object_var const callback_object =
-        child_poa->id_to_reference (id.in ());
+      CORBA::Object_var const callback_object = child_poa->id_to_reference (id.in ());
 
       Callback_var const callback = Callback::_narrow (callback_object.in ());
 
@@ -111,8 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Send the callback object to the server
       server->callback_object (callback.in ());
 
-      int const pre_call_connections =
-        orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
+      int const pre_call_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       // A method to kickstart callbacks from the server
       CORBA::Long const result = server->test_method (true);
@@ -126,8 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      int const cur_connections =
-        orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
+      int const cur_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       if (cur_connections > pre_call_connections)
         {

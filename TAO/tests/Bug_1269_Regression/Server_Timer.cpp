@@ -29,8 +29,7 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
 
   try
     {
-      Test::Echo_var const echo =
-        Test::Echo::_duplicate (this->echo_.in ());
+      Test::Echo_var const echo = Test::Echo::_duplicate (this->echo_.in ());
 
       if (CORBA::is_nil (echo.in ()))
       {

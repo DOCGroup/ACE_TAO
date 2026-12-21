@@ -99,10 +99,8 @@ TAO_CEC_ProxyPushSupplier::deactivate ()
 {
   try
     {
-      PortableServer::POA_var const poa =
-        this->_default_POA ();
-      PortableServer::ObjectId_var const id =
-        poa->servant_to_id (this);
+      PortableServer::POA_var const poa = this->_default_POA ();
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
     }
   catch (CORBA::Exception const &)
@@ -192,9 +190,7 @@ using Destroy_Guard = TAO_ESF_Proxy_RefCount_Guard<TAO_CEC_EventChannel, TAO_CEC
 void
 TAO_CEC_ProxyPushSupplier::push (CORBA::Any const &event)
 {
-  Destroy_Guard const auto_destroy (this->refcount_,
-                                    this->event_channel_,
-                                    this);
+  Destroy_Guard const auto_destroy (this->refcount_, this->event_channel_, this);
 
   {
     ACE_GUARD (ACE_Lock, ace_mon, *this->lock_);

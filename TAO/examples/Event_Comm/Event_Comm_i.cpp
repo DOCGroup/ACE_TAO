@@ -256,8 +256,7 @@ Notifier_i::disconnect (char const *reason)
        mi.next (me) != 0;
        mi.advance ())
     {
-      Event_Comm::Consumer_ptr const consumer_ref =
-        me->ext_id_;
+      Event_Comm::Consumer_ptr const consumer_ref = me->ext_id_;
       std::unique_ptr<Consumer_Entry> const entry {me->int_id_};
 
       ACE_ASSERT (consumer_ref != nullptr);

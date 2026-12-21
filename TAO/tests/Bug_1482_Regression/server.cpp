@@ -41,11 +41,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -54,8 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv, ior_output_file) != 0)
       {
@@ -69,16 +66,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The var owns the servant's initial reference; hello_impl is a borrowed pointer.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (hello_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Hello_var const hello =
-        Test::Hello::_narrow (object.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (hello.in ());
+      CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       // Output the IOR to the <ior_output_file>
       {

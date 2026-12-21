@@ -127,16 +127,14 @@ write_iors_to_file (CORBA::Object_ptr object,
     ACE_OS::fopen (filename, ACE_TEXT ("w")), ACE_OS::fclose);
   ACE_ASSERT (file != nullptr);
 
-  CORBA::String_var const ior =
-    orb->object_to_string (object);
+  CORBA::String_var const ior = orb->object_to_string (object);
 
   int const result =
     ACE_OS::fprintf (file.get (),
                      "%s",
                      ior.in ());
 
-  ACE_ASSERT (result >= 0 &&
-              static_cast<size_t> (result) == std::strlen (ior.in ()));
+  ACE_ASSERT (result >= 0 && static_cast<size_t> (result) == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
 }
 
@@ -162,8 +160,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -175,17 +172,14 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies;
 
@@ -247,13 +241,11 @@ Task::svc ()
 
       PortableServer::ServantBase_var safe_servant (servant);
 
-      PortableServer::ObjectId_var const id =
-        poa->activate_object (servant);
+      PortableServer::ObjectId_var const id = poa->activate_object (servant);
 
       CORBA::Object_var const object_act = poa->id_to_reference (id.in ());
 
-      test_var const test =
-        test::_narrow (object_act.in ());
+      test_var const test = test::_narrow (object_act.in ());
 
       write_iors_to_file (test.in (),
                           this->orb_.in (),
@@ -280,8 +272,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Server_Options options;
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
@@ -305,10 +296,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  options);
 
       // Task activation flags.
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       int const activate_result = task.activate (flags);

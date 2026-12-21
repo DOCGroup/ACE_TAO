@@ -141,8 +141,7 @@ TAO::TypeCode::Union<StringType,
     }
 
   // Check the discriminator type.
-  CORBA::TypeCode_var const tc_discriminator =
-    tc->discriminator_type ();
+  CORBA::TypeCode_var const tc_discriminator = tc->discriminator_type ();
 
   CORBA::Boolean const equal_discriminators =
     Traits<StringType>::get_typecode (this->discriminant_type_)->equal (
@@ -201,8 +200,7 @@ TAO::TypeCode::Union<StringType,
       return false;
     }
 
-  CORBA::TypeCode_var const tc_discriminator =
-    tc->discriminator_type ();
+  CORBA::TypeCode_var const tc_discriminator = tc->discriminator_type ();
 
   CORBA::Boolean const equiv_discriminators =
     Traits<StringType>::get_typecode (this->discriminant_type_)->equivalent (

@@ -78,8 +78,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // this test.
       CORBA::Object_var const object (orb->string_to_object (ior1));
 
-      ForwardRequestTest::test_var const server (
-        ForwardRequestTest::test::_narrow (object.in ()));
+      ForwardRequestTest::test_var const server (ForwardRequestTest::test::_narrow (object.in ()));
 
       if (CORBA::is_nil (server.in ()))
         {

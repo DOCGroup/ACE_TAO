@@ -123,8 +123,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
                           static_cast<char const *> (link_name_seq[i])));
             }
 
-          CosTrading::Link::LinkInfo_var const link_info =
-            link_if->describe_link (link_name_seq[i]);
+          CosTrading::Link::LinkInfo_var const link_info = link_if->describe_link (link_name_seq[i]);
 
           // Set the PROPERTY_NAMES - TRADER_NAME.
           for (int j {}; j < NUM_OFFERS; ++j)
@@ -200,8 +199,7 @@ TAO_Offer_Exporter::describe_offers ()
 
               if (this->verbose_)
                 {
-                  ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n",
-                              static_cast<char const *> (offer_id_seq[i])));
+                  ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", static_cast<char const *> (offer_id_seq[i])));
                   ACE_DEBUG ((LM_DEBUG, "Service Type: %C\n", offer_info->type.in ()));
                   TT_Info::dump_properties (offer_info->properties, false);
                   ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
@@ -260,8 +258,7 @@ withdraw_offers_using_constraints ()
 {
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Withdrawing with constraint.\n"));
 
-  char const *const constraint =
-    "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
+  char const *const constraint = "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
 
   if (this->verbose_)
   {
@@ -488,8 +485,7 @@ TAO_Offer_Exporter::create_offers ()
       std::string const name = "File System #" + std::to_string (i);
       std::string const description = name + " is a File System. It stores stuff.";
 
-      TAO_Dynamic_Property *const space_left =
-        new TAO_Simple_Dynamic_Property<CORBA::ULong> (i * 4434343);
+      TAO_Dynamic_Property *const space_left = new TAO_Simple_Dynamic_Property<CORBA::ULong> (i * 4434343);
       this->clean_up_.push_back (space_left);
 
       CosTradingDynamic::DynamicProp *const dp_space_left = space_left->construct_dynamic_prop

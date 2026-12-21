@@ -64,8 +64,7 @@ TAO_RTScheduler_ORB_Initializer::pre_init (
 
   this->current_->init (tao_info->orb_core ());
 
-  CORBA::Object_var const current_obj =
-    RTScheduling::Current::_narrow (this->current_.in ());
+  CORBA::Object_var const current_obj = RTScheduling::Current::_narrow (this->current_.in ());
 
   info->register_initial_reference ("RTScheduler_Current", current_obj.in ());
 
@@ -78,8 +77,7 @@ TAO_RTScheduler_ORB_Initializer::pre_init (
                         ENOMEM),
                         CORBA::COMPLETED_NO));
 
-  PortableInterceptor::ClientRequestInterceptor_var const safe_client =
-    client_interceptor;
+  PortableInterceptor::ClientRequestInterceptor_var const safe_client = client_interceptor;
 
   info->add_client_request_interceptor (client_interceptor);
 
@@ -92,8 +90,7 @@ TAO_RTScheduler_ORB_Initializer::pre_init (
                         ENOMEM),
                         CORBA::COMPLETED_NO));
 
-  PortableInterceptor::ServerRequestInterceptor_var const safe_server =
-    server_interceptor;
+  PortableInterceptor::ServerRequestInterceptor_var const safe_server = server_interceptor;
 
   info->add_server_request_interceptor (server_interceptor);
 
@@ -128,11 +125,9 @@ TAO_RTScheduler_ORB_Initializer::post_init (PortableInterceptor::ORBInitInfo_ptr
                 "In post_init\n"));
     }
 
-  CORBA::Object_var const rt_current_obj =
-    info->resolve_initial_references (TAO_OBJID_RTCURRENT);
+  CORBA::Object_var const rt_current_obj = info->resolve_initial_references (TAO_OBJID_RTCURRENT);
 
-  RTCORBA::Current_var const rt_current =
-    RTCORBA::Current::_narrow (rt_current_obj.in ());
+  RTCORBA::Current_var const rt_current = RTCORBA::Current::_narrow (rt_current_obj.in ());
 
   if (CORBA::is_nil (rt_current.in ()))
     {

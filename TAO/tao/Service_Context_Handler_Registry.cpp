@@ -22,8 +22,7 @@ TAO_Service_Context_Registry::process_service_contexts (
 
       if (handler_iter != this->registry_.end ())
         {
-          return handler_iter->second->process_service_context (
-            transport, context, request);
+          return handler_iter->second->process_service_context (transport, context, request);
         }
     }
 

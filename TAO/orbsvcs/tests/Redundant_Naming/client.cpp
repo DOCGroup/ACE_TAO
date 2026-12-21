@@ -441,8 +441,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         deep[i].id = CORBA::string_dup (deep_name.c_str ());
       }
     CORBA::Object_var const result_obj_ref = root_context_1->resolve (deep);
-    CosNaming::NamingContext_var const result_object =
-      CosNaming::NamingContext::_narrow (result_obj_ref.in ());
+    CosNaming::NamingContext_var const result_object = CosNaming::NamingContext::_narrow (result_obj_ref.in ());
     if (CORBA::is_nil (result_object.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -476,8 +475,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     Test_Object_var const obj1 = impl1->_this ();
 
     constexpr int test_runs {100};
-    ACE_High_Res_Timer::global_scale_factor_type const gsf =
-      ACE_High_Res_Timer::global_scale_factor ();
+    ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
     ACE_hrtime_t const bind_start = ACE_OS::gethrtime ();
 

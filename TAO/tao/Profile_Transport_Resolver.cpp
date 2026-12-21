@@ -145,8 +145,7 @@ namespace TAO
        ACE_Time_Value *timeout,
        bool parallel)
   {
-    TAO_Connector_Registry * const conn_reg =
-      this->stub_->orb_core ()->connector_registry ();
+    TAO_Connector_Registry * const conn_reg = this->stub_->orb_core ()->connector_registry ();
 
     if (conn_reg == nullptr)
       {

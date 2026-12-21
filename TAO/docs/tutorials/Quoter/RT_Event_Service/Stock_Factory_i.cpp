@@ -68,9 +68,7 @@ Quoter_Stock_Factory_i::load_stock_objects (
     {
       std::cin.ignore ((std::numeric_limits<std::streamsize>::max) (), '\n');
 
-      Quoter_Stock_i *const stock = new Quoter_Stock_i (symbol,
-                                                        full_name,
-                                                        price);
+      Quoter_Stock_i *const stock = new Quoter_Stock_i (symbol, full_name, price);
       // The POA servant var owns the stock until the POA takes its reference.
       PortableServer::ServantBase_var servant (stock);
       PortableServer::ObjectId_var oid (

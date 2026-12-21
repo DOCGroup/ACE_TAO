@@ -39,8 +39,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "Found the TypedEventChannel." << std::endl;
 
     // Get a ConsumerAdmin object from the EventChannel.
-    CosTypedEventChannelAdmin::TypedConsumerAdmin_var const consumerAdmin =
-      ec->for_consumers ();
+    CosTypedEventChannelAdmin::TypedConsumerAdmin_var const consumerAdmin = ec->for_consumers ();
 
     // Get a ProxyPushSupplier from the ConsumerAdmin.
     CosEventChannelAdmin::ProxyPushSupplier_var const supplier =
@@ -59,8 +58,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
     CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
-    PortableServer::Servant_var<Consumer_i> const consumer_servant =
-      new Consumer_i (orb.in (), messenger_obj.in ());
+    PortableServer::Servant_var<Consumer_i> const consumer_servant = new Consumer_i (orb.in (), messenger_obj.in ());
     PortableServer::ObjectId_var cons_oid =
       poa->activate_object (consumer_servant.in ());
     CORBA::Object_var const consumer_obj = poa->id_to_reference (cons_oid.in ());

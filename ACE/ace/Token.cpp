@@ -27,8 +27,7 @@ ACE_Token::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthread = %@"),
-                 reinterpret_cast<void *> (ACE_Thread::self ())));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nthread = %@"), reinterpret_cast<void *> (ACE_Thread::self ())));
   // @@ Is there a portable way to do this?
   // ACELIB_DEBUG ((LM_DEBUG, "\nowner_ = %d", (long) this->owner_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nowner_ addr = %@"), std::addressof (this->owner_)));

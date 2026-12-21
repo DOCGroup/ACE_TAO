@@ -7,14 +7,12 @@ RtEC_Based_CosEC::init_ORB (int &argc, ACE_TCHAR *argv [])
 {
   this->orb_ = CORBA::ORB_init (argc, argv);
 
-  CORBA::Object_var const poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var const poa_manager =
-    this->poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
@@ -100,11 +98,9 @@ RtEC_Based_CosEC::startup (int argc, ACE_TCHAR *argv[])
   // Register ourselves with the naming service.
   ACE_ASSERT (!CORBA::is_nil (this->naming_.in ()));
 
-  CORBA::Object_var const obj =
-    this->poa_->servant_to_reference (this);
+  CORBA::Object_var const obj = this->poa_->servant_to_reference (this);
 
-  CORBA::String_var const str =
-    this->orb_->object_to_string (obj.in ());
+  CORBA::String_var const str = this->orb_->object_to_string (obj.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("The CosEC IOR is <%C>\n"), str.in ()));
@@ -171,8 +167,7 @@ RtEC_Based_CosEC::locate_rtec ()
   ref_name[0].id =
     CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (this->rt_service_name.c_str ()));
 
-  CORBA::Object_var const obj =
-    this->naming_->resolve (ref_name);
+  CORBA::Object_var const obj = this->naming_->resolve (ref_name);
 
   this->rtec_ =
     RtecEventChannelAdmin::EventChannel::_narrow (obj.in ());
@@ -181,8 +176,7 @@ RtEC_Based_CosEC::locate_rtec ()
 void
 RtEC_Based_CosEC::resolve_naming_service ()
 {
-  CORBA::Object_var const naming_obj =
-    this->orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references ("NameService");
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
@@ -197,8 +191,7 @@ RtEC_Based_CosEC::resolve_naming_service ()
 int
 RtEC_Based_CosEC::run ()
 {
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%C: Running the CosEventService\n"), __FILE__));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%C: Running the CosEventService\n"), __FILE__));
   try
     {
       this->orb_->run ();

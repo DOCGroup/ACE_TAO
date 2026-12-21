@@ -49,8 +49,7 @@ ACE::ldfind (ACE_TCHAR const * filename,
 #endif /* ACE_LD_DECORATOR_STR && !ACE_DISABLE_DEBUG_DLL_CHECK */
 
   // Create a copy of filename to work with.
-  if (ACE_OS::strlen (filename) + 1
-      > std::size (tempcopy))
+  if (ACE_OS::strlen (filename) + 1 > std::size (tempcopy))
     {
       errno = ENOMEM;
       return -1;
@@ -355,9 +354,7 @@ ACE::ldopen (ACE_TCHAR const *filename,
   ACE_TRACE ("ACE::ldopen");
 
   ACE_TCHAR buf[MAXPATHLEN + 1];
-  if (ACE::ldfind (filename,
-                   buf,
-                   std::size (buf)) == -1)
+  if (ACE::ldfind (filename, buf, std::size (buf)) == -1)
     {
       return nullptr;
     }

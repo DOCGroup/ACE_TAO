@@ -69,9 +69,7 @@ Handle_L_CODgram::init (int argc, ACE_TCHAR *argv[])
         break;
       }
 
-  ACE_OS::strsncpy (this->rendezvous,
-                    r,
-                    std::size (this->rendezvous));
+  ACE_OS::strsncpy (this->rendezvous, r, std::size (this->rendezvous));
   ACE_OS::unlink (this->rendezvous);
   sucd.set (this->rendezvous);
   if (this->open (sucd) == -1)
@@ -112,8 +110,7 @@ Handle_L_CODgram::handle_input (ACE_HANDLE)
     }
   else
     {
-      ACE_DEBUG ((LM_INFO, ACE_TEXT ("received handle (%H)\n"),
-                  handle));
+      ACE_DEBUG ((LM_INFO, ACE_TEXT ("received handle (%H)\n"), handle));
     }
 
   ACE_OS::puts ("----------------------------------------");

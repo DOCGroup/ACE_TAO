@@ -148,8 +148,7 @@ ACE_Service_Object::ACE_Service_Object (ACE_Reactor *r)
   ACE_TRACE ("ACE_Service_Object::ACE_Service_Object");
 }
 
-ACE_Service_Object::~ACE_Service_Object ()
-  = default;
+ACE_Service_Object::~ACE_Service_Object () = default;
 
 int
 ACE_Service_Object::suspend ()

@@ -70,8 +70,7 @@ Generator::gen_wstring (int max_length)
   CORBA::ULong const len = (CORBA::ULong) (std::rand () % max_length);
   CORBA::WChar *buf = CORBA::wstring_alloc (len);
   CORBA::ULong i = 0;
-  CORBA::WChar const limit =
-    ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
+  CORBA::WChar const limit = ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
   while (i < len)
     {
       CORBA::WChar const wc = std::rand () % limit;

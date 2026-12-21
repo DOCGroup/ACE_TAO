@@ -44,11 +44,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -57,8 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       std::unique_ptr<Sleeper_i> test_impl = std::make_unique<Sleeper_i> (orb.in ());
       PortableServer::ServantBase_var owner_transfer (test_impl.release ());
@@ -91,8 +88,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The API calls it a lane but DTP Thread Pools
       // are always a single lane.
       // The ORB core owns the lane and its thread pool.
-      TAO_DTP_Thread_Pool * const pool =
-        static_cast<TAO_DTP_Thread_Pool *> (tss.lane_);
+      TAO_DTP_Thread_Pool * const pool = static_cast<TAO_DTP_Thread_Pool *> (tss.lane_);
 
       if (pool == nullptr)
         {

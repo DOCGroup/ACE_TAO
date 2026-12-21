@@ -14,8 +14,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Find the Naming Service
     CORBA::Object_var const naming_obj = orb->resolve_initial_references ("NameService");
-    CosNaming::NamingContextExt_var const root =
-      CosNaming::NamingContextExt::_narrow (naming_obj.in ());
+    CosNaming::NamingContextExt_var const root = CosNaming::NamingContextExt::_narrow (naming_obj.in ());
     if (CORBA::is_nil (root.in ()))
       {
         std::cerr << "Nil Naming Context reference" << std::endl;

@@ -44,8 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       Client_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -54,10 +53,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies (1);
       policies.length (1);
@@ -68,10 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
                             policy_value);
 
-      PortableServer::POA_var const child_poa =
-        root_poa->create_POA ("childPOA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("childPOA", poa_manager.in (), policies);
 
       for (CORBA::ULong i {}; i < policies.length (); ++i)
         policies[i]->destroy ();
@@ -102,8 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::string_to_ObjectId ("client_callback");
       child_poa->activate_object_with_id (id.in (), callback_impl);
 
-      CORBA::Object_var const callback_object =
-        child_poa->id_to_reference (id.in ());
+      CORBA::Object_var const callback_object = child_poa->id_to_reference (id.in ());
       Callback_var const callback = Callback::_narrow (callback_object.in ());
       CORBA::String_var const callback_ior = orb->object_to_string (callback.in ());
 
@@ -113,8 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       server->callback_object (callback.in ());
 
-      size_t const pre_call_connections =
-        orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
+      size_t const pre_call_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
       CORBA::Long const result = server->test_method (true);
 
       if (result != 0)
@@ -126,8 +118,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-      size_t const cur_connections =
-        orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
+      size_t const cur_connections = orb->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
       if (cur_connections > pre_call_connections)
         {

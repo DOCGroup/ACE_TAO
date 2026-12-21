@@ -184,8 +184,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -205,14 +204,12 @@ Task::svc ()
       }
 
       // The mapping manager owns this mapping object.
-      RTCORBA::PriorityMapping * const pm =
-        mapping_manager->mapping ();
+      RTCORBA::PriorityMapping * const pm = mapping_manager->mapping ();
 
       // RTCurrent.
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
-      RTCORBA::Current_var const current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
       if (check_for_nil (current.in (), "RTCurrent") == -1)
       {
         return -1;
@@ -232,16 +229,14 @@ Task::svc ()
       CORBA::Policy_var policy =
         server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
-      RTCORBA::PriorityModelPolicy_var const priority_policy =
-        RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+      RTCORBA::PriorityModelPolicy_var const priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
       if (check_for_nil (priority_policy.in (), "PriorityModelPolicy") == -1)
       {
         return -1;
       }
 
-      RTCORBA::PriorityModel const priority_model =
-        priority_policy->priority_model ();
+      RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
       if (priority_model != RTCORBA::CLIENT_PROPAGATED)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -331,8 +326,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Initialize the ORB, resolve references and parse arguments.
 
       // ORB.
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
       if (parse_args (argc, argv, options) != 0)
@@ -356,10 +350,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                  options);
 
       // Task activation flags.
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       int const activate_result =
@@ -430,8 +421,7 @@ Worker_Thread::svc ()
       // PolicyCurrent.
       object =
         this->orb_->resolve_initial_references ("PolicyCurrent");
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
       if (check_for_nil (policy_current.in (), "PolicyCurrent")
           == -1)
       {
@@ -441,8 +431,7 @@ Worker_Thread::svc ()
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var const current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       // We need to set the client thread CORBA priority
       current->the_priority (get_implicit_thread_CORBA_priority (this->orb_));

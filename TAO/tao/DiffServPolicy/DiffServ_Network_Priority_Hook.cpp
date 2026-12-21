@@ -27,18 +27,15 @@ TAO_DiffServ_Network_Priority_Hook::update_network_priority (
 
           if (!CORBA::is_nil (npp.in ()))
             {
-              TAO::NetworkPriorityModel const network_priority_model =
-                npp->network_priority_model ();
+              TAO::NetworkPriorityModel const network_priority_model = npp->network_priority_model ();
 
               poa.cached_policies ().network_priority_model (
                 TAO::Portable_Server::Cached_Policies::NetworkPriorityModel (
                   network_priority_model));
 
-              TAO::DiffservCodepoint const request_diffserv_codepoint =
-                npp->request_diffserv_codepoint ();
+              TAO::DiffservCodepoint const request_diffserv_codepoint = npp->request_diffserv_codepoint ();
 
-              TAO::DiffservCodepoint const reply_diffserv_codepoint =
-                npp->reply_diffserv_codepoint ();
+              TAO::DiffservCodepoint const reply_diffserv_codepoint = npp->reply_diffserv_codepoint ();
 
               poa.cached_policies ().request_diffserv_codepoint (
                 request_diffserv_codepoint);
@@ -58,8 +55,7 @@ TAO_DiffServ_Network_Priority_Hook::set_dscp_codepoint (
     req.request_service_context ();
 
   // The ORB core owns the protocol hooks; this pointer is only borrowed here.
-  TAO_Network_Priority_Protocols_Hooks * const nph =
-    poa.orb_core ().get_network_priority_protocols_hooks ();
+  TAO_Network_Priority_Protocols_Hooks * const nph = poa.orb_core ().get_network_priority_protocols_hooks ();
 
   TAO::Portable_Server::Cached_Policies::NetworkPriorityModel const npm =
     poa.cached_policies ().network_priority_model ();
@@ -78,8 +74,7 @@ TAO_DiffServ_Network_Priority_Hook::set_dscp_codepoint (
       dscp_codepoint = poa.cached_policies ().reply_diffserv_codepoint ();
     }
 
-  TAO_Connection_Handler * const connection_handler =
-    req.transport ()->connection_handler ();
+  TAO_Connection_Handler * const connection_handler = req.transport ()->connection_handler ();
   connection_handler->set_dscp_codepoint (dscp_codepoint);
 }
 

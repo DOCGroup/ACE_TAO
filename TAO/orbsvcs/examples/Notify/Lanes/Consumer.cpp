@@ -75,8 +75,7 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
   try
     {
       // Check the current threads priority.
-      RTCORBA::Priority const thread_priority =
-        this->orb_objects_.current_->the_priority ();
+      RTCORBA::Priority const thread_priority = this->orb_objects_.current_->the_priority ();
 
       CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
 
@@ -98,8 +97,7 @@ TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEve
       // The current thread priority and the event priority must match.
       if (event_priority != thread_priority)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%P, %t) Error: Event priority and thread priority are different.\n")));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P, %t) Error: Event priority and thread priority are different.\n")));
         }
 
       // Disconnect from the EC

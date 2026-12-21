@@ -10,8 +10,7 @@
 
 #include <memory>
 
-TAO_Notify_ThreadPool_Supplier_Client::TAO_Notify_ThreadPool_Supplier_Client (
-  TAO_Notify_ORB_Objects& orb_objects)
+TAO_Notify_ThreadPool_Supplier_Client::TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ORB_Objects& orb_objects)
   : orb_objects_ (orb_objects)
 {
 }
@@ -141,9 +140,7 @@ TAO_Notify_ThreadPool_Supplier_Client::create_ec ()
       ec->set_qos (thread_pool_qos);
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              "(%P,%t) Created Event Channel with %d threads\n",
-              this->options_.event_channel_thread_count));
+  ACE_DEBUG ((LM_DEBUG, "(%P,%t) Created Event Channel with %d threads\n", this->options_.event_channel_thread_count));
 
   return ec._retn ();
 }

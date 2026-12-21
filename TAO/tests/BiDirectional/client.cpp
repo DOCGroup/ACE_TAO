@@ -94,11 +94,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      Simple_Server_var const server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -115,8 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Callback_var const callback =
-        Callback::_narrow (object_act.in ());
+      Callback_var const callback = Callback::_narrow (object_act.in ());
 
       // Send the callback object to the server
       server->callback_object (callback.in ());

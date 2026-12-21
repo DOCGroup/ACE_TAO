@@ -41,8 +41,7 @@ Callback_Handler::next_chunk ()
       throw CORBA::NO_MEMORY ();
     }
 
-  ssize_t const bytes_read = this->file_io_.recv (buf.get (),
-                                                  BUFSIZ);
+  ssize_t const bytes_read = this->file_io_.recv (buf.get (), BUFSIZ);
   if (bytes_read == -1)
     {
       throw CORBA::INTERNAL ();

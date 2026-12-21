@@ -553,8 +553,7 @@ test_ostream ()
   std::unique_ptr<char[]> const b (buffer);
 
   // Read the file into the buffer.
-  ssize_t const size = file.recv (buffer,
-                            info.size_);
+  ssize_t const size = file.recv (buffer, info.size_);
   if (size != info.size_)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

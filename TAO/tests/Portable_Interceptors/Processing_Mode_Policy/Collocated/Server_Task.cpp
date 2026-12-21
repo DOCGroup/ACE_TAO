@@ -23,8 +23,7 @@ Server_Task::svc ()
 {
   try
     {
-      CORBA::Object_var const poa_object =
-        sorb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = sorb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -33,28 +32,22 @@ Server_Task::svc ()
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
       Visual_i *server_impl {};
       ACE_NEW_RETURN (server_impl, Visual_i (sorb_.in ()), 1);
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (server_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl);
 
-      CORBA::Object_var const test_obj =
-        root_poa->id_to_reference (id.in ());
+      CORBA::Object_var const test_obj = root_poa->id_to_reference (id.in ());
 
-      Test_Interceptors::Visual_var const server =
-        Test_Interceptors::Visual::_narrow (test_obj.in ());
+      Test_Interceptors::Visual_var const server = Test_Interceptors::Visual::_narrow (test_obj.in ());
 
-      CORBA::String_var const ior =
-        this->sorb_->object_to_string (server.in ());
+      CORBA::String_var const ior = this->sorb_->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Test_Interceptors::Visual: <%C>\n", ior.in ()));
 

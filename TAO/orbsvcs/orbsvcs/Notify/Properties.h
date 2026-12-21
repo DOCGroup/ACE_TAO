@@ -165,12 +165,10 @@ protected:
   CosNotification::QoSProperties pc_qos_;
 
   /// The default consumer admin filter operator.
-  CosNotifyChannelAdmin::InterFilterGroupOperator defaultConsumerAdminFilterOp_
-    {CosNotifyChannelAdmin::OR_OP};
+  CosNotifyChannelAdmin::InterFilterGroupOperator defaultConsumerAdminFilterOp_ {CosNotifyChannelAdmin::OR_OP};
 
   /// The default supplier admin filter operator.
-  CosNotifyChannelAdmin::InterFilterGroupOperator defaultSupplierAdminFilterOp_
-    {CosNotifyChannelAdmin::OR_OP};
+  CosNotifyChannelAdmin::InterFilterGroupOperator defaultSupplierAdminFilterOp_ {CosNotifyChannelAdmin::OR_OP};
 };
 
 /**

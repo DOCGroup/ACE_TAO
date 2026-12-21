@@ -221,8 +221,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Parsed Address  %C\n",
-                  this->options_.address.c_str ()));
+      ACE_DEBUG ((LM_DEBUG, "(%N,%l) Parsed Address  %C\n", this->options_.address.c_str ()));
 
       FTP_Client_FDev *fdev {};
       ACE_NEW_RETURN (fdev,

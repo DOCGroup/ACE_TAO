@@ -79,8 +79,7 @@ void
 TAO_CosEC_EventChannel_i::destroy ()
 {
   // Deactivate the CosEventChannel
-  PortableServer::POA_var const poa =
-    this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
   PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 

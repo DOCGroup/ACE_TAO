@@ -235,8 +235,7 @@ ServerSvcHandler::open (void* factory)
 int
 ServerSvcHandler::handle_input (ACE_HANDLE handle)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H input\n"),
-              handle));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H input\n"), handle));
 
   // Receive whatever is here and send it back.
   char buffer[ACE_DEFAULT_MAX_SOCKET_BUFSIZ];
@@ -285,8 +284,7 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
 int
 ServerSvcHandler::handle_close(ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H: handle_close\n"),
-              handle));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H: handle_close\n"), handle));
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::handle_close (handle,
                                                                          mask);
 }

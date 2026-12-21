@@ -64,22 +64,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var const current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       object = orb->resolve_initial_references ("PriorityMappingManager");
 
       RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
-      RTCORBA::PriorityMapping * const pm =
-        mapping_manager->mapping ();
+      RTCORBA::PriorityMapping * const pm = mapping_manager->mapping ();
 
       ACE_DEBUG ((LM_DEBUG, "Testing part #1\n\n"));
 

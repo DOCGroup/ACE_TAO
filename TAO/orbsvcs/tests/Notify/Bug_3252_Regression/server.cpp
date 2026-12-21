@@ -113,8 +113,7 @@ unload_orb (ACE_Service_Config& service_config)
   return 0;
 }
 
-static int
-load_orb (ACE_Service_Config& service_config)
+static int load_orb (ACE_Service_Config& service_config)
 {
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("Loading ORB ...\n")));
   if (service_config.process_directive (scpc_load_orb) != 0)

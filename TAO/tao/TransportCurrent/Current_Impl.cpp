@@ -31,8 +31,7 @@ namespace TAO
     TAO_Transport const *
     Current_Impl::transport () const
     {
-      Transport_Selection_Guard * const topguard =
-        Transport_Selection_Guard::current (this->core_, this->tss_slot_id_);
+      Transport_Selection_Guard * const topguard = Transport_Selection_Guard::current (this->core_, this->tss_slot_id_);
 
       if (topguard == nullptr)
       {

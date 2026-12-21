@@ -127,15 +127,13 @@ TAO_DynCommon::insert_string (char const *value)
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       cc->insert_string (value);
     }
   else
     {
-      CORBA::TypeCode_var const unaliased_tc =
-        TAO_DynAnyFactory::strip_alias (this->type_.in ());
+      CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
       CORBA::TCKind const kind =
         unaliased_tc->kind ();
@@ -168,8 +166,7 @@ TAO_DynCommon::insert_reference (CORBA::Object_ptr value)
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       cc->insert_reference (value);
     }
@@ -274,15 +271,13 @@ TAO_DynCommon::insert_wstring (CORBA::WChar const *value)
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       cc->insert_wstring (value);
     }
   else
     {
-      CORBA::TypeCode_var const unaliased_tc =
-        this->check_type_and_unalias (CORBA::_tc_wstring);
+      CORBA::TypeCode_var const unaliased_tc = this->check_type_and_unalias (CORBA::_tc_wstring);
 
       CORBA::ULong const bound = unaliased_tc->length ();
 
@@ -328,15 +323,13 @@ TAO_DynCommon::insert_val (CORBA::ValueBase *value)
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component (true);
+      DynamicAny::DynAny_var const cc = this->check_component (true);
 
       cc->insert_val (value);
     }
   else
     {
-      CORBA::TCKind const kind =
-        TAO_DynAnyFactory::unalias (this->type_.in ());
+      CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (this->type_.in ());
 
       if (kind != CORBA::tk_value)
         {
@@ -445,18 +438,15 @@ TAO_DynCommon::get_string ()
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       return cc->get_string ();
     }
   else
     {
-      CORBA::TypeCode_var const unaliased_tc =
-        TAO_DynAnyFactory::strip_alias (this->type_.in ());
+      CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-      CORBA::TCKind const kind =
-        unaliased_tc->kind ();
+      CORBA::TCKind const kind = unaliased_tc->kind ();
 
       if (kind != CORBA::tk_string)
         {
@@ -489,8 +479,7 @@ TAO_DynCommon::get_reference ()
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       return cc->get_reference ();
     }
@@ -589,8 +578,7 @@ TAO_DynCommon::get_wstring ()
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       return cc->get_wstring ();
     }
@@ -599,13 +587,11 @@ TAO_DynCommon::get_wstring ()
       // @@@ (JP) Someday try to find a way to avoid checking for
       // type code equivalence twice without risking a throw of
       // BadKind.
-      CORBA::TypeCode_var const unaliased_tc =
-        this->check_type_and_unalias (CORBA::_tc_wstring);
+      CORBA::TypeCode_var const unaliased_tc = this->check_type_and_unalias (CORBA::_tc_wstring);
 
       CORBA::WChar *retval {};
 
-      CORBA::ULong const bound =
-        unaliased_tc->length ();
+      CORBA::ULong const bound = unaliased_tc->length ();
 
       (void) (this->any_ >>= CORBA::Any::to_wstring (retval, bound));
 
@@ -623,8 +609,7 @@ TAO_DynCommon::get_any ()
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       return cc->get_any ();
     }
@@ -674,15 +659,13 @@ TAO_DynCommon::get_val ()
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component (true);
+      DynamicAny::DynAny_var const cc = this->check_component (true);
 
       return cc->get_val ();
     }
   else
     {
-      CORBA::TCKind const kind =
-        TAO_DynAnyFactory::unalias (this->type_.in ());
+      CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (this->type_.in ());
 
       if (kind != CORBA::tk_value)
         {
@@ -704,9 +687,7 @@ TAO_DynCommon::get_val ()
       // Demarshal from a copy so we can retain ownership of our contents.
       TAO_InputCDR for_reading (unk->_tao_get_cdr ());
 
-      CORBA::Boolean const good_extract =
-        CORBA::ValueBase::_tao_unmarshal (for_reading,
-                                          retval.inout ());
+      CORBA::Boolean const good_extract = CORBA::ValueBase::_tao_unmarshal (for_reading, retval.inout ());
 
       if (!good_extract)
         {
@@ -815,16 +796,14 @@ TAO_DynCommon::insert_abstract (CORBA::AbstractBase_ptr value)
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       cc->insert_abstract (value);
     }
   else
     {
       CORBA::Boolean good_type = true;
-      CORBA::TCKind const kind =
-        TAO_DynAnyFactory::unalias (this->type_.in ());
+      CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (this->type_.in ());
 
       if (kind != CORBA::tk_abstract_interface)
         {
@@ -833,8 +812,7 @@ TAO_DynCommon::insert_abstract (CORBA::AbstractBase_ptr value)
       else if (!CORBA::is_nil (value))
         {
           char const *value_id = value->_interface_repository_id ();
-          int const cmp =
-            std::strcmp (value_id, "IDL:omg.org/CORBA/AbstractBase:1.0");
+          int const cmp = std::strcmp (value_id, "IDL:omg.org/CORBA/AbstractBase:1.0");
 
           if (cmp != 0)
             {
@@ -888,15 +866,13 @@ TAO_DynCommon::get_abstract ()
 
   if (this->has_components_)
     {
-      DynamicAny::DynAny_var const cc =
-        this->check_component ();
+      DynamicAny::DynAny_var const cc = this->check_component ();
 
       return cc->get_abstract ();
     }
   else
     {
-      CORBA::TCKind const kind =
-        TAO_DynAnyFactory::unalias (this->type_.in ());
+      CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (this->type_.in ());
 
       if (kind != CORBA::tk_abstract_interface)
         {

@@ -192,10 +192,7 @@ public:
   {
     int result = 0;
     ACE_exitcode exitcode;
-    pid_t const my_child = spawn_child (argv0_,
-                                  mgr_,
-                                  sleep_time_,
-                                  0);
+    pid_t const my_child = spawn_child (argv0_, mgr_, sleep_time_, 0);
     result = mgr_.wait (my_child,
                         &exitcode);
     if (result != my_child)
@@ -391,10 +388,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_exitcode exitcode;
 
   // wait for a specific PID
-  pid_t const child1 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
-                              mgr,
-                              1,
-                              1);
+  pid_t const child1 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 1, 1);
   result = mgr.wait (child1,
                      &exitcode);
 
@@ -419,14 +413,8 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   // wait for a specific PID; another should finish first
-  pid_t const child2 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
-                              mgr,
-                              1,
-                              2);
-  pid_t const child3 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
-                              mgr,
-                              4,
-                              3);
+  pid_t const child2 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 1, 2);
+  pid_t const child3 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 4, 3);
   result = mgr.wait (child3,
                      &exitcode);
 
@@ -477,10 +465,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Try the timed wait functions
 
   // This one shouldn't timeout:
-  pid_t const child4 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
-                              mgr,
-                              1,
-                              4);
+  pid_t const child4 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 1, 4);
   result = mgr.wait (0, std::chrono::seconds (4), &exitcode);
 
   if (result != child4)
@@ -504,10 +489,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   // This one should timeout:
-  pid_t const child5 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
-                              mgr,
-                              4,
-                              5);
+  pid_t const child5 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 4, 5);
   result = mgr.wait (0, ACE_Time_Value (1), &exitcode);
   if (result != 0)
     {
@@ -550,10 +532,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   // Terminate a child process and make sure we can wait for it.
-  pid_t const child6 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
-                              mgr,
-                              5,
-                              6);
+  pid_t const child6 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 5, 6);
   ACE_exitcode status6;
   if (-1 == mgr.terminate (child6))
     {
@@ -627,10 +606,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   mgr.open (ACE_Process_Manager::DEFAULT_SIZE,
             ACE_Reactor::instance ());
 
-  pid_t const child7 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
-                              mgr,
-                              5,
-                              7);
+  pid_t const child7 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"), mgr, 5, 7);
   /* pid_t child8 = */ spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
                                     mgr,
                                     6,

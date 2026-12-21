@@ -48,8 +48,7 @@ Simple_Server_i::callback_object (Callback_ptr callback)
 int
 Simple_Server_i::call_client ()
 {
-  size_t const pre_call_connections =
-    this->orb_->orb_core ()->lane_resources ().transport_cache ().current_size ();
+  size_t const pre_call_connections = this->orb_->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
   if (this->flag_)
     {
@@ -57,8 +56,7 @@ Simple_Server_i::call_client ()
         {
           this->callback_->callback_method ();
 
-          size_t const cur_connections =
-            this->orb_->orb_core ()->lane_resources ().transport_cache ().current_size ();
+          size_t const cur_connections = this->orb_->orb_core ()->lane_resources ().transport_cache ().current_size ();
 
           if (cur_connections > pre_call_connections)
             {

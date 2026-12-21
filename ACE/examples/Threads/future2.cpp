@@ -298,8 +298,7 @@ Scheduler::name ()
         {
           // This scheduler is inactive... so we execute the user
           // request right away...
-          std::unique_ptr<ACE_Method_Request> mo =
-            std::make_unique<Method_Request_name> (this, new_future);
+          std::unique_ptr<ACE_Method_Request> mo = std::make_unique<Method_Request_name> (this, new_future);
 
           mo->call ();
           // Smart pointer destructor automatically deletes mo.

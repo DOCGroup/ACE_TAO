@@ -355,9 +355,7 @@ ACE_Reactor::register_handler (ACE_HANDLE io_handle,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int const result = this->implementation ()->register_handler (io_handle,
-                                                          event_handler,
-                                                          mask);
+  int const result = this->implementation ()->register_handler (io_handle, event_handler, mask);
   if (result == -1)
     {
       // Reset the old reactor in case of failures.
@@ -404,10 +402,7 @@ ACE_Reactor::register_handler (ACE_HANDLE event_handle,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int const result = this->implementation ()->register_handler (event_handle,
-                                                          io_handle,
-                                                          event_handler,
-                                                          mask);
+  int const result = this->implementation ()->register_handler (event_handle, io_handle, event_handler, mask);
   if (result == -1)
     {
       // Reset the old reactor in case of failures.
@@ -428,9 +423,7 @@ ACE_Reactor::register_handler (ACE_Handle_Set const &handles,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int const result = this->implementation ()->register_handler (handles,
-                                                          event_handler,
-                                                          mask);
+  int const result = this->implementation ()->register_handler (handles, event_handler, mask);
   if (result == -1)
     {
       // Reset the old reactor in case of failures.
@@ -452,10 +445,7 @@ ACE_Reactor::schedule_timer (ACE_Event_Handler *event_handler,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  long const result = this->implementation ()->schedule_timer (event_handler,
-                                                         arg,
-                                                         delta,
-                                                         interval);
+  long const result = this->implementation ()->schedule_timer (event_handler, arg, delta, interval);
   if (result == -1)
     {
       // Reset the old reactor in case of failures.
@@ -475,8 +465,7 @@ ACE_Reactor::schedule_wakeup (ACE_Event_Handler *event_handler,
   // Assign *this* <Reactor> to the <Event_Handler>.
   event_handler->reactor (this);
 
-  int const result = this->implementation ()->schedule_wakeup (event_handler,
-                                                         masks_to_be_added);
+  int const result = this->implementation ()->schedule_wakeup (event_handler, masks_to_be_added);
   if (result == -1)
     {
       // Reset the old reactor in case of failures.

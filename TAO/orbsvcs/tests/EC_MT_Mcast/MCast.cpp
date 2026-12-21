@@ -154,8 +154,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // First we convert the string into an INET address, then we
       // convert that into the right IDL structure:
-      ACE_INET_Addr udp_addr (
-        ACE_TEXT_ALWAYS_CHAR (udp_mcast_address.c_str ()));
+      ACE_INET_Addr udp_addr (ACE_TEXT_ALWAYS_CHAR (udp_mcast_address.c_str ()));
       ACE_DEBUG ((LM_DEBUG,
                   "Multicast address is: %s\n",
                   ACE_TEXT_ALWAYS_CHAR (udp_mcast_address.c_str ())));

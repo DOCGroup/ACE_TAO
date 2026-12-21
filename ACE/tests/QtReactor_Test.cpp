@@ -431,8 +431,7 @@ int TCPConnectionHandler::handle_output (ACE_HANDLE handle)
   if (!buffers_)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("TCPConnectionHandler::handle_output call for empty buffers (%H)\n"),
-                  handle));
+                  ACE_TEXT ("TCPConnectionHandler::handle_output call for empty buffers (%H)\n"), handle));
     }
   if (0 > sendBuffers ()) // socket broken, kill yourself
     {

@@ -42,8 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   bool result {};
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Client_Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -107,8 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("Request made on an IOGR has a FT_REQUEST service context. This is OK.\n")));
+          ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Request made on an IOGR has a FT_REQUEST service context. This is OK.\n")));
         }
 
       iogr_hello->shutdown ();

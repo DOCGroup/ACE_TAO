@@ -132,11 +132,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       worker.done ();
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Simple_Server_var const server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       server->shutdown ();
 
@@ -186,11 +184,9 @@ Worker::svc ()
 {
   try
     {
-      CORBA::Object_var const object =
-        this->orb_->string_to_object (this->ior_.c_str ());
+      CORBA::Object_var const object = this->orb_->string_to_object (this->ior_.c_str ());
 
-      Simple_Server_var const server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

@@ -37,8 +37,7 @@ check (ACE_TCHAR const * message, ACE_UINT32 i, ACE_UINT32 j)
 {
   if (i == j)
     {
-      ACE_DEBUG ((LM_DEBUG, message,
-                  static_cast<unsigned int> (j), ACE_TEXT ("\n")));
+      ACE_DEBUG ((LM_DEBUG, message, static_cast<unsigned int> (j), ACE_TEXT ("\n")));
       return 0;
     }
   else
@@ -61,8 +60,7 @@ check64 (ACE_TCHAR const * message, ACE_UINT64 i, ACE_UINT64 j)
   }
   else
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("assertion failed \"%s\": %Q != %Q\n"),
-                message, i, j));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("assertion failed \"%s\": %Q != %Q\n"), message, i, j));
     return 1;
   }
 }

@@ -183,8 +183,7 @@ ST_AMH_Server::start_orb_and_poa ()
         return -1;
       }
 
-      CORBA::Object_var const poa_object (
-        this->orb_->resolve_initial_references ("RootPOA"));
+      CORBA::Object_var const poa_object (this->orb_->resolve_initial_references ("RootPOA"));
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -195,8 +194,7 @@ ST_AMH_Server::start_orb_and_poa ()
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager (
-        this->root_poa_->the_POAManager ());
+      PortableServer::POAManager_var const poa_manager (this->root_poa_->the_POAManager ());
 
       poa_manager->activate ();
     }

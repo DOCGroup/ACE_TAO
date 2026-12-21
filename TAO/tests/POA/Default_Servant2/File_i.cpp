@@ -38,9 +38,7 @@ FileImpl::System::open (char const *file_name,
                         CORBA::Long flags)
 {
   // Do an ACE_OS::open
-  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name,
-                                                   flags,
-                                                   ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name, flags, ACE_DEFAULT_FILE_PERMS);
 
   if (file_descriptor == ACE_INVALID_HANDLE)
     {
@@ -180,9 +178,7 @@ FileImpl::Descriptor::lseek (CORBA::ULong offset,
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  CORBA::Long const result = (CORBA::Long) ACE_OS::lseek (file_descriptor,
-                                                    offset,
-                                                    whence);
+  CORBA::Long const result = (CORBA::Long) ACE_OS::lseek (file_descriptor, offset, whence);
   if (result == -1)
   {
     throw File::IOError ();

@@ -216,8 +216,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
       Client_Options options {};
@@ -228,8 +227,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Get an object reference from the argument string.
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
       // Try to narrow the object reference to a <server> reference.
       test_var const server = test::_narrow (object.in ());

@@ -75,8 +75,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
   this->root_poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var const poa_manager =
-    root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
@@ -84,8 +83,7 @@ Subscribe::init_ORB (int argc, ACE_TCHAR *argv [])
 void
 Subscribe::resolve_naming_service ()
 {
-  CORBA::Object_var const naming_obj =
-    this->orb_->resolve_initial_references (naming_service_name);
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (naming_service_name);
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
@@ -104,8 +102,7 @@ Subscribe::resolve_Notify_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup (notify_factory_name);
 
-  CORBA::Object_var const obj =
-    this->naming_context_->resolve (name);
+  CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
   this->notify_factory_ =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
@@ -260,8 +257,7 @@ void
 Subscribe_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_
-  CosNotifyComm::StructuredPushConsumer_var const objref =
-    this->_this ();
+  CosNotifyComm::StructuredPushConsumer_var const objref = this->_this ();
 
   CosNotifyChannelAdmin::ProxySupplier_var const proxysupplier =
     consumer_admin->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_supplier_id_);
@@ -295,11 +291,9 @@ Subscribe_StructuredPushConsumer::offer_change (
 void
 Subscribe_StructuredPushConsumer::push_structured_event (CosNotification::StructuredEvent const &notification)
 {
-  char const * const domain_name =
-    notification.header.fixed_header.event_type.domain_name;
+  char const * const domain_name = notification.header.fixed_header.event_type.domain_name;
 
-  char const * const type_name =
-    notification.header.fixed_header.event_type.type_name;
+  char const * const type_name = notification.header.fixed_header.event_type.type_name;
 
   bool found {};
 
@@ -346,8 +340,7 @@ Subscribe_StructuredPushConsumer::get_proxy_supplier ()
 void
 Subscribe_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
-  CosNotifyComm::StructuredPushSupplier_var const objref =
-    this->_this ();
+  CosNotifyComm::StructuredPushSupplier_var const objref = this->_this ();
 
   CosNotifyChannelAdmin::ProxyConsumer_var const proxyconsumer =
     supplier_admin->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_consumer_id_);

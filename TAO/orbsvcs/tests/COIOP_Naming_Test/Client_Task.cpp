@@ -31,8 +31,7 @@ Client_Task::svc ()
                             1);
         }
 
-      CORBA::String_var const the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) - string returned <%C>\n"),
                   the_string.in ()));
@@ -40,8 +39,7 @@ Client_Task::svc ()
       if (!this->expected_success_)
         {
           // We would expect the call to fail, so we have an error now
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) - ERROR: get_string should have failed\n")));
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) - ERROR: get_string should have failed\n")));
         }
 
       hello->shutdown ();

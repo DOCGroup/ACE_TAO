@@ -40,8 +40,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       }
 
     // Downcast the object reference to an EventChannel reference.
-    CosEventChannelAdmin::EventChannel_var const echoEC =
-      CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
+    CosEventChannelAdmin::EventChannel_var const echoEC = CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
     if (CORBA::is_nil (echoEC.in ()))
       {
         std::cerr << "Could not narrow EchoEventChannel." << std::endl;
@@ -50,12 +49,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     std::cout << "Found the EchoEventChannel." << std::endl;
 
     // Get a ConsumerAdmin object from the EventChannel.
-    CosEventChannelAdmin::ConsumerAdmin_var const consumerAdmin =
-      echoEC->for_consumers ();
+    CosEventChannelAdmin::ConsumerAdmin_var const consumerAdmin = echoEC->for_consumers ();
 
     // Get a ProxyPushSupplier from the ConsumerAdmin.
-    CosEventChannelAdmin::ProxyPushSupplier_var const supplier =
-      consumerAdmin->obtain_push_supplier ();
+    CosEventChannelAdmin::ProxyPushSupplier_var const supplier = consumerAdmin->obtain_push_supplier ();
 
     // Instantiate an EchoEventConsumer_i servant.
     PortableServer::Servant_var<EchoEventConsumer_i> const servant =
@@ -66,8 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
     PortableServer::ObjectId_var const oid = poa->activate_object (servant.in ());
     CORBA::Object_var const consumer_obj = poa->id_to_reference (oid.in ());
-    CosEventComm::PushConsumer_var const consumer =
-      CosEventComm::PushConsumer::_narrow (consumer_obj.in ());
+    CosEventComm::PushConsumer_var const consumer = CosEventComm::PushConsumer::_narrow (consumer_obj.in ());
 
     // Connect to the ProxyPushSupplier, passing our PushConsumer object
     // reference to it.

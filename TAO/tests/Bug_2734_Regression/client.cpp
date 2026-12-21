@@ -86,8 +86,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int min_timeout {};
       int max_timeout {20};
@@ -99,8 +98,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->string_to_object (ior);
 
-      Simple_Server_var const server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -113,14 +111,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       object =
         orb->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var const policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
       object =
         orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       TimeBase::TimeT const mid_value =
         10000 * (min_timeout + max_timeout) / 2; // convert from msec to "TimeT" (0.1 usec units)
@@ -141,8 +137,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         server->_set_policy_overrides (policy_list,
                                        CORBA::SET_OVERRIDE);
 
-      Simple_Server_var const timeout_server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const timeout_server = Simple_Server::_narrow (object.in ());
 
       policy_list[0]->destroy ();
       policy_list[0] = CORBA::Policy::_nil ();

@@ -43,14 +43,11 @@ namespace Test
     try
       {
         Server_Options options;
-        CORBA::ORB_var const orb =
-          CORBA::ORB_init (argc, argv);
+        CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-        CORBA::Object_var const poa_object =
-          orb->resolve_initial_references ("RootPOA");
+        CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-        PortableServer::POA_var const root_poa =
-          PortableServer::POA::_narrow (poa_object.in ());
+        PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
         if (CORBA::is_nil (root_poa.in ()))
           {
@@ -59,8 +56,7 @@ namespace Test
                               1);
           }
 
-        PortableServer::POAManager_var const poa_manager =
-          root_poa->the_POAManager ();
+        PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
         if (parse_args (argc, argv, options) != 0)
         {
@@ -74,16 +70,13 @@ namespace Test
                         1);
         PortableServer::ServantBase_var const owner_transfer (test_impl);
 
-        PortableServer::ObjectId_var const id =
-          root_poa->activate_object (test_impl);
+        PortableServer::ObjectId_var const id = root_poa->activate_object (test_impl);
 
         CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-        Hang_var const test =
-          Hang::_narrow (object.in ());
+        Hang_var const test = Hang::_narrow (object.in ());
 
-        CORBA::String_var const ior =
-          orb->object_to_string (test.in ());
+        CORBA::String_var const ior = orb->object_to_string (test.in ());
 
         // If the ior_output_file exists, output the ior to it
         {

@@ -784,8 +784,7 @@ ACEXML_Parser::parse_element (bool is_root)
 
             // Handling new namespace if any. Notice that the order of
             // namespace declaration does matter.
-            if (ACE_OS::strncmp (attname, ACE_TEXT ("xmlns"), 5) == 0 &&
-                (attname[5] == 0 || attname[5] == ':'))
+            if (ACE_OS::strncmp (attname, ACE_TEXT ("xmlns"), 5) == 0 && (attname[5] == 0 || attname[5] == ':'))
               {
                 if (this->namespaces_)
                   {

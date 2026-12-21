@@ -194,11 +194,9 @@ TAO_Notify_Tests_RT_POA_Command::execute_i ()
       LOOKUP_MANAGER->resolve (orb);
 
       // Resolve RTORB
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("RTORB");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Resolve parent poa.
       PortableServer::POA_var parent_poa;
@@ -365,8 +363,7 @@ TAO_Notify_Tests_RT_POA_Command::create (RTCORBA::RTORB_ptr rt_orb, PortableServ
   }
 
   // Get the POA Manager.
-  PortableServer::POAManager_var const poa_manager =
-    parent_poa->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = parent_poa->the_POAManager ();
 
   parent_poa->create_POA (POA_name_.c_str (),
                           poa_manager.in (),

@@ -81,9 +81,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   policies[0] = root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-  PortableServer::POA_var const child_poa_1 = root_poa->create_POA ("ChildPoa_1",
-                                                                    poa_manager.in (),
-                                                                    policies);
+  PortableServer::POA_var const child_poa_1 = root_poa->create_POA ("ChildPoa_1", poa_manager.in (), policies);
 
   if (CORBA::is_nil (child_poa_1.in ()))
     {
@@ -92,9 +90,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
       throw TestException ();
     }
 
-  PortableServer::POA_var const child_poa_2 = root_poa->create_POA ("ChildPoa_2",
-                                                                    poa_manager.in (),
-                                                                    policies);
+  PortableServer::POA_var const child_poa_2 = root_poa->create_POA ("ChildPoa_2", poa_manager.in (), policies);
 
   if (CORBA::is_nil (child_poa_2.in ()))
     {
@@ -107,8 +103,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
 
   // Create the thread pool servant dispatching strategy object, and
   // hold it in a (local) smart pointer variable.
-  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy =
-    new TAO::CSD::TP_Strategy ();
+  TAO_Intrusive_Ref_Count_Handle<TAO::CSD::TP_Strategy> const csd_tp_strategy = new TAO::CSD::TP_Strategy ();
 
   // We need create multiple working threads otherwise it would deadlock
   // with the callback test.

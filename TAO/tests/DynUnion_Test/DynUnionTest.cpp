@@ -8,11 +8,9 @@ static int runStatic (CORBA::ORB_ptr const orb)
 {
   try
     {
-      CORBA::Object_var const obj =
-        orb->resolve_initial_references ("DynAnyFactory");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("DynAnyFactory");
 
-      DynamicAny::DynAnyFactory_var const dfact =
-        DynamicAny::DynAnyFactory::_narrow (obj.in ());
+      DynamicAny::DynAnyFactory_var const dfact = DynamicAny::DynAnyFactory::_narrow (obj.in ());
 
       if (CORBA::is_nil (dfact.in ()))
         {
@@ -21,16 +19,13 @@ static int runStatic (CORBA::ORB_ptr const orb)
                             -1);
         }
 
-      DynamicAny::DynAny_var const dany =
-        dfact->create_dyn_any_from_type_code (DynAnyTest::_tc_EventData);
+      DynamicAny::DynAny_var const dany = dfact->create_dyn_any_from_type_code (DynAnyTest::_tc_EventData);
 
-      DynamicAny::DynUnion_var const dunion =
-        DynamicAny::DynUnion::_narrow (dany.in ());
+      DynamicAny::DynUnion_var const dunion = DynamicAny::DynUnion::_narrow (dany.in ());
 
       DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 
-      DynamicAny::DynEnum_var const denum =
-        DynamicAny::DynEnum::_narrow (disc.in ());
+      DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 
       if (CORBA::is_nil (denum.in ()))
         {
@@ -116,8 +111,7 @@ static int runDynamic (CORBA::ORB_ptr const orb)
 
       DynamicAny::DynAny_var const disc = dunion->get_discriminator ();
 
-      DynamicAny::DynEnum_var const denum =
-        DynamicAny::DynEnum::_narrow (disc.in ());
+      DynamicAny::DynEnum_var const denum = DynamicAny::DynEnum::_narrow (disc.in ());
 
       // This fails. The type of discriminator is ulong
       if (CORBA::is_nil (denum.in ()))

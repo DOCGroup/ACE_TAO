@@ -22,11 +22,9 @@ ACE_Service_Manager::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_Service_Manager::ACE_Service_Manager ()
-  = default;
+ACE_Service_Manager::ACE_Service_Manager () = default;
 
-ACE_Service_Manager::~ACE_Service_Manager ()
-  = default;
+ACE_Service_Manager::~ACE_Service_Manager () = default;
 
 int
 ACE_Service_Manager::suspend ()
@@ -289,8 +287,7 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   // created handle. This is because the newly created handle will
   // inherit the properties of the listen handle, including its event
   // associations.
-  bool const reset_new_handle =
-    ACE_Reactor::instance ()->uses_event_associations ();
+  bool const reset_new_handle = ACE_Reactor::instance ()->uses_event_associations ();
 
   if (this->acceptor_.accept (this->client_stream_, // stream
                               nullptr, // remote address

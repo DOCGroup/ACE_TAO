@@ -18,8 +18,7 @@ ACE_Config_Scheduler::ACE_Config_Scheduler ()
 {
 }
 
-ACE_Config_Scheduler::~ACE_Config_Scheduler ()
-= default;
+ACE_Config_Scheduler::~ACE_Config_Scheduler () = default;
 
 RtecScheduler::handle_t
 ACE_Config_Scheduler::create (char const * entry_point)
@@ -262,8 +261,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   RtecScheduler::Scheduling_Anomaly **anomaly {};
   char const *anomaly_severity_msg = "NONE";
   CORBA::ULong anomaly_index {};
-  CORBA::ULong const anomaly_set_size =
-                    static_cast<CORBA::ULong> (anomaly_set.size ());
+  CORBA::ULong const anomaly_set_size = static_cast<CORBA::ULong> (anomaly_set.size ());
   if (anomalies.ptr () == nullptr)
     {
       anomalies =

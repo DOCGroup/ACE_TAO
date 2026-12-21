@@ -137,8 +137,7 @@ Iterator_Handler::deactivate ()
 int
 Iterator_Handler::get_viewer (std::string& viewer) const
 {
-  char const *const content_type =
-    this->metadata_->content_type.in ();
+  char const *const content_type = this->metadata_->content_type.in ();
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)
     {

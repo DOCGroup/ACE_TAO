@@ -13,8 +13,7 @@ void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
   argc -= how_many;
 }
 
-bool
-parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
+bool parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
 {
   int argp {1};
   while (argp < argc)
@@ -56,36 +55,29 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_TCHAR const *ior_output_file {};
       if (!parse_args (argc, argv, ior_output_file))
         {
           return -1;
         }
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // The POA borrows this stack servant until orb->run() returns.
       Sink_i sink (orb.in ());
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (std::addressof (sink));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (sink));
 
       CORBA::Object_var const servant_object = root_poa->id_to_reference (id.in ());
 
       ThreeTier_var const server =
         ThreeTier::_narrow (servant_object.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       {
         std::unique_ptr<FILE, int (*) (FILE *)> output_file (

@@ -57,8 +57,7 @@ Consumer::connect ()
     return;
   }
 
-  CosEventComm::PushConsumer_var const objref =
-    this->_this ();
+  CosEventComm::PushConsumer_var const objref = this->_this ();
 
   this->supplier_proxy_ =
     this->consumer_admin_->obtain_push_supplier ();
@@ -112,11 +111,9 @@ Consumer::disconnect_push_consumer ()
 {
   // Deactivate this object.
 
-  PortableServer::POA_var const poa =
-    this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var const id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 }

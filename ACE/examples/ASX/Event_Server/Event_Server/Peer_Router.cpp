@@ -301,8 +301,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
   ACE_Message_Block_Unique_Ptr header {hb};
   data_block.release ();
 
-  ssize_t const n = this->peer ().recv (db->rd_ptr (),
-                                        db->size ());
+  ssize_t const n = this->peer ().recv (db->rd_ptr (), db->size ());
 
   if (n == -1)
     {
@@ -322,8 +321,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
         }
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) shutting down handle %H\n"),
-                  h));
+                  ACE_TEXT ("(%t) shutting down handle %H\n"), h));
       // Instruct the <ACE_Reactor> to deregister us by returning -1.
       return -1;
     }

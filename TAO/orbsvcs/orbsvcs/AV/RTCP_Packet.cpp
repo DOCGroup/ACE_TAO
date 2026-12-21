@@ -278,8 +278,7 @@ RTCP_BYE_Packet::dump ()
               this->reason_));
 }
 
-RTCP_RR_Packet::RTCP_RR_Packet (ACE_UINT32 ssrc,
-                                std::unique_ptr<RR_Block> blocks)
+RTCP_RR_Packet::RTCP_RR_Packet (ACE_UINT32 ssrc, std::unique_ptr<RR_Block> blocks)
 {
   RR_Block *block_ptr = blocks.get ();
 

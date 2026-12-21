@@ -309,8 +309,7 @@ void
 RedGreen_Test::dump_results ()
 {
   ACE_Throughput_Stats throughput;
-  ACE_High_Res_Timer::global_scale_factor_type const gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_TCHAR buf[BUFSIZ];
 
   ACE_OS::sprintf (buf,
@@ -412,11 +411,9 @@ RedGreen_Test_StructuredPushConsumer::push_structured_event (CosNotification::St
   ACE_GUARD (TAO_SYNCH_MUTEX,
              ace_mon,
              this->lock_);
-  char const* const domain_name =
-    notification.header.fixed_header.event_type.domain_name;
+  char const* const domain_name = notification.header.fixed_header.event_type.domain_name;
 
-  char const* const type_name =
-    notification.header.fixed_header.event_type.type_name;
+  char const* const type_name = notification.header.fixed_header.event_type.type_name;
 
   if (TAO_debug_level)
     {

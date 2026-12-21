@@ -796,8 +796,7 @@ int
 TAO_IIOP_Connector::cancel_svc_handler (
   TAO_Connection_Handler * svc_handler)
 {
-  TAO_IIOP_Connection_Handler * const handler =
-    dynamic_cast<TAO_IIOP_Connection_Handler*>(svc_handler);
+  TAO_IIOP_Connection_Handler * const handler = dynamic_cast<TAO_IIOP_Connection_Handler*>(svc_handler);
 
   // Cancel from the connector
   if (handler != nullptr)

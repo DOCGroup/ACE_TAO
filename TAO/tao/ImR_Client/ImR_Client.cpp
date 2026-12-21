@@ -126,16 +126,14 @@ namespace
             }
         }
 
-      CORBA::Object_var const IORM = orb_core_.orb ()
-        ->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
+      CORBA::Object_var const IORM = orb_core_.orb ()->resolve_initial_references (TAO_OBJID_IORMANIPULATION, nullptr);
 
       if (CORBA::is_nil (IORM.in ()))
         {
           return default_obj ("could not resolve IORManipulation");
         }
 
-      TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
 
       if (CORBA::is_nil (iorm.in ()))
         {
@@ -445,19 +443,16 @@ namespace TAO
 
       if (this->server_object_)
         {
-          PortableServer::POA_var const default_poa =
-            this->server_object_->_default_POA ();
+          PortableServer::POA_var const default_poa = this->server_object_->_default_POA ();
 
-          TAO_Root_POA * const root_poa =
-            dynamic_cast<TAO_Root_POA *> (default_poa.in ());
+          TAO_Root_POA * const root_poa = dynamic_cast<TAO_Root_POA *> (default_poa.in ());
 
           if (!root_poa)
             {
               throw ::CORBA::OBJ_ADAPTER ();
             }
 
-          PortableServer::ObjectId_var const id =
-            root_poa->servant_to_id_i (this->server_object_);
+          PortableServer::ObjectId_var const id = root_poa->servant_to_id_i (this->server_object_);
 
           root_poa->deactivate_object_i (id.in ());
 

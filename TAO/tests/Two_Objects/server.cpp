@@ -53,16 +53,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Get initial reference to the Root POA
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       // Narrow down to the appropriate type
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -72,8 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Get referencee to the POA manager
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Parse the arguments
       Server_Options options;
@@ -97,18 +93,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // _this method registers the object withe the POA and returns
       // an object reference
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (factory_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (factory_impl);
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Two_Objects_Test::Object_Factory_var const factory =
-        Two_Objects_Test::Object_Factory::_narrow (object_act.in ());
+      Two_Objects_Test::Object_Factory_var const factory = Two_Objects_Test::Object_Factory::_narrow (object_act.in ());
 
       // Convert the object reference to a string so that it can
       // be saved in a file and used by clinet programs later
-      CORBA::String_var const ior =
-        orb->object_to_string (factory.in ());
+      CORBA::String_var const ior = orb->object_to_string (factory.in ());
 
       {
         std::unique_ptr<FILE, int (*) (FILE *)> const output_file (

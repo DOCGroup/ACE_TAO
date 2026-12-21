@@ -29,8 +29,7 @@ test_get_servant_manager (PortableServer::POA_ptr poa)
     {
       // Getting the servant manager should give a wrong policy exception
       // exception
-      PortableServer::ServantManager_ptr const servant_manager =
-        poa->get_servant_manager ();
+      PortableServer::ServantManager_ptr const servant_manager = poa->get_servant_manager ();
 
       ACE_UNUSED_ARG (servant_manager);
     }
@@ -108,22 +107,18 @@ test_reference_to_servant_active_object (PortableServer::POA_ptr root_poa)
   test_i test;
   CORBA::ULong expected_refcount {1};
 
-  PortableServer::ObjectId_var const id =
-    root_poa->activate_object (std::addressof (test));
+  PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (test));
   ++expected_refcount;
 
-  CORBA::Object_var const object =
-    root_poa->id_to_reference (id.in ());
+  CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-  PortableServer::ServantBase_var const servant =
-    root_poa->reference_to_servant (object.in ());
+  PortableServer::ServantBase_var const servant = root_poa->reference_to_servant (object.in ());
   ++expected_refcount;
 
   root_poa->deactivate_object (id.in ());
   --expected_refcount;
 
-  CORBA::ULong const refcount =
-    test._refcount_value ();
+  CORBA::ULong const refcount = test._refcount_value ();
 
   ACE_UNUSED_ARG (refcount);
   ACE_UNUSED_ARG (expected_refcount);
@@ -143,12 +138,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       // Narrow to POA.
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Policies for the new POA.
       CORBA::PolicyList policies (3);
@@ -201,8 +194,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ++expected_refcount;
 
       // Create dummy id.
-      PortableServer::ObjectId_var const id =
-        PortableServer::string_to_ObjectId ("id");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("id");
 
       // Create dummy object.
       object =
@@ -228,8 +220,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "Default_Servant test successful\n"));
 
-      CORBA::ULong const refcount =
-        test._refcount_value ();
+      CORBA::ULong const refcount = test._refcount_value ();
 
       ACE_UNUSED_ARG (refcount);
       ACE_UNUSED_ARG (expected_refcount);

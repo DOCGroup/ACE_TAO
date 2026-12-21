@@ -93,9 +93,7 @@ namespace ACE
           ifdr.ifr_data = reinterpret_cast<caddr_t> (&if_data);
           ACE_OS::strsncpy (ifdr.ifr_name, ifa->ifa_name, sizeof ifdr.ifr_name);
 #else
-          ACE_OS::strsncpy (ifdr.ifdr_name,
-                            ifa->ifa_name,
-                            std::size (ifdr.ifdr_name));
+          ACE_OS::strsncpy (ifdr.ifdr_name, ifa->ifa_name, std::size (ifdr.ifdr_name));
 #endif
           if (ACE_OS::ioctl (fd, SIOCGIFDATA, &ifdr) == -1)
             {

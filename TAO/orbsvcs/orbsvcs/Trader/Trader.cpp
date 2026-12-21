@@ -124,8 +124,7 @@ TAO_Trader_Base::is_valid_identifier_name (char const *ident)
         ++ident;
       }
 
-    size_t const length =
-      pos ? static_cast<size_t>(pos - ident) : std::strlen (ident);
+    size_t const length = pos ? static_cast<size_t>(pos - ident) : std::strlen (ident);
 
     if (length >= 1 && ACE_OS::ace_isalpha (ident[0]))
       {

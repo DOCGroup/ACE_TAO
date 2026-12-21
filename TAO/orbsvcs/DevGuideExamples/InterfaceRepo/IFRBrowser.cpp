@@ -51,8 +51,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 1;
 }
 
-void
-list_contents (CORBA::ContainedSeq const &repo_contents)
+void list_contents (CORBA::ContainedSeq const &repo_contents)
 {
   for (CORBA::ULong i = 0; i < repo_contents.length (); ++i)
     {
@@ -111,8 +110,7 @@ list_contents (CORBA::ContainedSeq const &repo_contents)
     }
 }
 
-void
-list_interface (CORBA::InterfaceDef_ptr interface_def)
+void list_interface (CORBA::InterfaceDef_ptr interface_def)
 {
   CORBA::InterfaceDef::FullInterfaceDescription_var const description =
     interface_def->describe_interface ();
@@ -140,8 +138,7 @@ list_interface (CORBA::InterfaceDef_ptr interface_def)
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("\n\t}\n")));
 }
 
-void
-list_operation (CORBA::OperationDescription const &operation_description)
+void list_operation (CORBA::OperationDescription const &operation_description)
 {
   char const * const operation_repo_id = operation_description.id;
   char const * const operation_result = decode_type_code (operation_description.result.in ());
@@ -183,8 +180,7 @@ list_parameter (CORBA::ParameterDescription const &parameter_description)
               parameter_mode, type_code, parameter_description.name.in ()));
 }
 
-char const *
-decode_type_code (CORBA::TypeCode_ptr type_code)
+char const * decode_type_code (CORBA::TypeCode_ptr type_code)
 {
   if (type_code->equivalent (CORBA::_tc_void))
     {

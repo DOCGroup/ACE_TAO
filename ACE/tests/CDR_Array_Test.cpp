@@ -377,8 +377,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
     int n;
     for (n = 0; n < niter; ++n)
       {
-        size_t const size = H::size () * (dst_offset + total) +
-                      ACE_CDR::MAX_ALIGNMENT;
+        size_t const size = H::size () * (dst_offset + total) + ACE_CDR::MAX_ALIGNMENT;
         ACE_OutputCDR os (dstbuf, size);
 
         // This is intrusive...

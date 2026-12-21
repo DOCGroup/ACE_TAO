@@ -29,8 +29,7 @@ ACE_UTF8_Encoding_Converter::ACE_UTF8_Encoding_Converter ()
   this->native_.reset (native);
 }
 
-ACE_UTF8_Encoding_Converter::~ACE_UTF8_Encoding_Converter ()
-  = default;
+ACE_UTF8_Encoding_Converter::~ACE_UTF8_Encoding_Converter () = default;
 
 ACE_UTF8_Encoding_Converter::Result
 ACE_UTF8_Encoding_Converter::to_utf8 (void const *source,

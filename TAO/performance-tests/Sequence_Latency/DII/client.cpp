@@ -101,8 +101,7 @@ test_sequence (CORBA::Object_var const &object,
   ACE_hrtime_t const test_end = ACE_OS::gethrtime ();
   ACE_DEBUG ((LM_DEBUG, "test finished\n"));
   ACE_DEBUG ((LM_DEBUG, "High resolution timer calibration...."));
-  ACE_High_Res_Timer::global_scale_factor_type const gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   if (options.dump_history)

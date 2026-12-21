@@ -43,8 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int const result = parse_args (argc, argv);
 
@@ -53,14 +52,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return result;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (ior.c_str ());
 
-      test_factory_var const test_factory =
-        test_factory::_narrow (object.in ());
+      test_factory_var const test_factory = test_factory::_narrow (object.in ());
 
-      test_var const test =
-        test_factory->create_test ();
+      test_var const test = test_factory->create_test ();
 
       test->normal_method ();
 

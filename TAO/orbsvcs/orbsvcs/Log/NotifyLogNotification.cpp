@@ -10,8 +10,7 @@ TAO_NotifyLogNotification::TAO_NotifyLogNotification (
   : TAO_LogNotification (),
     event_channel_ (CosNotifyChannelAdmin::EventChannel::_duplicate (event_channel))
 {
-  CosNotifyComm::PushSupplier_var const objref =
-    this->_this ();
+  CosNotifyComm::PushSupplier_var const objref = this->_this ();
   ACE_ASSERT (!CORBA::is_nil (objref.in ()));
 
   CosNotifyChannelAdmin::AdminID adminID;

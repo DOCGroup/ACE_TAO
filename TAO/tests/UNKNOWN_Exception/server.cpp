@@ -69,11 +69,9 @@ test_i::unknown_exception_during_deactivation ()
   ACE_DEBUG ((LM_DEBUG,
               "test_i::unknown_exception_during_deactivation() called\n"));
 
-  PortableServer::POA_var const poa =
-    this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var const id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 }
@@ -119,8 +117,7 @@ public:
 
   void shutdown () override;
 
-private:
-  CORBA::ORB_var const orb_;
+private: CORBA::ORB_var const orb_;
 };
 //FUZZ: enable check_for_lack_ACE_OS
 
@@ -197,17 +194,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv) != 0)
       {
@@ -221,16 +214,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         PortableServer::ServantBase_var safe_servant (servant);
         ACE_UNUSED_ARG (safe_servant);
 
-        PortableServer::ObjectId_var const id_act =
-          root_poa->activate_object (servant);
+        PortableServer::ObjectId_var const id_act = root_poa->activate_object (servant);
 
         CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 
-        test_factory_var const test_factory =
-          test_factory::_narrow (object.in ());
+        test_factory_var const test_factory = test_factory::_narrow (object.in ());
 
-        CORBA::String_var const ior =
-          orb->object_to_string (test_factory.in ());
+        CORBA::String_var const ior = orb->object_to_string (test_factory.in ());
 
         std::unique_ptr<FILE, int (*) (FILE *)> output_file (
           ACE_OS::fopen (ior_output_file.c_str (), "w"), ACE_OS::fclose);
@@ -250,8 +240,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       while (!done)
         {
-          CORBA::ULong const outstanding_requests =
-            tao_poa->outstanding_requests ();
+          CORBA::ULong const outstanding_requests = tao_poa->outstanding_requests ();
 
           ACE_DEBUG ((LM_DEBUG,
                       "Number of outstanding requests before ORB::perform_work(): %d\n",

@@ -159,11 +159,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int retval {};
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const compression_manager =
-        orb->resolve_initial_references ("CompressionManager");
+      CORBA::Object_var const compression_manager = orb->resolve_initial_references ("CompressionManager");
 
       Compression::CompressionManager_var const manager =
         Compression::CompressionManager::_narrow (compression_manager.in ());
@@ -180,8 +178,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         retval = 1;
       }
 
-      Compression::CompressorFactory_var const compr_fact =
-        new TAO::Zlib_CompressorFactory ();
+      Compression::CompressorFactory_var const compr_fact = new TAO::Zlib_CompressorFactory ();
       manager->register_factory (compr_fact.in ());
 
       if (!test_duplicate_compression_factory (manager.in (), compr_fact.in ()))

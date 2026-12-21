@@ -38,9 +38,7 @@ HTTP_Handler::open (void *)
 #if 0
   if (this->activate () != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("HTTP_Handler::open, whups!\n")),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("HTTP_Handler::open, whups!\n")), -1);
     }
 
   return 0;
@@ -55,8 +53,7 @@ HTTP_Handler::svc ()
   char buf[BUFSIZ] {};
   int count {};
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("[%t] sending request --\n%C"),
-              this->request_.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("[%t] sending request --\n%C"), this->request_.c_str ()));
 
   if (this->peer ().send_n (this->request_.c_str (), this->request_.size ())
       != static_cast<ssize_t> (this->request_.size ()))

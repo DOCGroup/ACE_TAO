@@ -23,8 +23,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
       CORBA::Object_var const poa_obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
 
-      CORBA::Object_var const naming_obj =
-        orb_->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_obj.in ()))
       {

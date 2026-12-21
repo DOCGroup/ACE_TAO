@@ -62,8 +62,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             ACE_TCHAR const *ior)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    ior_ (ior)
+    orb_ (CORBA::ORB::_duplicate (orb)), ior_ (ior)
 {
 }
 
@@ -75,8 +74,7 @@ Task::svc ()
     {
       CORBA::Object_var object = this->orb_->string_to_object (this->ior_);
 
-      Test_var const server =
-        Test::_narrow (object.in ());
+      Test_var const server = Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -88,11 +86,9 @@ Task::svc ()
 
       // Check that the object is configured with CLIENT_PROPAGATED
       // PriorityModelPolicy.
-      CORBA::Policy_var const policy =
-        server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
+      CORBA::Policy_var const policy = server->_get_policy (RTCORBA::PRIORITY_MODEL_POLICY_TYPE);
 
-      RTCORBA::PriorityModelPolicy_var const priority_policy =
-        RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+      RTCORBA::PriorityModelPolicy_var const priority_policy = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
       if (CORBA::is_nil (priority_policy.in ()))
         {
@@ -101,8 +97,7 @@ Task::svc ()
                             -1);
         }
 
-      RTCORBA::PriorityModel const priority_model =
-        priority_policy->priority_model ();
+      RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
 
       if (priority_model != RTCORBA::CLIENT_PROPAGATED)
         {
@@ -117,24 +112,19 @@ Task::svc ()
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var const current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       object = this->orb_->resolve_initial_references ("PriorityMappingManager");
 
       RTCORBA::PriorityMappingManager_var const mapping_manager =
         RTCORBA::PriorityMappingManager::_narrow (object.in ());
 
-      RTCORBA::PriorityMapping * const pm =
-        mapping_manager->mapping ();
+      RTCORBA::PriorityMapping * const pm = mapping_manager->mapping ();
 
-      int const sched_policy =
-        this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
+      int const sched_policy = this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 
-      int const max_priority =
-        ACE_Sched_Params::priority_max (sched_policy);
-      int const min_priority =
-        ACE_Sched_Params::priority_min (sched_policy);
+      int const max_priority = ACE_Sched_Params::priority_max (sched_policy);
+      int const min_priority = ACE_Sched_Params::priority_min (sched_policy);
 
       CORBA::Short native_priority =
         (max_priority - min_priority) / 2;
@@ -154,8 +144,7 @@ Task::svc ()
 
           current->the_priority (desired_priority);
 
-          CORBA::Short const priority =
-            current->the_priority ();
+          CORBA::Short const priority = current->the_priority ();
 
           if (desired_priority != priority)
             {
@@ -203,14 +192,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
                       -1);  // No exceptions yet!
-      PortableInterceptor::ORBInitializer_var const initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
       // Initialize and obtain reference to the Test object.
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Client_Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -232,10 +219,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Task task (thread_manager, orb.in (), options.ior);
 
       // Task activation flags.
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =

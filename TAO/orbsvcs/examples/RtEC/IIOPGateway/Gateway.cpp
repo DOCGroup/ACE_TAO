@@ -59,16 +59,14 @@ Gateway::run (int argc, ACE_TCHAR* argv[])
 
       CosNaming::Name supplierecname (1);
       supplierecname.length (1);
-      supplierecname[0].id = CORBA::string_dup (
-        ACE_TEXT_ALWAYS_CHAR (this->supplier_event_channel_name_.c_str ()));
+      supplierecname[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (this->supplier_event_channel_name_.c_str ()));
 
       CORBA::Object_var supplierec_obj =
         naming_context->resolve (supplierecname);
 
       CosNaming::Name consumerecname (1);
       consumerecname.length (1);
-      consumerecname[0].id = CORBA::string_dup (
-        ACE_TEXT_ALWAYS_CHAR (this->consumer_event_channel_name_.c_str ()));
+      consumerecname[0].id = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (this->consumer_event_channel_name_.c_str ()));
 
       CORBA::Object_var consumerec_obj =
         naming_context->resolve (consumerecname);

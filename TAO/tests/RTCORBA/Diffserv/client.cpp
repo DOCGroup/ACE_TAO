@@ -35,8 +35,7 @@ change_network_priority (bool const enable_network_priority,
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Set the tcp protocol properties
       RTCORBA::TCPProtocolProperties_var const tcp_properties =
@@ -67,8 +66,7 @@ change_network_priority (bool const enable_network_priority,
           {
             object = orb->resolve_initial_references ("ORBPolicyManager");
 
-            CORBA::PolicyManager_var const policy_manager =
-              CORBA::PolicyManager::_narrow (object.in ());
+            CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
             policy_manager->set_policy_overrides (policy_list,
                                                   CORBA::SET_OVERRIDE);
@@ -82,8 +80,7 @@ change_network_priority (bool const enable_network_priority,
             object =
               orb->resolve_initial_references ("PolicyCurrent");
 
-            CORBA::PolicyCurrent_var const policy_current =
-              CORBA::PolicyCurrent::_narrow (object.in ());
+            CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
             policy_current->set_policy_overrides (policy_list,
                                                   CORBA::SET_OVERRIDE);
@@ -162,8 +159,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Client_Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -172,15 +168,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
       // Initialize and obtain reference to the Test object.
-      CORBA::Object_var const client_object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const client_object = orb->string_to_object (options.ior);
 
       Test_var server =
         Test::_narrow (client_object.in ());
 
       // Resolve the Network priority Mapping Manager
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("NetworkPriorityMappingManager");
+      CORBA::Object_var const object = orb->resolve_initial_references ("NetworkPriorityMappingManager");
 
       RTCORBA::NetworkPriorityMappingManager_var const mapping_manager =
         RTCORBA::NetworkPriorityMappingManager::_narrow (object.in ());

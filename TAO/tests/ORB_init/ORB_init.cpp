@@ -103,17 +103,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // that some of the TAO_Stub internals are functioning properly
       // (leaks, etc).
 
-      CORBA::Object_var const object =
-        orb->string_to_object (IOR);
+      CORBA::Object_var const object = orb->string_to_object (IOR);
 
       // Initialize another two ORBs but don't explicitly destroy them
       // to allow testing of TAO's internal ORB table resource
       // clean-up.
-      CORBA::ORB_var const orb2 =
-        CORBA::ORB_init (argc, argv, "ORB number 2");
+      CORBA::ORB_var const orb2 = CORBA::ORB_init (argc, argv, "ORB number 2");
 
-      CORBA::ORB_var const orb3 =
-        CORBA::ORB_init (argc, argv, "ORB number 3");
+      CORBA::ORB_var const orb3 = CORBA::ORB_init (argc, argv, "ORB number 3");
 
       // Now try to perform an operation using the destroyed ORB
       // pseudo object.  A CORBA::OBJECT_NOT_EXIST() exception should
@@ -122,8 +119,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
 
-      CORBA::Object_var const obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       // If we get here, then something went wrong.  A
       // CORBA::OBJECT_NOT_EXIST() exception should have been thrown!.

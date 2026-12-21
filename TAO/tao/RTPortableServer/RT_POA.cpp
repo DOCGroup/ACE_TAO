@@ -82,22 +82,18 @@ void
 TAO_RT_POA::parse_rt_policies (TAO_POA_Policy_Set &policies)
 {
   {
-    CORBA::Policy_var const policy =
-      policies.get_cached_policy (TAO_CACHED_POLICY_PRIORITY_MODEL);
+    CORBA::Policy_var const policy = policies.get_cached_policy (TAO_CACHED_POLICY_PRIORITY_MODEL);
 
-    RTCORBA::PriorityModelPolicy_var const priority_model =
-      RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+    RTCORBA::PriorityModelPolicy_var const priority_model = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
     if (!CORBA::is_nil (priority_model.in ()))
       {
-        RTCORBA::PriorityModel const rt_priority_model =
-          priority_model->priority_model ();
+        RTCORBA::PriorityModel const rt_priority_model = priority_model->priority_model ();
 
         this->cached_policies_.priority_model (
           TAO::Portable_Server::Cached_Policies::PriorityModel (rt_priority_model));
 
-        RTCORBA::Priority const priority =
-          priority_model->server_priority ();
+        RTCORBA::Priority const priority = priority_model->server_priority ();
 
         this->cached_policies_.server_priority (priority);
       }
@@ -221,8 +217,7 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
     this->client_exposed_policies (priority);
 
   // Server protocol policy.
-  CORBA::Policy_var const protocol =
-    this->policies ().get_cached_policy (TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
+  CORBA::Policy_var const protocol = this->policies ().get_cached_policy (TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
 
   RTCORBA::ServerProtocolPolicy_var const server_protocol_policy =
     RTCORBA::ServerProtocolPolicy::_narrow (protocol.in ());
@@ -297,9 +292,7 @@ TAO_RT_POA::key_to_stub_i (TAO::ObjectKey const &object_key,
   // If this POA has the CLIENT_PROPAGATED policy, create the IOR with
   // the acceptors in the thread lanes that matches the bands in this
   // POA.  If there are no bands, all the thread lanes are used.
-  CORBA::Policy_var const bands =
-    this->policies ().get_cached_policy (
-      TAO_CACHED_POLICY_RT_PRIORITY_BANDED_CONNECTION);
+  CORBA::Policy_var const bands = this->policies ().get_cached_policy (TAO_CACHED_POLICY_RT_PRIORITY_BANDED_CONNECTION);
 
   RTCORBA::PriorityBandedConnectionPolicy_var const priority_bands
     = RTCORBA::PriorityBandedConnectionPolicy::_narrow (bands.in ());
@@ -391,8 +384,7 @@ TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
 
   // Check if the priority model policy has been set, and if so, let
   // the client know about it.
-  CORBA::Short const poa_priority =
-    this->cached_policies_.server_priority ();
+  CORBA::Short const poa_priority = this->cached_policies_.server_priority ();
 
   if (poa_priority != TAO_INVALID_PRIORITY)
     {

@@ -27,14 +27,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (poa.in ()))
         {

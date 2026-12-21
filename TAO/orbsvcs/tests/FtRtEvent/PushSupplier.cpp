@@ -45,8 +45,7 @@ PushSupplier_impl::~PushSupplier_impl ()
   reactor_task_.wait ();
 }
 
-int
-PushSupplier_impl::init (RtecEventChannelAdmin::EventChannel_ptr channel)
+int PushSupplier_impl::init (RtecEventChannelAdmin::EventChannel_ptr channel)
 {
   ACE_DEBUG ((LM_DEBUG, "for_suppliers\n"));
   RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin = channel->for_suppliers ();

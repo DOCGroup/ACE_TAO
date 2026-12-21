@@ -264,10 +264,7 @@ Sender::pace_data ()
       while (true)
         {
           // Read from the file into a message block.
-          size_t const n = std::fread (this->mb_.wr_ptr (),
-                                            1,
-                                            this->mb_.size (),
-                                            this->input_file_.get ());
+          size_t const n = std::fread (this->mb_.wr_ptr (), 1, this->mb_.size (), this->input_file_.get ());
 
           if (n == 0)
             {

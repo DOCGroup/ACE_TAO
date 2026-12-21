@@ -32,8 +32,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::try_reconnect ()
   try
     {
       CORBA::Boolean disconnected;
-      CORBA::Boolean const non_existent =
-      gateway_->consumer_ec_non_existent (disconnected);
+      CORBA::Boolean const non_existent = gateway_->consumer_ec_non_existent (disconnected);
       if (!non_existent)
         {
           this->reconnect();
@@ -68,8 +67,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::query_eventchannel ()
       if (is_consumer_ec_connected_)
         {
           CORBA::Boolean disconnected;
-          CORBA::Boolean const non_existent =
-            gateway_->consumer_ec_non_existent (disconnected);
+          CORBA::Boolean const non_existent = gateway_->consumer_ec_non_existent (disconnected);
           if (non_existent && !disconnected)
             {
               this->event_channel_not_exist (gateway_);
@@ -144,8 +142,7 @@ TAO_ECG_Reconnect_ConsumerEC_Control::activate ()
   try
     {
       // Get the PolicyCurrent object
-      CORBA::Object_var const tmp =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const tmp = this->orb_->resolve_initial_references ("PolicyCurrent");
 
       this->policy_current_ =
         CORBA::PolicyCurrent::_narrow (tmp.in ());

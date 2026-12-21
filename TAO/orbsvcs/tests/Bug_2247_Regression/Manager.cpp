@@ -114,16 +114,13 @@ Manager::init (int argc,
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var const obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var const root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var const poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 }
@@ -200,8 +197,7 @@ Manager::set_properties ()
 int
 Manager::write_to_file ()
 {
-  CORBA::String_var const iorref =
-    this->orb_->object_to_string (this->merged_set_.in ());
+  CORBA::String_var const iorref = this->orb_->object_to_string (this->merged_set_.in ());
 
   if (this->options_.ior_output_file != nullptr)
     {
@@ -235,10 +231,7 @@ Client_i::Client_i (CORBA::ORB_ptr orb, Test_Options const &options)
 {
 }
 
-int
-run_remote_test (Simple_Server_ptr server,
-                 Test_Options const &options,
-                 ACE_TCHAR const *execute_key)
+int run_remote_test (Simple_Server_ptr server, Test_Options const &options, ACE_TCHAR const *execute_key)
 {
   std::string expected {};
   if (execute_key != nullptr)
@@ -259,8 +252,7 @@ run_remote_test (Simple_Server_ptr server,
   try
     {
       // Make a remote call
-      CORBA::String_var const s =
-        server->remote_call ();
+      CORBA::String_var const s = server->remote_call ();
 
       received = s.in () == nullptr ? "(null)" : s.in ();
     }
@@ -385,8 +377,7 @@ int run_shutdown_test (Simple_Server_ptr server, ACE_TCHAR const *request_key, A
   return 0;
 }
 
-int
-run_full_abort_test (Simple_Server_ptr server, Test_Options const &options)
+int run_full_abort_test (Simple_Server_ptr server, Test_Options const &options)
 {
   int rv = run_remote_test (server, options, options.second_key);
   if (rv)
@@ -421,8 +412,7 @@ run_full_abort_test (Simple_Server_ptr server, Test_Options const &options)
   return 0;
 }
 
-int
-run_full_shutdown_test (Simple_Server_ptr server, Test_Options const &options)
+int run_full_shutdown_test (Simple_Server_ptr server, Test_Options const &options)
 {
   int rv = run_remote_test (server, options, options.second_key);
   if (rv)
@@ -481,8 +471,7 @@ Client_i::init ()
   CORBA::Object_var const object = this->orb_->string_to_object (data.get ());
 
   // Combined IOR stuff
-  Simple_Server_var const server =
-    Simple_Server::_narrow (object.in ());
+  Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
   if (CORBA::is_nil (server.in ()))
     {

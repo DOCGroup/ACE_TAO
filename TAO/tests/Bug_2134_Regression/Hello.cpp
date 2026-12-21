@@ -41,16 +41,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::POA_var const rootPOA = PortableServer::POA::_narrow (obj_root.in ());
 
-      PortableServer::ObjectId_var const id =
-      rootPOA->activate_object (std::addressof (hello_i));
+      PortableServer::ObjectId_var const id = rootPOA->activate_object (std::addressof (hello_i));
 
       CORBA::Object_var const object = rootPOA->id_to_reference (id.in ());
 
       Test::Hello_var const hello = Test::Hello::_narrow (object.in ());
 
       // give our object a friendly name
-      CORBA::Object_var const iorTableObj =
-          orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const iorTableObj = orb->resolve_initial_references ("IORTable");
 
       IORTable::Table_var const iorTable
           = IORTable::Table::_narrow (iorTableObj.in ());
@@ -59,9 +57,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       iorTable->bind ("hello", ior_string.in ());
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "Created binding of name 'hello' in IOR table for IOR:\n%C\n",
-                  ior_string.in ()));
+      ACE_DEBUG ((LM_DEBUG, "Created binding of name 'hello' in IOR table for IOR:\n%C\n", ior_string.in ()));
 
       // Activate the POA manager
       PortableServer::POAManager_var const poaManager = rootPOA->the_POAManager ();
@@ -95,9 +91,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
                               timeout_any);
 
-      CORBA::Object_var const rtt_obj = obj->_set_policy_overrides (
-                                                  policy_list,
-                                                  CORBA::SET_OVERRIDE);
+      CORBA::Object_var const rtt_obj = obj->_set_policy_overrides (policy_list, CORBA::SET_OVERRIDE);
 
       policy_list[0]->destroy ();
 

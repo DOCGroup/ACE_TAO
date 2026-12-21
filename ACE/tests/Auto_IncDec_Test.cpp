@@ -33,8 +33,7 @@ worker (void *)
       (current_threads_in_first_section);
 
     // Wait according to the number of threads...
-    ACE_Time_Value const pause (current_threads_in_first_section.load (),
-                                0);
+    ACE_Time_Value const pause (current_threads_in_first_section.load (), 0);
     ACE_OS::sleep (pause);
   }
 
@@ -44,8 +43,7 @@ worker (void *)
 
     // Wait according to the number of threads inside the previous
     // section...
-    ACE_Time_Value const pause (current_threads_in_first_section.load (),
-                                0);
+    ACE_Time_Value const pause (current_threads_in_first_section.load (), 0);
     ACE_OS::sleep (pause);
   }
 

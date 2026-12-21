@@ -49,11 +49,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Use a simple ObjectKey to access the Stock Quoter.
     // (Client ORB must be initialized with
     // -ORBInitRef MyStockQuoter=corbaloc:...)
-    CORBA::Object_var const udp_obj =
-      orb->resolve_initial_references ("UDPTest");
+    CORBA::Object_var const udp_obj = orb->resolve_initial_references ("UDPTest");
 
-    CORBA::Object_var const stock_quoter_obj =
-      orb->resolve_initial_references ("MyStockQuoter");
+    CORBA::Object_var const stock_quoter_obj = orb->resolve_initial_references ("MyStockQuoter");
 
     OrbTask task (orb.in ());
 

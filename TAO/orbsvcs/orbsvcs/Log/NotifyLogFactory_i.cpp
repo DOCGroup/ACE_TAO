@@ -49,11 +49,9 @@ TAO_NotifyLogFactory_i::activate (CORBA::ORB_ptr orb,
 {
   TAO_LogMgr_i::init (orb, poa);
 
-  PortableServer::ObjectId_var const oid =
-    this->factory_poa_->activate_object (this);
+  PortableServer::ObjectId_var const oid = this->factory_poa_->activate_object (this);
 
-  CORBA::Object_var const obj =
-    this->factory_poa_->id_to_reference (oid.in ());
+  CORBA::Object_var const obj = this->factory_poa_->id_to_reference (oid.in ());
 
   // narrow and store the result..
   this->log_mgr_ =
@@ -87,8 +85,7 @@ TAO_NotifyLogFactory_i::create (
   DsLogAdmin::Log_var const log =
     this->create_log_reference (id);
 #else
-  DsLogAdmin::Log_var const log =
-    this->create_log_object (id);
+  DsLogAdmin::Log_var const log = this->create_log_object (id);
 #endif
 
   // narrow to NotifyLog

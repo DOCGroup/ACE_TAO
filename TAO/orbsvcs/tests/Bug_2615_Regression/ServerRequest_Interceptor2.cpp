@@ -37,8 +37,7 @@ ServerRequest_Interceptor2::receive_request (
 
   try
     {
-      IOP::ServiceContext_var const sc =
-        ri->get_request_service_context (IOP::FT_REQUEST);
+      IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
       // No exception therefore there was a context
       has_ft_request_sc_ = true;

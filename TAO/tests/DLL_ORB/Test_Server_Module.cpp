@@ -84,8 +84,7 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var const poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -108,13 +107,11 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      PortableServer::ObjectId_var const id =
-        this->poa_->activate_object (std::addressof (servant_));
+      PortableServer::ObjectId_var const id = this->poa_->activate_object (std::addressof (servant_));
 
       CORBA::Object_var const obj = this->poa_->id_to_reference (id.in ());
 
-      CORBA::String_var const ior =
-        this->orb_->object_to_string (obj.in ());
+      CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "Servant:\n<%C>\n",

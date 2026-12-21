@@ -46,8 +46,7 @@ Sender_i::send_message ()
 {
   // NOTE:No synchronization with purpose. Synchrnozing this is
   // going to spoil the whole purpose of this test.
-  CORBA::ULong const send_to =
-    static_cast<CORBA::ULong> (ACE_OS::rand () % this->no_clients_);
+  CORBA::ULong const send_to = static_cast<CORBA::ULong> (ACE_OS::rand () % this->no_clients_);
 
   this->receivers_[send_to]->receive_payload (this->payload_);
 }

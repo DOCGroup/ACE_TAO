@@ -32,8 +32,7 @@ TAO_Notify_StructuredPushConsumer::init (CosNotifyComm::StructuredPushConsumer_p
   else
     {
       // "Port" consumer's object reference from receiving ORB to dispatching ORB.
-      CORBA::String_var const temp =
-        TAO_Notify_PROPERTIES::instance ()->orb ()->object_to_string (push_consumer);
+      CORBA::String_var const temp = TAO_Notify_PROPERTIES::instance ()->orb ()->object_to_string (push_consumer);
 
       CORBA::Object_var const obj =
         TAO_Notify_PROPERTIES::instance ()->dispatching_orb ()->string_to_object (temp.in ());

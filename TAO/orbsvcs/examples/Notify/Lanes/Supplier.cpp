@@ -46,8 +46,7 @@ TAO_Notify_Lanes_Supplier::run ()
       this->orb_objects_.current_->the_priority (priority);
 
       // Make sure the priority was set, get the priority of the current thread.
-      RTCORBA::Priority const thread_priority =
-        this->orb_objects_.current_->the_priority ();
+      RTCORBA::Priority const thread_priority = this->orb_objects_.current_->the_priority ();
 
       // We will send this event.
       CosNotification::StructuredEvent event {};

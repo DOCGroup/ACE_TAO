@@ -50,8 +50,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const tmp = orb->string_to_object (options.ior.c_str ());
 
-      Test::Ping_Service_var const ping_service =
-        Test::Ping_Service::_narrow (tmp.in ());
+      Test::Ping_Service_var const ping_service = Test::Ping_Service::_narrow (tmp.in ());
 
       if (CORBA::is_nil (ping_service.in ()))
         {

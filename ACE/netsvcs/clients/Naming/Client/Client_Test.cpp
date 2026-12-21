@@ -339,9 +339,7 @@ Client_Test::rebind (std::string const &key,
                      std::string const &value,
                      std::string const &type)
 {
-  int const result = NAMING_CONTEXT ()->rebind (key.c_str (),
-                                               value.c_str (),
-                                               type.c_str ());
+  int const result = NAMING_CONTEXT ()->rebind (key.c_str (), value.c_str (), type.c_str ());
   return result == 1 ? 0 : result;
 }
 

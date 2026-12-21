@@ -48,11 +48,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -68,11 +66,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // ServantBase_var adopts the initial reference returned by ACE_NEW_RETURN.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
-      Test::Hello_var const hello =
-        hello_impl->_this ();
+      Test::Hello_var const hello = hello_impl->_this ();
 
-      CORBA::String_var const ior =
-        orb->object_to_string (hello.in ());
+      CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       {
         std::unique_ptr<FILE, int (*) (FILE *)> output_file (

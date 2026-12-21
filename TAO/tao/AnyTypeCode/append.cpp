@@ -127,8 +127,7 @@ TAO_Marshal_Any::append (CORBA::TypeCode_ptr,
     }
 
   // append the data
-  TAO::traverse_status const retval =
-    TAO_Marshal_Object::perform_append (elem_tc.in (), src, dest);
+  TAO::traverse_status const retval = TAO_Marshal_Object::perform_append (elem_tc.in (), src, dest);
 
   if (retval != TAO::TRAVERSE_CONTINUE)
     {
@@ -493,8 +492,7 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
 
       if ((any >>= CORBA::Any::to_octet (o)) && o == 0)
         {
-          CORBA::ULong const default_index =
-            tc->default_index ();
+          CORBA::ULong const default_index = tc->default_index ();
 
           if (i != default_index)
             {
@@ -641,8 +639,7 @@ TAO_Marshal_Union::append (CORBA::TypeCode_ptr tc,
     }
 
   // If we found the member successfully then just use that one...
-  CORBA::TypeCode_var const member_tc =
-    tc->member_type (current_member);
+  CORBA::TypeCode_var const member_tc = tc->member_type (current_member);
   return TAO_Marshal_Object::perform_append (member_tc.in (),
                                              src,
                                              dest);
@@ -711,8 +708,7 @@ TAO_Marshal_Sequence::append (CORBA::TypeCode_ptr  tc,
   if (continue_append)
     {
       // Get element typecode.
-      CORBA::TypeCode_var const tc2 =
-        tc->content_type ();
+      CORBA::TypeCode_var const tc2 = tc->content_type ();
 
       TAO::traverse_status retval =
         TAO::TRAVERSE_CONTINUE;

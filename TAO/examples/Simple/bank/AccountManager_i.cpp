@@ -95,8 +95,7 @@ AccountManager_i::close (Bank::Account_ptr account)
         {
           PortableServer::POA_var account_poa = account_impl->_default_POA ();
 
-          PortableServer::ObjectId_var account_id =
-            account_poa->servant_to_id (account_impl.in ());
+          PortableServer::ObjectId_var account_id = account_poa->servant_to_id (account_impl.in ());
 
           account_poa->deactivate_object (account_id.in ());
         }

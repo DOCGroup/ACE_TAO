@@ -7,10 +7,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb, SSLIOP::Current_ptr ssliop_current
 {
 }
 
-CORBA::Boolean
-Messenger_i::send_message (char const *user_name,
-                           char const *subject,
-                           char *&message)
+CORBA::Boolean Messenger_i::send_message (char const *user_name, char const *subject, char *&message)
 {
   if (ssliop_current_->no_context ())
     {
@@ -26,8 +23,7 @@ Messenger_i::send_message (char const *user_name,
   return true;
 }
 
-void
-Messenger_i::shutdown (char const *user_name)
+void Messenger_i::shutdown (char const *user_name)
 {
   if (!ssliop_current_->no_context ())
     {

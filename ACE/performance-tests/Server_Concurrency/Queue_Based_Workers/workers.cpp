@@ -141,8 +141,7 @@ Worker_Task::svc ()
                             -1);
         }
 
-      ACE_hrtime_t const start_of_burst_for_this_message_block =
-        message_block->start_of_burst_;
+      ACE_hrtime_t const start_of_burst_for_this_message_block = message_block->start_of_burst_;
 
       message_owner.reset ();
 
@@ -171,8 +170,7 @@ Worker_Task::svc ()
       //
       // Record stats for this message.
       //
-      ACE_hrtime_t const latency_from_start_of_burst =
-        ACE_OS::gethrtime () - start_of_burst_for_this_message_block;
+      ACE_hrtime_t const latency_from_start_of_burst = ACE_OS::gethrtime () - start_of_burst_for_this_message_block;
       this->latency_stats_.sample (latency_from_start_of_burst);
 
       this->throughput_stats_.sample ();

@@ -23,16 +23,13 @@ Server_i::init (int &argc, ACE_TCHAR **argv)
         CORBA::ORB_init (this->argc_, this->argv_);
 
       // Get a reference to the RootPOA.
-      CORBA::Object_var const poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       // Narrow down to the correct reference.
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       // Set a POA Manager.
-      PortableServer::POAManager_var const poa_manager =
-        poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
 
       // Activate the POA Manager.
       poa_manager->activate ();
@@ -43,14 +40,11 @@ Server_i::init (int &argc, ACE_TCHAR **argv)
       MCast_Server_i server_i;
 
       // Activate it to obtain the reference
-      MCast::Server_var const mcast_server =
-        server_i._this ();
+      MCast::Server_var const mcast_server = server_i._this ();
 
-      CORBA::Object_var const table_object =
-        this->orb_->resolve_initial_references ("IORTable");
+      CORBA::Object_var const table_object = this->orb_->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var const adapter =
-        IORTable::Table::_narrow (table_object.in ());
+      IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
 
       if (CORBA::is_nil (adapter.in ()))
         {
@@ -99,8 +93,7 @@ Server_i::enable_multicast (char const *ior)
   }
 
   // Get reactor instance from TAO.
-  ACE_Reactor * const reactor =
-    this->orb_->orb_core ()->reactor ();
+  ACE_Reactor * const reactor = this->orb_->orb_core ()->reactor ();
 
   // Instantiate a handler which will handle client requests for the
   // bootstrappable service, received on the multicast port.

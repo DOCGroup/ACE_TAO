@@ -458,8 +458,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
         CORBA::TypeCode_var const unaliased_tc =
           TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-        CORBA::ULong const bound =
-          unaliased_tc->length ();
+        CORBA::ULong const bound = unaliased_tc->length ();
 
         CORBA::WChar const* rhs_v {}, *lhs_v {};
         CORBA::Boolean rstatus, lstatus;
@@ -492,8 +491,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
     case CORBA::tk_sequence:
       {
         // The only way we can get here is if we have a basic sequence (see check_typecode)
-        CORBA::TypeCode_var const unaliased_tc =
-          TAO_DynAnyFactory::strip_alias (this->type_.in ());
+        CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
         CORBA::TCKind const tk_content = TAO_DynAnyFactory::unalias (unaliased_tc->content_type());
 

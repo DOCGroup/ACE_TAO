@@ -39,8 +39,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
 
   // retrieve the context
   IOP::ServiceId const id = ::service_id;
-  IOP::ServiceContext_var const sc =
-    ri->get_request_service_context (id);
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
   if (sc->context_data.length () != sizeof (request_msg)
       || std::memcmp (sc->context_data.get_buffer (), request_msg, sizeof (request_msg)) != 0)

@@ -41,8 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   CORBA::Boolean result {};
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Client_Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -50,8 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const tmp =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior);
 
       Test::Hello_var const hello =
         Test::Hello::_narrow (tmp.in ());
@@ -65,11 +63,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -78,8 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Hello *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
@@ -88,8 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // ServantBase_var adopts the initial reference returned by ACE_NEW_RETURN.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
-      Test::Hello_var const me =
-        hello_impl->_this ();
+      Test::Hello_var const me = hello_impl->_this ();
 
       poa_manager->activate ();
 

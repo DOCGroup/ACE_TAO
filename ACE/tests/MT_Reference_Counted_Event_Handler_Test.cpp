@@ -707,8 +707,7 @@ Connection_Cache::add_connection (Sender *sender)
   // expected. <sender> should not be already in the cache.
   ACE_TEST_ASSERT (this->find (sender) == -1);
 
-  int const empty_index =
-    this->find (nullptr);
+  int const empty_index = this->find (nullptr);
 
   sender->add_reference ();
   this->entries_[empty_index].sender_ = sender;
@@ -722,8 +721,7 @@ Connection_Cache::remove_connection (Sender *sender)
 
   // Make sure that the state of the connection cache is as expected.
   // remove_connection() may already have been called.
-  int const index =
-    this->find (sender);
+  int const index = this->find (sender);
 
   if (index == -1)
   {
@@ -773,8 +771,7 @@ Connection_Cache::release_connection (Sender *sender)
   // Make sure that the state of the connection cache is as expected.
   // remove_connection() may have already removed the connection from
   // the cache.
-  int const index =
-    this->find (sender);
+  int const index = this->find (sender);
 
   if (index == -1)
   {
@@ -935,8 +932,7 @@ Invocation_Thread::svc ()
 
               // This lets the Close_Socket_Thread know that the new
               // connection has been created.
-              int const result =
-                this->new_connection_event_.signal ();
+              int const result = this->new_connection_event_.signal ();
               ACE_TEST_ASSERT (result == 0);
               ACE_UNUSED_ARG (result);
 
@@ -1064,9 +1060,7 @@ Close_Socket_Thread::svc ()
   for (; !this->reactor_.reactor_event_loop_done ();)
     {
       // Wait for the new connection to be established.
-      int const result =
-        this->new_connection_event_.wait (std::addressof (timeout),
-                                          0);
+      int const result = this->new_connection_event_.wait (std::addressof (timeout), 0);
       ACE_TEST_ASSERT (result == 0 ||
                   (result == -1 && errno == ETIME));
 
@@ -1475,8 +1469,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("MT_Reference_Counted_Event_Handler_Test"));
 
   // Validate options.
-  int const result =
-    parse_args (argc, argv);
+  int const result = parse_args (argc, argv);
   if (result != 0)
   {
     return result;

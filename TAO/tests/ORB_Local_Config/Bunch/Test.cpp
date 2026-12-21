@@ -21,18 +21,12 @@ testCompatibility (int, ACE_TCHAR *[])
   // Use the "old" interface
   if (ACE_Service_Config::process_directive (ace_svc_desc_TAO_CORBANAME_Parser) != 0)
     {
-      ACE_ERROR_RETURN ((LM_DEBUG,
-                         ACE_TEXT ("Failed to process %s\n"),
-                         ace_svc_desc_TAO_CORBANAME_Parser),
-                        -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Failed to process %s\n"), ace_svc_desc_TAO_CORBANAME_Parser), -1);
     }
 
   if (ACE_Service_Config::process_directive (ace_svc_desc_TAO_CORBALOC_Parser) != 0)
     {
-      ACE_ERROR_RETURN ((LM_DEBUG,
-                         ACE_TEXT ("Failed to process %s\n"),
-                         ace_svc_desc_TAO_CORBALOC_Parser),
-                        -1);
+      ACE_ERROR_RETURN ((LM_DEBUG, ACE_TEXT ("Failed to process %s\n"), ace_svc_desc_TAO_CORBALOC_Parser), -1);
     }
 
   {

@@ -65,8 +65,7 @@ publish ()
   return received_count == 3 ? 0 : static_cast<int> (received_count);
 }
 
-static int
-load_unload_cycle ()
+static int load_unload_cycle ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 

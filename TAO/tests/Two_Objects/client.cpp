@@ -31,8 +31,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_TString ior {ACE_TEXT ("file://test.ior")};
       // Parse the arguments
@@ -44,12 +43,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Convert the ior string to an object reference.
       // The object reference obtained is a reference to the factory
       // object.
-      CORBA::Object_var const tmp =
-        orb->string_to_object (ior.c_str ());
+      CORBA::Object_var const tmp = orb->string_to_object (ior.c_str ());
 
       // Narrow the object reference to the appropriate type
-      Two_Objects_Test::Object_Factory_var const factory =
-        Two_Objects_Test::Object_Factory::_narrow (tmp.in ());
+      Two_Objects_Test::Object_Factory_var const factory = Two_Objects_Test::Object_Factory::_narrow (tmp.in ());
 
       if (CORBA::is_nil (factory.in ()))
         {

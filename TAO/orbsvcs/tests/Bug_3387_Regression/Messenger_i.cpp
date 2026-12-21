@@ -11,11 +11,9 @@
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
-  CORBA::Object_var const naming_obj =
-    orb_->resolve_initial_references ("NameService");
+  CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
 
-  CosNaming::NamingContext_var const naming_context =
-    CosNaming::NamingContext::_narrow (naming_obj.in ());
+  CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
   CosNaming::Name name;
   name.length (1);
@@ -30,21 +28,16 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   CosNotification::QoSProperties const initial_qos;
   CosNotification::AdminProperties const initial_admin;
 
-  CosNotifyChannelAdmin::EventChannel_var const ec =
-    notify_factory->create_channel (initial_qos,
-                                    initial_admin,
-                                    id);
+  CosNotifyChannelAdmin::EventChannel_var const ec = notify_factory->create_channel (initial_qos, initial_admin, id);
 
   name[0].id = CORBA::string_dup ("MyEventChannel");
 
   naming_context->rebind (name, ec.in ());
 
   CosNotifyChannelAdmin::AdminID adminid;
-  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
-    CosNotifyChannelAdmin::OR_OP;
+  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::OR_OP;
 
-  CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin =
-    ec->new_for_suppliers (ifgop, adminid);
+  CosNotifyChannelAdmin::SupplierAdmin_var const supplier_admin = ec->new_for_suppliers (ifgop, adminid);
 
   CosNotifyChannelAdmin::ProxyID supplieradmin_proxy_id;
 

@@ -27,8 +27,7 @@ namespace
     {
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
       TimeBase::TimeT roundTripTimeoutVal;
-      ORBSVCS_Time::Time_Value_to_TimeT (roundTripTimeoutVal,
-                                       relative_roundtrip_timeout);
+      ORBSVCS_Time::Time_Value_to_TimeT (roundTripTimeoutVal, relative_roundtrip_timeout);
 
       CORBA::Any anyObjectVal;
       anyObjectVal <<= roundTripTimeoutVal;

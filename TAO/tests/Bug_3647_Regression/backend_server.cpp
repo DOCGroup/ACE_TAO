@@ -49,8 +49,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -73,8 +72,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Bug_3647_Regression::Backend_var const backend =
-        Bug_3647_Regression::Backend::_narrow (object.in ());
+      Bug_3647_Regression::Backend_var const backend = Bug_3647_Regression::Backend::_narrow (object.in ());
 
       CORBA::String_var const ior = orb->object_to_string (backend.in ());
 

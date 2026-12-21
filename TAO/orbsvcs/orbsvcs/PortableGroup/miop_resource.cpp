@@ -24,8 +24,7 @@ TAO_MIOP_Resource_Factory::TAO_MIOP_Resource_Factory ()
 {
 }
 
-TAO_MIOP_Resource_Factory::~TAO_MIOP_Resource_Factory ()
-= default;
+TAO_MIOP_Resource_Factory::~TAO_MIOP_Resource_Factory () = default;
 
 int
 TAO_MIOP_Resource_Factory::init (int argc, ACE_TCHAR *argv[])

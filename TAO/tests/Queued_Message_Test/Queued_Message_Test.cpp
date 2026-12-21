@@ -96,8 +96,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   // using command line options.
 
   ACE_hrtime_t const current_hrtime = ACE_OS::gethrtime ();
-  ACE_UINT32 const seed =
-    ACE_CU64_TO_CU32(current_hrtime);
+  ACE_UINT32 const seed = ACE_CU64_TO_CU32(current_hrtime);
   std::mt19937 random_generator {seed};
 
   ACE_DEBUG ((LM_DEBUG, "Running test SEED = %u\n", seed));

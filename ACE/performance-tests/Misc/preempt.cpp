@@ -280,8 +280,7 @@ Low_Priority_Task::svc ()
       }
     }
 
-  ACE_DEBUG ((LM_INFO, "Low completed %u iterations\n",
-              static_cast<u_int> (iterations)));
+  ACE_DEBUG ((LM_INFO, "Low completed %u iterations\n", static_cast<u_int> (iterations)));
 
   return 0;
 }

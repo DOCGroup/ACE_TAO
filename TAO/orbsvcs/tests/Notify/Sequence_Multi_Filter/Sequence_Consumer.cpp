@@ -146,8 +146,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       constraint_list.length (1);
 
       constraint_list[0].event_types.length (0);
-      constraint_list[0].constraint_expr = CORBA::string_dup (
-        ACE_TEXT_ALWAYS_CHAR (client.options ().constraint));
+      constraint_list[0].constraint_expr = CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (client.options ().constraint));
 
       CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
 

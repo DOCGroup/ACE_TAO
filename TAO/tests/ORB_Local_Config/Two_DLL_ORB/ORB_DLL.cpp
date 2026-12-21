@@ -94,8 +94,7 @@ Service_Config_ORB_DLL::svc ()
                   this->argv_->argc (),
                   this->argv_->buf ()));
 
-      int const ret = this->worker_->test_main (this->argv_->argc (),
-                                                this->argv_->argv ());
+      int const ret = this->worker_->test_main (this->argv_->argc (), this->argv_->argv ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) %@ %s bows out - so long, cruel world! (%d)\n"),

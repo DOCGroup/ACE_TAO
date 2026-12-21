@@ -158,8 +158,7 @@ write_iors_to_file (CORBA::Object_ptr object,
 
   int const result = std::fprintf (file.get (), "%s", ior.in ());
 
-  ACE_ASSERT (result >= 0
-              && static_cast<size_t> (result) == std::strlen (ior.in ()));
+  ACE_ASSERT (result >= 0 && static_cast<size_t> (result) == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
 }
 
@@ -266,8 +265,7 @@ server::server (CORBA::ORB_ptr orb,
   : orb_ (CORBA::ORB::_duplicate (orb)),
     rt_orb_ (RTCORBA::RTORB::_duplicate (rt_orb)),
     root_poa_ (PortableServer::POA::_duplicate (root_poa)),
-    poa_manager_ (PortableServer::POAManager::_duplicate (poa_manager)),
-    options_ (options)
+    poa_manager_ (PortableServer::POAManager::_duplicate (poa_manager)), options_ (options)
 {
 }
 
@@ -708,12 +706,9 @@ Task::svc ()
       int sched_policy =
         this->orb_->orb_core ()->orb_params ()->ace_sched_policy ();
 
-      const int minimum_priority =
-        ACE_Sched_Params::priority_min (sched_policy);
+      const int minimum_priority = ACE_Sched_Params::priority_min (sched_policy);
 
-      const int result =
-        ACE_Thread::setprio (current_thread,
-                             minimum_priority);
+      const int result = ACE_Thread::setprio (current_thread, minimum_priority);
       if (result != 0)
       {
         return result;

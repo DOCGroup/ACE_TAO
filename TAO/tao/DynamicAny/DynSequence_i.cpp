@@ -171,8 +171,7 @@ TAO_DynSequence_i::set_length (CORBA::ULong length)
     }
 
   // CORBA::TypeCode::length() does not accept aliased type codes.
-  CORBA::TypeCode_var const stripped_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const stripped_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   CORBA::ULong const bound = stripped_tc->length ();
 
@@ -210,8 +209,7 @@ TAO_DynSequence_i::set_length (CORBA::ULong length)
       // Grow array first, then initialize new members.
       this->da_members_.size (length);
 
-      CORBA::TypeCode_var const elemtype =
-        stripped_tc->content_type ();
+      CORBA::TypeCode_var const elemtype = stripped_tc->content_type ();
 
       for (CORBA::ULong i = this->component_count_; i < length; ++i)
         {
@@ -258,8 +256,7 @@ TAO_DynSequence_i::get_elements ()
   // Initialize each Any.
   for (CORBA::ULong i {}; i < length; ++i)
     {
-      CORBA::Any_var const tmp =
-        this->da_members_[i]->to_any ();
+      CORBA::Any_var const tmp = this->da_members_[i]->to_any ();
 
       safe_retval[i] = tmp.in ();
     }
@@ -275,8 +272,7 @@ TAO_DynSequence_i::set_elements (DynamicAny::AnySeq const &value)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var const stripped_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const stripped_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   CORBA::ULong const length = value.length ();
   CORBA::ULong const bound = stripped_tc->length ();
@@ -308,8 +304,7 @@ TAO_DynSequence_i::set_elements (DynamicAny::AnySeq const &value)
     {
       // Check each arg element for type match.
       CORBA::TypeCode_var const value_tc = value[i].type ();
-      CORBA::Boolean const equivalent =
-        value_tc->equivalent (element_type.in ());
+      CORBA::Boolean const equivalent = value_tc->equivalent (element_type.in ());
 
       if (equivalent)
         {
@@ -384,8 +379,7 @@ TAO_DynSequence_i::set_elements_as_dyn_any (DynamicAny::DynAnySeq const &values)
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::TypeCode_var const stripped_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const stripped_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   CORBA::ULong const length = values.length ();
   CORBA::ULong const bound = stripped_tc->length ();
@@ -401,8 +395,7 @@ TAO_DynSequence_i::set_elements_as_dyn_any (DynamicAny::DynAnySeq const &values)
       this->da_members_.size (length);
     }
 
-  CORBA::TypeCode_var const element_type =
-    this->get_element_type ();
+  CORBA::TypeCode_var const element_type = this->get_element_type ();
 
   for (CORBA::ULong i {}; i < length; ++i)
     {
@@ -450,8 +443,7 @@ TAO_DynSequence_i::from_any (CORBA::Any const &any)
     }
 
   CORBA::TypeCode_var const tc = any.type ();
-  CORBA::Boolean const equivalent =
-    this->type_.in ()->equivalent (tc.in ());
+  CORBA::Boolean const equivalent = this->type_.in ()->equivalent (tc.in ());
 
   if (equivalent)
     {
@@ -553,8 +545,7 @@ TAO_DynSequence_i::to_any ()
   TAO_OutputCDR out_cdr;
   out_cdr.write_ulong (this->component_count_);
 
-  CORBA::TypeCode_var const field_tc =
-    this->get_element_type ();
+  CORBA::TypeCode_var const field_tc = this->get_element_type ();
 
   for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {

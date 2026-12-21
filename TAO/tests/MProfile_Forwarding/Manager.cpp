@@ -80,16 +80,13 @@ Manager::init (int argc, ACE_TCHAR *argv[])
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var const obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var const root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var const poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 
@@ -163,8 +160,7 @@ int
 Manager::make_iors_register (Manager_Options const &options)
 {
   // First  server
-  CORBA::Object_var const object_primary =
-    this->orb_->string_to_object (options.first_ior.c_str ());
+  CORBA::Object_var const object_primary = this->orb_->string_to_object (options.first_ior.c_str ());
 
   // Second server
   CORBA::Object_var const object_secondary =
@@ -176,8 +172,7 @@ Manager::make_iors_register (Manager_Options const &options)
                   "Here is the culprit\n"));
     }
   // Third Server
-  CORBA::Object_var const object_tertiary =
-    this->orb_->string_to_object (options.third_ior.c_str ());
+  CORBA::Object_var const object_tertiary = this->orb_->string_to_object (options.third_ior.c_str ());
 
   // Get an object reference for the ORBs IORManipultion object!
   CORBA::Object_var const iorm_object =

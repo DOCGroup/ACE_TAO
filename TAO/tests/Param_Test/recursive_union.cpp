@@ -70,8 +70,7 @@ Test_Recursive_Union::reset_parameters ()
   Generator *gen = GENERATOR::instance ();
 
   // Set the depth of recursion.
-  CORBA::ULong const depth =
-    (CORBA::ULong) (gen->gen_long () % MAX_DEPTH) + 1;
+  CORBA::ULong const depth = (CORBA::ULong) (gen->gen_long () % MAX_DEPTH) + 1;
 
   // Create a nested union to put in inout_.
   Param_Test::nested_rec_union nru;
@@ -162,8 +161,7 @@ Test_Recursive_Union::deep_init (Param_Test::Recursive_Union &ru,
   if (level == 1)
   // No more recursion, just insert a nested_rec_union.
     {
-      CORBA::ULong const nested_depth =
-        (CORBA::ULong) (gen->gen_long () % MAX_DEPTH) + 1;
+      CORBA::ULong const nested_depth = (CORBA::ULong) (gen->gen_long () % MAX_DEPTH) + 1;
 
       Param_Test::nested_rec_union nru;
 
@@ -182,8 +180,7 @@ Test_Recursive_Union::deep_init (Param_Test::Recursive_Union &ru,
   else
     {
       // Generate a member sequence.
-      CORBA::ULong const len =
-        (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
+      CORBA::ULong const len = (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
 
       // This line is TAO-specific, but some compilers we support
       // are broken in their handling of the portable scoped typedef
@@ -220,8 +217,7 @@ Test_Recursive_Union::deep_init_nested (Param_Test::nested_rec_union &nu,
   else
     {
       // Generate a sequence length.
-      CORBA::ULong const len =
-        (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
+      CORBA::ULong const len = (CORBA::ULong) (gen->gen_long () % MAX_SEQ_LENGTH) + 1;
 
       // This line is TAO-specific, but some compilers we support
       // are broken in their handling of the portable scoped typedef

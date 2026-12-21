@@ -62,11 +62,9 @@ TAO_UTO::compare_time (CosTime::ComparisonType comparison_type,
 {
   TimeBase::TimeT const uto_time = uto->time ();
 
-  TimeBase::InaccuracyT const this_inaccuracy =
-    this->inaccuracy ();
+  TimeBase::InaccuracyT const this_inaccuracy = this->inaccuracy ();
 
-  TimeBase::InaccuracyT const uto_inaccuracy =
-    uto->inaccuracy ();
+  TimeBase::InaccuracyT const uto_inaccuracy = uto->inaccuracy ();
 
   if (comparison_type == CosTime::MidC)
     {
@@ -159,8 +157,7 @@ TAO_UTO::interval ()
 
   try
     {
-      TimeBase::TimeT const this_inaccuracy =
-          this->inaccuracy ();
+      TimeBase::TimeT const this_inaccuracy = this->inaccuracy ();
 
       TimeBase::TimeT const lower =
         this->time () - this_inaccuracy;

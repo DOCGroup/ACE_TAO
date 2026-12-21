@@ -133,8 +133,7 @@ LB_server::create_basic_object_group ()
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue const msv =
-        PortableGroup::MEMB_APP_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
       this->basic_object_group_ = this->lm_->create_object (repository_id,
@@ -167,8 +166,7 @@ LB_server::create_simple_object_group ()
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue const msv =
-        PortableGroup::MEMB_APP_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
       this->simple_object_group_ = this->lm_->create_object (repository_id,
@@ -256,9 +254,7 @@ LB_server::register_basic_servant (Basic *servant, std::string const &loc)
 
       CORBA::Short const number = servant->number ();
 
-      std::printf ("Added Basic member %d at location %s\n",
-                   number,
-                   loc.c_str ());
+      std::printf ("Added Basic member %d at location %s\n", number, loc.c_str ());
     }
   catch (CORBA::Exception const &ex)
     {
@@ -288,9 +284,7 @@ LB_server::register_simple_servant (Simple *servant, std::string const &loc)
 
       CORBA::Short const number = servant->number ();
 
-      std::printf ("Added Simple member %d at location %s\n",
-                   number,
-                   loc.c_str ());
+      std::printf ("Added Simple member %d at location %s\n", number, loc.c_str ());
     }
   catch (CORBA::Exception const &ex)
     {

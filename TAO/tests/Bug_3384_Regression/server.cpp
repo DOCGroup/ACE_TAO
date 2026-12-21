@@ -51,8 +51,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CORBA::Object_var const object =
         orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
         {
@@ -72,11 +71,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
         policy_current->set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -94,8 +91,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       // ServantBase_var takes ownership of the raw servant pointer.
       PortableServer::ServantBase_var owner_transfer (server_impl);
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (server_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl);
 
       CORBA::Object_var const server_object = root_poa->id_to_reference (id.in ());
 

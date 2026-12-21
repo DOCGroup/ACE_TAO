@@ -55,9 +55,7 @@ public:
         try
           {
             ++i;
-            ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%P|%t)======client calling server1 sayHello %d\n"),
-                        i));
+            ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t)======client calling server1 sayHello %d\n"), i));
             char const *const message = " server1 say Hello";
             hello->sayHello (message);
             ACE_OS::sleep (2);

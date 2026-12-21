@@ -29,16 +29,14 @@ Sink_i::tock ()
 ::CORBA::ULong
 Sink_i::tickCount ()
 {
-  ACE_DEBUG ((LM_DEBUG, "Sink (%P|%t) tickCount: %u\n",
-              static_cast<unsigned int> (tickCount_)));
+  ACE_DEBUG ((LM_DEBUG, "Sink (%P|%t) tickCount: %u\n", static_cast<unsigned int> (tickCount_)));
   return tickCount_;
 }
 
 ::CORBA::ULong
 Sink_i::tockCount ()
 {
-  ACE_DEBUG ((LM_DEBUG, "Sink (%P|%t) tockCount: %u\n",
-              static_cast<unsigned int> (tockCount_)));
+  ACE_DEBUG ((LM_DEBUG, "Sink (%P|%t) tockCount: %u\n", static_cast<unsigned int> (tockCount_)));
   return tockCount_;
 }
 

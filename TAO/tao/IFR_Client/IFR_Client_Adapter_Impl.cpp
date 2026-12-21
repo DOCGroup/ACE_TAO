@@ -42,16 +42,14 @@ TAO_IFR_Client_Adapter_Impl::get_interface (
     CORBA::ORB_ptr orb,
     char const *repo_id)
 {
-  CORBA::Object_var const obj =
-    orb->resolve_initial_references ("InterfaceRepository");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("InterfaceRepository");
 
   if (CORBA::is_nil (obj.in ()))
     {
       throw ::CORBA::INTF_REPOS ();
     }
 
-  CORBA::Repository_var const repo =
-    CORBA::Repository::_narrow (obj.in ());
+  CORBA::Repository_var const repo = CORBA::Repository::_narrow (obj.in ());
 
   if (CORBA::is_nil (repo.in ()))
     {

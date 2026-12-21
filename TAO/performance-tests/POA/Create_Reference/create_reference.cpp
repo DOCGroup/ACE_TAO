@@ -97,8 +97,7 @@ object_creation_test (PortableServer::POA_ptr poa,
       PortableServer::ObjectId_var oid
         (PortableServer::string_to_ObjectId (buf));
 
-      ACE_hrtime_t const start =
-        ACE_OS::gethrtime ();
+      ACE_hrtime_t const start = ACE_OS::gethrtime ();
 
       CORBA::Object_var object;
       if (create_reference_with_id)
@@ -172,8 +171,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               poa_manager.in (),
                               policies);
 
-      ACE_High_Res_Timer::global_scale_factor_type const gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
       object_creation_test (root_poa.in (),
                             false,

@@ -199,8 +199,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CORBA::Object_var const obj =
-        orb->string_to_object (options.ior_input_file);
+      CORBA::Object_var const obj = orb->string_to_object (options.ior_input_file);
 
       if (CORBA::is_nil (obj.in ()))
         {

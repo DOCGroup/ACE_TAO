@@ -109,8 +109,7 @@ join_object_group (CORBA::ORB_ptr orb,
       property.nam[0].id =
         CORBA::string_dup ("omg.org.PortableGroup.MembershipStyle");
 
-      PortableGroup::MembershipStyleValue const msv =
-        PortableGroup::MEMB_APP_CTRL;
+      PortableGroup::MembershipStyleValue const msv = PortableGroup::MEMB_APP_CTRL;
       property.val <<= msv;
 
       PortableGroup::GenericFactory::FactoryCreationId_var fcid;

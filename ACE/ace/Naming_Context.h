@@ -366,8 +366,7 @@ private:
   char *base_address_;
 
   /// The context in which the naming database will be created.
-  ACE_Naming_Context::Context_Scope_Type context_
-    {ACE_Naming_Context::PROC_LOCAL};
+  ACE_Naming_Context::Context_Scope_Type context_ {ACE_Naming_Context::PROC_LOCAL};
 };
 
 ACE_FACTORY_DECLARE (ACE, ACE_Naming_Context)

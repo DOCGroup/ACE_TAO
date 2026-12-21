@@ -138,8 +138,7 @@ ClientAcceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   if (this->acceptor_.get_handle () != ACE_INVALID_HANDLE)
     {
-      ACE_Reactor_Mask const m = ACE_Event_Handler::ACCEPT_MASK |
-                           ACE_Event_Handler::DONT_CALL;
+      ACE_Reactor_Mask const m = ACE_Event_Handler::ACCEPT_MASK | ACE_Event_Handler::DONT_CALL;
       this->reactor ()->remove_handler (this, m);
       this->acceptor_.close ();
     }
@@ -199,8 +198,7 @@ ClientService::handle_input (ACE_HANDLE)
     send_cnt = 0;
   }
   ACE_Message_Block *raw_message_block {};
-  size_t const remaining =
-    static_cast<size_t> ((recv_cnt - send_cnt));
+  size_t const remaining = static_cast<size_t> ((recv_cnt - send_cnt));
   ACE_NEW_RETURN (raw_message_block, ACE_Message_Block (remaining), -1);
   ACE_Message_Block_Unique_Ptr message_block {raw_message_block};
   message_block->copy (&buffer[send_cnt], remaining);

@@ -282,11 +282,9 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
 
 #if defined (ACE_LACKS_STRUCT_DIR)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      newdp->d_name = static_cast<ACE_TCHAR *> (
-        ACE_Allocator::instance ()->malloc (name_size));
+      newdp->d_name = static_cast<ACE_TCHAR *> (ACE_Allocator::instance ()->malloc (name_size));
 #else
-      newdp->d_name = static_cast<ACE_TCHAR *> (
-        ACE_OS::malloc (name_size));
+      newdp->d_name = static_cast<ACE_TCHAR *> (ACE_OS::malloc (name_size));
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
       if (newdp->d_name == nullptr)

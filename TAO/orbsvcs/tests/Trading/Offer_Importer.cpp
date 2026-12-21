@@ -57,8 +57,7 @@ TAO_Offer_Importer::perform_directed_queries ()
                       static_cast<char const *> (link_name_seq[0u])));
         }
 
-      CosTrading::Link::LinkInfo_var const link_info =
-        link_if->describe_link (link_name_seq[0u]);
+      CosTrading::Link::LinkInfo_var const link_info = link_if->describe_link (link_name_seq[0u]);
 
       CosTrading::Lookup_ptr const lookup_if = link_info->target.in ();
       CosTrading::Link_var const link_if2 = lookup_if->link_if ();
@@ -154,10 +153,8 @@ TAO_Offer_Importer::perform_queries_with_policies (TAO_Policy_Creator const & po
                                 offer_iterator.out(),
                                 limits_applied.out());
 
-          CORBA::ULong const seqlen = (offer_seq.ptr () == nullptr ? 0 :
-                                       offer_seq->length ());
-          CORBA::ULong const itrlen = (CORBA::is_nil (offer_iterator.in ()) ? 0 :
-                                       offer_iterator->max_left ());
+          CORBA::ULong const seqlen = (offer_seq.ptr () == nullptr ? 0 : offer_seq->length ());
+          CORBA::ULong const itrlen = (CORBA::is_nil (offer_iterator.in ()) ? 0 : offer_iterator->max_left ());
           CORBA::ULong const total = seqlen + itrlen;
           CORBA::ULong const expected = std::atoi (TT_Info::QUERIES[i][3]);
 

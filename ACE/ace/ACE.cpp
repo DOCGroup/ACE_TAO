@@ -306,10 +306,7 @@ ACE::execname (ACE_TCHAR const *old_name)
     {
       ACE_TCHAR *new_name {};
 
-      size_t const size =
-        ACE_OS::strlen (old_name)
-        + ACE_OS::strlen (ACE_TEXT (".exe"))
-        + 1;
+      size_t const size = ACE_OS::strlen (old_name) + ACE_OS::strlen (ACE_TEXT (".exe")) + 1;
 
       ACE_NEW_RETURN (new_name,
                       ACE_TCHAR[size],
@@ -482,8 +479,7 @@ ACE::recv (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t const bytes_transferred =
-            ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
+          ssize_t const bytes_transferred = ACE_OS::recv (handle, static_cast<char *> (buf), len, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -596,8 +592,7 @@ ACE::recvfrom (ACE_HANDLE handle,
         }
       else
         {
-          ssize_t const bytes_transferred =
-            ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
+          ssize_t const bytes_transferred = ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -2716,8 +2711,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 # if defined (ACE_HAS_POLL)
       need_to_check = (fds.revents & POLLIN) && !(fds.revents & POLLOUT);
 # else
-      need_to_check = rd_handles.is_set_checked (h) == 1
-                      && wr_handles.is_set_checked (h) == 0;
+      need_to_check = rd_handles.is_set_checked (h) == 1 && wr_handles.is_set_checked (h) == 0;
 # endif /* ACE_HAS_POLL */
     }
 
@@ -3331,9 +3325,7 @@ ACE::sock_error (int error)
       return ACE_TEXT ("destination address required");
       /* NOTREACHED */
     default:
-      ACE_OS::snprintf (unknown_msg,
-                        std::size (unknown_msg),
-                        ACE_TEXT ("unknown error: %d"), error);
+      ACE_OS::snprintf (unknown_msg, std::size (unknown_msg), ACE_TEXT ("unknown error: %d"), error);
       return unknown_msg;
       /* NOTREACHED */
     }

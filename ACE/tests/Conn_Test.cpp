@@ -504,8 +504,7 @@ server (void *arg)
                                      &cli_addr,
                                      options);
 #else  /* ! ACE_LACKS_FORK */
-      int const result = acceptor->accept (svc_handler,
-                                     &cli_addr);
+      int const result = acceptor->accept (svc_handler, &cli_addr);
       ACE_UNUSED_ARG (options);
 #endif /* ! ACE_LACKS_FORK */
 

@@ -15,8 +15,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -40,8 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (propsetdef_impl,
                       TAO_PropertySetDef,
                       -1);
-      CosPropertyService::PropertySetDef_var const propsetdef =
-        propsetdef_impl->_this ();
+      CosPropertyService::PropertySetDef_var const propsetdef = propsetdef_impl->_this ();
 
       CosNaming::Name propsetdef_name (1);
       propsetdef_name.length (1);
@@ -66,8 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (propset_factory_impl,
                       TAO_PropertySetFactory,
                       -1);
-      CosPropertyService::PropertySetFactory_var const propset_factory =
-        propset_factory_impl->_this ();
+      CosPropertyService::PropertySetFactory_var const propset_factory = propset_factory_impl->_this ();
 
       CosNaming::Name propset_factory_name (1);
       propset_factory_name.length (1);

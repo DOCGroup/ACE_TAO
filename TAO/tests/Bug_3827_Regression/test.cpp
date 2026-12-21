@@ -61,8 +61,7 @@ public:
             CORBA::ValueFactoryBase_var const tmp1 =
               this->orb_->register_value_factory (mi->tao_repository_id (), factory.in ());
 
-            CORBA::ValueFactoryBase_var const tmp2 =
-              this->orb_->lookup_value_factory (mi->tao_repository_id ());
+            CORBA::ValueFactoryBase_var const tmp2 = this->orb_->lookup_value_factory (mi->tao_repository_id ());
 
             this->orb_->unregister_value_factory (mi->tao_repository_id ());
           }

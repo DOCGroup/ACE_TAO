@@ -744,8 +744,7 @@ class Initialiser
   , public virtual CORBA::LocalObject
 {
 public:
-  explicit Initialiser (AnInterceptor * interceptor)
-    : interceptor_ (interceptor)
+  explicit Initialiser (AnInterceptor * interceptor) : interceptor_ (interceptor)
   {
   }
   Initialiser (Initialiser const &) = delete;

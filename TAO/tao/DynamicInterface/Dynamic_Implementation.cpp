@@ -95,15 +95,13 @@ TAO_DynamicImplementation::_create_stub ()
       throw PortableServer::POA::WrongPolicy ();
     }
 
-  PortableServer::POA_var const poa =
-    poa_current_impl->get_POA ();
+  PortableServer::POA_var const poa = poa_current_impl->get_POA ();
 
   CORBA::PolicyList_var const client_exposed_policies =
     poa_current_impl->poa ()->client_exposed_policies (
         poa_current_impl->priority ());
 
-  CORBA::RepositoryId_var const pinterface =
-    this->_primary_interface (poa_current_impl->object_id (), poa.in ());
+  CORBA::RepositoryId_var const pinterface = this->_primary_interface (poa_current_impl->object_id (), poa.in ());
 
   return
     poa_current_impl->poa ()->key_to_stub (poa_current_impl->object_key (),

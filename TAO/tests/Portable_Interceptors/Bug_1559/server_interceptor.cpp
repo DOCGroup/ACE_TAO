@@ -61,8 +61,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
   }
 
   IOP::ServiceId const id = ::service_id;
-  IOP::ServiceContext_var const sc =
-    ri->get_request_service_context (id);
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
   if (context_matches (sc->context_data, request_msg))
     {
       ACE_DEBUG ((LM_DEBUG, "Sending LOCATION_FORWARD\n"));
@@ -115,8 +114,7 @@ Echo_Server_Request_Interceptor::send_reply (
               operation.in ()));
 
   // Check that the reply service context is set as expected.
-  IOP::ServiceContext_var const sc =
-    ri->get_reply_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
   if (!context_matches (sc->context_data, reply_msg))
     {
@@ -127,8 +125,7 @@ Echo_Server_Request_Interceptor::send_reply (
     }
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var const sc2 =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
   if (!context_matches (sc2->context_data, forward_msg))
     {
@@ -151,8 +148,7 @@ Echo_Server_Request_Interceptor::send_exception (
               operation.in ()));
 
   // Check that the reply service context is set as expected.
-  IOP::ServiceContext_var const sc =
-    ri->get_reply_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_reply_service_context (::service_id);
 
   if (!context_matches (sc->context_data, reply_msg))
     {
@@ -163,8 +159,7 @@ Echo_Server_Request_Interceptor::send_exception (
     }
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var const sc2 =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc2 = ri->get_request_service_context (::service_id);
 
   if (!context_matches (sc2->context_data, forward_msg))
     {
@@ -186,8 +181,7 @@ Echo_Server_Request_Interceptor::send_other (PortableInterceptor::ServerRequestI
               operation.in ()));
 
   // Check that the request service context hasn't been changed.
-  IOP::ServiceContext_var const sc =
-    ri->get_request_service_context (::service_id);
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (::service_id);
 
   if (!context_matches (sc->context_data, request_msg))
     {

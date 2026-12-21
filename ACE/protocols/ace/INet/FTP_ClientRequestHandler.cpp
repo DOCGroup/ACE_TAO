@@ -448,8 +448,7 @@ namespace ACE
                 // establish data connection
 
                 // copy sync settings from session
-                unsigned long const f_reactor =
-                    this->session ()->is_reactive() ? ACE_Synch_Options::USE_REACTOR : 0;
+                unsigned long const f_reactor = this->session ()->is_reactive() ? ACE_Synch_Options::USE_REACTOR : 0;
                 ACE_Synch_Options const sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor,
                                                   this->session ()->timeout ());
 
@@ -512,10 +511,8 @@ namespace ACE
             data_addr.set_port_number (this->active_port_);
 
             // copy sync settings from session
-            unsigned long const f_reactor =
-                this->session ()->is_reactive() ? ACE_Synch_Options::USE_REACTOR : 0;
-            ACE_Synch_Options const sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor,
-                                              this->session ()->timeout ());
+            unsigned long const f_reactor = this->session ()->is_reactive() ? ACE_Synch_Options::USE_REACTOR : 0;
+            ACE_Synch_Options const sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor, this->session ()->timeout ());
 
             using acceptor_type = ACE_Oneshot_Acceptor<SessionHolder::session_type::connection_type, ACE_SOCK_ACCEPTOR>;
             acceptor_type acceptor;

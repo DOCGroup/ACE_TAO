@@ -166,10 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc,
-                         argv,
-                         CLIENT_ORB_ID);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, CLIENT_ORB_ID);
 
       Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -202,8 +199,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Resolve the target object
       CORBA::Object_var const obj = orb->string_to_object (options.ior);
 
-      Test::Transport::CurrentTest_var const server =
-        Test::Transport::CurrentTest::_narrow (obj.in ());
+      Test::Transport::CurrentTest_var const server = Test::Transport::CurrentTest::_narrow (obj.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -213,9 +209,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Client (%P|%t) Spawning %d threads\n"),
-                  options.nthreads));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Client (%P|%t) Spawning %d threads\n"), options.nthreads));
 
       // Spawn a number of clients doing the same thing for a
       // predetermined number of times

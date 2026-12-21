@@ -16,8 +16,7 @@ TAO_Notify_LogConsumer::connect (
   CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_
-  CosNotifyComm::PushConsumer_var const objref =
-    this->_this ();
+  CosNotifyComm::PushConsumer_var const objref = this->_this ();
 
   CosNotifyChannelAdmin::ProxySupplier_var const proxysupplier =
     consumer_admin->obtain_notification_push_supplier (CosNotifyChannelAdmin::ANY_EVENT, proxy_supplier_id_);

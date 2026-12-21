@@ -345,9 +345,7 @@ TAO_Root_POA::complete_destruction_i ()
     }
 
   // Remove POA from the Object Adapter.
-  int const result = this->object_adapter ().unbind_poa (this,
-                                                   this->folded_name_,
-                                                   this->system_name_.in ());
+  int const result = this->object_adapter ().unbind_poa (this, this->folded_name_, this->system_name_.in ());
   if (result != 0)
     {
       throw ::CORBA::OBJ_ADAPTER ();
@@ -1859,8 +1857,7 @@ TAO_Root_POA::invoke_key_to_object ()
     *this->key_to_object_params_.system_id_;
 
   // Create object key.
-  TAO::ObjectKey_var const key =
-    this->create_object_key (system_id.in ());
+  TAO::ObjectKey_var const key = this->create_object_key (system_id.in ());
 
   return this->key_to_object (key.in (),
                               this->key_to_object_params_.type_id_,

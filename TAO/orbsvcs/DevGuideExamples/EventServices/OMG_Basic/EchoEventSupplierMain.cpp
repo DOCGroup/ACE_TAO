@@ -23,8 +23,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     obj = root_context->resolve_str ("CosEventService");
 
     // Downcast the object reference to an EventChannel reference.
-    CosEventChannelAdmin::EventChannel_var const echoEC =
-      CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
+    CosEventChannelAdmin::EventChannel_var const echoEC = CosEventChannelAdmin::EventChannel::_narrow (obj.in ());
     if (CORBA::is_nil (echoEC.in ()))
       {
         std::cerr << "Could not resolve EchoEventChannel." << std::endl;
@@ -32,12 +31,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       }
 
     // Get a SupplierAdmin object from the EventChannel.
-    CosEventChannelAdmin::SupplierAdmin_var const supplierAdmin =
-      echoEC->for_suppliers ();
+    CosEventChannelAdmin::SupplierAdmin_var const supplierAdmin = echoEC->for_suppliers ();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
-    CosEventChannelAdmin::ProxyPushConsumer_var const consumer =
-      supplierAdmin->obtain_push_consumer ();
+    CosEventChannelAdmin::ProxyPushConsumer_var const consumer = supplierAdmin->obtain_push_consumer ();
 
     // Connect to the ProxyPushConsumer as a PushSupplier
     // (passing a nil PushSupplier object reference to it because

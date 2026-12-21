@@ -35,8 +35,7 @@ Vault_Server_Request_Interceptor::receive_request (
   if (std::strcmp (op.in (), "authenticate") == 0)
     {
       IOP::ServiceId const id = request_ctx_id;
-      IOP::ServiceContext_var const sc =
-        ri->get_request_service_context (id);
+      IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
       if (sc->context_data.length () != sizeof (password)
           || std::memcmp (sc->context_data.get_buffer (), password, sizeof (password)) != 0)
@@ -47,8 +46,7 @@ Vault_Server_Request_Interceptor::receive_request (
 
   if (std::strcmp (op.in (), "update_records") == 0)
     {
-      Dynamic::ParameterList_var const paramlist =
-        ri->arguments ();
+      Dynamic::ParameterList_var const paramlist = ri->arguments ();
 
       Test_Interceptors::Secure_Vault::Record const *record {};
       CORBA::Long id {};
@@ -113,8 +111,7 @@ Vault_Server_Request_Context_Interceptor::receive_request (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   IOP::ServiceId const id = request_ctx_id;
-  IOP::ServiceContext_var const sc =
-    ri->get_request_service_context (id);
+  IOP::ServiceContext_var const sc = ri->get_request_service_context (id);
 
   if (sc->context_data.length () != sizeof (password)
       || std::memcmp (sc->context_data.get_buffer (), password, sizeof (password)) != 0)
@@ -163,8 +160,7 @@ Vault_Server_Request_Dynamic_Interceptor::receive_request (
 
   if (std::strcmp (op.in (), "authenticate") == 0)
     {
-      Dynamic::ParameterList_var const paramlist =
-        ri->arguments ();
+      Dynamic::ParameterList_var const paramlist = ri->arguments ();
 
       char const *user {};
       CORBA::ULong const i {};  // index -- explicitly used to avoid
@@ -174,8 +170,7 @@ Vault_Server_Request_Dynamic_Interceptor::receive_request (
 
   if (std::strcmp (op.in (), "update_records") == 0)
     {
-      Dynamic::ParameterList_var const paramlist =
-        ri->arguments ();
+      Dynamic::ParameterList_var const paramlist = ri->arguments ();
 
       Test_Interceptors::Secure_Vault::Record const *record {};
       CORBA::Long id {};

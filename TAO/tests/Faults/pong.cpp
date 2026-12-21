@@ -115,17 +115,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Pong_Options options;
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -137,10 +133,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[1] =
         root_poa->create_implicit_activation_policy (PortableServer::IMPLICIT_ACTIVATION);
 
-      PortableServer::POA_var const persistent_poa =
-        root_poa->create_POA ("persistent",
-                             poa_manager.in (),
-                             policies);
+      PortableServer::POA_var const persistent_poa = root_poa->create_POA ("persistent", poa_manager.in (), policies);
       policies[0]->destroy ();
       policies[1]->destroy ();
 
@@ -151,11 +144,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      PingObject_var const server =
-        PingObject::_narrow (object.in ());
+      PingObject_var const server = PingObject::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -167,13 +158,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PingObject_i callback_impl (orb.in (), persistent_poa.in ());
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (std::addressof (callback_impl));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (callback_impl));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      PingObject_var const callback =
-        PingObject::_narrow (object_act.in ());
+      PingObject_var const callback = PingObject::_narrow (object_act.in ());
 
       run_client (orb.in (),
                   server.in (),

@@ -49,11 +49,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Server_Options options;
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const rp =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const rp = PortableServer::POA::_narrow (poa_object.in ());
       if (CORBA::is_nil (rp.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR, "(%P|%t) panic: nil root poa\n"), 1);
@@ -68,8 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (bogus_impl, bogus (), 1);
       // ServantBase_var takes ownership of this reference-counted TAO servant.
       PortableServer::ServantBase_var const owner_transfer (bogus_impl);
-      PortableServer::ObjectId_var const id =
-        rp->activate_object (bogus_impl);
+      PortableServer::ObjectId_var const id = rp->activate_object (bogus_impl);
 
       CORBA::Object_var const object = rp->id_to_reference (id.in ());
 

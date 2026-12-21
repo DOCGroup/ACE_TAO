@@ -60,8 +60,7 @@ parse_args (int argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file)
       }
 }
 
-void
-write_ior_to_file (ACE_TCHAR const *ior_output_file, char const *ior)
+void write_ior_to_file (ACE_TCHAR const *ior_output_file, char const *ior)
 {
   if (ior_output_file == nullptr)
   {

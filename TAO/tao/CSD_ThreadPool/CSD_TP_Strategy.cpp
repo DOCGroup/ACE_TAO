@@ -18,8 +18,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO::CSD::TP_Strategy::CustomRequestOutcome
 TAO::CSD::TP_Strategy::custom_synch_request(TP_Custom_Request_Operation* op)
 {
-  TP_Servant_State::HandleType const servant_state =
-                        this->get_servant_state(op->servant());
+  TP_Servant_State::HandleType const servant_state = this->get_servant_state(op->servant());
 
   TP_Custom_Synch_Request_Handle const request {
     new TP_Custom_Synch_Request(op, servant_state.in())};
@@ -37,8 +36,7 @@ TAO::CSD::TP_Strategy::custom_synch_request(TP_Custom_Request_Operation* op)
 TAO::CSD::TP_Strategy::CustomRequestOutcome
 TAO::CSD::TP_Strategy::custom_asynch_request(TP_Custom_Request_Operation* op)
 {
-  TP_Servant_State::HandleType const servant_state =
-                        this->get_servant_state(op->servant());
+  TP_Servant_State::HandleType const servant_state = this->get_servant_state(op->servant());
 
   TP_Custom_Asynch_Request_Handle const request {
     new TP_Custom_Asynch_Request(op, servant_state.in())};
@@ -74,8 +72,7 @@ TAO::CSD::TP_Strategy::dispatch_remote_request_i (
   char const *operation,
   PortableServer::Servant servant)
 {
-  TP_Servant_State::HandleType const servant_state =
-                        this->get_servant_state(servant);
+  TP_Servant_State::HandleType const servant_state = this->get_servant_state(servant);
 
   // Handle the one ways that are SYNC_WITH_SERVER and not collocated.
   // before queuing the request and thus avoid delaying the client.
@@ -119,8 +116,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i (
   char const *operation,
   PortableServer::Servant servant)
 {
-  TP_Servant_State::HandleType const servant_state =
-                        this->get_servant_state(servant);
+  TP_Servant_State::HandleType const servant_state = this->get_servant_state(servant);
 
   bool const is_sync_with_server = server_request.sync_with_server();
   bool const is_synchronous = server_request.response_expected();

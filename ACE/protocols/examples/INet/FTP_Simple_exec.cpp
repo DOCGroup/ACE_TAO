@@ -95,9 +95,7 @@ class My_Authenticator
             std::array<char, 80> buf {};
             size_t n {};
             int ch {};
-            while (n < buf.size () - 1 &&
-                   (ch = std::cin.get ()) != '\n' &&
-                   ch != std::char_traits<char>::eof ())
+            while (n < buf.size () - 1 && (ch = std::cin.get ()) != '\n' && ch != std::char_traits<char>::eof ())
               {
                 buf[n++] = static_cast<char> (ch);
               }

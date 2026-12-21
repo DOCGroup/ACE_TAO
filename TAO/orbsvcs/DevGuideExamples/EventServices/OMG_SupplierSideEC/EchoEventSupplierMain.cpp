@@ -32,8 +32,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                            " (%P|%t) Unable to initialize the POA.\n"),
                           -1);
       }
-    PortableServer::POA_var const root_poa =
-      PortableServer::POA::_narrow (poa_object.in ());
+    PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
     poa_manager->activate ();
 
@@ -51,12 +50,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
     root_context->rebind (name.in (), echoEC.in ());
 
     // Get a SupplierAdmin object from the EventChannel.
-    CosEventChannelAdmin::SupplierAdmin_var const supplierAdmin =
-      echoEC->for_suppliers ();
+    CosEventChannelAdmin::SupplierAdmin_var const supplierAdmin = echoEC->for_suppliers ();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
-    CosEventChannelAdmin::ProxyPushConsumer_var const consumer =
-      supplierAdmin->obtain_push_consumer ();
+    CosEventChannelAdmin::ProxyPushConsumer_var const consumer = supplierAdmin->obtain_push_consumer ();
 
     // Connect to the ProxyPushConsumer as a PushSupplier
     // (passing a nil PushSupplier object reference to it because

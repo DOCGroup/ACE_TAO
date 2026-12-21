@@ -98,8 +98,7 @@ TAO_IORManip_IIOP_Filter::filter_and_add (TAO_Profile *profile, TAO_MProfile &ne
               // Set the main endpoint on the profile
               if (endpoint_index == 0)
                 {
-                  TAO_IIOP_Endpoint * const ep = dynamic_cast<TAO_IIOP_Endpoint *> (
-                    new_profile->endpoint ());
+                  TAO_IIOP_Endpoint * const ep = dynamic_cast<TAO_IIOP_Endpoint *> (new_profile->endpoint ());
                   if (ep == nullptr)
                     {
                       return;
@@ -172,8 +171,7 @@ void TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile *profile, TAO::IIOPEnd
   if (comps.get_component (tagged_component))
     {
       // Prepare the CDR for endpoint extraction
-      CORBA::Octet const * const buf =
-        tagged_component.component_data.get_buffer ();
+      CORBA::Octet const * const buf = tagged_component.component_data.get_buffer ();
 
       TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                           tagged_component.component_data.length ());

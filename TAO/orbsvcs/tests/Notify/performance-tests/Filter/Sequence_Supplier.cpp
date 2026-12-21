@@ -224,8 +224,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         create_supplieradmin (ec.in ());
       if (!CORBA::is_nil (admin.in ()))
       {
-        TAO_Notify_Tests_SequencePushSupplier* supplier =
-          create_suppliers (admin.in (), client.root_poa ());
+        TAO_Notify_Tests_SequencePushSupplier* supplier = create_suppliers (admin.in (), client.root_poa ());
 
         sig_impl->wait_for_startup();
 
@@ -235,8 +234,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           SendEvents (supplier);
         }
-        ACE_DEBUG ((LM_DEBUG, "\nSupplier sent %d events.\n",
-                    options.max_events * amount));
+        ACE_DEBUG ((LM_DEBUG, "\nSupplier sent %d events.\n", options.max_events * amount));
 
         sig_impl->wait_for_completion();
 

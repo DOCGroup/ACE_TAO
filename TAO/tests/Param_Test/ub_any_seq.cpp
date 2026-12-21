@@ -67,8 +67,7 @@ Test_AnySeq::init_parameters (Param_Test_ptr objref)
 
   for (CORBA::ULong i=0; i < this->in_->length (); ++i)
     {
-      CORBA::ULong const index =
-        (CORBA::ULong) (gen->gen_short () % NUM_TEST_TYPES);
+      CORBA::ULong const index = (CORBA::ULong) (gen->gen_short () % NUM_TEST_TYPES);
       switch (index)
         {
         case 0:
@@ -142,8 +141,7 @@ Test_AnySeq::reset_parameters ()
 
   for (CORBA::ULong i=0; i < this->in_->length (); ++i)
     {
-      CORBA::ULong const index =
-        (CORBA::ULong) (gen->gen_long () % NUM_TEST_TYPES);
+      CORBA::ULong const index = (CORBA::ULong) (gen->gen_long () % NUM_TEST_TYPES);
 
       switch (index)
         {

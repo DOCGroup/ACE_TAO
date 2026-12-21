@@ -83,8 +83,7 @@ RWho_DB_Manager::get_next_host ()
        dir_ptr != nullptr;
        dir_ptr = this->rwho_dir.read ())
     {
-      ACE_HANDLE const user_file =
-        ACE_OS::open (dir_ptr->d_name, O_RDONLY);
+      ACE_HANDLE const user_file = ACE_OS::open (dir_ptr->d_name, O_RDONLY);
 
       if (user_file < 0)
       {

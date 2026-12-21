@@ -140,8 +140,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
     {
       if (opt_debug)
       {
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %H closing\n"),
-                    h));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %H closing\n"), h));
       }
       // This will cause handle_close to get called.
       return -1;

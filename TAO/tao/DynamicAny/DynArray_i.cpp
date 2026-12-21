@@ -226,8 +226,7 @@ TAO_DynArray_i::set_elements (DynamicAny::AnySeq const &value)
     {
       // Check each arg element for type match.
       CORBA::TypeCode_var const value_tc = value[i].type ();
-      CORBA::Boolean const equivalent =
-        value_tc->equivalent (element_type.in ());
+      CORBA::Boolean const equivalent = value_tc->equivalent (element_type.in ());
 
       if (equivalent)
         {

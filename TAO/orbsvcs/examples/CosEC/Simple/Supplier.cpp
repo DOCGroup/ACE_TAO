@@ -40,8 +40,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_TCHAR const *ior = ACE_TEXT ("file://ec.ior");
       if (parse_args (argc, argv, ior) != 0)
@@ -51,10 +50,8 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
       CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (poa_object.in ());
-      PortableServer::POAManager_var const poa_manager =
-        poa->the_POAManager ();
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       // Obtain the event channel, we could use a naming service, a
@@ -67,14 +64,11 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         CosEventChannelAdmin::EventChannel::_narrow (event_channel_object.in ());
 
       // The canonical protocol to connect to the EC
-      CosEventChannelAdmin::SupplierAdmin_var const supplier_admin =
-        event_channel->for_suppliers ();
+      CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->for_suppliers ();
 
-      CosEventChannelAdmin::ProxyPushConsumer_var const consumer =
-        supplier_admin->obtain_push_consumer ();
+      CosEventChannelAdmin::ProxyPushConsumer_var const consumer = supplier_admin->obtain_push_consumer ();
 
-      CosEventComm::PushSupplier_var const supplier =
-        this->_this ();
+      CosEventComm::PushSupplier_var const supplier = this->_this ();
 
       consumer->connect_push_supplier (supplier.in ());
 
@@ -97,8 +91,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       event_channel->destroy ();
 
       // Deactivate this object...
-      PortableServer::ObjectId_var const id =
-        poa->servant_to_id (this);
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
 
       // Destroy the POA

@@ -26,8 +26,7 @@ namespace {
     for (int i = 1; i < argc; ++i)
       {
         ACE_TString const s (argv[i]);
-        if (s == ACE_TEXT ("-h") || s == ACE_TEXT ("-help") || s == ACE_TEXT ("--help") ||
-            s == ACE_TEXT ("-?"))
+        if (s == ACE_TEXT ("-h") || s == ACE_TEXT ("-help") || s == ACE_TEXT ("--help") || s == ACE_TEXT ("-?"))
         {
           return false;
         }

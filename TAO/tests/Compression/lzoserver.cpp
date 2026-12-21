@@ -101,8 +101,7 @@ test_compression (CORBA::ULong const nelements,
       mytest[j] = 'a';
     }
 
-  Compression::Compressor_var const compressor = cm->get_compressor (
-    ::Compression::COMPRESSORID_LZO, 6);
+  Compression::Compressor_var const compressor = cm->get_compressor (::Compression::COMPRESSORID_LZO, 6);
 
   CORBA::OctetSeq myout;
   myout.length (static_cast<CORBA::ULong> (mytest.length () * 1.1));
@@ -134,11 +133,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int retval {};
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const compression_manager =
-        orb->resolve_initial_references ("CompressionManager");
+      CORBA::Object_var const compression_manager = orb->resolve_initial_references ("CompressionManager");
 
       Compression::CompressionManager_var const manager =
         Compression::CompressionManager::_narrow (compression_manager.in ());

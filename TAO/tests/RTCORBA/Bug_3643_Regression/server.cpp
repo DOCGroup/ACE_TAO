@@ -64,8 +64,7 @@ write_ior_to_file (CORBA::ORB_ptr orb,
                    ACE_TCHAR const *ior_output_file,
                    int &ior_count)
 {
-  CORBA::String_var const ior =
-    orb->object_to_string (test);
+  CORBA::String_var const ior = orb->object_to_string (test);
 
   ACE_TCHAR filename[BUFSIZ] {};
   ACE_OS::sprintf (filename,
@@ -117,10 +116,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
                                           0);
 
   // Create the POA under the RootPOA.
-  PortableServer::POA_var const poa =
-    root_poa->create_POA (poa_name,
-                          poa_manager,
-                          policies);
+  PortableServer::POA_var const poa = root_poa->create_POA (poa_name, poa_manager, policies);
 
   // Creation of POAs is over. Destroy the Policy objects.
   for (CORBA::ULong i = 0;
@@ -138,13 +134,11 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   PortableServer::ServantBase_var safe_servant (servant);
   ACE_UNUSED_ARG (safe_servant);
 
-  PortableServer::ObjectId_var const id =
-    poa->activate_object (servant);
+  PortableServer::ObjectId_var const id = poa->activate_object (servant);
 
   CORBA::Object_var const object = poa->id_to_reference (id.in ());
 
-  test_var const test =
-    test::_narrow (object.in ());
+  test_var const test = test::_narrow (object.in ());
 
   int result =
     write_ior_to_file (orb,
@@ -178,8 +172,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             Server_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -191,29 +184,23 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
-      RTCORBA::Priority const default_thread_priority =
-        get_implicit_thread_CORBA_priority (this->orb_.in ());
+      RTCORBA::Priority const default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
       test_i servant (this->orb_.in (), root_poa.in (), this->options_.nap_time);
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (std::addressof (servant));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (servant));
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      test_var const test =
-        test::_narrow (object_act.in ());
+      test_var const test = test::_narrow (object_act.in ());
 
       int result =
         write_ior_to_file (this->orb_.in (),
@@ -242,8 +229,7 @@ Task::svc ()
                                    max_buffered_requests,
                                    max_request_buffer_size);
 
-      CORBA::Policy_var const threadpool_policy_1 =
-        rt_orb->create_threadpool_policy (threadpool_id_1);
+      CORBA::Policy_var const threadpool_policy_1 = rt_orb->create_threadpool_policy (threadpool_id_1);
 
       bool const allow_borrowing {};
       RTCORBA::ThreadpoolLanes lanes (1);
@@ -261,8 +247,7 @@ Task::svc ()
                                               max_buffered_requests,
                                               max_request_buffer_size);
 
-      CORBA::Policy_var const threadpool_policy_2 =
-        rt_orb->create_threadpool_policy (threadpool_id_2);
+      CORBA::Policy_var const threadpool_policy_2 = rt_orb->create_threadpool_policy (threadpool_id_2);
 
       result =
         create_POA_and_register_servant (threadpool_policy_1.in (),
@@ -333,9 +318,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Task task (thread_manager, orb.in (), options);
 
       // Task activation flags.
-      long const flags = THR_NEW_LWP |
-                         THR_JOINABLE |
-                         orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =

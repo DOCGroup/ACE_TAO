@@ -69,8 +69,7 @@ Echo_i::ping (::CORBA::Long sleep_time,
   if (!CORBA::is_nil (server))
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) Echo_i::ping, pinging second server with sleep %d\n"),
-                  sleep_time_server));
+                  ACE_TEXT ("(%P|%t) Echo_i::ping, pinging second server with sleep %d\n"), sleep_time_server));
       ok &= server->ping (sleep_time_server, cache_size_expected_in_server2, Test::Echo::_nil (), 0, 1, 0);
       if (sleep_time_server > 0)
         {

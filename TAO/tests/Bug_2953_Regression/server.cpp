@@ -92,8 +92,7 @@ createThreadpool (CORBA::ORB_ptr orb, RTCORBA::RTORB_ptr rtorb, CORBA::ULong nth
   CORBA::ULong const min_threads {1};
   CORBA::ULong const dynamic_threads = nthreads - min_threads;
 
-  TAO_Protocols_Hooks * const tph =
-    orb->orb_core ()->get_protocols_hooks ();
+  TAO_Protocols_Hooks * const tph = orb->orb_core ()->get_protocols_hooks ();
 
   RTCORBA::Priority default_thread_priority {};
 
@@ -295,9 +294,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::Hello_var hello_b (Test::Hello::_narrow (obj_b.in ()));
       CORBA::String_var const result_b = hello_b->get_string ();
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "server got resA: %C and resB: %C\n",
-                  result_a.in (), result_b.in ()));
+      ACE_DEBUG ((LM_DEBUG, "server got resA: %C and resB: %C\n", result_a.in (), result_b.in ()));
 
       if (client_task_a.activate (THR_NEW_LWP | THR_JOINABLE, 1) == -1)
       {

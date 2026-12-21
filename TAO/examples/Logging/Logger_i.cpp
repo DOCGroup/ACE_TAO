@@ -156,9 +156,7 @@ Logger_i::logv (Logger::Log_Record const &log_rec,
   // Create a buffer and fill it with the host name of the logger
   ACE_TCHAR namebuf[MAXHOSTNAMELEN + 1] {};
 
-  ACE_OS::strsncpy (namebuf,
-                    ACE_TEXT_CHAR_TO_TCHAR (addy.get_host_addr ()),
-                    std::size (namebuf));
+  ACE_OS::strsncpy (namebuf, ACE_TEXT_CHAR_TO_TCHAR (addy.get_host_addr ()), std::size (namebuf));
 
   u_long const verb_level = verbosity_conversion (verbosity);
 

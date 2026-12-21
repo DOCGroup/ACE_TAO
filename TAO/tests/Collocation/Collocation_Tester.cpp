@@ -54,8 +54,7 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   id =
     this->root_poa_->activate_object (std::addressof (this->right_servant_));
 
-  CORBA::String_var const str =
-    this->orb_->object_to_string (this->diamond_obj_.in ());
+  CORBA::String_var const str = this->orb_->object_to_string (this->diamond_obj_.in ());
 
   ACE_DEBUG ((LM_DEBUG, "Diamond Servant activated:\n %C\n",
               str.in ()));

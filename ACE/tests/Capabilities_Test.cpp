@@ -88,9 +88,7 @@ run_main (int, ACE_TCHAR *[])
     "   string=ignored,\n"
     "   escape=\\Evalue,\n\n";
 
-  ACE_HANDLE const fd = ACE_OS::open (config,
-                                O_RDWR | O_CREAT | O_TRUNC,
-                                ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const fd = ACE_OS::open (config, O_RDWR | O_CREAT | O_TRUNC, ACE_DEFAULT_FILE_PERMS);
 
   if (fd == ACE_INVALID_HANDLE)
     {

@@ -53,8 +53,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server, int niterations)
   ACE_Throughput_Stats throughput {};
 
   ACE_DEBUG ((LM_DEBUG, "High res. timer calibration...."));
-  ACE_High_Res_Timer::global_scale_factor_type const gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
   ACE_DEBUG ((LM_DEBUG, "done\n"));
 
   marker.accumulate_into (throughput, Benchmark_Method::ready);
@@ -107,8 +106,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server, int niterations)
             ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration = %d\n", i));
           }
         }
-      marker.dump_stats (ACE_TEXT ("Authenticate method  "), gsf,
-                         Benchmark_Method::authenticate);
+      marker.dump_stats (ACE_TEXT ("Authenticate method  "), gsf, Benchmark_Method::authenticate);
     }
   catch (Test_Interceptors::Invalid const &)
     {
@@ -145,8 +143,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server, int niterations)
       }
     }
 
-  marker.dump_stats (ACE_TEXT ("update records  method  "), gsf,
-                     Benchmark_Method::update_records);
+  marker.dump_stats (ACE_TEXT ("update records  method  "), gsf, Benchmark_Method::update_records);
 }
 
 int
@@ -188,8 +185,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (initializer.in ());
 
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -197,11 +193,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      Test_Interceptors::Secure_Vault_var const server =
-        Test_Interceptors::Secure_Vault::_narrow (object.in ());
+      Test_Interceptors::Secure_Vault_var const server = Test_Interceptors::Secure_Vault::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

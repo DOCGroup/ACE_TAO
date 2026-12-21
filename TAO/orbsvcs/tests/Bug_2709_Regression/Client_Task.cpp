@@ -117,8 +117,7 @@ int Client_Task::svc ()
 
       if (!collocated_server->_is_collocated ())
         {
-          ACE_DEBUG ((LM_ERROR,
-                      ACE_TEXT ("Test has no sense, because collocation is disabled.\n")));
+          ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Test has no sense, because collocation is disabled.\n")));
         }
       else
         {

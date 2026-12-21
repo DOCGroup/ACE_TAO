@@ -53,8 +53,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ior_file << ior.in () << std::endl;
       }
 
-      std::cout << "IMR Test Manager activated (servers retry = " << options.retry_count
-                << ")." << std::endl;
+      std::cout << "IMR Test Manager activated (servers retry = " << options.retry_count << ")." << std::endl;
 
       mgr->activate ();
 

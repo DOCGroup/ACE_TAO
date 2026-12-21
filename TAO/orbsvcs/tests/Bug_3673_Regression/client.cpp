@@ -49,8 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object ("corbaloc:iiop:1.2@localhost:9931/NameService");
 
-      CosNaming::NamingContext_var const root =
-        CosNaming::NamingContext::_narrow (tmp.in ());
+      CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow (tmp.in ());
 
       if (CORBA::is_nil (root.in ()))
         {
@@ -79,8 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               tmp = root->resolve (name);
               ACE_DEBUG ((LM_INFO, ACE_TEXT ("**** Resolved #example/Hello\n")));
 
-              Test::Hello_var const hello =
-                Test::Hello::_narrow (tmp.in ());
+              Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
               if (CORBA::is_nil (hello.in ()))
                 {
@@ -91,9 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           catch (CosNaming::NamingContext::NotFound const &)
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Caught correct exception for iteration %d\n"),
-                          i));
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Caught correct exception for iteration %d\n"), i));
             }
         }
 
@@ -101,8 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           CORBA::Object_var const shutdown_tmp = orb->string_to_object (options.ior.c_str ());
 
-          Test::NsShutdown_var const shutdown =
-            Test::NsShutdown::_narrow (shutdown_tmp.in ());
+          Test::NsShutdown_var const shutdown = Test::NsShutdown::_narrow (shutdown_tmp.in ());
 
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Shutdown nsmain\n")));
           shutdown->shutdown ();

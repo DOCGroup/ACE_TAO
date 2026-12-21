@@ -20,11 +20,9 @@ Server_Task::svc ()
 {
   try
     {
-     CORBA::Object_var const poa_object =
-       this->sorb_->resolve_initial_references ("RootPOA");
+     CORBA::Object_var const poa_object = this->sorb_->resolve_initial_references ("RootPOA");
 
-     PortableServer::POA_var const root_poa =
-       PortableServer::POA::_narrow (poa_object.in ());
+     PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
      if (CORBA::is_nil (root_poa.in ()))
        {
@@ -33,8 +31,7 @@ Server_Task::svc ()
                            1);
        }
 
-     PortableServer::POAManager_var const poa_manager =
-       root_poa->the_POAManager ();
+     PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
      poa_manager->activate ();
 
@@ -43,17 +40,13 @@ Server_Task::svc ()
      // The servant var assumes ownership of the ACE_NEW allocation.
      PortableServer::ServantBase_var const server_impl = vi;
 
-     PortableServer::ObjectId_var const id =
-       root_poa->activate_object (server_impl.in ());
+     PortableServer::ObjectId_var const id = root_poa->activate_object (server_impl.in ());
 
-     CORBA::Object_var const test_obj =
-       root_poa->id_to_reference (id.in ());
+     CORBA::Object_var const test_obj = root_poa->id_to_reference (id.in ());
 
-     Test_Interceptors::Visual_var const server =
-       Test_Interceptors::Visual::_narrow (test_obj.in ());
+     Test_Interceptors::Visual_var const server = Test_Interceptors::Visual::_narrow (test_obj.in ());
 
-     CORBA::String_var const ior =
-       sorb_->object_to_string (server.in ());
+     CORBA::String_var const ior = sorb_->object_to_string (server.in ());
 
      // If the ior_output_file exists, output the ior to it
      if (!this->output_.is_empty ())

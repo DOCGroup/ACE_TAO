@@ -80,9 +80,7 @@ IPC_Server::init (int argc, ACE_TCHAR *argv[])
       return -1;
     }
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Opening %s\n"),
-              this->rendezvous_.c_str ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), this->rendezvous_.c_str ()));
 
   // Initialize named pipe listener.
   if (this->open (ACE_SPIPE_Addr (this->rendezvous_.c_str ())) == -1)

@@ -147,8 +147,7 @@ namespace TAO
 
         this->receive_exception (invocation);
 
-        PortableInterceptor::ReplyStatus const status =
-          this->pi_reply_status (invocation);
+        PortableInterceptor::ReplyStatus const status = this->pi_reply_status (invocation);
 
         // Only re-throw the exception if it hasn't been transformed by
         // the receive_exception() interception point (e.g. to a
@@ -217,8 +216,7 @@ namespace TAO
 
         this->receive_exception (invocation);
 
-        PortableInterceptor::ReplyStatus const status =
-          this->pi_reply_status (invocation);
+        PortableInterceptor::ReplyStatus const status = this->pi_reply_status (invocation);
 
         // Only re-throw the exception if it hasn't been transformed by
         // the receive_exception() interception point (e.g. to a

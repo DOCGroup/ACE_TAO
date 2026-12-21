@@ -68,8 +68,7 @@ public:
 
     for (;; mblk.crunch ()) {
       // Read as much as will fit in the message block.
-      ssize_t const bytes_read = logfile_.recv (mblk.wr_ptr (),
-                                                mblk.space ());
+      ssize_t const bytes_read = logfile_.recv (mblk.wr_ptr (), mblk.space ());
       if (bytes_read <= 0)
       {
         break;
@@ -89,8 +88,7 @@ public:
       // extract what's needed, crunch the block to move all remaining
       // data to the beginning and read more from the file.
       for (;;) {
-        size_t const name_len = ACE_OS::strnlen
-                                  (mblk.rd_ptr (), mblk.length ());
+        size_t const name_len = ACE_OS::strnlen (mblk.rd_ptr (), mblk.length ());
         if (name_len == mblk.length ())
         {
           break;
@@ -277,8 +275,7 @@ public:
         for (ACE_Message_Block *temp = mblk;
              temp != nullptr;
              temp = temp->cont ()) {
-          int const mb_type =
-            temp->msg_type () - ACE_Message_Block::MB_USER;
+          int const mb_type = temp->msg_type () - ACE_Message_Block::MB_USER;
           (*format_[mb_type])(temp);
         }
       }
@@ -310,19 +307,13 @@ public:
     ACE_TCHAR timestamp_t[26];
     char timestamp[26]; // Max size of ctime_r() string.
     time_t time_secs (secs);
-    ACE_OS::ctime_r (&time_secs,
-                     timestamp_t,
-                     std::size (timestamp_t));
+    ACE_OS::ctime_r (&time_secs, timestamp_t, std::size (timestamp_t));
     std::strcpy (timestamp, ACE_TEXT_ALWAYS_CHAR (timestamp_t));
     mblk->size (26); // Max size of ctime_r() string.
     mblk->reset ();
     timestamp[19] = '\0'; // NUL-terminate after the time.
     timestamp[24] = '\0'; // NUL-terminate after the date.
-    size_t const fmt_len (ACE_OS::sprintf (mblk->wr_ptr (),
-                                           "%s.%03d %s",
-                                           timestamp + 4,
-                                           usecs / 1000,
-                                           timestamp + 20));
+    size_t const fmt_len (ACE_OS::sprintf (mblk->wr_ptr (), "%s.%03d %s", timestamp + 4, usecs / 1000, timestamp + 20));
     mblk->wr_ptr (fmt_len);
   }
 

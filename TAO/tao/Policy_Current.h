@@ -41,12 +41,9 @@ public:
   /// Obtain a single cached policy.
   CORBA::Policy_ptr get_cached_policy (TAO_Cached_Policy_Type type);
 
-  CORBA::PolicyList *get_policy_overrides (
-        CORBA::PolicyTypeSeq const &ts) override;
+  CORBA::PolicyList *get_policy_overrides (CORBA::PolicyTypeSeq const &ts) override;
 
-  void set_policy_overrides (
-        CORBA::PolicyList const &policies,
-        CORBA::SetOverrideType set_add) override;
+  void set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOverrideType set_add) override;
 
   TAO_Policy_Current_Impl &implementation () const;
   TAO_Policy_Current_Impl &implementation (TAO_Policy_Current_Impl &);

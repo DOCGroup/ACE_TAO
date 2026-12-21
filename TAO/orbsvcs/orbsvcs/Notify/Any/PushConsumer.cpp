@@ -38,8 +38,7 @@ TAO_Notify_PushConsumer::init (CosEventComm::PushConsumer_ptr push_consumer)
     else
       {
         // "Port" consumer's object reference from receiving ORB to dispatching ORB.
-        CORBA::String_var const temp =
-          TAO_Notify_PROPERTIES::instance ()->orb ()->object_to_string (push_consumer);
+        CORBA::String_var const temp = TAO_Notify_PROPERTIES::instance ()->orb ()->object_to_string (push_consumer);
 
         CORBA::Object_var const obj =
           TAO_Notify_PROPERTIES::instance ()->dispatching_orb ()->string_to_object (temp.in ());
@@ -143,8 +142,7 @@ TAO_Notify_PushConsumer::get_ior () const
 void
 TAO_Notify_PushConsumer::reconnect_from_consumer (TAO_Notify_Consumer *old_consumer)
 {
-  TAO_Notify_PushConsumer * const tmp =
-    dynamic_cast<TAO_Notify_PushConsumer *> (old_consumer);
+  TAO_Notify_PushConsumer * const tmp = dynamic_cast<TAO_Notify_PushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
   this->init(tmp->push_consumer_.in());
   this->schedule_timer(false);

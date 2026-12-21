@@ -148,9 +148,7 @@ test_connect (ACE_Reactor &reactor,
   for (int i = 0; i < number_of_connections; ++i)
     {
       ACE_TCHAR buffer[1024];
-      addresses[i].addr_to_string (buffer,
-                                   std::size (buffer),
-                                   1);
+      addresses[i].addr_to_string (buffer, std::size (buffer), 1);
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Connection to %s %s\n"),

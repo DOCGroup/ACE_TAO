@@ -79,9 +79,7 @@ run_main (int argc, ACE_TCHAR *argv[])
       HASH_MAP_BUCKET_ITERATOR iterator (map,
                                          i);
 
-      HASH_MAP_BUCKET_ITERATOR const end (map,
-                                    i,
-                                    1);
+      HASH_MAP_BUCKET_ITERATOR const end (map, i, 1);
 
       for (;
            iterator != end;

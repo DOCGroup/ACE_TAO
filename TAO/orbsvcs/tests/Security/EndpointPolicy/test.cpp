@@ -156,9 +156,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       policies.length (0);
-      PortableServer::POA_var const good_poa = root_poa->create_POA ("goodPOA",
-                                                                     good_pm.in (),
-                                                                     policies);
+      PortableServer::POA_var const good_poa = root_poa->create_POA ("goodPOA", good_pm.in (), policies);
       ACE_DEBUG ((LM_DEBUG, "Creating IOR from good poa\n"));
       CORBA::Object_var const object = good_poa->create_reference ("IDL:JustATest:1.0");
       CORBA::String_var const good_ior = orb->object_to_string (object.in ());

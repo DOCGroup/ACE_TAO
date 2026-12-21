@@ -102,19 +102,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Obtain the RootPOA.
-      CORBA::Object_var const obj =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       operation = "PortableServer::POA::_narrow";
 
       // Get the POA_var object from Object_var.
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       operation = "PortableServer::POA::the_POAManager";
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Policies for the firstPOA to be created.
       CORBA::PolicyList policies (2);
@@ -193,23 +190,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       operation = "CORBA::ORB::object_to_string";
       // Stringyfy all the object references and print them out.
-      CORBA::String_var const first_ior =
-        orb->object_to_string (a.in ());
+      CORBA::String_var const first_ior = orb->object_to_string (a.in ());
 
-      CORBA::String_var const second_ior =
-        orb->object_to_string (b.in ());
+      CORBA::String_var const second_ior = orb->object_to_string (b.in ());
 
-      CORBA::String_var const third_ior =
-        orb->object_to_string (c.in ());
+      CORBA::String_var const third_ior = orb->object_to_string (c.in ());
 
-      CORBA::String_var const forth_ior =
-        orb->object_to_string (a_tie.in ());
+      CORBA::String_var const forth_ior = orb->object_to_string (a_tie.in ());
 
-      CORBA::String_var const fifth_ior =
-        orb->object_to_string (b_tie.in ());
+      CORBA::String_var const fifth_ior = orb->object_to_string (b_tie.in ());
 
-      CORBA::String_var const sixth_ior =
-        orb->object_to_string (c_tie.in ());
+      CORBA::String_var const sixth_ior = orb->object_to_string (c_tie.in ());
 
       std::array<char const *, 6> const iors {{
         first_ior.in (), second_ior.in (), third_ior.in (),

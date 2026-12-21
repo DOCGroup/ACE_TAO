@@ -76,13 +76,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::ServantBase_var safe (stock_factory_i);
 
     // Activate it to obtain the object reference
-    PortableServer::ObjectId_var const id =
-      root_poa->activate_object (stock_factory_i);
+    PortableServer::ObjectId_var const id = root_poa->activate_object (stock_factory_i);
 
     CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-    Quoter::Stock_Factory_var const stock_factory =
-      Quoter::Stock_Factory::_narrow (object_act.in ());
+    Quoter::Stock_Factory_var const stock_factory = Quoter::Stock_Factory::_narrow (object_act.in ());
 
     // Put the object reference as an IOR string
     CORBA::String_var const ior = orb->object_to_string (stock_factory.in ());

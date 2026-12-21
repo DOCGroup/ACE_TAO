@@ -318,8 +318,7 @@ TAO_GIOP_Message_Base::format_message (TAO_OutputCDR &stream, TAO_Stub *stub, TA
 
   char *buf = const_cast <char*> (stream.buffer ());
 
-  CORBA::ULong const bodylen = static_cast <CORBA::ULong>
-                           (total_len - TAO_GIOP_MESSAGE_HEADER_LEN);
+  CORBA::ULong const bodylen = static_cast <CORBA::ULong> (total_len - TAO_GIOP_MESSAGE_HEADER_LEN);
 
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
   *(reinterpret_cast <CORBA::ULong *> (buf +
@@ -957,8 +956,7 @@ TAO_GIOP_Message_Base::write_protocol_header (GIOP::MsgType type,
 
   header[7] = static_cast <CORBA::Octet> (type);  // Message type
 
-  static ACE_CDR::ULong const header_size =
-    std::size (header);
+  static ACE_CDR::ULong const header_size = std::size (header);
 
   // Fragmentation should not occur at this point since there are only
   // 12 bytes in the stream, and fragmentation may only occur when

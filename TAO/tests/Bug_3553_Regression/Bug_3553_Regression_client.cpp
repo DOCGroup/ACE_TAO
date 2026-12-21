@@ -61,8 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const pol_current_object = orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (pol_current_object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (pol_current_object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
         {

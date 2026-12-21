@@ -26,8 +26,7 @@ public:
   virtual int put (Test::Echo_ptr echoptr);
 
   /// Enqueues a message block for the worker threads.
-  int put (ACE_Message_Block *mb,
-           ACE_Time_Value *tv = nullptr) override;
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = nullptr) override;
 
 private:
   /// Close hook.

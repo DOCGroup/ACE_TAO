@@ -82,8 +82,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) Successfully narrowed the Hello interface\n")));
 
-              CORBA::String_var const the_string =
-                hello->get_string ();
+              CORBA::String_var const the_string = hello->get_string ();
 
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%P|%t) String returned from the server <%C>\n"),

@@ -34,8 +34,7 @@ int
 OrbShutdownTask::svc ()
 {
   ACE_OS::sleep (2);
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) OrbShutdownTask::svc shutting down ORB\n")));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) OrbShutdownTask::svc shutting down ORB\n")));
   try
     {
       this->orb_->shutdown (false);

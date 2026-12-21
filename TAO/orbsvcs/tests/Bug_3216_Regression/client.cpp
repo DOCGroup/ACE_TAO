@@ -46,8 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       char CLIENT[] = "client";
       char *argv1[] = { CLIENT, nullptr };
 
-      CORBA::ORB_var const orb1 =
-        CORBA::ORB_init (one, argv1, "orb1");
+      CORBA::ORB_var const orb1 = CORBA::ORB_init (one, argv1, "orb1");
 
       CORBA::ORB_var orb2;
 

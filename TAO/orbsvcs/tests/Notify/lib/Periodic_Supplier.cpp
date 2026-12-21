@@ -305,10 +305,7 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
 
           if (TAO_debug_level > 0)
           {
-            ACE_DEBUG ((LM_DEBUG,
-                        "(%t) sleep time = %Ld uSec, missed %Ld deadlines\n",
-                        sleep_time,
-                        missed));
+            ACE_DEBUG ((LM_DEBUG, "(%t) sleep time = %Ld uSec, missed %Ld deadlines\n", sleep_time, missed));
           }
 
           ACE_Time_Value t_sleep (0, sleep_time);

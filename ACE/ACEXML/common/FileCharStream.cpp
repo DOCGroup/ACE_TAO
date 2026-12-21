@@ -9,8 +9,7 @@
 #  include "ace/OS_NS_wchar.h"
 #endif /* ACE_USES_WCHAR */
 
-ACEXML_FileCharStream::ACEXML_FileCharStream ()
-= default;
+ACEXML_FileCharStream::ACEXML_FileCharStream () = default;
 
 ACEXML_FileCharStream::~ACEXML_FileCharStream ()
 {

@@ -133,9 +133,7 @@ Peer_Handler::transmit_stdin ()
       // Cast the message block payload into an <Event> pointer.
       Event * const event = reinterpret_cast<Event *> (message->rd_ptr ());
 
-      ssize_t const n = ACE_OS::read (ACE_STDIN,
-                                     event->data_,
-                                     sizeof event->data_);
+      ssize_t const n = ACE_OS::read (ACE_STDIN, event->data_, sizeof event->data_);
       switch (n)
         {
         case 0:
@@ -508,8 +506,7 @@ Peer_Handler::handle_input (ACE_HANDLE sd)
 int
 Peer_Handler::await_connection_id ()
 {
-  ssize_t const n = this->peer ().recv (std::addressof (this->connection_id_),
-                                        sizeof this->connection_id_);
+  ssize_t const n = this->peer ().recv (std::addressof (this->connection_id_), sizeof this->connection_id_);
 
   if (n != static_cast<ssize_t> (sizeof this->connection_id_))
     {
@@ -590,8 +587,7 @@ Peer_Handler::subscribe ()
   subscription->connection_id_ =
     Options::instance ()->connection_id ();
 
-  return this->transmit (message.release (), sizeof *subscription,
-                         SUBSCRIPTION_EVENT);
+  return this->transmit (message.release (), sizeof *subscription, SUBSCRIPTION_EVENT);
 }
 
 // Action that receives events from the Gateway.
@@ -678,8 +674,7 @@ Peer_Handler::handle_close (ACE_HANDLE,
                   ACE_TEXT ("shutting down Peer on handle %H\n"),
                   this->get_handle ()));
 
-      ACE_Reactor_Mask const mask =
-        ACE_Event_Handler::DONT_CALL | ACE_Event_Handler::READ_MASK;
+      ACE_Reactor_Mask const mask = ACE_Event_Handler::DONT_CALL | ACE_Event_Handler::READ_MASK;
 
       // Explicitly remove ourselves for ACE_STDIN (the <ACE_Reactor>
       // removes the HANDLE.  Note that <ACE_Event_Handler::DONT_CALL>
@@ -780,8 +775,7 @@ Peer_Connector::open_connector (Peer_Handler *&peer_handler,
                   Peer_Handler,
                   -1);
 
-  ACE_INET_Addr const addr (port,
-                            Options::instance ()->connector_host ());
+  ACE_INET_Addr const addr (port, Options::instance ()->connector_host ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("connecting to %C:%d\n"),

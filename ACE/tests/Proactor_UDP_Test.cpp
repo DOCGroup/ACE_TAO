@@ -613,8 +613,7 @@ TestData::server_done (Server *s)
     }
   if (i >= MAX_SERVERS)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Server %@ done but not listed\n"),
-                static_cast<void *> (s)));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Server %@ done but not listed\n"), static_cast<void *> (s)));
   }
 
   return;
@@ -653,8 +652,7 @@ TestData::client_done (Client *c)
     }
   if (i >= MAX_CLIENTS)
   {
-    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Client %@ done but not listed\n"),
-                static_cast<void *> (c)));
+    ACE_ERROR ((LM_ERROR, ACE_TEXT ("Client %@ done but not listed\n"), static_cast<void *> (c)));
   }
 
   return;
@@ -1798,8 +1796,7 @@ Client::initiate_read ()
 #else /* ACE_HAS_WIN32_OVERLAPPED_IO */
 
   // Try to read more chunks
-  size_t const blksize = ( complete_message_length > BUFSIZ ) ?
-                     complete_message_length : BUFSIZ;
+  size_t const blksize = ( complete_message_length > BUFSIZ ) ? complete_message_length : BUFSIZ;
 
   ACE_Message_Block *mb {};
 

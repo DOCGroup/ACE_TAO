@@ -137,8 +137,7 @@ TAO_FT_Invocation_Endpoint_Selector::select_secondary (
        i != sz;
        ++i)
     {
-      TAO_Profile * const tmp =
-        prof_list->get_profile (i);
+      TAO_Profile * const tmp = prof_list->get_profile (i);
 
       bool retval =
         this->check_profile_for_primary (tmp);
@@ -169,8 +168,7 @@ TAO_FT_Invocation_Endpoint_Selector::try_connect (
 {
   r->profile (profile);
 
-  size_t const endpoint_count =
-    r->profile ()->endpoint_count ();
+  size_t const endpoint_count = r->profile ()->endpoint_count ();
 
   TAO_Endpoint *ep =
     r->profile ()->endpoint ();
@@ -179,9 +177,7 @@ TAO_FT_Invocation_Endpoint_Selector::try_connect (
     {
       TAO_Base_Transport_Property desc (ep);
 
-      bool const retval =
-        r->try_connect (&desc,
-                        max_wait_time);
+      bool const retval = r->try_connect (&desc, max_wait_time);
 
       // @@ Good place to handle timeouts.. We can omit timeouts and
       // go ahead looking for other things... There are some small

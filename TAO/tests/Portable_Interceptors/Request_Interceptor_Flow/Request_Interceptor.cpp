@@ -14,11 +14,9 @@ Request_Interceptor::name ()
 void
 Request_Interceptor::destroy ()
 {
-  CORBA::ULong const s_count =
-    this->starting_interception_point_count_.load ();
+  CORBA::ULong const s_count = this->starting_interception_point_count_.load ();
 
-  CORBA::ULong const e_count =
-    this->ending_interception_point_count_.load ();
+  CORBA::ULong const e_count = this->ending_interception_point_count_.load ();
 
   if (s_count == 0)
     {

@@ -504,10 +504,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
       // If transport found, reference count is incremented on assignment
       TAO_Transport *base_transport {};
       size_t busy_count {};
-      TAO::Transport_Cache_Manager::Find_Result const found =
-          tcm.find_transport (desc,
-                              base_transport,
-                              busy_count);
+      TAO::Transport_Cache_Manager::Find_Result const found = tcm.find_transport (desc, base_transport, busy_count);
 
       if (found == TAO::Transport_Cache_Manager::CACHE_FOUND_AVAILABLE)
         {
@@ -1053,8 +1050,7 @@ TAO_Connector::new_connection_is_ok (size_t busy_count)
     return true;
   }
 
-  unsigned int const mux_limit = this->orb_core_->resource_factory ()
-    ->max_muxed_connections ();
+  unsigned int const mux_limit = this->orb_core_->resource_factory ()->max_muxed_connections ();
 
   return mux_limit == 0 || busy_count < mux_limit;
 }

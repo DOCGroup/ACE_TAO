@@ -885,8 +885,7 @@ Shared_Backing_Store::persist_listings (Lockable_File& listing_lf)
   ACE_TString const bfname = this->listing_file_ + ACE_TEXT (".bak");
 
   // Write backup file
-  File_Ptr baklist (
-    ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
+  File_Ptr baklist (ACE_OS::fopen (bfname.c_str (), ACE_TEXT ("w")), ACE_OS::fclose);
   if (baklist == nullptr)
     {
       ORBSVCS_ERROR ((LM_ERROR,
@@ -922,8 +921,7 @@ Shared_Backing_Store::report_ior(PortableServer::POA_ptr imr_poa)
 
   char const *const replica_name(IMR_REPLICA[this->imr_type_]);
   ACE_CString replica_filename = replica_ior_filename(false);
-  File_Ptr fp (
-    ACE_OS::fopen (replica_filename.c_str (), "w"), ACE_OS::fclose);
+  File_Ptr fp (ACE_OS::fopen (replica_filename.c_str (), "w"), ACE_OS::fclose);
   if (fp == nullptr)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -999,9 +997,7 @@ Shared_Backing_Store::load_server (Server_Info *info,
   if (this->servers ().find (info->key_name_, si) != 0)
     {
       // Create new or replace the existing entry
-      XML_Backing_Store::load_server (info_owner.release (),
-                                      server_started,
-                                      extra_params);
+      XML_Backing_Store::load_server (info_owner.release (), server_started, extra_params);
       return;
     }
 

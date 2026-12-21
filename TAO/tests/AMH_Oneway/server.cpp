@@ -123,8 +123,7 @@ protected:
 
 private:
   /// Write servant IOR to file specified with the '-o' option
-  int write_ior_to_file (CORBA::String_var const &ior,
-                         ACE_TCHAR const *ior_output_file);
+  int write_ior_to_file (CORBA::String_var const &ior, ACE_TCHAR const *ior_output_file);
 };
 
 /*** Server Declaration ***/
@@ -158,8 +157,7 @@ ST_AMH_Server::start_orb_and_poa ()
       this->orb_ = CORBA::ORB_init (*(this->argc_),
                                     this->argv_);
 
-      CORBA::Object_var const poa_object (
-        this->orb_->resolve_initial_references ("RootPOA"));
+      CORBA::Object_var const poa_object (this->orb_->resolve_initial_references ("RootPOA"));
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -170,8 +168,7 @@ ST_AMH_Server::start_orb_and_poa ()
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager (
-        this->root_poa_->the_POAManager ());
+      PortableServer::POAManager_var const poa_manager (this->root_poa_->the_POAManager ());
 
       poa_manager->activate ();
     }
@@ -231,8 +228,7 @@ ST_AMH_Server::run_event_loop (int expected_calls)
 }
 
 int
-ST_AMH_Server::write_ior_to_file (CORBA::String_var const &ior,
-                                  ACE_TCHAR const *ior_output_file)
+ST_AMH_Server::write_ior_to_file (CORBA::String_var const &ior, ACE_TCHAR const *ior_output_file)
 {
   // If the ior_output_file exists, output the ior to it
   std::unique_ptr<FILE, int (*) (FILE *)> output_file (

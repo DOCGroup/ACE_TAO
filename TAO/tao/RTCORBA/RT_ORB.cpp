@@ -90,8 +90,7 @@ TAO_Named_RT_Mutex_Manager::create_mutex ()
 void
 TAO_Named_RT_Mutex_Manager::destroy_mutex (RTCORBA::Mutex_ptr mutex)
 {
-  TAO_RT_Mutex * const tao_mutex =
-    dynamic_cast<TAO_RT_Mutex *> (mutex);
+  TAO_RT_Mutex * const tao_mutex = dynamic_cast<TAO_RT_Mutex *> (mutex);
 
   // If this mutex is named, then we need to remove it from our table.
   // Otherwise, we don't have to do anything.
@@ -104,8 +103,7 @@ TAO_Named_RT_Mutex_Manager::destroy_mutex (RTCORBA::Mutex_ptr mutex)
                           this->lock_,
                           CORBA::INTERNAL ());
 
-      int const result =
-        this->map_.unbind (name);
+      int const result = this->map_.unbind (name);
 
       if (result != 0)
         {

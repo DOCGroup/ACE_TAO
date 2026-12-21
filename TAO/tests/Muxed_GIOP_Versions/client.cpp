@@ -78,19 +78,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       Client_Options options {};
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      Simple_Server_var const server =
-        Simple_Server::_narrow (object.in ());
+      Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {
@@ -120,8 +117,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             {
               try
                 {
-                  CORBA::Object_var const probably_not_exist =
-                    orb->string_to_object (options.corbaloc);
+                  CORBA::Object_var const probably_not_exist = orb->string_to_object (options.corbaloc);
 
 
                   if (CORBA::is_nil (probably_not_exist.in ()))

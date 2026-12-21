@@ -79,11 +79,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      ACE_DEBUG ((LM_DEBUG,
-                  "Client about to make method call that is doomed to failure...\n"));
+      ACE_DEBUG ((LM_DEBUG, "Client about to make method call that is doomed to failure...\n"));
 
-      CORBA::String_var const the_string =
-        hello->get_string ();
+      CORBA::String_var const the_string = hello->get_string ();
 
       ACE_ERROR_RETURN ((LM_DEBUG,
                          "Error - the remote call succeeded which is bloody "
@@ -98,9 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       if (ClientRequest_Interceptor::success_flag_)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      "Success - the server was unreachable and PI "
-                      "receive_exception was invoked.\n"));
+          ACE_DEBUG ((LM_DEBUG, "Success - the server was unreachable and PI " "receive_exception was invoked.\n"));
           return 0;
         }
       else

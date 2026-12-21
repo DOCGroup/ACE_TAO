@@ -71,8 +71,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 }
 
 void
-secure_invocation_test (CORBA::Object_ptr object,
-                        ACE_TCHAR const *ior)
+secure_invocation_test (CORBA::Object_ptr object, ACE_TCHAR const *ior)
 {
   Foo::Bar_var server =
     Foo::Bar::_narrow (object);

@@ -145,8 +145,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // We reuse the object_var smart pointer!
       CORBA::Object_var const ior_object = orb->string_to_object (options.ior);
 
-      A::AMI_Test_var const ami_test_var =
-        A::AMI_Test::_narrow (ior_object.in ());
+      A::AMI_Test_var const ami_test_var = A::AMI_Test::_narrow (ior_object.in ());
 
       if (CORBA::is_nil (ami_test_var.in ()))
         {
@@ -203,10 +202,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "Issuing a synchronous method to collect the AMI replies\n"));
         }
 
-      CORBA::Long const number = ami_test_var->foo (l,
-                                                    l,
-                                                    "Let's talk SMI.",
-                                                    payload);
+      CORBA::Long const number = ami_test_var->foo (l, l, "Let's talk SMI.", payload);
 
       if (options.debug)
         {

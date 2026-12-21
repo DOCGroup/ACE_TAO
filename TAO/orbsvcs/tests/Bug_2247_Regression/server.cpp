@@ -44,8 +44,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Server_Options options {};
 
@@ -55,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         return 1;
       }
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -65,11 +63,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies {};
       policies.length (3);
@@ -80,8 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[2] = root_poa->create_lifespan_policy (
           PortableServer::PERSISTENT);
 
-      PortableServer::POA_var const poa = root_poa->create_POA (
-          "PERS_POA", poa_manager.in (), policies);
+      PortableServer::POA_var const poa = root_poa->create_POA ("PERS_POA", poa_manager.in (), policies);
 
       CORBA::ULong const policy_count = policies.length ();
       for (CORBA::ULong i {}; i < policy_count; ++i)
@@ -90,16 +85,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       Simple_Server_i display_impl (orb.in (), ACE_TEXT_ALWAYS_CHAR (options.key));
-      PortableServer::ObjectId_var const id =
-          PortableServer::string_to_ObjectId ("IOGR_OID");
+      PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("IOGR_OID");
 
       poa->activate_object_with_id (id.in (), std::addressof (display_impl));
 
-      CORBA::Object_var const server =
-          poa->id_to_reference (id.in ());
+      CORBA::Object_var const server = poa->id_to_reference (id.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

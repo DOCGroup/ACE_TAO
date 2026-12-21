@@ -867,8 +867,7 @@ ACE_SOCK_Dgram_Mcast::leave (ACE_INET_Addr const &mcast_addr,
 {
   ACE_TRACE ("ACE_SOCK_Dgram_Mcast::leave");
   // Unsubscribe.
-  int const result = this->unsubscribe_i (mcast_addr,
-                                    net_if);
+  int const result = this->unsubscribe_i (mcast_addr, net_if);
 
 #if defined (ACE_SOCK_DGRAM_MCAST_DUMPABLE)
   // (Unconditionally) Remove this addr/if from subscription list.
@@ -904,8 +903,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_i (ACE_INET_Addr const &mcast_addr,
 {
   ACE_TRACE ("ACE_SOCK_Dgram_Mcast::unsubscribe_i");
 
-  int const result = this->unsubscribe_ifs (mcast_addr,
-                                      net_if);
+  int const result = this->unsubscribe_ifs (mcast_addr, net_if);
 
   // Check for error or "short-circuit" return.
   if (result != 0)

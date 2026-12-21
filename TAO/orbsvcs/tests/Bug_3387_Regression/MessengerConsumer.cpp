@@ -66,11 +66,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       consumer_state.pass = options.pass;
 
-      CORBA::Object_var const naming_obj =
-        consumer_state.orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_obj = consumer_state.orb->resolve_initial_references ("NameService");
 
-      CosNaming::NamingContext_var const naming_context =
-        CosNaming::NamingContext::_narrow (naming_obj.in ());
+      CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
       CosNaming::Name name;
       name.length (1);
@@ -81,17 +79,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         CosNotifyChannelAdmin::EventChannel::_narrow (event_channel_object.in ());
 
       CosNotifyChannelAdmin::AdminID adminid;
-      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
-        CosNotifyChannelAdmin::OR_OP;
+      CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::OR_OP;
 
-      CosNotifyChannelAdmin::ConsumerAdmin_var const consumer_admin =
-        event_channel->new_for_consumers (ifgop, adminid);
+      CosNotifyChannelAdmin::ConsumerAdmin_var const consumer_admin = event_channel->new_for_consumers (ifgop, adminid);
 
-      CORBA::Object_var const poa_object =
-        consumer_state.orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = consumer_state.orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
 
       StructuredEventConsumer_i servant (consumer_state.orb.in ());
 

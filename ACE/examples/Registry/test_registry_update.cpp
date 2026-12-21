@@ -81,10 +81,7 @@ update_counter (HKEY predefined,
                                                     predefined);
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "ACE_Predefined_Naming_Contexts::connect failed"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Predefined_Naming_Contexts::connect failed"), -1);
     }
 
   // Find application context name
@@ -100,10 +97,7 @@ update_counter (HKEY predefined,
 
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "ACE_Registry::Naming_Contexts::bind/resolve_context failed"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve_context failed"), -1);
     }
 
   // Counter
@@ -135,10 +129,7 @@ update_counter (HKEY predefined,
 
   if (result != 0)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "%p\n",
-                         "ACE_Registry::Naming_Contexts::bind/resolve failed"),
-                        -1);
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Registry::Naming_Contexts::bind/resolve failed"), -1);
     }
   else
     {

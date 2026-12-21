@@ -68,8 +68,7 @@ TAO_Portable_Group_Map::add_groupid_objectkey_pair (
       new_entry->next = nullptr;
 
       // Add the
-      int const result =
-        this->map_.bind (group_id, new_entry);
+      int const result = this->map_.bind (group_id, new_entry);
 
       if (result != 0)
         {
@@ -107,8 +106,7 @@ TAO_Portable_Group_Map::dispatch (PortableGroup::TagGroupTaggedComponent* group_
       // every time we dispatch the request, we need to
       // reset it so that the request demarshals correctly.
       TAO_InputCDR * const tao_in = request.incoming ();
-      ACE_Message_Block * const msgblk =
-          const_cast<ACE_Message_Block *> (tao_in->start ());
+      ACE_Message_Block * const msgblk = const_cast<ACE_Message_Block *> (tao_in->start ());
       char * const read_ptr = msgblk->rd_ptr ();
 
       // Iterate through the list of ObjectKeys.

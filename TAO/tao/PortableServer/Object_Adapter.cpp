@@ -1076,8 +1076,7 @@ TAO_Object_Adapter::No_Hint_Strategy::bind_persistent_poa (
   TAO_Root_POA *poa,
   poa_name_out system_name)
 {
-  int const result =
-    this->object_adapter_->persistent_poa_name_map_->bind (folded_name, poa);
+  int const result = this->object_adapter_->persistent_poa_name_map_->bind (folded_name, poa);
   if (result == 0)
     {
       ACE_NEW_RETURN (system_name,
@@ -1129,14 +1128,9 @@ TAO_Object_Adapter::poa_name_iterator::operator!= (poa_name_iterator const &rhs)
 ACE_CString
 TAO_Object_Adapter::poa_name_iterator::operator* () const
 {
-  CORBA::ULong const start_at =
-    this->last_separator_ +
-    TAO_Root_POA::name_separator_length ();
+  CORBA::ULong const start_at = this->last_separator_ + TAO_Root_POA::name_separator_length ();
 
-  CORBA::ULong const how_many =
-    this->position_
-    - this->last_separator_
-    - TAO_Root_POA::name_separator_length ();
+  CORBA::ULong const how_many = this->position_ - this->last_separator_ - TAO_Root_POA::name_separator_length ();
 
   return ACE_CString (reinterpret_cast <char const *> (
                         this->folded_buffer_ + start_at),

@@ -49,8 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
           else
             {
-              CORBA::Object_var const objref (
-                orb->resolve_initial_references (ACE_TEXT_ALWAYS_CHAR (argv [i])));
+              CORBA::Object_var const objref (orb->resolve_initial_references (ACE_TEXT_ALWAYS_CHAR (argv [i])));
 
               if (CORBA::is_nil (objref.in ()))
                 {

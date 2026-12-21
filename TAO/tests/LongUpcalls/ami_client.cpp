@@ -41,8 +41,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Client_Options options;
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object =
         orb->resolve_initial_references ("RootPOA");
@@ -54,11 +53,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv, options) != 0)
       {
@@ -72,14 +69,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const controller_object = root_poa->id_to_reference (id.in ());
 
-      Test::Controller_var const controller =
-        Test::Controller::_narrow (controller_object.in ());
+      Test::Controller_var const controller = Test::Controller::_narrow (controller_object.in ());
 
       CORBA::Object_var const manager_object =
         orb->string_to_object (options.ior.c_str ());
 
-      Test::Manager_var const manager =
-        Test::Manager::_narrow (manager_object.in ());
+      Test::Manager_var const manager = Test::Manager::_narrow (manager_object.in ());
 
       if (CORBA::is_nil (manager.in ()))
         {
@@ -90,13 +85,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Manager_Handler handler_impl (manager.in (), controller.in ());
 
-      PortableServer::ObjectId_var const handler_id =
-        root_poa->activate_object (std::addressof (handler_impl));
+      PortableServer::ObjectId_var const handler_id = root_poa->activate_object (std::addressof (handler_impl));
 
       CORBA::Object_var const handler_object = root_poa->id_to_reference (handler_id.in ());
 
-      Test::AMI_ManagerHandler_var const handler =
-        Test::AMI_ManagerHandler::_narrow (handler_object.in ());
+      Test::AMI_ManagerHandler_var const handler = Test::AMI_ManagerHandler::_narrow (handler_object.in ());
 
       poa_manager->activate ();
 

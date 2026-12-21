@@ -45,8 +45,7 @@ TAO_RT_Mutex::try_lock (TimeBase::TimeT wait_time)
       TimeBase::TimeT const seconds {wait_time / 10000000u};
       TimeBase::TimeT const microseconds {(wait_time % 10000000u) / 10};
 
-      ACE_Time_Value const relative_time (ACE_U64_TO_U32 (seconds),
-                                          ACE_U64_TO_U32 (microseconds));
+      ACE_Time_Value const relative_time (ACE_U64_TO_U32 (seconds), ACE_U64_TO_U32 (microseconds));
 
       ACE_Time_Value absolute_time =
         relative_time +

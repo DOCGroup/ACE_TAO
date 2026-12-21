@@ -44,11 +44,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CORBA::ORB_init (argc, argv);
       Server_Options options;
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -70,8 +68,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (hello_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -79,11 +76,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
-      CORBA::Object_var const table_object =
-        orb->resolve_initial_references ("IORTable");
+      CORBA::Object_var const table_object = orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var const table =
-        IORTable::Table::_narrow (table_object.in ());
+      IORTable::Table_var const table = IORTable::Table::_narrow (table_object.in ());
       if (CORBA::is_nil (table.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,

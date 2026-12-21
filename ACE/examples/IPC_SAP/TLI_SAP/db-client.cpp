@@ -47,8 +47,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (std::strcmp (buf, "ERROR") == 0)
     {
-      ACE_OS::printf ("Employee ID %s not in database\n",
-                      ACE_TEXT_ALWAYS_CHAR (emp_num));
+      ACE_OS::printf ("Employee ID %s not in database\n", ACE_TEXT_ALWAYS_CHAR (emp_num));
     }
   else
     {

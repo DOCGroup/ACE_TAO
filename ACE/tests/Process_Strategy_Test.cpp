@@ -611,8 +611,7 @@ client (void *arg)
       // the call to ACE_OS::strrchr ().
       buf [bytes_read] = '\0';
 
-      size_t const count = ACE_OS::atoi (ACE_OS::strrchr (ACE_TEXT_CHAR_TO_TCHAR (buf),
-                                                          ACE_TEXT (' ')));
+      size_t const count = ACE_OS::atoi (ACE_OS::strrchr (ACE_TEXT_CHAR_TO_TCHAR (buf), ACE_TEXT (' ')));
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) count = %B\n"),

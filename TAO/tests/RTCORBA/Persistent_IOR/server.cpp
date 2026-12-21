@@ -145,8 +145,7 @@ write_iors_to_file (CORBA::Object_ptr object,
                                       "%s",
                                       ior.in ());
 
-  ACE_ASSERT (result >= 0
-              && static_cast<size_t> (result) == std::strlen (ior.in ()));
+  ACE_ASSERT (result >= 0 && static_cast<size_t> (result) == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
 }
 

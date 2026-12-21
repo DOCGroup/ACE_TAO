@@ -82,8 +82,7 @@ TAO_NotifyLog_i::destroy ()
   this->logmgr_i_.remove (this->logid_);
 
   // Deregister with POA.
-  PortableServer::ObjectId_var const id =
-    this->poa_->servant_to_id (this);
+  PortableServer::ObjectId_var const id = this->poa_->servant_to_id (this);
 
   this->poa_->deactivate_object (id.in ());
 }
@@ -92,8 +91,7 @@ void
 TAO_NotifyLog_i::activate ()
 {
   CosNotifyChannelAdmin::AdminID adminid {};
-  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
-    CosNotifyChannelAdmin::OR_OP;
+  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::OR_OP;
 
   this->consumer_admin_ =
     this->event_channel_->new_for_consumers (ifgop, adminid);

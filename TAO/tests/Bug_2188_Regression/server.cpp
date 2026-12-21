@@ -36,14 +36,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -52,8 +49,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv, ior_output_file) != 0)
       {
@@ -71,8 +67,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 
-      ArrayTest_var const atobj =
-        ArrayTest::_narrow (object.in ());
+      ArrayTest_var const atobj = ArrayTest::_narrow (object.in ());
 
       ServerAdmin_i *servant {};
       ACE_NEW_RETURN (servant, ServerAdmin_i (atobj.in ()), 1);
@@ -84,8 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       object = root_poa->id_to_reference (id.in ());
       ServerAdmin_var const saobj = ServerAdmin::_narrow (object.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (saobj.in ());
+      CORBA::String_var const ior = orb->object_to_string (saobj.in ());
 
       // Output the IOR to the <ior_output_file>
       {

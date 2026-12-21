@@ -34,8 +34,7 @@ void loadunloadcycle ()
               result));
 
   // ACE_Dynamic_Service returns a borrowed pointer owned by the service repository.
-  DllORB * const p_orb =
-    ACE_Dynamic_Service<DllORB>::instance ("testDllOrb");
+  DllORB * const p_orb = ACE_Dynamic_Service<DllORB>::instance ("testDllOrb");
 
   CORBA::ORB_var v_orb (p_orb->orb ());
   ACE_DEBUG ((LM_DEBUG,

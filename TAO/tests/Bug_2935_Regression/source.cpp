@@ -15,8 +15,7 @@ void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
   argc -= how_many;
 }
 
-bool
-parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_input_file)
+bool parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_input_file)
 {
   int argp {1};
   while (argp < argc)
@@ -77,8 +76,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       // Initialize the ORB.
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Initialize options based on command-line arguments.
       ACE_TCHAR const *ior_input_file {};

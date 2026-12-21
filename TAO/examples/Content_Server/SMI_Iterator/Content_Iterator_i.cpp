@@ -37,10 +37,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong const offset,
     return false;  // Applications shouldn't throw system exceptions.
   }
 
-  ACE_OFF_T const real_offset =
-    ACE_OS::lseek (this->file_io_.get_handle (),
-                   static_cast<ACE_OFF_T> (offset),
-                   SEEK_SET);
+  ACE_OFF_T const real_offset = ACE_OS::lseek (this->file_io_.get_handle (), static_cast<ACE_OFF_T> (offset), SEEK_SET);
 
   if (real_offset == static_cast<ACE_OFF_T> (-1))
     {

@@ -74,14 +74,11 @@ Worker::svc ()
                                             &pending_requests),
                         -1);
 
-        CORBA::Object_var const poa_object =
-          this->orb_->resolve_initial_references ("RootPOA");
+        CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
-        PortableServer::POA_var const root_poa =
-          PortableServer::POA::_narrow (poa_object.in ());
+        PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-        PortableServer::ObjectId_var const id =
-          root_poa->activate_object (handler_impl);
+        PortableServer::ObjectId_var const id = root_poa->activate_object (handler_impl);
 
         CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

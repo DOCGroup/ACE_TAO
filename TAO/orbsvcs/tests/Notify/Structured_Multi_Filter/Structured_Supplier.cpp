@@ -122,8 +122,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
-create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec,
-                      Supplier_Options const& options)
+create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec, Supplier_Options const& options)
 {
   CosNotifyChannelAdmin::AdminID admin_id {};
   CosNotifyChannelAdmin::SupplierAdmin_var admin =

@@ -166,11 +166,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableGroup::GOA_var const root_poa =
-        PortableGroup::GOA::_narrow (poa_object.in ());
+      PortableGroup::GOA_var const root_poa = PortableGroup::GOA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -179,8 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Hello_Impl *hello_impl {};
       ACE_NEW_RETURN (hello_impl,
@@ -204,19 +201,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (options.client_uipmc_url.c_str ());
 
       // create ids
-      PortableServer::ObjectId_var const id =
-        root_poa->create_id_for_reference (miop_ref.in ());
+      PortableServer::ObjectId_var const id = root_poa->create_id_for_reference (miop_ref.in ());
       // This association lets the client-side group reference dispatch to this ORB.
-      PortableServer::ObjectId_var const client_id =
-        root_poa->create_id_for_reference (client_miop_ref.in ());
+      PortableServer::ObjectId_var const client_id = root_poa->create_id_for_reference (client_miop_ref.in ());
 
       // activate Hello Object
       root_poa->activate_object_with_id (id.in (),
                                          hello_impl);
 
       // create Hello reference
-      Test::Hello_var const hello =
-        Test::Hello::_unchecked_narrow (client_miop_ref.in ());
+      Test::Hello_var const hello = Test::Hello::_unchecked_narrow (client_miop_ref.in ());
 
       poa_manager->activate ();
 

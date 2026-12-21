@@ -96,8 +96,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -163,9 +162,7 @@ Task::svc ()
 
       if (final_thread_count != 0)
         {
-          ACE_ERROR ((LM_ERROR,
-                      "Dynamic thread count should be 0, not %d\n",
-                      final_thread_count));
+          ACE_ERROR ((LM_ERROR, "Dynamic thread count should be 0, not %d\n", final_thread_count));
         }
 
       if (this->options_.shutdown_server)
@@ -205,9 +202,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager thread_manager;
       Task task (thread_manager, orb.in (), options);
 
-      long const flags = THR_NEW_LWP |
-                         THR_JOINABLE |
-                         orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       result = task.activate (flags);
 

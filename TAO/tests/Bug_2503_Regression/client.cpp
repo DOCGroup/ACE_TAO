@@ -81,8 +81,7 @@ test_impl (CORBA::ORB_ptr orb, ACE_TCHAR const *ior, int iterations, bool shutdo
   }
 }
 
-void
-test_remote_calls (CORBA::ORB_ptr orb, ACE_TCHAR const *ior, int iterations)
+void test_remote_calls (CORBA::ORB_ptr orb, ACE_TCHAR const *ior, int iterations)
 {
   test_impl (orb, ior, iterations, true);
 }
@@ -90,8 +89,7 @@ test_remote_calls (CORBA::ORB_ptr orb, ACE_TCHAR const *ior, int iterations)
 void test_colocated_calls (CORBA::ORB_ptr orb, int iterations)
 {
   test_i const servant (orb);
-  CORBA::String_var const ior =
-    servant.create_and_activate_server ();
+  CORBA::String_var const ior = servant.create_and_activate_server ();
 
   test_impl (orb, ACE_TEXT_CHAR_TO_TCHAR (ior.in ()), iterations, false);
 }

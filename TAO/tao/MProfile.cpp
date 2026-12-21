@@ -191,8 +191,7 @@ TAO_MProfile::add_profiles (TAO_MProfile *pfiles)
 {
   // this->pfiles_.size() == total number of profiles we can hold
   // this->last_ == the index of the last profile
-  CORBA::ULong const space =
-    static_cast<CORBA::ULong> (this->pfiles_.size ()) - this->last_;
+  CORBA::ULong const space = static_cast<CORBA::ULong> (this->pfiles_.size ()) - this->last_;
 
   if (space < pfiles->last_)
     {

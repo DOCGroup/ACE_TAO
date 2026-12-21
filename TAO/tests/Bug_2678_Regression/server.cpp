@@ -32,8 +32,7 @@ Test_impl::shutdown ()
 AnySeq *
 Test_impl::RunTest (AnySeq const &params)
 {
-  ACE_DEBUG ((LM_DEBUG, "RunTest: params.length == %u\n",
-              params.length ()));
+  ACE_DEBUG ((LM_DEBUG, "RunTest: params.length == %u\n", params.length ()));
   for (CORBA::ULong count = 0; count < params.length (); ++count)
   {
     Container const *container {};
@@ -73,15 +72,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
       PortableServer::POAManager_var const mgr = root_poa->the_POAManager ();
 
-      PortableServer::LifespanPolicy_var const lifespan =
-        root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
+      PortableServer::LifespanPolicy_var const lifespan = root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
       CORBA::PolicyList policy_list;
       policy_list.length (1);
       policy_list[0] = PortableServer::LifespanPolicy::_duplicate (
                                                          lifespan.in ());
-      PortableServer::POA_var const persistent_poa =
-        root_poa->create_POA ("PersistentPOA", mgr.in (),
-                              policy_list);
+      PortableServer::POA_var const persistent_poa = root_poa->create_POA ("PersistentPOA", mgr.in (), policy_list);
       lifespan->destroy ();
 
       Test_impl *test_servant {};
@@ -91,8 +87,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The ServantBase_var takes ownership of the allocated servant.
       PortableServer::ServantBase_var receiver_owner_transfer (test_servant);
 
-      PortableServer::ObjectId_var const id =
-        persistent_poa->activate_object (test_servant);
+      PortableServer::ObjectId_var const id = persistent_poa->activate_object (test_servant);
 
       CORBA::Object_var const object = persistent_poa->id_to_reference (id.in ());
 

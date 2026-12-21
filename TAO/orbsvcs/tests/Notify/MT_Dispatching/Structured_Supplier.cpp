@@ -241,8 +241,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "+"));
       SendEvent (suppliers, client.options ().supplier_count);
     }
-    ACE_DEBUG ((LM_DEBUG, "\nEach Supplier sent %d events.\n",
-                client.options ().event_count));
+    ACE_DEBUG ((LM_DEBUG, "\nEach Supplier sent %d events.\n", client.options ().event_count));
 
     sig_impl->wait_for_completion ();
 

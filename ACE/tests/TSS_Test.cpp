@@ -160,8 +160,7 @@ worker (void *c)
 
       {
         // Use the guard to serialize access
-        ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, output_lock,
-                                  ACE_THR_FUNC_RETURN_NULL));
+        ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, output_lock, ACE_THR_FUNC_RETURN_NULL));
         ACE_TEST_ASSERT ((*tss_error)->flags () == ITERATIONS);
       }
 

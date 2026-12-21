@@ -753,8 +753,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                   0),
                 CORBA::COMPLETED_NO);
             }
-          ACE_CString const object_id (ACE_TEXT_ALWAYS_CHAR(current_arg),
-                                       pos - current_arg);
+          ACE_CString const object_id (ACE_TEXT_ALWAYS_CHAR(current_arg), pos - current_arg);
           ACE_CString const IOR (ACE_TEXT_ALWAYS_CHAR(pos + 1));
           if (!this->init_ref_map_.insert (
                  std::make_pair (InitRefMap::key_type (object_id),
@@ -1028,8 +1027,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
               return -1;
             }
 
-          ACE_CString const endpoints (ACE_TEXT_ALWAYS_CHAR
-                                  (arg_shifter.get_current ()));
+          ACE_CString const endpoints (ACE_TEXT_ALWAYS_CHAR (arg_shifter.get_current ()));
           arg_shifter.consume_arg ();
 
           this->set_endpoint_helper (lane, endpoints);
@@ -1299,8 +1297,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
   if (env_endpoint != nullptr)
     {
-      int const result =
-        this->orb_params ()->add_endpoints (TAO_DEFAULT_LANE, env_endpoint);
+      int const result = this->orb_params ()->add_endpoints (TAO_DEFAULT_LANE, env_endpoint);
 
       if (result != 0)
         {
@@ -2944,8 +2941,7 @@ TAO_ORB_Core::resolve_rir (char const *name)
 
   // Get the list of initial reference prefixes specified through
   // -ORBDefaultInitRef.
-  CORBA::String_var const default_init_ref =
-    this->orb_params ()->default_init_ref ();
+  CORBA::String_var const default_init_ref = this->orb_params ()->default_init_ref ();
 
   // Check if a DefaultInitRef was specified.
   if (std::strlen (default_init_ref.in ()) != 0)
@@ -2999,8 +2995,7 @@ TAO_ORB_Core::list_initial_references ()
   // Make sure the "terminating" zero is the last array element so
   // that there is a stop condition when iterating through the list.
 
-  static size_t const initial_services_size =
-    std::size (initial_services);
+  static size_t const initial_services_size = std::size (initial_services);
 
   size_t const total_size =
     initial_services_size
@@ -3794,8 +3789,7 @@ TAO_ORB_Core_instance ()
             {
               int argc {};
               ACE_TCHAR **const argv {};
-              CORBA::ORB_var const orb =
-                CORBA::ORB_init (argc, argv);
+              CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
             }
           catch (const ::CORBA::Exception&)
             {

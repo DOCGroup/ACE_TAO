@@ -483,8 +483,7 @@ TAO_Stub::set_policy_overrides (CORBA::PolicyList const &policies, CORBA::SetOve
       policy_manager->set_policy_overrides (policies, set_add);
     }
 
-  TAO_Stub * const stub = this->orb_core_->create_stub (this->type_id.in (),
-                                                        this->base_profiles_);
+  TAO_Stub * const stub = this->orb_core_->create_stub (this->type_id.in (), this->base_profiles_);
 
   stub->policies_ = std::move (policy_manager);
 

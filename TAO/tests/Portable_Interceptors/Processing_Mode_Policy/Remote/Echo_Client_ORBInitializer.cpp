@@ -20,8 +20,7 @@ Echo_Client_ORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
   // TAO-Specific way to get to the ORB Core (and thus, the ORB).
-  TAO_ORBInitInfo_var const tao_info =
-    TAO_ORBInitInfo::_narrow (info);
+  TAO_ORBInitInfo_var const tao_info = TAO_ORBInitInfo::_narrow (info);
 
   CORBA::ORB_var const orb = CORBA::ORB::_duplicate (tao_info->orb_core ()->orb ());
 
@@ -30,8 +29,7 @@ Echo_Client_ORBInitializer::post_init (
       throw CORBA::INTERNAL ();
     }
 
-  PortableInterceptor::ORBInitInfo_3_1_var const info_3_1 =
-    PortableInterceptor::ORBInitInfo_3_1::_narrow (info);
+  PortableInterceptor::ORBInitInfo_3_1_var const info_3_1 = PortableInterceptor::ORBInitInfo_3_1::_narrow (info);
 
   if (CORBA::is_nil (info_3_1.in ()))
     {

@@ -23,11 +23,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("RTORB");
+      CORBA::Object_var const object = orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rtorb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rtorb = RTCORBA::RTORB::_narrow (object.in ());
 
       /*
        * The following code should be reenabled once the OMG spec has
@@ -91,10 +89,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         RTCORBA::ServerProtocolPolicy_var const policy2 =
           RTCORBA::ServerProtocolPolicy::_narrow (policy.in ());
 
-        RTCORBA::ProtocolList_var const protocols1 =
-          policy1->protocols ();
-        RTCORBA::ProtocolList_var const protocols2 =
-          policy2->protocols ();
+        RTCORBA::ProtocolList_var const protocols1 = policy1->protocols ();
+        RTCORBA::ProtocolList_var const protocols2 = policy2->protocols ();
 
         ACE_ASSERT (protocols1->length () == protocols2->length ());
       }
@@ -115,10 +111,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         RTCORBA::ClientProtocolPolicy_var const policy2 =
           RTCORBA::ClientProtocolPolicy::_narrow (policy.in ());
 
-        RTCORBA::ProtocolList_var const protocols1 =
-          policy1->protocols ();
-        RTCORBA::ProtocolList_var const protocols2 =
-          policy2->protocols ();
+        RTCORBA::ProtocolList_var const protocols1 = policy1->protocols ();
+        RTCORBA::ProtocolList_var const protocols2 = policy2->protocols ();
 
         ACE_ASSERT (protocols1->length () == protocols2->length ());
       }
@@ -153,10 +147,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         RTCORBA::PriorityBandedConnectionPolicy_var const policy2 =
           RTCORBA::PriorityBandedConnectionPolicy::_narrow (policy.in ());
 
-        RTCORBA::PriorityBands_var const priority_bands1 =
-          policy1->priority_bands ();
-        RTCORBA::PriorityBands_var const priority_bands2 =
-          policy2->priority_bands ();
+        RTCORBA::PriorityBands_var const priority_bands1 = policy1->priority_bands ();
+        RTCORBA::PriorityBands_var const priority_bands2 = policy2->priority_bands ();
 
         ACE_ASSERT (priority_bands1->length () == priority_bands2->length ());
       }

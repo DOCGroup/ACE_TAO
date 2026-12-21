@@ -18,8 +18,7 @@ public:
     return MessageType (MessageType::RAWTEXT, src);
   }
 
-  static std::unique_ptr<ACE_FILE_IO> audio_to_text (ACE_FILE_Addr &,
-                                                     ACE_FILE_Addr &dest)
+  static std::unique_ptr<ACE_FILE_IO> audio_to_text (ACE_FILE_Addr &, ACE_FILE_Addr &dest)
   {
     ACE_FILE_Connector connector;
     std::unique_ptr<ACE_FILE_IO> file (new (std::nothrow) ACE_FILE_IO);
@@ -40,8 +39,7 @@ public:
     return file;
   }
 
-  static std::unique_ptr<ACE_FILE_IO> video_to_text (ACE_FILE_Addr &,
-                                                     ACE_FILE_Addr &dest)
+  static std::unique_ptr<ACE_FILE_IO> video_to_text (ACE_FILE_Addr &, ACE_FILE_Addr &dest)
   {
     ACE_FILE_Connector connector;
     std::unique_ptr<ACE_FILE_IO> file (new (std::nothrow) ACE_FILE_IO);

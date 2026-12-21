@@ -263,10 +263,7 @@ TAO_DynValue_i::current_member_kind ()
       throw DynamicAny::DynAny::InvalidValue ();
     }
 
-  CORBA::TypeCode_var const tc (
-    get_member_type (
-      this->da_base_types_,
-      this->current_position_));
+  CORBA::TypeCode_var const tc (get_member_type (this->da_base_types_, this->current_position_));
   return TAO_DynAnyFactory::unalias (tc.in ());
 }
 
@@ -326,10 +323,8 @@ TAO_DynValue_i::set_members (
        i < length;
        ++i)
     {
-      CORBA::TypeCode_var const my_member (
-        get_member_type (this->da_base_types_, i));
-      CORBA::TypeCode_var const value_member (
-        values[i].value.type ());
+      CORBA::TypeCode_var const my_member (get_member_type (this->da_base_types_, i));
+      CORBA::TypeCode_var const value_member (values[i].value.type ());
       if (!my_member->equivalent (value_member.in ()))
         {
           throw DynamicAny::DynAny::TypeMismatch ();

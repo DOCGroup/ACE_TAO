@@ -144,11 +144,7 @@ client (void *arg)
       iov[0].iov_base = reinterpret_cast<char *> (buf);
       iov[0].iov_len = sizeof buf;
 
-      ssize_t const rcv_cnt = cli_dgram.recv (iov,
-                                        1,
-                                        peer_addr,
-                                        0,
-                                        &to_addr);
+      ssize_t const rcv_cnt = cli_dgram.recv (iov, 1, peer_addr, 0, &to_addr);
 #endif
 
       if (rcv_cnt == -1)

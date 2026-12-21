@@ -9,8 +9,7 @@ ACE_URL_Record::ACE_URL_Record ()
 
 ACE_INLINE
 ACE_URL_Record::ACE_URL_Record (ACE_URL_Offer *offer)
-  : id_ (nullptr),
-    offer_ (offer)
+  : id_ (nullptr), offer_ (offer)
 {
   char buf[ACE_OFFER_ID_LENGTH];
 

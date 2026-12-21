@@ -286,8 +286,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
           {
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                    "TAO_SFP_Base::read_frame: "
-                                   "fragment_table_map:bind failed\n"),
-                                  -1);
+                                   "fragment_table_map:bind failed\n"), -1);
           }
         }
 

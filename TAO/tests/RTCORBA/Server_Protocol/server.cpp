@@ -102,11 +102,9 @@ check_server_protocol_at_root_poa (PortableServer::POA_ptr poa)
   TAO_POA_Policy_Set &policies =
     tao_poa.policies ();
 
-  CORBA::Policy_var const server_protocol =
-    policies.get_cached_policy (TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
+  CORBA::Policy_var const server_protocol = policies.get_cached_policy (TAO_CACHED_POLICY_RT_SERVER_PROTOCOL);
 
-  RTCORBA::ServerProtocolPolicy_var const policy =
-    RTCORBA::ServerProtocolPolicy::_narrow (server_protocol.in ());
+  RTCORBA::ServerProtocolPolicy_var const policy = RTCORBA::ServerProtocolPolicy::_narrow (server_protocol.in ());
 
   if (CORBA::is_nil (policy.in ()))
     {
@@ -128,8 +126,7 @@ check_server_protocol_at_root_poa (PortableServer::POA_ptr poa)
       ACE_DEBUG ((LM_DEBUG,
                   "  Protocol %u: IOP::ProfileId = %u\n",
                   i, protocol_type));
-      RTCORBA::ProtocolProperties_var const properties =
-        protocols[i].transport_protocol_properties;
+      RTCORBA::ProtocolProperties_var const properties = protocols[i].transport_protocol_properties;
 
       // Print properties.
       if (protocol_type == IOP::TAG_INTERNET_IOP)
@@ -244,8 +241,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   try
     {
       Server_Options options;
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv, options) != 0)
       {
@@ -255,8 +251,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->resolve_initial_references("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -265,8 +260,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       object = orb->resolve_initial_references ("RTORB");
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
@@ -313,15 +307,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Test_i server_impl (orb.in ());
 
-      PortableServer::ObjectId_var const id =
-        poa->activate_object (std::addressof (server_impl));
+      PortableServer::ObjectId_var const id = poa->activate_object (std::addressof (server_impl));
 
-      CORBA::Object_var const server =
-        poa->id_to_reference (id.in ());
+      CORBA::Object_var const server = poa->id_to_reference (id.in ());
 
       // Print Object IOR.
-      CORBA::String_var const ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       ACE_DEBUG ((LM_DEBUG, "\nActivated as <%C>\n\n", ior.in ()));
 

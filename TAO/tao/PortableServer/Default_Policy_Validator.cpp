@@ -19,17 +19,14 @@ TAO_POA_Default_Policy_Validator::validate_impl (TAO_Policy_Set &policies)
   CORBA::Policy_var policy =
     policies.get_cached_policy (TAO_CACHED_POLICY_SERVANT_RETENTION);
 
-  PortableServer::ServantRetentionPolicy_var const srp =
-    PortableServer::ServantRetentionPolicy::_narrow (policy.in ());
-  PortableServer::ServantRetentionPolicyValue const servant_retention =
-    srp->value ();
+  PortableServer::ServantRetentionPolicy_var const srp = PortableServer::ServantRetentionPolicy::_narrow (policy.in ());
+  PortableServer::ServantRetentionPolicyValue const servant_retention = srp->value ();
 
   policy = policies.get_cached_policy (TAO_CACHED_POLICY_REQUEST_PROCESSING);
 
   PortableServer::RequestProcessingPolicy_var const rpp =
     PortableServer::RequestProcessingPolicy::_narrow (policy.in ());
-  PortableServer::RequestProcessingPolicyValue const request_processing =
-    rpp->value ();
+  PortableServer::RequestProcessingPolicyValue const request_processing = rpp->value ();
 
   // The NON_RETAIN policy requires either the USE_DEFAULT_SERVANT or
   // USE_SERVANT_MANAGER policies.
@@ -53,25 +50,20 @@ TAO_POA_Default_Policy_Validator::validate_impl (TAO_Policy_Set &policies)
 
   policy = policies.get_cached_policy (TAO_CACHED_POLICY_ID_UNIQUENESS);
 
-  PortableServer::IdUniquenessPolicy_var const iup =
-    PortableServer::IdUniquenessPolicy::_narrow (policy.in ());
-  PortableServer::IdUniquenessPolicyValue const id_uniqueness =
-    iup->value ();
+  PortableServer::IdUniquenessPolicy_var const iup = PortableServer::IdUniquenessPolicy::_narrow (policy.in ());
+  PortableServer::IdUniquenessPolicyValue const id_uniqueness = iup->value ();
 
   policy =
     policies.get_cached_policy (TAO_CACHED_POLICY_IMPLICIT_ACTIVATION);
 
   PortableServer::ImplicitActivationPolicy_var const iap =
     PortableServer::ImplicitActivationPolicy::_narrow (policy.in ());
-  PortableServer::ImplicitActivationPolicyValue const implicit_activation =
-    iap->value ();
+  PortableServer::ImplicitActivationPolicyValue const implicit_activation = iap->value ();
 
   policy = policies.get_cached_policy (TAO_CACHED_POLICY_ID_ASSIGNMENT);
 
-  PortableServer::IdAssignmentPolicy_var const idap =
-    PortableServer::IdAssignmentPolicy::_narrow (policy.in ());
-  PortableServer::IdAssignmentPolicyValue const id_assignment =
-    idap->value ();
+  PortableServer::IdAssignmentPolicy_var const idap = PortableServer::IdAssignmentPolicy::_narrow (policy.in ());
+  PortableServer::IdAssignmentPolicyValue const id_assignment = idap->value ();
 
   // USE_DEFAULT_SERVANT requires the MULTIPLE_ID policy.
   if (request_processing == PortableServer::USE_DEFAULT_SERVANT)

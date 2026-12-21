@@ -101,8 +101,7 @@ Test_DynStruct::run_test ()
       data.m_shortseq2 =
         fa1->get_short_seq ();
 
-      bool const good =
-        data.m_shortseq2->length () == data.m_shortseq1.length ();
+      bool const good = data.m_shortseq2->length () == data.m_shortseq1.length ();
 
       if (good)
         {

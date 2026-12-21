@@ -235,8 +235,7 @@ TAO_PG_GenericFactory::delete_object_i (TAO_PG_Factory_Set &factory_set, CORBA::
 
       TAO_PG_Factory_Node &factory_node = factory_set[ilen];
 
-      PortableGroup::GenericFactory_ptr const factory =
-        factory_node.factory_info.the_factory.in ();
+      PortableGroup::GenericFactory_ptr const factory = factory_node.factory_info.the_factory.in ();
       PortableGroup::GenericFactory::FactoryCreationId const &member_fcid =
         factory_node.factory_creation_id.in ();
 
@@ -363,8 +362,7 @@ TAO_PG_GenericFactory::populate_object_group (
 
       if (j < static_cast<CORBA::ULong> (initial_number_members))
         {
-          PortableGroup::GenericFactory_ptr const factory =
-            factory_info.the_factory.in ();
+          PortableGroup::GenericFactory_ptr const factory = factory_info.the_factory.in ();
 
           if (CORBA::is_nil (factory))
             {
@@ -678,8 +676,7 @@ TAO_PG_GenericFactory::create_member (
       // It is possible that an object of the wrong type was
       // created if the type_id parameter does not match the
       // type of object the GenericFactory creates.
-      CORBA::Boolean const right_type_id =
-        member->_is_a (type_id);
+      CORBA::Boolean const right_type_id = member->_is_a (type_id);
 
       // @todo Strategize this -- e.g. strict type checking.
       if (!right_type_id)

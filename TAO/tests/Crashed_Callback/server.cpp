@@ -45,8 +45,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (poa_object.in ());
@@ -63,10 +62,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // Make all oneways "reliable."
       {
-        CORBA::Object_var const manager_object =
-          orb->resolve_initial_references("ORBPolicyManager");
-        CORBA::PolicyManager_var const policy_manager =
-          CORBA::PolicyManager::_narrow(manager_object.in());
+        CORBA::Object_var const manager_object = orb->resolve_initial_references("ORBPolicyManager");
+        CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow(manager_object.in());
 
         if (CORBA::is_nil (policy_manager.in ()))
           {
@@ -100,11 +97,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Service_var const service =
-        Test::Service::_narrow (object.in ());
+      Test::Service_var const service = Test::Service::_narrow (object.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (service.in ());
+      CORBA::String_var const ior = orb->object_to_string (service.in ());
 
       // If the ior_output_file exists, output the ior to it
       {

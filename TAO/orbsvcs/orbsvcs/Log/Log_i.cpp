@@ -52,30 +52,26 @@ TAO_Log_i::init ()
   }
 
   // fetch the capacity alarm thresholds from the log record store
-  DsLogAdmin::CapacityAlarmThresholdList_var const thresholds =
-    this->recordstore_->get_capacity_alarm_thresholds ();
+  DsLogAdmin::CapacityAlarmThresholdList_var const thresholds = this->recordstore_->get_capacity_alarm_thresholds ();
 
   // initialize the internal representation
   this->thresholds_ = thresholds.in ();
   this->reset_capacity_alarm_threshold ();
 
   // fetch the log QoS from the log record store
-  DsLogAdmin::QoSList_var const qos =
-    this->recordstore_->get_log_qos ();
+  DsLogAdmin::QoSList_var const qos = this->recordstore_->get_log_qos ();
 
   // initialize the internal representation.
   this->reset_log_qos (qos.in ());
 
   // fetch the week mask from the log record store
-  DsLogAdmin::WeekMask_var const week_mask =
-    this->recordstore_->get_week_mask ();
+  DsLogAdmin::WeekMask_var const week_mask = this->recordstore_->get_week_mask ();
 
   // initialize the internal representation
   this->reset_week_mask (week_mask.in ());
 
   // fetch the maximum record life from the log record store
-  CORBA::ULong const max_record_life =
-    this->recordstore_->get_max_record_life ();
+  CORBA::ULong const max_record_life = this->recordstore_->get_max_record_life ();
 
   // if set, activate the compaction handler
   if (max_record_life != 0)
@@ -139,8 +135,7 @@ TAO_Log_i::set_log_qos (DsLogAdmin::QoSList const &qos)
 
   validate_log_qos (qos);
 
-  DsLogAdmin::QoSList_var const old_qos =
-    this->recordstore_->get_log_qos ();
+  DsLogAdmin::QoSList_var const old_qos = this->recordstore_->get_log_qos ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -188,8 +183,7 @@ TAO_Log_i::set_max_record_life (CORBA::ULong life)
                             this->recordstore_->lock (),
                             CORBA::INTERNAL ());
 
-  CORBA::ULong const old_life =
-    this->recordstore_->get_max_record_life ();
+  CORBA::ULong const old_life = this->recordstore_->get_max_record_life ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -243,8 +237,7 @@ TAO_Log_i::set_max_size (CORBA::ULongLong size)
                             this->recordstore_->lock (),
                             CORBA::INTERNAL ());
 
-  CORBA::ULongLong const old_size =
-    this->recordstore_->get_max_size ();
+  CORBA::ULongLong const old_size = this->recordstore_->get_max_size ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -262,8 +255,7 @@ TAO_Log_i::set_max_size (CORBA::ULongLong size)
   // size == 0 => infinite size.
   if (size != 0)
     {
-      CORBA::ULongLong const current_size =
-        this->recordstore_->get_current_size ();
+      CORBA::ULongLong const current_size = this->recordstore_->get_current_size ();
 
       if (size < current_size)
       {
@@ -345,8 +337,7 @@ TAO_Log_i::set_log_full_action (DsLogAdmin::LogFullActionType action)
     throw DsLogAdmin::InvalidLogFullAction ();
   }
 
-  DsLogAdmin::LogFullActionType const old_action =
-    this->recordstore_->get_log_full_action ();
+  DsLogAdmin::LogFullActionType const old_action = this->recordstore_->get_log_full_action ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -408,8 +399,7 @@ TAO_Log_i::set_administrative_state (DsLogAdmin::AdministrativeState state)
                             this->recordstore_->lock (),
                             CORBA::INTERNAL ());
 
-  DsLogAdmin::AdministrativeState const old_state =
-    this->recordstore_->get_administrative_state ();
+  DsLogAdmin::AdministrativeState const old_state = this->recordstore_->get_administrative_state ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -454,8 +444,7 @@ TAO_Log_i::set_forwarding_state (DsLogAdmin::ForwardingState state)
                             this->recordstore_->lock (),
                             CORBA::INTERNAL ());
 
-  DsLogAdmin::ForwardingState const old_state =
-    this->recordstore_->get_forwarding_state ();
+  DsLogAdmin::ForwardingState const old_state = this->recordstore_->get_forwarding_state ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -516,8 +505,7 @@ TAO_Log_i::set_interval (DsLogAdmin::TimeInterval const &interval)
       }
     }
 
-  DsLogAdmin::TimeInterval const old_interval =
-    this->recordstore_->get_interval ();
+  DsLogAdmin::TimeInterval const old_interval = this->recordstore_->get_interval ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -577,8 +565,7 @@ TAO_Log_i::get_availability_status_i ()
 
   CORBA::Boolean const s = this->scheduled ();
 
-  DsLogAdmin::AdministrativeState const admin_state =
-    this->recordstore_->get_administrative_state ();
+  DsLogAdmin::AdministrativeState const admin_state = this->recordstore_->get_administrative_state ();
 
   if (this->op_state_ == DsLogAdmin::enabled
       && admin_state == DsLogAdmin::unlocked
@@ -624,8 +611,7 @@ TAO_Log_i::set_capacity_alarm_thresholds (const
     throw DsLogAdmin::InvalidThreshold ();
   }
 
-  DsLogAdmin::CapacityAlarmThresholdList_var const old_threshs =
-    this->recordstore_->get_capacity_alarm_thresholds ();
+  DsLogAdmin::CapacityAlarmThresholdList_var const old_threshs = this->recordstore_->get_capacity_alarm_thresholds ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -690,8 +676,7 @@ TAO_Log_i::set_week_mask (DsLogAdmin::WeekMask const &masks)
 
   validate_week_mask (masks);
 
-  DsLogAdmin::WeekMask_var const old_masks =
-    this->recordstore_->get_week_mask ();
+  DsLogAdmin::WeekMask_var const old_masks = this->recordstore_->get_week_mask ();
 
   // @@ The current revision of the specification (formal/03-07-01) is
   // unclear whether an AttributeValueChange event should be sent if a
@@ -855,11 +840,9 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
                             this->recordstore_->lock (),
                             CORBA::INTERNAL ());
 
-  DsLogAdmin::LogFullActionType const log_full_action =
-    this->recordstore_->get_log_full_action ();
+  DsLogAdmin::LogFullActionType const log_full_action = this->recordstore_->get_log_full_action ();
 
-  DsLogAdmin::AdministrativeState const admin_state =
-    this->recordstore_->get_administrative_state ();
+  DsLogAdmin::AdministrativeState const admin_state = this->recordstore_->get_administrative_state ();
 
   // @@ The current revision of the specification (formal/03-07-01)
   // does not explicitly specify the preference of exceptions to be
@@ -870,8 +853,7 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
   // locked, we handle the LogOffDuty exception last so the more
   // specific LogLocked and LogDisabled exceptions will be thrown.
 
-  DsLogAdmin::AvailabilityStatus const avail_stat =
-    this->get_availability_status_i ();
+  DsLogAdmin::AvailabilityStatus const avail_stat = this->get_availability_status_i ();
 
   if (admin_state == DsLogAdmin::locked)
     {
@@ -978,8 +960,7 @@ TAO_Log_i::flush ()
 CORBA::Boolean
 TAO_Log_i::scheduled ()
 {
-  DsLogAdmin::TimeInterval const interval =
-    this->recordstore_->get_interval ();
+  DsLogAdmin::TimeInterval const interval = this->recordstore_->get_interval ();
 
   TimeBase::TimeT current_time;
   ACE_Time_Value tv = ACE_OS::gettimeofday ();
@@ -1009,8 +990,7 @@ TAO_Log_i::scheduled ()
       tv.sec (ACE_OS::mktime (&sunday));
       tv.usec (0);
 
-      TimeBase::TimeT const nano_sunday =
-        static_cast<CORBA::ULongLong> (tv.sec ()) * 10000000;
+      TimeBase::TimeT const nano_sunday = static_cast<CORBA::ULongLong> (tv.sec ()) * 10000000;
 
       for (CORBA::ULong i {}; i < weekly_intervals_.length (); ++i)
         {
@@ -1037,8 +1017,7 @@ TAO_Log_i::copy_attributes (DsLogAdmin::Log_ptr log)
 
   log->set_max_size (max_size);
 
-  DsLogAdmin::QoSList_var const log_qos =
-    this->get_log_qos ();
+  DsLogAdmin::QoSList_var const log_qos = this->get_log_qos ();
 
   log->set_log_qos (log_qos.in ());
 
@@ -1062,13 +1041,11 @@ TAO_Log_i::copy_attributes (DsLogAdmin::Log_ptr log)
 
   log->set_interval (interval);
 
-  DsLogAdmin::CapacityAlarmThresholdList_var const capacity_list =
-    this->get_capacity_alarm_thresholds ();
+  DsLogAdmin::CapacityAlarmThresholdList_var const capacity_list = this->get_capacity_alarm_thresholds ();
 
   log->set_capacity_alarm_thresholds (capacity_list.in ());
 
-  DsLogAdmin::WeekMask_var const week_mask =
-    this->get_week_mask ();
+  DsLogAdmin::WeekMask_var const week_mask = this->get_week_mask ();
 
   log->set_week_mask (week_mask.in ());
 }

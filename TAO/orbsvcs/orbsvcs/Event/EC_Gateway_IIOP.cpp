@@ -250,8 +250,7 @@ void
 TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
 {
   // Connect as a supplier to the consumer event channel.
-  RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin =
-    this->consumer_ec_->for_suppliers ();
+  RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin = this->consumer_ec_->for_suppliers ();
 
   RtecEventChannelAdmin::ConsumerQOS sub = c_qos;
   sub.is_gateway = true;
@@ -394,8 +393,7 @@ TAO_EC_Gateway_IIOP::open_i (RtecEventChannelAdmin::ConsumerQOS const &c_qos)
       this->supplier_is_active_ = true;
 
       // Obtain a reference to our supplier personality...
-      RtecEventComm::PushSupplier_var const supplier_ref =
-        this->supplier_._this ();
+      RtecEventComm::PushSupplier_var const supplier_ref = this->supplier_._this ();
 
       // Obtain the consumer....
       this->default_consumer_proxy_ =

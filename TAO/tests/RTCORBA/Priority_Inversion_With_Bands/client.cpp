@@ -104,23 +104,18 @@ Task::svc ()
       object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var const rt_current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const rt_current = RTCORBA::Current::_narrow (object.in ());
 
-      RTCORBA::Priority const default_thread_priority =
-        get_implicit_thread_CORBA_priority (this->orb_.in ());
+      RTCORBA::Priority const default_thread_priority = get_implicit_thread_CORBA_priority (this->orb_.in ());
 
-      RTCORBA::Priority const low_priority =
-        default_thread_priority;
+      RTCORBA::Priority const low_priority = default_thread_priority;
 
-      RTCORBA::Priority const high_priority =
-        default_thread_priority + 1;
+      RTCORBA::Priority const high_priority = default_thread_priority + 1;
 
       if (this->options_.make_banded_invocations)
         {
@@ -212,10 +207,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  options);
 
       // Task activation flags.
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       result =

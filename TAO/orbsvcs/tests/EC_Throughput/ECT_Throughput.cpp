@@ -300,8 +300,7 @@ ECT_Throughput::connect_consumers
         *this,
         this->options_.n_suppliers);
 
-      int const start = this->options_.consumer_type_start
-        + i * this->options_.consumer_type_shift;
+      int const start = this->options_.consumer_type_start + i * this->options_.consumer_type_shift;
 
       this->consumers_[i]->connect (scheduler,
                                     name.c_str (),
@@ -323,8 +322,7 @@ ECT_Throughput::connect_suppliers
 
       this->suppliers_[i] = std::make_unique<Test_Supplier> ();
 
-      int const start = this->options_.supplier_type_start
-        + i * this->options_.supplier_type_shift;
+      int const start = this->options_.supplier_type_start + i * this->options_.supplier_type_shift;
       this->suppliers_[i]->connect (scheduler,
                                     name.c_str (),
                                     this->options_.burst_count,
@@ -379,8 +377,7 @@ ECT_Throughput::disconnect_consumers ()
 void
 ECT_Throughput::dump_results ()
 {
-  ACE_High_Res_Timer::global_scale_factor_type const gsf =
-    ACE_High_Res_Timer::global_scale_factor ();
+  ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   ACE_Throughput_Stats consumers;
   for (int j {}; j < this->options_.n_consumers; ++j)

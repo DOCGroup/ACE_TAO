@@ -70,8 +70,7 @@ int
 Message_Receiver::copy_payload (ACE_Message_Block &message_block,
                                 int const payload_length)
 {
-  ssize_t const result =
-    this->peer ().recv_n (message_block.wr_ptr (), payload_length);
+  ssize_t const result = this->peer ().recv_n (message_block.wr_ptr (), payload_length);
 
   if (result <= 0)
   {

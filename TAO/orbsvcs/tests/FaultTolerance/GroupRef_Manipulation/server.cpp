@@ -105,8 +105,7 @@ static void test_colocal (ForwardRequestTest::test_ptr server)
       ACE_DEBUG ((LM_INFO,
                   "CLIENT: Issuing colocal request %u.\n",
                   i));
-      CORBA::ULong const retval =
-        server->number ();
+      CORBA::ULong const retval = server->number ();
       if (retval != 1 && retval != 317)
         {
           // Not a valid return value, forwarding went wrong and
@@ -144,16 +143,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv, "Server ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
 
       if (parse_args (argc, argv, options) != 0 || options.ior_file.empty ())
       {
         return 1;
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -162,40 +159,30 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList const policies {};
 
       test_i servant1 (1, orb.in ());
       test_i servant2 (317, orb.in ());
 
-      PortableServer::POA_var const first_poa =
-        root_poa->create_POA ("first POA",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const first_poa = root_poa->create_POA ("first POA", poa_manager.in (), policies);
 
-      PortableServer::ObjectId_var const oid1 =
-        first_poa->activate_object (std::addressof (servant1));
+      PortableServer::ObjectId_var const oid1 = first_poa->activate_object (std::addressof (servant1));
 
-      PortableServer::ObjectId_var const oid2 =
-        first_poa->activate_object (std::addressof (servant2));
+      PortableServer::ObjectId_var const oid2 = first_poa->activate_object (std::addressof (servant2));
 
-      CORBA::Object_var const obj1 =
-        first_poa->servant_to_reference (&servant1);
+      CORBA::Object_var const obj1 = first_poa->servant_to_reference (&servant1);
 
-      CORBA::Object_var const obj2 =
-        first_poa->servant_to_reference (&servant2);
+      CORBA::Object_var const obj2 = first_poa->servant_to_reference (&servant2);
 
       add_ft_prop (orb.in (),
                    obj1.in (),
                    obj2.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (obj1.in ());
+      CORBA::String_var const ior = orb->object_to_string (obj1.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   "ForwardRequestTest::test servant 1: <%C>\n",

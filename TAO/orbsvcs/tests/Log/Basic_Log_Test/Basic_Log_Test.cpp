@@ -194,8 +194,7 @@ BasicLog_Test::test_LogAction ()
                   "The number of records written was %d\n",
                   ACE_U64_TO_U32 (nrecords)));
 
-      DsLogAdmin::AvailabilityStatus const logStatus =
-        basicLog_->get_availability_status ();
+      DsLogAdmin::AvailabilityStatus const logStatus = basicLog_->get_availability_status ();
 
       if (!logStatus.log_full)
         {
@@ -208,8 +207,7 @@ BasicLog_Test::test_LogAction ()
                  "Log's availability status correctly set to log_full\n"));
 
       basicLog_->set_log_full_action (DsLogAdmin::wrap);
-      DsLogAdmin::LogFullActionType const logFullAction =
-        basicLog_->get_log_full_action();
+      DsLogAdmin::LogFullActionType const logFullAction = basicLog_->get_log_full_action();
 
       if (logFullAction != DsLogAdmin::wrap)
         {
@@ -613,8 +611,7 @@ int BasicLog_Test::delete_records (CORBA::ULongLong /* numberOfRecords */)
               "The number of records was %d\n",
               ACE_U64_TO_U32 (nrecords)));
 
-  CORBA::Long const retVal =
-    basicLog_->delete_records ("EXTENDED_TCL", "id >= 0");
+  CORBA::Long const retVal = basicLog_->delete_records ("EXTENDED_TCL", "id >= 0");
 
   ACE_DEBUG ((LM_DEBUG,
               "Number of records in Log after delete = %d\n",

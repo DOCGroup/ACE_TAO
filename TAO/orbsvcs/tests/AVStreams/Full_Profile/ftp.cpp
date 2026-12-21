@@ -249,10 +249,8 @@ Client::run ()
       ACE_Time_Value elapsed {};
       timer.start ();
 
-      CORBA::Object_var obj_b =
-        this->orb_->string_to_object ("corbaname:rir:#Server_StreamEndPoint_b");
-      AVStreams::StreamEndPoint_B_var sep_b =
-        AVStreams::StreamEndPoint_B::_narrow (obj_b.in ());
+      CORBA::Object_var obj_b = this->orb_->string_to_object ("corbaname:rir:#Server_StreamEndPoint_b");
+      AVStreams::StreamEndPoint_B_var sep_b = AVStreams::StreamEndPoint_B::_narrow (obj_b.in ());
 
       CORBA::Boolean const result =
         this->streamctrl_.bind (this->sep_a_.in (),

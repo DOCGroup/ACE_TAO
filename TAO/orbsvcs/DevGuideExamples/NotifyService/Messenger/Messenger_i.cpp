@@ -11,8 +11,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
   CORBA::Object_var const naming_obj = orb_->resolve_initial_references ("NameService");
-  CosNaming::NamingContext_var const naming_context =
-    CosNaming::NamingContext::_narrow (naming_obj.in ());
+  CosNaming::NamingContext_var const naming_context = CosNaming::NamingContext::_narrow (naming_obj.in ());
 
   CosNaming::Name name (1);
   name.length (1);

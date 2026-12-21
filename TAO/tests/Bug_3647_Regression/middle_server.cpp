@@ -127,8 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -169,8 +168,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       policy_current->set_policy_overrides (plist, CORBA::ADD_OVERRIDE);
 
-      Bug_3647_Regression::Backend_var const backend =
-        Bug_3647_Regression::Backend::_narrow (tmp.in ());
+      Bug_3647_Regression::Backend_var const backend = Bug_3647_Regression::Backend::_narrow (tmp.in ());
 
       if (CORBA::is_nil (backend.in ()))
         {
@@ -181,8 +179,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       using namespace Bug_3647_Regression;
-      PortableServer::ServantBase_var const impl (
-        new Middle_Impl (backend.in (), orb.in (), verbose));
+      PortableServer::ServantBase_var const impl (new Middle_Impl (backend.in (), orb.in (), verbose));
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in ());
 

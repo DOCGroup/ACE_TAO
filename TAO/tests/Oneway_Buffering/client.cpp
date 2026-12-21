@@ -457,14 +457,12 @@ run_liveness_test (CORBA::ORB_ptr orb,
       ACE_Time_Value tv (0, 1000);
       orb->run (tv);
 
-      CORBA::ULong const receive_count =
-        request_count (oneway_buffering_admin);
+      CORBA::ULong const receive_count = request_count (oneway_buffering_admin);
 
       // Once the system has sent enough messages we don't
       // expect it to fall too far behind, i.e. at least 90% of the
       // messages should be delivered....
-      CORBA::ULong const expected =
-        CORBA::ULong (LIVENESS_TOLERANCE * send_count);
+      CORBA::ULong const expected = CORBA::ULong (LIVENESS_TOLERANCE * send_count);
 
       if (receive_count < expected)
         {
@@ -521,8 +519,7 @@ run_message_count (CORBA::ORB_ptr orb,
     {
       sync_server (flusher.in ());
 
-      CORBA::ULong const initial_receive_count =
-        request_count (oneway_buffering_admin, send_count);
+      CORBA::ULong const initial_receive_count = request_count (oneway_buffering_admin, send_count);
 
       if (initial_receive_count != send_count)
         {
@@ -540,8 +537,7 @@ run_message_count (CORBA::ORB_ptr orb,
           ACE_Time_Value tv (0, 1000);
           orb->run (tv);
 
-          CORBA::ULong const iteration_count =
-            send_count - initial_receive_count;
+          CORBA::ULong const iteration_count = send_count - initial_receive_count;
 
           bool const
             too_few= (iteration_count < static_cast<CORBA::ULong> (BUFFERED_MESSAGES_COUNT));
@@ -583,11 +579,7 @@ run_message_count (CORBA::ORB_ptr orb,
         }
     }
 
-  const int liveness_test_failed =
-    run_liveness_test (orb,
-                       oneway_buffering,
-                       flusher.in (),
-                       oneway_buffering_admin);
+  const int liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -628,8 +620,7 @@ run_timeout (CORBA::ORB_ptr orb,
     {
       sync_server (flusher.in ());
 
-      CORBA::ULong const initial_receive_count =
-        request_count (oneway_buffering_admin, send_count);
+      CORBA::ULong const initial_receive_count = request_count (oneway_buffering_admin, send_count);
 
       if (initial_receive_count != send_count)
         {
@@ -648,8 +639,7 @@ run_timeout (CORBA::ORB_ptr orb,
           ACE_Time_Value tv (0, 1000);
           orb->run (tv);
 
-          CORBA::ULong const receive_count =
-            request_count (oneway_buffering_admin);
+          CORBA::ULong const receive_count = request_count (oneway_buffering_admin);
 
           ACE_Time_Value elapsed = ACE_OS::gettimeofday () - start;
           if (receive_count != initial_receive_count)
@@ -682,10 +672,7 @@ run_timeout (CORBA::ORB_ptr orb,
         }
     }
 
-  const int liveness_test_failed =
-    run_liveness_test (orb, oneway_buffering,
-                       flusher.in (),
-                       oneway_buffering_admin);
+  const int liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -726,8 +713,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
     {
       sync_server (flusher.in ());
 
-      CORBA::ULong const initial_receive_count =
-        request_count (oneway_buffering_admin, send_count);
+      CORBA::ULong const initial_receive_count = request_count (oneway_buffering_admin, send_count);
 
       if (initial_receive_count != send_count)
         {
@@ -749,8 +735,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
 
       while (true)
         {
-          CORBA::ULong const receive_count =
-            request_count (oneway_buffering_admin);
+          CORBA::ULong const receive_count = request_count (oneway_buffering_admin);
 
           //FUZZ: disable check_for_lack_ACE_OS
           ACE_Time_Value sleep (0, 10000);
@@ -788,10 +773,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
         }
     }
 
-  const int liveness_test_failed =
-    run_liveness_test (orb, oneway_buffering,
-                       flusher.in (),
-                       oneway_buffering_admin);
+  const int liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {
@@ -835,8 +817,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
     {
       sync_server (flusher.in ());
 
-      CORBA::ULong const initial_bytes_received =
-        bytes_received_count (oneway_buffering_admin, bytes_sent);
+      CORBA::ULong const initial_bytes_received = bytes_received_count (oneway_buffering_admin, bytes_sent);
 
       if (initial_bytes_received != bytes_sent)
         {
@@ -854,11 +835,9 @@ run_buffer_size (CORBA::ORB_ptr orb,
           ACE_Time_Value tv (0, 1000);
           orb->run (tv);
 
-          CORBA::ULong const payload_delta =
-            bytes_sent - initial_bytes_received;
+          CORBA::ULong const payload_delta = bytes_sent - initial_bytes_received;
 
-          CORBA::ULong const bytes_received =
-            bytes_received_count (oneway_buffering_admin);
+          CORBA::ULong const bytes_received = bytes_received_count (oneway_buffering_admin);
 
           if (bytes_received != initial_bytes_received)
             {
@@ -894,10 +873,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
         }
     }
 
-  const int liveness_test_failed =
-    run_liveness_test (orb, oneway_buffering,
-                       flusher.in (),
-                       oneway_buffering_admin);
+  const int liveness_test_failed = run_liveness_test (orb, oneway_buffering, flusher.in (), oneway_buffering_admin);
 
   if (liveness_test_failed)
   {

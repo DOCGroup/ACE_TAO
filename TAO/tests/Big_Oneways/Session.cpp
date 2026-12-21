@@ -34,8 +34,7 @@ Session::svc ()
         }
 
       // Get the number of peers just once.
-      CORBA::ULong const session_count =
-        this->other_sessions_.length ();
+      CORBA::ULong const session_count = this->other_sessions_.length ();
 
       this->validate_connections ();
 
@@ -82,8 +81,7 @@ Session::svc ()
 void
 Session::validate_connections ()
 {
-  CORBA::ULong const session_count =
-    this->other_sessions_.length ();
+  CORBA::ULong const session_count = this->other_sessions_.length ();
   for (CORBA::ULong i = 0; i != 100; ++i)
     {
       for (CORBA::ULong j = 0; j != session_count; ++j)

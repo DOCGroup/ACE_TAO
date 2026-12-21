@@ -104,10 +104,7 @@ Reference_Counted_Event_Handler::handle_input (ACE_HANDLE)
 
   char buf[message_size + 1];
 
-  ssize_t const result =
-    ACE::recv_n (this->pipe_.read_handle (),
-                 buf,
-                 sizeof buf - 1);
+  ssize_t const result = ACE::recv_n (this->pipe_.read_handle (), buf, sizeof buf - 1);
 
   if (result != message_size)
     {
@@ -135,10 +132,7 @@ Reference_Counted_Event_Handler::handle_output (ACE_HANDLE)
 
   --this->events_;
 
-  ssize_t const result =
-    ACE::send_n (this->pipe_.write_handle (),
-                 message,
-                 message_size);
+  ssize_t const result = ACE::send_n (this->pipe_.write_handle (), message, message_size);
 
   if (result != message_size)
     {
@@ -191,8 +185,7 @@ Reference_Counted_Event_Handler::handle_close (ACE_HANDLE handle,
 ACE_Event_Handler::Reference_Count
 Reference_Counted_Event_Handler::add_reference ()
 {
-  ACE_Event_Handler::Reference_Count const reference_count =
-    this->ACE_Event_Handler::add_reference ();
+  ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::add_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Reference count after add_reference() is %Ld\n",
@@ -204,8 +197,7 @@ Reference_Counted_Event_Handler::add_reference ()
 ACE_Event_Handler::Reference_Count
 Reference_Counted_Event_Handler::remove_reference ()
 {
-  ACE_Event_Handler::Reference_Count const reference_count =
-    this->ACE_Event_Handler::remove_reference ();
+  ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::remove_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Reference count after remove_reference() is %Ld\n",
@@ -401,8 +393,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
       }
 
       {
-        ACE_Event_Handler_var const result_handler =
-          reactor->find_handler (handler->pipe_.read_handle ());
+        ACE_Event_Handler_var const result_handler = reactor->find_handler (handler->pipe_.read_handle ());
 
         if (result_handler.handler () != handler)
           {
@@ -454,11 +445,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
 
       ACE_Event_Handler_var const safe_handler (handler);
 
-      long const timer_id =
-        reactor->schedule_timer (handler,
-                                 one_second_timeout,
-                                 one_second,
-                                 one_second);
+      long const timer_id = reactor->schedule_timer (handler, one_second_timeout, one_second, one_second);
       if (timer_id == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -599,10 +586,7 @@ Simple_Event_Handler::handle_input (ACE_HANDLE)
 
   char buf[message_size + 1];
 
-  ssize_t const result =
-    ACE::recv_n (this->pipe_.read_handle (),
-                 buf,
-                 sizeof buf - 1);
+  ssize_t const result = ACE::recv_n (this->pipe_.read_handle (), buf, sizeof buf - 1);
   if (result != message_size)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("line %l recv_n got %b; should be %d\n"),
@@ -624,10 +608,7 @@ Simple_Event_Handler::handle_output (ACE_HANDLE)
 
   --this->events_;
 
-  ssize_t const result =
-    ACE::send_n (this->pipe_.write_handle (),
-                 message,
-                 message_size);
+  ssize_t const result = ACE::send_n (this->pipe_.write_handle (), message, message_size);
   if (result != message_size)
     {
       ACE_ERROR ((LM_ERROR,
@@ -742,8 +723,7 @@ simple_event_handler (ACE_Reactor *reactor)
       }
 
       {
-        ACE_Event_Handler_var const result_handler =
-          reactor->find_handler (handler.pipe_.read_handle ());
+        ACE_Event_Handler_var const result_handler = reactor->find_handler (handler.pipe_.read_handle ());
         if (result_handler.handler () != std::addressof (handler))
           {
             ACE_ERROR ((LM_ERROR,
@@ -804,11 +784,7 @@ simple_event_handler (ACE_Reactor *reactor)
         new Simple_Event_Handler (events,
                                   1);
 
-      long const timer_id =
-        reactor->schedule_timer (handler,
-                                 one_second_timeout,
-                                 one_second,
-                                 one_second);
+      long const timer_id = reactor->schedule_timer (handler, one_second_timeout, one_second, one_second);
       if (timer_id == -1)
         {
           ACE_ERROR ((LM_ERROR,
@@ -941,10 +917,7 @@ Closed_In_Upcall_Event_Handler::handle_input (ACE_HANDLE)
 
   char buf[message_size + 1];
 
-  ssize_t const recv_result =
-    ACE::recv_n (this->pipe_.read_handle (),
-                 buf,
-                 sizeof buf - 1);
+  ssize_t const recv_result = ACE::recv_n (this->pipe_.read_handle (), buf, sizeof buf - 1);
 
   if (recv_result != message_size)
     {
@@ -979,8 +952,7 @@ Closed_In_Upcall_Event_Handler::handle_close (ACE_HANDLE handle,
 ACE_Event_Handler::Reference_Count
 Closed_In_Upcall_Event_Handler::add_reference ()
 {
-  ACE_Event_Handler::Reference_Count const reference_count =
-    this->ACE_Event_Handler::add_reference ();
+  ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::add_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Reference count after add_reference() is %Ld\n"),
@@ -992,8 +964,7 @@ Closed_In_Upcall_Event_Handler::add_reference ()
 ACE_Event_Handler::Reference_Count
 Closed_In_Upcall_Event_Handler::remove_reference ()
 {
-  ACE_Event_Handler::Reference_Count const reference_count =
-    this->ACE_Event_Handler::remove_reference ();
+  ACE_Event_Handler::Reference_Count const reference_count = this->ACE_Event_Handler::remove_reference ();
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Reference count after remove_reference() is %Ld\n"),
@@ -1014,10 +985,7 @@ closed_in_upcall_event_handler (ACE_Reactor *reactor)
 
       ACE_Event_Handler_var const safe_handler (handler);
 
-      ssize_t const send_n_result =
-        ACE::send_n (handler->pipe_.write_handle (),
-                     message,
-                     message_size);
+      ssize_t const send_n_result = ACE::send_n (handler->pipe_.write_handle (), message, message_size);
 
       if (send_n_result != message_size)
         {
@@ -1042,8 +1010,7 @@ closed_in_upcall_event_handler (ACE_Reactor *reactor)
 
   while (events > 0)
     {
-      int const handle_events_result =
-        reactor->handle_events ();
+      int const handle_events_result = reactor->handle_events ();
       ACE_UNUSED_ARG (handle_events_result);
     }
 }
@@ -1179,8 +1146,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Reference_Counted_Event_Handler_Test"));
 
   // Validate options.
-  int const result =
-    parse_args (argc, argv);
+  int const result = parse_args (argc, argv);
   if (result != 0)
   {
     return result;

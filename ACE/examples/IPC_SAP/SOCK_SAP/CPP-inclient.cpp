@@ -219,8 +219,7 @@ Options::shared_client_test (u_short port,
                   remote_addr.get_port_number ()));
     }
 
-  ACE_INT32 const len =
-    ACE_HTONL (ACE_Utils::truncate_cast<ACE_INT32> (this->message_len ()));
+  ACE_INT32 const len = ACE_HTONL (ACE_Utils::truncate_cast<ACE_INT32> (this->message_len ()));
 
   // Allocate the transmit buffer.
   char *buf;
@@ -245,8 +244,7 @@ Options::oneway_client_test (void *)
   Options *options = OPTIONS::instance ();
   ACE_SOCK_Stream cli_stream;
 
-  ACE_DEBUG ((LM_DEBUG, "options = %@, len = %B\n",
-              options, options->message_len ()));
+  ACE_DEBUG ((LM_DEBUG, "options = %@, len = %B\n", options, options->message_len ()));
 
   // Add 1 to the port to trigger the oneway test!
   char *request = options->shared_client_test (options->port () + 1,
@@ -262,8 +260,7 @@ Options::oneway_client_test (void *)
 
   // Keep track of return value.
   intptr_t result = 0;
-  ACE_INT32 const len =
-    ACE_Utils::truncate_cast<ACE_INT32> (options->message_len ());
+  ACE_INT32 const len = ACE_Utils::truncate_cast<ACE_INT32> (options->message_len ());
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) starting oneway transmission\n"));
@@ -323,8 +320,7 @@ Options::twoway_client_test (void *)
   // Timer business.
   ACE_High_Res_Timer timer;
 
-  ACE_INT32 const len =
-    ACE_Utils::truncate_cast<ACE_INT32> (options->message_len ());
+  ACE_INT32 const len = ACE_Utils::truncate_cast<ACE_INT32> (options->message_len ());
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) starting twoway transmission\n"));
@@ -397,8 +393,7 @@ Options::twoway_client_test (void *)
 ACE_THR_FUNC
 Options::thr_func ()
 {
-  ACE_DEBUG ((LM_DEBUG, "(%P|%t) in thread func, mesg len = %B\n",
-              this->message_len ()));
+  ACE_DEBUG ((LM_DEBUG, "(%P|%t) in thread func, mesg len = %B\n", this->message_len ()));
   if (this->oneway_ == 0)
     {
       return ACE_THR_FUNC (&Options::twoway_client_test);

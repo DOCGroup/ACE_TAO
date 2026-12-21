@@ -58,11 +58,9 @@ void
 TAO_DynStruct_i::set_from_any (CORBA::Any const& any)
 {
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var const unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (any._tao_get_typecode ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (any._tao_get_typecode ());
 
-  CORBA::ULong const numfields =
-    unaliased_tc->member_count ();
+  CORBA::ULong const numfields = unaliased_tc->member_count ();
 
   // Resize the array.
   this->da_members_.size (numfields);
@@ -135,8 +133,7 @@ TAO_DynStruct_i::init (CORBA::TypeCode_ptr tc)
   this->type_ = CORBA::TypeCode::_duplicate (tc);
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var const unaliased_tc =
-  TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   this->component_count_ =
     unaliased_tc->member_count ();
@@ -188,8 +185,7 @@ TAO_DynStruct_i::current_member_name ()
     }
 
   // member_name() does not work with aliased type codes.
-  CORBA::TypeCode_var const unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
   char const* name =
     unaliased_tc->member_name (this->current_position_);
 
@@ -217,10 +213,8 @@ TAO_DynStruct_i::current_member_kind ()
     }
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var const unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
-  CORBA::TypeCode_var const tc =
-  unaliased_tc->member_type (this->current_position_);
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const tc = unaliased_tc->member_type (this->current_position_);
 
   CORBA::TCKind const retval = TAO_DynAnyFactory::unalias (tc.in ());
 
@@ -290,8 +284,7 @@ TAO_DynStruct_i::set_members (DynamicAny::NameValuePairSeq const& values)
     }
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var const unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   for (CORBA::ULong i {}; i < length; ++i)
     {
@@ -336,8 +329,7 @@ TAO_DynStruct_i::get_members_as_dyn_any ()
   DynamicAny::NameDynAnyPairSeq_var safe_retval = members;
 
   // member_name() does not work with aliased type codes.
-  CORBA::TypeCode_var const unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   // Assign name and value to each pearl on the string.
   for (CORBA::ULong i {}; i < this->component_count_; ++i)
@@ -373,8 +365,7 @@ TAO_DynStruct_i::set_members_as_dyn_any (
     }
 
   // member_type() does not work with aliased type codes.
-  CORBA::TypeCode_var const unaliased_tc =
-    TAO_DynAnyFactory::strip_alias (this->type_.in ());
+  CORBA::TypeCode_var const unaliased_tc = TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   for (CORBA::ULong i {}; i < length; ++i)
     {
@@ -405,8 +396,7 @@ TAO_DynStruct_i::from_any (CORBA::Any const& any)
     }
 
   CORBA::TypeCode_var const tc = any.type ();
-  CORBA::Boolean const equivalent =
-    this->type_->equivalent (tc.in ());
+  CORBA::Boolean const equivalent = this->type_->equivalent (tc.in ());
 
   if (equivalent)
     {
@@ -435,8 +425,7 @@ TAO_DynStruct_i::from_any (CORBA::Any const& any)
         }
 
       // If we have an exception type, unmarshal the repository ID.
-      CORBA::TCKind const kind =
-        TAO_DynAnyFactory::unalias (this->type_.in ());
+      CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (this->type_.in ());
 
       if (kind == CORBA::tk_except)
         {
@@ -444,8 +433,7 @@ TAO_DynStruct_i::from_any (CORBA::Any const& any)
           in >> str.out ();
         }
 
-      CORBA::TypeCode_var const unaliased =
-        TAO::unaliased_typecode (this->type_.in ());
+      CORBA::TypeCode_var const unaliased = TAO::unaliased_typecode (this->type_.in ());
 
       for (CORBA::ULong i {}; i < this->component_count_; ++i)
         {
@@ -502,8 +490,7 @@ TAO_DynStruct_i::to_any ()
 
   for (CORBA::ULong i {}; i < this->component_count_; ++i)
     {
-      CORBA::TypeCode_var const field_tc =
-        this->da_members_[i]->type ();
+      CORBA::TypeCode_var const field_tc = this->da_members_[i]->type ();
 
       // Recursive step.
       CORBA::Any_var field_any =

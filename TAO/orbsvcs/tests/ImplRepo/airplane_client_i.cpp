@@ -48,8 +48,7 @@ Airplane_Client_i::get_planes (size_t count)
     {
       try
         {
-          CORBA::String_var const response =
-            this->server_->get_plane ();
+          CORBA::String_var const response = this->server_->get_plane ();
 
           ACE_DEBUG ((LM_DEBUG, "Plane %B is %C\n", i, response.in ()));
         }

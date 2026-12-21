@@ -17,8 +17,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv, "Server ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Server ORB");
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_object.in ());
@@ -26,8 +25,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
-      PortableServer::Servant_var<Messenger_i> const messenger_servant =
-        new Messenger_i;
+      PortableServer::Servant_var<Messenger_i> const messenger_servant = new Messenger_i;
 
       CORBA::Object_var const naming_object = orb->resolve_initial_references ("NameService");
       CosNaming::NamingContext_var const root =
@@ -42,8 +40,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       name.length (1);
       name[0].id = CORBA::string_dup ("Messenger");
 
-      PortableServer::ObjectId_var const oid =
-        poa->activate_object (messenger_servant.in ());
+      PortableServer::ObjectId_var const oid = poa->activate_object (messenger_servant.in ());
       CORBA::Object_var const messenger_object = poa->id_to_reference (oid.in ());
 
       root->rebind (name, messenger_object.in ());

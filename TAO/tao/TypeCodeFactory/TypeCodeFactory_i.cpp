@@ -880,8 +880,7 @@ TAO_TypeCodeFactory_i::compute_default_label (
 
               if (impl->encoded ())
                 {
-                  TAO::Unknown_IDL_Type * const unk =
-                    dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
+                  TAO::Unknown_IDL_Type * const unk = dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
                   if (!unk)
                   {
@@ -1614,8 +1613,7 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
     return false;
   }
 
-  CORBA::TypeCode_var const unaliased_member =
-    TAO::unaliased_typecode (member);
+  CORBA::TypeCode_var const unaliased_member = TAO::unaliased_typecode (member);
 
   CORBA::TCKind const unaliased_member_kind =
     unaliased_member->kind ();
@@ -1635,8 +1633,7 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
 
         for (CORBA::ULong i {}; i < nfields; ++i)
           {
-            CORBA::TypeCode_var const member_tc =
-              unaliased_member->member_type (i);
+            CORBA::TypeCode_var const member_tc = unaliased_member->member_type (i);
 
             CORBA::TCKind const member_tc_kind =
               member_tc->kind ();
@@ -1730,8 +1727,7 @@ TAO_TypeCodeFactory_i::check_recursion (CORBA::TCKind kind,
     case CORBA::tk_sequence:
     case CORBA::tk_array:
       {
-        CORBA::TypeCode_var const content_tc =
-          unaliased_member->content_type ();
+        CORBA::TypeCode_var const content_tc = unaliased_member->content_type ();
 
         CORBA::TCKind const content_tc_kind =
           content_tc->kind ();

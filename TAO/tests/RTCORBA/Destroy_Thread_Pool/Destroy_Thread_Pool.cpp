@@ -47,8 +47,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Test_Options &options)
 }
 
 RTCORBA::ThreadpoolId
-create_threadpool (RTCORBA::RTORB_ptr rt_orb,
-                   Threadpool_Options const &options)
+create_threadpool (RTCORBA::RTORB_ptr rt_orb, Threadpool_Options const &options)
 {
   return rt_orb->create_threadpool (options.stacksize,
                                     options.static_threads,
@@ -60,8 +59,7 @@ create_threadpool (RTCORBA::RTORB_ptr rt_orb,
 }
 
 RTCORBA::ThreadpoolId
-create_threadpool_with_lanes (RTCORBA::RTORB_ptr rt_orb,
-                              Threadpool_Options const &options)
+create_threadpool_with_lanes (RTCORBA::RTORB_ptr rt_orb, Threadpool_Options const &options)
 {
   RTCORBA::ThreadpoolLanes lanes (2);
   lanes.length (2);
@@ -87,15 +85,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       Test_Options options;
       const int result = parse_args (argc, argv, options);

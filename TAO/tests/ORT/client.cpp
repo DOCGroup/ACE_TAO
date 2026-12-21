@@ -54,8 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CORBA::Boolean const result =
-        server->request_server ();
+      CORBA::Boolean const result = server->request_server ();
 
       if (!result)
       {

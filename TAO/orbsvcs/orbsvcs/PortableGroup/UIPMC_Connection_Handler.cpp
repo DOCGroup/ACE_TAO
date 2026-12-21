@@ -119,8 +119,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
   protocol_properties.enable_multicast_loop_ =
     this->orb_core ()->orb_params ()->ip_multicastloop ();
 
-  TAO_Protocols_Hooks * const tph =
-    this->orb_core ()->get_protocols_hooks ();
+  TAO_Protocols_Hooks * const tph = this->orb_core ()->get_protocols_hooks ();
 
   if (tph != nullptr)
     {

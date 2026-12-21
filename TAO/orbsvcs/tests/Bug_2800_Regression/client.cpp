@@ -46,8 +46,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object ("corbaloc:iiop:1.2@localhost:9931/NameService");
 
-      CosNaming::NamingContext_var const root =
-        CosNaming::NamingContext::_narrow (tmp.in ());
+      CosNaming::NamingContext_var const root = CosNaming::NamingContext::_narrow (tmp.in ());
 
       if (CORBA::is_nil (root.in ()))
         {

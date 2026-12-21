@@ -128,15 +128,12 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEv
 
   CORBA::ORB_ptr const orb = poa->orb_core ().orb ();
 
-  CORBA::Object_var const object =
-    orb->resolve_initial_references ("RTCurrent");
+  CORBA::Object_var const object = orb->resolve_initial_references ("RTCurrent");
 
-  RTCORBA::Current_var const current =
-    RTCORBA::Current::_narrow (object.in ());
+  RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
   // Get the ORB_Core's TSS resources.
-  TAO_ORB_Core_TSS_Resources* const tss =
-    orb->orb_core ()->get_tss_resources ();
+  TAO_ORB_Core_TSS_Resources* const tss = orb->orb_core ()->get_tss_resources ();
 
   // Get the lane attribute in TSS.
   TAO_Thread_Lane* const lane = static_cast<TAO_Thread_Lane*> (tss->lane_);

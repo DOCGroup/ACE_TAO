@@ -569,8 +569,7 @@ ACE_Service_Gestalt::initialize (ACE_Service_Type_Factory const *stf,
   // services must be registered *after* the dynamic service that
   // loads them, so that their finalization is complete *before*
   // finalizing the dynamic service.
-  ACE_Service_Type_Dynamic_Guard const dummy (*this->repo_,
-                                              stf->name ());
+  ACE_Service_Type_Dynamic_Guard const dummy (*this->repo_, stf->name ());
 
   // make_service_type() is doing the dynamic loading and also runs
   // any static initializers
@@ -902,8 +901,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
 
   // Register a dummy service as a forward decl, using the file name as name.
   // The entry will be automaticaly removed once the thread exits this block.
-  ACE_Service_Type_Dynamic_Guard const recursion_guard (*this->repo_,
-                                                        file);
+  ACE_Service_Type_Dynamic_Guard const recursion_guard (*this->repo_, file);
 
   /*
    * @TODO: Test with ACE_USES_CLASSIC_SVC_CONF turned off!
@@ -1045,11 +1043,9 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   this->no_static_svcs_ = ignore_static_svcs;
 
   // Record the current log setting upon entering this thread.
-  u_long const old_process_mask = log_msg->priority_mask
-    (ACE_Log_Msg::PROCESS);
+  u_long const old_process_mask = log_msg->priority_mask (ACE_Log_Msg::PROCESS);
 
-  u_long const old_thread_mask = log_msg->priority_mask
-    (ACE_Log_Msg::THREAD);
+  u_long const old_thread_mask = log_msg->priority_mask (ACE_Log_Msg::THREAD);
 
 #ifndef ACE_NLOGGING
   if (ACE::debug ())
@@ -1121,8 +1117,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
   if (!ignore_default_svc_conf_file)
     {
       bool add_default = true;
-      bool const has_files = this->svc_conf_file_queue_ &&
-        !this->svc_conf_file_queue_->is_empty ();
+      bool const has_files = this->svc_conf_file_queue_ && !this->svc_conf_file_queue_->is_empty ();
       bool const has_cmdline = this->svc_queue_ && !this->svc_queue_->is_empty ();
       if (has_files || has_cmdline)
         {

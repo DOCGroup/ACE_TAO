@@ -57,16 +57,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ORB_Initializer,
                       -1);  // No exceptions yet!
 
-      PortableInterceptor::ORBInitializer_var const orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
       CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv, "Server ORB");
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -75,11 +73,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       RolyPoly_i *roly_poly_impl {};
 
@@ -89,11 +85,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       PortableServer::ServantBase_var const owner_transfer (roly_poly_impl);
 
-      RolyPoly_var const t =
-        roly_poly_impl->_this ();
+      RolyPoly_var const t = roly_poly_impl->_this ();
 
-      CORBA::String_var const ior =
-        orb->object_to_string (t.in ());
+      CORBA::String_var const ior = orb->object_to_string (t.in ());
 
       poa_manager->activate ();
 

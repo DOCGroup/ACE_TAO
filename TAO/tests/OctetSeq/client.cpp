@@ -142,12 +142,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 }
             }
 
-          CORBA::ULong const crc_remote =
-            server->get_crc (idx);
+          CORBA::ULong const crc_remote = server->get_crc (idx);
 
-          CORBA::ULong const crc_local =
-            ACE::crc32 (elements[idx].get_buffer (),
-                        elements[idx].length ());
+          CORBA::ULong const crc_local = ACE::crc32 (elements[idx].get_buffer (), elements[idx].length ());
 
           if (crc_local != crc_remote)
             {

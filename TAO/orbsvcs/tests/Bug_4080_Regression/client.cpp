@@ -61,8 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const obj = orb->string_to_object (options.ior.c_str ());
 
-      Test::UIPMC_Object_var const test =
-        TAO::Narrow_Utils<Test::UIPMC_Object>::unchecked_narrow (obj.in ());
+      Test::UIPMC_Object_var const test = TAO::Narrow_Utils<Test::UIPMC_Object>::unchecked_narrow (obj.in ());
 
       if (CORBA::is_nil (test.in ()))
         {
@@ -75,9 +74,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           try
             {
-              ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Sending request %u\n"),
-                          static_cast<unsigned int> (j + 1u)));
+              ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Sending request %u\n"), static_cast<unsigned int> (j + 1u)));
               test->process ();
             }
           catch (CORBA::Exception const &ex)

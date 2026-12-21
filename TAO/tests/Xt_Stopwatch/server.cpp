@@ -90,8 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Stopwatch_var const server =
-        Stopwatch::_narrow (object.in ());
+      Stopwatch_var const server = Stopwatch::_narrow (object.in ());
 
       CORBA::String_var const ior =
         orb->object_to_string (server.in ());

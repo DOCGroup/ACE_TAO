@@ -34,11 +34,9 @@ Country_i::disconnect_push_consumer ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Country_i::disconnect_push_consumer called...\n")));
 
   // Deactivate the impl
-  PortableServer::POA_var const t_poa =
-    this->_default_POA ();
+  PortableServer::POA_var const t_poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var const t_id =
-    t_poa->servant_to_id (this);
+  PortableServer::ObjectId_var const t_id = t_poa->servant_to_id (this);
 
   t_poa->deactivate_object (t_id.in ());
 

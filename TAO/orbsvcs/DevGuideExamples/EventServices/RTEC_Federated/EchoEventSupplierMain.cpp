@@ -101,13 +101,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create a local event channel and register it with the RootPOA.
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
-    PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl =
-      new TAO_EC_Event_Channel (attributes);
+    PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl = new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
     PortableServer::ObjectId_var const ec_oid = poa->activate_object (ec_impl.in ());
     CORBA::Object_var const ec_obj = poa->id_to_reference (ec_oid.in ());
-    RtecEventChannelAdmin::EventChannel_var const ec =
-      RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+    RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Find the Naming Service.
     object = orb->resolve_initial_references ("NameService");
@@ -119,18 +117,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     RtecEventChannelAdmin::SupplierAdmin_var const admin = ec->for_suppliers ();
 
     // Get a ProxyPushConsumer from the SupplierAdmin.
-    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer =
-      admin->obtain_push_consumer ();
+    RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();
 
     // Instantiate an EchoEventSupplier_i servant.
-    PortableServer::Servant_var<EchoEventSupplier_i> const servant =
-      new EchoEventSupplier_i (orb.in ());
+    PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
     PortableServer::ObjectId_var const supplier_oid = poa->activate_object (servant.in ());
     CORBA::Object_var const supplier_obj = poa->id_to_reference (supplier_oid.in ());
-    RtecEventComm::PushSupplier_var const supplier =
-      RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
+    RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Publish the events the supplier provides.
     ACE_SupplierQOS_Factory qos;
@@ -156,8 +151,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize data fields in event.
     event[0].data.any_value <<= event_data;
 
-    PortableServer::Servant_var<TAO_EC_Gateway_IIOP> const gateway =
-      new TAO_EC_Gateway_IIOP;
+    PortableServer::Servant_var<TAO_EC_Gateway_IIOP> const gateway = new TAO_EC_Gateway_IIOP;
     bool gateway_initialized {};
 
     std::cout << "Supplier starting sending of events.\n";

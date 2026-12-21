@@ -121,11 +121,9 @@ Policy_Verifier::verify_reference (Counter_ptr object,
           RTCORBA::PriorityModelPolicy_var const priority_policy =
             RTCORBA::PriorityModelPolicy::_narrow (policy_var.in ());
 
-          RTCORBA::PriorityModel const priority_model =
-            priority_policy->priority_model ();
+          RTCORBA::PriorityModel const priority_model = priority_policy->priority_model ();
 
-          RTCORBA::Priority const priority =
-            priority_policy->server_priority ();
+          RTCORBA::Priority const priority = priority_policy->server_priority ();
 
           if (priority_model == RTCORBA::SERVER_DECLARED)
             {
@@ -160,8 +158,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
             {
               // Here we have a priority banded connection policy.
 
-              RTCORBA::PriorityBands_var const pb =
-                priority_banded_policy->priority_bands ();
+              RTCORBA::PriorityBands_var const pb = priority_banded_policy->priority_bands ();
               CORBA::ULong const band_num = pb->length ();
               if (band_num != this->priority_bands_)
                 {
@@ -194,8 +191,7 @@ Policy_Verifier::verify_reference (Counter_ptr object,
           RTCORBA::ClientProtocolPolicy_var const client_protocol_policy =
             RTCORBA::ClientProtocolPolicy::_narrow (policy_var.in ());
 
-          RTCORBA::ProtocolList_var const protocol_list =
-            client_protocol_policy->protocols ();
+          RTCORBA::ProtocolList_var const protocol_list = client_protocol_policy->protocols ();
 
           for (CORBA::ULong i {}; i < protocol_list->length (); ++i)
             ACE_DEBUG ((LM_DEBUG,

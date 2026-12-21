@@ -95,11 +95,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
         }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableGroup::GOA_var const root_goa =
-        PortableGroup::GOA::_narrow (poa_object.in ());
+      PortableGroup::GOA_var const root_goa = PortableGroup::GOA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_goa.in ()))
         {
@@ -112,8 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const obj = orb->string_to_object (options.uipmc_url.c_str ());
 
-      PortableServer::ObjectId_var const id =
-        root_goa->create_id_for_reference (obj.in ());
+      PortableServer::ObjectId_var const id = root_goa->create_id_for_reference (obj.in ());
 
       UIPMC_Object_Impl *uipmc_impl {};
       ACE_NEW_RETURN (uipmc_impl,
@@ -123,8 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::ServantBase_var owner_transfer (uipmc_impl);
       root_goa->activate_object_with_id (id.in (), uipmc_impl);
 
-      Test::UIPMC_Object_var const uipmc_obj =
-        Test::UIPMC_Object::_unchecked_narrow (obj.in ());
+      Test::UIPMC_Object_var const uipmc_obj = Test::UIPMC_Object::_unchecked_narrow (obj.in ());
 
       if (CORBA::is_nil (uipmc_obj.in ()))
         {
@@ -159,8 +155,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("Starting %u thread, thread pool\n"),
                     static_cast<unsigned int> (options.threads)));
         OrbThread orb_thr (orb.in ());
-        orb_thr.activate (THR_NEW_LWP | THR_JOINABLE,
-                          static_cast<int> (options.threads));
+        orb_thr.activate (THR_NEW_LWP | THR_JOINABLE, static_cast<int> (options.threads));
         orb_thr.wait ();
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Stopping thread pool\n")));
       }

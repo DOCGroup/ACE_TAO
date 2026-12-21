@@ -97,8 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
           test_server->_set_policy_overrides (policies, CORBA::ADD_OVERRIDE);
       }
 
-      Test::Server_var const test_server_no_sync =
-        Test::Server::_narrow (object_with_policy.in ());
+      Test::Server_var const test_server_no_sync = Test::Server::_narrow (object_with_policy.in ());
 
       if (CORBA::is_nil (test_server_no_sync.in ()))
         {
@@ -108,8 +107,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                             1);
         }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -118,11 +116,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -138,8 +134,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       // The RootPOA borrows this servant until it is destroyed.
       Client client_impl;
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (std::addressof (client_impl));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (client_impl));
 
       CORBA::Object_var const client_object = root_poa->id_to_reference (id.in ());
 

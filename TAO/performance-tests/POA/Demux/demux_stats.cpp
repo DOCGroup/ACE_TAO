@@ -82,8 +82,7 @@ Demux_Stats::calculate_avg_latency ()
   items = 0;
   counter = 0;
 
-  while (fscanf (this->result_fp_.get (), "%49s %49s %49s %ld %ld",
-                 str1, str2, str3, &ignored, &time) == 5)
+  while (fscanf (this->result_fp_.get (), "%49s %49s %49s %ld %ld", str1, str2, str3, &ignored, &time) == 5)
     {
       ACE_UNUSED_ARG (ignored);
       if (std::strcmp (str1, "POA::locate_poa_i") == 0 && std::strcmp (str3, "end") == 0)

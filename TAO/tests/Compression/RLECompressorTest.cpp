@@ -578,24 +578,19 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             ACE_ERROR_RETURN((LM_ERROR, ACE_TEXT("ERROR: Unable to locate TAO::RLECompressor - exiting.\n")),-1);
         } else if (test256_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test256) - exiting.\n")),
-                              -1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test256) - exiting.\n")), -1);
         } else if (testArray_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (testArray) - exiting.\n")),
-                              -1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (testArray) - exiting.\n")), -1);
         } else if (test128_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test128) - exiting.\n")),
-                              -1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test128) - exiting.\n")), -1);
         } else if (test129A_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test129A) - exiting.\n")),
-                              -1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test129A) - exiting.\n")), -1);
         } else if (test129B_compressor (rleCompressor) == -1) {
             ACE_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test129B) - exiting.\n")),
-                              -1);
+                               ACE_TEXT ("ERROR: TAO::RLECompressor reported an error (test129B) - exiting.\n")), -1);
         }
 
         ACE_DEBUG((LM_INFO, ACE_TEXT("\n********* END TEST RLE ************\n")));

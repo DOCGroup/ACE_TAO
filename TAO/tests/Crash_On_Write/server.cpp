@@ -41,14 +41,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -57,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       Options options {};
       if (parse_args (argc, argv, options) != 0)
@@ -73,16 +69,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The servant var takes ownership of the servant's initial reference.
       PortableServer::ServantBase_var owner_transfer (oneway_receiver_impl);
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (oneway_receiver_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (oneway_receiver_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Oneway_Receiver_var const oneway_receiver =
-        Test::Oneway_Receiver::_narrow (object.in ());
+      Test::Oneway_Receiver_var const oneway_receiver = Test::Oneway_Receiver::_narrow (object.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (oneway_receiver.in ());
+      CORBA::String_var const ior = orb->object_to_string (oneway_receiver.in ());
 
       // If the ior_output_file exists, output the ior to it
       {

@@ -95,8 +95,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (!dtor_called)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                             "The Smart proxy is not deleted\n"),
-                            1);
+                             "The Smart proxy is not deleted\n"), 1);
         }
 
       orb->destroy ();

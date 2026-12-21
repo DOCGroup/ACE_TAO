@@ -487,8 +487,7 @@ run_tests ()
                   import_file_name.c_str ()));
     }
     else {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s imported\n"),
-                  import_file_name.c_str ()));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%s imported\n"), import_file_name.c_str ()));
 
       // Imported clean; verify content.  See ini file for expected content.
       // Verify the expected sections are there, but no others. Verify the

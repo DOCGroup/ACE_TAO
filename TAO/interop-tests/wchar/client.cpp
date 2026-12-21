@@ -103,14 +103,12 @@ run_one_test (interop::WChar_Passer_ptr server,
       }
     case WSTRING_FROM_SERVER:
       {
-        CORBA::WString_var const ws =
-          server->wstring_from_server (data_set);
+        CORBA::WString_var const ws = server->wstring_from_server (data_set);
         return ref.match_wstring (data_set, ws.in ());
       }
     case WARRAY_FROM_SERVER:
       {
-        interop::warray_var const wa =
-          server->warray_from_server (data_set);
+        interop::warray_var const wa = server->warray_from_server (data_set);
         return ref.match_warray (data_set, wa.in ());
       }
     case ANY_WCHAR_FROM_SERVER:
@@ -238,10 +236,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
               }
             else
               {
-                ACE_ERROR_RETURN ((LM_ERROR,
-                                   "test %d is out of range\n",
-                                   tnum),
-                                  -1);
+                ACE_ERROR_RETURN ((LM_ERROR, "test %d is out of range\n", tnum), -1);
               }
             break;
           }
@@ -302,8 +297,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR_RETURN ((LM_ERROR, "arg is not a valid IOR string"), -1);
         }
 
-      interop::WChar_Passer_var const server =
-        interop::WChar_Passer::_narrow (obj.in ());
+      interop::WChar_Passer_var const server = interop::WChar_Passer::_narrow (obj.in ());
       if (CORBA::is_nil (server.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,

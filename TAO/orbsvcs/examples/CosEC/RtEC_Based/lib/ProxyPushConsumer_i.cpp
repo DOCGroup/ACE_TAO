@@ -86,8 +86,7 @@ TAO_CosEC_ProxyPushConsumer_i::push (CORBA::Any const &data)
   events.length (1);
 
   RtecEventComm::Event &e = events[0];
-  RtecEventComm::Event const eqos =
-    qos_.publications[0].event;
+  RtecEventComm::Event const eqos = qos_.publications[0].event;
 
   // @@ what if i initialize the entire <EventSet> with corresponding
   // publications entries.
@@ -119,11 +118,9 @@ TAO_CosEC_ProxyPushConsumer_i::disconnect_push_consumer ()
   this->proxypushconsumer_->disconnect_push_consumer ();
 
   // Deactivate the ProxyPushConsumer
-  PortableServer::POA_var const poa =
-    this->_default_POA ();
+  PortableServer::POA_var const poa = this->_default_POA ();
 
-  PortableServer::ObjectId_var const id =
-    poa->servant_to_id (this);
+  PortableServer::ObjectId_var const id = poa->servant_to_id (this);
 
   poa->deactivate_object (id.in ());
 }

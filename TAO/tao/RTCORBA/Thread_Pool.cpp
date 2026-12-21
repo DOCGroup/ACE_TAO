@@ -212,10 +212,7 @@ TAO_Thread_Lane::new_dynamic_thread ()
                     this->dynamic_threads_number_));
         }
 
-      int const result =
-        this->create_threads_i (this->dynamic_threads_,
-                                1,
-                                THR_BOUND | THR_DETACHED);
+      int const result = this->create_threads_i (this->dynamic_threads_, 1, THR_BOUND | THR_DETACHED);
 
       if (result != 0)
         {
@@ -266,11 +263,9 @@ TAO_Thread_Lane::validate_and_map_priority ()
   CORBA::ORB_ptr const orb = this->pool_.manager ().orb_core ().orb ();
 
   // Get the priority mapping manager.
-  CORBA::Object_var const obj =
-    orb->resolve_initial_references (TAO_OBJID_PRIORITYMAPPINGMANAGER);
+  CORBA::Object_var const obj = orb->resolve_initial_references (TAO_OBJID_PRIORITYMAPPINGMANAGER);
 
-  TAO_Priority_Mapping_Manager_var const mapping_manager =
-    TAO_Priority_Mapping_Manager::_narrow (obj.in ());
+  TAO_Priority_Mapping_Manager_var const mapping_manager = TAO_Priority_Mapping_Manager::_narrow (obj.in ());
 
   RTCORBA::PriorityMapping * const pm = mapping_manager.in ()->mapping ();
 
@@ -467,9 +462,7 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
   TAO_ORB_Core &orb_core =
     this->pool ().manager ().orb_core ();
 
-  long const flags =
-    thread_flags |
-    orb_core.orb_params ()->thread_creation_flags ();
+  long const flags = thread_flags | orb_core.orb_params ()->thread_creation_flags ();
 
   // Activate the threads.
   int const result =

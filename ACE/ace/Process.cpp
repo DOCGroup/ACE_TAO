@@ -693,10 +693,7 @@ ACE_Process::wait (ACE_Time_Value const &tv,
 #else /* !ACE_WIN32 && !ACE_LACKS_UNIX_SIGNALS */
   if (tv == ACE_Time_Value::zero)
     {
-      pid_t const retv =
-        ACE_OS::waitpid (this->child_id_,
-                         &this->exit_code_,
-                         WNOHANG);
+      pid_t const retv = ACE_OS::waitpid (this->child_id_, &this->exit_code_, WNOHANG);
       if (status != nullptr)
       {
         *status = this->exit_code_;

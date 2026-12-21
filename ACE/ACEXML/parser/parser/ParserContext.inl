@@ -10,8 +10,7 @@ ACEXML_Parser_Context::ACEXML_Parser_Context (ACEXML_InputSource* instream,
 ACEXML_INLINE bool
 ACEXML_Parser_Context::operator!= (ACEXML_Parser_Context const& src) const
 {
-  return (this->instream_.get () != src.instream_.get ()
-          && this->locator_.get () != src.locator_.get ());
+  return (this->instream_.get () != src.instream_.get () && this->locator_.get () != src.locator_.get ());
 }
 
 ACEXML_INLINE ACEXML_InputSource*

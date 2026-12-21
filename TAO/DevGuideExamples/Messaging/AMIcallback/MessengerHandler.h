@@ -16,8 +16,7 @@ public:
 
   void send_message (CORBA::Boolean ami_return_val, char const *message, CORBA::Long time) override;
 
-  void send_message_excep (
-    Messaging::ExceptionHolder *excep_holder) override;
+  void send_message_excep (Messaging::ExceptionHolder *excep_holder) override;
 
   bool message_was_sent () const
   {

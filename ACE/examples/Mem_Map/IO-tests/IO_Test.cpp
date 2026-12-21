@@ -183,10 +183,7 @@ Mmap1_Test::run_test (size_t iterations,
                          src,
                          map_input.size ()) == -1)
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT ("%C"),
-                             this->name ()),
-                            -1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%C"), this->name ()), -1);
         }
       ACE_OS::lseek (ACE_OS::fileno (output_fp),
                      0,

@@ -67,8 +67,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const root_poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const root_poa_object = this->orb_->resolve_initial_references ("RootPOA");
       if (CORBA::is_nil (root_poa_object.in ()))
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -76,11 +75,9 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (root_poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (root_poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -139,8 +136,7 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
       else if (this->scheduler_type_ == Scheduler_Type::global)
         {
           // Get reference to a scheduler from naming service
-          CORBA::Object_var const tmp =
-            naming_context->resolve (schedule_name);
+          CORBA::Object_var const tmp = naming_context->resolve (schedule_name);
 
           scheduler = RtecScheduler::Scheduler::_narrow (tmp.in ());
 
@@ -234,15 +230,13 @@ Event_Service::run (int argc, ACE_TCHAR *argv[])
 
           child_poa->activate_object_with_id (ec_object_id.in (), this);
 
-          CORBA::Object_var const ec_obj =
-            child_poa->id_to_reference (ec_object_id.in ());
+          CORBA::Object_var const ec_obj = child_poa->id_to_reference (ec_object_id.in ());
 
           ec =
             RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
         }
 
-      CORBA::String_var const str =
-        this->orb_->object_to_string (ec.in ());
+      CORBA::String_var const str = this->orb_->object_to_string (ec.in ());
 
       if (!this->ior_file_name_.empty ())
         {

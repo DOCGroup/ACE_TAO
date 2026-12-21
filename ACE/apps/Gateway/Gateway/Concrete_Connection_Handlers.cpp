@@ -354,8 +354,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
   ssize_t header_received = 0;
 
   size_t const HEADER_SIZE = sizeof (Event_Header);
-  ssize_t const header_bytes_left_to_read =
-    HEADER_SIZE - this->msg_frag_->length ();
+  ssize_t const header_bytes_left_to_read = HEADER_SIZE - this->msg_frag_->length ();
 
   if (header_bytes_left_to_read > 0)
     {
@@ -413,8 +412,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
   // subtracting how much we've already read from the
   // event->header_.len_ we complete the data_bytes_left_to_read...
 
-  ssize_t const data_bytes_left_to_read =
-    ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
+  ssize_t const data_bytes_left_to_read = ssize_t (event->header_.len_ - (msg_frag_->wr_ptr () - event->data_));
 
   ssize_t const data_received =
     !data_bytes_left_to_read

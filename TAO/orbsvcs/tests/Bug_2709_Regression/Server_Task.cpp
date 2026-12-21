@@ -26,9 +26,7 @@ Server_Task::svc ()
 
       if (CORBA::is_nil (poa_object.in ()))
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")),
-                            1);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT (" (%P|%t) Unable to initialize the POA.\n")), 1);
         }
 
       PortableServer::POA_var root_poa (

@@ -51,16 +51,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // this test.
       CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      ForwardRequestTest::test_var const server =
-        ForwardRequestTest::test::_narrow (object.in ());
+      ForwardRequestTest::test_var const server = ForwardRequestTest::test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
       {
         ACE_ERROR_RETURN ((LM_ERROR, "Object reference is nil\n"), 1);
       }
 
-      CORBA::String_var const marshaled_obj_snapshot1 =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const marshaled_obj_snapshot1 = orb->object_to_string (server.in ());
 
       CORBA::ULong number {};
       for (CORBA::ULong i {1}; i <= 25; ++i)
@@ -86,8 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // One of the request triggerd a LOCATION_FORWARD_PERM, in
       // consequence the marshaled representation of "server" should
       // look different now, compare to snapshot1.
-      CORBA::String_var const marshaled_obj_snapshot2 =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const marshaled_obj_snapshot2 = orb->object_to_string (server.in ());
 
       if (std::strcmp (marshaled_obj_snapshot1.in (), marshaled_obj_snapshot2.in ()) == 0)
         {

@@ -54,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Primary server
-      CORBA::Object_var const object_primary =
-        orb->string_to_object (options.primary_ior.c_str ());
+      CORBA::Object_var const object_primary = orb->string_to_object (options.primary_ior.c_str ());
 
       // Secondary server
       CORBA::Object_var const object_secondary =

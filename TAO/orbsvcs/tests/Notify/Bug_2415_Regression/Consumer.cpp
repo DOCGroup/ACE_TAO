@@ -143,8 +143,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           if (!CORBA::is_nil (admin.in ()))
             {
-              Notify_Push_Consumer* consumer =
-                create_consumers (admin.in (), client, filter.in ());
+              Notify_Push_Consumer* consumer = create_consumers (admin.in (), client, filter.in ());
 
               // Tell the supplier to go
               sig->go ();
@@ -169,9 +168,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 status = consumer->messages_received () == 1 ? 0 : 1;
               }
 
-              ACE_DEBUG ((LM_DEBUG,
-                          "Test status is %s.\n",
-                          status == 1 ? "fail" : "pass"));
+              ACE_DEBUG ((LM_DEBUG, "Test status is %s.\n", status == 1 ? "fail" : "pass"));
             }
         }
     }

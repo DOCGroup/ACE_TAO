@@ -71,8 +71,7 @@ TAO::TypeCode::Sequence<CORBA::TypeCode_ptr const *,
     return false;
   }
 
-  CORBA::TypeCode_var const rhs_content_type =
-    tc->content_type ();
+  CORBA::TypeCode_var const rhs_content_type = tc->content_type ();
 
   return
     Traits<CORBA::TypeCode_ptr const *>::get_typecode (this->content_type_)->equal (
@@ -93,8 +92,7 @@ TAO::TypeCode::Sequence<CORBA::TypeCode_ptr const *,
     return false;
   }
 
-  CORBA::TypeCode_var const rhs_content_type =
-    tc->content_type ();
+  CORBA::TypeCode_var const rhs_content_type = tc->content_type ();
 
   return
     Traits<CORBA::TypeCode_ptr const *>::get_typecode (this->content_type_)->equivalent (

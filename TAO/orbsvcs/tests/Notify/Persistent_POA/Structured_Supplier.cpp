@@ -129,8 +129,7 @@ static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr const ec)
 {
   CosNotifyChannelAdmin::AdminID adminid {};
-  CosNotifyChannelAdmin::SupplierAdmin_var const admin =
-    ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
+  CosNotifyChannelAdmin::SupplierAdmin_var const admin = ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);
 
   return CosNotifyChannelAdmin::SupplierAdmin::_duplicate (admin.in ());
 }

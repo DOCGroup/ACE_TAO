@@ -107,8 +107,7 @@ LB_server::start_orb_and_poa ()
       // Initialise the ORB.
       this->orb_ = CORBA::ORB_init (this->argc_, this->argv_);
 
-      CORBA::Object_var const poa_object =
-        this->orb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
       if (CORBA::is_nil (poa_object.in ()))
         {
@@ -119,8 +118,7 @@ LB_server::start_orb_and_poa ()
 
       this->root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        this->root_poa_->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = this->root_poa_->the_POAManager ();
 
       poa_manager->activate ();
 
@@ -133,8 +131,7 @@ LB_server::start_orb_and_poa ()
                             -1);
         }
 
-      CORBA::Object_var const obj =
-        this->orb_->resolve_initial_references ("NamingManager");
+      CORBA::Object_var const obj = this->orb_->resolve_initial_references ("NamingManager");
 
       this->naming_manager_ =
         FT_Naming::NamingManager::_narrow (obj.in ());
@@ -183,8 +180,7 @@ LB_server::create_object_group ()
         FT_Naming::ROUND_ROBIN,
         criteria);
 
-      CORBA::String_var const ior =
-        this->orb_->object_to_string (this->object_group_.in ());
+      CORBA::String_var const ior = this->orb_->object_to_string (this->object_group_.in ());
 
       if (this->write_ior_to_file (ior.in ()) != 0)
       {
@@ -206,8 +202,7 @@ LB_server::register_servant (Basic *servant, char const *loc)
 {
   try
     {
-      Test::Basic_var const basic =
-        servant->_this ();
+      Test::Basic_var const basic = servant->_this ();
 
       PortableGroup::Location location (1);
       location.length (1);

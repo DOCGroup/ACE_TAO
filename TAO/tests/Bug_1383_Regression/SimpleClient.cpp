@@ -55,8 +55,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // create an object reference that has a bogus value for the first
       // profile
       obj = client_orb->resolve_initial_references ("IORManipulation");
-      TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (obj.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (obj.in ());
 
       // Status: The following scenarios appear to work:
       // - first profile invalid host name, second profile valid.

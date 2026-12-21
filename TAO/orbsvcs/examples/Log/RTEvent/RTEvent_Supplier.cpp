@@ -26,15 +26,11 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
   try
     {
       // ORB initialization boiler plate...
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var const poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       CORBA::Object_var const naming_obj =
@@ -52,8 +48,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
       name.length (1);
       name[0].id = CORBA::string_dup (event_tls_log_factory_name);
 
-      CORBA::Object_var const obj =
-        this->naming_context_->resolve (name);
+      CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
       this->event_log_factory_ =
         RTEventLogAdmin::EventLogFactory::_narrow (obj.in ());
@@ -80,14 +75,12 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("Create returned logid = %u\n"), logid));
 
       // The canonical protocol to connect to the EC
-      RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin =
-        event_log->for_suppliers ();
+      RtecEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_log->for_suppliers ();
 
       this->consumer_ =
         supplier_admin->obtain_push_consumer ();
 
-      RtecEventComm::PushSupplier_var const supplier =
-        this->_this ();
+      RtecEventComm::PushSupplier_var const supplier = this->_this ();
 
       // Simple publication, but usually the helper classes in
       // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
@@ -122,18 +115,15 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("Calling EventLog::get_n_records...\n")));
       CORBA::ULongLong const record_count = event_log->get_n_records ();
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Number of records in Log = %Q\n"), record_count));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Number of records in Log = %Q\n"), record_count));
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Calling EventLog::get_current_size...\n")));
       CORBA::ULongLong const current_size = event_log->get_current_size ();
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Size of data in Log = %Q\n"), current_size));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Size of data in Log = %Q\n"), current_size));
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Querying the Log: %C\n"), query_1));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Querying the Log: %C\n"), query_1));
       DsLogAdmin::Iterator_var iter_out;
       DsLogAdmin::RecordList_var const rec_list =
         event_log->query (query_lang, query_1, iter_out);
@@ -160,8 +150,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
                   ACE_TEXT ("Getting the current_size again...\n")));
       CORBA::ULongLong const remaining_size = event_log->get_current_size ();
 
-      ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("Size of data in Log = %Q\n"), remaining_size));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Size of data in Log = %Q\n"), remaining_size));
 
       // Disconnect from the EC.
      this->consumer_->disconnect_push_consumer ();
@@ -170,8 +159,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
      event_log->destroy ();
 
       // Deactivate this object.
-      PortableServer::ObjectId_var const id =
-        poa->servant_to_id (this);
+      PortableServer::ObjectId_var const id = poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
 
       // Destroy the POA.

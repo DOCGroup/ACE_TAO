@@ -274,11 +274,9 @@ public:
 
   void post_init (ORBInitInfo_ptr info) override
   {
-    CORBA::Object_var const obj =
-      info->resolve_initial_references ("PICurrent");
+    CORBA::Object_var const obj = info->resolve_initial_references ("PICurrent");
 
-    PortableInterceptor::Current_var const pi_current =
-      PortableInterceptor::Current::_narrow (obj.in ());
+    PortableInterceptor::Current_var const pi_current = PortableInterceptor::Current::_narrow (obj.in ());
 
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));
@@ -316,8 +314,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Transfer the initial servant reference to the owning var.
   ServantBase_var const impl_var (impl);
 
-  PortableServer::ObjectId_var const id_act =
-    root_poa->activate_object (impl);
+  PortableServer::ObjectId_var const id_act = root_poa->activate_object (impl);
 
   CORBA::Object_var const object = root_poa->id_to_reference (id_act.in ());
 

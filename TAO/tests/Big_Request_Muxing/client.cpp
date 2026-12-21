@@ -46,8 +46,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
   {
-    CORBA::ORB_var const orb =
-      CORBA::ORB_init (argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     Options options;
     if (parse_args (argc, argv, options) != 0)
@@ -55,11 +54,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-    CORBA::Object_var const tmp =
-      orb->string_to_object (options.ior);
+    CORBA::Object_var const tmp = orb->string_to_object (options.ior);
 
-    Test::Payload_Receiver_var const payload_receiver =
-      Test::Payload_Receiver::_narrow (tmp.in ());
+    Test::Payload_Receiver_var const payload_receiver = Test::Payload_Receiver::_narrow (tmp.in ());
 
     if (CORBA::is_nil (payload_receiver.in ()))
     {

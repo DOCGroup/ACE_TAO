@@ -259,8 +259,7 @@ Client<InterfaceObj, Var>::init (char const * /*name*/,
 
       if (!this->ior_.empty ())
         {
-          CORBA::Object_var const server_object =
-            this->orb_->string_to_object (this->ior_.c_str ());
+          CORBA::Object_var const server_object = this->orb_->string_to_object (this->ior_.c_str ());
 
           if (CORBA::is_nil (server_object.in ()))
             ACE_ERROR_RETURN ((LM_ERROR,

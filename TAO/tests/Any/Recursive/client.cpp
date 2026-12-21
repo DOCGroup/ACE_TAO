@@ -271,12 +271,9 @@ recursive_struct_typecodefactory_test (CORBA::ORB_ptr orb,
   CORBA::Any the_any {};
   the_any <<= foo;
 
-  CORBA::TypeCode_var const recursive_tc =
-    orb->create_recursive_tc ("IDL:Test/RecursiveStruct:1.0");
+  CORBA::TypeCode_var const recursive_tc = orb->create_recursive_tc ("IDL:Test/RecursiveStruct:1.0");
 
-  CORBA::TypeCode_var const seq_tc =
-    orb->create_sequence_tc (0,
-                             recursive_tc.in ());
+  CORBA::TypeCode_var const seq_tc = orb->create_sequence_tc (0, recursive_tc.in ());
 
   CORBA::StructMemberSeq members (3);
   members.length (3);
@@ -349,8 +346,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       Client_Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -358,11 +354,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const tmp =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const tmp = orb->string_to_object (options.ior.c_str ());
 
-      Test::Hello_var const hello =
-        Test::Hello::_narrow (tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {

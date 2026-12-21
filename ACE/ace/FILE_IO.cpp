@@ -75,9 +75,7 @@ ACE_FILE_IO::send (size_t n, ...) const
       iovp[i].iov_len  = va_arg (argp, int);
     }
 
-  ssize_t const result = ACE_OS::writev (this->get_handle (),
-                                   iovp,
-                                   total_tuples);
+  ssize_t const result = ACE_OS::writev (this->get_handle (), iovp, total_tuples);
 #if !defined (ACE_HAS_ALLOCA)
 # ifdef ACE_HAS_ALLOC_HOOKS
   ACE_Allocator::instance ()->free (iovp);

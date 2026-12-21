@@ -34,8 +34,7 @@ static ACE_TCHAR const* const load_name_service = ACE_DYNAMIC_VERSIONED_SERVICE_
 
 static ACE_TCHAR const* const unload_name_service = ACE_REMOVE_SERVICE_DIRECTIVE ("testNamingService");
 
-static void
-load_unload_cycle ()
+static void load_unload_cycle ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 

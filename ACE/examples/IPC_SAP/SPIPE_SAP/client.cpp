@@ -14,10 +14,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   if (argc < 2)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         "usage: %s string [rendezvous]\n",
-                         argv[0]),
-                        1);
+      ACE_ERROR_RETURN ((LM_ERROR, "usage: %s string [rendezvous]\n", argv[0]), 1);
     }
 
   if (argc > 2)

@@ -13,10 +13,7 @@ void eat_args (int &argc, ACE_TCHAR *argv[], int argp, int how_many)
   argc -= how_many;
 }
 
-bool
-parse_args (int &argc, ACE_TCHAR *argv[],
-            ACE_TCHAR const *&ior_output_file,
-            ACE_TCHAR const *&ior_input_file)
+bool parse_args (int &argc, ACE_TCHAR *argv[], ACE_TCHAR const *&ior_output_file, ACE_TCHAR const *&ior_input_file)
 {
   int argp {1};
   while (argp < argc)
@@ -95,9 +92,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc,
-                         argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_TCHAR const *ior_output_file {};
       ACE_TCHAR const *ior_input_file {};
@@ -108,14 +103,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ///////////////////////////////
       // Prepare to be a CORBA server
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       ///////////////////////////////
       // Prepare to be a CORBA client
@@ -150,16 +142,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Middle_i middle (orb.in (), target.in ());
       /////////////////////////////////
       // Activate server side mechanism
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (std::addressof (middle));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (middle));
 
       CORBA::Object_var const servant_object = root_poa->id_to_reference (id.in ());
 
       ThreeTier_var const server =
         ThreeTier::_narrow (servant_object.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (server.in ());
+      CORBA::String_var const ior = orb->object_to_string (server.in ());
 
       {
         std::unique_ptr<FILE, int (*) (FILE *)> output_file (

@@ -19,8 +19,7 @@ Server_Task::svc ()
     {
       try
         {
-          Test::Payload_var const result =
-            this->echo_->echo_payload (pload);
+          Test::Payload_var const result = this->echo_->echo_payload (pload);
         }
       catch (CORBA::Exception const &)
         {

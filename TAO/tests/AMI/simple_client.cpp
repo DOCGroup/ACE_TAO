@@ -185,11 +185,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const poa_object (
         orb->resolve_initial_references ("RootPOA"));
 
-      PortableServer::POA_var const poa_var (
-        PortableServer::POA::_narrow (poa_object.in ()));
+      PortableServer::POA_var const poa_var (PortableServer::POA::_narrow (poa_object.in ()));
 
-      PortableServer::POAManager_var const poa_manager_var (
-        poa_var->the_POAManager ());
+      PortableServer::POAManager_var const poa_manager_var (poa_var->the_POAManager ());
 
       poa_manager_var->activate ();
 
@@ -218,8 +216,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const handler_object (poa_var->id_to_reference (id.in ()));
 
-      A::AMI_AMI_TestHandler_var const the_handler_var (
-        A::AMI_AMI_TestHandler::_narrow (handler_object.in ()));
+      A::AMI_AMI_TestHandler_var const the_handler_var (A::AMI_AMI_TestHandler::_narrow (handler_object.in ()));
 
       // Try out sending asynchronous messages without a reply handler
       // registered. Things fail if we get an exception.

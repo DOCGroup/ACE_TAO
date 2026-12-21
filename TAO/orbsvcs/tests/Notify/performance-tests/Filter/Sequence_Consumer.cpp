@@ -87,8 +87,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 static CosNotifyChannelAdmin::ConsumerAdmin_ptr
-create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec,
-                      bool filter_enabled)
+create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec, bool filter_enabled)
 {
   CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::ConsumerAdmin_var admin =

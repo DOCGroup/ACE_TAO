@@ -49,8 +49,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   naming_context->rebind (name, ec.in ());
 
   CosNotifyChannelAdmin::AdminID adminid {};
-  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop =
-    CosNotifyChannelAdmin::AND_OP;
+  CosNotifyChannelAdmin::InterFilterGroupOperator const ifgop = CosNotifyChannelAdmin::AND_OP;
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
     ec->new_for_suppliers (ifgop, adminid);

@@ -1318,8 +1318,7 @@ namespace { // helpers for vsnprintf_emulation
             }
         }
 
-      if (size_t (storage_needed) >
-          std::size (this->pos_storage_))
+      if (size_t (storage_needed) > std::size (this->pos_storage_))
         {
           this->pos_arg_ = static_cast<Positional_Arg *> (
             ACE_Allocator::instance ()->calloc (

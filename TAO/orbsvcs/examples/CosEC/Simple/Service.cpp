@@ -37,8 +37,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_TCHAR const *ior_output_file = ACE_TEXT ("ec.ior");
       if (parse_args (argc, argv, ior_output_file) == -1)
@@ -48,12 +47,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           return 1;
         }
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const poa =
-        PortableServer::POA::_narrow (object.in ());
-      PortableServer::POAManager_var const poa_manager =
-        poa->the_POAManager ();
+      CORBA::Object_var const object = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (object.in ());
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
       poa_manager->activate ();
 
       TAO_CEC_EventChannel_Attributes attributes (poa.in (),
@@ -65,8 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
 
-      CORBA::String_var const ior =
-        orb->object_to_string (event_channel.in ());
+      CORBA::String_var const ior = orb->object_to_string (event_channel.in ());
 
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
 

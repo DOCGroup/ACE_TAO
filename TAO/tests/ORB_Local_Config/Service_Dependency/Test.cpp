@@ -345,8 +345,7 @@ testServiceDependency (int, ACE_TCHAR *[])
     // Stating that a thing depends on that dynamic service. Why?
     // Read on ...
 
-    dependency = std::make_unique<ACE_Dynamic_Service_Dependency> (
-      one.get (), ACE_TEXT ("TAO_Codeset"));
+    dependency = std::make_unique<ACE_Dynamic_Service_Dependency> (one.get (), ACE_TEXT ("TAO_Codeset"));
 
     // This would ordinarily cause the dynamic services to get
     // unloaded and their DLL's unmapped ...

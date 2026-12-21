@@ -413,9 +413,7 @@ Dump_Restore::bind (std::string const &key,
                     std::string const &value,
                     std::string const &type)
 {
-  int const result = this->ns_context_->bind (key.c_str (),
-                                              value.c_str (),
-                                              type.c_str ());
+  int const result = this->ns_context_->bind (key.c_str (), value.c_str (), type.c_str ());
   if (result == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR,

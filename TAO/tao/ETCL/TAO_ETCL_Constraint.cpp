@@ -71,8 +71,7 @@ TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (CORBA::Any const *any)
 
           if (impl->encoded ())
             {
-              TAO::Unknown_IDL_Type * const unk =
-                dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
+              TAO::Unknown_IDL_Type * const unk = dynamic_cast<TAO::Unknown_IDL_Type *> (impl);
 
               if (unk == nullptr)
                 {

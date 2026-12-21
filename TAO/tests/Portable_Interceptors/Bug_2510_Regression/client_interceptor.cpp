@@ -29,13 +29,9 @@ void
 Echo_Client_Request_Interceptor::send_request (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var const operation =
-    ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
-  ACE_DEBUG ((LM_DEBUG,
-              "%C.send_request from %C\n",
-              this->myname_,
-              operation.in ()));
+  ACE_DEBUG ((LM_DEBUG, "%C.send_request from %C\n", this->myname_, operation.in ()));
 
   // Make the context to send to the target
   IOP::ServiceContext sc;
@@ -53,13 +49,9 @@ void
 Echo_Client_Request_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
-  CORBA::String_var const operation =
-    ri->operation ();
+  CORBA::String_var const operation = ri->operation ();
 
-  ACE_DEBUG ((LM_DEBUG,
-              "%C.receive_reply from %C\n",
-              this->myname_,
-              operation.in ()));
+  ACE_DEBUG ((LM_DEBUG, "%C.receive_reply from %C\n", this->myname_, operation.in ()));
 }
 
 void
@@ -67,10 +59,7 @@ Echo_Client_Request_Interceptor::receive_other (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var const operation = ri->operation ();
-  ACE_DEBUG ((LM_DEBUG,
-              "%C.receive_other from %C\n",
-              this->myname_,
-              operation.in ()));
+  ACE_DEBUG ((LM_DEBUG, "%C.receive_other from %C\n", this->myname_, operation.in ()));
 }
 
 void
@@ -78,9 +67,6 @@ Echo_Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   CORBA::String_var const operation = ri->operation ();
-  ACE_DEBUG ((LM_DEBUG,
-              "%C.receive_exception from %C\n",
-              this->myname_,
-              operation.in ()));
+  ACE_DEBUG ((LM_DEBUG, "%C.receive_exception from %C\n", this->myname_, operation.in ()));
 }
 

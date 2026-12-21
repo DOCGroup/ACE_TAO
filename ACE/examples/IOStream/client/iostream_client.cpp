@@ -16,8 +16,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_IOStream<ACE_SOCK_Stream> server;
   ACE_SOCK_Connector connector;
-  ACE_INET_Addr const addr (server_port,
-                            server_host);
+  ACE_INET_Addr const addr (server_port, server_host);
 
   if (connector.connect (server, addr) == -1)
     {

@@ -78,8 +78,7 @@ ServerRequestInterceptor::receive_request (
 
       // Now retrieve the data from the TSC again.  It should not have
       // changed to the new value
-      CORBA::Any_var const data2 =
-        this->pi_current_->get_slot (this->slot_id_);
+      CORBA::Any_var const data2 = this->pi_current_->get_slot (this->slot_id_);
 
       CORBA::Long number2 {};
       if ((data2.in () >>= number2)
@@ -164,8 +163,7 @@ ServerRequestInterceptor::send_reply (
 
       // Now retrieve the data from the RSC again.  It should not have
       // changed!
-      CORBA::Any_var const data2 =
-        ri->get_slot (this->slot_id_);
+      CORBA::Any_var const data2 = ri->get_slot (this->slot_id_);
 
       char const *str2 {};
       if (!(data2.in () >>= str2)

@@ -89,10 +89,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->the_POAManager ();
       manager->activate ();
 
-      ACE_OS::sprintf (address_servant,
-                       ACE_TEXT ("corbaloc:iiop:%s:%s/Adder"),
-                       hostname,
-                       port);
+      ACE_OS::sprintf (address_servant, ACE_TEXT ("corbaloc:iiop:%s:%s/Adder"), hostname, port);
 
       CORBA::Object_var const object =
         orb->string_to_object (ACE_TEXT_ALWAYS_CHAR (address_servant));

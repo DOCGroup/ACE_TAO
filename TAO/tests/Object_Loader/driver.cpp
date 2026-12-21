@@ -37,8 +37,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
                                     1);
                 }
 
-              CORBA::Long const count =
-                test->instance_count ();
+              CORBA::Long const count = test->instance_count ();
 
               CORBA::Long const expected_count = norbs * i + j + 1;
               if (count != expected_count)

@@ -20,8 +20,7 @@
 void
 Policy_Tester::run () const
 {
-  PortableServer::POAManager_var const poa_manager =
-    this->child_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->child_poa_->the_POAManager ();
 
   poa_manager->activate ();
 
@@ -125,8 +124,7 @@ Policy_Tester::create_objects ()
                                                  priority);
 
   // Create priority Banded Connection Policy.
-  RTCORBA::PriorityBands const poa_priority_bands =
-    this->rt_poa_properties_->priority_bands ();
+  RTCORBA::PriorityBands const poa_priority_bands = this->rt_poa_properties_->priority_bands ();
 
   poa_policy_list[1] =
     this->rt_orb_->create_priority_banded_connection_policy (poa_priority_bands);
@@ -180,8 +178,7 @@ Policy_Tester::create_objects ()
                         "Unable to create a Object!\n"))
     return -1;
 
-  CORBA::String_var const ior =
-    this->orb_->object_to_string (base_object.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (base_object.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Activated as <%C>\n"), ior.in ()));
@@ -224,8 +221,7 @@ Policy_Tester::create_objects ()
                         "Unable to create Object!\n"))
     return -1;
 
-  CORBA::String_var const o_ior =
-    this->orb_->object_to_string (over_object.in ());
+  CORBA::String_var const o_ior = this->orb_->object_to_string (over_object.in ());
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Activated as <%C>\n"), o_ior.in ()));

@@ -68,8 +68,7 @@ Quoter_Stock_Factory_i::load_stock_objects (
     {
       std::cin.ignore ((std::numeric_limits<std::streamsize>::max) (), '\n');
 
-      Quoter_Stock_i *const stock = new Quoter_Stock_i (
-        symbol.c_str (), full_name.c_str (), price);
+      Quoter_Stock_i *const stock = new Quoter_Stock_i (symbol.c_str (), full_name.c_str (), price);
 
       // The typed pointer is non-owning; servant keeps this servant alive.
       PortableServer::ServantBase_var servant = stock;

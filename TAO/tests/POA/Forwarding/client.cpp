@@ -101,12 +101,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Get an object reference from the argument string.
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       // Try to narrow the object reference to a test reference.
-      test_var const test =
-        test::_narrow (object.in ());
+      test_var const test = test::_narrow (object.in ());
 
       do_calls (test.in (), options.servers, options.iterations);
 

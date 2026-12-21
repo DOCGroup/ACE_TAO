@@ -74,8 +74,7 @@ FilterClient::init_ORB (int argc, ACE_TCHAR *argv [])
   this->root_poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::POAManager_var const poa_manager =
-    root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 }
@@ -83,8 +82,7 @@ FilterClient::init_ORB (int argc, ACE_TCHAR *argv [])
 void
 FilterClient::resolve_naming_service ()
 {
-  CORBA::Object_var const naming_obj =
-    this->orb_->resolve_initial_references (naming_service_name);
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (naming_service_name);
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
@@ -103,8 +101,7 @@ FilterClient::resolve_Notify_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup (notify_factory_name);
 
-  CORBA::Object_var const obj =
-    this->naming_context_->resolve (name);
+  CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
   this->notify_factory_ =
     CosNotifyChannelAdmin::EventChannelFactory::_narrow (obj.in ());
@@ -132,12 +129,10 @@ FilterClient::create_supplieradmin ()
 
   ACE_ASSERT (!CORBA::is_nil (supplier_admin_.in ()));
 
-  CosNotifyFilter::FilterFactory_var const ffact =
-    ec_->default_filter_factory ();
+  CosNotifyFilter::FilterFactory_var const ffact = ec_->default_filter_factory ();
 
   // setup a filter at the consumer admin
-  CosNotifyFilter::Filter_var const sa_filter =
-    ffact->create_filter (tcl_grammar);
+  CosNotifyFilter::Filter_var const sa_filter = ffact->create_filter (tcl_grammar);
 
   ACE_ASSERT (!CORBA::is_nil (sa_filter.in ()));
 
@@ -164,12 +159,10 @@ FilterClient::create_consumeradmin ()
 
   ACE_ASSERT (!CORBA::is_nil (consumer_admin_.in ()));
 
-  CosNotifyFilter::FilterFactory_var const ffact =
-    ec_->default_filter_factory ();
+  CosNotifyFilter::FilterFactory_var const ffact = ec_->default_filter_factory ();
 
   // setup a filter at the consumer admin
-  CosNotifyFilter::Filter_var const ca_filter =
-    ffact->create_filter (tcl_grammar);
+  CosNotifyFilter::Filter_var const ca_filter = ffact->create_filter (tcl_grammar);
 
   ACE_ASSERT (!CORBA::is_nil (ca_filter.in ()));
 
@@ -291,8 +284,7 @@ void
 Filter_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {
   // Activate the consumer with the default_POA_
-  CosNotifyComm::StructuredPushConsumer_var const objref =
-    this->_this ();
+  CosNotifyComm::StructuredPushConsumer_var const objref = this->_this ();
 
   CosNotifyChannelAdmin::ProxySupplier_var const proxysupplier =
     consumer_admin->obtain_notification_push_supplier (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_supplier_id_);
@@ -336,8 +328,7 @@ Filter_StructuredPushConsumer::push_structured_event (CosNotification::Structure
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("%C received event, %d\n"), this->my_name_.fast_rep (), val));
 
-  ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("event count %u\n"), result_count.load ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("event count %u\n"), result_count.load ()));
 
   if (++result_count == events_expected_to_receive)
   {
@@ -358,8 +349,7 @@ Filter_StructuredPushSupplier::Filter_StructuredPushSupplier (char const *my_nam
 void
 Filter_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {
-  CosNotifyComm::StructuredPushSupplier_var const objref =
-    this->_this ();
+  CosNotifyComm::StructuredPushSupplier_var const objref = this->_this ();
 
   CosNotifyChannelAdmin::ProxyConsumer_var const proxyconsumer =
     supplier_admin->obtain_notification_push_consumer (CosNotifyChannelAdmin::STRUCTURED_EVENT, proxy_consumer_id_);

@@ -265,8 +265,7 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                     this->control_address_ = inet_addr;
                   }
 
-                if (inet_addr->get_type () == AF_INET
-                    && IN_CLASSD (inet_addr->get_ip_address ()))
+                if (inet_addr->get_type () == AF_INET && IN_CLASSD (inet_addr->get_ip_address ()))
                   {
                     if (TAO_debug_level > 0)
                     {
@@ -366,8 +365,7 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
                     this->control_address_ = control_inet_addr;
                   }
 
-                if (inet_addr->get_type () == AF_INET
-                    && IN_CLASSD (inet_addr->get_ip_address ()))
+                if (inet_addr->get_type () == AF_INET && IN_CLASSD (inet_addr->get_ip_address ()))
                   {
                     if (TAO_debug_level > 0)
                     {

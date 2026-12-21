@@ -107,14 +107,11 @@ ACE_Log_Record::dump () const
   // ACE_TRACE ("ACE_Log_Record::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("length_ = %d\n"),
-                 this->length_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntype_ = %u\n"),
-                 this->type_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("length_ = %d\n"), this->length_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntype_ = %u\n"), this->type_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntime_stamp_ = (%:, %u)\n"),
               this->secs_, this->usecs_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\npid_ = %u\n"),
-                 this->pid_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\npid_ = %u\n"), this->pid_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_ (0x%@) = %s\n"),
               this->msg_data_, this->msg_data_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_size_ = %B\n"),
@@ -229,9 +226,7 @@ ACE_Log_Record::format_msg (ACE_TCHAR const host_name[],
                           ACE_Log_Msg::VERBOSE_LITE))
     {
       ACE_Time_Value const reftime (this->secs_, this->usecs_);
-      if (nullptr == ACE::timestamp (reftime,
-                               timestamp,
-                               std::size (timestamp)))
+      if (nullptr == ACE::timestamp (reftime, timestamp, std::size (timestamp)))
       {
         return -1;
       }
@@ -341,8 +336,7 @@ operator<< (ACE_OutputCDR &cdr,
 {
   // The written message length can't be more than 32 bits (ACE_CDR::ULong)
   // so reduce it here if needed.
-  ACE_CDR::ULong const u_msglen =
-    ACE_Utils::truncate_cast<ACE_CDR::ULong> (log_record.msg_data_len ());
+  ACE_CDR::ULong const u_msglen = ACE_Utils::truncate_cast<ACE_CDR::ULong> (log_record.msg_data_len ());
 
   // Insert each field from <log_record> into the output CDR stream.
   cdr << ACE_CDR::Long (log_record.type ());
@@ -377,8 +371,7 @@ operator>> (ACE_InputCDR &cdr,
 #else
     ACE_NEW_RETURN (log_msg, ACE_TCHAR[buffer_len + 1], -1);
 #endif /* ACE_HAS_ALLOC_HOOKS */
-    std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> const log_msg_p (
-      log_msg);
+    std::unique_ptr<ACE_TCHAR[], ACE_Array_Deleter<ACE_TCHAR>> const log_msg_p (log_msg);
     log_record.type (type);
     log_record.pid (pid);
     log_record.time_stamp (ACE_Time_Value (ACE_Utils::truncate_cast<time_t> (sec),

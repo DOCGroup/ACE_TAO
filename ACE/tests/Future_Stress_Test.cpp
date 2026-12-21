@@ -54,8 +54,7 @@ ACE_THR_FUNC_RETURN runner (void* args)
   {
     if( ++runNum % 5000 == 0 )
     {
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) runner iteration %Q\n"),
-                  runNum));
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) runner iteration %Q\n"), runNum));
     }
     ACE_Future<int> result;
     Worker_Config config;

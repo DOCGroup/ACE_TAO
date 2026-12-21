@@ -280,14 +280,12 @@ TAO_RT_Stub::effective_client_protocol ()
       return exposed._retn ();
     }
 
-  RTCORBA::ClientProtocolPolicy_var const override_policy_var =
-    RTCORBA::ClientProtocolPolicy::_narrow (override.in ());
+  RTCORBA::ClientProtocolPolicy_var const override_policy_var = RTCORBA::ClientProtocolPolicy::_narrow (override.in ());
 
   TAO_ClientProtocolPolicy *override_policy =
     dynamic_cast<TAO_ClientProtocolPolicy *> (override_policy_var.in ());
 
-  RTCORBA::ClientProtocolPolicy_var const exposed_policy_var =
-    RTCORBA::ClientProtocolPolicy::_narrow (exposed.in ());
+  RTCORBA::ClientProtocolPolicy_var const exposed_policy_var = RTCORBA::ClientProtocolPolicy::_narrow (exposed.in ());
 
   TAO_ClientProtocolPolicy *exposed_policy =
     dynamic_cast<TAO_ClientProtocolPolicy *> (exposed_policy_var.in ());

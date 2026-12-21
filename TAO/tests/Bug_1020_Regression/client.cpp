@@ -28,16 +28,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -46,14 +43,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
         {
@@ -91,19 +85,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         impl = tmp;
       }
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (impl.in ());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (impl.in ());
 
       CORBA::Object_var const object_act = root_poa->id_to_reference (id.in ());
 
-      Test::Echo_var const echo =
-        Test::Echo::_narrow (object_act.in ());
+      Test::Echo_var const echo = Test::Echo::_narrow (object_act.in ());
 
-      CORBA::Object_var const tmp =
-        orb->string_to_object (ior);
+      CORBA::Object_var const tmp = orb->string_to_object (ior);
 
-      Test::Server_var const server =
-        Test::Server::_narrow (tmp.in ());
+      Test::Server_var const server = Test::Server::_narrow (tmp.in ());
 
       if (CORBA::is_nil (echo.in ()))
         {

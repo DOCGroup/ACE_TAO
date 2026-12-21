@@ -368,10 +368,7 @@ run_main (int, ACE_TCHAR *[])
   static size_t const test_count = std::size (tests);
 
   // Have some fun with the STL.  :-)
-  Caller<test_func> const c =
-    std::for_each (tests,
-                   tests + test_count,
-                   Caller<test_func> ());
+  Caller<test_func> const c = std::for_each (tests, tests + test_count, Caller<test_func> ());
 
   ACE_END_TEST;
 

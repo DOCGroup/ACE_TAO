@@ -40,8 +40,7 @@ void NamingTask::end ()
   this->wait ();
 }
 
-char const *
-NamingTask::ior () const
+char const * NamingTask::ior () const
 {
   return this->ior_.in ();
 }

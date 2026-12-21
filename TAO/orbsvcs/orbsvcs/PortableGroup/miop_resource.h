@@ -104,8 +104,7 @@ private:
 
   int fragments_cleanup_bound_;
 
-  mutable std::unique_ptr<TAO_PG::Fragments_Cleanup_Strategy>
-    fragments_cleanup_strategy_;
+  mutable std::unique_ptr<TAO_PG::Fragments_Cleanup_Strategy> fragments_cleanup_strategy_;
 
   /// Maximum number of fragments.
   u_long max_fragments_;

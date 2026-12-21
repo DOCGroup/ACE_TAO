@@ -66,10 +66,7 @@ check_is_equivalent (CORBA::ORB_ptr orb,
     }
   catch (CORBA::Exception const &ex)
     {
-      ACE_DEBUG ((LM_ERROR,
-                  "Vastly unexpected exception comparing %s and %s:\n",
-                  ior1,
-                  ior2));
+      ACE_DEBUG ((LM_ERROR, "Vastly unexpected exception comparing %s and %s:\n", ior1, ior2));
       ex._tao_print_exception ("Exception:");
       result = false;
     }

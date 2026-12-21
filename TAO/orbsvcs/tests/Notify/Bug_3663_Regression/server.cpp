@@ -23,8 +23,7 @@ static ACE_TCHAR const* const load_notify_service = ACE_DYNAMIC_VERSIONED_SERVIC
 
 static ACE_TCHAR const* const unload_notify_service = ACE_REMOVE_SERVICE_DIRECTIVE ("testNotifyService");
 
-static void
-load_unload_cycle ()
+static void load_unload_cycle ()
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) loadunloadcycle - loading\n")));
 

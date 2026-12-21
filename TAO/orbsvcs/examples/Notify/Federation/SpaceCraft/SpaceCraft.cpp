@@ -34,8 +34,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     // Activate the root POA.
     //
-    CORBA::Object_var const obj (
-      orb->resolve_initial_references ("RootPOA"));
+    CORBA::Object_var const obj (orb->resolve_initial_references ("RootPOA"));
 
     PortableServer::POA_var const root_poa (PortableServer::POA::_narrow (obj.in ()));
 
@@ -91,8 +90,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     filter->add_constraints (constraints);
 
     AdminID admin_id {};
-    ConsumerAdmin_var const consumer_admin (
-      channel->new_for_consumers (AND_OP, admin_id));
+    ConsumerAdmin_var const consumer_admin (channel->new_for_consumers (AND_OP, admin_id));
 
     consumer_admin->add_filter (filter.in ());
 

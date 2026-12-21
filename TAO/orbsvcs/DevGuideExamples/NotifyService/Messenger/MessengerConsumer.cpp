@@ -29,8 +29,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const poa_obj = orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow (poa_obj.in ());
-      PortableServer::Servant_var<StructuredEventConsumer_i> const servant =
-        new StructuredEventConsumer_i (orb.in ());
+      PortableServer::Servant_var<StructuredEventConsumer_i> const servant = new StructuredEventConsumer_i (orb.in ());
       PortableServer::ObjectId_var const object_id = poa->activate_object (servant.in ());
       CORBA::Object_var const consumer_obj = poa->id_to_reference (object_id.in ());
       CosNotifyComm::StructuredPushConsumer_var const consumer =

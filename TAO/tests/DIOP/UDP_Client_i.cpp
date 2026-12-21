@@ -24,8 +24,7 @@ UDP_Client_i::svc ()
 
   try
     {
-      CORBA::String_var const corba_client_name =
-        CORBA::string_dup (client_name.c_str ());
+      CORBA::String_var const corba_client_name = CORBA::string_dup (client_name.c_str ());
 
       for (size_t i = 0;
            i < iterations_;

@@ -36,9 +36,7 @@ FileImpl::System::open (char const *file_name,
                         CORBA::Long flags)
 {
   // Do an ACE_OS::open
-  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name,
-                                                   flags,
-                                                   ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name, flags, ACE_DEFAULT_FILE_PERMS);
 
   if (file_descriptor == ACE_INVALID_HANDLE)
     {
@@ -53,14 +51,11 @@ FileImpl::System::open (char const *file_name,
                    ACE_Utils::truncate_cast<long int> ((intptr_t)file_descriptor));
 
   //Create an objectID from the ACE_HANDLE string
-  PortableServer::ObjectId_var const oid =
-    PortableServer::string_to_ObjectId (file_descriptor_buffer);
+  PortableServer::ObjectId_var const oid = PortableServer::string_to_ObjectId (file_descriptor_buffer);
 
   // create an object reference with the specified ObjectID got
   // from ACE_HANDLE string
-  CORBA::Object_var const obj =
-    this->poa_->create_reference_with_id (oid.in (),
-                                          "IDL:File/Descriptor:1.0");
+  CORBA::Object_var const obj = this->poa_->create_reference_with_id (oid.in (), "IDL:File/Descriptor:1.0");
 
   // Narrow the object reference to a File Descriptor
   File::Descriptor_var fd =
@@ -93,15 +88,13 @@ FileImpl::Descriptor::fd ()
   File::Descriptor_var const me = this->_this ();
 
   // Get the ObjectId from the reference
-  PortableServer::ObjectId_var const oid1 =
-    this->poa_->reference_to_id (me.in ());
+  PortableServer::ObjectId_var const oid1 = this->poa_->reference_to_id (me.in ());
 
   //
   // Another way of getting our id.
   //
 
-  PortableServer::ObjectId_var const oid2 =
-    this->poa_->servant_to_id (this);
+  PortableServer::ObjectId_var const oid2 = this->poa_->servant_to_id (this);
 
   //
   // Yet another way of getting our id.
@@ -112,22 +105,18 @@ FileImpl::Descriptor::fd ()
   CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
   // Get the POA Current object reference
-  CORBA::Object_var const obj =
-    orb->resolve_initial_references ("POACurrent");
+  CORBA::Object_var const obj = orb->resolve_initial_references ("POACurrent");
 
   // Narrow the object reference to a POA Current reference
-  PortableServer::Current_var const poa_current =
-    PortableServer::Current::_narrow (obj.in ());
+  PortableServer::Current_var const poa_current = PortableServer::Current::_narrow (obj.in ());
 
-  PortableServer::ObjectId_var const oid3 =
-    poa_current->get_object_id ();
+  PortableServer::ObjectId_var const oid3 = poa_current->get_object_id ();
 
   ACE_ASSERT (oid1.in () == oid2.in ());
   ACE_ASSERT (oid2.in () == oid3.in ());
 
   // Convert the ObjectId to a string
-  CORBA::String_var const s =
-    PortableServer::ObjectId_to_string (oid1.in ());
+  CORBA::String_var const s = PortableServer::ObjectId_to_string (oid1.in ());
 
   // Get the ACE_HANDLE from the string
   intptr_t const handle_value = ACE_OS::atol (s.in ());
@@ -145,9 +134,7 @@ FileImpl::Descriptor::write (File::Descriptor::DataBuffer const &buffer)
 
   CORBA::Octet const *data = buffer.get_buffer ();
 
-  ssize_t const len = ACE_OS::write (file_descriptor,
-                                     data,
-                                     buffer.length ());
+  ssize_t const len = ACE_OS::write (file_descriptor, data, buffer.length ());
   if (len > 0)
   {
     return len;
@@ -180,8 +167,7 @@ FileImpl::Descriptor::lseek (CORBA::ULong offset,
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  CORBA::Long const result = static_cast<CORBA::Long> (
-    ACE_OS::lseek (file_descriptor, offset, whence));
+  CORBA::Long const result = static_cast<CORBA::Long> (ACE_OS::lseek (file_descriptor, offset, whence));
   if (result == -1)
   {
     throw File::IOError ();

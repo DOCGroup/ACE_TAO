@@ -97,8 +97,7 @@ Connection_Manager::load_ep_addr (char const *file_name)
             }
         }
 
-      int const result = this->ep_addr_.bind (flowname,
-                                              addr);
+      int const result = this->ep_addr_.bind (flowname, addr);
       if (result == 0)
         {
           if (TAO_debug_level > 0)

@@ -57,11 +57,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Obtain a reference to the CodecFactory.
-      CORBA::Object_var const obj2 =
-        orb->resolve_initial_references ("CodecFactory");
+      CORBA::Object_var const obj2 = orb->resolve_initial_references ("CodecFactory");
 
-      IOP::CodecFactory_var const codec_factory =
-        IOP::CodecFactory::_narrow (obj2.in ());
+      IOP::CodecFactory_var const codec_factory = IOP::CodecFactory::_narrow (obj2.in ());
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.2 CDR encapsulation Codec.

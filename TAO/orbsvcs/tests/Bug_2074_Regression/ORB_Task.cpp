@@ -31,8 +31,7 @@ ORB_Task::svc ()
       policies[0] = this->orb_->create_policy (
         Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE, timeout_any);
 
-      CORBA::Object_var const object = nc_ref->_set_policy_overrides (
-        policies, CORBA::SET_OVERRIDE);
+      CORBA::Object_var const object = nc_ref->_set_policy_overrides (policies, CORBA::SET_OVERRIDE);
 
       policies[0]->destroy ();
 

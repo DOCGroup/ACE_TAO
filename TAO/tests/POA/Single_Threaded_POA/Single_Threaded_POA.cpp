@@ -57,8 +57,7 @@ test_i::method ()
       ACE_DEBUG ((LM_DEBUG,
                   "Calling self from %t\n"));
 
-      PortableServer::ObjectId_var const id =
-        this->poa_->activate_object (this);
+      PortableServer::ObjectId_var const id = this->poa_->activate_object (this);
 
       CORBA::Object_var const object = this->poa_->id_to_reference (id.in ());
 
@@ -121,12 +120,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
 
       // Get the POA_var object from Object_var.
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Policies for the new POA.
       CORBA::PolicyList policies (2);
@@ -139,10 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         root_poa->create_thread_policy (PortableServer::SINGLE_THREAD_MODEL);
 
       // Creation of the child POA.
-      PortableServer::POA_var const child_poa =
-        root_poa->create_POA ("child",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 
       // Destroy the policies
       for (CORBA::ULong i = 0;

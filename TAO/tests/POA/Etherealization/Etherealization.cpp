@@ -72,8 +72,7 @@ PortableServer::Servant
 Servant_Activator::incarnate (PortableServer::ObjectId const &id,
                               PortableServer::POA_ptr)
 {
-  CORBA::String_var const object_name =
-    PortableServer::ObjectId_to_string (id);
+  CORBA::String_var const object_name = PortableServer::ObjectId_to_string (id);
 
   ACE_DEBUG ((LM_DEBUG,
               "\nIncarnate called with id = \"%C\"\n",
@@ -98,8 +97,7 @@ Servant_Activator::etherealize (PortableServer::ObjectId const &id,
                                 CORBA::Boolean,
                                 CORBA::Boolean)
 {
-  CORBA::String_var const object_name =
-    PortableServer::ObjectId_to_string (id);
+  CORBA::String_var const object_name = PortableServer::ObjectId_to_string (id);
 
   ACE_DEBUG ((LM_DEBUG,
               "Etherealize called with id = \"%C\"\n",
@@ -128,12 +126,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->resolve_initial_references ("RootPOA");
 
       // Get the POA_var object from Object_var.
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       // Get the POAManager of the RootPOA.
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       CORBA::PolicyList policies (3);
       policies.length (3);
@@ -150,10 +146,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[2] =
         root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
 
-      PortableServer::POA_var const child_poa =
-        root_poa->create_POA ("child",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const child_poa = root_poa->create_POA ("child", poa_manager.in (), policies);
 
       poa_manager->activate ();
 
@@ -173,8 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           child_poa->create_reference_with_id (id.in (),
                                                "IDL:test:1.0");
 
-        test_var const test =
-          test::_narrow (object.in ());
+        test_var const test = test::_narrow (object.in ());
 
         test->method ();
 
@@ -191,8 +183,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           child_poa->create_reference_with_id (id.in (),
                                                "IDL:test:1.0");
 
-        test_var const test =
-          test::_narrow (object.in ());
+        test_var const test = test::_narrow (object.in ());
 
         test->method ();
 
@@ -215,15 +206,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         // Create a reference with user created ID in child POA which
         // uses the Servant_Activator but just don't call the reference at all
-        PortableServer::ObjectId_var const id =
-          PortableServer::string_to_ObjectId ("no call");
+        PortableServer::ObjectId_var const id = PortableServer::string_to_ObjectId ("no call");
 
         object =
           child_poa->create_reference_with_id (id.in (),
                                                "IDL:test:1.0");
 
-        PortableServer::ObjectId_var const oid =
-          child_poa->reference_to_id (object.in ());
+        PortableServer::ObjectId_var const oid = child_poa->reference_to_id (object.in ());
 
         child_poa->deactivate_object (oid.in ());
       }

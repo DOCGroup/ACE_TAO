@@ -21,8 +21,7 @@ extern CORBA::Short TEST_SECOND;
               message, error_count_)); \
 }
 
-void Test_Simple_Test_i::test_method (
-    ::CORBA::ULong & error_count)
+void Test_Simple_Test_i::test_method (::CORBA::ULong & error_count)
 {
   --error_count;
 }

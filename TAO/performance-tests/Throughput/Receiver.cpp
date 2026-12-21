@@ -38,11 +38,9 @@ Receiver::done ()
     }
   else
     {
-      ACE_High_Res_Timer::global_scale_factor_type const gsf =
-        ACE_High_Res_Timer::global_scale_factor ();
+      ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
-      ACE_hrtime_t const elapsed_time =
-        this->last_message_time_ - this->start_time_;
+      ACE_hrtime_t const elapsed_time = this->last_message_time_ - this->start_time_;
 
       // convert to microseconds
       ACE_UINT32 const usecs = ACE_UINT32 (elapsed_time / gsf);

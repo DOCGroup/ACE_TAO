@@ -37,10 +37,7 @@ call_method (::Test::A_ptr server,
 {
   try
     {
-      CORBA::String_var const res = server->method (where,
-                                                    arg1,
-                                                    arg2,
-                                                    arg3);
+      CORBA::String_var const res = server->method (where, arg1, arg2, arg3);
 
       ACE_ERROR ((LM_ERROR,
                   "ERROR: No %C",
@@ -72,10 +69,7 @@ call_method_s (::Test::A_ptr server,
 {
   try
     {
-      CORBA::String_var const res = server->method_s (where,
-                                                      arg1,
-                                                      arg2,
-                                                      arg3);
+      CORBA::String_var const res = server->method_s (where, arg1, arg2, arg3);
 
       ACE_ERROR ((LM_ERROR,
                   "ERROR: No %C",
@@ -1368,11 +1362,9 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       orb->register_value_factory (vtp_factory->tao_repository_id (),
                                    vtp_factory);
 
-      CORBA::Object_var const object =
-        orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (ior);
 
-      Test::A_var const server =
-        Test::A::_narrow (object.in ());
+      Test::A_var const server = Test::A::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

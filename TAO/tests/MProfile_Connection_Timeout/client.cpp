@@ -62,8 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       // Primary server
-      CORBA::Object_var const object_primary =
-        orb->string_to_object (options.primary_ior.c_str ());
+      CORBA::Object_var const object_primary = orb->string_to_object (options.primary_ior.c_str ());
 
       // Secondary server
       CORBA::Object_var const object_secondary =
@@ -73,8 +72,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const iorm_object =
         orb->resolve_initial_references (TAO_OBJID_IORMANIPULATION, {});
 
-      TAO_IOP::TAO_IOR_Manipulation_var const iorm =
-        TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
+      TAO_IOP::TAO_IOR_Manipulation_var const iorm = TAO_IOP::TAO_IOR_Manipulation::_narrow (iorm_object.in ());
 
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
       iors.length (2);
@@ -83,11 +81,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const merged = iorm->merge_iors (iors);
 
-      CORBA::Object_var const object =
-        orb->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = orb->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       CORBA::Any timeout_as_any;
       timeout_as_any <<= timeout_period;

@@ -22,14 +22,11 @@ Object_Factory_i::create_first ()
   // Ownership is transfered to the POA.
   PortableServer::ServantBase_var safe (first_impl);
 
-  CORBA::Object_var const poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
-  PortableServer::POA_var const root_poa =
-    PortableServer::POA::_narrow (poa_object.in ());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::ObjectId_var const id =
-    root_poa->activate_object (first_impl);
+  PortableServer::ObjectId_var const id = root_poa->activate_object (first_impl);
 
   CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -52,14 +49,11 @@ Object_Factory_i::create_second ()
   // Ownership is transfered to the POA.
   PortableServer::ServantBase_var safe (second_impl);
 
-  CORBA::Object_var const poa_object =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const poa_object = this->orb_->resolve_initial_references ("RootPOA");
 
-  PortableServer::POA_var const root_poa =
-    PortableServer::POA::_narrow (poa_object.in ());
+  PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
-  PortableServer::ObjectId_var const id =
-    root_poa->activate_object (second_impl);
+  PortableServer::ObjectId_var const id = root_poa->activate_object (second_impl);
 
   CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 

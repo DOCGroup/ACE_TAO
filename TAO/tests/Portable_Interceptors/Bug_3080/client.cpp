@@ -59,9 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
 
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc,
-                                                  argv,
-                                                  "Client ORB");
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, "Client ORB");
 
       Options options;
       if (::parse_args (argc, argv, options) != 0)
@@ -69,11 +67,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const object = orb->string_to_object (options.ior.c_str ());
 
-      RedirectionTest::test_var const server =
-        RedirectionTest::test::_narrow (object.in ());
+      RedirectionTest::test_var const server = RedirectionTest::test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

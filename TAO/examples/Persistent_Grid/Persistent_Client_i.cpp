@@ -48,8 +48,7 @@ Persistent_Client_i::run (char const *name,
   try
     {
       // Make the Grid.
-      Grid_ptr const grid = this->client->make_grid (this->width_,
-                                                     this->height_);
+      Grid_ptr const grid = this->client->make_grid (this->width_, this->height_);
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Made the grid successfully\n"));
@@ -57,8 +56,7 @@ Persistent_Client_i::run (char const *name,
         {
           for (CORBA::Short column {}; column < this->width_; ++column)
             {
-              CORBA::Long const ret_val = grid->get (row,
-                                                     column);
+              CORBA::Long const ret_val = grid->get (row, column);
 
               ACE_DEBUG ((LM_DEBUG,
                           "Grid value [%d][%d] = %d\n",

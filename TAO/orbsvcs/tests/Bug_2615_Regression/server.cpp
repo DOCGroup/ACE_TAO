@@ -120,19 +120,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       Server_ORBInitializer2,
                       -1);  // No exceptions yet!
       // The ORBInitializer_var adopts the ACE_NEW_RETURN allocation.
-      PortableInterceptor::ORBInitializer_var const orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -141,8 +137,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       TAO::Utils::PolicyList_Destroyer policies (2);
       policies.length (2);
@@ -153,10 +148,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[1] =
         root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
-      PortableServer::POA_var const my_poa =
-        root_poa->create_POA ("my_poa",
-                              poa_manager.in (),
-                              policies);
+      PortableServer::POA_var const my_poa = root_poa->create_POA ("my_poa", poa_manager.in (), policies);
 
       Server_Options options;
       if (parse_args (argc, argv, options) != 0)
@@ -171,17 +163,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // The ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var owner (hello_impl);
 
-      PortableServer::ObjectId_var const server_id =
-        PortableServer::string_to_ObjectId ("server_id");
+      PortableServer::ObjectId_var const server_id = PortableServer::string_to_ObjectId ("server_id");
 
       my_poa->activate_object_with_id (server_id.in (),
                                        hello_impl);
 
-      CORBA::Object_var const hello =
-        my_poa->id_to_reference (server_id.in ());
+      CORBA::Object_var const hello = my_poa->id_to_reference (server_id.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (hello.in ());
+      CORBA::String_var const ior = orb->object_to_string (hello.in ());
 
       if (write_ior (options.ior_output_file.c_str (), ior.in ()) != 0)
       {
@@ -200,8 +189,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const iogr = make_iogr (iorm.in (), "Domain_1", 1, 1, server.in ());
 
-      CORBA::String_var const iorgr_string =
-        orb->object_to_string (iogr.in ());
+      CORBA::String_var const iorgr_string = orb->object_to_string (iogr.in ());
 
       if (write_ior (options.iogr_output_file.c_str (), iorgr_string.in ()) != 0)
       {

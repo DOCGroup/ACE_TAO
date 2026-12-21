@@ -31,8 +31,7 @@ TAO_IORManip_Filter::sanitize (CORBA::Object_ptr object, TAO_Profile *guideline)
     }
 
   // The remainder of this code has been lifted from IORManipulation.cpp
-  CORBA::String_var const id =
-      CORBA::string_dup (object->_stubobj ()->type_id.in ());
+  CORBA::String_var const id = CORBA::string_dup (object->_stubobj ()->type_id.in ());
 
   TAO_ORB_Core *orb_core {object->_stubobj ()->orb_core ()};
   if (orb_core == nullptr)

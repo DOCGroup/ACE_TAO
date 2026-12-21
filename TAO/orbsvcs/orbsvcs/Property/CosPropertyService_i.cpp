@@ -344,9 +344,7 @@ TAO_PropertySet::define_property (char const *property_name,
                                      CosPropertyService::normal);
   COSPROPERTY_HASH_ENTRY *entry_ptr {};
 
-  int const ret = this->hash_table_.bind (hash_key,
-                                          hash_value,
-                                          entry_ptr);
+  int const ret = this->hash_table_.bind (hash_key, hash_value, entry_ptr);
 
   CORBA::TypeCode_var mapped_tc;
 
@@ -570,8 +568,7 @@ TAO_PropertySet::get_all_property_names (CORBA::ULong how_many,
   ACE_NEW (property_names,
            CosPropertyService::PropertyNames);
 
-  CORBA::ULong const num_of_properties =
-    this->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = this->get_number_of_properties ();
 
   if (num_of_properties == 0)
     {
@@ -752,8 +749,7 @@ TAO_PropertySet::get_all_properties (CORBA::ULong how_many,
            CosPropertyService::Properties);
 
   // Validate the length.
-  CORBA::ULong const num_of_properties =
-          this->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = this->get_number_of_properties ();
 
   if (num_of_properties == 0)
   {

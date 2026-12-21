@@ -168,8 +168,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                 CORBA::Any disc_any;
                 CORBA::TypeCode_var const disc_tc =
                   tc->discriminator_type ();
-                CORBA::TCKind const disc_kind =
-                  TAO_DynAnyFactory::unalias (disc_tc.in ());
+                CORBA::TCKind const disc_kind = TAO_DynAnyFactory::unalias (disc_tc.in ());
 
                 switch (disc_kind)
                 {
@@ -220,8 +219,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                     disc_any);
 
                 dyn_union.set_discriminator (dyn_any.in ());
-                DynamicAny::DynAny_var const u_member =
-                  dyn_union.member ();
+                DynamicAny::DynAny_var const u_member = dyn_union.member ();
 
                 this->current_member_ =
                   u_member->to_any ();
@@ -231,8 +229,7 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
             case ETCL_STRING:
               {
                 char const *name = static_cast<char const *> (disc_val);
-                CORBA::ULong const count =
-                  tc->member_count ();
+                CORBA::ULong const count = tc->member_count ();
 
                 CORBA::ULong i {};
 
@@ -380,9 +377,7 @@ TAO_Log_Constraint_Visitor::visit_component_assoc (
   // the spec may come along someday.
 
   CORBA::Any any;
-  ACE_CString const key (assoc->identifier ()->value (),
-       0,
-       false);
+  ACE_CString const key (assoc->identifier ()->value (), 0, false);
 
   if (this->property_lookup_.find (key, any) != 0
       || any.impl () == nullptr)
@@ -513,8 +508,7 @@ TAO_Log_Constraint_Visitor::visit_special (ETCL_Special *special)
             TAO_DynUnion_i dyn_union;
             dyn_union.init (this->current_member_.in ());
 
-            DynamicAny::DynAny_var const disc =
-              dyn_union.get_discriminator ();
+            DynamicAny::DynAny_var const disc = dyn_union.get_discriminator ();
 
             CORBA::Any_var const disc_any = disc->to_any ();
 
@@ -1044,8 +1038,7 @@ TAO_Log_Constraint_Visitor::sequence_does_contain (
 
       // The literal and the array elements must be
       // of the same simple type.
-      CORBA::Boolean const match = this->simple_type_match (item.expr_type (),
-                                                            kind);
+      CORBA::Boolean const match = this->simple_type_match (item.expr_type (), kind);
 
       if (!match)
         {
@@ -1089,8 +1082,7 @@ TAO_Log_Constraint_Visitor::array_does_contain (
 
       // The literal and the array elements must be
       // of the same simple type.
-      CORBA::Boolean const match = this->simple_type_match (item.expr_type (),
-                                                            kind);
+      CORBA::Boolean const match = this->simple_type_match (item.expr_type (), kind);
 
       if (!match)
         {
@@ -1146,8 +1138,7 @@ TAO_Log_Constraint_Visitor::struct_does_contain (
 
           // The literal and the struct member must be
           // of the same simple type.
-          CORBA::Boolean const match = this->simple_type_match (item.expr_type (),
-                                                                kind);
+          CORBA::Boolean const match = this->simple_type_match (item.expr_type (), kind);
 
       if (!match)
         {
@@ -1180,8 +1171,7 @@ TAO_Log_Constraint_Visitor::union_does_contain (
       TAO_DynUnion_i dyn_union;
       dyn_union.init (*any);
 
-      DynamicAny::DynAny_var const cc =
-        dyn_union.current_component ();
+      DynamicAny::DynAny_var const cc = dyn_union.current_component ();
 
       CORBA::Any_var member = cc->to_any ();
 
@@ -1190,8 +1180,7 @@ TAO_Log_Constraint_Visitor::union_does_contain (
 
       // The literal and the union member must be
       // of the same simple type.
-      CORBA::Boolean const match = this->simple_type_match (item.expr_type (),
-                                                            kind);
+      CORBA::Boolean const match = this->simple_type_match (item.expr_type (), kind);
 
       if (!match)
         {

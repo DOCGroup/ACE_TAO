@@ -63,8 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB, resolve references and parse arguments.
 
       // ORB.
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
       Client_Options options;
@@ -84,8 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // PolicyCurrent.
       object = orb->resolve_initial_references ("PolicyCurrent");
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
       if (check_for_nil (policy_current.in (), "PolicyCurrent")
           == -1)
       {

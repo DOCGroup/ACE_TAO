@@ -35,8 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       ACE_TString ior_output_file (ACE_TEXT ("server.ior"));
       if (parse_args (argc, argv, ior_output_file) != 0)
@@ -44,11 +43,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -57,8 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       std::unique_ptr<test_i> test_impl = std::make_unique<test_i> ();
       PortableServer::ServantBase_var const owner_transfer (test_impl.release ());
@@ -68,11 +64,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      test_var const test =
-        test::_narrow (object.in ());
+      test_var const test = test::_narrow (object.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (test.in ());
+      CORBA::String_var const ior = orb->object_to_string (test.in ());
 
       // If the ior_output_file exists, output the ior to it
       {

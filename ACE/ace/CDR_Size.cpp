@@ -23,8 +23,7 @@ ACE_SizeCDR::write_wchar (ACE_CDR::WChar x)
   if (static_cast<ACE_CDR::Short> (major_version_) == 1
           && static_cast<ACE_CDR::Short> (minor_version_) == 2)
     {
-      ACE_CDR::Octet const len =
-        static_cast<ACE_CDR::Octet> (ACE_OutputCDR::wchar_maxbytes ());
+      ACE_CDR::Octet const len = static_cast<ACE_CDR::Octet> (ACE_OutputCDR::wchar_maxbytes ());
 
       if (this->write_1 (&len))
         {

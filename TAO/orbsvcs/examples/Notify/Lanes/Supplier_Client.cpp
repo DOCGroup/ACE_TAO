@@ -48,8 +48,7 @@ TAO_Notify_Lanes_Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 void
 TAO_Notify_Lanes_Supplier_Client::initialize ()
 {
-  PortableServer::POAManager_var const poa_manager =
-    this->orb_objects_.root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->orb_objects_.root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 
@@ -146,8 +145,7 @@ TAO_Notify_Lanes_Supplier_Client::write_ior () const
 
   if (ior_output_file)
     {
-      CORBA::String_var const str =
-        this->orb_objects_.orb_->object_to_string (objref.in ());
+      CORBA::String_var const str = this->orb_objects_.orb_->object_to_string (objref.in ());
 
       ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
     }

@@ -94,8 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                            ACE::HTBP::Session::next_session_id(),
                            &proxy);
 
-  std::unique_ptr<ACE::HTBP::Stream> stream =
-    std::make_unique<ACE::HTBP::Stream> (&session);
+  std::unique_ptr<ACE::HTBP::Stream> stream = std::make_unique<ACE::HTBP::Stream> (&session);
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P|%t) Client: ")
               ACE_TEXT("Sending message\n")));

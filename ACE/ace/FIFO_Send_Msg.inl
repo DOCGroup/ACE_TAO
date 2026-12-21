@@ -6,8 +6,7 @@ ACE_INLINE ssize_t
 ACE_FIFO_Send_Msg::send (void const *buf, size_t len)
 {
   ACE_TRACE ("ACE_FIFO_Send_Msg::send");
-  ACE_Str_Buf send_msg (const_cast<void *> (buf),
-                        static_cast<int> (len));
+  ACE_Str_Buf send_msg (const_cast<void *> (buf), static_cast<int> (len));
 
   return this->send (send_msg);
 }

@@ -232,9 +232,7 @@ ACE_Name_Request::encode (void *&buf)
 
   ACE_UINT32 const len = this->length ();
 
-  size_t const nv_data_len =
-    (this->transfer_.name_len_ + this->transfer_.value_len_)
-    / sizeof (ACE_WCHAR_T);
+  size_t const nv_data_len = (this->transfer_.name_len_ + this->transfer_.value_len_) / sizeof (ACE_WCHAR_T);
 
   for (size_t i = 0; i < nv_data_len; ++i)
     {
@@ -278,9 +276,7 @@ ACE_Name_Request::decode ()
   this->transfer_.value_len_ = ACE_NTOHL (this->transfer_.value_len_);
   this->transfer_.type_len_ = ACE_NTOHL (this->transfer_.type_len_);
 
-  size_t const nv_data_len =
-    (this->transfer_.name_len_ + this->transfer_.value_len_)
-    / sizeof (ACE_WCHAR_T);
+  size_t const nv_data_len = (this->transfer_.name_len_ + this->transfer_.value_len_) / sizeof (ACE_WCHAR_T);
 
   for (size_t i = 0; i < nv_data_len; ++i)
     {

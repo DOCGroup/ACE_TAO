@@ -475,8 +475,7 @@ Notify_Throughput::run_test ()
       this->suppliers_[static_cast<size_t> (i)]->
         TAO_Notify_Tests_StructuredPushSupplier::init (root_poa_.in ());
 
-      if (this->suppliers_[static_cast<size_t> (i)]->ACE_Task_Base::activate (
-            THR_NEW_LWP | THR_JOINABLE) != 0)
+      if (this->suppliers_[static_cast<size_t> (i)]->ACE_Task_Base::activate (THR_NEW_LWP | THR_JOINABLE) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "Cannot activate client threads\n"));

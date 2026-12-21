@@ -26,8 +26,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       PortableServer::Current_var current =
         PortableServer::Current::_narrow (current_object.in ());
 
-      CORBA::Object_var root_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var root_object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (root_object.in ());

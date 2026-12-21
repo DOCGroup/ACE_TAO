@@ -22,11 +22,9 @@ Client_Task::svc ()
   try
     {
       // Apply sync_none policy
-      CORBA::Object_var const object =
-        orb_->resolve_initial_references ("PolicyCurrent");
+      CORBA::Object_var const object = orb_->resolve_initial_references ("PolicyCurrent");
 
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       if (CORBA::is_nil (policy_current.in ()))
         {

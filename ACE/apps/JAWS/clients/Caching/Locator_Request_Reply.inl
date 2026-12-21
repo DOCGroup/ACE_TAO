@@ -7,8 +7,7 @@ ACE_URL_Locator_Request::ACE_URL_Locator_Request ()
 }
 
 ACE_INLINE
-ACE_URL_Locator_Request::~ACE_URL_Locator_Request ()
-  = default;
+ACE_URL_Locator_Request::~ACE_URL_Locator_Request () = default;
 
 ACE_INLINE int
 ACE_URL_Locator_Request::how () const
@@ -77,8 +76,7 @@ ACE_URL_Locator_Reply::ACE_URL_Locator_Reply ()
 }
 
 ACE_INLINE
-ACE_URL_Locator_Reply::~ACE_URL_Locator_Reply ()
-  = default;
+ACE_URL_Locator_Reply::~ACE_URL_Locator_Reply () = default;
 
 ACE_INLINE size_t
 ACE_URL_Locator_Reply::num_offers () const

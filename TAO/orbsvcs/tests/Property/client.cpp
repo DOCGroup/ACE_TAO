@@ -152,8 +152,7 @@ int
 Client::test_get_all_property_names ()
 {
   // Get the size.
-  CORBA::ULong const num_of_properties =
-    propsetdef_->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = propsetdef_->get_number_of_properties ();
 
   // Get half on the names and half of on the iterator.
   CORBA::ULong const how_many = num_of_properties / 2;
@@ -242,8 +241,7 @@ Client::test_get_properties ()
   CosPropertyService::Properties_out properties_out (properties_ptr);
 
   // Get the properties.
-  CORBA::Boolean const return_val = propsetdef_->get_properties (names,
-                                                           properties_out);
+  CORBA::Boolean const return_val = propsetdef_->get_properties (names, properties_out);
   ACE_UNUSED_ARG (return_val);
 
   // Get the value to the _var.
@@ -415,8 +413,7 @@ int
 Client::test_get_all_properties ()
 {
   // Get the number of current properties.
-  CORBA::ULong const num_of_properties =
-    this->propsetdef_->get_number_of_properties ();
+  CORBA::ULong const num_of_properties = this->propsetdef_->get_number_of_properties ();
   ACE_UNUSED_ARG (num_of_properties);
 
   // Get half on the properties and half of on the iterator.

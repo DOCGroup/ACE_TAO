@@ -107,9 +107,7 @@ run_main (int, ACE_TCHAR *[])
 
       while (i.next (data) != 0)
         {
-          ACE_DEBUG ((LM_DEBUG,
-                      "%@, deletion function set=%d\n",
-                      data->alloc_, data->dfunc_ != nullptr));
+          ACE_DEBUG ((LM_DEBUG, "%@, deletion function set=%d\n", data->alloc_, data->dfunc_ != nullptr));
           i.advance ();
         }
     }

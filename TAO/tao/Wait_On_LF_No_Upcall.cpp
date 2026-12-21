@@ -26,8 +26,7 @@ namespace TAO
     if ((this->transport_->opened_as () == TAO::TAO_SERVER_ROLE) &&
         (this->transport_->bidirectional_flag () == -1))
       {
-        TAO_ORB_Core_TSS_Resources * const tss =
-          this->transport_->orb_core ()->get_tss_resources ();
+        TAO_ORB_Core_TSS_Resources * const tss = this->transport_->orb_core ()->get_tss_resources ();
 
         if (tss->upcalls_temporarily_suspended_on_this_thread_)
           {

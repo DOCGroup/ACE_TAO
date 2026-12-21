@@ -134,9 +134,7 @@ ACE_SV_Semaphore_Simple::ACE_SV_Semaphore_Simple (key_t k,
   ACE_TRACE ("ACE_SV_Semaphore_Simple::ACE_SV_Semaphore_Simple");
   if (this->open (k, flags, initial_value, n, perms) == -1)
     {
-      ACELIB_ERROR ((LM_ERROR,
-                     ACE_TEXT ("%p\n"),
-                     ACE_TEXT ("ACE_SV_Semaphore::ACE_SV_Semaphore")));
+      ACELIB_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("ACE_SV_Semaphore::ACE_SV_Semaphore")));
     }
 }
 

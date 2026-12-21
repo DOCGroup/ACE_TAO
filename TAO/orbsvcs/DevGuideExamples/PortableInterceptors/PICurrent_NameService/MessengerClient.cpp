@@ -16,8 +16,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // transfers to ORBInitializer_var.
       ClientInitializer * const temp_initializer = new ClientInitializer;
 
-      PortableInterceptor::ORBInitializer_var const orb_initializer =
-        temp_initializer;
+      PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 

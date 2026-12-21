@@ -69,9 +69,7 @@ Handle_L_Dgram::init (int argc, ACE_TCHAR *argv[])
         break;
       }
 
-  ACE_OS::strsncpy (this->rendezvous,
-                    r,
-                    std::size (this->rendezvous));
+  ACE_OS::strsncpy (this->rendezvous, r, std::size (this->rendezvous));
   ACE_OS::unlink (this->rendezvous);
   sudg.set (this->rendezvous);
   if (this->open (sudg) == -1)

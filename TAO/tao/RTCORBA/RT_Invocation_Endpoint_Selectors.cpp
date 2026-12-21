@@ -157,8 +157,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
   }
 
   // Get the priority model policy.
-  CORBA::Policy_var const priority_model_policy =
-    rt_stub->get_cached_policy (TAO_CACHED_POLICY_PRIORITY_MODEL);
+  CORBA::Policy_var const priority_model_policy = rt_stub->get_cached_policy (TAO_CACHED_POLICY_PRIORITY_MODEL);
 
   // Get the bands policy.
   CORBA::Policy_var const bands_policy =
@@ -196,8 +195,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
   else
     {
       // Get the protocol hooks.
-      TAO_Protocols_Hooks * const protocol_hooks =
-        r.stub ()->orb_core ()->get_protocols_hooks ();
+      TAO_Protocols_Hooks * const protocol_hooks = r.stub ()->orb_core ()->get_protocols_hooks ();
 
       if (protocol_hooks != nullptr)
         {

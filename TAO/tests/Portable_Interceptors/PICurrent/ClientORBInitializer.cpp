@@ -17,8 +17,7 @@ void
 ClientORBInitializer::post_init (
     PortableInterceptor::ORBInitInfo_ptr info)
 {
-  CORBA::Object_var const obj =
-    info->resolve_initial_references ("PICurrent");
+  CORBA::Object_var const obj = info->resolve_initial_references ("PICurrent");
 
   PortableInterceptor::Current_var const pi_current =
     PortableInterceptor::Current::_narrow (obj.in ());
@@ -43,8 +42,7 @@ ClientORBInitializer::post_init (
                         ENOMEM),
                       CORBA::COMPLETED_NO));
 
-  PortableInterceptor::ClientRequestInterceptor_var const interceptor =
-    foo;
+  PortableInterceptor::ClientRequestInterceptor_var const interceptor = foo;
 
   info->add_client_request_interceptor (interceptor.in ());
 }

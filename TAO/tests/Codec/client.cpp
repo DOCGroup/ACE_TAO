@@ -15,8 +15,7 @@ gen_wstring (CORBA::ULong const max_length)
   CORBA::ULong const len = max_length;
   WString buf (CORBA::wstring_alloc (len), &CORBA::wstring_free);
   CORBA::ULong i {};
-  CORBA::WChar const limit =
-    ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
+  CORBA::WChar const limit = ACE_OutputCDR::wchar_maxbytes() == 1 ? ACE_OCTET_MAX : ACE_WCHAR_MAX;
   while (i < len)
     {
       CORBA::WChar const wc = ACE_OS::rand () % limit;

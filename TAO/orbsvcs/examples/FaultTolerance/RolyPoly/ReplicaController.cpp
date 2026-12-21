@@ -52,12 +52,9 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
 {
   try
   {
-    CORBA::Object_var const pic_obj =
-      orb->resolve_initial_references ("PICurrent");
+    CORBA::Object_var const pic_obj = orb->resolve_initial_references ("PICurrent");
 
-    PortableInterceptor::Current_var const pic =
-      PortableInterceptor::Current::_narrow (
-        pic_obj.in ());
+    PortableInterceptor::Current_var const pic = PortableInterceptor::Current::_narrow (pic_obj.in ());
 
     pic->set_slot (state_slot_id (), state);
   }
@@ -76,8 +73,7 @@ ReplicaController (CORBA::ORB_ptr orb)
 {
   try
   {
-    CORBA::Object_var const poa_object =
-      orb_->resolve_initial_references ("RootPOA");
+    CORBA::Object_var const poa_object = orb_->resolve_initial_references ("RootPOA");
 
     root_poa_ = PortableServer::POA::_narrow (poa_object.in ());
   }
@@ -99,8 +95,7 @@ ReplicaController (CORBA::ORB_ptr orb)
 
   group_ = std::make_unique<ACE_TMCast::Group> (address, uuid.to_string ()->c_str ());
 
-  int const r = ACE_Thread_Manager::instance ()->spawn (
-    &ReplicaController::listener_thunk, this);
+  int const r = ACE_Thread_Manager::instance ()->spawn (&ReplicaController::listener_thunk, this);
 
   if (r < 0)
   {
@@ -158,11 +153,9 @@ listener ()
       {
         PortableServer::POA_var const poa = resolve_poa (adapter_name);
 
-        PortableServer::ServantBase_var const servant =
-          poa->id_to_servant (object_id);
+        PortableServer::ServantBase_var const servant = poa->id_to_servant (object_id);
 
-        Checkpointable * const target =
-          dynamic_cast<Checkpointable*> (servant.in ());
+        Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
 
         if (target != nullptr)
         {
@@ -314,8 +307,7 @@ ReplicaController::send_reply (
 
         PortableServer::POA_var const poa = resolve_poa (an.in ());
 
-        PortableServer::ServantBase_var const servant =
-          poa->id_to_servant (oid.in ());
+        PortableServer::ServantBase_var const servant = poa->id_to_servant (oid.in ());
 
         Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
 
@@ -413,8 +405,7 @@ namespace
   FT::FTRequestServiceContext*
   extract_context (PortableInterceptor::ServerRequestInfo_ptr ri)
   {
-    IOP::ServiceContext_var const svc =
-      ri->get_request_service_context (IOP::FT_REQUEST);
+    IOP::ServiceContext_var const svc = ri->get_request_service_context (IOP::FT_REQUEST);
 
     TAO_InputCDR cdr (reinterpret_cast<char const *> (svc->context_data.get_buffer ()),
                       svc->context_data.length ());

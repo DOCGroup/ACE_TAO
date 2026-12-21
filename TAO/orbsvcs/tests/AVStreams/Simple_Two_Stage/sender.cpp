@@ -396,8 +396,7 @@ Sender::pace_data ()
           elapsed_timer.start ();
 
           // Send frame.
-          int const result =
-            this->protocol_object_->send_frame (std::addressof (this->mb_));
+          int const result = this->protocol_object_->send_frame (std::addressof (this->mb_));
 
           if (result < 0)
           {

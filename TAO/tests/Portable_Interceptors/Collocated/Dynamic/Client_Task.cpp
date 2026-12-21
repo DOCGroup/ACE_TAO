@@ -16,11 +16,9 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var const object =
-        corb_->string_to_object (input_.c_str ());
+      CORBA::Object_var const object = corb_->string_to_object (input_.c_str ());
 
-      Test_Interceptors::Visual_var const server =
-        Test_Interceptors::Visual::_narrow (object.in ());
+      Test_Interceptors::Visual_var const server = Test_Interceptors::Visual::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
         {

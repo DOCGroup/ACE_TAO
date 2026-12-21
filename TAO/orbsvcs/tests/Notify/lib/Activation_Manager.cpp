@@ -23,8 +23,7 @@ TAO_Notify_Tests_Activation_Manager::TAO_Notify_Tests_Activation_Manager ()
   LOOKUP_MANAGER->_register (this);
 }
 
-TAO_Notify_Tests_Activation_Manager::~TAO_Notify_Tests_Activation_Manager ()
-= default;
+TAO_Notify_Tests_Activation_Manager::~TAO_Notify_Tests_Activation_Manager () = default;
 
 int
 TAO_Notify_Tests_Activation_Manager::ior_output_file (ACE_TCHAR const *file_name)
@@ -230,8 +229,7 @@ TAO_Notify_Tests_Activation_Manager::write_ior ()
   LOOKUP_MANAGER->resolve (orb);
 
   // Write IOR to a file, if asked.
-  CORBA::String_var const str =
-    orb->object_to_string (am_object.in ());
+  CORBA::String_var const str = orb->object_to_string (am_object.in ());
 
   if (this->ior_output_file_)
     {
@@ -272,8 +270,7 @@ TAO_Notify_Tests_Activation_Manager::signal_peer ()
   CORBA::ORB_var orb;
   LOOKUP_MANAGER->resolve (orb);
 
-  CORBA::Object_var const object =
-    orb->string_to_object (this->ior_input_file_.c_str ());
+  CORBA::Object_var const object = orb->string_to_object (this->ior_input_file_.c_str ());
 
   Notify_Test::Activation_Manager_var const peer = Notify_Test::Activation_Manager::_narrow (object.in ());
 

@@ -120,8 +120,7 @@ ACE_Control_Block::ACE_Name_Node::name () const
   return this->name_;
 }
 
-ACE_Control_Block::ACE_Malloc_Header::ACE_Malloc_Header ()
-= default;
+ACE_Control_Block::ACE_Malloc_Header::ACE_Malloc_Header () = default;
 
 void
 ACE_Control_Block::ACE_Name_Node::dump () const

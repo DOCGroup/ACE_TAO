@@ -142,8 +142,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
   CORBA::Policy_var policy =
     policies.get_cached_policy (TAO_CACHED_POLICY_PRIORITY_MODEL);
 
-  RTCORBA::PriorityModelPolicy_var const priority_model =
-    RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
+  RTCORBA::PriorityModelPolicy_var const priority_model = RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
   if (!CORBA::is_nil (priority_model.in ()))
     {
@@ -498,11 +497,9 @@ TAO_Thread_Pool *
 TAO_POA_RT_Policy_Validator::extract_thread_pool (TAO_ORB_Core &orb_core,
                                                   TAO_Policy_Set &policies)
 {
-  CORBA::Policy_var const policy =
-    policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
+  CORBA::Policy_var const policy = policies.get_cached_policy (TAO_CACHED_POLICY_THREADPOOL);
 
-  RTCORBA::ThreadpoolPolicy_var const thread_pool_policy =
-    RTCORBA::ThreadpoolPolicy::_narrow (policy.in ());
+  RTCORBA::ThreadpoolPolicy_var const thread_pool_policy = RTCORBA::ThreadpoolPolicy::_narrow (policy.in ());
 
   if (CORBA::is_nil (thread_pool_policy.in ()))
     {

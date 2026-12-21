@@ -130,8 +130,7 @@ Stock_StockBrokerHome_i::create (Stock::StockDistributor_ptr dist,
       // Since the broker has nothing to do with any of the RTCORBA
       // mechanisms, we can activate it under the <default_POA>, which
       // is the <RootPOA>.
-      Stock_StockBroker_i *const broker =
-        new Stock_StockBroker_i (orb_.in (), dist, stock_name);
+      Stock_StockBroker_i *const broker = new Stock_StockBroker_i (orb_.in (), dist, stock_name);
       PortableServer::ServantBase_var owner_transfer (broker);
       this->broker_ = broker->_this ();
     }

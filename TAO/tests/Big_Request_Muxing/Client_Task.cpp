@@ -62,10 +62,8 @@ Client_Task::svc ()
     {
       this->validate_connection ();
 
-      CORBA::Object_var const object =
-        this->orb_->resolve_initial_references ("PolicyCurrent");
-      CORBA::PolicyCurrent_var const policy_current =
-        CORBA::PolicyCurrent::_narrow (object.in ());
+      CORBA::Object_var const object = this->orb_->resolve_initial_references ("PolicyCurrent");
+      CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (object.in ());
 
       CORBA::Any scope_as_any;
       scope_as_any <<= this->sync_scope_;

@@ -133,16 +133,13 @@ Manager::init (int argc, ACE_TCHAR * argv[])
   this->orb_ = CORBA::ORB_init (argc, argv);
 
   // Obtain the RootPOA.
-  CORBA::Object_var const obj_var =
-    this->orb_->resolve_initial_references ("RootPOA");
+  CORBA::Object_var const obj_var = this->orb_->resolve_initial_references ("RootPOA");
 
   // Get the POA_var object from Object_var.
-  PortableServer::POA_var const root_poa_var =
-    PortableServer::POA::_narrow (obj_var.in ());
+  PortableServer::POA_var const root_poa_var = PortableServer::POA::_narrow (obj_var.in ());
 
   // Get the POAManager of the RootPOA.
-  PortableServer::POAManager_var const poa_manager_var =
-    root_poa_var->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager_var = root_poa_var->the_POAManager ();
 
   poa_manager_var->activate ();
 
@@ -195,8 +192,7 @@ Manager::activate_servant ()
 
   // Try to create a reference with user created ID in new_poa
   // which uses ServantLocator.
-  PortableServer::ObjectId_var const oid_var =
-    PortableServer::string_to_ObjectId ("Simple_Server");
+  PortableServer::ObjectId_var const oid_var = PortableServer::string_to_ObjectId ("Simple_Server");
 
   this->server_ =
     new_poa_var_->create_reference_with_id (oid_var.in (),

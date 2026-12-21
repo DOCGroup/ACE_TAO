@@ -21,8 +21,7 @@ PortableGroup_Request_Dispatcher::dispatch (TAO_ORB_Core *orb_core,
       PortableGroup::TagGroupTaggedComponent group;
 
       // Extract a Group ID from the profile if it exists.
-      int const result = TAO_UIPMC_Profile::extract_group_component (tagged_profile,
-                                                                     group);
+      int const result = TAO_UIPMC_Profile::extract_group_component (tagged_profile, group);
       if (result == 0)
         {
           // Got a group.  Dispatch based on the group ID

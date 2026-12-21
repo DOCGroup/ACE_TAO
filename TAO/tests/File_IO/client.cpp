@@ -107,8 +107,7 @@ MTTEST (void *args)
       File::System_var const file_system = File::System::_narrow (object.in ());
 
       // Create the file filename i.e "test"
-      File::Descriptor_var const fd = file_system->open (
-        ACE_TEXT_ALWAYS_CHAR (context.file_name.c_str ()), O_RDONLY);
+      File::Descriptor_var const fd = file_system->open (ACE_TEXT_ALWAYS_CHAR (context.file_name.c_str ()), O_RDONLY);
 
       for (int i {}; i < context.iterations; ++i)
         {

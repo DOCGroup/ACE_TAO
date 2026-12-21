@@ -66,12 +66,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       id = poa->activate_object (std::addressof (delegated_servant));
       object_act = poa->id_to_reference (id.in ());
 
-      Multiple::Bottom_var const bottom =
-        Multiple::Bottom::_narrow (object_act.in ());
+      Multiple::Bottom_var const bottom = Multiple::Bottom::_narrow (object_act.in ());
 
       // Now we stringify the object reference.
-      CORBA::String_var const ior =
-        orb->object_to_string (bottom.in ());
+      CORBA::String_var const ior = orb->object_to_string (bottom.in ());
 
       ACE_DEBUG ((LM_DEBUG, "Activated as <%C>\n", ior.in ()));
 

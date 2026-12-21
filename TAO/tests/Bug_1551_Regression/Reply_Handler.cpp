@@ -11,8 +11,7 @@ Reply_Handler::short_sleep ()
 {
   this->check_counter ();
 
-  Test::AMI_HelloHandler_var const current =
-    this->_this ();
+  Test::AMI_HelloHandler_var const current = this->_this ();
 
   this->hello_->sendc_short_sleep (current.in ());
 }
@@ -45,8 +44,7 @@ Reply_Handler::short_sleep_excep (
 #endif /* 0 */
     }
 
-  Test::AMI_HelloHandler_var const current =
-    this->_this ();
+  Test::AMI_HelloHandler_var const current = this->_this ();
 
   this->hello_->sendc_short_sleep (current.in ());
 }

@@ -219,11 +219,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object_var =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const poa_var =
-        PortableServer::POA::_narrow (object_var.in ());
+      PortableServer::POA_var const poa_var = PortableServer::POA::_narrow (object_var.in ());
 
-      PortableServer::POAManager_var const poa_manager_var =
-        poa_var->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager_var = poa_var->the_POAManager ();
 
       poa_manager_var->activate ();
 
@@ -238,8 +236,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // We reuse the object_var smart pointer!
       object_var = orb->string_to_object (ior.c_str ());
 
-      A::AMI_Test_var const ami_test_var =
-        A::AMI_Test::_narrow (object_var.in ());
+      A::AMI_Test_var const ami_test_var = A::AMI_Test::_narrow (object_var.in ());
 
       if (CORBA::is_nil (ami_test_var.in ()))
         {
@@ -250,13 +247,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       // Instantiate the ReplyHandler and register that with the POA.
-      PortableServer::ObjectId_var const id =
-        poa_var->activate_object (std::addressof (handler));
+      PortableServer::ObjectId_var const id = poa_var->activate_object (std::addressof (handler));
 
       CORBA::Object_var const object = poa_var->id_to_reference (id.in ());
 
-      A::AMI_AMI_TestHandler_var const the_handler_var =
-        A::AMI_AMI_TestHandler::_narrow (object.in ());
+      A::AMI_AMI_TestHandler_var const the_handler_var = A::AMI_AMI_TestHandler::_narrow (object.in ());
 
       // Begin test of attributes
       ami_test_var->sendc_get_yadda (the_handler_var.in ());

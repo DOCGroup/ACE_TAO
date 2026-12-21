@@ -79,8 +79,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const test_obj = root_poa->id_to_reference (id.in ());
 
-      Interop::CDR_Out_Arg_var const server =
-        Interop::CDR_Out_Arg::_narrow (test_obj.in ());
+      Interop::CDR_Out_Arg_var const server = Interop::CDR_Out_Arg::_narrow (test_obj.in ());
 
       CORBA::String_var const ior = orb->object_to_string (server.in ());
 

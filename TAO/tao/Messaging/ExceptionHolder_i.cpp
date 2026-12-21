@@ -65,8 +65,7 @@ namespace TAO
               throw ::CORBA::MARSHAL (TAO::VMCID, CORBA::COMPLETED_MAYBE);
             }
 
-          std::unique_ptr<CORBA::SystemException> exception (
-            TAO::create_system_exception (type_id.in ()));
+          std::unique_ptr<CORBA::SystemException> exception (TAO::create_system_exception (type_id.in ()));
 
           if (!exception)
             {

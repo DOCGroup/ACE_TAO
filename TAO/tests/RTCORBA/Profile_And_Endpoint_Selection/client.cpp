@@ -227,8 +227,7 @@ Client::Client (test_ptr test,
     orb_ (CORBA::ORB::_duplicate (orb)),
     current_ (RTCORBA::Current::_duplicate (current)),
     rt_orb_ (RTCORBA::RTORB::_duplicate (rt_orb)),
-    policy_manager_ (CORBA::PolicyManager::_duplicate (policy_manager)),
-    options_ (options)
+    policy_manager_ (CORBA::PolicyManager::_duplicate (policy_manager)), options_ (options)
 {
 }
 
@@ -275,10 +274,7 @@ Client::priority_invocations (int debug)
 
   for (size_t i = 0; i < priorities.size (); ++i)
     {
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
 
       int const activate_result = workers[i]->activate (flags);
       if (activate_result != 0)
@@ -298,12 +294,7 @@ Client::set_client_protocols_policies (int debug)
 {
   CORBA::PolicyList policies;
 
-  int const result =
-    get_protocols ("client",
-                   this->options_.protocols_file,
-                   this->rt_orb_.in (),
-                   policies,
-                   debug);
+  int const result = get_protocols ("client", this->options_.protocols_file, this->rt_orb_.in (), policies, debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -321,12 +312,7 @@ Client::set_priority_bands (int debug)
 {
   CORBA::PolicyList policies;
 
-  int const result =
-    get_priority_bands ("client",
-                        this->options_.bands_file,
-                        this->rt_orb_.in (),
-                        policies,
-                        debug);
+  int const result = get_priority_bands ("client", this->options_.bands_file, this->rt_orb_.in (), policies, debug);
   if (result != 0)
     {
       ACE_ERROR ((LM_ERROR,
@@ -383,8 +369,7 @@ Task::Task (ACE_Thread_Manager &thread_manager,
             CORBA::ORB_ptr orb,
             Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb)),
-    options_ (options)
+    orb_ (CORBA::ORB::_duplicate (orb)), options_ (options)
 {
 }
 
@@ -396,20 +381,17 @@ Task::svc ()
       CORBA::Object_var object =
         this->orb_->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("ORBPolicyManager");
 
-      CORBA::PolicyManager_var const policy_manager =
-        CORBA::PolicyManager::_narrow (object.in ());
+      CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (object.in ());
 
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 
-      RTCORBA::Current_var const current =
-        RTCORBA::Current::_narrow (object.in ());
+      RTCORBA::Current_var const current = RTCORBA::Current::_narrow (object.in ());
 
       current->the_priority (0);
 
@@ -492,8 +474,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       Client_Options options;
 
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       int const parse_args_result = parse_args (argc, argv, options);
       if (parse_args_result != 0)
@@ -517,10 +498,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  options);
 
       // Task activation flags.
-      long const flags =
-        THR_NEW_LWP |
-        THR_JOINABLE |
-        orb->orb_core ()->orb_params ()->thread_creation_flags ();
+      long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
 
       // Activate task.
       int const activate_result = task.activate (flags);

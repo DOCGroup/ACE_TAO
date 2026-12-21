@@ -54,8 +54,7 @@ Clerk_i::read_ior (ACE_TCHAR const * filename)
                       ACE_TEXT("iors -> |%C|\n"),
                       str));
 
-          CORBA::Object_var const objref =
-            this->orb_->string_to_object (str);
+          CORBA::Object_var const objref = this->orb_->string_to_object (str);
 
           // Return if the server reference is nil.
           if (CORBA::is_nil (objref.in ()))
@@ -173,8 +172,7 @@ Clerk_i::get_first_IOR ()
       CORBA::Object_var temp_object =
         this->naming_client_->resolve (server_context_name);
 
-      CosNaming::NamingContext_var const server_context =
-        CosNaming::NamingContext::_narrow (temp_object.in ());
+      CosNaming::NamingContext_var const server_context = CosNaming::NamingContext::_narrow (temp_object.in ());
 
       if (CORBA::is_nil (server_context.in ()))
       {
@@ -195,8 +193,7 @@ Clerk_i::get_first_IOR ()
       temp_object =
         server_context->resolve (server_name);
 
-      CosTime::TimeService_var const obj =
-        CosTime::TimeService::_narrow (temp_object.in ());
+      CosTime::TimeService_var const obj = CosTime::TimeService::_narrow (temp_object.in ());
 
       if (CORBA::is_nil (obj.in ()))
       {
@@ -253,8 +250,7 @@ Clerk_i::next_n_IORs (CosNaming::BindingIterator_var const &iter,
               server_name.length (1);
               server_name[0].id = binding->binding_name[0].id;
 
-              CORBA::Object_var const temp_object =
-                server_context->resolve (server_name);
+              CORBA::Object_var const temp_object = server_context->resolve (server_name);
 
               CosTime::TimeService_var const server =
                 CosTime::TimeService::_narrow (temp_object.in ());
@@ -306,8 +302,7 @@ Clerk_i::create_clerk ()
         clerk_impl->_this ();
 
       // Convert the clerk reference to a string.
-      CORBA::String_var const objref_clerk =
-        this->orb_->object_to_string (this->time_service_clerk_.in ());
+      CORBA::String_var const objref_clerk = this->orb_->object_to_string (this->time_service_clerk_.in ());
 
       // Print the clerk IOR on the console.
       ORBSVCS_DEBUG ((LM_DEBUG,

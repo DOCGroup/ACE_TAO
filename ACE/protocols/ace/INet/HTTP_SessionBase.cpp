@@ -64,8 +64,7 @@ namespace ACE
         this->close ();
 
         unsigned long const f_reactor = use_reactor ? ACE_Synch_Options::USE_REACTOR : 0;
-        ACE_Synch_Options const sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor,
-                                          this->http_timeout_);
+        ACE_Synch_Options const sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor, this->http_timeout_);
 
         return this->connect_i (sync_opt);
       }

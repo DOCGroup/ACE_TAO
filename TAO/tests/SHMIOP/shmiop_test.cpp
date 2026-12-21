@@ -66,8 +66,7 @@ public:
     this->orb_->shutdown (false);
   }
 
-private:
-  CORBA::ORB_var const orb_;
+private: CORBA::ORB_var const orb_;
 };
 
 class ORB_Task : public ACE_Task_Base
@@ -102,8 +101,7 @@ public:
     return 1;
   }
 
-private:
-  CORBA::ORB_var const orb_;
+private: CORBA::ORB_var const orb_;
 };
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

@@ -19,8 +19,7 @@ TLS_Client::init (int argc, ACE_TCHAR *argv [])
 void
 TLS_Client::resolve_naming_service ()
 {
-  CORBA::Object_var const naming_obj =
-    this->orb_->resolve_initial_references (naming_service_name);
+  CORBA::Object_var const naming_obj = this->orb_->resolve_initial_references (naming_service_name);
 
   // Need to check return value for errors.
   if (CORBA::is_nil (naming_obj.in ()))
@@ -39,8 +38,7 @@ TLS_Client::resolve_TLS_Basic_factory ()
   name.length (1);
   name[0].id = CORBA::string_dup (basic_tls_log_factory_name);
 
-  CORBA::Object_var const obj =
-    this->naming_context_->resolve (name);
+  CORBA::Object_var const obj = this->naming_context_->resolve (name);
 
   this->basic_log_factory_ =
     DsLogAdmin::BasicLogFactory::_narrow (obj.in ());
@@ -60,10 +58,7 @@ TLS_Client::run_tests ()
 
   DsLogAdmin::LogId logid {};
 
-  DsLogAdmin::BasicLog_var const basic_log =
-    this->basic_log_factory_->create (logfullaction,
-                                      max_size,
-                                      logid);
+  DsLogAdmin::BasicLog_var const basic_log = this->basic_log_factory_->create (logfullaction, max_size, logid);
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Create returned logid = %u\n"), logid));
 

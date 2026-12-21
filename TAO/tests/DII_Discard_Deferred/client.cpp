@@ -46,14 +46,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      CORBA::Object_var const obj =
-        orb->string_to_object (options.ior.c_str ());
+      CORBA::Object_var const obj = orb->string_to_object (options.ior.c_str ());
 
       // The string is borrowed from the request's return Any, which owns it.
       char const *the_string {};
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII (using get_response())\n"));
 
       CORBA::Request_var req = obj->_request ("get_string");
       req->set_return_type (CORBA::_tc_string);
@@ -70,8 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string));
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Deferred twoway DII (using poll_response())\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII (using poll_response())\n"));
 
       req = obj->_request ("get_string");
       req->set_return_type (CORBA::_tc_string);
@@ -93,15 +90,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string));
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Deferred twoway DII with discarded request\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Deferred twoway DII with discarded request\n"));
 
       req = obj->_request ("get_string");
       req->set_return_type (CORBA::_tc_string);
 
       req->send_deferred ();
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - Discarding request and waiting 5 seconds\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - Discarding request and waiting 5 seconds\n"));
 
       // Simulate other activity that exercises dynamic memory management.
       req = CORBA::Request::_nil ();
@@ -115,8 +110,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - continue\n"));
 
-      ACE_DEBUG ((LM_INFO,
-                  "(%P|%t) - #### Oneway shutdown DII\n"));
+      ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Oneway shutdown DII\n"));
 
       req = obj->_request ("shutdown");
       req->send_oneway ();

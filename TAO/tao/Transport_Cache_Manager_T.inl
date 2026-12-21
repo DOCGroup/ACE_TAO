@@ -185,8 +185,7 @@ namespace TAO
                 TAOLIB_ERROR ((LM_ERROR,
                   ACE_TEXT ("TAO (%P|%t) - Transport_Cache_Manager_T::")
                   ACE_TEXT ("close, failed to cancel idle scanner timer %Ld, ")
-                  ACE_TEXT ("result %d\n"),
-                  timer_id, cancel_result));
+                  ACE_TEXT ("result %d\n"), timer_id, cancel_result));
               }
           }
         else if (TAO_debug_level > 6)

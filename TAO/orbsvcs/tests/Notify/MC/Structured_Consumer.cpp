@@ -113,8 +113,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CosNotifyChannelAdmin::EventChannel_var const ec =
-        client.create_event_channel ("MyEventChannel", false);
+      CosNotifyChannelAdmin::EventChannel_var const ec = client.create_event_channel ("MyEventChannel", false);
 
 #ifdef TEST_QOS_MAX_QUEUE_LENGTH
       ACE_OS::printf ("%s: setting max queue length to 1000\n", argv[0]);
@@ -139,8 +138,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      CosNotifyChannelAdmin::ConsumerAdmin_var const admin =
-        create_consumeradmin (ec.in ());
+      CosNotifyChannelAdmin::ConsumerAdmin_var const admin = create_consumeradmin (ec.in ());
 
       if (CORBA::is_nil (admin.in ()))
         {

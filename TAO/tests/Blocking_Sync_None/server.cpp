@@ -41,11 +41,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object =
-        orb->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -54,8 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       if (parse_args (argc, argv, options) != 0)
       {
@@ -68,16 +65,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       1);
       PortableServer::ServantBase_var owner_transfer (blocking_sync_none_impl);
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (blocking_sync_none_impl);
+      PortableServer::ObjectId_var const id = root_poa->activate_object (blocking_sync_none_impl);
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
-      Test::Blocking_Sync_None_var const blocking_sync_none =
-        Test::Blocking_Sync_None::_narrow (object.in ());
+      Test::Blocking_Sync_None_var const blocking_sync_none = Test::Blocking_Sync_None::_narrow (object.in ());
 
-      CORBA::String_var const ior =
-        orb->object_to_string (blocking_sync_none.in ());
+      CORBA::String_var const ior = orb->object_to_string (blocking_sync_none.in ());
 
       // Write the IOR before activating the POA manager.
       {

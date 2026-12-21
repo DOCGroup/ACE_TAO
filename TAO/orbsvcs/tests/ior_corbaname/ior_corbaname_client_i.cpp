@@ -27,12 +27,10 @@ IOR_corbaname_Client_i::run ()
       corbaname_url += ACE_TEXT ("#STATUS");
 
       // Resolve the stringified name.
-      CORBA::Object_var const factory_object =
-        this->orb_->string_to_object (corbaname_url.c_str ());
+      CORBA::Object_var const factory_object = this->orb_->string_to_object (corbaname_url.c_str ());
 
       // Narrow
-      corbaname::Status_var const factory =
-        corbaname::Status::_narrow (factory_object.in ());
+      corbaname::Status_var const factory = corbaname::Status::_narrow (factory_object.in ());
 
       if (CORBA::is_nil (factory.in ()))
         {

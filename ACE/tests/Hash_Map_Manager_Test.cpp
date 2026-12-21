@@ -312,8 +312,7 @@ run_test ()
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("`%s' not found\n"),
-                             string_table[i].key_),
-                            -1);
+                             string_table[i].key_), -1);
         }
     }
 

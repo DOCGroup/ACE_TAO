@@ -41,8 +41,7 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
               ACE_TEXT ("(%P, %t) Initializing Consumer Client with lane priority = %d\n"),
               this->lane_priority_));
 
-  PortableServer::POAManager_var const poa_manager =
-    this->orb_objects_.root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->orb_objects_.root_poa_->the_POAManager ();
 
   poa_manager->activate ();
 
@@ -131,8 +130,7 @@ TAO_Notify_Lanes_Consumer_Client::create_rt_poa () const
   poa_policy_list[1] = activation_policy;
   poa_policy_list[2] = lanes_policy;
 
-  PortableServer::POAManager_var const poa_manager =
-    this->orb_objects_.root_poa_->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = this->orb_objects_.root_poa_->the_POAManager ();
 
   rt_poa = this->orb_objects_.root_poa_->create_POA ("RT POA!",
                                                      poa_manager.in (),

@@ -36,10 +36,7 @@ Receiver_QoS_Event_Handler::handle_input (ACE_HANDLE)
               "Inside handle_input () of Receiver_QoS_Event_Handler ()\n"));
 
   // Receive message from multicast group.
-  ssize_t const result =
-    this->dgram_mcast_qos_.recv (&iov,
-                                 1,
-                                 this->remote_addr_);
+  ssize_t const result = this->dgram_mcast_qos_.recv (&iov, 1, this->remote_addr_);
 
   if (result != -1)
     {

@@ -18,8 +18,7 @@ TAO_Naming_Context::TAO_Naming_Context (TAO_Naming_Context_Impl *impl)
 {
 }
 
-TAO_Naming_Context::~TAO_Naming_Context ()
-= default;
+TAO_Naming_Context::~TAO_Naming_Context () = default;
 
 PortableServer::POA_ptr
 TAO_Naming_Context::_default_POA (/*env*/)
@@ -338,8 +337,7 @@ TAO_Naming_Context::to_url_is_alnum_or_punctuation (char c)
   static char non_escaped_punctuation[] =
     { ';', '/', ':', '?', '@', '=', '+', '$', ',', '-',
       '_', '.', '!', '~', '*', '\'', '(', ')' };
-  size_t const non_escaped_punctuation_count =
-    std::size (non_escaped_punctuation);
+  size_t const non_escaped_punctuation_count = std::size (non_escaped_punctuation);
   for (char const *j = non_escaped_punctuation;
        j != non_escaped_punctuation + non_escaped_punctuation_count;
        ++j)

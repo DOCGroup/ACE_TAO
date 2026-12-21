@@ -47,9 +47,7 @@ public:
   MT_Server &operator= (MT_Server &&) = delete;
 
   /// Initialize the MT_Server state - parsing arguments and ...
-  int init (int argc,
-            ACE_TCHAR **argv,
-            TAO_ORB_Manager *orb_manager_ptr);
+  int init (int argc, ACE_TCHAR **argv, TAO_ORB_Manager *orb_manager_ptr);
 
   /// Just run it briefly
   int run_ORB_briefly ();

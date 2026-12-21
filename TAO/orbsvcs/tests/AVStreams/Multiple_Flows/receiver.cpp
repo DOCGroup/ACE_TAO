@@ -91,10 +91,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   while (frame != nullptr)
     {
       // Write the received data to the file.
-      size_t const result = std::fwrite (frame->rd_ptr (),
-                                              1,
-                                              frame->length (),
-                                              this->output_file_.get ());
+      size_t const result = std::fwrite (frame->rd_ptr (), 1, frame->length (), this->output_file_.get ());
 
       if (result != frame->length ())
         {

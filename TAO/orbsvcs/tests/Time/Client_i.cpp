@@ -291,8 +291,7 @@ Client_i::obtain_initial_references ()
                   "%C|\n",
                   name.c_str ()));
 
-      CORBA::Object_var const temp_object =
-        my_name_client_->resolve (clerk_name);
+      CORBA::Object_var const temp_object = my_name_client_->resolve (clerk_name);
 
       clerk_ = CosTime::TimeService::_narrow (temp_object.in ());
 
@@ -336,8 +335,7 @@ Client_i::init (int argc, ACE_TCHAR **argv)
           // An ior is specified for the client through a commandline
           // option or a file.
 
-          CORBA::Object_var const server_object =
-            this->orb_->string_to_object (this->ior_.c_str ());
+          CORBA::Object_var const server_object = this->orb_->string_to_object (this->ior_.c_str ());
 
           if (CORBA::is_nil (server_object.in ()))
             {

@@ -42,11 +42,9 @@ public:
 
   void test_bounded_string_arg (char const *message) override;
 
-  void test_fixed_array_arg (
-      ::Test::Fixed_Array const message) override;
+  void test_fixed_array_arg (::Test::Fixed_Array const message) override;
 
-  void test_var_array_arg (
-      ::Test::Var_Array const messages) override;
+  void test_var_array_arg (::Test::Var_Array const messages) override;
 
   void test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const &message) override;
 

@@ -117,13 +117,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     // Create a local event channel and register it
     TAO_EC_Event_Channel_Attributes attributes (poa.in (), poa.in ());
-    PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl =
-      new TAO_EC_Event_Channel (attributes);
+    PortableServer::Servant_var<TAO_EC_Event_Channel> const ec_impl = new TAO_EC_Event_Channel (attributes);
     ec_impl->activate ();
     PortableServer::ObjectId_var oid = poa->activate_object (ec_impl.in ());
     CORBA::Object_var const ec_obj = poa->id_to_reference (oid.in ());
-    RtecEventChannelAdmin::EventChannel_var const ec =
-      RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
+    RtecEventChannelAdmin::EventChannel_var const ec = RtecEventChannelAdmin::EventChannel::_narrow (ec_obj.in ());
 
     // Find the Naming Service.
     CORBA::Object_var obj = orb->resolve_initial_references ("NameService");
@@ -138,14 +136,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     RtecEventChannelAdmin::ProxyPushConsumer_var const consumer = admin->obtain_push_consumer ();
 
     // Instantiate an EchoEventSupplier_i servant.
-    PortableServer::Servant_var<EchoEventSupplier_i> const servant =
-      new EchoEventSupplier_i (orb.in ());
+    PortableServer::Servant_var<EchoEventSupplier_i> const servant = new EchoEventSupplier_i (orb.in ());
 
     // Register it with the RootPOA.
     oid = poa->activate_object (servant.in ());
     CORBA::Object_var const supplier_obj = poa->id_to_reference (oid.in ());
-    RtecEventComm::PushSupplier_var const supplier =
-      RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
+    RtecEventComm::PushSupplier_var const supplier = RtecEventComm::PushSupplier::_narrow (supplier_obj.in ());
 
     // Connect to the EC.
     ACE_SupplierQOS_Factory qos;
@@ -162,12 +158,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::ObjectId_var addr_srv_oid =
       poa->activate_object (addr_srv_impl.in ());
     CORBA::Object_var const addr_srv_obj = poa->id_to_reference (addr_srv_oid.in ());
-    RtecUDPAdmin::AddrServer_var const addr_srv =
-      RtecUDPAdmin::AddrServer::_narrow (addr_srv_obj.in ());
+    RtecUDPAdmin::AddrServer_var const addr_srv = RtecUDPAdmin::AddrServer::_narrow (addr_srv_obj.in ());
 
     // Create and initialize the sender object
-    PortableServer::Servant_var<TAO_ECG_UDP_Sender> const sender =
-      TAO_ECG_UDP_Sender::create ();
+    PortableServer::Servant_var<TAO_ECG_UDP_Sender> const sender = TAO_ECG_UDP_Sender::create ();
     TAO_ECG_UDP_Out_Endpoint endpoint;
     if (endpoint.dgram ().open (ACE_Addr::sap_any) == -1)
       {
@@ -189,8 +183,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     sender->connect (sub);
 
     // Create and initialize the receiver
-    PortableServer::Servant_var<TAO_ECG_UDP_Receiver> const receiver =
-      TAO_ECG_UDP_Receiver::create ();
+    PortableServer::Servant_var<TAO_ECG_UDP_Receiver> const receiver = TAO_ECG_UDP_Receiver::create ();
 
     // TAO_ECG_UDP_Receiver::init() takes a TAO_ECG_Refcounted_Endpoint.
     // If we don't clone our endpoint and pass &endpoint, the receiver will

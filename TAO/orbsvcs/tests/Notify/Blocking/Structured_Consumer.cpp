@@ -140,8 +140,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR, "Error: nil ConsumerAdmin.\n"), 1);
       }
 
-      Notify_Structured_Push_Consumer* consumer =
-        create_consumers (admin.in (), &client, client.options ());
+      Notify_Structured_Push_Consumer* consumer = create_consumers (admin.in (), &client, client.options ());
 
       sig->go ();
 

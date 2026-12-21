@@ -108,8 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->string_to_object (options.ior.c_str ());
 
       CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
-      PortableServer::POA_var const root =
-        PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POA_var const root = PortableServer::POA::_narrow (obj.in ());
       PortableServer::POAManager_var const pm = root->the_POAManager ();
       pm->activate ();
 

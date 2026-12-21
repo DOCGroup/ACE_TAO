@@ -33,8 +33,7 @@ Session::svc ()
       payload.length (this->payload_size_);
 
       // Get the number of peers just once.
-      CORBA::ULong const session_count =
-        this->other_sessions_.length ();
+      CORBA::ULong const session_count = this->other_sessions_.length ();
 
       for (; i != this->message_count_; ++i)
         {
@@ -192,10 +191,8 @@ Session::destroy ()
 {
   // Make sure local resources are released
 
-  PortableServer::POA_var const poa =
-    this->_default_POA ();
-  PortableServer::ObjectId_var const oid =
-    poa->servant_to_id (this);
+  PortableServer::POA_var const poa = this->_default_POA ();
+  PortableServer::ObjectId_var const oid = poa->servant_to_id (this);
   poa->deactivate_object (oid.in ());
 }
 

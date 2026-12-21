@@ -18,11 +18,9 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var const poa_object =
-        this->corb_->resolve_initial_references ("RootPOA");
+      CORBA::Object_var const poa_object = this->corb_->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       if (CORBA::is_nil (root_poa.in ()))
         {
@@ -31,14 +29,12 @@ Client_Task::svc ()
                             1);
         }
 
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       PortableServer::ServantBase_var const hello_impl (
         new Hello (this->corb_.in ()));
 
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (hello_impl.in ());
+      PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl.in ());
 
       CORBA::Object_var const object = root_poa->id_to_reference (id.in ());
 
@@ -50,8 +46,7 @@ Client_Task::svc ()
                   this->corb_->orb_core ()->optimize_collocation_objects (),
                   this->corb_->orb_core ()->use_global_collocation ()));
 
-      CORBA::Object_var const tmp =
-        this->corb_->string_to_object (input_);
+      CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
       Test::EventNode_var const event_node =
         Test::EventNode::_narrow (tmp.in ());

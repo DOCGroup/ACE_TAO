@@ -186,8 +186,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
             create_supplieradmin (ec.in ());
           ACE_ASSERT (!CORBA::is_nil (admin.in ()));
 
-          TAO_Notify_Tests_SequencePushSupplier* const supplier =
-            create_suppliers (admin.in (), client.root_poa ());
+          TAO_Notify_Tests_SequencePushSupplier* const supplier = create_suppliers (admin.in (), client.root_poa ());
 
           sig_impl->wait_for_startup ();
 

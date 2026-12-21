@@ -64,8 +64,7 @@ Server<Servant>::test_for_ins (char const *ior)
     {
       CORBA::Object_var const table_object = orb->resolve_initial_references ("IORTable");
 
-      IORTable::Table_var const adapter =
-        IORTable::Table::_narrow (table_object.in ());
+      IORTable::Table_var const adapter = IORTable::Table::_narrow (table_object.in ());
       if (CORBA::is_nil (adapter.in ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -120,9 +119,7 @@ Server<Servant>::init (char const *servant_name,
   // Make sure that you check for failures here via the try?!
   try
     {
-      CORBA::String_var const str =
-        this->orb_manager_.activate_under_child_poa (servant_name,
-                                                     this->servant_.in ());
+      CORBA::String_var const str = this->orb_manager_.activate_under_child_poa (servant_name, this->servant_.in ());
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("The IOR is: <%C>\n"),
@@ -274,8 +271,7 @@ Client<ServerInterface>::init (char const *,
 
       if (!this->ior_.empty ())
         {
-          CORBA::Object_var const server_object =
-            this->orb_->string_to_object (this->ior_.c_str ());
+          CORBA::Object_var const server_object = this->orb_->string_to_object (this->ior_.c_str ());
 
           if (CORBA::is_nil (server_object.in ()))
             ACE_ERROR_RETURN ((LM_ERROR,

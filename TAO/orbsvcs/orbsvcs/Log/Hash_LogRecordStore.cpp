@@ -68,8 +68,7 @@ TAO_Hash_LogRecordStore::TAO_Hash_LogRecordStore (
   char buf[32];
   std::snprintf (buf, sizeof (buf), "Log%d", static_cast<int> (id_));
 
-  PortableServer::POAManager_var const poa_manager =
-    log_poa->the_POAManager ();
+  PortableServer::POAManager_var const poa_manager = log_poa->the_POAManager ();
 
   this->iterator_poa_ =
     log_poa->create_POA(buf, poa_manager.in(), policies);
@@ -412,10 +411,8 @@ TAO_Hash_LogRecordStore::query_i (char const *constraint,
       PortableServer::ServantBase_var const safe_iter_query = iter_query;
 
       // Activate it.
-      PortableServer::ObjectId_var const oid =
-        this->iterator_poa_->activate_object (iter_query);
-      CORBA::Object_var const obj =
-        this->iterator_poa_->id_to_reference (oid.in ());
+      PortableServer::ObjectId_var const oid = this->iterator_poa_->activate_object (iter_query);
+      CORBA::Object_var const obj = this->iterator_poa_->id_to_reference (oid.in ());
 
       // Narrow it
       iter_out = DsLogAdmin::Iterator::_narrow (obj.in ());

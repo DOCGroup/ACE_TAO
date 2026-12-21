@@ -121,8 +121,7 @@ NContextExt_Client_i::run ()
       name[1].kind = CORBA::string_dup ("factory");
 
       // Get the stringified form of the name
-      CORBA::String_var const str_name =
-        this->naming_context_->to_string (name);
+      CORBA::String_var const str_name = this->naming_context_->to_string (name);
 
       CORBA::Object_var factory_object {};
 
@@ -137,8 +136,7 @@ NContextExt_Client_i::run ()
         }
 
       // Narrow
-      Web_Server::Iterator_Factory_var const factory =
-        Web_Server::Iterator_Factory::_narrow (factory_object.in ());
+      Web_Server::Iterator_Factory_var const factory = Web_Server::Iterator_Factory::_narrow (factory_object.in ());
 
       // Create bindings
       CosNaming::BindingIterator_var iter {};
@@ -169,8 +167,7 @@ NContextExt_Client_i::run ()
       // function, use a random object name.
       CORBA::String_var const obj_name = this->get_name ();
 
-      CORBA::String_var const url_string =
-        this->naming_context_->to_url (address, obj_name.in ());
+      CORBA::String_var const url_string = this->naming_context_->to_url (address, obj_name.in ());
 
       if (this->print_values_)
         {
@@ -201,8 +198,7 @@ NContextExt_Client_i::init (int argc, ACE_TCHAR *argv[])
   try
     {
       // First initialize the ORB, that will remove some arguments...
-      CORBA::ORB_var const orb =
-        CORBA::ORB_init (argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // There must be at least one argument, the file that has to be
       // retrieved
@@ -212,8 +208,7 @@ NContextExt_Client_i::init (int argc, ACE_TCHAR *argv[])
       }
 
       // Get a reference to the Naming Service
-      CORBA::Object_var const naming_context_object =
-        orb->resolve_initial_references ("NameService");
+      CORBA::Object_var const naming_context_object = orb->resolve_initial_references ("NameService");
 
       if (CORBA::is_nil (naming_context_object.in ()))
         {

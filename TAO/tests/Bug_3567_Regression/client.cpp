@@ -254,8 +254,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (poa_object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
       PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
@@ -264,13 +263,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Let the client perform the test in a separate thread
       state.replies.store (options.thread_count * options.iterations);
       Handler handler (state, options.debug);
-      PortableServer::ObjectId_var const id =
-        root_poa->activate_object (std::addressof (handler));
+      PortableServer::ObjectId_var const id = root_poa->activate_object (std::addressof (handler));
 
       CORBA::Object_var const hnd_object = root_poa->id_to_reference (id.in ());
 
-      A::AMI_AMI_TestHandler_var const the_handler_var =
-        A::AMI_AMI_TestHandler::_narrow (hnd_object.in ());
+      A::AMI_AMI_TestHandler_var const the_handler_var = A::AMI_AMI_TestHandler::_narrow (hnd_object.in ());
 
       handler.set_ami_test (server.in ());
 

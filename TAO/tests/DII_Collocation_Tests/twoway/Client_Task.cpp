@@ -31,8 +31,7 @@ Client_Task::svc ()
 {
   try
     {
-      CORBA::Object_var const obj =
-        this->corb_->string_to_object (input_.c_str ());
+      CORBA::Object_var const obj = this->corb_->string_to_object (input_.c_str ());
 
       if (CORBA::is_nil (obj.in ()))
       {
@@ -42,8 +41,7 @@ Client_Task::svc ()
           1);
       }
 
-      CORBA::Object_var const simple_test_obj =
-        this->corb_->string_to_object (simple_test_input_.c_str ());
+      CORBA::Object_var const simple_test_obj = this->corb_->string_to_object (simple_test_input_.c_str ());
 
       if (CORBA::is_nil (simple_test_obj.in ()))
       {

@@ -51,8 +51,7 @@ Test_i::test_method (CORBA::Boolean client_propagated,
                      CORBA::Short client_priority)
 {
   // Get the upcall thread's priority.
-  CORBA::Short const server_priority =
-    this->rt_current_->the_priority ();
+  CORBA::Short const server_priority = this->rt_current_->the_priority ();
 
   // Check which policy we are dealing with.
   if (!client_propagated)
@@ -168,8 +167,7 @@ parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 }
 
 int
-get_priority_bands (RTCORBA::PriorityBands &bands,
-                    ACE_TCHAR const *bands_file)
+get_priority_bands (RTCORBA::PriorityBands &bands, ACE_TCHAR const *bands_file)
 {
   //
   // Read bands from a file.
@@ -192,8 +190,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands,
     return -1;
   }
 
-  CORBA::ULong const bands_length =
-    (reader.replaced () + 1) / 2;
+  CORBA::ULong const bands_length = (reader.replaced () + 1) / 2;
   bands.length (bands_length);
 
   int result = 1;
@@ -366,19 +363,16 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var object =
         orb->resolve_initial_references ("RTORB");
 
-      RTCORBA::RTORB_var const rt_orb =
-        RTCORBA::RTORB::_narrow (object.in ());
+      RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
       // Get the RootPOA.
       object =
         orb->resolve_initial_references ("RootPOA");
 
-      PortableServer::POA_var const root_poa =
-        PortableServer::POA::_narrow (object.in ());
+      PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (object.in ());
 
       // Get the POA Manager.
-      PortableServer::POAManager_var const poa_manager =
-        root_poa->the_POAManager ();
+      PortableServer::POAManager_var const poa_manager = root_poa->the_POAManager ();
 
       // Obtain priority bands to be used in this test from the file
       // specified by the user.
@@ -476,8 +470,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_policy_list.length (3);
 
       // Default POA priority comes from the 'middle' lane's priority.
-      CORBA::Short const poa_priority =
-        lanes[lanes.length () / 2].lane_priority;
+      CORBA::Short const poa_priority = lanes[lanes.length () / 2].lane_priority;
 
       // Create a priority model policy.
       poa_policy_list[0] =
@@ -548,8 +541,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::INTERNAL const& exception)
     {
-      const int minor_code =
-        exception.minor ();
+      const int minor_code = exception.minor ();
 
       if (errno == EPERM)
         {

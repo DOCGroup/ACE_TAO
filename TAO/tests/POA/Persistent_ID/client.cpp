@@ -67,16 +67,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return parse_args_result;
       }
 
-      CORBA::Object_var const object =
-        orb->string_to_object (options.ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
-      test_var const test1 =
-        test::_narrow (object.in ());
+      test_var const test1 = test::_narrow (object.in ());
 
       test1->method ();
 
-      test_var const test2 =
-        test1->create_POA ();
+      test_var const test2 = test1->create_POA ();
 
       test2->method ();
 
@@ -93,8 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       ex._name()));
         }
 
-      test_var const test3 =
-        test1->create_POA ();
+      test_var const test3 = test1->create_POA ();
 
       test2->method ();
 

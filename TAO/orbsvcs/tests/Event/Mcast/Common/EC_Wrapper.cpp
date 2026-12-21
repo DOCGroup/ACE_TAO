@@ -3,8 +3,7 @@
 #include <utility>
 #include <memory>
 
-EC_Wrapper::EC_Wrapper ()
-  = default;
+EC_Wrapper::EC_Wrapper () = default;
 
 PortableServer::Servant_var<EC_Wrapper>
 EC_Wrapper::create ()

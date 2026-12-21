@@ -25,10 +25,7 @@ TAO_Notify_ThreadPool_Consumer::init (
   this->max_events_ = max_events;
   this->delay_ = ACE_Time_Value (delay, {});
 
-  ACE_DEBUG ((LM_DEBUG,
-              "(%P, %t)Consumer Delay = %:, param = %Ld\n",
-              this->delay_.sec (),
-              delay));
+  ACE_DEBUG ((LM_DEBUG, "(%P, %t)Consumer Delay = %:, param = %Ld\n", this->delay_.sec (), delay));
 
   this->connect ();
 }

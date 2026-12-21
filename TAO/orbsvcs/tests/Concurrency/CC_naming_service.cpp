@@ -129,8 +129,7 @@ CC_naming_service::init_naming_service ()
                             -1);
         }
 
-      CORBA::Object_var const factory_obj =
-        this->get_obj_from_name ("CosConcurrency", "LockSetFactory");
+      CORBA::Object_var const factory_obj = this->get_obj_from_name ("CosConcurrency", "LockSetFactory");
 
       this->factory_ =
         CosConcurrencyControl::LockSetFactory::_narrow
