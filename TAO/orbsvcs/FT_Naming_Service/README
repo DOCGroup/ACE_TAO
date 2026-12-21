@@ -1,5 +1,3 @@
-
-
 This directory contains files that implement a server for the TAO
 FT Naming Service. The FT Naming Service supports a dual redundant
 scheme for fault tolerance and also implements a load balancing
@@ -246,7 +244,6 @@ How to Run the TAO FT Naming Service
                         some client, and specify the ior
                         <resolve_initial_references> should return for
                         the Naming Service in a file format.
-
 
 Troubleshooting
 ============================================

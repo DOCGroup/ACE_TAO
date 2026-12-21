@@ -101,7 +101,6 @@ Approach 1:  Portable Approach
 5. At this point, load balancing will automatically occur once clients
    start making invocation via the object group reference.
 
-
 6. Once you longer have any need of the object group, destroy it as
    follows:
 
@@ -115,11 +114,11 @@ Quick, Transparent, Non-Portable and Somewhat Experimental Approach
 ...................................................................
 
 Use the "LB_Component" Service Object to transparently add load
-balancer support to your dynamically linked servers.  It will
+balancer support to your dynamically linked servers. It will
 automatically register whatever CORBA objects you want with the load
 balancer, and override object reference creation methods such as
 _this() and POA::create_reference() so that they return the object
-group reference instead of the individual object's reference.  All of
+group reference instead of the individual object's reference. All of
 this is done "behind the scenes," meaning that no modification to your
 existing code is necessary.
 
@@ -127,11 +126,11 @@ This approach is "experimental" since I'm still tweaking the
 configuration interface available to the user, and since I may rename
 "LB_Component" to something else like "LB_ServerComponent."  It's
 "non-portable" since other ORB's do not use the same dynamic loading
-approach the "LB_Component" uses, i.e. ACE's Service Configurator.  It
+approach the "LB_Component" uses, i.e. ACE's Service Configurator. It
 is, however, portable to all platforms supported by TAO.
 
 Other than that, the underlying group registration mechanisms are
-portable since they are straight CORBA calls.  The "LB_Component" just
+portable since they are straight CORBA calls. The "LB_Component" just
 makes all of the calls on the "LoadManager" for you.
 
 If you want try this approach, try adding the following to your
@@ -145,25 +144,24 @@ groups and simply add themselves to the object group:
 
   dynamic LB_Component Service_Object * TAO_CosLoadBalancing:_make_TAO_LB_Component() "-LBLocation LOCATION_2 -LBGroup file://group.ior -LBTypeId IDL:MyObject:1.0"
 
-etc.  Don't forget to change the location for each object group
-member.  With this approach, all of the LoadManager calls I described
-in the "standard" approach are handled for you.  Again, this approach
+etc. Don't forget to change the location for each object group
+member. With this approach, all of the LoadManager calls I described
+in the "standard" approach are handled for you. Again, this approach
 is still really experimental.
 
 If none of this makes sense, you may want to just wait for the
 documentation to be completed, and simply use the above "standard"
 procedure.
 
-
 LoadMonitor
 ===========
-The "LoadMonitor" binary is a stand-alone load monitoring utility.  It
+The "LoadMonitor" binary is a stand-alone load monitoring utility. It
 can be used to report loads for the standard load monitor types (CPU,
 Disk, Memory and Network), in addition to custom load monitors.
 A custom load monitor is used by passing its IOR to the "LoadMonitor"
 utility through the "-m" command line option.
 
-Both "PUSH" and "PULL" load monitoring styles may be configured.  The
+Both "PUSH" and "PULL" load monitoring styles may be configured. The
 "PUSH" interval may be configured, as well.
 
 A listing of available "LoadMonitor" command line options is available
@@ -171,8 +169,8 @@ by invoking the "LoadMonitor" binary with the "-h" command line
 option.
 
 The LoadManager object's IOR must be made available to the
-"LoadMonitor" binary.  This can be done using the standard
-Interoperable Naming Service "-ORBInitRef" option.  For example, the
+"LoadMonitor" binary. This can be done using the standard
+Interoperable Naming Service "-ORBInitRef" option. For example, the
 following will work if LoadManager IOR is available in the file
 `lm.ior'
 

@@ -1,5 +1,3 @@
-
-
 test_rw_locks shows how to use ACE_Local_RLock, ACE_Local_WLock,
 ACE_Remote_RLock, and ACE_Remote_WLock.
 
@@ -28,7 +26,6 @@ for <iterations>
     release write lock
   }
 
-
 The output should show that multiple readers can acquire the lock for
 reading simultaneously (note that this also tests recursive
 acquisition.)  When a writer lock is acquired, the output should show
@@ -38,4 +35,3 @@ To run a test, simply type:
 % ./test_rw_lock
 
 This should show output as described above.
-

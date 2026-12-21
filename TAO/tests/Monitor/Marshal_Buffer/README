@@ -1,5 +1,3 @@
-
-
 This directory contains a simple example of the marshaling
 buffer size monitor. A marshaling buffer is identical, in
 CORBA, with the total size of an output CDR stream, one of

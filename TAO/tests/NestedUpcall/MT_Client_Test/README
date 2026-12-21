@@ -1,8 +1,5 @@
-
-
 Multiple Client and global resources test
 =========================================
-
 
 This test uses global resources, meaning one ORB and one Reactor.
 Several client threads are created, which call one of the two servers.
@@ -24,12 +21,9 @@ The client understands the following switches:
 
 -s number of local server iterations
 
-
 server switches:
 
 -o file to put the ior
-
-
 
 Usage:
 

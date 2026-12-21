@@ -1,5 +1,3 @@
-
-
 Overview
 
 RolyPoly is a simple example that shows how to increase application
@@ -30,7 +28,6 @@ Essential difference between crash point 1 and 2 is that in
 the second case there should be reply replay while in the
 first case request is simply re-executed (this can be observed
 in the trace messages of the replicas).
-
 
 Execution Scenario
 
@@ -72,7 +69,6 @@ executing client requests. You can see what's going on with
 replicas by looking at various trace messages printed during
 execution.
 
-
 Architecture
 
 The biggest part of the replication logic is carried out by
@@ -84,7 +80,6 @@ following tasks:
 * state synchronization
 
 * repeated request suppression
-
 
 Object implementation (interface RolyPoly in our case) can use
 two different strategies for delivering state update to the
@@ -102,4 +97,3 @@ chose one of the strategies.
 
 --
 Boris Kolpackov <boris@dre.vanderbilt.edu>
-

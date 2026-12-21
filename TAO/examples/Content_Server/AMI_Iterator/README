@@ -1,9 +1,7 @@
-
-
 This program illustrates how to implement a simple client and server
-using CORBA, IIOP, and asynchronous method invocations (AMI).  Client
+using CORBA, IIOP, and asynchronous method invocations (AMI). Client
 applications can use this service to download and display files from a
-CORBA server on the network.  The core functionality of this program
+CORBA server on the network. The core functionality of this program
 is as follows:
 
         * Client applications will use an iterator in conjunction with AMI
@@ -96,4 +94,3 @@ Wrote retrieved data to file </tmp/ace-file-nBqLM2>
 Spawned viewer <xv> with PID <11134>.
 Wrote retrieved data to file </tmp/ace-file-MKURUU>
 Spawned viewer <xv> with PID <11135>.
-

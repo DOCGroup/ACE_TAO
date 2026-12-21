@@ -1,12 +1,10 @@
-
-
 Here is a Stock Quoter example that features the use of the TAO IDL
 compiler, the different types of configuration settings (global vs
 tss, etc), and the Life Cycle Service.
 
-For your convenience, the run_test.btm has been provided.  It is a
-batch file that runs under 4NT.  Work is in progress for a regular
-batch file that performs the same action.  We'll probably get it
+For your convenience, the run_test.btm has been provided. It is a
+batch file that runs under 4NT. Work is in progress for a regular
+batch file that performs the same action. We'll probably get it
 working on other platforms as soon as it is completed.
 
 ----------------------------------------

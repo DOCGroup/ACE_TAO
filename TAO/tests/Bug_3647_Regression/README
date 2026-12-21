@@ -1,7 +1,5 @@
 /**
 
-
-
 @page Bug_3647_Regression Test README File
 
 This test demonstrates the problem described in bugzilla entry #3647.
@@ -16,7 +14,7 @@ C) A client application that is sending twoway calls to the
    middle-tier server.
 
 The expectaton is that when the back-end server completely blocks, the
-middle-tier server will continue to operate normally.  That is, the
+middle-tier server will continue to operate normally. That is, the
 oneway calls to the back-end server will block it, the timeouts will
 expire, but the recursive loop will be available to respond to any
 incoming requests from the client application.

@@ -1,5 +1,3 @@
-
-
 This test is for ZIOP. Below the output when running this with -debug,
 most important, check the hex dumps to see that the application data
 is compressed
@@ -206,4 +204,3 @@ TAO (3199|46912520506160) - Transport[8]::cleanup_queue_i, cleaning up complete 
 TAO (3199|46912520506160) - Transport[8]::cleanup_queue_i, discarded 0 messages, 0 bytes.
 TAO (3199|46912520506160) - ORBInitializer_Registry::fini clearing 1 @0x17b2e660
 TAO (3199|46912520506160) - ORBInitializer_Registry::fini clearing 0 @0x17b2fe60
-

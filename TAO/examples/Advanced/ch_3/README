@@ -1,14 +1,11 @@
-
-
 Chapter 3 example.
 ______________________________________________________________________________
 This example been taken from the book "Advanced CORBA Programming with C++"
 by Michi Henning and Steve Vinoski. Copyright 1999. Addison-Wesley, Reading,
-MA.  To make the examples work with TAO, some minor modifications to the
+MA. To make the examples work with TAO, some minor modifications to the
 source code have been made, with permission, by Mike Moran <mm4@cs.wustl.edu>.
 All of these changes are documented in the file CHANGES, in this directory.
 ______________________________________________________________________________
-
 
 Summary:
     This is the simple time server given in chapter 3 of the book.

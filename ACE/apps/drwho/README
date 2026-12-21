@@ -1,8 +1,6 @@
-
-
-This directory contains the "distributed rwho" (drwho) program.  Drwho
-alleviates certain rwho(1) limitations.  For instance it adds
-functionality that spans subnets.  In addition, drwho prints a much
+This directory contains the "distributed rwho" (drwho) program. Drwho
+alleviates certain rwho(1) limitations. For instance it adds
+functionality that spans subnets. In addition, drwho prints a much
 more concise listing of who's logged in around a network.
 
 Below are some examples of how to use drwho.
