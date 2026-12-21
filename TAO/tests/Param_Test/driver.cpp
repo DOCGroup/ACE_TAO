@@ -23,8 +23,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (drv.init (argc, argv) == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                            "(%N:%l) driver.cpp - "
-                            "Driver initialization failed\n"),
+                             "(%N:%l) driver.cpp - "
+                             "Driver initialization failed\n"),
                             -1);
         }
 
@@ -32,8 +32,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (drv.run () == -1)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
-                            "(%N:%l) driver.cpp - "
-                            "tests failed\n"),
+                             "(%N:%l) driver.cpp - "
+                             "tests failed\n"),
                             -1);
         }
     }

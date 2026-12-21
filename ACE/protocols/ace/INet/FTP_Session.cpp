@@ -312,7 +312,6 @@ namespace ACE
             this->connection_->peer ().get_local_addr (loc_addr);
           }
       }
-
   }
 }
 

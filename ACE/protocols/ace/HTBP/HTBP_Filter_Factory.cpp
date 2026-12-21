@@ -19,12 +19,12 @@ ACE::HTBP::Filter_Factory::get_filter (int inside)
   if (inside)
     {
       ACE_NEW_RETURN (filter,
-                      ACE::HTBP::Inside_Squid_Filter (),nullptr);
+                      ACE::HTBP::Inside_Squid_Filter (), nullptr);
     }
   else
     {
       ACE_NEW_RETURN (filter,
-                      ACE::HTBP::Outside_Squid_Filter (),nullptr);
+                      ACE::HTBP::Outside_Squid_Filter (), nullptr);
     }
   return filter;
 }

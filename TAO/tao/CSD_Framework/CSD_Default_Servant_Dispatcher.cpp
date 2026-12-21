@@ -8,14 +8,15 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_CSD_Default_Servant_Dispatcher::~TAO_CSD_Default_Servant_Dispatcher () = default;
 
 TAO_Root_POA *
-TAO_CSD_Default_Servant_Dispatcher::create_Root_POA (ACE_CString const &name,
-                                                     PortableServer::POAManager_ptr poa_manager,
-                                                 TAO_POA_Policy_Set const &policies,
-                                                 ACE_Lock &lock,
-                                                 TAO_SYNCH_MUTEX &thread_lock,
-                                                 TAO_ORB_Core &orb_core,
-                                                 TAO_Object_Adapter *object_adapter)
-    {
+TAO_CSD_Default_Servant_Dispatcher::create_Root_POA (
+  ACE_CString const &name,
+  PortableServer::POAManager_ptr poa_manager,
+  TAO_POA_Policy_Set const &policies,
+  ACE_Lock &lock,
+  TAO_SYNCH_MUTEX &thread_lock,
+  TAO_ORB_Core &orb_core,
+  TAO_Object_Adapter *object_adapter)
+{
   TAO_CSD_POA *poa {};
 
   ACE_NEW_THROW_EX (poa,
@@ -38,9 +39,9 @@ TAO_CSD_Default_Servant_Dispatcher::create_Root_POA (ACE_CString const &name,
       if (TAO_debug_level > 0)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("(%P|%t) CSD_Default_Servant_Dispatcher::")
-                      ACE_TEXT("create_POA could not find ")
-                      ACE_TEXT("TAO_CSD_Strategy_Repository\n")));
+                    ACE_TEXT("(%P|%t) CSD_Default_Servant_Dispatcher::")
+                    ACE_TEXT("create_POA could not find ")
+                    ACE_TEXT("TAO_CSD_Strategy_Repository\n")));
         }
       return nullptr;
     }

@@ -19,7 +19,7 @@
 
 static int
 test_write_octet (TAO_OutputCDR &cdr,
-                  char* /* buf */,
+                  char * /* buf */,
                   size_t bufsize)
 {
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
@@ -41,7 +41,7 @@ test_write_octet (TAO_OutputCDR &cdr,
 
 static int
 test_read_octet (TAO_InputCDR &cdr,
-                 char* /* buf */,
+                 char * /* buf */,
                  size_t /* bufsize */)
 {
   Test::OctetSeq os;
@@ -55,7 +55,7 @@ test_read_octet (TAO_InputCDR &cdr,
 
 static int
 test_write_char (TAO_OutputCDR &cdr,
-                 char* buf,
+                 char *buf,
                  size_t bufsize)
 {
   Test::CharSeq cs (bufsize, bufsize, buf);
@@ -69,7 +69,7 @@ test_write_char (TAO_OutputCDR &cdr,
 
 static int
 test_read_char (TAO_InputCDR &cdr,
-                char* /* buf */,
+                char * /* buf */,
                 size_t /* bufsize */)
 {
   Test::CharSeq cs;
@@ -85,10 +85,10 @@ using Writer = int (*) (TAO_OutputCDR &cdr, char *buf, size_t bufsize);
 using Reader = int (*) (TAO_InputCDR &cdr, char *buf, size_t bufsize);
 
 int
-run (char* buf, size_t bufsize,
+run (char *buf, size_t bufsize,
      size_t n, size_t lo, size_t s,
      int quiet,
-     ACE_TCHAR const* name,
+     ACE_TCHAR const *name,
      Writer writer, Reader reader)
 {
   size_t count {};
@@ -243,7 +243,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
       delete[] buf;
     }
-  catch (CORBA::Exception const& ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("OctetSeq");
     }

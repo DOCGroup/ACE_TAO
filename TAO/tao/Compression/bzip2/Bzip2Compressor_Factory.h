@@ -29,7 +29,7 @@ namespace TAO
     Bzip2_CompressorFactory &operator= (Bzip2_CompressorFactory const &) = delete;
     Bzip2_CompressorFactory (Bzip2_CompressorFactory &&) = delete;
     Bzip2_CompressorFactory &operator= (Bzip2_CompressorFactory &&) = delete;
-    Bzip2_CompressorFactory ();
+        Bzip2_CompressorFactory ();
 
     ::Compression::Compressor_ptr get_compressor (::Compression::CompressionLevel compression_level) override;
 

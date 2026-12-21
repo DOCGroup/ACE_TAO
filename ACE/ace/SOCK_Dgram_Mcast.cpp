@@ -928,7 +928,6 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_i (ACE_INET_Addr const &mcast_addr,
         {
           return -1;
         }
-
     }
   else  // IPv4
     {
@@ -947,7 +946,6 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_i (ACE_INET_Addr const &mcast_addr,
         {
           return -1;
         }
-
     }
 #else
   // Validate addr/if specifications and create addr/if struct.

@@ -422,7 +422,6 @@ public:
    */
   void annotation_param_missing_error (
     AST_Annotation_Appl *appl, AST_Annotation_Member *member);
-
 };
 
 #endif           // _UTL_ERR_UTL_ERR_HH

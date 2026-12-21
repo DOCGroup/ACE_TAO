@@ -172,7 +172,7 @@ class TAO_Offer_Id_Iterator :
   TAO_Offer_Id_Iterator (TAO_Offer_Id_Iterator&&) = delete;
   TAO_Offer_Id_Iterator& operator= (TAO_Offer_Id_Iterator&&) = delete;
   /// No op constructor
-  TAO_Offer_Id_Iterator() = default;
+  TAO_Offer_Id_Iterator () = default;
   ~TAO_Offer_Id_Iterator () override;
 
   /**

@@ -17,7 +17,6 @@
 
 Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
-
 {
   try
   {
@@ -31,7 +30,7 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
     }
 
     CosNaming::NamingContext_var naming_context =
-      CosNaming::NamingContext::_narrow(naming_obj.in());
+      CosNaming::NamingContext::_narrow (naming_obj.in ());
 
 
     //
@@ -106,7 +105,6 @@ Messenger_i::Messenger_i (CORBA::ORB_ptr orb)
   catch (CORBA::Exception const & ex) {
     std::cerr << ex << std::endl;
   }
-
 }
 
 

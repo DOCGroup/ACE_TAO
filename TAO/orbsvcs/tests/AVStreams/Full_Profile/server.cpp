@@ -32,7 +32,7 @@ FTP_Server_FlowEndPoint::get_callback (char const *,
 int
 FTP_Server_Callback::handle_stop ()
 {
-  ACE_DEBUG ((LM_DEBUG,"FTP_Server_Callback::stop\n"));
+  ACE_DEBUG ((LM_DEBUG, "FTP_Server_Callback::stop\n"));
   ACE_OS::fclose (FTP_SERVER::instance ()->file ());
   TAO_AV_CORE::instance ()->orb ()->shutdown ();
   return 0;
@@ -43,7 +43,7 @@ FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
                                     TAO_AV_frame_info *,
                                     ACE_Addr const &)
 {
-  ACE_DEBUG ((LM_DEBUG,"FTP_Server_Callback::receive_frame\n"));
+  ACE_DEBUG ((LM_DEBUG, "FTP_Server_Callback::receive_frame\n"));
   while (frame != nullptr)
     {
       int result = ACE_OS::fwrite (frame->rd_ptr (),
@@ -52,7 +52,7 @@ FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
                                    FTP_SERVER::instance ()->file ());
       if (result == 0)
       {
-        ACE_ERROR_RETURN ((LM_ERROR,"FTP_Server_Flow_Handler::fwrite failed\n"),-1);
+        ACE_ERROR_RETURN ((LM_ERROR, "FTP_Server_Flow_Handler::fwrite failed\n"), -1);
       }
       frame = frame->cont ();
     }
@@ -105,7 +105,7 @@ Server::init (int argc,
       int const result = this->parse_args (argc, argv);
       if (result == -1)
       {
-        ACE_ERROR_RETURN ((LM_ERROR,"parse args failed\n"),-1);
+        ACE_ERROR_RETURN ((LM_ERROR, "parse args failed\n"), -1);
       }
 
       // Initialize the naming services
@@ -176,20 +176,20 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
           this->fp_ = ACE_OS::fopen (opts.opt_arg (),"w");
           if (this->fp_ != 0)
             {
-              ACE_DEBUG ((LM_DEBUG,"file opened successfully\n"));
+              ACE_DEBUG ((LM_DEBUG, "file opened successfully\n"));
             }
           break;
         case 'p':
           this->protocol_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR (opts.opt_arg ()));
           break;
         default:
-          ACE_ERROR_RETURN ((LM_ERROR,"Usage: server -f filename\n"),-1);
+          ACE_ERROR_RETURN ((LM_ERROR, "Usage: server -f filename\n"), -1);
         }
     }
 
     if( ! this->fp_ )
     {
-       ACE_ERROR_RETURN ((LM_ERROR, "Invalid file!\nUsage: server -f filename\n"),-1);
+       ACE_ERROR_RETURN ((LM_ERROR, "Invalid file!\nUsage: server -f filename\n"), -1);
     }
 
   return 0;
@@ -227,14 +227,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (result < 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,"SERVER::init failed\n"),1);
+    ACE_ERROR_RETURN ((LM_ERROR, "SERVER::init failed\n"), 1);
   }
 
   result = FTP_SERVER::instance ()->run ();
 
   if (result < 0)
   {
-    ACE_ERROR_RETURN ((LM_ERROR,"SERVER::run failed\n"),1);
+    ACE_ERROR_RETURN ((LM_ERROR, "SERVER::run failed\n"), 1);
   }
 
   FTP_SERVER::close ();  // Explicitly finalize the Unmanaged_Singleton.

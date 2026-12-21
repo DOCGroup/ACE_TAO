@@ -267,7 +267,6 @@ be_sequence::create_name (be_typedef *node)
           // at least the ROOT scope.
           return -1;
         }
-
     }
 
   return 0;

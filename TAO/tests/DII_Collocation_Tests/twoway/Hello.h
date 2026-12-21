@@ -62,7 +62,7 @@ public:
       ::CORBA::Char arg2,
       ::Test::Simple_Test_ptr arg3) override;
 
-  void test_args_2 (char const *arg1, ::Test::Fixed_Array const arg2, ::Test::TimeOfDay const & arg3) override;
+  void test_args_2 (char const *arg1,::Test::Fixed_Array const arg2,::Test::TimeOfDay const &arg3) override;
 
   void test_args_3 (
       char const *arg1,

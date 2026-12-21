@@ -39,7 +39,7 @@ namespace ACE
           {
             if (!this->args_.empty ())
               {
-                this->args_ += ' ' ;
+                this->args_ += ' ';
               }
             this->args_ += arg;
           }

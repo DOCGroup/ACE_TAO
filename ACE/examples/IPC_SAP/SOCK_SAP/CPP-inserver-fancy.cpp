@@ -210,7 +210,7 @@ Handler::open (void *)
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "disable"),
-                         0);
+                        0);
     }
 
   ACE_DEBUG ((LM_DEBUG,
@@ -497,7 +497,7 @@ Handler_Factory::create_handler (ACE_SOCK_Acceptor &acceptor,
       ACE_ERROR_RETURN ((LM_ERROR,
                          "%p\n",
                          "accept"),
-                         -1);
+                        -1);
     }
 
   Handler *handler;

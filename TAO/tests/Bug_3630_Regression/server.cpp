@@ -21,7 +21,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           largv[i] = argv[i];
         }
 
-
       for (size_t i = 0; i < extra_argc; ++i)
         {
           largv[argc + i] = extra[i];

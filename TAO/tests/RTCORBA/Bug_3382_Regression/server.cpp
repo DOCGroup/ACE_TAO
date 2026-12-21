@@ -143,7 +143,6 @@ Task::svc ()
 
       RTCORBA::RTORB_var const rt_orb = RTCORBA::RTORB::_narrow (object.in ());
 
-
       object =
         this->orb_->resolve_initial_references ("RTCurrent");
 

@@ -50,6 +50,5 @@ Echo_Collocated_ORBInitializer::post_init (
   else
   {
   }
-
 }
 

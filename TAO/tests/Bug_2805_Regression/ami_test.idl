@@ -25,5 +25,4 @@ module A
 
         void inout_arg_test (inout string str);
       };
-
   };

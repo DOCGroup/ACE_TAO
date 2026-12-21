@@ -1,6 +1,5 @@
 #include "ORB_Objects.h"
 
-
 void
 TAO_Notify_ORB_Objects::init (CORBA::ORB_var& orb)
 {

@@ -34,26 +34,26 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-ACE_TMAIN (int argc, ACE_TCHAR * argv[])
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       if (parse_args (argc, argv) != 0)
       {
-              return 1;
+        return 1;
       }
 
-      CORBA::Object_var const obj = orb->resolve_initial_references("RootPOA");
-      PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
-      PortableServer::POAManager_var const mgr = poa->the_POAManager();
+      CORBA::Object_var const obj = orb->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
+      PortableServer::POAManager_var const mgr = poa->the_POAManager ();
       mgr->activate ();
 
       Messenger_i messenger_servant (orb.in ());
       PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (messenger_servant));
       CORBA::Object_var const messenger_obj = poa->id_to_reference (oid.in ());
-      CORBA::String_var const str = orb->object_to_string (messenger_obj.in());
+      CORBA::String_var const str = orb->object_to_string (messenger_obj.in ());
 
       std::ofstream iorFile (ACE_TEXT_ALWAYS_CHAR(ior_file));
       iorFile << str.in () << std::endl;

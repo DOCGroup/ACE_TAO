@@ -68,7 +68,7 @@ int TAO_Notify_Method_Request_Lookup::execute_i ()
     {
       ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT("Notify (%P|%t) Proxyconsumer %x filter ")
                             ACE_TEXT("eval result = %d\n"),
-                            std::addressof (this->proxy_consumer_) , val));
+                            std::addressof (this->proxy_consumer_), val));
     }
 
   // Filter failed - do nothing.

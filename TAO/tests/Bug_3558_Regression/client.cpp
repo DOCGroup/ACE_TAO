@@ -32,7 +32,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior1 = get_opts.opt_arg ();
         break;
-
       case 'l':
         ior2 = get_opts.opt_arg ();
         break;
@@ -46,7 +45,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            ACE_TEXT ("-k <ior1>\n")
                            ACE_TEXT ("-l <ior2>\n"),
                            ACE_TEXT ("-d <debug_level>\n"),
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line

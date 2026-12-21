@@ -56,14 +56,14 @@ ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const *source,
 {
   if (this->native_ != nullptr)
     {
-      return this->native_->from_utf8(source, source_size,
+      return this->native_->from_utf8 (source, source_size,
                                       target, target_size, strict);
     }
 
   ACE_TCHAR* targetStart = static_cast<ACE_TCHAR*> (target);
   ACE_OS::strncpy (targetStart,
                    ACE_TEXT_CHAR_TO_TCHAR (
-                     reinterpret_cast<char const*> (source)),
+                     reinterpret_cast<char const *> (source)),
                    source_size);
   targetStart[source_size] = 0;
   return CONVERSION_OK;
@@ -81,7 +81,7 @@ ACE_UTF8_Encoding_Converter::encoded (ACE_Byte const *source, size_t source_size
     }
 
   // All characters are "valid" ASCII
-  ACE_UTF8_Encoding_Converter* converter {};
+  ACE_UTF8_Encoding_Converter *converter {};
   ACE_NEW_RETURN (converter,
                   ACE_UTF8_Encoding_Converter,
                   nullptr);

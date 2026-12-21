@@ -18,7 +18,7 @@ class ior_mcast_Client_i
   int run ();
   // Execute the client example code.
 
-  int init (int& argc, ACE_TCHAR* argv[]);
+  int init (int &argc, ACE_TCHAR *argv[]);
   // Initialize the client communication endpoint with the server.
 
  private:

@@ -287,9 +287,9 @@ TAO_Trading_Loader::bootstrap_to_federation ()
   if (CORBA::is_nil (trading_obj.in ()))
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         "We're all alone. "
-                         "Unable to link to other traders.\n"),
-                        -1);
+                             "We're all alone. "
+                             "Unable to link to other traders.\n"),
+                            -1);
     }
 
   ORBSVCS_DEBUG ((LM_DEBUG,
@@ -419,8 +419,8 @@ TAO_Trading_Loader::init_multicast_server ()
                                      TAO_SERVICEID_TRADINGSERVICE) == -1)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                             "Failed to init IOR multicast.\n"),
-                            -1);
+                                 "Failed to init IOR multicast.\n"),
+                                -1);
         }
     }
 
@@ -429,12 +429,12 @@ TAO_Trading_Loader::init_multicast_server ()
                                  ACE_Event_Handler::READ_MASK) == -1)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "cannot register Event handler\n"));
+                      "cannot register Event handler\n"));
     }
   else
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-                  "The multicast server setup is done.\n"));
+                      "The multicast server setup is done.\n"));
     }
 
   // Other trader instances will bootstrap to us.

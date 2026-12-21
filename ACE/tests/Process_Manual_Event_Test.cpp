@@ -219,13 +219,13 @@ ACE_TCHAR const *cmdline_format = argc > 0 ? ACE_TEXT ("%s -c -i %d") : (ACE_TEX
       if (result != ACE_INVALID_PID)
         {
           ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("Parent spawned child process with pid = %d.\n"),
-                    child.getpid ()));
+                      ACE_TEXT ("Parent spawned child process with pid = %d.\n"),
+                      child.getpid ()));
         }
       else
         {
           ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),
-                                       ACE_TEXT ("spawn failed")), 1);
+                             ACE_TEXT ("spawn failed")), 1);
         }
 
       // start test

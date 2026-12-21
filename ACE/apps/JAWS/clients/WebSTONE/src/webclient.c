@@ -156,7 +156,6 @@ struct protoent *ppe;
     {
       return(returnerr("Invalid IP address %s\n", host));
     }
-
     } else {
   /* look up by name */
   phe = gethostbyname(host);
@@ -272,7 +271,6 @@ connectsock(char *host, NETPORT portnum, char *protocol)
   /* all done, returning socket descriptor */
   D_PRINTF( "Returning %d from connectsock call\n", s );
   return(s);
-
 } /* END connectsock() */
 
 SOCKET
@@ -358,7 +356,6 @@ connecttomaster(char *str)
     }
 
     return(sock);
-
 } /* END connecttomaster() */
 
 
@@ -527,7 +524,6 @@ makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stat
     exit(2);
       }
   }
-
     } /* END for cnt */
 
     /*
@@ -560,7 +556,6 @@ makeload(int maxcount, int pageval, THREAD rqst_timer_t *timerarray, THREAD stat
     D_PRINTF( "Makeload returning %d\n", cnt );
 
     return(cnt);
-
 } /* END makeload() */
 
 #ifdef WIN32
@@ -1118,7 +1113,6 @@ void ClientThread(void *dummy)
     {
         filecnt = makeload(load_file_list[page_number].num_of_files,
       page_number, timerarray, &timestat, mastersock, page_stats);
-
     } /* END for page_number */
       } /* END if/else TIMED MODE */
   }
@@ -1138,7 +1132,6 @@ void ClientThread(void *dummy)
     {
       file_count += filecnt;
     }
-
     } /* END while loopcnt */
 
     GETTIMEOFDAY(&(timestat.endtime), &(timestat.endtimezone));
@@ -1308,5 +1301,4 @@ end:
     /* tell parent we're done */
     InterlockedIncrement(&CounterSemaphore);
 #endif /* WIN32 */
-
 } /* END ClientThread() */

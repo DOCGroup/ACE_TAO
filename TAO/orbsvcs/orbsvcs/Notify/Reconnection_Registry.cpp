@@ -231,7 +231,6 @@ namespace TAO_Notify
     delete this;
     //@@ inform factory
   }
-
 } // namespace TAO_Notify
 
 TAO_END_VERSIONED_NAMESPACE_DECL

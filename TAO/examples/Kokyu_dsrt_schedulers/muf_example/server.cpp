@@ -80,7 +80,7 @@ Task_Stats task_stats;
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  MUF_Scheduler* scheduler {};
+  MUF_Scheduler *scheduler {};
   RTScheduling::Current_var current;
   long flags {};
   int const sched_policy = ACE_SCHED_RR;

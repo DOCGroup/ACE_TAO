@@ -23,7 +23,7 @@ Echo_Client_ORBInitializer::post_init (
   // TAO-Specific way to get to the ORB Core (and thus, the ORB).
   TAO_ORBInitInfo_var const tao_info = TAO_ORBInitInfo::_narrow (info);
 
-  CORBA::ORB_var const orb = CORBA::ORB::_duplicate(tao_info->orb_core()->orb());
+  CORBA::ORB_var const orb = CORBA::ORB::_duplicate (tao_info->orb_core ()->orb ());
 
   if (CORBA::is_nil (orb.in ()))
     {

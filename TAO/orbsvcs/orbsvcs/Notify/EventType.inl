@@ -1,4 +1,5 @@
 #include <cstring>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE u_long

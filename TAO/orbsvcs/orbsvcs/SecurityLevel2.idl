@@ -87,7 +87,6 @@ module SecurityLevel2 {
     boolean is_valid (out Security::UtcT expiry_time);
 
     boolean refresh (in any refresh_data);
-
   };
 
   typedef sequence <Credentials>  CredentialsList;
@@ -104,7 +103,6 @@ module SecurityLevel2 {
     readonly attribute Security::DelegationState delegation_state;
 
     readonly attribute Security::DelegationMode  delegation_mode;
-
   };
 
   local interface TargetCredentials : Credentials {
@@ -115,7 +113,6 @@ module SecurityLevel2 {
 
     readonly attribute Security::AssociationOptions
       association_options_used;
-
   };
 
   /// RequiredRights Interface
@@ -151,7 +148,6 @@ module SecurityLevel2 {
     );
 
     readonly attribute Security::AuditChannelId audit_channel_id;
-
   };
 
   /// interface for Audit Decision
@@ -165,7 +161,6 @@ module SecurityLevel2 {
     );
 
     readonly attribute AuditChannel audit_channel;
-
   };
 
   local interface AccessDecision {
@@ -185,7 +180,6 @@ module SecurityLevel2 {
   local interface QOPPolicy : CORBA::Policy {
 #   pragma version QOPPolicy 1.8
     readonly attribute Security::QOP           qop;
-
   };
 
   local interface MechanismPolicy : CORBA::Policy {
@@ -254,9 +248,7 @@ module SecurityLevel2 {
     /// Thread specific
 
     readonly attribute ReceivedCredentials received_credentials;
-
   };
-
 };
 
 #pragma prefix ""

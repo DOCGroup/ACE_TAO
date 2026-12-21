@@ -69,7 +69,6 @@ ConfigInfo::ConfigInfo ()
    allocator_ (0)
 {
 }
-
 }
 
 //to satisfy ACE_Array<ConfigInfo>

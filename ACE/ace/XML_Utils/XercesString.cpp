@@ -184,5 +184,4 @@ namespace XML
     o << s.get ();
     return o;
   }
-
 }

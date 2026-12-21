@@ -13,14 +13,14 @@ class CSD_PT_TestServant_Export Foo_Statistics
     Foo_Statistics &operator= (Foo_Statistics const &) = delete;
     Foo_Statistics &operator= (Foo_Statistics &&) = delete;
 
-    void init(unsigned num_clients, unsigned num_loops);
+  void init (unsigned num_clients, unsigned num_loops);
 
-    void expected(unsigned op_num, unsigned count);
-    void actual(unsigned op_num, unsigned count);
+    void expected (unsigned op_num, unsigned count);
+    void actual (unsigned op_num, unsigned count);
 
     bool actual_vs_expected();
 
-    unsigned total() const;
+    unsigned total () const;
 
 
   private:

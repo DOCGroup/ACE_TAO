@@ -55,8 +55,8 @@ namespace TAO
     Transport_Selection_Guard () = delete;
     Transport_Selection_Guard (Transport_Selection_Guard &&) = delete;
     Transport_Selection_Guard &operator= (Transport_Selection_Guard &&) = delete;
-    Transport_Selection_Guard (Transport_Selection_Guard const&) = delete;
-    static Transport_Selection_Guard* current (TAO_ORB_Core* core,
+    Transport_Selection_Guard (Transport_Selection_Guard const &) = delete;
+    static Transport_Selection_Guard *current (TAO_ORB_Core *core,
                                                size_t tss_slot_id);
 
   public:

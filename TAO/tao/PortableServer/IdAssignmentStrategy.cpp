@@ -21,7 +21,6 @@ namespace TAO
       buffer[starting_at] = static_cast<CORBA::Octet> (this->id_assignment_key_type ());
       starting_at += this->key_type_length ();
     }
-
   }
 }
 

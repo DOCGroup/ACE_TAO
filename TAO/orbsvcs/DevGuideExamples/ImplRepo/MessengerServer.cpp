@@ -33,11 +33,12 @@ createPOA (PortableServer::POA_ptr root_poa, char const * poa_name)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  try {
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+  try
+  {
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     CORBA::Object_var obj = orb->resolve_initial_references ("RootPOA");
-    PortableServer::POA_var const root_poa = PortableServer::POA::_narrow(obj.in());
+    PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (obj.in ());
 
     PortableServer::POAManager_var mgr = root_poa->the_POAManager();
 
@@ -62,11 +63,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Use a TAO extension to get the non imrified poa
     // to avoid forwarding requests back to the ImR.
 
-    TAO_Root_POA * const tpoa = dynamic_cast<TAO_Root_POA *>(messenger_poa.in());
+    TAO_Root_POA * const tpoa = dynamic_cast<TAO_Root_POA *> (messenger_poa.in ());
     obj = tpoa->id_to_reference_i (object_id.in (), false);
-    CORBA::String_var const messenger_ior = orb->object_to_string(obj.in());
+    CORBA::String_var const messenger_ior = orb->object_to_string (obj.in ());
     obj = orb->resolve_initial_references ("IORTable");
-    IORTable::Table_var const table = IORTable::Table::_narrow(obj.in());
+    IORTable::Table_var const table = IORTable::Table::_narrow (obj.in ());
     table->bind (poa_name, messenger_ior.in ());
 
     //
@@ -91,10 +92,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     root_poa->destroy(1,1);
     orb->destroy ();
   }
-  catch (CORBA::Exception const & ex) {
-    std::cerr << "Server main() Caught CORBA::Exception" << ex << std::endl;
-    return 1;
-  }
+  catch (CORBA::Exception const &ex)
+    {
+      std::cerr << "Server main() Caught CORBA::Exception" << ex << std::endl;
+      return 1;
+    }
 
   return 0;
 }

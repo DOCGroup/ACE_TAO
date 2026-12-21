@@ -54,7 +54,6 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
   {
     CORBA::Object_var const pic_obj = orb->resolve_initial_references ("PICurrent");
 
-
     PortableInterceptor::Current_var const pic = PortableInterceptor::Current::_narrow (pic_obj.in ());
 
     pic->set_slot (state_slot_id (), state);
@@ -101,7 +100,7 @@ ReplicaController (CORBA::ORB_ptr orb)
 
   group_.reset (new ACE_TMCast::Group (address, uuid.to_string ()->c_str ()));
 
-  int const r = ACE_Thread_Manager::instance ()->spawn ( &ReplicaController::listener_thunk, this);
+  int const r = ACE_Thread_Manager::instance ()->spawn (&ReplicaController::listener_thunk, this);
 
   if (r < 0)
   {
@@ -161,7 +160,7 @@ listener ()
 
         PortableServer::ServantBase_var const servant = poa->id_to_servant (object_id);
 
-        Checkpointable* const target = dynamic_cast<Checkpointable*> (servant.in ());
+        Checkpointable * const target = dynamic_cast<Checkpointable*> (servant.in ());
 
         if (target) target->set_state (state);
       }

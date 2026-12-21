@@ -68,7 +68,7 @@ Object_A_Server::init (int argc,
   this->parse_args ();
   // ~~ check for the return value here
 
-  CORBA::String_var const str  =
+  CORBA::String_var const str =
     this->orb_manager_.activate_under_child_poa ("object_A",
                                                  std::addressof (this->object_A_i_));
 
@@ -79,7 +79,6 @@ Object_A_Server::init (int argc,
                        str.in ());
       ACE_OS::fclose (this->ior_output_file_);
     }
-
   return 0;
 }
 
@@ -94,8 +93,8 @@ Object_A_Server::run ()
                          "NestedUpCalls_Server::run"),
                         -1);
     }
-  return 0;}
-
+  return 0;
+}
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -107,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      int const retval = object_A_Server.init (argc,argv);
+      int const retval = object_A_Server.init (argc, argv);
 
       if (retval == -1)
       {

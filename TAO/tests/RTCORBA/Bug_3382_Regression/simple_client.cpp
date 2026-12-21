@@ -52,8 +52,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               i,
                               native1,
                               corba1,
-                              native2
-                                                    ));
+                              native2));
                 }
               else if (! (corba2 == corba1 && native1 == native2))
                 {

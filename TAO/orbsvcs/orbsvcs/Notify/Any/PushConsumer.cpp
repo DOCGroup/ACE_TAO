@@ -128,10 +128,10 @@ ACE_CString
 TAO_Notify_PushConsumer::get_ior () const
 {
   ACE_CString result;
-  CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance()->orb();
+  CORBA::ORB_var const orb = TAO_Notify_PROPERTIES::instance ()->orb ();
   try
     {
-      CORBA::String_var const ior = orb->object_to_string(this->push_consumer_.in());
+      CORBA::String_var const ior = orb->object_to_string (this->push_consumer_.in ());
       result = static_cast<char const *> (ior.in ());
     }
   catch (CORBA::Exception const &)
@@ -144,7 +144,7 @@ TAO_Notify_PushConsumer::get_ior () const
 void
 TAO_Notify_PushConsumer::reconnect_from_consumer (TAO_Notify_Consumer *old_consumer)
 {
-  TAO_Notify_PushConsumer* const tmp = dynamic_cast<TAO_Notify_PushConsumer *> (old_consumer);
+  TAO_Notify_PushConsumer * const tmp = dynamic_cast<TAO_Notify_PushConsumer *> (old_consumer);
   ACE_ASSERT(tmp != nullptr);
   this->init(tmp->push_consumer_.in());
   this->schedule_timer(false);

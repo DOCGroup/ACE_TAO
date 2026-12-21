@@ -1313,7 +1313,6 @@ TAO_StreamCtrl::modify_QoS (AVStreams::streamQoS &new_qos,
           ex._tao_print_exception ("TAO_StreamCtrl::modify_QoS");
           return false;
         }
-
     }
   return true;
 }

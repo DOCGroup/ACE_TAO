@@ -403,7 +403,6 @@ Sender::pace_data ()
           // Reset the message block.
           this->mb_.reset ();
         } /// end while
-
     }
   catch (CORBA::Exception const &ex)
     {

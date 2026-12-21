@@ -578,10 +578,10 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
           // assign next iter
           iter  = next_iter;
         }
-     else
-       {
-         ++iter;
-       }
+      else
+        {
+          ++iter;
+        }
     }
 }
 

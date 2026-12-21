@@ -95,7 +95,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  Fixed_Priority_Scheduler* scheduler {};
+  Fixed_Priority_Scheduler *scheduler {};
   RTScheduling::Current_var current;
   int prio {};
   int max_prio {};

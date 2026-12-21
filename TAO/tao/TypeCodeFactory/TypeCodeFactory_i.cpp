@@ -613,6 +613,7 @@ TAO_TypeCodeFactory_i::create_enum_tc (
     {
       ACE_CString const ext_id (members[index]);
       int int_id {};
+
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {
@@ -1202,6 +1203,7 @@ TAO_TypeCodeFactory_i::struct_except_tc_common (
 
       ACE_CString const ext_id (member_name);
       int int_id {};
+
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {
@@ -1353,6 +1355,7 @@ TAO_TypeCodeFactory_i::value_event_tc_common (
 
       ACE_CString const ext_id (member_name);
       int int_id {};
+
       // Is there a duplicate member name?
       if (map.trybind (ext_id, int_id) != 0)
         {

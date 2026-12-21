@@ -41,7 +41,7 @@ run_thread (void *vp)
               ACE_DEBUG ((LM_DEBUG, "deadlock detected in acquire"));
               continue;
             }
-          ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n","run_thread"));
+          ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "run_thread"));
           return (void *) -1;
         }
 
@@ -54,7 +54,7 @@ run_thread (void *vp)
               ACE_DEBUG ((LM_DEBUG, "deadlock detected"));
               goto deadlock;
             }
-          ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n","run_thread"));
+          ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n", "run_thread"));
           return (void *) -1;
         }
 
@@ -63,7 +63,7 @@ run_thread (void *vp)
       deadlock:
         if (collection->release () == -1)
           {
-            ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n","run_thread"));
+            ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "run_thread"));
             return (void *) -1;
           }
 
