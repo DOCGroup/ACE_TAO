@@ -108,13 +108,9 @@ private:
 
 static ACE_Test_Output ace_file_stream;
 
-ACE_Test_Output::ACE_Test_Output ()
-{
-}
+ACE_Test_Output::ACE_Test_Output () = default;
 
-ACE_Test_Output::~ACE_Test_Output ()
-{
-}
+ACE_Test_Output::~ACE_Test_Output () = default;
 
 int
 ACE_Test_Output::set_output (ACE_TCHAR const *filename, bool append)

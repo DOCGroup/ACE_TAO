@@ -13,9 +13,7 @@ TAO_Notify_StructuredPushConsumer::TAO_Notify_StructuredPushConsumer (TAO_Notify
 {
 }
 
-TAO_Notify_StructuredPushConsumer::~TAO_Notify_StructuredPushConsumer ()
-{
-}
+TAO_Notify_StructuredPushConsumer::~TAO_Notify_StructuredPushConsumer () = default;
 
 void
 TAO_Notify_StructuredPushConsumer::init (CosNotifyComm::StructuredPushConsumer_ptr push_consumer)

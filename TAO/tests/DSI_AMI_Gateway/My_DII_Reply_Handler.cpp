@@ -13,10 +13,6 @@ My_DII_Reply_Handler::My_DII_Reply_Handler (TAO_AMH_DSI_Response_Handler_ptr rph
 {
 }
 
-My_DII_Reply_Handler::~My_DII_Reply_Handler()
-{
-}
-
 void
 My_DII_Reply_Handler::handle_response (TAO_InputCDR &incoming)
 {

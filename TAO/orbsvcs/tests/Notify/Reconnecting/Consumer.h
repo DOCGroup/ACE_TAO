@@ -160,7 +160,7 @@ class Consumer_Main
 {
  public:
   Consumer_Main ();
-  ~Consumer_Main ();
+  ~Consumer_Main () = default;
   Consumer_Main (Consumer_Main&&) = delete;
   Consumer_Main& operator= (Consumer_Main&&) = delete;
 

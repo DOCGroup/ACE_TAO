@@ -12,9 +12,7 @@
   {
   }
 
-  ClientRequest_Interceptor::~ClientRequest_Interceptor ()
-  {
-  }
+  ClientRequest_Interceptor::~ClientRequest_Interceptor () = default;
 
   char *
   ClientRequest_Interceptor::name ()

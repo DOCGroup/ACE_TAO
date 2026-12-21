@@ -4,13 +4,7 @@
 
 // This is the interface program that accesses the remote object
 
-Time_Date_Client_i::Time_Date_Client_i ()
-{
-}
-
-Time_Date_Client_i::~Time_Date_Client_i ()
-{
-}
+Time_Date_Client_i::Time_Date_Client_i () = default;
 
 int
 Time_Date_Client_i::parse_args (int,

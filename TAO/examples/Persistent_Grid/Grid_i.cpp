@@ -48,10 +48,6 @@ Grid_i::Grid_i (CORBA::Short x,
 
 }
 
-Grid_i::~Grid_i ()
-{
-}
-
 //  Set a value in the grid.
 
 void

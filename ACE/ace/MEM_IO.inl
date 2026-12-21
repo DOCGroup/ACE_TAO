@@ -5,17 +5,11 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
-ACE_Reactive_MEM_IO::ACE_Reactive_MEM_IO ()
-{
-}
+ACE_Reactive_MEM_IO::ACE_Reactive_MEM_IO () = default;
 
 #if defined (ACE_WIN32) || !defined (_ACE_USE_SV_SEM)
 ACE_INLINE
-ACE_MT_MEM_IO::Simple_Queue::Simple_Queue ()
-  : mq_ (0),
-    malloc_ (0)
-{
-}
+ACE_MT_MEM_IO::Simple_Queue::Simple_Queue () = default;
 
 ACE_INLINE
 ACE_MT_MEM_IO::ACE_MT_MEM_IO ()

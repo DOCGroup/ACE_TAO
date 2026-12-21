@@ -12,14 +12,6 @@
 
 CORBA::ULong constexpr TEST_BUFSIZE = 128;
 
-Generator::Generator ()
-{
-}
-
-Generator::~Generator ()
-{
-}
-
 CORBA::Short
 Generator::gen_short ()
 {

@@ -17,9 +17,7 @@ using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 int g_shutdown = 0;
 /// Flag set when a signal is raised.
 
-Signal_Handler::Signal_Handler ()
-{
-}
+Signal_Handler::Signal_Handler () = default;
 
 int
 Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)

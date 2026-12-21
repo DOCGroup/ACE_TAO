@@ -9,10 +9,6 @@ DII_ReplyHandler::DII_ReplyHandler (bool &reply_notifier)
 {
 }
 
-DII_ReplyHandler::~DII_ReplyHandler ()
-{
-}
-
 
 void
 DII_ReplyHandler::handle_response (TAO_InputCDR &incoming)

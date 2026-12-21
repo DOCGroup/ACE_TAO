@@ -4,16 +4,9 @@
 #include "ace/OS_NS_unistd.h"
 #include "tao/TAO_Singleton_Manager.h"
 
-DllOrb::DllOrb ()
- : ma_barrier_(),
-   mv_orb_ (),
-   mv_rootPOA_ ()
-{
-}
+DllOrb::DllOrb () = default;
 
-DllOrb::~DllOrb ()
-{
-}
+DllOrb::~DllOrb () = default;
 
 int
 DllOrb::init (int argc, ACE_TCHAR *argv[])

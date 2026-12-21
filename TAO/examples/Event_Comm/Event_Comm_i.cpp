@@ -381,9 +381,7 @@ Notifier_i::push (Event_Comm::Event const &event)
 
 // -------------
 
-ShutdownCallback::~ShutdownCallback ()
-{
-}
+ShutdownCallback::~ShutdownCallback () = default;
 
 // -------------
 
@@ -394,9 +392,7 @@ Consumer_i::Consumer_i ()
 }
 //FUZZ: enable check_for_lack_ACE_OS
 
-Consumer_i::~Consumer_i ()
-{
-}
+Consumer_i::~Consumer_i () = default;
 
 /// Informs the @a Consumer that the @a event has occurred.
 

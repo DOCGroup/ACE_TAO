@@ -166,8 +166,8 @@ using GLOBALS = ACE_Singleton<Globals, ACE_Null_Mutex>;
 class MT_Priority
 {
 public:
-  MT_Priority ();
-  virtual ~MT_Priority ();
+  MT_Priority () = default;
+  virtual ~MT_Priority () = default;
 
   /// Sets the priority of the high priority thread.
   virtual ACE_Sched_Priority get_high_priority ();

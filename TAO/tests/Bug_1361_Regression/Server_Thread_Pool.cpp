@@ -28,10 +28,6 @@ Thread_Pool::Thread_Pool (CORBA::ORB_ptr orb,
     }
 }
 
-Thread_Pool::~Thread_Pool ()
-{
-}
-
 int
 Thread_Pool::shutdown ()
 {

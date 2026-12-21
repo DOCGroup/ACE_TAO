@@ -14,11 +14,7 @@ TAO_IIOP_Protocol_Properties::TAO_IIOP_Protocol_Properties ()
 {
 }
 
-TAO_UIOP_Protocol_Properties::TAO_UIOP_Protocol_Properties ()
-  : send_buffer_size_ (0),
-    recv_buffer_size_ (0)
-{
-}
+TAO_UIOP_Protocol_Properties::TAO_UIOP_Protocol_Properties () = default;
 
 TAO_SHMIOP_Protocol_Properties::TAO_SHMIOP_Protocol_Properties ()
   : send_buffer_size_ (0),

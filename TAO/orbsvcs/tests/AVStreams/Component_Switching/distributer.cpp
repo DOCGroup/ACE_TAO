@@ -9,9 +9,7 @@
 
 using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;
 
-Signal_Handler::Signal_Handler ()
-{
-}
+Signal_Handler::Signal_Handler () = default;
 
 int
 Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)

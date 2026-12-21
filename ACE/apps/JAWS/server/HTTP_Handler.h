@@ -124,7 +124,7 @@ private:
 class HTTP_Handler_Factory
 {
 public:
-  virtual ~HTTP_Handler_Factory ();
+  virtual ~HTTP_Handler_Factory () = default;
 
   /// This creates a new HTTP_Handler
   virtual HTTP_Handler *create_http_handler () = 0;

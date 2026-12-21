@@ -18,9 +18,7 @@ TAO::IIOP_SSL_Transport::IIOP_SSL_Transport (
     TAO::SSLIOP::Util::current (orb_core);
 }
 
-TAO::IIOP_SSL_Transport::~IIOP_SSL_Transport ()
-{
-}
+TAO::IIOP_SSL_Transport::~IIOP_SSL_Transport () = default;
 
 int
 TAO::IIOP_SSL_Transport::handle_input (TAO_Resume_Handle &rh,

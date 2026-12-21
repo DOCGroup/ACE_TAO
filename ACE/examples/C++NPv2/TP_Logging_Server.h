@@ -36,7 +36,7 @@ class TP_Logging_Acceptor;
 class TP_Logging_Handler : public Logging_Event_Handler {
   friend class TP_Logging_Acceptor;
 protected:
-  ~TP_Logging_Handler () override {} // No-op destructor.
+  ~TP_Logging_Handler () override = default; // No-op destructor.
 
   /// Number of pointers to this class instance that currently
   /// reside in the @c TP_LOGGING_TASK singleton's message queue.

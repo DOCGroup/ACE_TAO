@@ -8,9 +8,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_PortableGroup_Loader::TAO_PortableGroup_Loader ()
-{
-}
+TAO_PortableGroup_Loader::TAO_PortableGroup_Loader () = default;
 
 int
 TAO_PortableGroup_Loader::init (int /*argc*/,

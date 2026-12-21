@@ -4,14 +4,6 @@
 #include "ace/Log_Msg.h"
 
 
-ClientApp::ClientApp()
-{
-}
-
-
-ClientApp::~ClientApp()
-{
-}
 
 
 int

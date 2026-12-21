@@ -2,13 +2,9 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_EC_ConsumerControl::TAO_EC_ConsumerControl ()
-{
-}
+TAO_EC_ConsumerControl::TAO_EC_ConsumerControl () = default;
 
-TAO_EC_ConsumerControl::~TAO_EC_ConsumerControl ()
-{
-}
+TAO_EC_ConsumerControl::~TAO_EC_ConsumerControl () = default;
 
 int
 TAO_EC_ConsumerControl::activate ()

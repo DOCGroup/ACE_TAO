@@ -19,7 +19,7 @@ public:
       SSLIOP::Current_ptr ssliop_current
     );
 
-  ~Messenger_i () override;
+  ~Messenger_i () override = default;
 
   Messenger_i (Messenger_i const &) = delete;
   Messenger_i (Messenger_i &&) = delete;
