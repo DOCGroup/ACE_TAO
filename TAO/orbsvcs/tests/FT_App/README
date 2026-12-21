@@ -1,5 +1,3 @@
-
-
 This is a simple application intended to test Fault Tolerant Corba.
 
 The server implements GenericFactory as a factory that creates TestReplicas.
@@ -8,14 +6,14 @@ TestReplicas are defined in the IDL in FT_TestReplica.idl.
 FT_TEST::TestReplica inherits from PullMonitorable and Checkpointable
 to provide access needed by FT Corba's FaultDetector and Orb.
 
-An FT_TEST::TestReplica contains a long counter.  Methods are defined
-to set, increment, and get the value of the counter.  The counter
+An FT_TEST::TestReplica contains a long counter. Methods are defined
+to set, increment, and get the value of the counter. The counter
 is also exposed as an attribute named counter.  (i.e. set(x) is
 exactly equivalent to counter(x), and get() is exactly equivalent
 to counter())
 
 In addition there is a method named die that lets the client request
-a server "failure" at a variety of interesting times.  See the "die"
+a server "failure" at a variety of interesting times. See the "die"
 command to find out when death can be scheduled.
 
 The client provides a command interface to operate on the server.
@@ -40,7 +38,7 @@ where to write its ior..
 Start the FT_Client with -f file1<,filen>...  (i.e. a comma separated list
 of replica IOR files.  To read commands from a file, use -c <command file>
 
-The counter is persistent and will survive server failures.  It's
+The counter is persistent and will survive server failures. It's
 stored in a file named persistent.dat.
 
 Replicas of the server may be run in separate directories to simulate
@@ -76,13 +74,11 @@ Unit Tests based on this application:
     uses ft_client, ft_replica, and ft_creator to test the FactoryRegistery
     implementation in the ReplicationManager.
 
-
   run_test_rmnotifier.pl
     uses ft_client, ft_replica, Fault_Detector to test the connection between
     the Fault_Notifier and the ReplicationManager
 
   demo.pl
      tests the entire FT system.
-
 
 See the internal documentation of the .pl files for more details.

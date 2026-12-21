@@ -51,7 +51,6 @@ To run the client, type
        ubstring             for unbounded string
        ub_struct_seq        for sequences of structs
 
-
 	There are 2 options of giving the IOR to the client:
 
 	1. Using the -f option to read the IOR from a file.

@@ -1,8 +1,5 @@
-
-
 Sequence Event ETCL Filter Test
 ===============================
-
 
 Description
 -----------
@@ -12,7 +9,6 @@ The supplier sends a number of events specified by the consumer. The consumer
 can filter or not filter the events and can use multiple consumers.
 The consumer may specify 'and' and/or 'or' relations on the filterable data
 contained within an event.
-
 
 Usage
 -----
@@ -30,7 +26,6 @@ usage:  ./Sequence_Consumer -k <ior> -l <low expected events>
 To run this test, run the run_test.pl perl script.
 This script is designed to test various aspects of the filtering
 mechanism.
-
 
 Expected Results
 ----------------

@@ -1,5 +1,3 @@
-
-
 3 Paths : Load vs Throughput experiment with period=10ms
 ========================================================
 
@@ -10,7 +8,6 @@ Each Supplier tries to send an event every 10ms (100Hz).
 Each consumer performs CPU work according to the load supplied to it.
 
 We increase the load and measure the throughput recorded.
-
 
 Running the experiment:
 ======================
@@ -28,7 +25,6 @@ The CosNotification results are generated in the Load_X/cos_output directory.
 
 e.g., Load_0/rt_output/c_high.dat would contain the statistics
 recorded for the consumer when the Load is 0.
-
 
 Expected Results:
 ================

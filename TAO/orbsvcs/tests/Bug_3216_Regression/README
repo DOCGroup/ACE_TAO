@@ -1,5 +1,3 @@
-
-
 This test checks that the -ORBFTSendFullGroupTC property switches between sending only the IOGR group version as an FTGroupVersionServiceContext on requests or instead the complete FTGroupTaggedComponent data.
 
 _Success Looks Like_

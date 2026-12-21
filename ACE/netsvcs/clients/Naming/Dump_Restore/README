@@ -1,5 +1,3 @@
-
-
 This file describes the usage of the Dump-Restore utility for the ACE
 Name Server.
 
@@ -63,6 +61,6 @@ the following:
                         Name Server in persistent shared memory.
 
 Note that the dump file is stored in ASCII with exactly the same
-format as the input file.  Also, one can easily change the test
+format as the input file. Also, one can easily change the test
 application so that a call to Dump results in the state of the
 database dumped to standard output instead of a file.
