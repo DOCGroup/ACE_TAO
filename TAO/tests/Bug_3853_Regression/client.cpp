@@ -39,7 +39,7 @@ public:
 
     Demo::HelloWorld_var hello = Demo::HelloWorld::_narrow(helloObj.in ());
 
-    if (CORBA::is_nil(hello.in ()))
+    if (CORBA::is_nil (hello.in ()))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("hello reference is nil\n")));
       return 0;
@@ -74,7 +74,7 @@ public:
           }
         }
         catch (...) {
-          ACE_ERROR((LM_ERROR, ACE_TEXT ("sayHello() caught unknown exception\n")));
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("sayHello() caught unknown exception\n")));
         }
       }
     }
@@ -135,7 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     server1_shutdownObj = Demo::HelloWorld::_narrow(shutdownObj.in ());
 
-    if (CORBA::is_nil(server1_shutdownObj.in ()))
+    if (CORBA::is_nil (server1_shutdownObj.in ()))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("server1 shutdown object reference is nil\n")));
       return 1;
@@ -145,14 +145,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     server2_shutdownObj = Demo::HelloWorld::_narrow(shutdownObj.in ());
 
-    if (CORBA::is_nil(server2_shutdownObj.in ()))
+    if (CORBA::is_nil (server2_shutdownObj.in ()))
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("server2 shutdown object reference is nil\n")));
       return 1;
     }
 
     ClientTask task;
-    if (task.activate(THR_NEW_LWP | THR_JOINABLE, 1) != 0)
+    if (task.activate (THR_NEW_LWP | THR_JOINABLE, 1) != 0)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                           "Cannot activate client threads\n"),

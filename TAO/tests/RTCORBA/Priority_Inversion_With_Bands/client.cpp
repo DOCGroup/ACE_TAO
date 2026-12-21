@@ -8,7 +8,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior {ACE_TEXT ("file://ior_1")};
+  ACE_TCHAR const *ior {ACE_TEXT("file://ior_1")};
   int iterations {12};
   CORBA::ULong work {2};
   int make_banded_invocations {};

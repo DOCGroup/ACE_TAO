@@ -177,7 +177,7 @@ public:
    */
   ACE_Timer_Hash_T (size_t table_size,
                     FUNCTOR *upcall_functor = nullptr,
-                    ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
+                    ACE_Free_List<ACE_Timer_Node_T <TYPE>> *freelist = nullptr,
                     TIME_POLICY const &time_policy = TIME_POLICY());
 
   /**

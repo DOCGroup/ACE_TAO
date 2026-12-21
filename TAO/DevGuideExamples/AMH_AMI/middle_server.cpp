@@ -64,7 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     obj = orb->string_to_object(ior_input_file);
     Inner_var peer =
       Inner::_narrow(obj.in());
-    if (CORBA::is_nil(peer.in()))
+    if (CORBA::is_nil (peer.in ()))
       {
         std::cerr << "Could not initialize peer object reference" << std::endl;
         ACE_OS::exit (1);
@@ -74,9 +74,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // line arguement.
     PortableServer::ServantBase_var servant;
     if (use_synch)
-      servant = new Middle_i (peer.in());
+      servant = new Middle_i (peer.in ());
     else
-      servant = new Asynch_Middle_i(poa.in(), peer.in());
+      servant = new Asynch_Middle_i (poa.in (), peer.in ());
 
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.
@@ -91,8 +91,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "IOR written to " << iorname << std::endl;
 
     // Accept requests from clients.
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
 
     return 0;
   }

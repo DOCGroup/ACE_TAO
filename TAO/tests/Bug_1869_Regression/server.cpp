@@ -43,10 +43,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
       rootPOA->create_id_assignment_policy(PortableServer::USER_ID);
 
     // Stuff them into a policy list
-    CORBA::PolicyList policies(2);
-    policies.length(2);
+    CORBA::PolicyList policies (2);
+    policies.length (2);
     policies[0] = PortableServer::IdAssignmentPolicy::_duplicate(idassignment.in());
-    policies[1] = PortableServer::LifespanPolicy::_duplicate(lifespan.in());
+    policies[1] = PortableServer::LifespanPolicy::_duplicate (lifespan.in ());
 
     // Create the Child POA
     PortableServer::POA_var persistentPOA =
@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
 
     // Policies are no longer needed
     idassignment->destroy();
-    lifespan->destroy();
+    lifespan->destroy ();
 
     AdderServant servant;
 

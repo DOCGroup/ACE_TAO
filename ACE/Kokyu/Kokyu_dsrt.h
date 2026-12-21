@@ -73,7 +73,7 @@ namespace Kokyu
 
   private:
     /// Owns the implementation created for this dispatcher.
-    std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits> > dispatcher_impl_;
+    std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>> dispatcher_impl_;
   };
 
   /**

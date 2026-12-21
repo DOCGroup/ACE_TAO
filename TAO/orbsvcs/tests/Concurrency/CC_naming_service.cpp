@@ -17,7 +17,7 @@ CC_naming_service::CC_naming_service (CORBA::ORB_var orb)
     orb_ (0),
     factory_ (0)
 {
-  this->Init(orb);
+  this->Init (orb);
 
   instance_ = this;
 }

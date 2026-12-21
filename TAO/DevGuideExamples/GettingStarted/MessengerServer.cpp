@@ -9,7 +9,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT ("Messenger.ior");
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -65,8 +65,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "IOR written to file " << ACE_TEXT_ALWAYS_CHAR(ior_output_file) << std::endl;
 
     // Accept requests from clients.
-    orb->run();
-    orb->destroy();
+    orb->run ();
+    orb->destroy ();
 
     return 0;
   }

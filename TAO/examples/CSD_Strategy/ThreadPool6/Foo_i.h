@@ -16,15 +16,15 @@ class Foo_i
 
     virtual void op1 ();
 
-    virtual void op2(CORBA::Long value);
+    virtual void op2 (CORBA::Long value);
 
-    virtual CORBA::Long op3();
+    virtual CORBA::Long op3 ();
 
-    virtual void op4(CORBA::Long value);
+    virtual void op4 (CORBA::Long value);
 
-    virtual void op5();
+    virtual void op5 ();
 
-    virtual void done();
+    virtual void done ();
 
 
   private:
