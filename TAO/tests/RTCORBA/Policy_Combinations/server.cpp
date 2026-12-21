@@ -95,14 +95,14 @@ test_i::_default_POA ()
 
 static CORBA::Short server_priority;
 static CORBA::Short client_priority;
-static CORBA::ULong stacksize = 0;
+static CORBA::ULong stacksize {};
 static CORBA::ULong static_threads = 2;
-static CORBA::ULong dynamic_threads = 0;
+static CORBA::ULong dynamic_threads {};
 static RTCORBA::Priority default_thread_priority;
-static CORBA::Boolean allow_request_buffering = 0;
-static CORBA::ULong max_buffered_requests = 0;
-static CORBA::ULong max_request_buffer_size = 0;
-static CORBA::Boolean allow_borrowing = 0;
+static CORBA::Boolean allow_request_buffering {};
+static CORBA::ULong max_buffered_requests {};
+static CORBA::ULong max_request_buffer_size {};
+static CORBA::Boolean allow_borrowing {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)

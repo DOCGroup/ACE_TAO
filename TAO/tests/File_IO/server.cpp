@@ -121,7 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_CString name = "firstPOA";
       PortableServer::POA_var const first_poa = root_poa->create_POA (name.c_str (), poa_manager.in (), policies);
 
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {

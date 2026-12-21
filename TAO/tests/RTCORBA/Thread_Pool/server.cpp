@@ -113,7 +113,7 @@ create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
   PortableServer::POA_var const poa = root_poa->create_POA (poa_name, poa_manager, policies);
 
   // Creation of POAs is over. Destroy the Policy objects.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < policies.length ();
        ++i)
     {

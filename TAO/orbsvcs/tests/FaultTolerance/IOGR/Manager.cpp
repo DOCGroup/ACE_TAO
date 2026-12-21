@@ -290,13 +290,13 @@ Client_i::init ()
 void run_test (Simple_Server_ptr server)
 {
   // We do this twice as we know that there are only two servers.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < 2;
        i++)
     {
       try
         {
-          for (CORBA::ULong j = 0;
+          for (CORBA::ULong j {};
                j < 10;
                j++)
             {

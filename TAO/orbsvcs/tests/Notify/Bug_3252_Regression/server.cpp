@@ -160,7 +160,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
     }
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("serviceConfig.open done\n")));
 
-  for(int i = 0; i < 5; ++i)
+  for(int i {}; i < 5; ++i)
     {
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("loadOrb ...\n")));
       result = loadOrb(serviceConfig);

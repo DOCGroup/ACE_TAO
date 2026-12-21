@@ -42,7 +42,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 01010101010101010101010101010101010101010101010101010101010101010101010101\n\
 ";
 
-  int seen_max = 0;
+  int seen_max {};
 
   long i;
   for (i = 0; i < number; i++)

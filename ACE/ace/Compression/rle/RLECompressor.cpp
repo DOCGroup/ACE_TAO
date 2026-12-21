@@ -19,7 +19,7 @@ ACE_RLECompressor::compress (void const *in_ptr, ACE_UINT64 in_len, void *out_pt
     ACE_UINT64 const src_len      = in_len;  // Save for stats
     ACE_UINT64 out_index {};
     ACE_UINT64 out_base {};
-    size_t     run_count    = 0;
+    size_t     run_count {};
     bool       run_code     = false;
 
     if (in_p && out_p && in_len) {

@@ -1309,7 +1309,7 @@ int test_exceptions (::Test::A_ptr server)
     ::Test::TYPEDEFED
   };
 
-  for (unsigned int i = 0;
+  for (unsigned int i {};
        i < sizeof (all) / sizeof (::Test::string_field);
        ++i)
     {

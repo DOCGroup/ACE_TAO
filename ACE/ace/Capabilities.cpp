@@ -65,7 +65,7 @@ ACE_Capabilities::parse (ACE_TCHAR const *buf, ACE_TString &cap)
             {
               // @@ UNICODE Does this work with unicode?
               int oc {};
-              for (int i = 0;
+              for (int i {};
                    i < 3 && *buf && ACE_OS::ace_isdigit (*buf);
                    i++)
                 {

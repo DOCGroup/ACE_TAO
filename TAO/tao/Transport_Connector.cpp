@@ -210,11 +210,11 @@ TAO_Connector::make_mprofile (char const *string, TAO_MProfile &mprofile)
   //    `shu/arf'
   //    `1.1@chicken/arf'
 
-  ACE_CString::size_type begin = 0;
+  ACE_CString::size_type begin {};
   ACE_CString::size_type end = ior_index - 1;
   // Initialize the end of the endpoint index
 
-  for (CORBA::ULong j = 0; j < profile_count; ++j)
+  for (CORBA::ULong j {}; j < profile_count; ++j)
     {
       begin = end + 1;
 
@@ -905,7 +905,7 @@ TAO_Connector::cleanup_pending (TAO_Transport *&the_winner,
   // It is possible that we have more than one connection that happened
   // to complete, or that none completed. Therefore we need to traverse
   // the list and ensure that all of the losers are closed.
-  for (unsigned int i = 0; i < count; i++)
+  for (unsigned int i {}; i < count; i++)
     {
       if (transport[i] != the_winner)
       {
@@ -933,7 +933,7 @@ TAO_Connector::wait_for_connection_completion (
                   ACE_TEXT("waiting for connection completion on ")
                   ACE_TEXT("%d transports, ["),
                   count));
-      for (unsigned int i = 0; i < count; i++)
+      for (unsigned int i {}; i < count; i++)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                          ACE_TEXT("%B%C"), transport[i]->id (),
@@ -971,7 +971,7 @@ TAO_Connector::wait_for_connection_completion (
       // the pending connections.
       // Of course, this shouldn't happen in any case, since the wait
       // strategy is called with a timeout value of 0.
-      for (unsigned int i = 0; i < count; i++)
+      for (unsigned int i {}; i < count; i++)
         if (!transport[i]->connection_handler()->is_closed())
           {
             the_winner = transport[i];

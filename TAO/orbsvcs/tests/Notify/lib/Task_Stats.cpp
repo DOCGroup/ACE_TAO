@@ -94,7 +94,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
   ACE_OS::fprintf (output_file.get (), "%s",out_msg);
 
   // Calc the mean.
-  size_t i = 0;
+  size_t i {};
 
   for (i = 0; i != this->samples_count_; ++i)
     {

@@ -32,7 +32,7 @@ print_poa (PortableServer::POA_ptr poa)
   ACE_DEBUG ((LM_DEBUG,
               "POA id = "));
 
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i != poa_id->length ();
        ++i)
     {
@@ -47,7 +47,7 @@ print_poa (PortableServer::POA_ptr poa)
   PortableServer::POAList_var children =
     poa->the_children ();
 
-  for (CORBA::ULong index = 0;
+  for (CORBA::ULong index {};
        index != children->length ();
        ++index)
     {
@@ -104,7 +104,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               policies);
 
       // Creation of the new POAs over, so destroy the Policy_ptr's.
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < policies.length ();
            ++i)
         {

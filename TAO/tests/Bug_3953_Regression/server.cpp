@@ -6,7 +6,7 @@
 #include "tao/Messaging/Messaging.h"
 #include <memory>
 
-static int quiet = 0;
+static int quiet {};
 // The test is quiet...
 
 static const ACE_TCHAR *ior_file = ACE_TEXT ("test.ior");

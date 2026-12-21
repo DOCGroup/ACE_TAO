@@ -113,7 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       }
 
-      for (int verbose = 0; verbose < 3; verbose++)
+      for (int verbose {}; verbose < 3; verbose++)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Start ORB_init with ORBVerboseLogging=%d\n"),

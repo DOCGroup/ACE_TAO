@@ -98,7 +98,7 @@ ACE_Read_Buffer::rec_read (int term, int search, int replace)
 
   int c = EOF;
   size_t slot {};
-  int done = 0;
+  int done {};
 
   // Read in the file char by char
   while (slot < BUFSIZ)

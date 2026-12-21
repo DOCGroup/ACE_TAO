@@ -368,7 +368,7 @@ CORBA::ULong TAO::FT_FaultDetectorFactory_i::allocate_id ()
   CORBA::ULong id = this->detectors_.size();
   if (this->empty_slots_ != 0)
   {
-    for(CORBA::ULong pos = 0; pos < id; ++pos)
+    for(CORBA::ULong pos {}; pos < id; ++pos)
     {
       if (this->detectors_[pos] == nullptr)
       {
@@ -480,7 +480,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
   ::TAO::PG_Property_Set decoder (the_criteria);
 
   // boolean, becomes true if a required parameter is missing
-  int missingParameter = 0;
+  int missingParameter {};
   char const * missingParameterName {};
 
   FT::FaultNotifier_ptr notifier {};
@@ -558,7 +558,7 @@ CORBA::Object_ptr TAO::FT_FaultDetectorFactory_i::create_object (
     ORBSVCS_DEBUG ((LM_DEBUG, "Object type not given.\n"));
   }
 
-  FT::ObjectGroupId group_id = 0;
+  FT::ObjectGroupId group_id {};
   if (! ::TAO::find (decoder, ::FT::FT_GROUP_ID, group_id) )
   {
     // Not required: missingParameter = 1;

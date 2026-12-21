@@ -19,7 +19,7 @@
 // Data Section
 
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;
-static CORBA::Boolean use_deadline_ordering = 0;
+static CORBA::Boolean use_deadline_ordering {};
 static int num_events = 40;
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
@@ -124,7 +124,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
                            adminid);
@@ -223,7 +223,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       sig_impl->wait_for_startup ();
 
       ACE_DEBUG((LM_DEBUG, "1 supplier sending %d events...\n", num_events));
-      for (int i = 0; i < num_events; ++i)
+      for (int i {}; i < num_events; ++i)
       {
         ACE_DEBUG ((LM_DEBUG, "+"));
         SendEvent (i + 1);

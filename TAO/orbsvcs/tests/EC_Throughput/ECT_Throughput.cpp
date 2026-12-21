@@ -318,7 +318,7 @@ ECT_Throughput::connect_consumers
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
     this->active_count_ = this->n_consumers_;
   }
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "consumer_%02d", i);
@@ -343,7 +343,7 @@ ECT_Throughput::connect_suppliers
      (RtecScheduler::Scheduler_ptr scheduler,
       RtecEventChannelAdmin::EventChannel_ptr channel)
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "supplier_%02d", i);
@@ -370,7 +370,7 @@ ECT_Throughput::activate_suppliers ()
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
 
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       if (this->suppliers_[i]->activate (this->thr_create_flags_,
                                          1, 0, priority) == -1)
@@ -385,7 +385,7 @@ ECT_Throughput::activate_suppliers ()
 void
 ECT_Throughput::disconnect_suppliers ()
 {
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       this->suppliers_[i]->disconnect ();
     }
@@ -394,7 +394,7 @@ ECT_Throughput::disconnect_suppliers ()
 void
 ECT_Throughput::disconnect_consumers ()
 {
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       this->consumers_[i]->disconnect ();
     }
@@ -406,7 +406,7 @@ ECT_Throughput::dump_results ()
   ACE_High_Res_Timer::global_scale_factor_type const gsf = ACE_High_Res_Timer::global_scale_factor ();
 
   ACE_Throughput_Stats consumers;
-  for (int j = 0; j < this->n_consumers_; ++j)
+  for (int j {}; j < this->n_consumers_; ++j)
     {
       ACE_TCHAR buf[BUFSIZ];
       ACE_OS::sprintf (buf, ACE_TEXT("consumer_%02d"), j);
@@ -417,7 +417,7 @@ ECT_Throughput::dump_results ()
   consumers.dump_results (ACE_TEXT("ECT_Consumer/totals"), gsf);
 
   ACE_Throughput_Stats suppliers;
-  for (int i = 0; i < this->n_suppliers_; ++i)
+  for (int i {}; i < this->n_suppliers_; ++i)
     {
       ACE_TCHAR buf[BUFSIZ];
       ACE_OS::sprintf (buf, ACE_TEXT("supplier_%02d"), i);

@@ -13,7 +13,7 @@
 #include "orbsvcs/FaultTolerance/FT_IOGR_Property.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
 
-const ACE_TCHAR *ior_file = 0;
+const ACE_TCHAR *ior_file {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

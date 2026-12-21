@@ -19,7 +19,7 @@
 #include "ace/OS_NS_sys_time.h"
 
 // Eager buffering option.
-static int eager_buffering = 0;
+static int eager_buffering {};
 
 // Name of file contains ior.
 static const ACE_TCHAR *IOR = ACE_TEXT ("file://ior");
@@ -41,7 +41,7 @@ static u_long interval = 500;
 
 // Flag indicates whether to shutdown remote server or not upon client
 // shutdown.
-static int shutdown_server = 0;
+static int shutdown_server {};
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)

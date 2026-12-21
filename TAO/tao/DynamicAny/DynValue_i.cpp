@@ -56,7 +56,7 @@ TAO_DynValue_i::init (CORBA::TypeCode_ptr tc)
   // Each member is now (recursively) set-up
   // with its own correct typecode.
 
-  for (CORBA::ULong i = 0u;
+  for (CORBA::ULong i {};
        i < this->component_count_;
        ++i)
     {
@@ -285,7 +285,7 @@ TAO_DynValue_i::get_members ()
     safe_retval (members);
 
   // Assign member name and value to each slot.
-  for (CORBA::ULong i = 0u;
+  for (CORBA::ULong i {};
        i < this->component_count_;
        ++i)
     {
@@ -361,7 +361,7 @@ TAO_DynValue_i::get_members_as_dyn_any ()
     safe_retval (members);
 
   // Assign name and value to each pearl on the string.
-  for (CORBA::ULong i = 0u;
+  for (CORBA::ULong i {};
        i < this->component_count_;
        ++i)
     {
@@ -398,7 +398,7 @@ TAO_DynValue_i::set_members_as_dyn_any (
     }
 
   // Check each member typecodes match.
-  CORBA::ULong i = 0u;
+  CORBA::ULong i {};
   for (; i < length; ++i)
     {
       CORBA::TypeCode_var
@@ -464,7 +464,7 @@ TAO_DynValue_i::equal (DynamicAny::DynAny_ptr rhs)
 
   if (!this->is_null ())
     {
-      for (CORBA::ULong i = 0u;
+      for (CORBA::ULong i {};
            i < this->component_count_;
            ++i)
         {
@@ -495,7 +495,7 @@ TAO_DynValue_i::destroy ()
         static_cast <CORBA::ULong> (
           this->da_members_.size () );
 
-      for (CORBA::ULong i = 0u;
+      for (CORBA::ULong i {};
            i < this->component_count_;
            ++i)
         {
@@ -811,7 +811,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       CORBA::ULong
         currentBase= num_ids,  // Note NOT just the trunc_ids
         currentBaseMember = 0u;
-      for (CORBA::ULong currentMember= 0u;
+      for (CORBA::ULong currentMember {};
            currentMember < this->component_count_;
            ++currentMember)
         {
@@ -1144,7 +1144,7 @@ TAO_DynValue_i::from_inputCDR (TAO_InputCDR &strm)
   CORBA::ULong
     currentBase = ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ()),
     currentBaseMember = 0u;
-  for (CORBA::ULong currentMember= 0u;
+  for (CORBA::ULong currentMember {};
        currentMember < num_fields;
        ++currentMember)
     {

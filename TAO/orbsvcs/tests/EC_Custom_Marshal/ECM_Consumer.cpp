@@ -206,7 +206,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
   // ACE_DEBUG ((LM_DEBUG, "%u event(s)\n", events.length ()));
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
-  for (u_int i = 0; i < events.length (); ++i)
+  for (u_int i {}; i < events.length (); ++i)
     {
       RtecEventComm::Event const & e = events[i];
 
@@ -269,7 +269,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 void
 Driver::connect_consumers (RtecEventChannelAdmin::EventChannel_ptr channel)
 {
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       char buf[BUFSIZ];
       ACE_OS::sprintf (buf, "consumer_%02d", i);
@@ -286,7 +286,7 @@ Driver::connect_consumers (RtecEventChannelAdmin::EventChannel_ptr channel)
 void
 Driver::disconnect_consumers ()
 {
-  for (int i = 0; i < this->n_consumers_; ++i)
+  for (int i {}; i < this->n_consumers_; ++i)
     {
       this->consumers_[i]->disconnect ();
     }

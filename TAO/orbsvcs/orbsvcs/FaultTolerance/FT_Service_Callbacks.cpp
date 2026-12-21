@@ -30,7 +30,7 @@ TAO_FT_Service_Callbacks::select_profile (TAO_MProfile const& mprofile,
 
   // Iterate through the list in a circular fashion. Stop one before
   // the list instead of trying the same thing again.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i != sz;
        ++i)
     {
@@ -304,7 +304,7 @@ TAO_FT_Service_Callbacks::restart_policy_check (
       == 1)
     {
       // Look for the FT_REQUEST context id
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i < service_list.length ();
            i++)
         {

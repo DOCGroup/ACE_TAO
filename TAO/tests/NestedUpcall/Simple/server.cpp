@@ -4,7 +4,7 @@
 #include "ace/Task.h"
 #include <memory>
 
-static int quiet = 0;
+static int quiet {};
 // The test is quiet...
 
 static ACE_TCHAR const *ior_file = ACE_TEXT ("test.ior");

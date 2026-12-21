@@ -11,13 +11,13 @@ static ACE_Token_Proxy *global_wlock;
 
 static char *server_host = ACE_DEFAULT_SERVER_HOST;
 static int server_port = ACE_DEFAULT_SERVER_PORT;
-static int ignore_deadlock = 0;
+static int ignore_deadlock {};
 static int threads = 2;
 static int iterations = 50;
-static int debug = 0;
-static int remote = 0;
+static int debug {};
+static int remote {};
 static int reads = 4;
-static int write_sleep = 0;
+static int write_sleep {};
 
 static ACE_THR_FUNC_RETURN
 run_thread (void *vp)

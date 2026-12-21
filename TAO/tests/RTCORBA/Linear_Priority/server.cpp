@@ -61,13 +61,13 @@ test_i::_default_POA ()
   return PortableServer::POA::_duplicate (this->poa_.in ());
 }
 
-static CORBA::ULong stacksize = 0;
+static CORBA::ULong stacksize {};
 static CORBA::ULong static_threads = 2;
-static CORBA::ULong dynamic_threads = 0;
-static CORBA::Boolean allow_request_buffering = 0;
-static CORBA::ULong max_buffered_requests = 0;
-static CORBA::ULong max_request_buffer_size = 0;
-static CORBA::Boolean allow_borrowing = 0;
+static CORBA::ULong dynamic_threads {};
+static CORBA::Boolean allow_request_buffering {};
+static CORBA::ULong max_buffered_requests {};
+static CORBA::ULong max_request_buffer_size {};
+static CORBA::Boolean allow_borrowing {};
 
 static ACE_TCHAR const *ior = ACE_TEXT("ior");
 static int debug = 1;

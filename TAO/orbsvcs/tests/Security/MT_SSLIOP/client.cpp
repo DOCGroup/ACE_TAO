@@ -6,7 +6,7 @@ const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 ACE_TCHAR *another_ior = 0;
 
 int niterations = 5;
-int do_shutdown = 0;
+int do_shutdown {};
 int nthreads = 5;
 
 int

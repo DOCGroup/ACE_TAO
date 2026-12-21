@@ -38,7 +38,7 @@ MT_Task::svc ()
 {
   try
     {
-      for (CORBA::Long i = 0;
+      for (CORBA::Long i {};
            i != 2000;
            ++i)
         {

@@ -3,7 +3,7 @@
 #include "test_i.h"
 #include "Server_Worker.h"
 
-ACE_TCHAR const *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file {};
 int nthreads = 4;
 
 int

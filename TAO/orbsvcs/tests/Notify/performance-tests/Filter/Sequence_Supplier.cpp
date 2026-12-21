@@ -107,7 +107,7 @@ Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 static CosNotifyChannelAdmin::SupplierAdmin_ptr
 create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
   CosNotifyChannelAdmin::SupplierAdmin_var admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP,
     adminid);
@@ -123,7 +123,7 @@ SendEvents (int id)
 
   events.length (amount);
 
-  for(CORBA::ULong z = 0; z < amount; z++)
+  for(CORBA::ULong z {}; z < amount; z++)
   {
     char const* type = ((z & 1) == 1 ? "odd" : "even");
     events[z].header.fixed_header.event_type.domain_name =
@@ -211,7 +211,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         sig_impl->wait_for_startup();
 
         ACE_DEBUG((LM_DEBUG, " 1 supplier sending %d events...\n", (max_events*amount)));
-        for (int i = 0; i < max_events; ++i)
+        for (int i {}; i < max_events; ++i)
         {
           SendEvents (i);
         }

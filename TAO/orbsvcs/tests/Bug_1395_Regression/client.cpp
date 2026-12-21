@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
-int shutdown_server = 0;
+int shutdown_server {};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -35,7 +35,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);

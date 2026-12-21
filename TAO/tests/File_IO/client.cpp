@@ -81,7 +81,7 @@ validate_connection (CORBA::Object_ptr object)
   // Try to validate the connection several times, ignoring transient
   // exceptions.  If the connection can still not be setup, return
   // failure.
-  for (int i = 0; i < 100; ++i)
+  for (int i {}; i < 100; ++i)
     {
       try
         {
@@ -117,7 +117,7 @@ MTTEST (void *args)
       File::Descriptor_var const fd = file_system->open (ACE_TEXT_ALWAYS_CHAR(options.file_name),
                                                    O_RDONLY);
 
-      for( int i = 0; i < options.iterations; ++i)
+      for( int i {}; i < options.iterations; ++i)
         {
           //seek to the beginning of the file
 #if 0

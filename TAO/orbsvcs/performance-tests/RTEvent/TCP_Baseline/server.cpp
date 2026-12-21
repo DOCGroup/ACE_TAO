@@ -9,7 +9,7 @@
 #include "ace/TP_Reactor.h"
 #include "ace/Get_Opt.h"
 
-int use_rt   = 0;
+int use_rt {};
 int nthreads = 1;
 ACE_TCHAR const * hi_endpoint = ACE_TEXT ("localhost:12345");
 ACE_TCHAR const * lo_endpoint = ACE_TEXT ("localhost:23456");
