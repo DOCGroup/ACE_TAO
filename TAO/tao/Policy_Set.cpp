@@ -86,7 +86,7 @@ TAO_Policy_Set::copy_from (TAO_Policy_Set *source)
 
   this->cleanup_i ();
 
-  for (CORBA::ULong i = 0; i < source->policy_list_.length (); ++i)
+  for (CORBA::ULong i {}; i < source->policy_list_.length (); ++i)
     {
       CORBA::Policy_ptr policy = source->policy_list_[i];
 
@@ -124,7 +124,7 @@ TAO_Policy_Set::cleanup_i ()
 {
   CORBA::ULong const len = this->policy_list_.length ();
   // Cleanup the policy list.
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       this->policy_list_[i]->destroy ();
       this->policy_list_[i] = CORBA::Policy::_nil ();
@@ -161,7 +161,7 @@ TAO_Policy_Set::set_policy_overrides (CORBA::PolicyList const &policies,
 
   CORBA::ULong const plen = policies.length ();
 
-  for (CORBA::ULong i = 0; i < plen; ++i)
+  for (CORBA::ULong i {}; i < plen; ++i)
     {
       CORBA::Policy_ptr policy = policies[i];
 
@@ -299,7 +299,7 @@ TAO_Policy_Set::get_policy (CORBA::PolicyType type)
 {
   CORBA::ULong const length = this->policy_list_.length ();
 
-  for (CORBA::ULong i = 0; i < length; ++i)
+  for (CORBA::ULong i {}; i < length; ++i)
     {
       CORBA::PolicyType const current = this->policy_list_[i]->policy_type ();
 

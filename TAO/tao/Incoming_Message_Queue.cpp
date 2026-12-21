@@ -16,7 +16,7 @@ TAO_Incoming_Message_Queue::~TAO_Incoming_Message_Queue ()
   CORBA::ULong const sz = this->size_;
 
   // Delete all the nodes left behind
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < sz;
        ++i)
     {

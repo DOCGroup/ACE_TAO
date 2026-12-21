@@ -97,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          for (int i = 0; i != options.iterations; ++i)
+          for (int i {}; i != options.iterations; ++i)
             {
               CORBA::Long const tv = i + 100;
               server->test_val (tv);

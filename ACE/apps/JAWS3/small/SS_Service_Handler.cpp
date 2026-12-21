@@ -39,7 +39,7 @@ TeraSS_Acceptor::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opt (argc, argv, ACE_TEXT("p:"));
 
-  unsigned short p = 0;
+  unsigned short p {};
 
   int c;
   while ((c = opt ()) != -1)

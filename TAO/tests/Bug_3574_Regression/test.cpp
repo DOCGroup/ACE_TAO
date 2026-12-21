@@ -10,7 +10,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   CORBA::StringSeq seq {};
   seq.length (initial_length);
-  for (CORBA::ULong i = 0; i < seq.length (); ++i)
+  for (CORBA::ULong i {}; i < seq.length (); ++i)
     {
       seq[i] = str;
     }

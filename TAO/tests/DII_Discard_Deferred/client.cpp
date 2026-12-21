@@ -90,7 +90,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Simulate other activity that exercises dynamic memory management.
       req = CORBA::Request::_nil ();
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - discarded\n"));
-      for (int i=0; i<50 ;++i)
+      for (int i {}; i<50 ;++i)
       {
         ACE_Time_Value tv(0, 100000);
         orb->perform_work (tv);

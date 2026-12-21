@@ -84,7 +84,7 @@ MTD_Task::MTD_Task (CosEventChannelAdmin::EventChannel_ptr ec,
 int
 MTD_Task::svc ()
 {
-  for (int i = 0; i < 10; ++i)
+  for (int i {}; i < 10; ++i)
     {
       try
         {
@@ -116,7 +116,7 @@ MTD_Task::run_iteration ()
   CEC_Counting_Consumer consumer_0 ("Consumer/0");
   CEC_Counting_Consumer consumer_1 ("Consumer/1");
 
-  for (int i = 0; i != iterations; ++i)
+  for (int i {}; i != iterations; ++i)
     {
       supplier_0.connect (supplier_admin.in ());
       consumer_0.connect (consumer_admin.in ());

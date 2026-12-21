@@ -63,7 +63,7 @@ TAO_Notify_Lanes_Supplier_Client::initialize ()
   CosNotifyChannelAdmin::EventChannel_var const ec = this->create_ec ();
 
   // Create a Supplier Admin
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin =
     ec->new_for_suppliers (CosNotifyChannelAdmin::AND_OP, adminid);

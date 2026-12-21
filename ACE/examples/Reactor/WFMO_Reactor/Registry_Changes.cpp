@@ -17,7 +17,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-static int stop_test = 0;
+static int stop_test {};
 static HKEY context_to_monitor = HKEY_CURRENT_USER;
 static ACE_TCHAR const *temp_context_name = ACE_TEXT ("ACE temporary context");
 

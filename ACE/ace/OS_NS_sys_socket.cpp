@@ -153,7 +153,7 @@ ACE_OS::sendv_partial_i (ACE_HANDLE handle,
   int simulated_n = n;
   ACE_UINT64 buffer_size = 0;
   ACE_Array<iovec> iovec_array(simulated_n);
-  int i = 0;
+  int i {};
   for ( ; i < simulated_n; ++i)
     {
       iovec_array[i].iov_base = buffers[i].iov_base;

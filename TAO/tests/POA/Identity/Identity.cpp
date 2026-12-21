@@ -87,7 +87,7 @@ create_poas (PortableServer::POA_ptr root_poa,
                                     policies);
 
   // Creation of the new POAs over, so destroy the policies
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < policies.length ();
        ++i)
     {

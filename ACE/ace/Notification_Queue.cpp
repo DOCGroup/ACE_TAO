@@ -89,7 +89,7 @@ ACE_Notification_Queue::allocate_more_buffers()
       return -1;
     }
 
-  for (size_t i = 0; i < ACE_REACTOR_NOTIFICATION_ARRAY_SIZE; ++i)
+  for (size_t i {}; i < ACE_REACTOR_NOTIFICATION_ARRAY_SIZE; ++i)
     {
       free_queue_.push_front(temp + i);
     }

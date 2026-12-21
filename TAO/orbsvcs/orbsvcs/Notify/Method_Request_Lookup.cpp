@@ -120,9 +120,9 @@ TAO_Notify_Method_Request_Lookup::unmarshal (
   if (cdr.read_ulong (count))
   {
     TAO_Notify::IdVec id_path (count);
-    for (size_t nid = 0; ok && nid < count; ++nid)
+    for (size_t nid {}; ok && nid < count; ++nid)
     {
-      TAO_Notify_Object::ID id = 0;
+      TAO_Notify_Object::ID id {};
       if ( cdr.read_long (id))
       {
         id_path.push_back (id);

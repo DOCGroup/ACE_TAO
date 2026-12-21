@@ -63,7 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   pm.spawn_n (NCHILDREN, options, pids);
 
   // Register handler to be called when these processes exit.
-  for (int i = 0; i < NCHILDREN; i++)
+  for (int i {}; i < NCHILDREN; i++)
     {
       pm.register_handler (std::addressof (handler), pids[i]);
     }
