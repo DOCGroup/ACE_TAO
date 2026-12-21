@@ -215,13 +215,11 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
       RT_Info tmp;
       // TODO: info.dependencies [i].rt_info >>= &tmp;
       (void) ACE_OS::fprintf (file, "%s, %d\n",
-                              static_cast<char const *> (tmp.entry_point),
-                              info.dependencies[i].number_of_calls);
+                           static_cast<char const *> (tmp.entry_point),
+                           info.dependencies[i].number_of_calls);
     }
 
-  (void) ACE_OS::fprintf (file, "# end dependencies\n%d\n%d\n\n",
-                          info.priority,
-                          info.preemption_subpriority);
+  (void) ACE_OS::fprintf (file, "# end dependencies\n%d\n%d\n\n", info.priority, info.preemption_subpriority);
 }
 
 /// Provides the thread priority and queue type for the given priority level.

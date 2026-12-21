@@ -61,7 +61,7 @@ int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
               this->iorReplicaFiles_.push_back(pos);
               // find a comma delimiter, and
               // chop the string there.
-              pos = ACE_OS::strchr (pos, ',');
+              pos = std::strchr (pos, ',');
               if (pos != nullptr)
               {
                 *pos = '\0';
