@@ -123,8 +123,7 @@ ACE_UNIX_Addr::set (ACE_UNIX_Addr const &sa)
     }
   else
     {
-      ACE_OS::strcpy (this->unix_addr_.sun_path,
-                      sa.unix_addr_.sun_path);
+      std::strcpy (this->unix_addr_.sun_path, sa.unix_addr_.sun_path);
     }
 
   this->unix_addr_.sun_family = AF_UNIX;

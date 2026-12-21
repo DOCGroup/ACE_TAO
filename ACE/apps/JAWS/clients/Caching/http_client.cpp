@@ -56,7 +56,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
               ACE_ERROR ((LM_ERROR, ACE_TEXT (" ! Error executing: %C\n"), s));
             }
         }
-      else if (ACE_OS::strncmp (s, "http://", 7) == 0)
+      else if (std::strncmp (s, "http://", 7) == 0)
         {
           // URL
           HTTP_Connector connector;

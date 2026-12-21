@@ -1,5 +1,6 @@
 #ifndef ACE_PI_MALLOC_CPP
 #define ACE_PI_MALLOC_CPP
+#include <cstring>
 
 #include "ace/PI_Malloc.h"
 
@@ -108,7 +109,7 @@ ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node (char const *name,
 {
   ACE_TRACE ("ACE_PI_Control_Block::ACE_Name_Node::ACE_Name_Node");
   char *n = this->name_;
-  ACE_OS::strcpy (n, name);
+  std::strcpy (n, name);
   if (next != nullptr)
   {
     next->prev_ = this;

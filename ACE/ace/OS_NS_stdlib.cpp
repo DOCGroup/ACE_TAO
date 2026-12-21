@@ -1,4 +1,5 @@
 #include "ace/OS_NS_stdlib.h"
+#include <cstring>
 
 #include "ace/Default_Constants.h"
 
@@ -1379,7 +1380,7 @@ ACE_OS::getprogname_emulation ()
 void
 ACE_OS::setprogname_emulation (char const* progname)
 {
-  char const *p = ACE_OS::strrchr (progname, '/');
+  char const *p = std::strrchr (progname, '/');
   if (p != nullptr)
 #  if defined (ACE_INTEGRITY)
     __progname = const_cast<char*> (p + 1);
