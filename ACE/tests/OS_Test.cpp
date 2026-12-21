@@ -848,7 +848,7 @@ ctime_r_test ()
 
 #if !defined (ACE_HAS_TR24731_2005_CRT) && \
     (defined (ACE_LACKS_CTIME_R) || \
-     (!defined (ACE_HAS_2_PARAM_CTIME_R) && !defined (ACE_HAS_SIZET_PTR_CTIME_R)))
+     (!defined (ACE_HAS_2_PARAM_CTIME_R) && !defined (ACE_HAS_3_PARAM_CTIME_R)))
   // Some time_t values cannot be represented by ctime(). Verify that the
   // fallback reports that error and leaves the caller's buffer untouched.
   time_t const invalid_time = (std::numeric_limits<time_t>::max) ();

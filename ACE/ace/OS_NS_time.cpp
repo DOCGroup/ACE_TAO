@@ -34,7 +34,7 @@ ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
     }
 
 # if !defined (ACE_LACKS_ASCTIME_R) && \
-     (defined (ACE_HAS_2_PARAM_ASCTIME_R) || defined (ACE_HAS_SIZET_PTR_ASCTIME_R))
+     (defined (ACE_HAS_2_PARAM_ASCTIME_R) || defined (ACE_HAS_3_PARAM_ASCTIME_R))
 #  if defined (ACE_HAS_2_PARAM_ASCTIME_R)
   return ace_asctime_r_helper (t, buf);
 #  else
@@ -72,7 +72,7 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
   constexpr int ctime_buf_size = 26;
 
 # if !defined (ACE_LACKS_CTIME_R) && \
-     (defined (ACE_HAS_2_PARAM_CTIME_R) || defined (ACE_HAS_SIZET_PTR_CTIME_R))
+     (defined (ACE_HAS_2_PARAM_CTIME_R) || defined (ACE_HAS_3_PARAM_CTIME_R))
 
   char *bufp {};
 #   if defined (ACE_USES_WCHAR)

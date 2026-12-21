@@ -16,8 +16,8 @@
 #include "ace/config-vxworks6.8.h"
 
 // The 6.9 kernel API now uses the same two-parameter signatures as RTP.
-#undef ACE_HAS_SIZET_PTR_ASCTIME_R
-#undef ACE_HAS_SIZET_PTR_CTIME_R
+#undef ACE_HAS_3_PARAM_ASCTIME_R
+#undef ACE_HAS_3_PARAM_CTIME_R
 #ifndef ACE_HAS_2_PARAM_ASCTIME_R
 # define ACE_HAS_2_PARAM_ASCTIME_R 1
 #endif

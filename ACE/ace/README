@@ -308,10 +308,10 @@ ACE_HAS_ONLY_SCHED_OTHER                Platform, only supports SCHED_OTHER
                                         POSIX scheduling policy.
 ACE_HAS_2_PARAM_ASCTIME_R               Uses asctime_r with two parameters.
 ACE_HAS_2_PARAM_CTIME_R                 Uses ctime_r with two parameters.
-ACE_HAS_SIZET_PTR_ASCTIME_R             Uses asctime_r with a size_t pointer as
-                                        its third parameter.
-ACE_HAS_SIZET_PTR_CTIME_R               Uses ctime_r with a size_t pointer as its
-                                        third parameter.
+ACE_HAS_3_PARAM_ASCTIME_R               Uses three-parameter asctime_r with a
+                                        size_t pointer as its last parameter.
+ACE_HAS_3_PARAM_CTIME_R                 Uses three-parameter ctime_r with a
+                                        size_t pointer as its last parameter.
 ACE_LACKS_ASCTIME_R                     Platform lacks native asctime_r.
 ACE_LACKS_CTIME_R                       Platform lacks native ctime_r.
 ACE_HAS_3_PARAM_WCSTOK                  Platform has 3-parameter version
