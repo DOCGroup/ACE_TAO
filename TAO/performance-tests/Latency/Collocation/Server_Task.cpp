@@ -73,6 +73,5 @@ Server_Task::svc ()
      ex._tao_print_exception ("Exception caught:");
      return 1;
    }
-
  return 0;
 }

@@ -207,7 +207,6 @@ namespace
             print_usage (av[0]);
             return false;
           }
-
       }
 
     return true;
@@ -300,7 +299,6 @@ namespace
         policy_current->set_policy_overrides (pols, ADD_OVERRIDE);
         pols[0]->destroy ();
       }
-
   }
 
 void reset_buffering (ORB_ptr orb)
@@ -316,7 +314,6 @@ void reset_buffering (ORB_ptr orb)
   policy_current->set_policy_overrides (pols, ADD_OVERRIDE);
   pols[0]->destroy ();
 }
-
 }
 
 int ACE_TMAIN (int ac, ACE_TCHAR *av[])
@@ -396,7 +393,6 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
                 {
                   tester->test (i);
                 }
-
             }
           catch (CORBA::TRANSIENT const &)
             {
@@ -592,7 +588,6 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
         {
           ACE_ERROR_RETURN ((LM_ERROR, "Error: Unexpected\n"), 1);
         }
-
     }
   catch (Exception &ex)
     {

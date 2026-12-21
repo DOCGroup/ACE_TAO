@@ -61,7 +61,6 @@ Notify_Structured_Push_Consumer::_connect (
     properties[0].value <<= (CORBA::Long) 10;
   }
 
-
   properties[1].name = CORBA::string_dup (TAO_Notify_Extensions::BlockingPolicy);
   properties[1].value <<= this->blocking_timeout_;
 

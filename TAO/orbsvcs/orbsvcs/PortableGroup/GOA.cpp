@@ -350,7 +350,7 @@ TAO_GOA::find_group_component (CORBA::Object_ptr const the_ref,
                                PortableGroup::TagGroupTaggedComponent &group)
 {
   TAO_MProfile const &profiles = the_ref->_stubobj ()->base_profiles ();
-  TAO_Profile const* profile {};
+  TAO_Profile const *profile {};
   CORBA::ULong slot {};
 
   // Iterate through the tagged profiles, and
@@ -414,7 +414,7 @@ TAO_GOA::create_group_acceptors (CORBA::Object_ptr the_ref,
                                  TAO_ORB_Core &orb_core)
 {
   TAO_MProfile const &profiles = the_ref->_stubobj ()->base_profiles ();
-  TAO_Profile const* profile {};
+  TAO_Profile const *profile {};
   CORBA::ULong slot {};
   int num {};
 

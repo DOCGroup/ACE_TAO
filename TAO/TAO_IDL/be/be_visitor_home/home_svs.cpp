@@ -359,7 +359,6 @@ be_visitor_home_svs::gen_servant_class ()
                                  bi->full_name ().c_str ()),
                                 -1);
             }
-
         }
 
       h = dynamic_cast<be_home*> (h->base_home ());

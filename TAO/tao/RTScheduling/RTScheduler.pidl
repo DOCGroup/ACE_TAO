@@ -18,7 +18,6 @@ module CORBA
     /// C++: void*
     /// Java: Object
     native VoidData;
-
 };
 
 module RTScheduling
@@ -177,7 +176,6 @@ module RTScheduling
         void cancel (in Current::IdType guid);
     };
     /// @}
-
 };
 
 #endif /*TAO_RTSCHEDULER_PIDL*/

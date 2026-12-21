@@ -27,10 +27,10 @@
 class ASNMP_Export transaction : public ACE_Event_Handler
 {
   int retry_counter_ {};
-  transaction_result * result_ {};
+  transaction_result *result_ {};
 
 public:
-  transaction(Pdu const& pdu, UdpTarget const& target, ACE_SOCK_Dgram& io);
+  transaction (Pdu const &pdu, UdpTarget const &target, ACE_SOCK_Dgram &io);
   transaction(ACE_SOCK_Dgram& io);
   ~transaction();
   transaction &operator= (transaction const &) = delete;
@@ -43,7 +43,7 @@ public:
 
   /// return pdu with result from agent after run() is completed rc = 0
   /// optionally get community str
-  int result(Pdu& pdu, char *comm_str = nullptr, ACE_INET_Addr *from_addr = nullptr);
+  int result (Pdu &pdu, char *comm_str = nullptr, ACE_INET_Addr *from_addr = nullptr);
 
   /// called by reactor when data is ready to be read in from OS memory
   /// used for resend in asynchronous run()

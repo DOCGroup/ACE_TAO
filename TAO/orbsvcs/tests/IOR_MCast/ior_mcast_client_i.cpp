@@ -23,9 +23,9 @@ ior_mcast_Client_i::init (int &argc, ACE_TCHAR *argv[])
 
       if (CORBA::is_nil (mcast_srvr.in ()))
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Cannot narrow MCast Service\n :client"),
-                            -1);
+            ACE_ERROR_RETURN ((LM_ERROR,
+                               "Cannot narrow MCast Service\n :client"),
+                              -1);
         }
 
       // Invoke a request on the server

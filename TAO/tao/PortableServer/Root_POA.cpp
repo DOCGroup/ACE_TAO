@@ -372,7 +372,6 @@ TAO_Root_POA::complete_destruction_i ()
     this->adapter_activator_ = PortableServer::AdapterActivator::_nil ();
 
 #endif /* TAO_HAS_MINIMUM_POA == 0 */
-
   }
 
   ::CORBA::release (this);
@@ -463,7 +462,6 @@ TAO_Root_POA::create_POA_i (char const *adapter_name,
                         CORBA::NO_MEMORY ());
       the_poa_manager = the_poa_manager_ptr;
 #endif /* TAO_HAS_MINIMUM_POA == 0 && ! CORBA_E_COMPACT) */
-
     }
   else
     {

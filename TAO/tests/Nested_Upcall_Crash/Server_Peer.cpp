@@ -17,7 +17,7 @@ Server_Peer::Server_Peer (unsigned int seed,
 void
 Server_Peer::callme (Test::Peer_ptr callback, CORBA::ULong max_depth, Test::Payload const &)
 {
-  int const r = ACE_OS::rand_r(&this->seed_) % 50;
+  int const r = ACE_OS::rand_r (&this->seed_) % 50;
 
   if (TAO_debug_level)
     {

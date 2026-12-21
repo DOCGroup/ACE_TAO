@@ -76,7 +76,7 @@ int failure = 0;
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT("ERROR, Unable to bootstrap to the Trading Service!\n")),
-                             1);
+                            1);
         }
 
       // Narrow the lookup interface.

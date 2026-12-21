@@ -155,16 +155,16 @@ ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::open (void *)
   if (this->peer_.get_remote_addr (client_addr) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("get_remote_addr")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("get_remote_addr")),
+                           -1);
     }
   else if (client_addr.addr_to_string (buf, sizeof buf) == -1)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%p\n"),
-                         ACE_TEXT ("can't obtain peer's address")),
-                        -1);
+                            ACE_TEXT ("%p\n"),
+                            ACE_TEXT ("can't obtain peer's address")),
+                           -1);
     }
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("connected to %s on fd %H\n"),

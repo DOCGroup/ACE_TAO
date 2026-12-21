@@ -22,7 +22,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_SHMIOP_Connection_Handler::TAO_SHMIOP_Connection_Handler (ACE_Thread_Manager *t)
-  : TAO_SHMIOP_SVC_HANDLER (t, nullptr , nullptr),
+  : TAO_SHMIOP_SVC_HANDLER (t, nullptr, nullptr),
     TAO_Connection_Handler (nullptr)
 {
   // This constructor should *never* get called, it is just here to
@@ -58,7 +58,6 @@ TAO_SHMIOP_Connection_Handler::~TAO_SHMIOP_Connection_Handler ()
                   ACE_TEXT("~SHMIOP_Connection_Handler, ")
                   ACE_TEXT("release_os_resources() failed %m\n")));
     }
-
 }
 
 int

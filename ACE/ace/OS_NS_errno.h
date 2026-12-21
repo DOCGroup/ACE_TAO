@@ -42,7 +42,6 @@ namespace ACE_OS {
 #ifdef ACE_MQX
   int mqx_error_to_errno(int mqx_error);
 #endif
-
 } /* namespace ACE_OS */
 
 #if !defined (ACE_ERRNO_TYPE)

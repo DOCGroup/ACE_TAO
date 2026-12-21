@@ -83,7 +83,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
           else
             {
-              ACE_DEBUG ((LM_DEBUG, "%d %d %d %d %d\n", inner->value1, inner->value2, inner->value3, inner->value4, inner->value5));
+              ACE_DEBUG ((LM_DEBUG, "%d %d %d %d %d\n",
+                          inner->value1, inner->value2, inner->value3, inner->value4, inner->value5));
             }
         }
       }

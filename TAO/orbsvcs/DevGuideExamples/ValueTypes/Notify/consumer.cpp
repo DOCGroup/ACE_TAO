@@ -3,11 +3,8 @@
 // at minimum.
 
 #include "Event_i.h"
-
 #include "orbsvcs/CosEventCommS.h"
-
 #include "orbsvcs/CosNotifyChannelAdminC.h"
-
 #include "tao/corba.h"
 #include "tao/ORB_Core.h"
 
@@ -38,7 +35,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'p':
         port = get_opts.opt_arg ();
         break;
-
       case '?':
       default:
       ;
@@ -50,7 +46,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class TestConsumer : public POA_CosEventComm::PushConsumer
 {
   int num_events_ {};
-
   CosEventChannelAdmin::ConsumerAdmin_var admin_ {};
   CosEventChannelAdmin::ProxyPushSupplier_var supplier_ {};
   PortableServer::ObjectId_var id_ {};

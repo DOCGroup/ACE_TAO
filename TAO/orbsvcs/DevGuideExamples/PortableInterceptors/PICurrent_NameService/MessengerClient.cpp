@@ -12,7 +12,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      ClientInitializer* const temp_initializer = new ClientInitializer;
+      ClientInitializer * const temp_initializer = new ClientInitializer;
 
       PortableInterceptor::ORBInitializer_var const orb_initializer = temp_initializer;
 

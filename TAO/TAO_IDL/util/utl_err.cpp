@@ -1390,7 +1390,7 @@ UTL_Error::scope_masking_error (AST_Decl *masked,
 
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("line %d ?\n"),
-              masking->line () ));
+              masking->line ()));
 }
 
 void

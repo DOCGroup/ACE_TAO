@@ -262,8 +262,8 @@ TAO_SHMIOP_Acceptor::open_i (TAO_ORB_Core* orb_core, ACE_Reactor *reactor)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - SHMIOP_Acceptor::open_i, %p\n\n"),
-                      ACE_TEXT ("cannot open acceptor")));
+                    ACE_TEXT ("TAO (%P|%t) - SHMIOP_Acceptor::open_i, %p\n\n"),
+                    ACE_TEXT ("cannot open acceptor")));
         }
       return -1;
     }
@@ -282,8 +282,8 @@ TAO_SHMIOP_Acceptor::open_i (TAO_ORB_Core* orb_core, ACE_Reactor *reactor)
       if (TAO_debug_level > 0)
         {
           TAOLIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("TAO (%P|%t) - SHMIOP_Acceptor::open_i, %p\n\n"),
-                      ACE_TEXT ("cannot get local addr\n")));
+                    ACE_TEXT ("TAO (%P|%t) - SHMIOP_Acceptor::open_i, %p\n\n"),
+                    ACE_TEXT ("cannot get local addr\n")));
         }
       return -1;
     }
@@ -302,10 +302,10 @@ TAO_SHMIOP_Acceptor::open_i (TAO_ORB_Core* orb_core, ACE_Reactor *reactor)
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - ")
-                          ACE_TEXT ("SHMIOP_Acceptor::open_i, ")
-                          ACE_TEXT ("- %p, "),
-                          ACE_TEXT ("cannot determine hostname\n")));
+                        ACE_TEXT ("TAO (%P|%t) - ")
+                        ACE_TEXT ("SHMIOP_Acceptor::open_i, ")
+                        ACE_TEXT ("- %p, "),
+                        ACE_TEXT ("cannot determine hostname\n")));
             }
           return -1;
         }
@@ -322,8 +322,8 @@ TAO_SHMIOP_Acceptor::open_i (TAO_ORB_Core* orb_core, ACE_Reactor *reactor)
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
-                          ACE_TEXT ("TAO (%P|%t) - SHMIOP_Acceptor::open_i, - %p\n"),
-                          ACE_TEXT ("cannot cache hostname\n")));
+                        ACE_TEXT ("TAO (%P|%t) - SHMIOP_Acceptor::open_i, - %p\n"),
+                        ACE_TEXT ("cannot cache hostname\n")));
             }
           return -1;
         }

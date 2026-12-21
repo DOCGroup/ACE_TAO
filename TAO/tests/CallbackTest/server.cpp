@@ -84,7 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Service *service_impl {};
       ACE_NEW_RETURN (service_impl,
-                      Service(orb.in ()),
+                      Service (orb.in ()),
                       1);
       PortableServer::ServantBase_var owner_transfer (service_impl);
 

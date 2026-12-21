@@ -149,7 +149,6 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
           policies[1] =
             this->root_poa_->create_lifespan_policy (PortableServer::PERSISTENT);
         }
-
     }
   catch (const CORBA::Exception& ex)
     {
@@ -211,7 +210,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
               // activate the object
               try
                 {
-                  Demux_Test_i * demux_test_i_ptr {};
+                  Demux_Test_i *demux_test_i_ptr {};
                   ACE_NEW_RETURN (demux_test_i_ptr,
                                   Demux_Test_i,
                                   -1);
@@ -252,7 +251,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
 
               try
                 {
-                  Demux_Test_i * demux_test_i_ptr {};
+                  Demux_Test_i *demux_test_i_ptr {};
                   ACE_NEW_RETURN (demux_test_i_ptr,
                                   Demux_Test_i (this->child_poa_[i].in ()),
                                   -1);
@@ -286,9 +285,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                   ex._tao_print_exception ("object_to_string");
                   throw;
                 }
-
             }// end of if (!use_user_id_)
-
         } // j loop
 
       prev_poa = this->child_poa_[i].in ();

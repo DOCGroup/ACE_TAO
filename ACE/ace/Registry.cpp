@@ -1026,16 +1026,16 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
   if (predefined == HKEY_CURRENT_USER || predefined == HKEY_CLASSES_ROOT)
     {
       // Make sure that for these types, the machine is local
-    if (machine_name == 0 ||
-        ACE_Predefined_Naming_Contexts::is_local_host (machine_name))
-      {
-        naming_context.key_ = predefined;
-        result = 0;
-      }
-    else
-      {
-        result = -1;
-      }
+      if (machine_name == 0 ||
+          ACE_Predefined_Naming_Contexts::is_local_host (machine_name))
+        {
+          naming_context.key_ = predefined;
+          result = 0;
+        }
+      else
+        {
+          result = -1;
+        }
     }
 
   ACE_REGISTRY_CALL_RETURN (result);

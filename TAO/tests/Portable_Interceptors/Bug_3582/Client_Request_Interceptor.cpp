@@ -49,13 +49,11 @@ Client_Request_Interceptor::receive_exception (
     PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   if (CORBA::is_nil (this->orb_.in ()))
-  {
-    int argc {};
-    ACE_TCHAR **argv {};
-    this->orb_ = CORBA::ORB_init (argc,
-                                  argv,
-                                  this->orb_id_.in ());
-  }
+    {
+      int argc {};
+      ACE_TCHAR **argv {};
+      this->orb_ = CORBA::ORB_init (argc, argv, this->orb_id_.in ());
+    }
 
   ACE_DEBUG ((LM_DEBUG,
               "Client_Request_Interceptor::receive_exception (%s)\n",

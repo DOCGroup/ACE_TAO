@@ -77,7 +77,7 @@ public:
   static _slice_type * tao_alloc ();
 private:
   using FORANY = TAO_Array_Forany_T<T, T_slice, TAG>;
-  _slice_type * ptr_ {};
+  _slice_type *ptr_ {};
   CORBA::Boolean nocopy_ {};
 };
 

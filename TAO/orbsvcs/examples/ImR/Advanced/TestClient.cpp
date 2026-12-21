@@ -143,7 +143,7 @@ void TestClient::buildIORList()
   ACE_TString ior;
   while (getline(iorFile, ior) != EOF )
   {
-    if (ior.length() > 0)
+    if (ior.length () > 0)
       {
         iors_.push_back(ior);
       }
@@ -159,12 +159,12 @@ int TestClient::svc ()
   // Every invocation of svc increates the thread count
   instance_++;
   int threadNum = instance_;
-  size_t const vec_size = iors_.size();
+  size_t const vec_size = iors_.size ();
 
   ACE_DEBUG((LM_DEBUG, "* Client Thread started (%d.%d.%d.%d)\n",
              threadNum, iterations_, vec_size, requestCount_));
 
-  int     i {};
+  int i {};
   size_t  objIter     = 0;
   int     requestIter = 0;
 

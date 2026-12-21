@@ -190,7 +190,7 @@ Factory_Trader::query (char const * constraint)
 
               if (CORBA::is_nil (object_ptr))
                 {
-                  ORBSVCS_ERROR_RETURN ((LM_ERROR,"Factory_Trader::query: Object reference is nil.\n"), 0);
+                  ORBSVCS_ERROR_RETURN ((LM_ERROR, "Factory_Trader::query: Object reference is nil.\n"), 0);
                 }
               else
                 if (this->debug_level_ >= 2)

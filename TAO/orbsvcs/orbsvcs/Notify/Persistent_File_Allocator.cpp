@@ -390,7 +390,6 @@ Persistent_File_Allocator::run()
   this->terminate_thread_ = false;
   this->thread_active_ = false;
 }
-
 } /* namespace TAO_Notify */
 
 TAO_END_VERSIONED_NAMESPACE_DECL

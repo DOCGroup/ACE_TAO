@@ -112,7 +112,7 @@ NotificationServiceMonitor_i::get_and_clear_statistics (
   // It is technically possible for the list of statistics names
   // to change at this point.  So, I'm bypassing the call to
   // clear_statistics() to avoid a possible exception.
-  CORBA::ULong const length = names.length();
+  CORBA::ULong const length = names.length ();
   Monitor_Point_Registry* registry = Monitor_Point_Registry::instance ();
 
   for (CORBA::ULong i = 0; i < length; ++i)

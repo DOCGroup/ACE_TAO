@@ -141,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR**argv)
                                               &argc,
                                               argv,
                                               nullptr,
-                                              static_cast<void *>(nullptr));
+                                              static_cast<void *> (nullptr));
   char change[] = "change"; // XmCreatePushButton() wants a non-const
                             // string.
   Widget const button = XmCreatePushButton (top_level, change, nullptr, 0);

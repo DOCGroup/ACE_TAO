@@ -41,7 +41,7 @@ ClientTest::ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const *ior)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
   CORBA::Object_var o = this->orb_->string_to_object (ior);
-  if (CORBA::is_nil (o.in()))
+  if (CORBA::is_nil (o.in ()))
   {
     throw CORBA::INTERNAL ();
   }

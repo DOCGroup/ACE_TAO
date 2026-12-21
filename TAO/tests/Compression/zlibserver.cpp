@@ -104,7 +104,7 @@ test_compression (CORBA::ULong nelements,
   Compression::Compressor_var const compressor = cm->get_compressor (::Compression::COMPRESSORID_ZLIB, 6);
 
   CORBA::OctetSeq myout;
-  myout.length (static_cast<CORBA::ULong> (mytest.length() * 1.1));
+  myout.length (static_cast<CORBA::ULong> (mytest.length () * 1.1));
 
   compressor->compress (mytest, myout);
 
@@ -122,7 +122,7 @@ test_compression (CORBA::ULong nelements,
       succeed = true;
       ACE_DEBUG ((LM_DEBUG, "Compression worked with zlib, original "
                             "size %d, compressed size %d\n",
-                            mytest.length(), myout.length ()));
+                            mytest.length (), myout.length ()));
     }
   return succeed;
 }
@@ -173,7 +173,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         retval = 1;
       }
-
 
       if (!test_invalid_compression_factory (manager.in ()))
       {

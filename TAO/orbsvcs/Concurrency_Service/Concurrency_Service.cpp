@@ -89,16 +89,16 @@ Concurrency_Service::init (int argc,
                                          "child_poa") == -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("%p\n"),
-                         ACE_TEXT("init_child_poa")),
-                        -1);
+                             ACE_TEXT("%p\n"),
+                             ACE_TEXT("init_child_poa")),
+                            -1);
     }
 
   if (this->parse_args (command_line.get_argc (), command_line.get_TCHAR_argv ()) != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT("Could not parse command line\n")),
-                       -1);
+                             ACE_TEXT("Could not parse command line\n")),
+                            -1);
     }
   CORBA::String_var str =
     this->orb_manager_.activate (this->my_concurrency_server_.GetLockSetFactory ());
@@ -186,8 +186,8 @@ Concurrency_Service::run ()
   if (retval == -1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                        "Concurrency_Service::run"),
-                       -1);
+                             "Concurrency_Service::run"),
+                            -1);
     }
   return 0;
 }

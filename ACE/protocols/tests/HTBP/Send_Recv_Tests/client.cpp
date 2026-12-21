@@ -33,8 +33,8 @@ size_t const Test3_Send_Size = 4*1024;
 size_t const Test3_Loops = 10;
 size_t const Test3_Total_Size = Test3_Send_Size * Test3_Loops;
 
-ACE_TCHAR const * remote_host {};
-ACE_TCHAR const * config_file {};
+ACE_TCHAR const *remote_host {};
+ACE_TCHAR const *config_file {};
 unsigned remote_port = 8088;
 
 int

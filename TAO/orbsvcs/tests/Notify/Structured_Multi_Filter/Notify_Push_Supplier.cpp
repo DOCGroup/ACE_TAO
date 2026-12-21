@@ -15,16 +15,14 @@ Notify_Push_Supplier::_connect (
     {
       CosNotifyFilter::FilterFactory_var ffact = notify_channel->default_filter_factory ();
       CosNotifyFilter::Filter_var filter = ffact->create_filter ("TCL");
-      ACE_ASSERT (! CORBA::is_nil (filter.in ()));
+      ACE_ASSERT (!CORBA::is_nil (filter.in ()));
 
       CosNotifyFilter::ConstraintExpSeq constraint_list (1);
       constraint_list.length (1);
-
       constraint_list[0].event_types.length (0);
       constraint_list[0].constraint_expr = CORBA::string_dup ("group != 0");
 
       CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
-
       proxyconsumer->add_filter (filter.in ());
     }
 

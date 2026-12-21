@@ -65,7 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      PortableServer::POA_var const oa_ptr = PortableServer::POA::_narrow (temp.in());
+      PortableServer::POA_var const oa_ptr = PortableServer::POA::_narrow (temp.in ());
 
       PortableServer::POAManager_var const poa_manager = oa_ptr->the_POAManager ();
 

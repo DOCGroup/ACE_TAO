@@ -84,9 +84,9 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
           else
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT("RT_ORB_Loader - unknown argument")
-                          ACE_TEXT(" <%s> for -ORBPriorityMapping\n"),
-                          name));
+                        ACE_TEXT("RT_ORB_Loader - unknown argument")
+                        ACE_TEXT(" <%s> for -ORBPriorityMapping\n"),
+                        name));
             }
           arg_shifter.consume_arg ();
         }
@@ -115,9 +115,9 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
           else
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT("RT_ORB_Loader - unknown argument")
-                          ACE_TEXT(" <%s> for -ORBSchedPolicy\n"),
-                          name));
+                        ACE_TEXT("RT_ORB_Loader - unknown argument")
+                        ACE_TEXT(" <%s> for -ORBSchedPolicy\n"),
+                        name));
             }
           arg_shifter.consume_arg ();
         }
@@ -138,9 +138,9 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
           else
             {
               TAOLIB_DEBUG ((LM_DEBUG,
-                          ACE_TEXT("RT_ORB_Loader - unknown argument")
-                          ACE_TEXT(" <%s> for -ORBScopePolicy\n"),
-                          name));
+                        ACE_TEXT("RT_ORB_Loader - unknown argument")
+                        ACE_TEXT(" <%s> for -ORBScopePolicy\n"),
+                        name));
             }
           arg_shifter.consume_arg ();
         }
@@ -213,7 +213,7 @@ TAO_RT_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
     }
-  catch (::CORBA::Exception const& ex)
+  catch (::CORBA::Exception const &ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught while "

@@ -58,7 +58,7 @@ TAO_Notify_EventTypeSeq::populate_no_special (CosNotification::EventTypeSeq& eve
     }
   else
   {
-      event_type_seq.length (static_cast<CORBA::ULong> (this->size ()));
+    event_type_seq.length (static_cast<CORBA::ULong> (this->size ()));
   }
 
   inherited::CONST_ITERATOR iter (*this);

@@ -9,5 +9,4 @@ module Web_Server
   interface Iterator_Factory
   {
   };
-
 };

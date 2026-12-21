@@ -25,7 +25,7 @@ public:
   void add_engine (ClientEngine *engine);
   void num_loops (unsigned num_loops);
 
-  int open(void* arg = nullptr) override;
+  int open (void *arg = nullptr) override;
   int svc () override;
   int close (u_long) override;
 

@@ -20,7 +20,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR,
                            "usage:  %s "
                            "\n",
-                           argv [0]),
+                           argv[0]),
                           -1);
       }
   // Indicates successful parsing of the command line
@@ -35,10 +35,8 @@ check_is_equivalent (char const *ior1, char const *ior2, CORBA::Boolean expected
   CORBA::Boolean result = true;
   try
     {
-      CORBA::Object_var const object1 = orb->string_to_object(ior1);
-
+      CORBA::Object_var const object1 = orb->string_to_object (ior1);
       CORBA::Object_var const object2 = orb->string_to_object (ior2);
-
       char const * const expected_result_string = expected_result ? "true" : "false";
 
       if ((object1->_is_equivalent (object2.in ())) != expected_result)

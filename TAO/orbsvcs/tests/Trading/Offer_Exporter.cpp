@@ -120,7 +120,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
           if (this->verbose_)
             {
               ACE_DEBUG ((LM_DEBUG, "Getting link information for %C\n",
-                          static_cast<char const*> (link_name_seq[i])));
+                          static_cast<char const *> (link_name_seq[i])));
             }
 
           CosTrading::Link::LinkInfo_var const link_info = link_if->describe_link (link_name_seq[i]);
@@ -136,7 +136,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
           if (this->verbose_)
             {
               ACE_DEBUG ((LM_DEBUG, "Exporting offers to %C\n",
-                          static_cast<char const*> (link_name_seq[i])));
+                          static_cast<char const *> (link_name_seq[i])));
             }
 
           this->export_to (link_info->target_reg.in ());
@@ -261,7 +261,7 @@ withdraw_offers_using_constraints ()
 {
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Withdrawing with constraint.\n"));
 
-  char const* const constraint = "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
+  char const *const constraint = "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
 
   if (this->verbose_)
   {
@@ -328,7 +328,6 @@ TAO_Offer_Exporter::grab_offerids ()
                 {
                   offer_id_seq_result[i + old_length] = CORBA::string_dup (offer_id_seq_remaining[i].in ());
                 }
-
             }
           while (any_left);
 
@@ -339,7 +338,7 @@ TAO_Offer_Exporter::grab_offerids ()
         {
           ACE_DEBUG ((LM_DEBUG, "The following offer ids are registered:\n"));
           for (CORBA::ULong i=0; i<offer_id_seq_result->length(); i++)
-            ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", offer_id_seq_result[i].in()));
+            ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", offer_id_seq_result[i].in ()));
         }
     }
   catch (CORBA::Exception const &e)
@@ -370,7 +369,7 @@ TAO_Offer_Exporter::create_offers ()
   CosTradingDynamic::DynamicProp* dp_space_left;
 
   ACE_INET_Addr addr ((u_short) 0);
-  char const* const hostname = addr.get_host_name ();
+  char const *const hostname = addr.get_host_name ();
 
   // Initialize plotters
   string_seq.length (QUEUE_SIZE);

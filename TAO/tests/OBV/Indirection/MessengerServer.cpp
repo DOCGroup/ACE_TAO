@@ -28,13 +28,13 @@ int ACE_TMAIN (int ac, ACE_TCHAR* av[])
       CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
       PortableServer::POA_var const poa = PortableServer::POA::_narrow(obj.in());
 
-      PortableServer::POAManager_var const poaman = poa->the_POAManager();
+      PortableServer::POAManager_var const poaman = poa->the_POAManager ();
 
       PortableServer::Servant_var<Messenger_i> const svt = new Messenger_i;
 
-      PortableServer::ObjectId_var const id = poa->activate_object(svt.in());
+      PortableServer::ObjectId_var const id = poa->activate_object (svt.in ());
       obj = poa->id_to_reference(id.in());
-      CORBA::String_var const ior = orb->object_to_string(obj.in());
+      CORBA::String_var const ior = orb->object_to_string (obj.in ());
       write_ior(ior.in());
 
       std::cout << "Starting server." << std::endl;

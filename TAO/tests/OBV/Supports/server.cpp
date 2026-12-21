@@ -54,7 +54,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       /* Create, register factories */
 
-      Supports_Test::Node_init * node_factory {};
+      Supports_Test::Node_init *node_factory {};
 
       ACE_NEW_RETURN (node_factory, node_init_impl, 1);
 
@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       node_factory->_remove_ref ();
 
-      Supports_Test::vt_graph_init * vt_graph_factory {};
+      Supports_Test::vt_graph_init *vt_graph_factory {};
 
       ACE_NEW_RETURN (vt_graph_factory, vt_graph_init_impl, 1);
 
@@ -80,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       /* create and activate test servant */
 
-      test_impl * a_test_impl {};
+      test_impl *a_test_impl {};
 
       ACE_NEW_RETURN (a_test_impl, test_impl (orb.in ()), 1);
 

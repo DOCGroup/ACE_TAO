@@ -24,7 +24,6 @@
 #include "ace/OS_NS_unistd.h"
 
 #include "tao/ORB_Core.h"
-
 #include "tao/debug.h"
 #include "tao/default_ports.h"
 #include "tao/Storable_FlatFileStream.h"
@@ -83,7 +82,6 @@ TAO_FT_Naming_Server::TAO_FT_Naming_Server ()
     u_infos_(),
     ior_lock_(),
     info_lock_()
-
 {
 }
 
@@ -321,7 +319,6 @@ TAO_FT_Naming_Server::init_naming_manager_with_orb (int, ACE_TCHAR *[], CORBA::O
         return -1;
       }
 
-
       this->naming_manager_.initialize (this->orb_.in (),
                                         this->naming_manager_poa_.in ());
     }
@@ -503,9 +500,9 @@ TAO_FT_Naming_Server::parse_args (int argc,
         if (result == 0 || result == EOF)
           {
             ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                               ACE_TEXT ("(%P|%t) ERROR: Unable to ")
-                               ACE_TEXT ("process <-b> option")),
-                              -1);
+                             ACE_TEXT ("(%P|%t) ERROR: Unable to ")
+                             ACE_TEXT ("process <-b> option")),
+                            -1);
           }
         this->base_address_ = (void *) address;
         break;
@@ -605,9 +602,9 @@ TAO_FT_Naming_Server::parse_args (int argc,
   if (f_opt_used + u_opt_used + r_opt_used > 1)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ERROR: Only one persistence option ")
-                         ACE_TEXT ("can be provided.\n\n")),
-                        -1);
+                       ACE_TEXT ("ERROR: Only one persistence option ")
+                       ACE_TEXT ("can be provided.\n\n")),
+                      -1);
     }
 
   // If naming context or object group persistence is being used then
@@ -683,7 +680,6 @@ TAO_FT_Naming_Server::fini ()
         this->orb_->unregister_initial_reference ("NameService");
         this->orb_->unregister_initial_reference ("NamingManager");
 #endif /* CORBA_E_MICRO */
-
     }
   catch (CORBA::Exception const &)
     {

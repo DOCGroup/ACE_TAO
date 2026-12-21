@@ -270,7 +270,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
           return;
         }
 
-      if(prevPc == 0 || prevFp == 0)
+      if (prevPc == 0 || prevFp == 0)
         {
           break;
         }

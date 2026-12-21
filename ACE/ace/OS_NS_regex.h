@@ -39,7 +39,6 @@ namespace ACE_OS
   int step (char const *str,
             char *expbuf);
   /// @}
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

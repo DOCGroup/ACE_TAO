@@ -88,7 +88,7 @@ Client_Task::svc ()
     {
       CORBA::Object_var const tmp = this->corb_->string_to_object (input_);
 
-      Test::Hello_var const hello = Test::Hello::_narrow(tmp.in ());
+      Test::Hello_var const hello = Test::Hello::_narrow (tmp.in ());
 
       if (CORBA::is_nil (hello.in ()))
         {

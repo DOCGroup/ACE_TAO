@@ -6,7 +6,7 @@ int test_orb (CORBA::ORB_ptr orb)
 {
   int errors {};
 
-  POA_TestModule::test* test {};
+  POA_TestModule::test *test {};
   ACE_NEW_RETURN (test,
                   test_i, 1);
   PortableServer::ServantBase_var const safe (test);

@@ -44,8 +44,7 @@ TAO249_ServerRequest_Interceptor::receive_request (
   {
     IOP::ServiceContext_var const sc = ri->get_request_service_context (IOP::FT_REQUEST);
 
-      TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()),
-                        sc->context_data.length ());
+      TAO_InputCDR cdr (reinterpret_cast<char const *> (sc->context_data.get_buffer ()), sc->context_data.length ());
 
     CORBA::Boolean byte_order {};
 
@@ -89,7 +88,6 @@ catch (const CORBA::Exception& ex)
       "Exception in TAO249_ServerRequest_Interceptor::receive_request\n");
     throw;
   }
-
 }
 
 void

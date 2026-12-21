@@ -115,8 +115,8 @@ ACE_Naming_Context::open (Context_Scope_Type scope_in, int lite)
   if (ACE_LOG_MSG->op_status () != 0 || this->name_space_ == nullptr)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("NAME_SPACE::NAME_SPACE\n")),
-                        -1);
+                            ACE_TEXT ("NAME_SPACE::NAME_SPACE\n")),
+                           -1);
     }
   return 0;
 }
@@ -170,8 +170,8 @@ ACE_Naming_Context::ACE_Naming_Context (Context_Scope_Type scope_in,
   if (this->open (scope_in, lite) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Naming_Context::ACE_Naming_Context")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Naming_Context::ACE_Naming_Context")));
     }
 }
 
@@ -411,7 +411,7 @@ ACE_Naming_Context::init (int argc, ACE_TCHAR *argv[])
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE_Naming_Context::init\n")));
+                     ACE_TEXT ("ACE_Naming_Context::init\n")));
     }
   this->name_options_->parse_args (argc, argv);
   return this->open (this->name_options_->context ());
@@ -423,7 +423,7 @@ ACE_Naming_Context::fini ()
   if (ACE::debug ())
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("ACE_Naming_Context::fini\n")));
+                     ACE_TEXT ("ACE_Naming_Context::fini\n")));
     }
   this->close_down ();
   return 0;
@@ -591,7 +591,7 @@ ACE_Name_Options::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_TRACE ("ACE_Name_Options::parse_args");
 
-  ACE_TCHAR const* program_name {};
+  ACE_TCHAR const *program_name {};
 
   // Argc can be 0 on some platforms like VxWorks.
   if (argc > 0)

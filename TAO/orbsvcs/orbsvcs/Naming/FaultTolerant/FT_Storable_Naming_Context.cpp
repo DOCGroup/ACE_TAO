@@ -146,7 +146,7 @@ TAO_FT_Storable_Naming_Context::is_obsolete (time_t stored_time)
 {
   // If data has never been loaded, then the context_ object will
   // be a null pointer.
-  return ((this->context_ == nullptr) ||              // Has not been loaded
+  return ((this->context_ == nullptr) ||        // Has not been loaded
           this->stale () ||                     // Explicitly marked stale by peer
           (stored_time > this->last_changed_)); // File has been updated
 }

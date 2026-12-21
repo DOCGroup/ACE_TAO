@@ -210,8 +210,8 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::ACE_Module (ACE_TCHAR const *module_name
   if (this->open (module_name, writer_q, reader_q, args, flags) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("%p\n"),
-                  ACE_TEXT ("ACE_Module")));
+                     ACE_TEXT ("%p\n"),
+                     ACE_TEXT ("ACE_Module")));
     }
 }
 

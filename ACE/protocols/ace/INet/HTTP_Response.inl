@@ -41,7 +41,6 @@ namespace ACE
       {
         return this->status_;
       }
-
   }
 }
 

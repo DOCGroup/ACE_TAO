@@ -1365,9 +1365,10 @@ namespace
       return false;
     }
 
-    if (kind == TYPECODE_INDIRECTION) {
-      return tc_demarshal_indirection (cdr, tc, indirect_infos, direct_infos);
-    }
+    if (kind == TYPECODE_INDIRECTION)
+      {
+        return tc_demarshal_indirection (cdr, tc, indirect_infos, direct_infos);
+      }
 
     using namespace TAO::TypeCodeFactory;
 

@@ -389,5 +389,4 @@ interface Param_Test
 
   // test simple objects
   //  Object test_object (in Object o1, inout Object o2, out Object o3);
-
 };

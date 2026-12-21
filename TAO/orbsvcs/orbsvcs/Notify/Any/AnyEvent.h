@@ -16,7 +16,6 @@
 
 #include "orbsvcs/Notify/Event.h"
 #include "orbsvcs/Notify/EventType.h"
-
 #include "orbsvcs/CosNotificationC.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

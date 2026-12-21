@@ -28,7 +28,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      CORBA::Object_var const poa_object = orb->resolve_initial_references("RootPOA");
+      CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");
 
       PortableServer::POA_var const root_poa = PortableServer::POA::_narrow (poa_object.in ());
 
@@ -43,7 +43,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       Hello,
                       1);
-      PortableServer::ServantBase_var const owner_transfer(hello_impl);
+      PortableServer::ServantBase_var const owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var const id = root_poa->activate_object (hello_impl);
 
@@ -53,7 +53,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Filter_Localhost filter;
       obj = filter.sanitize_profiles (hello.in ());
-      Test::Hello_var const after = Test::Hello::_narrow(obj.in());
+      Test::Hello_var const after = Test::Hello::_narrow (obj.in ());
 
       if (hello->_stubobj ()->base_profiles ().profile_count () ==
           after->_stubobj ()->base_profiles ().profile_count ())

@@ -22,7 +22,7 @@ public:
   MyCommand (MyCommand &&) = delete;
   MyCommand &operator= (MyCommand const &) = delete;
   MyCommand &operator= (MyCommand &&) = delete;
-  int execute() override;
+  int execute () override;
 
 private:
   int id_;
@@ -55,7 +55,7 @@ int MyCommand::execute ()
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR** argv)
+int ACE_TMAIN (int argc, ACE_TCHAR **argv)
 {
   Kokyu::ConfigInfoSet config_info (3);
 
@@ -87,7 +87,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR** argv)
   config_info[0].thread_priority_ = min_prio;
   config_info[0].dispatching_type_ = Kokyu::DEADLINE_DISPATCHING;
 
-  ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n" ));
+  ACE_DEBUG ((LM_DEBUG, "before create_dispatcher\n"));
 
   attrs.config_info_set_ = config_info;
   std::unique_ptr<Kokyu::Dispatcher>

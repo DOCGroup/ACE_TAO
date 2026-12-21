@@ -13,6 +13,5 @@ module Test
     void set_callback (in CallBack cb);
 
     oneway void method (in short count);
-
   };
 };

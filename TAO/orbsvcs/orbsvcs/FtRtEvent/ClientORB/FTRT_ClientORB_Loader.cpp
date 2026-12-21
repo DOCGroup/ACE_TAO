@@ -38,7 +38,7 @@ namespace TAO_FTRT {
           curarg++;
           if (curarg < argc)
           {
-            transaction_depth = ACE_OS::atoi(argv[curarg]);
+            transaction_depth = ACE_OS::atoi (argv[curarg]);
           }
         }
       }
@@ -52,7 +52,7 @@ namespace TAO_FTRT {
 
         /// Register the RTCORBA ORBInitializer.
         ACE_NEW_THROW_EX (temp_orb_initializer,
-          FTRT_ClientORB_Initializer(transaction_depth),
+          FTRT_ClientORB_Initializer (transaction_depth),
           CORBA::NO_MEMORY (
           CORBA::SystemException::_tao_minor_code (
           TAO::VMCID,

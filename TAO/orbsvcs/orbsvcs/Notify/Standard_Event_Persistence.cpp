@@ -221,7 +221,6 @@ Standard_Event_Persistence_Factory::root()
 {
   return this->root_;
 }
-
 } // End TAO_Notify_Namespace
 
 TAO_END_VERSIONED_NAMESPACE_DECL

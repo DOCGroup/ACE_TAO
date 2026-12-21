@@ -831,7 +831,6 @@ int HandlersRegister::analyzeTCP () const
                           TCPServers_[ i ]->totalReceived ()));
               result = -1;
             }
-
         }
       else
         {
@@ -887,7 +886,6 @@ int TCPAcceptorHandler::activate_svc_handler (TCPConnectionHandler * sh)
                              ACE_TEXT ("Cannot register server TCPConnectionHandler\n")),
                             -1);
         }
-
     }
   else
     {

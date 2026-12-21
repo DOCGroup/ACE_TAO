@@ -36,7 +36,6 @@ namespace TAO_LB
 
   inline constexpr CORBA::Float LA_DEFAULT_DIFF_AVERAGE_CUTOFF = 0.8f;
   /// @}
-
 }
 
 /**

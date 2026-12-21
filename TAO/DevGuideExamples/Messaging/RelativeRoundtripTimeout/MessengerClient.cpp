@@ -36,10 +36,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
   try {
-    CORBA::ORB_var const orb = CORBA::ORB_init(argc, argv);
+    CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
       {
@@ -52,14 +52,14 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       return 1;
     }
     Messenger_var messenger = Messenger::_narrow (obj.in ());
-    ACE_ASSERT (! CORBA::is_nil(messenger.in()));
+    ACE_ASSERT (!CORBA::is_nil (messenger.in ()));
 
     obj = orb->resolve_initial_references ("ORBPolicyManager");
-    CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow(obj.in());
-    ACE_ASSERT (! CORBA::is_nil(policy_manager.in()));
+    CORBA::PolicyManager_var const policy_manager = CORBA::PolicyManager::_narrow (obj.in ());
+    ACE_ASSERT (!CORBA::is_nil (policy_manager.in ()));
     obj = orb->resolve_initial_references ("PolicyCurrent");
     CORBA::PolicyCurrent_var const policy_current = CORBA::PolicyCurrent::_narrow (obj.in());
-    ACE_ASSERT (! CORBA::is_nil(policy_current.in()));
+    ACE_ASSERT (!CORBA::is_nil (policy_current.in ()));
 
     // TimeT is in 10ths of a microsecond (10000 == 1.0e-3 * 1.0e7).
     if (msecs <= 0) {

@@ -434,7 +434,6 @@ namespace ACE_OS {
   extern ACE_Export
   void setprogname_emulation (char const* name);
 #endif /* !ACE_HAS_SETPROGNAME */
-
 } /* namespace ACE_OS */
 
 ACE_END_VERSIONED_NAMESPACE_DECL

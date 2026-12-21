@@ -141,7 +141,7 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
   /// callback <done>
-  Subscribe* subscribe_ {};
+  Subscribe *subscribe_ {};
 
   // = Methods
   ~Subscribe_StructuredPushConsumer () override = default;
