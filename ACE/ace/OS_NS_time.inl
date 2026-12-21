@@ -90,7 +90,7 @@ ACE_OS::ctime (const unsigned long *t)
 }
 
 ACE_INLINE ACE_TCHAR *
-ACE_OS::ctime_r (const unsigned long *clock, ACE_TCHAR *buf, int buflen)
+ACE_OS::ctime_r (const unsigned long *clock, ACE_TCHAR *buf, size_t buflen)
 {
   return ACE_OS::ctime_r (reinterpret_cast<const time_t *>(clock), buf, buflen);
 }

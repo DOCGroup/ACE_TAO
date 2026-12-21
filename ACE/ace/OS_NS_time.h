@@ -164,7 +164,7 @@ namespace ACE_OS
 
   extern ACE_Export
   char *asctime_r (const struct tm *tm,
-                   char *buf, int buflen);
+                   char *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int clock_gettime (clockid_t,
@@ -178,7 +178,7 @@ namespace ACE_OS
   ACE_TCHAR *ctime (const time_t *t);
 
   extern ACE_Export
-  ACE_TCHAR *ctime_r (const time_t *clock, ACE_TCHAR *buf, int buflen);
+  ACE_TCHAR *ctime_r (const time_t *clock, ACE_TCHAR *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   double difftime (time_t t1,
@@ -206,7 +206,7 @@ namespace ACE_OS
   ACE_TCHAR *ctime (const unsigned long *t);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_TCHAR *ctime_r (const unsigned long *clock, ACE_TCHAR *buf, int buflen);
+  ACE_TCHAR *ctime_r (const unsigned long *clock, ACE_TCHAR *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   struct tm *gmtime (const unsigned long *clock);
