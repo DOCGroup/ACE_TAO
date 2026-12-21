@@ -66,6 +66,11 @@ ST_AMH_Servant::shutdown (Test::AMH_RoundtripResponseHandler_ptr /*_tao_rh*/)
   this->orb_->shutdown (false);
 }
 
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT ("test.ior")};
+};
+
 /*** Server Declaration ***/
 
 /**
@@ -98,7 +103,7 @@ public:
 protected:
   int argc_;
   ACE_TCHAR **argv_;
-  ACE_TCHAR const *ior_output_file_;
+  Server_Options options_ {};
   CORBA::ORB_var orb_;
   PortableServer::POA_var root_poa_;
 
@@ -113,7 +118,6 @@ ST_AMH_Server::ST_AMH_Server (int argc, ACE_TCHAR **argv)
   : argc_ (argc)
   , argv_ (argv)
 {
-  this->ior_output_file_ = ACE_TEXT ("test.ior");
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:"));
   int c;
 
@@ -121,7 +125,7 @@ ST_AMH_Server::ST_AMH_Server (int argc, ACE_TCHAR **argv)
     switch (c)
       {
       case 'o':
-        this->ior_output_file_ = get_opts.opt_arg ();
+        this->options_.ior_output_file = get_opts.opt_arg ();
         break;
       }
 }
@@ -220,13 +224,13 @@ int
 ST_AMH_Server::write_ior_to_file (CORBA::String_var ior)
 {
   // If the ior_output_file exists, output the ior to it
-  FILE *output_file = ACE_OS::fopen (ST_AMH_Server::ior_output_file_,
+  FILE *output_file = ACE_OS::fopen (this->options_.ior_output_file,
                                      "w");
   if (output_file == nullptr)
     {
       ACE_ERROR ((LM_ERROR,
                   "Cannot open output file for writing IOR: %s",
-                  ST_AMH_Server::ior_output_file_));
+                  this->options_.ior_output_file));
       return -1;
     }
 

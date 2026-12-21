@@ -7,11 +7,14 @@
 #include <memory>
 
 // Default IOR files.
-ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
-ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
+struct Client_Options
+{
+  ACE_TCHAR const *client_propagated_ior {ACE_TEXT ("file://test1.ior")};
+  ACE_TCHAR const *server_declared_ior {ACE_TEXT ("file://test2.ior")};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("n:o:"));
   int c;
@@ -20,10 +23,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'n':
-        ior1 = get_opts.opt_arg ();
+        options.client_propagated_ior = get_opts.opt_arg ();
         break;
       case 'o':
-        ior2 = get_opts.opt_arg ();
+        options.server_declared_ior = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -95,17 +98,20 @@ class Task : public ACE_Task_Base
 {
 public:
   Task (ACE_Thread_Manager &thread_manager,
-        CORBA::ORB_ptr orb);
+        CORBA::ORB_ptr orb, Client_Options const &options);
 
   int svc () override;
 
   CORBA::ORB_var orb_;
+private:
+  Client_Options const options_;
 };
 
 Task::Task (ACE_Thread_Manager &thread_manager,
-            CORBA::ORB_ptr orb)
+            CORBA::ORB_ptr orb, Client_Options const &options)
   : ACE_Task_Base (std::addressof (thread_manager)),
-    orb_ (CORBA::ORB::_duplicate (orb))
+    orb_ (CORBA::ORB::_duplicate (orb)),
+    options_ (options)
 {
 }
 
@@ -131,13 +137,13 @@ Task::svc ()
 
       // Test object 1 (with CLIENT_PROPAGATED priority model).
       object =
-        this->orb_->string_to_object (ior1);
+        this->orb_->string_to_object (this->options_.client_propagated_ior);
 
       Test_var client_propagated_obj =
         Test::_narrow (object.in ());
 
       // Test object 2 (with SERVER_DECLARED priority model).
-      object = this->orb_->string_to_object (ior2);
+      object = this->orb_->string_to_object (this->options_.server_declared_ior);
 
       Test_var server_declared_obj =
         Test::_narrow (object.in ());
@@ -261,13 +267,14 @@ Task::svc ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       // Initialize ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      int result = parse_args (argc, argv);
+      int result = parse_args (argc, argv, options);
       if (result != 0)
       {
         return result;
@@ -285,7 +292,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create task.
       Task task (thread_manager,
-                 orb.in ());
+                 orb.in (), options);
 
       // Task activation flags.
       long const flags = THR_NEW_LWP | THR_JOINABLE | orb->orb_core ()->orb_params ()->thread_creation_flags ();
