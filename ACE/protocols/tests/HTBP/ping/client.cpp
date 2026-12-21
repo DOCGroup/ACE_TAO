@@ -151,7 +151,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   n, retrycount));
 
       retrycount = 10;
-      while ((n = stream.recv (buffer, 1000)) == -1
+      while ((n = stream.recv (buffer, sizeof (buffer) - 1)) == -1
              && (errno == EWOULDBLOCK || errno == ETIME)
              && retrycount > 0)
         {
@@ -171,7 +171,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           break;
         }
 
-      buffer[n] = 0;
+      buffer[n] = '\0';
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%P|%t) Client: Got: \"%C\"\n"),
                   buffer));

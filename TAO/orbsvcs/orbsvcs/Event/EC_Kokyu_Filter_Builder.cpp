@@ -38,7 +38,7 @@ TAO_EC_Kokyu_Filter_Builder::build (
     TAO_EC_ProxyPushSupplier *supplier,
     RtecEventChannelAdmin::ConsumerQOS& qos) const
 {
-  CORBA::ULong i=0,found {};
+  CORBA::ULong i {}, found {};
   CORBA::ULong pos {};
   CORBA::Long npos = -1;
   int establish_final_consumer_dependency {};

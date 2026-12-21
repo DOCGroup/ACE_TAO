@@ -36,7 +36,7 @@ client_thread (void *data)
   webserver.write_n(request, ACE_OS::strlen(request)) ;
 
   char buffer[BUFSIZ];
-  ssize_t num_read = 0, total_read {};
+  ssize_t num_read {}, total_read {};
   unsigned int first_time = 1;
   for(;;) {
     num_read = webserver.read(buffer, sizeof buffer);
