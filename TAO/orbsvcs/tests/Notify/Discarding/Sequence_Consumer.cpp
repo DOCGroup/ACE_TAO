@@ -134,22 +134,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->string_to_object (ior);
 
     sig_var sig = sig::_narrow (object.in ());
-    ACE_ASSERT(! CORBA::is_nil (sig.in ()));
+    ACE_ASSERT (!CORBA::is_nil (sig.in ()));
 
     CosNotifyChannelAdmin::ConsumerAdmin_var admin =
       create_consumeradmin (ec.in ());
-    ACE_ASSERT(!CORBA::is_nil (admin.in ()));
+    ACE_ASSERT (!CORBA::is_nil (admin.in ()));
 
     create_consumers (admin.in (), &client);
 
     // Tell the supplier to go
     sig->go ();
 
-    ACE_DEBUG((LM_DEBUG, "Consumer waiting for events...\n"));
+    ACE_DEBUG ((LM_DEBUG, "Consumer waiting for events...\n"));
 
-    client.ORB_run();
+    client.ORB_run ();
 
-    ACE_DEBUG((LM_DEBUG, "Consumer done.\n"));
+    ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
     consumer_1->disconnect();
 
     sig->done ();

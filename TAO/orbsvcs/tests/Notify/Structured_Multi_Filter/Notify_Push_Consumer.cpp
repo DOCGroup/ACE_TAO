@@ -93,7 +93,7 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
     CosNotifyFilter::Filter_var filter =
       ffact->create_filter ("ETCL");
 
-    ACE_ASSERT(! CORBA::is_nil (filter.in ()));
+    ACE_ASSERT (!CORBA::is_nil (filter.in ()));
 
     CosNotifyFilter::ConstraintExpSeq constraint_list (1);
     constraint_list.length (1);
@@ -154,10 +154,10 @@ Notify_Push_Consumer::push_structured_event (CosNotification::StructuredEvent co
 
   if (supplierFilter_ == OrOp)
     {
-      validate(type != 0 || group != 0);
+      validate (type != 0 || group != 0);
     }
   else if (supplierFilter_ == AndOp)
-    validate(type != 0 && group != 0);
+    validate (type != 0 && group != 0);
 
   if (received_ > expected_)
   {

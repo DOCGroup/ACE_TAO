@@ -58,7 +58,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
     ACE_ERROR ((LM_ERROR,
                 "ERROR: Echo_Server_Request_Interceptor::receive_request_service_contexts: "
                 "Expected request service context to be: %C\n",
-                request_msg ));
+                request_msg));
   }
   else
   {

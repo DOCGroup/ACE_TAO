@@ -37,12 +37,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::string_dup("Where can I get TAO?");
     messenger->send_message ("person@company.com",
       "OCI's Distribution of TAO",
-      message.inout());
+      message.inout ());
 
-    message = CORBA::string_dup("I need TAO now.");
+    message = CORBA::string_dup ("I need TAO now.");
     messenger->send_message ("person@company.com",
       "OCI's Distribution of TAO",
-      message.inout());
+      message.inout ());
   }
   catch(const CORBA::Exception& ex) {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;

@@ -1,7 +1,7 @@
 #include "ACEXML/common/Encoding.h"
 #include "ace/OS_NS_string.h"
 
-ACEXML_Char const* ACEXML_Encoding::encoding_names_[8] = {
+ACEXML_Char const * ACEXML_Encoding::encoding_names_[8] = {
   ACE_TEXT ("UCS-4BE"),
   ACE_TEXT ("UCS-4LE"),
   ACE_TEXT ("UCS-4_2143"),

@@ -3,7 +3,7 @@
 
 struct Client_Options
 {
-  ACE_TCHAR const *ior_input_file {ACE_TEXT ("file://test.ior")};
+  ACE_TCHAR const *ior_input_file { ACE_TEXT ("file://test.ior") };
   int debug {};
   int do_shutdown {};
 };

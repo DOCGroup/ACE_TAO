@@ -35,13 +35,13 @@ using ACE_Select_Reactor = ACE_Select_Reactor_T<ACE_Select_Reactor_Token>;
  * performance of the "Null_Mutex" considerably.
  */
 template<>
-class ACE_Export ACE_Guard< ACE_Reactor_Token_T<ACE_Noop_Token> >
+class ACE_Export ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>>
 {
 public:
-  ACE_Guard (ACE_Guard< ACE_Reactor_Token_T<ACE_Noop_Token> > const &) = delete;
-  void operator= (ACE_Guard< ACE_Reactor_Token_T<ACE_Noop_Token> > const &) = delete;
-  ACE_Guard (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token> > &&) = delete;
-  void operator= (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token> > &&) = delete;
+  ACE_Guard (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> const &) = delete;
+  void operator= (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> const &) = delete;
+  ACE_Guard (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> &&) = delete;
+  void operator= (ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>> &&) = delete;
   ACE_Guard (ACE_Reactor_Token_T<ACE_Noop_Token> &) {}
   ACE_Guard (ACE_Reactor_Token_T<ACE_Noop_Token> &, int) {}
   ~ACE_Guard () = default;
