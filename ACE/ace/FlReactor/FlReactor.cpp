@@ -203,7 +203,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 template <typename FD> void
 ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
 {
-  ACE_FlReactor * const self = static_cast<ACE_FlReactor *> (reactor);
+  ACE_FlReactor *const self = static_cast<ACE_FlReactor *> (reactor);
 #if defined (ACE_WIN32)
   ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (static_cast<ACE_SOCKET> (fd));
 #else
@@ -251,7 +251,7 @@ ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
 void
 ACE_FlReactor::fl_timeout_proc (void* reactor)
 {
-  ACE_FlReactor * const self = static_cast<ACE_FlReactor *> (reactor);
+  ACE_FlReactor *const self = static_cast<ACE_FlReactor *> (reactor);
 
   self->timeout_needs_rearm_ = true;
   ACE_Select_Reactor_Handle_Set handle_set;
