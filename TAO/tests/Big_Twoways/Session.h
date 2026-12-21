@@ -41,7 +41,7 @@ public:
 
 protected:
   /// Protected destructor, call _remove_ref() to delete
-  ~Session () override;
+  ~Session () override = default;
 
 private:
   /// Helper function used to report any problems and destroy local

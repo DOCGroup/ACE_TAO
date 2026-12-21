@@ -10,7 +10,7 @@ class Event_impl : public virtual OBV_Event,
  public:
   Event_impl ();
   Event_impl (CORBA::Long value);
-  ~Event_impl () override;
+  ~Event_impl () override = default;
   Event_impl (Event_impl const&) = delete;
   Event_impl (Event_impl&&) = delete;
   Event_impl& operator= (Event_impl const&) = delete;
@@ -25,7 +25,7 @@ public:
   // create (...) would go here
 
 protected:
-  ~Event_factory () override;
+  ~Event_factory () override = default;
 
 private:
   TAO_OBV_CREATE_RETURN_TYPE (Event) create_for_unmarshal () override;

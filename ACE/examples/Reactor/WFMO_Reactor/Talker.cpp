@@ -148,7 +148,7 @@ class Peer_Handler : public MT_TASK, public ACE_Handler
 {
 public:
   Peer_Handler (int argc, ACE_TCHAR *argv[]);
-  ~Peer_Handler () override;
+  ~Peer_Handler () override = default;
   Peer_Handler (Peer_Handler const &) = delete;
   Peer_Handler (Peer_Handler &&) = delete;
   Peer_Handler &operator= (Peer_Handler const &) = delete;
@@ -300,10 +300,6 @@ Peer_Handler::Peer_Handler (int argc, ACE_TCHAR *argv[])
           break;
         }
     }
-}
-
-Peer_Handler::~Peer_Handler ()
-{
 }
 
 // This method creates the network connection to the remote peer.  It

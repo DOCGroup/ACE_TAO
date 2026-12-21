@@ -10,9 +10,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Time_Service_Server::TAO_Time_Service_Server ()
-{
-}
+TAO_Time_Service_Server::TAO_Time_Service_Server () = default;
 
 TAO_Time_Service_Server::~TAO_Time_Service_Server ()
 = default;

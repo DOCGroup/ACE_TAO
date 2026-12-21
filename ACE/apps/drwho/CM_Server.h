@@ -18,7 +18,7 @@
 class CM_Server : public Comm_Manager
 {
 public:
-  CM_Server ();
+  CM_Server () = default;
   ~CM_Server () override;
 
   int open (short port_number) override;

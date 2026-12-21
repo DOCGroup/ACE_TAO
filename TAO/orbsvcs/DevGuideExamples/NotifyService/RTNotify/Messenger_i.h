@@ -15,7 +15,7 @@ class Messenger_i : public POA_Messenger
   Messenger_i &operator= (Messenger_i const &) = delete;
   Messenger_i &operator= (Messenger_i &&) = delete;
 
-  ~Messenger_i () override;
+  ~Messenger_i () override = default;
 
   CORBA::Boolean send_message (char const * user_name,
                                char const * subject,

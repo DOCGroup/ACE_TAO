@@ -19,9 +19,7 @@ public:
     // first call to wait_for_activity().
   }
 
-  virtual ~RecordingDevice ()
-  {
-  }
+  virtual ~RecordingDevice () = default;
 
   virtual ACE_TCHAR const *get_name () const
   {

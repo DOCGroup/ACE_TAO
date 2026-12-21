@@ -16,10 +16,6 @@ Foo_i::Foo_i (unsigned num_clients)
 }
 
 
-Foo_i::~Foo_i()
-{
-}
-
 
 void
 Foo_i::op1 ()

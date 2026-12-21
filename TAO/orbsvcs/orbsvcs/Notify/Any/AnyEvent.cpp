@@ -19,9 +19,7 @@ TAO_Notify_AnyEvent_No_Copy::TAO_Notify_AnyEvent_No_Copy (CORBA::Any const &even
 {
 }
 
-TAO_Notify_AnyEvent_No_Copy::~TAO_Notify_AnyEvent_No_Copy ()
-{
-}
+TAO_Notify_AnyEvent_No_Copy::~TAO_Notify_AnyEvent_No_Copy () = default;
 
 TAO_Notify_EventType const &
 TAO_Notify_AnyEvent_No_Copy::type () const
@@ -129,8 +127,6 @@ TAO_Notify_AnyEvent::TAO_Notify_AnyEvent (CORBA::Any const &event)
   this->event_ = std::addressof (any_copy_);
 }
 
-TAO_Notify_AnyEvent::~TAO_Notify_AnyEvent ()
-{
-}
+TAO_Notify_AnyEvent::~TAO_Notify_AnyEvent () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

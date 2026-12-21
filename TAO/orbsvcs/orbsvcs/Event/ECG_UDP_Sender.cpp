@@ -16,9 +16,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_ECG_UDP_Sender::~TAO_ECG_UDP_Sender ()
-{
-}
+TAO_ECG_UDP_Sender::~TAO_ECG_UDP_Sender () = default;
 
 void
 TAO_ECG_UDP_Sender::init (RtecEventChannelAdmin::EventChannel_ptr lcl_ec,

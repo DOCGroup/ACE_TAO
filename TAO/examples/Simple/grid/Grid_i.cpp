@@ -25,9 +25,7 @@ Grid_i::Grid_i (CORBA::Short x,
 {
 }
 
-Grid_i::~Grid_i ()
-{
-}
+Grid_i::~Grid_i () = default;
 
 //  Set a value in the grid.
 void
@@ -158,14 +156,6 @@ Grid_Factory_i::shutdown ()
 
   // Instruct the ORB to shutdown.
   this->orb_->shutdown ();
-}
-
-Grid_Factory_i::Grid_Factory_i ()
-{
-}
-
-Grid_Factory_i::~Grid_Factory_i ()
-{
 }
 
 // Make a <Grid>.

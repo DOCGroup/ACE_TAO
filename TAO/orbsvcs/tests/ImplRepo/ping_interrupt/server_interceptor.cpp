@@ -12,10 +12,6 @@ Ping_Death_Request_Interceptor::Ping_Death_Request_Interceptor (int *counter)
 {
 }
 
-Ping_Death_Request_Interceptor::~Ping_Death_Request_Interceptor ()
-{
-}
-
 void
 Ping_Death_Request_Interceptor::set_poa (PortableServer::POA_ptr poa)
 {

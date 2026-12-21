@@ -72,9 +72,7 @@ TAO_Notify_Method_Request_Event_Queueable::TAO_Notify_Method_Request_Event_Queue
 {
 }
 
-TAO_Notify_Method_Request_Event_Queueable::~TAO_Notify_Method_Request_Event_Queueable ()
-{
-}
+TAO_Notify_Method_Request_Event_Queueable::~TAO_Notify_Method_Request_Event_Queueable () = default;
 
 int
 TAO_Notify_Method_Request_Event_Queueable::execute ()

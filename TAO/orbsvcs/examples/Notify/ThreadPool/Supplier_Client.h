@@ -22,7 +22,7 @@ class TAO_Notify_ThreadPool_Supplier_Client : public ACE_Task_Base
 {
 public:
   TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ORB_Objects& orb_objects);
-  ~TAO_Notify_ThreadPool_Supplier_Client () override;
+  ~TAO_Notify_ThreadPool_Supplier_Client () override = default;
   TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ThreadPool_Supplier_Client const&) = delete;
   TAO_Notify_ThreadPool_Supplier_Client (TAO_Notify_ThreadPool_Supplier_Client&&) = delete;
   TAO_Notify_ThreadPool_Supplier_Client& operator= (TAO_Notify_ThreadPool_Supplier_Client const&) = delete;

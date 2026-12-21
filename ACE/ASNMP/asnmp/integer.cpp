@@ -42,9 +42,7 @@ SnmpUInt32::SnmpUInt32 (SnmpUInt32 const &c)
 }
 
 // destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-SnmpUInt32::~SnmpUInt32()
-{
-}
+SnmpUInt32::~SnmpUInt32() = default;
 
 // syntax type
 SmiUINT32 SnmpUInt32::get_syntax()
@@ -137,9 +135,7 @@ SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   valid_flag = true;
 }
 
-SnmpInt32::~SnmpInt32()
-{
-}
+SnmpInt32::~SnmpInt32() = default;
 
 // syntax type
 SmiUINT32 SnmpInt32::get_syntax()

@@ -154,11 +154,6 @@ CM_Client::send ()
   return 1;
 }
 
-CM_Client::CM_Client ()
-  : top_ (0)
-{
-}
-
 CM_Client::~CM_Client ()
 {
   if (Options::get_opt (Options::DEBUGGING))

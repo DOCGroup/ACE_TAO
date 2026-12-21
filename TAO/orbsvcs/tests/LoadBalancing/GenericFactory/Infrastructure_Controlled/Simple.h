@@ -12,7 +12,7 @@ class Simple
   : public virtual POA_Test::Simple
 {
 public:
-  Simple ();
+  Simple () = default;
   Simple (Simple const &) = delete;
   Simple &operator= (Simple const &) = delete;
   Simple (Simple &&) = delete;

@@ -60,7 +60,7 @@ public:
 
   bool error_status_ {};
 protected:
-  ~ServantLocator () override;
+  ~ServantLocator () override = default;
 
 private:
   /// Pseudo-reference to the ORB.
