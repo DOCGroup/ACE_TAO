@@ -1,4 +1,5 @@
 #include "ace/Malloc.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Malloc.inl"
@@ -110,7 +111,7 @@ ACE_Control_Block::ACE_Name_Node::ACE_Name_Node (char const *name,
 {
   ACE_TRACE ("ACE_Control_Block::ACE_Name_Node::ACE_Name_Node");
   char *n = this->name_;
-  ACE_OS::strcpy (n, name);
+  std::strcpy (n, name);
   if (next != nullptr)
   {
     next->prev_ = this;

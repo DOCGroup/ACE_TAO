@@ -47,6 +47,11 @@ PMC_Usr::encode (char *packet, int &packet_length)
 int
 PMC_Usr::decode (char *packet, int &packet_length)
 {
+  if (packet == nullptr || packet_length <= 0)
+    {
+      return -1;
+    }
+
   if (Options::get_opt (Options::DEBUGGING) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
@@ -57,16 +62,21 @@ PMC_Usr::decode (char *packet, int &packet_length)
                   "\n"));
     }
 
-  char *cp = packet;
-
+  char const *const end = packet + packet_length;
+  char const *cp = packet;
   if (*cp != '\n')
     {
-      char *login_name = cp;
-
-      for (cp = const_cast<char *> (ACE::strend (cp));
-           *(cp = this->handle_protocol_entries (cp, login_name)) != '\t';
-           )
-        continue;
+      char const *const login_name = cp;
+      cp = next_field (cp, end);
+      do
+        {
+          cp = this->handle_protocol_entries (cp, end, login_name);
+          if (cp == nullptr || cp >= end)
+            {
+              return -1;
+            }
+        }
+      while (*cp != '\t');
     }
 
   return 1;

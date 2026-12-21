@@ -810,7 +810,7 @@ namespace { // helpers for vsnprintf_emulation
           return;
         }
       size_t const m = n > this->avail_ ? this->avail_ : n;
-      ACE_OS::memset (this->buf_, c, m);
+      std::memset (this->buf_, c, m);
       this->buf_ += m;
       this->avail_ -= m;
       this->written_ += n;
@@ -974,11 +974,11 @@ namespace { // helpers for vsnprintf_emulation
         {
           if (val != val)
             {
-              ACE_OS::strcpy (it, flags.has (SNPRINTF_UCASE) ? "NAN" : "nan");
+              std::strcpy (it, flags.has (SNPRINTF_UCASE) ? "NAN" : "nan");
             }
           else
             {
-              ACE_OS::strcpy (it, flags.has (SNPRINTF_UCASE) ? "INF" : "inf");
+              std::strcpy (it, flags.has (SNPRINTF_UCASE) ? "INF" : "inf");
             }
           this->conv_str (buf, flags, width, -1);
           return;
@@ -1300,14 +1300,14 @@ namespace { // helpers for vsnprintf_emulation
       while (true)
         {
           static char const digits[] = "0123456789";
-          f += ACE_OS::strspn (f, "-+ #0'");
+          f += std::strspn (f, "-+ #0'");
           if (*f == '*')
             {
               (*this)[snprintf_positional (++f)].type_ = Positional_Arg::PA_INT;
             }
           else
             {
-              f += ACE_OS::strspn (f, digits);
+              f += std::strspn (f, digits);
             }
 
           if (f[0] == '.' && f[1] == '*')
@@ -1318,7 +1318,7 @@ namespace { // helpers for vsnprintf_emulation
           else if (*f == '.')
             {
               ++f;
-              f += ACE_OS::strspn (f, digits);
+              f += std::strspn (f, digits);
             }
 
           Snprintf_Flags flags;
@@ -1440,7 +1440,7 @@ namespace { // helpers for vsnprintf_emulation
 
           // Find the next conversion and set n to the positional arg number
           do
-            f = ACE_OS::strchr (f + 1, '%');
+            f = std::strchr (f + 1, '%');
           while (f && f[1] == '%' && ++f);
 
           if (!f)

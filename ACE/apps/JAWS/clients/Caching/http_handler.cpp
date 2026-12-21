@@ -111,12 +111,12 @@ HTTP_Handler::svc ()
             {
               last[0] = '\n';
               count = std::strlen (last);
-              ACE_OS::memmove (buf, last, count + 1);
+              std::memmove (buf, last, count + 1);
             }
         }
       else
         {
-          contentlength = ACE_OS::strstr (buf, "\nContent-length:");
+          contentlength = std::strstr (buf, "\nContent-length:");
 
           if (!contentlength)
             contentlength =
