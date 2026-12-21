@@ -1,6 +1,7 @@
 // HTTP_Helpers.cpp -- Helper utilities for both server and client
 
 #include "HTTP_Helpers.h"
+#include <cstdlib>
 #include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
@@ -204,7 +205,7 @@ HTTP_Helper::HTTP_decode_string (char *path)
           percentcode[0] = path[++i];
           percentcode[1] = path[++i];
           percentcode[2] = '\0';
-          path[j] = static_cast<char> (ACE_OS::strtol (percentcode, (char **) 0, 16));
+          path[j] = static_cast<char> (std::strtol (percentcode, nullptr, 16));
         }
       else
       {
