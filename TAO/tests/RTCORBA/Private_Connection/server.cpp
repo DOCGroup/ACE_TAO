@@ -43,12 +43,15 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-ACE_TCHAR const *ior_output_file1 = ACE_TEXT("test1.ior");
-ACE_TCHAR const *ior_output_file2 = ACE_TEXT("test2.ior");
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file1 {ACE_TEXT ("test1.ior")};
+  ACE_TCHAR const *ior_output_file2 {ACE_TEXT ("test2.ior")};
+};
 
 /// Parses command-line arguments.
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Server_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:p:"));
   int c;
@@ -57,11 +60,11 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'o':
-        ior_output_file1 = get_opts.opt_arg ();
+        options.ior_output_file1 = get_opts.opt_arg ();
         break;
 
       case 'p':
-        ior_output_file2 = get_opts.opt_arg ();
+        options.ior_output_file2 = get_opts.opt_arg ();
         break;
 
       case '?':
@@ -132,13 +135,14 @@ create_object (PortableServer::POA_ptr poa,
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Server_Options options {};
   try
     {
       // ORB.
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
       // Parse arguments.
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return -1;
       }
@@ -164,7 +168,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       result = create_object (root_poa.in (),
                               orb.in (),
                               &server_impl1,
-                              ior_output_file1);
+                              options.ior_output_file1);
       if (result == -1)
       {
         return -1;
@@ -173,7 +177,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       result = create_object (root_poa.in (),
                               orb.in (),
                               &server_impl2,
-                              ior_output_file2);
+                              options.ior_output_file2);
       if (result == -1)
       {
         return -1;

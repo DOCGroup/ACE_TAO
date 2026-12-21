@@ -9,12 +9,15 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_errno.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
-int niterations = 5;
+struct Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int niterations {5};
+};
 int register_interceptor = 1;
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("ef:n:"));
   int c;
@@ -25,10 +28,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'e':
         break;
       case 'f':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
       case 'n':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.niterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
       case '?':
       default:
@@ -43,7 +46,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 void
-run_test (Test_Interceptors::Secure_Vault_ptr server)
+run_test (Test_Interceptors::Secure_Vault_ptr server, Options const &options)
 {
   int i = 0;
   char const user[] = "root";
@@ -56,7 +59,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
 
   marker.accumulate_into (throughput, 1);
   ACE_hrtime_t throughput_base = ACE_OS::gethrtime ();
-  for (i = 0; i < niterations ; ++i)
+  for (i = 0; i < options.niterations ; ++i)
     {
       // Record current time.
       ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
@@ -84,7 +87,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
       marker.accumulate_into (throughput, 2);
       throughput_base = ACE_OS::gethrtime ();
 
-      for (i = 0; i < niterations ; ++i)
+      for (i = 0; i < options.niterations ; ++i)
         {
           // Record current time.
           ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
@@ -119,7 +122,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
   marker.accumulate_into (throughput, 3);
   throughput_base = ACE_OS::gethrtime ();
 
-  for (i = 0; i < niterations ; ++i)
+  for (i = 0; i < options.niterations ; ++i)
     {
       // Record current time.
       ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
@@ -147,6 +150,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Options options {};
   int const priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
@@ -185,12 +189,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       Test_Interceptors::Secure_Vault_var const server = Test_Interceptors::Secure_Vault::_narrow (object.in ());
 
@@ -198,7 +202,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
@@ -207,7 +211,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // This test is useful for  benchmarking the differences when
       // the same method is intercepted by different interceptors
       // wanting to achieve different functionality.
-      run_test (server.in ());
+      run_test (server.in (), options);
 
       server->shutdown ();
     }
