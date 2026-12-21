@@ -4,16 +4,19 @@
 #include "test_i.h"
 #include <memory>
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-int niterations = 10;
-int do_shutdown = 0;
-int do_suicide = 0;
-int do_self_shutdown = 0;
-int do_abort = 0;
-int do_crash = 0;
+struct Client_Options
+{
+  ACE_TCHAR const *ior {ACE_TEXT ("file://test.ior")};
+  int iterations {10};
+  int shutdown {};
+  int suicide {};
+  int self_shutdown {};
+  int abort_server {};
+  int crash_server {};
+};
 
 int
-parse_args (int argc, ACE_TCHAR *argv[])
+parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("acszxk:i:"));
   int c;
@@ -22,31 +25,31 @@ parse_args (int argc, ACE_TCHAR *argv[])
     switch (c)
       {
       case 'a':
-        do_abort = 1;
+        options.abort_server = 1;
         break;
 
       case 'c':
-        do_crash = 1;
+        options.crash_server = 1;
         break;
 
       case 'x':
-        do_shutdown = 1;
+        options.shutdown = 1;
         break;
 
       case 's':
-        do_suicide = 1;
+        options.suicide = 1;
         break;
 
       case 'z':
-        do_self_shutdown = 1;
+        options.self_shutdown = 1;
         break;
 
       case 'k':
-        ior = get_opts.opt_arg ();
+        options.ior = get_opts.opt_arg ();
         break;
 
       case 'i':
-        niterations = ACE_OS::atoi (get_opts.opt_arg ());
+        options.iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;
 
       case '?':
@@ -67,6 +70,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
+  Client_Options options {};
   try
     {
       CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
@@ -86,12 +90,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-      if (parse_args (argc, argv) != 0)
+      if (parse_args (argc, argv, options) != 0)
       {
         return 1;
       }
 
-      CORBA::Object_var const object = orb->string_to_object (ior);
+      CORBA::Object_var const object = orb->string_to_object (options.ior);
 
       Simple_Server_var const server = Simple_Server::_narrow (object.in ());
 
@@ -99,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Object reference <%s> is nil.\n",
-                             ior),
+                             options.ior),
                             1);
         }
 
@@ -111,7 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Callback_var const callback = Callback::_narrow (object_act.in ());
 
-      for (int i = 0; i != niterations; ++i)
+      for (int i = 0; i != options.iterations; ++i)
         {
           CORBA::Long const r = server->test_method (0, 0, callback.in ());
 
@@ -123,7 +127,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      if (do_abort)
+      if (options.abort_server)
         {
           try
             {
@@ -134,7 +138,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               // Expected exception, continue....
             }
         }
-      else if (do_crash)
+      else if (options.crash_server)
         {
           try
             {
@@ -145,7 +149,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               // Expected exception, continue....
             }
         }
-      else if (do_suicide)
+      else if (options.suicide)
         {
           (void) server->test_method (true, false, callback.in ());
           // The shutdown callback could arrive after this twoway invocation
@@ -153,12 +157,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           // otherwise it will timeout (in run_test.pl).
           ACE_OS::sleep (120);
         }
-      else if (do_self_shutdown)
+      else if (options.self_shutdown)
         {
           (void) server->test_method (true, true, callback.in ());
         }
 
-      if (do_shutdown)
+      if (options.shutdown)
         {
           server->shutdown ();
         }
@@ -168,7 +172,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   catch (CORBA::COMM_FAILURE const &x)
     {
       // For other case this is expected.
-      if (do_self_shutdown == 0)
+      if (options.self_shutdown == 0)
         {
           x._tao_print_exception ("ERROR: Unexpected exception\n");
         }
