@@ -43,7 +43,7 @@ public:
   {
     CORBA::LongSeq& pl = payload();
     ACE_DEBUG ((LM_DEBUG, "\nPayload contents.\n"));
-    for (CORBA::ULong i = 0; i < pl.length(); ++i)
+    for (CORBA::ULong i {}; i < pl.length(); ++i)
     {
       ACE_DEBUG ((LM_DEBUG, "%d = %d\n", i, pl[i]));
     }

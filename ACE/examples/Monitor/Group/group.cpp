@@ -33,7 +33,7 @@ public:
 
     /// Query the monitor for its data every 2 seconds, and call the
     /// appropriate display function.
-    for (int i = 0; i < 10; ++i)
+    for (int i {}; i < 10; ++i)
       {
         ACE_OS::sleep (2);
 
@@ -121,7 +121,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 
   char * str_array[5] = {0};
 
-  for (int i = 0; i < 10; ++i)
+  for (int i {}; i < 10; ++i)
     {
       ACE_OS::sleep (1);
 
@@ -132,7 +132,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
         }
       else
         {
-          for (unsigned long j = 0; j < 5050505; j++)
+          for (unsigned long j {}; j < 5050505; j++)
             {
               (void) ACE::gcd (2419233733UL, 567715713UL);
             }

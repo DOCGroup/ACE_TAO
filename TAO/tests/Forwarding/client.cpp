@@ -141,7 +141,7 @@ Worker::svc ()
 void
 Worker::run_test ()
 {
-  for (int j = 0; j != this->options_.iterations; ++j)
+  for (int j {}; j != this->options_.iterations; ++j)
     {
       CORBA::Object_var object =
         this->orb_->string_to_object (this->options_.ior);
@@ -166,7 +166,7 @@ Worker::run_test ()
       return;
     }
 
-  for (int i = 0; i != this->options_.iterations; ++i)
+  for (int i {}; i != this->options_.iterations; ++i)
     {
       CORBA::Boolean const r = server->test_is_a ("IDL:Foo:1.0");
 

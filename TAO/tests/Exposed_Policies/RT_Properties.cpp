@@ -27,7 +27,7 @@ RT_Properties::read_from (const ACE_TCHAR *file_name)
   // @@ Angelo: what if the length is more than 255?
   char string_field[256] {};
   int int_field {};
-  unsigned int i = 0;
+  unsigned int i {};
   int n_matched {};
 
   while (fscanf (fp, "%s", string_field) != EOF )

@@ -21,7 +21,7 @@ Hello::get_stringList ()
                   Test::StringList(10),
                   0);
   seq->length (10);
-  for (CORBA::ULong i = 0; i<seq->length(); i++)
+  for (CORBA::ULong i {}; i<seq->length(); i++)
     {
       char tmp[255] = {0};
       ACE_OS::sprintf(tmp, "Hello World %d", i);
@@ -44,7 +44,7 @@ Hello::get_stringList2 (::CORBA::Boolean initialize,
                Test::StringList(10));
 
       osl->length(5);
-      for (CORBA::ULong i = 0; i<osl->length(); i++)
+      for (CORBA::ULong i {}; i<osl->length(); i++)
         {
           char tmp[255] = {0};
           ACE_OS::sprintf(tmp, "Hello Again %d", i);
@@ -57,7 +57,7 @@ void
 Hello::mod_stringList (::Test::StringList & iosl)
 {
   // osl->length(10);
-  for (CORBA::ULong i = 0; i<iosl.length(); i++)
+  for (CORBA::ULong i {}; i<iosl.length(); i++)
     {
       char tmp[255] = {0};
       ACE_OS::sprintf(tmp, "Hello Client %d", i);

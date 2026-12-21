@@ -140,7 +140,7 @@ Identity_Server::create_objects (size_t number_of_objects,
 {
   // Create the specified number of servants, and register each one
   // with the provided <Object_Group>.
-  for (size_t i = 0; i < number_of_objects; ++i)
+  for (size_t i {}; i < number_of_objects; ++i)
     {
       // Create an id for this servant.
       ACE_TCHAR id[BUFSIZ];
