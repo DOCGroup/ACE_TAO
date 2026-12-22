@@ -117,15 +117,15 @@ run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Cached_Allocator_Test"));
 
-  size_t chunk_size = 0;
-  size_t n_chunks   = 0;
-  size_t requested_size = 0;
-  size_t depth = 0;
+  size_t chunk_size {};
+  size_t n_chunks   {};
+  size_t requested_size {};
+  size_t depth {};
   char *ptr1 {};
   char *ptr2 {};
   char *ptr3 {};
   char *ptr4 {};
-  ACE_UINT32 loops = 0;
+  ACE_UINT32 loops {};
 
   constexpr char str1[] = "12345678";
   constexpr char str3[] = "ABCDEFGH";

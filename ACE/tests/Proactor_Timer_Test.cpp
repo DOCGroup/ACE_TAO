@@ -179,8 +179,8 @@ test_registering_all_handlers ()
   Time_Handler rt[ACE_MAX_TIMERS];
   long t_id[ACE_MAX_TIMERS];
   size_t which[ACE_MAX_TIMERS];
-  long secs = 0;
-  size_t i = 0;
+  long secs {};
+  size_t i {};
   for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;
@@ -212,8 +212,8 @@ test_registering_one_handler ()
 
   done = 0;
   counter = 0;
-  long secs = 0;
-  size_t i = 0;
+  long secs {};
+  size_t i {};
   for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;
@@ -245,8 +245,8 @@ test_canceling_odd_timers ()
   done = 0;
   counter = 1;
   odd = 1;
-  size_t i = 0;
-  long secs = 0;
+  size_t i {};
+  long secs {};
   for ( ; i < ACE_MAX_TIMERS; ++i, ++secs)
     {
       which[i] = i;

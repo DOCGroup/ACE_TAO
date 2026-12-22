@@ -67,9 +67,9 @@ client (void *arg)
 
   u_char buffer[255];
   size_t i;
-  ssize_t byte_count = 0;
-  ssize_t len = 0;
-  off_t offset = 0;
+  ssize_t byte_count {};
+  ssize_t len {};
+  off_t offset {};
 
   // The server will verify that this data pattern gets there intact.
 
