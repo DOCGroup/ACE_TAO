@@ -340,7 +340,7 @@ ACE_Dev_Poll_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
   // pointer we've been passed.
   if (buffer.eh_ != nullptr)
     {
-      int result = 0;
+      int result {};
 
       // Guard the handler's refcount. Recall that when the notify
       // was queued, the refcount was incremented, so it need not be
@@ -703,7 +703,7 @@ ACE_Dev_Poll_Reactor::open (size_t size,
   this->timer_queue_ = tq;
   this->notify_handler_ = notify;
 
-  int result = 0;
+  int result {};
 
   // Allows the signal handler to be overridden.
   if (this->signal_handler_ == nullptr)
@@ -866,7 +866,7 @@ ACE_Dev_Poll_Reactor::close ()
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Dev_Poll_Reactor_Token, mon, this->token_, -1));
 
-  int result = 0;
+  int result {};
 
   if (this->poll_fd_ != ACE_INVALID_HANDLE)
     {
@@ -1062,7 +1062,7 @@ ACE_Dev_Poll_Reactor::handle_events_i (ACE_Time_Value *max_wait_time,
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::handle_events_i");
 
-  int result = 0;
+  int result {};
 
   // Poll for events
   //
@@ -1327,7 +1327,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
 #endif /* ACE_HAS_DEV_POLL */
       }     // End scope for ACE_GUARD holding repo lock
 
-      int status = 0;   // gets callback status, below.
+      int status {};   // gets callback status, below.
 
       // Dispatch notifies directly. The notify dispatcher locates a
       // notification then releases the token prior to dispatching it.
@@ -1636,7 +1636,7 @@ ACE_Dev_Poll_Reactor::register_handler (ACE_Sig_Set const &sigset,
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::register_handler");
 
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
 
@@ -1773,7 +1773,7 @@ ACE_Dev_Poll_Reactor::remove_handler (ACE_Sig_Set const &sigset)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::remove_handler");
 
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
 
@@ -2646,7 +2646,7 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire_quietly (ACE_Time_Value *max_wait)
   ACE_TRACE ("ACE_Dev_Poll_Reactor::Token_Guard::acquire_quietly");
 
   // Acquire the token but don't ping any waiters; just queue up politely.
-  int result = 0;
+  int result {};
   if (max_wait)
     {
       ACE_Time_Value tv = ACE_OS::gettimeofday ();
@@ -2688,7 +2688,7 @@ ACE_Dev_Poll_Reactor::Token_Guard::acquire (ACE_Time_Value *max_wait)
 
   // Try to grab the token.  If someone if already there, don't wake
   // them up, just queue up in the thread pool.
-  int result = 0;
+  int result {};
   if (max_wait)
     {
       ACE_Time_Value tv = ACE_OS::gettimeofday ();
