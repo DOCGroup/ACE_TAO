@@ -1653,7 +1653,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   ACE_UNUSED_ARG (arg);
   ACE_UNUSED_ARG (max);
   ACE_UNUSED_ARG (sa);
-  int             flags = 0;
+  int             flags {};
   mode_t          mode = S_IRUSR|S_IWUSR|S_IRGRP|S_IWGRP;
   char uname[ACE_UNIQUE_NAME_LEN];
 
@@ -2709,7 +2709,7 @@ ACE_INLINE int
 ACE_OS::thr_getprio (ACE_hthread_t ht_id, int &priority)
 {
   ACE_OS_TRACE ("ACE_OS::thr_getprio");
-  int policy = 0;
+  int policy {};
   return ACE_OS::thr_getprio (ht_id, priority, policy);
 }
 
@@ -3226,7 +3226,7 @@ ACE_OS::thr_sigsetmask (int how,
 
   ACE_NOTSUP_RETURN (-1);
 # elif defined (ACE_VXWORKS)
-  int old_mask = 0;
+  int old_mask {};
   switch (how)
     {
     case SIG_BLOCK:

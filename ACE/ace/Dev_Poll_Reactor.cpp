@@ -1233,7 +1233,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
       // Going to access handler repo, so lock it. If the lock is
       // unobtainable, something is very wrong so bail out.
       Event_Tuple *info {};
-      ACE_Reactor_Mask disp_mask = 0;
+      ACE_Reactor_Mask disp_mask {};
       ACE_Event_Handler *eh {};
       int (ACE_Event_Handler::*callback)(ACE_HANDLE) {};
 #ifndef ACE_HAS_DEV_POLL

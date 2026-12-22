@@ -155,7 +155,7 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
       if (extend_backing_store)
         {
           // Remember than write increases the size by one.
-          ACE_OFF_T null_byte_position = 0;
+          ACE_OFF_T null_byte_position {};
           if (requested_file_length > 0)
             {
               // This will make the file size <requested_file_length>

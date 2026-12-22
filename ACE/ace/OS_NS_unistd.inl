@@ -545,7 +545,7 @@ ACE_OS::hostname (char name[], size_t maxnamelen)
                                             ace_result_), int, -1);
   }
 #elif defined (ACE_MQX)
-  const int enet_device = 0;
+  const int enet_device {};
   IPCFG_IP_ADDRESS_DATA ip_data;
   if (ipcfg_get_ip (enet_device, &ip_data))
   {
