@@ -86,7 +86,7 @@ MT_Client::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
         // Depending on the thread ID we pick the IOR
       case 'f': // read the IOR from the file.
@@ -147,7 +147,7 @@ MT_Client::run ()
 {
   try
     {
-      for (unsigned long i = 0; i < this->iterations_; i++)
+      for (unsigned long i = 0; i < this->iterations_; ++i)
         {
 #if 0
           ACE_DEBUG ((LM_DEBUG,

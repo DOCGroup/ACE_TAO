@@ -89,7 +89,7 @@ count_file_list(const char *url_list_file)
           /* is there more? */
           if (textvalue != 0)
             {
-              num_of_pages++;
+              ++num_of_pages;
               D_PRINTF( "Found %ld pages\n", num_of_pages );
             }
         }
@@ -257,7 +257,7 @@ parse_file_list (const char *url_list_file, page_list_t *page_list,
                        returnval);
             } /* end if textvalue not NULL */
 
-          numpages++;
+          ++numpages;
         } /* end while not EOF */
       if (numpages < 1)
         {
@@ -279,7 +279,7 @@ load_percent(page_list_t *page_list, long int number_of_pages)
   int i;
   long int index_number = 0;
 
-  for (i = 0; i < number_of_pages; i++)
+  for (i = 0; i < number_of_pages; ++i)
     {
       index_number += page_list[i].load_num;
     }

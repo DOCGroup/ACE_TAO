@@ -123,7 +123,7 @@ Supplier::run ()
 
       for (int count = this->event_count_;
            count != 0;
-           count--)
+           --count)
         {
           this->send_event (any);
         }

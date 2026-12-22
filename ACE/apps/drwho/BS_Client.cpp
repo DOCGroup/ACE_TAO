@@ -24,7 +24,7 @@ BS_Client::BS_Client ()
       ACE_NEW (this->sorted_record_,
                Protocol_Record *[this->count_]);
 
-      for (int i = 0; i < this->count_; i++)
+      for (int i = 0; i < this->count_; ++i)
         {
           Protocol_Record * const prp = std::addressof (this->protocol_record_[i]);
 

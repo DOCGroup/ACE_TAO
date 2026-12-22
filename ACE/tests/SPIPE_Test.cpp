@@ -130,7 +130,7 @@ server (void *)
   while (new_stream.recv (buf, 1) > 0)
     {
       ACE_TEST_ASSERT (*t == buf[0]);
-      t++;
+      ++t;
     }
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("End of connection. Closing handle\n")));
   new_stream.close ();
@@ -159,7 +159,7 @@ server (void *)
 
   // The client will write the entire buffer at once, verify that we
   // can stream it in one byte at a time.
-  for (t = ACE_ALPHABET; *t; t++)
+  for (t = ACE_ALPHABET; *t; ++t)
     {
       if (new_stream.recv (buf, 1) <= 0)
         {

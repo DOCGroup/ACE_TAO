@@ -175,7 +175,7 @@ ACE_TLI_Request_Queue::close ()
   ACE_TRACE ("ACE_TLI_Request_Queue::close");
   int res = 0;
 
-  for (int i = 0; i < this->size_; i++)
+  for (int i = 0; i < this->size_; ++i)
     {
       ACE_TLI_Request &item = this->base_[i];
 
@@ -203,7 +203,7 @@ ACE_TLI_Request_Queue::open (ACE_HANDLE f, int sz)
 
   // Initialize the ACE_Queue and the free list.
 
-  for (int i = 0; i < this->size_; i++)
+  for (int i = 0; i < this->size_; ++i)
     {
       ACE_TLI_Request *item = &this->base_[i];
       this->free (item);
@@ -263,7 +263,7 @@ ACE_TLI_Request_Queue::enqueue (char const device[],
           temp->next_ = this->tail_->next_;
           this->tail_->next_ = temp;
           this->tail_ = temp;
-          this->current_count_++;
+          ++this->current_count_;
           return 0;
         }
     }

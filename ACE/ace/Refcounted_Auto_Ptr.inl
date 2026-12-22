@@ -125,13 +125,13 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator *() const
 template<class X, class ACE_LOCK> inline bool
 ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator !() const
 {
-  return this->rep_->get () == 0;
+  return this->null ();
 }
 
 template<class X, class ACE_LOCK> inline
-ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator unspecified_bool_type () const
+ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator bool () const
 {
-  return this->rep_->get () != 0 ? unspecified_bool : 0;
+  return !this->null ();
 }
 
 template <class X, class ACE_LOCK> inline X *

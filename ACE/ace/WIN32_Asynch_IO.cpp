@@ -982,7 +982,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
         // Increment iovec counter if there's more to do.
         if (msg_len > 0)
           {
-            iovcnt++;
+            ++iovcnt;
           }
       }
     if (msg_len > 0)       // Ran out of iovecs before msg_space exhausted
@@ -3418,7 +3418,7 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
         // Increment iovec counter if there's more to do.
         if (msg_space > 0)
           {
-            iovcnt++;
+            ++iovcnt;
           }
       }
     if (msg_space > 0)       // Ran out of iovecs before msg_space exhausted
@@ -3750,7 +3750,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
             // Increment iovec counter if there's more to do.
             if (msg_len > 0)
               {
-                iovcnt++;
+                ++iovcnt;
               }
           }
       }

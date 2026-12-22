@@ -17,7 +17,7 @@ public:
   DataElement (DataElement const& e)
   {
     data_ = e.getData ();
-    count_++;
+    ++count_;
   }
 
   DataElement & operator= (DataElement const& e)

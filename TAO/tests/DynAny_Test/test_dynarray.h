@@ -12,7 +12,7 @@
 class Test_DynArray
 {
 public:
-  Test_DynArray (CORBA::ORB_var orb, int debug);
+  Test_DynArray (CORBA::ORB_var orb, bool debug);
   ~Test_DynArray ();
   Test_DynArray (Test_DynArray const&) = delete;
   Test_DynArray (Test_DynArray&&) = delete;
@@ -27,7 +27,7 @@ private:
   CORBA::ORB_var orb_;
   char* test_name_;
   CORBA::ULong error_count_ {};
-  int debug_;
+  bool debug_;
 };
 
 #endif /* TEST_DYNARRAY_H */

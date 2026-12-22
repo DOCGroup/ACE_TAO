@@ -43,7 +43,7 @@ ACE_INLINE  ACE_Get_Opt::ACE_Get_Opt (int argc,
                int skip_args,
                int report_errors,
                int ordering,
-               int long_only)
+               bool long_only)
   : argc_ (argc),
     argv_ (argv),
     optind (skip_args),
@@ -69,7 +69,7 @@ ACE_INLINE  ACE_Get_Opt::ACE_Get_Opt (int argc,
                int skip_args,
                int report_errors,
                int ordering,
-               int long_only)
+               bool long_only)
   : argc_ (argc),
     argv_ (argv),
     optind (skip_args),
