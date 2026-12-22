@@ -389,7 +389,7 @@ ACE_Stats::square_root (ACE_UINT64 const n,
       target *= field;
       target *= field;
 
-      ACE_UINT64 difference = 0;
+      ACE_UINT64 difference {};
 
       for (i = 0; i < square_root.precision (); ++i)
         {

@@ -1329,7 +1329,7 @@ ACE_Service_Gestalt::process_directives (bool )
     }
 
   ACE_TString *sptr {};
-  int failed = 0;
+  int failed {};
 
   // Iterate through all the svc.conf files.
   for (ACE_SVC_QUEUE_ITERATOR iter (*this->svc_conf_file_queue_);

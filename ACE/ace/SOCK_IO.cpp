@@ -41,7 +41,7 @@ ACE_SOCK_IO::recvv (iovec *io_vec,
       return -1;
     }
 
-  int inlen = 0;
+  int inlen {};
 
   if (ACE_OS::ioctl (this->get_handle (),
                      FIONREAD,
