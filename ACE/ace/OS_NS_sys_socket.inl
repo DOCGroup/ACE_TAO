@@ -833,7 +833,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
 {
 #if defined (ACE_HAS_WINSOCK2)
   DWORD bytes_sent = 0;
-  ssize_t result = 0;
+  ssize_t result {};
 
   // Winsock 2 has WSASend and can do this directly, but Winsock 1
   // needs to do the sends one-by-one.

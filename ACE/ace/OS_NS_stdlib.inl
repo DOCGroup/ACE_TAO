@@ -259,7 +259,7 @@ ACE_OS::putenv (char const *string)
 {
   ACE_OS_TRACE ("ACE_OS::putenv");
 #if defined (ACE_LACKS_PUTENV) && defined (ACE_HAS_SETENV)
-  int result = 0;
+  int result {};
   char const *const sp = std::strchr (string, '=');
   if (sp)
     {

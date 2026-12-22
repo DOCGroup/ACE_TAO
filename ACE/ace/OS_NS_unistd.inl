@@ -616,7 +616,7 @@ ACE_OS::isatty (ACE_HANDLE handle)
   return 0;
 #else
   int const fd = ::_open_osfhandle (intptr_t (handle), 0);
-  int status = 0;
+  int status {};
   if (fd != -1)
     {
       status = ::_isatty (fd);
