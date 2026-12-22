@@ -809,7 +809,7 @@ int ACE_POSIX_AIOCB_Proactor::delete_result_aiocb_list ()
         }
     }
 
-  int num_pending = 0;
+  int num_pending {};
 
   for (ai = 0; ai < aiocb_list_max_size_; ++ai)
     {
@@ -819,8 +819,8 @@ int ACE_POSIX_AIOCB_Proactor::delete_result_aiocb_list ()
         }
 
       // Get the error and return status of the aio_ operation.
-      int error_status  = 0;
-      size_t transfer_count = 0;
+      int error_status {};
+      size_t transfer_count {};
       int const flg_completed = this->get_result_status (result_list_[ai], error_status, transfer_count);
 
       //don't delete uncompleted AIOCB's
@@ -1036,7 +1036,7 @@ ACE_POSIX_Asynch_Result * ACE_POSIX_AIOCB_Proactor::getq_result ()
 
 int ACE_POSIX_AIOCB_Proactor::clear_result_queue ()
 {
-  int ret_val = 0;
+  int ret_val {};
   ACE_POSIX_Asynch_Result* result {};
 
   while ((result = this->getq_result ()) != nullptr)
@@ -1050,7 +1050,7 @@ int ACE_POSIX_AIOCB_Proactor::clear_result_queue ()
 
 int ACE_POSIX_AIOCB_Proactor::process_result_queue ()
 {
-  int ret_val = 0;
+  int ret_val {};
   ACE_POSIX_Asynch_Result* result {};
 
   while ((result = this->getq_result ()) != nullptr)
@@ -1070,8 +1070,8 @@ int ACE_POSIX_AIOCB_Proactor::process_result_queue ()
 int
 ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
 {
-  int result_suspend = 0;
-  int retval= 0;
+  int result_suspend {};
+  int retval {};
 
   if (milli_seconds == ACE_INFINITE)
     {
@@ -1106,10 +1106,10 @@ ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
     }
   else
     {
-      size_t index = 0;
+      size_t index {};
       size_t count = aiocb_list_max_size_;  // max number to iterate
-      int error_status = 0;
-      size_t transfer_count = 0;
+      int error_status {};
+      size_t transfer_count {};
 
       for (;; ++retval)
         {
@@ -1486,8 +1486,8 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
 
   ACE_TRACE ("ACE_POSIX_AIOCB_Proactor::cancel_aio");
 
-  int    num_total     = 0;
-  int    num_cancelled = 0;
+  int    num_total {};
+  int    num_cancelled {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, -1));
