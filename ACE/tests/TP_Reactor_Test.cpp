@@ -601,9 +601,9 @@ Receiver::handle_output (ACE_HANDLE h)
   ACE_Time_Value tv = ACE_Time_Value::zero;
   ACE_Message_Block *mb {};
 
-  int     err = 0;
-  ssize_t res = 0;
-  size_t  bytes = 0;
+  int     err {};
+  ssize_t res {};
+  size_t  bytes {};
 
   int const qcount = this->getq (mb, std::addressof (tv));
 
@@ -1046,9 +1046,9 @@ Sender::handle_output (ACE_HANDLE h)
   ACE_Time_Value tv = ACE_Time_Value::zero;
   ACE_Message_Block *mb {};
 
-  int     err=0;
-  ssize_t res=0;
-  size_t  bytes=0;
+  int     err {};
+  ssize_t res {};
+  size_t  bytes {};
 
   int const qcount = this->getq (mb , std::addressof (tv));
 

@@ -97,7 +97,7 @@ find_another_host (ACE_TCHAR other_host[])
       // Optimize for sequential access of DNS or hosts file.
       sethostent (1);
 
-      int candidate_count = 0;
+      int candidate_count {};
 
       // Accumulate candidates first.  There is some interaction on
       // Linux systems between <gethostent> and <gethostbyname_r>
