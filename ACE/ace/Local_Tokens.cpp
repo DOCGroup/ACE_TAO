@@ -1007,7 +1007,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
       return 0;
     }
 
-  int id_is_owner = 0;
+  int id_is_owner {};
 
   // The first waiter is a writer, so there is only one owner.
   if (this->owner ()->proxy ()->type () == WRITER)

@@ -455,8 +455,8 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::open ()
   ACE_TRACE ("ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::open");
   ACE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
 
-  size_t rounded_bytes = 0;
-  int first_time = 0;
+  size_t rounded_bytes {};
+  int first_time {};
 
   this->cb_ptr_ = (ACE_CB *)
     this->memory_pool_.init_acquire (sizeof *this->cb_ptr_,
@@ -706,7 +706,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_malloc (size_t nbytes)
               // block.  Therefore, we need to ask the memory pool for
               // a new chunk of bytes.
 
-              size_t chunk_bytes = 0;
+              size_t chunk_bytes {};
 
               currp = (MALLOC_HEADER *)
                 this->memory_pool_.acquire (nunits * sizeof (MALLOC_HEADER),
@@ -998,7 +998,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::avail_chunks (size_t size) const
       return -1;
     }
 
-  size_t count = 0;
+  size_t count {};
   // Avoid dividing by 0...
   size = size == 0 ? 1 : size;
   MALLOC_HEADER *currp = this->cb_ptr_->freep_;

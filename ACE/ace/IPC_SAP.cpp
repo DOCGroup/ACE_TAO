@@ -128,7 +128,7 @@ ACE_IPC_SAP::disable (int value) const
       // nonblocking argument (1)
       // blocking:            (0)
       {
-        int nonblock = 0;
+        int nonblock {};
         return ACE_OS::ioctl (this->handle_,
                               FIONBIO,
                               &nonblock);
