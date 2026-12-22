@@ -17,7 +17,7 @@ public:
 int
 Tester::test ()
 {
-  int const retval = 0;
+  int const retval {};
 
   ACE_Utils::UUID_Node const original_node {};
   for (size_t i {}; i < ACE_Utils::UUID_Node::NODE_ID_SIZE; ++i)

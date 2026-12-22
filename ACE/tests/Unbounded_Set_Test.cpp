@@ -28,7 +28,7 @@ struct MyNode
 
 size_t count_const_set (ACE_Unbounded_Set<MyNode> const& cubs)
 {
-  size_t number_of_elements = 0;
+  size_t number_of_elements {};
   for (ACE_Unbounded_Set<MyNode>::const_iterator ci (cubs); !ci.done (); ++ci)
     {
       ++number_of_elements;
@@ -40,7 +40,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   int r;
-  int retval = 0;
+  int retval {};
   MyNode node (1);
 
   ACE_START_TEST (ACE_TEXT ("Unbounded_Set_Test"));
@@ -151,7 +151,7 @@ run_main (int, ACE_TCHAR *[])
   // Selective deletion of elements and element retrieval.
   {
     MySet::iterator it (ubs2);
-    int deleted = 0;
+    int deleted {};
     while (! it.done ())
       {
         MyNode const n = *it;

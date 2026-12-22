@@ -79,7 +79,7 @@ class My_Reactor : public ACE_Select_Reactor
 public:
   int handle_events (ACE_Time_Value *max_wait_time) override
   {
-    int ret = 0;
+    int ret {};
 
     try
       {

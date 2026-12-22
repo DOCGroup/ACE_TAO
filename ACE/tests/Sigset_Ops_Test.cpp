@@ -60,7 +60,7 @@ run_main (int, ACE_TCHAR *[])
   sigset_t x ;                  // examined sigset
   int sigset [ACE_NSIG] ;       // a comparison sigset
   int i ;
-  int status = 0;               // 0 is success, else fail code
+  int status {};                // 0 is success, else fail code
 
   // Two test signal numbers.  I choose these low value signals to
   // avoid exceeding the ACE_NSIG range.
