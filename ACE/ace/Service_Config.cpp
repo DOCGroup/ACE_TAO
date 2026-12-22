@@ -584,7 +584,7 @@ ACE_Service_Config::fini_svcs ()
     ACE_Log_Msg::disable_debug_messages ();
   }
 
-  int result = 0;
+  int result {};
   if (ACE_Service_Repository::instance () != nullptr)
   {
     result = ACE_Service_Repository::instance ()->fini ();

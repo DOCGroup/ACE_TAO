@@ -826,7 +826,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
       return -1;
     }
 
-  int result = 0;
+  int result {};
 
   for (map_entry = nullptr;
        map_iterator.next (map_entry) != 0;
