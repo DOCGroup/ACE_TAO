@@ -26,7 +26,7 @@ class TAO_Profile;
  * The standard TAG_ALTERNATE_IIOP_ADDRESSES tagged component is the
  * portable alternative.
  */
-constexpr CORBA::ULong TAO_TAG_ENDPOINTS = 0x54414f02U;
+inline constexpr CORBA::ULong TAO_TAG_ENDPOINTS = 0x54414f02U;
 
 /**
  * @class TAO_Tagged_Components
