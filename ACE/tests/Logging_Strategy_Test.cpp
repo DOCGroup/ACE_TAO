@@ -129,8 +129,8 @@ void print_till_death ()
 static void
 count_files ()
 {
-  int i = 0;
-  int error = 0;
+  int i {};
+  int error {};
   FILE *stream;
   ACE_TCHAR backup_ct[MAXPATHLEN+1];
   ACE_DEBUG ((LM_DEBUG,
@@ -307,8 +307,8 @@ remove_files ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("-> removing existent files...\n")));
 
-  int error = 0;
-  int i = 0;
+  int error {};
+  int i {};
 
   do
     {
