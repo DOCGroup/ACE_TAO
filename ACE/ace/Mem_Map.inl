@@ -96,7 +96,7 @@ ACE_Mem_Map::size () const
 ACE_INLINE int
 ACE_Mem_Map::close_filemapping_handle ()
 {
-  int result = 0;
+  int result {};
 
   if (this->file_mapping_ != this->handle_
       && this->file_mapping_ != ACE_INVALID_HANDLE)
@@ -219,7 +219,7 @@ ACE_Mem_Map::advise (int behavior, int len)
 ACE_INLINE int
 ACE_Mem_Map::close_handle ()
 {
-  int result = 0;
+  int result {};
 
   if (this->close_handle_)
     {

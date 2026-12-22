@@ -14,7 +14,7 @@ ACE_FIFO_Recv_Msg::recv (ACE_Str_Buf &recv_msg)
 {
   ACE_TRACE ("ACE_FIFO_Recv_Msg::recv");
 #if defined (ACE_HAS_STREAM_PIPES)
-  int i = 0;
+  int i {};
   if (ACE_OS::getmsg (this->get_handle (),
                       nullptr,
                       &recv_msg,

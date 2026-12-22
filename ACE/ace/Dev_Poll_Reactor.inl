@@ -75,7 +75,7 @@ ACE_Dev_Poll_Reactor::upcall (ACE_Event_Handler *event_handler,
   // callback) just call back as many times as the handler requests
   // it.  The handler is suspended internally and other threads are off
   // handling other things.
-  int status = 0;
+  int status {};
 
   do
     {
