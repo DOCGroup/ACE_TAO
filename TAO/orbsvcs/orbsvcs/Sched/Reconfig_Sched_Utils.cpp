@@ -534,9 +534,8 @@ rev_dfs_status (TAO_Reconfig_Scheduler_Entry::DFS_Status ds)
   this->rev_dfs_status_ = ds;
 }
 
-
-// Accessor for flag indicating whether node is a thread
-// delineator.
+/// Accessor for flag indicating whether node is a thread
+/// delineator.
 
 bool
 TAO_Reconfig_Scheduler_Entry::is_thread_delineator () const

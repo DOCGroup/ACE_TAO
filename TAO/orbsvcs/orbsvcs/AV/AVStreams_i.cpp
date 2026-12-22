@@ -39,7 +39,6 @@ TAO_AV_QoS::convert (AVStreams::streamQoS &/*network_qos*/)
 }
 
 // AV_Null_MediaCtrl
-// ----------------------------------------------------------------------
 AV_Null_MediaCtrl::AV_Null_MediaCtrl () = default;
 
 AV_Null_MediaCtrl::~AV_Null_MediaCtrl () = default;

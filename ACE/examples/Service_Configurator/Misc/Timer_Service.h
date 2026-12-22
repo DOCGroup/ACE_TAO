@@ -20,8 +20,8 @@ public:
   Timer_Service_1 &operator= (Timer_Service_1 const &) = delete;
   Timer_Service_1 &operator= (Timer_Service_1 &&) = delete;
 
+  /// Initialization hook.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialization hook.
 
   int handle_timeout (ACE_Time_Value const &,
                       void const *) override;

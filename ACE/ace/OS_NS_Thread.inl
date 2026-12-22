@@ -1183,13 +1183,12 @@ ACE_OS::rw_trywrlock_upgrade (ACE_rwlock_t *rw)
   ACE_PTHREAD_CLEANUP_PUSH (&rw->lock_);
 #   endif /* defined (ACE_HAS_PTHREADS) */
 
+  // -1 means didn't get the mutex, error
   if (ACE_OS::mutex_lock (&rw->lock_) == -1)
     {
       return -1;
     }
-    // -1 means didn't get the mutex, error
   else if (rw->important_writer_)
-    // an other reader upgrades already
     {
       // an other reader upgrades already
       result = -1;

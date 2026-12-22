@@ -40,13 +40,14 @@ public:
   int open ();
 
 protected:
-  // = These methods are called by the framework.
-
+  /// @name Framework callbacks
+  /// @{
   /// This is called when asynchronous reads from the socket complete.
   void handle_read_file (ACE_Asynch_Read_File::Result const &result) override;
 
   /// This is called when asynchronous writes from the socket complete.
   void handle_write_file (ACE_Asynch_Write_File::Result const &result) override;
+  /// @}
 
 private:
   int initiate_read_file ();

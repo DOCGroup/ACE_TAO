@@ -281,7 +281,6 @@ IpAddress::IpAddress( GenAddress const &genaddr)
   IpAddress::format_output();
 }
 
-//-----[ destructor ]--------------------------------------------------
 IpAddress::~IpAddress() = default;
 
 // assumes member data is word aligned to avoid sigbus
@@ -825,8 +824,6 @@ UdpAddress::UdpAddress( IpAddress const &ipaddr):IpAddress(ipaddr)
   format_output();
 }
 
-
-//-----[ destructor ]--------------------------------------------------
 UdpAddress::~UdpAddress() = default;
 
   // copy an instance of this Value
@@ -1243,8 +1240,6 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
   IpxAddress::format_output();
 }
 
-
-//-----[ destructor ]--------------------------------------------------
 IpxAddress::~IpxAddress() = default;
 
 
@@ -1619,7 +1614,6 @@ IpxSockAddress::IpxSockAddress( IpxAddress const &ipxaddr):IpxAddress(ipxaddr)
   format_output();
 }
 
-//-----[ destructor ]--------------------------------------------------
 IpxSockAddress::~IpxSockAddress() = default;
 
 // copy an instance of this Value
