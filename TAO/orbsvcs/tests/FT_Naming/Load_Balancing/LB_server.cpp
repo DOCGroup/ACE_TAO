@@ -53,18 +53,18 @@ LB_server::naming_manager ()
 int
 LB_server::write_ior_to_file (char const *ior)
 {
-  FILE *output_file =
-    ACE_OS::fopen (this->ior_output_file_, "w");
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("Cannot open output file for writing IOR:")));
-      return -1;
-    }
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Cannot open output file for writing IOR:")));
+        return -1;
+      }
 
-  ACE_OS::fprintf (output_file, "%s", ior);
-  ACE_OS::fclose (output_file);
+    ACE_OS::fprintf (output_file.get (), "%s", ior);
+  }
   return 0;
 }
 

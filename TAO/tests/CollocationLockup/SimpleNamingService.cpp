@@ -5,6 +5,7 @@
  */
 
 #include "SimpleNamingServiceS.h"
+#include <memory>
 
 #include "ace/String_Base.h"
 #include "ace/streams.h"
@@ -127,14 +128,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var const obj = poa->id_to_reference (oid.in ());
       CORBA::String_var const str = orb->object_to_string (obj.in ());
 
-      FILE *output_file= ACE_OS::fopen (iorFileName, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file for writing IOR: %s\n",
-                           iorFileName),
-                           1);
-      ACE_OS::fprintf (output_file, "%s", str.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (iorFileName, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s\n", iorFileName), 1);
+        ACE_OS::fprintf (output_file.get (), "%s", str.in ());
+      }
 
       orb->run ();
     }
