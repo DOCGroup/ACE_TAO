@@ -66,7 +66,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 static int
 write_ior (ACE_TCHAR const *filename, char const *ior)
 {
-  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
   if (!ior_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open IOR file %s: %p\n"), filename, ACE_TEXT ("fopen")), -1);
@@ -76,6 +76,10 @@ write_ior (ACE_TCHAR const *filename, char const *ior)
   if (result < 0 || static_cast<size_t> (result) != std::strlen (ior))
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed writing IOR to %s\n"), filename), -1);
+    }
+  if (ACE_OS::fclose (ior_file.release ()) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed closing IOR file %s: %p\n"), filename, ACE_TEXT ("fclose")), -1);
     }
   return 0;
 }

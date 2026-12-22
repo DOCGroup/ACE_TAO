@@ -616,7 +616,7 @@ TAO::Storable_FlatFileStream::create_backup ()
           break;
         }
       ACE_CString const backup_name = this->backup_file_name ();
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const backup (
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> backup (
         ACE_OS::fopen (backup_name.c_str (), "w"), &ACE_OS::fclose);
       if (!backup)
         {
@@ -629,8 +629,20 @@ TAO::Storable_FlatFileStream::create_backup ()
           return -1;
         }
       result = file_copy (this->fl_, backup.get ());
+      int const copy_error = errno;
+      int const close_result = ACE_OS::fclose (backup.release ());
       if (result != 0)
         {
+          errno = copy_error;
+        }
+      else if (close_result != 0)
+        {
+          result = -1;
+        }
+      if (result != 0)
+        {
+          int const error = errno;
+          ACE_Errno_Guard const guard (errno);
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
@@ -638,7 +650,7 @@ TAO::Storable_FlatFileStream::create_backup ()
                              ACE_TEXT ("create_backup Unable to create backup ")
                              ACE_TEXT ("of file %s\n"), file_.c_str ()));
             }
-          if (errno != EBADF)
+          if (error != EBADF)
             {
               break;
             }
@@ -664,6 +676,7 @@ TAO::Storable_FlatFileStream::restore_backup ()
   ACE_CString const backup_name = this->backup_file_name ();
 
   int result {};
+  int error {};
   {
     std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const backup (
       ACE_OS::fopen (backup_name.c_str (), "r"), &ACE_OS::fclose);
@@ -688,9 +701,18 @@ TAO::Storable_FlatFileStream::restore_backup ()
       }
     this->rewind ();
     result = file_copy (backup.get (), this->fl_);
+    error = errno;
   }
-  this->flush ();
+  if (this->flush () != 0 && result == 0)
+    {
+      result = -1;
+      error = errno;
+    }
   this->clear ();
+  if (result != 0)
+    {
+      errno = error;
+    }
   return result;
 }
 

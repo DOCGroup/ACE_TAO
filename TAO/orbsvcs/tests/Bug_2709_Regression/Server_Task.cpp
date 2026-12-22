@@ -52,14 +52,15 @@ Server_Task::svc ()
         sorb_->object_to_string (test_obj.in ());
 
       // Output the IOR to the <ior_output_file>
-      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (ACE_OS::fopen (output_, "w"), &ACE_OS::fclose);
-      if (output_file)
-        {
-          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
-          output_file.reset ();
-
-          ACE_DEBUG ((LM_ERROR, "(%P): Server's IOR was written to file: %s.\n", output_));
-        }
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (output_, "w"), &ACE_OS::fclose);
+        if (output_file)
+          {
+            ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+            ACE_DEBUG ((LM_ERROR, "(%P): Server's IOR was written to file: %s.\n", output_));
+          }
+      }
 
       // Signal the main thread before we call orb->run ();
       this->me_.signal ();

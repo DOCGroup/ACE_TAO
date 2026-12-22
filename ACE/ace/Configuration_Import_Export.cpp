@@ -106,7 +106,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           end = ACE_OS::strrchr (buffer, ACE_TEXT (']'));
           if (!end)
             {
-              input_file.reset ();
 #if defined (ACE_HAS_ALLOC_HOOKS)
               ACE_Allocator::instance()->free(buffer);
 #else
@@ -118,7 +117,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 
           if (config_.expand_path (config_.root_section (), buffer + 1, section, 1))
             {
-              input_file.reset ();
 #if defined (ACE_HAS_ALLOC_HOOKS)
               ACE_Allocator::instance()->free(buffer);
 #else
@@ -155,7 +153,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               }
               if (config_.set_string_value (section, name, end))
                 {
-                  input_file.reset ();
 #if defined (ACE_HAS_ALLOC_HOOKS)
                   ACE_Allocator::instance()->free(buffer);
 #else
@@ -172,7 +169,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               if (config_.set_integer_value (section, name,
                                              static_cast<u_int> (value)))
                 {
-                  input_file.reset ();
 #if defined (ACE_HAS_ALLOC_HOOKS)
                   ACE_Allocator::instance()->free(buffer);
 #else
@@ -211,7 +207,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
                 }
               if (config_.set_binary_value (section, name, data, length))
                 {
-                  input_file.reset ();
 #if defined (ACE_HAS_ALLOC_HOOKS)
                   ACE_Allocator::instance()->free(data);
                   ACE_Allocator::instance()->free(buffer);
@@ -243,7 +238,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           int const rc = process_previous_line_format (buffer, section);
           if (rc != 0)
             {
-              input_file.reset ();
 #if defined (ACE_HAS_ALLOC_HOOKS)
               ACE_Allocator::instance()->free(buffer);
 #else
@@ -256,7 +250,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 
   if (ferror (input_file.get ()))
     {
-      input_file.reset ();
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_Allocator::instance()->free(buffer);
 #else
@@ -265,7 +258,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
       return -1;
     }
 
-  input_file.reset ();
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free(buffer);
 #else
