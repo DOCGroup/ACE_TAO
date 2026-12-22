@@ -1,4 +1,5 @@
 #include "Supports_Test_impl.h"
+#include <memory>
 #include "tao/Strategies/advanced_resource.h"
 #include "ace/Get_Opt.h"
 
@@ -99,14 +100,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var ior = orb->object_to_string (a_test.in ());
 
-      FILE * output_file = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(options.ior_output_file), "w");
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(options.ior_output_file), "w"), &ACE_OS::fclose);
 
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output file for writing IOR: %s", options.ior_output_file), 1);
 
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-
-      ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       poa_manager->activate ();
 

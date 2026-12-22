@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "Notify_Logging_Service.h"
 #include "ace/Get_Opt.h"
 #include "tao/debug.h"
@@ -143,8 +144,9 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
 
   if (this->ior_file_name_ != nullptr)
     {
-      FILE * iorf = ACE_OS::fopen (this->ior_file_name_, ACE_TEXT("w"));
-      if (iorf == nullptr)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+        ACE_OS::fopen (this->ior_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (!ior_file)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
                              "Cannot open output file for writing IOR: %s",
@@ -152,19 +154,16 @@ Notify_Logging_Service::init (int argc, ACE_TCHAR * argv[])
                             -1);
         }
 
-      ACE_OS::fprintf (iorf, "%s\n", ior.in ());
-      ACE_OS::fclose (iorf);
+      ACE_OS::fprintf (ior_file.get (), "%s\n", ior.in ());
     }
 
   if (this->pid_file_name_ != nullptr)
     {
-      FILE * pidf = ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w"));
-      if (pidf != nullptr)
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT("w")), &ACE_OS::fclose);
+      if (pid_file)
         {
-          ACE_OS::fprintf (pidf,
-                           "%ld\n",
-                           static_cast<long> (ACE_OS::getpid ()));
-          ACE_OS::fclose (pidf);
+          ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
         }
     }
 
