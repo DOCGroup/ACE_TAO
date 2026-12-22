@@ -83,7 +83,7 @@ ACE_WIN32_Proactor::close ()
       for (;;)
         {
           ACE_OVERLAPPED *overlapped {};
-          u_long bytes_transferred = 0;
+          u_long bytes_transferred {};
           ULONG_PTR completion_key = 0;
 
           // Get the next asynchronous operation that completes
@@ -506,7 +506,7 @@ ACE_WIN32_Proactor::handle_signal (int, siginfo_t *, ucontext_t *)
   // Perform a non-blocking "poll" for all the I/O events that have
   // completed in the I/O completion queue.
 
-  int result = 0;
+  int result {};
 
   for (ACE_Time_Value timeout (0, 0);
        ;
@@ -566,7 +566,7 @@ int
 ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
 {
   ACE_OVERLAPPED *overlapped {};
-  u_long bytes_transferred = 0;
+  u_long bytes_transferred {};
   ULONG_PTR completion_key = 0;
 
   // Get the next asynchronous operation that completes
