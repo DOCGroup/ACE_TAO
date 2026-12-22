@@ -125,7 +125,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
                               char const *trailer,
                               unsigned int trailer_size)
 {
-  int result = 0;
+  int result {};
 
   if (handle != ACE_INVALID_HANDLE)
     {
@@ -182,7 +182,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
                               char const *trailer,
                               unsigned int trailer_size)
 {
-  int result = 0;
+  int result {};
 
   if (filename == nullptr)
     {
@@ -225,7 +225,7 @@ JAWS_Synch_IO::transmit_file (JAWS_IO_Handler *ioh,
       // Attempting to use writev
       // Is this faster?
       iovec iov[3];
-      int iovcnt = 0;
+  int iovcnt {};
       if (header_size > 0)
         {
           iov[iovcnt].iov_base = const_cast<char*> (header);
@@ -437,7 +437,7 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
 
   ACE_Asynch_Transmit_File::Header_And_Trailer *header_and_trailer {};
 
-  int result = 0;
+  int result {};
 
   if (handle != ACE_INVALID_HANDLE)
     {
@@ -482,7 +482,7 @@ JAWS_Asynch_IO::transmit_file (JAWS_IO_Handler *ioh,
                                char const *trailer,
                                unsigned int trailer_size)
 {
-  int result = 0;
+  int result {};
 
   JAWS_TRACE ("JAWS_Asynch_IO::transmit_file");
 
