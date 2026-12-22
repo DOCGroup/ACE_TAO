@@ -346,7 +346,7 @@ Shared_Backing_Store::verify_unique_id (ACE_CString const& key,
                         key.c_str (), size));
       }
 
-    unsigned int repo_id = 0;
+    unsigned int repo_id {};
     // default to this repo
     Options::ImrType repo_type = this->imr_type_;
 
@@ -781,7 +781,7 @@ Shared_Backing_Store::get_listings (Lockable_File& listing_lf,
 int
 Shared_Backing_Store::sync_load ()
 {
-  int err = 0;
+  int err {};
   if (this->sync_needed_ == FULL_SYNC)
     {
       if (this->opts_.debug() > 5)
@@ -938,7 +938,7 @@ Shared_Backing_Store::report_ior(PortableServer::POA_ptr imr_poa)
         replica_filename.c_str ()), -1);
     }
 
-  int err = 0;
+  int err {};
   // only report the imr ior if the fault tolerant ImR is complete
   if (this->replicator_.peer_available ())
     {

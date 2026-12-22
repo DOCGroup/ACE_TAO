@@ -812,7 +812,7 @@ AsyncAccessManager::_add_ref ()
 void
 AsyncAccessManager::_remove_ref ()
 {
-  int count = 0;
+  int count {};
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
     count = --this->refcount_;

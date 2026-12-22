@@ -242,7 +242,7 @@ int
 Activator_Options::save_registry_options()
 {
 #if defined (ACE_WIN32)
-  HKEY key = 0;
+  HKEY key {};
   // Create or open the parameters key
   LONG err = ACE_TEXT_RegCreateKeyEx (SERVICE_REG_ROOT,
                              SERVICE_REG_PATH,
@@ -299,7 +299,7 @@ int
 Activator_Options::load_registry_options ()
 {
 #if defined (ACE_WIN32)
-  HKEY key = 0;
+  HKEY key {};
   // Create or open the parameters key
   LONG err = ACE_TEXT_RegOpenKeyEx (SERVICE_REG_ROOT,
                              SERVICE_REG_PATH,

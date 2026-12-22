@@ -2356,7 +2356,7 @@ TAO_Transport::handle_input_parse_data  (TAO_Resume_Handle &rh,
       TAO_Queued_Data qd (std::addressof (message_block),
                           this->orb_core_->transport_message_buffer_allocator ());
 
-      size_t mesg_length  = 0;
+      size_t mesg_length  {};
 
       if (this->messaging_object ()->parse_next_message (qd, mesg_length) == -1
           || (qd.missing_data () == 0

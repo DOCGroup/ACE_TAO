@@ -70,7 +70,7 @@ void Config_Backing_Store::loadActivators ()
     config_.open_section (config_.root_section (), ACTIVATORS_ROOT_KEY, false, root);
   if (err == 0)
     {
-      int index = 0;
+      int index {};
       ACE_TString name;
       while (config_.enumerate_sections (root, index, name) == 0)
         {
@@ -105,10 +105,10 @@ Config_Backing_Store::loadServers ()
     config_.open_section (config_.root_section (), SERVERS_ROOT_KEY, false, root);
   if (err == 0)
     {
-      int index = 0;
+      int index {};
       ACE_TString name;
       Server_Info *si {};
-      u_int tmp_int = 0;
+      u_int tmp_int {};
       ACE_CString tmp;
 
       while (config_.enumerate_sections (root, index, name) == 0)

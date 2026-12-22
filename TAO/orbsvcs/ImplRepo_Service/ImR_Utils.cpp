@@ -69,7 +69,7 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
   ACE_CString const VALTAG = "value=\"";
   ACE_CString const ENDTAG = "\"";
 
-  size_t pos = 0;
+  size_t pos {};
 
   CORBA::ULong idx {};
   for (pos = s.find ('\n'); pos != ACE_CString::npos; pos = s.find ('\n',pos + 1))
@@ -137,7 +137,7 @@ ImR_Utils::stringToPeerList (ACE_CString const& s, CORBA::StringSeq& ret)
   ACE_CString const NAMETAG = "name=\"";
   ACE_CString const ENDTAG = "\"";
 
-  size_t pos = 0;
+  size_t pos {};
 
   CORBA::ULong idx {};
   for (pos = s.find ('\n'); pos != ACE_CString::npos; pos = s.find ('\n',pos + 1))

@@ -58,7 +58,7 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
       size_t const previous_size = 9;
       if (attrs != 0 && attrs->getLength () >= previous_size)
         {
-          size_t index = 0;
+          size_t index {};
           this->si_->server_id = ACE_TEXT_ALWAYS_CHAR (attrs->getValue (index++));
           this->si_->poa_name = ACE_TEXT_ALWAYS_CHAR (attrs->getValue (index++));
           this->si_->activator = ACE_TEXT_ALWAYS_CHAR (attrs->getValue (index++));
@@ -118,7 +118,7 @@ Locator_XMLHandler::startElement (const ACEXML_Char*,
   {
     if (attrs != 0 && attrs->getLength () >= 3)
       {
-        size_t index = 0;
+      size_t index {};
         ACE_CString const aname =
           ACE_TEXT_ALWAYS_CHAR(attrs->getValue (index++));
         ACE_TString const token_str = attrs->getValue (index++);
