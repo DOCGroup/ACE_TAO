@@ -1799,7 +1799,7 @@ TAO_Container_i::lookup_name_recursive (
 
   if (status == 0)
     {
-      int index = 0;
+      int index {};
       ACE_TString section_name;
       while (this->repo_->config ()->enumerate_sections (defns_key,
                                                          index++,
@@ -1812,7 +1812,7 @@ TAO_Container_i::lookup_name_recursive (
                                                 false,
                                                 defn_key);
 
-          u_int kind = 0;
+          u_int kind {};
           this->repo_->config ()->get_integer_value (defn_key,
                                                      ACE_TEXT ("def_kind"),
                                                      kind);
@@ -1900,7 +1900,7 @@ TAO_Container_i:: lookup_attr (
       char const *search_name,
       CORBA::Boolean exclude_inherited)
 {
-  int index = 0;
+  int index {};
   ACE_TString section_name;
 
   ACE_Configuration_Section_Key sub_key;
@@ -2001,7 +2001,7 @@ TAO_Container_i::lookup_op (
       char const *search_name,
       CORBA::Boolean exclude_inherited)
 {
-  int index = 0;
+  int index {};
   ACE_TString section_name;
 
   ACE_Configuration_Section_Key sub_key;
@@ -2104,7 +2104,7 @@ TAO_Container_i::store_label (ACE_Configuration_Section_Key key,
 
   CORBA::TCKind kind = tc->kind ();
 
-  u_int result = 0;
+  u_int result {};
   bool default_label = false;
 
   switch (kind)
@@ -2237,12 +2237,12 @@ TAO_Container_i::update_refs (char const *path,
       return;
     }
 
-  u_int count = 0;
+  u_int count {};
   this->repo_->config ()->get_integer_value (refs_key,
                                              ACE_TEXT ("count"),
                                              count);
 
-  int index = 0;
+  int index {};
   ACE_TString section_name;
   while (this->repo_->config ()->enumerate_sections (refs_key,
                                                      index++,
@@ -2439,7 +2439,7 @@ TAO_Container_i::create_value_common (
                                                  ACE_TEXT ("count"),
                                                  length);
       ACE_TString supported_id;
-      CORBA::ULong kind = 0;
+      CORBA::ULong kind {};
       bool concrete_seen = false;
       CORBA::DefinitionKind def_kind;
 
