@@ -189,7 +189,7 @@ public:
 
   int svc () override
   {
-    int result = 0;
+    int result {};
     ACE_exitcode exitcode;
     pid_t const my_child = spawn_child (argv0_, mgr_, sleep_time_, 0);
     result = mgr_.wait (my_child,
@@ -237,7 +237,7 @@ command_line_test ()
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing for last character of command line\n")));
-  int result = 0;
+  int result {};
   ACE_TCHAR const *command = ACE_TEXT ("test Hello");
   size_t const command_len = ACE_OS::strlen (command);
   ACE_Process_Options options (true, command_len + 1);
@@ -369,11 +369,11 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_START_TEST (ACE_TEXT ("Process_Manager_Test"));
 
-  int test_status = 0;
+  int test_status {};
 
 #ifdef ACE_HAS_PROCESS_SPAWN
 
-  int result = 0;
+  int result {};
   if ((result = command_line_test ()) != 0)
   {
     test_status = result;
