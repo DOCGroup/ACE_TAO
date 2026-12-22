@@ -124,7 +124,7 @@ disable_signal (int sigmin, int sigmax)
                 ACE_TEXT ("sigemptyset failed")));
   }
 
-  for (int i = sigmin; i <= sigmax; i++)
+  for (int i = sigmin; i <= sigmax; ++i)
   {
     ACE_OS::sigaddset (&signal_set, i);
   }
@@ -852,8 +852,8 @@ Server::initiate_read_stream ()
                         -1);
     }
 
-  this->io_count_++;
-  this->total_r_++;
+  ++this->io_count_;
+  ++this->total_r_;
   return 0;
 }
 
@@ -894,8 +894,8 @@ Server::initiate_write_stream (ACE_Message_Block &mb, size_t nbytes)
                        -1);
     }
 
-  this->io_count_++;
-  this->total_w_++;
+  ++this->io_count_;
+  ++this->total_w_;
   return 0;
 }
 
@@ -1175,7 +1175,7 @@ Connector::start (ACE_INET_Addr const & addr, int num)
      return rc;
   }
 
-  for (; rc < num;  rc++)
+  for (; rc < num;  ++rc)
     {
       if (this->connect (addr) != 0)
         {
@@ -1441,8 +1441,8 @@ Client::initiate_write_stream ()
     }
 #endif /* ACE_WIN32 */
 
-  this->io_count_++;
-  this->total_w_++;
+  ++this->io_count_;
+  ++this->total_w_;
   return 0;
 }
 
@@ -1542,8 +1542,8 @@ Client::initiate_read_stream ()
     }
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
 
-  this->io_count_++;
-  this->total_r_++;
+  ++this->io_count_;
+  ++this->total_r_;
   return 0;
 }
 

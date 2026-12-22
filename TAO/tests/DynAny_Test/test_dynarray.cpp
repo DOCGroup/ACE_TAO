@@ -10,7 +10,7 @@
 #include "tao/DynamicAny/DynamicAny.h"
 #include "analyzer.h"
 
-Test_DynArray::Test_DynArray (CORBA::ORB_var orb, int debug)
+Test_DynArray::Test_DynArray (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
     test_name_ (CORBA::string_dup ("test_dynarray")),
     error_count_ (0),

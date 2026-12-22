@@ -218,7 +218,7 @@ Event_Loop_Thread::svc ()
 
   while (true)
     {
-      counter++;
+      ++counter;
 
       if (debug)
         {

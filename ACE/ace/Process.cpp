@@ -489,7 +489,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
           {
             // Add the new environment variables to the environment
             // context of the context before doing an <execvp>.
-            for (size_t i = 0; procenv[i] != nullptr; i++)
+            for (size_t i = 0; procenv[i] != nullptr; ++i)
               if (ACE_OS::putenv (procenv[i]) != 0)
                 {
                   return ACE_INVALID_PID;
@@ -950,7 +950,7 @@ ACE_Process_Options::setenv (ACE_TCHAR *envp[])
       {
         return -1;
       }
-      i++;
+      ++i;
     }
 
 #if defined (ACE_WIN32)

@@ -75,7 +75,7 @@ ACE_Unbounded_List<T>::insert_tail (T const &item)
   // Point the head to the new dummy node.
   this->head_ = temp;
 
-  this->cur_size_++;
+  ++this->cur_size_;
   return 0;
 }
 

@@ -40,17 +40,9 @@ template <class X> class ACE_Intrusive_Auto_Ptr;
 template <class X>
 class ACE_Intrusive_Auto_Ptr
 {
-protected:
-  /// Used to define a proper boolean conversion for "if (sp) ..."
-  static void unspecified_bool(ACE_Intrusive_Auto_Ptr<X>***){}
-  using unspecified_bool_type = void (*)(ACE_Intrusive_Auto_Ptr<X> ***);
-
 public:
   /// Enables "if (sp) ..."
-  operator unspecified_bool_type() const
-    {
-        return rep_ == 0 ? 0: unspecified_bool;
-    }
+  explicit operator bool () const { return this->rep_ != nullptr; }
 
   /// Constructor that initializes an ACE_Intrusive_Auto_Ptr to
   /// the specified pointer value.
@@ -120,7 +112,7 @@ template<class T, class U>
 bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a, U *b);
 
 template<class T, class U>
-bool operator!=(ACE_Intrusive_Auto_Ptr<T> & a, U * b);
+bool operator!= (ACE_Intrusive_Auto_Ptr<T> const &a, U *b);
 
 template<class T, class U>
 bool operator== (T *a, ACE_Intrusive_Auto_Ptr<U> const &b);

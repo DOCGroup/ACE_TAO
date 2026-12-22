@@ -19,7 +19,7 @@ gen_wstring (CORBA::ULong max_length)
       if (wc)
         {
           buf[i] = wc;
-          i++;
+          ++i;
         }
     }
 

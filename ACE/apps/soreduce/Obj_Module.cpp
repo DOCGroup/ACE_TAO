@@ -138,7 +138,7 @@ Obj_Module::add_source(char const *p, int imports_only)
   int is_export = 1;
 
   while (eoln == 1) {
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 10; ++i) {
       if (ACE_OS::read(pipe[0],&dummy,1) != 1) {
         eoln = 2;
         break;

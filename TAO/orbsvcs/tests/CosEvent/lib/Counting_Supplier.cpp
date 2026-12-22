@@ -50,13 +50,13 @@ CEC_Counting_Supplier::push (CORBA::Any const &)
   event <<= CORBA::Long(0);
 
   this->consumer_proxy_->push (event);
-  this->event_count++;
+  ++this->event_count;
 }
 
 void
 CEC_Counting_Supplier::disconnect_push_supplier ()
 {
-  this->disconnect_count++;
+  ++this->disconnect_count;
   this->consumer_proxy_ =
     CosEventChannelAdmin::ProxyPushConsumer::_nil ();
 }
@@ -121,7 +121,7 @@ CEC_Counting_Supplier_Task::run ()
 
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
-    this->push_count_++;
+    ++this->push_count_;
 
     stop = this->stop_flag_;
   } while (stop == 0);
@@ -177,7 +177,7 @@ CEC_Pull_Counting_Supplier::pull ()
       ACE_OS::sleep (1);
     }
 
-  this->event_count++;
+  ++this->event_count;
   CORBA::Any event {};
   event <<= CORBA::Long(0);
 
@@ -201,7 +201,7 @@ CEC_Pull_Counting_Supplier::try_pull (CORBA::Boolean_out has_event)
     {
       // We have an event
       has_event = 1;
-      this->event_count++;
+      ++this->event_count;
    }
 
   CORBA::Any event;
@@ -213,7 +213,7 @@ CEC_Pull_Counting_Supplier::try_pull (CORBA::Boolean_out has_event)
 void
 CEC_Pull_Counting_Supplier::disconnect_pull_supplier ()
 {
-  this->disconnect_count++;
+  ++this->disconnect_count;
   this->consumer_proxy_ =
     CosEventChannelAdmin::ProxyPullConsumer::_nil ();
 }

@@ -226,7 +226,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // shutdown the server, after 10 invocations of shutdown() we can be
       // more or less sure that server actually received that call
-      for (int i = 0; i < 10; i++)
+      for (int i = 0; i < 10; ++i)
         {
           hello->shutdown ();
         }

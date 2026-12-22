@@ -257,7 +257,7 @@ server (void *arg)
               while ((r_bytes = new_stream.recv (buf, 1)) > 0)
                 {
                   ACE_TEST_ASSERT (*t == buf[0]);
-                  t++;
+                  ++t;
                 }
 
               ACE_DEBUG((LM_DEBUG, "(%P|%t) server: Received data.\n"));
@@ -352,7 +352,7 @@ spawn (int num_clients)
                   server_addr.get_port_number ()));
 
 #if !defined (ACE_LACKS_FORK)
-    for (int i = 0; i < num_clients; i++)
+    for (int i = 0; i < num_clients; ++i)
         {
           switch (ACE_OS::fork (ACE_TEXT ("child")))
             {

@@ -81,7 +81,7 @@ CEC_Counting_Consumer::push (CORBA::Any const &)
 void
 CEC_Counting_Consumer::disconnect_push_consumer ()
 {
-  this->disconnect_count++;
+  ++this->disconnect_count;
   this->supplier_proxy_ =
     CosEventChannelAdmin::ProxyPushSupplier::_nil ();
 }
@@ -135,7 +135,7 @@ CEC_Pull_Counting_Consumer::pull ()
     {
       return nullptr;
     }
-  this->event_count++;
+  ++this->event_count;
   return this->supplier_proxy_->pull ();
 }
 
@@ -153,7 +153,7 @@ CEC_Pull_Counting_Consumer::try_pull (CORBA::Boolean_out has_event)
 
   if (has_event)
   {
-    this->event_count++;
+    ++this->event_count;
   }
 
   return event._retn ();
@@ -182,7 +182,7 @@ CEC_Pull_Counting_Consumer::dump_results (int expected_count, int tolerance)
 void
 CEC_Pull_Counting_Consumer::disconnect_pull_consumer ()
 {
-  this->disconnect_count++;
+  ++this->disconnect_count;
   this->supplier_proxy_ =
     CosEventChannelAdmin::ProxyPullSupplier::_nil ();
 }
@@ -250,7 +250,7 @@ CEC_Counting_Consumer_Task::run ()
     if (has_event)
       {
         ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-        this->pull_count_++;
+        ++this->pull_count_;
       }
 
     stop = this->stop_flag_;
