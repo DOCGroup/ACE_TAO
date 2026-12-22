@@ -21,7 +21,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 void
 ACE_Logging_Strategy::priorities (ACE_TCHAR *priority_string, ACE_Log_Msg::MASK_TYPE mask)
 {
-  u_long priority_mask = 0;
+  u_long priority_mask {};
 
   // Choose priority mask to change.
 
@@ -394,7 +394,7 @@ ACE_Logging_Strategy::init (int argc, ACE_TCHAR *argv[])
       // Check if OSTREAM bit is set
       if (ACE_BIT_ENABLED (this->flags_, ACE_Log_Msg::OSTREAM))
         {
-          int delete_ostream = 0;
+          int delete_ostream {};
 #if defined (ACE_LACKS_IOSTREAM_TOTALLY)
           FILE *output_file = this->log_msg_->msg_ostream ();
           if (wipeout_logfile_)
