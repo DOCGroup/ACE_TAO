@@ -84,7 +84,7 @@ TAO_SequenceDef_i::bound ()
 CORBA::ULong
 TAO_SequenceDef_i::bound_i ()
 {
-  u_int bound = 0;
+  u_int bound {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("bound"),
                                              bound);

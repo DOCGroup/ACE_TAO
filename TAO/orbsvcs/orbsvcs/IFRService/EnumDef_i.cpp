@@ -65,7 +65,7 @@ TAO_EnumDef_i::members ()
 CORBA::EnumMemberSeq *
 TAO_EnumDef_i::members_i ()
 {
-  u_int count = 0;
+  u_int count {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("count"),
                                              count);
