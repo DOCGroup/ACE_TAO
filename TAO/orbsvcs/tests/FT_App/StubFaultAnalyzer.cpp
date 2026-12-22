@@ -7,7 +7,7 @@
 
 int StubFaultAnalyzer::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  int optionError = 0;
+  int optionError {};
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:r:d:n:"));
   int c;
   while ((c = get_opts ()) != -1)
@@ -90,7 +90,7 @@ int StubFaultAnalyzer::parse_args (int argc, ACE_TCHAR * argv[])
  */
 int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
   //////////////////////////////////////////
   // resolve reference to detector factory
@@ -158,7 +158,7 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
         value <<= replica.in ();
         encoder.add(::FT::FT_MONITORABLE, value);
 
-        FT::FTDomainId domain_id = 0;
+        FT::FTDomainId domain_id {};
         value <<= domain_id;
         encoder.add(::FT::FT_DOMAIN_ID, value);
 
@@ -172,7 +172,7 @@ int StubFaultAnalyzer::init (CORBA::ORB_ptr orb)
         value <<= object_type;
         encoder.add(::FT::FT_TYPE_ID, value);
 
-        FT::ObjectGroupId group_id = 0;
+        FT::ObjectGroupId group_id {};
         value <<= group_id;
         encoder.add(::FT::FT_GROUP_ID, value);
 
@@ -237,7 +237,7 @@ int StubFaultAnalyzer::fini ()
 int StubFaultAnalyzer::idle(int & result)
 {
   ACE_UNUSED_ARG(result);
-  int quit = 0;
+  int quit {};
 
   if (this->replicas_.size() == this->faultConsumer_.notifications())
   {

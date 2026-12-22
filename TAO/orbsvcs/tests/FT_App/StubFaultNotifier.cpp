@@ -26,7 +26,7 @@ PortableServer::ObjectId StubFaultNotifier::objectId()const
 
 int StubFaultNotifier::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  int optionError = 0;
+  int optionError {};
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:r:d:n:"));
   int c;
   while ((c = get_opts ()) != -1)
@@ -129,7 +129,7 @@ int StubFaultNotifier::fini ()
  */
 int StubFaultNotifier::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // Use the ROOT POA for now
@@ -212,7 +212,7 @@ int StubFaultNotifier::init (CORBA::ORB_ptr orb)
         value <<= replica.in ();
         encoder.add(::FT::FT_MONITORABLE, value);
 
-        FT::FTDomainId domain_id = 0;
+        FT::FTDomainId domain_id {};
         value <<= domain_id;
         encoder.add(::FT::FT_DOMAIN_ID, value);
 
@@ -222,11 +222,11 @@ int StubFaultNotifier::init (CORBA::ORB_ptr orb)
         value <<= object_location;
         encoder.add(::FT::FT_LOCATION, value);
 
-        PortableGroup::TypeId object_type = 0;
+        PortableGroup::TypeId object_type {};
         value <<= object_type;
         encoder.add(::FT::FT_TYPE_ID, value);
 
-        PortableGroup::ObjectGroupId group_id = 0;
+        PortableGroup::ObjectGroupId group_id {};
         value <<= group_id;
         encoder.add(::FT::FT_GROUP_ID, value);
 
@@ -395,7 +395,7 @@ CORBA::Boolean StubFaultNotifier::is_alive ()
 int StubFaultNotifier::idle(int & result)
 {
   ACE_UNUSED_ARG(result);
-  int quit = 0;
+  int quit {};
   try
   {
     if(!CORBA::is_nil(this->factory_.in ()))

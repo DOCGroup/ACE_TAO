@@ -28,7 +28,7 @@ size_t StubFaultConsumer::notifications () const
 
 int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 {
-  int optionError = 0;
+  int optionError {};
 #ifndef NO_ARGS_FOR_NOW
   ACE_UNUSED_ARG (argc);
   ACE_UNUSED_ARG (argv);
@@ -151,7 +151,7 @@ int StubFaultConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 int StubFaultConsumer::init (CORBA::ORB_ptr orb,
     ::FT::FaultNotifier_var & notifier)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
   this->notifier_ = notifier;
   this->identity_ = "StubFaultConsumer";
