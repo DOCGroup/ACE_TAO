@@ -1411,7 +1411,7 @@ ACE_Thread_Manager::apply_grp (int grp_id,
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_monx, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
-  int result = 0;
+  int result {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -1491,7 +1491,7 @@ ACE_Thread_Manager::apply_all (ACE_THR_MEMBER_FUNC func, int arg)
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
-  int result = 0;
+  int result {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
@@ -1917,7 +1917,7 @@ ACE_Thread_Manager::apply_task (ACE_Task_Base *task,
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
   ACE_ASSERT (this->thr_to_be_removed_.is_empty ());
 
-  int result = 0;
+  int result {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
