@@ -214,7 +214,7 @@ bool
 ACE_Configuration::operator== (ACE_Configuration const & rhs) const
 {
   bool rc = true;
-  int sectionIndex = 0;
+  int sectionIndex {};
   ACE_TString sectionName;
   ACE_Configuration *nonconst_this = const_cast<ACE_Configuration*> (this);
   ACE_Configuration &nonconst_rhs  = const_cast<ACE_Configuration&> (rhs);
@@ -1407,7 +1407,7 @@ ACE_Configuration_Heap::add_section (ACE_Configuration_Section_Key const & base,
 
   // See if this section already exists
   ACE_Configuration_ExtId const SubSectionExtId (sub_section);
-  int ignored = 0;
+  int ignored {};
 
   if (!IntId.section_hash_map_->find (SubSectionExtId, ignored, allocator_.get ()))
     {
@@ -1669,7 +1669,7 @@ ACE_Configuration_Heap::remove_section (ACE_Configuration_Section_Key const & ke
           return -1;
         }
 
-      int index = 0;
+      int index {};
       ACE_TString name;
       while (!enumerate_sections (recursive_section, index, name))
         {
