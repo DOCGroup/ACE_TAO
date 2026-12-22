@@ -157,7 +157,7 @@ run_test (ACE_Token_Proxy *A,
   ACE_Thread_Manager *mgr = ACE_Thread_Manager::instance ();
 
   if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                 (void *) &tp1,
+                 &tp1,
                   THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),
@@ -165,7 +165,7 @@ run_test (ACE_Token_Proxy *A,
                       -1);
 
   if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                 (void *) &tp2,
+                 &tp2,
                   THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),
@@ -173,7 +173,7 @@ run_test (ACE_Token_Proxy *A,
                       -1);
 
   if (mgr->spawn (ACE_THR_FUNC (run_thread),
-                 (void *) &tp3,
+                 &tp3,
                   THR_BOUND) == -1)
     ACE_ERROR_RETURN ((LM_DEBUG,
                        ACE_TEXT ("%p\n"),

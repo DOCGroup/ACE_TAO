@@ -36,7 +36,7 @@ ACE_Token_Request::ACE_Token_Request (int token_type,
 int
 ACE_Token_Request::encode (void *&buf)
 {
-  buf = (void *) std::addressof (this->transfer_);
+  buf = std::addressof (this->transfer_);
   return this->length ();
 }
 
@@ -148,7 +148,7 @@ ACE_Token_Reply::ACE_Token_Reply () // Type of reply.
 int
 ACE_Token_Reply::encode (void *&buf)
 {
-  buf = (void *) std::addressof (this->transfer_);
+  buf = std::addressof (this->transfer_);
   return this->length ();
 }
 

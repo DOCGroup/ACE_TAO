@@ -121,7 +121,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // will have two threads that would make invocations..
       // this is the first oneway we do, so after this we would have a queue
       // on one of the transports
-      sender->active_objects ((CORBA::Short) options.number_of_client_tasks);
+      sender->active_objects (static_cast<CORBA::Short> (options.number_of_client_tasks));
 
       TAO::Transport_Cache_Manager &manager = orb->orb_core ()->lane_resources ().transport_cache ();
 

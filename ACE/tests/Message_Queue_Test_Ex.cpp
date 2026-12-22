@@ -455,7 +455,7 @@ performance_test ()
                   SYNCH_QUEUE,
                   -1);
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) sender,
+  if (ACE_Thread_Manager::instance ()->spawn (sender,
                                               &queue_wrapper,
                                               THR_BOUND) == -1)
     {
@@ -465,7 +465,7 @@ performance_test ()
                         -1);
     }
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) receiver,
+  if (ACE_Thread_Manager::instance ()->spawn (receiver,
                                               &queue_wrapper,
                                               THR_BOUND) == -1)
     {
@@ -507,7 +507,7 @@ MQ_Ex_N_Tester::performance_test ()
   tester_wrapper.head_send_block_ = messages.head_send_block_;
   tester_wrapper.tester_ = this;
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) &MQ_Ex_N_Tester::sender,
+  if (ACE_Thread_Manager::instance ()->spawn (&MQ_Ex_N_Tester::sender,
                                               &tester_wrapper,
                                               THR_BOUND) == -1)
     {
@@ -517,7 +517,7 @@ MQ_Ex_N_Tester::performance_test ()
                         -1);
     }
 
-  if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) &MQ_Ex_N_Tester::receiver,
+  if (ACE_Thread_Manager::instance ()->spawn (&MQ_Ex_N_Tester::receiver,
                                               this,
                                               THR_BOUND) == -1)
     {

@@ -24,7 +24,7 @@ HTTP_Response::espouse_line ()
   count = ACE_OS::sprintf (this->mb_->wr_ptr (), "%s %d %s\r\n",
                            "HTTP/1.1",
                            status,
-                           (char *)(*HTTP_SCode::instance ())[status]);
+                           (*HTTP_SCode::instance ())[status]);
   // Last arg is hard coded since we are suppose to report the
   // level of server we are, and not act like the level of the
   // client.  This information should be obtained from the config.

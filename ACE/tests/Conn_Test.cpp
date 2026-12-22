@@ -418,8 +418,8 @@ client (void *arg)
 
   if (client_manager.spawn_n
       (n_threads,
-       (ACE_THR_FUNC) client_connections,
-       (void *) &info,
+       client_connections,
+       &info,
        THR_NEW_LWP) == -1)
     {
       ACE_ERROR ((LM_ERROR,
@@ -639,8 +639,8 @@ spawn_threads (ACCEPTOR *acceptor,
   if (ACE_Thread_Manager::instance ()->spawn_n
       (
        n_servers,
-       (ACE_THR_FUNC) server,
-       (void *) acceptor,
+       server,
+       acceptor,
        THR_NEW_LWP
        , ACE_DEFAULT_THREAD_PRIORITY
        , -1
@@ -661,8 +661,8 @@ spawn_threads (ACCEPTOR *acceptor,
                 1));
 
   if (ACE_Thread_Manager::instance ()->spawn
-      ((ACE_THR_FUNC) client,
-       (void *) server_addr,
+      (client,
+       server_addr,
        THR_NEW_LWP,
        0
 #if 0

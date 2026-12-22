@@ -376,7 +376,7 @@ ACE_DLList_Iterator<T>::remove ()
 
 template <class T> ACE_INLINE
 ACE_DLList_Iterator<T>::ACE_DLList_Iterator (ACE_DLList<T> &l)
-  : ACE_Double_Linked_List_Iterator <ACE_DLList_Node> ((ACE_DLList_Base &)l),
+  : ACE_Double_Linked_List_Iterator <ACE_DLList_Node> (l),
     list_ (std::addressof (l))
 {
 }
@@ -385,7 +385,7 @@ template <class T> ACE_INLINE void
 ACE_DLList_Iterator<T>::reset (ACE_DLList<T> &l)
 {
   list_ = std::addressof (l);
-  this->ACE_Double_Linked_List_Iterator <ACE_DLList_Node>::reset ((ACE_DLList_Base &)l);
+  this->ACE_Double_Linked_List_Iterator <ACE_DLList_Node>::reset (l);
 }
 
 template <class T> ACE_INLINE int
@@ -431,7 +431,7 @@ ACE_DLList_Reverse_Iterator<T>::remove ()
 
 template <class T> ACE_INLINE
 ACE_DLList_Reverse_Iterator<T>::ACE_DLList_Reverse_Iterator (ACE_DLList<T> &l)
-  : ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node> ((ACE_DLList_Base &)l),
+  : ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node> (l),
     list_ (std::addressof (l))
 {
 }
@@ -440,7 +440,7 @@ template <class T> ACE_INLINE void
 ACE_DLList_Reverse_Iterator<T>::reset (ACE_DLList<T> &l)
 {
   list_ = std::addressof (l);
-  this->ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node>::reset ((ACE_DLList_Base &)l);
+  this->ACE_Double_Linked_List_Reverse_Iterator <ACE_DLList_Node>::reset (l);
 }
 
 template <class T> ACE_INLINE int

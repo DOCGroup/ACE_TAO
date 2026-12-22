@@ -18,7 +18,7 @@ test_sleep (int microsec)
 {
   ACE_Time_Value tv (microsec / 1000000, microsec % 1000000);
 
-  ACE_OS::sleep ((const ACE_Time_Value &) tv);
+  ACE_OS::sleep (tv);
 }
 
 int

@@ -78,7 +78,7 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             // If there was not enough information on the line, ignore
             // option and try the next line.
             return 0;
-          if (packet_count_cmd_->execute ((void *) &count) == -1)
+          if (packet_count_cmd_->execute (&count) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%t %p\n",
@@ -97,7 +97,7 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             // If there was not enough information on the line, ignore
             // option and try the next line.
             return 0;
-          if (arrival_period_cmd_->execute ((void *) &usec) == -1)
+          if (arrival_period_cmd_->execute (&usec) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%t %p\n",
@@ -116,7 +116,7 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             // If there was not enough information on the line, ignore
             // option and try the next line.
             return 0;
-          if (transmit_period_cmd_->execute ((void *) &usec) == -1)
+          if (transmit_period_cmd_->execute (&usec) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%t %p\n",
@@ -135,7 +135,7 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
             // If there was not enough information on the line, ignore
             // option and try the next line.
             return 0;
-          if (duration_limit_cmd_->execute ((void *) &usec) == -1)
+          if (duration_limit_cmd_->execute (&usec) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%t %p\n",
@@ -158,7 +158,7 @@ Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
               return 0;
             }
 
-          if (logging_level_cmd_->execute ((void *) &level) == -1)
+          if (logging_level_cmd_->execute (&level) == -1)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  "%t %p\n",

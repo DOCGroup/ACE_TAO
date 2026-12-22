@@ -157,7 +157,7 @@ Input_Device_Wrapper_Base::send_input_message (ACE_Message_Block *amb)
 {
   if (send_input_msg_cmd_)
     {
-      return send_input_msg_cmd_->execute ((void *) amb);
+      return send_input_msg_cmd_->execute (amb);
     }
   else
     {
@@ -229,7 +229,7 @@ Bounded_Packet_Relay::send_input ()
 
   // If a message block was dequeued, send it to the output device.
 
-  if (output_wrapper_->write_output_message ((void *) item) < 0)
+  if (output_wrapper_->write_output_message (item) < 0)
     {
       if (is_active_)
         {
@@ -282,7 +282,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
     }
 
   // Initialize the output device.
-  if (output_wrapper_->modify_device_settings ((void *) &logging_level) < 0)
+  if (output_wrapper_->modify_device_settings (&logging_level) < 0)
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();
@@ -292,7 +292,7 @@ Bounded_Packet_Relay::start_transmission (u_long packet_count,
                         -1);
     }
   // Initialize the input device.
-  if (input_wrapper_->modify_device_settings ((void *) &logging_level) < 0)
+  if (input_wrapper_->modify_device_settings (&logging_level) < 0)
     {
       status_ = ERROR_DETECTED;
       transmission_end_ = ACE_OS::gettimeofday ();

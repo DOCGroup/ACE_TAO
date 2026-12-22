@@ -236,7 +236,7 @@ prof_ace_os_thread (size_t iteration)
           ptimer.start ();
 
           for (size_t j = 0; j < MULTIPLY_FACTOR; j++)
-            if (ACE_OS::thr_create ((ACE_THR_FUNC) ace_empty,
+            if (ACE_OS::thr_create (ace_empty,
                                     nullptr,
                                     THR_SUSPENDED,
                                     nullptr) == -1)
@@ -277,7 +277,7 @@ prof_tm_thread (size_t iteration)
           ptimer.start ();
 
           if (ACE_Thread_Manager::instance ()->spawn_n (MULTIPLY_FACTOR,
-                                                        (ACE_THR_FUNC) ace_empty,
+                                                        ace_empty,
                                                         nullptr,
                                                         THR_SUSPENDED) == -1)
           {

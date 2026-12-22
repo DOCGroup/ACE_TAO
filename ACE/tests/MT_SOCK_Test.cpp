@@ -372,7 +372,7 @@ spawn (int num_clients)
             }
         }
 
-      server ((void *) std::addressof (peer_acceptor));
+      server (std::addressof (peer_acceptor));
 
       peer_acceptor.close();
 
@@ -389,7 +389,7 @@ spawn (int num_clients)
 
       if (ACE_Thread_Manager::instance ()->spawn
           (ACE_THR_FUNC (server),
-           (void *) &peer_acceptor,
+           &peer_acceptor,
            THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),
@@ -401,7 +401,7 @@ spawn (int num_clients)
       if (ACE_Thread_Manager::instance ()->spawn_n
           (num_clients,
            ACE_THR_FUNC (client),
-           (void *) &server_addr,
+           &server_addr,
            THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),

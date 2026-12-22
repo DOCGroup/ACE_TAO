@@ -1447,9 +1447,9 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
           ACE_OS::sema_unlink (s->name_);
         }
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free ((void *) s->name_);
+      ACE_Allocator::instance()->free (s->name_);
 #else
-      ACE_OS::free ((void *) s->name_);
+      ACE_OS::free (s->name_);
 #endif /* ACE_HAS_ALLOC_HOOKS */
       return ::sem_close (s->sema_);
     }
@@ -1476,9 +1476,9 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
     {
       r0 = ACE_OS::unlink (s->name_);
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free ((void *) s->name_);
+      ACE_Allocator::instance()->free (s->name_);
 #else
-      ACE_OS::free ((void *) s->name_);
+      ACE_OS::free (s->name_);
 #endif /* ACE_HAS_ALLOC_HOOKS */
       s->name_ = 0;
     }

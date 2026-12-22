@@ -40,7 +40,7 @@ public:
       ACE_DEBUG ((LM_DEBUG,
                   "%d timeout occurred for %s.\n",
                   ++count_,
-                  (char *) arg));
+                  static_cast<char const *> (arg)));
       return 0;
     }
 

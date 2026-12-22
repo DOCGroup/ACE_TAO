@@ -38,7 +38,7 @@ JAWS_HTTP_10_Parse_Task::handle_put (JAWS_Data_Block *data, ACE_Time_Value *)
       data->payload (static_cast<void *> (info));
     }
 
-  while (info->receive (*(ACE_Message_Block *)data) == 0)
+  while (info->receive (*data) == 0)
     {
       int next_read_size = data->space ();
 

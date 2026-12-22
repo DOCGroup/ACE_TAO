@@ -181,7 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const obj2 = first_poa->servant_to_reference (&servant2);
 
-      (void) add_ft_prop (orb.in (),
+      add_ft_prop (orb.in (),
                           obj1.in (),
                           obj2.in ());
 

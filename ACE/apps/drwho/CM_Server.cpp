@@ -62,7 +62,7 @@ CM_Server::receive (int)
                             UDP_PACKET_SIZE,
                             0,
                             reinterpret_cast<sockaddr *> (std::addressof (this->sin_)),
-                            (int *) std::addressof (sin_len));
+                            std::addressof (sin_len));
   if (n == -1)
   {
     return -1;

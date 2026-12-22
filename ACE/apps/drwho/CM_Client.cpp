@@ -60,7 +60,7 @@ CM_Client::receive (int timeout)
       else
         {
           int sin_len = sizeof this->sin_;
-          int n = ACE_OS::recvfrom ((int)Comm_Manager::sokfd_,
+          int n = ACE_OS::recvfrom (Comm_Manager::sokfd_,
                                     this->recv_packet_,
                                     UDP_PACKET_SIZE,
                                     0,
@@ -152,5 +152,5 @@ CM_Client::~CM_Client ()
                   "disposing CM_Client\n"));
     }
 
-  ACE_OS::closesocket ((int)Comm_Manager::sokfd_);
+  ACE_OS::closesocket (Comm_Manager::sokfd_);
 }

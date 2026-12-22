@@ -91,7 +91,7 @@ RWho_DB_Manager::get_next_host ()
 
       int const host_data_length =
         ACE_OS::read (user_file,
-                      (char *) std::addressof (this->host_data),
+                      std::addressof (this->host_data),
                       sizeof this->host_data);
 
       if (host_data_length > WHOD_HEADER_SIZE

@@ -1435,7 +1435,7 @@ ACE::send_n_i (ACE_HANDLE handle,
     {
       // Try to transfer as much of the remaining data as possible.
       n = ACE_OS::send (handle,
-                        (char *) buf + bytes_transferred,
+                        static_cast<char const *> (buf) + bytes_transferred,
                         len - bytes_transferred,
                         flags);
       // Check EOF.
@@ -1499,7 +1499,7 @@ ACE::send_n_i (ACE_HANDLE handle,
       // Since the socket is in non-blocking mode, this call will not
       // block.
       n = ACE_OS::send (handle,
-                        (char *) buf + bytes_transferred,
+                        static_cast<char const *> (buf) + bytes_transferred,
                         len - bytes_transferred,
                         flags);
 
@@ -1562,7 +1562,7 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
     {
       // Try to transfer as much of the remaining data as possible.
       n = ACE_OS::t_snd (handle,
-                         (char *) buf + bytes_transferred,
+                         static_cast<char const *> (buf) + bytes_transferred,
                          len - bytes_transferred,
                          flags);
       // Check EOF.
@@ -1622,7 +1622,7 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
       // Since the socket is in non-blocking mode, this call will not
       // block.
       n = ACE_OS::t_snd (handle,
-                         (char *) buf + bytes_transferred,
+                         static_cast<char const *> (buf) + bytes_transferred,
                          len - bytes_transferred,
                          flags);
 
@@ -1685,7 +1685,7 @@ ACE::send_n_i (ACE_HANDLE handle,
     {
       // Try to transfer as much of the remaining data as possible.
       n = ACE::send_i (handle,
-                       (char *) buf + bytes_transferred,
+                       static_cast<char const *> (buf) + bytes_transferred,
                        len - bytes_transferred);
       // Check EOF.
       if (n == 0)
@@ -1743,7 +1743,7 @@ ACE::send_n_i (ACE_HANDLE handle,
       // Since the socket is in non-blocking mode, this call will not
       // block.
       n = ACE::send_i (handle,
-                       (char *) buf + bytes_transferred,
+                       static_cast<char const *> (buf) + bytes_transferred,
                        len - bytes_transferred);
 
       // Check for errors.

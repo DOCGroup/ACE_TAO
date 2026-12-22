@@ -94,7 +94,7 @@ client (void *)
   if (stream.send (4,
                    (void *) &mes_len,
                    sizeof (size_t),
-                   (void *)buf,
+                   buf,
                    ACE_OS::strlen (buf) + 1) == -1)
 
     ACE_ERROR ((LM_ERROR,
@@ -130,7 +130,7 @@ inc_count (ClientData client_data, Tcl_Interp *interp,int, char **)
 
   //  sprintf (command,"set %s %s",(char *)client_data,new_string);
   // eval (command);
-  const char *varValue = Tcl_SetVar (interp,(char *)client_data,new_string,TCL_LEAVE_ERR_MSG);
+  const char *varValue = Tcl_SetVar (interp,static_cast<const char *> (client_data),new_string,TCL_LEAVE_ERR_MSG);
   if (varValue == nullptr)
     {
       return TCL_ERROR;
@@ -154,7 +154,7 @@ inc_tmo (ClientData client_data)
 
   //  sprintf (command,"set %s %s",(char *)client_data,new_string);
   //  eval (command);
-  const char *varValue = Tcl_SetVar (tcl_interp,(char *)client_data,new_string,TCL_LEAVE_ERR_MSG);
+  const char *varValue = Tcl_SetVar (tcl_interp,static_cast<const char *> (client_data),new_string,TCL_LEAVE_ERR_MSG);
   if (varValue == nullptr)
     {
       ACE_ERROR ((LM_ERROR,"Tcl_SetVar failed in inc_tmo\n"));
@@ -177,7 +177,7 @@ public:
 
     //    sprintf (command,"set %s %s",(char *)arg,new_string);
     //    eval (command);
-    const char *varValue = Tcl_SetVar (tcl_interp,(char *)arg,new_string,TCL_LEAVE_ERR_MSG);
+    const char *varValue = Tcl_SetVar (tcl_interp,static_cast<const char *> (arg),new_string,TCL_LEAVE_ERR_MSG);
     if (varValue == nullptr)
       {
         ACE_ERROR_RETURN ((LM_ERROR,"Tcl_SetVar failed in handle_timeout\n"),-1);
@@ -292,7 +292,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   if (reactor.schedule_timer (std::addressof (evh),
-                              (const void *) "label_var",
+                              "label_var",
                               ACE_Time_Value (2),
                               ACE_Time_Value (2))==-1)
     {
@@ -301,7 +301,7 @@ run_main (int, ACE_TCHAR *[])
                         -1);
     }
 
-  ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) client,
+  ACE_Thread_Manager::instance ()->spawn (client,
                                           nullptr,
                                           THR_NEW_LWP | THR_DETACHED);
 
