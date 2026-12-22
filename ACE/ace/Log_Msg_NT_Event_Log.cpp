@@ -108,7 +108,7 @@ ACE_Log_Msg_NT_Event_Log::log (ACE_Log_Record &log_record)
       maxlen = log_record.msg_data_len ();
     }
 
-  size_t end = 0;
+  size_t end {};
   for (size_t i = 0, j = 0;
        i < maxlen;
        ++i)

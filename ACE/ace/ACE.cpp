@@ -1023,7 +1023,7 @@ ACE::recvv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
         {
           return -1;

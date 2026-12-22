@@ -429,7 +429,7 @@ ACE_ATM_QoS::set_rate (ACE_HANDLE fd,
   ACE_UNUSED_ARG( fd );
   ACE_UNUSED_ARG( flags );
 #elif defined (ACE_HAS_FORE_ATM_XTI)
-  long optlen = 0;
+  long optlen {};
   qos_.buf = construct_options(fd,
                                rate,
                                flags,

@@ -55,7 +55,7 @@ ACE_OS::mmap (void *addr,
       return MAP_FAILED;
     }
 
-  int nt_flags = 0;
+  int nt_flags {};
   ACE_HANDLE local_handle = ACE_INVALID_HANDLE;
 
   // Ensure that file_mapping is non-zero.

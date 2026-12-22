@@ -131,7 +131,7 @@ namespace ACE
     long
     Monitor_Point_Registry::constraint_id ()
     {
-      long retval = 0;
+      long retval {};
 
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, -1);

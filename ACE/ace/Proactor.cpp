@@ -591,7 +591,7 @@ ACE_Proactor::proactor_end_event_loop ()
 {
   ACE_TRACE ("ACE_Proactor::proactor_end_event_loop");
 
-  int how_many = 0;
+  int how_many {};
 
   {
     // Obtain the lock, set the end flag and post the wakeup

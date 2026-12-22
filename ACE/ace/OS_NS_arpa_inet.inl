@@ -9,7 +9,7 @@ ACE_OS::inet_addr (char const *name)
 {
   ACE_OS_TRACE ("ACE_OS::inet_addr");
 #if defined (ACE_LACKS_INET_ADDR)
-  u_long ret = 0;
+  u_long ret {};
   u_int segment;
   bool valid = true;
 

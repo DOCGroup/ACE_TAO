@@ -36,7 +36,7 @@ ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr(u_short port_number,
     // we have a non-zero pointer and size
     this->secondaries_.size(size); // size the array
 
-    size_t next_empty_slot = 0;
+    size_t next_empty_slot {};
     for (size_t i = 0; i < size; ++i)
     {
       int const ret = this->secondaries_[next_empty_slot].set(port_number,
@@ -76,7 +76,7 @@ ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr(u_short port_number,
     // we have a non-zero pointer and size
     this->secondaries_.size(size); // size the array
 
-    size_t next_empty_slot = 0;
+    size_t next_empty_slot {};
     for (size_t i = 0; i < size; ++i)
     {
       int const ret = this->secondaries_[next_empty_slot].set(port_number,
@@ -115,7 +115,7 @@ ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr(u_short port_number,
     // we have a non-zero pointer and size
     this->secondaries_.size(size); // size the array
 
-    size_t next_empty_slot = 0;
+    size_t next_empty_slot {};
     for (size_t i = 0; i < size; ++i)
     {
       int const ret = this->secondaries_[next_empty_slot].set(port_number,
@@ -217,7 +217,7 @@ ACE_Multihomed_INET_Addr::set (u_short port_number,
 void
 ACE_Multihomed_INET_Addr::set_port_number (u_short port_number, int encode)
 {
-  size_t i = 0;
+  size_t i {};
   while (i < secondaries_.size())
     {
       secondaries_[i++].set_port_number(port_number, encode);
@@ -255,7 +255,7 @@ ACE_Multihomed_INET_Addr::get_addresses(sockaddr_in *addrs,
   }
   // Copy primary address(es) to the first slot(s) of the user-supplied array
   ACE_INET_Addr me (*this);
-  size_t i = 0;
+  size_t i {};
   for (i = 0; i < size; ++i)
     {
       sockaddr_in *in4 = reinterpret_cast<sockaddr_in*> (me.get_addr ());
@@ -302,7 +302,7 @@ ACE_Multihomed_INET_Addr::get_addresses(sockaddr_in6 *addrs,
     }
   // Copy primary address(es) to the first slot(s) of the user-supplied array
   ACE_INET_Addr me (*this);
-  size_t i = 0;
+  size_t i {};
   for (i = 0; i < size; ++i)
     {
       sockaddr_in6 *in6 = reinterpret_cast<sockaddr_in6*> (me.get_addr ());

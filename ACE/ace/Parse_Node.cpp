@@ -912,7 +912,7 @@ ACE_Service_Type_Factory::make_service_type (ACE_Service_Gestalt *cfg) const
   u_int const flags = ACE_Service_Type::DELETE_THIS
     | (this->location_->dispose () == 0 ? 0 : ACE_Service_Type::DELETE_OBJ);
 
-  int yyerrno = 0;
+  int yyerrno {};
   ACE_Service_Object_Exterminator gobbler = nullptr;
 
   void *sym = this->location_->symbol (cfg, yyerrno, &gobbler);
