@@ -18,7 +18,7 @@ Time_Client_i::run (char const *name,
     {
       // 64-bit OS's require pointers to be aligned on an
       // 8 byte boundary.
-      CORBA::Long padding = 0;
+      CORBA::Long padding {};
       time_t timedate;
 
       ACE_UNUSED_ARG (padding);

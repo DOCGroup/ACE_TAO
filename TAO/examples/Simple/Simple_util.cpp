@@ -25,7 +25,7 @@ Server<Servant>::parse_args ()
   ACE_Get_Opt get_opts (this->argc_, this->argv_,
                         ACE_TEXT ("do:ni:"), 1, 0,
                         ACE_Get_Opt::REQUIRE_ORDER);
-  int c = 0;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -276,8 +276,8 @@ Client<ServerInterface>::parse_args ()
   ACE_Get_Opt get_opts (argc_, argv_,
                         ACE_TEXT ("df:nk:x"), 1, 0,
                         ACE_Get_Opt::REQUIRE_ORDER);
-  int c = 0;
-  int result = 0;
+  int c {};
+  int result {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
