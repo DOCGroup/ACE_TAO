@@ -79,7 +79,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
             {
               if (i == begin) // relative start
                 {
-                  buffer = getWorkingPath ();
+                  buffer = getWorkingPath (delim, toLower);
                 }
               else
                 {
@@ -91,11 +91,11 @@ string normalizePath (string const &dir, char delim, bool toLower)
             {
               if (i == begin) // relative start
                 {
-                  buffer = getWorkingPath ();
+                  buffer = getWorkingPath (delim, toLower);
                 }
 
               string::size_type k = buffer.find_last_of (delim);
-              if (k != string::npos && k != 0)
+              if (k != string::npos && k != 0 && k == buffer.size () - 1)
                 {
                   k = buffer.find_last_of (delim, k - 1);
                 }
