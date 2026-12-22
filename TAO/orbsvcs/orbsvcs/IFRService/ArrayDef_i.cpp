@@ -92,7 +92,7 @@ TAO_ArrayDef_i::length ()
 CORBA::ULong
 TAO_ArrayDef_i::length_i ()
 {
-  u_int length = 0;
+  u_int length {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT("length"),
                                              length);
@@ -204,7 +204,7 @@ TAO_ArrayDef_i::destroy_element_type ()
                                        element_key,
                                        false);
 
-  u_int kind = 0;
+  u_int kind {};
   this->repo_->config ()->get_integer_value (element_key,
                                              ACE_TEXT("def_kind"),
                                              kind);

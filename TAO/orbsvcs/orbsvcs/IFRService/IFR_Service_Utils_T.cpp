@@ -28,7 +28,7 @@ TAO_IFR_Generic_Utils<T>::destroy_special (ACE_TCHAR const *section_name,
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   repo->config ()->get_integer_value (sub_key,
                                       ACE_TEXT("count"),
                                       count);
@@ -73,7 +73,7 @@ TAO_IFR_Generic_Utils<T>::set_initializers (
                              ACE_TEXT("count"),
                              length);
 
-  CORBA::ULong arg_count = 0;
+  CORBA::ULong arg_count {};
   char *arg_path {};
   ACE_Configuration_Section_Key initializer_key;
   ACE_Configuration_Section_Key params_key;
@@ -170,7 +170,7 @@ TAO_IFR_Strseq_Utils<T_strseq> ::fill_string_seq (
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   config->get_integer_value (section_key,
                              ACE_TEXT ("count"),
                              count);
@@ -208,7 +208,7 @@ TAO_Port_Desc_Seq_Utils<T_desc_seq>::port_descriptions (
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   config->get_integer_value (sub_key,
                              ACE_TEXT ("count"),
                              count);

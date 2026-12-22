@@ -74,7 +74,7 @@ TAO_Repository_i::lookup_id_i (char const *search_id)
                               path,
                               key);
 
-  u_int kind = 0;
+  u_int kind {};
   this->config_->get_integer_value (key,
                                     ACE_TEXT ("def_kind"),
                                     kind);
@@ -213,7 +213,7 @@ TAO_Repository_i::create_string (CORBA::ULong bound)
 CORBA::StringDef_ptr
 TAO_Repository_i::create_string_i (CORBA::ULong bound)
 {
-  u_int count = 0;
+  u_int count {};
   this->config_->get_integer_value (this->strings_key_,
                                     ACE_TEXT ("count"),
                                     count);
@@ -265,7 +265,7 @@ TAO_Repository_i::create_wstring (CORBA::ULong bound)
 CORBA::WstringDef_ptr
 TAO_Repository_i::create_wstring_i (CORBA::ULong bound)
 {
-  u_int count = 0;
+  u_int count {};
   this->config_->get_integer_value (this->wstrings_key_,
                                     ACE_TEXT ("count"),
                                     count);
@@ -320,7 +320,7 @@ CORBA::SequenceDef_ptr
 TAO_Repository_i::create_sequence_i (CORBA::ULong bound,
                                      CORBA::IDLType_ptr element_type)
 {
-  u_int count = 0;
+  u_int count {};
   this->config_->get_integer_value (this->sequences_key_,
                                     ACE_TEXT ("count"),
                                     count);
@@ -386,7 +386,7 @@ CORBA::ArrayDef_ptr
 TAO_Repository_i::create_array_i (CORBA::ULong length,
                                   CORBA::IDLType_ptr element_type)
 {
-  u_int count = 0;
+  u_int count {};
   this->config_->get_integer_value (this->arrays_key_,
                                     ACE_TEXT ("count"),
                                     count);
@@ -626,7 +626,7 @@ TAO_Repository_i::create_sections ()
                                true,
                                this->sequences_key_);
 
-  u_int count = 0;
+  u_int count {};
 
   // If repository is not persistent, we need to set all
   // the "count" fields to 0. We test just one for existence.

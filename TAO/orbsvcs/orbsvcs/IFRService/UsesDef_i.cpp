@@ -141,7 +141,7 @@ TAO_UsesDef_i::is_multiple ()
 CORBA::Boolean
 TAO_UsesDef_i::is_multiple_i ()
 {
-  CORBA::ULong val = 0;
+  CORBA::ULong val {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("is_multiple"),
                                              val);
