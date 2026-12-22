@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <memory>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControl/MonitorManager.h"
 
@@ -244,9 +245,10 @@ TAO_MonitorManager::ORBTask::svc ()
 
         if (this->ior_output_.length () > 0)
           {
-            FILE* fp = ACE_OS::fopen (this->ior_output_.c_str (), "w");
+            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+              ACE_OS::fopen (this->ior_output_.c_str (), "w"), &ACE_OS::fclose);
 
-            if (fp == 0)
+            if (!ior_file)
               {
                 ORBSVCS_ERROR_RETURN ((LM_ERROR,
                                    ACE_TEXT ("(%P|%t) TAO_MonitorManager: "
@@ -256,8 +258,7 @@ TAO_MonitorManager::ORBTask::svc ()
               }
             else
               {
-                ACE_OS::fprintf (fp, "%s", ior.in ());
-                ACE_OS::fclose (fp);
+                ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
               }
           }
       }

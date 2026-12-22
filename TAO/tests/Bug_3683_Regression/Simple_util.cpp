@@ -2,6 +2,7 @@
 #define SIMPLE_UTIL_C
 
 #include "Simple_util.h"
+#include <memory>
 #include "tao/IORTable/IORTable.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
@@ -135,15 +136,15 @@ Server<Servant>::init (char const *servant_name,
 
       if (this->ior_output_file_)
         {
-          FILE *fh = ACE_OS::fopen (this->ior_output_file_, "w");
-          if (fh == nullptr)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+            ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
+          if (!ior_file)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Unable to open %s for writing (%p)\n"),
                                this->ior_output_file_,
                                ACE_TEXT ("fopen")),
                               -1);
-          ACE_OS::fprintf (fh, "%s", str.in ());
-          ACE_OS::fclose (fh);
+          ACE_OS::fprintf (ior_file.get (), "%s", str.in ());
         }
     }
   catch (CORBA::Exception const &ex)
