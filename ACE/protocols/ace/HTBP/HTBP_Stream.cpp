@@ -140,8 +140,8 @@ ACE::HTBP::Stream::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* t
   if (this->session_->outbound() == nullptr)
     {
       ACE_Message_Block *msg {};
-      size_t total = 0;
-      int i = 0;
+      size_t total {};
+      int i {};
       for (; i < iovcnt; ++i)
     {
           total += iov[i].iov_len;

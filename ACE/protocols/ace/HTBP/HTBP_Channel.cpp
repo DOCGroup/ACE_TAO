@@ -163,7 +163,7 @@ ACE::HTBP::Channel::load_buffer ()
       this->data_consumed_ = 0;
     }
 
-  ssize_t nread = 0;
+  ssize_t nread {};
   errno = 0;
 #if 0
   if (this->session_ &&
@@ -248,7 +248,7 @@ ACE::HTBP::Channel::consume_error ()
                       0);
     }
 
-  ssize_t result = 0;
+  ssize_t result {};
   size_t n = error_buffer_->size();
   char *buf = error_buffer_->wr_ptr();
 
@@ -358,7 +358,7 @@ ACE::HTBP::Channel::pre_recv()
 ssize_t
 ACE::HTBP::Channel::recv (void *buf, size_t n, int flags, ACE_Time_Value const* timeout)
 {
-  ssize_t result = 0;
+  ssize_t result {};
   if (this->pre_recv() == -1 && this->leftovers_.length() == 0)
   {
     return -1;
@@ -388,7 +388,7 @@ ACE::HTBP::Channel::recv (void *buf, size_t n, int flags, ACE_Time_Value const* 
 ssize_t
 ACE::HTBP::Channel::recv (void *buf, size_t n, ACE_Time_Value const* timeout)
 {
-  ssize_t result = 0;
+  ssize_t result {};
   if (this->pre_recv() == -1)
   {
     return -1;
@@ -420,7 +420,7 @@ ACE::HTBP::Channel::recv (void *buf, size_t n, ACE_Time_Value const* timeout)
 ssize_t
 ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeout)
 {
-  ssize_t result = 0;
+  ssize_t result {};
   if (this->pre_recv() == -1)
   {
     return -1;
@@ -428,7 +428,7 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
 
   if (this->leftovers_.length())
     {
-      int ndx = 0;
+  int ndx {};
       std::unique_ptr<iovec[]> const iov2 = std::make_unique<iovec[]> (iovcnt);
       for (int i = 0; i < iovcnt; ++i)
         {
@@ -466,7 +466,7 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
 ssize_t
 ACE::HTBP::Channel::recvv (iovec *io_vec, ACE_Time_Value const* timeout)
 {
-  ssize_t result = 0;
+  ssize_t result {};
   if (this->pre_recv() == -1)
   {
     return -1;
@@ -504,7 +504,7 @@ ACE::HTBP::Channel::recvv (iovec *io_vec, ACE_Time_Value const* timeout)
 ssize_t
 ACE::HTBP::Channel::send (const void *buf, size_t n, int flags, ACE_Time_Value const* timeout)
 {
-  ssize_t result = 0;
+  ssize_t result {};
   if (this->filter_->send_data_header(n,this) == -1)
   {
     return -1;
@@ -555,8 +555,8 @@ ACE::HTBP::Channel::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* 
     this->session_->inbound();
   }
 
-  ssize_t result = 0;
-  size_t n = 0;
+  ssize_t result {};
+  size_t n {};
 
   for (int i = 0; i < iovcnt; n += iov[i++].iov_len)
     {
