@@ -508,7 +508,7 @@ Receiver::handle_input (ACE_HANDLE h)
                   ACE_Message_Block (BUFSIZ),
                   -1);
 
-  int err = 0;
+  int err {};
   ssize_t res = this->peer ().recv (mb->rd_ptr (), BUFSIZ-1);
 
   ++this->total_r_;
@@ -561,7 +561,7 @@ Receiver::handle_input (ACE_HANDLE h)
       return -1 ;
     }
 
-  int rc = 0;
+  int rc {};
 
   if (duplex == 0)      // half-duplex , stop read
     {
@@ -758,7 +758,7 @@ Connector::start (ACE_INET_Addr const & addr, int num)
          0);
     }
 
-  int const rc = 0;
+  int const rc {};
 
   for (int i = 0 ; i < num ; ++i)
     {
@@ -969,7 +969,7 @@ Sender::handle_input (ACE_HANDLE h)
                   ACE_Message_Block (BUFSIZ),
                   -1);
 
-  int     err = 0;
+  int     err {};
   ssize_t res = this->peer ().recv (mb->rd_ptr (),
                                     BUFSIZ-1);
   ++this->total_r_;
@@ -1013,7 +1013,7 @@ Sender::handle_input (ACE_HANDLE h)
     return -1;
   }
 
-  int rc = 0;
+  int rc {};
 
   if (duplex != 0)  // full duplex, continue read
     {
@@ -1089,7 +1089,7 @@ Sender::handle_output (ACE_HANDLE h)
     return -1;
   }
 
-  int rc = 0;
+  int rc {};
 
   if (qcount <= 0)  // no more message blocks in queue
     {
@@ -1276,7 +1276,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   if (task1.start (threads) == 0)
     {
-      int rc = 0;
+      int rc {};
 
       ACE_INET_Addr addr (port);
       if (both != 0 || host == nullptr) // Acceptor
