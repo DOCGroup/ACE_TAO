@@ -108,7 +108,7 @@ ACE_OS::argv_to_string (int argc,
     return 0;
   }
 
-  size_t buf_len = 0;
+  size_t buf_len {};
 
   // Determine the length of the buffer.
 
@@ -419,7 +419,7 @@ ACE_OS::num_processors ()
 #elif defined (_SC_NPROCESSORS_CONF)
   return ::sysconf (_SC_NPROCESSORS_CONF);
 #elif defined (ACE_HAS_SYSCTL)
-  int num_processors = 0;
+  int num_processors {};
   int mib[2] = { CTL_HW, HW_NCPU };
   size_t len = sizeof (num_processors);
   if (::sysctl (mib, 2, &num_processors, &len, 0, 0) != -1)
@@ -443,7 +443,7 @@ ACE_OS::num_processors_online ()
 #if defined (ACE_WIN32)
   SYSTEM_INFO sys_info;
   ::GetSystemInfo (&sys_info);
-  long active_processors = 0;
+  long active_processors {};
   DWORD_PTR mask = sys_info.dwActiveProcessorMask;
   while (mask != 0)
     {
@@ -455,7 +455,7 @@ ACE_OS::num_processors_online ()
     }
   return active_processors;
 #elif defined (ACE_HAS_VXCPULIB)
-  long num_cpu = 0;
+  long num_cpu {};
   cpuset_t cpuset;
   CPUSET_ZERO (cpuset);
   cpuset = vxCpuEnabledGet();

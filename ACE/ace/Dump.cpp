@@ -97,7 +97,7 @@ ACE_ODB::register_object (ACE_Dumpable const *dumper)
 {
   ACE_TRACE ("ACE_ODB::register_object");
   int i;
-  int slot = 0;
+  int slot {};
 
   for (i = 0; i < this->current_size_; ++i)
     {

@@ -341,7 +341,7 @@ ACE_Process_Manager::handle_signal (int, siginfo_t *si, ucontext_t *)
 {
 #if defined (ACE_WIN32)
   ACE_HANDLE proc = si->si_handle_;
-  ACE_exitcode status = 0;
+  ACE_exitcode status {};
   BOOL result = ::GetExitCodeProcess (proc, &status);
   if (result)
     {
@@ -818,7 +818,7 @@ ACE_Process_Manager::wait (pid_t pid,
 {
   ACE_TRACE ("ACE_Process_Manager::wait");
 
-  ACE_exitcode local_stat = 0;
+  ACE_exitcode local_stat {};
   if (status == nullptr)
   {
     status = &local_stat;
