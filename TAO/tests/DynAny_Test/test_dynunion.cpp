@@ -12,7 +12,7 @@
 #include "tao/DynamicAny/DynamicAny.h"
 #include "ace/OS_NS_string.h"
 
-Test_DynUnion::Test_DynUnion (CORBA::ORB_var orb, int debug)
+Test_DynUnion::Test_DynUnion (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
     test_name_ (CORBA::string_dup ("test_dynunion")),
     error_count_ (0),

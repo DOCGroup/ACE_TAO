@@ -250,7 +250,7 @@ cancellation_test<TIMER_QUEUE>::cancellation_test (char const *timer_queue_type)
 
   for (int i = 0;
        i < (int) (sizeof configs / (sizeof (int) * 5));
-       i++)
+       ++i)
     {
       TIMER_QUEUE timer_queue;
 

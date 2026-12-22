@@ -144,7 +144,7 @@ Test_Consumer::push (RtecEventComm::EventSet const& events)
 
       if (e.header.type == ACE_ES_EVENT_SHUTDOWN)
         {
-          this->shutdown_count_++;
+          ++this->shutdown_count_;
           if (this->shutdown_count_ >= this->n_suppliers_)
             {
               // We stop the timer as soon as we realize it is time to

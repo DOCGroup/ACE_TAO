@@ -116,7 +116,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_DEBUG ((LM_DEBUG, "setsockopt error: %m\n"));
       }
 
-      for (int j=0; j<3; j++)
+      for (int j=0; j<3; ++j)
         {
           ret2 = sock.send(buf, std::strlen(buf));
           if(ret2 == -1){

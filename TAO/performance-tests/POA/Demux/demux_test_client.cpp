@@ -124,7 +124,7 @@ Demux_Test_Client::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'f':
         this->ior_fp_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
@@ -315,7 +315,7 @@ Demux_Test_Client::run_linear_test ()
 
             end = ACE_OS::gethrtime ();
 
-            m++;
+            ++m;
             ACE_OS::fprintf (this->result_fp_, "%d %f\n", m,
                              1.0 * ACE_UINT64_DBLCAST_ADAPTER (end - start));
           }

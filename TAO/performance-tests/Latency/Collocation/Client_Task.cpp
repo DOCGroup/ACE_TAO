@@ -30,7 +30,7 @@ Client_Task::svc ()
       CORBA::Long const test_time = 1234L;
 
       // Warm up the system
-      for (int i=0; i < 1000; i++)
+      for (int i=0; i < 1000; ++i)
         this->remote_ref_->test_method (test_time);
 
       // Start for actual Measurements

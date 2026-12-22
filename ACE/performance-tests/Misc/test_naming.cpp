@@ -30,7 +30,7 @@ bind (ACE_Naming_Context *ns_context, int result)
 //FUZZ: enable check_for_lack_ACE_OS
 
   // do the binds
-  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
+  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
     {
       if (i % 50 == 0)
       {
@@ -54,7 +54,7 @@ void
 rebind (ACE_Naming_Context *ns_context, int result)
 {
   // do the rebinds
-  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
+  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
     {
       ACE_OS::sprintf (name, "%s%d", "name", i);
       ACE_NS_WString w_name (name);
@@ -71,7 +71,7 @@ void
 unbind (ACE_Naming_Context *ns_context, int result)
 {
   // do the unbinds
-  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
+  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
     {
       ACE_OS::sprintf (name, "%s%d", "name", i);
       ACE_NS_WString w_name (name);
@@ -88,7 +88,7 @@ find (ACE_Naming_Context *ns_context, int sign, int result)
   char temp_type[BUFSIZ];
 
   // do the finds
-  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; i++)
+  for (int i = 1; i <= ACE_NS_MAX_ENTRIES; ++i)
     {
       ACE_OS::sprintf (name, "%s%d", "name", i);
       ACE_NS_WString w_name (name);

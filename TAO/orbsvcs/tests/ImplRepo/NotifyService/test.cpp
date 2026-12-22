@@ -22,7 +22,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (int i = 0; !success && i < retries; i++)
+      for (int i = 0; !success && i < retries; ++i)
         {
           try
             {

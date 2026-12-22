@@ -25,7 +25,7 @@ int dummy {};
 void guard ()
 {
   ACE_GUARD (ACE_Thread_Mutex, _ace_mon, lock_);
-  dummy++;
+  ++dummy;
 }
 
 // FUZZ: disable check_for_ACE_Guard

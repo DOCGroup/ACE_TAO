@@ -533,7 +533,7 @@ int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
     // skip over the dot
     if (*string=='.')
     {
-        string++;
+        ++string;
     }
 
             // grab a digit token and convert it to a long int

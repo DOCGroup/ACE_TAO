@@ -20,7 +20,7 @@ Context_Test::svc ()
   while (!this->done ())
     {
       ACE_Thread::yield ();
-      performance_test_options.thr_work_count[ni]++;
+      ++performance_test_options.thr_work_count[ni];
     }
 
   /* NOTREACHED */
