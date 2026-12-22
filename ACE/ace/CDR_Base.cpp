@@ -537,7 +537,7 @@ ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
 size_t
 ACE_CDR::total_length (ACE_Message_Block const * begin, ACE_Message_Block const * end)
 {
-  size_t l = 0;
+  size_t l {};
   // Compute the total size.
   for (ACE_Message_Block const *i = begin;
        i != end;
@@ -1296,7 +1296,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator+= (Fixed const &rhs)
 
 int ACE_CDR::Fixed::lshift (int digits)
 {
-  int bytes = 0;
+  int bytes {};
   for (; bytes < digits / 2; ++bytes)
     {
       if (this->value_[bytes])
@@ -1305,7 +1305,7 @@ int ACE_CDR::Fixed::lshift (int digits)
         }
     }
 
-  int shifted = 0;
+  int shifted {};
   if ((digits % 2) && !(this->value_[bytes] & 0xf0))
     {
       for (int i = 0; i < 15 - bytes; ++i)
@@ -1418,7 +1418,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
   right.ltrim ();
 
   Octet temp[MAX_DIGITS * 2];
-  int carry = 0;
+  int carry {};
 
   for (int col = 0; col < result.digits_ + right.digits_; ++col)
     {
@@ -1447,7 +1447,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
   // Leading zeroes in the temporary do not need storage, but fractional
   // zeroes up to the scale do.
   result.digits_ = static_cast<Octet> ((std::max) (significant, int (result.scale_)));
-  int digit_offset = 0;
+  int digit_offset {};
 
   if (result.digits_ > MAX_DIGITS)
     {

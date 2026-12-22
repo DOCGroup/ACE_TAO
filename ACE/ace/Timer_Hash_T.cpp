@@ -588,7 +588,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long tim
   if (result == 1)
     {
       // Call the close hooks.
-      int cookie = 0;
+      int cookie {};
 
       // cancel_type() called once per <type>.
       this->upcall_functor ().cancel_type (*this,
@@ -635,7 +635,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
   size_t i; // loop variable.
 
   Hash_Token<TYPE> **raw_timer_ids {};
-  size_t pos = 0;
+  size_t pos {};
 
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
 
@@ -688,7 +688,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE con
   this->find_new_earliest ();
 
   // Call the close hooks.
-  int cookie = 0;
+  int cookie {};
 
   // cancel_type() called once per <type>.
   this->upcall_functor ().cancel_type (*this,
@@ -807,7 +807,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (ACE_Time
 {
   ACE_TRACE ("ACE_Timer_Hash_T::expire");
 
-  int number_of_timers_expired = 0;
+  int number_of_timers_expired {};
 
   ACE_Timer_Node_T<TYPE> *expired {};
 
