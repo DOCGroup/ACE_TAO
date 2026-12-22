@@ -219,18 +219,17 @@ int
 ST_AMH_Server::write_ior_to_file (CORBA::String_var ior)
 {
   // If the ior_output_file exists, output the ior to it
-  FILE *output_file = ACE_OS::fopen (this->options_.ior_output_file,
-                                     "w");
-  if (output_file == nullptr)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "Cannot open output file for writing IOR: %s",
-                  this->options_.ior_output_file));
-      return -1;
-    }
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (this->options_.ior_output_file, "w"), &ACE_OS::fclose);
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->options_.ior_output_file));
+        return -1;
+      }
 
-  ACE_OS::fprintf (output_file, "%s", ior.in ());
-  ACE_OS::fclose (output_file);
+    ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+  }
   return 0;
 }
 

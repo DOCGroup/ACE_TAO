@@ -56,7 +56,6 @@ namespace ACE
       static const char* default_name_;
 
 #if defined (ACE_LINUX)
-      FILE *file_ptr_;
       char buf_[1024];
       unsigned long nthreads_;
 #endif
