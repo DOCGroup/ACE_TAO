@@ -390,7 +390,7 @@ protected:
   /// Ensures once only call to inherit environment.
   bool environment_inherited_ {};
 
-  ACE_TEXT_STARTUPINFO startup_info_;
+  ACE_TEXT_STARTUPINFO startup_info_ {};
 
   /// Pointer to security_buf1_.
   LPSECURITY_ATTRIBUTES process_attributes_ {};
