@@ -1070,7 +1070,7 @@ void
 ACE_WFMO_Reactor_Handler_Repository::dump () const
 {
 #if defined (ACE_HAS_DUMP)
-  size_t i = 0;
+  size_t i {};
 
   ACE_TRACE ("ACE_WFMO_Reactor_Handler_Repository::dump");
 

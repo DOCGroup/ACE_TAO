@@ -859,7 +859,7 @@ namespace { // helpers for vsnprintf_emulation
         }
 
 #ifdef ACE_LACKS_LOCALECONV
-      static constexpr char thousands_sep = 0;
+      static constexpr char thousands_sep {};
       static char const grouping[] = "";
 #else
 # ifdef localeconv

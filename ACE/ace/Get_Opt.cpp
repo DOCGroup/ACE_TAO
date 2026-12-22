@@ -684,7 +684,7 @@ ACE_Get_Opt::permute_args ()
 
   u_long cyclelen, i, j, ncycle, nnonopts, nopts;
   u_long const opt_end = this->optind;
-  int cstart, pos = 0;
+  int cstart {}, pos {};
   ACE_TCHAR *swap {};
 
   nnonopts = this->nonopt_end_ - this->nonopt_start_;

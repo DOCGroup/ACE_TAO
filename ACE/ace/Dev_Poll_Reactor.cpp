@@ -1187,7 +1187,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
   const short out_event = POLLOUT;
   const short exc_event = POLLPRI;
   const short in_event  = POLLIN;
-  const short err_event = 0;              // No known bits for this
+  const short err_event {};                // No known bits for this
 #endif /* ACE_HAS_EVENT_POLL */
 
 #if defined (ACE_HAS_EVENT_POLL)
