@@ -1,4 +1,5 @@
 #include "ace/Sched_Params.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 
 #include "AMH_Servant.h"
@@ -192,18 +193,17 @@ int
 Base_Server::write_ior_to_file (char const *ior)
 {
   // If the ior_output_file exists, output the ior to it
-  FILE *output_file =
-    ACE_OS::fopen (this->ior_output_file_, "w");
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
 
-  if (output_file == 0)
-    {
-      ACE_ERROR ((LM_ERROR,
-                  "Cannot open output file for writing IOR: %s",
-                  this->ior_output_file_));
-      return -1;
-    }
+    if (!output_file)
+      {
+        ACE_ERROR ((LM_ERROR, "Cannot open output file for writing IOR: %s", this->ior_output_file_));
+        return -1;
+      }
 
-  ACE_OS::fprintf (output_file, "%s", ior);
-  ACE_OS::fclose (output_file);
+    ACE_OS::fprintf (output_file.get (), "%s", ior);
+  }
   return 0;
 }

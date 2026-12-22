@@ -1,4 +1,5 @@
 #include "ServerApp.h"
+#include <memory>
 #include "Foo_i.h"
 #include "OrbTask.h"
 #include "OrbShutdownTask.h"
@@ -108,18 +109,18 @@ ServerApp::run (int argc, ACE_TCHAR *argv[])
   CORBA::String_var const ior = orb->object_to_string (obj.in ());
 
   // Write the stringified object reference to the ior file.
-  FILE* ior_file = ACE_OS::fopen(this->ior_filename_.c_str(), "w");
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+      ACE_OS::fopen(this->ior_filename_.c_str(), "w"), &ACE_OS::fclose);
 
-  if (ior_file == 0)
-    {
-      ACE_ERROR ((LM_ERROR,
-                 "(%P|%t) Cannot open output file for writing IOR: %s",
-                 this->ior_filename_.c_str()));
-      throw TestException ();
-    }
+    if (!ior_file)
+      {
+        ACE_ERROR ((LM_ERROR, "(%P|%t) Cannot open output file for writing IOR: %s", this->ior_filename_.c_str()));
+        throw TestException ();
+      }
 
-  ACE_OS::fprintf(ior_file, "%s", ior.in ());
-  ACE_OS::fclose(ior_file);
+    ACE_OS::fprintf(ior_file.get (), "%s", ior.in ());
+  }
 
   // Activate the POA Manager
   poa_manager->activate ();

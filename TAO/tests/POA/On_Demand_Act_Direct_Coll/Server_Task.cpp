@@ -1,4 +1,5 @@
 #include "Server_Task.h"
+#include <memory>
 #include <cstring>
 #include "Servant_Activator.h"
 #include "ace/OS_NS_stdio.h"
@@ -9,15 +10,15 @@ static const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
 static int
 write_iors_to_file (char const *first_ior)
 {
-  FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
-  if (output_file == 0 )
-    ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %Cn",
-                       ior_output_file),
-                      -1);
+  int result {};
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+      ACE_OS::fopen (ior_output_file, "w"), &ACE_OS::fclose);
+    if (!output_file )
+      ACE_ERROR_RETURN ((LM_ERROR, "Cannot open output files for writing IORs: %Cn", ior_output_file), -1);
 
-  int const result = ACE_OS::fprintf (output_file, "%s", first_ior);
-
-  ACE_OS::fclose (output_file);
+    result = ACE_OS::fprintf (output_file.get (), "%s", first_ior);
+  }
 
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (first_ior))
