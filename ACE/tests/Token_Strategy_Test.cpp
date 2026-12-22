@@ -193,7 +193,7 @@ int
 run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Token_Strategy_Test"));
-  int retval = 0;
+  int retval {};
 
   if (argc > 3)
     {

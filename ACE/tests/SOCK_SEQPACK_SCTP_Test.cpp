@@ -356,7 +356,7 @@ int run_main (int, ACE_TCHAR *[])
   // If not, just pass because there is not a hope of testing
   // SOCK_SEQPACK.
   //
-  int const status = 0;
+  int const status {};
 
 #ifdef ACE_HAS_SCTP
   status = do_test();

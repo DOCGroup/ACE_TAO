@@ -194,7 +194,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  int status = 0;
+  int status {};
 
 #if defined (ACE_HAS_THREADS)
 

@@ -282,7 +282,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Recursive_Condition_Test"));
 
-  int status = 0;
+  int status {};
 #if defined (ACE_HAS_THREADS)
 
   /* Test 1 - Simple test */

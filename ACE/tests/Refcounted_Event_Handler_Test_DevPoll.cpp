@@ -255,7 +255,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Refcounted_Event_Handler_Test_DevPoll"));
-  int result = 0;
+  int result {};
 
   ACE_Dev_Poll_Reactor dev_poll_reactor_impl;
   ACE_Reactor dev_poll_reactor (std::addressof (dev_poll_reactor_impl));

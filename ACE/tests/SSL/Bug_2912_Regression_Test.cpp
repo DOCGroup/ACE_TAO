@@ -1146,7 +1146,7 @@ run_main (int, ACE_TCHAR *[])
   // Keep RT signals on POSIX from killing us.
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
 
-  int ret = 0;
+  int ret {};
   Client_Service_Handler client_handler;
   Server_Service_Handler server_handler;
   ACE_Time_Value wait_time (10, 0);

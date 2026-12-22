@@ -315,7 +315,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("SOCK_Connector_Test"));
 
-  int status = 0;
+  int status {};
 
   if (fail_no_listener_nonblocking () == -1)
   {

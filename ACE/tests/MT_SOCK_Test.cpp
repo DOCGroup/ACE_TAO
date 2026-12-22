@@ -178,7 +178,7 @@ server (void *arg)
   // Add a sleep() to allow the client threads to complete.
   ACE_OS::sleep(def_timeout);
 
-  int num_clients_connected = 0;
+  int num_clients_connected {};
 
   // Performs the iterative server activities.
   for (;;)
