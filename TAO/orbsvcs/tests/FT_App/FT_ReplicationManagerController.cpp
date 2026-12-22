@@ -53,7 +53,7 @@ TAO_FT_ReplicationManagerController::~TAO_FT_ReplicationManagerController () = d
 
 int TAO_FT_ReplicationManagerController::init (int &argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   try
   {
@@ -100,7 +100,7 @@ int TAO_FT_ReplicationManagerController::init (int &argc, ACE_TCHAR *argv[])
 
 int TAO_FT_ReplicationManagerController::parse_args (int &argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:x"));
   int c;
@@ -146,7 +146,7 @@ void TAO_FT_ReplicationManagerController::usage (FILE* out) const
 
 int TAO_FT_ReplicationManagerController::run ()
 {
-  int result = 0;
+  int result {};
 
   try
   {
@@ -169,7 +169,7 @@ int TAO_FT_ReplicationManagerController::run ()
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   TAO_FT_ReplicationManagerController rmctrl;
   result = rmctrl.init (argc, argv);
   if (result == 0)
