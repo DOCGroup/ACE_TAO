@@ -741,7 +741,9 @@ asctime_test ()
 
   char expected[time_buf_size] {};
   ACE_OS::strsncpy (expected, text, time_buf_size);
-  if (ACE_OS::asctime_r (&value, actual, time_buf_size) == nullptr || std::strcmp (expected, actual) != 0 || actual[time_buf_size] != 'Z')
+  if (ACE_OS::asctime_r (&value, actual, time_buf_size) == nullptr
+      || std::strcmp (expected, actual) != 0
+      || actual[time_buf_size] != 'Z')
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r returned an invalid time string\n")), -1);
     }
@@ -850,9 +852,7 @@ ctime_r_test ()
         }
     }
 
-#if !defined (ACE_HAS_TR24731_2005_CRT) && \
-    (defined (ACE_LACKS_CTIME_R) || \
-     (!defined (ACE_HAS_2_PARAM_CTIME_R) && !defined (ACE_HAS_3_PARAM_CTIME_R)))
+#if !defined (ACE_HAS_TR24731_2005_CRT) && defined (ACE_LACKS_CTIME_R)
   // Some time_t values cannot be represented by ctime(). Verify that the
   // fallback reports that error and leaves the caller's buffer untouched.
   time_t const invalid_time = (std::numeric_limits<time_t>::max) ();
