@@ -112,7 +112,7 @@ template<class T, class U>
 bool operator== (ACE_Intrusive_Auto_Ptr<T> const &a, U *b);
 
 template<class T, class U>
-bool operator!=(ACE_Intrusive_Auto_Ptr<T> & a, U * b);
+bool operator!= (ACE_Intrusive_Auto_Ptr<T> const &a, U *b);
 
 template<class T, class U>
 bool operator== (T *a, ACE_Intrusive_Auto_Ptr<U> const &b);

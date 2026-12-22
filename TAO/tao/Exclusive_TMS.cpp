@@ -62,7 +62,7 @@ TAO_Exclusive_TMS::bind_dispatcher (CORBA::ULong request_id,
 bool
 TAO_Exclusive_TMS::has_request ()
 {
-  return static_cast<bool> (this->rd_);
+  return this->rd_.get () != nullptr;
 }
 
 int

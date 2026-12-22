@@ -447,37 +447,37 @@ protected:
    */
   int parse_pubid_literal (ACEXML_Char*& str);
 
-  /// @return 1 if @a c is XML whitespace, otherwise 0.
+  /// @return true if @a c is XML whitespace, otherwise false.
   bool is_whitespace (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c is an XML character, otherwise 0.
+  /// @return true if @a c is an XML character, otherwise false.
   bool isChar (ACEXML_UCS4 c) const;
 
-  /// @return 1 if @a c is a hexadecimal letter (A-F or a-f), otherwise 0.
+  /// @return true if @a c is a hexadecimal letter (A-F or a-f), otherwise false.
   bool isCharRef (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML BaseChar production, otherwise 0.
+  /// @return true if @a c matches the XML BaseChar production, otherwise false.
   bool isBasechar (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML Ideographic production, otherwise 0.
+  /// @return true if @a c matches the XML Ideographic production, otherwise false.
   bool isIdeographic (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML CombiningChar production, otherwise 0.
+  /// @return true if @a c matches the XML CombiningChar production, otherwise false.
   bool isCombiningchar (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML Digit production, otherwise 0.
+  /// @return true if @a c matches the XML Digit production, otherwise false.
   bool isDigit (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML Extender production, otherwise 0.
+  /// @return true if @a c matches the XML Extender production, otherwise false.
   bool isExtender (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML Letter production, otherwise 0.
+  /// @return true if @a c matches the XML Letter production, otherwise false.
   bool isLetter (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML NameChar production, otherwise 0.
+  /// @return true if @a c matches the XML NameChar production, otherwise false.
   bool isNameChar (ACEXML_Char const c) const;
 
-  /// @return 1 if @a c matches the XML PubidChar production, otherwise 0.
+  /// @return true if @a c matches the XML PubidChar production, otherwise false.
   bool isPubidChar (ACEXML_Char const c) const;
 
   /// Get a character.
@@ -534,7 +534,7 @@ private:
    */
   int get_quoted_string (ACEXML_Char *&str);
 
-  /// @return 1 if @a c is an ASCII decimal digit, otherwise 0.
+  /// @return true if @a c is an ASCII decimal digit, otherwise false.
   bool isNormalDigit (ACEXML_Char const c) const;
 
   /**

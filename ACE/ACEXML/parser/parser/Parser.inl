@@ -81,7 +81,7 @@ ACEXML_Parser::isBasechar (ACEXML_Char const c) const
 #if defined (ACE_USES_WCHAR)
   return ACEXML_ParserInt::isBasechar_i (c);
 #else
-  return ACEXML_ParserInt::base_char_table_[(int) c];
+  return ACEXML_ParserInt::base_char_table_[static_cast<unsigned char> (c)];
 #endif /* ACE_USES_WCHAR */
 }
 
