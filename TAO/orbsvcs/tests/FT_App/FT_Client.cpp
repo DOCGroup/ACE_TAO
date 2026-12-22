@@ -163,7 +163,7 @@ FTClientMain::parse_args (int argc, ACE_TCHAR *argv[])
 {
   this->argc_ = argc;
   this->argv_ = argv;
-  int result = 0;
+  int result {};
 
   // note: dfnkx are simple_util options
   // include them here so we can detect bad args
@@ -220,12 +220,12 @@ int FTClientMain::pass (
   ACE_CString & command,
   int retry)
 {
-  int result = 0;
+  int result {};
 
   ::FT::State_var state;
-  unsigned long stateValue = 0;
+  unsigned long stateValue {};
   ::FT::State_var update;
-  unsigned long updateValue = 0;
+  unsigned long updateValue {};
 
   while(more && result == 0 &&  !feof (this->commandIn_))
   {
@@ -491,7 +491,7 @@ int FTClientMain::pass (
 
 int FTClientMain::next_replica ()
 {
-  int result = 0;
+  int result {};
   if (this->replica_pos_ < this->replica_iors_.size())
   {
     this->replica_name_ = this->replica_iors_[this->replica_pos_].c_str();
@@ -520,7 +520,7 @@ int FTClientMain::next_replica ()
 
 int FTClientMain::run ()
 {
-  int result = 0;
+  int result {};
 
   this->orb_ = CORBA::ORB_init(this->argc_, this->argv_);
 
@@ -529,7 +529,7 @@ int FTClientMain::run ()
   {
     // retry information
     ACE_CString command;
-    int retry = 0;
+    int retry {};
     long counter = this->replica_->get();
 
     if (this->verbose_ >= NORMAL)
@@ -554,7 +554,7 @@ int FTClientMain::run ()
         sysex._tao_print_exception ("FT Client");
 
         retry = 0;
-        int handled = 0;
+        int handled {};
 
         handled = next_replica();
         if (handled)

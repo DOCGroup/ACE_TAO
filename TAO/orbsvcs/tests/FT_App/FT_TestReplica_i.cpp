@@ -378,7 +378,7 @@ void FT_TestReplica_i::shutdown ()
 // FT_TestReplica_i public non-CORBA interface
 int FT_TestReplica_i::idle (int & result)
 {
-  int quit = 0;
+  int quit {};
   if (this->death_pending_ == FT_TEST::TestReplica::WHILE_IDLE)
   {
     ACE_ERROR ((LM_ERROR,
@@ -424,7 +424,7 @@ void FT_TestReplica_i::store(long counter)
 
 long FT_TestReplica_i::load ()
 {
-  long loaded_value = 0;
+  long loaded_value {};
   FILE *f = ACE_OS::fopen(this->name_persistent_storage, "r");
   if (f != nullptr)
   {
