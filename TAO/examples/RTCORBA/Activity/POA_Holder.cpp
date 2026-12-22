@@ -35,7 +35,7 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
           lanes_.length (lanecount);
           arg_shifter.consume_arg ();
 
-          int l_index = 0;
+          int l_index {};
           //parse lane values ...
           while (arg_shifter.is_anything_left ())
             {
@@ -76,7 +76,7 @@ POA_Holder::init (ACE_Arg_Shifter& arg_shifter)
           bands_.length (bandcount);
           arg_shifter.consume_arg ();
 
-          int b_index = 0;
+          int b_index {};
           //parse band values ...
           while (arg_shifter.is_anything_left ())
             {
@@ -142,10 +142,10 @@ POA_Holder::activate (RTCORBA::RTORB_ptr rt_orb, PortableServer::POA_ptr parent_
   if (lanes_.length () != 0)
     {
       // Create a thread-pool.
-      CORBA::ULong stacksize = 0;
+      CORBA::ULong stacksize {};
       CORBA::Boolean allow_request_buffering = false;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
       CORBA::Boolean allow_borrowing = false;
       // CORBA::ULong static_threads = 1;
       // CORBA::ULong dynamic_threads = 0;
