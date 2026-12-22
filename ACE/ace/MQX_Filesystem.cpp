@@ -559,7 +559,7 @@ MQX_Filesystem::fstat (int fd, ACE_stat *statbuf)
       return 0;
     }
 
-  int attributes = 0;
+  int attributes {};
   int mqx_error = _io_ioctl (file->mqx_file, IO_IOCTL_GET_FILE_ATTR, (uint32_t *) &attributes);
   if (mqx_error != MQX_OK)
     {
