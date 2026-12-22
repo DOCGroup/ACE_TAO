@@ -154,7 +154,9 @@ Thermometer_impl::_remove_ref ()
         }
     }
     if (del)
-    delete this;
+      {
+        delete this;
+      }
 }
 
 // IDL model attribute.
@@ -361,7 +363,9 @@ Controller_impl::create_thermometer (CCS::AssetType anum, char const *loc)
     ACE_GUARD (ACE_Mutex, ace_mon, m_assets_mutex);
 
     if (anum % 2 == 0)
+      {
         throw CORBA::BAD_PARAM ();   // Thermometers have odd numbers
+      }
     if (exists (anum))
         {
             throw CCS::Controller::DuplicateAsset ();
@@ -384,7 +388,9 @@ create_thermostat (CCS::AssetType      anum, char const *loc, CCS::TempType     
 
 
     if (anum % 2 != 0)
+      {
         throw CORBA::BAD_PARAM ();   // Thermostats have even numbers
+      }
     if (exists (anum))
         {
             throw CCS::Controller::DuplicateAsset ();
@@ -460,7 +466,9 @@ change (CCS::Controller::ThermostatSeq const& tlist, CORBA::Short delta)
     // it back again.
     for (CORBA::ULong i {}; i < tlist.length (); i++) {
         if (CORBA::is_nil (tlist[i]))
+          {
             continue;                       // Skip nil references
+          }
 
         // Read nominal temp and update it.
         CCS::TempType tnom = tlist[i]->get_nominal ();

@@ -105,7 +105,9 @@ ACEXML_Transcoder::ucs42utf16 (ACEXML_UCS4 src,
       }
 
       if (src >= 0xD800 && src < 0xE000)
-        return ACEXML_NON_UNICODE;     // Surrogates are not valid unicode value
+        {
+          return ACEXML_NON_UNICODE;     // Surrogates are not valid unicode value
+        }
 
       *dst = static_cast<ACEXML_UTF16> (src);
       return 1;

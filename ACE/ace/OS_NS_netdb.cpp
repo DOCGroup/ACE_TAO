@@ -439,7 +439,9 @@ ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
                                char *host, ACE_SOCKET_LEN host_len)
 {
   if (saddr_len != sizeof (sockaddr_in) || saddr->sa_family != AF_INET)
-    return EAI_FAMILY; // IPv6 support requries actual OS-provided getnameinfo
+    {
+      return EAI_FAMILY; // IPv6 support requries actual OS-provided getnameinfo
+    }
 
   void const *addr = &(reinterpret_cast<sockaddr_in const *> (saddr))->sin_addr;
   int h_error;

@@ -82,7 +82,10 @@ namespace ACE_TMCast
                               this,
                               THR_JOINABLE,
                               std::addressof (unused),
-                              std::addressof (thread_)) != 0) ACE_OS::abort ();
+                              std::addressof (thread_)) != 0)
+        {
+          ACE_OS::abort ();
+        }
     }
     virtual ~Scheduler ()
     {

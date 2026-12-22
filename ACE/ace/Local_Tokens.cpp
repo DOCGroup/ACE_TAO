@@ -934,7 +934,9 @@ ACE_RW_Token::renew (ACE_TPQ_Entry *caller,
       // If the caller got queued before any writers, the caller is
       // still the owner.
       if (this->is_owner (caller->client_id ()))
-        return 0; // success
+        {
+          return 0; // success
+        }
       // else fallthrough and return would block.
     }
   // Writers will always have to block since waiters_.size () == 1 or

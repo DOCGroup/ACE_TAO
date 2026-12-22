@@ -1231,8 +1231,10 @@ TAO_StreamCtrl::modify_QoS (AVStreams::streamQoS &new_qos,
                             AVStreams::flowSpec const &the_spec)
 {
   if (TAO_debug_level > 0)
-  ORBSVCS_DEBUG ((LM_DEBUG,
-              "TAO_StreamCtrl::modify_QoS\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_StreamCtrl::modify_QoS\n"));
+    }
 
 
   if (this->mcastconfigif_ != nullptr)
@@ -1973,7 +1975,10 @@ TAO_StreamEndPoint::destroy (AVStreams::flowSpec const &flow_spec)
 
   int result = TAO_AV_Core::deactivate_servant (this);
   if (result < 0)
-    if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::destroy failed\n"));
+    if (TAO_debug_level > 0)
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::destroy failed\n"));
+      }
 
   if (flow_spec.length () > 0)
     {
@@ -2206,8 +2211,10 @@ TAO_StreamEndPoint::modify_QoS (AVStreams::streamQoS &new_qos,
                                 AVStreams::flowSpec const &the_flows)
 {
   if (TAO_debug_level > 0)
-  ORBSVCS_DEBUG ((LM_DEBUG,
-              "TAO_StreamEndPoint::modify_QoS\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                  "TAO_StreamEndPoint::modify_QoS\n"));
+    }
 
   int result =  this->change_qos (new_qos, the_flows);
 
@@ -2703,8 +2710,11 @@ TAO_StreamEndPoint_A::~TAO_StreamEndPoint_A () = default;
 
 TAO_StreamEndPoint_B::TAO_StreamEndPoint_B ()
 {
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
-                                       "\n(%P|%t) TAO_StreamEndPoint_B::TAO_StreamEndPoint_B: created"));
+  if (TAO_debug_level > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                                         "\n(%P|%t) TAO_StreamEndPoint_B::TAO_StreamEndPoint_B: created"));
+    }
 }
 
 CORBA::Boolean
@@ -2840,8 +2850,11 @@ TAO_StreamEndPoint_B::~TAO_StreamEndPoint_B () = default;
 
 TAO_VDev::TAO_VDev ()
 {
-  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,
-              "(%P|%t) TAO_VDev::TAO_VDev: created\n"));
+  if (TAO_debug_level > 0)
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                "(%P|%t) TAO_VDev::TAO_VDev: created\n"));
+    }
 }
 
 // StreamCtrl will call this to give us a reference to itself, and to
@@ -2971,8 +2984,10 @@ TAO_VDev::modify_QoS (AVStreams::streamQoS &the_qos,
                       AVStreams::flowSpec const &flowspec)
 {
   if (TAO_debug_level > 0)
-  ORBSVCS_DEBUG ((LM_DEBUG,
-             "TAO_VDev::modify_QoS\n"));
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                 "TAO_VDev::modify_QoS\n"));
+    }
 
   if (flowspec.length () != 0)
     {
@@ -2991,8 +3006,11 @@ TAO_VDev::modify_QoS (AVStreams::streamQoS &the_qos,
             {
               sep_a->modify_QoS (the_qos, flowspec);
             }
-          else ORBSVCS_DEBUG ((LM_DEBUG,
-                           "Stream EndPoint Not Found\n"));
+          else
+            {
+              ORBSVCS_DEBUG ((LM_DEBUG,
+                             "Stream EndPoint Not Found\n"));
+            }
         }
       else
         {
@@ -3952,7 +3970,10 @@ TAO_FlowEndPoint::open (char const *flowname,
       this->protocol_addresses_ = protocols;
       AVStreams::protocolSpec protocol_spec (protocols.length ());
       protocol_spec.length (protocols.length ());
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
+        }
       for (u_int i {};i<protocols.length ();i++)
         {
           CORBA::String_var address = CORBA::string_dup (protocols [i]);
@@ -4009,7 +4030,10 @@ TAO_FlowEndPoint::destroy ()
 {
   int result = TAO_AV_Core::deactivate_servant (this);
   if (result < 0)
-    if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::destroy failed\n"));
+    if (TAO_debug_level > 0)
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG, "TAO_StreamEndPoint::destroy failed\n"));
+      }
   TAO_AV_FlowSpecSetItor end = this->flow_spec_set_.end ();
   for (TAO_AV_FlowSpecSetItor begin = this->flow_spec_set_.begin (); begin != end; ++begin)
   {
@@ -4112,7 +4136,10 @@ TAO_FlowEndPoint::set_protocol_restriction (AVStreams::protocolSpec const &proto
   try
     {
       u_int i = 0;
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
+        }
       for (i=0;i<protocols.length ();++i)
         {
           char const *protocol = (protocols)[i];
@@ -4125,7 +4152,10 @@ TAO_FlowEndPoint::set_protocol_restriction (AVStreams::protocolSpec const &proto
       AVStreams::protocolSpec const *temp_spec {};
       CORBA::Any_var temp_any = this->get_property_value ("AvailableProtocols");
       temp_any.in () >>= temp_spec;
-      if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
+      if (TAO_debug_level > 0)
+        {
+          ORBSVCS_DEBUG ((LM_DEBUG, "%N:%l\n"));
+        }
       for (i=0;i<temp_spec->length ();++i)
         {
           char const *protocol = (*temp_spec)[i];

@@ -30,7 +30,9 @@ ServerRequestInterceptor::receive_request_service_contexts (
   CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_me") != 0)
-    return; // Don't mess with PICurrent if not invoking test method.
+    {
+      return; // Don't mess with PICurrent if not invoking test method.
+    }
 
   try
     {
@@ -112,7 +114,9 @@ ServerRequestInterceptor::send_reply (
   CORBA::String_var const op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_me") != 0)
-    return; // Don't mess with PICurrent if not invoking test method.
+    {
+      return; // Don't mess with PICurrent if not invoking test method.
+    }
 
   try
     {
