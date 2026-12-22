@@ -2188,7 +2188,7 @@ ACE_Dev_Poll_Reactor::notify (ACE_Event_Handler *eh,
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::notify");
 
-  ssize_t n = 0;
+      ssize_t n {};
 
   // Pass over both the Event_Handler *and* the mask to allow the
   // caller to dictate which Event_Handler method the receiver
@@ -2595,7 +2595,7 @@ ACE_Dev_Poll_Reactor::reactor_mask_to_poll_event (ACE_Reactor_Mask mask)
 #endif /* ACE_HAS_EVENT_POLL */
     }
 
-  short events = 0;
+      short events {};
 
   // READ, ACCEPT, and CONNECT flag will place the handle in the
   // read set.

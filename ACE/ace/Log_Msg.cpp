@@ -703,7 +703,7 @@ ACE_Log_Msg::~ACE_Log_Msg ()
 {
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
 
-  int instance_count = 0;
+  int instance_count {};
 
   // Only hold the guard while updating the instance_count_.
   // If ACE_Log_Msg_Manager::close () is called, the lock will
@@ -1113,7 +1113,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
   bool const can_check = ACE_OS::snprintf (test, 1, ACE_TEXT ("x")) != -1;
 
   bool abort_prog = false;
-  int exit_value = 0;
+  int exit_value {};
 
   // Retrieve the flags in a local variable on the stack, it is
   // accessed by multiple threads and within this operation we
@@ -1197,11 +1197,11 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           size_t fspace = 128;
           ACE_TCHAR format[128] {}; // Converted format string
           ACE_TCHAR *fp {};         // Current format pointer
-          int       wp = 0;      // Width/precision extracted from args
+  int       wp {};       // Width/precision extracted from args
           bool      done = false;
           bool      skip_nul_locate = false;
-          unsigned int long_modifiers = 0;
-          int       this_len = 0;    // How many chars s[n]printf wrote
+  unsigned int long_modifiers {};
+  int       this_len {};     // How many chars s[n]printf wrote
 
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
           char strerror_buf[128] = "strerror_r failed"; // always narrow chars
@@ -1211,7 +1211,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
           *fp++ = *format_str++;   // Copy in the %
           --fspace;
 
-          int tmp_indent = 0;
+  int tmp_indent {};
           // Work through the format string to copy in the format
           // from the caller. While it's going across, extract ints
           // for '*' width/precision values from the argument list.
@@ -3219,7 +3219,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
       return 0;
     }
 
-  size_t text_sz = 0;
+  size_t text_sz {};
   if (text)
     {
       text_sz = ACE_OS::strlen (text);

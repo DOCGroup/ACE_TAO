@@ -244,7 +244,7 @@ ACE_Token::shared_acquire (void (*sleep_hook_func)(void *),
   // Execute appropriate <sleep_hook> callback.  (@@ should these
   // methods return a success/failure status, and if so, what should
   // we do with it?)
-  int ret = 0;
+  int ret {};
   if (sleep_hook_func)
     {
       (*sleep_hook_func) (arg);
