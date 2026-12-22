@@ -709,7 +709,7 @@ ACE_INLINE int
 ACE_WFMO_Reactor::suspend_handlers ()
 {
   bool error = false;
-  int result = 0;
+  int result {};
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   // First suspend all current handles
@@ -811,7 +811,7 @@ ACE_INLINE int
 ACE_WFMO_Reactor::resume_handlers ()
 {
   bool error = false;
-  int result = 0;
+  int result {};
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   bool changes_required = false;
@@ -1002,7 +1002,7 @@ ACE_WFMO_Reactor::register_handler (ACE_Sig_Set const &sigset,
                                     ACE_Event_Handler *new_sh,
                                     ACE_Sig_Action *new_disp)
 {
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
@@ -1035,7 +1035,7 @@ ACE_WFMO_Reactor::remove_handler (int signum,
 ACE_INLINE int
 ACE_WFMO_Reactor::remove_handler (ACE_Sig_Set const &sigset)
 {
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)

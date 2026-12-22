@@ -416,7 +416,7 @@ ACE_Shared_Memory_Pool::release (int destroy)
 {
   ACE_TRACE ("ACE_Shared_Memory_Pool::release");
 
-  int result = 0;
+  int result {};
 
   // At the moment we have attached any segments we have to release/destroy these
   if (this->shm_addr_table_[0])

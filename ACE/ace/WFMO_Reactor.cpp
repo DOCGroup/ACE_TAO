@@ -2599,7 +2599,7 @@ ACE_WFMO_Reactor_Notify::handle_signal (int signum, siginfo_t *siginfo, ucontext
                 event_handler->reference_counting_policy ().value () ==
                 ACE_Event_Handler::Reference_Counting_Policy::ENABLED;
 
-              int result = 0;
+              int result {};
 
               switch (buffer->mask_)
                 {

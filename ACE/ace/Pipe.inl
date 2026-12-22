@@ -176,7 +176,7 @@ ACE_Pipe::recv (void *buf, size_t n,
 ACE_INLINE int
 ACE_Pipe::close_handle (int which)
 {
-  int result = 0;
+  int result {};
 
   // Note that the following will work even if we aren't closing down
   // sockets because <ACE_OS::closesocket> will just call <::close> in
