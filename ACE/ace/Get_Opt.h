@@ -159,7 +159,7 @@ public:
    *                         Any leading ordering characters override both
    *                         the @a ordering argument and any effect of the
    *                         @c POSIXLY_CORRECT environment variable.
-   * @param long_only     Optional. If non-zero, then long options can be
+   * @param long_only     Optional. If true, then long options can be
    *                      specified using a single '-' on the command line.
    *                      If the token is not a long option, it is processed
    *                      as usual, that is, as a short option or set of
@@ -184,7 +184,7 @@ public:
                int skip_args = 1,
                int report_errors = 0,
                int ordering = PERMUTE_ARGS,
-               int long_only = 0);
+               bool long_only = false);
 
 #else
   ACE_Get_Opt (int argc,
@@ -193,14 +193,14 @@ public:
                int skip_args = 1,
                int report_errors = 0,
                int ordering = PERMUTE_ARGS,
-               int long_only = 0);
+               bool long_only = false);
   ACE_Get_Opt (int argc,
                ACE_TCHAR **argv,
                char const *optstring,
                int skip_args = 1,
                int report_errors = 0,
                int ordering = PERMUTE_ARGS,
-               int long_only = 0);
+               bool long_only = false);
 #endif
   ~ACE_Get_Opt ();
 

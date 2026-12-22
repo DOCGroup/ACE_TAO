@@ -131,7 +131,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if the stack is empty.
    */
@@ -260,7 +260,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to see if stack is empty.
    */
@@ -433,7 +433,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Constant time check to see if the stack is empty.
    */
@@ -1429,7 +1429,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if a set is empty.
    */
@@ -1633,7 +1633,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * A constant time check is performed to determine if the Bounded_Set is
    * empty.
@@ -1838,7 +1838,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Constant time check to determine if the set is empty.
    */

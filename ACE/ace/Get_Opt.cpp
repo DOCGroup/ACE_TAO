@@ -95,7 +95,7 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
                           int skip,
                           int report_errors,
                           int ordering,
-                          int long_only)
+                          bool long_only)
   : argc_ (argc),
     argv_ (argv),
     optind (skip),

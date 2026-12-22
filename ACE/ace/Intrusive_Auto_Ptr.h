@@ -38,7 +38,6 @@ template <class X> class ACE_Intrusive_Auto_Ptr;
 template <class X>
 class ACE_Intrusive_Auto_Ptr
 {
-protected:
 public:
   /// Enables contextual conversion to bool, such as in "if (sp) ...".
   explicit operator bool () const { return this->rep_ != nullptr; }
