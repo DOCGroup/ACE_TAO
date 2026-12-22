@@ -114,7 +114,8 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   //
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::receive_frame for frame %d\n",
-              ++this->frame_count_));
+              this->frame_count_));
+  ++this->frame_count_;
 
   while (frame != nullptr)
     {

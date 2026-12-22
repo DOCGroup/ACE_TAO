@@ -115,10 +115,10 @@ public:
   /// Get the current number of method objects in the queue.
   size_t method_count () const;
 
-  /// Returns 1 if the queue is empty, 0 otherwise.
+  /// Returns true if the queue is empty.
   bool is_empty () const;
 
-  /// Returns 1 if the queue is full, 0 otherwise.
+  /// Returns true if the queue is full.
   bool is_full () const;
 
   /// Dump the state of an request.

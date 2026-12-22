@@ -153,7 +153,8 @@ Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
   // the sender.
   ACE_DEBUG ((LM_DEBUG,
               "Distributer_Callback::receive_frame for frame %d\n",
-              ++this->frame_count_));
+              this->frame_count_));
+  ++this->frame_count_;
 
   Connection_Manager::Protocol_Objects &protocol_objects =
     DISTRIBUTER::instance ()->connection_manager ().protocol_objects ();
