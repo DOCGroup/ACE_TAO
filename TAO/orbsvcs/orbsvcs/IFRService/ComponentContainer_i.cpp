@@ -93,7 +93,7 @@ TAO_ComponentContainer_i::create_component_i (
     }
 
   CORBA::ULong count = supports_interfaces.length ();
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   if (count > 0)
     {
@@ -198,7 +198,7 @@ TAO_ComponentContainer_i::create_home_i (
     }
 
   CORBA::ULong length = supports_interfaces.length ();
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   if (length > 0)
     {
@@ -337,7 +337,7 @@ TAO_ComponentContainer_i::create_event_i (
     }
 
   CORBA::ULong length = abstract_base_values.length ();
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   if (length > 0)
     {
@@ -396,7 +396,7 @@ TAO_ComponentContainer_i::create_event_i (
                                             true,
                                             initializers_key);
 
-      CORBA::ULong count = 0;
+      CORBA::ULong count {};
       ACE_Configuration_Section_Key initializer_key;
       ACE_Configuration_Section_Key outer_key;
       ACE_Configuration_Section_Key inner_key;

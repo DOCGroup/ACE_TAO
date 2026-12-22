@@ -145,7 +145,7 @@ TAO_ValueDef_i::supported_interfaces_i ()
       return retval._retn ();
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (supported_key,
                                              ACE_TEXT ("count"),
                                              count);
@@ -196,7 +196,7 @@ TAO_ValueDef_i::supported_interfaces_i (CORBA::InterfaceDefSeq const &supported_
   this->repo_->config ()->set_integer_value (supported_key,
                                              ACE_TEXT ("count"),
                                              count);
-  CORBA::ULong kind = 0;
+  CORBA::ULong kind {};
   bool concrete_seen = false;
   CORBA::DefinitionKind def_kind;
 
@@ -290,7 +290,7 @@ TAO_ValueDef_i::initializers_i ()
   ACE_TCHAR *stringified {};
   ACE_Configuration_Section_Key initializer_key, params_key, arg_key;
   ACE_TString holder;
-  CORBA::ULong arg_count = 0;
+  CORBA::ULong arg_count {};
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
@@ -584,7 +584,7 @@ TAO_ValueDef_i::is_abstract ()
 CORBA::Boolean
 TAO_ValueDef_i::is_abstract_i ()
 {
-  CORBA::ULong is_it = 0;
+  CORBA::ULong is_it {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("is_abstract"),
                                              is_it);
@@ -815,7 +815,7 @@ TAO_ValueDef_i::describe_value_i ()
                                              holder);
   fv_desc->id = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
 
-  CORBA::ULong val = 0;
+  CORBA::ULong val {};
 
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("is_abstract"),
@@ -845,10 +845,10 @@ TAO_ValueDef_i::describe_value_i ()
                                           false,
                                           ops_key);
   CORBA::ULong count = 0;
-  CORBA::ULong param_count = 0;
+  CORBA::ULong param_count {};
   ACE_TCHAR *stringified {};
-  CORBA::ULong i = 0;
-  CORBA::ULong j = 0;
+  CORBA::ULong i {};
+  CORBA::ULong j {};
   TAO_IDLType_i *idl_type {};
   CORBA::Object_var obj;
 
@@ -1695,8 +1695,8 @@ TAO_ValueDef_i::value_contents (
                                             path);
 
   ACE_TString section_name;
-  int index = 0;
-  int status = 0;
+  int index {};
+  int status {};
 
   // Value Members
   if (limit_type == CORBA::dk_ValueMember

@@ -141,7 +141,7 @@ TAO_OperationDef_i::params ()
 CORBA::ParDescriptionSeq *
 TAO_OperationDef_i::params_i ()
 {
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
   ACE_Configuration_Section_Key params_key;
   int status =
     this->repo_->config ()->open_section (this->section_key_,
@@ -154,7 +154,7 @@ TAO_OperationDef_i::params_i ()
   // This section may not have been created.
   if (status == 0)
     {
-      u_int count = 0;
+      u_int count {};
       this->repo_->config ()->get_integer_value (params_key,
                                                  ACE_TEXT ("count"),
                                                  count);
@@ -205,7 +205,7 @@ TAO_OperationDef_i::params_i ()
 
       retval[i].name = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (name.c_str ()));
 
-      u_int mode = 0;
+      u_int mode {};
       this->repo_->config ()->get_integer_value (key,
                                                  ACE_TEXT ("mode"),
                                                  mode);
@@ -366,7 +366,7 @@ TAO_OperationDef_i::contexts_i ()
   // This section may not have been created.
   if (status == 0)
     {
-      int index = 0;
+      int index {};
       ACE_TString context;
 
       // Don't have to worry about gaps here - contexts are not
@@ -466,7 +466,7 @@ TAO_OperationDef_i::exceptions_i ( )
                                           false,
                                           excepts_key);
 
-  int index = 0;
+  int index {};
   std::deque<ACE_TString> path_queue;
 
   // This section may not have been created.
@@ -586,8 +586,8 @@ TAO_OperationDef_i::make_description (
   // This section may not have been created.
   if (status == 0)
     {
-      int index = 0;
-      int status = 0;
+      int index {};
+      int status {};
       ACE_TString field_name, type_path;
       ACE_Configuration::VALUETYPE type;
       std::deque<ACE_TString> path_queue;
