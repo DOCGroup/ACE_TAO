@@ -673,7 +673,9 @@ ACE_CDR::LongDouble&
 ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble const & rhs)
 {
   if (this != std::addressof (rhs))
-    *this = rhs;
+    {
+      *this = rhs;
+    }
   return *this;
 }
 
@@ -914,7 +916,9 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
     }
 
   if (frac_part >= 0.5)
-    ++f; // scale set after here so that ++ applies to the fractional part
+    {
+      ++f; // scale set after here so that ++ applies to the fractional part
+    }
 
   f.scale_ = static_cast<Octet> (MAX_DIGITS - digits_left);
   f.normalize ();
@@ -970,7 +974,9 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_string (char const *str)
         {
           f.scale_ = static_cast<Octet> (span - iter);
           if (--iter == 0)
-            break; // skip '.'
+            {
+              break; // skip '.'
+            }
         }
 
       unsigned int const digit = str[iter - 1] - '0';
@@ -1135,7 +1141,9 @@ bool ACE_CDR::Fixed::to_string (char *buffer, size_t buffer_size) const
 
   bool const negative = this->sign ();
   if (negative)
-    *buffer = '-';
+    {
+      *buffer = '-';
+    }
   BufferAppender ba (buffer + negative, buffer_size - negative);
 
   for (int i = 15 - this->digits_ / 2; i < 16; ++i)
@@ -1379,7 +1387,9 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (Fixed const &rhs)
         borrow = false;
       }
     else
-      *lhs_iter = 9;
+      {
+        *lhs_iter = 9;
+      }
 
   if (borrow)
     {
@@ -1854,22 +1864,30 @@ bool ACE_CDR::Fixed::equal (ACE_CDR::Fixed const &rhs) const
 
   for (ACE_CDR::Octet i = 0; i < scale_diff; ++i)
     if (more_iter == more_end || *more_iter++)
-      return false; // digits in more that are missing in fewer must be 0
+      {
+        return false; // digits in more that are missing in fewer must be 0
+      }
 
   ACE_CDR::Fixed::ConstIterator fewer_iter = fewer.begin (),
     fewer_end = fewer.end ();
 
   while (more_iter != more_end && fewer_iter != fewer_end)
     if (*more_iter++ != *fewer_iter++)
-      return false; // digits in common must match
+      {
+        return false; // digits in common must match
+      }
 
   while (more_iter != more_end)
     if (*more_iter++)
-      return false; // extra (more significant) digits in more must be 0
+      {
+        return false; // extra (more significant) digits in more must be 0
+      }
 
   while (fewer_iter != fewer_end)
     if (*fewer_iter++)
-      return false; // extra (more significant) digits in fewer must be 0
+      {
+        return false; // extra (more significant) digits in fewer must be 0
+      }
 
   return true;
 }

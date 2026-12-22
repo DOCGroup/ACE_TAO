@@ -344,7 +344,9 @@ ACE_Select_Reactor_Handler_Repository::unbind (
     {
 #if defined (ACE_SELECT_REACTOR_BASE_USES_HASH_MAP)
       if (event_handler != nullptr && this->event_handlers_.unbind (pos) == -1)
-        return -1;  // Should not happen!
+        {
+          return -1;  // Should not happen!
+        }
 #else
       this->event_handlers_[handle] = nullptr;
 

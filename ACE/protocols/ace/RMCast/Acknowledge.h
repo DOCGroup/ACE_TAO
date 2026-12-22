@@ -141,7 +141,10 @@ namespace ACE_RMCast
       {
         int r (Base::bind (sn, d));
 
-        if (r == 0 && sn > max_sn_) max_sn_ = sn;
+        if (r == 0 && sn > max_sn_)
+          {
+            max_sn_ = sn;
+          }
 
         return r;
       }
@@ -151,7 +154,10 @@ namespace ACE_RMCast
       {
         int r (Base::rebind (sn, d));
 
-        if (r == 0 && sn > max_sn_) max_sn_ = sn;
+        if (r == 0 && sn > max_sn_)
+          {
+            max_sn_ = sn;
+          }
 
         return r;
       }

@@ -118,7 +118,6 @@ private:
 
   /// Private to ensure dynamic allocation.
   ~Peer_Router_Context ();
-  // Private to ensure dynamic allocation.
 
   /// Friend used to avoid compiler warnings for the private destructor.
   friend class Friend_Of_Peer_Router_Context;

@@ -46,7 +46,9 @@ Consumer_Config_File_Parser::read_entry (Consumer_Config_Info &entry,
 
   while ((result = this->getint
           (entry.consumers_[entry.total_consumers_])) == FPRT::RT_SUCCESS)
-    ++entry.total_consumers_; // do nothing (should check against max...)
+    {
+      ++entry.total_consumers_; // do nothing (should check against max...)
+    }
 
   if (result == FPRT::RT_EOLINE || result == FPRT::RT_EOFILE)
     {
@@ -152,7 +154,9 @@ Connection_Config_File_Parser::read_entry (Connection_Config_Info &entry,
   // Get the local port number.
   result = this->getint (port);
   if (result == FPRT::RT_DEFAULT)
-    entry.local_port_ = 0; // @@ Should make this an option.
+    {
+      entry.local_port_ = 0; // @@ Should make this an option.
+    }
   else if (result != FPRT::RT_SUCCESS)
     {
       return result;
@@ -234,9 +238,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Read config file line at a time.
     while ((result = consumer_config_file.read_entry (entry, line_number)) != FPRT::RT_EOFILE)
       if (result == FPRT::RT_PARSE_ERROR)
-        ACE_DEBUG ((LM_DEBUG,
-                    "Error line %d.\n",
-                    line_number));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "Error line %d.\n",
+                      line_number));
+        }
       else
         {
           ACE_DEBUG ((LM_DEBUG,

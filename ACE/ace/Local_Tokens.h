@@ -480,10 +480,9 @@ public:
   explicit ACE_Mutex_Token (ACE_TCHAR const* name);
   virtual ~ACE_Mutex_Token ();
 
-  // = Synchronization operations.
-  // With acquire, renew, and release, the caller must be specified so
-  // that multiple proxies (e.g. ACE_Local_Mutex) can use the same
-  // token.
+  /// @name Synchronization operations
+  /// Callers must be specified so multiple proxies can share this token.
+  /// @{
 
   /**
    * Returns 0 on success, -1 on failure with @c ACE_Log_Msg::errnum as
@@ -528,6 +527,7 @@ public:
    * removed from the waiter list.
    */
   int release (ACE_TPQ_Entry *caller) override;
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;
@@ -572,10 +572,9 @@ public:
   explicit ACE_RW_Token (ACE_TCHAR const* name);
   virtual ~ACE_RW_Token ();
 
-  // = Synchronization operations.
-  // With acquire, renew, and release, the caller must be specified so
-  // that multiple proxies (e.g. ACE_Local_Mutex) can use the same
-  // token.
+  /// @name Synchronization operations
+  /// Callers must be specified so multiple proxies can share this token.
+  /// @{
 
   /**
    * Returns 0 on success, -1 on failure with @c ACE_Log_Msg::errnum as
@@ -620,6 +619,7 @@ public:
    * removed from the waiter list.
    */
   int release (ACE_TPQ_Entry *caller) override;
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;

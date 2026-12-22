@@ -303,10 +303,16 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
           cursor += written;
           space -= written;
 
-          if (space < 1) return; //no point in logging when we're out of buffer
+          if (space < 1)
+            {
+              return; //no point in logging when we're out of buffer
+            }
           for (int arg = 0; numArgs != -1 && pArgs && arg < numArgs; ++arg)
             {
-              if (arg == 0) *cursor++ = '(', --space;
+              if (arg == 0)
+                {
+                  *cursor++ = '(', --space;
+                }
               written = ACE_OS::snprintf (cursor, space,
                                           (arg < numArgs - 1) ?
                                           ACE_VX_ARG_FORMAT ", " :
@@ -314,9 +320,15 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                           pArgs[arg]);
               cursor += written;
               space -= written;
-              if (space && arg == numArgs - 1) *cursor++ = ')', --space;
+              if (space && arg == numArgs - 1)
+                {
+                  *cursor++ = ')', --space;
+                }
             }
-          if (space) *cursor++ = '\n', --space;
+          if (space)
+            {
+              *cursor++ = '\n', --space;
+            }
           *cursor++ = 0; //we saved space for the null terminator
         }
 

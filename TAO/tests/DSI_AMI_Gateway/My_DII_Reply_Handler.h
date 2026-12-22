@@ -7,9 +7,6 @@
 class My_DII_Reply_Handler : public virtual TAO_DII_Reply_Handler,
                              public virtual Messaging::ReplyHandler
 {
-  //    Used to handle replies from the server and to complete the
-  //    call back to the client.
-  //
 public:
   My_DII_Reply_Handler (TAO_AMH_DSI_Response_Handler_ptr rph,
                         CORBA::ORB_var orb);

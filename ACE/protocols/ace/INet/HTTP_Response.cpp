@@ -72,7 +72,9 @@ namespace ACE
         // get version
         ch = this->read_ws_field (str, version, MAX_VERSION_LENGTH);
         if (ch == eof_  || !ACE_OS::ace_isspace (ch))
-          return false; // invalid HTTP version string
+          {
+            return false; // invalid HTTP version string
+          }
         // skip whitespace
         while (ACE_OS::ace_isspace (str.peek ()))
           {
@@ -81,7 +83,9 @@ namespace ACE
         // get status
         ch = this->read_ws_field (str, status, MAX_STATUS_LENGTH);
         if (ch == eof_ || !ACE_OS::ace_isspace (ch))
-          return false; // invalid HTTP status code
+          {
+            return false; // invalid HTTP status code
+          }
         // skip whitespace
         while (ACE_OS::ace_isspace (str.peek ()))
           {
@@ -90,9 +94,13 @@ namespace ACE
         // get reason
         ch = this->read_field (str, reason, MAX_REASON_LENGTH, '\r');
         if (ch == '\r')
-          ch = str.get (); // get lf
+          {
+            ch = str.get (); // get lf
+          }
         if (ch != '\n')
-          return false; // HTTP reason string too long
+          {
+            return false; // HTTP reason string too long
+          }
 
         INET_DEBUG (6, (LM_DEBUG, DLINFO
                         ACE_TEXT ("ACE_INet_HTTP: <-- %C %C %C\n"),

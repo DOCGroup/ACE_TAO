@@ -489,7 +489,9 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
           ret_val = this->allowed_property_types_[ti]->equal (type);
 
           if (ret_val)
-            return true;
+            {
+              return true;
+            }
         }
       catch (CORBA::Exception const &ex)
         {

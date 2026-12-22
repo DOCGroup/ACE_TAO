@@ -806,7 +806,9 @@ Dispatch_Proxy_Iterator::advance ()
   int result = 1;
 
   if (iter_.done ())
-    result = 0; // cannot retreat if we're out of bounds
+    {
+      result = 0; // cannot retreat if we're out of bounds
+    }
   else if (current_call_ < number_of_calls_ - 1)
     // if we're still in the same set of calls, increment the call counter
     ++current_call_;
@@ -828,7 +830,9 @@ Dispatch_Proxy_Iterator::advance ()
               result = iter_.first ();
             }
           else
-            result = 0; // cannot advance if we're already at the end
+            {
+              result = 0; // cannot advance if we're already at the end
+            }
         }
     }
 
@@ -845,7 +849,9 @@ Dispatch_Proxy_Iterator::retreat ()
   int result = 1;
 
   if (iter_.done ())
-    result = 0; // cannot retreat if we're out of bounds
+    {
+      result = 0; // cannot retreat if we're out of bounds
+    }
   else if (current_call_ > 0)
     // if we're still in the same set of calls, decrement the call counter
     --current_call_;
@@ -867,7 +873,9 @@ Dispatch_Proxy_Iterator::retreat ()
               result = iter_.last ();
             }
           else
-            result = 0; // cannot retreat if we're already at the start
+            {
+              result = 0; // cannot retreat if we're already at the start
+            }
         }
     }
 

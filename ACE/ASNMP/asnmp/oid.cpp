@@ -451,7 +451,9 @@ char const * Oid::to_string()
 {
   unsigned long n;
   if (!valid())
-    return ""; // be consistent with other classes
+    {
+      return ""; // be consistent with other classes
+    }
 
   // the worst case char len of an oid can be..
   // oid.len*3 + dots in between if each oid is XXXX

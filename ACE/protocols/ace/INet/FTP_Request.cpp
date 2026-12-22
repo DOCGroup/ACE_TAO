@@ -112,7 +112,9 @@ namespace ACE
             ch = str.get ();
           }
         if (!ACE_OS::ace_isspace (ch))
-          return false; // invalid FTP command string
+          {
+            return false; // invalid FTP command string
+          }
         if (ch != '\r' && ch != '\n')
           {
             // skip whitespace
