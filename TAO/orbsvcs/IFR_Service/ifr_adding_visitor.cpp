@@ -94,11 +94,11 @@ read_hex_escape (std::string const &source,
                  size_t max_digits,
                  std::uint32_t &codepoint)
 {
-  size_t digits = 0;
+  size_t digits {};
   while (source_index < source.size () && digits < max_digits)
     {
       unsigned char const ch = static_cast<unsigned char> (source[source_index]);
-      std::uint32_t value = 0;
+      std::uint32_t value {};
       if (ch >= '0' && ch <= '9')
         {
           value = ch - '0';
@@ -133,7 +133,7 @@ decode_wide_literal (std::string const &source,
                      size_t target_size,
                      size_t &target_length)
 {
-  size_t source_index = 0;
+  size_t source_index {};
   target_length = 0;
 
   while (source_index < source.size ())
@@ -158,7 +158,7 @@ decode_wide_literal (std::string const &source,
           continue;
         }
 
-      std::uint32_t codepoint = 0;
+      std::uint32_t codepoint {};
       unsigned char const first = static_cast<unsigned char> (source[source_index++]);
 
       if (first == '\\' && source_index < source.size ())
@@ -199,7 +199,7 @@ decode_wide_literal (std::string const &source,
                       return false;
                     }
                   size_t next_index = source_index + 2;
-                  std::uint32_t low_surrogate = 0;
+                  std::uint32_t low_surrogate {};
                   if (read_hex_escape (source, next_index, 4, low_surrogate)
                       && low_surrogate >= 0xdc00 && low_surrogate <= 0xdfff)
                     {
@@ -242,7 +242,7 @@ decode_wide_literal (std::string const &source,
         }
       else
         {
-          unsigned int continuation_count = 0;
+          unsigned int continuation_count {};
           if (first >= 0xc2 && first <= 0xdf)
             {
               codepoint = first & 0x1f;
@@ -2905,7 +2905,7 @@ ifr_adding_visitor::load_any (AST_Expression::AST_ExprValue *ev,
         std::unique_ptr<CORBA::WChar[]> wstr =
           std::make_unique<CORBA::WChar[]> (len + 1);
 
-        size_t wstr_length = 0;
+        size_t wstr_length {};
         if (!decode_wide_literal (source, wstr.get (), len, wstr_length))
           {
             ORBSVCS_ERROR ((LM_ERROR,
@@ -4026,7 +4026,7 @@ ifr_adding_visitor::fill_initializers (CORBA::ExtInitializerSeq &result,
     }
 
   result.length (n_factories);
-  CORBA::ULong n_args = 0;
+  CORBA::ULong n_args {};
   AST_Argument *arg {};
   AST_Exception *excp {};
   CORBA::Contained_var holder;
@@ -4037,7 +4037,7 @@ ifr_adding_visitor::fill_initializers (CORBA::ExtInitializerSeq &result,
         CORBA::string_dup (factories[i]->local_name ()->get_string ().c_str ());
       n_args = static_cast<CORBA::ULong> (factories[i]->argument_count ());
       result[i].members.length (n_args);
-      CORBA::ULong member_index = 0;
+      CORBA::ULong member_index {};
 
       // The factory should have nothing in its scope but args.
       for (UTL_ScopeActiveIterator f_iter (factories[i],
@@ -4070,7 +4070,7 @@ ifr_adding_visitor::fill_initializers (CORBA::ExtInitializerSeq &result,
       CORBA::ULong n_exceptions =
         static_cast<CORBA::ULong> (factories[i]->n_exceptions ());
       result[i].exceptions.length (n_exceptions);
-      CORBA::ULong exception_index = 0;
+      CORBA::ULong exception_index {};
 
       for (UTL_ExceptlistActiveIterator ei (factories[i]->exceptions ());
            !ei.is_done ();
@@ -4146,7 +4146,7 @@ ifr_adding_visitor::fill_exceptions (CORBA::ExceptionDefSeq &result,
     }
 
   result.length (static_cast<CORBA::ULong> (list->length ()));
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
   AST_Decl *d {};
   CORBA::Contained_var holder;
 
@@ -4175,7 +4175,7 @@ ifr_adding_visitor::fill_params (CORBA::ParDescriptionSeq &result,
   AST_Argument *arg {};
   CORBA::ULong n_args = static_cast<CORBA::ULong> (node->nmembers ());
   result.length (n_args);
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
   CORBA::Contained_var holder;
 
   for (UTL_ScopeActiveIterator iter (node,
