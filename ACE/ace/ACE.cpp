@@ -44,14 +44,14 @@ namespace ACE
   //  Used internally so not exported.
 
   // Size of allocation granularity.
-  size_t allocation_granularity_ = 0;
+  size_t allocation_granularity_ {};
 
   // Size of a VM page.
-  size_t pagesize_ = 0;
+  size_t pagesize_ {};
 
   // Are we debugging ACE?
   // Keeps track of whether we're in some global debug mode.
-  bool debug_ = false;
+  bool debug_ {};
 }
 
 int
