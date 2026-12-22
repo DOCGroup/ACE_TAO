@@ -98,13 +98,13 @@ ACE_Pagefile_Memory_Pool::acquire (size_t nbytes,
       > this->local_cb_.sh_.mapped_size_
       || this->shared_cb_->sh_.free_size_ < rounded_bytes)
     {
-      size_t append = 0;
+      size_t append {};
       if (rounded_bytes > this->shared_cb_->sh_.free_size_)
         {
           append = rounded_bytes - this->shared_cb_->sh_.free_size_;
         }
 
-      int first_time = 0;
+      int first_time {};
       if (this->map (first_time, append) < 0)
         {
           return result;
@@ -188,7 +188,7 @@ ACE_Pagefile_Memory_Pool::remap (void *addr)
     }
 
   // We can solve the problem by committing additional chunks.
-  int first_time = 0;
+  int first_time {};
   return this->map (first_time);
 }
 

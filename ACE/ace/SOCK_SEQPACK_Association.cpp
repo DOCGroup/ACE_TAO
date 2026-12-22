@@ -88,8 +88,8 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
 
   sockaddr_in *si {};
   sockaddr *laddrs {};
-  int err = 0;
-  size_t len = 0;
+  int err {};
+  size_t len {};
 
   err = sctp_getladdrs(this->get_handle(), 0, &laddrs);
   if (err > 0)

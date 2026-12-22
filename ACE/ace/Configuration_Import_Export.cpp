@@ -38,7 +38,7 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
   }
 
   u_int buffer_size = 4096;
-  u_int read_pos = 0;
+  u_int read_pos {};
   ACE_TCHAR *buffer {};
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_ALLOCATOR_NORETURN (buffer, static_cast<ACE_TCHAR*> (ACE_Allocator::instance()->malloc(sizeof(ACE_TCHAR) * buffer_size)));
