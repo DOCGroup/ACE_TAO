@@ -1583,7 +1583,7 @@ ACE_POSIX_Asynch_Connect::cancel ()
   int rc = -1 ;  // ERRORS
 
   ACE_Handle_Set set;
-  int num_cancelled = 0;
+  int num_cancelled {};
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     num_cancelled = cancel_uncompleted (flg_open_, set);
@@ -1615,7 +1615,7 @@ ACE_POSIX_Asynch_Connect::close ()
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::close");
 
   ACE_Handle_Set set ;
-  int num_cancelled = 0;
+  int num_cancelled {};
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     num_cancelled = cancel_uncompleted (flg_open_, set);
