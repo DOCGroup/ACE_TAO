@@ -30,9 +30,9 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Type-safe, and unsigned.
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_MSECS = 1000U;
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_USECS = 1000000U;
-static constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_NSECS = 1000000000U;
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_MSECS = 1000U;
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_USECS = 1000000U;
+inline constexpr ACE_UINT32 ACE_U_ONE_SECOND_IN_NSECS = 1000000000U;
 
 /// Helper for the ACE_OS::timezone() function
 /**
@@ -75,7 +75,7 @@ inline long ace_timezone ()
  * be usable later as there is no way to save the macro definition
  * using the pre-processor.
  */
-#if !defined (ACE_LACKS_ASCTIME_R)
+#if defined (ACE_HAS_2_PARAM_ASCTIME_R)
 inline char *ace_asctime_r_helper (const struct tm *t, char *buf)
 {
 #  if defined (asctime_r)
@@ -85,7 +85,7 @@ inline char *ace_asctime_r_helper (const struct tm *t, char *buf)
   return ::asctime_r (t, buf);
 #  endif /* asctime_r */
 }
-#endif /* !ACE_LACKS_ASCTIME_R */
+#endif /* ACE_HAS_2_PARAM_ASCTIME_R */
 
 #if !defined (ACE_LACKS_GMTIME_R)
 inline struct tm *ace_gmtime_r_helper (const time_t *clock, struct tm *res)
@@ -162,9 +162,9 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   char *asctime (const struct tm *tm);
 
-  ACE_NAMESPACE_INLINE_FUNCTION
+  extern ACE_Export
   char *asctime_r (const struct tm *tm,
-                   char *buf, int buflen);
+                   char *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int clock_gettime (clockid_t,
@@ -177,8 +177,8 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   ACE_TCHAR *ctime (const time_t *t);
 
-  ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_TCHAR *ctime_r (const time_t *clock, ACE_TCHAR *buf, int buflen);
+  extern ACE_Export
+  ACE_TCHAR *ctime_r (const time_t *clock, ACE_TCHAR *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   double difftime (time_t t1,
@@ -206,7 +206,7 @@ namespace ACE_OS
   ACE_TCHAR *ctime (const unsigned long *t);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_TCHAR *ctime_r (const unsigned long *clock, ACE_TCHAR *buf, int buflen);
+  ACE_TCHAR *ctime_r (const unsigned long *clock, ACE_TCHAR *buf, size_t buflen);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   struct tm *gmtime (const unsigned long *clock);
