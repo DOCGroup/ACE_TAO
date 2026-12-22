@@ -561,7 +561,7 @@ Key_List::merge_sort (List_Node *a_head)
 inline int
 Key_List::occurrence (List_Node *ptr)
 {
-  int value = 0;
+  int value {};
 
   for (char const temp : ptr->keysig)
     value += Vectors::occurrences[Vectors::character_index (temp)];

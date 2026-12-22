@@ -135,12 +135,12 @@ Options::print_options ()
 int
 Options::key_sort (char *base, int len)
 {
-  int j = 0;
-  int i = 0;
+  int j {};
+  int i {};
   for (i = 0, j = len - 1; i < j; ++i)
     {
-      int curr = 0;
-      int tmp = 0;
+      int curr {};
+      int tmp {};
 
       for (curr = i + 1, tmp = base[curr];
            curr > 0 && tmp >= base[curr - 1];
