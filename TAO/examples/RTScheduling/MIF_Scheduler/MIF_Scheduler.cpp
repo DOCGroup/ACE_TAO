@@ -390,7 +390,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
                   "MIF_Scheduler::receive_request %B\n",
                   gu_id));
 
-      int importance = 0;
+      int importance {};
       std::memcpy (&importance,
                    serv_cxt->context_data.get_buffer () + sizeof (size_t),
                    sizeof (importance));

@@ -386,7 +386,7 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
 void
 MIF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  CORBA::Short importance = 0;
+  CORBA::Short importance {};
   Kokyu::Svc_Ctxt_DSRT_QoS sc_qos;
 
   CORBA::String_var operation = ri->operation ();
@@ -476,7 +476,7 @@ void
 MIF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   RTScheduling::Current::IdType guid;
-  CORBA::Short importance=0;
+  CORBA::Short importance {};
 
   CORBA::String_var operation = ri->operation ();
 

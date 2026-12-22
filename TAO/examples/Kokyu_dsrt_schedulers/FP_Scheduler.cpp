@@ -395,7 +395,7 @@ Fixed_Priority_Scheduler::send_poll (PortableInterceptor::ClientRequestInfo_ptr)
 void
 Fixed_Priority_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  RTCORBA::Priority desired_priority = 0;
+  RTCORBA::Priority desired_priority {};
   Kokyu::Svc_Ctxt_DSRT_QoS sc_qos;
 
   CORBA::String_var operation = ri->operation ();
@@ -475,7 +475,7 @@ void
 Fixed_Priority_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
 {
   RTScheduling::Current::IdType guid;
-  RTCORBA::Priority desired_priority=0;
+  RTCORBA::Priority desired_priority {};
 
   CORBA::String_var operation = ri->operation ();
 
