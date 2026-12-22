@@ -26,7 +26,7 @@ load_config ()
                         1);
     }
 
-  int b = 0;
+  int b {};
   if (caps.getval (ACE_TEXT ("bool"), b) != 0 || b != 1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect boolean capability\n")), 1);
@@ -35,7 +35,7 @@ load_config ()
               ACE_TEXT ("bool = %d\n"),
               b));
 
-  int n = 0;
+  int n {};
   if (caps.getval (ACE_TEXT ("integer"), n) != 0 || n != 2)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Incorrect integer capability\n")), 1);

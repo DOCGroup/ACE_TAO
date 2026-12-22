@@ -340,7 +340,7 @@ server (void *arg)
   // Keep reading until the peer closes.
   sock_str.disable (ACE_NONBLOCK);
   ssize_t got = 1;
-  size_t total_recv = 0;
+  size_t total_recv {};
   while (got != 0)
     {
       errno = 0;

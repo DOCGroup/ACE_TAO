@@ -106,7 +106,7 @@ run_main (int argc, ACE_TCHAR *argv[])
               static_cast<ACE_UINT64> (
                 ACE_High_Res_Timer::global_scale_factor ())));
 
-  u_int errors = 0;
+  u_int errors {};
 
   u_int iterations = 1;
 
