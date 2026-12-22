@@ -62,7 +62,7 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT ("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
+  for (int i = sigmin; i <= sigmax; ++i)
     ACE_OS::sigaddset (&signal_set, i);
 
   // Put the <signal_set>.
@@ -500,7 +500,7 @@ Server_Service_Handler::read (ACE_Message_Block &mb, size_t bytes_to_read)
   }
   else
   {
-    this->pending_reads_++;
+    ++this->pending_reads_;
   }
   return ret;
 }
@@ -518,7 +518,7 @@ Server_Service_Handler::write (ACE_Message_Block &mb, size_t bytes_to_write)
   }
   else
   {
-    this->pending_writes_++;
+    ++this->pending_writes_;
   }
   return ret;
 }
@@ -649,7 +649,7 @@ Acceptor::accept (size_t bytes_to_read, const void *act)
       return -1;
     }
 
-  this->accept_cnt_++;
+  ++this->accept_cnt_;
   int rc = this->ACE_Asynch_Acceptor<Server_Service_Handler>::accept (
     bytes_to_read, act);
   if (rc != 0)
@@ -820,7 +820,7 @@ Client_Service_Handler::handle_read_stream (
   {
     // Read it all
 
-    this->completed_reads_++;
+    ++this->completed_reads_;
 
     result.message_block ().release ();
 
@@ -960,7 +960,7 @@ Client_Service_Handler::read (ACE_Message_Block &mb, size_t bytes_to_read)
   }
   else
   {
-    this->pending_reads_++;
+    ++this->pending_reads_;
   }
   return ret;
 }
@@ -978,7 +978,7 @@ Client_Service_Handler::write (ACE_Message_Block &mb, size_t bytes_to_write)
   }
   else
   {
-    this->pending_writes_++;
+    ++this->pending_writes_;
   }
   return ret;
 }

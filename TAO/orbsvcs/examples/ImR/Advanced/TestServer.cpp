@@ -51,14 +51,14 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   string::size_type i {};
 
-  for (; i < dir.size () && ACE_OS::ace_isspace (dir[i]); i++)
+  for (; i < dir.size () && ACE_OS::ace_isspace (dir[i]); ++i)
     {
       // No action.
     }
 
   string::size_type const begin = i;
 
-  for (; i < dir.size (); i++)
+  for (; i < dir.size (); ++i)
     {
       if (dir[i] == '\\' || dir[i] == '/')
         {

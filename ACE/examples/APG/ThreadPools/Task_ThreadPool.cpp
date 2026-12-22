@@ -125,7 +125,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   tv.msec (100);
 
   ACE_Message_Block *mb = nullptr;
-  for (int i = 0; i < 30; i++)
+  for (int i = 0; i < 30; ++i)
     {
       ACE_NEW_RETURN
         (mb, ACE_Message_Block(sizeof(int)), -1);

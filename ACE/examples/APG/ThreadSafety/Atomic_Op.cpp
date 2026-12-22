@@ -42,7 +42,7 @@ public:
 
         itemNo++;
         buf_[in_.value () % Q_SIZE] = itemNo.value ();
-        in_++;
+        ++in_;
 
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Produced %d\n"),
                     itemNo.value ()));
@@ -90,7 +90,7 @@ public:
         while (in_.value () - out_.value () == 0);
 
         item = buf_[out_.value () % Q_SIZE];
-        out_++;
+        ++out_;
 
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Consumed %d\n"),
                     item));

@@ -102,7 +102,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   for (i = 0; i != iterations; ++i)
     {
       push_back_message (head, tail);
-      add_count++;
+      ++add_count;
 
       if (ACE_OS::rand () % 100 > 90)
         {
@@ -110,7 +110,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
           if (head != nullptr)
             {
               del_message (head, tail);
-              del_count++;
+              ++del_count;
             }
         }
     }
@@ -129,7 +129,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
       if (head != nullptr)
         {
           del_message (head, tail);
-          del_count++;
+          ++del_count;
         }
     }
 
@@ -137,7 +137,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   while (head != nullptr)
     {
       del_message (head, tail);
-      del_count++;
+      ++del_count;
     }
 
   if (tail != nullptr)

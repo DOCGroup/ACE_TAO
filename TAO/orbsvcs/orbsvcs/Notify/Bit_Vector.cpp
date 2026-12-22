@@ -89,7 +89,7 @@ Bit_Vector::find_first_bit_of(size_t const location, bool set)
 {
   size_t newloc {};
   size_t idx {};
-  for (idx = location; (newloc == 0) && (idx < this->size_ + 1); idx++)
+  for (idx = location; (newloc == 0) && (idx < this->size_ + 1); ++idx)
   {
     if (is_set(idx) == set)
     {

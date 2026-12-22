@@ -490,7 +490,7 @@ ACE_URL_Locator_Reply::dump () const
 
   ACE_DEBUG ((LM_DEBUG, "Offer sequence: %x\n", this->offers_));
   if (this->offers_ != nullptr)
-    for (size_t i = 0; i < this->offers_->size (); i++)
+    for (size_t i = 0; i < this->offers_->size (); ++i)
       {
         (*this->offers_)[i].dump ();
       }

@@ -81,7 +81,7 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
     if (sleep_time < delta)
       {
         // cerr << "Requested rate is too high, sleep_time == " << sleep_time << ", and delta = " << delta << ", after " << i  << " iterations! " << endl;
-        missed_deadlines++;
+        ++missed_deadlines;
       }
     else
       {

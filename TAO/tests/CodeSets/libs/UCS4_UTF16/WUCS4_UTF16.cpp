@@ -382,7 +382,7 @@ WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
     {
-      for (size_t i = 0; i < length; i++)
+      for (size_t i = 0; i < length; ++i)
         if (!this->read_wchar (cdr, x[i]))
         {
           return false;
@@ -537,7 +537,7 @@ WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, AC
       encode_len = false;
     }
 
-  for (size_t i = 0; i < length; i++)
+  for (size_t i = 0; i < length; ++i)
     if (this->write_wchar_i (cdr,x[i],0,encode_len) == 0)
       return 0;
   return 1;
@@ -564,7 +564,7 @@ WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
   ACE_UTF16_T *sb = reinterpret_cast<ACE_UTF16_T *> (buf);
   size_t sbpos {};
 
-  for (size_t i = 0; i < length; i++)
+  for (size_t i = 0; i < length; ++i)
     {
       sbpos += encode_utf16 (& sb[sbpos], x[i]);
     }
@@ -574,7 +574,7 @@ WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
     {
       // note can't use swap_2_array because in-place swaps are not safe :-<
       // and we don't want to allocate a new array
-      for (size_t i = 0; i < sbpos; i++)
+      for (size_t i = 0; i < sbpos; ++i)
         {
           char * const pchar = reinterpret_cast<char *> (&sb[i]);
           // ACE_CDR::swap_2 (pchar, pchar);

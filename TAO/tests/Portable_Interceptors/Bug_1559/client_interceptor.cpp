@@ -62,7 +62,7 @@ Echo_Client_Request_Interceptor::send_request (
               operation.in (),
               ior.in ()));
 
-  send_request_count++;
+  ++send_request_count;
 
   try
     {
@@ -71,7 +71,7 @@ Echo_Client_Request_Interceptor::send_request (
   catch (CORBA::BAD_PARAM const &)
     {
       // This is supposed to happen
-      exception_count++;
+      ++exception_count;
     }
 
   if (send_request_count == 1)

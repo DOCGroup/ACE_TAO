@@ -29,7 +29,7 @@ Pipe_Thr_Test::reader (Pipe_Thr_Test *t)
   ACE_NEW_RETURN (to, char[length], 0);
 
   while (ACE_OS::read (handle, to, length) > 0)
-    performance_test_options.thr_work_count[ni]++;
+    ++performance_test_options.thr_work_count[ni];
 
   return nullptr;
 }
