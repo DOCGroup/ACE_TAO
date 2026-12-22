@@ -844,7 +844,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
         this->remove (static_cast<size_t> (timer_node_slot));
 
       // Call the close hooks.
-      int cookie = 0;
+      int cookie {};
 
       // cancel_type() called once per <type>.
       this->upcall_functor ().cancel_type (*this,
@@ -919,7 +919,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &type
 
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
 
-  int number_of_cancellations = 0;
+  int number_of_cancellations {};
 
   // Try to locate the ACE_Timer_Node that matches the timer_id.
 
@@ -945,7 +945,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &type
     }
 
   // Call the close hooks.
-  int cookie = 0;
+  int cookie {};
 
   // cancel_type() called once per <type>.
   this->upcall_functor ().cancel_type (*this,

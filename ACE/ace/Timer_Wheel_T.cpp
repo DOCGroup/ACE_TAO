@@ -89,7 +89,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::power2bits (int n,
     }
 
   // count the bits in n.
-  int i = 0;
+  int i {};
   int tmp = n;
   do
     {
@@ -503,8 +503,8 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::cancel");
 
-  int num_canceled = 0; // Note : Technically this can overflow.
-  int cookie = 0;
+  int num_canceled {}; // Note : Technically this can overflow.
+  int cookie {};
 
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
 
@@ -512,7 +512,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
     {
       ACE_Timer_Node_T<TYPE>* first = this->get_first ();
       ACE_Time_Value const last = first->get_timer_value ();
-      int recalc = 0;
+      int recalc {};
 
       for (u_int i = 0; i < this->spoke_count_; ++i)
         {
@@ -599,7 +599,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
       int const recalc = (this->get_first_i () == n);
 
       // Call the close hooks.
-      int cookie = 0;
+      int cookie {};
 
       // cancel_type() called once per <type>.
       this->upcall_functor ().cancel_type (*this,
@@ -812,7 +812,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::expire (ACE_Time_Value 
 {
   ACE_TRACE ("ACE_Timer_Wheel_T::expire");
 
-  int expcount = 0;
+  int expcount {};
 
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
 

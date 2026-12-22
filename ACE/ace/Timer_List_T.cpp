@@ -168,7 +168,7 @@ ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
   ACE_TRACE ("ACE_Timer_List_T::dump");
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
-  int count = 0;
+  int count {};
 
   ACE_Timer_Node_T<TYPE>* n = this->get_first_i();
   if (n != nullptr) {
@@ -302,7 +302,7 @@ ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
         }
 
       // Call the close hooks.
-      int cookie = 0;
+      int cookie {};
 
       // cancel_type() called once per <type>.
       this->upcall_functor ().cancel_type (*this,
@@ -330,9 +330,9 @@ ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &type
 {
   ACE_TRACE ("ACE_Timer_List_T::cancel");
 
-  int num_canceled = 0; // Note : Technically this can overflow.
+  int num_canceled {}; // Note : Technically this can overflow.
 
-  int cookie = 0;
+  int cookie {};
 
   ACE_MT (ACE_GUARD_RETURN (ACE_LOCK, ace_mon, this->mutex_, -1));
 
