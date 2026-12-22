@@ -328,7 +328,7 @@ ACE::execname (ACE_TCHAR const *old_name)
 u_long
 ACE::hash_pjw (char const *str, size_t len)
 {
-  u_long hash = 0;
+  u_long hash {};
 
   for (size_t i = 0; i < len; ++i)
     {
@@ -357,7 +357,7 @@ ACE::hash_pjw (char const *str)
 u_long
 ACE::hash_pjw (const wchar_t *str, size_t len)
 {
-  u_long hash = 0;
+  u_long hash {};
 
   for (size_t i = 0; i < len; ++i)
     {
@@ -472,7 +472,7 @@ ACE::recv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) ==-1)
         {
           return -1;
@@ -501,7 +501,7 @@ ACE::t_rcv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) ==-1)
         {
           return -1;
@@ -530,7 +530,7 @@ ACE::recv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -556,7 +556,7 @@ ACE::recvmsg (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -585,7 +585,7 @@ ACE::recvfrom (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_recv_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -662,10 +662,10 @@ ACE::recv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -786,10 +786,10 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -906,10 +906,10 @@ ACE::recv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -1108,10 +1108,10 @@ ACE::recvv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   bytes_transferred = 0;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (int s = 0; s < iovcnt; )
@@ -1186,7 +1186,7 @@ ACE::recv_n (ACE_HANDLE handle,
   bytes_transferred = 0;
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
+  int iovcnt {};
 
   while (message_block != nullptr)
     {
@@ -1221,7 +1221,7 @@ ACE::recv_n (ACE_HANDLE handle,
               // as 16.
               if (iovcnt == ACE_IOV_MAX)
                 {
-                  size_t current_transfer = 0;
+                  size_t current_transfer {};
 
                   ssize_t const result = ACE::recvv_n (handle,
                                                        iov,
@@ -1255,7 +1255,7 @@ ACE::recv_n (ACE_HANDLE handle,
   // ACE_IOV_MAX is not a multiple of the number of message blocks.
   if (iovcnt != 0)
     {
-      size_t current_transfer = 0;
+      size_t current_transfer {};
 
       ssize_t const result = ACE::recvv_n (handle,
                                            iov,
@@ -1290,7 +1290,7 @@ ACE::send (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1320,7 +1320,7 @@ ACE::t_snd (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1349,7 +1349,7 @@ ACE::send (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1375,7 +1375,7 @@ ACE::sendmsg (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1405,7 +1405,7 @@ ACE::sendto (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1487,10 +1487,10 @@ ACE::send_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -1610,10 +1610,10 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -1731,10 +1731,10 @@ ACE::send_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   ssize_t n;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   for (bytes_transferred = 0;
@@ -1847,7 +1847,7 @@ ACE::sendv (ACE_HANDLE handle,
     }
   else
     {
-      int val = 0;
+      int val {};
       if (ACE::enter_send_timedwait (handle, timeout, val) == -1)
         {
           return -1;
@@ -1937,10 +1937,10 @@ ACE::sendv_n_i (ACE_HANDLE handle,
   size_t temp;
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   bytes_transferred = 0;
-  ssize_t result = 0;
+  ssize_t result {};
   bool error = false;
 
-  int val = 0;
+  int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
   iovec *iov = const_cast<iovec *> (i);
@@ -2020,7 +2020,7 @@ ACE::write_n (ACE_HANDLE handle,
   bytes_transferred = 0;
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
+  int iovcnt {};
 
   while (message_block != nullptr)
     {
@@ -2055,7 +2055,7 @@ ACE::write_n (ACE_HANDLE handle,
               // as 16.
               if (iovcnt == ACE_IOV_MAX)
                 {
-                  size_t current_transfer = 0;
+                  size_t current_transfer {};
 
                   ssize_t const result = ACE::writev_n (handle,
                                                         iov,
@@ -2088,7 +2088,7 @@ ACE::write_n (ACE_HANDLE handle,
   // ACE_IOV_MAX is not a multiple of the number of message blocks.
   if (iovcnt != 0)
     {
-      size_t current_transfer = 0;
+      size_t current_transfer {};
 
       ssize_t const result = ACE::writev_n (handle,
                                             iov,
@@ -2120,7 +2120,7 @@ ACE::send_n (ACE_HANDLE handle,
   bytes_transferred = 0;
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
+  int iovcnt {};
 
   while (message_block != nullptr)
     {
@@ -2155,7 +2155,7 @@ ACE::send_n (ACE_HANDLE handle,
               // as 16.
               if (iovcnt == ACE_IOV_MAX)
                 {
-                  size_t current_transfer = 0;
+                  size_t current_transfer {};
 
                   ssize_t const result = ACE::sendv_n (handle,
                                                        iov,
@@ -2189,7 +2189,7 @@ ACE::send_n (ACE_HANDLE handle,
   // ACE_IOV_MAX is not a multiple of the number of message blocks.
   if (iovcnt != 0)
     {
-      size_t current_transfer = 0;
+      size_t current_transfer {};
 
       ssize_t const result = ACE::sendv_n (handle,
                                            iov,
@@ -2662,7 +2662,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   int const n = ACE_OS::poll (&fds, 1, timeout);
 
 # else
-  int n = 0;
+  int n {};
   if (is_tli)
     {
       n = ACE_OS::select (wr_handles.select_width (), rd_handles, wr_handles, 0, timeout);
@@ -2734,7 +2734,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   if (need_to_check)
     {
 #if defined (SOL_SOCKET) && defined (SO_ERROR)
-      int sock_err = 0;
+      int sock_err {};
       int sock_err_len = sizeof (sock_err);
       int const sockopt_ret = ACE_OS::getsockopt (h, SOL_SOCKET, SO_ERROR,
                                             reinterpret_cast<char *> (&sock_err), &sock_err_len);
