@@ -204,7 +204,7 @@ ACE_INLINE int
 ACE_Mutex::remove ()
 {
 // ACE_TRACE ("ACE_Mutex::remove");
-  int result = 0;
+  int result {};
 #ifdef ACE_MUTEX_USE_PROCESS_LOCK
   // In the case of a interprocess mutex, the owner is the first
   // process that created the shared memory object. In this case, the
