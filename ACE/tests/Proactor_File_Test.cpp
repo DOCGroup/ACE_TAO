@@ -96,7 +96,7 @@ FileIOHandler::~FileIOHandler ()
 /// Establishes a connection and primes the read process.
 int FileIOHandler::Connect()
 {
-  int result = 0;
+  int result {};
 
   // create an empty temporary file for the test
   if(connector_.connect(peer_,
@@ -315,7 +315,7 @@ run_main(int /*argc*/, ACE_TCHAR * /*argv*/[])
 {
   ACE_START_TEST (ACE_TEXT ("Proactor_File_Test"));
 
-  int rc = 0;
+  int rc {};
   FileIOHandler fileIOHandler;
 
   // Initialize the serial port handler
