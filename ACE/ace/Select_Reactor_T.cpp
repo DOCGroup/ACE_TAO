@@ -390,7 +390,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::open
   this->timer_queue_ = tq;
   this->notify_handler_ = notify;
 
-  int result = 0;
+  int result {};
 
   // Allows the signal handler to be overridden.
   if (this->signal_handler_ == nullptr)
@@ -682,7 +682,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::register_handler
 {
   ACE_TRACE ("ACE_Select_Reactor_T::register_handler");
 
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
@@ -708,7 +708,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::remove_handler
   (ACE_Sig_Set const &sigset)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::remove_handler");
-  int result = 0;
+  int result {};
 
 #if (ACE_NSIG > 0)
   for (int s = 1; s < ACE_NSIG; ++s)
@@ -1582,7 +1582,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
   ACE_Handle_Set rd_mask;
 #endif /* ACE_WIN32 || MVS || ACE_VXWORKS */
 
-  int result = 0;
+  int result {};
 
   /*
    * It's easier to run through the handler repository iterator, but that
