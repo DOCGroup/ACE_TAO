@@ -380,6 +380,7 @@ inline int puts(char const* str) {
 #define ACE_LACKS_STRPTIME
 #define ACE_LACKS_GMTIME_R
 #define ACE_LACKS_ASCTIME_R
+#define ACE_LACKS_CTIME_R
 #define ACE_LACKS_TZSET
 #define ACE_LACKS_IOVEC
 #define ACE_LACKS_ISASCII
