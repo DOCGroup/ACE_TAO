@@ -352,7 +352,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               good_pm.in (),
                               policies);
 
-      int result = 0;
+      int result {};
       result = make_ior (orb.in(), root_poa.in(), hello_impl, root_ior_file);
       if (result != 0)
       {

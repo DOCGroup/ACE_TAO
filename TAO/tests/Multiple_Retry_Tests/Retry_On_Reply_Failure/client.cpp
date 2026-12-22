@@ -114,7 +114,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           1);
 
       const int timeout = 30;
-      int now = 0;
+      int now {};
       while (now < timeout &&
              ((options.expected_exception == TAO::FOE_NON && !worker.invocation_completed ()) ||
               (options.expected_exception != TAO::FOE_NON &&

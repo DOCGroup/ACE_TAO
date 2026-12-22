@@ -18,7 +18,7 @@ using TCM = TAO::Transport_Cache_Manager_T<mock_transport, mock_tdi, mock_ps>;
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 {
-  int result = 0;
+  int result {};
 
   try
     {
