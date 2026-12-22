@@ -281,7 +281,7 @@ int FT_ReplicaFactory_i::idle (int & result)
 
 int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
 
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
@@ -412,7 +412,7 @@ int FT_ReplicaFactory_i::init (CORBA::ORB_ptr orb)
     this->registered_ = 1;
   }
 
-  int identified = 0; // bool
+  int identified {}; // bool
 
   if (!this->roles_.empty ())
   {
@@ -589,9 +589,9 @@ CORBA::Object_ptr FT_ReplicaFactory_i::create_object (
   ::TAO::PG_Property_Set decoder (the_criteria);
 
   // boolean, becomes true if a required parameter is missing
-  int missingParameter = 0;
+  int missingParameter {};
 
-  CORBA::Long initialValue = 0;
+  CORBA::Long initialValue {};
   if (! ::TAO::find (decoder, criterion_initial_value, initialValue) )
   {
     // not required.  Otherwise:

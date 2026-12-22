@@ -35,7 +35,7 @@ FTAPP::FT_Creator::~FT_Creator () = default;
 int
 FTAPP::FT_Creator::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("r:ignf:u:p:"));
   int c;
@@ -126,7 +126,7 @@ void FTAPP::FT_Creator::usage(FILE* out)const
 
 int FTAPP::FT_Creator::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // if a factory IOR was specified on command line
@@ -167,9 +167,9 @@ int FTAPP::FT_Creator::init (CORBA::ORB_ptr orb)
 
 int FTAPP::FT_Creator::run ()
 {
-  int result = 0;
+  int result {};
   size_t typeCount = this->create_roles_.size();
-  size_t nType = 0;
+  size_t nType {};
   for ( nType = 0; result == 0 && nType < typeCount; ++nType)
   {
     char const *role = this->create_roles_[nType].c_str();
@@ -239,7 +239,7 @@ int FTAPP::FT_Creator::fini ()
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
   {
     CORBA::ORB_var orb = CORBA::ORB_init(argc, argv);
