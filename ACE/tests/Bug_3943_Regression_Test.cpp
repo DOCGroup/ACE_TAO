@@ -65,7 +65,7 @@ namespace {
   const char START_CHAR = '0';
   bool server_complete = false;
   bool client_complete = false;
-  int expected_num_messages = 0;
+  int expected_num_messages {};
 
   char nextChar(const char current)
   {
@@ -96,7 +96,7 @@ namespace {
     versioninfo.dwMinorVersion = minorVersion;
     versioninfo.wProductType = productType;
 
-    ULONGLONG aboveMajorVer6TypeMask = 0;
+    ULONGLONG aboveMajorVer6TypeMask {};
     aboveMajorVer6TypeMask =
       ::VerSetConditionMask(0, VER_MAJORVERSION, VER_GREATER);
 
@@ -115,7 +115,7 @@ namespace {
         return -1;
       }
 
-    ULONGLONG majorV6AboveMinorV1TypeMask = 0;
+    ULONGLONG majorV6AboveMinorV1TypeMask {};
     majorV6AboveMinorV1TypeMask =
       ::VerSetConditionMask(0, VER_MAJORVERSION, VER_EQUAL);
     majorV6AboveMinorV1TypeMask =
@@ -138,7 +138,7 @@ namespace {
         return -1;
       }
 
-    ULONGLONG majorV6MinorV1NTTypeMask = 0;
+    ULONGLONG majorV6MinorV1NTTypeMask {};
     majorV6MinorV1NTTypeMask =
       ::VerSetConditionMask(0, VER_MAJORVERSION, VER_EQUAL);
     majorV6MinorV1NTTypeMask =
@@ -239,7 +239,7 @@ IovecGuard::IovecGuard(const int count, const int slot, const buffer_len max)
     totalBytes_(0),
     iov_(new iovec[iovcnt_])
 {
-  int i = 0;
+  int i {};
   char expChar = START_CHAR;
   for ( ; i < iovcnt_; ++i)
     {
@@ -314,7 +314,7 @@ Svc_Handler::send_data_i ()
   bool win32_test = false;
   const int testType = processENOBUFS();
   ACE_TCHAR const *send_desc = ACE_TEXT ("");
-  ssize_t result = 0;
+  ssize_t result {};
   if (testType == 0)
     {
       buffer_len tryThreshold = 0x7fff;
@@ -839,23 +839,23 @@ Svc_Handler::recv_data ()
   ACE_SOCK_Stream &new_stream = this->peer ();
 
   // Read data from client (terminate on error).
-  ACE_UINT64 total_bytes = 0;
-  ACE_UINT64 total_bytes_since_last_message = 0;
+  ACE_UINT64 total_bytes {};
+  ACE_UINT64 total_bytes_since_last_message {};
   const int BUFFER_SIZE = 10000;
   char buffer[BUFFER_SIZE+1];
-  ssize_t r_bytes = 0;
+  ssize_t r_bytes {};
   bool badData = false;
   const int EXPECTED_BUFFER_SIZE = BUFFER_SIZE + 9;
   char expectedBuffer[EXPECTED_BUFFER_SIZE];
   char expChar = START_CHAR;
-  int i = 0;
+  int i {};
   for ( ; i < EXPECTED_BUFFER_SIZE; ++i)
     {
       expectedBuffer[i] = expChar;
       expChar = ::nextChar(expChar);
     }
   expChar = START_CHAR;
-  int messages = 0;
+  int messages {};
 
   for (;;)
     {
@@ -1139,7 +1139,7 @@ int
 spawn_threads (ACCEPTOR *acceptor,
                ACE_INET_Addr *server_addr)
 {
-  int status = 0;
+  int status {};
 
   if (ACE_Thread_Manager::instance ()->spawn_n
       (
@@ -1209,7 +1209,7 @@ run_main (int , ACE_TCHAR *[])
   ACE_TEST_ASSERT (ACE_OS::send_partial_i (ACE_INVALID_HANDLE, &byte, 1, 0) == -1 && errno == ENOBUFS);
 # endif
 #endif
-  int status = 0;
+  int status {};
 #if defined (ACE_HAS_THREADS)
 # if !defined (ACE_WIN32) || ((defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)) || !defined (ACE_LACKS_SEND))
 
