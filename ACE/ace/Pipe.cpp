@@ -87,7 +87,7 @@ ACE_Pipe::open (int buffer_size)
   ACE_SOCK_Connector connector;
   ACE_SOCK_Stream reader;
   ACE_SOCK_Stream writer;
-  int result = 0;
+  int result {};
 # if defined (ACE_WIN32)
   ACE_INET_Addr local_any  (static_cast<u_short> (0), ACE_LOCALHOST);
 # else

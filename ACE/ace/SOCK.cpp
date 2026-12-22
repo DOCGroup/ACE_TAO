@@ -71,7 +71,7 @@ int
 ACE_SOCK::close ()
 {
   ACE_TRACE ("ACE_SOCK::close");
-  int result = 0;
+  int result {};
 
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {
