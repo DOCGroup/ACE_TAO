@@ -241,7 +241,7 @@ TAO_Transient_Naming_Context::list (CORBA::ULong how_many,
   ITER_SERVANT *bind_iter {};
 
   // Number of bindings that will go into the BindingList <bl>.
-  CORBA::ULong n = 0;
+  CORBA::ULong n {};
 
   // Calculate number of bindings that will go into <bl>.
   if (this->context_->current_size () > how_many)

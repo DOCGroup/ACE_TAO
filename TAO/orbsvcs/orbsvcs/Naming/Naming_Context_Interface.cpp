@@ -133,7 +133,7 @@ TAO_Naming_Context::to_string (CosNaming::Name const &n)
   }
 
   // Length of the return string
-  CORBA::ULong len = 0;
+  CORBA::ULong len {};
 
   CORBA::ULong i;
   for (i=0; i < n.length (); ++i)
@@ -239,10 +239,10 @@ TAO_Naming_Context::to_name (char const *sn)
   CosNaming::Name n;
 
   // Total number of name components in the name
-  CORBA::ULong ncomp = 0;
+  CORBA::ULong ncomp {};
 
   // Total length of the unstrigified name
-  CORBA::ULong len=0;
+  CORBA::ULong len {};
 
   for (char const *j = sn; *j != '\0'; ++j)
     {
@@ -279,7 +279,7 @@ TAO_Naming_Context::to_name (char const *sn)
 
   // Keeps track of the number of the name component
   //
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
 
   for (char const *k = sn; *k != '\0';)
     {
@@ -366,7 +366,7 @@ TAO_Naming_Context::to_url_validate_and_compute_size (
   // Make a pass through the in string name to count the number of
   // characters and if the character
   // is to be escaped, increment the number of characters by 3.
-  size_t sn_len = 0;
+  size_t sn_len {};
   for (char const *i = sn; *i != '\0'; ++i)
     {
       ++sn_len;

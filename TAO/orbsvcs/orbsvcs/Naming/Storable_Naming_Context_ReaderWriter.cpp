@@ -256,7 +256,7 @@ void
 TAO_Storable_Naming_Context_ReaderWriter::read_global (TAO_NS_Persistence_Global
                                                        & global)
 {
-  unsigned int counter = 0;
+  unsigned int counter {};
 
   stream_.rewind();
   // We expect an exception to be thrown with EOF state if the file is empty.
