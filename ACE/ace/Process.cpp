@@ -96,7 +96,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
   if (set_p && !ACE_BIT_ENABLED (options.creation_flags (),
                                  ACE_Process_Options::NO_EXEC))
     {
-      size_t max_len = 0;
+      size_t max_len {};
       ACE_TCHAR *cmd_line_buf = options.command_line_buf (&max_len);
       size_t curr_len = ACE_OS::strlen (cmd_line_buf);
       ACE_Handle_Set_Iterator h_iter (*set_p);
@@ -655,7 +655,7 @@ ACE_Process::wait (ACE_Time_Value const &tv,
      return this->wait (status);
 # endif
 
-  pid_t pid = 0;
+  pid_t pid {};
   ACE_Time_Value sleeptm (1);    // 1 msec
   if (sleeptm > tv)              // if sleeptime > waittime
     {
@@ -794,8 +794,8 @@ ACE_Process::convert_env_buffer (char const *env) const
   // Convert each individual character string to the equivalent wide
   // character string.
   std::vector<std::unique_ptr<wchar_t[]>> buffer;
-  size_t start = 0;
-  size_t i = 0;
+  size_t start {};
+  size_t i {};
   while (true)
     {
       if (env[i] == '\0')
@@ -961,7 +961,7 @@ ACE_Process_Options::env_argv ()
 int
 ACE_Process_Options::setenv (ACE_TCHAR *envp[])
 {
-  int i = 0;
+  int i {};
   while (envp[i])
     {
       if (this->setenv_i (envp[i], ACE_OS::strlen (envp[i])) == -1)
@@ -1405,7 +1405,7 @@ ACE_Process_Options::command_line_argv ()
       parser.preserve_designators ('\"', '\"'); // "
       parser.preserve_designators ('\'', '\'');
 
-      unsigned int x = 0;
+      unsigned int x {};
       do
         {
           command_line_argv_[x] = parser.next ();

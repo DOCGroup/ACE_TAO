@@ -985,7 +985,7 @@ ACE_Select_Reactor_Notify::handle_input (ACE_HANDLE handle)
   // Precondition: this->select_reactor_.token_.current_owner () ==
   // ACE_Thread::self ();
 
-  int number_dispatched = 0;
+  int number_dispatched {};
   int result {};
   ACE_Notification_Buffer buffer;
 

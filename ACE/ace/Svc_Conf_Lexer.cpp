@@ -112,7 +112,7 @@ ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
     if (param->buffer->need_more_)
       {
 #if defined (ACE_USES_WCHAR)
-        size_t skip_bytes = 0;
+        size_t skip_bytes {};
 #endif /* ACE_USES_WCHAR */
         param->buffer->need_more_ = false;
         size_t amount =
@@ -132,7 +132,7 @@ ACE_Svc_Conf_Lexer::yylex (ACE_YYSTYPE* ace_yylval,
 #if defined (ACE_USES_WCHAR)
             if (look_for_bom)
               {
-                size_t read_more = 0;
+                size_t read_more {};
 
                 look_for_bom = false;
                 hint = locate_bom (param->buffer->input_, amount, read_more);
@@ -173,7 +173,7 @@ size_t
 ACE_Svc_Conf_Lexer::input (ACE_Svc_Conf_Param* param,
                            char* buf, size_t max_size)
 {
-  size_t result = 0;
+  size_t result {};
 
   switch (param->type)
     {
@@ -297,7 +297,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                 size_t amount = (current - buffer->index_) - 1;
 #if defined (ACE_USES_WCHAR)
                 ACE_TCHAR target[ACE_YY_CONVERSION_SPACE] = ACE_TEXT ("");
-                size_t length = 0;
+                size_t length {};
                 if (!convert_from_utf8 (buffer->converter_.get (),
                                         source,
                                         amount,
@@ -446,7 +446,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                     size_t amount = size - 1;
 #if defined (ACE_USES_WCHAR)
                     ACE_TCHAR target[ACE_YY_CONVERSION_SPACE] = ACE_TEXT ("");
-                    size_t length = 0;
+                    size_t length {};
                     if (!convert_from_utf8 (buffer->converter_.get (),
                                             str,
                                             amount,
