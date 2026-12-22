@@ -56,7 +56,9 @@ TAO_Notify_Method_Request_Lookup::work (
 int TAO_Notify_Method_Request_Lookup::execute_i ()
 {
   if (this->proxy_consumer_->has_shutdown ())
-    return 0; // If we were shutdown while waiting in the queue, return with no action.
+    {
+      return 0; // If we were shutdown while waiting in the queue, return with no action.
+    }
 
   TAO_Notify_SupplierAdmin& parent = this->proxy_consumer_->supplier_admin ();
 

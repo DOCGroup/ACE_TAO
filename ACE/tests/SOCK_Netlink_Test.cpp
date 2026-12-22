@@ -522,7 +522,9 @@ Secondary_Ipaddr_Handler::handle_timeout (ACE_Time_Value const &,
                         -1);
     }
   else
-    this->command_status_ = COMMAND_TIMEOUT; //invalidate command status
+    {
+      this->command_status_ = COMMAND_TIMEOUT; //invalidate command status
+    }
 
   switch (this->state_)
     {
@@ -664,7 +666,9 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
               return -1;
             }
           else
-            *dot = '\0';
+            {
+              *dot = '\0';
+            }
         }
       int const num = ACE_OS::atoi (to_search);
       if (num < 0 || num > 255)

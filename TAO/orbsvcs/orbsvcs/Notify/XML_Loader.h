@@ -43,9 +43,8 @@ public:
   // See Topology_Loader.h for the load() contract.
   void load (Topology_Object *root) override;
 
-
-  /////////////////////////////////////////
-  // Override ACEXML_DefaultHandler methods
+  /// @name ACEXML_DefaultHandler operations
+  /// @{
 
   void startElement (ACEXML_Char const *namespaceURI,
     ACEXML_Char const *localName,
@@ -53,6 +52,7 @@ public:
     ACEXML_Attributes *atts) override;
 
   void endElement (ACEXML_Char const *, ACEXML_Char const *, ACEXML_Char const *name) override;
+  /// @}
 
 private:
   /// The name of the file from which data is read.

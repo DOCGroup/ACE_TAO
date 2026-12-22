@@ -27,9 +27,11 @@ Supplier_Router::svc ()
       // to Consumers)!
 
       if (this->context ()->send_peers (mb) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       "(%t) send_peers failed in Supplier_Router\n"),
-                      -1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "(%t) send_peers failed in Supplier_Router\n"),
+                            -1);
+        }
     }
 
   ACE_DEBUG ((LM_DEBUG,

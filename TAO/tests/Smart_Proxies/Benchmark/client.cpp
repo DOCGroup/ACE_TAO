@@ -139,10 +139,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Test::_narrow (object.in ());
 
       if (CORBA::is_nil (server.in ()))
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Object reference <%s> is nil.\n",
-                           options.ior),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Object reference <%s> is nil.\n",
+                             options.ior),
+                            1);
+        }
        Marker marker;
        ACE_Throughput_Stats throughput;
        int i=0;
@@ -174,8 +176,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           now - latency_base);
 
            if (TAO_debug_level > 0 && i % 100 == 0)
-             ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration <%d> - price <%d> - cost <%d>\n",
-                         i, price, cost));
+             {
+               ACE_DEBUG ((LM_DEBUG, "(%P|%t) iteration <%d> - price <%d> - cost <%d>\n",
+                           i, price, cost));
+             }
          }
 
        marker.dump_stats (ACE_TEXT("buying tickets "), gsf);

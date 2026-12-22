@@ -139,7 +139,9 @@ ACE_Blob_Reader::receive_reply ()
       else if ((buf_ptr = ACE_OS::strstr (buf, "\n\n")) != 0)
         buf_ptr += 2;
       else
-        buf_ptr = buf;
+        {
+          buf_ptr = buf;
+        }
 
       // Determine number of data bytes read. This is equal to the
       // total bytes read minus number of header bytes.

@@ -31,7 +31,8 @@ public:
   /// Handles a failed connection attempt.
   int close (u_long flags = 0) override;
 
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   int handle_output (ACE_HANDLE) override;
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE,
@@ -41,6 +42,8 @@ public:
                      ucontext_t * = nullptr) override;
   int handle_timeout (ACE_Time_Value const &time,
                       void const *) override;
+  /// @}
+
 protected:
   /// @name State handlers
   /// @{
@@ -83,7 +86,6 @@ private:
 
   /// Options for the active connection factory.
   ACE_Synch_Options options_;
-  // Options for the active connection factory.
 
   /// Tracks shutdown after receipt of SIGINT.
   ACE_Sig_Adapter done_handler_;
