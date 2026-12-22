@@ -79,7 +79,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT("Compiler_Features_40_Test"));
 
-  int retval = 0;
+  int retval {};
   try
   {
      Test();

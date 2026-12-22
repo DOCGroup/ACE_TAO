@@ -61,7 +61,7 @@ run_main (int, ACE_TCHAR *[])
 
   // As usual, the exit status from the test is 0 on success, 1 on
   // failure
-  int status = 0;
+  int status {};
 
   std::unique_ptr<Base> x = std::make_unique<Base> ();
   std::unique_ptr<Derived> y = std::make_unique<Derived> ();

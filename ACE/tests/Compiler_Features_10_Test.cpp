@@ -22,10 +22,10 @@
 // For extra challenge, we use the anonymous namespace
 namespace
 {
-  int constructors = 0;
-  int destructors = 0;
-  int allocs = 0;
-  int deallocs = 0;
+  int constructors {};
+  int destructors {};
+  int allocs {};
+  int deallocs {};
   bool had_failure = false;
 
   void check_constructor_count(int expected,
