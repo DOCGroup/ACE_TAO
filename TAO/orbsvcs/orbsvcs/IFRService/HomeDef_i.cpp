@@ -255,7 +255,7 @@ TAO_HomeDef_i::supported_interfaces_i ()
       return safe_retval._retn ();
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (supported_key,
                                              ACE_TEXT ("count"),
                                              count);
@@ -535,7 +535,7 @@ TAO_HomeDef_i::create_common (CORBA::DefinitionKind created_kind,
                                              ACE_TEXT ("mode"),
                                              CORBA::OP_NORMAL);
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   // Store the operation's parameter info.
   CORBA::ULong length = params.length ();
@@ -638,7 +638,7 @@ TAO_HomeDef_i::fill_op_desc_seq (ACE_Configuration_Section_Key &key,
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (sub_key,
                                              ACE_TEXT ("count"),
                                              count);
@@ -716,7 +716,7 @@ TAO_HomeDef_i::fill_param_desc_seq (ACE_Configuration_Section_Key &key,
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (params_key,
                                              ACE_TEXT ("count"),
                                              count);
@@ -785,7 +785,7 @@ TAO_HomeDef_i::fill_exc_desc_seq (ACE_Configuration_Section_Key &key,
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (excepts_key,
                                              ACE_TEXT ("count"),
                                              count);
@@ -849,7 +849,7 @@ TAO_HomeDef_i::fill_attr_desc_seq (ACE_Configuration_Section_Key &key,
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (attrs_key,
                                              ACE_TEXT ("count"),
                                              count);

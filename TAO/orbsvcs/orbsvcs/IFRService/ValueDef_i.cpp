@@ -282,7 +282,7 @@ TAO_ValueDef_i::initializers_i ()
       return retval._retn ();
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (initializers_key,
                                              ACE_TEXT ("count"),
                                              count);
@@ -483,7 +483,7 @@ TAO_ValueDef_i::abstract_base_values_i ()
       return retval._retn ();
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (bases_key,
                                              ACE_TEXT ("count"),
                                              count);
@@ -623,7 +623,7 @@ TAO_ValueDef_i::is_custom ()
 CORBA::Boolean
 TAO_ValueDef_i::is_custom_i ()
 {
-  CORBA::ULong is_it = 0;
+  CORBA::ULong is_it {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("is_custom"),
                                              is_it);
@@ -662,7 +662,7 @@ TAO_ValueDef_i::is_truncatable ()
 CORBA::Boolean
 TAO_ValueDef_i::is_truncatable_i ()
 {
-  CORBA::ULong is_it = 0;
+  CORBA::ULong is_it {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("is_truncatable"),
                                              is_it);
@@ -752,7 +752,7 @@ TAO_ValueDef_i::is_a_i (char const *id)
       return false;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (bases_key,
                                              ACE_TEXT ("count"),
                                              count);
@@ -844,7 +844,7 @@ TAO_ValueDef_i::describe_value_i ()
                                           ACE_TEXT ("ops"),
                                           false,
                                           ops_key);
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   CORBA::ULong param_count {};
   ACE_TCHAR *stringified {};
   CORBA::ULong i {};
@@ -1480,7 +1480,7 @@ TAO_ValueDef_i::create_operation_i (
                                              ACE_TEXT ("mode"),
                                              mode);
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   // Store the operation's parameter info.
   CORBA::ULong length = params.length ();

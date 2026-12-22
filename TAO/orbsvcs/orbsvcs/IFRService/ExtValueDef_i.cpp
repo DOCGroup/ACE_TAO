@@ -51,14 +51,14 @@ TAO_ExtValueDef_i::ext_initializers_i ()
       return retval._retn ();
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (initializers_key,
                                              ACE_TEXT ("count"),
                                              count);
   iseq->length (count);
   ACE_Configuration_Section_Key initializer_key, params_key, arg_key;
   ACE_TString holder;
-  CORBA::ULong arg_count = 0;
+  CORBA::ULong arg_count {};
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
@@ -206,7 +206,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
                                              holder);
   fv_desc->id = static_cast<char const *> (ACE_TEXT_ALWAYS_CHAR (holder.fast_rep ()));
 
-  CORBA::ULong val = 0;
+  CORBA::ULong val {};
 
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("is_abstract"),
@@ -235,11 +235,11 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
                                           ACE_TEXT ("ops"),
                                           false,
                                           ops_key);
-  CORBA::ULong count = 0;
-  CORBA::ULong param_count = 0;
+  CORBA::ULong count {};
+  CORBA::ULong param_count {};
   ACE_TCHAR *stringified {};
-  CORBA::ULong i = 0;
-  CORBA::ULong j = 0;
+  CORBA::ULong i {};
+  CORBA::ULong j {};
   TAO_IDLType_i *idl_type {};
   CORBA::Object_var obj;
   ACE_Configuration_Section_Key params_key, excepts_key, except_def_key;
@@ -368,7 +368,7 @@ TAO_ExtValueDef_i::describe_ext_value_i ()
 
           if (status == 0)
             {
-              CORBA::ULong excep_count = 0;
+              CORBA::ULong excep_count {};
               this->repo_->config ()->get_integer_value (excepts_key,
                                                          ACE_TEXT ("count"),
                                                          excep_count);
@@ -782,7 +782,7 @@ TAO_ExtValueDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (excepts_key,
                                              ACE_TEXT ("count"),
                                              count);
