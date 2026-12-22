@@ -239,11 +239,11 @@ Task::svc ()
       default_thread_priority =
         current->the_priority ();
 
-      int result = 0;
-      CORBA::ULong stacksize = 0;
+      int result {};
+      CORBA::ULong stacksize {};
       CORBA::Boolean allow_request_buffering = false;
-      CORBA::ULong max_buffered_requests = 0;
-      CORBA::ULong max_request_buffer_size = 0;
+      CORBA::ULong max_buffered_requests {};
+      CORBA::ULong max_request_buffer_size {};
 
       CORBA::PolicyList policies;
 
