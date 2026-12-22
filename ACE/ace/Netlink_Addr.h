@@ -88,7 +88,7 @@ private:
    */
   void reset ();
 
-  sockaddr_nl  nl_;
+  sockaddr_nl  nl_ {};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
