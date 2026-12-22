@@ -1,4 +1,5 @@
 #include "ace/Capabilities.h"
+#include <memory>
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_string.h"
@@ -339,9 +340,10 @@ is_line (ACE_TCHAR const *line)
 int
 ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
 {
-  FILE *fp = ACE_OS::fopen (fname, ACE_TEXT ("r"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const capabilities_file (
+    ACE_OS::fopen (fname, ACE_TEXT ("r")), &ACE_OS::fclose);
 
-  if (fp == nullptr)
+  if (!capabilities_file)
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT ("Can't open %s file\n"),
@@ -352,7 +354,7 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
   int done;
   ACE_TString line;
 
-  while (0 == (done = (this->getline (fp, line) == -1))
+  while (0 == (done = (this->getline (capabilities_file.get (), line) == -1))
          && is_empty (line.c_str ()))
     {
       continue;
@@ -363,7 +365,7 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
       ACE_TString newline;
       ACE_TString description;
 
-      while (0 == (done = (this->getline (fp, newline) == -1)))
+      while (0 == (done = (this->getline (capabilities_file.get (), newline) == -1)))
         if (is_line (newline.c_str ()))
           {
             description += newline;
@@ -375,18 +377,16 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
 
       if (this->is_entry (name, line.c_str()))
         {
-          ACE_OS::fclose (fp);
           return this->fillent (description.c_str ());
         }
 
       line = newline;
       while (!done && is_empty (line.c_str ()))
         {
-          done = this->getline (fp, line) == -1;
+          done = this->getline (capabilities_file.get (), line) == -1;
         }
     }
 
-  ACE_OS::fclose (fp);
   return -1;
 }
 

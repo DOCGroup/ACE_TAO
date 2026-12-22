@@ -1,4 +1,5 @@
 #include "LB_server.h"
+#include <memory>
 #include "Basic.h"
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -131,10 +132,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CORBA::String_var ior =
             lb_server.orb ()->object_to_string (direct_basic.in ());
 
-          FILE *output_file =
-            ACE_OS::fopen (direct_obj_file, "w");
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen (direct_obj_file, "w"), &ACE_OS::fclose);
 
-          if (output_file == 0)
+          if (!output_file)
             {
               ACE_ERROR ((LM_ERROR,
                           "Cannot open output file(%s) for writing IOR:", direct_obj_file));
@@ -142,8 +143,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 return 1;
             }
 
-          ACE_OS::fprintf (output_file, "%s", ior.in());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in());
         }
 
       lb_server.orb ()->run ();

@@ -916,42 +916,41 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
   int result = 0;
 
-  FILE *fp = ACE_OS::fopen (file,
-                            ACE_TEXT ("r"));
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const configuration_file (
+      ACE_OS::fopen (file, ACE_TEXT ("r")), &ACE_OS::fclose);
 
-  if (fp == nullptr)
-    {
-      // Invalid svc.conf file.  We'll report it here and break out of
-      // the method.
-      if (ACE::debug ())
+    if (!configuration_file)
       {
-        ACELIB_DEBUG ((LM_ERROR,
-                    ACE_TEXT ("ACE (%P|%t): %p\n"),
-                    file));
-      }
+        // Invalid svc.conf file.  We'll report it here and break out of
+        // the method.
+        if (ACE::debug ())
+        {
+          ACELIB_DEBUG ((LM_ERROR, ACE_TEXT ("ACE (%P|%t): %p\n"), file));
+        }
 
-      // Use stat to find out if the file exists.  I didn't use access()
-      // because stat is better supported on most non-unix platforms.
-      ACE_stat exists;
-      if (ACE_OS::stat (file, &exists) == 0)
-        // If it exists, but we couldn't open it for reading then we
-        // must not have permission to read it.
-        errno = EPERM;
-      else
+        // Use stat to find out if the file exists.  I didn't use access()
+        // because stat is better supported on most non-unix platforms.
+        ACE_stat exists;
+        if (ACE_OS::stat (file, &exists) == 0)
+          // If it exists, but we couldn't open it for reading then we
+          // must not have permission to read it.
+          errno = EPERM;
+        else
+        {
+          errno = ENOENT;
+        }
+        result = -1;
+      }
+    else
       {
-        errno = ENOENT;
+        ACE_Svc_Conf_Param f (this, configuration_file.get ());
+
+        // Keep track of the number of errors.
+        result = this->process_directives_i (&f);
+
       }
-      result = -1;
-    }
-  else
-    {
-      ACE_Svc_Conf_Param f (this, fp);
-
-      // Keep track of the number of errors.
-      result = this->process_directives_i (&f);
-
-      (void) ACE_OS::fclose (fp);
-    }
+  }
   return result;
 #else
   ACE_DLL dll;
