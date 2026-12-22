@@ -151,7 +151,7 @@ void DynAnyAnalyzer::analyze (DynamicAny::DynAny_ptr da)
 
             if (ds->seek (0UL))
               {
-                int i = 0;
+                int i {};
                 ++level_;
 
                 do

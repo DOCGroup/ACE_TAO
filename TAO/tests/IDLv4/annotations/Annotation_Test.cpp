@@ -497,7 +497,7 @@ Annotation_Test::print_idl_with_line_numbers ()
     last_error_line : idl_global->err ()->last_warning_lineno;
   size_t const char_count = idl_.length ();
 
-  long line_number = 0;
+  long line_number {};
   for (size_t start = 0; start < char_count;)
     {
       ++line_number;

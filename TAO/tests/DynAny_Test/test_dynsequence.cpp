@@ -192,7 +192,7 @@ Test_DynSequence::run_test ()
           char replacement[] = "replacement";
           CORBA::Any tmp;
           tmp <<= CORBA::Any::from_string (replacement,20);
-          CORBA::ULong const io_index = 0;
+          CORBA::ULong const io_index {};
           // Since we directly change an element in a sequence we give
           // ownership for the previous element to a local temporary object.
           DynamicAny::DynAny_var io_owner = out_elems[io_index].inout();

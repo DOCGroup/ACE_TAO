@@ -150,7 +150,7 @@ Manipulation::perform_iteration (unsigned int *seed,
 {
   int const r = ACE_OS::rand_r (seed);
 
-  int const ADD_OBJECT_POLICY  = 0;
+  int const ADD_OBJECT_POLICY  {};
   int const ADD_CURRENT_POLICY = 1;
   int const ADD_MANAGER_POLICY = 2;
 
@@ -175,12 +175,12 @@ Manipulation::perform_iteration (unsigned int *seed,
       CORBA::Policy_var policy;
 
       CORBA::Any any;
-      CORBA::ULong policy_type = 0;
+      CORBA::ULong policy_type {};
 
       int const type = ACE_OS::rand_r (seed) % 3;
       if (type == 0)
         {
-          TimeBase::TimeT value = 0;
+      TimeBase::TimeT value {};
           any <<= value;
 
           policy_type =
@@ -196,7 +196,7 @@ Manipulation::perform_iteration (unsigned int *seed,
         }
       else // type == 2 (or something else)
         {
-          Messaging::SyncScope value = 0;
+      Messaging::SyncScope value {};
           any <<= value;
 
           policy_type =

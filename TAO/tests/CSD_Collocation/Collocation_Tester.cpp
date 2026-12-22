@@ -40,7 +40,7 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
 
   // Create our own child POA
   // Empty sequence means all default policies
-  int nPolicies = 0;
+  int nPolicies {};
   CORBA::PolicyList policies;
 
   policies.length(1);

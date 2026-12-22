@@ -398,7 +398,7 @@ run_big_request_test (Test::Hello_ptr hello)
 int
 start_tests (Test::Hello_ptr hello, CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   if (test != 4)
     {
       result += run_string_test (hello);
@@ -413,7 +413,7 @@ start_tests (Test::Hello_ptr hello, CORBA::ORB_ptr orb)
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
