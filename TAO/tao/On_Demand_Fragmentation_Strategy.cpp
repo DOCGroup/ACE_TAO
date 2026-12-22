@@ -24,7 +24,9 @@ TAO_On_Demand_Fragmentation_Strategy::fragment (
   ACE_CDR::ULong pending_length)
 {
   if (this->transport_ == nullptr)
-    return 0;  // No transport.  Can't fragment.
+    {
+      return 0;  // No transport.  Can't fragment.
+    }
 
   TAO_GIOP_Message_Version giop_version;
 
@@ -90,7 +92,9 @@ TAO_On_Demand_Fragmentation_Strategy::fragment (
           || this->transport_->messaging_object ()->generate_fragment_header (
                cdr,
                cdr.request_id ()) != 0)
-        return -1;
+        {
+          return -1;
+        }
     }
 
   return 0;

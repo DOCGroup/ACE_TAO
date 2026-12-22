@@ -89,7 +89,9 @@ ACE_Log_Category::per_thr_obj()
 
         if (ACE_OS::thr_keycreate (&this->key_,
                                    &ACE_Log_Category_tss_destroy) != 0)
-          return nullptr; // Major problems, this should *never* happen!
+          {
+            return nullptr; // Major problems, this should *never* happen!
+          }
       }
   }
 

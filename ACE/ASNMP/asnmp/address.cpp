@@ -157,7 +157,9 @@ bool operator!=( Address const &lhs,char const *rhs)
 bool operator>( Address const &lhs,char const *rhs)
 {
   if (!rhs)
-    return lhs.valid();  // if lhs valid then > 0, else invalid !> 0
+    {
+      return lhs.valid();  // if lhs valid then > 0, else invalid !> 0
+    }
   if (std::strcmp( static_cast<char const *> (lhs), rhs)> 0)
     return true;
   else
@@ -168,7 +170,9 @@ bool operator>( Address const &lhs,char const *rhs)
 bool operator>=( Address const &lhs,char const *rhs)
 {
   if (!rhs)
-    return true; // always >= 0
+    {
+      return true; // always >= 0
+    }
   if (std::strcmp( static_cast<char const *> (lhs), rhs)>= 0)
     return true;
   else
@@ -179,7 +183,9 @@ bool operator>=( Address const &lhs,char const *rhs)
 bool operator<( Address const &lhs,char const *rhs)
 {
   if (!rhs)
-    return false; // always >= 0
+    {
+      return false; // always >= 0
+    }
   if (std::strcmp( static_cast<char const *> (lhs), rhs)< 0)
     return true;
   else
@@ -190,7 +196,9 @@ bool operator<( Address const &lhs,char const *rhs)
 bool operator<=( Address const &lhs,char const *rhs)
 {
   if (!rhs)
-    return !lhs.valid(); // invalid == 0, else valid > 0
+    {
+      return !lhs.valid(); // invalid == 0, else valid > 0
+    }
   if (std::strcmp( static_cast<char const *> (lhs), rhs) <= 0)
     return true;
   else
@@ -273,7 +281,6 @@ IpAddress::IpAddress( GenAddress const &genaddr)
   IpAddress::format_output();
 }
 
-//-----[ destructor ]--------------------------------------------------
 IpAddress::~IpAddress() = default;
 
 bool IpAddress::is_loopback() const
@@ -508,7 +515,9 @@ int IpAddress::addr_to_friendly()
   in_addr ipAddr;
   long const result = ACE_OS::inet_addr(to_string());
   if (result == -1)
-    return -1;    // expected a dotted quad!
+    {
+      return -1;    // expected a dotted quad!
+    }
 
   ipAddr.s_addr = result;
 
@@ -570,7 +579,9 @@ int IpAddress::resolve_to_address(char const *hostname, in_addr& quad_addr)
         return 0;
      }
     else
-       return -1;  // wrong address size
+      {
+        return -1;  // wrong address size
+      }
    }
    return loc_errno;
 }
@@ -689,7 +700,9 @@ int Address_Iter::query_dns (char const *hostname)
       return 0;
     }
     else
-      return -1;  // wrong address size
+      {
+        return -1;  // wrong address size
+      }
   }
   return loc_errno;
 }
@@ -787,8 +800,6 @@ UdpAddress::UdpAddress( IpAddress const &ipaddr):IpAddress(ipaddr)
   format_output();
 }
 
-
-//-----[ destructor ]--------------------------------------------------
 UdpAddress::~UdpAddress() = default;
 
   // copy an instance of this Value
@@ -897,7 +908,9 @@ unsigned short UdpAddress::get_port() const
     return ntohs(port_nbo);
   }
   else
-    return 0;                   // don't use uninitialized memory
+    {
+      return 0;                   // don't use uninitialized memory
+    }
 }
 
 addr_type UdpAddress::get_type() const
@@ -984,7 +997,9 @@ NetbiosAddress::NetbiosAddress( char const *inaddr,  nb_service svc)
 int NetbiosAddress::parse_address(char const *address)
 {
   if (std::strlen (address) > NETBIOSLEN)
+    {
       return 0; // invalid
+    }
 
   if (ACE_OS::strncmp(address, "IBM", 3) == 0)
      return 0;   // invalid
@@ -1201,8 +1216,6 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
   IpxAddress::format_output();
 }
 
-
-//-----[ destructor ]--------------------------------------------------
 IpxAddress::~IpxAddress() = default;
 
 
@@ -1382,9 +1395,13 @@ int IpxAddress::parse_address( char const *inaddr)
   while ( *tmp != 0)
   {
   if (( *tmp >= '0') && ( *tmp <= '9'))
-    *tmp = *tmp - (char unsigned )'0';
+    {
+      *tmp = *tmp - (char unsigned )'0';
+    }
   else
-    *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
+    {
+      *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
+    }
   ++tmp;
   }
 
@@ -1398,9 +1415,13 @@ int IpxAddress::parse_address( char const *inaddr)
   while ( *tmp != 0)
   {
   if (( *tmp >= '0') && ( *tmp <= '9'))
-    *tmp = *tmp - (char unsigned) '0';
+    {
+      *tmp = *tmp - (char unsigned) '0';
+    }
   else
-    *tmp = *tmp - (char unsigned) 'a'+ (char unsigned) 10;
+    {
+      *tmp = *tmp - (char unsigned) 'a'+ (char unsigned) 10;
+    }
   ++tmp;
   }
 
@@ -1569,7 +1590,6 @@ IpxSockAddress::IpxSockAddress( IpxAddress const &ipxaddr):IpxAddress(ipxaddr)
   format_output();
 }
 
-//-----[ destructor ]--------------------------------------------------
 IpxSockAddress::~IpxSockAddress() = default;
 
 // copy an instance of this Value
@@ -1698,7 +1718,9 @@ unsigned short IpxSockAddress::get_socket() const
     return ntohs(sock_nbo);
   }
   else
-    return 0; // don't use uninitialized memory
+    {
+      return 0; // don't use uninitialized memory
+    }
 }
 
 addr_type IpxSockAddress::get_type() const
@@ -1898,9 +1920,13 @@ int MacAddress::parse_address( char const *inaddr)
   while ( *tmp != 0)
   {
   if (( *tmp >= '0') && ( *tmp <= '9'))
-    *tmp = *tmp - (char unsigned )'0';
+    {
+      *tmp = *tmp - (char unsigned )'0';
+    }
   else
-    *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
+    {
+      *tmp = *tmp - (char unsigned) 'a' + (char unsigned) 10;
+    }
   ++tmp;
   }
 
@@ -2169,7 +2195,9 @@ SnmpSyntax& GenAddress::operator= (SnmpSyntax& val)
     {
       address = static_cast<Address *> (val.clone());
       if (address)
-        valid_flag = address->valid();
+        {
+          valid_flag = address->valid();
+        }
     }
     break;
 
@@ -2529,7 +2557,9 @@ void DecNetAddress::format_output()
 int DecNetAddress::parse_address( char const *address)
 {
  if (std::strlen (address) > DECNETLEN)
-      return 0; // invalid
+   {
+     return 0; // invalid
+   }
 
   std::memset (address_buffer, 0, DECNETLEN);
   std::memcpy (address_buffer, address, DECNETLEN);
@@ -2672,7 +2702,9 @@ void AppleTalkAddress::format_output()
 int AppleTalkAddress::parse_address( char const *address)
 {
  if (std::strlen (address) > APPLETKLEN)
-      return 0; // invalid
+   {
+     return 0; // invalid
+   }
 
   std::memset (address_buffer, 0, APPLETKLEN);
   std::memcpy (address_buffer, address, APPLETKLEN);

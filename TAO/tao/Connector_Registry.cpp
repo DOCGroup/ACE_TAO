@@ -133,7 +133,9 @@ TAO_Connector_Registry::make_mprofile (char const *ior,
                                          mprofile);
 
           if (mp_result == 0)
-            return 0;  // Success
+            {
+              return 0;  // Success
+            }
         }
       else
         // Failure: Null pointer to connector in connector registry.

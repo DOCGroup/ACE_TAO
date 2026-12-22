@@ -1788,7 +1788,9 @@ ACE_Configuration_Heap::enumerate_sections (ACE_Configuration_Section_Key const 
   ACE_Configuration_Section_Key_Heap* pKey =
     dynamic_cast<ACE_Configuration_Section_Key_Heap*> (get_internal_key (key));
   if (!pKey)
-    return -1;  // not a heap key!
+    {
+      return -1;  // not a heap key!
+    }
 
   // resolve the section
   ACE_Configuration_ExtId const ExtId (pKey->path_);

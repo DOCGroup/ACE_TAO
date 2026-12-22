@@ -327,9 +327,11 @@ produce (Worker_Task &worker_task,
       if (worker_task.put (mb,
                            // Don't block indefinitely if we flow control...
                            (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT (" (%t) %p\n"),
-                    ACE_TEXT ("put")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT (" (%t) %p\n"),
+                      ACE_TEXT ("put")));
+        }
     }
 
   // Send a shutdown message to the waiting threads and exit.

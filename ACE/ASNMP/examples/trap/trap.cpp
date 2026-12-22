@@ -112,16 +112,22 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
        }
 
    if (ent.valid ())
-      pdu_.set_notify_enterprise (ent); // set up the enterprise of the trap
+     {
+       pdu_.set_notify_enterprise (ent); // set up the enterprise of the trap
+     }
    else
      {
        pdu_.set_notify_enterprise (def_ent_oid);
      }
 
   if (trap.valid ())
-     pdu_.set_notify_id (trap); // set the id of the trap
+    {
+      pdu_.set_notify_id (trap); // set the id of the trap
+    }
   else
-     pdu_.set_notify_id (coldStart); // set the id of the trap
+    {
+      pdu_.set_notify_id (coldStart); // set the id of the trap
+    }
 
   Oid const detail_oid ("1.3.6.1.4.1.11.2.16.2");
   OctetStr const detail_value ("SNMP++ Trap Send Test");

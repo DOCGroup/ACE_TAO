@@ -68,7 +68,9 @@ ICP_online (unsigned long id)
     // Look for id in state map.
     StateMap::iterator pos = dstate.find (id);
     if (pos != dstate.end ())
+      {
         return -1;                      // Already exists
+      }
 
     // Fill in state.
     DeviceState ds {};
@@ -94,7 +96,9 @@ ICP_offline (unsigned long id)
     // Look for id in state map
     StateMap::iterator pos = dstate.find (id);
     if (pos == dstate.end ())
+      {
         return -1;                      // No such device
+      }
     dstate.erase (id);
     return 0;
 }
@@ -222,7 +226,9 @@ ICP_get (unsigned long   id, char const *attr, void *          value, size_t len
     // Look for id in state map
     StateMap::iterator pos = dstate.find(id);
     if (pos == dstate.end ())
+      {
         return -1;                      // No such device
+      }
 
     // Depending on the attribute, return the
     // corresponding piece of state.
@@ -263,7 +269,9 @@ ICP_set (unsigned long id, char const *attr, void const *value)
     // Look for id in state map
     StateMap::iterator pos = dstate.find (id);
     if (pos == dstate.end ())
+      {
         return -1;                      // No such device
+      }
 
     // Change either location or nominal temp, depending on attr.
     if (std::strcmp (attr, "location") == 0) {

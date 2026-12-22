@@ -157,7 +157,9 @@ Peer::command ()
       break;
     }
   if (count <= 0)
-    return -1;         // Relay closed/error socket to caller
+    {
+      return -1;         // Relay closed/error socket to caller
+    }
 
   char *cmd = strtok (line, "\t \n\r");
   if (cmd == nullptr)
@@ -438,7 +440,9 @@ bool
 Test::status (int *exit_status)
 {
   if (this->running_)
-    return false;   // still running
+    {
+      return false;   // still running
+    }
 
   *exit_status = this->status_;
   this->cleanup ();

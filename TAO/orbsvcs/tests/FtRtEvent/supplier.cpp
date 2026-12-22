@@ -88,7 +88,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 
     if (CORBA::is_nil (channel.in ()))
-       return -1;
+      {
+        return -1;
+      }
 
     PortableServer::POA_var poa =
       resolve_init<PortableServer::POA> (orb.in (), "RootPOA");

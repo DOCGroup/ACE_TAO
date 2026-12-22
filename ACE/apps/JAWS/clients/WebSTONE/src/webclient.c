@@ -233,7 +233,9 @@ connectsock(char *host, NETPORT portnum, char *protocol)
       short     host_type;       /* socket type */
 
       if (resolve_addrs(host, "tcp", &host_phe, &host_ppe, &host_addr, &host_type))
-    return returnerr("Can't resolve hostname %s in get()\n", host);
+        {
+          return returnerr("Can't resolve hostname %s in get()\n", host);
+        }
       sin.sin_addr.S_ADDR = host_addr;
       sin.sin_family = PF_INET;
       proto = host_ppe.p_proto;
@@ -796,7 +798,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
     if (resolve_addrs(webserver, "tcp", &webserv_phe, &webserv_ppe, &webserv_addr, &webserv_type))
-  exit(1);
+      {
+        exit(1);
+      }
 
     /*
      * INITIALIZE DATA
@@ -1057,7 +1061,9 @@ void ClientThread(void *dummy)
      */
 
     if (testtime)
-  numloops = INFINITY;
+      {
+        numloops = INFINITY;
+      }
     GETTIMEOFDAY(&(timestat.starttime), &(timestat.starttimezone));
 
     /* LOOP UNTIL WE HIT numloops, OR WE RUN OUT OF TIME */
@@ -1240,7 +1246,9 @@ void ClientThread(void *dummy)
 
   D_PRINTF( "About to close socket\n" );
         if (NETCLOSE(mastersock))
-      D_PRINTF( "Close socket error: %s\n", neterrstr() );
+          {
+            D_PRINTF( "Close socket error: %s\n", neterrstr() );
+          }
     }
     else /* NOT A CLIENT TO A WEBMASTER */
     {
