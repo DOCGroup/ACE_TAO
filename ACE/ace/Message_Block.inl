@@ -200,7 +200,7 @@ ACE_Message_Block::msg_class () const
     }
 }
 
-ACE_INLINE int
+ACE_INLINE bool
 ACE_Message_Block::is_data_msg () const
 {
   ACE_TRACE ("ACE_Message_Block::is_data_msg");

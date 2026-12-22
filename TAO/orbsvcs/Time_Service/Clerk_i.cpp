@@ -94,7 +94,7 @@ Clerk_i::parse_args (int argc,
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
 
       case 't':  // time in secs after which the clerk should update time.

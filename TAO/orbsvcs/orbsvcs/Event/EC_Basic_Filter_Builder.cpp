@@ -99,7 +99,7 @@ TAO_EC_Basic_Filter_Builder:: recursive_build (
       }
       CORBA::ULong const source_mask = qos.dependencies[pos].event.header.source;
       CORBA::ULong const type_mask = qos.dependencies[pos].event.header.type;
-      pos++;
+      ++pos;
 
       TAO_EC_Filter *child =
         this->recursive_build (supplier, qos, pos);
@@ -117,7 +117,7 @@ TAO_EC_Basic_Filter_Builder:: recursive_build (
       }
       CORBA::ULong const source_mask = qos.dependencies[pos].event.header.source;
       CORBA::ULong const type_mask = qos.dependencies[pos].event.header.type;
-      pos++;
+      ++pos;
 
       if (pos == qos.dependencies.length ())
       {
@@ -125,7 +125,7 @@ TAO_EC_Basic_Filter_Builder:: recursive_build (
       }
       CORBA::ULong const source_value = qos.dependencies[pos].event.header.source;
       CORBA::ULong const type_value = qos.dependencies[pos].event.header.type;
-      pos++;
+      ++pos;
 
       return new TAO_EC_Masked_Type_Filter (source_mask,
                                             type_mask,
@@ -173,7 +173,7 @@ TAO_EC_Basic_Filter_Builder::
         break;
       else if (e.header.type == ACE_ES_BITMASK_DESIGNATOR)
         // These take up an extra element
-        i++;
+        ++i;
       else if (e.header.type == ACE_ES_MASKED_TYPE_DESIGNATOR)
         // These take up two extra elements
         i += 2;
@@ -185,17 +185,17 @@ TAO_EC_Basic_Filter_Builder::
         // a negation (when it is nested within a group).
         // This is isn't perfect, but its about the best we can
         // do without prefixes.
-        i++;
+        ++i;
         switch (qos.dependencies[i].event.header.type) {
         case ACE_ES_BITMASK_DESIGNATOR:
-          i++;
+          ++i;
           break;
         case ACE_ES_MASKED_TYPE_DESIGNATOR:
           i += 2;
           break;
         }
       }
-      count++;
+      ++count;
     }
   return count;
 }

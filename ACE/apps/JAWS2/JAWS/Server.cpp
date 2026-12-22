@@ -121,7 +121,7 @@ JAWS_Server::open (JAWS_Pipeline_Handler *protocol,
         n = 1;
       }
 
-      for (int i = 0; i < n * this->ratio_ - n; i++)
+      for (int i = 0; i < n * this->ratio_ - n; ++i)
         db->task ()->put (db);
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO || ACE_HAS_AIO_CALLS */

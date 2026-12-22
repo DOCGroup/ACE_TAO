@@ -47,7 +47,7 @@ public:
 
   ACEXML_Exception *duplicate () const override;
 
-  int is_a (ACEXML_Char const *name) override;
+  bool is_a (ACEXML_Char const *name) override;
 
   void print () const override;
 
@@ -85,7 +85,7 @@ public:
 
   ACEXML_Exception *duplicate () const override;
 
-  int is_a (ACEXML_Char const *name) override;
+  bool is_a (ACEXML_Char const *name) override;
 
   void print () const override;
 
@@ -120,7 +120,7 @@ public:
 
   ACEXML_Exception *duplicate () const override;
 
-  int is_a (ACEXML_Char const *name) override;
+  bool is_a (ACEXML_Char const *name) override;
 
   void print () const override;
 
@@ -155,7 +155,7 @@ public:
 
   ACEXML_Exception *duplicate () const override;
 
-  int is_a (ACEXML_Char const *name) override;
+  bool is_a (ACEXML_Char const *name) override;
 
   void print () const override;
 

@@ -53,7 +53,7 @@ HTTP_Request::HTTP_Request ()
 {
   for (size_t i = 0;
        i < HTTP_Request::NUM_HEADER_STRINGS;
-       i++)
+       ++i)
     {
       this->headers_.recognize (this->header_strings_[i]);
     }
@@ -426,7 +426,7 @@ HTTP_Request::type (char const *type_string)
 
   for (size_t i = 0;
        i < HTTP_Request::NUM_METHOD_STRINGS;
-       i++)
+       ++i)
 
     if (std::strcmp (type_string, this->method_strings_[i]) == 0)
       {
@@ -534,7 +534,7 @@ HTTP_Request::cgi_in_path (char *uri_string, char *&extra_path_info)
 
                   // move past the executable name
                 do
-                  extra_path_info++;
+                  ++extra_path_info;
                 while (*extra_path_info != '/'
                        && *extra_path_info != '?'
                        && *extra_path_info != '\0');
@@ -626,11 +626,11 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
               }
             else if (*ptr == '&' || *ptr == '=')
               {
-                count++;
+                ++count;
               }
           while (*++ptr);
 
-          count++;
+          ++count;
 
           if (std::strchr (cgi_question, '='))
             {
@@ -677,7 +677,7 @@ HTTP_Request::path (char const *uri_string)
 
   if (*file_name == '/')
     {
-      file_name++;
+      ++file_name;
       if (*file_name == '~')
         {
           char *ptr = buf;

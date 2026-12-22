@@ -25,8 +25,8 @@ test_i::test_poa (PortableServer::POA_ptr poa)
 void
 test_i::destroy_poa ()
 {
-  CORBA::Boolean const etherealize_objects = 1;
-  CORBA::Boolean const wait_for_completion = 1;
+  CORBA::Boolean const etherealize_objects = true;
+  CORBA::Boolean const wait_for_completion = true;
   this->poa_->destroy (etherealize_objects,
                        wait_for_completion);
 }
