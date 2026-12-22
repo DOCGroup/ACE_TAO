@@ -154,7 +154,7 @@ FilterClient::wait_ready ()
 void
 FilterClient::wait_consumer_complete ()
 {
-  int i = 0;
+  int i {};
   const int TIMEOUT = 30;
 
   while ( i < TIMEOUT )
@@ -286,7 +286,7 @@ FilterClient::create_EC ()
 void
 FilterClient::get_EC ()
 {
-  int i = 0;
+  int i {};
   const int TIMEOUT = 20;
   while (i < TIMEOUT)
   {
@@ -312,7 +312,7 @@ FilterClient::get_EC ()
 void
 FilterClient::create_supplieradmin ()
 {
-  CosNotifyChannelAdmin::AdminID adminid = 0;
+  CosNotifyChannelAdmin::AdminID adminid {};
 
   supplier_admin_ =
     ec_->new_for_suppliers (this->ifgop_, adminid);
@@ -474,7 +474,7 @@ FilterClient::verify_filter (CosNotifyFilter::FilterAdmin_var& admin,
 
   ACE_ASSERT (infos->length () == 2);
 
-  u_int index = 0;
+  u_int index {};
 
   for (index = 0; index < infos->length (); ++ index)
   {
