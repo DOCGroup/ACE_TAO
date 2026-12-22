@@ -860,7 +860,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
  int flags,
  int perms)
 {
-  int found = 0;
+  int found {};
 
   // This artificial scope is required since we need to let go of the
   // lock *before* registering the newly created handler with the
@@ -926,7 +926,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
  int flags,
  int perms)
 {
-  int found = 0;
+  int found {};
 
   // This artificial scope is required since we need to let go of the
   // lock *before* registering the newly created handler with the
