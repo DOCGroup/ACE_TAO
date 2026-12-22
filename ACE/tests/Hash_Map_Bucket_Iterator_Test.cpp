@@ -65,7 +65,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Hash_Map_Bucket_Iterator_Test"));
   ACE_LOG_MSG->clr_flags (ACE_Log_Msg::VERBOSE_LITE);
 
-  ACE_UINT32 i = 0;
+  ACE_UINT32 i {};
   HASH_MAP map (table_size);
 
   for (i = 0; i < iterations; ++i)

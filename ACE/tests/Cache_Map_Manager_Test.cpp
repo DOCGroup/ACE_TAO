@@ -127,7 +127,7 @@ static void
 run_iterator_cache (MAP_CACHE &cache)
 {
   size_t const iterations = cache.current_size ();
-  size_t counter = 0;
+  size_t counter {};
   MAP_CACHE::iterator end = cache.end ();
 
   for (MAP_CACHE::iterator iter = cache.begin ();
@@ -154,7 +154,7 @@ static void
 run_iterator_hash_cache (HASH_MAP_CACHE &cache)
 {
   size_t const iterations = cache.current_size ();
-  size_t counter = 0;
+  size_t counter {};
   HASH_MAP_CACHE::iterator end = cache.end ();
 
   for (HASH_MAP_CACHE::iterator iter = cache.begin ();
@@ -244,7 +244,7 @@ find_test_cache (MAP_CACHE &cache)
 {
   for (size_t i = 0; i < no_of_lookups; ++i)
     {
-      VALUE j = 0;
+      VALUE j {};
       int result = cache.find (lookup_array[i], j);
       result = cache.find (lookup_array[i]);
       ACE_TEST_ASSERT (result != -1);
@@ -273,7 +273,7 @@ find_test_hash_cache (HASH_MAP_CACHE &cache)
 {
   for (size_t i = 0; i < no_of_lookups; ++i)
     {
-      VALUE j = 0;
+      VALUE j {};
       int const result = cache.find (lookup_array[i], j);
 
       ACE_TEST_ASSERT (result != -1);
@@ -310,7 +310,7 @@ purge_test_cache (MAP_CACHE &cache)
   ACE_TEST_ASSERT (result != -1);
   ACE_UNUSED_ARG (result);
 
-  size_t resultant_size = 0;
+  size_t resultant_size {};
   if (caching_strategy_type == ACE_NULL)
     {
       resultant_size = current_map_size;
@@ -342,7 +342,7 @@ purge_test_hash_cache (HASH_MAP_CACHE &cache)
   ACE_TEST_ASSERT (result != -1);
   ACE_UNUSED_ARG (result);
 
-  size_t resultant_size = 0;
+  size_t resultant_size {};
   if (caching_strategy_type == ACE_NULL)
     {
       resultant_size = current_map_size;
@@ -361,8 +361,8 @@ static void
 functionality_test_cache (MAP_CACHING_STRATEGY &caching_strategy)
 {
   MAP_CACHE cache (caching_strategy);
-  KEY i = 0;
-  VALUE j = 0;
+  KEY i {};
+  VALUE j {};
 
   // Add it to the map now.
   for (size_t counter = 0;
@@ -405,8 +405,8 @@ static void
 functionality_test_hash_cache (HASH_MAP_CACHING_STRATEGY &caching_strategy)
 {
   HASH_MAP_CACHE cache (caching_strategy);
-  KEY i = 0;
-  VALUE j = 0;
+  KEY i {};
+  VALUE j {};
 
   // Add it to the map now.
   for (size_t counter = 0;
