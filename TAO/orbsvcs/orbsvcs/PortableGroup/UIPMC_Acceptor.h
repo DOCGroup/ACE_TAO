@@ -25,7 +25,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Note [] as sizeof used to infer length
-static const char CopyPreferredInterfaceToken[]= "$$$$";
+inline constexpr char CopyPreferredInterfaceToken[] = "$$$$";
 
 // TAO UIPMC_Acceptor concrete call definition
 
