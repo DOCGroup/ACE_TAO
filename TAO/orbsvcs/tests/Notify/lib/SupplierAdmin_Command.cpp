@@ -108,7 +108,7 @@ TAO_Notify_Tests_SupplierAdmin_Command::handle_offers ()
       // Let the user see what we're subscribed for,
   ACE_DEBUG ((LM_DEBUG, "Calling SupplierAdmin offer_change : "));
 
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   for (; i < added_.length (); ++i)
     {

@@ -118,8 +118,8 @@ void
 TAO_Notify_Tests_Periodic_Consumer::check_priority (CosNotification::PropertySeq const & prop_seq)
 {
   // Check if the event carries a Priority.
-  int event_has_priority_set = 0;
-  CORBA::Short event_priority = 0;
+  int event_has_priority_set {};
+  CORBA::Short event_priority {};
 
   for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
     {
