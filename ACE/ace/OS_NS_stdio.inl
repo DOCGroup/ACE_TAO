@@ -401,7 +401,7 @@ ACE_OS::cuserid (char *user, size_t maxlen)
       return nullptr;
     }
 
-  size_t max_length = 0;
+  size_t max_length {};
   char *userid {};
 
   if (user == nullptr)

@@ -1289,7 +1289,7 @@ ACE_InputCDR::ACE_InputCDR (ACE_InputCDR const & rhs, size_t size)
       this->start_.rd_ptr (newpos);
       this->start_.wr_ptr (newpos + size);
 
-      ACE_CDR::Octet byte_order = 0;
+      ACE_CDR::Octet byte_order {};
       (void) this->read_octet (byte_order);
       this->do_byte_swap_ = (byte_order != ACE_CDR_BYTE_ORDER);
     }
@@ -1559,7 +1559,7 @@ ACE_InputCDR::read_string (ACE_CDR::Char *&x)
       return this->good_bit_;
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1643,7 +1643,7 @@ ACE_InputCDR::read_wstring (ACE_CDR::WChar*& x)
       return (this->good_bit_ = false);
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1748,7 +1748,7 @@ ACE_InputCDR::read_string (std::string& x)
       return this->good_bit_;
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -1802,7 +1802,7 @@ ACE_InputCDR::read_wstring (std::wstring& x)
       return (this->good_bit_ = false);
     }
 
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
 
   if (!this->read_ulong (len))
     {
@@ -2116,14 +2116,14 @@ ACE_InputCDR::read_16 (ACE_CDR::LongDouble *x)
 ACE_CDR::Boolean
 ACE_InputCDR::skip_string ()
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
   if (this->read_ulong (len))
     {
       if (static_cast<ACE_CDR::ULong> (~0u) == len)
         {
           // Indirection, next Long in stream is signed offset to actual
           // string location (backwards in same stream from here).
-          ACE_CDR::Long offset = 0;
+          ACE_CDR::Long offset {};
           if (this->read_long (offset))
             {
               return true;
@@ -2142,7 +2142,7 @@ ACE_InputCDR::skip_string ()
 ACE_CDR::Boolean
 ACE_InputCDR::skip_wstring ()
 {
-  ACE_CDR::ULong len = 0;
+  ACE_CDR::ULong len {};
   ACE_CDR::Boolean continue_skipping = read_ulong (len);
 
   if (continue_skipping && len != 0)

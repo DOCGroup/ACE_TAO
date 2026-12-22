@@ -49,7 +49,7 @@ ACE_OS::open (char const *filename,
       creation = TRUNCATE_EXISTING;
     }
 
-  DWORD flags = 0;
+  DWORD flags {};
 
   if (ACE_BIT_ENABLED (mode, _O_TEMPORARY))
     {
@@ -117,7 +117,7 @@ ACE_OS::open (char const *filename,
 
   if (ACE_BIT_ENABLED (mode, _O_APPEND))
     {
-      LONG high_size = 0;
+  LONG high_size {};
       if (h != ACE_INVALID_HANDLE
           && ::SetFilePointer (h,
                                0,
@@ -206,7 +206,7 @@ ACE_OS::open (const wchar_t *filename,
       creation = TRUNCATE_EXISTING;
     }
 
-  DWORD flags = 0;
+  DWORD flags {};
 
   if (ACE_BIT_ENABLED (mode, _O_TEMPORARY))
     {
@@ -274,7 +274,7 @@ ACE_OS::open (const wchar_t *filename,
 
   if (ACE_BIT_ENABLED (mode, _O_APPEND))
     {
-      LONG high_size = 0;
+  LONG high_size {};
       if (h != ACE_INVALID_HANDLE
           && ::SetFilePointer (h,
                                0,

@@ -249,7 +249,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
       else
         {
           // Well the sections match
-          int         valueIndex = 0;
+          int         valueIndex {};
           ACE_TString valueName;
           VALUETYPE   valueType;
           VALUETYPE   rhsType;
@@ -809,7 +809,7 @@ ACE_Configuration_Win32Registry::get_string_value (ACE_Configuration_Section_Key
 
   // Get the size of the binary data from windows
   int errnum;
-  DWORD buffer_length = 0;
+  DWORD buffer_length {};
   DWORD type;
   if ((errnum = ACE_TEXT_RegQueryValueEx (base_key,
                                           t_name,
@@ -911,7 +911,7 @@ ACE_Configuration_Win32Registry::get_binary_value (
 
   // Get the size of the binary data from windows
   int errnum;
-  DWORD buffer_length = 0;
+  DWORD buffer_length {};
   DWORD type;
   if ((errnum = ACE_TEXT_RegQueryValueEx (base_key,
                                           t_name,
@@ -970,7 +970,7 @@ ACE_Configuration_Win32Registry::find_value (ACE_Configuration_Section_Key const
       return -1;
     }
 
-  DWORD buffer_length=0;
+  DWORD buffer_length {};
   DWORD type;
   int result=ACE_TEXT_RegQueryValueEx (base_key,
                                        t_name,
