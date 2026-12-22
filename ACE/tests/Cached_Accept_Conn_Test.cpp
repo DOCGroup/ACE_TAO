@@ -26,9 +26,9 @@
 #pragma warning(disable:4503)
 #endif /* _MSC_VER */
 
-int connection_accepted = 0;
-int debug = 0;
-static int caching_strategy_destruction_count = 0;
+int connection_accepted {};
+int debug {};
+static int caching_strategy_destruction_count {};
 
 class Tracking_Null_Caching_Strategy : public NULL_CACHING_STRATEGY
 {
