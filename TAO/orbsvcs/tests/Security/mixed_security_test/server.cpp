@@ -1,4 +1,5 @@
 #include <ace/SString.h>
+#include <memory>
 #include <ace/ARGV.h>
 
 #include <orbsvcs/SecurityLevel2C.h>
@@ -110,8 +111,8 @@ publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
 
   CORBA::String_var ior = orb->object_to_string (o);
 
-  FILE *output_file = ACE_OS::fopen (filename, "w");
-  if (output_file == 0)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  if (!output_file)
     {
       ACE_ERROR ((LM_ERROR,
                   "Cannot open output file %s for writing IOR\n",
@@ -120,8 +121,7 @@ publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const *filename)
                                      errno);
     }
 
-  ACE_OS::fprintf (output_file, "%s", ior.in());
-  ACE_OS::fclose (output_file);
+  ACE_OS::fprintf (output_file.get (), "%s", ior.in());
 }
 
 int

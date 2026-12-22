@@ -9,9 +9,9 @@
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 // Parses the command line arguments and returns an error status.
-static FILE *ior_output_file = 0;
 static ACE_TCHAR const *ior_output_filename = ACE_TEXT("test.ior");
 
 static int
@@ -106,20 +106,17 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       str.in ()));
         }
 
-      ior_output_file = ACE_OS::fopen (ior_output_filename, "w");
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_output_file (
+          ACE_OS::fopen (ior_output_filename, "w"), &ACE_OS::fclose);
 
-      if (ior_output_file == nullptr)
-        {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "Unable to open %s for writing: %p\n",
-                             ior_output_filename),
-                            -1);
-        }
+        if (!ior_output_file)
+          {
+            ACE_ERROR_RETURN ((LM_ERROR, "Unable to open %s for writing: %p\n", ior_output_filename), -1);
+          }
 
-      ACE_OS::fprintf (ior_output_file,
-                       "%s",
-                       str.in ());
-      ACE_OS::fclose (ior_output_file);
+        ACE_OS::fprintf (ior_output_file.get (), "%s", str.in ());
+      }
 
 
       // Make the POAs controlled by this manager active
