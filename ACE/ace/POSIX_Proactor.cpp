@@ -656,7 +656,7 @@ int
 ACE_AIOCB_Notify_Pipe_Manager::notify ()
 {
   // Send the result pointer through the pipe.
-  char char_send = 0;
+  char char_send {};
   ssize_t const ret_val = ACE::send (this->pipe_.write_handle (), &char_send, sizeof (char_send));
 
   if (ret_val < 0)
@@ -1300,7 +1300,7 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
 ssize_t
 ACE_POSIX_AIOCB_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
 {
-  size_t i = 0;
+  size_t i {};
 
   // we reserve zero slot for ACE_AIOCB_Notify_Pipe_Manager
   // so make check for ACE_AIOCB_Notify_Pipe_Manager request
@@ -1416,7 +1416,7 @@ ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
       return 0;  //  nothing to do
     }
 
-  size_t i = 0;
+  size_t i {};
 
   for (i= 0; i < this->aiocb_list_max_size_; ++i)
     {
@@ -1492,7 +1492,7 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, -1));
 
-    size_t ai = 0;
+    size_t ai {};
 
     for (ai = 0; ai < this->aiocb_list_max_size_; ++ai)
       {
@@ -1621,7 +1621,7 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (sigset_t signal_set,
   // For each signal number present in the <signal_set>, add it to
   // the signal set we use, and also set up its process signal action
   // to allow signal info to be passed into sigwait/sigtimedwait.
-  int member = 0;
+  int member {};
   for (int si = ACE_SIGRTMIN; si <= ACE_SIGRTMAX; ++si)
     {
       member = ACE_OS::sigismember (&signal_set,
@@ -1724,7 +1724,7 @@ ACE_POSIX_SIG_Proactor::create_asynch_timer
    int priority,
    int signal_number)
 {
-  int is_member = 0;
+  int is_member {};
 
   // Fix the signal number.
   if (signal_number == -1)
@@ -1825,7 +1825,7 @@ ACE_POSIX_SIG_Proactor::block_signals () const
 ssize_t
 ACE_POSIX_SIG_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
 {
-  size_t i = 0;
+  size_t i {};
 
   //try to find free slot as usual, starting from 0
   for (i = 0; i < this->aiocb_list_max_size_; ++i)
@@ -1861,7 +1861,7 @@ ACE_POSIX_SIG_Proactor::allocate_aio_slot (ACE_POSIX_Asynch_Result *result)
 int
 ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
 {
-  int result_sigwait = 0;
+  int result_sigwait {};
   siginfo_t sig_info;
 
   do
@@ -1893,12 +1893,12 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
   // Decide what to do. We always check the completion queue since it's an
   // easy, quick check. What is decided here is whether to check for
   // I/O completions and, if so, how completely to scan.
-  int flg_aio = 0;           // 1 if AIO Completion possible
+  int flg_aio {};            // 1 if AIO Completion possible
 
-  size_t index = 0;          // start index to scan aiocb list
+  size_t index {};           // start index to scan aiocb list
   size_t count = 1;          // max number of aiocbs to scan
-  int error_status = 0;
-  size_t transfer_count = 0;
+  int error_status {};
+  size_t transfer_count {};
 
   if (sig_info.si_code == SI_ASYNCIO)
     {
@@ -1926,8 +1926,8 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
       flg_aio = 1;
     }
 
-  int ret_aio = 0;
-  int ret_que = 0;
+  int ret_aio {};
+  int ret_que {};
 
   if (flg_aio)
     {
