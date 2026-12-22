@@ -168,8 +168,8 @@ private:
 int
 MCT_Config::open (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
-  int help = 0;
+  int retval {};
+  int help {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_Get_Opt getopt (argc, argv, ACE_TEXT (":?"), 1, 1);
@@ -254,7 +254,7 @@ MCT_Config::open (int argc, ACE_TCHAR *argv[])
   }
 
   // Now, let's parse it...
-  int c = 0;
+  int c {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   while ((c = getopt ()) != EOF)
@@ -833,7 +833,7 @@ int send_dgram (ACE_SOCK_Dgram &socket, ACE_INET_Addr addr, int done = 0)
 
 int producer (MCT_Config &config)
 {
-  int retval = 0;
+  int retval {};
 
   //FUZZ: disable check_for_lack_ACE_OS
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("Starting producer...\n")));
@@ -1010,7 +1010,7 @@ int advance_addr (ACE_INET_Addr &addr)
 int
 run_main (int argc, ACE_TCHAR *argv[])
 {
-  int retval = 0;
+  int retval {};
   MCT_Config config;
   retval = config.open (argc, argv);
   if (retval != 0)

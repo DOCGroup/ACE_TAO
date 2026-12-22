@@ -208,8 +208,8 @@ Reference_Counted_Event_Handler::remove_reference ()
 void
 reference_counted_event_handler_test_1 (ACE_Reactor *reactor)
 {
-  int events = 0;
-  int result = 0;
+  int events {};
+  int result {};
 
   Reference_Counted_Event_Handler *handler =
     new Reference_Counted_Event_Handler (events);
@@ -313,8 +313,8 @@ reference_counted_event_handler_test_1 (ACE_Reactor *reactor)
 void
 reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
 {
-  int events = 0;
-  int result = 0;
+  int events {};
+  int result {};
   ACE_Time_Value const one_second (1);
 
   if (test_find)
@@ -662,8 +662,8 @@ Simple_Event_Handler::handle_close (ACE_HANDLE handle,
 void
 simple_event_handler (ACE_Reactor *reactor)
 {
-  int events = 0;
-  int result = 0;
+  int events {};
+  int result {};
   ACE_Time_Value const one_second (1);
 
   if (test_find)
@@ -975,7 +975,7 @@ Closed_In_Upcall_Event_Handler::remove_reference ()
 void
 closed_in_upcall_event_handler (ACE_Reactor *reactor)
 {
-  int events = 0;
+  int events {};
 
   if (test_io)
     {

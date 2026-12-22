@@ -15,7 +15,7 @@ int
 strptime_test ()
 {
   // convert UTC time string to UTC ACE_Time_Value
-  int error_count = 0;
+  int error_count {};
   const char* original_time = "2008-06-21 23:45";
   tm lTime;
   ACE_OS::strptime(original_time, "%Y-%m-%d %H:%M", &lTime);
@@ -53,8 +53,8 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3432_Regression_Test"));
 
-  int status = 0;
-  int result = 0;
+  int status {};
+  int result {};
 
   if ((result = strptime_test ()) != 0)
   {
