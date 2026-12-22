@@ -83,7 +83,7 @@ int QueueExample::runHeapUnboundedQueue ()
   ACE_TRACE ("QueueExample::runHeapUnboundedQueue");
 
   ACE_Unbounded_Queue<DataElement*> queue;
-  for (int i = 0; i < 20; i++)
+  for (int i = 0; i < 20; ++i)
     {
       DataElement *elem {};
       ACE_NEW_RETURN(elem, DataElement (i), -1);

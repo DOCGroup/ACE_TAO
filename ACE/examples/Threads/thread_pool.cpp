@@ -102,7 +102,7 @@ Thread_Pool::svc ()
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.
 
-  for (;; count++)
+  for (;; ++count)
     {
       ACE_Message_Block *mb {};
 
@@ -187,7 +187,7 @@ producer (Thread_Pool &thread_pool)
             }
           else
           {
-            count++;
+            ++count;
           }
 
           if (count == 0 || (count % 20 == 0))

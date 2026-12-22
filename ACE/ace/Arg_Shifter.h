@@ -173,11 +173,11 @@ public:
 
   /// Returns true if there's a next item in the vector and it begins with
   /// '-'.
-  int is_option_next () const;
+  bool is_option_next () const;
 
   /// Returns true if there's a next item in the vector and it doesn't
   /// begin with '-'.
-  int is_parameter_next () const;
+  bool is_parameter_next () const;
 
   /// Returns the number of irrelevant args seen.
   int num_ignored_args () const;

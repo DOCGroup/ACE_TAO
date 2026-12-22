@@ -272,7 +272,7 @@ ACE_OS::strptime_emulation (char const *buf, char const *format, struct tm *tm)
                 }
 
               --fi;
-              tm->tm_mon--;
+              --tm->tm_mon;
 
               if (buf[bi] != '/')
                 {
@@ -328,7 +328,7 @@ ACE_OS::strptime_emulation (char const *buf, char const *format, struct tm *tm)
                   return const_cast<char*> (buf + bi);
                 }
 
-              tm->tm_yday--;
+              --tm->tm_yday;
               break;
 
             case 'm':                        /* an escaped % */
@@ -338,7 +338,7 @@ ACE_OS::strptime_emulation (char const *buf, char const *format, struct tm *tm)
                   return const_cast<char*> (buf + bi);
                 }
 
-              tm->tm_mon--;
+              --tm->tm_mon;
               break;
 
             case 'M':                        /* minute (0-59) */

@@ -48,7 +48,7 @@ int StackExample::runUnboundedStack (ACE_Allocator* allocator)
   // Pass in an allocator during construction.
   ACE_Unbounded_Stack<DataElement> ustack (allocator);
 
-  for (int m = 0; m < 100; m++)
+  for (int m = 0; m < 100; ++m)
     {
       DataElement const elem (m);
       int const result = ustack.push (elem);
@@ -72,7 +72,7 @@ int StackExample::runUnboundedStack (ACE_Allocator* allocator)
 
   // Free up some memory in the allocator.
   DataElement e;
-  for (int n = 0; n < 10; n++)
+  for (int n = 0; n < 10; ++n)
     {
       ustack.pop (e);
     }

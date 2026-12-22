@@ -1009,7 +1009,7 @@ TAO_MonitorEventChannel::get_consumers (
                     {
                       if (this->supplier_map_.find (proxys[i]) == 0)
                         {
-                          count++;
+                          ++count;
                         }
                     }
                   else
@@ -1018,7 +1018,7 @@ TAO_MonitorEventChannel::get_consumers (
 
                       if (this->supplier_map_.find (proxys[i], name) == 0)
                         {
-                          count++;
+                          ++count;
                           names->push_back (name);
                         }
                     }
@@ -1078,7 +1078,7 @@ TAO_MonitorEventChannel::get_suppliers (
                     {
                       if (this->consumer_map_.find (proxys[i]) == 0)
                         {
-                          count++;
+                          ++count;
                         }
                     }
                   else
@@ -1087,7 +1087,7 @@ TAO_MonitorEventChannel::get_suppliers (
 
                       if (this->consumer_map_.find (proxys[i], name) == 0)
                         {
-                          count++;
+                          ++count;
                           names->push_back (name);
                         }
                     }
@@ -1148,7 +1148,7 @@ TAO_MonitorEventChannel::get_admins (
         {
           if (map.find (admin_ids[j]) == 0)
             {
-              count++;
+              ++count;
             }
         }
       else
@@ -1157,7 +1157,7 @@ TAO_MonitorEventChannel::get_admins (
 
           if (map.find (admin_ids[j], name) == 0)
             {
-              count++;
+              ++count;
               names->push_back (name);
             }
         }

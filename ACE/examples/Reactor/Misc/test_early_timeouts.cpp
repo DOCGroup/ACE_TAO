@@ -56,7 +56,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_ASSERT (result == 0);
   ACE_UNUSED_ARG (result); // To avoid compile warning with ACE_NDEBUG.
 
-  for (int i = 1; i <= iterations; i++)
+  for (int i = 1; i <= iterations; ++i)
     {
       // Add dummy handle to dummy set
       dummy_handle_set.set_bit (dummy_pipe.read_handle ());
@@ -81,7 +81,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
           ACE_Time_Value const early_timeout = expected_ending_time_of_day - ending_time_of_day;
 
           // Increment number of early timers
-          no_of_early_timers++;
+          ++no_of_early_timers;
 
           // Check max early timeout
           if (early_timeout > maximum_early_timeout)

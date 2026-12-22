@@ -72,7 +72,7 @@ void
 Server_Request_Interceptor::receive_request_service_contexts (
     PortableInterceptor::ServerRequestInfo_ptr ri)
 {
-  this->request_count_++;
+  ++this->request_count_;
 
 /*  ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) receive_request_service_context called [%d] times\n",

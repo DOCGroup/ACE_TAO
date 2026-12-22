@@ -158,7 +158,7 @@ order_consumer (void *args)
         break;
       }
 
-    local_count++;
+    ++local_count;
 
     ACE_TEST_ASSERT (*expected == *mb->rd_ptr ());
   }

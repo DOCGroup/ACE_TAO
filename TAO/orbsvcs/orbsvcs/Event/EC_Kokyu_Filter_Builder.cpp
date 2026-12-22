@@ -313,7 +313,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
                                    RtecBase::TWO_WAY_CALL);
 #endif //by VS
 
-        pos++;
+        ++pos;
         return new TAO_EC_Timeout_Filter (this->event_channel_,
                                           supplier,
                                           qos_info,
@@ -324,7 +324,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 #if 1 //added by VS
   else if (e.header.type == ACE_ES_GLOBAL_DESIGNATOR)
     {
-      pos++;
+      ++pos;
       return this->recursive_build (supplier, qos, pos,
                                     scheduler,
                                     parent_info);
@@ -352,7 +352,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 
   ACE_CString name = info->entry_point.in ();
 
-  pos++;
+  ++pos;
   TAO_EC_Kokyu_Filter *filter {};
   ACE_NEW_RETURN (filter,
                   TAO_EC_Kokyu_Filter (name.c_str (),
@@ -436,7 +436,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
            || e.header.type == ACE_ES_EVENT_INTERVAL_TIMEOUT
            || e.header.type == ACE_ES_EVENT_DEADLINE_TIMEOUT)
     {
-      pos++;
+      ++pos;
 
       char buf[64];
       ACE_OS::sprintf (buf, "TIMEOUT:%umsec",
@@ -454,7 +454,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
   name = info->entry_point.in ();
   name += "#rep";
 
-  pos++;
+  ++pos;
 }
 
 CORBA::ULong

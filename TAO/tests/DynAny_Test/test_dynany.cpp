@@ -17,7 +17,7 @@
 
 #include <cstring>
 
-Test_DynAny::Test_DynAny (CORBA::ORB_var orb, int debug)
+Test_DynAny::Test_DynAny (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
     test_name_ (CORBA::string_dup ("test_dynany")),
     error_count_ (0),
@@ -705,7 +705,7 @@ Test_DynAny::run_test ()
       good = good && !fa4->equal(fa5.in ());
 
       CORBA::ShortSeq ss6(data.m_shortseq1);
-      ss6[0]++;
+      ++ss6[0];
       CORBA::Any in6;
       in6 <<= ss6;
 

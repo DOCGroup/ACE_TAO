@@ -367,7 +367,7 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
 
           // A few failures can go undetected...
           if (server_status == SHUTDOWN)
-            undetected++;
+            ++undetected;
 
           // Once a TRANSIENT is raised all future calls should fail.
           if (had_transient)

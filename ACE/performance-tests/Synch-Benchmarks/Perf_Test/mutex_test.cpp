@@ -26,8 +26,8 @@ Mutex_Test::svc ()
   while (!this->done ())
     {
       mutex.acquire ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       mutex.release ();
     }
   /* NOTREACHED */
