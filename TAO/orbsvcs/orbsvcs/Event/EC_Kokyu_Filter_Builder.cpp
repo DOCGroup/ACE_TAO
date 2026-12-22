@@ -93,8 +93,8 @@ TAO_EC_Kokyu_Filter_Builder::build (
     }
 
   ACE_CString final_consumer_rep_name;
-  RtecScheduler::handle_t h_final_consumer_rt_info = 0;
-  RtecScheduler::handle_t h_final_consumer_rep_rt_info = 0;
+  RtecScheduler::handle_t h_final_consumer_rt_info {};
+  RtecScheduler::handle_t h_final_consumer_rep_rt_info {};
 
 #ifdef EC_KOKYU_LOGGING
   ORBSVCS_DEBUG ((LM_DEBUG, "consumer rt_info found in consumerqos[%d]\n", npos));

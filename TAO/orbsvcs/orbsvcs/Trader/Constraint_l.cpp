@@ -2034,8 +2034,8 @@ extract_string(const char* total)
 CORBA::ULongLong
 trader_strtoull(const char* s, unsigned int base)
 {
-  CORBA::ULongLong result = 0;
-  CORBA::ULongLong previous = 0;
+  CORBA::ULongLong result {};
+  CORBA::ULongLong previous {};
 
   // Check for a valid base
   if (!(base == 0 || base == 8 || base == 10 || base == 16))

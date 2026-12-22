@@ -167,7 +167,7 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   this->repo_->config ()->get_integer_value (excepts_key,
                                              ACE_TEXT ("count"),
                                              count);
