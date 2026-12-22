@@ -203,12 +203,11 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       if (this->pid_file_name_ != nullptr)
         {
-          FILE* pid = ACE_OS::fopen (this->pid_file_name_, "w");
-          if (pid != nullptr)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_, "w"), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pid, "%ld\n",
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pid);
+              ACE_OS::fprintf (pid_file.get (), "%ld\n", static_cast<long> (ACE_OS::getpid ()));
             }
         }
 

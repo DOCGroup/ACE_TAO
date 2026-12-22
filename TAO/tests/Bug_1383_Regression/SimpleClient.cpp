@@ -1,4 +1,5 @@
 #include "tao/corba.h"
+#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Thread.h"
 #include "simpleC.h"
@@ -90,15 +91,15 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         {
           CORBA::String_var const str = _orb->object_to_string(callee.in ());
-          FILE *output_file= ACE_OS::fopen ("ior", "w");
-          if (output_file == 0)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+            ACE_OS::fopen ("ior", "w"), &ACE_OS::fclose);
+          if (!output_file)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                 "Cannot open output file for writing IOR: ior\n"),
                                 1);
             }
-          ACE_OS::fprintf (output_file, "%s", str.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", str.in ());
         }
 
       // create a reference with two profiles with the first on being
