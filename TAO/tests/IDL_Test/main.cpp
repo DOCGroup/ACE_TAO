@@ -986,7 +986,7 @@ test_floating_constants (int &error_count)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  int error_count = 0;
+  int error_count {};
 
   CORBA::Any source_any;
   source_any <<= CORBA::Long (42);

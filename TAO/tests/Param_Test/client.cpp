@@ -28,7 +28,7 @@ Param_Test_Client<T>::Param_Test_Client (CORBA::ORB_ptr orb,
 template <class T> int
 Param_Test_Client<T>::run_sii_test ()
 {
-  CORBA::ULong i = 0;  // loop index
+  CORBA::ULong i {};   // loop index
   Options *opt = OPTIONS::instance (); // get the options
   char const *opname = this->test_object_->opname (); // operation
 

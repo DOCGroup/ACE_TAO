@@ -63,7 +63,7 @@ Test_TypeCode::init_parameters (Param_Test_ptr)
       Param_Test::_tc_Nested_Struct
     };
 
-  static CORBA::ULong index = 0;
+  static CORBA::ULong index {};
 
   this->tc_holder_ = CORBA::TypeCode::_duplicate (tc_table [index]);
   this->in_ = this->tc_holder_;
