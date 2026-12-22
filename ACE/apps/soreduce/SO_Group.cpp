@@ -46,8 +46,8 @@ SO_Group::add_executable (char const *path)
 
   while (true)
   {
-    int len = 0;
-    int nread = 0;
+    int len {};
+    int nread {};
     bool bogus = false;
 
     // Skip initial whitespace.

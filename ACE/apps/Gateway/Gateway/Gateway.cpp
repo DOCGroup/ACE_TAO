@@ -205,7 +205,7 @@ Gateway::parse_connection_config_file ()
 
   // Keep track of the previous connection id to make sure the
   // connection config file isn't corrupted.
-  int previous_connection_id = 0;
+  int previous_connection_id {};
 
   // Read config file one line at a time.
 

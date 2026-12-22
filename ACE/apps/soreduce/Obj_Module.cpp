@@ -54,7 +54,7 @@ Obj_Module::add_extref()
 int
 Obj_Module::read_line (ACE_HANDLE src, ACE_Message_Block *&buf)
 {
-  int eoln = 0;
+  int eoln {};
   //  ACE_Time_Value timeout (1,0);
   if (buf == nullptr) {
     char dummy;
@@ -117,8 +117,8 @@ Obj_Module::add_source(char const *p, bool imports_only)
   }
   nm_opts.release_handles();
 
-  size_t import_lines = 0;
-  size_t export_lines = 0;
+  size_t import_lines {};
+  size_t export_lines {};
   ACE_Message_Block im_buffer (102400);
   ACE_Message_Block ex_buffer (102400);
   ACE_Message_Block *im_buf_cur {&im_buffer};

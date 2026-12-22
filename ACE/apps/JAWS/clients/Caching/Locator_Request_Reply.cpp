@@ -137,7 +137,7 @@ ACE_URL_Locator_Request::encode ()
   ACE_TRACE ("ACE_URL_Locator_Request::encode");
 
   size_t const buf_size = this->size ();
-  size_t total_length = 0;
+  size_t total_length {};
 
   char *buffer {};
   ACE_NEW_RETURN (buffer, char [buf_size], 0);
@@ -199,7 +199,7 @@ ACE_URL_Locator_Request::decode (void *buffer)
   char * const cbuffer = static_cast<char *> (buffer);
 
   size_t buf_size;
-  size_t total_length = 0;
+  size_t total_length {};
 
   DECODE_UINT32 (cbuffer, total_length, buf_size);
   // Decode length of buffer size first.
@@ -415,7 +415,7 @@ ACE_URL_Locator_Reply::encode ()
   ACE_TRACE ("ACE_URL_Locator_Reply::encode");
 
   size_t const buf_size = this->size ();
-  size_t total_length = 0;
+  size_t total_length {};
 
   char *buffer {};
   ACE_NEW_RETURN (buffer, char [buf_size], 0);
@@ -468,7 +468,7 @@ ACE_URL_Locator_Reply::decode (void *buffer)
   char * const cbuffer = static_cast<char *> (buffer);
 
   size_t buf_size;
-  size_t total_length = 0;
+  size_t total_length {};
 
   DECODE_UINT32 (cbuffer, total_length, buf_size);
   // Get the length of the buffer first.
