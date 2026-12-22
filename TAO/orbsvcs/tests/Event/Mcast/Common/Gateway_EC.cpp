@@ -1,4 +1,5 @@
 #include "Gateway_EC.h"
+#include <memory>
 #include "orbsvcs/Event/EC_Default_Factory.h"
 #include "orbsvcs/Event/ECG_Mcast_Gateway.h"
 #include "orbsvcs/Event/EC_Lifetime_Utils_T.h"
@@ -59,8 +60,9 @@ Gateway_EC::write_ior_file (CORBA::ORB_ptr orb,
   CORBA::String_var str;
   str = orb->object_to_string (ec);
 
-  FILE *output_file= ACE_OS::fopen (this->ec_ior_file_, "w");
-  if (output_file == 0)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+    ACE_OS::fopen (this->ec_ior_file_, "w"), &ACE_OS::fclose);
+  if (!output_file)
     {
       ACE_ERROR ((LM_ERROR,
                   "Cannot open output file for writing IOR: %s",
@@ -68,8 +70,7 @@ Gateway_EC::write_ior_file (CORBA::ORB_ptr orb,
       throw CORBA::INTERNAL ();
     }
 
-  ACE_OS::fprintf (output_file, "%s", str.in ());
-  ACE_OS::fclose (output_file);
+  ACE_OS::fprintf (output_file.get (), "%s", str.in ());
 }
 
 int

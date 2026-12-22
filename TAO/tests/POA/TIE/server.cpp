@@ -4,6 +4,8 @@
  *  @author Irfan Pyarali
  */
 #include "ace/streams.h"
+#include <memory>
+#include <cstring>
 #include "ace/SString.h"
 #include "test_i.h"
 #include "ace/OS_NS_stdio.h"
@@ -58,6 +60,27 @@ parse_args (int argc, ACE_TCHAR *argv[])
                           -1);
       }
   // Indicates successful parsing of the command line
+  return 0;
+}
+
+static int
+write_ior (ACE_TCHAR const *filename, char const *ior)
+{
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> ior_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  if (!ior_file)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Cannot open IOR file %s: %p\n"), filename, ACE_TEXT ("fopen")), -1);
+    }
+
+  int const result = ACE_OS::fprintf (ior_file.get (), "%s", ior);
+  if (result < 0 || static_cast<size_t> (result) != std::strlen (ior))
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed writing IOR to %s\n"), filename), -1);
+    }
+  if (ACE_OS::fclose (ior_file.release ()) != 0)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Failed closing IOR file %s: %p\n"), filename, ACE_TEXT ("fclose")), -1);
+    }
   return 0;
 }
 
@@ -174,67 +197,23 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Stringyfy all the object references and print them out.
       CORBA::String_var const forth_ior = orb->object_to_string (a_tie.in ());
 
-      FILE *output_file_1 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_1), "w");
-      FILE *output_file_2 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_2), "w");
-      FILE *output_file_3 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_3), "w");
-      FILE *output_file_4 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_4), "w");
-
-      if (output_file_1)
-      {
-        ACE_OS::fprintf (output_file_1,
-                         "%s",
-                         first_ior.in ());
-        ACE_OS::fclose (output_file_1);
-      }
-
-      if (output_file_2)
-      {
-        ACE_OS::fprintf (output_file_2,
-                         "%s",
-                         second_ior.in ());
-        ACE_OS::fclose (output_file_2);
-      }
-
-      if (output_file_3)
-      {
-        ACE_OS::fprintf (output_file_3,
-                         "%s",
-                         third_ior.in ());
-        ACE_OS::fclose (output_file_3);
-      }
-
-      if (output_file_4)
-      {
-        ACE_OS::fprintf (output_file_4,
-                         "%s",
-                         forth_ior.in ());
-        ACE_OS::fclose (output_file_4);
-      }
-
       // Stringyfy all the object references and print them out.
       CORBA::String_var const fifth_ior = orb->object_to_string (b_tie.in ());
 
       // Stringyfy all the object references and print them out.
       CORBA::String_var const sixth_ior = orb->object_to_string (c_tie.in ());
 
-      FILE *output_file_5 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_5), "w");
-      FILE *output_file_6 = ACE_OS::fopen (ACE_TEXT_ALWAYS_CHAR(ior_6), "w");
-
-      if (output_file_5)
-      {
-        ACE_OS::fprintf (output_file_5,
-                         "%s",
-                         fifth_ior.in ());
-        ACE_OS::fclose (output_file_5);
-      }
-
-      if (output_file_6)
-      {
-        ACE_OS::fprintf (output_file_6,
-                         "%s",
-                         sixth_ior.in ());
-        ACE_OS::fclose (output_file_6);
-      }
+      if (write_ior (ior_1, first_ior.in ()) != 0 ||
+          write_ior (ior_2, second_ior.in ()) != 0 ||
+          write_ior (ior_3, third_ior.in ()) != 0 ||
+          write_ior (ior_4, forth_ior.in ()) != 0 ||
+          write_ior (ior_5, fifth_ior.in ()) != 0 ||
+          write_ior (ior_6, sixth_ior.in ()) != 0)
+        {
+          root_poa->destroy (true, true);
+          orb->destroy ();
+          return -1;
+        }
 
       poa_manager->activate ();
 

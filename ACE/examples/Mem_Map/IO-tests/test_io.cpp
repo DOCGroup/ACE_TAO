@@ -1,6 +1,7 @@
 // Test program for different methods of copying files.
 
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 #include "ace/OS_NS_unistd.h"
 #include "ace/ACE.h"
 #include "ace/Profile_Timer.h"
@@ -169,12 +170,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_Sig_Action sa ((ACE_SignalHandler) cleanup, SIGINT);
   ACE_UNUSED_ARG (sa);
 
-  FILE *input_fp =
-    ACE_OS::fopen (input_filename, ACE_TEXT ("r"));
-  FILE *output_fp =
-    ACE_OS::fopen (output_filename, ACE_TEXT ("w+"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> input_file (
+    ACE_OS::fopen (input_filename, ACE_TEXT ("r")), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+    ACE_OS::fopen (output_filename, ACE_TEXT ("w+")), &ACE_OS::fclose);
 
-  if (input_fp == nullptr)
+  if (!input_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -182,7 +183,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  if (output_fp == nullptr)
+  if (!output_file)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
@@ -193,15 +194,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   ACE_OS::unlink (output_filename);
 
   if (run_tests (iteration_count,
-                 input_fp,
-                 output_fp) == -1)
+                 input_file.get (),
+                 output_file.get ()) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("run_tests")),
                         -1);
     }
 
-  if (ACE_OS::fclose (input_fp) == -1
-      || ACE_OS::fclose (output_fp) == -1)
+  if (ACE_OS::fclose (input_file.release ()) == -1
+      || ACE_OS::fclose (output_file.release ()) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fclose")),
                       -1);
   cleanup ();

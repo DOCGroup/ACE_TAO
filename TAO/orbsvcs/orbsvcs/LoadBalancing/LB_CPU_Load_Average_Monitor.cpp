@@ -1,4 +1,5 @@
 #include "orbsvcs/LoadBalancing/LB_CPU_Load_Average_Monitor.h"
+#include <memory>
 #include "tao/ORB_Constants.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_stdio.h"
@@ -123,18 +124,19 @@ TAO_LB_CPU_Load_Average_Monitor::loads ()
   // defined.
 
   // Obtain the load average directly from the `/proc' filesystem.
-  FILE * s = ACE_OS::fopen ("/proc/loadavg", "r");
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const loadavg_file (
+      ACE_OS::fopen ("/proc/loadavg", "r"), &ACE_OS::fclose);
 
-  if (s == nullptr)
-    throw CORBA::NO_IMPLEMENT (
-      CORBA::SystemException::_tao_minor_code (
-        TAO::VMCID,
-        errno),
-      CORBA::COMPLETED_NO);
+    if (!loadavg_file)
+      throw CORBA::NO_IMPLEMENT (
+        CORBA::SystemException::_tao_minor_code (
+          TAO::VMCID,
+          errno),
+        CORBA::COMPLETED_NO);
 
-  fscanf (s, "%f", &loadavg[0]);
-
-  (void) ACE_OS::fclose (s);
+    fscanf (loadavg_file.get (), "%f", &loadavg[0]);
+  }
 
   int const samples = 1;
 

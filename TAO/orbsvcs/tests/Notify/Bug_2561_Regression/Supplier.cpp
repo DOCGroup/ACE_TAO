@@ -156,10 +156,13 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
               CORBA::String_var ior =
                 client.orb ()->object_to_string (sig.in ());
 
-              FILE *output_file= ACE_OS::fopen (ior_output_file, ACE_TEXT ("w"));
-              ACE_ASSERT (output_file != 0);
-              ACE_OS::fprintf (output_file, "%s", ior.in ());
-              ACE_OS::fclose (output_file);
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+                ACE_OS::fopen (ior_output_file, ACE_TEXT ("w")), &ACE_OS::fclose);
+              if (!output_file)
+                {
+                  ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")), 1);
+                }
+              ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
             }
 
           CosNotifyChannelAdmin::SupplierAdmin_var admin =

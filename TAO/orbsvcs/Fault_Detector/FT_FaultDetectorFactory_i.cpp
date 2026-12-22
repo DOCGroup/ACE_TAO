@@ -100,11 +100,11 @@ void TAO::FT_FaultDetectorFactory_i::shutdown_i ()
 int TAO::FT_FaultDetectorFactory_i::write_ior ()
 {
   int result = -1;
-  FILE* out = ACE_OS::fopen (this->ior_output_file_, "w");
-  if (out)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+    ACE_OS::fopen (this->ior_output_file_, "w"), &ACE_OS::fclose);
+  if (ior_file)
   {
-    ACE_OS::fprintf (out, "%s", this->ior_.in ());
-    ACE_OS::fclose (out);
+    ACE_OS::fprintf (ior_file.get (), "%s", this->ior_.in ());
     result = 0;
   }
   else
