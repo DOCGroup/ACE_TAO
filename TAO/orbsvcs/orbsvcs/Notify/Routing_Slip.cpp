@@ -678,7 +678,7 @@ Routing_Slip::enter_state_reloaded (Routing_Slip_Guard & guard)
   if (DEBUG_LEVEL > 8)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
-        ACE_TEXT ("(%P|%t) Routing Slip #&d: enter state RELOADED\n"),
+        ACE_TEXT ("(%P|%t) Routing Slip #%d: enter state RELOADED\n"),
         this->sequence_
         ));
     }
