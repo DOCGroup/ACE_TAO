@@ -76,7 +76,8 @@ class Worker : public ACE_Task_Base
 public:
   Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
-  // = The Task_Base methods
+  /// @name ACE task methods
+  /// @{
   int svc () override;
 
   /// Return the kind of exception caught by the worker.
@@ -89,13 +90,14 @@ public:
 
   /// Mark the test as done.
   void done ();
+  /// @}
 
 private:
   void record_exception (int kind);
 
   /// The ORB reference.
   CORBA::ORB_var orb_ {};
-  // The exceptions caught.
+  /// The exceptions caught.
   int received_ex_kind_ {TAO::FOE_NON};
   // The number of received exceptions.
   int num_received_ex_ {};

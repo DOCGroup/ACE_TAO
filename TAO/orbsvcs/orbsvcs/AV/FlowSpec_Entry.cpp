@@ -378,7 +378,10 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
               }
               break;
             default:
-              if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+              if (TAO_debug_level > 0)
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+                }
             }
         }
       else
@@ -475,7 +478,10 @@ TAO_FlowSpec_Entry::parse_address (char const *address,
               }
               break;
             default:
-              if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+              if (TAO_debug_level > 0)
+                {
+                  ORBSVCS_DEBUG ((LM_DEBUG,"ATM support not added yet\n"));
+                }
             }
         }
     }
@@ -832,8 +838,11 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
       this->entry_ += "\\";
       this->entry_ += peer_address_str;
     }
-  else ORBSVCS_DEBUG ((LM_DEBUG,
-                   "No peer address specified\n"));
+  else
+    {
+      ORBSVCS_DEBUG ((LM_DEBUG,
+                     "No peer address specified\n"));
+    }
 
   if (TAO_debug_level > 0)
   {

@@ -57,7 +57,9 @@ ACE_MEM_SAP::create_shm_malloc (ACE_TCHAR const *name,
   ACE_TRACE ("ACE_MEM_SAP::create_shm_malloc");
 
   if (this->shm_malloc_ != nullptr)
-    return -1;                  // already initialized.
+    {
+      return -1;                  // already initialized.
+    }
 
   ACE_NEW_RETURN (this->shm_malloc_,
                   MALLOC_TYPE (name,

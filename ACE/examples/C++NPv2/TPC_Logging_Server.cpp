@@ -99,7 +99,10 @@ int TPC_Logging_Acceptor::accept_svc_handler
      SSL_VERIFY_PEER | SSL_VERIFY_FAIL_IF_NO_PEER_CERT,
      nullptr);
   if (SSL_accept (ssl_) == -1
-      || SSL_shutdown (ssl_) == -1) return -1;
+      || SSL_shutdown (ssl_) == -1)
+    {
+      return -1;
+    }
   return 0;
 }
 

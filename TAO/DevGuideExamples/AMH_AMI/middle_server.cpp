@@ -76,7 +76,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     if (use_synch)
       servant = new Middle_i (peer.in ());
     else
-      servant = new Asynch_Middle_i (poa.in (), peer.in ());
+      {
+        servant = new Asynch_Middle_i (poa.in (), peer.in ());
+      }
 
     // Register the servant with the RootPOA, obtain its object
     // reference, stringify it, and write it to a file.

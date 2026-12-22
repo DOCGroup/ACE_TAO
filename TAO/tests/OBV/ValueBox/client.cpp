@@ -361,9 +361,18 @@ int test_basic_invocations (Test * test_object)
                 "(%P|%t) test_basic_invocations: caught a C++ exception\n"));
       fail = 1;
     }
-  if (p1) p1->_remove_ref ();
-  if (p2) p2->_remove_ref ();
-  if (p3) p3->_remove_ref ();
+  if (p1)
+    {
+      p1->_remove_ref ();
+    }
+  if (p2)
+    {
+      p2->_remove_ref ();
+    }
+  if (p3)
+    {
+      p3->_remove_ref ();
+    }
 
   if (mp1)
   {
@@ -532,9 +541,18 @@ int test_boxed_string_invocations (Test * test_object)
                   "caught a C++ exception\n"));
       fail = 1;
     }
-  if (p1) p1->_remove_ref ();
-  if (p2) p2->_remove_ref ();
-  if (p3) p3->_remove_ref ();
+  if (p1)
+    {
+      p1->_remove_ref ();
+    }
+  if (p2)
+    {
+      p2->_remove_ref ();
+    }
+  if (p3)
+    {
+      p3->_remove_ref ();
+    }
 
   return fail;
 }
@@ -704,9 +722,18 @@ int test_boxed_sequence_invocations (Test * test_object)
       fail = 1;
     }
 
-  if (p1) p1->_remove_ref ();
-  if (p2) p2->_remove_ref ();
-  if (p3) p3->_remove_ref ();
+  if (p1)
+    {
+      p1->_remove_ref ();
+    }
+  if (p2)
+    {
+      p2->_remove_ref ();
+    }
+  if (p3)
+    {
+      p3->_remove_ref ();
+    }
 
   return fail;
 }

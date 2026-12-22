@@ -59,8 +59,8 @@ class Handler : public ACE_Svc_Handler<ACE_SSL_SOCK_Stream, ACE_NULL_SYNCH>
 
 public:
   //FUZZ: disable check_for_lack_ACE_OS
+  /// Generic initialization method.
   int open (void * = nullptr) override;
-  // Generic initialization method.
 
   /// Closes down and deletes this handler.
   int close (u_long) override;

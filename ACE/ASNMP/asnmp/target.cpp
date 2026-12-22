@@ -288,10 +288,14 @@ bool operator== (UdpTarget const &lhs, UdpTarget const &rhs)
 {
   // need to compare all the members of a UdpTarget
   if ( lhs.read_community_ != rhs.read_community_)
-    return false;  // !=
+    {
+      return false;  // !=
+    }
 
   if ( lhs.write_community_ != rhs.write_community_)
-    return false;  // !=
+    {
+      return false;  // !=
+    }
 
   if ( lhs.udp_address_ != rhs.udp_address_)
   {

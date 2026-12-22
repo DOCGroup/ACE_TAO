@@ -207,7 +207,9 @@ TAO::PICurrent_Impl::push ()
       this->orb_core_->set_tss_resource (this->tss_slot_, currentHead->push_);
     }
   else
-    throw ::CORBA::INTERNAL (); // Should only call push if we have a stack
+    {
+      throw ::CORBA::INTERNAL (); // Should only call push if we have a stack
+    }
 }
 
 void
@@ -221,10 +223,14 @@ TAO::PICurrent_Impl::pop ()
       if (currentHead->pop_)
         orb_core_->set_tss_resource (tss_slot_, currentHead->pop_);
       else
-        throw ::CORBA::INTERNAL (); // Too many pop's
+        {
+          throw ::CORBA::INTERNAL (); // Too many pop's
+        }
     }
   else
-    throw ::CORBA::INTERNAL (); // Should only call push if we have a stack
+    {
+      throw ::CORBA::INTERNAL (); // Should only call push if we have a stack
+    }
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

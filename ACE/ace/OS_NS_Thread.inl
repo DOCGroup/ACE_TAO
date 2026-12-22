@@ -304,7 +304,9 @@ ACE_OS::cond_init (ACE_cond_t *cv,
       result = 0;
     }
   else
-     result = -1;       // ACE_ADAPT_RETVAL used it for intermediate status
+    {
+      result = -1;       // ACE_ADAPT_RETVAL used it for intermediate status
+    }
 
   return result;
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
@@ -391,7 +393,9 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
   timespec_t ts;
 
   if (timeout != nullptr)
-    ts = *timeout; // Calls ACE_Time_Value::operator timespec_t().
+    {
+      ts = *timeout; // Calls ACE_Time_Value::operator timespec_t().
+    }
 
 #   if defined (ACE_HAS_PTHREADS)
 
@@ -429,7 +433,9 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
   return result;
 #   endif /* ACE_HAS_PTHREADS */
   if (timeout != nullptr)
-    timeout->set (ts); // Update the time value before returning.
+    {
+      timeout->set (ts); // Update the time value before returning.
+    }
 
   return result;
 # else
@@ -911,7 +917,9 @@ ACE_OS::recursive_mutex_trylock (ACE_recursive_thread_mutex_t *m)
 
   // Acquire the guard.
   if (ACE_OS::thread_mutex_lock (&m->nesting_mutex_) == -1)
-    result = -1;
+    {
+      result = -1;
+    }
   else
   {
       // If there's no contention, just grab the lock immediately.
@@ -1025,7 +1033,9 @@ ACE_OS::rw_rdlock (ACE_rwlock_t *rw)
 #   endif /* ACE_HAS_PTHREADS */
   int result = 0;
   if (ACE_OS::mutex_lock (&rw->lock_) == -1)
-    result = -1; // -1 means didn't get the mutex.
+    {
+      result = -1; // -1 means didn't get the mutex.
+    }
   else
     {
       // Give preference to writers who are waiting.
@@ -1173,13 +1183,12 @@ ACE_OS::rw_trywrlock_upgrade (ACE_rwlock_t *rw)
   ACE_PTHREAD_CLEANUP_PUSH (&rw->lock_);
 #   endif /* defined (ACE_HAS_PTHREADS) */
 
+  // -1 means didn't get the mutex, error
   if (ACE_OS::mutex_lock (&rw->lock_) == -1)
     {
       return -1;
     }
-    // -1 means didn't get the mutex, error
   else if (rw->important_writer_)
-    // an other reader upgrades already
     {
       // an other reader upgrades already
       result = -1;
@@ -1308,7 +1317,9 @@ ACE_OS::rw_wrlock (ACE_rwlock_t *rw)
   int result = 0;
 
   if (ACE_OS::mutex_lock (&rw->lock_) == -1)
-    result = -1; // -1 means didn't get the mutex.
+    {
+      result = -1; // -1 means didn't get the mutex.
+    }
   else
     {
       while (rw->ref_count_ != 0)
@@ -1704,7 +1715,9 @@ ACE_OS::sema_init (ACE_sema_t *s,
         }
     }
     else
-      creator = true; // remember we created it for initialization at end
+      {
+        creator = true; // remember we created it for initialization at end
+      }
 
   // for processshared semaphores remember who we are to be able to remove
   // the FIFO when we're done with it
@@ -2335,7 +2348,9 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
   int msec_timeout;
 
   if (tv == ACE_Time_Value::zero)
-    msec_timeout = 0; // Do a "poll."
+    {
+      msec_timeout = 0; // Do a "poll."
+    }
   else
     {
       // Note that we must convert between absolute time (which is
@@ -3248,13 +3263,17 @@ ACE_OS::thr_sigsetmask (int how,
         // which it is on VxWorks 5.2, so bit operations are done simply . . .
         ::sigsetmask (how == SIG_BLOCK ? (old_mask |= *nsm) : (old_mask &= ~*nsm));
         if (osm)
-          *osm = old_mask;
+          {
+            *osm = old_mask;
+          }
         break;
       }
     case SIG_SETMASK:
       old_mask = ::sigsetmask (*nsm);
       if (osm)
-        *osm = old_mask;
+        {
+          *osm = old_mask;
+        }
       break;
     default:
       return -1;

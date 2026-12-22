@@ -64,16 +64,22 @@ protected:
   virtual int send_request (ACE_Time_Request &);
   /// @}
 
-  // = Demultiplexing hooks.
-  /// Return the underlying <ACE_HANDLE>.
+  /// @name Demultiplexing hooks.
+  /// @{
+  /// Return the underlying @c ACE_HANDLE.
   ACE_HANDLE get_handle () const override;
 
   /// Callback method invoked by the @c ACE_Reactor when client events
   /// arrive.
   int handle_input (ACE_HANDLE) override;
+  /// @}
+
+  /// @name Timer hook.
+  /// @{
 
   /// Enable clients to limit the amount of time they wait.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
+  /// @}
 
 private:
   /// Cache request from the client.

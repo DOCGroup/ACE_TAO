@@ -181,7 +181,9 @@ ACE_Priority_Reactor::dispatch_io_set (int number_of_active_handles,
                                      mask);
 
           if (this->state_changed_)
-            this->state_changed_ = false; // so it will not rebuild it ...
+            {
+              this->state_changed_ = false; // so it will not rebuild it ...
+            }
         }
 
       // Even if we are aborting the loop due to this->state_changed

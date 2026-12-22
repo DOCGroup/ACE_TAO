@@ -108,7 +108,9 @@ TAO_LB_LoadMinimum::push_loads (
           CosLoadBalancing::Load & previous_load = entry->int_id_;
 
           if (previous_load.id != new_load.id)
-            throw CORBA::BAD_PARAM ();  // Somebody switched
+            {
+              throw CORBA::BAD_PARAM ();  // Somebody switched
+            }
                                               // LoadIds on us!
 
           previous_load.value =
@@ -231,7 +233,9 @@ TAO_LB_LoadMinimum::analyze_loads (
     CosLoadBalancing::LoadManager_ptr load_manager)
 {
     if (CORBA::is_nil (load_manager))
-    throw CORBA::BAD_PARAM ();
+      {
+        throw CORBA::BAD_PARAM ();
+      }
 
   PortableGroup::Locations_var locations =
     load_manager->locations_of_members (object_group);

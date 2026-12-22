@@ -29,7 +29,9 @@ ClientRequestInterceptor::send_request (PortableInterceptor::ClientRequestInfo_p
   CORBA::String_var op = ri->operation ();
 
   if (std::strcmp (op.in (), "invoke_me") != 0)
-    return; // Don't mess with PICurrent if not invoking test method.
+    {
+      return; // Don't mess with PICurrent if not invoking test method.
+    }
 
   try
     {

@@ -287,7 +287,10 @@ int AIO_CLD_Connector::validate_connection
   SSL_set_verify (ssl_, SSL_VERIFY_PEER, nullptr);
 
   if (SSL_connect (ssl_) == -1
-      || SSL_shutdown (ssl_) == -1) return -1;
+      || SSL_shutdown (ssl_) == -1)
+    {
+      return -1;
+    }
   return 0;
 }
 

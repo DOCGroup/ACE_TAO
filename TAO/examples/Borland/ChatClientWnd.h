@@ -36,10 +36,10 @@ private:
   /// We run the orb's main loop in a separate thread.
   std::unique_ptr<TORBThread> orb_thread_ {};
 
-  // Our orb. Order is important! The orb must have a longer lifetime than
-  // any of the servants or stub vars/ptrs. Therefore we declare the orb var
-  // first. There is probably a better way to do this, maybe by using a
-  // singleton.
+  /// Our orb. Order is important! The orb must have a longer lifetime than
+  /// any of the servants or stub vars/ptrs. Therefore we declare the orb var
+  /// first. There is probably a better way to do this, maybe by using a
+  /// singleton.
   CORBA::ORB_var orb_ {};
 
   /// Server object ptr.

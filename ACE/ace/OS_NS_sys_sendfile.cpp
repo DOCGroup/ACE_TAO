@@ -76,7 +76,9 @@ ACE_OS::sendfile_emulation (ACE_HANDLE out_fd,
     }
 
   if (r > 0)
-    *offset += static_cast<off_t> (r);
+    {
+      *offset += static_cast<off_t> (r);
+    }
 
   return r;
 }

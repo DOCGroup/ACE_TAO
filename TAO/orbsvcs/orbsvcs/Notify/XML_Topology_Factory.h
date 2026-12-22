@@ -51,11 +51,11 @@ namespace TAO_Notify
     XML_Topology_Factory &operator= (XML_Topology_Factory const &) = delete;
     XML_Topology_Factory &operator= (XML_Topology_Factory &&) = delete;
 
-    ////////////////////////////////////
-    // Override Topology_Factory methods
-    // documented in Topology_Factory.h
+    /// @name Topology_Factory operations
+    /// @{
     Topology_Saver* create_saver () override;
     Topology_Loader* create_loader() override;
+    /// @}
 
     ////////////////////////////////
     // Override Share_Object methods

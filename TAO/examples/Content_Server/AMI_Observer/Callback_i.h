@@ -56,10 +56,10 @@ private:
   /// allocated on the heap.
   ~Callback_i () override;
 
-  /// Returns true if the metadata was received.
+  /// Check whether the metadata was received.
   bool metadata_received ();
 
-  /// Returns true if the entire content was received.
+  /// Check whether the entire content was received.
   bool content_received ();
 
   /// Get the name of the viewer associated with the file being

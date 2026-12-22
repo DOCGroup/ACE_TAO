@@ -64,7 +64,6 @@ private:
 
   /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
-  // Handle to the name service.
 
   DsNotifyLogAdmin::NotifyLogFactory_var notify_log_factory_;
 
