@@ -150,7 +150,7 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(ACE_UINT32 *ssrc_list,
 RTCP_BYE_Packet::RTCP_BYE_Packet(char* buffer, int *len)
                  : RTCP_Packet(buffer)
 {
-  unsigned int index = 0;
+  unsigned int index {};
   unsigned int j;
 
   // The common part of the header is initialized in the parent.
@@ -309,7 +309,7 @@ RTCP_RR_Packet::RTCP_RR_Packet (char* buffer,
                                 int *len)
   :RTCP_Packet (buffer)
 {
-  unsigned int i = 0;
+  unsigned int i {};
   std::unique_ptr<RR_Block> *next_block = std::addressof (this->rr_);
 
   // The common part of the header is initialized in the parent.
@@ -939,7 +939,7 @@ RTCP_SR_Packet::RTCP_SR_Packet (char* buffer,
                                 int *len)
                 : RTCP_Packet (buffer)
 {
-  unsigned int i = 0;
+  unsigned int i {};
   std::unique_ptr<RR_Block> *next_block = std::addressof (this->rr_);
 
   // The common part of the header is initialized in the parent.
@@ -999,7 +999,7 @@ unsigned int RTCP_SR_Packet::packet_size ()
 
 void RTCP_SR_Packet::build_packet()
 {
-  int index = 0;
+  int index {};
   RR_Block *local_block_ptr;
 
   this->packet_data_.reset (new (std::nothrow) char[this->packet_size ()]);

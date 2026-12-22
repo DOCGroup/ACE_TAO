@@ -590,7 +590,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   RTCP_SDES_Packet sdes;
   ACE_CString value = "";
   ACE_CString note = "";
-  unsigned char sdes_type = 0;
+  unsigned char sdes_type {};
   std::unique_ptr<RTCP_BYE_Packet> bye_packet;  // only used for bye
   ACE_UINT32 ssrc_list[1];          // only used for bye
 
@@ -732,7 +732,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   char *bye_ptr {};
   ACE_UINT16 cp_length;
   ACE_UINT16 sdes_length;
-  ACE_UINT16 bye_length = 0;
+  ACE_UINT16 bye_length {};
   cp->get_packet_data (std::addressof (cp_ptr), cp_length);
   sdes.get_packet_data (std::addressof (sdes_ptr), sdes_length);
   if (bye_packet)
@@ -765,7 +765,7 @@ void
 TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
                                    void *& /*arg*/)
 {
-  int senders = 0;
+  int senders {};
   int members = 1;  // count self as member
 
   // TODO: this should be 5% of the session bw

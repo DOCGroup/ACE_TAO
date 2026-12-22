@@ -121,7 +121,7 @@ RTP_Packet::RTP_Packet(unsigned char padding,
 {
   //size of header (in octets) without contributing sources
   ACE_UINT16 size = 3*4;
-  int index = 0;
+  int index {};
 
   if (data_size > RTP_MTU-12)
   {
@@ -687,7 +687,7 @@ TAO_AV_RTP_Object::TAO_AV_RTP_Object (TAO_AV_Callback *callback,
 
   char buf [BUFSIZ];
   int const result = ACE_OS::hostname (buf, BUFSIZ);
-  unsigned long ipaddr = 0;
+  unsigned long ipaddr {};
   if (result == 0)
   {
     ipaddr = ACE_OS::inet_addr (buf);
