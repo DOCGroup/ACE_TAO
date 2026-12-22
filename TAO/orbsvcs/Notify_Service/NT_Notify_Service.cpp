@@ -214,7 +214,7 @@ TAO_NT_Notify_Service::init (int argc,
       for (i = 0; i < argc; ++i)
         argv_save_[i] = ACE_OS::strdup (argv[i]);
 
-      int j = 0;
+      int j {};
       for (i = argc; i < static_cast<int> ((args.argc () + argc)); ++i)
         argv_save_[i] = ACE_OS::strdup (args.argv ()[j++]);
 

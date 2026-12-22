@@ -39,7 +39,7 @@ ifr_adding_visitor_union::visit_scope (UTL_Scope *node)
   AST_Field *f {};
 
   // Index into members_.
-  CORBA::ULong index = 0;
+  CORBA::ULong index {};
 
   try
     {
