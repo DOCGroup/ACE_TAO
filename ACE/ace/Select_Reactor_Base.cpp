@@ -841,7 +841,7 @@ ACE_Select_Reactor_Notify::is_dispatchable (ACE_Notification_Buffer &buffer)
 int
 ACE_Select_Reactor_Notify::dispatch_notify (ACE_Notification_Buffer &buffer)
 {
-  int result = 0;
+  int result {};
 
 #if defined (ACE_HAS_REACTOR_NOTIFICATION_QUEUE)
   // Dispatch one message from the notify queue, and put another in
@@ -986,7 +986,7 @@ ACE_Select_Reactor_Notify::handle_input (ACE_HANDLE handle)
   // ACE_Thread::self ();
 
   int number_dispatched = 0;
-  int result = 0;
+  int result {};
   ACE_Notification_Buffer buffer;
 
   // If there is only one buffer in the pipe, this will loop and call
