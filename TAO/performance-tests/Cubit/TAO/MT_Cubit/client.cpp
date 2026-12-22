@@ -232,7 +232,7 @@ Client_i::output_latency ()
       JITTER_ARRAY_ITERATOR iterator =
         this->ts_->global_jitter_array_ [j]->begin ();
 
-      u_int i = 0;
+      u_int i {};
       ACE_timer_t *latency {};
 
       for (iterator.first ();
