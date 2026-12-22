@@ -107,7 +107,9 @@ TAO_LB_LoadAverage::push_loads (
           CosLoadBalancing::Load & previous_load = entry->int_id_;
 
           if (previous_load.id != new_load.id)
-            throw CORBA::BAD_PARAM ();  // Somebody switched
+            {
+              throw CORBA::BAD_PARAM ();  // Somebody switched
+            }
                                               // LoadIds on us!
 
           previous_load.value =

@@ -467,18 +467,22 @@ public:
   /// Close down the Connector
   int close () override;
 
-  // = Strategies accessors
+  /// @name Strategy accessors
+  /// @{
   virtual ACE_Creation_Strategy<SVC_HANDLER> *creation_strategy () const;
   virtual ACE_Connect_Strategy<SVC_HANDLER, PEER_CONNECTOR> *connect_strategy () const;
   virtual ACE_Concurrency_Strategy<SVC_HANDLER> *concurrency_strategy () const;
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  // = The following three methods define the <Connector>'s strategies
-  // for creating, connecting, and activating SVC_HANDLER's,
-  // respectively.
+  /** @name Strategy bridge methods
+   * These methods define how the Connector creates, connects, and activates
+   * SVC_HANDLER instances.
+   */
+  /// @{
 
   /**
    * Bridge method for creating a SVC_HANDLER.  The strategy for
@@ -536,8 +540,10 @@ protected:
    * multi-processing).
    */
   int activate_svc_handler (SVC_HANDLER *svc_handler) override;
+  /// @}
 
-  // = Strategy objects.
+  /// @name Strategy objects
+  /// @{
 
   /// Creation strategy for an Connector.
   CREATION_STRATEGY *creation_strategy_ {};
@@ -559,6 +565,7 @@ protected:
   /// True if Connector created the concurrency strategy and thus should
   /// delete it, else false.
   bool delete_concurrency_strategy_ {};
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

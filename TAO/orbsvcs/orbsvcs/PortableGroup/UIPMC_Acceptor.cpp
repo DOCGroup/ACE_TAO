@@ -398,7 +398,9 @@ int
 TAO_UIPMC_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    return 0;  // No options to parse.  Not a problem.
+    {
+      return 0;  // No options to parse.  Not a problem.
+    }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.
@@ -495,7 +497,9 @@ TAO_UIPMC_Acceptor::parse_options (char const *str)
             }
         }
       else
-        break;  // No other options.
+        {
+          break;  // No other options.
+        }
     }
   return 0;
 }

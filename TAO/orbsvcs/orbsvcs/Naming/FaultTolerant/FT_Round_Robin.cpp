@@ -45,7 +45,9 @@ TAO_FT_Round_Robin::next_location (
       CORBA::ULong & i = entry->int_id_;
 
       if (len <= i)
-        i = 0;  // Reset, i.e. wrap around
+        {
+          i = 0;  // Reset, i.e. wrap around
+        }
 
       location = locations[i];
 

@@ -156,7 +156,8 @@ protected:
   /// the singleton allocator in the current process is used.
   ALLOCATOR * allocator ();
 
-  // = Implementation members.
+  /// @name Implementation members
+  /// @{
 
   /// Number of probes in each supplier/consumer set.
   u_long probe_set_size_ {};
@@ -172,6 +173,7 @@ protected:
   /// Names for the probes.
   char ** enqueue_names_ {};
   char ** dequeue_names_ {};
+  /// @}
 
   /// Index from which probe events are being consumed.
   /// for WSOA, it's the data being sent to the logger

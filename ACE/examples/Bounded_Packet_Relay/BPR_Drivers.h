@@ -44,7 +44,8 @@ class Output_Device_Wrapper_Base;
 class Bounded_Packet_Relay
 {
 public:
-  // = Enumerates possible status values for a transmission.
+  /// @name Transmission status
+  /// @{
   enum Transmission_Status
   {
     UN_INITIALIZED,
@@ -54,6 +55,7 @@ public:
     CANCELLED,
     ERROR_DETECTED
   };
+  /// @}
 
   enum Queue_Defaults
   {

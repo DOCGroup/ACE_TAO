@@ -40,8 +40,8 @@ public:
 private:
   void display_menu ();
 
+  /// No. of buffers to send.
   int iterations_ {};
-  // No. of buffers to send.
 };
 
 class IPC_Client : public ACE_Connector<Peer_Handler, ACE_SPIPE_CONNECTOR>
@@ -65,8 +65,8 @@ public:
   /// Run the svc.
   virtual int svc ();
 
+  /// Report connection errors.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
-  // Report connection errors.
 
 private:
   /// Parse command-line arguments.

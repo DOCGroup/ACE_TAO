@@ -79,7 +79,9 @@ ACE_TCHAR address_servant[1000];
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
     if (parse_args (argc, argv) != 0)
+      {
         return 1;
+      }
     // Get reference to Root POA
     CORBA::Object_var obj
       = orb->resolve_initial_references ("RootPOA");

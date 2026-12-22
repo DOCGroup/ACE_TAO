@@ -229,7 +229,9 @@ TAO_DIOP_Profile::parse_string_i (char const *ior)
 
 #if defined (ACE_HAS_IPV6)
   if (ipv6_in_host)
-    length_host -= 2; // don't store '[' and ']'
+    {
+      length_host -= 2; // don't store '[' and ']'
+    }
 #endif /* ACE_HAS_IPV6 */
 
   CORBA::String_var tmp = CORBA::string_alloc (length_host);
@@ -408,7 +410,9 @@ TAO_DIOP_Profile::to_string () const
           1 /* comma */);
 #if defined (ACE_HAS_IPV6)
       if (endp->is_ipv6_decimal_)
-        buflen += 2; // room for '[' and ']'
+        {
+          buflen += 2; // room for '[' and ']'
+        }
 #endif /* ACE_HAS_IPV6 */
    }
 

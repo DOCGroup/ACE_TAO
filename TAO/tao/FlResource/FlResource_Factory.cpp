@@ -19,8 +19,10 @@ namespace TAO
                       nullptr);
 
       if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    "TAO (%P|%t) - ACE_FlReactor created\n"));
+        {
+          TAOLIB_DEBUG ((LM_DEBUG,
+                      "TAO (%P|%t) - ACE_FlReactor created\n"));
+        }
     }
 
     return this->reactor_impl_;

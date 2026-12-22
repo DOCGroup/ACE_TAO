@@ -478,7 +478,9 @@ run_notify_purge_test ()
 
     status = r->purge_pending_notifications (std::addressof (n1));
     if (status == -1 && errno == ENOTSUP)
-      return 0;         // Select Reactor w/o ACE_HAS_REACTOR_NOTIFICATION_QUEUE
+      {
+        return 0;         // Select Reactor w/o ACE_HAS_REACTOR_NOTIFICATION_QUEUE
+      }
     if (status != 1)
       {
         ACE_ERROR ((LM_ERROR,

@@ -146,7 +146,10 @@ MQX_Filesystem::open (char const *path, int mode)
 
   // Set up a new File Entry
   File *file = get_new_file ();
-  if (file == 0) return -1;
+  if (file == 0)
+    {
+      return -1;
+    }
 
   // Call into MQX
   file->mqx_file = _io_fopen (abspath, cstdlib_mode);
@@ -167,7 +170,10 @@ int
 MQX_Filesystem::close (int fd)
 {
   File *file = get_file (fd);
-  if (file == 0) return -1;
+  if (file == 0)
+    {
+      return -1;
+    }
   int mqx_error = _io_fclose (file->mqx_file);
   if (mqx_error != MQX_OK)
     {
@@ -181,7 +187,10 @@ size_t
 MQX_Filesystem::read (int fd, unsigned char *buffer, size_t size)
 {
   File *file = get_file (fd);
-  if (file == 0) return MQX_FILE_ERROR;
+  if (file == 0)
+    {
+      return MQX_FILE_ERROR;
+    }
   int result = _io_read (file->mqx_file, buffer, size);
   if (result == IO_ERROR)
     {
@@ -195,7 +204,10 @@ size_t
 MQX_Filesystem::write (int fd, const unsigned char *buffer, size_t size)
 {
   File *file = get_file (fd);
-  if (file == 0) return MQX_FILE_ERROR;
+  if (file == 0)
+    {
+      return MQX_FILE_ERROR;
+    }
   int result = _io_write (file->mqx_file, const_cast<unsigned char *> (buffer), size);
   if (result == IO_ERROR)
     {
@@ -224,7 +236,10 @@ MQX_Filesystem::lseek (int fd, long offset, int whence)
       return -1;
     }
   File *file = get_file (fd);
-  if (file == 0) return -1;
+  if (file == 0)
+    {
+      return -1;
+    }
   return _io_fseek (file->mqx_file, offset, whence) == MQX_OK ? 0 : -1;
 }
 
@@ -298,7 +313,10 @@ MQX_Filesystem::mkdir (char const *path)
 {
   int fs_name_len;
   MQX_FILE_PTR fs = resolve_fs (path, &fs_name_len);
-  if (fs == 0) return -1;
+  if (fs == 0)
+    {
+      return -1;
+    }
   int mqx_error = _io_ioctl (
     fs, IO_IOCTL_CREATE_SUBDIR, reinterpret_cast<uint32_t *> (path + fs_name_len));
   if (mqx_error != MQX_OK)
@@ -314,7 +332,10 @@ MQX_Filesystem::chdir (char const *path)
 {
   int fs_name_len;
   MQX_FILE_PTR fs = resolve_fs (path, &fs_name_len);
-  if (fs == 0) return -1;
+  if (fs == 0)
+    {
+      return -1;
+    }
   if (fs != current_fs_)
     {
       update_fs(fs);
@@ -334,7 +355,10 @@ MQX_Filesystem::rmdir (char const *path)
 {
   int fs_name_len;
   MQX_FILE_PTR fs = resolve_fs (path, &fs_name_len);
-  if (fs == 0) return -1;
+  if (fs == 0)
+    {
+      return -1;
+    }
   int mqx_error = _io_ioctl (fs, IO_IOCTL_REMOVE_SUBDIR,
     reinterpret_cast<uint32_t *> (path + fs_name_len));
   if (mqx_error != MQX_OK)
@@ -350,7 +374,10 @@ MQX_Filesystem::unlink (char const *path)
 {
   int fs_name_len;
   MQX_FILE_PTR fs = resolve_fs (path, &fs_name_len);
-  if (fs == 0) return -1;
+  if (fs == 0)
+    {
+      return -1;
+    }
   int mqx_error = _io_ioctl (fs, IO_IOCTL_DELETE_FILE,
     reinterpret_cast<uint32_t *> (path + fs_name_len));
   if (mqx_error != MQX_OK)
@@ -478,7 +505,10 @@ MQX_Filesystem::stat (char const * path, ACE_stat *statbuf)
 
   int fs_name_len;
   MQX_FILE_PTR fs = resolve_fs (path, &fs_name_len);
-  if (fs == 0) return -1;
+  if (fs == 0)
+    {
+      return -1;
+    }
 
   statbuf->st_size = 0;
   statbuf->st_mtime = 0;
@@ -515,7 +545,10 @@ MQX_Filesystem::fstat (int fd, ACE_stat *statbuf)
     }
 
   File *file = get_file (fd);
-  if (file == 0) return -1;
+  if (file == 0)
+    {
+      return -1;
+    }
 
   statbuf->st_size = 0;
   statbuf->st_mtime = 0;
