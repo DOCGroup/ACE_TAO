@@ -13,7 +13,7 @@
 #include "orbsvcs/CosNotifyCommC.h"
 #include "ace/Condition_Thread_Mutex.h"
 
-#define TEST_MAX_CONSUMERS 10
+inline constexpr size_t test_max_consumers = 10;
 
 /**
  * @class TAO_Notify_ThreadPool_Supplier
@@ -98,7 +98,7 @@ protected:
   int proxy_consumer_thread_count_ {};
 
   /// Array of events to send.
-  CosNotification::StructuredEvent event_[TEST_MAX_CONSUMERS];
+  CosNotification::StructuredEvent event_[test_max_consumers];
 };
 
 #include /**/ "ace/post.h"
