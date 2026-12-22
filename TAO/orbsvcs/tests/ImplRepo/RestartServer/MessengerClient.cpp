@@ -86,8 +86,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     CORBA::String_var message = CORBA::string_dup( "Hello!");
 
-    int try_count = 0;
-    int succeeded = 0;
+    int try_count {};
+    int succeeded {};
     for (; try_count < number_of_tries; ++try_count)
     {
       ACE_DEBUG ((LM_INFO,
