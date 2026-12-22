@@ -18,8 +18,8 @@
 
 // TAO_AV_UDP_Flow_Handler
 
-static int resv_error = 0;
-static int resv_confirm = 0;
+static int resv_error {};
+static int resv_confirm {};
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -586,9 +586,9 @@ TAO_AV_UDP_QoS_Transport::send (ACE_Message_Block const *mblk,
   // friends.
 
   iovec iov[IOV_MAX];
-  int iovcnt = 0;
-  ssize_t n = 0;
-  ssize_t nbytes = 0;
+  int iovcnt {};
+  ssize_t n {};
+  ssize_t nbytes {};
 
   for (ACE_Message_Block const *i = mblk;
        i != nullptr;
@@ -608,7 +608,7 @@ TAO_AV_UDP_QoS_Transport::send (ACE_Message_Block const *mblk,
           // there may be some limits on the size of the iovec, there
           // we should set IOV_MAX to that limit.
 
-          size_t bytes_sent = 0;
+          size_t bytes_sent {};
 
           if (iovcnt == IOV_MAX)
             {
@@ -639,7 +639,7 @@ TAO_AV_UDP_QoS_Transport::send (ACE_Message_Block const *mblk,
         }
     }
 
-  size_t bytes_sent = 0;
+  size_t bytes_sent {};
 
   // Check for remaining buffers to be sent!
   if (iovcnt != 0)
@@ -700,7 +700,7 @@ TAO_AV_UDP_QoS_Transport::send (iovec const *iov,
                                 int /*iovcnt*/,
                                 ACE_Time_Value *)
 {
-  size_t bytes_sent = 0;
+  size_t bytes_sent {};
   if (this->handler_->get_socket ()->send (iov,
                                            1,
                                            bytes_sent,
@@ -760,7 +760,7 @@ TAO_AV_UDP_QoS_Acceptor::~TAO_AV_UDP_QoS_Acceptor () = default;
 int
 TAO_AV_UDP_QoS_Acceptor::activate_svc_handler (TAO_AV_UDP_QoS_Flow_Handler *handler)
 {
-  int result = 0;
+  int result {};
 
   if (TAO_debug_level > 0)
     ORBSVCS_DEBUG ((LM_DEBUG,
@@ -858,7 +858,7 @@ TAO_AV_UDP_QoS_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
 int
 TAO_AV_UDP_QoS_Acceptor::open_i (ACE_INET_Addr *inet_addr)
 {
-  int result = 0;
+  int result {};
 
   //  TAO_AV_Callback *callback = 0;
   //   this->endpoint_->get_callback (this->flowname_.c_str (),
@@ -1072,7 +1072,7 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
 {
   ACE_UNUSED_ARG (flow_comp);
 
-  int result = 0;
+  int result {};
   this->entry_ = entry;
   this->flowname_ = entry->flowname ();
 
@@ -1275,7 +1275,7 @@ TAO_AV_UDP_QoS_Connector::connect (TAO_FlowSpec_Entry *entry,
 int
 TAO_AV_UDP_QoS_Connector::activate_svc_handler (TAO_AV_UDP_QoS_Flow_Handler *handler)
 {
-  int result = 0;
+  int result {};
 
   TAO_AV_UDP_QoS_Session_Helper helper;
 
