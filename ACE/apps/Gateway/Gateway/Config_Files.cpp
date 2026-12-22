@@ -18,7 +18,7 @@ Consumer_Config_File_Parser::read_entry (Consumer_Config_Info &entry,
   FP_RETURN_TYPE result {};
 
   // Increment the line count.
-  line_number++;
+  ++line_number;
 
   // Ignore comments, check for EOF and EOLINE if this succeeds, we
   // have our connection id.
@@ -31,7 +31,7 @@ Consumer_Config_File_Parser::read_entry (Consumer_Config_Info &entry,
     else if (result == FPRT::RT_EOLINE
              || result == FPRT::RT_COMMENT)
       {
-        line_number++;
+        ++line_number;
       }
 
   // Get the payload type.

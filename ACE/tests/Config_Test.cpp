@@ -190,7 +190,7 @@ test (ACE_Configuration *config,
           }
           found[2] = 1;
         }
-      index++;
+      ++index;
     }
 
   // Make sure we got three values.
@@ -267,7 +267,7 @@ test (ACE_Configuration *config,
           }
           found[2] = 1;
         }
-      index++;
+      ++index;
     }
 
   if (index != 3 || !found[0] || !found[1] || !found[2])
@@ -881,7 +881,7 @@ build_config_object (ACE_Configuration& cfg)
 
   u_char data[80];
 
-  for (int i = 0; i < 80; i++)
+  for (int i = 0; i < 80; ++i)
   {
     data[i] = i + 128;
   }
@@ -1299,7 +1299,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                                            valueName.c_str ());
                 }// end else if values match.
 
-              valueIndex++;
+              ++valueIndex;
             }// end value while loop
 
           // at this point the original should have no values.  look
@@ -1311,7 +1311,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                                               valueName,
                                               originalType)))
           {
-            valueIndex++;
+            ++valueIndex;
           }
 
           // having a value indicates a mismatch
@@ -1761,7 +1761,7 @@ Config_Test::get_section_boolean (ACE_Configuration&             config,
                        10);
       for (ACE_TCHAR* pSrc = pszString;
            *pSrc != ACE_TEXT ('\0');
-           pSrc++)
+           ++pSrc)
         // Convert to uppercase
         if (ACE_OS::ace_islower (*pSrc))
         {

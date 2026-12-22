@@ -25,8 +25,8 @@ RWWR_Test::svc ()
   while (!this->done ())
     {
       rw_lock.acquire_write ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       rw_lock.release ();
     }
 

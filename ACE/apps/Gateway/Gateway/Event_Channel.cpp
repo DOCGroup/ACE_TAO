@@ -156,7 +156,7 @@ Event_Channel::subscription_event (ACE_Message_Block *data)
 
   for (ACE_INT32 i = 0;
        i < subscription->total_consumers_;
-       i++)
+       ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) consumers_[%d] = %d\n",

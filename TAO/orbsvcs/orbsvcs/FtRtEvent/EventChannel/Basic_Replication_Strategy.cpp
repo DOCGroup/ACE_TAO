@@ -43,7 +43,7 @@ Basic_Replication_Strategy::check_validity()
     }
     else
     {
-      this->sequence_num_++;
+      ++this->sequence_num_;
     }
 }
 
@@ -85,7 +85,7 @@ Basic_Replication_Strategy::replicate_request(
   if (!CORBA::is_nil(successor.in())) {
     if (info_publisher->is_primary())
     {
-      this->sequence_num_++;
+      ++this->sequence_num_;
     }
 
     TAO_FTRTEC::Log(1, ACE_TEXT("replicate_request : sequence no = %d\n"), sequence_num_);

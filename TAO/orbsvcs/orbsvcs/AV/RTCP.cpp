@@ -600,7 +600,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
           }
       }
 
-      iter++;
+      ++iter;
     }
 
   if (b_iter)
@@ -757,7 +757,7 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
 
   if (this->output_.active ())
   {
-    senders++;
+    ++senders;
   }
 
   // determine the number of senders and members of this session
@@ -767,11 +767,11 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
         {
           if ((*iter).int_id_->sender ())
           {
-            senders++;
+            ++senders;
           }
-          members++;
+          ++members;
         }
-      iter++;
+      ++iter;
     }
 
   // Here we do the RTCP timeout calculation.

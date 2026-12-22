@@ -770,7 +770,7 @@ ACE_Thread_Manager::spawn_n (size_t n,
       grp_id = this->grp_id_++; // Increment the group id.
     }
 
-  for (size_t i = 0; i < n; i++)
+  for (size_t i = 0; i < n; ++i)
     {
       // @@ What should happen if this fails?! e.g., should we try to
       // cancel the other threads that we've already spawned or what?
@@ -817,7 +817,7 @@ ACE_Thread_Manager::spawn_n (ACE_thread_t thread_ids[],
       grp_id = this->grp_id_++; // Increment the group id.
     }
 
-  for (size_t i = 0; i < n; i++)
+  for (size_t i = 0; i < n; ++i)
     {
       // @@ What should happen if this fails?! e.g., should we try to
       // cancel the other threads that we've already spawned or what?
@@ -1722,7 +1722,7 @@ ACE_Thread_Manager::wait_grp (int grp_id)
 
   for (int i {};
        i < copy_count && result != -1;
-       i++)
+       ++i)
     {
       if (ACE_Thread::join (copy_table[i].thr_handle_) == -1)
         {
@@ -2033,7 +2033,7 @@ ACE_Thread_Manager::wait_task (ACE_Task_Base *task)
 
   for (int i {};
        i < copy_count && result != -1;
-       i++)
+       ++i)
     {
       if (ACE_Thread::join (copy_table[i].thr_handle_) == -1)
         {
@@ -2398,7 +2398,7 @@ ACE_Thread_Manager::thread_grp_list (int grp_id,
       if (iter.next ()->grp_id_ == grp_id)
         {
           thread_list[thread_count] = iter.next ()->thr_id_;
-          thread_count++;
+          ++thread_count;
         }
     }
 
@@ -2429,7 +2429,7 @@ ACE_Thread_Manager::hthread_grp_list (int grp_id,
       if (iter.next ()->grp_id_ == grp_id)
         {
           hthread_list[hthread_count] = iter.next ()->thr_handle_;
-          hthread_count++;
+          ++hthread_count;
         }
     }
 

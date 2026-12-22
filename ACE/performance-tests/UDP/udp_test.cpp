@@ -393,7 +393,7 @@ Client::run ()
       ACE_hrtime_t tmp;
       tmp = min + (window / 2);
 
-      for (i = 0; i < ndist; i++)
+      for (i = 0; i < ndist; ++i)
         {
           ACE_OS::fprintf (distfp,
                            "%u %d\n",

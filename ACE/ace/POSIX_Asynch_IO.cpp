@@ -927,7 +927,7 @@ ACE_POSIX_Asynch_Accept::cancel_uncompleted (int flg_notify)
 
   int retval = 0;
 
-  for (; ; retval++)
+  for (; ; ++retval)
     {
       ACE_POSIX_Asynch_Accept_Result* result {};
 

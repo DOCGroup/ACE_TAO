@@ -124,7 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #else
   int const MAX_ITERATIONS = argc > 3 ? ACE_OS::atoi (argv[3]) : 10;
 
-  for (int i = 0; i < MAX_ITERATIONS; i++)
+  for (int i = 0; i < MAX_ITERATIONS; ++i)
     task.svc ();
 #endif /* ACE_MT_SAFE */
 

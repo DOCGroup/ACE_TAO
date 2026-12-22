@@ -39,7 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
     // VC6 does not know about the new rules.
     //
     {
-      for (unsigned short i = 0; i < payload_size; i++)
+      for (unsigned short i = 0; i < payload_size; ++i)
       {
         expected_msg.payload[i] = i;
       }

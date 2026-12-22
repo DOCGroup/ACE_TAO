@@ -462,7 +462,7 @@ ACE_Service_Gestalt::initialize (ACE_TCHAR const *svc_name,
 #endif
 
   ACE_Service_Type const *srp {};
-  for (int i = 0; this->find (svc_name, &srp) == -1 && i < 2; i++)
+  for (int i = 0; this->find (svc_name, &srp) == -1 && i < 2; ++i)
     //  if (this->repo_->find (svc_name, &srp) == -1)
     {
       ACE_Static_Svc_Descriptor const *assd =

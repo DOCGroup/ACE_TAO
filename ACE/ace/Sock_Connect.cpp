@@ -560,7 +560,7 @@ get_ip_interfaces_win32 (size_t &count,
 # if defined (ACE_HAS_IPV6) && defined (SIO_ADDRESS_LIST_QUERY)
   // Now go through the list and transfer the good ones to the list of
   // because they're down or don't have an IP address.
-  for (i = 0; i < n_v6_interfaces; i++)
+  for (i = 0; i < n_v6_interfaces; ++i)
     {
       struct sockaddr_in6 *addr6p;
 
@@ -777,7 +777,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
 
   for (size_t i = 0;
        i < num_ifs_found;
-       i++)
+       ++i)
     {
       if (pcur->IFR_ADDR.SA_FAMILY == AF_INET
 #  if defined (ACE_HAS_IPV6)
@@ -970,7 +970,7 @@ return 0;
   // interface to mark the end of the returned interfaces.
   for (i = 0;
        i < num_ifs;
-       i++)
+       ++i)
     {
       /* In OpenBSD, the length of the list is returned. */
       ifcfg.ifc_len -= sizeof (struct ifreq);
@@ -1067,7 +1067,7 @@ ip_check (int &ipvn_enabled, int pf)
       recursing = false;
 
       bool found = false;
-      for (size_t i = 0; !found && i < if_cnt; i++)
+      for (size_t i = 0; !found && i < if_cnt; ++i)
         {
           found = (if_addrs[i].get_type () == pf);
         }

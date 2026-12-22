@@ -37,9 +37,9 @@ Cond_Brdcast_Test::svc ()
           {
             notfull.wait ();
           }
-        performance_test_options.thr_work_count[ni]++;
+        ++performance_test_options.thr_work_count[ni];
         resources = performance_test_options.thr_count () - 1;
-        buffer++;
+        ++buffer;
         notempty.broadcast ();
         mutex.release ();
       }
@@ -51,8 +51,8 @@ Cond_Brdcast_Test::svc ()
           {
             notempty.wait ();
           }
-        performance_test_options.thr_work_count[ni]++;
-        buffer++;
+        ++performance_test_options.thr_work_count[ni];
+        ++buffer;
         if (--resources == 0)
         {
           notfull.signal ();

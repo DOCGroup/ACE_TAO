@@ -55,7 +55,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::JAWS_Cache_Hash (ACE_Allocator *alloc
     hashtable_ {}
 {
   while (!this->isprime (size))
-    size++;
+    ++size;
 
   this->size_ = size;
 
@@ -71,7 +71,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::JAWS_Cache_Hash (ACE_Allocator *alloc
 
   if (this->hashtable_)
     {
-      for (size_t i = 0; i < this->size_; i++)
+      for (size_t i = 0; i < this->size_; ++i)
         this->hashtable_[i] = nullptr;
     }
   else
@@ -86,7 +86,7 @@ JAWS_Cache_Hash<EXT_ID,HASH_FUNC,EQ_FUNC>::~JAWS_Cache_Hash ()
 {
   if (this->hashtable_)
     {
-      for (size_t i = 0; i < this->size_; i++)
+      for (size_t i = 0; i < this->size_; ++i)
         {
           if (this->hashtable_[i])
             {

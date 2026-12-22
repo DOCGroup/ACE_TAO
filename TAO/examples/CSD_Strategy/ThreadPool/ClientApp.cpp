@@ -36,7 +36,7 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
       throw TestException();
     }
 
-  for (CORBA::Long i = 1; i <= 100; i++)
+  for (CORBA::Long i = 1; i <= 100; ++i)
     {
       foo->op1 ();
       foo->op2 (i);
@@ -46,7 +46,7 @@ ClientApp::run (int argc, ACE_TCHAR *argv[])
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",
                  value));
 
-      for (CORBA::Long j = 1; j <= 5; j++)
+      for (CORBA::Long j = 1; j <= 5; ++j)
         {
           foo->op4 (495 + (i * 5) + j);
         }

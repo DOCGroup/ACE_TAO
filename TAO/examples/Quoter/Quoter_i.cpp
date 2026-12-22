@@ -20,7 +20,7 @@ Quoter_Factory_i::Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr)
 
 Quoter_Factory_i::~Quoter_Factory_i ()
 {
-  for (size_t i = 0; i < this->quoter_num_; i++)
+  for (size_t i = 0; i < this->quoter_num_; ++i)
     delete this->my_quoters_[i];
   delete [] this->my_quoters_;
 }
@@ -33,7 +33,7 @@ int Quoter_Factory_i::init ()
                   Quoter_i *[this->quoter_num_],
                   -1);
 
-  for (size_t i = 0; i < this->quoter_num_; i++)
+  for (size_t i = 0; i < this->quoter_num_; ++i)
     {
       ACE_NEW_RETURN (this->my_quoters_[i],
                       Quoter_i("x",  // name

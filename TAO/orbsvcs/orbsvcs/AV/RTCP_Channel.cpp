@@ -167,7 +167,7 @@ RTCP_Channel_In::update_seq(ACE_UINT16 seq)
           if (this->probation_ == 0)
             {
               this->init_seq(seq);
-              this->received_++;
+              ++this->received_;
               return 1;
             }
         }
@@ -215,7 +215,7 @@ RTCP_Channel_In::update_seq(ACE_UINT16 seq)
     {
       // dup or reordered packet
     }
-  this->received_++;
+  ++this->received_;
 
   return 1;
 }
@@ -249,7 +249,7 @@ RTCP_Channel_In::getRRBlock()
   // If no data has been received since the last report, don't create a block.
   if (!this->data_since_last_report_)
     {
-      this->no_data_counter_++;
+      ++this->no_data_counter_;
 
       // make the source inactive if significant time has passed since last report
       if (this->no_data_counter_ == 32)

@@ -220,7 +220,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CCS::Thermostat_var tmstat;
       for ( i = 0;
            i < list->length () && CORBA::is_nil (tmstat.in ());
-           i++)
+           ++i)
         {
           tmstat = CCS::Thermostat::_narrow (list[i]);
         }

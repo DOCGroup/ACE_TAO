@@ -93,7 +93,7 @@ Content_Iterator_i::next_chunk (CORBA::ULongLong offset,
                   buf,
                   1);  // The sequence releases memory for us.
 
-  this->chunk_index_++;
+  ++this->chunk_index_;
 
   return true;
 }

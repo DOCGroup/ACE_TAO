@@ -157,7 +157,7 @@ ACE_Asynch_Acceptor<HANDLER>::open (ACE_INET_Addr const &address,
       number_of_initial_accepts = backlog;
     }
 
-  for (int i = 0; i < number_of_initial_accepts; i++)
+  for (int i = 0; i < number_of_initial_accepts; ++i)
     {
       // Initiate accepts.
       if (this->accept (bytes_to_read) == -1)

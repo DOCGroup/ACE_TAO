@@ -186,7 +186,7 @@ TAO_PropertySetDefFactory::~TAO_PropertySetDefFactory ()
   // Release all the new'ed products.
   for (CORBA::ULong pi {};
        pi < this->propertysetdef_products_.length ();
-       pi++)
+       ++pi)
     delete this->propertysetdef_products_[pi];
 }
 
@@ -324,7 +324,7 @@ TAO_PropertySet::TAO_PropertySet (CosPropertyService::PropertyTypes const allowe
   // Keep the allowed property names in the sequence..
   for (CORBA::ULong ni {};
        ni < allowed_properties.length ();
-       ni++)
+       ++ni)
     this->allowed_property_names_[ni] =
       allowed_properties[ni].property_name;
 
@@ -482,7 +482,7 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
   CORBA::Boolean ret_val {};
   for (CORBA::ULong ti {};
        ti < this->allowed_property_types_.length ();
-       ti++)
+       ++ti)
     {
       try
         {
@@ -518,7 +518,7 @@ TAO_PropertySet::is_property_allowed (char const *property_name)
   // Check in the allowed_property_names.
   for (CORBA::ULong ni {};
        ni < this->allowed_property_names_.length ();
-       ni++)
+       ++ni)
     if (std::strcmp ((const char *) this->allowed_property_names_[ni], property_name) == 0)
       return true;
 

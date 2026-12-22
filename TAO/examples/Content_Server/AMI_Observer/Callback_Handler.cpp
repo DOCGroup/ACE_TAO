@@ -55,7 +55,7 @@ Callback_Handler::next_chunk ()
     }
   else
     {
-      this->chunk_index_++;
+      ++this->chunk_index_;
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Sending chunk %d from %s of size <%d>\n"),

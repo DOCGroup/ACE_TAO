@@ -2125,7 +2125,7 @@ ACEXML_Parser::parse_entity_reference ()
         {
           this->fatal_error (ACE_TEXT ("External EntityRef in Attribute Value"));
         }
-      this->external_entity_++;
+      ++this->external_entity_;
     }
 
   // [WFC: No Recursion]
@@ -2210,7 +2210,7 @@ ACEXML_Parser::parse_PE_reference ()
         {
           this->fatal_error (ACE_TEXT ("Undefined PEReference"));
         }
-      this->external_entity_++;
+      ++this->external_entity_;
     }
 
   // [WFC: No Recursion]
@@ -2434,7 +2434,7 @@ ACEXML_Parser::parse_version_num (ACEXML_Char*& str)
                         (ch == '_' || ch == '.' || ch == ':')))
         {
           this->obstack_.grow (ch);
-          numchars++;
+          ++numchars;
         }
       else
       {
@@ -2532,7 +2532,7 @@ ACEXML_Parser::parse_encname (ACEXML_Char*& str)
                         (ch == '_' || ch == '.')))
         {
           this->obstack_.grow (ch);
-          numchars++;
+          ++numchars;
         }
       else
       {
@@ -2566,7 +2566,7 @@ ACEXML_Parser::parse_sddecl (ACEXML_Char*& str)
         {
           case 'y': case 'e': case 's': case 'n': case 'o':
             this->obstack_.grow (ch);
-            numchars++;
+            ++numchars;
             break;
           default:
             return -1;
@@ -2670,7 +2670,7 @@ ACEXML_Parser::pop_context (bool GE_ref)
   nrelems = this->ctx_stack_.size();
 
   if (this->external_entity_)
-    this->external_entity_--;
+    --this->external_entity_;
 
   this->content_handler_->setDocumentLocator (this->current_->getLocator());
 

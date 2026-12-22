@@ -771,7 +771,7 @@ ACE_RW_Token::acquire (ACE_TPQ_Entry *caller,
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
-      this->num_writers_++;
+      ++this->num_writers_;
     }
 
   // Does _anyone_ own the token?
@@ -860,7 +860,7 @@ ACE_RW_Token::tryacquire (ACE_TPQ_Entry *caller)
 
   if (caller->proxy ()->type () == ACE_RW_Token::WRITER)
     {
-      this->num_writers_++;
+      ++this->num_writers_;
     }
 
   // Does _anyone_ own the token?
