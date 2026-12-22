@@ -31,7 +31,7 @@ HT_Server::insert (char const *key_name, int max_len)
                                                      max_len),
                                        *prpp),
                       nullptr);
-      this->count_++;
+      ++this->count_;
     }
 
   return *prpp;

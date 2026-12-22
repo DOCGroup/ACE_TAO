@@ -39,7 +39,7 @@ Peer_Router_Context::send_peers (ACE_Message_Block *mb)
                       ss->ext_id_));
         }
 
-      iterations++;
+      ++iterations;
 
       // Increment reference count before sending since the
       // <Peer_Handler> might be running in its own thread of control.
@@ -70,7 +70,7 @@ Peer_Router_Context::bind_peer (ROUTING_KEY key,
 void
 Peer_Router_Context::duplicate ()
 {
-  this->reference_count_++;
+  ++this->reference_count_;
 }
 
 void

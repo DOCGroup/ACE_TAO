@@ -105,7 +105,7 @@ void
 MIF_Scheduler::incr_thr_count ()
 {
   lock_.acquire ();
-  wait_++;
+  ++wait_;
   lock_.release ();
 }
 

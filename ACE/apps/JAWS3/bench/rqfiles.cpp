@@ -98,7 +98,7 @@ public:
         HTTP_Sink_Svc_Handler *handler {};
         result = this->connector_.connect (handler, this->addr_,
                                            ACE_Synch_Options::asynch);
-        tries++;
+        ++tries;
       }
     while (result < 0 && tries < 100);
 

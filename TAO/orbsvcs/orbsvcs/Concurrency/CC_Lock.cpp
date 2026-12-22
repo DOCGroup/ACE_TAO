@@ -29,7 +29,7 @@ CC_Lock::lock ()
 {
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_Lock::lock\n"));
-  lock_held_++;
+  ++lock_held_;
 }
 
 CORBA::Boolean
@@ -38,7 +38,7 @@ CC_Lock::try_lock ()
   ORBSVCS_DEBUG ((LM_DEBUG,
               "CC_Lock::try_lock. "));
 
-  lock_held_++;
+  ++lock_held_;
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               "lock_held_: %i, ",
@@ -53,7 +53,7 @@ CC_Lock::try_lock ()
     {
       if (errno == EBUSY)
         {
-          lock_held_--;
+          --lock_held_;
           return 0;
         }
       else

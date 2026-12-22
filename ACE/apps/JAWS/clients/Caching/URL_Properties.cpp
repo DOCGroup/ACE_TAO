@@ -132,7 +132,7 @@ ACE_URL_Offer::dump () const
       ACE_DEBUG ((LM_DEBUG, "\n url_:  \"\"\n"));
     }
 
-  for (size_t i = 0; i < this->prop_.size (); i++)
+  for (size_t i = 0; i < this->prop_.size (); ++i)
     {
       this->prop_[i].dump ();
     }

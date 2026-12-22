@@ -104,7 +104,7 @@ namespace TAO
 
     for (CORBA::ULong i {};
          i < count;
-         i++)
+         ++i)
       {
         // Get the Tagged Components
         TAO_Tagged_Components const &pfile_tagged =

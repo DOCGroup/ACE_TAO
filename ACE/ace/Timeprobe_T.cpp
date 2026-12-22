@@ -391,14 +391,14 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::sort_event_descriptions_i ()
 
   for (size_t i = 0;
        i < total_elements;
-       i++)
+       ++i)
     {
       EVENT_DESCRIPTIONS::iterator iterator = this->event_descriptions_.begin ();
       ACE_Event_Descriptions min_entry = *iterator;
 
       for (;
            iterator != this->event_descriptions_.end ();
-           iterator++)
+           ++iterator)
         if ((*iterator).minimum_id_ < min_entry.minimum_id_)
           {
             min_entry = *iterator;

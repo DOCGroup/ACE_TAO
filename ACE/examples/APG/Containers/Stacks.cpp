@@ -59,7 +59,7 @@ int StackExample::runBoundedStack ()
   // The element array is constrained to this scope.
   {
     DataElement elem[100];
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < 100; ++i)
       {
         elem[i].setData (i);
         // Push the element on the stack.
@@ -71,7 +71,7 @@ int StackExample::runBoundedStack ()
 
   // Make a copy!
   bstack2 = bstack1;
-  for (int j = 0; j < 100; j++)
+  for (int j = 0; j < 100; ++j)
     {
       DataElement elem;
       bstack2.pop (elem);
@@ -88,7 +88,7 @@ int StackExample::runFixedStack ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Using a fixed stack\n")));
 
   ACE_Fixed_Stack<DataElement*, 100> fstack;
-  for (int k = 0; k < 100; k++)
+  for (int k = 0; k < 100; ++k)
     {
       DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (k), -1);
@@ -96,7 +96,7 @@ int StackExample::runFixedStack ()
       fstack.push (elem);    // Push the element on the stack.
     }
 
-  for (int l = 0; l < 100; l++)
+  for (int l = 0; l < 100; ++l)
     {
       DataElement *elem {};
       fstack.pop (elem);
@@ -113,7 +113,7 @@ int StackExample::runUnboundedStack ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Using an unbounded stack\n")));
 
   ACE_Unbounded_Stack<DataElement *> ustack;
-  for (int m = 0; m < 100; m++)
+  for (int m = 0; m < 100; ++m)
     {
       DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (m), -1);

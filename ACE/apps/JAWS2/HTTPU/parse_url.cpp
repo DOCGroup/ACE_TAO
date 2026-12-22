@@ -97,7 +97,7 @@ HTTP_Parse_URL::parse_url ()
 
   while (*p == '/')
     {
-      p++;
+      ++p;
     }
 
   if (*p == '\0')
@@ -126,7 +126,7 @@ HTTP_Parse_URL::parse_scheme (char *&p)
               *p++ = '\0';
               break;
             default:
-              p++;
+              ++p;
               continue;
             }
           break;
@@ -153,7 +153,7 @@ HTTP_Parse_URL::parse_host (char *&p)
       if (*q == '/')
         {
           *q = '\0';
-          q++;
+          ++q;
           break;
         }
       if (*q == ':')
@@ -184,7 +184,7 @@ HTTP_Parse_URL::parse_host (char *&p)
             at = q;
           }
         }
-      q++;
+      ++q;
     }
 
   // no user, no port

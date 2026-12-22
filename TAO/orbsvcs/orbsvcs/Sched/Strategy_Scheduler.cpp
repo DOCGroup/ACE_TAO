@@ -206,7 +206,7 @@ ACE_Strategy_Scheduler::assign_subpriorities (
   dispatches [0]->static_subpriority (static_subpriority_level);
 
   // Advance the static subpriority level.
-  static_subpriority_level++;
+  ++static_subpriority_level;
 
   u_int i,j;
   // Traverse ordered dispatch entry array, assigning priority
@@ -244,7 +244,7 @@ ACE_Strategy_Scheduler::assign_subpriorities (
         dispatches [i]->static_subpriority (static_subpriority_level);
 
         // Advance the static subpriority level.
-        static_subpriority_level++;
+        ++static_subpriority_level;
 
         break;
       }
@@ -265,8 +265,8 @@ ACE_Strategy_Scheduler::assign_subpriorities (
             // dispatches line up with identical dynamic subpriority that
             // were considered different with respect to the critical instant.
             dispatches [i]->static_subpriority (static_subpriority_level);
-            static_subpriority_level++;
-            static_subpriority_elements++;
+            ++static_subpriority_level;
+            ++static_subpriority_elements;
 
             break;
 
@@ -285,8 +285,8 @@ ACE_Strategy_Scheduler::assign_subpriorities (
                 // even if the dynamic subpriorities happen to align due to
                 // run-time variation.
                 dispatches [i]->static_subpriority (static_subpriority_level);
-                static_subpriority_level++;
-                static_subpriority_elements++;
+                ++static_subpriority_level;
+                ++static_subpriority_elements;
                 break;
 
               default: // We should never reach here: something *bad* has happened.
@@ -340,7 +340,7 @@ ACE_Strategy_Scheduler::assign_subpriorities (
         }
 
         dispatches [i]->dynamic_subpriority (dynamic_subpriority_level);
-        dynamic_subpriority_elements++;
+        ++dynamic_subpriority_elements;
 
         break;
 
