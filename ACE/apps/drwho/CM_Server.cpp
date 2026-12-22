@@ -84,7 +84,7 @@ CM_Server::receive (int)
 int
 CM_Server::send ()
 {
-  int  packet_length = 0;
+  int  packet_length {};
 
   if (this->mux (this->send_packet_,
                  packet_length) < 0)

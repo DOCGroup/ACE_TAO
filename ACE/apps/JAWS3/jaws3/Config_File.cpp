@@ -116,7 +116,7 @@ JAWS_Config_File_Impl::parse_file ()
 
   ACE_Message_Block buffer (8192);
   ACE_Message_Block line (4096);
-  ssize_t count = 0;
+  ssize_t count {};
   ACE_TCHAR const *sym_name;
   ACE_TCHAR const *sym_value;
   bool last_line_was_read = false;

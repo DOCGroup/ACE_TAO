@@ -58,7 +58,7 @@ BS_Client::BS_Client ()
 Protocol_Record *
 BS_Client::insert (char const *key_name, int)
 {
-  int lo = 0;
+  int lo {};
   int hi = this->count_ - 1;
   Protocol_Record **sorted_buffer = this->sorted_record_.get ();
 

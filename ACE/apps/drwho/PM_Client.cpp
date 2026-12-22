@@ -51,7 +51,7 @@ PM_Client::process ()
       get_name = &Protocol_Record::get_real;
     }
 
-  int active_friends = 0;
+  int active_friends {};
   int const users = this->Protocol_Manager::get_total_users ();
 
   ACE_DEBUG ((LM_DEBUG,

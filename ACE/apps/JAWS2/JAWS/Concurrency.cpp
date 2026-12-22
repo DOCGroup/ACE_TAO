@@ -112,7 +112,7 @@ JAWS_Concurrency_Base::svc_hook (JAWS_Data_Block *ts_db)
 {
   JAWS_TRACE ("JAWS_Concurrency_Base::svc_hook");
 
-  int result = 0;
+  int result {};
 
   JAWS_IO_Handler *handler {};      // Keeps the state of the task
   JAWS_Pipeline_Handler *task {};   // The task itself

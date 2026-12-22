@@ -115,7 +115,7 @@ CM_Client::receive (int timeout)
 int
 CM_Client::send ()
 {
-  int packet_length = 0;
+  int packet_length {};
 
   if (this->mux (this->send_packet_, packet_length) < 0)
   {

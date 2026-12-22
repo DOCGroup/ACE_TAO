@@ -57,7 +57,7 @@ Protocol_Record *
 BS_Server::insert (char const *key_name, int max_len)
 {
   static char last_lookup[MAXHOSTNAMELEN];
-  static int mid = 0;
+  static int mid {};
   static bool result = false;
   Protocol_Record **buffer = this->sorted_record_.get ();
 
@@ -75,8 +75,8 @@ BS_Server::insert (char const *key_name, int max_len)
       std::strncpy (last_lookup, key_name, max_len);
 
       int hi = this->count_ - 1;
-      int lo = 0;
-      int cmp = 0;
+      int lo {};
+      int cmp {};
 
       while (lo < hi)
         {

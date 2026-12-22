@@ -117,7 +117,7 @@ HTTP_Base::deliver (ACE_Message_Block &mb)
 int
 HTTP_Base::receive_payload (ACE_Message_Block &mb)
 {
-  int result = 0;
+  int result {};
 
   if (this->payload_.space () < mb.length ())
     {
@@ -142,7 +142,7 @@ HTTP_Base::receive_payload (ACE_Message_Block &mb)
 int
 HTTP_Base::receive_payload (ACE_Message_Block &mb, long length)
 {
-  int result = 0;
+  int result {};
 
   if (length == -1)
   {
