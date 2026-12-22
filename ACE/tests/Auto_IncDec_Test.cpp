@@ -103,7 +103,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT (" (%t) exiting main thread\n")));
 #else
-  int counter = 0;
+  int counter {};
   {
     ACE_Auto_IncDec<int> Auto_IncDec1 (counter);
     ACE_TEST_ASSERT (counter == 1);

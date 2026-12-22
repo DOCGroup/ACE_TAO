@@ -110,7 +110,7 @@ test_connect (ACE_Reactor &reactor,
   CONNECTOR connector (std::addressof (reactor));
 
   int const number_of_connections = static_cast<int> (addresses.size ());
-  int completion_counter = 0;
+  int completion_counter {};
   std::vector<Svc_Handler::Connection_Status> connection_status (number_of_connections);
   std::vector<Svc_Handler *> svc_handlers (number_of_connections);
 
