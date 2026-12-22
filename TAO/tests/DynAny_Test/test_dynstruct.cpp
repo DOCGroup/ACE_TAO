@@ -12,7 +12,7 @@
 #include "analyzer.h"
 #include "ace/OS_NS_string.h"
 
-Test_DynStruct::Test_DynStruct (CORBA::ORB_var orb, int debug)
+Test_DynStruct::Test_DynStruct (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
     test_name_ (CORBA::string_dup ("test_dynstruct")),
     error_count_ (0),

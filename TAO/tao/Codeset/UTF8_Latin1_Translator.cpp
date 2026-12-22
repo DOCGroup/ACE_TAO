@@ -230,7 +230,7 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
     if (static_cast<ACE_CDR::Octet>(x[i]) > 0xbf) l++;
 
   // Always add one for the nul
-  l++;
+  ++l;
   if (cdr.write_ulong (l))
     {
       for (ACE_CDR::ULong i {}; i < len; ++i)

@@ -36,7 +36,7 @@ File_Manager::get_login_and_real_name (char const *&login_name, char const *&rea
 
   while (ACE_OS::ace_isalnum (*buf_ptr))
     {
-      buf_ptr++;
+      ++buf_ptr;
     }
 
   *buf_ptr++ = '\0';
@@ -45,7 +45,7 @@ File_Manager::get_login_and_real_name (char const *&login_name, char const *&rea
 
   while (ACE_OS::ace_isspace (*buf_ptr) || *buf_ptr == '\0')
     {
-      buf_ptr++;
+      ++buf_ptr;
     }
 
   real_name = buf_ptr;
@@ -57,14 +57,14 @@ File_Manager::get_login_and_real_name (char const *&login_name, char const *&rea
 
   for (char *tmp_ptr = buf_ptr - 1;
        ACE_OS::ace_isspace (*tmp_ptr);
-       tmp_ptr--)
+       --tmp_ptr)
     *tmp_ptr = '\0';
 
   // Skip over consecutive blank lines.
 
   while (*buf_ptr == '\n')
     {
-      buf_ptr++;
+      ++buf_ptr;
     }
 
   this->current_ptr = buf_ptr;
@@ -107,7 +107,7 @@ File_Manager::open_passwd_file ()
           }
 
           ACE_OS::fprintf (passwd_file.get (), "%-8.8s %s\n", pwent->pw_name, pwent->pw_gecos);
-          this->number_of_friends++;
+          ++this->number_of_friends;
         }
 
     ACE_OS::endpwent ();
@@ -184,7 +184,7 @@ File_Manager::open_friends_file (char const *filename)
        ;)
     if (*--cp == '\n')
       {
-        this->number_of_friends++;
+        ++this->number_of_friends;
 
           // Skip consecutive newlines.
         while (cp[-1] == '\n')

@@ -75,7 +75,7 @@ Sender::parse_args (int argc, ACE_TCHAR *argv[])
           this->sender_name_ = opts.opt_arg ();
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG, "Unknown Option\n"));

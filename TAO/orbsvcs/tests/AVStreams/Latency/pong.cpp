@@ -72,7 +72,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         respond = false;
         break;
       case 'd':
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
 
       case '?':
@@ -295,7 +295,7 @@ Ping_Send_Callback::get_timeout (ACE_Time_Value *&tv,
 int
 Ping_Send_Callback::handle_timeout (void *)
 {
-  this->count_++;
+  ++this->count_;
 
   ACE_DEBUG ((LM_DEBUG, "Ping timeout frame %d\n", this->count_));
 

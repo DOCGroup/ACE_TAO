@@ -59,7 +59,7 @@ TAO_Interpreter::is_empty_string (char const *str)
             break;
           }
 
-          i++;
+          ++i;
         }
 
       if (str[i] == '\0')

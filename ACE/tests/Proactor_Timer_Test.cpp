@@ -259,7 +259,7 @@ test_canceling_odd_timers ()
       rt[i].timer_id (t_id[i]);
     }
 
-  for (i = 0; i < ACE_MAX_TIMERS; i++)
+  for (i = 0; i < ACE_MAX_TIMERS; ++i)
     // Cancel handlers with odd numbered timer ids.
     if (ACE_ODD (rt[i].timer_id ()))
       {

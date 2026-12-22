@@ -211,7 +211,7 @@ Ping_Recv_Callback::receive_frame (ACE_Message_Block *frame,
                                    TAO_AV_frame_info *,
                                    ACE_Addr const &)
 {
-  this->count_++;
+  ++this->count_;
 
   ACE_DEBUG ((LM_DEBUG, "Ping_Recv_Callback::receive_frame %d\n", this->count_));
 

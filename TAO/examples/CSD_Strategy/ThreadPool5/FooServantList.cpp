@@ -40,7 +40,7 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
 {
   poa_ = PortableServer::POA::_duplicate (poa);
 
-  for (unsigned i = 0; i < this->num_servants_; i++)
+  for (unsigned i = 0; i < this->num_servants_; ++i)
     {
       ACE_TCHAR buf[32];
       ACE_OS::sprintf(buf, ACE_TEXT("%02d"), i + 1);
@@ -159,7 +159,7 @@ FooServantList::collocated_client () const
 void
 FooServantList::deactivate_servant ()
 {
-  for (unsigned i = 0; i < this->num_servants_; i++)
+  for (unsigned i = 0; i < this->num_servants_; ++i)
     {
       // To eliminate compiler warning about comparison of signed vs unsigned.
       int signed_i = i;

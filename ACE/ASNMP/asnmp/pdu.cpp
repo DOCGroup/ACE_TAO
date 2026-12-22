@@ -144,7 +144,7 @@ Pdu &Pdu::operator+= (Vb &vb)
   validity_ = 1;
 
   // up the vb count
-  vb_count_++;
+  ++vb_count_;
 
   // return self reference
   return *this;
@@ -189,7 +189,7 @@ int Pdu::get_vblist( Vb* pvbs, const int pvb_count)
 
    // loop through all vbs_ and assign to params
    int z;
-   for (z = 0; z < pvb_count; z++)
+   for (z = 0; z < pvb_count; ++z)
      {
        pvbs[z] = *vbs_[z];
      }
@@ -416,7 +416,7 @@ int Pdu::trim(const int p)
    while ( lp != 0)   {
      if ( vb_count_ > 0) {
          delete vbs_[vb_count_ - 1];
-         vb_count_--;
+         --vb_count_;
      }
      --lp;
    }
@@ -435,17 +435,17 @@ int Pdu::delete_vb( const int p)
    // safe to remove it
    delete vbs_[ p];
 
-   for ( int z=p;z < (vb_count_-1);z++) {
+   for ( int z=p;z < (vb_count_-1);++z) {
       vbs_[z] = vbs_[z+1];
    }
-   vb_count_--;
+   --vb_count_;
 
    return 1;
 }
 
 void Pdu::delete_all_vbs ()
 {
-  for ( int z = 0; z < vb_count_; z++)
+  for ( int z = 0; z < vb_count_; ++z)
      delete vbs_[z];
    vb_count_ = 0;
 }

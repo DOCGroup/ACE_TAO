@@ -22,7 +22,7 @@ test_i::forward (CORBA::Object_ptr to,
 CORBA::Short
 test_i::collocated_call ()
 {
-  this->request_count_++;
+  ++this->request_count_;
 
   ACE_DEBUG ((LM_DEBUG,
               "Collocated call is executed in object with id %d.\n",

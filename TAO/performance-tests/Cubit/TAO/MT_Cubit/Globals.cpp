@@ -167,7 +167,7 @@ MT_Priority::get_low_priority (u_int num_low_priority,
            priority_iterator.more ();
            priority_iterator.next ())
       {
-        this->num_priorities_++;
+        ++this->num_priorities_;
       }
 
       // 1 priority is exclusive for the high priority client.
@@ -177,7 +177,7 @@ MT_Priority::get_low_priority (u_int num_low_priority,
       // increase with increasing client number.
       for (u_int j = 0;
            j < num_low_priority;
-           j++)
+           ++j)
         {
           low_priority =
             ACE_Sched_Params::previous_priority (policy,

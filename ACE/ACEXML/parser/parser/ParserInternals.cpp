@@ -40,7 +40,7 @@ ACEXML_Char const ACEXML_ParserInt::base_char_table_[] = {
 
 #if defined (ACE_USES_WCHAR)
 
-int
+bool
 ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
 {
   if (c < 0x0100)
@@ -242,15 +242,15 @@ ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
             (c >= 0xAC00 && c <= 0xD7A3));
 };
 
-int
+bool
 ACEXML_ParserInt::isIdeographic_i (ACEXML_Char const c)
 {
   return ((c >= 0x4E00 && c <= 0x9FA5) ||
-          (c == 3007) ||
+          (c == 0x3007) ||
           (c >= 0x3021 && c <= 0x3029));
 }
 
-int
+bool
 ACEXML_ParserInt::isCombiningchar_i (ACEXML_Char const c)
 {
   if (c < 0x0901)
@@ -354,7 +354,7 @@ ACEXML_ParserInt::isCombiningchar_i (ACEXML_Char const c)
             (c == 0x309A));
 }
 
-int
+bool
 ACEXML_ParserInt::isDigit_i (ACEXML_Char const c)
 {
   if (c < 0x0040)
@@ -380,7 +380,7 @@ ACEXML_ParserInt::isDigit_i (ACEXML_Char const c)
     }
 }
 
-int
+bool
 ACEXML_ParserInt::isExtender_i (ACEXML_Char const c)
 {
   // The compiler should generate a jump table and index into it directly.
@@ -390,9 +390,9 @@ ACEXML_ParserInt::isExtender_i (ACEXML_Char const c)
       case 0x0E46: case 0x0EC6: case 0x3005: case 0x3031: case 0x3032:
       case 0x3033: case 0x3034: case 0x3035: case 0x309D: case 0x309E:
       case 0x30FC: case 0x30FD: case 0x30FE:
-        return 1;
+        return true;
       default:
-        return 0;
+        return false;
     }
 }
 

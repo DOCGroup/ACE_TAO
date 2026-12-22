@@ -43,7 +43,7 @@ AMH_Servant::parse_args (int &argc, ACE_TCHAR **argv)
             // Remove the option '-s' from argv []
             // to avoid any confusion that might result.
             {
-              for (int i = count_argv; i < argc; i++)
+              for (int i = count_argv; i < argc; ++i)
                 argv [i] = argv [i+2];
             }
 

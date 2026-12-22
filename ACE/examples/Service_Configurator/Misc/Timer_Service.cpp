@@ -17,7 +17,7 @@ Timer_Service_1::init (int argc, ACE_TCHAR *argv[])
               argv[0], argc));
 
   // Printout the <argv> values for sanity's sake.
-  for (int i = 0; i < argc; i++)
+  for (int i = 0; i < argc; ++i)
   {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("argv[%d] = %s\n"),
@@ -94,7 +94,7 @@ Timer_Service_1::handle_timeout (ACE_Time_Value const &tv,
               this->cur_timeouts_,
               this->max_timeouts_));
 
-  this->cur_timeouts_++;
+  ++this->cur_timeouts_;
 
   if (this->cur_timeouts_ == this->max_timeouts_)
     // Shutdown the test.

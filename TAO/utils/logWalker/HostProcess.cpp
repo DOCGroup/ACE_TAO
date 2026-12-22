@@ -23,18 +23,18 @@ HostProcess::~HostProcess ()
 {
   for (AddrList::ITERATOR i(this->listen_endpoints_);
        !i.done();
-       i++)
+       ++i)
     {
       delete reinterpret_cast<Endpoint *>(i.next()->item_);
     }
   for (ThreadList::ITERATOR i(this->threads_);
        !i.done();
-       i++)
+       ++i)
     {
       delete reinterpret_cast<Thread *>(i.next()->item_);
     }
 #if 0
-  for (PeerProcs::ITERATOR i = by_addr_.begin(); i != servers_.end(); i++)
+  for (PeerProcs::ITERATOR i = by_addr_.begin(); i != servers_.end(); ++i)
     {
       PeerProcs::ENTRY *entry;
       if (i.next(entry) == 0)
@@ -137,7 +137,7 @@ HostProcess::find_peer (long h)
   }
   for (PeerArray::ITERATOR i(this->by_handle_);
        !i.done();
-       i++)
+       ++i)
     {
       PeerNode *node = reinterpret_cast<PeerNode *>(i.next()->item_);
       if (node->handle_ == h)
@@ -229,7 +229,7 @@ HostProcess::remove_peer(long h)
   }
   for (PeerArray::ITERATOR i(this->by_handle_);
        !i.done();
-       i++)
+       ++i)
     {
       PeerNode *node = reinterpret_cast<PeerNode *>(i.next()->item_);
       if (node->handle_ == h)
@@ -349,7 +349,7 @@ HostProcess::iterate_peers (int group,
                             Session *session)
 {
   bool first = true;
-  for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); i++)
+  for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); ++i)
     {
       PeerProcs::ENTRY *entry;
       if (i.next(entry) == 0)
@@ -414,7 +414,7 @@ HostProcess::dump_peer_summary (ostream &strm)
   size_t num_servers {};
   size_t num_clients {};
   strm << " total peers: " << this->by_addr_.current_size() << endl;
-  for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); i++)
+  for (PeerProcs::ITERATOR i = this->by_addr_.begin(); i != by_addr_.end(); ++i)
     {
       PeerProcs::ENTRY *entry;
       if (i.next(entry) == 0)

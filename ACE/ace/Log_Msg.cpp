@@ -1126,7 +1126,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                bspace > 1 && (*bp = *s) != '\0';
                ++s, --bspace)
             {
-              bp++;
+              ++bp;
             }
 
           *bp++ = '|';
@@ -1492,7 +1492,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                       // Yup.
                       // Print a single character signifying the severity of the message
                       fp = format;
-                      fp++;
+                      ++fp;
 
 # if defined (ACE_USES_WCHAR)
 

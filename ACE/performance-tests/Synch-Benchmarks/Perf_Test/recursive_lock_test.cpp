@@ -25,8 +25,8 @@ Recursive_Lock_Test::svc ()
   while (!this->done ())
     {
       this->mutex.acquire ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       this->mutex.release ();
     }
   /* NOTREACHED */
