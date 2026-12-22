@@ -26,7 +26,7 @@ int ACE_Single_Input_Reactor::register_handler (ACE_Event_Handler *event_handler
   // disable ACE_NONBLOCK, see ACE_IPC_SAP::disable()
   ACE_HANDLE const handle = event_handler->get_handle ();
 #if defined ACE_WIN32 || defined ACE_VXWORKS
-  u_long nonblock = 0;
+  u_long nonblock {};
   ACE_OS::ioctl (handle, FIONBIO, &nonblock);
 #else
   ACE::clr_flags (handle, ACE_NONBLOCK);
