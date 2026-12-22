@@ -29,7 +29,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // that allows us to pass these entries via the "command-line"
   // rather than the svc.conf file.
 
-  for (int i = 0; i < argc; i++)
+  for (int i = 0; i < argc; ++i)
   {
     args.add (argv[i]);
   }

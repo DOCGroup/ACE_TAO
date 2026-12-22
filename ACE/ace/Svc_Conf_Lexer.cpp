@@ -278,7 +278,7 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
 
   size_t current;
   size_t last = buffer->size_ + (buffer->eof_ ? 1 : 0);
-  for (current = buffer->index_; current < last; current++)
+  for (current = buffer->index_; current < last; ++current)
     {
       static const char* separators = " \t\r\n:*(){}";
       char const c = (buffer->eof_ && current == buffer->size_ ? '\n' : buffer->input_[current]);
@@ -638,7 +638,7 @@ ACE_Svc_Conf_Lexer::locate_bom (char* source,
     { 3, "\xef\xbb\xbf",     ACE_Encoding_Converter_Factory::ACE_UTF_8    },
   };
 
-  for (size_t i = 0; i < std::size (boms); i++)
+  for (size_t i = 0; i < std::size (boms); ++i)
     {
       if (source_size >= boms[i].length_)
         {

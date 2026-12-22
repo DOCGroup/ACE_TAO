@@ -231,7 +231,7 @@ private:
   {
     ACE_GUARD_RETURN
       (ACE_Thread_Mutex, worker_mon, this->workers_lock_, -1);
-    for (int i = 0; i < POOL_SIZE; i++)
+    for (int i = 0; i < POOL_SIZE; ++i)
       {
         Worker *worker;
         ACE_NEW_RETURN (worker, Worker (this), -1);
@@ -309,7 +309,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   // Wait for a few seconds every time you send a message.
   CompletionCallBack cb;
   LongWork workArray[OUTSTANDING_REQUESTS];
-  for (int i = 0; i < OUTSTANDING_REQUESTS; i++)
+  for (int i = 0; i < OUTSTANDING_REQUESTS; ++i)
     {
       workArray[i].attach (std::addressof (cb));
       ACE_OS::sleep (tv);

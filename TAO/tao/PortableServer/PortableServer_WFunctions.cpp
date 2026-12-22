@@ -48,7 +48,7 @@ namespace PortableServer
     // CORBA::WChar.
     if (id.length () % sizeof (CORBA::WChar))
     {
-      string_length++;
+      ++string_length;
     }
 
     // Create space - note that this method adds + 1 for the '\0'.

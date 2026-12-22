@@ -130,7 +130,7 @@ RWho_DB_Manager::get_next_user (Protocol_Record &protocol_record)
   Drwho_Node *current_node = protocol_record.get_drwho_list ();
   current_node->set_host_name (this->host_data.wd_hostname);
   current_node->set_idle_time (this->host_data.wd_we[current_user].we_idle);
-  this->current_user++;
+  ++this->current_user;
 
   return 1;
 }

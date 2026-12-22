@@ -142,7 +142,7 @@ template<class T, class U> ACE_INLINE bool operator== (ACE_Intrusive_Auto_Ptr<T>
     return a.get() == b;
 }
 
-template<class T, class U> ACE_INLINE bool operator!=(ACE_Intrusive_Auto_Ptr<T> & a, U * b)
+template<class T, class U> ACE_INLINE bool operator!= (ACE_Intrusive_Auto_Ptr<T> const &a, U *b)
 {
     return a.get() != b;
 }

@@ -477,7 +477,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                "%p only sent %d of %d bytes on call %d\n",
                                "ttcp", send_result, total_msg_len, numCalls + 1),
                               -1);
-          numCalls++;
+          ++numCalls;
           nbytes += data_buf_len;
 
           if (connection_stream.recv_n ((char *) &ack, sizeof ack) != sizeof ack)
@@ -526,7 +526,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           if (cnt != message_buf->size_)
             ACE_ERROR_RETURN ((LM_ERROR, "recv data failed\n"), -1);
 
-          numCalls++;
+          ++numCalls;
           nbytes += cnt;
 
           if (connection_stream.send_n ((char *) &cnt, sizeof cnt)
@@ -636,7 +636,7 @@ pattern (register char *cp, register int cnt)
   while (cnt-- > 0)
     {
       while (!isprint ((c & 0x7F)))
-        c++;
+        ++c;
       *cp++ = (c++ & 0x7F);
     }
 }
@@ -781,7 +781,7 @@ prusage (register struct rusage *r0, struct rusage *r1,
   cp = "%Uutime %Sstime %Edtime %P cpu occupancy";
   /*  cp = "%Uuser %Ssys %Ereal %P %Xi+%Dd %Mmaxrss %F+%Rpf %Ccsw";*/
 #endif
-  for (; *cp; cp++)
+  for (; *cp; ++cp)
     {
       if (*cp != '%')
         *outp++ = *cp;
@@ -923,7 +923,7 @@ psecs (long l, register char *cp)
 int
 Nread (ACE_SOCK_Stream &s, void *buf, int count)
 {
-  numCalls++;
+  ++numCalls;
   return (s.recv (buf, count));
 }
 
@@ -933,7 +933,7 @@ Nread (ACE_SOCK_Stream &s, void *buf, int count)
 int
 Nwrite (ACE_SOCK_Stream &s, void *buf, int count)
 {
-  numCalls++;
+  ++numCalls;
   return s.send (buf, count);
 }
 
@@ -965,7 +965,7 @@ mread (int fd, register char *bufp, unsigned n)
   do
     {
       nread = read (fd, bufp, n - count);
-      numCalls++;
+      ++numCalls;
       if (nread < 0)
         {
           perror ("ttcp_mread");

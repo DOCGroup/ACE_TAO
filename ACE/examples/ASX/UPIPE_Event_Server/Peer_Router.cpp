@@ -207,7 +207,7 @@ Peer_Router<PH, PK>::send_peers (ACE_Message_Block *mb)
                       ss->ext_id_));
         }
 
-      iterations++;
+      ++iterations;
       bytes += ss->int_id_->put (data_block);
     }
 

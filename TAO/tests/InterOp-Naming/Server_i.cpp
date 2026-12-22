@@ -21,7 +21,7 @@ Server_i::parse_args ()
     switch (c)
       {
       case 'd':
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'o':
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");

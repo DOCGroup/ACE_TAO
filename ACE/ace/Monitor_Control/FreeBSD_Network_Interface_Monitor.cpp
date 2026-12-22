@@ -70,7 +70,7 @@ namespace ACE
         return;
       }
 
-      for (int i = 1; i <= ifcount; i++)
+      for (int i = 1; i <= ifcount; ++i)
       {
         int name[6];
         struct ifmibdata ifmd;
