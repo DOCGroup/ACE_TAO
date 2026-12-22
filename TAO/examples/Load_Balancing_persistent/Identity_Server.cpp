@@ -221,7 +221,7 @@ int
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int result = 0;
+  int result {};
   Identity_Server server;
 
   if (server.init (argc, argv) == -1)

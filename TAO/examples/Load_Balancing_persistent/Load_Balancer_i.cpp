@@ -280,7 +280,7 @@ Object_Group_Factory_i::make_group (bool random, char const *id)
   std::strcpy (ior_ptr, ior.in ());
 
   // Store the results here
-  CORBA::Long result = 0;
+  CORBA::Long result {};
 
   // Make an entry in appropriate map of groups.
   if (random)
@@ -1028,7 +1028,7 @@ RR_Object_Group::unbind (char const *id)
       this->member_id_list_ = reinterpret_cast <LIST *> (tmp_id_list);
     }
 
-  size_t position = 0;
+  size_t position {};
   Object_Group_i::ITERATOR iter (*member_id_list_);
   while (std::strcmp (id, *(iter.next ())))
     {
