@@ -42,7 +42,7 @@ int
 ACE_SPIPE::close ()
 {
   ACE_TRACE ("ACE_SPIPE::close");
-  int result = 0;
+  int result {};
 
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {

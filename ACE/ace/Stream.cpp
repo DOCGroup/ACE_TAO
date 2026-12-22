@@ -462,7 +462,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::close (int flags)
       // Don't bother checking return value here.
       this->unlink_i ();
 
-      int result = 0;
+      int result {};
 
       // Remove and cleanup all the intermediate modules.
 

@@ -47,7 +47,7 @@ ACE_TLI_Connector::connect (ACE_TLI_Stream &new_stream,
                             struct netbuf *opt)
 {
   ACE_TRACE ("ACE_TLI_Connector::connect");
-  int result = 0;
+  int result {};
 
   // Only open a new endpoint if we don't already have a valid handle.
 
