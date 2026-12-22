@@ -27,7 +27,7 @@ const ACE_Byte two_padded_stream[] = "This stream is different from the above in
 int
 encode_decode_stream (ACE_Byte const * stream, size_t length)
 {
-  size_t encode_len = 0;
+  size_t encode_len {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Input stream = %C\n"),
@@ -47,7 +47,7 @@ encode_decode_stream (ACE_Byte const * stream, size_t length)
 
   ACE_Base64::Buffer const cleanup_encodeBuf (encodeBuf);
 
-  size_t decode_len = 0;
+  size_t decode_len {};
   ACE_Byte* decodeBuf = ACE_Base64::decode (encodeBuf, &decode_len);
 
   if (decodeBuf == nullptr)
@@ -88,7 +88,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_UNUSED_ARG (argv);
 
   ACE_START_TEST (ACE_TEXT ("Codecs_Test"));
-  int status = 0;
+  int status {};
 
   size_t overflow_length {};
   ACE_Byte const input[] = "x";

@@ -169,7 +169,7 @@ insert_test (TEST_MAP &map,
              KEY *keys)
 {
   // Add to the map, allowing keys to be created by the map.
-  size_t counter = 0;
+  size_t counter {};
   for (VALUE i = 0; i < iterations; ++i)
     {
       THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (map.bind_create_key (i, keys[i]) == 0);
@@ -186,7 +186,7 @@ find_test (TEST_MAP &map,
   // Find system generated keys.
   for (VALUE i = 0; i < iterations; ++i)
     {
-      VALUE j = 0;
+      VALUE j {};
       THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (map.find (keys[i], j) != -1);
       THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL (i == j);
     }

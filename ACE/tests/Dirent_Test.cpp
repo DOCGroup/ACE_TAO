@@ -67,7 +67,7 @@ dirent_selector_test ()
     }
 #endif
   int n;
-  int error = 0;
+  int error {};
   ACE_TCHAR const *test_dir = TestDir.c_str ();
   ACE_Dirent_Selector sds;
 
@@ -272,7 +272,7 @@ dirent_count (ACE_TCHAR const *dir_path,
   size_t const maxnamlen = MAXNAMLEN;
   ACE_TCHAR tname[maxnamlen + 1];
 
-  int entry_count = 0;
+  int entry_count {};
 
   for (ACE_DIRENT *directory; (directory = dir.read ()) != nullptr;)
     {
@@ -291,8 +291,8 @@ dirent_count (ACE_TCHAR const *dir_path,
                         std::size (tname));
 #endif /* ACE_LACKS_STRUCT_DIR */
 
-      int local_file_count = 0;
-      int local_dir_count = 0;
+  int local_file_count {};
+  int local_dir_count {};
       ACE_stat stat_buf;
       if (ACE_OS::lstat (directory->d_name, &stat_buf) == -1)
         {
@@ -373,8 +373,8 @@ dirent_count (ACE_TCHAR const *dir_path,
 static int
 dirent_recurse_test ()
 {
-  int total_dirs = 0;
-  int total_files = 0;
+  int total_dirs {};
+  int total_files {};
   ACE_TCHAR const *test_dir = TestDir.c_str ();
 
   ACE_DEBUG ((LM_DEBUG,
@@ -429,7 +429,7 @@ run_main (int, ACE_TCHAR *[])
     }
 #endif /* TEST_DIR */
 
-  int status = 0;
+  int status {};
 
   if (-1 == dirent_test ())
   {
