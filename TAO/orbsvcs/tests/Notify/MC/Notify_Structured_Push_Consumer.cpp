@@ -32,7 +32,7 @@ Notify_Structured_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_
 #ifdef TEST_QOS_MAX_EVENTS_PER_CONSUMER
   CosNotification::QoSProperties properties (8);
   properties.length (2);
-  CORBA::ULong idx = 0;
+  CORBA::ULong idx {};
   properties[idx].name = CORBA::string_dup (CosNotification::DiscardPolicy);
   properties[idx].value <<= this->CosNotification::FifoOrder;
   ++idx;

@@ -45,7 +45,7 @@ DllORB::init (int argc, ACE_TCHAR* argv[])
           // register itself with the ACE_Object_Manager. The Service Configurator
           // controls its lifetime, so ACE_Object_Manager must not retain dangling
           // references after this module is unloaded.
-          int const register_with_object_manager = 0;
+          int const register_with_object_manager {};
           TAO_Singleton_Manager* const singleton_manager = TAO_Singleton_Manager::instance ();
           int const result = singleton_manager->init (register_with_object_manager);
 
