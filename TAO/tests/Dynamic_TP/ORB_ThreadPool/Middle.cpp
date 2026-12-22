@@ -1,4 +1,5 @@
 #include "Test_i.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Thread_Manager.h"
@@ -92,15 +93,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Output the IOR to the <ior_output_file>
-      FILE *output_file= ACE_OS::fopen (options.ior_output_file, "w");
-      if (output_file == 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot open output file %s for writing IOR: %C",
-                           options.ior_output_file,
-                           ior.in ()),
-                              1);
-      ACE_OS::fprintf (output_file, "%s", ior.in ());
-      ACE_OS::fclose (output_file);
+      {
+        std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (
+          ACE_OS::fopen (options.ior_output_file, "w"), &ACE_OS::fclose);
+        if (!output_file)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot open output file %s for writing IOR: %C",
+                             options.ior_output_file,
+                             ior.in ()),
+                                1);
+        ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
+      }
 
       TAO_ORB_Core_TSS_Resources &tss =
         *orb->orb_core ()->get_tss_resources ();

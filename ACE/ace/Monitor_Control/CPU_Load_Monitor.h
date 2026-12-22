@@ -73,7 +73,6 @@ namespace ACE
       double prev_total_ {};
 #endif
 #if defined (ACE_LINUX)
-      FILE *file_ptr_;
       char buf_[1024];
 #endif
     };

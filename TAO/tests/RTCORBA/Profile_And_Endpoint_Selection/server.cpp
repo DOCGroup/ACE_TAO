@@ -152,22 +152,21 @@ write_iors_to_file (CORBA::Object_ptr object,
                    ior_file_count);
   ior_file_count++;
 
-  FILE *file =
-    ACE_OS::fopen (filename, "w");
-  ACE_ASSERT (file != nullptr);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (ACE_OS::fopen (filename, "w"), &ACE_OS::fclose);
+  if (!ior_file)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
+      throw CORBA::INTERNAL ();
+    }
 
   CORBA::String_var const ior = orb->object_to_string (object);
 
   u_int result = 0;
   result =
-    ACE_OS::fprintf (file,
-                     "%s",
-                     ior.in ());
+    ACE_OS::fprintf (ior_file.get (), "%s", ior.in ());
 
   ACE_ASSERT (result == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
-
-  ACE_OS::fclose (file);
 }
 
 void
