@@ -439,7 +439,7 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
 {
 #if (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
   iovec  iov[ACE_IOV_MAX];
-  int    iovcnt = 0;
+  int    iovcnt {};
 
   // We should not read more than user requested,
   // but it is allowed to read less
@@ -464,7 +464,7 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
     bytes_to_read -= msg_space;
 
     // Make as many iovec as needed to fit all of msg_space.
-    size_t wr_ptr_offset = 0;
+    size_t wr_ptr_offset {};
 
     while (msg_space > 0 && iovcnt < ACE_IOV_MAX)
       {
@@ -528,8 +528,8 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
 
   result->set_error (0); // Clear error before starting IO.
 
-  DWORD bytes_recvd = 0;
-  u_long flags = 0;
+  DWORD bytes_recvd {};
+  u_long flags {};
 
   int initiate_result = ::WSARecv (reinterpret_cast<SOCKET> (result->handle ()),
                                    reinterpret_cast<WSABUF *> (iov),
@@ -882,7 +882,7 @@ ACE_WIN32_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
 
   // Initiate the write; Winsock 2 is required for the higher-performing
   // WSASend() function. For Winsock 1, fall back to the slower WriteFile().
-  int initiate_result = 0;
+  int initiate_result {};
 #if (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
   WSABUF iov;
   iov.buf = result->message_block ().rd_ptr ();
@@ -944,7 +944,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
 {
 #if (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
   iovec  iov[ACE_IOV_MAX];
-  int    iovcnt = 0;
+  int    iovcnt {};
 
   // We should not write more than user requested,
   // but it is allowed to write less
@@ -967,7 +967,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
     bytes_to_write -= msg_len;
 
     // Make as many iovec as needed to fit all of msg_len.
-    size_t rd_ptr_offset = 0;
+    size_t rd_ptr_offset {};
 
     while (msg_len > 0 && iovcnt < ACE_IOV_MAX)
       {
@@ -1029,7 +1029,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
 
   // do the gather send
 
-  u_long bytes_sent = 0;
+  u_long bytes_sent {};
 
   int initiate_result = ::WSASend (reinterpret_cast<SOCKET> (result->handle ()),
                                    reinterpret_cast<WSABUF *> (iov),
@@ -1361,7 +1361,7 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
   static size_t const page_size = ACE_OS::getpagesize();
 
   FILE_SEGMENT_ELEMENT buffer_pointers[ACE_IOV_MAX + 1];
-  int buffer_pointers_count = 0;
+  int buffer_pointers_count {};
 
   // Each buffer must be at least the size of a system memory page
   // and must be aligned on a system memory page size boundary
@@ -1369,7 +1369,7 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
   // We should not read more than user requested,
   // but it is allowed to read less
 
-  size_t total_space = 0;
+  size_t total_space {};
 
   for (ACE_Message_Block const * msg = &message_block;
        msg != nullptr && buffer_pointers_count < ACE_IOV_MAX && total_space < bytes_to_read;
@@ -1759,7 +1759,7 @@ ACE_WIN32_Asynch_Write_File::write (ACE_Message_Block &message_block,
   result->set_error (0); // Clear error before starting IO.
 
   // Initiate the write
-  int initiate_result = 0;
+  int initiate_result {};
   initiate_result = ::WriteFile (result->handle (),
                                  result->message_block ().rd_ptr (),
                                  static_cast<DWORD> (bytes_to_write),
@@ -1811,7 +1811,7 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
   static size_t const page_size = ACE_OS::getpagesize();
 
   FILE_SEGMENT_ELEMENT buffer_pointers[ACE_IOV_MAX + 1];
-  int buffer_pointers_count = 0;
+  int buffer_pointers_count {};
 
   // Each buffer must be at least the size of a system memory page
   // and must be aligned on a system memory page size boundary
@@ -1819,7 +1819,7 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
   // We should not read more than user requested,
   // but it is allowed to read less
 
-  size_t total_len = 0;
+  size_t total_len {};
 
   for (ACE_Message_Block const * msg = &message_block;
        msg != nullptr && buffer_pointers_count < ACE_IOV_MAX && total_len < bytes_to_write;
@@ -2181,7 +2181,7 @@ ACE_WIN32_Asynch_Accept::accept (ACE_Message_Block &message_block,
     }
   DWORD dword_bytes_to_read = static_cast<DWORD> (bytes_to_read);
 
-  int close_accept_handle = 0;
+  int close_accept_handle {};
   // If the <accept_handle> is invalid, we will create a new socket.
   if (accept_handle == ACE_INVALID_HANDLE)
     {
@@ -2731,7 +2731,7 @@ ACE_WIN32_Asynch_Connect::cancel_uncompleted (bool flg_notify,
 {
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::cancel_uncompleted");
 
-  int retval = 0;
+  int retval {};
 
   MAP_MANAGER::ITERATOR iter (result_map_);
   MAP_MANAGER::ENTRY *   me {};
@@ -2770,7 +2770,7 @@ ACE_WIN32_Asynch_Connect::cancel ()
   int rc = -1 ;  // ERRORS
 
   ACE_Handle_Set set;
-  int num_cancelled = 0;
+  int num_cancelled {};
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
@@ -2803,7 +2803,7 @@ ACE_WIN32_Asynch_Connect::close ()
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::close");
 
   ACE_Handle_Set set;
-  int num_cancelled = 0;
+  int num_cancelled {};
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
@@ -3415,10 +3415,10 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
 {
   number_of_bytes_recvd = 0;
 
-  size_t bytes_to_read = 0;
+  size_t bytes_to_read {};
 
   iovec  iov[ACE_IOV_MAX];
-  int    iovcnt = 0;
+  int    iovcnt {};
 
   for (ACE_Message_Block const * msg = message_block;
        msg != nullptr && iovcnt < ACE_IOV_MAX;
@@ -3436,7 +3436,7 @@ ACE_WIN32_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
     bytes_to_read += msg_space;
 
     // Make as many iovec as needed to fit all of msg_len.
-    size_t wr_ptr_offset = 0;
+  size_t wr_ptr_offset {};
 
     while (msg_space > 0 && iovcnt < ACE_IOV_MAX)
       {
@@ -3749,10 +3749,10 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
 {
   number_of_bytes_sent = 0;
 
-  size_t bytes_to_write = 0;
+  size_t bytes_to_write {};
 
   iovec  iov[ACE_IOV_MAX];
-  int    iovcnt = 0;
+  int    iovcnt {};
 
   for (ACE_Message_Block const * msg = message_block;
        msg != nullptr && iovcnt < ACE_IOV_MAX;
@@ -3763,7 +3763,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
     bytes_to_write += msg_len;
 
     // Make as many iovec as needed to fit all of msg_len.
-    size_t rd_ptr_offset = 0;
+  size_t rd_ptr_offset {};
 
     do
       {

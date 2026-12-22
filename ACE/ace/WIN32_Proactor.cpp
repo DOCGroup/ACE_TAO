@@ -84,7 +84,7 @@ ACE_WIN32_Proactor::close ()
         {
           ACE_OVERLAPPED *overlapped {};
           u_long bytes_transferred {};
-          ULONG_PTR completion_key = 0;
+          ULONG_PTR completion_key {};
 
           // Get the next asynchronous operation that completes
           BOOL res = ::GetQueuedCompletionStatus
@@ -567,7 +567,7 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
 {
   ACE_OVERLAPPED *overlapped {};
   u_long bytes_transferred {};
-  ULONG_PTR completion_key = 0;
+  ULONG_PTR completion_key {};
 
   // Get the next asynchronous operation that completes
   BOOL result = ::GetQueuedCompletionStatus (this->completion_port_,
@@ -678,7 +678,7 @@ ACE_WIN32_Proactor::post_completion (ACE_WIN32_Asynch_Result *result)
   // to the ::PostQueuedCompletionStatus()
   //   error will be extracted later in handle_events()
 
-  DWORD bytes_transferred = 0;
+  DWORD bytes_transferred {};
   void const *completion_key {};
 
   if (result != nullptr)
