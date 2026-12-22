@@ -195,7 +195,7 @@ int TAO::FT_FaultDetectorFactory_i::idle (int & result)
 
 int TAO::FT_FaultDetectorFactory_i::init (CORBA::ORB_ptr orb)
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // Use the ROOT POA for now
@@ -435,7 +435,7 @@ void TAO::FT_FaultDetectorFactory_i::change_properties (
 
   ::TAO::PG_Property_Set decoder(property_set);
 
-  TimeBase::TimeT value = 0;
+  TimeBase::TimeT value {};
   if( TAO::find (decoder, FT::FT_FAULT_MONITORING_INTERVAL, value) )
   {
     // note: these should be unsigned long, but

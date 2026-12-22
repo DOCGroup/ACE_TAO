@@ -214,7 +214,7 @@ int TAO::FT_FaultNotifier_i::fini ()
 
 int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
 {
-  int result = 0;
+  int result {};
   this->orb_ = CORBA::ORB::_duplicate (orb);
 
   // Use the ROOT POA for now
