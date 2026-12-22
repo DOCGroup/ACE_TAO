@@ -374,7 +374,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   ACE_Timer_Heap timer_queue;
   ACE_Reactor::instance ()->timer_queue (std::addressof (timer_queue));
 
-  int rc = 0;
+  int rc {};
   try
     {
       ACTIVITY::instance()->run (argc, argv);

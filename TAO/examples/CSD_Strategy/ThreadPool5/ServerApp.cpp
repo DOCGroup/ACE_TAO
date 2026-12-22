@@ -175,7 +175,7 @@ ServerApp::parse_args (int argc, ACE_TCHAR *argv[])
   int c;
   while ((c = get_opts()) != -1)
     {
-      int parse_error = 0;
+      int parse_error {};
 
       switch (c)
       {
