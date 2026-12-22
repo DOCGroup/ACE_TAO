@@ -147,7 +147,7 @@ JAWS_Config_File_Impl::parse_file ()
                     {
                       break;
                     }
-                  p++;
+                  ++p;
                 }
 
               if (p == buffer.wr_ptr ())
@@ -176,7 +176,7 @@ JAWS_Config_File_Impl::parse_file ()
           end_of_current_line = buffer.rd_ptr ();
           while (*end_of_current_line != '\n')
             {
-              end_of_current_line++;
+              ++end_of_current_line;
             }
         }
 
@@ -210,7 +210,7 @@ JAWS_Config_File_Impl::parse_file ()
               value = line.rd_ptr ();
               while (*value == ' ' || *value == '\t')
                 {
-                  value++;
+                  ++value;
                 }
               p = line.wr_ptr ();
               while (p != value && (p[-1] == ' ' || p[-1] == '\t'))

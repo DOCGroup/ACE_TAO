@@ -25,7 +25,7 @@ Memory_Test::svc ()
   while (!this->done ())
     {
       ACE_OS::memcpy (to, from, length);
-      performance_test_options.thr_work_count[ni]++;
+      ++performance_test_options.thr_work_count[ni];
     }
   /* NOTREACHED */
   return 0;

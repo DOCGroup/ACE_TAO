@@ -159,7 +159,7 @@ class Client : public ACE_Task_Base
         ACE_Utils::truncate_cast<ACE_TCHAR> (ACE_OS::strlen (msg) + 1);
       ACE_OS::strcpy (&buf[1], msg);
 
-      for (size_t i = 0; i < cli_runs; i++)
+      for (size_t i = 0; i < cli_runs; ++i)
         send_work_to_server(buf);
 
       shut_down();
@@ -175,7 +175,7 @@ class Client : public ACE_Task_Base
       ACE_Time_Value delay (0, req_delay);
       size_t const len = * reinterpret_cast<ACE_TCHAR *> (arg);
 
-      for (size_t i = 0 ; i < cli_conn_no; i++)
+      for (size_t i = 0 ; i < cli_conn_no; ++i)
         {
           if (connect.connect (stream, addr_) < 0)
             {
@@ -185,7 +185,7 @@ class Client : public ACE_Task_Base
               continue;
             }
 
-          for (size_t j = 0; j < cli_req_no; j++)
+          for (size_t j = 0; j < cli_req_no; ++j)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("Sending work to server on handle %H, req %d\n"),

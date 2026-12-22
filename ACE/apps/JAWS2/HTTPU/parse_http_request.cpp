@@ -55,27 +55,27 @@ Parse_HTTP_Request::init (char const *request)
 
       while (*p == ' ' || *p == '\t')
         {
-          p++;
+          ++p;
         }
 
       method = p++;
 
       while (*p != ' ' && *p != '\t')
         {
-          p++;
+          ++p;
         }
 
       *p++ = '\0';
 
       while (*p == ' ' || *p == '\t')
         {
-          p++;
+          ++p;
         }
 
       this->url_ = p;
 
       while (*p && !ACE_OS::strchr (" \t\r\n", *p))
-        p++;
+        ++p;
 
       *p++ = '\0';
 
@@ -88,13 +88,13 @@ Parse_HTTP_Request::init (char const *request)
         {
           while (*p == ' ' || *p == '\t')
             {
-              p++;
+              ++p;
             }
 
           this->version_ = p;
 
           while (*p && !ACE_OS::strchr (" \t\r\n", *p))
-            p++;
+            ++p;
 
           *p++ = '\0';
         }

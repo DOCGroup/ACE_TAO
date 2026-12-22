@@ -102,7 +102,7 @@ Worker_Task::svc ()
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.
 
-  for (int count = 0; ; count++)
+  for (int count = 0; ; ++count)
     {
       ACE_Message_Block *mb {};
 
@@ -271,7 +271,7 @@ produce (Worker_Task &worker_task,
   int status;
 
   // Send <n_iteration> messages through the pipeline.
-  for (size_t count = 0; count < n_iterations; count++)
+  for (size_t count = 0; count < n_iterations; ++count)
     {
       ACE_TCHAR buf[BUFSIZ];
       ACE_OS::snprintf (buf, BUFSIZ, ACE_SIZE_T_FORMAT_SPECIFIER, count);
@@ -458,7 +458,7 @@ run_main (int, ACE_TCHAR *[])
 
   int i;
 
-  for (i = 0; i < ACE_ALLOC_STRATEGY_NO; i++)
+  for (i = 0; i < ACE_ALLOC_STRATEGY_NO; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) Start Message_Block_Test using %s allocation strategy\n"),
@@ -468,7 +468,7 @@ run_main (int, ACE_TCHAR *[])
       Worker_Task worker_task[ACE_MAX_THREADS] ;
 
       // Link all the tasks together into a simple pipeline.
-      for (size_t j = 1; j < ACE_MAX_THREADS; j++)
+      for (size_t j = 1; j < ACE_MAX_THREADS; ++j)
         {
           worker_task[j - 1].next (&worker_task[j]);
         }
@@ -490,7 +490,7 @@ run_main (int, ACE_TCHAR *[])
                   ACE_TEXT ("(%t) destroying worker tasks\n")));
     }
 
-  for (i = 0; i < ACE_ALLOC_STRATEGY_NO; i++)
+  for (i = 0; i < ACE_ALLOC_STRATEGY_NO; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("Elapsed time using %s allocation strategy: %f sec\n"),

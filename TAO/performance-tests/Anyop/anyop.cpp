@@ -68,7 +68,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      CORBA::Boolean result = 0;
+      CORBA::Boolean result = false;
       int j;
 
       {

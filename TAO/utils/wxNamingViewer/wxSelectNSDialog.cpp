@@ -129,14 +129,14 @@ WxSelectNSDialog::WxSelectNSDialog( wxWindow* parent)
           name.c_str(),
           new wxString( value.c_str()));
     }
-    index++;
+    ++index;
   }
 }
 
 WxSelectNSDialog::~WxSelectNSDialog()
 {
   int count = servers->Number();
-  for (int i = 0; i < count; i++) {
+  for (int i = 0; i < count; ++i) {
     delete static_cast<wxString*>( servers->GetClientData( i));
   }
 }

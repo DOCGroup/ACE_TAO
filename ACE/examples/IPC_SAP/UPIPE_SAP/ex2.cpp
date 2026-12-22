@@ -28,7 +28,7 @@ supplier (void *)
 
   std::unique_ptr<char[]> mybuf (new char[size]);
 
-  for (int i = 0; i < size; i++)
+  for (int i = 0; i < size; ++i)
     {
       mybuf[i] = 'a';
     }
@@ -50,7 +50,7 @@ supplier (void *)
 
   ACE_Message_Block *mb_p {};
 
-  for (int j = 0; j < iterations; j++)
+  for (int j = 0; j < iterations; ++j)
     {
       ACE_NEW_RETURN (mb_p,
                       ACE_Message_Block (size,
@@ -139,7 +139,7 @@ consumer (void *)
   for (ACE_Message_Block *mb = nullptr;
        c_stream.recv (mb) != -1 && mb->size () != 0;
        mb->release ())
-    received_messages++;
+    ++received_messages;
 
   ACE_OS::time (&currsec);
   time_t secs = (time_t) currsec - start;

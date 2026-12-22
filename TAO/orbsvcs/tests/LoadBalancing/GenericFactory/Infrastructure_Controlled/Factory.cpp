@@ -27,7 +27,7 @@ Factory::create_object (
 
   while (this->factory_map_.find (this->fcid_) == 0)
     {
-      this->fcid_++;
+      ++this->fcid_;
       if (this->fcid_ == tmp_fcid)
       {
         throw PortableGroup::ObjectNotCreated ();

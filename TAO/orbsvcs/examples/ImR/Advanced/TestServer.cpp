@@ -51,7 +51,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   string::size_type i {};
 
-  for (; ACE_OS::ace_isspace (dir[i]); i++)
+  for (; ACE_OS::ace_isspace (dir[i]); ++i)
     {
       // No action.
     }
@@ -60,7 +60,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
 
   int j {};
 
-  for (; i < dir.size (); i++)
+  for (; i < dir.size (); ++i)
     {
       if (dir[i] == '\\' || dir[i] == '/')
         {
@@ -128,7 +128,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
                   buffer[j] = dir[i];
                 }
 
-              j++;
+              ++j;
             }
         }
       // normal character
@@ -143,7 +143,7 @@ string normalizePath (string const &dir, char delim, bool toLower)
               buffer[j] = dir[i];
             }
 
-          j++;
+          ++j;
         }
     }
 

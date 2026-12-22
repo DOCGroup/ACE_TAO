@@ -79,7 +79,7 @@ Test_TypeCode::init_parameters (Param_Test_ptr)
   this->out_ = CORBA::TypeCode::_nil ();
   this->ret_ = CORBA::TypeCode::_nil ();
 
-  index++;
+  ++index;
   if (index >= std::size (tc_table))
   {
     index = 0;
