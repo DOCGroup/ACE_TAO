@@ -43,14 +43,7 @@ static void sigchld_nop (int, siginfo_t *, ucontext_t *)
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_Process::ACE_Process ()
-{
-#if defined (ACE_WIN32)
-  ACE_OS::memset (&this->process_info_,
-                  0,
-                  sizeof this->process_info_);
-#endif /* ACE_WIN32 */
-}
+ACE_Process::ACE_Process () = default;
 
 ACE_Process::~ACE_Process ()
 {

@@ -648,7 +648,7 @@ protected:
   void exit_code (ACE_exitcode code);
 
 #if defined (ACE_WIN32)
-  PROCESS_INFORMATION process_info_;
+  PROCESS_INFORMATION process_info_ {};
 #else /* ACE_WIN32 */
   /// Process id of the child.
   pid_t child_id_ {ACE_INVALID_PID};
