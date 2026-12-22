@@ -191,7 +191,9 @@ TAO_SHMIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   if (port)
     {
       if (ACE_OS::ace_isdigit (*port) == 0)
-        return -1;                  // Port number must consist of digits
+        {
+          return -1;                  // Port number must consist of digits
+        }
 
       this->address_.set (ACE_TEXT_CHAR_TO_TCHAR(port));
     }
@@ -423,7 +425,9 @@ int
 TAO_SHMIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    return 0;  // No options to parse.  Not a problem.
+    {
+      return 0;  // No options to parse.  Not a problem.
+    }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.

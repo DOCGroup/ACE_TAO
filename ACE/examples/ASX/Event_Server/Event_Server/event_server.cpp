@@ -39,7 +39,6 @@ public:
 
   /// Run the event loop for the Event Server.
   int svc ();
-  // Run the event-loop for the event server.
 
 private:
   /// Handle input when the user types something on stdin to stop the program.

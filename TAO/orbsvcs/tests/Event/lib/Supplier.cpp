@@ -118,7 +118,9 @@ void
 EC_Supplier::connect (RtecEventChannelAdmin::SupplierQOS const & qos, int shutdown_event_type)
 {
   if (CORBA::is_nil (this->consumer_proxy_.in ()))
-    return; // @@ Throw?
+    {
+      return; // @@ Throw?
+    }
 
   this->qos_ = qos;
   this->shutdown_event_type_ = shutdown_event_type;

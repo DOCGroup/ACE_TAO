@@ -291,7 +291,9 @@ TAO_CEC_TypedProxyPushConsumer::disconnect_push_consumer ()
     // @@ CosEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      throw CORBA::BAD_INV_ORDER (); // @@ add user exception?
+      {
+        throw CORBA::BAD_INV_ORDER (); // @@ add user exception?
+      }
 
     supplier = this->typed_supplier_._retn ();
 

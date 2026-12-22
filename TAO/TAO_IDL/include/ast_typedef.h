@@ -123,7 +123,6 @@ public:
 protected:
   /// Compute the size type if it is unknown.
   int compute_size_type () override;
-  // Compute the size type if it is unknown.
 
   /// @name Cache of recursively acquired typedef annotations
   /// @{
