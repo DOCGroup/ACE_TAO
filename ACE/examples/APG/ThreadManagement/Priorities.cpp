@@ -43,7 +43,7 @@ public:
                 ACE_TEXT ("(%t) Processing message %C\n"),
                 name_));
     // Simulate compute bound task.
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < 100; ++i)
       ;
   }
 
@@ -74,7 +74,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                        1, 1, ACE_THR_PRI_OTHER_DEF);
 
   ACE_Message_Block mb;
-  for (int i = 0; i < 100; i++)
+  for (int i = 0; i < 100; ++i)
     {
       ACE_Message_Block *mb_hp, *mb_lp;
       mb_hp = mb.clone ();

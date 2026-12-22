@@ -70,13 +70,13 @@ int Map_Example::run ()
   ACE_TRACE ("Map_Example::run");
 
   // Corresponding KeyType objects are created on the fly.
-  for (int i = 0; i < 100; i++)
+  for (int i = 0; i < 100; ++i)
     {
       map_.bind (i, DataElement (i));
     }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Map has\n")));
-  for (int j = 0; j < 100; j++)
+  for (int j = 0; j < 100; ++j)
     {
       DataElement d;
       int const result = map_.find (j,d);
@@ -110,7 +110,7 @@ void Map_Example::iterate_forward ()
   for (ACE_Map_Manager<KeyType, DataElement, ACE_Null_Mutex>::iterator
        iter = map_.begin ();
        iter!= map_.end ();
-       iter++)
+       ++iter)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).int_id_.getData ()));
     }
@@ -125,7 +125,7 @@ void Map_Example::iterate_reverse ()
   for (ACE_Map_Manager<KeyType, DataElement, ACE_Null_Mutex>::reverse_iterator
        iter = map_.rbegin ();
        iter!= map_.end ();
-       iter++)
+       ++iter)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%d:"), (*iter).int_id_.getData ()));
     }
@@ -139,7 +139,7 @@ void Map_Example::remove_all ()
   // Note that we can't use the iterators here
   // as they are invalidated after deletions
   // or insertions.
-  for (int i = 0; i < 100; i++)
+  for (int i = 0; i < 100; ++i)
     {
       map_.unbind (i);
     }

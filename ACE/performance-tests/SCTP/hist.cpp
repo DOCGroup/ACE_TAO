@@ -144,8 +144,8 @@ void record (double point, hist_t *hist)
     bin = (unsigned int)(((point - hist->first)*(hist->num_bins))/(hist->last - hist->first)+1);
   }
 
-  hist->hs[bin]++;
-  hist->num_points++;
+  ++hist->hs[bin];
+  ++hist->num_points;
   hist->sum+=point;
   incsum = point*point;
   hist->sum2 += incsum;
@@ -219,7 +219,7 @@ void report_to(FILE *strm, hist_t *hist) {
                   (double)histfloor(1000.0*sofar/hist->num_points)/1000.0);
   p2 = hist->first;
   d = (hist->last - hist->first)/hist->num_bins;
-  for(i = 1; i <= hist->num_bins; i++) {
+  for(i = 1; i <= hist->num_bins; ++i) {
     p1 = p2;
     p2 = i*d+hist->first;
     sofar += hist->hs[i];
@@ -299,14 +299,14 @@ void add_histogram(HIST dest, HIST source) {
 
    d = (source->last - source->first)/source->num_bins;
 
-   for(i=1;i<=source->num_bins;i++) {
+   for(i=1;i<=source->num_bins;++i) {
       midpoint = source->first + ((i - 0.5) * d);
-      for(j=0;j<source->hs[i];j++) {
+      for(j=0;j<source->hs[i];++j) {
          record(midpoint,dest);
       }
    }
 
-   for(i=0;i<source->num_outer;i++)
+   for(i=0;i<source->num_outer;++i)
       record(source->outer[i],dest);
 
    set_min(dest, get_min(source));

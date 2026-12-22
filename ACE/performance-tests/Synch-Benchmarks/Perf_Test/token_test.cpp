@@ -27,8 +27,8 @@ Token_Test::svc ()
   while (!this->done ())
     {
       token.acquire ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       token.release ();
     }
   /* NOTREACHED */

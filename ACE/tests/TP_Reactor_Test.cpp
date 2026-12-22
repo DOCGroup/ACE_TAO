@@ -296,7 +296,7 @@ void
 Acceptor::on_new_receiver (Receiver &rcvr)
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
-  this->sessions_++;
+  ++this->sessions_;
   this->list_receivers_[rcvr.index_] = std::addressof (rcvr);
   ACE_DEBUG ((LM_DEBUG,
               "Receiver::CTOR sessions_=%d\n",
@@ -507,7 +507,7 @@ Receiver::handle_input (ACE_HANDLE h)
   int err = 0;
   ssize_t res = this->peer ().recv (mb->rd_ptr (), BUFSIZ-1);
 
-  this->total_r_++;
+  ++this->total_r_;
 
   if (res >= 0)
     {
@@ -608,7 +608,7 @@ Receiver::handle_output (ACE_HANDLE h)
       bytes = mb->length ();
       res = this->peer ().send (mb->rd_ptr (), bytes);
 
-      this->total_w_++;
+      ++this->total_w_;
 
       if (res < 0)
         {
@@ -696,7 +696,7 @@ void
 Connector::on_new_sender (Sender & sndr)
 {
   ACE_GUARD (ACE_Recursive_Thread_Mutex, locker, this->mutex_);
-  this->sessions_++;
+  ++this->sessions_;
   this->list_senders_[sndr.index_] = std::addressof (sndr);
   ACE_DEBUG ((LM_DEBUG,
               "Sender::CTOR sessions_=%d\n",
@@ -754,7 +754,7 @@ Connector::start (ACE_INET_Addr const & addr, int num)
 
   int const rc = 0;
 
-  for (int i = 0 ; i < num ; i++)
+  for (int i = 0 ; i < num ; ++i)
     {
       Sender * sender {};
 
@@ -964,7 +964,7 @@ Sender::handle_input (ACE_HANDLE h)
   int     err = 0;
   ssize_t res = this->peer ().recv (mb->rd_ptr (),
                                     BUFSIZ-1);
-  this->total_r_++;
+  ++this->total_r_;
 
   if (res >= 0)
     {
@@ -1049,7 +1049,7 @@ Sender::handle_output (ACE_HANDLE h)
       bytes = mb->length ();
       res = this->peer ().send (mb->rd_ptr (), bytes);
 
-      this->total_w_++;
+      ++this->total_w_;
 
       if (res < 0)
         {
@@ -1220,7 +1220,7 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
+  for (int i = sigmin; i <= sigmax; ++i)
     {
       ACE_OS::sigaddset (&signal_set, i);
     }

@@ -54,7 +54,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 Driver::Driver ()
   : test_type_ (NO_TEST),
-    debug_ (0)
+    debug_ (false)
 {
 }
 
@@ -150,7 +150,7 @@ Driver::parse_args (int argc, ACE_TCHAR *argv[])
         break;
 
       case 'd':
-        this->debug_ = 1;
+        this->debug_ = true;
         break;
 
       case '?':

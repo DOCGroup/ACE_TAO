@@ -900,7 +900,7 @@ TAO_Log_i::write_recordlist (DsLogAdmin::RecordList const &reclist)
         }
       else if (retval == 0)
         {
-          num_written++;
+          ++num_written;
 
           this->check_capacity_alarm_threshold ();
         }

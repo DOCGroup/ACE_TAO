@@ -326,7 +326,7 @@ ACE_Service_Repository::relocate_i (size_t begin, size_t end, ACE_DLL const &adl
 {
   ACE_SHLIB_HANDLE const new_handle = adll.get_handle (0);
 
-  for (size_t i = begin; i < end; i++)
+  for (size_t i = begin; i < end; ++i)
     {
       ACE_Service_Type * const type = const_cast<ACE_Service_Type *> (this->service_array_[i]);
 
@@ -592,7 +592,7 @@ ACE_Service_Repository_Iterator::ACE_Service_Repository_Iterator
 {
   while (!(done() || valid()))
     {
-      this->next_++;
+      ++this->next_;
     }
 }
 

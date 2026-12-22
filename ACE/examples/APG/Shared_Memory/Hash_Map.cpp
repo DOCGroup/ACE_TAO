@@ -62,7 +62,7 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
 
   for (HASH_MAP::iterator iter = map->begin ();
       iter != map->end ();
-      iter++)
+      ++iter)
     {
       int const key = (*iter).ext_id_;
       ACE_DEBUG ((LM_DEBUG,
@@ -89,7 +89,7 @@ int processRecords (HASH_MAP *map, ALLOCATOR *shmem_allocator)
     }
 
   // Delete everything we processed.
-  for (int j = 0; j < i ; j++)
+  for (int j = 0; j < i ; ++j)
     {
       int const result = map->unbind (todelete[j], shmem_allocator);
       if (result == -1)
@@ -124,7 +124,7 @@ int addRecords(HASH_MAP *map, ALLOCATOR *shmem_allocator)
               ACE_TEXT ("Map has %d entries; adding 20 more\n"),
               mapLength));
 
-  for (int i = mapLength ; i < mapLength + 20; i++)
+  for (int i = mapLength ; i < mapLength + 20; ++i)
     {
       ACE_OS::sprintf (buf, "%s:%d", "Record", i);
 

@@ -96,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   Task_Test **task_array = new Task_Test *[n_threads];
 
-  for (int i = 1; i <= n_iterations; i++)
+  for (int i = 1; i <= n_iterations; ++i)
     {
       ACE_DEBUG ((LM_DEBUG, "(%t) iteration = %d, max_count %d\n",
                   i, max_count.value ()));
@@ -106,7 +106,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   n_threads, n_threads == 1 ? "" : "s"));
 
       // Launch the new tasks.
-      for (int j = 0; j < n_threads; j++)
+      for (int j = 0; j < n_threads; ++j)
         {
           task_array[j] = new Task_Test;
           // Activate the task, i.e., make it an active object.
@@ -135,7 +135,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager::instance ()->wait ();
 
       // Delete the existing tasks.
-      for (int k = 0; k < n_threads; k++)
+      for (int k = 0; k < n_threads; ++k)
         delete task_array[k];
     }
 
