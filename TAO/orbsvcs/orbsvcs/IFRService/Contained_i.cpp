@@ -387,7 +387,7 @@ TAO_Contained_i::name_exists (char const *name)
                                         defns_key);
 
   ACE_TString section_name;
-  int index = 0;
+  int index {};
 
   while (this->repo_->config ()->enumerate_sections (defns_key,
                                                      index++,
@@ -428,7 +428,7 @@ TAO_Contained_i::contents_name_update (ACE_TString stem,
       return;
     }
 
-  int index = 0;
+  int index {};
   ACE_TString sub_section;
   while (this->repo_->config ()->enumerate_sections (defns_key,
                                                      index++,
@@ -936,7 +936,7 @@ TAO_Contained_i::move_pre_process (CORBA::Container_ptr container,
                                         false,
                                         refs_key);
 
-  int index = 0;
+  int index {};
   ACE_TString section_name;
   while (this->repo_->config ()->enumerate_sections (refs_key,
                                                      index++,
@@ -986,7 +986,7 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
 
   if (status == 0)
     {
-      u_int count = 0;
+      u_int count {};
       this->repo_->config ()->get_integer_value (defns_key,
                                                  ACE_TEXT ("count"),
                                                  count);
@@ -1010,7 +1010,7 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
               this->repo_->config ()->get_string_value (defn_key,
                                                         ACE_TEXT("version"),
                                                         version);
-              u_int kind = 0;
+              u_int kind {};
               this->repo_->config ()->get_integer_value (defn_key,
                                                          ACE_TEXT("def_kind"),
                                                          kind);
@@ -1033,7 +1033,7 @@ TAO_Contained_i::move_contents (CORBA::Container_ptr new_container)
   // Specific to InterfaceDef_i and ValueDef_i
   if (kind == CORBA::dk_Interface || kind == CORBA::dk_Value)
     {
-      int index = 0;
+      int index {};
       ACE_TString section_name;
 
       // Attributes
