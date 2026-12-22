@@ -119,11 +119,9 @@ CORBA::ORB::ORB (TAO_ORB_Core *orb_core)
 {
 }
 
-CORBA::ORB::~ORB ()
-{
-  // This destructor is only invoked when the last ORB reference (not
-  // instance) is being destroyed.
-}
+// This destructor is only invoked when the last ORB reference (not
+// instance) is being destroyed.
+CORBA::ORB::~ORB () = default;
 
 void
 CORBA::ORB::shutdown (CORBA::Boolean wait_for_completion)

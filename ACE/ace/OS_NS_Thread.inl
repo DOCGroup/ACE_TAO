@@ -3642,11 +3642,7 @@ ACE_Thread_ID::ACE_Thread_ID (ACE_thread_t thread_id,
 }
 
 ACE_INLINE
-ACE_Thread_ID::ACE_Thread_ID (ACE_Thread_ID const &id)
-  : thread_id_ (id.thread_id_),
-    thread_handle_ (id.thread_handle_)
-{
-}
+ACE_Thread_ID::ACE_Thread_ID (ACE_Thread_ID const &) = default;
 
 ACE_INLINE
 ACE_Thread_ID&
