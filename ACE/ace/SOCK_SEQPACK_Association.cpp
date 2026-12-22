@@ -222,8 +222,8 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
 
   sockaddr_in *si {};
   sockaddr *paddrs {};
-  int err = 0;
-  size_t len = 0;
+  int err {};
+  size_t len {};
 
 #ifndef ACE_HAS_VOID_PTR_SCTP_GETPADDRS
   err = sctp_getpaddrs(this->get_handle(), 0, &paddrs);

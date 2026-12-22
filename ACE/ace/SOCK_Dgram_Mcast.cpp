@@ -292,7 +292,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       && net_if == nullptr)
     {
       int const family = mcast_addr.get_type ();
-      size_t nr_subscribed = 0;
+      size_t nr_subscribed {};
 
 #if defined (ACE_HAS_GETIFADDRS)
 
@@ -368,7 +368,7 @@ ACE_SOCK_Dgram_Mcast::subscribe_ifs (ACE_INET_Addr const &mcast_addr,
       IP_ADAPTER_ADDRESSES tmp_addrs;
       // Initial call to determine actual memory size needed
       DWORD dwRetVal;
-      ULONG bufLen = 0;
+      ULONG bufLen {};
       // Note... GetAdaptersAddresses returns different bufLen values depending
       // on how many multicast joins there are on the system. To avoid this,
       // specify that we don't want to know about multicast addresses. This
@@ -680,7 +680,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
               return -1;
             }
 
-          int index = 0;
+          int index {};
           while (intf[index].if_index != 0 || intf[index].if_name != nullptr)
             {
               if (this->leave (mcast_addr, ACE_TEXT_CHAR_TO_TCHAR(intf[index].if_name)) == 0)
@@ -698,7 +698,7 @@ ACE_SOCK_Dgram_Mcast::unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
           IP_ADAPTER_ADDRESSES tmp_addrs;
           // Initial call to determine actual memory size needed
           DWORD dwRetVal;
-          ULONG bufLen = 0;
+      ULONG bufLen {};
           if ((dwRetVal = ::GetAdaptersAddresses (AF_INET6,
                                                   0,
                                                   0,

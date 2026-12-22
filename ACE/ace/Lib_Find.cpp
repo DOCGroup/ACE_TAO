@@ -496,7 +496,7 @@ ACE::strrepl (char *s, char search, char replace)
 {
   ACE_TRACE ("ACE::strrepl");
 
-  size_t replaced = 0;
+  size_t replaced {};
 
   for (size_t i = 0; s[i] != '\0'; ++i)
     {
@@ -589,7 +589,7 @@ ACE::strrepl (wchar_t *s, wchar_t search, wchar_t replace)
 {
   ACE_TRACE ("ACE::strrepl");
 
-  size_t replaced = 0;
+  size_t replaced {};
 
   for (size_t i = 0; s[i] != '\0'; ++i)
     {

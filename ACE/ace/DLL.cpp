@@ -217,7 +217,7 @@ ACE_DLL::close ()
 {
   ACE_TRACE ("ACE_DLL::close");
 
-  int retval = 0;
+  int retval {};
 
   if (this->dll_handle_
       && this->close_handle_on_destruction_

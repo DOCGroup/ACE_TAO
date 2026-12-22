@@ -257,7 +257,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
                                         int backlog)
 {
   ACE_TRACE ("ACE_SOCK_SEQPACK_Acceptor::shared_open");
-  int error = 0;
+  int error {};
 
   // TODO: Add multi-address support to IPV6
 #if defined (ACE_HAS_IPV6)

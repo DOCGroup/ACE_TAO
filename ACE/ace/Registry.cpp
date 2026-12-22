@@ -599,8 +599,8 @@ ACE_Registry::make_string (const Name &const_name)
 ACE_Registry::Name
 ACE_Registry::make_name (ACE_TString const &string)
 {
-  ACE_TString::size_type new_position = 0;
-  ACE_TString::size_type last_position = 0;
+  ACE_TString::size_type new_position {};
+  ACE_TString::size_type last_position {};
   Name name;
 
   // Rememeber: NPOS is -1
