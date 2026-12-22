@@ -220,7 +220,7 @@ TAO_SFP_Base::read_frame (TAO_AV_Transport *transport,
   // skip over the frame header.
   message_block->rd_ptr (frame_header_len);
   message_block->wr_ptr (n);
-  CORBA::ULong ssrc = 0;
+  CORBA::ULong ssrc {};
   TAO_SFP_Fragment_Table_Entry *fragment_entry {};
   if (frame_header.flags & 0x2)
     {
@@ -1002,7 +1002,7 @@ TAO_SFP_Object::send_frame (ACE_Message_Block *frame,
    if (this->current_credit_ != 0)
     {
       // if we have enough credit then we send.
-      size_t total_length = 0;
+      size_t total_length {};
       for (ACE_Message_Block* temp = frame; temp != nullptr; temp = temp->cont ())
     {
       total_length += temp->length ();
@@ -1192,8 +1192,8 @@ TAO_SFP_Object::get_fragment (ACE_Message_Block *&mb,
                               size_t &last_mb_current_len)
 {
   ACE_Message_Block *fragment_mb {}, *temp_mb {};
-  size_t prev_len,last_len = 0;
-  size_t current_len = 0;
+  size_t prev_len, last_len {};
+  size_t current_len {};
   size_t message_len = initial_len;
   while (mb != nullptr)
     {
