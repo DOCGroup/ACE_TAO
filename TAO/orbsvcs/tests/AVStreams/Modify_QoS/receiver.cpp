@@ -99,8 +99,11 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                       "Stream Ctrl available....Modify QoS called\n"));
         }
     }
-  else ACE_DEBUG ((LM_DEBUG,
-                   "No Stream Ctrl\n"));
+  else
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                     "No Stream Ctrl\n"));
+    }
 
   while (frame != nullptr)
     {

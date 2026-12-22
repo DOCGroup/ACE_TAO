@@ -463,9 +463,11 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
                        // WILDCARD.
                        0,
                        0) == -1)
-        ACELIB_ERROR_RETURN ((LM_ERROR,
-                           "(%N|%l)rapi_reserve () error:\n\tRESV Generation can't be started\n"),
-                          -1);
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                             "(%N|%l)rapi_reserve () error:\n\tRESV Generation can't be started\n"),
+                            -1);
+        }
       else
         {
           ACELIB_DEBUG ((LM_DEBUG,
@@ -534,9 +536,11 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
                    // WILDCARD.
                    1,
                    flow_spec) == -1)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       "rapi_reserve () error:\n\tRESV Generation can't be started\n"),
-                      -1);
+    {
+      ACELIB_ERROR_RETURN ((LM_ERROR,
+                         "rapi_reserve () error:\n\tRESV Generation can't be started\n"),
+                        -1);
+    }
   else
     {
       ACELIB_DEBUG ((LM_DEBUG,

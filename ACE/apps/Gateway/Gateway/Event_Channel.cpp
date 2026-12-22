@@ -373,7 +373,9 @@ Event_Channel::initiate_connector ()
           Connection_Handler *connection_handler = me->int_id_;
 
           if (this->initiate_connection_connection (connection_handler) == -1)
-            continue; // Failures are handled elsewhere...
+            {
+              continue; // Failures are handled elsewhere...
+            }
         }
     }
 }

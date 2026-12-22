@@ -45,9 +45,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   Service_Shutdown kill_contractor (killer);
 
   if (naming_service.init (argc, argv) == -1)
-    ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("Failed to start the Naming Service.\n")),
-                      1);
+    {
+      ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("Failed to start the Naming Service.\n")),
+                        1);
+    }
   try
     {
       naming_service.run ();

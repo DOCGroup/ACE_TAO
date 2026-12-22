@@ -199,7 +199,9 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
                                                      ACE_Event_Handler::READ_MASK);
 #endif /* ACE_WIN32 */
       else
-        delete this;
+        {
+          delete this;
+        }
     }
 
   return 0;

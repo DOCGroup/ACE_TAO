@@ -99,7 +99,9 @@ ACE_Sig_Action::ACE_Sig_Action (ACE_SignalHandler sig_handler,
       ACE_OS::sigemptyset (&this->sa_.sa_mask);
     }
   else
-    this->sa_.sa_mask = *sig_mask; // Structure assignment...
+    {
+      this->sa_.sa_mask = *sig_mask; // Structure assignment...
+    }
 
   this->sa_.sa_handler = ACE_SignalHandlerV (sig_handler);
 }
@@ -129,7 +131,9 @@ ACE_Sig_Action::ACE_Sig_Action (ACE_SignalHandler sig_handler,
       ACE_OS::sigemptyset (&this->sa_.sa_mask);
     }
   else
-    this->sa_.sa_mask = *sig_mask; // Structure assignment...
+    {
+      this->sa_.sa_mask = *sig_mask; // Structure assignment...
+    }
 
   this->sa_.sa_handler = ACE_SignalHandlerV (sig_handler);
   ACE_OS::sigaction (signum, &this->sa_, nullptr);
@@ -185,7 +189,9 @@ ACE_Sig_Action::ACE_Sig_Action (ACE_Sig_Set const &signals,
       ACE_OS::sigemptyset (&this->sa_.sa_mask);
     }
   else
-    this->sa_.sa_mask = *sig_mask; // Structure assignment...
+    {
+      this->sa_.sa_mask = *sig_mask; // Structure assignment...
+    }
 
   this->sa_.sa_handler = ACE_SignalHandlerV (sig_handler);
 

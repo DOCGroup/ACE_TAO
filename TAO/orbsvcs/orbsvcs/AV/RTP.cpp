@@ -122,7 +122,9 @@ RTP_Packet::RTP_Packet(unsigned char padding,
   }
 
   if (csrc_count > 15)
-    csrc_count = 15; // Only 15 contributing sources can be specified.
+    {
+      csrc_count = 15; // Only 15 contributing sources can be specified.
+    }
 
   if (csrc_list != nullptr)
     for (unsigned char i {}; i<csrc_count; i++)

@@ -321,7 +321,9 @@ ACE_OS::time (time_t *tloc)
 #if defined (ACE_LACKS_TIME)
   time_t const retv = ACE_OS::gettimeofday ().sec ();
   if (tloc)
-    *tloc = retv;
+    {
+      *tloc = retv;
+    }
   return retv;
 #else
   return ::time (tloc);

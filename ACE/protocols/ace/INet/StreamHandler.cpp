@@ -341,9 +341,13 @@ namespace ACE
             if (this->getq (mb, std::addressof (wait)) == -1)
               {
                 if (ACE_OS::last_error () == EWOULDBLOCK)
-                  break; // timeout; queue still empty
+                  {
+                    break; // timeout; queue still empty
+                  }
                 else
-                  return -1; // message queue shut down
+                  {
+                    return -1; // message queue shut down
+                  }
               }
 
             size_t copy_len = 0;
@@ -552,7 +556,9 @@ namespace ACE
           }
 
         if (this->connected_)
-          return ACE_Utils::truncate_cast<int> (length); // all sent
+          {
+            return ACE_Utils::truncate_cast<int> (length); // all sent
+          }
         else
           return ACE_Utils::truncate_cast<int>
               (length - (this->msg_queue ()->message_bytes () / char_size));

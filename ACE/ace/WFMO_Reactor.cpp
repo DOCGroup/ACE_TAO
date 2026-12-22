@@ -1790,7 +1790,9 @@ ACE_WFMO_Reactor_Handler_Repository::handler (ACE_HANDLE handle,
 
   if (found &&
       user_event_handler)
-    *user_event_handler = safe_event_handler.release ();
+    {
+      *user_event_handler = safe_event_handler.release ();
+    }
 
   if (found)
     {
@@ -2541,7 +2543,9 @@ ACE_WFMO_Reactor_Notify::handle_signal (int signum, siginfo_t *siginfo, ucontext
             // normally.
             return 0;
           else
-            return -1; // Something weird happened...
+            {
+              return -1; // Something weird happened...
+            }
         }
       else
         {
@@ -2648,7 +2652,9 @@ ACE_WFMO_Reactor_Notify::notify (ACE_Event_Handler *event_handler,
       // current time of day.  This is what <ACE_Message_Queue>
       // expects.
       if (timeout != nullptr)
-        *timeout += timer_queue_->gettimeofday ();
+        {
+          *timeout += timer_queue_->gettimeofday ();
+        }
 
       if (this->message_queue_.enqueue_tail
           (mb, timeout) == -1)
@@ -2720,7 +2726,9 @@ ACE_WFMO_Reactor_Notify::purge_pending_notifications (ACE_Event_Handler *eh,
     {
       ACE_Message_Block *mb {};
       if (-1 == this->message_queue_.dequeue_head (mb))
-        return -1;        // This shouldn't happen...
+        {
+          return -1;        // This shouldn't happen...
+        }
 
       ACE_Notification_Buffer *buffer =
         reinterpret_cast<ACE_Notification_Buffer *> (mb->base ());

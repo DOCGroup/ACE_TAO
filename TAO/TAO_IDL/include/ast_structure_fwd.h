@@ -44,7 +44,6 @@ public:
 private:
   /// The structure this is a forward declaration of.
   AST_Structure *pd_full_definition;
-  // The structure this is a forward declaration of.
 
   std::unique_ptr<AST_Structure> owned_full_definition_;
 

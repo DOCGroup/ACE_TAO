@@ -68,7 +68,10 @@ namespace ACE_TMCast
                               this,
                               THR_JOINABLE,
                               std::addressof (unused),
-                              std::addressof (thread_)) != 0) ACE_OS::abort ();
+                              std::addressof (thread_)) != 0)
+        {
+          ACE_OS::abort ();
+        }
     }
     ~LinkListener ()
     {
@@ -78,7 +81,10 @@ namespace ACE_TMCast
         control_.push (MessagePtr (new Terminate));
       }
 
-      if (ACE_OS::thr_join (thread_, nullptr) != 0) ACE_OS::abort ();
+      if (ACE_OS::thr_join (thread_, nullptr) != 0)
+        {
+          ACE_OS::abort ();
+        }
 
       // cerr << "Link listener is down." << endl;
     }
@@ -116,7 +122,10 @@ namespace ACE_TMCast
           {
             MessageQueueAutoLock lock (control_);
 
-            if (!control_.empty ()) break;
+            if (!control_.empty ())
+              {
+                break;
+              }
           }
 
           ACE_INET_Addr junk;

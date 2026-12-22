@@ -54,14 +54,15 @@ protected:
   int inc ();
   /// @}
 
-  // = Hooks called by <Reactor> and <Strategy_Acceptor>.
-
-  /// Hook called by the <Reactor> when data arrives from the client.
+  /// @name Reactor and acceptor hooks
+  /// @{
+  /// Hook called by the @c Reactor when data arrives from the client.
   int handle_input (ACE_HANDLE p = ACE_INVALID_HANDLE) override;
 
   /// Closing down
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
+  /// @}
 };
 
 class Process_Strategy : public ACE_Process_Strategy<Counting_Service>

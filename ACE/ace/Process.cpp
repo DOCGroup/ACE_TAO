@@ -582,7 +582,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
         ::GetExitCodeProcess (process_info_.hProcess,
                               &this->exit_code_);
       if (status != 0)
-        *status = this->exit_code_;
+        {
+          *status = this->exit_code_;
+        }
       return this->getpid ();
     case WAIT_TIMEOUT:
       errno = ETIME;
@@ -599,7 +601,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
                          &this->exit_code_,
                          WNOHANG);
       if (status != 0)
-        *status = this->exit_code_;
+        {
+          *status = this->exit_code_;
+        }
 
       return retv;
     }
@@ -626,10 +630,14 @@ ACE_Process::wait (ACE_Time_Value const &tv,
                              &this->exit_code_,
                              WNOHANG);
       if (status != 0)
-        *status = this->exit_code_;
+        {
+          *status = this->exit_code_;
+        }
 
       if (pid > 0 || pid == ACE_INVALID_PID)
-        break;          // Got a child or an error - all done
+        {
+          break;          // Got a child or an error - all done
+        }
 
       // pid 0, nothing is ready yet, so wait.
       // Do a (very) short sleep (only this thread sleeps).
@@ -642,7 +650,9 @@ ACE_Process::wait (ACE_Time_Value const &tv,
     {
       pid_t const retv = ACE_OS::waitpid (this->child_id_, &this->exit_code_, WNOHANG);
       if (status != nullptr)
-        *status = this->exit_code_;
+        {
+          *status = this->exit_code_;
+        }
 
       return retv;
     }
@@ -671,10 +681,14 @@ ACE_Process::wait (ACE_Time_Value const &tv,
                              &this->exit_code_,
                              WNOHANG);
       if (status != nullptr)
-        *status = this->exit_code_;
+        {
+          *status = this->exit_code_;
+        }
 
       if (pid > 0 || pid == ACE_INVALID_PID)
-        break;          // Got a child or an error - all done
+        {
+          break;          // Got a child or an error - all done
+        }
 
       // pid 0, nothing is ready yet, so wait.
       // Do a sleep (only this thread sleeps) til something

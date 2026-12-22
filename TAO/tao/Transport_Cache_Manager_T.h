@@ -108,6 +108,8 @@ namespace TAO
     Transport_Cache_Manager_T (Transport_Cache_Manager_T &&) = delete;
     Transport_Cache_Manager_T &operator= (Transport_Cache_Manager_T &&) = delete;
 
+    /// @name Public methods
+    /// @{
     /// Add the transport to the cache and record transport activity.
     /**
      * The transport has the property definition based on which caching
@@ -172,6 +174,7 @@ namespace TAO
 
     /// Return the underlying cache map
     HASH_MAP &map ();
+    /// @}
 
   private:
     friend transport_type;

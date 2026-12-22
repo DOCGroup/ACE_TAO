@@ -2677,7 +2677,9 @@ ACE_WIN32_Asynch_Connect::connect_i (ACE_WIN32_Asynch_Connect_Result *result,
       if (rc < 0)  // failure
         {
           if (errno == EWOULDBLOCK || errno == EINPROGRESS)
-            return 0; // connect started
+            {
+              return 0; // connect started
+            }
 
           if (errno == EINTR)
             {
@@ -2747,7 +2749,9 @@ ACE_WIN32_Asynch_Connect::cancel ()
     num_cancelled = cancel_uncompleted (flg_open_, set);
   }
   if (num_cancelled == 0)
-    rc = 1;        // AIO_ALLDONE
+    {
+      rc = 1;        // AIO_ALLDONE
+    }
   else if (num_cancelled > 0)
     rc = 0;        // AIO_CANCELED
 
