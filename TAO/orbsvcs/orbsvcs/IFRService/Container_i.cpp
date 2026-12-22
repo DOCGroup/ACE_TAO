@@ -42,7 +42,7 @@ TAO_Container_i::destroy_i ()
 void
 TAO_Container_i::destroy_references_i ()
 {
-  int index = 0;
+  int index {};
   int status;
   ACE_TString section_name;
 
@@ -118,7 +118,7 @@ TAO_Container_i::destroy_references_i ()
 void
 TAO_Container_i::destroy_definitions_i ()
 {
-  int index = 0;
+  int index {};
   int status;
   ACE_TString section_name;
 
@@ -148,7 +148,7 @@ TAO_Container_i::destroy_definitions_i ()
                                                 section_name.c_str (),
                                                 false,
                                                 defn_key);
-          u_int kind = 0;
+          u_int kind {};
           this->repo_->config ()->get_integer_value (defn_key,
                                                      ACE_TEXT ("def_kind"),
                                                      kind);
@@ -188,11 +188,11 @@ TAO_Container_i::lookup_i (char const *search_name)
   ACE_Configuration_Section_Key work_key;
   ACE_TString work_string;
   ACE_TString section_name;
-  int status = 0;
-  int index = 0;
-  ACE_TString::size_type pos = 0;
-  int so_far_so_good = 0;
-  u_int kind = 0;
+  int status {};
+  int index {};
+  ACE_TString::size_type pos {};
+  int so_far_so_good {};
+  u_int kind {};
   CORBA::DefinitionKind def_kind = CORBA::dk_none;
 
   if (std::strncmp (search_name, "::", 2) == 0)
@@ -483,7 +483,7 @@ TAO_Container_i::contents_i (CORBA::DefinitionKind limit_type,
   // operations), skip this part.
   if (status == 0)
     {
-      u_int count = 0;
+      u_int count {};
       this->repo_->config ()->get_integer_value (defns_key,
                                                  ACE_TEXT ("count"),
                                                  count);
@@ -500,7 +500,7 @@ TAO_Container_i::contents_i (CORBA::DefinitionKind limit_type,
 
           if (status == 0)
             {
-              u_int kind = 0;
+              u_int kind {};
               this->repo_->config ()->get_integer_value (defn_key,
                                                          ACE_TEXT ("def_kind"),
                                                          kind);
@@ -681,7 +681,7 @@ TAO_Container_i::describe_contents_i (CORBA::DefinitionKind limit_type,
                                                       exclude_inherited);
 
   CORBA::ULong length = contents->length ();
-  CORBA::ULong ret_len = 0;
+  CORBA::ULong ret_len {};
 
   if (max_returned_objs == -1)
     {
