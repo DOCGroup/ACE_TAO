@@ -465,7 +465,7 @@ struct Tester
 
   int test_all()
   {
-    int status = 0;
+    int status {};
     status += this->test_default_constructor();
     status += this->test_ulong_constructor();
     status += this->test_ulong_constructor_throw();
@@ -489,7 +489,7 @@ struct Tester
 
 int ACE_TMAIN(int,ACE_TCHAR*[])
 {
-  int status = 0;
+  int status {};
   try
     {
       {

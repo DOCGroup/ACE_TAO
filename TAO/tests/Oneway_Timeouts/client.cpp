@@ -18,25 +18,25 @@ namespace
   ACE_TCHAR const *non_existent_ior = ACE_TEXT("corbaloc:iiop:1.2@63.246.9.65:12345/test");
   constexpr int TIME_THRESHOLD = 100; //ms
 
-  int request_timeout = 0;
+  int request_timeout {};
   Messaging::SyncScope sync_scope;
   bool use_buf_constraints = false;
   bool use_sync_scope = false;
   int bc_mode = TAO::BUFFER_FLUSH;
-  int bc_count = 0;
-  int bc_bytes = 0;
-  int bc_timeout = 0;
+  int bc_count {};
+  int bc_bytes {};
+  int bc_timeout {};
   int num_requests = 10;
   int request_interval = 50;
-  int connect_timeout = 0;
-  int run_orb_delay = 0;
-  int run_orb_time = 0;
+  int connect_timeout {};
+  int run_orb_delay {};
+  int run_orb_time {};
   bool force_timeout = false;
   // This will force a blocking connection before starting the test
   // by sending the num_requests as a twoway.
   bool force_connect = false;
   bool use_sleep = false;
-  unsigned int max_request_time = 0;
+  unsigned int max_request_time {};
   bool use_twoway = false;
   bool retry_transients = false;
   bool retry_timeouts = false;
@@ -320,7 +320,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 {
   ACE_Time_Value before = ACE_High_Res_Timer::gettimeofday_hr ();
 
-  int num_requests_sent = 0;
+  int num_requests_sent {};
 
   try
     {
@@ -360,7 +360,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 
       ACE_ASSERT (! is_nil (tester.in ()));
 
-      Long i = 0;
+      Long i {};
 
       // Using make_request_queued option to work around test failure due to
       // different connection establishment behavior between OS.  Some system
