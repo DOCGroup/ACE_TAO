@@ -71,7 +71,7 @@ TAO_FT_Service_Callbacks::object_is_nil (CORBA::Object_ptr obj)
       // else if each of the profile is nil
       for (CORBA::ULong cnt = 0;
            cnt < count;
-           cnt++)
+           ++cnt)
         {
           TAO_Profile *pfile =
             obj->_stubobj ()->base_profiles ().get_profile (cnt);
@@ -306,7 +306,7 @@ TAO_FT_Service_Callbacks::restart_policy_check (
       // Look for the FT_REQUEST context id
       for (CORBA::ULong i {};
            i < service_list.length ();
-           i++)
+           ++i)
         {
           if (service_list[i].context_id == IOP::FT_REQUEST)
             {

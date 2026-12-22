@@ -29,8 +29,8 @@ struct MyNode
 size_t count_const_set (ACE_Unbounded_Set<MyNode> const& cubs)
 {
   size_t number_of_elements = 0;
-  for (ACE_Unbounded_Set<MyNode>::const_iterator ci (cubs); !ci.done(); ci++)
-    number_of_elements++;
+  for (ACE_Unbounded_Set<MyNode>::const_iterator ci (cubs); !ci.done(); ++ci)
+    ++number_of_elements;
   return number_of_elements;
 }
 
@@ -81,7 +81,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   // Insert several different values.
-  for (node.k = 1; node.k <= 5; node.k++)
+  for (node.k = 1; node.k <= 5; ++node.k)
     {
       r = ubs.insert (node);
       if (r != 0)
@@ -162,7 +162,7 @@ run_main (int, ACE_TCHAR *[])
         if (n.k % 2 == 1)
           {
             r = ubs2.remove (n);
-            deleted++;
+            ++deleted;
           }
       }
     if (ubs2.size () + deleted != ubs.size())

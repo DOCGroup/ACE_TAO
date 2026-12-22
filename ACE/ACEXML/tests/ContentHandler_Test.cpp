@@ -59,9 +59,29 @@ Basic_Content_Tester::characters (ACEXML_Char const *ch,
     }
 }
 
+class Character_Tester : public ACEXML_Parser
+{
+public:
+  bool check () const
+  {
+#if defined (ACE_USES_WCHAR)
+    return this->isIdeographic (static_cast<ACEXML_Char> (0x3007))
+      && !this->isIdeographic (static_cast<ACEXML_Char> (0x0BBF));
+#else
+    return this->isBasechar (static_cast<ACEXML_Char> (0xE9));
+#endif
+  }
+};
+
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
+  Character_Tester character_tester;
+  if (!character_tester.check ())
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Invalid XML character classification\n")), 1);
+    }
+
   int status {};
   Basic_Content_Tester tester;
   ACEXML_StrCharStream *test_stream = 0;

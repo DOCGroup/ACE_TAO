@@ -77,7 +77,7 @@ TAO_Exclusive_TMS::has_request ()
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
 
-  return this->rd_ != nullptr;
+  return this->rd_.get () != nullptr;
 }
 
 ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher>

@@ -89,7 +89,7 @@ public:
 
   int svc () override
   {
-    for (int i = 0; i <= MAX_PROD; i++)
+    for (int i = 0; i <= MAX_PROD; ++i)
       produce_item (i);
     hang_up ();
     return 0;

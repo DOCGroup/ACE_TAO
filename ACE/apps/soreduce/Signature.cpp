@@ -10,7 +10,7 @@ Signature::Signature (ACE_CString const &name)
 void
 Signature::used ()
 {
-  used_++;
+  ++used_;
 }
 
 int

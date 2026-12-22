@@ -67,7 +67,7 @@ run_test ()
 
   size_t i;
 
-  for (i = 0; string_table[i] != nullptr; i++)
+  for (i = 0; string_table[i] != nullptr; ++i)
     {
       if (ACE_EVEN (i)
           && list.insert_tail ((ACE_STRING *) &string_table[i]) == nullptr)

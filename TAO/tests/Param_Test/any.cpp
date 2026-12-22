@@ -161,7 +161,7 @@ Test_Any::reset_parameters ()
           }
 
         Param_Test::Fixed_Array array;
-        for (size_t i = 0; i < Param_Test::DIM1; i++)
+        for (size_t i = 0; i < Param_Test::DIM1; ++i)
           array[i] = i;
         if (TAO_debug_level > 0)
         {
@@ -181,7 +181,7 @@ Test_Any::reset_parameters ()
           }
         CORBA::ShortSeq seq;
         seq.length (gen->gen_short () % 16);
-        for (size_t i = 0; i < seq.length (); i++)
+        for (size_t i = 0; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_    <<= seq;
         this->inout_ <<= seq;
@@ -197,7 +197,7 @@ Test_Any::reset_parameters ()
           }
         Param_Test::Bounded_Short_Seq seq;
         seq.length (gen->gen_short () % seq.maximum ());
-        for (size_t i = 0; i < seq.length (); i++)
+        for (size_t i = 0; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_    <<= seq;
         this->inout_ <<= seq;
