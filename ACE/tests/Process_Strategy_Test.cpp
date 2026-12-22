@@ -218,7 +218,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
               this->filename_,
               this->file_lock_.get_handle ()));
 
-  int count = 0;
+  int count {};
 
   // Store the initial value of the count in the file.
   if (ACE_OS::write (this->file_lock_.get_handle (),
@@ -652,7 +652,7 @@ done ()
 ACE_THR_FUNC_RETURN
 server (void *)
 {
-  int result = 0;
+  int result {};
   ACE_Reactor::instance ()->owner (ACE_Thread::self ());
 
   while (!done () && result != -1)
