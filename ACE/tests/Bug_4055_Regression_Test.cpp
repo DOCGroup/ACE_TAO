@@ -357,7 +357,7 @@ run_main (int , ACE_TCHAR *[])
     }
   }
 #  else
-  int status = 0;
+  int status {};
 #  endif
   ACE_END_TEST;
   return status;

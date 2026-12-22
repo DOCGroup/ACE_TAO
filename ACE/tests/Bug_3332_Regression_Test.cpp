@@ -40,7 +40,7 @@ namespace
 int
 run_main (int, ACE_TCHAR *[])
 {
-  int result = 0;
+  int result {};
   ACE_START_TEST (ACE_TEXT ("Bug_3332_Regression_Test"));
 
   ACE_RB_Tree<char, int, ACE_Less_Than<char>, ACE_Null_Mutex> tree;

@@ -18,7 +18,7 @@
 int
 run_main (int, ACE_TCHAR *[])
 {
-  int const ret = 0;
+  int const ret {};
 
   ACE_START_TEST (ACE_TEXT ("Bug_2434_Regression_Test"));
 

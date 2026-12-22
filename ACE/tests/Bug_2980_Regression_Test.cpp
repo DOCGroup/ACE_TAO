@@ -144,7 +144,7 @@ int main (int, char *[])
   std::printf ("main - calling loadDll\n");
 
 #  if defined (CAN_USE_THREADS)
-  int result = 0;
+  int result {};
   pthread_t tid1;
   result = pthread_create(&tid1, nullptr, &loadDll, nullptr);
   if (result != 0)

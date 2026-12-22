@@ -17,7 +17,7 @@ int run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3729_Regression_Test"));
 
-  int status = 0;     // Innocent until proven guilty
+  int status {};      // Innocent until proven guilty
 
   // Test is_multicast()
   Multicast_Address const mcast_addresses[] =

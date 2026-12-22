@@ -19,7 +19,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bug_3541_Regression_Test"));
 
-  int ret = 0;
+  int ret {};
 
 #if defined(ACE_WIN32)
   int lastError;
