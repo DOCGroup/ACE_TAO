@@ -1369,7 +1369,7 @@ DRV_pre_proc (std::string const& myfile)
   // Remove the input file from the argument storage so the next file can use
   // the same preprocessor options.
   DRV_arglist.pop_back ();
-  ACE_exitcode status = 0;
+  ACE_exitcode status {};
 
   if (process.wait (&status) == ACE_INVALID_PID)
     {

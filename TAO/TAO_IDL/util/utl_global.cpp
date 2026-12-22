@@ -1088,7 +1088,7 @@ IDL_GlobalData::check_gperf ()
   return 0;
 #else
   // Wait for gperf to complete.
-  ACE_exitcode wait_status = 0;
+  ACE_exitcode wait_status {};
   if (process.wait (&wait_status) == -1)
     {
       return -1;
