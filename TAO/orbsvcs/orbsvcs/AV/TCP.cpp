@@ -51,9 +51,9 @@ TAO_AV_TCP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
   // friends.
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
-  ssize_t n = 0;
-  ssize_t nbytes = 0;
+  int iovcnt {};
+  ssize_t n {};
+  ssize_t nbytes {};
 
   for (ACE_Message_Block const *i = mblk;
        i != nullptr;

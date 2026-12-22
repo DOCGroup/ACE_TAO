@@ -89,11 +89,11 @@ TAO_AV_UDP_Flow_Handler::change_qos(AVStreams::QoS qos)
                   "(%N,%l) TAO_AV_UDP_Flow_Handler::change_qos\n"));
     }
 
-  unsigned int i=0;
+  unsigned int i {};
 
-  int ret = 0;
-  CORBA::Long dscp = 0;
-  CORBA::Long ecn = 0;
+  int ret {};
+  CORBA::Long dscp {};
+  CORBA::Long ecn {};
   bool dscp_flag = false;
   for(i=0; i < qos.QoSParams.length(); ++i)
     {
@@ -203,9 +203,9 @@ TAO_AV_UDP_Transport::send (ACE_Message_Block const *mblk, ACE_Time_Value *)
   // friends.
 
   iovec iov[ACE_IOV_MAX];
-  int iovcnt = 0;
-  ssize_t n = 0;
-  ssize_t nbytes = 0;
+  int iovcnt {};
+  ssize_t n {};
+  ssize_t nbytes {};
 
   for (ACE_Message_Block const *i = mblk;
        i != nullptr;
