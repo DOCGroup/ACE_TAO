@@ -466,7 +466,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
         // Should check for error here!
 
         // Child process executes the command.
-        int result = 0;
+        int result {};
 
         // Wide-char builds not on Windows need narrow-char strings for
         // exec() and environment variables. Don't need to worry about
@@ -920,7 +920,7 @@ ACE_Process_Options::inherit_environment ()
 #endif
   existing_environment = ACE_OS::getenvstrings ();
 
-  size_t slot = 0;
+  size_t slot {};
 
   while (existing_environment[slot] != '\0')
     {
@@ -1039,7 +1039,7 @@ ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
     {
       tmp_buflen = DEFAULT_COMMAND_LINE_BUF_LEN;
     }
-  int retval = 0;
+  int retval {};
 
   ACE_TCHAR *stack_buf {};
   ACE_NEW_RETURN (stack_buf, ACE_TCHAR[tmp_buflen], -1);

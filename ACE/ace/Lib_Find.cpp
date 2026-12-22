@@ -264,7 +264,7 @@ ACE::ldfind (ACE_TCHAR const * filename,
                 ACE::strsplit_r (ld_path,
                                  ACE_LD_SEARCH_PATH_SEPARATOR_STR,
                                  nextholder);
-              int result = 0;
+              int result {};
 
               for (;;)
                 {
