@@ -68,7 +68,7 @@ ACE_UNIX_Addr::addr_to_string (ACE_TCHAR s[], size_t len) const
       return -1;
     }
 
-  size_t i = 0;
+  size_t i {};
 #if defined (ACE_LINUX)
   if (!*this->unix_addr_.sun_path && this->unix_addr_.sun_path[1])
     {

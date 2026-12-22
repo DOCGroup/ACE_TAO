@@ -110,7 +110,7 @@ ACE_Notification_Queue::purge_pending_notifications(
     return 0;
   }
 
-  int number_purged = 0;
+  int number_purged {};
   ACE_Notification_Queue_Node * node = notify_queue_.head();
   while(node != nullptr)
     {

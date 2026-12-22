@@ -124,7 +124,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::find (EXT_ID const &ext_id) const
     (ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> *) this;
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, nc_this->lock_, -1);
 
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   return nc_this->find_and_return_index (ext_id, slot);
 }
 
@@ -143,7 +143,7 @@ template <class EXT_ID, class INT_ID, class ACE_LOCK> ACE_INLINE int
 ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::unbind_i (EXT_ID const &ext_id)
 {
   // Unbind the entry.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   return this->unbind_and_return_index (ext_id,
                                         slot);
 }

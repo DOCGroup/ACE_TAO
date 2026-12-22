@@ -86,7 +86,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::bind_i (EXT_ID const &ext_id,
                                                    INT_ID const &int_id)
 {
   // Try to find the key.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   int result = this->find_and_return_index (ext_id,
                                             slot);
 
@@ -257,7 +257,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::shared_bind (EXT_ID const &ext_id,
   // therefore, simply adds to the map.
 
   // Find an empty slot.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   int result = this->next_free (slot);
 
   if (result == 0)
@@ -283,7 +283,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
                                                      INT_ID &old_int_id)
 {
   // First try to find the key.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   int result = this->find_and_return_index (ext_id,
                                             slot);
   if (result == 0)
@@ -315,7 +315,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
                                                      INT_ID &old_int_id)
 {
   // First try to find the key.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   int result = this->find_and_return_index (ext_id,
                                             slot);
   if (result == 0)
@@ -345,7 +345,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::rebind_i (EXT_ID const &ext_id,
                                                      INT_ID const &int_id)
 {
   // First try to find the key.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   int result = this->find_and_return_index (ext_id,
                                             slot);
   if (result == 0)
@@ -373,7 +373,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::trybind_i (EXT_ID const &ext_id,
                                                       INT_ID &int_id)
 {
   // Try to find the key.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   int result = this->find_and_return_index (ext_id,
                                             slot);
   if (result == 0)
@@ -461,7 +461,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::find_i (EXT_ID const &ext_id,
                                                    INT_ID &int_id)
 {
   // Try to find the key.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   int result = this->find_and_return_index (ext_id,
                                             slot);
   if (result == 0)
@@ -518,7 +518,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::unbind_i (EXT_ID const &ext_id,
                                                      INT_ID &int_id)
 {
   // Unbind the entry.
-  ACE_UINT32 slot = 0;
+  ACE_UINT32 slot {};
   int result = this->unbind_and_return_index (ext_id,
                                               slot);
   if (result == 0)
