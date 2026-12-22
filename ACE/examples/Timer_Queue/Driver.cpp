@@ -94,7 +94,7 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::read_input (char *buf, size_t buf
 template <class TQ, class RECEIVER, class ACTION> int
 Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::parse_commands (char const *buf)
 {
-  int option;
+  int option {};
 
   if (::sscanf (buf, "%d", &option) <= 0)
     // If there was an error reading the option simply try on the next line.

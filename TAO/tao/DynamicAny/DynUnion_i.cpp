@@ -131,7 +131,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
   //
   CORBA::TypeCode_var const tc = TAO_DynAnyFactory::strip_alias (any._tao_get_typecode ());
 
-  CORBA::TypeCode_var disc_tc =
+  CORBA::TypeCode_var const disc_tc =
     tc->discriminator_type ();
 
   CORBA::Any disc_any;
@@ -247,7 +247,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
         {
           CORBA::ULong const index = static_cast<CORBA::ULong> (default_index);
 
-          CORBA::TypeCode_var default_tc =
+          CORBA::TypeCode_var const default_tc =
             tc->member_type (index);
 
           CORBA::Any default_any;
@@ -306,10 +306,10 @@ TAO_DynUnion_i::set_discriminator (DynamicAny::DynAny_ptr value)
   CORBA::ULong const length = this->type_->member_count ();
 
   CORBA::Any_var label_any;
-  CORBA::ULong i;
+  CORBA::ULong i {};
 
   // member_label() does not work with aliased type codes.
-  CORBA::TypeCode_var unaliased_tc =
+  CORBA::TypeCode_var const unaliased_tc =
     TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
   CORBA::Boolean match {};
@@ -792,7 +792,7 @@ TAO_DynUnion_i::label_match (CORBA::Any const& my_any,
   // member_label() calls.
   CORBA::TypeCode_var const tc = my_any.type ();
 
-  CORBA::TCKind kind = TAO_DynAnyFactory::unalias (tc.in ());
+  CORBA::TCKind const kind = TAO_DynAnyFactory::unalias (tc.in ());
 
   // No need to do any type checking - it was done before this
   // call was made.

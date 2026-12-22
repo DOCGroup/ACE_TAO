@@ -193,7 +193,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 
       pos++; // Consume the designator
 
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
       RtecBase::handle_t conj_rt_info = parent_info;
 
@@ -237,7 +237,7 @@ TAO_EC_Kokyu_Filter_Builder::recursive_build (
 
       RtecBase::handle_t disj_rt_info = parent_info;
 
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
@@ -382,7 +382,7 @@ TAO_EC_Kokyu_Filter_Builder:: recursive_name (
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = this->count_children (qos, pos);
+      CORBA::ULong const n = this->count_children (qos, pos);
 
       for (CORBA::ULong i {}; i != n; ++i)
         {

@@ -151,7 +151,7 @@ Server::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt opts (argc,argv,"f:p:");
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)

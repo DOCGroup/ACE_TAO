@@ -358,7 +358,7 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
   Test::Shutdown_Helper_var const shutdown_helper = oneway_receiver->get_shutdown_helper ();
 
   int undetected = 0;
-  int had_transient = 0;
+  bool had_transient {};
   for (int i = 0; i != iterations; ++i)
     {
       try
@@ -399,7 +399,7 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
           {
             call_failed (ex);
           }
-          had_transient = 1;
+          had_transient = true;
         }
       catch (CORBA::SystemException const &ex)
         {

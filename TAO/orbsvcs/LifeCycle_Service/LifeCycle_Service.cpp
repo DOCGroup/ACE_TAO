@@ -154,7 +154,7 @@ Life_Cycle_Service_Server::parse_args (int argc,
                                        ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("?d:"));
-  int opt;
+  int opt {};
   int exit_code {};
 
   while ((opt = get_opt ()) != EOF)

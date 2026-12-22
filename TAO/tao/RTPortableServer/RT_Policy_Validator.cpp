@@ -286,7 +286,7 @@ TAO_POA_RT_Policy_Validator::validate_priorities (TAO_Policy_Set &policies)
                lane != this->thread_pool_->number_of_lanes () && !match;
                ++lane)
             {
-              CORBA::Short lane_priority =
+              CORBA::Short const lane_priority =
                 lanes[lane]->lane_priority ();
 
               if (lane_priority <= bands[band].high &&

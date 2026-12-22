@@ -148,7 +148,7 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Querying the Log: %s\n", QUERY_1));
       DsLogAdmin::Iterator_var iter_out;
-      DsLogAdmin::RecordList_var rec_list =
+      DsLogAdmin::RecordList_var const rec_list =
         event_log->query (QUERY_LANG, QUERY_1, iter_out);
 
       CORBA::ULong j {};

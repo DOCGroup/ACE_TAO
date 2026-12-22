@@ -33,7 +33,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Obtain the supplier admin..
       CosEventChannelAdmin::SupplierAdmin_var const supplier_admin = event_channel->for_suppliers ();
 
-      const int milliseconds = 50;
+      constexpr int milliseconds {50};
 
       CEC_Counting_Supplier supplier_00;
 

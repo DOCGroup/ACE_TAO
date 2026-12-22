@@ -56,6 +56,10 @@ public:
   ACE_RLECompressor ();
 
   ~ACE_RLECompressor () override = default;
+  ACE_RLECompressor (ACE_RLECompressor const &) = delete;
+  ACE_RLECompressor (ACE_RLECompressor &&) = delete;
+  ACE_RLECompressor &operator= (ACE_RLECompressor const &) = delete;
+  ACE_RLECompressor &operator= (ACE_RLECompressor &&) = delete;
 
   /**
   * Compress the @a in_ptr buffer for @a in_len into the

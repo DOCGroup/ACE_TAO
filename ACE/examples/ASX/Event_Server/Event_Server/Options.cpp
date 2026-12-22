@@ -105,7 +105,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   ACE_LOG_MSG->open (argv[0]);
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("c:bdH:i:L:l:M:ns:t:T:v"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != EOF)
   //FUZZ: enable check_for_lack_ACE_OS

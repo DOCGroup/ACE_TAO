@@ -50,7 +50,7 @@ ACEXML_Base64::decode (ACEXML_Char const * input, size_t* output_len)
   if (!input)
     return 0;
 
-  size_t len = ACE_OS::strlen (input);
+  size_t const len = ACE_OS::strlen (input);
 
   ACE_Byte* buf = 0;
 

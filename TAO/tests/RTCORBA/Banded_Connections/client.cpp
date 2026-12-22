@@ -17,7 +17,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("n:o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -206,7 +206,7 @@ Task::svc ()
 
       // Choose a priority one higher than the high priority of the
       // highest band.
-      CORBA::Short client_priority =
+      CORBA::Short const client_priority =
         bands[bands->length () - 1].high + 1;
 
       // Reset the current thread's priority.

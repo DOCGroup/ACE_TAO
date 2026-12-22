@@ -61,10 +61,10 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   int low = 64;
   int hi = 4096;
   int s = 4;
-  int quiet {};
+  bool quiet {};
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("dn:l:h:s:q"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {
@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           s = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'q':
-          quiet = 1;
+          quiet = true;
           break;
         case '?':
         default:

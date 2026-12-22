@@ -166,7 +166,7 @@ public:
   char **iors_ {};
 
   /// count on the number of iors
-  int iors_count_;
+  int iors_count_ {};
 
   /// Name of the filename that the server used to store the iors.
   ACE_TCHAR *ior_file_ {};
@@ -212,7 +212,7 @@ public:
 
   /// ready flag used by the high priority thread to wake up the low
   /// priority threads after it's parsed the arguments.
-  int ready_;
+  int ready_ {};
 
   /// mutex for the condition variable.
   TAO_SYNCH_MUTEX ready_mtx_;

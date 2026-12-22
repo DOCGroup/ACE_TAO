@@ -2630,7 +2630,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 #else
 # if defined (ACE_HAS_POLL)
 
-  int n = ACE_OS::poll (&fds, 1, timeout);
+  int const n = ACE_OS::poll (&fds, 1, timeout);
 
 # else
   int n = 0;

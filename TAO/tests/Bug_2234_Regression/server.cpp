@@ -27,7 +27,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -512,7 +512,7 @@ public:
     Test::MyVarStruct const    *vS {};
     Test::MyNonVarStruct const *fS {};
     char const *pString {};
-    CORBA::Long                theLong;
+    CORBA::Long                theLong {};
     Test::MyVarUnion const     *vU {};
     Test::MyNonVarUnion const  *fU {};
     Test::MySeqOfLong const    *sL {};

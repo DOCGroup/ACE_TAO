@@ -101,7 +101,7 @@ TAO_DynStruct_i::set_from_any (CORBA::Any const& any)
 
   for (CORBA::ULong i {}; i < numfields; i++)
     {
-      CORBA::TypeCode_var field_tc =
+      CORBA::TypeCode_var const field_tc =
         unaliased_tc->member_type (i);
 
       CORBA::Any field_any;

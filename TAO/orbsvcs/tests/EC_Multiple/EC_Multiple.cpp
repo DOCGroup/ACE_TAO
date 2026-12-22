@@ -832,7 +832,7 @@ Test_ECG::push_consumer (void *consumer_cookie, ACE_hrtime_t arrival, RtecEventC
   // ACE_DEBUG ((LM_DEBUG, "%u event(s)\n", events.length ()));
 
 #if 0
-  const int bufsize = 128;
+  constexpr int bufsize {128};
   char buf[bufsize];
   ACE_OS::sprintf (buf, "Consumer %d receives event in thread: ", ID);
   print_priority_info (buf);
@@ -1347,7 +1347,7 @@ void
 Test_Supplier::push (RtecEventComm::EventSet const& events)
 {
 #if 0
-   const int bufsize = 128;
+   constexpr int bufsize {128};
    char buf[bufsize];
    ACE_OS::sprintf (buf, "Supplier %d receives event in thread: ",
                     this->supplier_id_);

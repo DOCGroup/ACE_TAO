@@ -23,7 +23,7 @@ ACE_TMAIN (int argcw, ACE_TCHAR *argvw[])
       orb_var =  CORBA::ORB_init (argcw, argvw);
       CORBA::Boolean b {};
       CORBA::Boolean have_argument = false;
-      int opt;
+      int opt {};
 
       ACE_Get_Opt get_opt (argcw, argvw, ACE_TEXT ("f:n:x"));
 

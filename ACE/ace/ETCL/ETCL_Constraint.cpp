@@ -261,13 +261,13 @@ ETCL_Literal_Constraint::operator+ (ETCL_Literal_Constraint const &rhs)
     {
     case ACE_ETCL_DOUBLE:
       {
-        ACE_CDR::Double result = static_cast<ACE_CDR::Double> (*this) + static_cast<ACE_CDR::Double> (rhs);
+        ACE_CDR::Double const result = static_cast<ACE_CDR::Double> (*this) + static_cast<ACE_CDR::Double> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::Double) result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        ACE_CDR::Long result = static_cast<ACE_CDR::Long> (*this) + static_cast<ACE_CDR::Long> (rhs);
+        ACE_CDR::Long const result = static_cast<ACE_CDR::Long> (*this) + static_cast<ACE_CDR::Long> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::Long) result);
       }
     case ACE_ETCL_UNSIGNED:
@@ -289,13 +289,13 @@ ETCL_Literal_Constraint::operator- (ETCL_Literal_Constraint const &rhs)
     {
     case ACE_ETCL_DOUBLE:
       {
-        ACE_CDR::Double result = static_cast<ACE_CDR::Double> (*this) - static_cast<ACE_CDR::Double> (rhs);
+        ACE_CDR::Double const result = static_cast<ACE_CDR::Double> (*this) - static_cast<ACE_CDR::Double> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::Double) result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        ACE_CDR::Long result = static_cast<ACE_CDR::Long> (*this) - static_cast<ACE_CDR::Long> (rhs);
+        ACE_CDR::Long const result = static_cast<ACE_CDR::Long> (*this) - static_cast<ACE_CDR::Long> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::Long) result);
       }
     case ACE_ETCL_UNSIGNED:
@@ -317,13 +317,13 @@ ETCL_Literal_Constraint::operator* (ETCL_Literal_Constraint const &rhs)
     {
     case ACE_ETCL_DOUBLE:
       {
-        ACE_CDR::Double result = static_cast<ACE_CDR::Double> (*this) * static_cast<ACE_CDR::Double> (rhs);
+        ACE_CDR::Double const result = static_cast<ACE_CDR::Double> (*this) * static_cast<ACE_CDR::Double> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::Double) result);
       }
     case ACE_ETCL_INTEGER:
     case ACE_ETCL_SIGNED:
       {
-        ACE_CDR::Long result = static_cast<ACE_CDR::Long> (*this) * static_cast<ACE_CDR::Long> (rhs);
+        ACE_CDR::Long const result = static_cast<ACE_CDR::Long> (*this) * static_cast<ACE_CDR::Long> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::Long) result);
       }
     case ACE_ETCL_UNSIGNED:
@@ -348,7 +348,7 @@ ETCL_Literal_Constraint::operator/ (ETCL_Literal_Constraint const &rhs)
         if (ACE::is_equal (static_cast<ACE_CDR::Double> (rhs), 0.0))
           return ETCL_Literal_Constraint ((ACE_CDR::Double) 0.0);
 
-        ACE_CDR::Double result = static_cast<ACE_CDR::Double> (*this) / static_cast<ACE_CDR::Double> (rhs);
+        ACE_CDR::Double const result = static_cast<ACE_CDR::Double> (*this) / static_cast<ACE_CDR::Double> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::Double) result);
       }
     case ACE_ETCL_INTEGER:
@@ -357,7 +357,7 @@ ETCL_Literal_Constraint::operator/ (ETCL_Literal_Constraint const &rhs)
         if (static_cast<ACE_CDR::Long> (rhs) == 0)
           return ETCL_Literal_Constraint ((ACE_CDR::Long) 0);
 
-        ACE_CDR::Long result = static_cast<ACE_CDR::Long> (*this) / static_cast<ACE_CDR::Long> (rhs);
+        ACE_CDR::Long const result = static_cast<ACE_CDR::Long> (*this) / static_cast<ACE_CDR::Long> (rhs);
         return ETCL_Literal_Constraint ((ACE_CDR::Long) result);
       }
     case ACE_ETCL_UNSIGNED:

@@ -1565,7 +1565,7 @@ namespace { // helpers for vsnprintf_emulation
     }
 
     Positional_Arg pos_storage_[10], *pos_arg_;
-    bool scanned_;
+    bool scanned_ {};
 
   private:
     Snprintf_Positional_Args (const Snprintf_Positional_Args&);

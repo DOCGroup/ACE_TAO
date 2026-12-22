@@ -37,7 +37,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("v"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -165,7 +165,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         pretest = fail;
         // Implicitly create a POAManager instance which has an automatically
         // assigned name.
-        PortableServer::POA_var child_poa =
+        PortableServer::POA_var const child_poa =
         root_poa->create_POA ("childPOA2",
                               PortableServer::POAManager::_nil (),
                               policies);

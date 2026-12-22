@@ -245,7 +245,7 @@ DII_Cubit_Client::parse_args ()
 {
   ACE_Get_Opt opts (argc_, argv_, ACE_TEXT("dn:i:f:x"));
   int c;
-  int result;
+  int result {};
 
   while ((c = opts ()) != -1)
     switch (c)

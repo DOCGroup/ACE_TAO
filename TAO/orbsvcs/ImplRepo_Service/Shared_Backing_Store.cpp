@@ -169,9 +169,9 @@ namespace {
 
     std::unique_ptr<ACE_File_Lock> file_lock_;
     FILE* file_;
-    int flags_;
-    bool locked_;
-    bool unlink_in_destructor_;
+    int flags_ {};
+    bool locked_ {};
+    bool unlink_in_destructor_ {};
     ACE_TString filename_;
   }; // class Lockable_File
 

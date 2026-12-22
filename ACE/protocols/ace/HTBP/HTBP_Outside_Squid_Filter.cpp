@@ -37,10 +37,10 @@ ACE::HTBP::Outside_Squid_Filter::recv_data_header (ACE::HTBP::Channel *ch)
 
   char *start = ch->leftovers().rd_ptr();
 
-  int is_inbound = 0;
+  bool is_inbound = false;
   ACE_CString token ("POST ");
   if (ACE_OS::strncmp (start,token.c_str(),token.length()) == 0)
-    is_inbound = 1;
+    is_inbound = true;
   else
     {
       token = "GET ";

@@ -3347,7 +3347,7 @@ ACE_OS::sched_params (ACE_Sched_Params const &sched_params,
       ACE_UNUSED_ARG (id);
       ACE_NOTSUP_RETURN (-1);
 # else  /* !ACE_HAS_PTHREAD_SCHEDPARAM */
-      int result = ::sched_setscheduler (id == ACE_SELF ? 0 : id,
+      int const result = ::sched_setscheduler (id == ACE_SELF ? 0 : id,
                                          sched_params.policy (),
                                          &param) == -1 ? -1 : 0;
       return result;
@@ -3355,7 +3355,7 @@ ACE_OS::sched_params (ACE_Sched_Params const &sched_params,
     }
   else if (sched_params.scope () == ACE_SCOPE_THREAD)
     {
-      ACE_thread_t thr_id = ACE_OS::thr_self ();
+      ACE_thread_t const thr_id = ACE_OS::thr_self ();
 
       int result;
       ACE_OSCALL_RETURN (ACE_ADAPT_RETVAL (::pthread_setschedparam (thr_id,

@@ -119,7 +119,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
     }
   else
     {
-      CORBA::ULong num = this->typed_event_channel_->number_of_base_interfaces ();
+      CORBA::ULong const num = this->typed_event_channel_->number_of_base_interfaces ();
       for (CORBA::ULong base {}; base<num; base++)
         {
           if (TAO_debug_level >= 10)
