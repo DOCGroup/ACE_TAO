@@ -164,7 +164,7 @@ void TAO::PG_Property_Set::export_properties (PortableGroup::Properties & proper
 
   property_set.length (static_cast<CORBA::ULong> (merged_values.current_size ()));
 
-  CORBA::ULong pos = 0;
+  CORBA::ULong pos {};
   for (ValueMapIterator it = merged_values.begin ();
         it != merged_values.end ();
         ++it)
@@ -257,7 +257,7 @@ int TAO::test_encode_decode ()
 
   TAO::PG_Property_Set decoder (property_set);
 
-  CORBA::Long longResult = 0;
+  CORBA::Long longResult {};
   if (find (decoder, testLongKey, longResult) )
   {
     if (longResult != testLong)

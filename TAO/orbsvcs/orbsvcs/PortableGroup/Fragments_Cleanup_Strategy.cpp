@@ -134,7 +134,7 @@ namespace TAO_PG
   {
     // First we need to calculate the size of packets. Since we anyway run
     // this loop we can also cleanup broken packets.
-    CORBA::ULong size = 0;
+    CORBA::ULong size {};
     HASH_MAP_ITER iter = packets.begin ();
 
     while (iter != packets.end ())

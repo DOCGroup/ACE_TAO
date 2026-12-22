@@ -135,7 +135,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   // Make sure that we always do a remove_reference
   ACE_Event_Handler_var svc_handler_auto_ptr (svc_handler);
 
-  u_short const port = 0;
+  u_short const port {};
   ACE_UINT32 const ia_any = INADDR_ANY;
   ACE_INET_Addr any_addr (port, ia_any);
 
@@ -147,7 +147,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   ACE_INET_Addr local_addr(any_addr);
   svc_handler->addr (remote_address);
 
-  int retval = 0;
+  int retval {};
   while (uipmc_endpoint != nullptr)
     {
       if (uipmc_endpoint->is_preferred_network ())
