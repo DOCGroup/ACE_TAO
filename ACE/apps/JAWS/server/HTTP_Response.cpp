@@ -331,7 +331,7 @@ HTTP_Response::cgi_response ()
 
   for (size_t i = 0; i < HTTP_Request::NUM_HEADER_STRINGS; ++i)
     {
-      int j = 0;
+      int j {};
 
       for (char c; (c = this->request_.header_strings (i)[j++]) != '\0'; )
         {

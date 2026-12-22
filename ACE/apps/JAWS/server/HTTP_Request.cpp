@@ -611,7 +611,7 @@ HTTP_Request::cgi_args_and_env (char *&extra_path_info)
           this->query_string_ = ACE_OS::strdup (cgi_question);
 
           char *ptr = cgi_question;
-          int count = 0;
+          int count {};
           do
             {
               if (*ptr == '+')

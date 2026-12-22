@@ -273,7 +273,7 @@ Headers_Map::find (char const * const header) const
                      sizeof (Headers_Map_Item),
                      Headers_Map::compare));
 #else
-  int i = 0;
+  int i {};
   int j = this->num_headers_;
 
   while (i < j-1)

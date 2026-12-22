@@ -134,7 +134,7 @@ JAWS_Synch_IO::transmit_file (char const *filename,
       // Attempting to use writev
       // Is this faster?
       iovec iov[3];
-      int iovcnt = 0;
+      int iovcnt {};
       if (header_size > 0)
         {
           iov[iovcnt].iov_base = const_cast<char*> (header);
@@ -227,7 +227,7 @@ JAWS_Asynch_IO::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result
   // This callback is for this->receive_file()
   if (result.act () != nullptr)
     {
-      int code = 0;
+      int code {};
       if (result.success () && result.bytes_transferred () != 0)
         {
           if (result.message_block ().length () == result.message_block ().size ())
