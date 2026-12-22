@@ -552,7 +552,7 @@ TAO_ClientProtocolPolicy::_tao_encode (TAO_OutputCDR &out_cdr)
 
   for (CORBA::ULong i {};
        (i < this->protocols_.length ()) && is_write_ok;
-       i++)
+       ++i)
     {
       is_write_ok =
         (out_cdr << this->protocols_[i].protocol_type)

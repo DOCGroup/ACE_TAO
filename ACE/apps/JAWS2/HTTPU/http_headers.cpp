@@ -96,7 +96,7 @@ HTTP_Hdr_Node::HTTP_Hdr_Node (char const *token, char const *format)
 
   this->index_ = header_nodes->num_header_strings_;
   header_nodes->insert (this->index_, this);
-  header_nodes->num_header_strings_++;
+  ++header_nodes->num_header_strings_;
 }
 
 HTTP_HCodes::HTTP_HCodes ()

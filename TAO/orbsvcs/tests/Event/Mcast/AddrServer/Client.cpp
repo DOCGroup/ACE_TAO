@@ -14,7 +14,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      for (int i = 1; i < argc; i++)
+      for (int i = 1; i < argc; ++i)
         {
           if (ACE_OS::strcasecmp (argv[i], ACE_TEXT ("-k")) == 0)
             {

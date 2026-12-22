@@ -33,7 +33,7 @@ ACE_Event_Handler_T<T>::~ACE_Event_Handler_T ()
 }
 
 template <class T>
-ACE_Event_Handler_T<T>::ACE_Event_Handler_T (T *op_handler, int delete_handler,
+ACE_Event_Handler_T<T>::ACE_Event_Handler_T (T *op_handler, bool delete_handler,
                                              GET_HANDLE get_handle,
                                              IO_HANDLER input_h,
                                              CL_HANDLER close_h,

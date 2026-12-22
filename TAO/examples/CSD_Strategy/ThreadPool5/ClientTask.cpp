@@ -52,7 +52,7 @@ ClientTask::svc()
         return -1;
       }
 
-    for (CORBA::Long i = 1; i <= 100; i++)
+    for (CORBA::Long i = 1; i <= 100; ++i)
     {
       // Simple Two-way calls.
       this->foo_->op1();
@@ -65,7 +65,7 @@ ClientTask::svc()
                  "(%P|%t) ===> Value retrieved from op3() == %d\n",
                  value));
 
-      for (CORBA::ULong j = 1; j <= 5; j++)
+      for (CORBA::ULong j = 1; j <= 5; ++j)
         {
           this->foo_->op4(495 + (i * 5) + j);
         }
@@ -149,7 +149,7 @@ ClientTask::svc()
 
       this->foo_->test_fixed_size_arg_two_way (t);
 
-      CORBA::Boolean const special_value = 1;
+      CORBA::Boolean const special_value = true;
       this->foo_->test_special_basic_arg (special_value);
 
       this->foo_->test_objref_arg (this->callback_.in ());

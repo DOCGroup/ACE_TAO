@@ -431,7 +431,7 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
       int ndx = 0;
       iovec *iov2 = new iovec[iovcnt];
       std::unique_ptr<iovec[]> guard (iov2);
-      for (int i = 0; i < iovcnt; i++)
+      for (int i = 0; i < iovcnt; ++i)
         {
           size_t const n = (std::min) ((size_t) iov[i].iov_len , (size_t) this->leftovers_.length());
           if (n > 0)
@@ -444,7 +444,7 @@ ACE::HTBP::Channel::recvv (iovec iov[], int iovcnt, ACE_Time_Value const* timeou
             {
               iov2[ndx].iov_len = iov[i].iov_len - n;
               iov2[ndx].iov_base = (char *)iov[i].iov_base + n;
-              ndx++;
+              ++ndx;
             }
         }
       if (ndx > 0)

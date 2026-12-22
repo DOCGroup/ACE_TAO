@@ -375,7 +375,7 @@ TAO_MonitorEventChannelFactory::get_ecs (
 
       if (want_event_channel)
         {
-          count++;
+          ++count;
 
           if (names != nullptr)
             {

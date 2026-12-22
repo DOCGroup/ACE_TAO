@@ -42,7 +42,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         break;
       }
 
-  for (int i = get_opt.opt_ind (); i < argc; i++)
+  for (int i = get_opt.opt_ind (); i < argc; ++i)
   {
     ACE_DEBUG ((LM_DEBUG, "optind = %d, argv[optind] = %s\n",
                 i, argv[i]));

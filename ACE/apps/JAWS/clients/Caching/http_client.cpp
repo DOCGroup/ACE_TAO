@@ -41,13 +41,13 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
       while (ACE_OS::ace_isspace (*s))
         {
-          s++;
+          ++s;
         }
 
       if (*s == '!')
         {
           do
-          s++;
+          ++s;
           while (ACE_OS::ace_isspace (*s));
 
           // Shell command.

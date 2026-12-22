@@ -39,7 +39,7 @@ int SetExample::runBoundedSet ()
   ACE_Bounded_Set<DataElement> bset (100);
 
   DataElement elem[100];
-  for (int i = 0; i < 100; i++)
+  for (int i = 0; i < 100; ++i)
     {
       elem[i].setData (i);
 
@@ -63,7 +63,7 @@ int SetExample::runBoundedSet ()
                   elem1.getData (), elem2.getData ()));
     }
 
-  for (int j = 0; j < 50; j++)
+  for (int j = 0; j < 50; ++j)
     {
       bset.remove (elem[j]);  // Remove the element from the set.
       ACE_DEBUG
@@ -87,7 +87,7 @@ int SetExample::runUnboundedSet ()
   ACE_TRACE ("SetExample::runUnboundedSet");
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Using an unbounded set.\n")));
   ACE_Unbounded_Set<DataElement*> uset;
-  for (int m = 0; m < 100; m++)
+  for (int m = 0; m < 100; ++m)
     {
       DataElement *elem {};
       ACE_NEW_RETURN (elem, DataElement (m), -1);

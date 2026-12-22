@@ -888,13 +888,13 @@ Test_ECG::push_consumer (void *consumer_cookie, ACE_hrtime_t arrival, RtecEventC
 
           CORBA::ULong tmp = ACE_U64_TO_U32 (s - now);
           this->stats_[ID].laxity_[count] = 1 + tmp/1000.0F/interval;
-          count++;
+          ++count;
         }
       else
         {
           int& count = this->stats_[ID].rmt_count_;
           this->stats_[ID].rmt_latency_[count] = nsec;
-          count++;
+          ++count;
         }
     }
 }

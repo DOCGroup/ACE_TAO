@@ -236,7 +236,7 @@ reference_counted_event_handler_test_1 (ACE_Reactor *reactor)
         }
       else
         {
-          events++;
+          ++events;
         }
     }
 
@@ -287,7 +287,7 @@ reference_counted_event_handler_test_1 (ACE_Reactor *reactor)
         }
       else
         {
-          events++;
+          ++events;
         }
     }
 
@@ -405,7 +405,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
         }
       else
         {
-          events++;
+          ++events;
         }
     }
 
@@ -460,7 +460,7 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
         }
       else
         {
-          events++;
+          ++events;
         }
     }
 
@@ -736,7 +736,7 @@ simple_event_handler (ACE_Reactor *reactor)
         }
       else
         {
-          events++;
+          ++events;
         }
     }
 
@@ -789,7 +789,7 @@ simple_event_handler (ACE_Reactor *reactor)
         }
       else
         {
-          events++;
+          ++events;
         }
     }
 
