@@ -51,8 +51,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_TCHAR *other_server_ior {};
 
-    int server_num = 0;
-    int reply_delay_secs = 0;
+    int server_num {};
+    int reply_delay_secs {};
 
     bool expect_transient = false;
 

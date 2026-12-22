@@ -55,9 +55,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      int server_num = 0;
+      int server_num {};
       int die_on_ping = 1;
-      int ping_count = 0;
+      int ping_count {};
 
       for (int i = 1; i < argc; ++i)
         {
