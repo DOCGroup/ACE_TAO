@@ -1,4 +1,5 @@
 #include "ace/Configuration_Import_Export.h"
+#include <memory>
 #include "ace/OS_Errno.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_ctype.h"
@@ -27,8 +28,9 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
       errno = EINVAL;
       return -1;
     }
-  FILE* in = ACE_OS::fopen (filename, ACE_TEXT ("r"));
-  if (!in)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> input_file (
+    ACE_OS::fopen (filename, ACE_TEXT ("r")), &ACE_OS::fclose);
+  if (!input_file)
   {
     return -1;
   }
@@ -44,13 +46,14 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
   if (!buffer)
     {
       ACE_Errno_Guard guard (errno);
-      (void) ACE_OS::fclose (in);
+      // Close before the guard restores the allocation error.
+      input_file.reset ();
       return -1;
     }
   ACE_Configuration_Section_Key section;
   ACE_TCHAR *end {};
 
-  while (ACE_OS::fgets (buffer+read_pos, buffer_size - read_pos, in))
+  while (ACE_OS::fgets (buffer+read_pos, buffer_size - read_pos, input_file.get ()))
     {
       // Check if we got all the line.
       end = ACE_OS::strrchr (buffer + read_pos,
@@ -72,7 +75,8 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 #else
               delete [] buffer;
 #endif /* ACE_HAS_ALLOC_HOOKS */
-              (void) ACE_OS::fclose (in);
+              // Close before the guard restores the allocation error.
+              input_file.reset ();
               return -1;
             }
 
@@ -102,7 +106,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           end = ACE_OS::strrchr (buffer, ACE_TEXT (']'));
           if (!end)
             {
-              ACE_OS::fclose (in);
 #if defined (ACE_HAS_ALLOC_HOOKS)
               ACE_Allocator::instance()->free(buffer);
 #else
@@ -114,7 +117,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
 
           if (config_.expand_path (config_.root_section (), buffer + 1, section, 1))
             {
-              ACE_OS::fclose (in);
 #if defined (ACE_HAS_ALLOC_HOOKS)
               ACE_Allocator::instance()->free(buffer);
 #else
@@ -151,7 +153,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               }
               if (config_.set_string_value (section, name, end))
                 {
-                  ACE_OS::fclose (in);
 #if defined (ACE_HAS_ALLOC_HOOKS)
                   ACE_Allocator::instance()->free(buffer);
 #else
@@ -168,7 +169,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
               if (config_.set_integer_value (section, name,
                                              static_cast<u_int> (value)))
                 {
-                  ACE_OS::fclose (in);
 #if defined (ACE_HAS_ALLOC_HOOKS)
                   ACE_Allocator::instance()->free(buffer);
 #else
@@ -207,7 +207,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
                 }
               if (config_.set_binary_value (section, name, data, length))
                 {
-                  ACE_OS::fclose (in);
 #if defined (ACE_HAS_ALLOC_HOOKS)
                   ACE_Allocator::instance()->free(data);
                   ACE_Allocator::instance()->free(buffer);
@@ -239,7 +238,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
           int const rc = process_previous_line_format (buffer, section);
           if (rc != 0)
             {
-              ACE_OS::fclose (in);
 #if defined (ACE_HAS_ALLOC_HOOKS)
               ACE_Allocator::instance()->free(buffer);
 #else
@@ -250,9 +248,8 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
         }             // end if maybe old format
     }                 // end while fgets
 
-  if (ferror (in))
+  if (ferror (input_file.get ()))
     {
-      ACE_OS::fclose (in);
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_Allocator::instance()->free(buffer);
 #else
@@ -261,7 +258,6 @@ ACE_Registry_ImpExp::import_config (ACE_TCHAR const * filename)
       return -1;
     }
 
-  ACE_OS::fclose (in);
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free(buffer);
 #else
@@ -283,15 +279,16 @@ ACE_Registry_ImpExp::export_config (ACE_TCHAR const * filename)
     }
   int result = -1;
 
-  FILE* out = ACE_OS::fopen (filename, ACE_TEXT ("w"));
-  if (out)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+    ACE_OS::fopen (filename, ACE_TEXT ("w")), &ACE_OS::fclose);
+  if (output_file)
     {
       result = this->export_section (config_.root_section (),
                                      ACE_TEXT (""),
-                                     out);
+                                     output_file.get ());
       // The data may have been buffered and will be flush on close,
       // so we need to check that the close succeeds.
-      if (ACE_OS::fclose (out) < 0)
+      if (ACE_OS::fclose (output_file.release ()) < 0)
       {
         result = -7;
       }
@@ -498,8 +495,9 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
       errno = EINVAL;
       return -1;
     }
-  FILE* in = ACE_OS::fopen (filename, ACE_TEXT ("r"));
-  if (!in)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const input_file (
+    ACE_OS::fopen (filename, ACE_TEXT ("r")), &ACE_OS::fclose);
+  if (!input_file)
   {
     return -1;
   }
@@ -507,7 +505,7 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
   // @@ Make this a dynamic size!
   ACE_TCHAR buffer[4096];
   ACE_Configuration_Section_Key section;
-  while (ACE_OS::fgets (buffer, sizeof buffer, in))
+  while (ACE_OS::fgets (buffer, sizeof buffer, input_file.get ()))
     {
       ACE_TCHAR *line = this->squish (buffer);
       // Check for a comment and blank line
@@ -524,7 +522,6 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
           ACE_TCHAR* end = ACE_OS::strrchr (line, ACE_TEXT (']'));
           if (!end)
             {
-              ACE_OS::fclose (in);
               return -3;
             }
           *end = 0;
@@ -534,7 +531,6 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
                                    section,
                                    true))
             {
-              ACE_OS::fclose (in);
               return -3;
             }
 
@@ -545,7 +541,6 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
       ACE_TCHAR *end = ACE_OS::strchr (line, ACE_TEXT ('='));
       if (end == nullptr)                            // No '='
         {
-          ACE_OS::fclose (in);
           return -3;
         }
       *end++ = '\0';
@@ -553,7 +548,6 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
 #if 0
       if (ACE_OS::strlen (name) == 0)          // No name; just an '='
         {
-          ACE_OS::fclose (in);
           return -3;
         }
 #endif
@@ -576,18 +570,15 @@ ACE_Ini_ImpExp::import_config (ACE_TCHAR const * filename)
 
       if (config_.set_string_value (section, name, value))
         {
-          ACE_OS::fclose (in);
           return -4;
         }
     }             // end while fgets
 
-  if (ferror (in))
+  if (ferror (input_file.get ()))
     {
-      ACE_OS::fclose (in);
       return -1;
     }
 
-  ACE_OS::fclose (in);
   return 0;
 }
 
@@ -604,15 +595,16 @@ ACE_Ini_ImpExp::export_config (ACE_TCHAR const * filename)
     }
   int result = -1;
 
-  FILE* out = ACE_OS::fopen (filename, ACE_TEXT ("w"));
-  if (out)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> output_file (
+    ACE_OS::fopen (filename, ACE_TEXT ("w")), &ACE_OS::fclose);
+  if (output_file)
     {
       result = this->export_section (config_.root_section (),
                                      ACE_TEXT (""),
-                                     out);
+                                     output_file.get ());
       // The data may have been buffered and will be flush on close,
       // so we need to check that the close succeeds.
-      if (ACE_OS::fclose (out) < 0)
+      if (ACE_OS::fclose (output_file.release ()) < 0)
       {
         result = -7;
       }
