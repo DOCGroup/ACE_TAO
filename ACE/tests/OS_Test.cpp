@@ -42,7 +42,7 @@ access_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing access method\n")));
 
-  int test_status = 0;
+  int test_status {};
 
   int const status = ACE_OS::access (ACE_TEXT ("missing_file.txt"), F_OK);
   if (status == -1)
@@ -122,7 +122,7 @@ rename_test ()
     }
   // Verify that the old file was really renamed.
   ACE_stat checking;
-  int result = 0;
+  int result {};
   if (ACE_OS::stat (new_file, &checking) == -1 || checking.st_size == 0)
     {
       result = -1;
@@ -598,7 +598,7 @@ snprintf_test (SNPrintF_t fn)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing snprintf\n")));
 
-  int error_count = 0;
+  int error_count {};
   const int BUFFER_SIZE = 4;
   char buf[2*BUFFER_SIZE];
   int retval;
@@ -665,7 +665,7 @@ snprintf_test (SNPrintF_t fn)
 static int
 getpwnam_r_test ()
 {
-  int result = 0;
+  int result {};
 
 #if !defined (ACE_LACKS_PWD_FUNCTIONS)
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing getpwnam_r\n")));
@@ -844,7 +844,7 @@ ctime_r_test ()
     }
   return 0;
 #else
-  int result = 0;
+  int result {};
 
   // test 'normal' buffer
   ACE_TCHAR buf[time_buf_size + 1] {};
@@ -1061,7 +1061,7 @@ string_convert_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing narrow/wide string conversion\n")));
 
-  int result = 0;
+  int result {};
   char const *test1_n = "abcdefg";
   wchar_t const *test1_w = ACE_TEXT_WIDE ("abcdefg");
   char const *test2_n = "\xe9\xe8\xe0\xf9\xea";
@@ -1109,7 +1109,7 @@ strsignal_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing strsignal method\n")));
 
-  int test_status = 0;
+  int test_status {};
 
   char const * result {};
 
@@ -1229,7 +1229,7 @@ ace_ctype_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing ace ctype methods\n")));
 
-  int retval = 0;
+  int retval {};
   int result = ACE_OS::ace_isprint (ACE_TEXT('\t'));
   if (result != 0)
     {
@@ -1341,7 +1341,7 @@ ceilf_test ()
   float const values[]  = {-2.5, -1.5, 1.5, 2.5};
   float const results[] = {-2.0, -1.0, 2.0, 3.0};
   float result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1369,7 +1369,7 @@ floorf_test ()
   float const values[]  = {-2.5, -1.5, 1.5, 2.5};
   float const results[] = {-3.0, -2.0, 1.0, 2.0};
   float result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1395,7 +1395,7 @@ ceil_test ()
   double const values[]  = {-2.5, -1.5, 1.5, 2.5};
   double const results[] = {-2.0, -1.0, 2.0, 3.0};
   double result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1423,7 +1423,7 @@ floor_test ()
   double const values[]  = {-2.5, -1.5, 1.5, 2.5};
   double const results[] = {-3.0, -2.0, 1.0, 2.0};
   double result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1451,7 +1451,7 @@ ceill_test ()
   long double const values[]  = {-2.5, -1.5, 1.5, 2.5};
   long double const results[] = {-2.0, -1.0, 2.0, 3.0};
   long double result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1479,7 +1479,7 @@ floorl_test ()
   long double const values[]  = {-2.5, -1.5, 1.5, 2.5};
   long double const results[] = {-3.0, -2.0, 1.0, 2.0};
   long double result = 0.0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1505,7 +1505,7 @@ log2_test ()
   double const values[] = {1.0, 2.0, 4.0, 8.0, 1048576.0};
   int const results[] = {0, 1, 2, 3, 20};
   int result = 0;
-  int error_count = 0;
+  int error_count {};
 
   for (size_t i = 0 ; i < std::size (values) ; ++i)
     {
@@ -1710,7 +1710,7 @@ swab_test ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Testing swab method\n")));
 
-  int error_count = 0;
+  int error_count {};
   char const from[] =   "BADCFEHGJILKNMPORQTSVUXWZY";
   char to[] =     "..........................";
   char expect[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -1857,7 +1857,7 @@ run_main (int, ACE_TCHAR *[])
   std::setlocale(LC_NUMERIC, "en_US.utf8");
 #endif
 
-  int status = 0;
+  int status {};
   int result;
 
   result = flock_detached_handle_test ();
