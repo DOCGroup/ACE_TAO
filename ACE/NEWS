@@ -1,6 +1,16 @@
 USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 ====================================================
 
+. The configuration macros ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R and
+  ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R have been split into separate
+  ACE_HAS_2_PARAM_ASCTIME_R, ACE_HAS_2_PARAM_CTIME_R,
+  ACE_HAS_3_PARAM_ASCTIME_R and ACE_HAS_3_PARAM_CTIME_R macros.
+  Configure exactly one signature per native function, or define
+  ACE_LACKS_ASCTIME_R or ACE_LACKS_CTIME_R to opt out.
+  The unused three-parameter variants taking an int length are no longer
+  supported; the size_t pointer signatures remain supported.
+  ACE_OS::asctime_r() and ACE_OS::ctime_r() now take a size_t buffer length.
+
 . ACE_SSL_SOCK_Stream::close() now resets TLS state for reuse after closing
   and closes nonblocking sockets even when sending the TLS close notification
   would block. Applications using inline ACE code must be recompiled to pick
