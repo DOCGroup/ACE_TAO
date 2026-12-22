@@ -655,7 +655,7 @@ namespace ACE
             sis.ignore (str.length (), delim);
             if (sis.peek () != eof_)
               {
-                u_short port = 0;
+                u_short port {};
                 sis >> port;
                 addr.set (port, this->session ()->get_host ().c_str ());
                 return true;

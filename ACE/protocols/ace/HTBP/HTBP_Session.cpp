@@ -242,7 +242,7 @@ ACE::HTBP::Session::enqueue (ACE_Message_Block *msg)
 int
 ACE::HTBP::Session::flush_outbound_queue ()
 {
-  int result = 0;
+  int result {};
   if (this->outbound_queue_.message_count() > 0)
     {
       ACE_Message_Block *msg {};

@@ -81,7 +81,7 @@ namespace ACE
 
         char buffer[MAX_INPUT_SIZE];
         ssize_t recv_cnt;
-        size_t bytes_in = 0;
+        size_t bytes_in {};
 
         // blocking (with or without timeout) or non-blocking?
         bool const no_wait = timeout && (*timeout == ACE_Time_Value::zero);
@@ -151,7 +151,7 @@ namespace ACE
         if (-1 != this->getq (raw_mb, std::addressof (nowait)))
           {
             ACE_Message_Block_Unique_Ptr mb (raw_mb);
-            size_t bytes_out = 0;
+            size_t bytes_out {};
             ssize_t send_cnt =
               this->peer ().send_n (mb->rd_ptr (), mb->length (), timeout, std::addressof (bytes_out));
             if (bytes_out > 0)
@@ -192,11 +192,11 @@ namespace ACE
       {
         INET_TRACE ("ACE_IOS_StreamHandler::read_from_stream");
 
-        size_t recv_char_count = 0;
+        size_t recv_char_count {};
         char* wptr = static_cast<char *> (buf);
         size_t char_length = length * char_size;
         ACE_Time_Value max_wait_time = this->sync_opt_.timeout ();
-        int result = 0;
+        int result {};
         if (this->using_reactor ())
           {
             ACE_thread_t tid;
@@ -344,7 +344,7 @@ namespace ACE
             timeout_countdown.start ();
           }
         ACE_Message_Block *mb_remain {};
-        size_t recv_char_count = 0;
+        size_t recv_char_count {};
         while (!this->msg_queue ()->is_empty () && char_length > 0)
           {
             ACE_Message_Block *mb {};
@@ -360,7 +360,7 @@ namespace ACE
                   }
               }
 
-            size_t copy_len = 0;
+        size_t copy_len {};
 
             if (mb_remain)
               {
