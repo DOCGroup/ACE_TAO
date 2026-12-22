@@ -240,8 +240,8 @@ int ACE_OS::recvmsg_win32_i (ACE_HANDLE handle,
                              unsigned long &bytes_received)
 {
   static GUID wsaRcvMsgGuid = WSAID_WSARECVMSG;
-  LPFN_WSARECVMSG wsaRcvMsg = 0;
-  unsigned long ioctlN = 0;
+  LPFN_WSARECVMSG wsaRcvMsg {};
+  unsigned long ioctlN {};
   SOCKET const sock = reinterpret_cast<SOCKET> (handle);
   if (::WSAIoctl (sock, SIO_GET_EXTENSION_FUNCTION_POINTER,
                   &wsaRcvMsgGuid, sizeof wsaRcvMsgGuid,

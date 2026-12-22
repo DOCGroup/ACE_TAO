@@ -530,9 +530,9 @@ int
 ACE_NT_Service::report_status (DWORD new_status,
                                DWORD time_hint)
 {
-  int bump_checkpoint = 0;
-  int retval = 0;
-  DWORD save_controls = 0;
+  int bump_checkpoint {};
+  int retval {};
+  DWORD save_controls {};
 
   if (new_status != 0)
     {
@@ -603,8 +603,8 @@ void
 ACE_NT_Service::wait_for_service_state (DWORD desired_state,
                                         ACE_Time_Value *wait_time)
 {
-  DWORD last_state = 0;
-  DWORD last_check_point = 0;
+  DWORD last_state {};
+  DWORD last_check_point {};
   int first_time = 1;
 
   ACE_Time_Value time_out = ACE_OS::gettimeofday ();
