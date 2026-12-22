@@ -1,4 +1,5 @@
 #include "tao/ORB.h"
+#include <memory>
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
@@ -30,10 +31,10 @@ int
 check_logging ()
 {
   ACE_TCHAR buf[1024] {};
-  FILE *fp = ACE_OS::fopen (log_file_,
-                            ACE_TEXT ("r"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const log_file (
+    ACE_OS::fopen (log_file_, ACE_TEXT ("r")), &ACE_OS::fclose);
 
-  if (fp == nullptr)
+  if (!log_file)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("error opening log file %s\n"),
@@ -42,20 +43,18 @@ check_logging ()
     }
 
 
-  while (ACE_OS::fgets (buf, sizeof (buf), fp) != nullptr)
+  while (ACE_OS::fgets (buf, sizeof (buf), log_file.get ()) != nullptr)
     {
       ///When verbose is on, a line contains a timestamp and a @ character
       if (ACE_OS::strchr (buf, ACE_TEXT('@')) != nullptr)
         {
           ACE_DEBUG ((LM_DEBUG,
                      ACE_TEXT ("Test OK, a timestamp was found\n")));
-          (void) ACE_OS::fclose (fp);
           return 0;
         }
     }
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("Test failed, no timestamp found in log\n")));
-  (void) ACE_OS::fclose (fp);
   return 1;
 }
 
