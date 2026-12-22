@@ -254,7 +254,7 @@ Dispatch_Count_Handler::handle_timeout (ACE_Time_Value const &tv,
 int
 Dispatch_Count_Handler::verify_results ()
 {
-  int result = 0;
+  int result {};
 
   if (this->input_seen_ != 1)
     {
@@ -289,8 +289,8 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("MT_Reactor_Timer_Test"));
 
-  int status = 0;
-  int test_result = 0;
+  int status {};
+  int test_result {};
 
   ACE_Reactor *r = ACE_Reactor::instance ();
 
@@ -311,7 +311,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   ACE_Time_Value no_waiting (0);
-  size_t events = 0;
+  size_t events {};
 
   while (true)
     {

@@ -165,7 +165,7 @@ Pipe::open ()
   ACE_SOCK_Connector connector;
   ACE_SOCK_Stream reader;
   ACE_SOCK_Stream writer;
-  int result = 0;
+  int result {};
 
   // Bind listener to any port and then find out what the port was.
   if (acceptor.open (ACE_Addr::sap_any) == -1
@@ -456,7 +456,7 @@ Receiver::svc ()
   // thread.
   //
 
-  int result = 0;
+  int result {};
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%t) Receiver::svc commencing, handle = %H\n"),
               this->handle_));
@@ -609,7 +609,7 @@ Connector::connect (ACE_HANDLE &client_handle,
   //
 
   Pipe pipe;
-  int result = 0;
+  int result {};
 
   for (int i = 0; i < pipe_open_attempts; ++i)
     {
@@ -849,7 +849,7 @@ Invocation_Thread::Invocation_Thread (ACE_Thread_Manager &thread_manager,
 Sender *
 Invocation_Thread::create_connection ()
 {
-  int result = 0;
+  int result {};
 
   // Connector for creating new connections.
   Connector connector (this->thread_manager_,
@@ -910,7 +910,7 @@ Invocation_Thread::create_connection ()
 int
 Invocation_Thread::svc ()
 {
-  int connection_counter = 0;
+  int connection_counter {};
   ACE_DEBUG ((LM_DEBUG,
     ACE_TEXT("(%t) Invocation_Thread::svc commencing\n")));
 
@@ -1072,7 +1072,7 @@ Close_Socket_Thread::svc ()
       // Sleep for half a second.
       ACE_OS::sleep (timeout);
 
-      int close_client = 0;
+      int close_client {};
 
       // If the invocation thread is making invocations and if the
       // receiver is threaded, either socket can be closed.
@@ -1242,7 +1242,7 @@ testing (ACE_Reactor *reactor,
 
   ACE_Thread_Manager thread_manager;
 
-  int result = 0;
+  int result {};
 
   // Create the connection cache.
   Connection_Cache connection_cache;
@@ -1477,10 +1477,10 @@ run_main (int argc, ACE_TCHAR *argv[])
   disable_signal (SIGPIPE, SIGPIPE);
 
   int const ignore_nested_upcalls = 1;
-  int const perform_nested_upcalls = 0;
+  int const perform_nested_upcalls {};
 
   int const event_loop_thread_required = 1;
-  int const event_loop_thread_not_required = 0;
+  int const event_loop_thread_not_required {};
 
   if (test_select_reactor)
     {

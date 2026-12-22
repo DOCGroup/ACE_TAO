@@ -198,7 +198,7 @@ ThrMgr_Task::svc ()
 static int
 test_task_record_keeping (ACE_Thread_Manager *mgr)
 {
-  int status = 0;
+  int status {};
 
   ThrMgr_Task t1 (mgr), t2 (mgr);
   int const t1_grp (20);
@@ -267,7 +267,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Thread_Manager_Test"));
-  int status = 0;
+  int status {};
 
 #if defined (ACE_HAS_THREADS)
   int n_iterations = DEFAULT_ITERATIONS;

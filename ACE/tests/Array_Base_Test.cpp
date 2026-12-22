@@ -23,7 +23,7 @@ run_main (int, ACE_TCHAR *[])
   assigned = source;
   ACE_TEST_ASSERT (!assigned.empty ());
 
-  int result = 0;
+  int result {};
   if (source.size () != 2 || constructed.size () != 2 || assigned.size () != 2
       || source[0] != 42 || constructed[0] != 42 || assigned[0] != 42
       || source[1] != 42 || constructed[1] != 42 || assigned[1] != 42)
