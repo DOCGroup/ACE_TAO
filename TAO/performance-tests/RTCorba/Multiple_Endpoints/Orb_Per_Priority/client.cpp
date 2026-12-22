@@ -172,7 +172,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          &before_connection,
                          &after_connection);
 
-          CORBA::Short native_priority = 0;
+          CORBA::Short native_priority {};
           pm->to_native (priorities[i], native_priority);
 
           if (client[i].activate (flags,
@@ -238,7 +238,7 @@ Client::svc ()
               priorities[this->id_],
               native_priority));
 
-  int i = 0;
+  int i {};
   try
     {
       char ior[100];

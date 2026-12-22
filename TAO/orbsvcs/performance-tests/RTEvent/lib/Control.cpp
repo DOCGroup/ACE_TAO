@@ -97,7 +97,7 @@ Control::join (Federated_Test::Peer_ptr peer)
       CORBA::Long experiment_id = 128 + i;
       CORBA::Long base_event_type = ACE_ES_EVENT_UNDEFINED;
 
-      size_t lcount = 0;
+      size_t lcount {};
 
       size_t j;
       for (j = 0; j != this->peers_count_; ++j)

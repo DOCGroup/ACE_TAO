@@ -29,8 +29,8 @@ RTPOA_Setup::RTPOA_Setup (CORBA::ORB_ptr orb,
   const RTCORBA::ThreadpoolLanes &threadpool_lanes = rtcorba_setup.lanes ();
   CORBA::Boolean const allow_borrowing = false;
   CORBA::Boolean const allow_request_buffering = false;
-  CORBA::ULong const max_buffered_requests   = 0; // dummy value
-  CORBA::ULong const max_request_buffer_size = 0; // dummy value
+  CORBA::ULong const max_buffered_requests {}; // dummy value
+  CORBA::ULong const max_request_buffer_size {}; // dummy value
 
   RTCORBA::ThreadpoolId pool_id =
     rtorb->create_threadpool_with_lanes (stacksize,

@@ -57,7 +57,7 @@ Send_Task::svc ()
               this->iterations_, this->period_in_usecs_,
               this->event_type_));
 
-  int start_i = 0;
+  int start_i {};
   if (this->iterations_ == 0)
     {
       // Starting from 1 results in an infinite loop (well, so long

@@ -144,7 +144,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   for (int i = 0; i != nthreads; ++i)
     {
-      CORBA::Short native_priority = 0;
+          CORBA::Short native_priority {};
       pm->to_native (priorities[i], native_priority);
 
       servers[i].set (&server_impl, priorities[i], argc, argv);
