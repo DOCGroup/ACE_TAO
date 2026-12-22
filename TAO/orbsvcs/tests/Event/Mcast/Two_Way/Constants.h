@@ -1,3 +1,6 @@
+#ifndef TAO_EVENT_MCAST_TWO_WAY_CONSTANTS_H
+#define TAO_EVENT_MCAST_TWO_WAY_CONSTANTS_H
+
 #include "orbsvcs/Event_Service_Constants.h"
 
 inline constexpr long HEARTBEAT {ACE_ES_EVENT_UNDEFINED + 1};

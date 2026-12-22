@@ -13,6 +13,11 @@ TAO_Notify_ThreadPool_Supplier::init (
   int max_events,
   int proxy_consumer_thread_count)
 {
+  if (expected_consumer_count < 0 || static_cast<size_t> (expected_consumer_count) > test_max_consumers)
+    {
+      throw CORBA::BAD_PARAM ();
+    }
+
   // First initialize the class members.
   this->admin_ = admin;
   this->expected_consumer_count_ = expected_consumer_count;

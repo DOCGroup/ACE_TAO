@@ -7,9 +7,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Both asctime_r and ctime_r need 26 characters including the terminator.
-inline constexpr int ctime_buf_size = 26;
-
 ACE_INLINE char *
 ACE_OS::asctime (const struct tm *t)
 {
@@ -20,42 +17,6 @@ ACE_OS::asctime (const struct tm *t)
 #else
   return std::asctime (t);
 #endif /* ACE_LACKS_ASCTIME */
-}
-
-ACE_INLINE char *
-ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
-{
-  ACE_OS_TRACE ("ACE_OS::asctime_r");
-#if defined (ACE_HAS_REENTRANT_FUNCTIONS)
-# if defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
-  if (buflen < ctime_buf_size)
-    {
-      errno = ERANGE;
-      return nullptr;
-    }
-  return ace_asctime_r_helper (t, buf);
-# else
-#   if defined (ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R)
-  return ::asctime_r (t, buf, reinterpret_cast<size_t*>(&buflen));
-#   else
-  return ::asctime_r (t, buf, buflen);
-#   endif /* ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R */
-# endif /* ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
-#elif defined (ACE_HAS_TR24731_2005_CRT)
-  char *result = buf;
-  ACE_SECURECRTCALL (asctime_s (buf, static_cast<size_t> (buflen), t), \
-                     char*, 0, result);
-  return result;
-#elif defined (ACE_LACKS_ASCTIME)
-  ACE_UNUSED_ARG (t);
-  ACE_UNUSED_ARG (buf);
-  ACE_UNUSED_ARG (buflen);
-  ACE_NOTSUP_RETURN (0);
-#else
-  char const *const result = std::asctime (t);
-  ACE_OS::strsncpy (buf, result, buflen);
-  return buf;
-#endif /* ACE_HAS_REENTRANT_FUNCTIONS */
 }
 
 ACE_INLINE int
@@ -120,85 +81,6 @@ ACE_OS::ctime (const time_t *t)
 # endif /* ACE_LACKS_CTIME */
 }
 
-ACE_INLINE ACE_TCHAR *
-ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
-{
-  ACE_OS_TRACE ("ACE_OS::ctime_r");
-
-#if defined (ACE_HAS_REENTRANT_FUNCTIONS)
-
-  char *bufp {};
-#   if defined (ACE_USES_WCHAR)
-  char narrow_buf[ctime_buf_size];
-  bufp = narrow_buf;
-#   else
-  bufp = buf;
-#   endif /* ACE_USES_WCHAR */
-
-  if (buflen < ctime_buf_size)
-    {
-      errno = ERANGE;
-      return nullptr;
-    }
-#   if defined (ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R)
-  bufp = ::ctime_r (t, bufp);
-#   else /* ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
-
-#      if defined (ACE_HAS_SIZET_PTR_ASCTIME_R_AND_CTIME_R)
-  bufp = ::ctime_r (t, bufp, reinterpret_cast<size_t*>(&buflen));
-#      else /* ACE_CTIME_R_RETURNS_INT */
-  bufp = ::ctime_r (t, bufp, buflen);
-#      endif /* ACE_CTIME_R_RETURNS_INT */
-
-#   endif /* ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R */
-
-  if (bufp == nullptr)
-    {
-      return nullptr;
-    }
-
-#   if defined (ACE_USES_WCHAR)
-  ACE_Ascii_To_Wide wide_buf (bufp);
-  ACE_OS::strcpy (buf, wide_buf.wchar_rep ());
-  return buf;
-#   else
-  return bufp;
-#   endif /* ACE_USES_WCHAR */
-
-#elif defined (ACE_HAS_TR24731_2005_CRT)
-  if (buflen < ctime_buf_size)
-    {
-      errno = ERANGE;
-      return nullptr;
-    }
-  ACE_TCHAR *result = buf;
-#  if defined (ACE_USES_WCHAR)
-  ACE_SECURECRTCALL (_wctime_s (buf, buflen, t), wchar_t *, 0, result);
-#  else
-  ACE_SECURECRTCALL (ctime_s (buf, buflen, t), char *, 0, result);
-#  endif
-  return result;
-
-#else /* ACE_HAS_REENTRANT_FUNCTIONS */
-  if (buflen < ctime_buf_size)
-    {
-      errno = ERANGE;
-      return nullptr;
-    }
-
-#     if defined (ACE_USES_WCHAR)
-  ACE_TCHAR const *const result = ::_wctime (t);
-#     else /* ACE_USES_WCHAR */
-  ACE_TCHAR const *const result = ::ctime (t);
-#     endif /* ACE_USES_WCHAR */
-  if (result != nullptr)
-    {
-      ACE_OS::strsncpy (buf, result, buflen);
-    }
-  return buf;
-#endif /* ACE_HAS_REENTRANT_FUNCTIONS */
-}
-
 #if defined (ACE_USES_ULONG_FOR_STAT_TIME)
 ACE_INLINE ACE_TCHAR *
 ACE_OS::ctime (const unsigned long *t)
@@ -207,7 +89,7 @@ ACE_OS::ctime (const unsigned long *t)
 }
 
 ACE_INLINE ACE_TCHAR *
-ACE_OS::ctime_r (const unsigned long *clock, ACE_TCHAR *buf, int buflen)
+ACE_OS::ctime_r (const unsigned long *clock, ACE_TCHAR *buf, size_t buflen)
 {
   return ACE_OS::ctime_r (reinterpret_cast<const time_t *>(clock), buf, buflen);
 }

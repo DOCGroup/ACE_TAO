@@ -11,12 +11,10 @@
 #ifndef WCHAR_REFERENCE_H
 #define WCHAR_REFERENCE_H
 
-#include <cstddef>
+#include "ace/OS_NS_wchar.h"
 
 inline constexpr size_t NUM_KEYS = 1;
 inline constexpr size_t WARRAY_LENGTH = 10;
-
-#include "ace/OS_NS_wchar.h"
 
 class wchar_reference
 {
