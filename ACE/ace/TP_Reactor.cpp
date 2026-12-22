@@ -24,7 +24,7 @@ ACE_TP_Token_Guard::acquire_read_token (ACE_Time_Value *max_wait_time)
 
   // Try to grab the lock.  If someone if already there, don't wake
   // them up, just queue up in the thread pool.
-  int result = 0;
+  int result {};
 
   if (max_wait_time)
     {
@@ -66,7 +66,7 @@ ACE_TP_Token_Guard::acquire_token (ACE_Time_Value *max_wait_time)
 
   // Try to grab the lock.  If someone if already there, don't wake
   // them up, just queue up in the thread pool.
-  int result = 0;
+  int result {};
 
   if (max_wait_time)
     {
@@ -193,7 +193,7 @@ ACE_TP_Reactor::dispatch_i (ACE_Time_Value *max_wait_time,
   // in bug 2540.
   int const initial_event_count = event_count;
 
-  int result = 0;
+  int result {};
 
   // Note: We are passing the <event_count> around, to have record of
   // how many events still need processing. May be this could be
@@ -332,7 +332,7 @@ ACE_TP_Reactor::handle_notify_events (int & /*event_count*/,
   // Get the handle on which notify calls could have occurred
   ACE_HANDLE const notify_handle = this->get_notify_handle ();
 
-  int result = 0;
+  int result {};
 
   // The notify was not in the list returned by
   // wait_for_multiple_events ().
@@ -423,7 +423,7 @@ ACE_TP_Reactor::handle_socket_events (int &event_count,
   // Release the lock.  Others threads can start waiting.
   guard.release_token ();
 
-  int result = 0;
+  int result {};
 
   // If there was an event handler ready, dispatch it.
   // Decrement the event left
@@ -589,7 +589,7 @@ int
 ACE_TP_Reactor::post_process_socket_event (ACE_EH_Dispatch_Info &dispatch_info,
                                            int status)
 {
-  int result = 0;
+  int result {};
 
   // First check if we really have to post process something, if not, then
   // we don't acquire the token which saves us a lot of time.
