@@ -1140,7 +1140,7 @@ ACE_OS::cond_broadcast (ACE_cond_t *cv)
       return -1;
     }
 
-  int result = 0;
+  int result {};
   if (have_waiters)
     {
       // Wake up all the waiters.
@@ -1177,7 +1177,7 @@ ACE_OS::cond_destroy (ACE_cond_t *cv)
 #   elif defined (ACE_VXWORKS) || defined (ACE_MQX) || defined (ACE_INTEGRITY)
   ACE_OS::sema_destroy (&cv->waiters_done_);
 #   endif /* ACE_VXWORKS */
-  int result = 0;
+  int result {};
   if (ACE_OS::thread_mutex_destroy (&cv->waiters_lock_) != 0)
     {
       result = -1;
@@ -1223,7 +1223,7 @@ ACE_OS::cond_init (ACE_cond_t *cv, short type, char const *name, void *arg)
   cv->waiters_ = 0;
   cv->was_broadcast_ = 0;
 
-  int result = 0;
+  int result {};
   if (ACE_OS::sema_init (&cv->sema_, 0, type, name, arg) == -1)
     {
       result = -1;
@@ -1259,7 +1259,7 @@ ACE_OS::cond_init (ACE_cond_t *cv, short type, wchar_t const *name, void *arg)
   cv->waiters_ = 0;
   cv->was_broadcast_ = 0;
 
-  int result = 0;
+  int result {};
   if (ACE_OS::sema_init (&cv->sema_, 0, type, name, arg) == -1)
     {
       result = -1;
@@ -1341,7 +1341,7 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
+  int result {};
 
 #   if defined (ACE_HAS_SIGNAL_OBJECT_AND_WAIT)
   if (external_mutex->type_ == USYNC_PROCESS)
@@ -1474,7 +1474,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
+  int result {};
   ACE_Errno_Guard error (errno, 0);
 #     if defined (ACE_WIN32) || defined (ACE_VXWORKS)
   int msec_timeout = 0;
@@ -1679,7 +1679,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
 
 #   if defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
   int msec_timeout = 0;
-  int result = 0;
+  int result {};
 
   ACE_Time_Value relative_time = timeout->to_relative_time ();
   // Watchout for situations where a context switch has caused the
@@ -1704,7 +1704,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
+  int result {};
   int error = 0;
   int msec_timeout = 0;
 
@@ -1815,7 +1815,7 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
       return -1;
     }
 
-  int result = 0;
+  int result {};
   int error = 0;
 
   // We keep the lock held just long enough to increment the count of
@@ -1922,7 +1922,7 @@ ACE_OS::mutex_init (ACE_mutex_t *m,
     {
       attributes = std::addressof (l_attributes);
     }
-  int result = 0;
+  int result {};
   int attr_init = 0;  // have we initialized the local attributes.
 
   // Only do these initializations if the <attributes> parameter
@@ -2791,7 +2791,7 @@ ACE_OS::event_init (ACE_event_t *event,
             }
         }
 
-      int result = 0;
+  int result {};
 # if !ACE_EVENT_USE_COND_PSHARED
       char sem_name[128] {};
       format_name (sem_name, name, "._ACE_EVTSEM_");
@@ -4546,7 +4546,7 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
       ACE_NOTSUP_RETURN (-1);
     }
 
-  int retval = 0;
+  int retval {};
   ACE_hthread_t current;
   ACE_OS::thr_self (current);
 
@@ -4657,7 +4657,7 @@ ACE_OS::thr_get_affinity (ACE_hthread_t thr_id,
   return 0;
 #elif defined (ACE_HAS_TASKCPUAFFINITYSET)
   ACE_UNUSED_ARG (cpu_set_size);
-  int result = 0;
+  int result {};
   if (ACE_ADAPT_RETVAL (::taskCpuAffinitySet (thr_id, *cpu_mask), result) == -1)
     {
       return -1;
@@ -4707,7 +4707,7 @@ ACE_OS::thr_set_affinity (ACE_hthread_t thr_id,
   return 0;
 #elif defined (ACE_HAS_TASKCPUAFFINITYSET)
   ACE_UNUSED_ARG (cpu_set_size);
-  int result = 0;
+  int result {};
   if (ACE_ADAPT_RETVAL (::taskCpuAffinitySet (thr_id, *cpu_mask), result) == -1)
     {
       return -1;
