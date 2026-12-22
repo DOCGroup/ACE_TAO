@@ -31,52 +31,27 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 #define ACE_NO_STATE -1
 #define ACE_COMMENT 0
 
-#if defined (_MSC_VER)
-// Visual Studio .NET 2005 (VC8) issues warning C4351 for input_ in the
-// constructor initializer list below. Since we like the warned-of new
-// behavior (input_ elements will be default-initialized), squash the
-// warning here.
-#  pragma warning (push)
-#  pragma warning (disable:4351)
-#endif /* VC8 */
-
 struct ace_yy_buffer_state
 {
-  ace_yy_buffer_state ()
-   : input_ (),
-     index_ (0),
-     size_ (0),
-     start_ (0),
-     need_more_ (true),
-     eof_ (false),
-     state_ (ACE_NO_STATE),
-     string_start_ (0)
-#if defined (ACE_USES_WCHAR)
-     , converter_ {}
-#endif /* ACE_USES_WCHAR */
-  {
-  }
-#if defined (_MSC_VER)
-#  pragma warning (pop)
-#endif /* VC8 */
+  ace_yy_buffer_state () = default;
 
   ACE_ALLOC_HOOK_DECLARE;
 
   // Input related
-  char input_[ACE_YY_CONVERSION_SPACE];
-  size_t index_;
-  size_t size_;
-  size_t start_;
-  bool need_more_;
-  bool eof_;
+  char input_[ACE_YY_CONVERSION_SPACE] {};
+  size_t index_ {};
+  size_t size_ {};
+  size_t start_ {};
+  bool need_more_ {true};
+  bool eof_ {};
 
   // Parsing related
-  int state_;
-  char string_start_;
+  int state_ {ACE_NO_STATE};
+  char string_start_ {};
 
 #if defined (ACE_USES_WCHAR)
   // Code set conversion related
-  std::unique_ptr<ACE_Encoding_Converter> converter_;
+  std::unique_ptr<ACE_Encoding_Converter> converter_ {};
 #endif /* ACE_USES_WCHAR */
 };
 
