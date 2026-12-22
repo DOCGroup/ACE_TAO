@@ -489,7 +489,7 @@ ACE_Buffered_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>::flush_i ()
 {
   ACE_Message_Queue_Iterator<SYNCH_TRAITS> iterator (*this->msg_queue ());
   ACE_Message_Block *mblk {};
-  ssize_t result = 0;
+  ssize_t result {};
 
   // Get the first <ACE_Message_Block> so that we can write everything
   // out via the <send_n>.

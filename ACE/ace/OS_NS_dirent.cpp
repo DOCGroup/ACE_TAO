@@ -210,8 +210,8 @@ ACE_OS::scandir_emulation (ACE_TCHAR const *dirname,
       return -1;
     }
   ACE_DIRENT **vector {};
-  int arena_size = 0;
-  int nfiles = 0;
+  int arena_size {};
+  int nfiles {};
   bool failed {};
 
   for (ACE_DIRENT *dp = ACE_OS::readdir (dirp);

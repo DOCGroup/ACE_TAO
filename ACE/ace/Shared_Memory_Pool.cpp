@@ -183,7 +183,7 @@ ACE_Shared_Memory_Pool::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
   // range of the backing store.
   // ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("(%P|%t) ACE_Shared_Memory_Pool::handle_signal, si_signo = %d, si_code = %d, addr = %u\n"), siginfo->si_signo, siginfo->si_code, siginfo->si_addr));
   ACE_OFF_T offset;
-  size_t counter = 0;
+  size_t counter {};
   if (this->in_use (offset, counter) == -1)
     {
       ACELIB_ERROR ((LM_ERROR,
@@ -262,7 +262,7 @@ ACE_Shared_Memory_Pool::ACE_Shared_Memory_Pool (
     {
       // Convert the string into a number that is used as the segment
       // key.
-      int segment_key = 0;
+  int segment_key {};
 #if !defined (ACE_LACKS_SSCANF)
       int const result = ::sscanf (ACE_TEXT_ALWAYS_CHAR (backing_store_name),
                                    "%d",

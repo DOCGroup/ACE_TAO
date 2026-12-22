@@ -320,8 +320,8 @@ ACE_SOCK_Dgram_Bcast::send (void const *buf,
                             int flags) const
 {
   ACE_TRACE ("ACE_SOCK_Dgram_Bcast::send");
-  ssize_t iterations = 0;
-  ssize_t total_bytes = 0;
+  ssize_t iterations {};
+  ssize_t total_bytes {};
 
   if (this->if_list_ == nullptr)
   {

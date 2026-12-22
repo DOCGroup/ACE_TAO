@@ -113,7 +113,7 @@ ACE_SOCK_Acceptor::accept (ACE_SOCK_Stream &new_stream,
 {
   ACE_TRACE ("ACE_SOCK_Acceptor::accept");
 
-  int in_blocking_mode = 0;
+  int in_blocking_mode {};
   if (this->shared_accept_start (timeout,
                                  restart,
                                  in_blocking_mode) == -1)
@@ -126,7 +126,7 @@ ACE_SOCK_Acceptor::accept (ACE_SOCK_Stream &new_stream,
       // pointer if we want to ignore the client's address.
       int *len_ptr {};
       sockaddr *addr {};
-      int len = 0;
+      int len {};
 
       if (remote_addr != nullptr)
         {
@@ -174,7 +174,7 @@ ACE_SOCK_Acceptor::accept (ACE_SOCK_Stream &new_stream,
 {
   ACE_TRACE ("ACE_SOCK_Acceptor::accept");
 
-  int in_blocking_mode = 0;
+  int in_blocking_mode {};
   if (this->shared_accept_start (timeout,
                                  restart,
                                  in_blocking_mode) == -1)
@@ -186,7 +186,7 @@ ACE_SOCK_Acceptor::accept (ACE_SOCK_Stream &new_stream,
       // On Win32 the third parameter to <accept> must be a NULL
       // pointer if we want to ignore the client's address.
       int *len_ptr {};
-      int len = 0;
+      int len {};
       sockaddr *addr {};
 
       if (remote_addr != nullptr)
@@ -237,7 +237,7 @@ ACE_SOCK_Acceptor::shared_open (ACE_Addr const &local_sap,
                                 int ipv6_only)
 {
   ACE_TRACE ("ACE_SOCK_Acceptor::shared_open");
-  int error = 0;
+  int error {};
 
 #if !defined (ACE_HAS_IPV6)
   ACE_UNUSED_ARG (ipv6_only);
