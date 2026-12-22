@@ -159,7 +159,8 @@
 
 #define ACE_HAS_P_READ_WRITE
 
-#define ACE_HAS_2_PARAM_ASCTIME_R_AND_CTIME_R
+#define ACE_HAS_2_PARAM_ASCTIME_R
+#define ACE_HAS_2_PARAM_CTIME_R
 
 // Cygwin DLL suffix is .dll
 #define ACE_DLL_SUFFIX ACE_TEXT (".dll")
