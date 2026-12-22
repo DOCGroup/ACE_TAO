@@ -708,7 +708,7 @@ ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
       static constexpr size_t byte_one = 1;
       char const *copy = this->ld;
 #endif
-      ACE_INT16 exponent = 0;
+      ACE_INT16 exponent {};
       char* exp_ptr = reinterpret_cast<char*> (&exponent);
       exp_ptr[byte_zero] = copy[0];
       exp_ptr[byte_one] = copy[1];
@@ -929,7 +929,7 @@ void ACE_CDR::Fixed::normalize (UShort min_scale)
     }
 
   // Calculate the number of nibbles that can be moved.
-  ACE_CDR::Octet nibbles = 0;
+  ACE_CDR::Octet nibbles {};
   while (this->digit(nibbles) == 0 && this->scale_ - nibbles > min_scale)
     {
       ++nibbles;

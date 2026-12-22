@@ -405,7 +405,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
     }
 
 #   elif defined (ACE_HAS_WTHREADS) && defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
-  int msec_timeout = 0;
+  int msec_timeout {};
   if (timeout != nullptr)
     {
       ACE_Time_Value relative_time = timeout->to_relative_time ();
@@ -1445,7 +1445,7 @@ ACE_OS::sema_destroy (ACE_sema_t *s)
       return result;
     }
 #elif defined (ACE_USES_FIFO_SEM)
-  int r0 = 0;
+  int r0 {};
   if (s->name_)
     {
       r0 = ACE_OS::unlink (s->name_);
