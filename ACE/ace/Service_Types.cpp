@@ -444,7 +444,7 @@ ACE_Stream_Type::remove (ACE_Module_Type *mod)
   ACE_Module_Type *prev {};
   void *obj = this->object ();
   MT_Stream *str = (MT_Stream *) obj;
-  int result = 0;
+  int result {};
 
   for (ACE_Module_Type *m = this->head_; m != nullptr; )
     {

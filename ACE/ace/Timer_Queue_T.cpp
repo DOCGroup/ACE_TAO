@@ -292,7 +292,7 @@ ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::expire (ACE_Time_Value 
     }
 
   int number_of_timers_expired = 0;
-  int result = 0;
+  int result {};
 
   ACE_Timer_Node_Dispatch_Info_T<TYPE> info;
 

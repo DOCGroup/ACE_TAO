@@ -364,7 +364,7 @@ ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler
 {
   ACE_TRACE ("ACE_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::activate_svc_handler");
 
-  int result = 0;
+  int result {};
 
   // See if we should enable non-blocking I/O on the <svc_handler>'s
   // peer.
@@ -1212,7 +1212,7 @@ template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
 ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input (ACE_HANDLE)
 {
   ACE_TRACE ("ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>::handle_input");
-  int result = 0;
+  int result {};
 
   // Cancel any timer that might be pending.
   this->cancel ();

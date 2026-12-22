@@ -174,7 +174,7 @@ ACE_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_ha
 {
   ACE_TRACE ("ACE_Concurrency_Strategy<SVC_HANDLER>::activate_svc_handler");
 
-  int result = 0;
+  int result {};
 
   // See if we should enable non-blocking I/O on the <svc_handler>'s
   // peer.
@@ -233,7 +233,7 @@ ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler (SVC_HANDLER *svc_handl
 {
   ACE_TRACE ("ACE_Reactive_Strategy<SVC_HANDLER>::activate_svc_handler");
 
-  int result = 0;
+  int result {};
 
   if (this->reactor_ == nullptr)
     {
