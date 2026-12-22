@@ -107,7 +107,7 @@ ACE_Mem_Map::map_it (ACE_HANDLE handle,
       bool extend_backing_store = false;
 
       // File length requested by user
-      ACE_OFF_T requested_file_length = 0;
+      ACE_OFF_T requested_file_length {};
 
       // Check <length_request>
       if (length_request == static_cast<size_t> (-1))

@@ -654,7 +654,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recalc_earliest
     }
 
   ACE_Time_Value et = ACE_Time_Value::zero;
-  u_int es = 0;
+  u_int es {};
   u_int spoke = this->earliest_spoke_;
 
   // We will have to go around the wheel at most one time.
