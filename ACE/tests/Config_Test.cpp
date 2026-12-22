@@ -122,7 +122,7 @@ test (ACE_Configuration *config,
 
   {
     void* data_tmp {}; // Workaround for GCC strict aliasing warning.
-    size_t length = 0;
+    size_t length {};
 
     if (config->get_binary_value (testsection,
                                   ACE_TEXT ("binvalue"),
@@ -151,7 +151,7 @@ test (ACE_Configuration *config,
   // Test iteration.
   ACE_TString name;
   ACE_Configuration::VALUETYPE type;
-  u_int index = 0;
+    u_int index {};
   int found[3] = { 0, 0, 0 };   // One for each expected value
 
   while (!config->enumerate_values (testsection,
@@ -1286,7 +1286,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
 {
   bool rc = true; // start by guessing they are equal
 
-  int         sectionIndex = 0;
+    int         sectionIndex {};
   ACE_TString sectionName;
 
   ACE_Configuration_Section_Key const & fromFileRoot  = fromFile.root_section ();
@@ -1321,7 +1321,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
       else
         {
           // Well the sections match
-          int         valueIndex = 0;
+          int         valueIndex {};
           ACE_TString valueName;
           ACE_Configuration::VALUETYPE   valueType;
           ACE_Configuration::VALUETYPE   originalType;
@@ -1512,7 +1512,7 @@ int Config_Test::change_one (ACE_Configuration &cfg, u_int a)
 int
 Config_Test::testIniFormat ()
 {
-  int rc = 0;
+  int rc {};
   if (!this->equality_tested_)
     {
       rc = this->testEquality ();
@@ -1706,7 +1706,7 @@ Config_Test::testIniFormat ()
 int
 Config_Test::testRegFormat ()
 {
-  int rc = 0;
+  int rc {};
   if (!this->equality_tested_)
     {
       rc = this->testEquality ();
@@ -1857,7 +1857,7 @@ Config_Test::get_section_integer (ACE_Configuration&             config,
   ACE_TString StringValue;
   ACE_TCHAR pszString[30];
   ACE_OS::strcpy (pszString, ACE_TEXT ("0"));
-  int IntegerValue = 0;
+  int IntegerValue {};
 
   if (config.get_string_value (SectionKey,
                                pszName,
@@ -1931,7 +1931,7 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Config_Test"));
-  int errors = 0;
+  int errors {};
   Config_Test manager;
 
   if ((errors += manager.testEquality ()) != 0)

@@ -253,7 +253,7 @@ test_log_msg_features (ACE_TCHAR const *program)
   // Try a log operation that would overflow the logging buffer if not
   // properly guarded.
   ACE_TCHAR big[ACE_Log_Record::MAXLOGMSGLEN + 1];
-  size_t i = 0;
+  size_t i {};
   static ACE_TCHAR const alphabet[] = ACE_TEXT ("abcdefghijklmnopqrstuvwxyz");
   size_t const j = ACE_OS::strlen (alphabet);
   while (i < ACE_Log_Record::MAXLOGMSGLEN)
@@ -397,7 +397,7 @@ public:
 static int
 test_acelib_category()
 {
-  int failed = 0;
+  int failed {};
 
   Log_Count  counter;
 
@@ -895,7 +895,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Log_Msg_Test"));
 
-  int status = 0;
+  int status {};
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("**** running ostream test\n")));

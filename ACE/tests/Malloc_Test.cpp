@@ -110,8 +110,8 @@ init_test (void const *base_addr = nullptr)
   ACE_MMAP_Memory_Pool mmap (MMAP_FILENAME, &options);
   //FUZZ: enable check_for_lack_ACE_OS
 
-  size_t rbyte = 0;
-  int ft = 0;
+  size_t rbyte {};
+  int ft {};
   mmap.init_acquire (1024, rbyte, ft);
   mmap.release ();
 }

@@ -214,7 +214,7 @@ single_thread_performance_test ()
                   User_Class *[max_messages],
                   -1);
 
-  int i = 0;
+  int i {};
 
   for (i = 0; i < max_messages; ++i)
     {
@@ -448,7 +448,7 @@ performance_test ()
   Queue_Wrapper queue_wrapper;
   ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex<ACE_SYNCH>");
-  int i = 0;
+  int i {};
 
   // Create the messages.  Allocate off the heap in case messages is
   // large relative to the amount of stack space available.  Allocate
@@ -617,7 +617,7 @@ MQ_Ex_N_Tester::sender (void *args)
 
 int basic_queue_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 {
-    int status = 0;
+    int status {};
     if (!q.is_empty ())
       {
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("New queue is not empty!\n")));
@@ -651,7 +651,7 @@ int basic_queue_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 
 int queue_priority_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 {
-  int status = 0;
+  int status {};
   if (!q.is_empty ())
   {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Prio test queue not empty\n")), 1);
@@ -796,7 +796,7 @@ class Queue_Ex_Iterator_No_Lock
 
 int queue_iterator_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
 {
-  int status = 0;
+  int status {};
   if (!q.is_empty ())
   {
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Iterator test queue not empty\n")), 1);
@@ -827,7 +827,7 @@ int queue_iterator_test (ACE_Message_Queue_Ex<User_Class, ACE_SYNCH>& q)
   User_Class* b {};
   {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, aGuard, q.lock (), 1);
-    int counter = 0;
+  int counter {};
     for (Queue_Ex_Iterator_No_Lock iterator (q);
          iterator.next (b);
          iterator.advance ())
@@ -886,7 +886,7 @@ run_main (int argc, ACE_TCHAR *argv[])
         }
     }
 
-  int status = 0;
+  int status {};
 
   // Be sure that the a timed out get sets the error code properly.
   ACE_Message_Queue_Ex<User_Class, ACE_SYNCH> q1;
