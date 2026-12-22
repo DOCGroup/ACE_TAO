@@ -73,7 +73,7 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
   // Lookup without ignoring suspended services. Making sure
   // not to ignore any inactive services, since those may be forward
   // declarations
-  size_t slot = 0;
+  size_t slot {};
   int const ret = this->repo_.find_i (this->name_, slot, &tmp, false);
 
   // We inserted it (as inactive), so we expect to find it, right?
@@ -907,7 +907,7 @@ ACE_Service_Gestalt::process_file (ACE_TCHAR const file[])
    * @TODO: Test with ACE_USES_CLASSIC_SVC_CONF turned off!
    */
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
-  int result = 0;
+  int result {};
 
   std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> fp (
     ACE_OS::fopen (file, ACE_TEXT ("r")), &ACE_OS::fclose);
@@ -1036,7 +1036,7 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
                              bool ignore_debug_flag)
 {
   ACE_TRACE ("ACE_Service_Gestalt::open_i");
-  int result = 0;
+  int result {};
   ACE_Log_Msg *log_msg = ACE_LOG_MSG;
 
   this->no_static_svcs_ = ignore_static_svcs;
@@ -1208,7 +1208,7 @@ ACE_Service_Gestalt::is_opened ()
 int
 ACE_Service_Gestalt::process_commandline_directives ()
 {
-  int result = 0;
+  int result {};
   if (this->svc_queue_ != nullptr)
     {
       ACE_TString *sptr {};
