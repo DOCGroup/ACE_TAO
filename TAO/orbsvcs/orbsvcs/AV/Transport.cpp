@@ -226,7 +226,7 @@ TAO_AV_Acceptor_Registry::open (TAO_Base_StreamEndPoint *endpoint,
                                 TAO_AV_Core *av_core,
                                 TAO_AV_FlowSpecSet &flow_spec_set)
 {
-  int retv = 0;
+  int retv {};
 
   if (TAO_debug_level > 0)
     {

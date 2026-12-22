@@ -288,7 +288,7 @@ TAO_ECG_CDR_Message_Receiver::handle_input (
                          -1);
     }
 
-  u_int crc = 0;
+  u_int crc {};
 
   if (this->check_crc_)
     {

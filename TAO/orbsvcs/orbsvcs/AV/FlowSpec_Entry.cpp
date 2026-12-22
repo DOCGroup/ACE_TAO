@@ -706,7 +706,7 @@ TAO_Forward_FlowSpec_Entry::entry_to_string ()
 
   if (this->control_address_ != nullptr)
     {
-      u_short control_port = 0;
+      u_short control_port {};
 
       switch (this->protocol_)
         {
@@ -901,7 +901,7 @@ TAO_Reverse_FlowSpec_Entry::entry_to_string ()
 
   if (this->control_address_ != nullptr)
     {
-      u_short control_port = 0;
+      u_short control_port {};
 
       switch (this->protocol_)
         {
