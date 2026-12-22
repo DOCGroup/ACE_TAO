@@ -23,7 +23,7 @@ CSelectNSDialog::CSelectNSDialog(CWnd* pParent /*=NULL*/)
   //{{AFX_DATA_INIT(CSelectNSDialog)
     // NOTE: the ClassWizard will add member initialization here
   //}}AFX_DATA_INIT
-  m_pConfig = 0;
+  m_pConfig = nullptr;
 }
 
 void CSelectNSDialog::DoDataExchange(CDataExchange* pDX)
