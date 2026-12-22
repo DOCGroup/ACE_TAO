@@ -66,7 +66,9 @@ public:
     int result = 0;
 
     if (*act == 007)
-      result = -1; // This is the special value to trigger a handle_close
+      {
+        result = -1; // This is the special value to trigger a handle_close
+      }
 
     delete act;
     return result;

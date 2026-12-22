@@ -752,7 +752,9 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
           // that instead, similar to the above for windows.
           ACE_INET_Addr interface_addr;
           if (interface_addr.set (mcast_addr.get_port_number (), net_if) == -1)
-            return -1;  // Still doesn't work, unknown device specified.
+            {
+              return -1;  // Still doesn't work, unknown device specified.
+            }
           lmreq.imr_interface.s_addr =
             ACE_HTONL (interface_addr.get_ip_address ());
         }
@@ -773,7 +775,9 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
 
   // Set return info, if requested.
   if (ret_mreq)
-    *ret_mreq = lmreq;
+    {
+      *ret_mreq = lmreq;
+    }
 
   return 0;
 }
@@ -866,7 +870,9 @@ ACE_SOCK_Dgram::make_multicast_ifaddr6 (ipv6_mreq *ret_mreq,
 
   // Set return info, if requested.
   if (ret_mreq)
-    *ret_mreq = lmreq;
+    {
+      *ret_mreq = lmreq;
+    }
 
   return 0;
 }

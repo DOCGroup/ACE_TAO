@@ -109,7 +109,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ssize_t const nbytes = ACE_OS::read (ACE_STDIN, buf, max_message_size);
 
           if (nbytes <= 0)
-            break; // End of file or error.
+            {
+              break; // End of file or error.
+            }
 
           buf[nbytes - 1] = '\0';
 

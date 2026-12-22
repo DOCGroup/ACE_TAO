@@ -36,7 +36,9 @@ Cond_Signal_Test::svc ()
         mutex.acquire ();
 
         while (resources > 0)
-        notfull.wait ();
+          {
+            notfull.wait ();
+          }
 
         ++performance_test_options.thr_work_count[ni];
         resources = performance_test_options.thr_count () - 1;
@@ -49,7 +51,9 @@ Cond_Signal_Test::svc ()
       {
         mutex.acquire ();
         while (resources == 0)
-        notempty.wait ();
+          {
+            notempty.wait ();
+          }
         ++performance_test_options.thr_work_count[ni];
         ++buffer;
         if (--resources == 0)

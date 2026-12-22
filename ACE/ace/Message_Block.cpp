@@ -469,8 +469,10 @@ ACE_Message_Block::ACE_Message_Block (size_t size,
                     nullptr, // data block
                     data_block_allocator,
                     message_block_allocator) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_Message_Block")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_Message_Block")));
+    }
 }
 
 int
@@ -555,8 +557,10 @@ ACE_Message_Block::ACE_Message_Block (size_t size,
                     db,
                     data_block_allocator,
                     message_block_allocator) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_Message_Block")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_Message_Block")));
+    }
 }
 
 ACE_Message_Block::ACE_Message_Block (ACE_Data_Block *data_block,
@@ -580,8 +584,10 @@ ACE_Message_Block::ACE_Message_Block (ACE_Data_Block *data_block,
                     data_block, // data block
                     data_block->data_block_allocator (),
                     message_block_allocator) == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT ("ACE_Message_Block")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT ("ACE_Message_Block")));
+    }
 }
 
 ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
@@ -607,8 +613,10 @@ ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
                         mb.data_block ()->duplicate (), // data block
                         mb.data_block ()->data_block_allocator (),
                         mb.message_block_allocator_) == -1)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ACE_Message_Block")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("ACE_Message_Block")));
+        }
 #if !defined (ACE_LACKS_CDR_ALIGNMENT)
       // Align ourselves
       char *start = ACE_ptr_align_binary (this->base (),
@@ -636,8 +644,10 @@ ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
                         mb.data_block ()->clone_nocopy (),// data block
                         mb.data_block ()->data_block_allocator (),
                         mb.message_block_allocator_) == -1)
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ACE_Message_Block")));
+        {
+          ACELIB_ERROR ((LM_ERROR,
+                      ACE_TEXT ("ACE_Message_Block")));
+        }
 
 #if !defined (ACE_LACKS_CDR_ALIGNMENT)
       // Align ourselves
@@ -1053,24 +1063,26 @@ ACE_Message_Block::duplicate () const
 
       // If there is no allocator, use the standard new and delete calls.
       if (current->message_block_allocator_ == nullptr)
-        ACE_NEW_NORETURN (cur_dup,
-                          ACE_Message_Block (0, // size
-                                             ACE_Message_Type (0), // type
-                                             nullptr, // cont
-                                             nullptr, // data
-                                             nullptr, // allocator
-                                             nullptr, // locking strategy
-                                             0, // flags
-                                             current->priority_, // priority
-                                             ACE_EXECUTION_TIME,
-                                             ACE_DEADLINE_TIME,
-                                             // Get a pointer to a
-                                             // "duplicated" <ACE_Data_Block>
-                                             // (will simply increment the
-                                             // reference count).
-                                             current->data_block ()->duplicate  (),
-                                             current->data_block ()->data_block_allocator (),
-                                             current->message_block_allocator_));
+        {
+          ACE_NEW_NORETURN (cur_dup,
+                            ACE_Message_Block (0, // size
+                                               ACE_Message_Type (0), // type
+                                               nullptr, // cont
+                                               nullptr, // data
+                                               nullptr, // allocator
+                                               nullptr, // locking strategy
+                                               0, // flags
+                                               current->priority_, // priority
+                                               ACE_EXECUTION_TIME,
+                                               ACE_DEADLINE_TIME,
+                                               // Get a pointer to a
+                                               // "duplicated" <ACE_Data_Block>
+                                               // (will simply increment the
+                                               // reference count).
+                                               current->data_block ()->duplicate  (),
+                                               current->data_block ()->data_block_allocator (),
+                                               current->message_block_allocator_));
+        }
       else // Otherwise, use the message_block_allocator passed in.
         ACE_NEW_MALLOC_NORETURN (cur_dup,
                                  static_cast<ACE_Message_Block*> (
@@ -1255,19 +1267,21 @@ ACE_Message_Block::clone (Message_Flags mask) const
           // above db pointer would be left dangling.
           new_message_block = static_cast<ACE_Message_Block*> (old_message_block->message_block_allocator_->malloc (sizeof (ACE_Message_Block)));
           if (new_message_block != nullptr)
-            new (new_message_block) ACE_Message_Block (0, // size
-                                                       ACE_Message_Type (0), // type
-                                                       nullptr, // cont
-                                                       nullptr, // data
-                                                       nullptr, // allocator
-                                                       nullptr, // locking strategy
-                                                       0, // flags
-                                                       old_message_block->priority_, // priority
-                                                       ACE_EXECUTION_TIME, // execution time
-                                                       ACE_DEADLINE_TIME, // absolute time to deadline
-                                                       db,
-                                                       db->data_block_allocator (),
-                                                       old_message_block->message_block_allocator_);
+            {
+              new (new_message_block) ACE_Message_Block (0, // size
+                                                         ACE_Message_Type (0), // type
+                                                         nullptr, // cont
+                                                         nullptr, // data
+                                                         nullptr, // allocator
+                                                         nullptr, // locking strategy
+                                                         0, // flags
+                                                         old_message_block->priority_, // priority
+                                                         ACE_EXECUTION_TIME, // execution time
+                                                         ACE_DEADLINE_TIME, // absolute time to deadline
+                                                         db,
+                                                         db->data_block_allocator (),
+                                                         old_message_block->message_block_allocator_);
+            }
         }
 
       if (new_message_block == nullptr)

@@ -296,12 +296,16 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
       if ((*iter).second->fini_called ())
         {
           if (srp != nullptr)
-            *srp = nullptr;
+            {
+              *srp = nullptr;
+            }
           return -1;
         }
 
       if (srp != nullptr)
-        *srp = (*iter).second;
+        {
+          *srp = (*iter).second;
+        }
 
       if (ignore_suspended
           && (*iter).second->active () == 0)
@@ -549,7 +553,9 @@ ACE_Service_Repository::remove_i (ACE_TCHAR const name[], ACE_Service_Type **ps)
 {
   size_t i {};
   if (-1 == this->find_i (name, i, nullptr, false))
-    return -1;    // Not found
+    {
+      return -1;    // Not found
+    }
 
   // We may need the old ptr - to be delete outside the lock!
   *ps = const_cast<ACE_Service_Type *> (this->service_array_[i]);
@@ -636,7 +642,9 @@ ACE_Service_Repository_Iterator::valid () const
 {
   ACE_TRACE ("ACE_Service_Repository_Iterator::valid");
   if (!this->ignore_suspended_)
-    return (this->svc_rep_.service_array_[this->next_] != nullptr); // skip over gaps
+    {
+      return (this->svc_rep_.service_array_[this->next_] != nullptr); // skip over gaps
+    }
 
   return (this->svc_rep_.service_array_[this->next_] != nullptr
           && this->svc_rep_.service_array_[this->next_]->active ());

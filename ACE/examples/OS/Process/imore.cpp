@@ -77,7 +77,9 @@ parse_args (int argc, ACE_TCHAR **argv)
       return -1;
     }
   else
-    fname = argv[get_opt.opt_ind ()]; // Alright.
+    {
+      fname = argv[get_opt.opt_ind ()]; // Alright.
+    }
 
   return 0;
 }

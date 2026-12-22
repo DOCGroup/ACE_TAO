@@ -152,7 +152,9 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
                       &ACE_Time_Value::zero) == -1)
-    return -1; // Bad file arguments...
+    {
+      return -1; // Bad file arguments...
+    }
 
   // Instead of waiting using <select>, just use the Tk mechanism to
   // wait for a single event.
@@ -385,7 +387,9 @@ ACE_TkReactor::reset_timer_interval
   int const result = ACE_Select_Reactor::timer_queue_->reset_interval (timer_id, interval);
 
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -404,7 +408,9 @@ ACE_TkReactor::schedule_timer (ACE_Event_Handler *event_handler,
 
   long const result = ACE_Select_Reactor::schedule_timer (event_handler, arg, delay, interval);
   if (result == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -420,7 +426,9 @@ ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler,
 
   if (ACE_Select_Reactor::cancel_timer (handler,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();
@@ -438,7 +446,9 @@ ACE_TkReactor::cancel_timer (long timer_id,
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
                                         dont_call_handle_close) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       this->reset_timeout ();

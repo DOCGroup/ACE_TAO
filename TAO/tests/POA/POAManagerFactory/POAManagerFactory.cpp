@@ -238,13 +238,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             && tmp_pm == poa_manager_2.in ()))
             {
               if (verbose)
-                ACE_DEBUG ((LM_DEBUG, ACE_TEXT("passed\n")));
+                {
+                  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("passed\n")));
+                }
               continue;
             }
           else
             {
               if (verbose)
-                ACE_DEBUG ((LM_DEBUG, ACE_TEXT("failed\n")));
+                {
+                  ACE_DEBUG ((LM_DEBUG, ACE_TEXT("failed\n")));
+                }
               ++fail;
             }
         }

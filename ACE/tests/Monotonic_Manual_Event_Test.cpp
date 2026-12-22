@@ -175,7 +175,9 @@ worker (void *)
                       ACE_TEXT (" (%P|%t) awake in time\n")));
 
           if (++n_awoken2 >= (n_workers/2))
-            evt->reset ();    // reset signal (rest times out)
+            {
+              evt->reset ();    // reset signal (rest times out)
+            }
         }
 
       // Check to ensure that an "infinite timeout" will work.

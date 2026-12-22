@@ -58,6 +58,9 @@ namespace TAO
     ///////////////
     // Data Members
   private:
+    /// @name Disabled operations
+    /// @{
+    /// @}
   };
 } // namespace TAO
 

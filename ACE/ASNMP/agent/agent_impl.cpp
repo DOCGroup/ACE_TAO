@@ -101,7 +101,9 @@ int agent_impl::get_response (Vb &vb)
     vb.set_value (svcs);
   }
   else
-    return 1; // noSuchName
+    {
+      return 1; // noSuchName
+    }
 
   return 0;
 }
