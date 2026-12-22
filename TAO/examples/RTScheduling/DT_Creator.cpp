@@ -16,12 +16,12 @@
 int
 DT_Creator::dt_task_init (ACE_Arg_Shifter& arg_shifter)
 {
-  time_t start_time_seconds = 0;
-  int load = 0;
-  int iter = 0;
-  int importance_value = 0;
+  time_t start_time_seconds {};
+  int load {};
+  int iter {};
+  int importance_value {};
   char *job_name {};
-  int distributed = 0;
+  int distributed {};
   ACE_TCHAR const *current_arg {};
 
   if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Importance")) == 0)
@@ -562,7 +562,7 @@ DT_Creator::check_ifexit ()
     }
 
   {
-    static int shutdown_started = 0;
+    static int shutdown_started {};
     ACE_GUARD (ACE_Lock, ace_mon, *shutdown_lock_);
 
     if (!shutdown_started)

@@ -60,7 +60,7 @@ Logging_Supplier::init ()
 void
 Logging_Supplier::start_generating_events ()
 {
-  unsigned long total_sent = 0;
+  unsigned long total_sent {};
 
   // Load the scheduling data for the simulation.
   std::vector<Schedule_Viewer_Data *> schedule_data;
@@ -75,7 +75,7 @@ Logging_Supplier::start_generating_events ()
     }
 
   CORBA::Any any;
-  size_t schedule_index = 0;
+  size_t schedule_index {};
 
   do
   {
@@ -171,7 +171,7 @@ Logging_Supplier::load_schedule_data
     }
   else
   {
-    u_long last_completion = 0;
+    u_long last_completion {};
 
     // Just create 10 dummy scheduling records and use them.
     for (int i = 0; i < 10; ++i)
@@ -231,7 +231,7 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
                                      std::vector<Schedule_Viewer_Data *> const &schedule_data,
                                      size_t &schedule_index)
 {
-  static u_long last_completion = 0;
+  static u_long last_completion {};
 
   // constants for periods (in units of one hundred nanoseconds)
   const TimeBase::TimeT ONE_HZ_PERIOD = 10000000;

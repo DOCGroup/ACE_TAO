@@ -301,8 +301,8 @@ DualEC_Supplier::run_nav_thread (void *arg)
 
       CORBA::Any any;
 
-      long total_sent = 0;
-      size_t nav_index = 0;
+      long total_sent {};
+      size_t nav_index {};
 
       do
       {
@@ -380,8 +380,8 @@ DualEC_Supplier::run_weap_thread (void *arg)
 
       CORBA::Any any;
 
-      long total_sent = 0;
-      size_t weap_index = 0;
+      long total_sent {};
+      size_t weap_index {};
 
       do
       {
