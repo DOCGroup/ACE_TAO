@@ -16,7 +16,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 char *
-ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
+ACE_OS::asctime_r (const struct tm *t, char *buf, size_t buflen)
 {
   ACE_OS_TRACE ("ACE_OS::asctime_r");
 
@@ -26,7 +26,7 @@ ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
   ACE_UNUSED_ARG (buflen);
   ACE_NOTSUP_RETURN (nullptr);
 #else
-  constexpr int asctime_buf_size = 26;
+  constexpr size_t asctime_buf_size = 26;
   if (buflen < asctime_buf_size)
     {
       errno = ERANGE;
@@ -37,12 +37,11 @@ ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
 #  if defined (ACE_HAS_2_PARAM_ASCTIME_R)
   return ace_asctime_r_helper (t, buf);
 #  else
-  size_t native_size = static_cast<size_t> (buflen);
-  return ::asctime_r (t, buf, &native_size);
+  return ::asctime_r (t, buf, &buflen);
 #  endif
 # elif defined (ACE_HAS_TR24731_2005_CRT)
   char *result = buf;
-  ACE_SECURECRTCALL (asctime_s (buf, static_cast<size_t> (buflen), t), char *, 0, result);
+  ACE_SECURECRTCALL (asctime_s (buf, buflen, t), char *, 0, result);
   return result;
 # else
   ACE_OS_GUARD
@@ -58,7 +57,7 @@ ACE_OS::asctime_r (const struct tm *t, char *buf, int buflen)
 }
 
 ACE_TCHAR *
-ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
+ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, size_t buflen)
 {
   ACE_OS_TRACE ("ACE_OS::ctime_r");
 
@@ -68,7 +67,7 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
   ACE_UNUSED_ARG (buflen);
   ACE_NOTSUP_RETURN (nullptr);
 #else
-  constexpr int ctime_buf_size = 26;
+  constexpr size_t ctime_buf_size = 26;
 
 # if !defined (ACE_LACKS_CTIME_R)
 
@@ -90,10 +89,10 @@ ACE_OS::ctime_r (const time_t *t, ACE_TCHAR *buf, int buflen)
 #   else
 #     if defined (ACE_USES_WCHAR)
   size_t native_size = sizeof (narrow_buf);
-#     else
-  size_t native_size = static_cast<size_t> (buflen);
-#     endif
   bufp = ::ctime_r (t, bufp, &native_size);
+#     else
+  bufp = ::ctime_r (t, bufp, &buflen);
+#     endif
 #   endif /* ACE_HAS_2_PARAM_CTIME_R */
 
   if (bufp == nullptr)
