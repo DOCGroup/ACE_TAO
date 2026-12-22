@@ -12,7 +12,7 @@
 #include "analyzer.h"
 #include "ace/OS_NS_string.h"
 
-Test_DynEnum::Test_DynEnum (CORBA::ORB_var orb, int debug)
+Test_DynEnum::Test_DynEnum (CORBA::ORB_var orb, bool debug)
   : orb_ (orb),
     test_name_ (CORBA::string_dup ("test_dynenum")),
     error_count_ (0),

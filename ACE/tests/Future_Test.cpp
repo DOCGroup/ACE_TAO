@@ -254,7 +254,7 @@ Prime_Scheduler::~Prime_Scheduler ()
 int
 Prime_Scheduler::open (void *)
 {
-  task_count++;
+  ++task_count;
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Prime_Scheduler %s open\n"),
               this->name_));
@@ -401,7 +401,7 @@ run_main (int, ACE_TCHAR *[])
   result = matias->open ();
   ACE_TEST_ASSERT (result != -1);
 
-  for (int i = 0; i < n_loops; i++)
+  for (int i = 0; i < n_loops; ++i)
     {
       {
         ACE_Future<u_long> fresulta;

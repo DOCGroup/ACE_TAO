@@ -63,7 +63,7 @@ ACE_Locked_Free_List<T, ACE_LOCK>::add (T *element)
     {
       element->set_next (this->free_list_);
       this->free_list_ = element;
-      this->size_++;
+      ++this->size_;
     }
   else
     {
@@ -139,7 +139,7 @@ ACE_Locked_Free_List<T, ACE_LOCK>::alloc (size_t n)
       ACE_NEW (temp, T);
       temp->set_next (this->free_list_);
       this->free_list_ = temp;
-      this->size_++;
+      ++this->size_;
     }
 }
 
@@ -149,7 +149,7 @@ template <class T, class ACE_LOCK> void
 ACE_Locked_Free_List<T, ACE_LOCK>::dealloc (size_t n)
 {
   for (; this->free_list_ != nullptr && n > 0;
-       n--)
+       --n)
     {
       T *temp = this->free_list_;
       this->free_list_ = this->free_list_->get_next ();

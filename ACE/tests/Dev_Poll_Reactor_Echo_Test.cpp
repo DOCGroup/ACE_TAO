@@ -201,7 +201,7 @@ Client::handle_timeout (ACE_Time_Value const &, void const *)
                              ACE_TEXT ("in ACE_Dev_Poll_Reactor")),
                             -1);
         }
-      this->call_count_++;
+      ++this->call_count_;
       return 0;
     }
   else
@@ -471,7 +471,7 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT ("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
+  for (int i = sigmin; i <= sigmax; ++i)
     {
       ACE_OS::sigaddset (&signal_set, i);
     }

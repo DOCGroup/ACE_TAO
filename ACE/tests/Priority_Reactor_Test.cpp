@@ -92,7 +92,7 @@ Read_Handler::open (void *)
   const int max_priority = 15;
 
   this->priority (ACE_Event_Handler::LO_PRIORITY + started_ % max_priority);
-  started_++;
+  ++started_;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) created svc_handler for handle %H ")
@@ -195,7 +195,7 @@ client (void *arg)
   options.timeout (msec);
 
   // Try up to <max_retries> to connect to the server.
-  for (int i = 0; i < max_retries; i++)
+  for (int i = 0; i < max_retries; ++i)
     {
       if (connector.connect (writer,
                              *connection_addr,

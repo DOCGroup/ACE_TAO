@@ -35,7 +35,7 @@ namespace TAO_FTRT {
         if (ACE_OS::strcasecmp (argv[curarg],
           ACE_TEXT("-ORBTransactionDepth")) == 0)
         {
-          curarg++;
+          ++curarg;
           if (curarg < argc)
           {
             transaction_depth = ACE_OS::atoi (argv[curarg]);

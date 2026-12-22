@@ -28,7 +28,7 @@ Multicast_Manager::insert_default_hosts ()
 
   for (char const **np = host_names;
        *np != nullptr;
-       np++)
+       ++np)
     {
       Multicast_Manager::add_host (*np);
     }
@@ -60,7 +60,7 @@ Multicast_Manager::insert_hosts_from_file (char const *filename)
 
           while (*host_ptr != '\n')
             {
-              host_ptr++;
+              ++host_ptr;
             }
 
           *host_ptr++ = '\0';

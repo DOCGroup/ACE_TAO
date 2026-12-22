@@ -148,7 +148,7 @@ TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE>::
   {
     ACE_GUARD (ACE_SYNCH_MUTEX_T, ace_mon, this->mutex);
 
-    this->pending_writes++;
+    ++this->pending_writes;
 
     while (this->writing_flag != 0)
       this->cond.wait ();
@@ -184,7 +184,7 @@ TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE>::
     tmp = this->collection;
     this->collection = this->copy;
     this->writing_flag = 0;
-    this->pending_writes--;
+    --this->pending_writes;
 
     this->cond.signal ();
   }

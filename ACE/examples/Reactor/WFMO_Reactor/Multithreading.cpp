@@ -208,7 +208,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
   ACE_OS::srand (static_cast<u_int> (ACE_OS::time (0L)));
 
-  for (int i = 1; i <= iterations; i++)
+  for (int i = 1; i <= iterations; ++i)
     {
       // Sleep for a while
       ACE_OS::sleep (interval);

@@ -76,10 +76,10 @@ Thread::pending_local_addr () const
 void
 Thread::handle_request ()
 {
-  this->server_encounters_++;
+  ++this->server_encounters_;
   if (this->pending_.size() > 1)
   {
-    this->nested_++;
+    ++this->nested_;
   }
 }
 
@@ -87,14 +87,14 @@ void
 Thread::enter_wait (PeerProcess *pp)
 {
   this->pending_.push (pp);
-  this->client_encounters_++;
+  ++this->client_encounters_;
   if (this->pending_.size() > this->max_depth_)
   {
     this->max_depth_ = this->pending_.size();
   }
   if (this->pending_.size() > 1)
   {
-    this->nested_++;
+    ++this->nested_;
   }
 }
 
@@ -387,7 +387,7 @@ Thread::dump_incidents (ostream &strm, const ACE_Time_Value& relstart)
           size_t inv_line = inv->req_line ();
           for (std::deque<Invocation *>::iterator j = nested_queue.begin ();
                j != nested_queue.end ();
-               j++)
+               ++j)
             {
               if ((*j)->repl_line () < inv_line)
                 {

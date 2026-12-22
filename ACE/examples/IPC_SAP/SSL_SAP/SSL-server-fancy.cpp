@@ -349,7 +349,7 @@ Twoway_Handler::run ()
             }
         }
       this->total_bytes_ += size_t (r_bytes);
-      this->message_count_++;
+      ++this->message_count_;
 
       delete [] request;
       request = nullptr;
@@ -433,7 +433,7 @@ Oneway_Handler::run ()
         }
 
       this->total_bytes_ += size_t (r_bytes);
-      this->message_count_++;
+      ++this->message_count_;
       delete [] request;
       request = nullptr;
     }
