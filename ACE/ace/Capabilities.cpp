@@ -337,7 +337,7 @@ is_line (ACE_TCHAR const *line)
 int
 ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
 {
-  std::unique_ptr<FILE, int (*) (FILE *)> fp {
+  std::unique_ptr<FILE, int (*) (FILE *)> const fp {
     ACE_OS::fopen (fname, ACE_TEXT ("r")), ACE_OS::fclose};
 
   if (fp == nullptr)
@@ -376,7 +376,6 @@ ACE_Capabilities::getent (ACE_TCHAR const *fname, ACE_TCHAR const *name)
 
       if (this->is_entry (name, line.c_str()))
         {
-          fp.reset ();
           return this->fillent (description.c_str ());
         }
 

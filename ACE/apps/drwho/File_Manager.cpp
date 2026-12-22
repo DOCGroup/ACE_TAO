@@ -1,4 +1,5 @@
 #include "ace/OS_NS_stdio.h"
+#include "ace/OS_Errno.h"
 #include "ace/OS_NS_pwd.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_unistd.h"
@@ -91,6 +92,7 @@ File_Manager::open_passwd_file ()
 
     if (!fp)
       {
+        ACE_Errno_Guard const guard (errno);
         ACE_OS::close (f);
         ACE_OS::unlink (filename);
         return -1;
@@ -123,13 +125,17 @@ File_Manager::open_passwd_file ()
     int const close_result = std::fclose (fp.release ());
     if (write_error || close_result != 0)
       {
+        ACE_Errno_Guard const guard (errno);
         ACE_OS::unlink (filename);
         return -1;
       }
   }
 
   int const map_result = this->mmap_.map (filename);
-  ACE_OS::unlink (filename);
+  {
+    ACE_Errno_Guard const guard (errno);
+    ACE_OS::unlink (filename);
+  }
   if (map_result == -1)
     {
       return -1;
