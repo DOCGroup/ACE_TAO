@@ -300,7 +300,7 @@ Demux_Test_Client::run ()
 int
 Demux_Test_Client::run_linear_test ()
 {
-  CORBA::ULong m = 0;
+  CORBA::ULong m {};
 
   for (CORBA::ULong j = 0; j < this->num_POAs_; ++j)
     {

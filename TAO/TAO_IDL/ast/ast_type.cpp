@@ -289,9 +289,9 @@ AST_Type::nested_name (std::string const& local_name,
           return nested_name;
         }
 
-      std::string::size_type def_pos = 0;
-      std::string::size_type use_pos = 0;
-      std::string::size_type common_end = 0;
+      std::string::size_type def_pos {};
+      std::string::size_type use_pos {};
+      std::string::size_type common_end {};
 
       while (def_pos < def_name.length () && use_pos < use_name.length ())
         {
