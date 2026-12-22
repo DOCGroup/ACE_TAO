@@ -106,7 +106,7 @@ Sig_List::remove_current ()
     size_--;
   else
   {
-    has_nulls_++;
+    ++has_nulls_;
   }
 }
 

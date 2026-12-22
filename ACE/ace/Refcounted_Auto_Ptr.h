@@ -39,10 +39,6 @@ template <class X, class ACE_LOCK> class ACE_Refcounted_Auto_Ptr;
 template <class X, class ACE_LOCK>
 class ACE_Refcounted_Auto_Ptr
 {
-  /// Used to define a proper boolean conversion for "if (sp) ..."
-  static void unspecified_bool(ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>***){}
-  using unspecified_bool_type = void (*)(ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> ***);
-
 public:
   /// Constructor that initializes an ACE_Refcounted_Auto_Ptr to
   /// the specified pointer value.
@@ -85,7 +81,7 @@ public:
   bool operator !() const;
 
   /// Check rep easily.
-  operator unspecified_bool_type() const;
+  explicit operator bool () const;
 
   /// Releases the reference to the underlying representation object.
   /// @retval The pointer value prior to releasing it.

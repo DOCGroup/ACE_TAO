@@ -19,7 +19,7 @@ class DynAnyAnalyzer
 public:
   DynAnyAnalyzer (CORBA::ORB_ptr orb,
                   DynamicAny::DynAnyFactory_ptr dynany_factory,
-                  int debug);
+                  bool debug);
 
   void tab (int t);
 
@@ -40,7 +40,7 @@ private:
   CORBA::ORB_var orb_;
   DynamicAny::DynAnyFactory_var dynany_factory_;
   int level_ {};
-  int debug_;
+  bool debug_;
 };
 
 #endif // ANALYZER_H

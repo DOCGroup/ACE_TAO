@@ -9,7 +9,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Array<DataElement *> arr (10);
   DataElement *elem {};
   // Allocate and insert elements.
-  for (int i = 0; i < 10; i++)
+  for (int i = 0; i < 10; ++i)
     {
       ACE_NEW_RETURN (elem, DataElement (i), -1);
       arr[i] = elem;

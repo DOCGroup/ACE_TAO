@@ -95,7 +95,7 @@ Foo_i::test_bounded_string_arg (char const * message)
 void
 Foo_i::test_fixed_array_arg (::Fixed_Array const message)
 {
-  for (CORBA::ULong i = 0; i < 20; i++)
+  for (CORBA::ULong i = 0; i < 20; ++i)
     {
       ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_fixed_array_arg ")
                            ACE_TEXT("got fixed_array[i] = %d\n"),

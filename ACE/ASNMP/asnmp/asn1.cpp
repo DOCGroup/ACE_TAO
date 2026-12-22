@@ -252,7 +252,7 @@ u_char * asn1::build_unsigned_int( u_char *data,
   if ((u_char)((integer & mask) >> (8 * (sizeof(long) - 1))) & 0x80){
     /* if MSB is set */
     add_null_byte = 1;
-    intsize++;
+    ++intsize;
   }
   /*
    * Truncate "unnecessary" bytes off of the most significant end of this 2's complement integer.
@@ -595,7 +595,7 @@ u_char *asn1::parse_objid( u_char *data,
     subidentifier = 0;
     do {        /* shift and add in low order 7 bits */
       subidentifier = (subidentifier << 7) + (*(u_char *)bufp & ~ASN_BIT8);
-      length--;
+      --length;
     } while (*(u_char *)bufp++ & ASN_BIT8);     /* last byte has high bit clear */
     if (subidentifier > (u_long)MAX_SUBID){
       ASNERROR("subidentifier too long");
@@ -953,7 +953,7 @@ u_char * asn1::build_unsigned_int64( u_char *data,
   if ((u_char)((high & mask) >> (8 * (sizeof(long) - 1))) & 0x80){
     /* if MSB is set */
     add_null_byte = 1;
-    intsize++;
+    ++intsize;
   }
   /*
    * Truncate "unnecessary" bytes off of the most significant end of this 2's
