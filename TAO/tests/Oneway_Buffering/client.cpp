@@ -110,7 +110,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  int test_failed = 0;
+  int test_failed {};
   try
     {
       CORBA::ORB_var orb =
@@ -275,7 +275,7 @@ void
 sync_server (Test::Oneway_Buffering_ptr flusher)
 {
   // Get back in sync with the server...
-  int transient_count= 0;
+  int transient_count {};
   while (true)
     {
       try
@@ -332,7 +332,7 @@ request_count (
   CORBA::ULong const expected_request_count = static_cast<CORBA::ULong> (0))
 {
   CORBA::ULong count;
-  int transient_count= 0;
+  int transient_count {};
   while (true)
     {
       try
@@ -366,7 +366,7 @@ receive_data (
   Test::Oneway_Buffering_ptr const oneway_buffering,
   Test::Payload const &payload)
 {
-  int transient_count= 0;
+  int transient_count {};
   while (true)
     {
       try
@@ -398,7 +398,7 @@ bytes_received_count (
   CORBA::ULong const expected_bytes_received_count = static_cast<CORBA::ULong> (0))
 {
   CORBA::ULong count;
-  int transient_count= 0;
+  int transient_count {};
   while (true)
     {
       try
@@ -434,7 +434,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
                    Test::Oneway_Buffering_Admin_ptr oneway_buffering_admin)
 {
   ACE_DEBUG ((LM_DEBUG, ".... checking for liveness\n"));
-  int test_failed = 0;
+  int test_failed {};
 
   sync_server (flusher);
 
@@ -448,7 +448,7 @@ run_liveness_test (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  int depth = 0;
+  int depth {};
   for (int i = 0; i != liveness_test_iterations; ++i)
     {
       receive_data (oneway_buffering, payload);
@@ -513,7 +513,7 @@ run_message_count (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  CORBA::ULong send_count = 0;
+  CORBA::ULong send_count {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (flusher.in ());
@@ -614,7 +614,7 @@ run_timeout (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  CORBA::ULong send_count = 0;
+  CORBA::ULong send_count {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (flusher.in ());
@@ -707,7 +707,7 @@ run_timeout_reactive (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  CORBA::ULong send_count = 0;
+  CORBA::ULong send_count {};
   for (int i = 0; i != iterations; ++i)
     {
       sync_server (flusher.in ());
@@ -808,7 +808,7 @@ run_buffer_size (CORBA::ORB_ptr orb,
   for (int j = 0; j != PAYLOAD_LENGTH; ++j)
     payload[j] = CORBA::Octet(j % 256);
 
-  CORBA::ULong bytes_sent = 0;
+  CORBA::ULong bytes_sent {};
   CORBA::ULong const
     expected_size= static_cast<CORBA::ULong>(GIOP_OVERHEAD * BUFFER_SIZE);
 
