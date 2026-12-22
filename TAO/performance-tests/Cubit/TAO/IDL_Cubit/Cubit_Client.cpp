@@ -209,9 +209,9 @@ int
 Cubit_Client::parse_args ()
 {
   ACE_Get_Opt get_opts (argc_, argv_, ACE_TEXT("b:t:z:ovdn:f:k:xsq"));
-  int c = 0;
-  int result = 0;
-  u_int test_mask = 0;
+  int c {};
+  int result {};
+  u_int test_mask {};
 
   while ((c = get_opts ()) != -1)
     {
