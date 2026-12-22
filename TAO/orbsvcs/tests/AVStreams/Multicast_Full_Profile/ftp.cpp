@@ -122,7 +122,7 @@ Client::parse_args (int argc, ACE_TCHAR *argv[])
           this->use_sfp_ = 1;
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         default:
           ACE_DEBUG ((LM_DEBUG,"Unknown option\n"));

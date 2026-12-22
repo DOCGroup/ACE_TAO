@@ -122,7 +122,7 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
                Connected_Command (this,
                                   proxy));
       this->command_queue_.enqueue_tail (command);
-      this->write_delay_count_++;
+      ++this->write_delay_count_;
     }
 }
 
@@ -146,7 +146,7 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
                Reconnected_Command (this,
                                     proxy));
       this->command_queue_.enqueue_tail (command);
-      this->write_delay_count_++;
+      ++this->write_delay_count_;
     }
 }
 
@@ -169,7 +169,7 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::
                Disconnected_Command (this,
                                      proxy));
       this->command_queue_.enqueue_tail (command);
-      this->write_delay_count_++;
+      ++this->write_delay_count_;
     }
 }
 
@@ -190,7 +190,7 @@ TAO_ESF_Delayed_Changes<PROXY,C,I,ACE_SYNCH_USE>::shutdown ()
       ACE_NEW (command,
                Shutdown_Command (this));
       this->command_queue_.enqueue_tail (command);
-      this->write_delay_count_++;
+      ++this->write_delay_count_;
     }
 }
 

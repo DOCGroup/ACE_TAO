@@ -78,7 +78,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   ACE_OS::sleep (1);      // Allow threads to start
 
-  for (int i = 0; i < 5; i++)
+  for (int i = 0; i < 5; ++i)
     {
       ACE_OS::kill (ACE_OS::getpid (), SIGUSR1);
     }

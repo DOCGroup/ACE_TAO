@@ -90,8 +90,8 @@ Guard_Test::test_guard (int ni)
       {
         ACE_GUARD (ACE_Thread_Mutex, _ace_mon, Guard_Test::mutex_);
 
-        performance_test_options.thr_work_count[ni]++;
-        buffer++;
+        ++performance_test_options.thr_work_count[ni];
+        ++buffer;
       }
     }
 }
@@ -109,8 +109,8 @@ Guard_Test::test_thread_guard (int ni)
       {
         ACE_THREAD_GUARD (_ace_mon, Guard_Test::mutex_);
 
-        performance_test_options.thr_work_count[ni]++;
-        buffer++;
+        ++performance_test_options.thr_work_count[ni];
+        ++buffer;
       }
     }
 }

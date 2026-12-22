@@ -15,7 +15,7 @@ ACEXML_AttributesImpl::ACEXML_AttributesImpl (const
   : ACEXML_Attributes (attrs),
     attrs_ (attrs.attrs_.size ())
 {
-  for (size_t i = 0; i < attrs.attrs_.size (); i++)
+  for (size_t i = 0; i < attrs.attrs_.size (); ++i)
     {
       this->attrs_[i] = attrs.attrs_[i];
     }
@@ -100,7 +100,7 @@ ACEXML_AttributesImpl::removeAttribute (size_t index)
 int
 ACEXML_AttributesImpl::getIndex (ACEXML_Char const *qName)
 {
-  for (size_t i = 0; i < this->attrs_.size (); i++)
+  for (size_t i = 0; i < this->attrs_.size (); ++i)
     if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
       {
         return static_cast<int> (i);
@@ -113,7 +113,7 @@ int
 ACEXML_AttributesImpl::getIndex (ACEXML_Char const *uri,
                                  ACEXML_Char const *localPart)
 {
-  for (size_t i = 0; i < this->attrs_.size (); i++)
+  for (size_t i = 0; i < this->attrs_.size (); ++i)
     if (ACE_OS::strcmp (uri, this->attrs_[i].uri ()) == 0 &&
         ACE_OS::strcmp (localPart, this->attrs_[i].localName ()) == 0)
       {

@@ -46,8 +46,8 @@ SYSVSema_Test::svc ()
   while (!this->done ())
     {
       SYSVSema_Test::sema->acquire ();
-      performance_test_options.thr_work_count[ni]++;
-      buffer++;
+      ++performance_test_options.thr_work_count[ni];
+      ++buffer;
       SYSVSema_Test::sema->release ();
     }
 

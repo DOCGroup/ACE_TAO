@@ -80,7 +80,7 @@ CORBA::Boolean
 interop_WChar_Passer_i::wstructseq_to_server (interop::wstructseq const &test, CORBA::Short key)
 {
   CORBA::Boolean result = 1;
-  for (CORBA::ULong i = 0; result && i < test.length(); i++)
+  for (CORBA::ULong i = 0; result && i < test.length(); ++i)
     {
       result = this->wstruct_to_server (test[i], key);
     }
@@ -93,7 +93,7 @@ interop_WChar_Passer_i::wstructseq_from_server (CORBA::Short key)
   interop::wstructseq_var wsListI = new interop::wstructseq();
   wsListI->length (5);
 
-  for (CORBA::ULong i = 0; i < wsListI->length(); i++)
+  for (CORBA::ULong i = 0; i < wsListI->length(); ++i)
     {
       wsListI[i].st_char = this->wchar_from_server (key);
       wsListI[i].st_string = this->wstring_from_server (key);

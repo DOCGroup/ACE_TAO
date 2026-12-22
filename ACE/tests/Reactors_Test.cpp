@@ -112,7 +112,7 @@ Test_Task::svc ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) svc\n")));
 
-  for (size_t i = 0; i < ACE_MAX_ITERATIONS; i++)
+  for (size_t i = 0; i < ACE_MAX_ITERATIONS; ++i)
     {
       ACE_OS::thr_yield ();
 
@@ -151,7 +151,7 @@ Test_Task::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 int
 Test_Task::handle_input (ACE_HANDLE)
 {
-  this->handled_++;
+  ++this->handled_;
 
   if (this->handled_ == ACE_MAX_ITERATIONS)
     {
@@ -214,7 +214,7 @@ run_main (int, ACE_TCHAR *[])
 
   // Activate all of the Tasks.
 
-  for (int i = 0; i < MAX_TASKS; i++)
+  for (int i = 0; i < MAX_TASKS; ++i)
     {
       tt1[i].open (ACE_Reactor::instance ());
       tt2[i].open (std::addressof (reactor));

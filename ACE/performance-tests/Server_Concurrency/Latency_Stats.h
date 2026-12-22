@@ -47,7 +47,7 @@ Latency_Stats::sample (ACE_hrtime_t sample)
     {
       this->max_ = sample;
     }
-  this->n_++;
+  ++this->n_;
 }
 
 inline void
@@ -199,7 +199,7 @@ Throughput_Stats::sample ()
     {
       this->start_ = ACE_OS::gethrtime ();
     }
-  this->n_++;
+  ++this->n_;
   this->stop_ = ACE_OS::gethrtime ();
 }
 
