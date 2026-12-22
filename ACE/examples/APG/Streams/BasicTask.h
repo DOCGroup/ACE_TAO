@@ -98,7 +98,7 @@ public:
   // Listing 103 code/ch18
   int close (u_long flags) override
   {
-    int rval = 0;
+    int rval {};
 
     if (flags == 1)
       {
