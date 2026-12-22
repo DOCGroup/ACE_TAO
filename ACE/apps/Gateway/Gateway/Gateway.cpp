@@ -28,10 +28,7 @@ protected:
 
   // Return info about this service.
   int info (ACE_TCHAR **, size_t) const override;
-  /// @}
 
-  /// @name Configuration methods
-  /// @{
   // Parse the proxy configuration file.
   int parse_connection_config_file ();
 

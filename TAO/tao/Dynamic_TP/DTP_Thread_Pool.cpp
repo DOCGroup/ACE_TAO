@@ -481,7 +481,9 @@ TAO_DTP_Thread_Pool_Manager::destroy_threadpool (CORBA::ULong threadpool)
 
     // If the thread pool is not found in our map.
     if (result != 0)
-      return; //throw RTCORBA::RTORB::InvalidThreadpool ();
+      {
+        return; //throw RTCORBA::RTORB::InvalidThreadpool ();
+      }
   }
 
   // Mark the thread pool that we are shutting down.

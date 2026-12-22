@@ -309,7 +309,9 @@ TAO_SHMIOP_Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
-    return -1;  // Failure
+    {
+      return -1;  // Failure
+    }
 
   char const *protocol[] = { "shmiop", "shmioploc" };
 

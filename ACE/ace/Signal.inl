@@ -129,7 +129,9 @@ ACE_Sig_Action::mask (sigset_t *ss)
 {
   ACE_TRACE ("ACE_Sig_Action::mask");
   if (ss != nullptr)
-    this->sa_.sa_mask = *ss; // Structure assignment
+    {
+      this->sa_.sa_mask = *ss; // Structure assignment
+    }
 }
 
 ACE_INLINE void

@@ -39,9 +39,11 @@ ACE_DLL::ACE_DLL (ACE_DLL const &rhs)
                      rhs.open_mode_,
                      rhs.close_handle_on_destruction_) != 0
       && ACE::debug ())
-    ACELIB_ERROR ((LM_ERROR,
-    ACE_TEXT ("ACE_DLL::copy_ctor: error: %s\n"),
-    this->error ()));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+        ACE_TEXT ("ACE_DLL::copy_ctor: error: %s\n"),
+        this->error ()));
+    }
 }
 
 ACE_DLL &

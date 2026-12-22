@@ -30,8 +30,8 @@ public:
   /// Handles an unexpected service-handler shutdown.
   int close (u_long) override;
 
+  /// Handles acceptor timeouts.
   int handle_timeout (ACE_Time_Value const &, void const *arg) override;
-  // Handles acceptor timeouts.
 
 private:
   using SVC_HANDLER = ACE_Svc_Handler<PEER_STREAM, ACE_NULL_SYNCH>;

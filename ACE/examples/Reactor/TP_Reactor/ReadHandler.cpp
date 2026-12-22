@@ -113,9 +113,13 @@ int ReadHandler::handle_input(ACE_HANDLE) {
         }
 
         if (response == 'K')
+          {
             INVOCATION_RETURN(0); // get another request from the same client
+          }
         else
+          {
             INVOCATION_RETURN(-1); // the client will not send data if response != 'K'
+          }
     } else if (mCallCounter == 1) {
         /*
          * This is the second request from the client.

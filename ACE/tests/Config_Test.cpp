@@ -899,9 +899,11 @@ build_config_object (ACE_Configuration& cfg)
   if (cfg.set_string_value (LoggerSection,
                             nullptr,//string.c_str (),//0, //ACE_TEXT ("x"),
                             ACE_TString (ACE_TEXT ("some string"))))
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("could not set value with null name\n")),
-                      -16);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("could not set value with null name\n")),
+                        -16);
+    }
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("here\n")));
 

@@ -123,7 +123,9 @@ ACE_INET_Addr::is_ip_equal (ACE_INET_Addr const &sap) const
 {
     if (this->get_type () != sap.get_type ()
       || this->get_size () != sap.get_size ())
-    return false;
+      {
+        return false;
+      }
 
 #if defined (ACE_HAS_IPV6)
   if (this->get_type () == PF_INET6)
@@ -250,7 +252,9 @@ ACE_INET_Addr::string_to_addr (char const s[], int address_family)
               port_p = cp_pos + 1;
             }
           else
-            port_p = cp_pos; // leads to error on missing port
+            {
+              port_p = cp_pos; // leads to error on missing port
+            }
         }
     }
 #endif /* ACE_HAS_IPV6 */
@@ -881,7 +885,9 @@ ACE_INET_Addr::set_port_number (u_short port_number,
     this->inet_addr_.in4_.sin_port = port_number;
 
   if (this->inet_addrs_.empty ())
-    return;
+    {
+      return;
+    }
   for (std::vector<union ip46>::iterator i = this->inet_addrs_.begin ();
        i != this->inet_addrs_.end ();
        i++)
@@ -1085,7 +1091,9 @@ ACE_INET_Addr::get_host_addr (char *dst, int size) const
       if (ACE_OS::getnameinfo (sa, this->get_size (), dst, size,
                                0, 0,    // Don't want service name
                                NI_NUMERICHOST) == 0)
-        return dst;
+        {
+          return dst;
+        }
       ACE_OS::set_errno_to_wsa_last_error ();
       return 0;
 #  else

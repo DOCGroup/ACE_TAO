@@ -135,7 +135,9 @@ TAO_LB_RoundRobin::next_member (
       }
 
       if (len <= i)
-        i = 0;  // Reset, i.e. wrap around
+        {
+          i = 0;  // Reset, i.e. wrap around
+        }
 
       // No need to release the lock since the LoadManager is
       // collocated.

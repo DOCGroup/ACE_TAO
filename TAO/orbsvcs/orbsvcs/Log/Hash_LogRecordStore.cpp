@@ -123,7 +123,9 @@ TAO_Hash_LogRecordStore::log (DsLogAdmin::LogRecord const &const_rec)
 
   // Check if we are allowed to write...
   if (max_size_ !=0 && ((current_size_ + record_size) >= max_size_))
-    return 1; // return code for log rec. full
+    {
+      return 1; // return code for log rec. full
+    }
 
   // Copy record...
   DsLogAdmin::LogRecord rec = const_rec;

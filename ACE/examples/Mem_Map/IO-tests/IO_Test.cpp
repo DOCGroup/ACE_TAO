@@ -165,7 +165,9 @@ Mmap1_Test::run_test (int iterations,
   void * const src = map_input.addr ();
 
   if (src == MAP_FAILED)
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%C"), this->name ()), -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%C"), this->name ()), -1);
+    }
   else
     {
       this->tm_.start ();

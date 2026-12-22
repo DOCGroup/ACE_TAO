@@ -129,7 +129,9 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
                     true, // restart
                     reset_new_handle  // reset new handler
                     ) == -1)
-    return -1;
+    {
+      return -1;
+    }
   else
     {
       ACE_DEBUG ((LM_INFO, "new_remote_stream fd = %H\n",
