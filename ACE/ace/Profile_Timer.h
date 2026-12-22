@@ -88,13 +88,13 @@ private:
   void compute_times (ACE_Elapsed_Time &et);
 
   /// Keep track of the starting resource utilization.
-  ACE_Profile_Timer::Rusage begin_usage_;
+  ACE_Profile_Timer::Rusage begin_usage_ {};
 
   /// Keep track of the ending resource utilization.
-  ACE_Profile_Timer::Rusage end_usage_;
+  ACE_Profile_Timer::Rusage end_usage_ {};
 
   /// Keep track of the last rusage for incremental timing.
-  ACE_Profile_Timer::Rusage last_usage_;
+  ACE_Profile_Timer::Rusage last_usage_ {};
 
 #if defined (ACE_HAS_GETRUSAGE)
   /// Subtract two timestructs and store their difference.
@@ -103,13 +103,13 @@ private:
                  timeval &t1);
 
   /// Keep track of the beginning time.
-  timeval begin_time_;
+  timeval begin_time_ {};
 
   /// Keep track of the ending time.
-  timeval end_time_;
+  timeval end_time_ {};
 
   /// Keep track of the last time for incremental timing.
-  timeval last_time_;
+  timeval last_time_ {};
 #endif /* ACE_HAS_GETRUSAGE */
 
 #if defined (ACE_WIN32) || !defined (ACE_HAS_GETRUSAGE)

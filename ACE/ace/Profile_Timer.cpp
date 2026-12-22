@@ -5,7 +5,6 @@
 #endif /* __ACE_INLINE__ */
 
 #include "ace/Log_Category.h"
-#include <cstring>
 
 #if defined (ACE_HAS_GETRUSAGE) && !defined (ACE_WIN32)
 
@@ -31,15 +30,6 @@ ACE_Profile_Timer::dump () const
 ACE_Profile_Timer::ACE_Profile_Timer ()
 {
   ACE_TRACE ("ACE_Profile_Timer::ACE_Profile_Timer");
-  std::memset (&this->end_usage_, 0, sizeof this->end_usage_);
-  std::memset (&this->begin_usage_, 0, sizeof this->begin_usage_);
-  std::memset (&this->last_usage_, 0, sizeof this->last_usage_);
-
-#  if defined (ACE_HAS_GETRUSAGE)
-  std::memset (&this->begin_time_, 0, sizeof this->begin_time_);
-  std::memset (&this->end_time_, 0, sizeof this->end_time_);
-  std::memset (&this->last_time_, 0, sizeof this->last_time_);
-#  endif /* ACE_HAS_GETRUSAGE */
 }
 
 // Terminate the interval timer.
@@ -178,16 +168,6 @@ ACE_Profile_Timer::ACE_Profile_Timer ()
   : timer_ ()
 {
   ACE_TRACE ("ACE_Profile_Timer::ACE_Profile_Timer");
-#  if defined (ACE_HAS_GETRUSAGE)
-
-  std::memset (&this->end_usage_, 0, sizeof this->end_usage_);
-  std::memset (&this->begin_usage_, 0, sizeof this->begin_usage_);
-  std::memset (&this->last_usage_, 0, sizeof this->last_usage_);
-
-  std::memset (&this->begin_time_, 0, sizeof this->begin_time_);
-  std::memset (&this->end_time_, 0, sizeof this->end_time_);
-  std::memset (&this->last_time_, 0, sizeof this->last_time_);
-#  endif /* ACE_HAS_GETRUSAGE */
 }
 
 int
