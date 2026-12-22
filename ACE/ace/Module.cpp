@@ -210,7 +210,7 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::close (int flags /* = M_DELETE_NONE */)
 {
   ACE_TRACE ("ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::close");
 
-  int result = 0;
+  int result {};
 
   // Only pay attention to the flags parameter if we haven't already
   // set the task delete policies.
@@ -250,7 +250,7 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::close_i (int which,
   // Change so that close doesn't get called again from the task base.
 
   // Now close the task.
-  int result = 0;
+  int result {};
 
   if (task->module_closed () == -1)
     {
