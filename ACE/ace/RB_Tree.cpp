@@ -631,7 +631,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::find_i (EXT_ID const &k,
     {
       // Found a match
       if (!find_exact || result == EXACT)
-        entry = current;  // Assign the entry for any match.
+        {
+          entry = current;  // Assign the entry for any match.
+        }
       return (result == EXACT ? 0 : -1);
     }
   else

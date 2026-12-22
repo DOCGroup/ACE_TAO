@@ -7,7 +7,9 @@ template <class SEQ, class PROXY, class SEQ_PARAM, class PROXY_PARAM> ACE_INLINE
 TAO_Notify_Method_Request_Updates_T<SEQ, PROXY, SEQ_PARAM, PROXY_PARAM>::execute_i ()
 {
   if (this->proxy_->has_shutdown ())
-    return 0; // If we were shutdown while waiting in the queue, return with no action.
+    {
+      return 0; // If we were shutdown while waiting in the queue, return with no action.
+    }
 
   try
     {

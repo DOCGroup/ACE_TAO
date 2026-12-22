@@ -77,7 +77,9 @@ ACE::out_of_handles (int error)
       error == EBADF ||
 #endif /* ACE_WIN32 */
       error == ENFILE)
-    return 1;
+    {
+      return 1;
+    }
   else
     {
       return 0;
@@ -2864,7 +2866,9 @@ ACE::daemonize (ACE_TCHAR const pathname[],
   pid = ACE_OS::fork (program_name);
 
   if (pid != 0)
-    ACE_OS::exit (0); // First child terminates.
+    {
+      ACE_OS::exit (0); // First child terminates.
+    }
 
   // Second child continues.
 

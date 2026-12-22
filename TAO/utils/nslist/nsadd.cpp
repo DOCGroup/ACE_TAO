@@ -260,7 +260,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           else if (rebind)
             root_nc->rebind (the_name, obj.in ());
           else
-            root_nc->bind (the_name, obj.in ());
+            {
+              root_nc->bind (the_name, obj.in ());
+            }
           if (!quiet)
             {
               unsigned int index;
@@ -299,7 +301,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       catch (const CosNaming::NamingContext::NotFound& nf)
         {
           if (CosNaming::NamingContext::missing_node != nf.why)
-            throw; // report error to outer try/catch
+            {
+              throw; // report error to outer try/catch
+            }
 
           CosNaming::Name fullName (the_name);
           int

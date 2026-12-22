@@ -2680,7 +2680,9 @@ ACE_WIN32_Asynch_Connect::connect_i (ACE_WIN32_Asynch_Connect_Result *result,
       if (rc < 0)  // failure
         {
           if (errno == EWOULDBLOCK || errno == EINPROGRESS)
-            return 0; // connect started
+            {
+              return 0; // connect started
+            }
 
           if (errno == EINTR)
             {

@@ -171,9 +171,8 @@ public:
   int release (ACE_Synch_Options &options =
                ACE_Synch_Options::defaults) override;
 
-
-  /// Release the token corresponding to <token_name>.  The other
-  /// parameters are passed to <token>::release.
+  /// Release the token corresponding to @c token_name.  The other
+  /// parameters are passed to @c token::release.
   virtual int release (ACE_TCHAR const *token_name,
                        ACE_Synch_Options &options =
                        ACE_Synch_Options::defaults);

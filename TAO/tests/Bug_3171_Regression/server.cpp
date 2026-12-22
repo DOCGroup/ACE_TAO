@@ -114,7 +114,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
   {
     if (parse_args (argc, argv, options) != 0)
-      return 1;
+      {
+        return 1;
+      }
 
     if (options.init_in_main)
     {
@@ -126,9 +128,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Worker worker (options);
       if (worker.activate (THR_NEW_LWP | THR_JOINABLE,
                            options.n_threads) != 0)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           "Cannot activate ORB thread(s)\n"),
-                          1);
+        {
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             "Cannot activate ORB thread(s)\n"),
+                            1);
+        }
 
       worker.thr_mgr ()->wait ();
     }

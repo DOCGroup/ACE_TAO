@@ -163,7 +163,9 @@ TAO_UIPMC_Mcast_Connection_Handler::open (void *)
 
 #ifndef TAO_ALLOW_UNICAST_MIOP
       if (!success)
-        return -1; // No joins worked, we are not listening.
+        {
+          return -1; // No joins worked, we are not listening.
+        }
 #endif // TAO_ALLOW_UNICAST_MIOP
     }
 

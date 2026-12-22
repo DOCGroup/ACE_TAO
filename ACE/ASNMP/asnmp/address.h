@@ -154,7 +154,6 @@ public:
   /// return the type of address
   virtual addr_type get_type() const = 0;
 
-  /// overloaded assignment operator
   SnmpSyntax& operator=( SnmpSyntax &val) override = 0;
 
   /// return a hash key

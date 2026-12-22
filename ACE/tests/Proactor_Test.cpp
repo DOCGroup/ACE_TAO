@@ -1921,7 +1921,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'x':  // xfer limit
         xfer_limit = static_cast<size_t> (ACE_OS::atoi (get_opt.opt_arg ()));
         if (xfer_limit == 0)
-          xfer_limit = 1;          // Bare minimum.
+          {
+            xfer_limit = 1;          // Bare minimum.
+          }
         break;
       case 'b':  // both client and server
         both = 1;

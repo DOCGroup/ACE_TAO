@@ -365,7 +365,10 @@ int AC_CLD_Connector::connect_svc_handler
      int reuse_addr, int flags, int perms) {
   if (PARENT::connect_svc_handler
       (svc_handler, remote_addr, timeout,
-       local_addr, reuse_addr, flags, perms) == -1) return -1;
+       local_addr, reuse_addr, flags, perms) == -1)
+    {
+      return -1;
+    }
   SSL_clear (ssl_);
 #if defined (ACE_WIN32)
   // ACE_WIN32 is the only platform where ACE_HANDLE is not an int.
@@ -378,7 +381,10 @@ int AC_CLD_Connector::connect_svc_handler
   SSL_set_verify (ssl_, SSL_VERIFY_PEER, nullptr);
 
   if (SSL_connect (ssl_) == -1
-      || SSL_shutdown (ssl_) == -1) return -1;
+      || SSL_shutdown (ssl_) == -1)
+    {
+      return -1;
+    }
   remote_addr_ = remote_addr;
   return 0;
 }

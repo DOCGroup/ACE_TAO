@@ -68,7 +68,9 @@ namespace ACE
 
         ACE_Time_Value t;
         if (timeout != nullptr)
-          t = *timeout;   // Need a non-const copy.
+          {
+            t = *timeout;   // Need a non-const copy.
+          }
 
         // Take into account the time between each select() call below.
         ACE_Countdown_Time countdown ((timeout == nullptr ? nullptr : std::addressof (t)));
@@ -200,7 +202,9 @@ namespace ACE
         INET_TRACE ("SSL_Proxy_Connector::connect");
 
         if (new_stream.get_handle () != ACE_INVALID_HANDLE)
-          return -1;    // SSL already connected, somebody made a mistake here
+          {
+            return -1;    // SSL already connected, somebody made a mistake here
+          }
 
         // Set the handle from the established proxy connection in the
         // SSL_SOCK_Stream.

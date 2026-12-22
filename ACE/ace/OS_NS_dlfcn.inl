@@ -32,7 +32,9 @@ ACE_OS::dlclose (ACE_SHLIB_HANDLE handle)
   ACE_OSCALL (::dlsym (handle, ACE_TEXT ("_fini")), void *, ptr);
 
   if (ptr != nullptr)
-    (*((int (*)(void)) ptr)) (); // Call _fini hook explicitly.
+    {
+      (*((int (*)(void)) ptr)) (); // Call _fini hook explicitly.
+    }
 # endif /* ACE_HAS_AUTOMATIC_INIT_FINI */
   return ::dlclose (handle);
 #elif defined (ACE_WIN32)

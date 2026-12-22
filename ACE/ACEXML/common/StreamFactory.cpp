@@ -33,7 +33,9 @@ ACEXML_StreamFactory::create_stream (ACEXML_Char const *uri)
   else
     {
       if (ACE_OS::strstr (uri, ACE_TEXT ("file://")) != nullptr)
-        uri += 7; // Skip over file://
+        {
+          uri += 7; // Skip over file://
+        }
       ACE_NEW_RETURN (fstream, ACEXML_FileCharStream, 0);
       if (fstream->open (uri) != -1)
       {

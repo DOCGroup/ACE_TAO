@@ -610,10 +610,12 @@ ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Pr
                                nullptr, // Completion Key
                                nullptr) // Proactor
       == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("%N:%l:%p\n"),
-                ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
-                ACE_TEXT("Open on Read Stream failed")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT("%N:%l:%p\n"),
+                  ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
+                  ACE_TEXT("Open on Read Stream failed")));
+    }
 
   // Issue an asynch_read on the read_stream of the notify pipe.
   if (this->read_stream_.read (this->message_block_,
@@ -621,10 +623,12 @@ ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Pr
                                nullptr, // ACT
                                0) // Priority
       == -1)
-    ACELIB_ERROR ((LM_ERROR,
-                ACE_TEXT("%N:%l:%p\n"),
-                ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
-                ACE_TEXT("Read from pipe failed")));
+    {
+      ACELIB_ERROR ((LM_ERROR,
+                  ACE_TEXT("%N:%l:%p\n"),
+                  ACE_TEXT("ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager:")
+                  ACE_TEXT("Read from pipe failed")));
+    }
 }
 
 ACE_AIOCB_Notify_Pipe_Manager::~ACE_AIOCB_Notify_Pipe_Manager ()
@@ -1259,7 +1263,9 @@ ACE_POSIX_AIOCB_Proactor::get_result_status (ACE_POSIX_Asynch_Result *asynch_res
   aiocb *aio_ptr (asynch_result);
   error_status  = aio_error (aio_ptr);
   if (error_status == EINPROGRESS)
-    return 0;  // not completed
+    {
+      return 0;  // not completed
+    }
 
   ssize_t const op_return = aio_return (aio_ptr);
   if (op_return > 0)
@@ -1529,7 +1535,9 @@ ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
   // if such exists
 
   if (num_deferred_aiocb_ == 0)
-    return 0;  //  nothing to do
+    {
+      return 0;  //  nothing to do
+    }
 
   size_t i = 0;
 
@@ -1646,10 +1654,14 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
   } // release mutex_
 
   if (num_total == 0)
-    return 1;  // ALLDONE
+    {
+      return 1;  // ALLDONE
+    }
 
   if (num_cancelled == num_total)
-    return 0;  // CANCELLED
+    {
+      return 0;  // CANCELLED
+    }
 
   return 2; // NOT CANCELLED
 }

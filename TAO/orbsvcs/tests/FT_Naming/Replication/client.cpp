@@ -342,8 +342,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR ((LM_ERROR,
-                      "Was removed after short wait.\n"));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        "Was removed after short wait.\n"));
+          }
       }
 
     // Remove the second to last context from the wide root Naming Context
@@ -408,8 +410,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       {
         // Not on replica --- as it should be.
         if (retried)
-          ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT("Was removed after short wait.\n")));
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT("Was removed after short wait.\n")));
+          }
       }
   }
   catch (CORBA::Exception const & ex)

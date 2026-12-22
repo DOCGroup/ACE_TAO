@@ -978,7 +978,9 @@ ACE_POSIX_Asynch_Accept::cancel ()
     int const num_cancelled = cancel_uncompleted (flg_open_);
 
     if (num_cancelled == 0)
-      rc = 1 ;        // AIO_ALLDONE
+      {
+        rc = 1 ;        // AIO_ALLDONE
+      }
     else if (num_cancelled > 0)
       rc = 0 ;        // AIO_CANCELED
 
@@ -1441,7 +1443,9 @@ ACE_POSIX_Asynch_Connect::connect_i (ACE_POSIX_Asynch_Connect_Result *result,
       if (rc < 0)  // failure
         {
           if (errno == EWOULDBLOCK || errno == EINPROGRESS)
-            return 0; // connect started
+            {
+              return 0; // connect started
+            }
 
           if (errno == EINTR)
             {
@@ -2020,9 +2024,11 @@ ACE_POSIX_Asynch_Transmit_Handler::initiate_read_file ()
                           nullptr, // Act
                           this->result_->priority (),
                           this->result_->signal_number ()) == -1)
-        ACELIB_ERROR_RETURN ((LM_ERROR,
-                           "Error:Asynch_Transmit_Handler::read from file failed\n"),
-                          -1);
+        {
+          ACELIB_ERROR_RETURN ((LM_ERROR,
+                             "Error:Asynch_Transmit_Handler::read from file failed\n"),
+                            -1);
+        }
       return 0;
     }
 }

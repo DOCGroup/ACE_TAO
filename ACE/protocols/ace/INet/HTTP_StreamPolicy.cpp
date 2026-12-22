@@ -34,7 +34,10 @@ namespace ACE
               length = this->length_ - this->count_;
             }
           n = this->read_from_stream_i (buf, length);
-          if (n > 0) this->count_ += n;
+          if (n > 0)
+            {
+              this->count_ += n;
+            }
         }
         return n;
       }
@@ -52,7 +55,10 @@ namespace ACE
               length = this->length_ - this->count_;
             }
           n = this->write_to_stream_i (buf, length);
-          if (n > 0) this->count_ += n;
+          if (n > 0)
+            {
+              this->count_ += n;
+            }
         }
         return n;
       }
