@@ -1,4 +1,5 @@
 #include "Server_Manager.h"
+#include <memory>
 #include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
@@ -69,22 +70,22 @@ Server_i::write_iors_to_file (char const *first_ior,
                    ACE_TEXT("%s_2"),
                    ior_output_file_);
 
-  FILE *output_file_1 = ACE_OS::fopen (ior_output_file_1,
-                                       "w");
-  FILE *output_file_2 = ACE_OS::fopen (ior_output_file_2,
-                                       "w");
-  if (output_file_1 == 0
-      || output_file_2 == 0)
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_1 (
+    ACE_OS::fopen (ior_output_file_1, "w"), &ACE_OS::fclose);
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file_2 (
+    ACE_OS::fopen (ior_output_file_2, "w"), &ACE_OS::fclose);
+  if (!output_file_1
+      || !output_file_2)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Cannot open output files for writing IORs: %s, %s\n",
                        ior_output_file_1,
                        ior_output_file_2),
                       -1);
 
-  int result = ACE_OS::fprintf (output_file_1,
+  int result = ACE_OS::fprintf (output_file_1.get (),
                                 "%s",
                                 first_ior);
-  ACE_OS::fclose (output_file_1);
+
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -93,10 +94,10 @@ Server_i::write_iors_to_file (char const *first_ior,
                        ior_output_file_1),
                       -1);
 
-  result = ACE_OS::fprintf (output_file_2,
+  result = ACE_OS::fprintf (output_file_2.get (),
                             "%s",
                             second_ior);
-  ACE_OS::fclose (output_file_2);
+
   if (result <= 0
       || static_cast<size_t> (result) != std::strlen (second_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
