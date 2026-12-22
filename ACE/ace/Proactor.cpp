@@ -119,7 +119,7 @@ ACE_Proactor_Timer_Handler::signal ()
 int
 ACE_Proactor_Timer_Handler::svc ()
 {
-  int result = 0;
+  int result {};
 
   while (!this->shutting_down_)
     {
@@ -449,7 +449,7 @@ int
 ACE_Proactor::proactor_run_event_loop (PROACTOR_EVENT_HOOK eh)
 {
   ACE_TRACE ("ACE_Proactor::proactor_run_event_loop");
-  int result = 0;
+  int result {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
@@ -515,7 +515,7 @@ ACE_Proactor::proactor_run_event_loop (ACE_Time_Value &tv,
                                        PROACTOR_EVENT_HOOK eh)
 {
   ACE_TRACE ("ACE_Proactor::proactor_run_event_loop");
-  int result = 0;
+  int result {};
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, mutex_, -1));
