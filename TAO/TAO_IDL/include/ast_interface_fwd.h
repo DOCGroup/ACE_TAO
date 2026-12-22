@@ -126,7 +126,6 @@ public:
 private:
   /// The interface this is a forward declaration of.
   AST_Interface *pd_full_definition;
-  // The interface this is a forward declaration of.
 
   std::unique_ptr<AST_Interface> owned_full_definition_;
 

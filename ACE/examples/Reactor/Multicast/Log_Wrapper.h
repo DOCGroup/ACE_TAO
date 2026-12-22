@@ -58,7 +58,6 @@ public:
 private:
   /// Server address where records are logged.
   ACE_INET_Addr server_;
-  // Server address where records are logged.
 
   /// Sequence number for log records.
   u_long sequence_number_ {};

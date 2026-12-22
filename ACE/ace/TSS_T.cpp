@@ -126,7 +126,9 @@ ACE_TSS<TYPE>::ts_init ()
                                  &ACE_TSS<TYPE>::cleanup
 #endif /* ACE_HAS_THR_C_DEST */
                                  ) != 0)
-        return -1; // Major problems, this should *never* happen!
+        {
+          return -1; // Major problems, this should *never* happen!
+        }
       else
         {
           // This *must* come last to avoid race conditions!

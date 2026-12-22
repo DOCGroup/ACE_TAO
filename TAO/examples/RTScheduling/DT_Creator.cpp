@@ -371,8 +371,10 @@ DT_Creator::activate_schedule ()
     RTCORBA::PriorityModelPolicy::_narrow (policy.in ());
 
         if (CORBA::is_nil (priority_policy.in ()))
-    ACE_DEBUG ((LM_DEBUG,
-          "ERROR: Priority Model Policy not exposed!\n"));
+          {
+            ACE_DEBUG ((LM_DEBUG,
+                  "ERROR: Priority Model Policy not exposed!\n"));
+          }
         else
     {
                   /*

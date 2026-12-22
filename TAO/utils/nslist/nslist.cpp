@@ -75,7 +75,9 @@ namespace
            ++level, pMyNode= pMyNode->pNext)
         {
           if (pMyNode->pnc->_is_equivalent (nc))
-            return level; // Loops backwards this number of levels
+            {
+              return level; // Loops backwards this number of levels
+            }
         }
 
       return 0; // Not seen before

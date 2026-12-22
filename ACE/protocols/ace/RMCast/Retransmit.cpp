@@ -138,7 +138,9 @@ namespace ACE_RMCast
         if (cond_.wait (std::addressof (time)) == -1)
         {
           if (errno != ETIME)
-            ACE_OS::abort ();
+            {
+              ACE_OS::abort ();
+            }
           else
             {
               break;

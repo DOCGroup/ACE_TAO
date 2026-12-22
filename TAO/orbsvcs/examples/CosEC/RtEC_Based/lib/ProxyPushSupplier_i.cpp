@@ -31,7 +31,6 @@ public:
 
   /// Disconnects the consumer from the event channel.
   void disconnect_push_consumer () override;
-  // Disconnects the consumer from the event channel.
 
 private:
   /// The Cos PushConsumer being proxied.

@@ -225,7 +225,9 @@ void
 TAO_ServerRequest::init_reply ()
 {
   if (!this->outgoing_)
-    return;  // Collocated
+    {
+      return;  // Collocated
+    }
 
   // Construct our reply generator.
   TAO_Pluggable_Reply_Params_Base reply_params;
@@ -347,7 +349,9 @@ void
 TAO_ServerRequest::tao_send_reply ()
 {
   if (this->collocated ())
-    return;  // No transport in the collocated case.
+    {
+      return;  // No transport in the collocated case.
+    }
 
   this->outgoing_->more_fragments (false);
 

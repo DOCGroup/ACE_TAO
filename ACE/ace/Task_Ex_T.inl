@@ -43,7 +43,9 @@ ACE_Task_Ex<ACE_SYNCH_USE,ACE_MESSAGE_TYPE, TIME_POLICY>::flush (u_long flag)
       return this->msg_queue_ != nullptr && this->msg_queue_->close ();
     }
   else
-    return -1;   // Note, need to be more careful about what we free...
+    {
+      return -1;   // Note, need to be more careful about what we free...
+    }
 }
 
 template <ACE_SYNCH_DECL, class ACE_MESSAGE_TYPE, class TIME_POLICY> ACE_INLINE void

@@ -68,7 +68,9 @@ TAO_EC_Default_ProxyPushSupplier::connect_push_consumer (
         // this is probably an application error, handle it as
         // gracefully as possible
         if (this->is_connected_i ())
-          return; // @@ Should we throw
+          {
+            return; // @@ Should we throw
+          }
       }
 
 #if (TAO_HAS_CORBA_MESSAGING == 1)

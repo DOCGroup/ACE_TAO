@@ -145,7 +145,9 @@ public:
     CORBA::String_var const op = ri->operation ();
 
     if (std::strcmp (op.in (), "number") != 0)
-      return; // Don't mess with PICurrent if not invoking test method.
+      {
+        return; // Don't mess with PICurrent if not invoking test method.
+      }
 
     Any_var const state (ri->get_slot (slot_id));
     CORBA::Long n {};

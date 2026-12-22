@@ -51,9 +51,8 @@ protected:
   TAO_Notify_Property_Time pacing_interval_;
   /// @}
 
-  ///= Protected Methods
-
-  //= interface methods
+  /// @name Protected interface methods
+  /// @{
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
   void connect_sequence_push_supplier (CosNotifyComm::SequencePushSupplier_ptr push_supplier) override;
@@ -61,6 +60,7 @@ protected:
   void push_structured_events (CosNotification::EventBatch const &notifications) override;
 
   void disconnect_sequence_push_consumer () override;
+  /// @}
 
 private:
   /// TAO_Notify_Destroy_Callback methods

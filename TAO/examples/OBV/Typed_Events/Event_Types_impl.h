@@ -53,9 +53,9 @@ class Event_impl : public virtual OBV_Event,
   Event_impl& operator= (Event_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
+  /// Implementation of the do_print () operation the valuetype should have.
+  /// All operations in valuetypes are virtual.
   void do_print () override;
-  // Implementation of the do_print () operation the valuetype should have.
-  // All operations in valuetypes are virtual.
 
   // The state member for the event time is yet implemented in OBV_Event
   // (or in the Event class, if -Wb,obv_opt_accessor is given to tao_idl).
@@ -127,9 +127,9 @@ public:
   Temperature_impl& operator= (Temperature_impl&&) = delete;
   ::CORBA::ValueBase *_copy_value () override;
 
+  /// Overrides Event_impl::do_print (). Note that a new declaration
+  /// in IDL in a derived class is not allowed.
   void do_print () override;
-  // Overrides Event_impl::do_print (). Note that a new declaration
-  // in IDL in a derived class is not allowed.
 };
 
 class Temperature_factory : public CORBA::ValueFactoryBase
@@ -278,8 +278,8 @@ class Event_List_impl : public virtual OBV_Event_List,
 
   void store_event (Event *e) override;
 
+  /// The iterator needs it.
   Event_List_Link *get_first_link ();
-  // The iterator needs it.
 
  private:
   Event_List_Link *last_link_cache_ {};

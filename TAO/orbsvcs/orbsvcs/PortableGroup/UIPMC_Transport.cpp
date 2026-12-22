@@ -204,7 +204,9 @@ TAO_UIPMC_Transport::send (
     bytes_to_send += iov[i].iov_len;
   }
   if (!bytes_to_send)
-    return 0; // Nothing to send, we are done.
+    {
+      return 0; // Nothing to send, we are done.
+    }
 
   // Determine the number of MIOP packets that we have to send (add one
   // if "bytes_to_send" is not a multiple of "max_fragment_payload").
@@ -331,7 +333,9 @@ TAO_UIPMC_Transport::send (
       // Now we have the payload length for this fragment, update the MIOP header
       *packet_length = static_cast<CORBA::UShort> (this_fragment_size);
       if (*packet_number == number_of_packets_required-1uL)
-        *flags_field |= 0x02;
+        {
+          *flags_field |= 0x02;
+        }
 
       ssize_t already_sent {}; // No data sent yet!
       iovec *current_iov = this_fragment_iov;

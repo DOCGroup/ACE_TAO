@@ -76,7 +76,9 @@ TAO_Notify_Tests_Activation_Manager::wait_for_completion ()
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
   while (active_suppliers_ != 0 || active_consumers_ != 0)
-    this->active_done_.wait (); //@@ use timed wait.
+    {
+      this->active_done_.wait (); //@@ use timed wait.
+    }
 }
 
 int

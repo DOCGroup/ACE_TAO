@@ -292,9 +292,12 @@ TAO_Notify_EventTypeSeq::load_child (ACE_CString const & type, CORBA::Long id, T
 
   if ((type == "subscription") && et.init(attrs))
   {
-    if (DEBUG_LEVEL) ORBSVCS_DEBUG ((LM_DEBUG,
-      ACE_TEXT ("(%P|%t) Event_Type reload subscription\n")
-      ));
+    if (DEBUG_LEVEL)
+      {
+        ORBSVCS_DEBUG ((LM_DEBUG,
+          ACE_TEXT ("(%P|%t) Event_Type reload subscription\n")
+          ));
+      }
     inherited::insert(et);
   }
   return result;

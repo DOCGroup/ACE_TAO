@@ -230,7 +230,9 @@ TAO_EC_ProxyPushSupplier::push (RtecEventComm::EventSet const & event, TAO_EC_QO
   // The mutex is already held by the caller (usually the filter()
   // method)
   if (!this->is_connected_i ())
-    return; // TAO_THROW (RtecEventComm::Disconnected ());????
+    {
+      return; // TAO_THROW (RtecEventComm::Disconnected ());????
+    }
 
   if (this->suspended_)
   {
@@ -284,7 +286,9 @@ TAO_EC_ProxyPushSupplier::push_nocopy (RtecEventComm::EventSet& event,
   // The mutex is already held by the caller (usually the filter()
   // method)
   if (!this->is_connected_i ())
-    return; // TAO_THROW (RtecEventComm::Disconnected ());????
+    {
+      return; // TAO_THROW (RtecEventComm::Disconnected ());????
+    }
 
   if (this->suspended_)
   {
@@ -336,7 +340,9 @@ TAO_EC_ProxyPushSupplier::push_to_consumer (
             RtecEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR ());
 
     if (!this->is_connected_i ())
-      return; // ACE_THROW (RtecEventComm::Disconnected ());????
+      {
+        return; // ACE_THROW (RtecEventComm::Disconnected ());????
+      }
 
     if (this->suspended_)
     {

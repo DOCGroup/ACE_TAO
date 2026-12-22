@@ -169,24 +169,26 @@ check_server_protocol_at_root_poa (CORBA::ORB_ptr /*orb*/,
             RTCORBA::SharedMemoryProtocolProperties::_narrow (properties.in ());
 
           if (!CORBA::is_nil (shmem_properties.in ()))
-            ACE_DEBUG ((LM_DEBUG,
-                        "     Properties:\n"
-                        "      send_buffer_size = %d\n"
-                        "      receive_buffer_size = %d\n"
-                        "      keep_alive = %d\n"
-                        "      dont_route = %d\n"
-                        "      no_delay = %d\n"
-                        "      preallocate_buffer_size = %d\n"
-                        "      mmap_filename = %s\n"
-                        "      mmap_lockname = %s\n",
-                        shmem_properties->send_buffer_size (),
-                        shmem_properties->recv_buffer_size (),
-                        shmem_properties->keep_alive (),
-                        shmem_properties->dont_route (),
-                        shmem_properties->no_delay (),
-                        shmem_properties->preallocate_buffer_size (),
-                        shmem_properties->mmap_filename (),
-                        shmem_properties->mmap_lockname ()));
+            {
+              ACE_DEBUG ((LM_DEBUG,
+                          "     Properties:\n"
+                          "      send_buffer_size = %d\n"
+                          "      receive_buffer_size = %d\n"
+                          "      keep_alive = %d\n"
+                          "      dont_route = %d\n"
+                          "      no_delay = %d\n"
+                          "      preallocate_buffer_size = %d\n"
+                          "      mmap_filename = %s\n"
+                          "      mmap_lockname = %s\n",
+                          shmem_properties->send_buffer_size (),
+                          shmem_properties->recv_buffer_size (),
+                          shmem_properties->keep_alive (),
+                          shmem_properties->dont_route (),
+                          shmem_properties->no_delay (),
+                          shmem_properties->preallocate_buffer_size (),
+                          shmem_properties->mmap_filename (),
+                          shmem_properties->mmap_lockname ()));
+            }
         }
       else if (protocol_type == TAO_TAG_DIOP_PROFILE)
         {

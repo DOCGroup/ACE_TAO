@@ -53,7 +53,9 @@ TAO_EC_Default_ProxyPushConsumer::connect_push_supplier (
         // this is probably an application error, handle it as
         // gracefully as possible
         if (this->is_connected_i ())
-          return; // @@ Should we throw
+          {
+            return; // @@ Should we throw
+          }
       }
 
     this->supplier_ =
