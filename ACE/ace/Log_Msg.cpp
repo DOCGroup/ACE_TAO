@@ -825,7 +825,7 @@ ACE_Log_Msg::open (ACE_TCHAR const *prog_name,
                             -1);
     }
 
-  int status = 0;
+  int status {};
 
   // Be sure that there is a message_queue_, with multiple threads.
   ACE_MT (ACE_Log_Msg_Manager::init_backend (&flags));
@@ -2376,7 +2376,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
 
   *bp = '\0'; // Terminate bp, but don't auto-increment this!
 
-  ssize_t result = 0;
+  ssize_t result {};
 
   // Check that memory was not corrupted, if it corrupted we can't log anything
   // anymore because all our members could be corrupted.
@@ -3109,7 +3109,7 @@ ssize_t
 ACE_Log_Msg::log (ACE_Log_Record &log_record,
                   int suppress_stderr)
 {
-  ssize_t result = 0;
+  ssize_t result {};
 
   // Retrieve the flags in a local variable on the stack, it is
   // accessed by multiple threads and within this operation we
