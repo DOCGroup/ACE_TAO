@@ -1022,7 +1022,7 @@ ACE_OS::swab (void const *src,
 
   char const *from = static_cast<char const*> (src);
   char *to = static_cast<char *> (dest);
-  ssize_t ptr = 0;
+  ssize_t ptr {};
   for (ptr = 1; ptr < length; ptr += 2)
     {
       char p = from[ptr];

@@ -526,7 +526,7 @@ ACE_OS::pread (ACE_HANDLE handle,
   ACE_OS_GUARD
 
   // Remember the original file pointer position
-  LONG original_high_position = 0;
+  LONG original_high_position {};
   DWORD original_low_position = ::SetFilePointer (handle,
                                                   0,
                                                   &original_high_position,
@@ -674,7 +674,7 @@ ACE_OS::pwrite (ACE_HANDLE handle,
   ACE_OS_GUARD
 
   // Remember the original file pointer position
-  LONG original_high_position = 0;
+  LONG original_high_position {};
   DWORD original_low_position = ::SetFilePointer (handle,
                                                   0,
                                                   &original_high_position,

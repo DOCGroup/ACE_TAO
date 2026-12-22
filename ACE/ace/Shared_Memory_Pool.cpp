@@ -268,7 +268,7 @@ ACE_Shared_Memory_Pool::ACE_Shared_Memory_Pool (
                                    "%d",
                                    &segment_key);
 #else
-      int const result = 0;
+      int const result {};
 #endif /* ACE_LACKS_SSCANF */
       if (result == 0 || result == EOF)
         {

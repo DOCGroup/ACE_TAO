@@ -172,7 +172,7 @@ ACE_Thread_Descriptor::terminate ()
      // We must remove Thread_Descriptor from Thread_Manager list
      if (this->tm_ != nullptr)
       {
-         int close_handle = 0;
+         int close_handle {};
 
 #if !defined (ACE_HAS_VXTHREADS)
          // Threads created with THR_DAEMON shouldn't exist here, but
@@ -2424,7 +2424,7 @@ ACE_Thread_Manager::hthread_grp_list (int grp_id,
   ACE_TRACE ("ACE_Thread_Manager::hthread_grp_list");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
 
-  size_t hthread_count = 0;
+  size_t hthread_count {};
 
   for (ACE_Double_Linked_List_Iterator<ACE_Thread_Descriptor> iter (this->thr_list_);
        !iter.done ();
