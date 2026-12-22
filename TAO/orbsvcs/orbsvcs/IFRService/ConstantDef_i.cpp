@@ -153,7 +153,7 @@ TAO_ConstantDef_i::value_i ()
   CORBA::TypeCode_var tc = this->type_i ();
 
   void *ref {};
-  size_t length = 0;
+  size_t length {};
 
   this->repo_->config ()->get_binary_value (
                               this->section_key_,

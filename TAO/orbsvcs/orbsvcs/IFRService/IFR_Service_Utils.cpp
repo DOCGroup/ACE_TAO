@@ -595,9 +595,9 @@ TAO_IFR_Service_Utils::name_exists (
     TAO_Repository_i *repo,
     CORBA::DefinitionKind kind)
 {
-  int status = 0;
+  int status {};
   ACE_TString section_name;
-  u_int count = 0;
+  u_int count {};
   ACE_TCHAR *stringified {};
 
   // Check the members defined elsewhere, if any.
@@ -740,7 +740,7 @@ TAO_IFR_Service_Utils::check_subsection (
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   config->get_integer_value (sub_key,
                              ACE_TEXT ("count"),
                              count);
@@ -826,7 +826,7 @@ TAO_IFR_Service_Utils::create_common (
                         true,
                         sub_key);
 
-  u_int defn_count = 0;
+  u_int defn_count {};
 
   // If we have a count, it gets set, if not, it stays 0.
   config->get_integer_value (sub_key,
@@ -972,7 +972,7 @@ TAO_IFR_Service_Utils::gen_valuetype_tc_r (
                                      ACE_TEXT ("id"),
                                      id);
   CORBA::ValueModifier tm = CORBA::VM_NONE;
-  CORBA::ULong is_it = 0;
+  CORBA::ULong is_it {};
 
   repo->config ()->get_integer_value (key,
                                       ACE_TEXT ("is_abstract"),
@@ -1057,7 +1057,7 @@ TAO_IFR_Service_Utils::fill_valuemember_seq (
       return;
     }
 
-  CORBA::ULong count = 0;
+  CORBA::ULong count {};
   repo->config ()->get_integer_value (members_key,
                                       ACE_TEXT ("count"),
                                       count);
@@ -1065,7 +1065,7 @@ TAO_IFR_Service_Utils::fill_valuemember_seq (
   ACE_TCHAR const *stringified {};
   ACE_Configuration_Section_Key member_key, type_key;
   ACE_TString holder;
-  CORBA::ULong access = 0;
+  CORBA::ULong access {};
 
   for (CORBA::ULong i {}; i < count; ++i)
     {
@@ -1150,7 +1150,7 @@ TAO_IFR_Service_Utils::path_to_def_kind (ACE_TString &path,
       return CORBA::dk_none;
     }
 
-  u_int kind = 0;
+  u_int kind {};
   repo->config ()->get_integer_value (TAO_IFR_Service_Utils::tmp_key_,
                                       ACE_TEXT ("def_kind"),
                                       kind);
