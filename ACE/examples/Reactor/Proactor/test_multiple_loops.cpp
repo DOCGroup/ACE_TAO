@@ -95,16 +95,18 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Register a 2 second timer.
   ACE_Time_Value foo_tv (2);
+  char proactor_name[] = "Proactor";
   if (proactor.schedule_timer (handler,
-                               "Proactor",
+                               proactor_name,
                                ACE_Time_Value::zero,
                                foo_tv) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "schedule_timer"), -1);
 
   // Register a 3 second timer.
   ACE_Time_Value bar_tv (3);
+  char reactor_name[] = "Reactor";
   if (ACE_Reactor::instance ()->schedule_timer (std::addressof (handler),
-                                                "Reactor",
+                                                reactor_name,
                                                 ACE_Time_Value::zero,
                                                 bar_tv) == -1)
     {

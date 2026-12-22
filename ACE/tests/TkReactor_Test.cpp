@@ -292,7 +292,7 @@ run_main (int, ACE_TCHAR *[])
     }
 
   if (reactor.schedule_timer (std::addressof (evh),
-                              "label_var",
+                              label_var_name,
                               ACE_Time_Value (2),
                               ACE_Time_Value (2))==-1)
     {
