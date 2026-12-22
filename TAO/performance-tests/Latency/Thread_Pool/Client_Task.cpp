@@ -45,7 +45,7 @@ Client_Task::accumulate_and_dump (
 void
 Client_Task::validate_connection ()
 {
-  CORBA::ULongLong dummy = 0;
+  CORBA::ULongLong dummy {};
   for (int i = 0; i != 100; ++i)
     {
       try

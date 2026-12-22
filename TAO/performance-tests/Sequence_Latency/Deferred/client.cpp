@@ -189,7 +189,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Test::octet_load initial_load;
       for (int j = 0; j < 100; ++j)
         {
-          ACE_hrtime_t start = 0;
+          ACE_hrtime_t start {};
           (void) roundtrip->test_octet_method (initial_load, start);
         }
 

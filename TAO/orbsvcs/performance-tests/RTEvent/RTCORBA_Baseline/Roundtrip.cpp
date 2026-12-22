@@ -12,7 +12,7 @@ Roundtrip::test_method (Test::Timestamp send_time,
                         CORBA::Long workload_in_usecs)
 {
   ACE_hrtime_t start = ACE_OS::gethrtime ();
-  CORBA::Long elapsed = 0;
+  CORBA::Long elapsed {};
 
   while (elapsed < workload_in_usecs)
     {
