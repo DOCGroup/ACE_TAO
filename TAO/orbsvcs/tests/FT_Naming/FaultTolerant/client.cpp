@@ -2202,7 +2202,7 @@ do_equivalence_objectgroup_test (
 
   const int RC_SUCCESS =  0;
   const int RC_ERROR   = -1;
-  int error_count = 0;
+  int error_count {};
 
   FT_Naming::NamingManager_var naming_manager_1;
   FT_Naming::NamingManager_var naming_manager_2;
