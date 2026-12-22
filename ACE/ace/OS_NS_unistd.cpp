@@ -495,7 +495,7 @@ ACE_OS::read_n (ACE_HANDLE handle,
 {
   size_t temp {};
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
-  ssize_t n = 0;
+  ssize_t n {};
 
   for (bytes_transferred = 0;
        bytes_transferred < len;

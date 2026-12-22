@@ -378,7 +378,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
         }
     }
 
-  size_t n = 0;
+  size_t n {};
   for (char **addr = host->h_addr_list; *addr; ++addr, ++n) /*empty*/;
 
 # ifdef ACE_HAS_ALLOC_HOOKS
