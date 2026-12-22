@@ -55,7 +55,7 @@ EC_Driver::~EC_Driver () = default;
 int
 EC_Driver::run (int argc, ACE_TCHAR* argv[])
 {
-  int retval = 0;
+  int retval {};
   try
     {
       // Calibrate the high resolution timer *before* starting the
@@ -457,7 +457,7 @@ EC_Driver::build_consumer_qos (
   RtecEventChannelAdmin::ConsumerQOS& qos,
   int& shutdown_event_type)
 {
-  RtecBase::handle_t rt_info = 0;
+  RtecBase::handle_t rt_info {};
 
   int type_start =
     this->consumer_type_start_
@@ -518,7 +518,7 @@ EC_Driver::build_supplier_qos (
   int supplier_id = i + 1;
   shutdown_event_type = type_start + this->supplier_type_count_;
 
-  RtecBase::handle_t rt_info = 0;
+  RtecBase::handle_t rt_info {};
 
   ACE_SupplierQOS_Factory qos_factory;
   for (int j = 0; j != this->supplier_type_count_; ++j)

@@ -176,7 +176,7 @@ EC_Counting_Supplier_Task::run ()
 {
   this->event_.length (1);
 
-  int stop_requested = 0;
+  int stop_requested {};
   do {
     this->supplier_->push (this->event_);
 

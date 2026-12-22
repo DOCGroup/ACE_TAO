@@ -437,7 +437,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "connected supplier\n"));
 
-      RtecEventChannelAdmin::Observer_Handle observer_handle = 0;
+      RtecEventChannelAdmin::Observer_Handle observer_handle {};
       if (this->rmt_name_.length () != 0)
         {
           tv.set (5, 0);
@@ -805,7 +805,7 @@ Test_ECG::push_supplier (void * /* cookie */,
     }
   else
     {
-      int i = 0;
+      int i {};
       for (; i < this->hp_consumers_; ++i)
         {
           this->consumers_[i]->push (events);
