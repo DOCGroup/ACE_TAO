@@ -172,7 +172,7 @@ int
 ACE_TLI_Request_Queue::close ()
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::close");
-  int res = 0;
+  int res {};
 
   for (int i = 0; i < this->size_; ++i)
     {
@@ -310,7 +310,7 @@ ACE_TLI_Acceptor::open (ACE_Addr const &remote_sap,
                         char const dev[])
 {
   ACE_TRACE ("ACE_TLI_Acceptor::open");
-  ACE_HANDLE res = 0;
+  ACE_HANDLE res {};
   int one = 1;
 
   this->disp_ = 0;
@@ -466,7 +466,7 @@ ACE_TLI_Acceptor::accept (ACE_TLI_Stream &new_tli_sap,
   ACE_UNUSED_ARG (reset_new_handle);
 
   ACE_TLI_Request *req {};
-  int res = 0;
+  int res {};
   if (timeout != 0
       && ACE::handle_timed_accept (this->get_handle (),
                                    timeout,

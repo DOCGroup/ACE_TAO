@@ -75,7 +75,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frame
   ssize_t const INITIAL_FRAME = 3;
 
   void* stack[MAX_FRAMES];
-  size_t stack_size = 0;
+  size_t stack_size {};
   char** stack_syms;
 
   if (num_frames == 0)

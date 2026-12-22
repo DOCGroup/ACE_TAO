@@ -481,7 +481,7 @@ ACE_OS::recvmsg (ACE_HANDLE handle, struct msghdr *msg, int flags)
   ACE_OS_TRACE ("ACE_OS::recvmsg");
 #if !defined (ACE_LACKS_RECVMSG)
 # if (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
-  DWORD bytes_received = 0;
+  DWORD bytes_received {};
   int const result = msg->msg_control
     ? recvmsg_win32_i (handle, msg, flags, bytes_received)
     : ::WSARecvFrom ((SOCKET) handle,
@@ -522,14 +522,14 @@ ACE_OS::recvv (ACE_HANDLE handle,
 {
 #if defined (ACE_HAS_WINSOCK2)
 
-  DWORD bytes_received = 0;
+  DWORD bytes_received {};
   int result = 1;
 
   // Winsock 2 has WSARecv and can do this directly, but Winsock 1 needs
   // to do the recvs piece-by-piece.
 
 # if (ACE_HAS_WINSOCK2 != 0)
-  DWORD flags = 0;
+  DWORD flags {};
   result = ::WSARecv ((SOCKET) handle,
                       (WSABUF *) buffers,
                       n,
@@ -646,7 +646,7 @@ ACE_OS::sendmsg (ACE_HANDLE handle,
   ACE_OS_TRACE ("ACE_OS::sendmsg");
 #if !defined (ACE_LACKS_SENDMSG)
 # if (defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0))
-  DWORD bytes_sent = 0;
+  DWORD bytes_sent {};
   int const result = msg->msg_control
     ? sendmsg_win32_i (handle, msg, flags, bytes_sent)
     : ::WSASendTo ((SOCKET) handle,
@@ -738,7 +738,7 @@ ACE_OS::sendto (ACE_HANDLE handle,
 {
   ACE_OS_TRACE ("ACE_OS::sendto");
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
-  DWORD bytes_sent = 0;
+  DWORD bytes_sent {};
   int result = ::WSASendTo ((SOCKET) handle,
                             (WSABUF*) buffers,
                             buffer_count,
@@ -832,7 +832,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
                int n)
 {
 #if defined (ACE_HAS_WINSOCK2)
-  DWORD bytes_sent = 0;
+  DWORD bytes_sent {};
   ssize_t result {};
 
   // Winsock 2 has WSASend and can do this directly, but Winsock 1
@@ -897,7 +897,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
   return (ssize_t) bytes_sent;
 
 #elif defined (ACE_MQX)
-  ssize_t bytes_sent = 0;
+  ssize_t bytes_sent {};
   for (int i = 0; i < n; ++i)
     {
       ssize_t result = ACE_OS::send (handle, buffers[i].iov_base,
@@ -939,8 +939,8 @@ ACE_OS::sendv (ACE_HANDLE handle,
   // Platform limits the maximum socket message size.  Pare down the
   // iovec, if necessary, to obey the limit.
   iovec local_iov[ACE_IOV_MAX];
-  long total = 0;
-  long new_total = 0;
+  long total {};
+  long new_total {};
   for (int i = 0; i < n; ++i)
     {
       local_iov[i].iov_base = buffers[i].iov_base;

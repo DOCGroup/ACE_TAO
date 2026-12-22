@@ -749,7 +749,7 @@ namespace { // helpers for vsnprintf_emulation
         }
       char const *grouping = this->grouping_;
       int group = *grouping;
-      int separators = 0;
+      int separators {};
       while (group > 0 && group < CHAR_MAX && digits > group)
         {
           digits -= group;
@@ -880,7 +880,7 @@ namespace { // helpers for vsnprintf_emulation
       char buf[100];
       char *it = buf + sizeof buf;
       char const a = flags.has (SNPRINTF_UCASE) ? 'A' : 'a';
-      int sep_chars = 0;
+      int sep_chars {};
 
       for (ACE_UINT64 v = val; v; v /= base)
         {
@@ -921,7 +921,7 @@ namespace { // helpers for vsnprintf_emulation
           has_0x = true;
         }
 
-      int padding = 0;
+      int padding {};
       if (flags.has (SNPRINTF_ZERO) || precision > digits)
         {
           if (precision > digits)

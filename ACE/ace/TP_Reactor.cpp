@@ -481,7 +481,7 @@ ACE_TP_Reactor::get_socket_event_info (ACE_EH_Dispatch_Info &event)
   // there is more than one mask set for it. This would cause problems
   // if the handler is suspended for dispatching, but its set bit in
   // another part of ready_set_ kept it from being dispatched.
-  int found_io = 0;
+  int found_io {};
   ACE_HANDLE handle;
 
   // @@todo: We can do quite a bit of code reduction here. Let me get
