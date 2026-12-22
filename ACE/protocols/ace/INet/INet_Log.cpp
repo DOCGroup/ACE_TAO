@@ -14,7 +14,7 @@ namespace ACE
 
     unsigned int INet_Log::Initializer()
       {
-        unsigned int debug_level = 0;
+        unsigned int debug_level {};
         bool trace = false;
         ACE_TString filename;
 

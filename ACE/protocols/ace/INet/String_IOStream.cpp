@@ -44,7 +44,7 @@ namespace ACE
             return pos_type (-1);
           }
 
-        size_type spos = 0;
+        size_type spos {};
         if (way == std::ios::cur)
           {
             spos = this->rd_ptr_;
@@ -101,7 +101,7 @@ namespace ACE
     template <class ACE_CHAR_T, class TR>
     int String_StreamBufferBase<ACE_CHAR_T, TR>::read_from_stream (char_type* buffer, std::streamsize length)
       {
-        int n = 0;
+        int n {};
         if (this->string_ref_)
           {
             if ((this->rd_ptr_ + length) > this->string_ref_->length ())
@@ -118,7 +118,7 @@ namespace ACE
     template <class ACE_CHAR_T, class TR>
     int String_StreamBufferBase<ACE_CHAR_T, TR>::write_to_stream (char_type const* buffer, std::streamsize length)
       {
-        int n = 0;
+        int n {};
         if (this->string_ref_)
           {
             this->string_ref_->append (buffer, length);

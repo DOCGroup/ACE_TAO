@@ -27,7 +27,7 @@ namespace ACE
 
     void Response::write(std::ostream& str) const
       {
-        ACE_Array<ACE_CString>::size_type n = 0;
+        ACE_Array<ACE_CString>::size_type n {};
         str << this->status_;
         if (!this->response_.empty ())
           {
@@ -82,7 +82,7 @@ namespace ACE
           {
             while (ch != eof_)
               {
-                int nxt_stat = 0;
+                int nxt_stat {};
 
                 n = this->response_.size ();
                 this->response_.size (n+1);

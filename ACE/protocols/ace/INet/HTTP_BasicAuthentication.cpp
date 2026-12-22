@@ -33,7 +33,7 @@ namespace ACE
           request.get_credentials (scheme, info);
           if (scheme == SCHEME)
             {
-              size_t out_len = 0;
+              size_t out_len {};
               ACE_Base64::Buffer const safe_buf (ACE_Base64::decode (
                 reinterpret_cast<ACE_Byte const *> (info.c_str ()),
                 std::addressof (out_len)));
@@ -59,7 +59,7 @@ namespace ACE
         ACE_CString credentials (this->user_);
         credentials += ':';
         credentials += this->passwd_;
-        size_t out_len = 0;
+        size_t out_len {};
         ACE_Base64::Buffer const safe_buf (
             ACE_Base64::encode (reinterpret_cast<ACE_Byte const *> (credentials.c_str ()),
                                 credentials.length (),
