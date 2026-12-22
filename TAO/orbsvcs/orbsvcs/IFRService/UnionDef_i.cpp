@@ -360,7 +360,7 @@ TAO_UnionDef_i::fetch_label (ACE_Configuration_Section_Key const member_key,
       return;
     }
 
-  u_int value = 0;
+  u_int value {};
   this->repo_->config ()->get_integer_value (member_key,
                                              ACE_TEXT ("label"),
                                              value);

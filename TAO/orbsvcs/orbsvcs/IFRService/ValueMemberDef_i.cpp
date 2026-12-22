@@ -55,7 +55,7 @@ TAO_ValueMemberDef_i::describe_i ()
 
   vm.type_def = CORBA::IDLType::_narrow (obj.in ());
 
-  CORBA::ULong val = 0;
+  CORBA::ULong val {};
   this->repo_->config ()->get_integer_value  (this->section_key_,
                                               ACE_TEXT ("access"),
                                               val);
@@ -150,7 +150,7 @@ TAO_ValueMemberDef_i::access ()
 CORBA::Visibility
 TAO_ValueMemberDef_i::access_i ()
 {
-  CORBA::ULong val = 0;
+  CORBA::ULong val {};
   this->repo_->config ()->get_integer_value (this->section_key_,
                                              ACE_TEXT ("access"),
                                              val);
