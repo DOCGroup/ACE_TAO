@@ -34,8 +34,8 @@ ACE_OS::inet_aton (char const *host_name, struct in_addr *addr)
     {
       return 0;
     }
-  ACE_UINT32 ip = 0;
-  int part = 0;
+  ACE_UINT32 ip {};
+  int part {};
   for (char const *dot; *host_name; host_name = *dot ? dot + 1 : dot, ++part)
     {
       if (part > 3)

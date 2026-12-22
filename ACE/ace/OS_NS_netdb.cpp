@@ -137,7 +137,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
   }
 
 # ifdef ACE_LACKS_IOCTL
-  int info = 0;
+  int info {};
   if (ACE_OS::posix_devctl (handle, SIOCGIFHWADDR, &ifr, sizeof ifr, &info) < 0)
 # else
   if (ACE_OS::ioctl (handle/*s*/, SIOCGIFHWADDR, &ifr) < 0)
@@ -347,7 +347,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
 {
   hostent entry;
   ACE_HOSTENT_DATA buffer;
-  int herr = 0;
+  int herr {};
   const hostent *host = ACE_OS::gethostbyname_r (name, &entry, buffer, &herr);
 
   if (host == nullptr)

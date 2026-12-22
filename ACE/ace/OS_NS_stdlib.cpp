@@ -468,7 +468,7 @@ ACE_OS::realpath (char const *file_name,
 
 #if !defined (ACE_LACKS_SYMLINKS)
   char expand_buf[PATH_MAX]; // Extra buffer needed to expand symbolic links
-  int nlinks = 0;
+  int nlinks {};
 #endif
 
   while (*file_name)
