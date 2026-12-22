@@ -38,7 +38,7 @@ namespace Test
 
     ++this->request_count_;
 
-    int tmp = 0;
+    int tmp {};
     ACE_TCHAR **argv {};
     CORBA::ORB_var orb = CORBA::ORB_init (tmp,
                                           argv,

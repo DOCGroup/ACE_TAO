@@ -106,7 +106,7 @@ ServerApp::collocated_setup()
 {
   int custom_client_id_start = this->num_remote_clients_;
 
-  unsigned servant_index = 0;
+  unsigned servant_index {};
 
   for (unsigned i = 0; i < this->num_collocated_clients_; ++i)
     {
@@ -182,7 +182,7 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 
   while ((c = get_opts()) != -1)
     {
-      int result = 0;
+      int result {};
       switch (c)
       {
         case 'p':

@@ -155,12 +155,12 @@ Foo_B_i::test_var_array_arg(const Var_Array messages)
   //                     ACE_TEXT(" %s\n"), messages[1].in ()));
   //ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_B_i::test_var_array_arg ")
   //                     ACE_TEXT(" %s\n"), messages[2].in ()));
-  unsigned cur_client_id = 0;
+  unsigned cur_client_id {};
 
   for (unsigned i = 0 ; i < 3; ++i)
   {
-    unsigned client_id = 0;
-    unsigned str_id = 0;
+    unsigned client_id {};
+    unsigned str_id {};
     char test_str[20];
     sscanf (messages[i].in (), "%u %s %u", &client_id, test_str, &str_id);
 

@@ -20,7 +20,7 @@ int
 Session::svc ()
 {
   this->barrier_.wait ();
-  CORBA::ULong i = 0;
+  CORBA::ULong i {};
 
   try
     {

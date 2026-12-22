@@ -95,7 +95,7 @@ Foo_C_i::gather_stats(Foo_C_Statistics& stats)
 void
 Foo_C_i::dump()
 {
-  static unsigned id = 0;
+  static unsigned id {};
 
   ++id;
 
