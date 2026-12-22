@@ -86,7 +86,9 @@ namespace ACE
                 // parse path part
                 sos.put (ch);
                 for (ch = sis.get (); ch != '?' && ch != '#' && ch != eof ;ch = sis.get ())
-                  sos.put (ch);
+                  {
+                    sos.put (ch);
+                  }
                 this->set_path (sos.str ());
                 sos.clear ();
               }
@@ -100,7 +102,9 @@ namespace ACE
               {
                 // parse query part
                 for (ch = sis.get (); ch != '#' && ch != eof ;ch = sis.get ())
-                  sos.put (ch);
+                  {
+                    sos.put (ch);
+                  }
                 this->set_query (sos.str ());
                 sos.clear ();
               }
@@ -270,7 +274,9 @@ namespace ACE
                  ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
 #endif
                  ch = is.get ())
-              sos.put (ch);
+              {
+                sos.put (ch);
+              }
           }
 
 #if defined (ACE_HAS_IPV6)
@@ -280,7 +286,9 @@ namespace ACE
             for (ch = is.get (); ch != ']' && ch != eof ;ch = is.get ())
               sos.put (ch);
             if (ch != eof)
-              ch = is.get (); // skip ']'
+              {
+                ch = is.get (); // skip ']'
+              }
             if (ch != '/' && ch != ':' && ch != '?' && ch != '#' && ch != eof)
               {
                 this->set_host (empty_); // invalid URL, clear host field
@@ -306,7 +314,9 @@ namespace ACE
             is >> port; // should stop at '/' or '?' or '#' or eof
             ch = is.get ();
             if (ch == '/' || ch == '?' || ch == '#' || ch == eof)
-              this->set_port (port);
+              {
+                this->set_port (port);
+              }
             else
             {
               this->set_port (0);
@@ -381,7 +391,9 @@ namespace ACE
              ch != '/' && ch != ':' && ch != '@' && ch != '?' && ch != '#' && ch != eof ;
 #endif
              ch = is.get ())
-          sos.put (ch);
+          {
+            sos.put (ch);
+          }
 
         if (ch == '@')
           {

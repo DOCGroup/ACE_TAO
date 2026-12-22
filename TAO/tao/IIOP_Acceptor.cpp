@@ -723,7 +723,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
   bool host_defaulted = port_separator_loc == address;
   bool ipv6_in_host {};
   if (def_type)
-    *def_type = AF_UNSPEC;
+    {
+      *def_type = AF_UNSPEC;
+    }
 
 #if defined (ACE_HAS_IPV6)
   // Check if this is a (possibly) IPv6 supporting profile containing a
@@ -764,7 +766,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
               port_separator_loc = nullptr;
             }
           if (def_type)
-            *def_type = AF_INET6;
+            {
+              *def_type = AF_INET6;
+            }
 
           std::memcpy (tmp_host, address + 1, len);
           tmp_host[len] = '\0';
@@ -800,7 +804,9 @@ TAO_IIOP_Acceptor::parse_address (char const *address,
       this->default_address_.set(addr);
       host_defaulted = addr.is_any();
       if (def_type)
-        *def_type = AF_INET;
+        {
+          *def_type = AF_INET;
+        }
     }
 
   if (host_defaulted)
@@ -962,7 +968,9 @@ TAO_IIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
       {
         ++ipv4_cnt;
         if (if_addrs[j].is_loopback ())
-          ++ipv4_lo_cnt;  // keep track of IPv4 loopback ifs
+          {
+            ++ipv4_lo_cnt;  // keep track of IPv4 loopback ifs
+          }
         else
           {
             ipv4_non_lo = true;
@@ -1228,7 +1236,9 @@ int
 TAO_IIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
-    return 0;  // No options to parse.  Not a problem.
+    {
+      return 0;  // No options to parse.  Not a problem.
+    }
 
   // Use an option format similar to the one used for CGI scripts in
   // HTTP URLs.

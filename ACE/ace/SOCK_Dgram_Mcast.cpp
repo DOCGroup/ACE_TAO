@@ -58,7 +58,9 @@ public:
         {
           ACE_TCHAR *pc = ACE_OS::strrchr (ret_string, ACE_TEXT (':'));
           if (clip_portnum && pc)
-            *pc = ACE_TEXT ('\0'); // clip port# info.
+            {
+              *pc = ACE_TEXT ('\0'); // clip port# info.
+            }
         }
     }
     // op== for ip_mreq structs.
@@ -177,7 +179,9 @@ ACE_SOCK_Dgram_Mcast::open (ACE_INET_Addr const &mcast_addr,
                       mcast_addr.get_type (),
                       0, // always use 0
                       reuse_addr) == -1)
-    return -1;
+    {
+      return -1;
+    }
 
   return this->open_i (mcast_addr, net_if, reuse_addr);
 }

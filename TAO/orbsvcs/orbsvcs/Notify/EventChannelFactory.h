@@ -63,9 +63,11 @@ public:
   TAO_Notify_EventChannelFactory &operator= (TAO_Notify_EventChannelFactory const &) = delete;
   TAO_Notify_EventChannelFactory &operator= (TAO_Notify_EventChannelFactory &&) = delete;
 
-  /// = ServantBase  Methods
+  /// @name Servant reference-count methods
+  /// @{
   void _add_ref () override;
   void _remove_ref () override;
+  /// @}
 
   /// Remove @a channel from the @c ec_container_
   virtual void remove (TAO_Notify_EventChannel* channel);
@@ -89,6 +91,7 @@ public:
   /// Use the passed in saver factory to generate topology saver objects.
   /// Does not take ownership.
   void set_topology_factory(TAO_Notify::Topology_Factory* sf);
+  /// @}
 
   //-- Topology_Parent
 
@@ -119,9 +122,8 @@ public:
   TAO_Notify_Object::ID get_id () const override;
 
 private:
-  /// = Data Members
-
-  /// = NotifyExt methods
+  /// @name NotifyExt methods
+  /// @{
   void destroy () override;
 
   /// shutdown
@@ -134,9 +136,11 @@ private:
       NotifyExt::ReconnectionRegistry::ReconnectionID id) override;
 
   CORBA::Boolean is_alive () override;
+  /// @}
 
 protected:
-  /// = CosNotifyChannelAdmin Methods
+  /// @name CosNotifyChannelAdmin methods
+  /// @{
   ::CosNotifyChannelAdmin::EventChannel_ptr create_channel (
       CosNotification::QoSProperties const &initial_qos,
       CosNotification::AdminProperties const &initial_admin,

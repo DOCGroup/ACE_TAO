@@ -280,10 +280,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                            AF_INET,
                            ACE_DEFAULT_BACKLOG,
                            optsMgr.test_transport_protocol) == -1)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%p\n"),
-                       ACE_TEXT ("open")),
-                      1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("%p\n"),
+                         ACE_TEXT ("open")),
+                        1);
+    }
 
   // this function checks that the port that was actually bound was
   // the port we asked for. Apparently some operating systems will
@@ -328,9 +330,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
 
     // check that select did not end with an error.
     if (result == -1)
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) %p\n"),
-                  ACE_TEXT ("select")));
+      {
+        ACE_ERROR ((LM_ERROR,
+                    ACE_TEXT ("(%P|%t) %p\n"),
+                    ACE_TEXT ("select")));
+      }
     // check to see if select timed out.
     else if (result == 0){
       ACE_DEBUG ((LM_DEBUG,

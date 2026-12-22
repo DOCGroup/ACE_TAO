@@ -45,8 +45,6 @@ private:
 
   /// The orb, just a pointer because the ORB does not outlive the run() method.
   CORBA::ORB_ptr orb_ {};
-  // The orb, just a pointer because the ORB does not outlive the
-  // run() method...
 
   /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;

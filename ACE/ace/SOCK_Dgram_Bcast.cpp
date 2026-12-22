@@ -220,10 +220,12 @@ ACE_SOCK_Dgram_Bcast::mk_broadcast (ACE_TCHAR const *host_name)
           // in "debugging" mode.
           if (ifr->ifr_addr.sa_family != 0
               || ACE::debug ())
-          ACELIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT("warning %p: sa_family: %d\n"),
-                      ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: Not AF_INET"),
-                      ifr->ifr_addr.sa_family));
+            {
+              ACELIB_DEBUG ((LM_DEBUG,
+                          ACE_TEXT("warning %p: sa_family: %d\n"),
+                          ACE_TEXT("ACE_SOCK_Dgram_Bcast::mk_broadcast: Not AF_INET"),
+                          ifr->ifr_addr.sa_family));
+            }
           continue;
         }
 

@@ -390,7 +390,10 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
               CHAR_TYPE prev {};
               for (CHAR_TYPE const *p = arg->arg_; *p != '\0'; ++p)
                 {
-                  if (*p == '"' && prev != '\\') *ptr++ = '\\';
+                  if (*p == '"' && prev != '\\')
+                    {
+                      *ptr++ = '\\';
+                    }
                   prev = *ptr++ = *p;
                 }
             }

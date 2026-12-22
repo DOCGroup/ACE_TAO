@@ -120,20 +120,26 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       data = this->nsm_->get_statistic (str.c_str ());
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Consumer\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Consumer\n"));
+        }
 
       str = this->base_ + NotifyMonitoringExt::EventChannelConsumerAdminCount;
       data = nsm_->get_statistic(str.c_str ());
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        ACE_ERROR ((LM_ERROR,
-                        "Monitor: ERROR: There should be only one ConsumerAdmin\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                          "Monitor: ERROR: There should be only one ConsumerAdmin\n"));
+        }
 
       str = this->base_ + NotifyMonitoringExt::EventChannelQueueElementCount;
       data = nsm_->get_statistic(str.c_str ());
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 0.0))
-        ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be no events queued\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be no events queued\n"));
+        }
 
       brain_dump ("Running Consumer");
 
@@ -146,14 +152,18 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
       num = data->data_union.num ();
 
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Supplier\n"));
+        {
+          ACE_ERROR ((LM_ERROR, "Monitor: ERROR: There should be only one Supplier\n"));
+        }
 
       str = this->base_ + NotifyMonitoringExt::EventChannelSupplierAdminCount;
       data = nsm_->get_statistic(str.c_str ());
       num = data->data_union.num ();
       if (!ACE::is_equal (num.dlist[0].value, 1.0))
-        ACE_ERROR ((LM_ERROR,
-              "Monitor: ERROR: There should be only one SupplierAdmin\n"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                "Monitor: ERROR: There should be only one SupplierAdmin\n"));
+        }
       brain_dump ("Running Supplier");
       break;
       }

@@ -50,7 +50,9 @@ ACE_FIFO_Send_Msg::send (ACE_Str_Buf const &send_msg)
 
   ssize_t sent = ACE_OS::writev (this->get_handle (), iov, 2);
   if (sent > 0)
-    sent -= iov[0].iov_len;       // Don't count the length we added.
+    {
+      sent -= iov[0].iov_len;       // Don't count the length we added.
+    }
   return sent;
 #endif /* ACE_HAS_STREAM_PIPES */
 }

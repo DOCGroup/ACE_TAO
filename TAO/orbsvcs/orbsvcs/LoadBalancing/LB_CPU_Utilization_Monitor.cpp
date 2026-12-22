@@ -39,7 +39,9 @@ double calc_cpu_loading ()
       arg = ACE_OS::strtok (nullptr, "\n");
 
       if (item == nullptr || arg == nullptr)
-              continue;
+        {
+          continue;
+        }
       if (item[0] == 'c' && std::strlen (item) == 3)
       {
         sscanf (arg, "%lu %lu %lu %lu", &user, &nice, &sys, &idle);

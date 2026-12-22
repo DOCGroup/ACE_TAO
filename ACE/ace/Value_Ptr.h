@@ -47,13 +47,11 @@ namespace ACE
    * @brief Smart pointer implementation designed for use as a class
    *        member.
    *
-   * Using a @c std::auto_ptr\<\> as a class member is sometimes
-   * problematic since ownership of memory is transferred when copying
-   * such members.  This @c Value_Ptr class is explicitly designed to
-   * avoid such problems by performing copies of the underlying object
-   * rather than transfer ownership.  This, for example, allows it to
-   * be readily used as a member in classes placed inside STL
-   * containers.
+   * Using a @c std::unique_ptr\<\> as a class member is sometimes
+   * problematic when the containing class needs copy semantics. This
+   * @c Value_Ptr class performs copies of the underlying object rather
+   * than transferring ownership. This allows it to be used as a member
+   * in copyable classes and standard containers.
    *
    * @see Item 31 in "More Exceptional C++" by Herb Sutter.
    */

@@ -148,7 +148,6 @@ protected:
 
   /// Used with valuetype and eventtype fields.
   Visibility visibility_;
-  // Used with valuetype and eventtype fields.
 
   bool owns_base_type_ {};
 };

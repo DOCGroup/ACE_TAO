@@ -108,7 +108,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize another two ORBs but don't explicitly destroy them
       // to allow testing of TAO's internal ORB table resource
       // clean-up.
-      // -------------------------------------------------------------
       CORBA::ORB_var const orb2 = CORBA::ORB_init (argc, argv, "ORB number 2");
 
       CORBA::ORB_var const orb3 = CORBA::ORB_init (argc, argv, "ORB number 3");

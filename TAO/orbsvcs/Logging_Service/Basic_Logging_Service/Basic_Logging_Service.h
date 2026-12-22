@@ -49,7 +49,6 @@ protected:
 
   /// Parses the command-line arguments.
   int parse_args (int argc, ACE_TCHAR * argv []);
-  // Parses the command line arguments.
 
   /// Resolves the naming service.
   void resolve_naming_service ();

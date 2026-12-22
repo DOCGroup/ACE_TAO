@@ -56,11 +56,11 @@ public:
   int open (void * = nullptr) override;
   // Called by the ACE_Acceptor::handle_input() to activate this object.
 
+  /// Receive input from the peer.
   int handle_input (ACE_HANDLE) override;
-  // Receive input from the peer..
 
+  /// Send output to a peer.
   int put (ACE_Message_Block *, ACE_Time_Value *tv = nullptr) override;
-  // Send output to a peer.
 
 protected:
   ROUTER *router_task_ {};

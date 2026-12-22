@@ -34,6 +34,9 @@ class Common_Task : public MT_Task
 {
 public:
   Common_Task () = default;
+
+  /// @name ACE_Task hooks
+  /// @{
   Common_Task (Common_Task const &) = delete;
   Common_Task (Common_Task &&) = delete;
   Common_Task &operator= (Common_Task const &) = delete;
@@ -44,6 +47,7 @@ public:
   int open (void * = nullptr) override;
   int close (u_long = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
+  /// @}
 };
 
 /// Reads standard input and passes messages to the consumer.

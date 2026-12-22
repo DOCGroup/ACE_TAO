@@ -319,7 +319,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::generate_timer_id (u_in
   int const cnt_bits = sizeof (long) * 8 - this->spoke_bits_;
   long max_cnt = ((long)1 << cnt_bits) - 1;
   if (spoke == this->spoke_count_)
-    --max_cnt; // Because -1 is used as a special invalid timer_id.
+    {
+      --max_cnt; // Because -1 is used as a special invalid timer_id.
+    }
 
   ACE_Timer_Node_T<TYPE> *root = this->spokes_[spoke];
 
@@ -625,7 +627,9 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (long timer_id,
                                             skip_close,
                                             cookie);
       if (act != nullptr)
-        *act = n->get_act ();
+        {
+          *act = n->get_act ();
+        }
 
       this->cancel_i (n);
 

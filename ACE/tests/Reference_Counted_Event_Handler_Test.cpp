@@ -272,7 +272,9 @@ reference_counted_event_handler_test_1 (ACE_Reactor *reactor)
                       ACE_TEXT ("schedule_timer")));
         }
       else
-        events += 2;  // Wait for the scheduled and one repeating
+        {
+          events += 2;  // Wait for the scheduled and one repeating
+        }
 
       ACE_Time_Value const two_second (2);
       timer_id =
@@ -445,7 +447,9 @@ reference_counted_event_handler_test_2 (ACE_Reactor *reactor)
                       ACE_TEXT ("schedule_timer")));
         }
       else
-        events += 2;  // Wait for the scheduled and one repeating
+        {
+          events += 2;  // Wait for the scheduled and one repeating
+        }
 
       ACE_Time_Value const two_second (2);
       timer_id =
@@ -774,7 +778,9 @@ simple_event_handler (ACE_Reactor *reactor)
                       ACE_TEXT ("schedule_timer")));
         }
       else
-        events += 2;  // Wait for the scheduled and one repeating
+        {
+          events += 2;  // Wait for the scheduled and one repeating
+        }
 
       ACE_Time_Value const two_second (2);
       timer_id =
