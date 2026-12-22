@@ -120,7 +120,7 @@ ACE_Log_Category::per_thr_obj()
 #else // defined (ACE_HAS_THREADS)
   if (this->id_ == 0)
     {
-      static unsigned int log_category_id_assigner = 0;
+      static unsigned int log_category_id_assigner {};
       id_ = log_category_id_assigner++;
       per_thr_obj_.logger_ = ACE_Log_Msg::instance();
     }

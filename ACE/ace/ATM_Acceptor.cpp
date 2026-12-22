@@ -35,8 +35,8 @@ ACE_ATM_Acceptor::get_local_addr (ACE_ATM_Addr &local_addr)
   ACE_TRACE ("ACE_ATM_Acceptor::get_local_addr");
 
 #if defined (ACE_HAS_FORE_ATM_WS2)
-  unsigned long ret = 0;
-  DWORD deviceID = 0;
+  unsigned long ret {};
+  DWORD deviceID {};
   ATM_ADDRESS addr;
   struct sockaddr_atm *laddr;
 
@@ -100,7 +100,7 @@ ACE_ATM_Acceptor::open (ACE_Addr const &remote_sap,
 #elif defined (ACE_HAS_FORE_ATM_WS2)
   struct sockaddr_atm local_atm_addr;
   ACE_HANDLE ret;
-  DWORD flags = 0;
+  DWORD flags {};
 
   /* Create a local endpoint of communication */
 

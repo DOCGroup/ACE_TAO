@@ -632,7 +632,7 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
         {
           IP_ADAPTER_ADDRESSES tmp_addrs;
           // Initial call to determine actual memory size needed
-          ULONG bufLen = 0;
+          ULONG bufLen {};
           if (::GetAdaptersAddresses (AF_INET, 0, 0, &tmp_addrs, &bufLen)
               != ERROR_BUFFER_OVERFLOW)
             {
@@ -752,7 +752,7 @@ ACE_SOCK_Dgram::make_multicast_ifaddr6 (ipv6_mreq *ret_mreq,
   if (net_if != nullptr)
     {
 #if defined (ACE_WIN32)
-      int if_ix = 0;
+      int if_ix {};
       bool const num_if =
         ACE_OS::ace_isdigit (net_if[0]) &&
         (if_ix = ACE_OS::atoi (net_if)) > 0;
@@ -760,8 +760,8 @@ ACE_SOCK_Dgram::make_multicast_ifaddr6 (ipv6_mreq *ret_mreq,
       ULONG bufLen = 15000; // Initial size as per Microsoft
       char *buf {};
       ACE_NEW_RETURN (buf, char[bufLen], -1);
-      DWORD dwRetVal = 0;
-      ULONG iterations = 0;
+      DWORD dwRetVal {};
+      ULONG iterations {};
       ULONG const maxTries = 3;
       PIP_ADAPTER_ADDRESSES pAddrs;
       do
