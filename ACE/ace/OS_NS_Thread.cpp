@@ -233,7 +233,7 @@ ACE_TSS_Emulation::next_key (ACE_thread_key_t &key)
 
   if (total_keys_ < ACE_TSS_THREAD_KEYS_MAX)
     {
-       u_int counter = 0;
+       u_int counter {};
        // Loop through all possible keys and check whether a key is free
        for ( ;counter < ACE_TSS_THREAD_KEYS_MAX; ++counter)
          {
@@ -300,7 +300,7 @@ ACE_TSS_Emulation::tss_open (void *ts_storage[ACE_TSS_THREAD_KEYS_MAX])
         // directly by the shell (without spawning a new task) after
         // another program has been run.
 
-  u_int ts_created = 0;
+  u_int ts_created {};
   tss_base (ts_storage, &ts_created);
   if (ts_created)
     {
@@ -748,7 +748,7 @@ ACE_TSS_Cleanup::thread_exit ()
   void * tss_obj[ACE_DEFAULT_THREAD_KEYS];
   ACE_thread_key_t keys[ACE_DEFAULT_THREAD_KEYS];
   // count of items to be destroyed
-  unsigned int d_count = 0;
+  unsigned int d_count {};
 
   // scope the guard
   {
@@ -897,7 +897,7 @@ ACE_TSS_Cleanup::thread_detach_key (ACE_thread_key_t key)
 {
   // variables to hold the destructor and the object to be destructed
   // the actual call is deferred until the guard is released
-  ACE_TSS_Info::Destructor destructor = 0;
+  ACE_TSS_Info::Destructor destructor {};
   void * tss_obj {};
 
   // scope the guard
@@ -1477,7 +1477,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
   int result {};
   ACE_Errno_Guard error (errno, 0);
 #     if defined (ACE_WIN32) || defined (ACE_VXWORKS)
-  int msec_timeout = 0;
+  int msec_timeout {};
 
   if (timeout != 0 && *timeout != ACE_Time_Value::zero)
     {
@@ -1678,7 +1678,7 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
     }
 
 #   if defined (ACE_HAS_WTHREADS_CONDITION_VARIABLE)
-  int msec_timeout = 0;
+  int msec_timeout {};
   int result {};
 
   ACE_Time_Value relative_time = timeout->to_relative_time ();
@@ -1705,8 +1705,8 @@ ACE_OS::cond_timedwait (ACE_cond_t *cv,
     }
 
   int result {};
-  int error = 0;
-  int msec_timeout = 0;
+  int error {};
+  int msec_timeout {};
 
   if (timeout != 0 && *timeout != ACE_Time_Value::zero)
     {
@@ -1816,7 +1816,7 @@ ACE_OS::cond_wait (ACE_cond_t *cv,
     }
 
   int result {};
-  int error = 0;
+  int error {};
 
   // We keep the lock held just long enough to increment the count of
   // waiters by one.  Note that we can't keep it held across the call
@@ -1923,7 +1923,7 @@ ACE_OS::mutex_init (ACE_mutex_t *m,
       attributes = std::addressof (l_attributes);
     }
   int result {};
-  int attr_init = 0;  // have we initialized the local attributes.
+  int attr_init {};  // have we initialized the local attributes.
 
   // Only do these initializations if the <attributes> parameter
   // wasn't originally set.
@@ -2843,7 +2843,7 @@ ACE_OS::event_pulse (ACE_event_t *event)
 #if defined (ACE_WIN32)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::PulseEvent (*event), ace_result_), int, -1);
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
   if (result != 0)
     {
@@ -2947,7 +2947,7 @@ ACE_OS::event_signal (ACE_event_t *event)
 #if defined (ACE_WIN32)
   ACE_WIN32CALL_RETURN (ACE_ADAPT_RETVAL (::SetEvent (*event), ace_result_), int, -1);
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
 
   if (result != 0)
@@ -3033,7 +3033,7 @@ ACE_OS::event_timedwait (ACE_event_t *event,
       // WaitForSingleObjects() expects).
       // <timeout> parameter is given in absolute or relative value
       // depending on parameter <use_absolute_time>.
-      int msec_timeout = 0;
+      int msec_timeout {};
       if (!timeout)
         {
           msec_timeout = INFINITE;
@@ -3074,7 +3074,7 @@ ACE_OS::event_timedwait (ACE_event_t *event,
       return -1;
     }
 #elif defined (ACE_HAS_THREADS)
-  int error = 0;
+  int error {};
   int result = event->lock ();
 
   if (result != 0)
@@ -4556,7 +4556,7 @@ ACE_OS::thr_join (ACE_hthread_t thr_handle,
     }
   else
     {
-      Semaphore join_sema = 0;
+      Semaphore join_sema {};
       std::map<ACE_hthread_t, ACE_sema_t>::iterator it = integrity_join_semas.end();
       {
         LockGuard guard (integrity_task_args_lock);
@@ -5135,8 +5135,8 @@ add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
 
   if (length > 0)
     {
-      char indouble = 0;
-      size_t previous = 0;
+  char indouble {};
+  size_t previous {};
       // We use <= to make sure that we get the last argument
       for (size_t i = 0; i <= length; ++i)
         {
@@ -5216,7 +5216,7 @@ spae (FUNCPTR entry, ...)
   // the unused ones.
   va_start (pvar, entry);
 
-  int i = 0;
+  int i {};
   for (char* str = va_arg (pvar, char*);
        str != 0 && i < WINDSH_ARGS; str = va_arg (pvar, char*), ++i)
     {
@@ -5270,7 +5270,7 @@ spaef (FUNCPTR entry, ...)
   // the unused ones.
   va_start (pvar, entry);
 
-  int i = 0;
+  int i {};
   for (char* str = va_arg (pvar, char*);
        str != 0 && i < WINDSH_ARGS; str = va_arg (pvar, char*), ++i)
     {
