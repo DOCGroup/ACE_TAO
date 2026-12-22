@@ -1,4 +1,5 @@
 #include "Task_Stats.h"
+#include <memory>
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
 
@@ -57,10 +58,15 @@ Task_Stats::end_time (ACE_UINT64 time)
 void
 Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int dump_samples)
 {
-  FILE* output_file = ACE_OS::fopen (file_name, "w");
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const output_file (ACE_OS::fopen (file_name, "w"), &ACE_OS::fclose);
+  if (!output_file)
+    {
+      ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("fopen")));
+      return;
+    }
 
   // first dump what the caller has to say.
-  ACE_OS::fprintf (output_file, "%s\n", ACE_TEXT_ALWAYS_CHAR (msg));
+  ACE_OS::fprintf (output_file.get (), "%s\n", ACE_TEXT_ALWAYS_CHAR (msg));
 
   // next, compose and dump what we want to say.
 
@@ -73,8 +79,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
   {
         ACE_OS::sprintf (out_msg,
                    "# No samples recorded\n");
-        ACE_OS::fprintf (output_file, "%s",out_msg);
-        ACE_OS::fclose (output_file);
+        ACE_OS::fprintf (output_file.get (), "%s",out_msg);
 
         return;
   }
@@ -86,7 +91,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
                    ACE_SIZE_T_FORMAT_SPECIFIER_ASCII
                    " samples in %.2f seconds]\n",
                    t_avg, samples_count_, seconds);
-  ACE_OS::fprintf (output_file, "%s",out_msg);
+  ACE_OS::fprintf (output_file.get (), "%s",out_msg);
 
   // Calc the mean.
   size_t i {};
@@ -117,7 +122,7 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
 
   this->var_2_ /= this->samples_count_;
 
-  ACE_OS::fprintf (output_file, "## Latency: Avg = %u, Var^2 = %u\n"
+  ACE_OS::fprintf (output_file.get (), "## Latency: Avg = %u, Var^2 = %u\n"
                    , ACE_CU64_TO_CU32 (this->mean_)
                    , ACE_CU64_TO_CU32 (this->var_2_));
 
@@ -131,16 +136,13 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int 
   // if we are asked to, dump the samples recorded.
   if (dump_samples)
     {
-      ACE_OS::fprintf (output_file, "#Invocation time \t Execution time\n");
+      ACE_OS::fprintf (output_file.get (), "#Invocation time \t Execution time\n");
 
       for (i = 0; i != this->samples_count_; ++i)
         {
           ACE_UINT32 const val_1 = Task_Stats::diff_usec (base_time_, time_inv_[i]);
 
-          ACE_OS::fprintf (output_file, "%u \t %u\n",val_1,
-                           ACE_CU64_TO_CU32 (time_exec_[i]));
+          ACE_OS::fprintf (output_file.get (), "%u \t %u\n",val_1, ACE_CU64_TO_CU32 (time_exec_[i]));
         }
     }
-
-  ACE_OS::fclose (output_file);
 }

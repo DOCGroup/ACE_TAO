@@ -8,6 +8,7 @@
 #include <cstring>
 
 #include "ace/OS_NS_unistd.h"
+#include "ace/OS_Errno.h"
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_sys_stat.h"
 #include "ace/OS_NS_strings.h"
@@ -599,9 +600,9 @@ TAO::Storable_FlatFileStream::create_backup ()
        attempts > 0 && result < 0;
        --attempts)
     {
-      if (retry)
+      if (retry && this->reopen () != 0)
         {
-          this->reopen();
+          return -1;
         }
       retry = true;
       errno = 0;
@@ -614,10 +615,34 @@ TAO::Storable_FlatFileStream::create_backup ()
             }
           break;
         }
-      FILE * backup = ACE_OS::fopen (this->backup_file_name ().c_str (), "w");
-      result = file_copy(this->fl_, backup);
+      ACE_CString const backup_name = this->backup_file_name ();
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> backup (
+        ACE_OS::fopen (backup_name.c_str (), "w"), &ACE_OS::fclose);
+      if (!backup)
+        {
+          ACE_Errno_Guard const guard (errno);
+          if (TAO_debug_level > 0)
+            {
+              TAOLIB_ERROR ((LM_ERROR, ACE_TEXT ("TAO: Unable to create backup %C: %p\n"),
+                             backup_name.c_str (), ACE_TEXT ("fopen")));
+            }
+          return -1;
+        }
+      result = file_copy (this->fl_, backup.get ());
+      int const copy_error = errno;
+      int const close_result = ACE_OS::fclose (backup.release ());
       if (result != 0)
         {
+          errno = copy_error;
+        }
+      else if (close_result != 0)
+        {
+          result = -1;
+        }
+      if (result != 0)
+        {
+          int const error = errno;
+          ACE_Errno_Guard const guard (errno);
           if (TAO_debug_level > 0)
             {
               TAOLIB_ERROR ((LM_ERROR,
@@ -625,13 +650,11 @@ TAO::Storable_FlatFileStream::create_backup ()
                              ACE_TEXT ("create_backup Unable to create backup ")
                              ACE_TEXT ("of file %s\n"), file_.c_str ()));
             }
-          if (errno != EBADF)
+          if (error != EBADF)
             {
-              ACE_OS::fclose (backup);
               break;
             }
         }
-      ACE_OS::fclose (backup);
     }
   return result;
 }
@@ -650,26 +673,46 @@ TAO::Storable_FlatFileStream::remove_backup ()
 int
 TAO::Storable_FlatFileStream::restore_backup ()
 {
-  ACE_CString backup_name = this->backup_file_name ().c_str ();
+  ACE_CString const backup_name = this->backup_file_name ();
 
-  if (ACE_OS::access (backup_name.c_str (), F_OK))
+  int result {};
+  int error {};
+  {
+    std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const backup (
+      ACE_OS::fopen (backup_name.c_str (), "r"), &ACE_OS::fclose);
+    if (!backup)
+      {
+        ACE_Errno_Guard const guard (errno);
+        if (TAO_debug_level > 0)
+          {
+            TAOLIB_ERROR ((LM_ERROR, ACE_TEXT ("TAO: Unable to open backup %C: %p\n"),
+                           backup_name.c_str (), ACE_TEXT ("fopen")));
+          }
+        return -1;
+      }
+
+    if (ACE_OS::strchr (this->mode_.c_str (), 'w') == nullptr)
+      {
+        this->mode_ += 'w';
+      }
+    if (this->reopen () != 0)
+      {
+        return -1;
+      }
+    this->rewind ();
+    result = file_copy (backup.get (), this->fl_);
+    error = errno;
+  }
+  if (this->flush () != 0 && result == 0)
     {
-      return -1;
+      result = -1;
+      error = errno;
     }
-
-  if (ACE_OS::strchr (this->mode_.c_str(),'w') == nullptr)
-    {
-      this->mode_ += 'w';
-    }
-  this->reopen ();
-
-  FILE * backup = ACE_OS::fopen (backup_name.c_str (),
-                                 "r");
-  this->rewind ();
-  int const result = file_copy(backup, this->fl_);
-  ACE_OS::fclose (backup);
-  this->flush ();
   this->clear ();
+  if (result != 0)
+    {
+      errno = error;
+    }
   return result;
 }
 

@@ -1,4 +1,5 @@
 #include "Scheduling_Service.h"
+#include <memory>
 
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
@@ -97,25 +98,21 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
 
       if (this->ior_file_name_.rep () != nullptr)
         {
-          FILE *iorf = ACE_OS::fopen (this->ior_file_name_.rep (), "w");
-          if (iorf != nullptr)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const ior_file (
+            ACE_OS::fopen (this->ior_file_name_.rep (), "w"), &ACE_OS::fclose);
+          if (ior_file)
             {
-              ACE_OS::fprintf (iorf,
-                               "%s\n",
-                               scheduler_ior_string.in ());
-              ACE_OS::fclose (iorf);
+              ACE_OS::fprintf (ior_file.get (), "%s\n", scheduler_ior_string.in ());
             }
         }
 
       if (this->pid_file_name_.rep () != nullptr)
         {
-          FILE *pidf = ACE_OS::fopen (this->pid_file_name_.rep (), "w");
-          if (pidf != nullptr)
+          std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pid_file (
+            ACE_OS::fopen (this->pid_file_name_.rep (), "w"), &ACE_OS::fclose);
+          if (pid_file)
             {
-              ACE_OS::fprintf (pidf,
-                               ACE_TEXT("%ld\n"),
-                               static_cast<long> (ACE_OS::getpid ()));
-              ACE_OS::fclose (pidf);
+              ACE_OS::fprintf (pid_file.get (), ACE_TEXT("%ld\n"), static_cast<long> (ACE_OS::getpid ()));
             }
         }
     }
