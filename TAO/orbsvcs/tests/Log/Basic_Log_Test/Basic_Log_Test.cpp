@@ -242,7 +242,7 @@ int BasicLog_Test::display_records ()
   DsLogAdmin::RecordList_var rec_list =
     basicLog_->query ("EXTENDED_TCL", "id > 0", iter_out);
 
-  CORBA::ULong j = 0;
+  CORBA::ULong j {};
   for (; j < rec_list->length();++j)  //dhanvey added info
    ACE_DEBUG ((LM_DEBUG,
                "id = %Q, time= %Q\n",

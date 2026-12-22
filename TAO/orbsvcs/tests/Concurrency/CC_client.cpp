@@ -236,7 +236,7 @@ int
 CC_Client::check_extended_test_params(ACE_TCHAR *params)
 {
   // Format (regexp): [0-9]+;.*;.*
-  int no_of_params = 0;
+  int no_of_params {};
   ACE_TCHAR *cp = params; // pointer to walk along the string
   enum {TAO_START, TAO_NUMBER, TAO_ARG, TAO_ERROR} state = TAO_START;
 
@@ -301,7 +301,7 @@ int
 CC_Client::run_extended_tests (ACE_TCHAR *params)
 {
   int success = CC_FAIL;
-  int no_of_args = 0;
+  int no_of_args {};
 
   ACE_DEBUG ((LM_DEBUG,
               "Params: %s\n",

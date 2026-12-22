@@ -124,7 +124,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       CORBA::Object_var object = orb->string_to_object (options.ior);
-      int status = 0;
+      int status {};
       if (options.use_certificate)
         {
           // The unprotected invocation should fail with CORBA::NO_PERMISSION.

@@ -382,7 +382,7 @@ ACE_TMAIN (int argc,
                                       root_poa.in ());
 
       // Initialize the Sender.
-      int result = 0;
+      int result {};
       result = SENDER::instance ()->init (argc,
                                           argv);
 

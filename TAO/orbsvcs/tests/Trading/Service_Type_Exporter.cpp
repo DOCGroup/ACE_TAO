@@ -280,7 +280,7 @@ dump_typestruct (char const *type_name, CosTradingRepos::ServiceTypeRepository::
   ACE_DEBUG ((LM_DEBUG, "Type Name: %C\n", type_name));
   ACE_DEBUG ((LM_DEBUG, "Interface Name: %C\n", type_struct.if_name.in ()));
 
-  int i = 0;
+  int i {};
   for (i = type_struct.super_types.length () - 1; i >= 0; --i)
     {
       ACE_DEBUG ((LM_DEBUG, "Super Type: %C\n",

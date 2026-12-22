@@ -112,7 +112,7 @@ TAO_Notify_Tests_Options_Parser::execute (CosNotification::QoSProperties& qos, A
       tpl_params.max_buffered_requests = 0;
       tpl_params.max_request_buffer_size = 0;
 
-      int l_index = 0;
+      int l_index {};
       //parse lane values ...
       while (arg_shifter.is_anything_left ())
         {
