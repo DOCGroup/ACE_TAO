@@ -138,7 +138,7 @@ testFailedServiceInit (int, ACE_TCHAR *[])
 #endif /* (ACE_USES_CLASSIC_SVC_CONF == 1) */
     ;
 
-  int error_count = 0;
+  int error_count {};
   if ((error_count = ACE_Service_Config::process_directive (refuse_svc)) != 1)
     {
       ++error;
@@ -462,7 +462,7 @@ testLimits (int , ACE_TCHAR *[])
 
     ACE_Service_Repository_Iterator sri (*one.current_service_repository (), false);
 
-    size_t index = 0;
+    size_t index {};
     for (ACE_Service_Type const *sr;
         sri.next (sr) != 0;
         sri.advance ())
