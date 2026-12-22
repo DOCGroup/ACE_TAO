@@ -127,7 +127,7 @@ test_timed_wait (int nesting_level,
 
       for (size_t i = 0; i < ACE_MAX_ITERATIONS / 2; ++i)
         {
-          int result = 0;
+          int result {};
 
           // First attempt to acquire the mutex with a timeout to verify
           // that mutex timeouts are working.

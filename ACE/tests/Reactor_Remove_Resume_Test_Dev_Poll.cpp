@@ -281,7 +281,7 @@ send_data (ACE_HANDLE write_handle)
   // Trigger a read event on the pipe handle.  This shouldn't timeout
   // since the pipe should be able to hold such a small amount of
   // data.
-  size_t bytes_transferred = 0;
+  size_t bytes_transferred {};
   ssize_t const result =
     ACE::send_n (write_handle,
                  foo,

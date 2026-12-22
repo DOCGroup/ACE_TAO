@@ -76,7 +76,7 @@ public:
   {
     int *act = (int *) arg;
     ACE_TEST_ASSERT (*act == 42 || *act == 007);
-    int result = 0;
+    int result {};
 
     if (*act == 007)
     {

@@ -159,7 +159,7 @@ Stack_Size_Check::Stack_Size_Check (size_t stack_size)
 int
 Stack_Size_Check::svc ()
 {
-  size_t my_size = 0;
+  size_t my_size {};
 
 #ifdef __USE_GNU
   pthread_attr_t my_attrs;
@@ -223,7 +223,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Thread_Attrs_Test"));
 
-  int status = 0;
+  int status {};
 #if defined (ACE_HAS_THREADS)
   Stack_Size_Check size_checker (40*1024);
   status = size_checker.open(nullptr);
