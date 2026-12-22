@@ -510,7 +510,7 @@ run_main (int, ACE_TCHAR *[])
 
     // Note you need to use absolute time, not relative time.
     ACE_Time_Value timeout (ACE_OS::gettimeofday () + ACE_Time_Value (10));
-    int value = 0;
+    int value {};
 
     if (f1.get (value, std::addressof (timeout)) == 0
         && value == 100)
@@ -549,7 +549,7 @@ run_main (int, ACE_TCHAR *[])
 
     // The stuff below might crash the process if the <operator=>
     // implementation was bad.
-    int value = 0;
+    int value {};
 
     ACE_Time_Value timeout (ACE_OS::gettimeofday () + ACE_Time_Value (10));
 

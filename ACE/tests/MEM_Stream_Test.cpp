@@ -156,7 +156,7 @@ int
 run_client (u_short port,
             ACE_MEM_IO::Signal_Strategy strategy)
 {
-  int status = 0;
+  int status {};
   ACE_MEM_Addr to_server (port);
   ACE_MEM_Connector connector;
   connector.preferred_strategy (strategy);
@@ -237,7 +237,7 @@ test_reactive (ACE_TCHAR const *prog,
 {
   ACE_DEBUG ((LM_DEBUG, "Testing Reactive MEM_Stream\n\n"));
 
-  int status = 0;
+  int status {};
 
   client_strategy = ACE_MEM_IO::Reactive;   // Echo_Handler uses this.
 
@@ -324,7 +324,7 @@ test_concurrent (ACE_TCHAR const *prog,
 {
   ACE_DEBUG ((LM_DEBUG, "Testing Multithreaded MEM_Stream\n\n"));
 
-  int status = 0;
+  int status {};
   client_strategy = ACE_MEM_IO::MT;     // Echo_Handler uses this.
 
   ACE_Accept_Strategy<Echo_Handler, ACE_MEM_ACCEPTOR> accept_strategy;
@@ -471,7 +471,7 @@ test_same_host ()
 int
 run_main (int argc, ACE_TCHAR *argv[])
 {
-  u_short port = 0;
+  u_short port {};
 
   if (argc == 1)
     {

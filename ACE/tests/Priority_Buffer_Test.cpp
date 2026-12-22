@@ -39,7 +39,7 @@ consumer (void *args)
   // To suppress ghs warning about unused local variable
   // "cur_priority".
 
-  int local_count = 0;
+  int local_count {};
 
   // Keep looping, reading a message out of the queue, until we get a
   // message with a length == 0, which signals us to quit.

@@ -52,7 +52,7 @@ static size_t test_timeout_count = 3;
 static int
 test_timeout ()
 {
-  int status = 0;
+  int status {};
 
   // milliseconds...
   long msecs_expected;

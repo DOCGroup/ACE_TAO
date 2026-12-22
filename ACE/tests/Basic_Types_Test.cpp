@@ -75,7 +75,7 @@ run_main (int, ACE_TCHAR *[])
               static_cast<unsigned int> (ACE_MINOR_VERSION),
               static_cast<unsigned int> (ACE_MICRO_VERSION)));
 
-  u_int errors = 0;
+  u_int errors {};
 
   errors += check (ACE_TEXT ("ACE_SIZEOF_CHAR: %u%s"),
                    sizeof (char), ACE_SIZEOF_CHAR);

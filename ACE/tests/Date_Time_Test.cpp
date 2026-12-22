@@ -13,7 +13,7 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Date_Time_Test"));
 
-  int error = 0;
+  int error {};
 
   ACE_Date_Time const dt;
 
