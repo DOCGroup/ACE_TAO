@@ -719,6 +719,7 @@ asctime_test ()
   value.tm_mon = 0;
   value.tm_mday = 1;
   value.tm_wday = 1;
+  errno = 0;
   char const * const text = ACE_OS::asctime (&value);
   char actual[time_buf_size + 1] {};
   actual[time_buf_size] = 'Z';
@@ -727,6 +728,7 @@ asctime_test ()
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime did not report unsupported operation\n")), -1);
     }
+  errno = 0;
   if (ACE_OS::asctime_r (&value, actual, time_buf_size) != nullptr || errno != ENOTSUP || actual[time_buf_size] != 'Z')
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("asctime_r did not report unsupported operation\n")), -1);
@@ -764,6 +766,7 @@ ctime_test ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Testing ctime\n")));
 
   time_t const secs = ACE_OS::gettimeofday ().sec ();
+  errno = 0;
   ACE_TCHAR const * const text = ACE_OS::ctime (&secs);
 #if defined (ACE_LACKS_CTIME)
   if (text != nullptr || errno != ENOTSUP)
@@ -796,6 +799,7 @@ ctime_r_test ()
   time_t const secs {};
   ACE_TCHAR buf[time_buf_size] {};
   buf[0] = ACE_TEXT ('Z');
+  errno = 0;
   if (ACE_OS::ctime_r (&secs, buf, time_buf_size) != nullptr || errno != ENOTSUP || buf[0] != ACE_TEXT ('Z'))
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("ctime_r did not report unsupported operation\n")), -1);
