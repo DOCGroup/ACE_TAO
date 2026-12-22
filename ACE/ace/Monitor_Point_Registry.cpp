@@ -28,7 +28,7 @@ namespace ACE
                             false);
         }
 
-      int status = 0;
+      int status {};
 
       {
         ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
@@ -61,7 +61,7 @@ namespace ACE
                             false);
         }
 
-      int status = 0;
+      int status {};
       Map::data_type mp = nullptr;
 
       {
