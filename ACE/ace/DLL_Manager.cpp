@@ -167,7 +167,7 @@ ACE_DLL_Handle::close (int unload)
 {
   ACE_TRACE ("ACE_DLL_Handle::close");
 
-  int retval = 0;
+  int retval {};
   ACE_SHLIB_HANDLE h = ACE_SHLIB_INVALID_HANDLE;
 
   // Only hold the lock until it comes time to dlclose() the DLL. Closing

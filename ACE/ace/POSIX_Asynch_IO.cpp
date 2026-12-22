@@ -933,7 +933,7 @@ ACE_POSIX_Asynch_Accept::cancel_uncompleted (int flg_notify)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Accept::cancel_uncompleted");
 
-  int retval = 0;
+  int retval {};
 
   for (; ; ++retval)
     {
@@ -1540,7 +1540,7 @@ ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool flg_notify,
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::cancel_uncompleted");
 
-  int retval = 0;
+  int retval {};
 
   MAP_MANAGER::ITERATOR  iter (result_map_);
   MAP_MANAGER::ENTRY *me {};
