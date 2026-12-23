@@ -1,3 +1,21 @@
+project(key_iterator): aceexe, crosscompile {
+  exename = key_iterator_test
+
+  Source_Files {
+    test_key_iterator.cpp
+    ../src/Iterator.cpp
+  }
+
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: key_iterator_test$(EXEEXT)
+    "\t./key_iterator_test"
+
+    endif # CROSS-COMPILE
+  }
+}
+
 project(cinset): gperf_test {
   exename = cout
 
@@ -183,7 +201,7 @@ project(switch_comp_inset): gperf_test {
 
     runtests: switch_comp_out$(EXEEXT)
     "	@echo Testing switch output -S1 -c"
-    "	./switch_comp_out -v < switch.in > switch_comp.out"
+    "	./switch_comp_out -v -switch-prefix < switch.in > switch_comp.out"
     "	diff -b switch_comp.exp switch_comp.out"
 
     endif # CROSS-COMPILE
@@ -209,7 +227,7 @@ project(switch_ci_comp_inset): gperf_test {
 
     runtests: switch_ci_comp_out$(EXEEXT)
     "	@echo Testing switch output -S1 -I -c"
-    "	./switch_ci_comp_out -v < switch.in > switch_ci_comp.out"
+    "	./switch_ci_comp_out -v -switch-prefix < switch.in > switch_ci_comp.out"
     "	diff -b switch_ci_comp.exp switch_ci_comp.out"
 
     endif # CROSS-COMPILE
@@ -235,7 +253,7 @@ project(hash_prefix_inset): gperf_test {
 
     runtests: hash_prefix_out$(EXEEXT)
     "	@echo Testing hash prefix comparison -c"
-    "	./hash_prefix_out -v < switch.in > hash_prefix.out"
+    "	./hash_prefix_out -v -switch-prefix < switch.in > hash_prefix.out"
     "	diff -b hash_prefix.exp hash_prefix.out"
 
     endif # CROSS-COMPILE
@@ -261,7 +279,7 @@ project(hash_prefix_duplicate_inset): gperf_test {
 
     runtests: hash_prefix_duplicate_out$(EXEEXT)
     "	@echo Testing duplicate hash prefix comparisons -I -c -D"
-    "	./hash_prefix_duplicate_out -v < duplicates.in > duplicates.out"
+    "	./hash_prefix_duplicate_out -v -duplicate-prefix < duplicates.in > duplicates.out"
     "	diff -b duplicates.exp duplicates.out"
 
     endif # CROSS-COMPILE
@@ -313,7 +331,7 @@ project(switch_ci_comp_lentable_dup_inset): gperf_test {
 
     runtests: switch_ci_comp_lentable_dup_out$(EXEEXT)
     "	@echo Testing duplicate switch comparisons -S1 -I -c -l -D"
-    "	./switch_ci_comp_lentable_dup_out -v < switch.in > switch_ci_comp_lentable_dup.out"
+    "	./switch_ci_comp_lentable_dup_out -v -switch-prefix < switch.in > switch_ci_comp_lentable_dup.out"
     "	diff -b switch_ci_comp.exp switch_ci_comp_lentable_dup.out"
 
     endif # CROSS-COMPILE

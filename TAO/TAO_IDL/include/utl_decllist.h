@@ -107,6 +107,7 @@ public:
   UTL_DecllistActiveIterator () = delete;
   // Operations
 
+  UTL_DecllistActiveIterator () = delete;
   explicit UTL_DecllistActiveIterator (UTL_DeclList *s);
 
   /// Get the current item.

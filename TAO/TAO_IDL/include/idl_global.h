@@ -332,42 +332,42 @@ public:
 
   // Operations
   /// Scope stack.
-  UTL_ScopeStack   &scopes ();              // Scopes stack
+  UTL_ScopeStack &scopes ();
 
   /// @name AST root accessors
   /// @{
-  AST_Root         *root () const;          // Root of AST
+  AST_Root *root () const;
   void set_root (std::unique_ptr<AST_Root>);
   /// @}
 
   /// @name Generator accessors
   /// @{
-  AST_Generator    *gen () const;           // Generator
+  AST_Generator *gen () const;
   void set_gen (std::unique_ptr<AST_Generator>);
   /// @}
 
   /// @name PrimaryKeyBase accessors
   /// @{
-  AST_ValueType    *primary_key_base () const; // PrimaryKeyBase
-  void             primary_key_base (AST_ValueType *);   // Set it
+  AST_ValueType *primary_key_base () const;
+  void primary_key_base (AST_ValueType *);
   /// @}
 
   /// @name Error reporter accessors
   /// @{
-  UTL_Error        *err () const;           // Error reporter
+  UTL_Error *err () const;
   void set_err (std::unique_ptr<UTL_Error>);
   /// @}
 
   /// @name Error count accessors
   /// @{
-  int              err_count () const;      // How many errors?
-  void             set_err_count (int);         // Set it
+  int err_count () const;
+  void set_err_count (int);
   /// @}
 
   /// @name Current line number accessors
   /// @{
-  long             lineno () const;         // Where in file?
-  void             set_lineno (long);           // Set it
+  long lineno () const;
+  void set_lineno (long);
   /// @}
 
   /// @name Current filename accessors
@@ -395,17 +395,17 @@ public:
   /// @}
 
   /// Whether the current file is imported.
-  bool             imported () const;       // Are we imported?
+  bool imported () const;
   /// @name Import flag accessors
   /// @{
-  bool             import () const;         // Is import on?
-  void             set_import (bool);           // Set it
+  bool import () const;
+  void set_import (bool);
   /// @}
 
   /// @name Main-file flag accessors
   /// @{
-  bool             in_main_file () const;   // Are we?
-  void             set_in_main_file (bool);     // Set it
+  bool in_main_file () const;
+  void set_in_main_file (bool);
   /// @}
 
   std::string const& prog_name () const;
@@ -417,8 +417,8 @@ public:
 
   /// @name Compiler flag accessors
   /// @{
-  long             compile_flags () const;  // What flags are on?
-  void             set_compile_flags (long);    // Turn some on or off
+  long compile_flags () const;
+  void set_compile_flags (long);
   /// @}
 
   std::string const& local_escapes () const;
@@ -427,7 +427,7 @@ public:
 
   /// @name Indenter accessors
   /// @{
-  UTL_Indenter     *indent () const;        // Get indenter
+  UTL_Indenter *indent () const;
   void set_indent (std::unique_ptr<UTL_Indenter>);
   /// @}
 
