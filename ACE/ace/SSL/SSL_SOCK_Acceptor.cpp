@@ -146,8 +146,8 @@ ACE_SSL_SOCK_Acceptor::ssl_accept (ACE_SSL_SOCK_Stream &new_stream,
         {
           // Must have at least one handle to wait for at this point.
           ACE_ASSERT (rd_handle.num_set() == 1 || wr_handle.num_set () == 1);
-          status = ACE::select ((std::max) (rd_handle.select_width (),
-                                            wr_handle.select_width ()),
+          int const select_width = (std::max) (rd_handle.select_width (), wr_handle.select_width ());
+          status = ACE::select (select_width,
                                 &rd_handle,
                                 &wr_handle,
                                 nullptr,

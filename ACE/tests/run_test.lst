@@ -194,6 +194,7 @@ Priority_Task_Test
 Proactor_File_Test: !VxWorks !LynxOS !ACE_FOR_TAO !BAD_AIO
 Proactor_Scatter_Gather_Test: !VxWorks !ACE_FOR_TAO
 Proactor_Test: !VxWorks !LynxOS !ACE_FOR_TAO !BAD_AIO
+Proactor_Test -t a -n 3: !Win32 !VxWorks !LynxOS !ACE_FOR_TAO !BAD_AIO
 Proactor_Timer_Test: !VxWorks !ACE_FOR_TAO
 Proactor_UDP_Test: !VxWorks !LynxOS !ACE_FOR_TAO !BAD_AIO
 Process_Env_Test: !VxWorks !PHARLAP

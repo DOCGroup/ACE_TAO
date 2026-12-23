@@ -158,11 +158,14 @@ protected:
         ACE_Select_Reactor_Handle_Set &wait_set,
         ACE_Time_Value *max_wait_time);
 
-    int bit_ops (ACE_HANDLE handle,
+    int bit_ops_i (ACE_HANDLE handle,
         ACE_Reactor_Mask mask,
         ACE_Select_Reactor_Handle_Set &handle_set,
         int ops) override;
 
+#ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
+    void restore_active_notifiers (ACE_HANDLE handle);
+#endif
     int set_enable_flag_by_mask (int flag_value, ACE_HANDLE handle, ACE_Reactor_Mask mask);
     void create_notifiers_for_handle (ACE_HANDLE handle);
     void destroy_notifiers_for_handle (ACE_HANDLE handle);
