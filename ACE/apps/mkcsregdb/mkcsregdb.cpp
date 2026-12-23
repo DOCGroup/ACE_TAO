@@ -391,7 +391,7 @@ csdb_generator::write_entry ()
                    entry_.loc_name_,
                    entry_.codeset_id_,
                    entry_.num_sets_);
-  for (size_t j = 0; j < entry_.num_sets_; ++j)
+  for (size_t j {}; j < entry_.num_sets_; ++j)
     {
       if (j + 1 < entry_.num_sets_)
         {

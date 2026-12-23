@@ -134,7 +134,7 @@ MPC_TAO_Dep_Lib::write_projectinfo()
 {
   // Try our best to generate the dynamicflags
   ACE_CString dflags;
-  for(size_t i = 0; i < this->libname_.length (); ++i) {
+  for(size_t i {}; i < this->libname_.length (); ++i) {
     dflags += static_cast<char>(ACE_OS::ace_toupper (this->libname_[i]));
   }
   dflags += "_BUILD_DLL";
@@ -230,7 +230,7 @@ Library::load_modules ()
   }
 
   modules_.clear ();
-  for (size_t i = 0; i < static_cast<size_t> (num_modules); ++i) {
+  for (size_t i {}; i < static_cast<size_t> (num_modules); ++i) {
     ACE_CString const ent_name (dent[i]->d_name);
     std::unique_ptr<Obj_Module> module = std::make_unique<Obj_Module> (ent_name);
     module->add_source (ACE_CString (subdir + "/" + ent_name).c_str ());
@@ -257,7 +257,7 @@ Library::resolve (Sig_List &undefs)
     }
     else
       {
-        for (size_t i = 0; i < modules_.size (); ++i)
+        for (size_t i {}; i < modules_.size (); ++i)
           {
             if (modules_[i]->extref () == 0 &&
                 modules_[i]->exports ().find_and_mark_used (uname))
@@ -312,7 +312,7 @@ Library::write_export_list (bool show_ref_counts)
 
   mpcfile_->write_prolog (path_);
 
-  for (size_t i = 0; i < modules_.size (); ++i)
+  for (size_t i {}; i < modules_.size (); ++i)
     {
       if (modules_[i]->extref ())
         {

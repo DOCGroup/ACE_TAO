@@ -93,7 +93,7 @@ SO_Group::add_executable (char const *path)
     // check to see if this is a new library
     bool found = false;
 
-    for (size_t i = 0; !found && i < libs_.size (); ++i)
+    for (size_t i {}; !found && i < libs_.size (); ++i)
       {
         found = libs_[i]->name() == libname;
       }
@@ -152,14 +152,14 @@ SO_Group::add_executable (char const *path)
 void
 SO_Group::analize ()
 {
-  for (int passcount = 0; undefs_.modified (); ++passcount)
+  for (int passcount {}; undefs_.modified (); ++passcount)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "pass %d, undef count = %B\n",
                   passcount,
                   undefs_.size ()));
 
-      for (size_t i = 0; i < libs_.size (); ++i)
+      for (size_t i {}; i < libs_.size (); ++i)
         libs_[i]->resolve (undefs_);
     }
 }
@@ -167,14 +167,14 @@ SO_Group::analize ()
 void
 SO_Group::write_results ()
 {
-  for (size_t i = 0; i < libs_.size (); ++i)
+  for (size_t i {}; i < libs_.size (); ++i)
     libs_[i]->write_export_list (true);
 }
 
 void
 SO_Group::load_modules ()
 {
-  for (size_t i = 0; i < libs_.size (); ++i)
+  for (size_t i {}; i < libs_.size (); ++i)
     libs_[i]->load_modules ();
 }
 
@@ -183,7 +183,7 @@ SO_Group::list_libs ()
 {
   ACE_DEBUG ((LM_DEBUG, "Libs subject to analysis:\n"));
 
-  for (size_t i = 0; i < libs_.size (); ++i)
+  for (size_t i {}; i < libs_.size (); ++i)
   {
     if (libs_[i]->has_modules ())
       {

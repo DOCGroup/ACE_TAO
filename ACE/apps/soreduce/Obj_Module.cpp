@@ -129,7 +129,7 @@ Obj_Module::add_source(char const *p, bool imports_only)
   //  ACE_Time_Value timeout (1,0);
 
   while (eoln == 1) {
-    for (int i = 0; i < 10; ++i) {
+    for (int i {}; i < 10; ++i) {
       if (ACE_OS::read(pipe[0],&dummy,1) != 1) {
         eoln = 2;
         break;
@@ -176,7 +176,7 @@ Obj_Module::populate_sig_list (Sig_List &siglist,
   char *c;
   ACE_CString temp;
 
-  for (size_t i = 0; i < lines; ++i)
+  for (size_t i {}; i < lines; ++i)
     {
       for (c = buf->rd_ptr (); c != buf->wr_ptr () && *c != '\n'; ++c)
         {
