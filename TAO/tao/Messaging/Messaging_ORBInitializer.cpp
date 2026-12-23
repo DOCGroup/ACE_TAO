@@ -37,6 +37,7 @@ TAO_Messaging_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr inf
 #endif
 
 #if (TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1)
+  // ORB_Core takes ownership of both queueing strategies and deletes them.
   TAO::Transport_Queueing_Strategy* queuing_strategy {};
   ACE_NEW (queuing_strategy,
            TAO::Eager_Transport_Queueing_Strategy);
@@ -168,12 +169,11 @@ TAO_Messaging_ORBInitializer::register_policy_factories (
 #endif  /* TAO_HAS_CONNECTION_TIMEOUT_POLICY == 1 */
   };
 
-  CORBA::PolicyType const * const end = type + sizeof (type) / sizeof (type[0]);
-  for (CORBA::PolicyType const *i = type; i != end; ++i)
+  for (CORBA::PolicyType const policy_type : type)
     {
       try
         {
-          info->register_policy_factory (*i, policy_factory.in ());
+          info->register_policy_factory (policy_type, policy_factory.in ());
         }
       catch (::CORBA::BAD_INV_ORDER const &ex)
         {

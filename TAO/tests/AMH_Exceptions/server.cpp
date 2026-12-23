@@ -37,8 +37,14 @@ ST_AMH_Servant::ST_AMH_Servant (CORBA::ORB_ptr orb)
 
 void
 ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                             Test::Timestamp)
+                             Test::Timestamp send_time)
 {
+  if (send_time == 0)
+    {
+      // Destruction of the response handler must send NO_RESPONSE.
+      return;
+    }
+
   // Throw an overload exception
   Test::ServerOverload *ts = new Test::ServerOverload;
 
@@ -211,8 +217,7 @@ ST_AMH_Server::run_event_loop ()
         }
     }
   catch (CORBA::Exception const &)
-    {
-    }
+    {}
 }
 
 int
