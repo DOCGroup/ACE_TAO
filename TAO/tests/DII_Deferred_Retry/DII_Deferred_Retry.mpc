@@ -1,0 +1,33 @@
+project(*idl): taoidldefaults, avoids_minimum_corba {
+  IDL_Files {
+    Test.idl
+  }
+  custom_only = 1
+}
+
+project(*Server): taoserver, avoids_minimum_corba {
+  after += *idl
+  Source_Files {
+    Target.cpp
+    server.cpp
+  }
+  Source_Files {
+    TestC.cpp
+    TestS.cpp
+  }
+  IDL_Files {
+  }
+}
+
+project(*Client): taoclient, dynamicinterface, pi, interceptors, avoids_minimum_corba {
+  after += *idl
+  Source_Files {
+    Forward_Interceptor.cpp
+    client.cpp
+  }
+  Source_Files {
+    TestC.cpp
+  }
+  IDL_Files {
+  }
+}

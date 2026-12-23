@@ -1,0 +1,12 @@
+module Test
+{
+  /// Object identifying itself by name
+  interface Target
+  {
+    /// Return the name of this object
+    string name ();
+
+    /// Shutdown the server
+    oneway void shutdown ();
+  };
+};
