@@ -9,6 +9,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdio.h"
 #include <cstring>
+#include <memory>
 
 static const char file_prefix[] = "file:";
 
@@ -29,15 +30,16 @@ TAO_FILE_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
   char const *filename =
     ior + sizeof (::file_prefix)+1;
 
-  FILE* file = ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR (filename),
-                              ACE_TEXT("r"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const file (
+    ACE_OS::fopen (ACE_TEXT_CHAR_TO_TCHAR (filename), ACE_TEXT ("r")),
+    &ACE_OS::fclose);
 
   if (file == nullptr)
   {
     return CORBA::Object::_nil ();
   }
 
-  ACE_Read_Buffer reader (file, true);
+  ACE_Read_Buffer reader (file.get ());
 
   ACE_Read_Buffer_Unique_Ptr const string (
     reader.read (), {reader.alloc ()});
