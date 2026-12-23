@@ -60,7 +60,7 @@ static ACE_THR_FUNC_RETURN svc (void *arg)
     {
       ex._tao_print_exception ("Caught exception: orb->run");
     }
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
