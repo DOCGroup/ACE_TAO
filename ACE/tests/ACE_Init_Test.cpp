@@ -120,7 +120,7 @@ wait_and_kill_dialog (void *pBox)
   CACE_Init_TestDlg *pDialog = reinterpret_cast<CACE_Init_TestDlg *> (pBox);
   ACE_OS::sleep(2);
   pDialog->EndModalLoop (IDOK);
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 #endif /* ACE_HAS_MFC */
