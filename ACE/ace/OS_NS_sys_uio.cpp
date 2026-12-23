@@ -69,7 +69,7 @@ namespace
     limit = (std::min) (limit, static_cast<std::uintmax_t> ((std::numeric_limits<DWORD>::max) ()));
 #endif
     std::uintmax_t total {};
-    for (int i = 0; i < n; ++i)
+    for (int i {}; i < n; ++i)
       {
         std::uintmax_t const length = static_cast<std::uintmax_t> (iov[i].iov_len);
         if (length > limit - total)
@@ -119,7 +119,7 @@ ACE_OS::readv_emulation (ACE_HANDLE handle,
     {
       size_t remaining = static_cast<size_t> (received);
       char const *ptr = buffer.get ();
-      for (int i = 0; i < n && remaining != 0; ++i)
+      for (int i {}; i < n && remaining != 0; ++i)
         {
           size_t const copied = (std::min) (remaining, static_cast<size_t> (iov[i].iov_len));
           if (copied != 0)
@@ -166,7 +166,7 @@ ACE_OS::writev_emulation (ACE_HANDLE handle, iovec const *iov, int n)
     }
 
   char *iter = buffer.get ();
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       if (iov[i].iov_len != 0)
         {

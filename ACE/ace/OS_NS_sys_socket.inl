@@ -540,7 +540,7 @@ ACE_OS::recvv (ACE_HANDLE handle,
 # else
   // Step through the buffers requested by caller; for each one, cycle
   // through reads until it's filled or an error occurs.
-  for (int i = 0; i < n && result > 0; ++i)
+  for (int i {}; i < n && result > 0; ++i)
     {
       char *chunkp = buffers[i].iov_base;     // Point to part of chunk being read
       int chunklen = buffers[i].iov_len;    // Track how much to read to chunk
@@ -856,7 +856,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
       return sendv_partial_i (handle, buffers, n);
     }
 # else
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       result = ::send ((SOCKET) handle,
                        buffers[i].iov_base,
@@ -898,7 +898,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
 
 #elif defined (ACE_MQX)
   ssize_t bytes_sent {};
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       ssize_t result = ACE_OS::send (handle, buffers[i].iov_base,
                                      buffers[i].iov_len, 0);
@@ -941,7 +941,7 @@ ACE_OS::sendv (ACE_HANDLE handle,
   iovec local_iov[ACE_IOV_MAX];
   long total {};
   long new_total {};
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       local_iov[i].iov_base = buffers[i].iov_base;
       local_iov[i].iov_len  = buffers[i].iov_len;

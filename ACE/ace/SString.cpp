@@ -74,7 +74,7 @@ ACE_NS_WString::char_rep () const
                       nullptr);
 #endif
 
-      for (size_type i = 0; i < this->len_; ++i)
+      for (size_type i {}; i < this->len_; ++i)
         {
           // Note that this cast may lose data if wide chars are
           // actually used!
@@ -108,7 +108,7 @@ ACE_NS_WString::ushort_rep () const
                       nullptr);
 #endif
 
-      for (size_type i = 0; i < this->len_; ++i)
+      for (size_type i {}; i < this->len_; ++i)
         {
           // Note that this cast may lose data if wide chars are
           // actually used!
@@ -141,7 +141,7 @@ ACE_NS_WString::ACE_NS_WString (char const *s,
                  this->allocator_->malloc ((this->buf_len_ + 1) *
                                            sizeof (ACE_WSTRING_TYPE)));
   this->release_ = true;
-  for (size_type i = 0; i <= this->buf_len_; ++i)
+  for (size_type i {}; i <= this->buf_len_; ++i)
     {
       this->rep_[i] = s[i];
     }
@@ -170,7 +170,7 @@ ACE_NS_WString::ACE_NS_WString (ACE_UINT16 const *s,
                  this->allocator_->malloc ((this->buf_len_) *
                                            sizeof (ACE_WSTRING_TYPE)));
   this->release_ = true;
-  for (size_type i = 0; i < this->buf_len_; ++i)
+  for (size_type i {}; i < this->buf_len_; ++i)
     {
       this->rep_[i] = s[i];
     }
