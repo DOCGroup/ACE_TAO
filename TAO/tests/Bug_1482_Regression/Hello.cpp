@@ -14,7 +14,7 @@ Hello::next_prime ()
     ACE_OS::abort ();
   }
 
-  for (CORBA::Long ind = 0;
+  for (CORBA::Long ind {};
        ind != 400;
        ++ind)
     {

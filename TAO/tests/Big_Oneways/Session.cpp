@@ -28,7 +28,7 @@ Session::svc ()
       Test::Payload payload (this->payload_size_);
       payload.length (this->payload_size_);
 
-      for (CORBA::ULong j = 0; j != this->payload_size_; ++j)
+      for (CORBA::ULong j {}; j != this->payload_size_; ++j)
         {
           payload[j] = j % 256;
         }
@@ -49,7 +49,7 @@ Session::svc ()
                           i));
             }
 #endif /* 0 */
-          for (CORBA::ULong j = 0; j != session_count; ++j)
+          for (CORBA::ULong j {}; j != session_count; ++j)
             {
               this->other_sessions_[j]->receive_payload (payload);
             }
@@ -82,9 +82,9 @@ void
 Session::validate_connections ()
 {
   CORBA::ULong const session_count = this->other_sessions_.length ();
-  for (CORBA::ULong i = 0; i != 100; ++i)
+  for (CORBA::ULong i {}; i != 100; ++i)
     {
-      for (CORBA::ULong j = 0; j != session_count; ++j)
+      for (CORBA::ULong j {}; j != session_count; ++j)
         {
           try
             {
@@ -114,7 +114,7 @@ Session::start (Test::Session_List const &other_sessions)
 
     this->other_sessions_ = other_sessions;
 
-    for (CORBA::ULong i = 0; i != this->thread_count_; ++i)
+    for (CORBA::ULong i {}; i != this->thread_count_; ++i)
       {
         try
           {

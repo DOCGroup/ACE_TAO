@@ -53,7 +53,7 @@ Client_Task::svc ()
   Test::Payload payload (this->event_size_);
   payload.length (this->event_size_);
 
-  for (CORBA::ULong j = 0; j != payload.length (); ++j)
+  for (CORBA::ULong j {}; j != payload.length (); ++j)
     {
       payload[j] = (j % 256);
     }
@@ -83,7 +83,7 @@ Client_Task::svc ()
                      this->ID (), this->event_count_));
         }
       int transient_count {};
-      for (CORBA::Long i = 0; i != this->event_count_; ++i)
+      for (CORBA::Long i {}; i != this->event_count_; ++i)
         {
           try
             {
@@ -141,7 +141,7 @@ Client_Task::validate_connection ()
   try
     {
       int transient_count {};
-      for (int i = 0; i != 100; ++i)
+      for (int i {}; i != 100; ++i)
         {
           try
             {

@@ -108,7 +108,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Y=2, X=2. Reuse for five seconds, beyond the first Y+X window.
       // Process closure notifications and check before each new invocation
       // so transparent reconnect cannot conceal an early server-side close.
-      for (int i = 0; i != 6; ++i)
+      for (int i {}; i != 6; ++i)
         {
           if (i != 0)
             {

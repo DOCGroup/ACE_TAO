@@ -17,12 +17,12 @@ Client_Task::svc ()
 {
   try
     {
-      for (CORBA::Long j = 0;
+      for (CORBA::Long j {};
            j != 1000;
            ++j)
         {
           // Send 25 requests per batch.
-          for (CORBA::Short i = 0; i != 25; ++i)
+          for (CORBA::Short i {}; i != 25; ++i)
             {
               this->receiver_->sendc_next_prime (this->handler_var_.in ());
             }

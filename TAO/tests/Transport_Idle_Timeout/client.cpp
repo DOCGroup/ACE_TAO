@@ -148,7 +148,7 @@ tc3_activity_on_reuse (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
   bool ok = true;
 
   // Spaced reuse crosses scan intervals; check before the next invocation.
-  for (int i = 0; i < loop_count; ++i)
+  for (int i {}; i < loop_count; ++i)
     {
       ok &= echo->ping (0, 1, Test::Echo::_nil (), 0, 0, 0);
       if (i + 1 < loop_count)

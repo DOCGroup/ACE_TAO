@@ -46,7 +46,7 @@ Session::svc ()
                           i));
             }
 #endif /* 0 */
-          for (CORBA::ULong j = 0; j != session_count; ++j)
+          for (CORBA::ULong j {}; j != session_count; ++j)
             {
               Test::Payload_var received =
                 this->other_sessions_[j]->echo_payload (payload);
@@ -93,7 +93,7 @@ Session::start (Test::Session_List const &other_sessions)
 
     this->other_sessions_ = other_sessions;
 
-    for (CORBA::ULong i = 0; i != this->thread_count_; ++i)
+    for (CORBA::ULong i {}; i != this->thread_count_; ++i)
       {
         // Increase the reference count because the new thread will have
         // access to this object....
@@ -214,7 +214,7 @@ Session::validate_connections ()
 {
   CORBA::ULong const session_count =
     this->other_sessions_.length ();
-  for (CORBA::ULong j = 0; j != session_count; ++j)
+  for (CORBA::ULong j {}; j != session_count; ++j)
     {
       try
         {

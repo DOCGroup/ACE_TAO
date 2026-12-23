@@ -48,7 +48,7 @@ Simple_Server_i::call_client ()
 {
   if (this->flag_)
     {
-      for (int times = 0; times < this->no_iterations_; ++times)
+      for (int times {}; times < this->no_iterations_; ++times)
         {
           this->callback_->callback_method ();
 
