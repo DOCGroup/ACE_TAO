@@ -46,7 +46,7 @@ namespace
     void operator() (ACE_TCHAR **copy) const
     {
       ACE_Errno_Guard const guard (errno);
-      for (int i = 0; i < this->count; ++i)
+      for (int i {}; i < this->count; ++i)
         {
           if (copy[i] != this->original[i] && copy[i] != nullptr)
             {
@@ -115,7 +115,7 @@ ACE_OS::argv_to_string (int argc,
   std::unique_ptr<ACE_TCHAR *[], Argv_Copy_Deleter> copy (nullptr, Argv_Copy_Deleter {argv, argc});
   ACE_TCHAR **argv_p = argv;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       // Account for environment variables.
       if (substitute_env_args
@@ -230,7 +230,7 @@ ACE_OS::argv_to_string (int argc,
   buf[0] = ACE_TEXT ('\0');
   ACE_TCHAR *end = buf;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       end = ACE_OS::strecpy (end, argv_p[i]);
       // Replace the null char that strecpy put there with white
@@ -460,7 +460,7 @@ ACE_OS::num_processors_online ()
   CPUSET_ZERO (cpuset);
   cpuset = vxCpuEnabledGet();
   unsigned int const maxcpu = vxCpuConfiguredGet();
-  for (unsigned int i =0; i < maxcpu; ++i)
+  for (unsigned int i {}; i < maxcpu; ++i)
     {
       if (CPUSET_ISSET (cpuset, i))
         {
@@ -904,7 +904,7 @@ ACE_OS::string_to_argv (ACE_TCHAR *buf,
 
   ACE_TCHAR *ptr = buf;
 
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     {
       // Skip whitespace..
       while (ACE_OS::ace_isspace (*ptr))

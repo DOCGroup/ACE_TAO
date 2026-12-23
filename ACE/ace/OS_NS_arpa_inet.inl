@@ -13,7 +13,7 @@ ACE_OS::inet_addr (char const *name)
   u_int segment;
   bool valid = true;
 
-  for (u_int i = 0; i < 4; ++i)
+  for (u_int i {}; i < 4; ++i)
     {
       ret <<= 8;
       if (*name != '\0')

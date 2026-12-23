@@ -1047,7 +1047,7 @@ namespace { // helpers for vsnprintf_emulation
             {
               *it++ = radix;
             }
-          for (int i = 0; i < precision || precision == -1; ++i)
+          for (int i {}; i < precision || precision == -1; ++i)
             {
               if ((precision == -1 && mant == 0) || it == buf + sizeof buf - 8)
                 {
@@ -1092,7 +1092,7 @@ namespace { // helpers for vsnprintf_emulation
               *it++ = radix;
             }
 
-          for (int i = 0; i < precision && it < buf + sizeof buf; ++i)
+          for (int i {}; i < precision && it < buf + sizeof buf; ++i)
             {
               frac_part *= 10;
               const int digit = static_cast<int> (frac_part);

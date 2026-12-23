@@ -79,7 +79,7 @@ void
 ACE_ODB::dump_objects ()
 {
   ACE_TRACE ("ACE_ODB::dump_objects");
-  for (int i = 0; i < this->current_size_; ++i)
+  for (int i {}; i < this->current_size_; ++i)
     {
       if (this->object_table_[i].this_ != nullptr)
         {

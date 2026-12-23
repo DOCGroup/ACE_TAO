@@ -36,7 +36,7 @@ ACE_Priority_Reactor::init_bucket ()
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
   // This loops "ensures" exception safety.
-  for (int i = 0; i < npriorities; ++i)
+  for (int i {}; i < npriorities; ++i)
     {
       ACE_NEW (this->bucket_[i],
                QUEUE (this->tuple_allocator_));
@@ -65,7 +65,7 @@ ACE_Priority_Reactor::~ACE_Priority_Reactor ()
 {
   ACE_TRACE ("ACE_Priority_Reactor::~ACE_Priority_Reactor");
 
-  for (int i = 0; i < npriorities; ++i)
+  for (int i {}; i < npriorities; ++i)
     {
       delete this->bucket_[i];
     }
