@@ -495,7 +495,7 @@ ACE_POSIX_Proactor::post_wakeup_completions (int how_many)
 {
   ACE_POSIX_Wakeup_Completion *wakeup_completion {};
 
-  for (int ci = 0; ci < how_many; ++ci)
+  for (int ci {}; ci < how_many; ++ci)
     {
       ACE_NEW_RETURN
         (wakeup_completion,
@@ -781,7 +781,7 @@ int ACE_POSIX_AIOCB_Proactor::create_result_aiocb_list ()
                   -1);
 
   // Initialize the array.
-  for (size_t ai = 0; ai < this->aiocb_list_max_size_; ++ai)
+  for (size_t ai {}; ai < this->aiocb_list_max_size_; ++ai)
     {
       aiocb_list_[ai] = nullptr;
       result_list_[ai] = nullptr;

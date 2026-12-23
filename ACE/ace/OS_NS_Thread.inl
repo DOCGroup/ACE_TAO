@@ -92,7 +92,7 @@ ACE_TSS_Emulation::ts_object (ACE_thread_key_t const key)
         // Zero the entire TSS array.  Do it manually instead of using
         // memset, for optimum speed.  Though, memset may be faster :-)
         void **tss_base_p = reinterpret_cast<void **> (ace_tss_keys);
-        for (u_int i = 0; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
+        for (u_int i {}; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
           {
             *tss_base_p = nullptr;
           }
@@ -1738,7 +1738,7 @@ ACE_OS::sema_init (ACE_sema_t *s,
   if (creator && count)
     {
       char    c = 1;
-      for (u_int i=0; i<count ;++i)
+      for (u_int i {}; i<count ;++i)
         if (ACE_OS::write (s->fd_[1], &c, sizeof (char)) != 1)
           {
             return -1;
@@ -1997,7 +1997,7 @@ ACE_OS::sema_post (ACE_sema_t *s, u_int release_count)
   // first initialized.  Posix doesn't seem to have
   // this restriction.  Should we impose the restriction in
   // our semaphore simulation?
-  for (size_t i = 0; i < release_count; ++i)
+  for (size_t i {}; i < release_count; ++i)
     if (ACE_OS::sema_post (s) == -1)
       {
         return -1;
