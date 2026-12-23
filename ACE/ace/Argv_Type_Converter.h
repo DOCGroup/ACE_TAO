@@ -40,7 +40,6 @@ public:
 #endif  // ACE_USES_WCHAR
 
   ~ACE_Argv_Type_Converter ();
-
   ACE_Argv_Type_Converter (ACE_Argv_Type_Converter const &) = delete;
   ACE_Argv_Type_Converter (ACE_Argv_Type_Converter &&) = delete;
   ACE_Argv_Type_Converter &operator= (ACE_Argv_Type_Converter const &) = delete;
