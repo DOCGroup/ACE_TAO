@@ -261,7 +261,7 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
       std::unique_ptr<ACE_INET_Addr[]> safe_tmp { tmp };
       if (err == 0)
         {
-          for (size_t i = 0; i < cnt; ++i)
+          for (size_t i {}; i < cnt; ++i)
           {
             if (peer_tmp == tmp[i])
               {

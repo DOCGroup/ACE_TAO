@@ -77,7 +77,7 @@ TAO::FT_FaultDetectorFactory_i::~FT_FaultDetectorFactory_i ()
 void TAO::FT_FaultDetectorFactory_i::shutdown_i ()
 {
   // assume mutex is locked
-  for (size_t nDetector = 0; nDetector < this->detectors_.size(); ++nDetector)
+  for (size_t nDetector {}; nDetector < this->detectors_.size(); ++nDetector)
   {
     if (this->detectors_[nDetector])
     {

@@ -29,7 +29,7 @@ TAO_NT_Naming_Service::~TAO_NT_Naming_Service ()
 {
   if (argv_save_)
     {
-      for (int i = 0; i < argc_save_; ++i)
+      for (int i {}; i < argc_save_; ++i)
         ACE_OS::free (argv_save_[i]);
 
       ACE_OS::free (argv_save_);

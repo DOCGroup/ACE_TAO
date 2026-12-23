@@ -467,7 +467,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_structured_fault_
 
   size_t info_pos {};
   bool looking = true;
-  for (size_t pos = 0; looking && pos < this->proxy_infos_.size (); ++pos)
+  for (size_t pos {}; looking && pos < this->proxy_infos_.size (); ++pos)
   {
     ProxyInfo & pi = this->proxy_infos_[pos];
     if (CORBA::is_nil(pi.proxyVar_.in ()))
@@ -529,7 +529,7 @@ FT::FaultNotifier::ConsumerId TAO::FT_FaultNotifier_i::connect_sequence_fault_co
 
   size_t info_pos {};
   bool looking = true;
-  for (size_t pos = 0; looking && pos < this->proxy_infos_.size (); ++pos)
+  for (size_t pos {}; looking && pos < this->proxy_infos_.size (); ++pos)
   {
     ProxyInfo & pi = this->proxy_infos_[pos];
     if (CORBA::is_nil(pi.proxyVar_.in ()))

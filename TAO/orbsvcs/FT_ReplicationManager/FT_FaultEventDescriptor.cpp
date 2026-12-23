@@ -26,7 +26,7 @@ void TAO::FT_FaultEventDescriptor::dump () const
 {
   // Get the location as a string.
   std::string loc_as_string;
-  for (CORBA::ULong li = 0; li < this->location->length(); ++li)
+  for (CORBA::ULong li {}; li < this->location->length(); ++li)
   {
     if (li > 0)
     {

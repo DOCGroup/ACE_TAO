@@ -49,7 +49,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event (
   CORBA::ULong item_count = filterable.length ();
   if (TAO_debug_level > 6)
   {
-    for (CORBA::ULong n_prop = 0; n_prop < item_count; ++n_prop)
+    for (CORBA::ULong n_prop {}; n_prop < item_count; ++n_prop)
     {
       ORBSVCS_DEBUG ((LM_DEBUG,
         ACE_TEXT("TAO::FT_ReplicationManagerFaultAnalyzer::analyze_fault_event: ")
@@ -834,14 +834,14 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::add_members (
       FT_Location_Set valid_locations;
 
       // For each factory that can be used for this type...
-      for (CORBA::ULong f=0; f<factories_by_type->length(); ++f)
+      for (CORBA::ULong f {}; f<factories_by_type->length(); ++f)
       {
         // ...insert its location into valid_locations set.
         valid_locations.insert (factories_by_type[f].the_location);
       }
 
       // Now remove any locations where members already exist.
-      for (CORBA::ULong m=0; m<num_members; ++m)
+      for (CORBA::ULong m {}; m<num_members; ++m)
       {
         if (valid_locations.find (locations[m]))
           valid_locations.remove (locations[m]);
