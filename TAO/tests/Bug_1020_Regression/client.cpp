@@ -117,7 +117,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Test::Payload payload (16);
       payload.length (16);
-      for (int i = 0; i != 4; ++i)
+      for (int i {}; i != 4; ++i)
         {
           server->start_task (echo.in ());
         }

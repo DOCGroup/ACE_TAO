@@ -117,7 +117,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       ACE_DEBUG ((LM_DEBUG, "Waiting for peers . . . "));
-      for (int i = 0;
+      for (int i {};
            i != 30 && !coordinator_impl->has_all_peers ();
            ++i)
         {
@@ -164,7 +164,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           Test::Session_List other_sessions (options.peer_count - 1);
           other_sessions.length (options.peer_count - 1);
           CORBA::ULong count {};
-          for (CORBA::ULong k = 0; k != options.peer_count; ++k)
+          for (CORBA::ULong k {}; k != options.peer_count; ++k)
             {
               if (k == j)
               {
@@ -180,7 +180,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "done.\n"));
 
       ACE_DEBUG ((LM_DEBUG, "Waiting for sessions . . .\n"));
-      for (int k = 0;
+      for (int k {};
            k != 300 && !session_control_impl->all_sessions_finished ();
            ++k)
         {
