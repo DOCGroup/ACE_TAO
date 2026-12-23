@@ -35,7 +35,7 @@
 class Gen_Perf
 {
 public:
-  Gen_Perf () = default;
+  Gen_Perf ();
 
   Gen_Perf (Gen_Perf const &) = delete;
   Gen_Perf (Gen_Perf &&) = delete;

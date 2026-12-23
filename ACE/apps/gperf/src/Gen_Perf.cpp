@@ -30,6 +30,8 @@
 /// Current release version.
 extern char const *version_string;
 
+Gen_Perf::Gen_Perf () = default;
+
 /// Merge two disjoint hash key multisets to form the ordered disjoint
 /// union of the sets.  (In a multiset, an element can occur multiple
 /// times).  Precondition: both set1 and set2 must be
