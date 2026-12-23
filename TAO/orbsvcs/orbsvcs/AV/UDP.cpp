@@ -134,7 +134,7 @@ TAO_AV_UDP_Flow_Handler::change_qos(AVStreams::QoS qos)
             {
               tos |= ecn;
             }
-          ret = sock_dgram_.set_option(IPPROTO_IP, IP_TOS, (int *)std::addressof (tos) , static_cast<int> (sizeof(tos)));
+          ret = sock_dgram_.set_option (IPPROTO_IP, IP_TOS, std::addressof (tos), static_cast<int> (sizeof (tos)));
 
           if(TAO_debug_level > 1)
             {

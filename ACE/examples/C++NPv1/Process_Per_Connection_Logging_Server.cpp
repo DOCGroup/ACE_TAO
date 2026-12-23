@@ -194,7 +194,7 @@ Process_Per_Connection_Logging_Server::run_worker (int, char *argv[])
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // Register to receive the <SIGTERM> signal.
-  ACE_Sig_Action const sa ((ACE_SignalHandler)sigterm_handler, SIGTERM);
+  ACE_Sig_Action const sa (sigterm_handler, SIGTERM);
 
   Process_Per_Connection_Logging_Server server;
 

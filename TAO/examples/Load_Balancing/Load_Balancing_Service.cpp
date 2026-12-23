@@ -18,7 +18,7 @@ int
 Load_Balancing_Service::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("do:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

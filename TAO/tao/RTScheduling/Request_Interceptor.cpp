@@ -60,7 +60,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
             }
 
           // Create new DT.
-          RTScheduling::DistributableThread_var dt =
+          RTScheduling::DistributableThread_var const dt =
             TAO_DistributableThread_Factory::create_DT ();
 
           // Add new DT to map.
@@ -78,7 +78,7 @@ Client_Interceptor::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
           // the new <sched_param> is the current
           // <implicit_sched_param> and there is no
           // segment name.
-          CORBA::Policy_var implicit_sched_param =
+          CORBA::Policy_var const implicit_sched_param =
             current->implicit_scheduling_parameter ();
           ACE_NEW (new_current,
                    TAO_RTScheduler_Current_i (current->orb (),

@@ -155,7 +155,7 @@ run_main (int, ACE_TCHAR *[])
 
   if (ACE_Thread_Manager::instance ()->spawn
       (ACE_THR_FUNC (producer),
-       (void *) &msg_queue,
+       &msg_queue,
        THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

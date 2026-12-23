@@ -14,7 +14,7 @@
 #include "ace/OS_NS_stdlib.h"
 
 /// Max number of bytes on each message block
-const size_t max_block_length = 256;
+constexpr size_t max_block_length {256};
 
 static TAO_Queued_Message *
 create_new_message ()
@@ -96,7 +96,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
   int add_count {};
   int del_count {};
 
-  const int iterations = 100;
+  constexpr int iterations {100};
   int i;
 
   for (i = 0; i != iterations; ++i)

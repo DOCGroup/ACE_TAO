@@ -191,9 +191,9 @@ ACE::get_bcast_addr (ACE_UINT32 &bcast_addr,
       else
         std::memcpy (&ip_addr.sin_addr.s_addr,
 # ifdef ACE_HOSTENT_H_ADDR
-                    (char *) hp->ACE_HOSTENT_H_ADDR,
+                    hp->ACE_HOSTENT_H_ADDR,
 # else
-                    (char *) hp->h_addr,
+                    hp->h_addr,
 # endif
                     hp->h_length);
     }

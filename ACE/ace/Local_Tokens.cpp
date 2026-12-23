@@ -164,7 +164,7 @@ ACE_TPQ_Entry::client_id (ACE_TCHAR const *id)
     }
 
   ACE_OS::strsncpy (this->client_id_,
-                    (ACE_TCHAR *) id,
+                    id,
                     ACE_MAXCLIENTIDLEN);
 }
 
@@ -215,7 +215,7 @@ ACE_TSS_TPQ_Entry::operator ACE_TPQ_Entry * ()
   // the same as the subclass, so that the slicing works .
   ACE_TPQ_ENTRY::proxy (const_cast<ACE_Token_Proxy *> (this->proxy_));
   ACE_TPQ_ENTRY::client_id (this->client_id_);
-  return  (ACE_TPQ_Entry *) this;
+  return this;
 #endif /* !ACE_NO_TSS_TOKENS */
 }
 
@@ -261,8 +261,8 @@ ACE_TPQ_Iterator::dump () const
   ACE_TRACE ("ACE_TPQ_Iterator::dump");
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("ACE_TPQ_Iterator::dump:\n")
-              ACE_TEXT (" current_ = %d\n"),
-              (long) this->current_));
+              ACE_TEXT (" current_ = %@\n"),
+              this->current_));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("head_ and tail_\n")));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
@@ -1442,7 +1442,7 @@ ACE_Token_Proxy::handle_options (ACE_Synch_Options &options,
     // Synchronous.
     {
       // Block on condition variable.
-      while (cv.wait ((ACE_Time_Value *) options.time_value ()) == -1)
+      while (cv.wait (options.time_value ()) == -1)
         {
           // Note, this should obey whatever thread-specific
           // interrupt policy is currently in place...

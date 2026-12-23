@@ -99,13 +99,13 @@ operator>> (ACE_SOCK_IOStream & stream, qchar *buf)
   // if we don't have a quote, append until we see space
   if (c != '"')
     for (*buf++ = c;
-         (void *) stream.get (c) && !ACE_OS::ace_isspace (c);
+         stream.get (c) && !ACE_OS::ace_isspace (c);
          *buf++ = c)
       {
         continue;
       }
   else
-    for (; (void *) stream.get (c) && c != '"'; *buf++ = c)
+    for (; stream.get (c) && c != '"'; *buf++ = c)
       if (c == '\\')
         {
           stream.get (c);
@@ -238,10 +238,10 @@ client (void *arg = 0)
   server >> d;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT (" (%P|%t) Client Received: int %d float %f long %d float %f double %f\n"),
+              ACE_TEXT (" (%P|%t) Client Received: int %d float %f long %Ld float %f double %f\n"),
               i,
               f1,
-              (int) l,
+              l,
               f2,
               d));
 
@@ -290,7 +290,7 @@ server (void *arg = 0)
 
 #if defined (ACE_HAS_THREADS)
   if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (client),
-                                              (void *) &server_addr,
+                                              &server_addr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT (" (%t) %p\n"),
@@ -373,10 +373,10 @@ server (void *arg = 0)
   client_handler >> i >> f1 >> l >> f2 >> d;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT (" (%P|%t) Server Received: int %d float %f long %d float %f double %f\n"),
+              ACE_TEXT (" (%P|%t) Server Received: int %d float %f long %Ld float %f double %f\n"),
               i,
               f1,
-              (int) l,
+              l,
               f2,
               d));
 
@@ -439,7 +439,7 @@ spawn ()
           }
         else
           {
-            client ((void *) std::addressof (server_addr));
+            client (std::addressof (server_addr));
           }
         ACE_END_LOG;
         break;

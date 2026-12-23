@@ -58,7 +58,7 @@ int
 Notify_Logging_Service::parse_args (int argc, ACE_TCHAR * argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:o:p:t:x"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {

@@ -41,13 +41,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_CEC_Default_Factory::~TAO_CEC_Default_Factory ()
-{
-  if (orbid_dupped_ != 0)
-    {
-      ACE_OS::free (orbid_);
-    }
-}
+TAO_CEC_Default_Factory::~TAO_CEC_Default_Factory () = default;
 
 int
 TAO_CEC_Default_Factory::init_svcs ()
@@ -272,8 +266,7 @@ TAO_CEC_Default_Factory::init (int argc, ACE_TCHAR* argv[])
           if (arg_shifter.is_parameter_next ())
             {
               // Copy argument for later use
-              this->orbid_ = ACE_OS::strdup(ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ()));
-              orbid_dupped_ = 1;
+              this->orbid_ = ACE_TEXT_ALWAYS_CHAR(arg_shifter.get_current ());
               arg_shifter.consume_arg ();
             }
         }
@@ -519,7 +512,7 @@ TAO_CEC_Default_Factory::create_pulling_strategy (TAO_CEC_EventChannel *ec)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->reactive_pulling_period_);
       return new TAO_CEC_Reactive_Pulling_Strategy (
@@ -1514,7 +1507,7 @@ TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_EventChannel* ec)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->consumer_control_period_);
       return new TAO_CEC_Reactive_ConsumerControl (
@@ -1535,7 +1528,7 @@ TAO_CEC_Default_Factory::create_consumer_control (TAO_CEC_TypedEventChannel* ec)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->consumer_control_period_);
       return new TAO_CEC_Reactive_ConsumerControl (
@@ -1564,7 +1557,7 @@ TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_EventChannel* ec)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->supplier_control_period_);
       return new TAO_CEC_Reactive_SupplierControl (
@@ -1587,7 +1580,7 @@ TAO_CEC_Default_Factory::create_supplier_control (TAO_CEC_TypedEventChannel* ec)
     {
       int argc {};
       ACE_TCHAR **argv {};
-      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_);
+      CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
 
       ACE_Time_Value const rate (0, this->supplier_control_period_);
       return new TAO_CEC_Reactive_SupplierControl (
@@ -1611,7 +1604,7 @@ CORBA::Policy_ptr TAO_CEC_Default_Factory::create_roundtrip_timeout_policy
   //get the existing orb
   int fake_argc {};
   ACE_TCHAR **fake_argv {};
-  CORBA::ORB_var const orb = CORBA::ORB_init (fake_argc, fake_argv, this->orbid_);
+  CORBA::ORB_var const orb = CORBA::ORB_init (fake_argc, fake_argv, this->orbid_.c_str ());
 
   CORBA::Any value;
   TimeBase::TimeT timet;

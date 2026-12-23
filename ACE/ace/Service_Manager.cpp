@@ -352,7 +352,7 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   // '\n' or '\r' is found in the buffer, otherwise the buffer
   // contains an incomplete string.
 
-  int error;
+  int error {};
 
   do
     {

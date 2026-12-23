@@ -70,7 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,  "Creating union using default descriminant of mlu_char type\n"));
       MultiLabelUnion mlu;
       mlu.mlu_char ('x');
-      CORBA::Any any;
+      CORBA::Any any {};
       any <<= mlu;
       bool error = checkResult (any, mlu);
 

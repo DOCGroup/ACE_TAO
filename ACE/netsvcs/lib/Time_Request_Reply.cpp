@@ -119,7 +119,7 @@ ACE_Time_Request::encode (void *&buf)
   ACE_TRACE ("ACE_Time_Request::encode");
   // Compute the length *before* doing the marshaling.
 
-  buf = (void *) std::addressof (this->transfer_);
+  buf = std::addressof (this->transfer_);
   this->transfer_.block_forever_ = ACE_HTONL (this->transfer_.block_forever_);
   this->transfer_.usec_timeout_  = ACE_HTONL (this->transfer_.usec_timeout_);
   this->transfer_.msg_type_      = ACE_HTONL (this->transfer_.msg_type_);

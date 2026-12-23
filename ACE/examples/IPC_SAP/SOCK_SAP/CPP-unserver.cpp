@@ -141,7 +141,7 @@ run_event_loop (ACE_TCHAR const rendezvous[])
         }
 
 #if defined (ACE_HAS_THREADS)
-      if (ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) server,
+      if (ACE_Thread_Manager::instance ()->spawn (server,
                                                   reinterpret_cast<void *> (new_stream.get_handle ()),
                                                   THR_DETACHED) == -1)
         {

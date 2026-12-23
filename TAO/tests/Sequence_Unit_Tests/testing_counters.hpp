@@ -46,8 +46,8 @@ public:
   }
 
 private:
-  long count_;
-  long failure_countdown_;
+  long count_ {};
+  long failure_countdown_ {};
 };
 
 /**

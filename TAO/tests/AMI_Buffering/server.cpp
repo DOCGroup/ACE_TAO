@@ -10,7 +10,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -65,7 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var tmp =
         orb->string_to_object (ior);
 
-      Test::AMI_Buffering_Admin_var admin =
+      Test::AMI_Buffering_Admin_var const admin =
         Test::AMI_Buffering_Admin::_narrow (tmp.in ());
 
       if (CORBA::is_nil (admin.in ()))

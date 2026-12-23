@@ -26,7 +26,7 @@ ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("arg_ = %s"), this->arg_));
-  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("quote_arg_ = %d"), (int)this->quote_arg_));
+  ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("quote_arg_ = %d"), this->quote_arg_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -281,7 +281,7 @@ ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
   if (this->argv_ != nullptr)
     {
       for (int i {}; this->argv_[i] != nullptr; i++)
-        ACE_OS::free ((void *) this->argv_[i]);
+        ACE_OS::free (this->argv_[i]);
 
 #if defined (ACE_HAS_ALLOC_HOOKS)
       ACE_Allocator::instance()->free (this->argv_);
@@ -323,9 +323,9 @@ ACE_ARGV_T<CHAR_TYPE>::~ACE_ARGV_T ()
   if (this->argv_ != nullptr)
     for (int i {}; this->argv_[i] != nullptr; i++)
 #if defined (ACE_HAS_ALLOC_HOOKS)
-      ACE_Allocator::instance()->free ((void *) this->argv_[i]);
+      ACE_Allocator::instance()->free (this->argv_[i]);
 #else
-      ACE_OS::free ((void *) this->argv_[i]);
+      ACE_OS::free (this->argv_[i]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
 

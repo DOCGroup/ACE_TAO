@@ -101,7 +101,7 @@ client (void *)
   if (stream.send (4,
                    (void *) &mes_len,
                    sizeof (size_t),
-                   (void *)buf,
+                   buf,
                    ACE_OS::strlen (buf) + 1) == -1)
 
     ACE_ERROR ((LM_ERROR,
@@ -298,7 +298,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   if (reactor.schedule_timer (std::addressof (evh),
-                              (const void *) lbl,
+                              lbl,
                               ACE_Time_Value (2),
                               ACE_Time_Value (2))==-1)
     {
@@ -307,7 +307,7 @@ run_main (int argc, ACE_TCHAR *argv[])
                         -1);
     }
 
-  ACE_Thread_Manager::instance ()->spawn ((ACE_THR_FUNC) client,
+  ACE_Thread_Manager::instance ()->spawn (client,
                                           nullptr,
                                           THR_NEW_LWP | THR_DETACHED);
 

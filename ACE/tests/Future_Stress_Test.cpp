@@ -65,7 +65,7 @@ ACE_THR_FUNC_RETURN runner (void* args)
     ACE_hthread_t thread_id;
     int const expected_res = config.a+config.b*config.c;
     int actual_res = -1;
-    if (ACE_Thread::spawn((ACE_THR_FUNC)worker,
+    if (ACE_Thread::spawn(worker,
                         static_cast<void*>(&config), THR_NEW_LWP | THR_JOINABLE, nullptr,
                         &thread_id) == -1)
     {

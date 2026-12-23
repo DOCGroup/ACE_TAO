@@ -98,7 +98,7 @@ Echo_Client_Request_Interceptor::send_request (
       ri->add_request_service_context (sc, false);
 
       // Check that the request service context can be retrieved.
-      IOP::ServiceContext_var sc2 =
+      IOP::ServiceContext_var const sc2 =
         ri->get_request_service_context (::service_id);
 
       const char *buf2 =

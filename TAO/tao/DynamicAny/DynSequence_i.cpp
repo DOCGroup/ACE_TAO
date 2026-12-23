@@ -76,7 +76,7 @@ TAO_DynSequence_i::init (CORBA::Any const &any)
   this->init_common ();
 
   // Get the type of the sequence elments.
-  CORBA::TypeCode_var field_tc =
+  CORBA::TypeCode_var const field_tc =
     this->get_element_type ();
 
   for (CORBA::ULong i {}; i < length; ++i)
@@ -242,7 +242,7 @@ TAO_DynSequence_i::get_elements ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::ULong length = static_cast<CORBA::ULong> (this->da_members_.size ());
+  CORBA::ULong const length = static_cast<CORBA::ULong> (this->da_members_.size ());
 
   DynamicAny::AnySeq *elements;
   ACE_NEW_THROW_EX (elements,
@@ -488,7 +488,7 @@ TAO_DynSequence_i::from_any (CORBA::Any const &any)
           this->da_members_.size (arg_length);
         }
 
-      CORBA::TypeCode_var field_tc =
+      CORBA::TypeCode_var const field_tc =
         this->get_element_type ();
 
       for (CORBA::ULong i {}; i < arg_length; ++i)

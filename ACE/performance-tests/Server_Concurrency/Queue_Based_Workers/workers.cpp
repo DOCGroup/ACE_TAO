@@ -227,7 +227,7 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT ("m:s:w:b:t:d:"));
-  int c;
+  int c {};
 
   while ((c = get_opt ()) != -1)
     {

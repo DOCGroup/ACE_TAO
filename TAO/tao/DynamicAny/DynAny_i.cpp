@@ -421,10 +421,10 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
       }
     case CORBA::tk_string:
       {
-        CORBA::TypeCode_var unaliased_tc =
+        CORBA::TypeCode_var const unaliased_tc =
           TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
-        CORBA::ULong bound =
+        CORBA::ULong const bound =
           unaliased_tc->length ();
 
         char const* rhs_v, *lhs_v;
@@ -455,7 +455,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
       }
     case CORBA::tk_wstring:
       {
-        CORBA::TypeCode_var unaliased_tc =
+        CORBA::TypeCode_var const unaliased_tc =
           TAO_DynAnyFactory::strip_alias (this->type_.in ());
 
         CORBA::ULong const bound = unaliased_tc->length ();

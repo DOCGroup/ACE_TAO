@@ -10,7 +10,7 @@
 class Consumer : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  enum { N_THREADS = 5 };
+  static constexpr int N_THREADS {5};
 
   Consumer (ACE_Semaphore &psema, ACE_Semaphore &csema)
     : psema_(psema), csema_(csema), exit_condition_(0)
@@ -77,7 +77,7 @@ private:
 class Producer : public ACE_Task_Base
 {
 public:
-  enum { MAX_PROD = 128 };
+  static constexpr int MAX_PROD {128};
 
   Producer (ACE_Semaphore &psema, ACE_Semaphore &csema, Consumer &consumer)
       : psema_(psema), csema_(csema), consumer_(consumer)

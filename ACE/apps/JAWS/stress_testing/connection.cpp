@@ -39,7 +39,7 @@ int connection::connect(char *hostname_opt_port, int tcp_nodelay, int sockbufsiz
 
     if (p && stream_.set_option (p->p_proto,
                                  TCP_NODELAY,
-                                 (char *)& one,
+                                 &one,
                                  sizeof (one)))
     {
       ACE_OS::perror ("tcp_nodelay");

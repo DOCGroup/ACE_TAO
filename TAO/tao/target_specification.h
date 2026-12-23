@@ -106,7 +106,7 @@ private:
   TAO_Target_Address specifier_;
 
   /// The profile index
-  CORBA::ULong profile_index_;
+  CORBA::ULong profile_index_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

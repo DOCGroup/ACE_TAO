@@ -311,7 +311,7 @@ bool operator>=( Oid const &x,Oid const &y)
 /// Return the WinSNMP OID representation.
 SmiLPOID Oid::oidval()
 {
-  return (SmiLPOID) std::addressof (smival.value.oid);
+  return std::addressof (smival.value.oid);
 }
 
 /// Set this OID from raw integer values.

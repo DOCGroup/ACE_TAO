@@ -59,7 +59,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   if (ACE_Thread_Manager::instance ()->spawn_n
       (int(n_threads), ACE_THR_FUNC (tester),
-       (void *) &args, THR_NEW_LWP | THR_DETACHED) == -1)
+       &args, THR_NEW_LWP | THR_DETACHED) == -1)
   {
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "spawn_n"), 1);
   }

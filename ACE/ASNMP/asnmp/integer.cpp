@@ -152,7 +152,7 @@ int SnmpInt32::valid() const
 // overloaded assignment
 SnmpInt32 &SnmpInt32::operator= (long const i)
 {
-  this->smival.value.sNumber = (unsigned long) i;
+  this->smival.value.sNumber = i;
   valid_flag = true;
   return *this;
 }
@@ -195,7 +195,7 @@ SnmpSyntax& SnmpInt32::operator=( SnmpSyntax &in_val)
 // otherwise, behave like a long int
 SnmpInt32::operator long()
 {
-  return (long) smival.value.sNumber;
+  return smival.value.sNumber;
 }
 
 // clone - create a new instance of this Value

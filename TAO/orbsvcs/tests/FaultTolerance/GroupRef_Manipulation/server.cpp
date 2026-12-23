@@ -19,7 +19,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -181,7 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       CORBA::Object_var const obj2 = first_poa->servant_to_reference (&servant2);
 
-      (void) add_ft_prop (orb.in (),
+      add_ft_prop (orb.in (),
                           obj1.in (),
                           obj2.in ());
 

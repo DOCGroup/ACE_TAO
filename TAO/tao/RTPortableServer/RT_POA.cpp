@@ -139,7 +139,7 @@ TAO_RT_POA::validate_priority (RTCORBA::Priority priority)
     // Else we are dealing with a thread pool without lanes.
     {
       // Check if we have bands.
-      CORBA::Policy_var bands =
+      CORBA::Policy_var const bands =
         this->policies ().get_cached_policy (
           TAO_CACHED_POLICY_RT_PRIORITY_BANDED_CONNECTION);
 
@@ -445,7 +445,7 @@ TAO_RT_POA::client_exposed_policies (CORBA::Short object_priority)
 
   if (poa_priority != TAO_INVALID_PRIORITY)
     {
-      TAO::Portable_Server::Cached_Policies::PriorityModel priority_model =
+      TAO::Portable_Server::Cached_Policies::PriorityModel const priority_model =
         this->cached_policies_.priority_model ();
 
       // If the priority model is client propagated, let the client

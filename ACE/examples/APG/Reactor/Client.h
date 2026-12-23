@@ -45,7 +45,7 @@ public:
                       void const *act = nullptr) override;
 
 private:
-  enum { ITERATIONS = 5 };
+  static constexpr int ITERATIONS = 5;
   int iterations_ {};
   ACE_Reactor_Notification_Strategy notifier_;
 };

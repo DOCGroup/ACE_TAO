@@ -496,7 +496,7 @@ u_char * asn1::parse_length( u_char *data,
       return nullptr;
     }
     // fixed
-    std::memcpy(length, data + 1, (int)lengthbyte);
+    std::memcpy (length, data + 1, lengthbyte);
     *length = ACE_NTOHL(*length);
     *length >>= (8 * ((sizeof *length) - lengthbyte));
     return data + lengthbyte + 1;
@@ -594,9 +594,9 @@ u_char *asn1::parse_objid( u_char *data,
   while (length > 0 && (*objidlength)-- > 0){
     subidentifier = 0;
     do {        /* shift and add in low order 7 bits */
-      subidentifier = (subidentifier << 7) + (*(u_char *)bufp & ~ASN_BIT8);
+      subidentifier = (subidentifier << 7) + (*bufp & ~ASN_BIT8);
       --length;
-    } while (*(u_char *)bufp++ & ASN_BIT8);     /* last byte has high bit clear */
+    } while (*bufp++ & ASN_BIT8);     /* last byte has high bit clear */
     if (subidentifier > (u_long)MAX_SUBID){
       ASNERROR("subidentifier too long");
       return nullptr;
@@ -1201,7 +1201,7 @@ u_char *cmu_snmp::auth_build( u_char *data,
     return nullptr;
   }
 
-  return (u_char *)data;
+  return data;
 }
 
 // build a variable binding
@@ -1322,7 +1322,7 @@ int cmu_snmp::build( struct snmp_pdu *pdu, u_char *packet,
   for(vp = pdu->variables; vp; vp = vp->next_variable) {
     cp = cmu_snmp::build_var_op( cp, vp->name,
                            &vp->name_length, vp->type,
-                           vp->val_len, (u_char *)vp->val.string,
+                           vp->val_len, vp->val.string,
                            &length);
     if (cp == nullptr)
     {
@@ -1524,7 +1524,7 @@ u_char *cmu_snmp::auth_parse(u_char *data,
     return nullptr;
   }
 
-  return (u_char *)data;
+  return data;
 }
 
 /* u_char *data,  // IN - pointer to the start of object
@@ -1766,7 +1766,7 @@ int cmu_snmp::parse( struct snmp_pdu *pdu,
     case SMI_UINTEGER:
       ACE_NEW_RETURN(vp->val.integer,long, -1);
       vp->val_len = sizeof(long);
-      asn1::parse_int(var_val, &len, &vp->type, (long *)vp->val.integer, sizeof(vp->val.integer));
+      asn1::parse_int(var_val, &len, &vp->type, vp->val.integer, sizeof(vp->val.integer));
       break;
     case SMI_COUNTER64:
       ACE_NEW_RETURN(vp->val.counter64, counter64, -1);
