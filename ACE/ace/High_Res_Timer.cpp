@@ -256,7 +256,7 @@ ACE_High_Res_Timer::calibrate (ACE_UINT32 const usec,
   // In units of 100 usec, to avoid overflow.
   ACE_Stats actual_sleeps;
 
-  for (u_int i = 0;
+  for (u_int i {};
        i < iterations;
        ++i)
     {

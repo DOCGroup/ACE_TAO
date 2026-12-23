@@ -82,7 +82,7 @@ ACE_NS_String::strstr (ACE_NS_String const &s) const
       size_t const len = (this->len_ - s.len_) / sizeof (ACE_WCHAR_T);
       size_t const pat_len = s.len_ / sizeof (ACE_WCHAR_T) - 1;
 
-      for (size_t i = 0; i <= len; ++i)
+      for (size_t i {}; i <= len; ++i)
         {
           size_t j;
 

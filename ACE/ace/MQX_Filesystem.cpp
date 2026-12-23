@@ -26,7 +26,7 @@ MQX_Filesystem::MQX_Filesystem ()
   , last_fd_ (-1)
 {
   // Initialize files_
-  for (unsigned i = 0; i < FOPEN_MAX; ++i)
+  for (unsigned i {}; i < FOPEN_MAX; ++i)
     {
       files_[i].fd = -1;
       files_[i].mqx_file = 0;
@@ -447,7 +447,7 @@ MQX_Filesystem::rename (char const *oldpath, char const *newpath)
 MQX_Filesystem::File *
 MQX_Filesystem::get_file (int fd)
 {
-  for (int i = 0; i < FOPEN_MAX; ++i)
+  for (int i {}; i < FOPEN_MAX; ++i)
     {
       if (files_[i].fd == fd)
         {

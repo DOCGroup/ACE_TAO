@@ -178,7 +178,7 @@ ACE_TSS_Emulation::tss_base (void* ts_storage[], u_int *ts_created)
           // faster :-)
           void **tss_base_p = ts_storage;
 
-          for (u_int i = 0;
+          for (u_int i {};
                i < ACE_TSS_THREAD_KEYS_MAX;
                ++i)
             *tss_base_p++ = 0;
@@ -311,7 +311,7 @@ ACE_TSS_Emulation::tss_open (void *ts_storage[ACE_TSS_THREAD_KEYS_MAX])
       // Zero the entire TSS array.  Do it manually instead of using
       // memset, for optimum speed.  Though, memset may be faster :-)
       void **tss_base_p = tss_base ();
-      for (u_int i = 0; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
+      for (u_int i {}; i < ACE_TSS_THREAD_KEYS_MAX; ++i, ++tss_base_p)
         {
           *tss_base_p = nullptr;
         }
@@ -435,7 +435,7 @@ ACE_TSS_Info::dump ()
 
 ACE_TSS_Keys::ACE_TSS_Keys ()
 {
-  for (u_int i = 0; i < ACE_WORDS; ++i)
+  for (u_int i {}; i < ACE_WORDS; ++i)
     {
       key_bit_words_[i] = 0;
     }
@@ -803,7 +803,7 @@ ACE_TSS_Cleanup::thread_exit ()
         ++d_count;
       }
   } // end of guard scope
-  for (unsigned int d_index = 0; d_index < d_count; ++d_index)
+  for (unsigned int d_index {}; d_index < d_count; ++d_index)
     {
       (*destructor[d_index])(tss_obj[d_index]);
 #if defined (ACE_HAS_TSS_EMULATION)
@@ -981,7 +981,7 @@ ACE_TSS_Cleanup::dump ()
   // Iterate through all the thread-specific items and dump them all.
 
   ACE_TSS_TABLE_ITERATOR key_info = table_;
-  for (unsigned int i = 0;
+  for (unsigned int i {};
        i < ACE_DEFAULT_THREAD_KEYS;
        ++key_info, ++i)
     key_info->dump ();
@@ -2860,7 +2860,7 @@ ACE_OS::event_pulse (ACE_event_t *event)
             {
               event->eventdata_->signal_count_ =
                 event->eventdata_->waiting_threads_;
-              for (unsigned long i = 0;
+              for (unsigned long i {};
                    i < event->eventdata_->signal_count_; ++i)
                 if (ACE_OS::sema_post (&event->semaphore_) != 0)
                   {
@@ -3546,7 +3546,7 @@ public:
   void *acquire (unsigned &slot)
   {
     LockGuard guard (lock_);
-    for (unsigned i = 0; i < NUM_DYNAMIC_THREADS; ++i)
+    for (unsigned i {}; i < NUM_DYNAMIC_THREADS; ++i)
       {
         StackInfo &si = stack_pool_info_[i];
         if (!si.occupied)
@@ -3575,7 +3575,7 @@ public:
   bool release (ACE_hthread_t id)
   {
     LockGuard guard (lock_);
-    for (unsigned i = 0; i < NUM_DYNAMIC_THREADS; ++i)
+    for (unsigned i {}; i < NUM_DYNAMIC_THREADS; ++i)
       {
         StackInfo &si = stack_pool_info_[i];
         if (si.id == id)
@@ -5138,7 +5138,7 @@ add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
   char indouble {};
   size_t previous {};
       // We use <= to make sure that we get the last argument
-      for (size_t i = 0; i <= length; ++i)
+      for (size_t i {}; i <= length; ++i)
         {
           // Is it a double quote that hasn't been escaped?
           if (string[i] == '\"' && (i == 0 || string[i - 1] != '\\'))

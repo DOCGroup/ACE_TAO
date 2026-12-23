@@ -109,7 +109,7 @@ ACE_Log_Msg_NT_Event_Log::log (ACE_Log_Record &log_record)
     }
 
   size_t end {};
-  for (size_t i = 0, j = 0;
+  for (size_t i {}, j {};
        i < maxlen;
        ++i)
     {
