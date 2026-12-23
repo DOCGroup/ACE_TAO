@@ -12,6 +12,7 @@
 #include <memory>
 #include "ace/OS_NS_string.h"
 #include <cstring>
+#include <iterator>
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Config.h"
@@ -188,9 +189,6 @@ Producer::svc ()
       else
         {
           mb->wr_ptr (n);
-          // NUL-terminate the string (since we use strlen() on it
-          // later).
-          mb->rd_ptr ()[n] = '\0';
 
           if (this->put_next (mb) == -1)
           ACE_ERROR ((LM_ERROR,
@@ -244,7 +242,7 @@ Consumer::svc ()
         {
           ACE_OS::write (ACE_STDOUT,
                          mb->rd_ptr (),
-                         std::strlen (mb->rd_ptr ()));
+                         mb->length ());
         }
 
       mb->release ();
@@ -276,22 +274,32 @@ Filter::put (ACE_Message_Block *mb,
   else
     {
       char buf[BUFSIZ];
+      size_t const payload_length = mb->length ();
 
-      // Stash a copy of the buffer away.
-      ACE_OS::strncpy (buf, mb->rd_ptr (), std::size (buf));
+      // Preserve every byte of the input chunk.
+      std::memcpy (buf, mb->rd_ptr (), payload_length);
 
       // Increase the size of the buffer large enough that it will be
       // reallocated (in order to test the reallocation mechanisms).
 
-      mb->size (mb->length () + BUFSIZ);
-      mb->length (mb->size ());
+      if (mb->size (payload_length + BUFSIZ) == -1)
+        {
+          mb->release ();
+          return -1;
+        }
 
-      // Prepend the line count in front of the buffer.
-      ACE_OS::sprintf (mb->rd_ptr (),
-                       ACE_SIZE_T_FORMAT_SPECIFIER
-                       ": %s",
-                       this->count_++,
-                       buf);
+      // Prepend the chunk number and append the original bytes.
+      int const prefix_length = ACE_OS::snprintf (mb->rd_ptr (), BUFSIZ,
+                                                  ACE_SIZE_T_FORMAT_SPECIFIER_ASCII ": ",
+                                                  this->count_);
+      if (prefix_length < 0 || static_cast<size_t> (prefix_length) >= BUFSIZ)
+        {
+          mb->release ();
+          return -1;
+        }
+      ++this->count_;
+      std::memcpy (mb->rd_ptr () + prefix_length, buf, payload_length);
+      mb->length (static_cast<size_t> (prefix_length) + payload_length);
       return this->put_next (mb, tv);
     }
 }
