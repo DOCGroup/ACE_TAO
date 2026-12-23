@@ -95,7 +95,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     if (!msgBuf)
       {
         errno = ENOMEM;
-        return 0;
+        return ACE_THR_FUNC_RETURN_NULL;
       }
 
     // read the buffer
@@ -116,7 +116,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
                        0);
   } while (--numIterations);
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // sets up the dataModeSocket Stream, reads the test header infomation

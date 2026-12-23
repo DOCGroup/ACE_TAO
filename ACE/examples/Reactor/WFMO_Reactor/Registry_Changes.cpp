@@ -119,7 +119,7 @@ worker (void *data)
       stop_test = 1;
       event_handler->context ().unbind_context (temp_context_name);
     }
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
