@@ -360,7 +360,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::find_description_i (u_long i)
   else
     {
       EVENT_DESCRIPTIONS::iterator iterator = this->sorted_event_descriptions_.begin ();
-      for (u_long j = 0;
+      for (u_long j {};
            j < this->sorted_event_descriptions_.size () - 1;
            ++iterator, ++j)
         {

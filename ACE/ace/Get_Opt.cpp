@@ -663,7 +663,7 @@ ACE_Get_Opt::dump () const
 
   // now loop through the
   size_t const size = this->long_opts_.size ();
-  for (u_int i = 0; i < size ; ++i)
+  for (u_int i {}; i < size ; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")
                   ACE_TEXT ("long_option name_ = %s\n")

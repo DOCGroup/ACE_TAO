@@ -136,7 +136,7 @@ ACE_Select_Reactor_Handler_Repository::unbind_all ()
   map_type::iterator pos =
     this->event_handlers_.begin ();  // iterator == ACE_Event_Handler*
 
-  for (ACE_HANDLE handle = 0;
+  for (ACE_HANDLE handle {};
        handle < this->max_handlep1_;
        ++handle)
     {

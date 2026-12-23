@@ -1003,7 +1003,7 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
   // Re-calculate number bytes to write
   bytes_to_write = 0;
 
-  for ( int i=0; i < iovcnt ; ++i )
+  for ( int i {}; i < iovcnt ; ++i )
     bytes_to_write += iov[i].iov_len;
 
   if ( bytes_to_write == 0 )

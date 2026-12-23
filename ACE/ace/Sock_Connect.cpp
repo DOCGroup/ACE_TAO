@@ -1087,7 +1087,7 @@ ip_check (int &ipvn_enabled, int pf)
       recursing = false;
 
       bool found = false;
-      for (size_t i = 0; !found && i < if_cnt; ++i)
+      for (size_t i {}; !found && i < if_cnt; ++i)
         {
           found = (if_addrs[i].get_type () == pf);
         }
