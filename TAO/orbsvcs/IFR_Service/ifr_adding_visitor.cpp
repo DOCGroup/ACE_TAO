@@ -263,7 +263,7 @@ decode_wide_literal (std::string const &source,
               return false;
             }
 
-          for (unsigned int i = 0; i < continuation_count; ++i)
+          for (unsigned int i {}; i < continuation_count; ++i)
             {
               if (source_index >= source.size ())
                 {
@@ -542,7 +542,7 @@ ifr_adding_visitor::visit_interface (AST_Interface *node)
                       CORBA::ContainedSeq_var contents =
                         iface->contents (CORBA::dk_all, true);
 
-                      for (CORBA::ULong i = 0; i < contents->length (); ++i)
+                      for (CORBA::ULong i {}; i < contents->length (); ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -563,7 +563,7 @@ ifr_adding_visitor::visit_interface (AST_Interface *node)
               CORBA::Contained_var result;
 
               // Construct a list of the parents.
-              for (CORBA::ULong i = 0; i < n_parents; ++i)
+          for (CORBA::ULong i {}; i < n_parents; ++i)
                 {
                   result =
                     be_global->repository ()->lookup_id (parents[i]->repoID ().c_str ());
@@ -863,7 +863,7 @@ ifr_adding_visitor::visit_valuetype (AST_ValueType *node)
 
                       CORBA::ULong length = contents->length ();
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                      for (CORBA::ULong i {}; i < length; ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -1140,7 +1140,7 @@ ifr_adding_visitor::visit_component (AST_Component *node)
 
                       CORBA::ULong length = contents->length ();
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                      for (CORBA::ULong i {}; i < length; ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -1531,7 +1531,7 @@ ifr_adding_visitor::visit_eventtype (AST_EventType *node)
 
                       CORBA::ULong length = contents->length ();
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                      for (CORBA::ULong i {}; i < length; ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -1813,7 +1813,7 @@ ifr_adding_visitor::visit_home (AST_Home *node)
 
                       CORBA::ULong length = contents->length ();
 
-                      for (CORBA::ULong i = 0; i < length; ++i)
+                      for (CORBA::ULong i {}; i < length; ++i)
                         {
                           contents[i]->destroy ();
                         }
@@ -2025,7 +2025,7 @@ ifr_adding_visitor::visit_enum (AST_Enum *node)
           UTL_ScopedName *member_name {};
 
           // Get a list of the member names.
-          for (CORBA::ULong i = 0; i < member_count; ++i)
+          for (CORBA::ULong i {}; i < member_count; ++i)
             {
               member_name = node->value_to_name (i);
 
@@ -2980,7 +2980,7 @@ ifr_adding_visitor::create_interface_def (AST_Interface *node)
       abs_bases.length (n_parents);
 
       // Construct a list of the parents.
-      for (CORBA::ULong i = 0; i < n_parents; ++i)
+      for (CORBA::ULong i {}; i < n_parents; ++i)
         {
           AST_Interface *intf =
             dynamic_cast<AST_Interface*> (parents[i]);
@@ -3042,7 +3042,7 @@ ifr_adding_visitor::create_interface_def (AST_Interface *node)
       bases.length (n_parents);
 
       // Construct a list of the parents.
-      for (CORBA::ULong i = 0; i < n_parents; ++i)
+      for (CORBA::ULong i {}; i < n_parents; ++i)
         {
           AST_Interface *intf =
             dynamic_cast<AST_Interface*> (parents[i]);
@@ -3918,7 +3918,7 @@ ifr_adding_visitor::fill_abstract_base_values (CORBA::ValueDefSeq &result,
       bool const first_abs = list[0]->is_abstract ();
       result.length (first_abs ? u_length : u_length - 1);
 
-      for (CORBA::ULong i = 0; i < u_length; ++i)
+      for (CORBA::ULong i {}; i < u_length; ++i)
         {
           if (i == 0 && ! first_abs)
             {
@@ -3986,7 +3986,7 @@ ifr_adding_visitor::fill_interfaces (CORBA::InterfaceDefSeq &result,
       CORBA::ULong const u_length = static_cast<CORBA::ULong> (list.size ());
       result.length (u_length);
 
-      for (CORBA::ULong i = 0; i < u_length; ++i)
+      for (CORBA::ULong i {}; i < u_length; ++i)
         {
           // Get list[i] into ir_current_.
           (void) list[i]->ast_accept (this);
@@ -4031,7 +4031,7 @@ ifr_adding_visitor::fill_initializers (CORBA::ExtInitializerSeq &result,
   AST_Exception *excp {};
   CORBA::Contained_var holder;
 
-  for (CORBA::ULong i = 0; i < n_factories; ++i)
+  for (CORBA::ULong i {}; i < n_factories; ++i)
     {
       result[i].name =
         CORBA::string_dup (factories[i]->local_name ()->get_string ().c_str ());

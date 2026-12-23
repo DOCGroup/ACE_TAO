@@ -44,7 +44,7 @@ ifr_adding_visitor_union::visit_scope (UTL_Scope *node)
   try
     {
       // Visit each field.
-      for (CORBA::ULong i = 0; i < nfields; ++i)
+      for (CORBA::ULong i {}; i < nfields; ++i)
         {
           if (u->field (f, i) != 0)
             {
@@ -120,7 +120,7 @@ ifr_adding_visitor_union::visit_scope (UTL_Scope *node)
               this->members_.length (this->members_.length () + len - 1);
             }
 
-          for (unsigned long j = 0; j < len; ++j)
+          for (unsigned long j {}; j < len; ++j)
             {
               case_label = ub->label (j);
 
@@ -256,7 +256,7 @@ ifr_adding_visitor_union::visit_enum (AST_Enum *node)
           UTL_ScopedName *member_name {};
 
           // Get a list of the member names.
-          for (CORBA::ULong i = 0; i < member_count; ++i)
+      for (CORBA::ULong i {}; i < member_count; ++i)
             {
               member_name = node->value_to_name (i);
 
