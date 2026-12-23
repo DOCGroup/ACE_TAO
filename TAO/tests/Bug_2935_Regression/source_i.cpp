@@ -10,7 +10,7 @@ Source_i::run ()
 {
   try
     {
-      for (size_t loop = 0; loop < counter_; ++loop)
+      for (size_t loop {}; loop < counter_; ++loop)
         {
           // call a 'nop' method on the server
           target_->tick ();

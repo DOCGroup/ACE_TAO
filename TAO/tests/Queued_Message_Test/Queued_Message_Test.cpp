@@ -128,7 +128,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
     }
 
   // second phase, change the probabilities of removing a message.
-  for (int i = 0; i != iterations; ++i)
+  for (int i {}; i != iterations; ++i)
     {
       if (percentage_distribution (random_generator) > 90)
         {

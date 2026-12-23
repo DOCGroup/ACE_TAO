@@ -49,7 +49,7 @@ vt_graph_impl::print ()
   ACE_DEBUG ((LM_DEBUG,
               "Number of nodes: [%u]\n", nodes_ ().length ()));
 
-  for (size_t i = 0; i < nodes_ ().length (); ++i)
+  for (size_t i {}; i < nodes_ ().length (); ++i)
     nodes_ ()[i]->print ();
 }
 
@@ -203,7 +203,7 @@ node_impl::add_edge (Supports_Test::Node * neighbor)
 void
 node_impl::remove_edge (Supports_Test::Node * neighbor)
 {
-  for (unsigned int i = 0; i < neighbors_ ().length (); ++i)
+  for (unsigned int i {}; i < neighbors_ ().length (); ++i)
     if (neighbors_ ()[i] == neighbor)
       {
         neighbors_ ()[i] = neighbors_ ()[neighbors_ ().length () - 1];
@@ -225,7 +225,7 @@ node_impl::print ()
   cout << "    Weight: " << weight_ () << endl;
   cout << "    Degree: " << degree_ () << endl;
   cout << "    Neighbors: " << endl;
-  for (size_t i = 0; i < neighbors_ ().length (); ++i)
+  for (size_t i {}; i < neighbors_ ().length (); ++i)
     cout << "      " << neighbors_ ()[i]->name_ () << endl;
 }
 

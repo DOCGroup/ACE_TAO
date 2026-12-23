@@ -163,13 +163,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int k {}; k < n; ++k)
         argument_sizes[k] = ACE_OS::rand_r (&seed) % max_argument_size + 1;
 
-      for (int i = 0; i < iterations; ++i)
+      for (int i {}; i < iterations; ++i)
         {
           simulator.upcall (&seed);
 
           // @@ TODO this is the place to put the other allocators.
           ACE_High_Res_Timer cdr_encoding;
-          for (int j = 0; j < repeat; ++j)
+          for (int j {}; j < repeat; ++j)
             {
               cdr_encoding.start_incr ();
 
@@ -179,7 +179,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                 buffer_allocator,
                                 dblock_allocator);
 
-              for (int k = 0; k < n; ++k)
+          for (int k {}; k < n; ++k)
                 {
                   cdr.write_char_array (argument_buffer.get (),
                                         argument_sizes[k]);
@@ -222,7 +222,7 @@ Application_Simulator::Application_Simulator (int const max_fragments,
 void
 Application_Simulator::upcall (unsigned int *const seed)
 {
-  for (int i = 0; i < this->max_fragments_; ++i)
+  for (int i {}; i < this->max_fragments_; ++i)
     {
       std::unique_ptr<char[]> &buffer = this->buffers_[i];
       if (buffer)

@@ -63,7 +63,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-      for (int i = 0; i != options.iterations; ++i)
+      for (int i {}; i != options.iterations; ++i)
         {
           if (server->test_method (i) != i)
             {

@@ -18,7 +18,7 @@ Client_Task::svc ()
   // Now get the big replies..
   try
     {
-      for (int i = 0; i != this->event_count_; ++i)
+      for (int i {}; i != this->event_count_; ++i)
         {
           Test::Octet_Seq_var seq =
               this->reply_gen_->get_big_reply ();

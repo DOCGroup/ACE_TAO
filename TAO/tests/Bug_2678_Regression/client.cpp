@@ -69,7 +69,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       myseq[1] <<= mycontainer;
       AnySeq_var const params = hello->RunTest (myseq);
 
-      for (CORBA::ULong count = 0; count < params->length (); ++count)
+      for (CORBA::ULong count {}; count < params->length (); ++count)
       {
         Container const *container {};
         if (!(params[count] >>= container))
