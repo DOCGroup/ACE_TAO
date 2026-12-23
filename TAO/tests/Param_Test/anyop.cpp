@@ -48,7 +48,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      for (int iteration = 0; iteration != n; ++iteration)
+      for (int iteration {}; iteration != n; ++iteration)
         {
           CORBA::Any any;
 
@@ -274,7 +274,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             -1);
             i->length (len);
 
-            for (CORBA::ULong k = 0; k < len; ++k)
+            for (CORBA::ULong k {}; k < len; ++k)
               {
                 (*i)[k] = k;
               }

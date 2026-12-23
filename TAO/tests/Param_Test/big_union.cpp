@@ -173,7 +173,7 @@ Test_Big_Union::reset_parameters ()
         var_struct.dummy2 = gen->gen_string ();
         CORBA::ULong const len = gen->gen_long () % 10 + 1;
         var_struct.seq.length (len);
-        for (CORBA::ULong i = 0; i != len; ++i)
+        for (CORBA::ULong i {}; i != len; ++i)
           {
             var_struct.seq[i] = gen->gen_string ();
           }

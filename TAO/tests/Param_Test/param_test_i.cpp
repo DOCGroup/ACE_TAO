@@ -123,9 +123,9 @@ Param_Test_i::test_unbounded_wstring (CORBA::WChar const *ws1,
   ws3 = CORBA::wstring_dup (ws1);
   CORBA::ULong const len = ACE_OS::wslen (ws2);
   CORBA::WString_var tmp (CORBA::wstring_alloc (2*len));
-  for (CORBA::ULong i = 0; i < 2; ++i)
+  for (CORBA::ULong i {}; i < 2; ++i)
     {
-      for (CORBA::ULong j = 0; j < len; ++j)
+      for (CORBA::ULong j {}; j < len; ++j)
         {
           tmp[j + i*len] = ws2[j];
         }
@@ -148,9 +148,9 @@ Param_Test_i::test_bounded_wstring (CORBA::WChar const *ws1,
   ws3 = CORBA::wstring_dup (ws1);
   CORBA::ULong const len = ACE_OS::wslen (ws2);
   CORBA::WString_var tmp (CORBA::wstring_alloc (2*len));
-  for (CORBA::ULong i = 0; i < 2; ++i)
+  for (CORBA::ULong i {}; i < 2; ++i)
     {
-      for (CORBA::ULong j = 0; j < len; ++j)
+      for (CORBA::ULong j {}; j < len; ++j)
         {
           tmp[j + i*len] = ws2[j];
         }
@@ -252,7 +252,7 @@ Param_Test_i::test_strseq (CORBA::StringSeq const &s1,
   if (TAO_debug_level > 0)
     {
       ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*SERVER SIDE=*=*=*=*=*=*=\n"));
-      for (CORBA::ULong i=0; (i < s2.length ()); ++i)
+      for (CORBA::ULong i {}; (i < s2.length ()); ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Element #%u\n"
@@ -451,7 +451,7 @@ Param_Test_i::test_coffe_mix (const Param_Test::Coffee_Mix & s1,
               s1.maximum (),
               s1.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i = 0; i < s1.length (); ++i)
+  for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
       Coffee_ptr c = s1[i];
       if (CORBA::is_nil (c))
@@ -491,7 +491,7 @@ Param_Test_i::test_bounded_coffe_mix (const Param_Test::Bounded_Coffee_Mix & s1,
               s1.maximum (),
               s1.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i = 0; i < s1.length (); ++i)
+  for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
       Coffee_ptr c = s1[i];
       if (CORBA::is_nil (c))
@@ -750,13 +750,13 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Fixed_Array:"));
-          for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
+          for (CORBA::ULong i {}; i < Param_Test::DIM1; ++i)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", array[i]));
           }
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
-      for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
+      for (CORBA::ULong i {}; i < Param_Test::DIM1; ++i)
       {
         array[i] = i * i;
       }
@@ -768,14 +768,14 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Unbounded Short_Seq:"));
-          for (size_t i = 0; i < ub_short_sequence->length (); ++i)
+          for (size_t i {}; i < ub_short_sequence->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", (*ub_short_sequence)[i]));
           }
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
       CORBA::ShortSeq newseq (*ub_short_sequence);
-      for (size_t i = 0; i < ub_short_sequence->length (); ++i)
+      for (size_t i {}; i < ub_short_sequence->length (); ++i)
       {
         newseq[i] = (CORBA::Short) (i * i);
       }
@@ -787,14 +787,14 @@ Param_Test_i::test_any (CORBA::Any const &a1,
       if (TAO_debug_level > 0)
         {
           ACE_DEBUG ((LM_DEBUG, "Received Bounded_Short_Seq:"));
-          for (size_t i = 0; i < bd_short_sequence->length (); ++i)
+          for (size_t i {}; i < bd_short_sequence->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG, " %d", (*bd_short_sequence)[i]));
           }
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
       Param_Test::Bounded_Short_Seq newseq (*bd_short_sequence);
-      for (size_t i = 0; i < bd_short_sequence->length (); ++i)
+      for (size_t i {}; i < bd_short_sequence->length (); ++i)
       {
         newseq[i] = (CORBA::Short) (i * i);
       }

@@ -67,7 +67,7 @@ Test_Var_Struct::init_parameters (Param_Test_ptr)
   this->in_.seq.length (len);
 
   // now set each individual element
-  for (CORBA::ULong i = 0; i < this->in_.seq.length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_.seq.length (); ++i)
     {
       // generate some arbitrary string to be filled into the ith location in
       // the sequence
@@ -148,7 +148,7 @@ Test_Var_Struct::check_validity ()
     {
       flag = true; // assume all are equal
       // lengths are same. Now compare the contents
-      for (CORBA::ULong i=0; i < this->in_.seq.length () && flag; ++i)
+  for (CORBA::ULong i {}; i < this->in_.seq.length () && flag; ++i)
         {
           if (std::strcmp (this->in_.seq[i], this->inout_->seq[i]) ||
               std::strcmp (this->in_.seq[i], this->out_->seq[i]) ||
