@@ -645,11 +645,11 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (PortableGroup::Loc
 int TAO::PG_FactoryRegistry::write_ior_file (ACE_TCHAR const *outputFile, char const *ior)
 {
   int result = -1;
-  FILE * const out = ACE_OS::fopen (outputFile, "w");
+  std::unique_ptr<FILE, int (*) (FILE *)> const out {
+    ACE_OS::fopen (outputFile, "w"), ACE_OS::fclose};
   if (out != nullptr)
   {
-    ACE_OS::fprintf (out, "%s", ior);
-    ACE_OS::fclose (out);
+    ACE_OS::fprintf (out.get (), "%s", ior);
     result = 0;
   }
   else
