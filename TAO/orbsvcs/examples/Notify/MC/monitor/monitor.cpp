@@ -15,7 +15,7 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     {
@@ -202,7 +202,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
               try
                 {
                   Monitor::NameList_var names = nsm->get_statistic_names ();
-                  CORBA::ULong length = names->length ();
+                  CORBA::ULong const length = names->length ();
                   ACE_DEBUG ((LM_DEBUG, "Statistic names\n"));
 
                   // It's much easier to read once it's sorted

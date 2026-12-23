@@ -266,7 +266,7 @@ TAO_ECG_Mcast_EH::add_new_subscriptions (Address_Set& multicast_addresses)
       if (this->recvbuf_size_ != 0
           && (((ACE_SOCK_Dgram *)socket)->set_option(SOL_SOCKET,
                                                      SO_RCVBUF,
-                                                     (void *) std::addressof (this->recvbuf_size_),
+                                                     std::addressof (this->recvbuf_size_),
                                                      sizeof (this->recvbuf_size_)) == -1)
           && errno != ENOTSUP )
         {

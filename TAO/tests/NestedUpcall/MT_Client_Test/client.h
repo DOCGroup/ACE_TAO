@@ -52,7 +52,7 @@ private:
   int parse_args ();
 
   /// # of arguments on the command line.
-  int argc_;
+  int argc_ {};
 
   /// arguments from command line.
   ACE_TCHAR **argv_;
@@ -70,7 +70,7 @@ private:
   MT_Object_var mT_Object_var_;
 
   /// This is used to choose the server...
-  int client_number_;
+  int client_number_ {};
 
   /// number of loops
   unsigned long iterations_;

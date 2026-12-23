@@ -124,7 +124,7 @@ TAO_Messaging_ORBInitializer::register_policy_factories (
   // types since a single policy factory is used to create each of
   // the different types of Messaging policies.
 
-  CORBA::PolicyType type[] = {
+  CORBA::PolicyType const type[] = {
 #if (TAO_HAS_RELATIVE_REQUEST_TIMEOUT_POLICY == 1)
     Messaging::RELATIVE_RT_TIMEOUT_POLICY_TYPE,
 #endif  /* TAO_HAS_RELATIVE_REQUEST_TIMEOUT_POLICY == 1 */

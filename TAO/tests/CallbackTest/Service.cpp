@@ -83,7 +83,7 @@ Service::call_test_oneway (Test::Callback_ptr callback)
     {
       try
         {
-          (void) callback->test_oneway ();
+          callback->test_oneway ();
         }
       catch (CORBA::Exception const &)
         {

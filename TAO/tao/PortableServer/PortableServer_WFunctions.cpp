@@ -17,7 +17,7 @@ namespace PortableServer
     //
     u_int const string_length = ACE_OS::wslen (string);
 
-    CORBA::ULong buffer_size = string_length * sizeof (CORBA::WChar);
+    CORBA::ULong const buffer_size = string_length * sizeof (CORBA::WChar);
 
     // Create the buffer for the Id
     CORBA::Octet * const buffer = PortableServer::ObjectId::allocbuf (buffer_size);

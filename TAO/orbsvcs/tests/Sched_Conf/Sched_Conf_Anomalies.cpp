@@ -54,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   }
 
   // create initial data for supplier and consumer operations
-  const int operation_count = 8;
+  constexpr int operation_count {8};
   ACE_Scheduler_Factory::POD_RT_Info config_infos[operation_count] = {
                   // good supplier (no unresolved dependencies)
                   { "good_supplier",    // entry point

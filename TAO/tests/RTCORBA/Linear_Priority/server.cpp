@@ -79,7 +79,7 @@ static int
 parse_args (int argc, ACE_TCHAR **argv)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("o:b:d:l:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -224,7 +224,7 @@ Task::svc ()
       policies[policies.length () - 1] =
         implicit_activation_policy;
 
-      PortableServer::POA_var poa =
+      PortableServer::POA_var const poa =
         root_poa->create_POA ("child",
                               poa_manager.in (),
                               policies);

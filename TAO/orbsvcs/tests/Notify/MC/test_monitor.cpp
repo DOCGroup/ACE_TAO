@@ -178,7 +178,7 @@ MonitorTestInterface_i::consumer_stats_check ()
 {
   bool foundConsumerStats = false;
   Monitor::NameList_var names = nsm_->get_statistic_names ();
-  CORBA::ULong length = names->length ();
+  CORBA::ULong const length = names->length ();
   for(CORBA::ULong i = 0; i < length; i++)
     {
       const char * name = names[i].in ();
@@ -370,7 +370,7 @@ static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("k:o:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

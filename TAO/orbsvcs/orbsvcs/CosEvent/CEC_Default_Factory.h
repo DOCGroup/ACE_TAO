@@ -19,6 +19,8 @@
 #include "ace/Service_Config.h"
 #include "ace/Time_Value.h"
 
+#include <string>
+
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -155,10 +157,7 @@ private:
   int reactive_pulling_period_;
 
   /// Use this ORB to locate global resources.
-  char *orbid_;
-
-  /// Indicate ORB ID has been duplicated (memory allocated).
-  int orbid_dupped_;
+  std::string orbid_;
 
   /// The consumer and supplier control policies.
   int consumer_control_;

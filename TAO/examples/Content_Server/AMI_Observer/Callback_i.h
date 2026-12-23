@@ -89,7 +89,7 @@ private:
   Web_Server::Metadata_Type metadata_;
 
   /// Flag that indicates entire data content has been received.
-  bool last_chunk_;
+  bool last_chunk_ {};
 
   /// Lock used to prevent race conditions when checking to see if
   /// metadata or entire content has been received.

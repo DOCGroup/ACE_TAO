@@ -179,12 +179,12 @@ run_main (int, ACE_TCHAR *[])
               ACE_OS::getpagesize ()));
 
 #if defined (_SC_PAGESIZE)
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("sysconf page size: %d\n"),
-              (int) ACE_OS::sysconf (_SC_PAGESIZE)));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("sysconf page size: %Ld\n"),
+              ACE_OS::sysconf (_SC_PAGESIZE)));
 #endif /* _SC_PAGESIZE */
 #if defined (_SC_CLK_TCK)
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("clock ticks/sec = %d\n"),
-              (int) ACE_OS::sysconf (_SC_CLK_TCK)));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("clock ticks/sec = %Ld\n"),
+              ACE_OS::sysconf (_SC_CLK_TCK)));
 #endif /* _SC_CLK_TCK */
 
   ACE_END_TEST;

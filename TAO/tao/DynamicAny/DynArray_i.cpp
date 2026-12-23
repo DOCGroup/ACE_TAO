@@ -73,7 +73,7 @@ TAO_DynArray_i::init (CORBA::Any const &any)
       cdr = tmp_in;
     }
 
-  CORBA::TypeCode_var field_tc =
+  CORBA::TypeCode_var const field_tc =
     this->get_element_type ();
 
   for (CORBA::ULong i {}; i < numfields; ++i)
@@ -183,7 +183,7 @@ TAO_DynArray_i::get_elements ()
       throw ::CORBA::OBJECT_NOT_EXIST ();
     }
 
-  CORBA::ULong length = static_cast<CORBA::ULong> (this->da_members_.size ());
+  CORBA::ULong const length = static_cast<CORBA::ULong> (this->da_members_.size ());
 
   DynamicAny::AnySeq *elements {};
   ACE_NEW_THROW_EX (elements,

@@ -18,7 +18,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   long maximum = 1024;
   long number = 1000;
 
-  int c;
+  int c {};
   while ((c = options ()) != -1)
     {
       switch (c)

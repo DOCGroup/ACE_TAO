@@ -42,7 +42,7 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
   if (e.header.type == ACE_ES_CONJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = e.header.source;
+      CORBA::ULong const n = e.header.source;
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
@@ -56,7 +56,7 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
   else if (e.header.type == ACE_ES_DISJUNCTION_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = e.header.source;
+      CORBA::ULong const n = e.header.source;
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);
@@ -71,7 +71,7 @@ TAO_EC_Prefix_Filter_Builder:: recursive_build (
   else if (e.header.type == ACE_ES_LOGICAL_AND_DESIGNATOR)
     {
       pos++; // Consume the designator
-      CORBA::ULong n = e.header.source;
+      CORBA::ULong const n = e.header.source;
 
       TAO_EC_Filter** children {};
       ACE_NEW_RETURN (children, TAO_EC_Filter*[n], nullptr);

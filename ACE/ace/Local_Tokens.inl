@@ -206,7 +206,7 @@ ACE_Token_Name::name (ACE_TCHAR const *new_name)
       n = ACE_MAXTOKENNAMELEN - 1;
     }
 
-  ACE_OS::strsncpy (this->token_name_, (ACE_TCHAR *) new_name, n);
+  ACE_OS::strsncpy (this->token_name_, new_name, n);
 }
 
 ACE_INLINE ACE_TCHAR const *

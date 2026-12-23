@@ -34,7 +34,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                           "I received your message.");
 
   // Register a signal handler.
-  ACE_Sig_Action sa ((ACE_SignalHandler) handler, SIGINT);
+  ACE_Sig_Action sa (handler, SIGINT);
   ACE_UNUSED_ARG (sa);
 
   for (;;)

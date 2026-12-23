@@ -80,7 +80,7 @@ static void TestOctet()
   ACE_ASSERT(o1.data() != (unsigned char *)0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o1(\"\") [%s]\n",
     o1.to_string()));
-  o1.set_data((SmiBYTE *)str);
+  o1.set_data(reinterpret_cast<SmiBYTE const *> (str));
   ACE_ASSERT(!ACE_OS::strcmp(str, (char *)o1.data()));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Octet:o1(\"str\") [%s]\n",
     o1.to_string()));

@@ -24,7 +24,7 @@ FOO_Client_ORBInitializer::post_init (
   encoding.minor_version = 2;
 
   // Obtain the CDR encapsulation Codec.
-  IOP::Codec_var codec =
+  IOP::Codec_var const codec =
     codec_factory->create_codec (encoding);
 
   PortableInterceptor::ClientRequestInterceptor_ptr foo {};

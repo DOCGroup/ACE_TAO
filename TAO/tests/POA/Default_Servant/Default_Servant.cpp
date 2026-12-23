@@ -178,11 +178,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test_i test;
       CORBA::ULong expected_refcount = 1;
 
-      (void) test_get_servant_with_no_set (default_servant_poa.in());
+      test_get_servant_with_no_set (default_servant_poa.in ());
 
-      (void) test_get_servant_manager (default_servant_poa.in());
+      test_get_servant_manager (default_servant_poa.in ());
 
-      (void) test_set_servant_manager (default_servant_poa.in());
+      test_set_servant_manager (default_servant_poa.in ());
 
       // Register default servant.
       default_servant_poa->set_servant (std::addressof (test));

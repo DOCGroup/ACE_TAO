@@ -225,7 +225,7 @@ ACE_Data_Block::size (size_t length)
       if (ACE_BIT_DISABLED (this->flags_,
                             ACE_Message_Block::DONT_DELETE))
         {
-          this->allocator_strategy_->free ((void *) this->base_);
+          this->allocator_strategy_->free (this->base_);
         }
       else
         // We now assume ownership.
@@ -778,7 +778,7 @@ ACE_Data_Block::~ACE_Data_Block ()
   if (ACE_BIT_DISABLED (this->flags_,
                         ACE_Message_Block::DONT_DELETE))
     {
-      this->allocator_strategy_->free ((void *) this->base_);
+      this->allocator_strategy_->free (this->base_);
       this->base_ = nullptr;
     }
 }

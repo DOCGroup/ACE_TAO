@@ -11,7 +11,7 @@
 
 AMI_Test_i::AMI_Test_i (CORBA::ORB_ptr orb, CORBA::Long in_l, char const *in_str, bool check_params)
   : orb_ (CORBA::ORB::_duplicate (orb)),
-     yadda_ ((CORBA::Long) 140474),
+     yadda_ (140474),
      in_l_ (in_l),
      in_str_ (CORBA::string_dup (in_str)),
      check_params_ (check_params)

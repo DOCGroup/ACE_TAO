@@ -676,7 +676,7 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
     throw CORBA::NO_MEMORY ();
   }
 
-  char **id_ptr = (char **)this->allocator_->malloc (sizeof (char *));
+  char **id_ptr = static_cast<char **> (this->allocator_->malloc (sizeof (char *)));
   *id_ptr = mem_alloc;
   char *ior_ptr = mem_alloc + id_len;
 

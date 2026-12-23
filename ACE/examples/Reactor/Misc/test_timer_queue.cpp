@@ -20,7 +20,7 @@ public:
 
   int handle_timeout (ACE_Time_Value const &, void const *arg) override
   {
-    int *times = (int *) arg;
+    int const *times = static_cast<int const *> (arg);
 
     ACE_DEBUG ((LM_DEBUG,
                 "yow, the time has come and gone %d times %d, Horatio!\n",
@@ -63,7 +63,7 @@ test_functionality (ACE_Timer_Queue *tq)
 
   result = tq->cancel (timer_id1, &timer_act);
   ACE_TEST_ASSERT (result == 1);
-  delete (int *) timer_act;
+  delete static_cast<int const *> (timer_act);
   result = tq->is_empty ();
   ACE_TEST_ASSERT (!result);
 
@@ -79,10 +79,10 @@ test_functionality (ACE_Timer_Queue *tq)
 
   result = tq->cancel (timer_id1, &timer_act);
   ACE_TEST_ASSERT (result == 1);
-  delete (int *) timer_act;
+  delete static_cast<int const *> (timer_act);
   result = tq->cancel (timer_id2, &timer_act);
   ACE_TEST_ASSERT (result == 1);
-  delete (int *) timer_act;
+  delete static_cast<int const *> (timer_act);
   result = tq->is_empty ();
   ACE_TEST_ASSERT (result == 1);
   result = tq->expire ();

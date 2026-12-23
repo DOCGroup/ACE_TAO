@@ -158,7 +158,7 @@ Reader_Task::svc ()
     {
       ACE_Thread::yield ();
 
-      int result = 0;
+      int result {};
 
       {
 #if defined (RW_MUTEX)

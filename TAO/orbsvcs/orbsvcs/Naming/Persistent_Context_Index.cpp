@@ -66,13 +66,13 @@ TAO_Persistent_Context_Index::bind (char const *poa_id,
         {
           // Entry already existed so bind failed. Free our dynamically
           // allocated memory.
-          this->allocator_->free ((void *) ptr);
+          this->allocator_->free (ptr);
           return result;
         }
 
       if (result == -1)
         // Free our dynamically allocated memory.
-        this->allocator_->free ((void *) ptr);
+        this->allocator_->free (ptr);
       else
         // If bind() succeed, it will automatically sync
         // up the map manager entry.  However, we must sync up our

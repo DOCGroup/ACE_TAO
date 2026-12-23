@@ -31,7 +31,7 @@ private:
 class HA_CommandHandler : public ACE_Task_Base
 {
 public:
-  enum {NUM_USES = 10};
+  static constexpr int NUM_USES {10};
 
   HA_CommandHandler (HA_Device_Repository& rep) : rep_(rep)
   { }

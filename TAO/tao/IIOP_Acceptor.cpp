@@ -581,7 +581,7 @@ TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const &addr, ACE_Reactor *reactor)
     int on = 1;
     if (this->base_acceptor_.acceptor ().set_option (IPPROTO_IPV6,
                                                      IPV6_V6ONLY,
-                                                     (void *) std::addressof (on),
+                                                     std::addressof (on),
                                                      sizeof (on)) == -1)
       {
         TAOLIB_ERROR ((LM_ERROR,

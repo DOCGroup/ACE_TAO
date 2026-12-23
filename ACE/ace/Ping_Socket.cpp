@@ -199,10 +199,10 @@ ACE_Ping_Socket::process_incoming_dgram (char * ptr, ssize_t len)
 {
   unsigned char hlen1;
   ssize_t icmplen;
-  struct ip * ip;
-  struct icmp * icmp;
+  struct ip const *ip;
+  struct icmp const *icmp;
 
-  ip = (struct ip *) ptr;                 // start of IP header
+  ip = reinterpret_cast<struct ip const *> (ptr);                 // start of IP header
 
   // Warning... using knowledge of IP header layout. This avoids a maze of
   // #if blocks for various systems. The first byte of the header has the
@@ -212,7 +212,7 @@ ACE_Ping_Socket::process_incoming_dgram (char * ptr, ssize_t len)
   hlen1 >>= 4;                            // Zero-extended length remains
   hlen1 <<= 2;                            // Now it counts bytes, not words
 
-  icmp = (struct icmp *) (ptr + hlen1);   // start of ICMP header
+  icmp = reinterpret_cast<struct icmp const *> (ptr + hlen1);   // start of ICMP header
 
   if ((icmplen = len - hlen1) < ICMP_MIN)
     {

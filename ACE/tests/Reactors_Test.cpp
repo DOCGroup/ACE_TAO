@@ -224,7 +224,7 @@ run_main (int, ACE_TCHAR *[])
 
   if (ACE_Thread_Manager::instance ()->spawn
       (ACE_THR_FUNC (worker),
-       (void *) ACE_Reactor::instance (),
+       ACE_Reactor::instance (),
        THR_BOUND | THR_DETACHED) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,

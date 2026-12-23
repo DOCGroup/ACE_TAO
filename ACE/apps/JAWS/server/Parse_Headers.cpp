@@ -343,11 +343,11 @@ int
 Headers_Map::compare (void const *item1,
                       void const *item2)
 {
-  Headers_Map_Item *a, *b;
+  Headers_Map_Item const *a, *b;
   int result;
 
-  a = (Headers_Map_Item *) item1;
-  b = (Headers_Map_Item *) item2;
+  a = static_cast<Headers_Map_Item const *> (item1);
+  b = static_cast<Headers_Map_Item const *> (item2);
 
   if (a->header_ == nullptr || b->header_ == nullptr)
     {

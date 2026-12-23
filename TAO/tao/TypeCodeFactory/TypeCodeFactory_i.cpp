@@ -355,7 +355,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
                     for_reading = tmp;
                   }
 
-                CORBA::ULong label;
+                CORBA::ULong label {};
                 for_reading.read_ulong (label);
 
                 using case_type = TAO::TypeCode::Case_T<CORBA::ULong,
@@ -369,7 +369,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_ulong:
               {
-                CORBA::ULong label;
+                CORBA::ULong label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -390,7 +390,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_long:
               {
-                CORBA::Long label;
+                CORBA::Long label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -411,7 +411,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_ushort:
               {
-                CORBA::UShort label;
+                CORBA::UShort label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -432,7 +432,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_short:
               {
-                CORBA::Short label;
+                CORBA::Short label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -453,7 +453,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_char:
               {
-                CORBA::Char label;
+                CORBA::Char label {};
                 if (!(member.label >>= CORBA::Any::to_char (label)))
                   {
                     // Should never throw since label kind was
@@ -474,7 +474,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_boolean:
               {
-                CORBA::Boolean label;
+                CORBA::Boolean label {};
                 if (!(member.label >>= CORBA::Any::to_boolean (label)))
                   {
                     // Should never throw since label kind was
@@ -495,7 +495,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_longlong:
               {
-                CORBA::LongLong label;
+                CORBA::LongLong label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was
@@ -516,7 +516,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
               break;
             case CORBA::tk_ulonglong:
               {
-                CORBA::ULongLong label;
+                CORBA::ULongLong label {};
                 if (!(member.label >>= label))
                   {
                     // Should never throw since label kind was

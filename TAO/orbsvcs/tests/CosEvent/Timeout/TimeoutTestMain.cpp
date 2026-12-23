@@ -104,7 +104,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
           PortableServer::ObjectId_var const oid = poa->activate_object (std::addressof (servant));
           CORBA::Object_var const consumer_obj = poa->id_to_reference (oid.in ());
-          CosEventComm::PushConsumer_var consumer =
+          CosEventComm::PushConsumer_var const consumer =
             CosEventComm::PushConsumer::_narrow (consumer_obj.in ());
 
           // Get a ConsumerAdmin object from the EventChannel.
@@ -144,7 +144,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           CosEventChannelAdmin::SupplierAdmin_var const supplierAdmin = s_ec->for_suppliers ();
 
           // Get a ProxyPushConsumer from the SupplierAdmin.
-          CosEventChannelAdmin::ProxyPushConsumer_var consumer =
+          CosEventChannelAdmin::ProxyPushConsumer_var const consumer =
             supplierAdmin->obtain_push_consumer ();
 
           // Connect to the ProxyPushConsumer as a PushSupplier

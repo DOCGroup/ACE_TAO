@@ -140,7 +140,7 @@ Receiver::parse_args (int argc, ACE_TCHAR *argv[])
                     argv,
                     "f:s:r:a:");
 
-  int c;
+  int c {};
   while ((c = opts ()) != -1)
     {
       switch (c)

@@ -236,7 +236,7 @@ Client::run ()
                                              sizeof (ACE_hrtime_t));
 
   for (i = -1, *seq = 0, j = 0;
-       i < (ACE_INT32) nsamples;
+       i < static_cast<ACE_INT32> (nsamples);
        (*seq)++, i++, j++, timer.reset ())
     {
       timer.start ();

@@ -397,7 +397,7 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
       char * host = (char*) buffer + sizeof (pid);
 
       // Update heartbeat database.
-      int found {};
+      bool found {};
       size_t const size = this->heartbeats_.size ();
       for (size_t j {}; j < size; ++j)
         {
@@ -406,7 +406,7 @@ Heartbeat_Application::push (RtecEventComm::EventSet const &events)
               == 0)
             {
               this->heartbeats_[j].total++;
-              found = 1;
+              found = true;
               break;
             }
         }
@@ -534,7 +534,7 @@ int
 parse_args (int argc, ACE_TCHAR ** argv)
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("d"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {

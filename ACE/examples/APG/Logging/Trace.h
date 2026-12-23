@@ -67,7 +67,7 @@ public:
   Trace &operator= (Trace &&) = delete;
 
 private:
-  enum { nesting_indent_ = 3 };
+  static constexpr int nesting_indent_ {3};
 
   ACE_TCHAR const *prefix_ {};
   ACE_TCHAR const *name_ {};

@@ -52,7 +52,7 @@ init_buffer (size_t index)
   ACE_INT32 len;
 
  if (ACE::recv_n (poll_array[index].fd,
-                  (void *) &len,
+                  &len,
                   sizeof (ACE_INT32)) != sizeof (ACE_INT32))
    {
      ACE_ERROR_RETURN ((LM_ERROR,
@@ -119,7 +119,7 @@ handle_data (size_t &n_handles)
               ACE_OS::close (poll_array[index].fd);
               poll_array[index].fd = poll_array[--n_handles].fd;
 
-              ACE_OS::free ((void *) buffer_array[index].buf_);
+              ACE_OS::free (buffer_array[index].buf_);
               buffer_array[index].buf_ = nullptr;
               buffer_array[index].len_ = 0;
             }

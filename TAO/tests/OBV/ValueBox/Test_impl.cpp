@@ -320,8 +320,8 @@ Test_impl::union_op1 (::VBfixed_union1 * p1,
                       ::VBfixed_union1 *& p2,
                       ::VBfixed_union1_out p3)
 {
-  CORBA::Long longValue;
-  CORBA::Short shortValue;
+  CORBA::Long longValue {};
+  CORBA::Short shortValue {};
   ACE_NEW_RETURN (p3,
                   VBfixed_union1 (),
                   nullptr);
@@ -381,7 +381,7 @@ Test_impl::union_op3 (::VBvariable_union1 * p1,
                       ::VBvariable_union1 *& p2,
                       ::VBvariable_union1_out p3)
 {
-  CORBA::Long longValue;
+  CORBA::Long longValue {};
   CORBA::String_var stringValue;
   ACE_NEW_RETURN (p3,
                   VBvariable_union1 (),

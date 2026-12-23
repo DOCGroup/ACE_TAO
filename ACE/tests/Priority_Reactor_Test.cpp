@@ -324,7 +324,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       if (ACE_Thread_Manager::instance ()->spawn
           (ACE_THR_FUNC (client),
-           (void *) &connection_addr,
+           &connection_addr,
            THR_NEW_LWP | THR_DETACHED) == -1)
         {
           ACE_ERROR ((LM_ERROR,

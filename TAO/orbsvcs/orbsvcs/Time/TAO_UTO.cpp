@@ -168,10 +168,10 @@ TAO_UTO::interval ()
     {
       TimeBase::TimeT const this_inaccuracy = this->inaccuracy ();
 
-      TimeBase::TimeT lower =
+      TimeBase::TimeT const lower =
         this->time () - this_inaccuracy;
 
-      TimeBase::TimeT upper =
+      TimeBase::TimeT const upper =
         this->time () + this_inaccuracy;
 
       ACE_NEW_THROW_EX (tio,

@@ -53,7 +53,7 @@ TAO_Connection_Handler::set_socket_option (ACE_SOCK &sock,
   if (snd_size != 0
       && sock.set_option (SOL_SOCKET,
                           SO_SNDBUF,
-                          (void *) std::addressof (snd_size),
+                          std::addressof (snd_size),
                           sizeof (snd_size)) == -1)
   {
     if (TAO_debug_level)
@@ -75,7 +75,7 @@ TAO_Connection_Handler::set_socket_option (ACE_SOCK &sock,
   if (rcv_size != 0
       && sock.set_option (SOL_SOCKET,
                           SO_RCVBUF,
-                          (void *) std::addressof (rcv_size),
+                          std::addressof (rcv_size),
                           sizeof (int)) == -1)
   {
     if (TAO_debug_level)

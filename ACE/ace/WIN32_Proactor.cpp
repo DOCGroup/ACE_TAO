@@ -640,7 +640,7 @@ ACE_WIN32_Proactor::handle_events (unsigned long milli_seconds)
 
       this->application_specific_code (asynch_result,
                                        static_cast<size_t> (bytes_transferred),
-                                       (void *) completion_key,
+                                       reinterpret_cast<void const *> (completion_key),
                                        result_err);
     }
   return 1;
@@ -657,7 +657,7 @@ ACE_WIN32_Proactor::application_specific_code (ACE_WIN32_Asynch_Result *asynch_r
       // Call completion hook
       asynch_result->complete (bytes_transferred,
                                error ? 0 : 1,
-                               (void *) completion_key,
+                               completion_key,
                                error);
     }
   ACE_SEH_FINALLY

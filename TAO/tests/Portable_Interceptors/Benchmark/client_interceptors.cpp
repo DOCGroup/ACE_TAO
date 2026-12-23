@@ -59,7 +59,7 @@ Vault_Client_Request_Interceptor::send_request (
 
   if (std::strcmp (op.in (), "update_records") == 0)
     {
-      Dynamic::ParameterList_var paramlist =
+      Dynamic::ParameterList_var const paramlist =
         ri->arguments ();
 
       Test_Interceptors::Secure_Vault::Record const *record {};
@@ -99,11 +99,11 @@ Vault_Client_Request_Interceptor::receive_exception (
 {
   CORBA::Any_var any = ri->received_exception ();
 
-  CORBA::TypeCode_var tc = any->type ();
+  CORBA::TypeCode_var const tc = any->type ();
 
   char const *const id = tc->id ();
 
-  CORBA::String_var exception_id =
+  CORBA::String_var const exception_id =
     ri->received_exception_id ();
 
   if (std::strcmp (id, exception_id.in ()) != 0)
@@ -182,11 +182,11 @@ Vault_Client_Request_Context_Interceptor::receive_exception (
 {
   CORBA::Any_var any = ri->received_exception ();
 
-  CORBA::TypeCode_var tc = any->type ();
+  CORBA::TypeCode_var const tc = any->type ();
 
   char const *const id = tc->id ();
 
-  CORBA::String_var exception_id =
+  CORBA::String_var const exception_id =
     ri->received_exception_id ();
 
   if (std::strcmp (id, exception_id.in ()) != 0)
@@ -231,7 +231,7 @@ Vault_Client_Request_Dynamic_Interceptor::send_request (
 
   if (std::strcmp (op.in (), "authenticate") == 0)
     {
-      Dynamic::ParameterList_var paramlist =
+      Dynamic::ParameterList_var const paramlist =
         ri->arguments ();
 
       char const *user {};
@@ -242,7 +242,7 @@ Vault_Client_Request_Dynamic_Interceptor::send_request (
 
   if (std::strcmp (op.in (), "update_records") == 0)
     {
-      Dynamic::ParameterList_var paramlist =
+      Dynamic::ParameterList_var const paramlist =
         ri->arguments ();
 
       Test_Interceptors::Secure_Vault::Record const *record {};
@@ -292,11 +292,11 @@ Vault_Client_Request_Dynamic_Interceptor::receive_exception (
 {
   CORBA::Any_var any = ri->received_exception ();
 
-  CORBA::TypeCode_var tc = any->type ();
+  CORBA::TypeCode_var const tc = any->type ();
 
   char const *const id = tc->id ();
 
-  CORBA::String_var exception_id =
+  CORBA::String_var const exception_id =
     ri->received_exception_id ();
 
   if (std::strcmp (id, exception_id.in ()) != 0)
@@ -358,11 +358,11 @@ Vault_Client_Request_NOOP_Interceptor::receive_exception (
 {
   CORBA::Any_var any = ri->received_exception ();
 
-  CORBA::TypeCode_var tc = any->type ();
+  CORBA::TypeCode_var const tc = any->type ();
 
   char const *const id = tc->id ();
 
-  CORBA::String_var exception_id =
+  CORBA::String_var const exception_id =
     ri->received_exception_id ();
 
   if (std::strcmp (id, exception_id.in ()) != 0)

@@ -486,7 +486,7 @@ unsigned int
 get_options (int argc, ACE_TCHAR *argv [])
 {
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("i:?"));
-  int opt;
+  int opt {};
 
   while ((opt = get_opt ()) != EOF)
     {

@@ -60,12 +60,12 @@ Logger::Logger (int be_recursive)
 void
 Logger::log (ACE_Log_Record &log_record)
 {
-  int use_log_msg = 0;
+  bool use_log_msg = false;
 
   if (this->recursive_)
     {
       this->recursive_ = 0;
-      use_log_msg = 1;
+      use_log_msg = true;
     }
 
   if (!this->verbose_logging_)

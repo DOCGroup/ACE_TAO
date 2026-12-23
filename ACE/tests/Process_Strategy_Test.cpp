@@ -218,7 +218,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
 
   // Store the initial value of the count in the file.
   if (ACE_OS::write (this->file_lock_.get_handle (),
-                     (const void *) &count,
+                     &count,
                      sizeof count) != static_cast<ssize_t> (sizeof count))
     {
       ACE_ERROR ((LM_ERROR,
@@ -297,7 +297,7 @@ Counting_Service::read ()
 
   int count;
   if (ACE_OS::pread (OPTIONS::instance ()->file_lock ().get_handle (),
-                     (void *) &count,
+                     &count,
                      sizeof count,
                      0) != static_cast<ssize_t> (sizeof count))
     {
@@ -337,7 +337,7 @@ Counting_Service::inc ()
 
   int count;
   if (ACE_OS::pread (OPTIONS::instance ()->file_lock ().get_handle (),
-                     (void *) &count,
+                     &count,
                      sizeof count,
                      0) != static_cast<ssize_t> (sizeof count))
     {
@@ -354,7 +354,7 @@ Counting_Service::inc ()
   ++count;
 
   if (ACE_OS::pwrite (OPTIONS::instance ()->file_lock ().get_handle (),
-                      (const void *) &count,
+                      &count,
                       sizeof count,
                       0) != static_cast<ssize_t> (sizeof count))
     {
@@ -728,7 +728,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       if (ACE_Thread_Manager::instance ()->spawn
           (ACE_THR_FUNC (client),
-           (void *) &server_addr,
+           &server_addr,
            THR_NEW_LWP | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n%a"),

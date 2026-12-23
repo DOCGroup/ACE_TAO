@@ -18,7 +18,7 @@ test_sleep (int microsec)
 {
   ACE_Time_Value tv (microsec / 1000000, microsec % 1000000);
 
-  ACE_OS::sleep ((const ACE_Time_Value &) tv);
+  ACE_OS::sleep (tv);
 }
 
 int
@@ -161,7 +161,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      CORBA::ORB_var orb =
+      CORBA::ORB_var const orb =
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var const poa_object = orb->resolve_initial_references ("RootPOA");

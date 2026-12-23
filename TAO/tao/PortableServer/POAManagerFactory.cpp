@@ -74,7 +74,7 @@ TAO_POAManager_Factory::create_POAManager (char const *id, const ::CORBA::Policy
 TAO_POAManager_Factory::list ()
 {
   ::PortableServer::POAManagerFactory::POAManagerSeq_var poamanagers;
-  CORBA::ULong number_of_poamanagers = static_cast <CORBA::ULong>
+  CORBA::ULong const number_of_poamanagers = static_cast <CORBA::ULong>
                                               (this->poamanager_set_.size ());
   ACE_NEW_THROW_EX (poamanagers,
                     PortableServer::POAManagerFactory::POAManagerSeq (

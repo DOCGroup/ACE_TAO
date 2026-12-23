@@ -57,17 +57,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         RTCORBA::ThreadpoolId const poolid {};
 
-        RTCORBA::ThreadpoolPolicy_var policy1 =
+        RTCORBA::ThreadpoolPolicy_var const policy1 =
           rtorb->create_threadpool_policy (poolid);
 
         CORBA::Any policy_value;
         policy_value <<= poolid;
 
-        CORBA::Policy_var policy =
+        CORBA::Policy_var const policy =
           orb->create_policy (RTCORBA::THREADPOOL_POLICY_TYPE,
                               policy_value);
 
-        RTCORBA::ThreadpoolPolicy_var policy2 =
+        RTCORBA::ThreadpoolPolicy_var const policy2 =
           RTCORBA::ThreadpoolPolicy::_narrow (policy.in ());
 
         ACE_ASSERT (policy1->threadpool () == policy2->threadpool ());
@@ -76,17 +76,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         RTCORBA::ProtocolList empty_protocols;
 
-        RTCORBA::ServerProtocolPolicy_var policy1 =
+        RTCORBA::ServerProtocolPolicy_var const policy1 =
           rtorb->create_server_protocol_policy (empty_protocols);
 
         CORBA::Any policy_value;
         policy_value <<= empty_protocols;
 
-        CORBA::Policy_var policy =
+        CORBA::Policy_var const policy =
           orb->create_policy (RTCORBA::SERVER_PROTOCOL_POLICY_TYPE,
                               policy_value);
 
-        RTCORBA::ServerProtocolPolicy_var policy2 =
+        RTCORBA::ServerProtocolPolicy_var const policy2 =
           RTCORBA::ServerProtocolPolicy::_narrow (policy.in ());
 
         RTCORBA::ProtocolList_var protocols1 =
@@ -100,17 +100,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       {
         RTCORBA::ProtocolList empty_protocols;
 
-        RTCORBA::ClientProtocolPolicy_var policy1 =
+        RTCORBA::ClientProtocolPolicy_var const policy1 =
           rtorb->create_client_protocol_policy (empty_protocols);
 
         CORBA::Any policy_value;
         policy_value <<= empty_protocols;
 
-        CORBA::Policy_var policy =
+        CORBA::Policy_var const policy =
           orb->create_policy (RTCORBA::CLIENT_PROTOCOL_POLICY_TYPE,
                               policy_value);
 
-        RTCORBA::ClientProtocolPolicy_var policy2 =
+        RTCORBA::ClientProtocolPolicy_var const policy2 =
           RTCORBA::ClientProtocolPolicy::_narrow (policy.in ());
 
         RTCORBA::ProtocolList_var const protocols1 = policy1->protocols ();
@@ -120,16 +120,16 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       {
-        RTCORBA::PrivateConnectionPolicy_var policy1 =
+        RTCORBA::PrivateConnectionPolicy_var const policy1 =
           rtorb->create_private_connection_policy ();
 
         CORBA::Any policy_value;
 
-        CORBA::Policy_var policy =
+        CORBA::Policy_var const policy =
           orb->create_policy (RTCORBA::PRIVATE_CONNECTION_POLICY_TYPE,
                               policy_value);
 
-        RTCORBA::PrivateConnectionPolicy_var policy2 =
+        RTCORBA::PrivateConnectionPolicy_var const policy2 =
           RTCORBA::PrivateConnectionPolicy::_narrow (policy.in ());
       }
 

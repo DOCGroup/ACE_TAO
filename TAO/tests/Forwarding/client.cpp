@@ -14,7 +14,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Client_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("xk:i:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)
@@ -143,7 +143,7 @@ Worker::run_test ()
 {
   for (int j {}; j != this->options_.iterations; ++j)
     {
-      CORBA::Object_var object =
+      CORBA::Object_var const object =
         this->orb_->string_to_object (this->options_.ior);
 
       CORBA::Boolean const is_simple_server = object->_is_a ("IDL:Simple_Server:1.0");

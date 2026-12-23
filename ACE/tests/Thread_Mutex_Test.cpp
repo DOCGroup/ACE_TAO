@@ -241,7 +241,7 @@ spawn ()
 
   if (ACE_Thread_Manager::instance ()->spawn_n (n_threads,
                                                 ACE_THR_FUNC (test),
-                                                (void *) &mutex,
+                                                &mutex,
                                                 THR_NEW_LWP | THR_DETACHED) == -1)
     {
       ACE_ERROR ((LM_ERROR,

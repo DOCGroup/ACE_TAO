@@ -164,7 +164,7 @@ run_main (int, ACE_TCHAR *[])
 
   // Spawn a acceptor thread.
   if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (acceptor),
-                                              (void *) &acc,
+                                              &acc,
                                               THR_NEW_LWP,
                                               0) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("spawn")), 1);

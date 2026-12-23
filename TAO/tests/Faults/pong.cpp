@@ -16,7 +16,7 @@ int
 parse_args (int argc, ACE_TCHAR *argv[], Pong_Options &options)
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:p:k:t:"));
-  int c;
+  int c {};
 
   while ((c = get_opts ()) != -1)
     switch (c)

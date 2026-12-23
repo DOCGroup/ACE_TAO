@@ -195,7 +195,7 @@ TestServer::TestServer (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[])
 int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("w:e:d:t:o:s:c:a:r:p:n:x:z:q:b:m:i:"));
-  int c;
+  int c {};
   while ((c = get_opts ()) != -1)
   {
     switch (c)

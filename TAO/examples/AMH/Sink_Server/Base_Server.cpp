@@ -25,7 +25,7 @@ Base_Server::parse_args ()
   // *** To get correct behaviour, set ** POSIXLY_CORECT=1 ** on Linux
   // systems!!! ***
   ACE_Get_Opt get_opts (this->argc_, this->argv_, ACE_TEXT("o:"));
-  int c;
+  int c {};
   int count_argv {};
 
   while ((c = get_opts ()) != -1)
