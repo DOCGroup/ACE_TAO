@@ -19,7 +19,7 @@ ACE_Stats_Value::fractional_field () const
   else
     {
       ACE_UINT32 field = 10;
-      for (u_int i = 0; i < precision () - 1; ++i)
+      for (u_int i {}; i < precision () - 1; ++i)
         {
           field *= 10;
         }

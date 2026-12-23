@@ -104,7 +104,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
       len = size;
     }
 
-    for (size_t i = 0; i < len; ++i)
+    for (size_t i {}; i < len; ++i)
     {
       // first we cast the sockaddr to sockaddr_in
       // since we only support ipv4 at this time.
@@ -188,7 +188,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
   /* Copy each sockaddr_in to the address structure of an ACE_Addr from
      the passed-in array */
   const int addrlen (static_cast<int> (sizeof (sockaddr_in)));
-  for (int i = 0; i < name_size; ++i)
+  for (int i {}; i < name_size; ++i)
     {
       addrs[i].set_addr (&(addr_structs[i]), addrlen);
       addrs[i].set_type (addr_structs[i].sin_family);
@@ -243,7 +243,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
       len = size;
     }
 
-    for (size_t i = 0; i < len; ++i)
+    for (size_t i {}; i < len; ++i)
     {
       // first we cast the sockaddr to sockaddr_in
       // since we only support ipv4 at this time.
@@ -327,7 +327,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
   /* Copy each sockaddr_in to the address structure of an ACE_Addr from
      the passed-in array */
   const int addrlen (static_cast<int> (sizeof (sockaddr_in)));
-  for (int i = 0; i < name_size; ++i)
+  for (int i {}; i < name_size; ++i)
     {
       addrs[i].set_addr (&(addr_structs[i]), addrlen);
       addrs[i].set_type (addr_structs[i].sin_family);
