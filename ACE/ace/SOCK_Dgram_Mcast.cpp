@@ -573,7 +573,7 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
       // Add this addr/iface info to the list of subscriptions.
       // (Assumes this is unique addr/iface combo - most systems don't allow
       // re-sub to same addr/iface.)
-      std::unique_ptr<ip_mreq> const pmreq (new ip_mreq);
+      std::unique_ptr<ip_mreq> const pmreq = std::make_unique<ip_mreq> ();
       // (should not fail)
       if (this->make_multicast_ifaddr (pmreq.get (), subscribe_addr, net_if) != -1)
         {
