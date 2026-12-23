@@ -878,7 +878,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
     {
       f.value_[idx] = 0;
     }
-  for (size_t i = 0; i < digits_left; ++i, high = !high)
+  for (size_t i {}; i < digits_left; ++i, high = !high)
     {
       const Octet digit = static_cast<Octet> (std::fmod (int_part, 10));
       if (high)
@@ -1059,7 +1059,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::round (UShort scale) const
   Fixed f = *this;
   if (scale < f.scale_)
     {
-      for (UShort i = 0; i < f.scale_ - scale; ++i)
+      for (UShort i {}; i < f.scale_ - scale; ++i)
         {
           f.digit (i, 0);
         }
@@ -1088,7 +1088,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::truncate (UShort scale) const
   Fixed f = *this;
   if (scale < f.scale_)
     {
-      for (UShort i = 0; i < f.scale_ - scale; ++i)
+      for (UShort i {}; i < f.scale_ - scale; ++i)
         {
           f.digit (i, 0);
         }
@@ -1214,7 +1214,7 @@ ACE_CDR::Fixed::ConstIterator ACE_CDR::Fixed::pre_add (ACE_CDR::Fixed const &f)
       ACE_CDR::Octet const new_digits = this->digits_ + (f.digits_ - f.scale_) - (this->digits_ - this->scale_);
       if (new_digits > MAX_DIGITS)
         {
-          for (size_t i = 0; i < static_cast<size_t> (new_digits - MAX_DIGITS); ++i)
+          for (size_t i {}; i < static_cast<size_t> (new_digits - MAX_DIGITS); ++i)
             {
               this->digit (static_cast<int> (i), 0);
             }
@@ -1308,7 +1308,7 @@ int ACE_CDR::Fixed::lshift (int digits)
   int shifted {};
   if ((digits % 2) && !(this->value_[bytes] & 0xf0))
     {
-      for (int i = 0; i < 15 - bytes; ++i)
+      for (int i {}; i < 15 - bytes; ++i)
         {
           this->value_[i] = (this->value_[i + bytes] & 0xf) << 4
                             | (this->value_[i + bytes + 1] >> 4);
@@ -1420,7 +1420,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
   Octet temp[MAX_DIGITS * 2];
   int carry {};
 
-  for (int col = 0; col < result.digits_ + right.digits_; ++col)
+  for (int col {}; col < result.digits_ + right.digits_; ++col)
     {
       for (int row = (std::max) (0, col - result.digits_ + 1);
            row < (std::min) (col + 1, int (right.digits_)); ++row)
@@ -1463,7 +1463,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
         }
     }
 
-  for (int i = 0; i < result.digits_; ++i)
+  for (int i {}; i < result.digits_; ++i)
     {
       result.digit (i, temp[i + digit_offset]);
     }
@@ -1632,7 +1632,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (Fixed const &rhs, Fixed &r) const
     {
       int const dig = this->digits_ - rhs.digits_ - 1;
       Fixed top = *this, bot = *this; // split with bot having dig digits
-      for (int i = 0; i < dig; ++i)
+      for (int i {}; i < dig; ++i)
         {
           top.digit (i, 0);
         }
@@ -1669,7 +1669,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper1 (Fixed const &rhs, Fixed &r) const
     }
   Fixed t = from_integer (LongLong (q)) * rhs;
   t.scale_ = this->scale_;
-  for (int i = 0; i < 2 && t > *this; ++i)
+  for (int i {}; i < 2 && t > *this; ++i)
     {
       --q;
       t -= rhs;
@@ -1877,7 +1877,7 @@ bool ACE_CDR::Fixed::equal (ACE_CDR::Fixed const &rhs) const
   ACE_CDR::Fixed::ConstIterator more_iter = more.begin (),
     more_end = more.end ();
 
-  for (ACE_CDR::Octet i = 0; i < scale_diff; ++i)
+  for (ACE_CDR::Octet i {}; i < scale_diff; ++i)
     {
       if (more_iter == more_end || *more_iter++)
         {

@@ -234,7 +234,7 @@ ACE_Name_Request::encode (void *&buf)
 
   size_t const nv_data_len = (this->transfer_.name_len_ + this->transfer_.value_len_) / sizeof (ACE_WCHAR_T);
 
-  for (size_t i = 0; i < nv_data_len; ++i)
+  for (size_t i {}; i < nv_data_len; ++i)
     {
       this->transfer_.data_[i] =
         static_cast<ACE_WCHAR_T> (ACE_HTONS (this->transfer_.data_[i]));
@@ -278,7 +278,7 @@ ACE_Name_Request::decode ()
 
   size_t const nv_data_len = (this->transfer_.name_len_ + this->transfer_.value_len_) / sizeof (ACE_WCHAR_T);
 
-  for (size_t i = 0; i < nv_data_len; ++i)
+  for (size_t i {}; i < nv_data_len; ++i)
     {
       this->transfer_.data_[i] =
         static_cast<ACE_WCHAR_T> (ACE_NTOHS (this->transfer_.data_[i]));

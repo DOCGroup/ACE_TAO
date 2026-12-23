@@ -594,7 +594,7 @@ ACE_OutputCDR::write_wchar_array_i (ACE_CDR::WChar const *x,
       if (ACE_OutputCDR::wchar_maxbytes_ == 2)
         {
           ACE_CDR::UShort *sb = reinterpret_cast<ACE_CDR::UShort *> (buf);
-          for (size_t i = 0; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
             {
 #if !defined (ACE_ENABLE_SWAP_ON_WRITE)
               sb[i] = static_cast<ACE_CDR::UShort> (x[i]);
@@ -613,7 +613,7 @@ ACE_OutputCDR::write_wchar_array_i (ACE_CDR::WChar const *x,
         }
       else
         {
-          for (size_t i = 0; i < length; ++i)
+          for (size_t i {}; i < length; ++i)
             {
               buf[i] = static_cast<char> (x[i]);
             }
@@ -1939,7 +1939,7 @@ ACE_InputCDR::read_wchar_array_i (ACE_CDR::WChar* x,
       if (ACE_OutputCDR::wchar_maxbytes_ == 2)
         {
           ACE_CDR::UShort *sb = reinterpret_cast<ACE_CDR::UShort *> (buf);
-          for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
             {
 #if defined (ACE_DISABLE_SWAP_ON_READ)
               x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
@@ -1959,7 +1959,7 @@ ACE_InputCDR::read_wchar_array_i (ACE_CDR::WChar* x,
         }
       else
         {
-          for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
             {
               x[i] = static_cast<ACE_CDR::Octet> (buf[i]);
             }
@@ -1986,7 +1986,7 @@ ACE_InputCDR::read_boolean_array (ACE_CDR::Boolean *x,
   // memory it is possible (though very unlikely) that a boolean has
   // a non-zero value (different from 1).
   // We resort to a simple loop.
-  for (ACE_CDR::ULong i = 0; i != length && this->good_bit_; ++i)
+  for (ACE_CDR::ULong i {}; i != length && this->good_bit_; ++i)
     {
       // Stop when reading a boolean failed
       if (!this->read_boolean (x[i]))

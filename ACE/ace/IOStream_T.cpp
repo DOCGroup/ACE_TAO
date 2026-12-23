@@ -180,9 +180,9 @@ ACE_IOStream<STREAM>::operator<< (ACE_IOStream_String &v)
   if (opfx ())
     {
 #if defined (ACE_WIN32) && defined (_MSC_VER)
-      for (int i = 0; i < v.GetLength (); ++i)
+      for (int i {}; i < v.GetLength (); ++i)
 #else
-      for (u_int i = 0; i < (u_int) v.length (); ++i)
+      for (u_int i {}; i < (u_int) v.length (); ++i)
 #endif /* ACE_WIN32 && defined (_MSC_VER) */
         this->put (v[i]);
     }
@@ -241,7 +241,7 @@ operator<< (STREAM &stream,
 {
   stream.put ('"');
 
-  for (u_int i = 0; i < str.length (); ++i)
+  for (u_int i {}; i < str.length (); ++i)
     {
       if (str[i] == '"')
         {
