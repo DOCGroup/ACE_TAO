@@ -387,7 +387,7 @@ receiver (void *arg)
   User_Class **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
                   User_Class *[max_messages],
-                  ACE_THR_FUNC_RETURN (-1));
+                  ACE_THR_FUNC_RETURN_NULL);
 
   for (i = 0; i < max_messages; ++i)
     if (queue_wrapper->q_->dequeue_head (receive_block_p[i]) == -1)

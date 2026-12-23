@@ -89,7 +89,7 @@ worker (void *c)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p (no keys available)\n"),
                   ACE_TEXT ("ACE_Thread::keycreate")));
-      return ACE_THR_FUNC_RETURN (-1);
+      return ACE_THR_FUNC_RETURN_NULL;
     }
 
   ACE_NEW_RETURN (ip, int, ACE_THR_FUNC_RETURN_NULL);

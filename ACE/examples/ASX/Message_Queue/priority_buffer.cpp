@@ -26,6 +26,9 @@ static constexpr long max_queue = LONG_MAX;
 static ACE_THR_FUNC_RETURN
 consumer (void *arg)
 {
+  ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue =
+    static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
+
   // Keep looping, reading a message out of the queue, until we
   // timeout or get a message with a length == 0, which signals us to
   // quit.
@@ -68,6 +71,9 @@ consumer (void *arg)
 static ACE_THR_FUNC_RETURN
 producer (void *arg)
 {
+  ACE_Message_Queue<ACE_MT_SYNCH> * const msg_queue =
+    static_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (arg);
+
   ACE_Read_Buffer rb (ACE_STDIN);
 
   // Keep reading stdin, until we reach EOF.
@@ -85,7 +91,6 @@ producer (void *arg)
           // exit.
 
           ACE_NEW_RETURN (mb, ACE_Message_Block (size_t {}), ACE_THR_FUNC_RETURN_NULL);
-          Message_Block_Owner message {mb};
 
           if (msg_queue->enqueue_tail (mb) == -1)
           {
@@ -103,9 +108,8 @@ producer (void *arg)
                           ACE_Message_Block (rb.size (),
                                              ACE_Message_Block::MB_DATA,
                                              nullptr,
-                                             buffer.get ()),
+                                             buffer),
                           ACE_THR_FUNC_RETURN_NULL);
-          Message_Block_Owner message {mb};
           mb->msg_priority (ACE_Utils::truncate_cast<unsigned long> (rb.size ()));
           mb->wr_ptr (rb.size ());
 
