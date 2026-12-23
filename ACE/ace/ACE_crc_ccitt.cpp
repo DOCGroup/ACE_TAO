@@ -104,7 +104,7 @@ ACE::crc_ccitt (iovec const *iov, int len, ACE_UINT16 crc)
 {
   crc = static_cast<ACE_UINT16> (~crc);
 
-  for (int i = 0; i < len; ++i)
+  for (int i {}; i < len; ++i)
     {
       for (char const *p = static_cast<char const *> (iov[i].iov_base),
                       *e = static_cast<char const *> (iov[i].iov_base) + iov[i].iov_len;

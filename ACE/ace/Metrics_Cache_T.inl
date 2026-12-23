@@ -183,7 +183,7 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::reset_base_statistics ()
   this->interval_start_.set (0, 0);
   this->interval_end_.set (0, 0);
 
-  for (u_int i = 0; i < this->probe_set_size_; ++i)
+  for (u_int i {}; i < this->probe_set_size_; ++i)
     {
       this->enqueue_count_ [this->consumer_index_] [i] = 0;
       this->dequeue_count_ [this->consumer_index_] [i] = 0;

@@ -657,7 +657,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::free_search_structure ()
   // Free up the structure.
   if (this->search_structure_ != nullptr)
     {
-      for (ACE_UINT32 i = 0; i < this->total_size_; ++i)
+      for (ACE_UINT32 i {}; i < this->total_size_; ++i)
         // Explicitly call the destructor.
         {
           ENTRY *ss = std::addressof (this->search_structure_[i]);

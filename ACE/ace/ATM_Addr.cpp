@@ -379,7 +379,7 @@ ACE_ATM_Addr::addr_to_string (ACE_TCHAR addr[],
       return -1;
     }
 
-  for (size_t i = 0; i < ATM_ADDR_SIZE; ++i)
+  for (size_t i {}; i < ATM_ADDR_SIZE; ++i)
     {
       ACE_OS::sprintf (buffer + i * 3,
                        ACE_TEXT ("%02x."),

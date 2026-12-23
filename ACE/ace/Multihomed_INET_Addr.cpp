@@ -37,7 +37,7 @@ ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr(u_short port_number,
     this->secondaries_.size(size); // size the array
 
     size_t next_empty_slot {};
-    for (size_t i = 0; i < size; ++i)
+    for (size_t i {}; i < size; ++i)
     {
       int const ret = this->secondaries_[next_empty_slot].set(port_number,
                                                        secondary_host_names[i],
@@ -77,7 +77,7 @@ ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr(u_short port_number,
     this->secondaries_.size(size); // size the array
 
     size_t next_empty_slot {};
-    for (size_t i = 0; i < size; ++i)
+    for (size_t i {}; i < size; ++i)
     {
       int const ret = this->secondaries_[next_empty_slot].set(port_number,
                                                        secondary_host_names[i],
@@ -116,7 +116,7 @@ ACE_Multihomed_INET_Addr::ACE_Multihomed_INET_Addr(u_short port_number,
     this->secondaries_.size(size); // size the array
 
     size_t next_empty_slot {};
-    for (size_t i = 0; i < size; ++i)
+    for (size_t i {}; i < size; ++i)
     {
       int const ret = this->secondaries_[next_empty_slot].set(port_number,
                                                               secondary_ip_addrs[i],
@@ -150,7 +150,7 @@ ACE_Multihomed_INET_Addr::set (u_short port_number,
 {
   this->secondaries_.size(size);
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
   {
     int const ret = this->secondaries_[i].set(port_number,
                                               secondary_host_names[i],
@@ -179,7 +179,7 @@ ACE_Multihomed_INET_Addr::set (u_short port_number,
 {
   this->secondaries_.size(size);
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
   {
     int const ret = this->secondaries_[i].set(port_number, secondary_host_names[i], encode, address_family);
     if (ret)
@@ -201,7 +201,7 @@ ACE_Multihomed_INET_Addr::set (u_short port_number,
 {
   this->secondaries_.size(size);
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
   {
     int const ret = this->secondaries_[i].set(port_number, secondary_ip_addrs[i], encode);
 
@@ -232,7 +232,7 @@ ACE_Multihomed_INET_Addr::get_secondary_addresses(ACE_INET_Addr *secondary_addrs
 {
   size_t const top = size < this->secondaries_.size() ? size : this->secondaries_.size();
 
-  for (size_t i = 0; i < top; ++i)
+  for (size_t i {}; i < top; ++i)
     {
       int const ret = secondary_addrs[i].set (this->secondaries_[i]);
 
@@ -272,7 +272,7 @@ ACE_Multihomed_INET_Addr::get_addresses(sockaddr_in *addrs,
 
   // Copy secondary addresses to remaining slots of the user-supplied
   // array.  Secondary address [i] is copied to slot [i+1]
-  for (size_t j = 0; j < this->secondaries_.size (); ++j)
+  for (size_t j {}; j < this->secondaries_.size (); ++j)
     {
       ACE_INET_Addr copy (this->secondaries_[j]);
       for (; i < size; ++i)
@@ -319,7 +319,7 @@ ACE_Multihomed_INET_Addr::get_addresses(sockaddr_in6 *addrs,
 
   // Copy secondary addresses to remaining slots of the user-supplied
   // array.  Secondary address [i] is copied to slot [i+1]
-  for (size_t j = 0; j < this->secondaries_.size (); ++j)
+  for (size_t j {}; j < this->secondaries_.size (); ++j)
     {
       ACE_INET_Addr copy (this->secondaries_[j]);
       for (; i < size; ++i)

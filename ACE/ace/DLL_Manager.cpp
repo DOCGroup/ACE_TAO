@@ -401,7 +401,7 @@ ACE_DLL_Handle::get_dll_names (ACE_TCHAR const *dll_name,
   ACE_TString const suffix (ACE_DLL_SUFFIX);
   ACE_TString const prefix (ACE_DLL_PREFIX);
 
-  for (size_t i = 0; i < 5 && try_names.size () < try_names.max_size (); ++i)
+  for (size_t i {}; i < 5 && try_names.size () < try_names.max_size (); ++i)
     {
       ACE_TString try_this;
       size_t const j = try_names.size ();
@@ -721,7 +721,7 @@ ACE_DLL_Manager::find_dll (ACE_TCHAR const *dll_name) const
 {
   ACE_TRACE ("ACE_DLL_Manager::find_dll");
 
-  for (int i = 0; i < this->current_size_; ++i)
+  for (int i {}; i < this->current_size_; ++i)
       {
         if (this->handle_vector_[i] &&
             ACE_OS::strcmp (this->handle_vector_[i]->dll_name (), dll_name) == 0)
