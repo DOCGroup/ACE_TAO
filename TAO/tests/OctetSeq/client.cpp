@@ -107,20 +107,20 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       constexpr size_t maxsize = 1024;
       std::array<Test::OctetSeq, nelements> elements {};
 
-      for (int i = 0; i != options.niterations; ++i)
+      for (int i {}; i != options.niterations; ++i)
         {
           CORBA::ULong const r = ACE_OS::rand_r (&options.seed);
           Test::Index const idx = static_cast<Test::Index> (r % nelements);
 
           if (i % 100 == 0)
             {
-              for (size_t j = 0; j != nelements; ++j)
+              for (size_t j {}; j != nelements; ++j)
                 {
                   CORBA::ULong fill_random = ACE_OS::rand_r (&options.seed);
                   CORBA::ULong const l = fill_random % maxsize;
                   elements[j].length (l);
                   CORBA::Double token {};
-                  for (CORBA::ULong k = 0; k != l; ++k)
+                  for (CORBA::ULong k {}; k != l; ++k)
                     {
                       fill_random = ACE_OS::rand_r (&options.seed);
                       elements[j][k] = (fill_random % 128);

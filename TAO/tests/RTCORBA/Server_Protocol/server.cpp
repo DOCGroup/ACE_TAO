@@ -119,7 +119,7 @@ check_server_protocol_at_root_poa (PortableServer::POA_ptr poa)
               "\nRoot POA ServerProtocolPolicy "
               "contains %u protocols:\n", protocols->length ()));
 
-  for (CORBA::ULong i = 0; i < protocols->length (); ++i)
+  for (CORBA::ULong i {}; i < protocols->length (); ++i)
     {
       CORBA::ULong const protocol_type = protocols[i].protocol_type;
       ACE_DEBUG ((LM_DEBUG,

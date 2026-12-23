@@ -97,7 +97,7 @@ test_octet_sequence_copy_move ()
 {
   Test::OctetSeq original (4);
   original.length (4);
-  for (CORBA::ULong i = 0; i != original.length (); ++i)
+  for (CORBA::ULong i {}; i != original.length (); ++i)
     {
       original[i] = static_cast<CORBA::Octet> (i + 1);
     }
@@ -107,7 +107,7 @@ test_octet_sequence_copy_move ()
   copy_assigned.length (2);
   copy_assigned = original;
 
-  for (CORBA::ULong i = 0; i != original.length (); ++i)
+  for (CORBA::ULong i {}; i != original.length (); ++i)
     {
       if (copied[i] != original[i] || copy_assigned[i] != original[i])
         {
@@ -135,7 +135,7 @@ test_octet_sequence_copy_move ()
     return false;
   }
 
-  for (CORBA::ULong i = 0; i != moved.length (); ++i)
+  for (CORBA::ULong i {}; i != moved.length (); ++i)
     {
       if (moved[i] != i + 1 ||
           move_assigned[i] != (i == 0 ? 42 : i + 1))
@@ -224,7 +224,7 @@ run (char *buf, size_t bufsize,
       ACE_High_Res_Timer writing;
       ACE_High_Res_Timer reading;
 
-      for (size_t i = 0; i < n; ++i)
+      for (size_t i {}; i < n; ++i)
         {
           writing.start_incr ();
           TAO_OutputCDR output;
@@ -367,7 +367,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::unique_ptr<char[]> const buf =
         std::make_unique<char[]> (options.high);
       CORBA::Long const l = 0xdeadbeef;
-      for (int i = 0; i < options.high / static_cast<int> (sizeof (l)); ++i)
+      for (int i {}; i < options.high / static_cast<int> (sizeof (l)); ++i)
         {
           std::memcpy (buf.get () + sizeof (l) * i, &l, sizeof (l));
         }

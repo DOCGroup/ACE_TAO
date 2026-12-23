@@ -138,7 +138,7 @@ Task::svc ()
                             -1);
         }
 
-      for (int i = 0; i < 3; ++i)
+      for (int i {}; i < 3; ++i)
         {
           current->the_priority (desired_priority);
 

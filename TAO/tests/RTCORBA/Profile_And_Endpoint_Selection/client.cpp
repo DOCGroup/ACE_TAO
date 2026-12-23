@@ -233,7 +233,7 @@ Client::Client (test_ptr test,
 void
 Client::vanilla_invocations ()
 {
-  for (int i = 0; i < this->options_.iterations; ++i)
+  for (int i {}; i < this->options_.iterations; ++i)
     {
       this->test_->method ();
     }
@@ -262,7 +262,7 @@ Client::priority_invocations (int debug)
 
   ACE_Thread_Manager thread_manager;
 
-  for (size_t i = 0; i < priorities.size (); ++i)
+  for (size_t i {}; i < priorities.size (); ++i)
     {
       workers.push_back (std::make_unique<Worker_Thread> (
                            thread_manager,
@@ -271,7 +271,7 @@ Client::priority_invocations (int debug)
                            priorities[i]));
     }
 
-  for (size_t i = 0; i < priorities.size (); ++i)
+  for (size_t i {}; i < priorities.size (); ++i)
     {
       long const flags = THR_NEW_LWP | THR_JOINABLE | this->orb_->orb_core ()->orb_params ()->thread_creation_flags ();
 

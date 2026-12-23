@@ -78,7 +78,7 @@ Test_i::test_method (CORBA::Boolean client_propagated,
       CORBA::ULong index {};
       ACE_DEBUG ((LM_DEBUG,
                   "\nPriority Bands:\n"));
-      for (CORBA::ULong i = 0; i < this->bands_.length (); ++i)
+      for (CORBA::ULong i {}; i < this->bands_.length (); ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "%d) %d  %d\n",
@@ -195,7 +195,7 @@ get_priority_bands (RTCORBA::PriorityBands &bands, ACE_TCHAR const *bands_file)
 
   int result = 1;
   char *working_string = string.get ();
-  for (CORBA::ULong i = 0; i < bands_length; ++i)
+  for (CORBA::ULong i {}; i < bands_length; ++i)
     {
       result = std::sscanf (working_string, "%hd", &bands[i].low);
       if (result == 0 || result == EOF)

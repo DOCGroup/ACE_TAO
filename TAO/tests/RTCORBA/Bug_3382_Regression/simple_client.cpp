@@ -55,7 +55,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG, "Testing : "));
 
-  for (int arg_i = 0; arg_i < argc; ++arg_i)
+  for (int arg_i {}; arg_i < argc; ++arg_i)
     {
       ACE_DEBUG ((LM_DEBUG, "%s ", argv[arg_i]));
     }

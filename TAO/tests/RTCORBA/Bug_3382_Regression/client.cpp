@@ -130,7 +130,7 @@ Task::svc ()
 
       CORBA::Short desired_priority {};
 
-      for (int i = 0; i < 3; ++i)
+  for (int i {}; i < 3; ++i)
         {
           if (pm->to_CORBA (native_priority, desired_priority) == 0)
             {
