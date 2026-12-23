@@ -59,7 +59,7 @@ Test_Task::~Test_Task ()
   Test_Task::wait_count_--;
 }
 
-void *
+ACE_THR_FUNC_RETURN
 Test_Task::svc (void *arg)
 {
   // When the thread exits this thread-specific object will be deleted
@@ -92,7 +92,7 @@ Test_Task::svc (void *arg)
 
   delete (Test_Task *) arg;
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

@@ -100,8 +100,8 @@ Simple_Handler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask)
 // Globals for this test
 Simple_Handler simple_handler;
 
-void
-worker ()
+ACE_THR_FUNC_RETURN
+worker (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread sleeping\n"));
@@ -124,6 +124,7 @@ worker ()
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread signaling %H\n", simple_handler.event1_.handle()));
   simple_handler.event1_.signal ();
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread death\n"));
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int
