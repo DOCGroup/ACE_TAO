@@ -119,10 +119,10 @@ public:
   int left_comparison( const unsigned long n, Oid const &o) const;
 
   /**
-   * compare the n rightmost bytes (right-to-left)
-   * returns 0, equal
-   * returns -1, <
-   * returns 1 , >
+   * Compare the n rightmost sub-identifiers, from right to left.
+   * Returns -1 if either OID has fewer than n sub-identifiers.
+   * Otherwise returns 0 for equal suffixes, -1 when this is less,
+   * and 1 when this is greater.
    */
   int right_comparison( const unsigned long n, Oid const &o) const;
 
