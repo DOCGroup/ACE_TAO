@@ -47,7 +47,7 @@ ACE_Bounded_Stack<T>::ACE_Bounded_Stack (ACE_Bounded_Stack<T> const &s)
 
   ACE_TRACE ("ACE_Bounded_Stack<T>::ACE_Bounded_Stack");
 
-  for (size_t i = 0; i < this->top_; ++i)
+  for (size_t i {}; i < this->top_; ++i)
     {
       this->stack_[i] = s.stack_[i];
     }
@@ -69,7 +69,7 @@ ACE_Bounded_Stack<T>::operator= (ACE_Bounded_Stack<T> const &s)
         }
       this->top_ = s.top_;
 
-      for (size_t i = 0; i < this->top_; ++i)
+      for (size_t i {}; i < this->top_; ++i)
         {
           this->stack_[i] = s.stack_[i];
         }
@@ -106,7 +106,7 @@ ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack (ACE_Fixed_Stack<T, ACE_SIZE> cons
     top_ (s.top_)
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::ACE_Fixed_Stack");
-  for (size_t i = 0; i < this->top_; ++i)
+  for (size_t i {}; i < this->top_; ++i)
     {
       this->stack_[i] = s.stack_[i];
     }
@@ -121,7 +121,7 @@ ACE_Fixed_Stack<T, ACE_SIZE>::operator= (ACE_Fixed_Stack<T, ACE_SIZE> const &s)
     {
       this->top_ = s.top_;
 
-      for (size_t i = 0; i < this->top_; ++i)
+      for (size_t i {}; i < this->top_; ++i)
         {
           this->stack_[i] = s.stack_[i];
         }
@@ -775,7 +775,7 @@ ACE_Double_Linked_List<T>::get (T *&item, size_t slot)
 {
   ACE_Double_Linked_List_Iterator<T> iter (*this);
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < slot && !iter.done ();
        ++i)
     {
@@ -913,7 +913,7 @@ ACE_Fixed_Set<T, ACE_SIZE>::ACE_Fixed_Set (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
 {
   ACE_TRACE ("ACE_Fixed_Set<T>::ACE_Fixed_Set");
 
-  for (size_t i = 0, j = 0; i < fs.max_size_ && j < this->cur_size_; ++i)
+  for (size_t i {}, j {}; i < fs.max_size_ && j < this->cur_size_; ++i)
     {
       if (!fs.search_structure_[i].is_free_)
         {
@@ -931,7 +931,7 @@ ACE_Fixed_Set<T, ACE_SIZE>::operator= (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
     {
       this->cur_size_ = fs.cur_size_;
 
-      for (size_t i = 0, j = 0; i < fs.max_size_ && j < this->cur_size_; ++i)
+      for (size_t i {}, j {}; i < fs.max_size_ && j < this->cur_size_; ++i)
         {
           if (!fs.search_structure_[i].is_free_)
             {
@@ -952,7 +952,7 @@ ACE_Fixed_Set<T, ACE_SIZE>::find (T const &item) const
 {
   ACE_TRACE ("ACE_Fixed_Set<T, ACE_SIZE>::find");
 
-  for (size_t i = 0, j = 0; i < this->max_size_ && j < this->cur_size_; ++i)
+  for (size_t i {}, j {}; i < this->max_size_ && j < this->cur_size_; ++i)
     {
       if (!this->search_structure_[i].is_free_)
       {
@@ -1013,7 +1013,7 @@ ACE_Fixed_Set<T, ACE_SIZE>::remove (T const &item)
 {
   ACE_TRACE ("ACE_Fixed_Set<T, ACE_SIZE>::remove");
 
-  for (size_t i = 0, j = 0;
+  for (size_t i {}, j {};
        i < this->max_size_ && j < this->cur_size_;
        ++i)
       {
@@ -1259,7 +1259,7 @@ ACE_Bounded_Set<T>::ACE_Bounded_Set (ACE_Bounded_Set<T> const &bs)
   ACE_NEW (this->search_structure_,
            typename ACE_Bounded_Set<T>::Search_Structure[this->max_size_]);
 
-  for (size_t i = 0; i < this->cur_size_; ++i)
+  for (size_t i {}; i < this->cur_size_; ++i)
     {
       this->search_structure_[i] = bs.search_structure_[i];
     }
@@ -1282,7 +1282,7 @@ ACE_Bounded_Set<T>::operator= (ACE_Bounded_Set<T> const &bs)
 
       this->cur_size_ = bs.cur_size_;
 
-      for (size_t i = 0; i < this->cur_size_; ++i)
+      for (size_t i {}; i < this->cur_size_; ++i)
         {
           this->search_structure_[i] = bs.search_structure_[i];
         }
@@ -1303,7 +1303,7 @@ ACE_Bounded_Set<T>::find (T const &item) const
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::find");
 
-  for (size_t i = 0; i < this->cur_size_; ++i)
+  for (size_t i {}; i < this->cur_size_; ++i)
     {
       if (this->search_structure_[i].item_ == item
           && !this->search_structure_[i].is_free_)
@@ -1360,7 +1360,7 @@ template <class T> int
 ACE_Bounded_Set<T>::remove (T const &item)
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::remove");
-  for (size_t i = 0; i < this->cur_size_; ++i)
+  for (size_t i {}; i < this->cur_size_; ++i)
     {
       if (this->search_structure_[i].item_ == item)
         {
@@ -1937,7 +1937,7 @@ ACE_Array<T>::operator== (ACE_Array<T> const &s) const
     }
 
   size_t const len = s.size ();
-  for (size_t slot = 0; slot < len; ++slot)
+  for (size_t slot {}; slot < len; ++slot)
     {
       if ((*this)[slot] != s[slot])
         {

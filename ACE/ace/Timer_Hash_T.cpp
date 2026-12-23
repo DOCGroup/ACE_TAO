@@ -282,7 +282,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::ACE_Timer_Hash_T
   ACE_NEW (table_,
            BUCKET *[table_size]);
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < table_size;
        ++i)
     {
@@ -311,7 +311,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::ACE_Timer_Hash_T
   ACE_NEW (table_,
            BUCKET *[ACE_DEFAULT_TIMER_HASH_TABLE_SIZE]);
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->table_size_;
        ++i)
     {
@@ -337,7 +337,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::~ACE_Timer_Hash_
 
   this->close ();
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->table_size_;
        ++i)
     {
@@ -395,7 +395,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntable_size_ = %B"), this->table_size_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nearliest_position_ = %d"), this->earliest_position_));
 
-  for (size_t i = 0; i < this->table_size_; ++i)
+  for (size_t i {}; i < this->table_size_; ++i)
     if (!this->table_[i]->is_empty ())
       {
         ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nBucket %B contains nodes"), i));
@@ -735,7 +735,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::remove_first ()
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY> void
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::find_new_earliest ()
 {
-  for (size_t i = 0; i < this->table_size_; ++i)
+  for (size_t i {}; i < this->table_size_; ++i)
     {
       if (!this->table_[i]->is_empty ())
         {
@@ -815,7 +815,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (ACE_Time
 
   // Go through the table and expire anything that can be expired
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->table_size_;
        ++i)
     {
