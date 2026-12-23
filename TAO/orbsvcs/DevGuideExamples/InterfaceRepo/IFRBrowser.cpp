@@ -53,7 +53,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 void list_contents (CORBA::ContainedSeq const &repo_contents)
 {
-  for (CORBA::ULong i = 0; i < repo_contents.length (); ++i)
+  for (CORBA::ULong i {}; i < repo_contents.length (); ++i)
     {
       CORBA::Contained::Description_var const description = repo_contents[i]->describe ();
       switch (description->kind)
@@ -122,7 +122,7 @@ void list_interface (CORBA::InterfaceDef_ptr interface_def)
               program_label, interface_repo_id, interface_name));
 
   CORBA::ULong const operations_count = description->operations.length ();
-  for (CORBA::ULong i = 0; i < operations_count; ++i)
+  for (CORBA::ULong i {}; i < operations_count; ++i)
     {
       list_operation (description->operations[i]);
     }
@@ -154,7 +154,7 @@ void list_operation (CORBA::OperationDescription const &operation_description)
   if (parameters_count > 0)
     {
       ACE_DEBUG ((LM_INFO, ACE_TEXT ("\n\t\t(\n\t\t")));
-      for (CORBA::ULong i = 0; i < parameters_count; ++i)
+      for (CORBA::ULong i {}; i < parameters_count; ++i)
         {
           list_parameter (parameters[i]);
           if (i + 1 < parameters_count)

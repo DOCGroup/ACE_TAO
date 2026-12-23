@@ -19,7 +19,7 @@ EchoEventConsumer_i::EchoEventConsumer_i (
 // Implement the push() operation.
 void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
 {
-  for (CORBA::ULong i = 0; i < events.length (); ++i)
+  for (CORBA::ULong i {}; i < events.length (); ++i)
     {
       char const *event_data {};
       std::ostringstream out;

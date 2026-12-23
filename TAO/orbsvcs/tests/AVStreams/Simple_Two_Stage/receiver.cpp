@@ -92,7 +92,7 @@ Receiver_Callback::dump_samples (ACE_TCHAR const *file)
                         -1);
     }
 
-  for (size_t i = 0; i < this->samples_count_; ++i)
+  for (size_t i {}; i < this->samples_count_; ++i)
     {
       this->stats_.sample (static_cast<ACE_UINT64> (this->samples_ [i]));
     }
@@ -100,7 +100,7 @@ Receiver_Callback::dump_samples (ACE_TCHAR const *file)
   this->stats_.dump_results (
     ACE_TEXT ("Inter Frame Arrival Time Statistics "), stats_file.get (), 1);
 
-  for (size_t i = 0; i < this->samples_count_; ++i)
+  for (size_t i {}; i < this->samples_count_; ++i)
     {
       std::fprintf (stats_file.get (), "%d\n", this->samples_ [i]);
     }

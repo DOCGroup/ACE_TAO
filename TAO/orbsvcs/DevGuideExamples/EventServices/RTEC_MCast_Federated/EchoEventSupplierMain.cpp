@@ -50,7 +50,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     Command_Line_Options options;
     CORBA::ORB_var const orb = CORBA::ORB_init (argc, argv);
 
-    for (int i = 0; argv[i] != nullptr; ++i)
+    for (int i {}; argv[i] != nullptr; ++i)
       {
         if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-ecname")) == 0)
           {
