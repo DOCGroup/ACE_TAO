@@ -33,6 +33,8 @@
 #include "ace/Static_Object_Lock.h"
 #include "ace/OS_NS_sys_stat.h"
 
+#include <memory>
+
 #ifndef TAO_DEFAULT_RESOURCE_FACTORY_ARGS
 #  define TAO_DEFAULT_RESOURCE_FACTORY_ARGS 0
 #endif  /* !TAO_DEFAULT_RESOURCE_FACTORY_ARGS */
@@ -873,8 +875,8 @@ namespace
             arg_shifter.consume_arg ();
 
             // Proceeds only if the configuration file exists.
-            FILE * const conf_file =
-              ACE_OS::fopen (current_arg, ACE_TEXT ("r"));
+            std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const conf_file (
+              ACE_OS::fopen (current_arg, ACE_TEXT ("r")), &ACE_OS::fclose);
             if (nullptr == conf_file)
               {
                 // Assigning EINVAL to errno to make an exception
@@ -888,11 +890,6 @@ namespace
                                    current_arg),
                                   -1);
               }
-            else
-              {
-                ACE_OS::fclose (conf_file);
-              }
-
             svc_config_argv.add (ACE_TEXT ("-f"));
             svc_config_argv.add (current_arg, true);
           }
