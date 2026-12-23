@@ -62,7 +62,7 @@ Test_Struct_Sequence::init_parameters (Param_Test_ptr)
   this->in_.length (len);
   this->inout_->length (len);
   // now set each individual element
-  for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_.length (); ++i)
     {
       // generate some arbitrary struct to be filled into the ith location in
       // the sequence
@@ -154,7 +154,7 @@ Test_Struct_Sequence::compare (const Param_Test::StructSeq &s1,
     return false;
   }
 
-  for (CORBA::ULong i=0; i < s1.length (); ++i)
+  for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
       const Param_Test::Fixed_Struct& vs1 = s1[i];
       const Param_Test::Fixed_Struct& vs2 = s2[i];
@@ -183,7 +183,7 @@ Test_Struct_Sequence::print_sequence (const Param_Test::StructSeq &s)
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); ++i)
+  for (CORBA::ULong i {}; i < s.length (); ++i)
     {
       const Param_Test::Fixed_Struct& vs = s[i];
 
@@ -256,7 +256,7 @@ Test_Unbounded_Struct_Sequence::init_parameters (Param_Test_ptr)
   this->inout_->length (len);
   // now set each individual element
 
-  for (CORBA::ULong i = 0; i < this->in_.length (); ++i)
+  for (CORBA::ULong i {}; i < this->in_.length (); ++i)
     {
       // generate some arbitrary string to be filled into the ith location in
       // the sequence
@@ -339,7 +339,7 @@ Test_Unbounded_Struct_Sequence::compare (const Param_Test::PathSpec &s1,
     return false;
   }
 
-  for (CORBA::ULong i=0; i < s1.length (); ++i)
+  for (CORBA::ULong i {}; i < s1.length (); ++i)
     {
       const Param_Test::Step& vs1 = s1[i];
       const Param_Test::Step& vs2 = s2[i];
@@ -363,7 +363,7 @@ Test_Unbounded_Struct_Sequence::print_sequence (const Param_Test::PathSpec &s)
               s.maximum (),
               s.length ()));
   ACE_DEBUG ((LM_DEBUG, "Elements -\n"));
-  for (CORBA::ULong i=0; i < s.length (); ++i)
+  for (CORBA::ULong i {}; i < s.length (); ++i)
     {
       const Param_Test::Step& vs = s[i];
 
