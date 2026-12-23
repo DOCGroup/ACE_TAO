@@ -46,7 +46,7 @@ ACE_Sample_History::dump_samples (
     ACE_Sample_History::scale_factor_type scale_factor) const
 {
 #ifndef ACE_NLOGGING
-  for (size_t i = 0; i != this->sample_count_; ++i)
+  for (size_t i {}; i != this->sample_count_; ++i)
     {
       ACE_UINT64 const val = this->samples_[i] / scale_factor;
       ACELIB_DEBUG ((LM_DEBUG,
@@ -66,7 +66,7 @@ ACE_Sample_History::dump_samples (
 void
 ACE_Sample_History::collect_basic_stats (ACE_Basic_Stats &stats) const
 {
-  for (size_t i = 0; i != this->sample_count_; ++i)
+  for (size_t i {}; i != this->sample_count_; ++i)
     {
       stats.sample (this->samples_[i]);
     }

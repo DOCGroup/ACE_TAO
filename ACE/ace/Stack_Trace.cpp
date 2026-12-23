@@ -169,7 +169,7 @@ ACE_Stack_Trace_Add_Frame_To_Buf (INSTR *caller,
     }
 
   len += ACE_OS::sprintf (buf + len, "%p: %p (", caller, func);
-  for (int i = 0; i < nargs; ++i)
+  for (int i {}; i < nargs; ++i)
     {
       if (i != 0)
         {
@@ -255,7 +255,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
   char *fp = _WRS_FRAMEP_FROM_JMP_BUF (regs);
   INSTR *pc = _WRS_RET_PC_FROM_JMP_BUF (regs);
 
-  for (size_t depth = 0; depth < num_frames + starting_frame; ++depth)
+  for (size_t depth {}; depth < num_frames + starting_frame; ++depth)
     {
       char *prevFp;
       INSTR *prevPc;
@@ -305,7 +305,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
             {
               return; //no point in logging when we're out of buffer
             }
-          for (int arg = 0; numArgs != -1 && pArgs && arg < numArgs; ++arg)
+          for (int arg {}; numArgs != -1 && pArgs && arg < numArgs; ++arg)
             {
               if (arg == 0)
                 {
@@ -575,7 +575,7 @@ cs_operate(int (*func)(struct frame_state const *, void *), void *usrarg,
   dbg.SymInitialize (GetCurrentProcess (), 0, true);
   //What does the "true" parameter mean when tracing the current process?
 
-  for (size_t current_frame = 0; current_frame < num_frames + starting_frame;
+  for (size_t current_frame {}; current_frame < num_frames + starting_frame;
        ++current_frame)
     {
       BOOL ok = dbg.StackWalk64 (machine,
