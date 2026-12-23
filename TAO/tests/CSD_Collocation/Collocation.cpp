@@ -16,7 +16,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       int orig_argc = argc;
       std::vector<ACE_TCHAR *> orig_argv;
       orig_argv.reserve (argc);
-      for (int i = 0; i < argc; ++i)
+      for (int i {}; i < argc; ++i)
         orig_argv.push_back (argv[i]);
 
       coll_test.init (argc, argv);

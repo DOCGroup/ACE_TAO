@@ -51,7 +51,7 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   PortableServer::POA_var childPOA = PortableServer::POA::_narrow (obj.in ());
 
   // Destroy the Policy objects (before we may exit as a result of failures)
-  for (CORBA::ULong i = 0; i < policies.length(); ++i)
+  for (CORBA::ULong i {}; i < policies.length(); ++i)
     {
       policies[i]->destroy();
     }

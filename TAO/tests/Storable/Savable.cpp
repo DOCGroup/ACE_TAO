@@ -93,13 +93,13 @@ Savable::Savable (TAO::Storable_Factory & storable_factory)
   : storable_factory_(storable_factory)
   , loaded_from_stream_ (false)
 {
-  for (int index = 0; index < 2; ++index)
+  for (int index {}; index < 2; ++index)
     {
       this->i_[index] = 0;
       this->ui_[index] = 0;
       this->bytes_size_[index] = 0;
       this->bytes_[index] = std::make_unique<char[]> (this->bytes_size_max);
-      for (int i = 0; i < this->bytes_size_max; ++i)
+      for (int i {}; i < this->bytes_size_max; ++i)
         {
           this->bytes_[index][i] = ACE_CHAR_MAX;
         }
@@ -130,7 +130,7 @@ Savable::read (TAO::Storable_Base & stream)
 {
   stream.rewind ();
 
-  for (int index = 0; index < 2; ++index)
+  for (int index {}; index < 2; ++index)
     {
       stream >> this->string_[index];
       stream >> this->i_[index];
@@ -145,7 +145,7 @@ Savable::write (TAO::Storable_Base & stream)
 {
   stream.rewind ();
 
-  for (int index = 0; index < 2; ++index)
+  for (int index {}; index < 2; ++index)
     {
       stream << this->string_[index];
       stream << this->i_[index];
@@ -207,7 +207,7 @@ Savable::bytes_set (int index, int size, char * bytes)
 {
   Savable_File_Guard fg(*this, SFG::MUTATOR);
   this->bytes_size_[index] = size;
-  for (int i = 0; i < this->bytes_size_[index]; ++i)
+  for (int i {}; i < this->bytes_size_[index]; ++i)
     {
       this->bytes_[index][i] = bytes[i];
     }
@@ -218,7 +218,7 @@ int
 Savable::bytes_get (int index, char * bytes)
 {
   Savable_File_Guard fg(*this, SFG::ACCESSOR);
-  for (int i = 0; i < this->bytes_size_[index]; ++i)
+  for (int i {}; i < this->bytes_size_[index]; ++i)
     {
       bytes[i] = this->bytes_[index][i];
     }

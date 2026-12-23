@@ -113,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      for (int j = 0; j < num_loops; ++j)
+      for (int j {}; j < num_loops; ++j)
         {
           // Constructor called num_loops times.
           // Each time state read from persistent store.
@@ -152,7 +152,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                   ACE_TEXT ("Bytes read != num written.\n")));
                     }
 
-                  for (int k = 0; k < bytes_size; ++k)
+                  for (int k {}; k < bytes_size; ++k)
                     {
                       ACE_ASSERT (bytes_read[k] == bytes_write_value[k]);
                     }
@@ -165,7 +165,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           savable.unsigned_int_set(write_index, unsigned_int_write_value);
           savable.bytes_set(write_index, bytes_size, bytes_write_value);
           const int bytes_size = savable.bytes_get (write_index, bytes_read);
-          for (int k = 0; k < bytes_size; ++k)
+                  for (int k {}; k < bytes_size; ++k)
             {
               ACE_ASSERT (bytes_read[k] == bytes_write_value[k]);
             }

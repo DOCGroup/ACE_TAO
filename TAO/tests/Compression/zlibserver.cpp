@@ -122,7 +122,7 @@ test_compression (CORBA::ULong const nelements,
 
   CORBA::OctetSeq mytest;
   mytest.length (nelements);
-  for (CORBA::ULong j = 0; j != nelements; ++j)
+  for (CORBA::ULong j {}; j != nelements; ++j)
     {
       mytest[j] = 'a';
     }

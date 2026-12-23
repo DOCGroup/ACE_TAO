@@ -50,7 +50,7 @@ Service::call_are_you_there (Test::Callback_ptr callback)
   int const iterations {10};
 
   int exception_count {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i {}; i != iterations; ++i)
     {
       CORBA::String_var outstr {};
       CORBA::String_out out_str (outstr.out ());
@@ -75,7 +75,7 @@ Service::call_test_oneway (Test::Callback_ptr callback)
   int const iterations {10};
 
   int exception_count {};
-  for (int i = 0; i != iterations; ++i)
+  for (int i {}; i != iterations; ++i)
     {
       try
         {

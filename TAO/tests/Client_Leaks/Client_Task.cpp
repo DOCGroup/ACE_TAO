@@ -24,7 +24,7 @@ Client_Task::svc ()
     {
       this->validate_connection ();
 
-      for (int i = 0; i != this->iterations_; ++i)
+      for (int i {}; i != this->iterations_; ++i)
         {
           int const retval = this->one_iteration ();
 
@@ -59,7 +59,7 @@ Client_Task::validate_connection ()
 {
   try
     {
-      for (int i = 0; i != 100; ++i)
+      for (int i {}; i != 100; ++i)
         {
           (void) this->process_factory_->noop ();
         }
