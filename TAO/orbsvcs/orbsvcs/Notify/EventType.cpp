@@ -84,7 +84,7 @@ TAO_Notify_EventType::operator==(TAO_Notify_EventType const& event_type) const
 {
   return (std::strcmp (this->event_type_.domain_name, event_type.event_type_.domain_name) == 0 ||
           this->domain_is_wildcard (this->event_type_.domain_name) ||
-          this->domain_is_wildcard (event_type.event_type_.type_name)) &&
+          this->domain_is_wildcard (event_type.event_type_.domain_name)) &&
          (std::strcmp (this->event_type_.type_name, event_type.event_type_.type_name) == 0 ||
           this->type_is_wildcard (this->event_type_.type_name)   ||
           this->type_is_wildcard (event_type.event_type_.type_name));
