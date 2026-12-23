@@ -125,7 +125,7 @@ worker (void *)
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread signaling %H\n", simple_handler.event1_.handle()));
   simple_handler.event1_.signal ();
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread death\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

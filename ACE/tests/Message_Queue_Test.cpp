@@ -644,7 +644,7 @@ receiver (void *arg)
   ACE_Message_Block **receive_block_p {};
   ACE_NEW_RETURN (receive_block_p,
                   ACE_Message_Block *[max_messages],
-                  ACE_THR_FUNC_RETURN (-1));
+                  ACE_THR_FUNC_RETURN_NULL);
 
 #if defined (ACE_VXWORKS)
   // Set up blocks to receive the messages.  Allocate these off the
@@ -653,7 +653,7 @@ receiver (void *arg)
   ACE_Message_Block *receive_block;
   ACE_NEW_RETURN (receive_block,
                   ACE_Message_Block[max_messages],
-                  ACE_THR_FUNC_RETURN (-1));
+                  ACE_THR_FUNC_RETURN_NULL);
 
   for (i = 0; i < max_messages; ++i)
     {
