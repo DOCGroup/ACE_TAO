@@ -160,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
       int const n = ACE_OS::rand_r (&seed) % max_arguments + 1;
-      for (int k = 0; k < n; ++k)
+      for (int k {}; k < n; ++k)
         argument_sizes[k] = ACE_OS::rand_r (&seed) % max_argument_size + 1;
 
       for (int i = 0; i < iterations; ++i)

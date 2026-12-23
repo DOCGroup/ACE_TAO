@@ -151,7 +151,7 @@ CDR_Test_Types::CDR_Test_Types ()
 {
   any <<= CORBA::Short (s);
 
-  for (int i = 0; i < CDR_Test_Types::ARRAY_SIZE; ++i)
+  for (int i {}; i < CDR_Test_Types::ARRAY_SIZE; ++i)
     {
       a[i] = i;
     }
@@ -160,7 +160,7 @@ CDR_Test_Types::CDR_Test_Types ()
 static int
 test_put (TAO_OutputCDR &cdr, CDR_Test_Types const &test_types, int const n)
 {
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       if (cdr.write_octet (test_types.o) == 0)
         {
@@ -224,7 +224,7 @@ test_get (TAO_InputCDR &cdr, CDR_Test_Types const &test_types, int const n)
   CORBA::Long xl {};
   CORBA::Any any {};
 
-  for (int i = 0; i < n; ++i)
+  for (int i {}; i < n; ++i)
     {
       if (cdr.read_octet (xo) == 0)
         {
@@ -392,7 +392,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
 
-      for (int i = 0; i < nloops; ++i)
+      for (int i {}; i < nloops; ++i)
         {
           TAO_OutputCDR output;
           CDR_Test_Types test_types;

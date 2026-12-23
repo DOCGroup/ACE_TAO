@@ -89,7 +89,7 @@ Worker::svc ()
   }
   bool excep {};
   ACE_DEBUG ((LM_DEBUG, "(%t) starting loop\n"));
-  for (int i = 0; i < 40; ++i)
+  for (int i {}; i < 40; ++i)
     {
       try
         {
@@ -180,7 +180,7 @@ init_callback (Worker &w)
   w.callback_ = Test::CallBack::_narrow (callback_obj.in ());
 
   // Creation of childPOA is over. Destroy the Policy objects.
-  for (CORBA::ULong i = 0;
+  for (CORBA::ULong i {};
        i < policies.length ();
        ++i)
     {

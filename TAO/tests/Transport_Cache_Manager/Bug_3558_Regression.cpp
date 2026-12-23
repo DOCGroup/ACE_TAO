@@ -40,7 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
       purging_strategy.release ();
 
       // Cache all transports in the cache
-      for (size_t i = 0; i < transport_max; ++i)
+      for (size_t i {}; i < transport_max; ++i)
         {
           my_cache.cache_transport (std::addressof (mytdi[i]), std::addressof (mytransport[i]));
           mytransport[i].purging_order (i);

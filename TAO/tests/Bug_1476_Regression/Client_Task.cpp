@@ -43,7 +43,7 @@ Client_Task::svc ()
 
       policies[0]->destroy ();
 
-      for (int i = 0; i != number_; ++i)
+      for (int i {}; i != number_; ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "TAO (%P|%t) sending oneway invocation %d...\n", i));

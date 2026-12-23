@@ -103,7 +103,7 @@ Worker::svc ()
 {
   try
     {
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
   // Minimum CORBA does not define Object::_request, so we're just
   // skipping the DII part in those cases.

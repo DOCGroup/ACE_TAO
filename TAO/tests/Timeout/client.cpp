@@ -212,7 +212,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       int timeout_count_total {};
       int in_time_count_total {};
-      for (size_t i = 0; i < to_type_count; ++i)
+      for (size_t i {}; i < to_type_count; ++i)
         {
           timeout_count_total += timeout_count[i];
           in_time_count_total += in_time_count[i];

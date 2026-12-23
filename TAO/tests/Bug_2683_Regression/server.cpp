@@ -70,7 +70,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   try
     {
       bool endpoint_found {};
-      for (int i = 0; i < argc; ++i)
+      for (int i {}; i < argc; ++i)
         {
           if ((ACE_OS::strcasecmp (argv [i], ACE_TEXT ("-ORBEndpoint")) == 0) ||
               (ACE_OS::strcasecmp (argv [i], ACE_TEXT ("-ORBListenEndpoints")) == 0))

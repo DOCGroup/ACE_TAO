@@ -28,7 +28,7 @@ TestImpl::get_strings (ArrayOfString_out strings)
   // The output parameter takes ownership of this IDL array.
   ACE_NEW (strings, ArrayOfString);
 
-  for (CORBA::ULong i = 0; i < data.size (); ++i)
+  for (CORBA::ULong i {}; i < data.size (); ++i)
     {
       strings[i] = data[i];
     }

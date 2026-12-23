@@ -33,7 +33,7 @@ AnySeq *
 Test_impl::RunTest (AnySeq const &params)
 {
   ACE_DEBUG ((LM_DEBUG, "RunTest: params.length == %u\n", params.length ()));
-  for (CORBA::ULong count = 0; count < params.length (); ++count)
+  for (CORBA::ULong count {}; count < params.length (); ++count)
   {
     Container const *container {};
     if (!(params[count] >>= container))
