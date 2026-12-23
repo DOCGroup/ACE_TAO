@@ -65,7 +65,7 @@ Client_Task::svc ()
       policy_current->set_policy_overrides (policy_list,
                                             CORBA::ADD_OVERRIDE);
 
-      for (int i = 0; i != this->iterations_; ++i)
+      for (int i {}; i != this->iterations_; ++i)
         {
           int const retval = this->one_iteration ();
 
@@ -97,7 +97,7 @@ Client_Task::validate_connection ()
 {
   try
     {
-      for (int i = 0; i != 100; ++i)
+      for (int i {}; i != 100; ++i)
         {
           (void) this->sleep_service_->go_to_sleep (0);
         }

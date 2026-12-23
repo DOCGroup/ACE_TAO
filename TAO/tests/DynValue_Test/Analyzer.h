@@ -41,7 +41,7 @@ private:
 
   void tab (char const *p)
   {
-    for (size_t i = 0; i < level_; ++i)
+    for (size_t i {}; i < level_; ++i)
       ACE_DEBUG ((LM_DEBUG, ".."));
     ACE_DEBUG ((LM_DEBUG, "%C", p));
   }

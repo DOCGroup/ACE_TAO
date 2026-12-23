@@ -284,7 +284,7 @@ Client::svc ()
 {
   try
     {
-      for (int i = 0; i < this->niterations_; ++i)
+      for (int i {}; i < this->niterations_; ++i)
         {
           ami_test_var_->sendc_foo (the_handler_var_.in (), i);
         }

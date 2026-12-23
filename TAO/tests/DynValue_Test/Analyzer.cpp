@@ -196,7 +196,7 @@ DynAnyAnalyzer::analyze (
         BaseTypesList_t base_types;
         get_base_types (tc.in (), base_types);
 
-        for (size_t i = 0; i < base_types.size (); ++i)
+        for (size_t i {}; i < base_types.size (); ++i)
           {
             if (i)
               {
@@ -498,7 +498,7 @@ DynAnyAnalyzer::analyze (
   CORBA::CT##Seq_var const seq (da->get_##type##_seq ());\
   ++level_; CORBA::ULong const len = seq->length ();\
   tab ("length = "); ACE_DEBUG ((LM_DEBUG, "%u\n", len));\
-  for (CORBA::ULong i = 0; i < len; ++i) {\
+  for (CORBA::ULong i {}; i < len; ++i) {\
     CORBA::CT const b = seq[i];\
     tab (""); ACE_DEBUG ((LM_DEBUG, "[%3u] ", i));\
     ACE_DEBUG ((LM_DEBUG, str, b)); }\

@@ -18,7 +18,7 @@ Client_Task::svc ()
   Test::Payload payload (this->event_size_);
   payload.length (this->event_size_);
 
-  for (CORBA::ULong j = 0; j != payload.length (); ++j)
+  for (CORBA::ULong j {}; j != payload.length (); ++j)
     payload[j] = static_cast<CORBA::Octet> (j % 256);
 
   try

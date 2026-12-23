@@ -118,7 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       int const iterations = 10000;
       int const interval = iterations / 20;
       ACE_DEBUG ((LM_DEBUG, "client(%P|%t) - running pings"));
-      for (int i = 0; i != iterations; ++i)
+      for (int i {}; i != iterations; ++i)
         {
           middle->ping ();
           if (i % interval == 0 && i > 0)

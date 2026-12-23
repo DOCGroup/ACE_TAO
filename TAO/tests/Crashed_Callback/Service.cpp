@@ -58,7 +58,7 @@ Service::call_are_you_there (Test::Crashed_Callback_ptr callback)
   constexpr size_t iterations = 50;
 
   size_t exception_count {};
-  for (size_t i = 0; i != iterations; ++i)
+  for (size_t i {}; i != iterations; ++i)
     {
       try
         {
@@ -79,7 +79,7 @@ Service::call_test_oneway (Test::Crashed_Callback_ptr callback)
   constexpr size_t iterations = 50;
 
   size_t exception_count {};
-  for (size_t i = 0; i != iterations; ++i)
+  for (size_t i {}; i != iterations; ++i)
     {
       try
         {
