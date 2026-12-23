@@ -177,7 +177,7 @@ size_t count_potential_surrogates (
     ACE_CDR::ULong len)
 {
   size_t count {};
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       // see comments above in encode_utf16().
       unsigned long const ul_value = static_cast<unsigned long> (buffer[i]);
@@ -373,7 +373,7 @@ WUCS4_UTF16::read_wchar_array_i (ACE_InputCDR & cdr,
           }
         }
       size_t bpos {};
-      for (size_t xpos = 0; xpos < length; ++xpos)
+      for (size_t xpos {}; xpos < length; ++xpos)
         {
           x[xpos] = load_wchar (buf, bpos, length, byte_swap);
         }
@@ -396,7 +396,7 @@ WUCS4_UTF16::read_wchar_array (ACE_InputCDR & cdr,
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
     {
-      for (size_t i = 0; i < length; ++i)
+      for (size_t i {}; i < length; ++i)
         if (!this->read_wchar (cdr, x[i]))
         {
           return false;
@@ -546,7 +546,7 @@ WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr, ACE_CDR::WChar const *x, AC
       encode_len = false;
     }
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     if (!this->write_wchar_i (cdr, x[i], false, encode_len))
     {
       return false;
@@ -575,7 +575,7 @@ WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
   ACE_UTF16_T *sb = reinterpret_cast<ACE_UTF16_T *> (buf);
   size_t sbpos {};
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     {
       sbpos += encode_utf16 (& sb[sbpos], x[i]);
     }
@@ -585,7 +585,7 @@ WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
     {
       // note can't use swap_2_array because in-place swaps are not safe :-<
       // and we don't want to allocate a new array
-      for (size_t i = 0; i < sbpos; ++i)
+      for (size_t i {}; i < sbpos; ++i)
         {
           char * const pchar = reinterpret_cast<char *> (&sb[i]);
           // ACE_CDR::swap_2 (pchar, pchar);

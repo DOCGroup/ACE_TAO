@@ -170,7 +170,7 @@ UTF16_UCS2_Translator::read_wchar_array_i (ACE_InputCDR & cdr,
           must_swap = true;
 #endif // ACE_LITTLE_ENDIAN
 
-      for (size_t i = 0; i < length; ++i)
+      for (size_t i {}; i < length; ++i)
 #if defined (ACE_DISABLE_SWAP_ON_READ)
         x[i] = static_cast<ACE_CDR::WChar> (sb[i]);
 #else
@@ -204,7 +204,7 @@ UTF16_UCS2_Translator::read_wchar_array (ACE_InputCDR & cdr,
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
-      for (size_t i = 0; i < length; ++i)
+      for (size_t i {}; i < length; ++i)
         if (!this->read_wchar (cdr, x[i]))
         {
           return false;
@@ -319,7 +319,7 @@ UTF16_UCS2_Translator::write_wchar_array (ACE_OutputCDR & cdr,
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
-      for (size_t i = 0; i < length; ++i)
+      for (size_t i {}; i < length; ++i)
         if (!this->write_wchar_i (cdr, x[i]))
         {
           return false;
@@ -350,7 +350,7 @@ UTF16_UCS2_Translator::write_wchar_array_i (ACE_OutputCDR & cdr,
 
   ACE_UTF16_T * const sb = reinterpret_cast<ACE_UTF16_T *> (buf);
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     {
       sb[i] = static_cast<ACE_UTF16_T> (x[i]);
     }
@@ -376,7 +376,7 @@ UTF16_UCS2_Translator::write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
 
   ACE_UTF16_T * const sb = reinterpret_cast<ACE_UTF16_T *> (buf);
 
-  for (size_t i = 0; i < length; ++i)
+  for (size_t i {}; i < length; ++i)
     {
       ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x[i]),
                        reinterpret_cast<char *> (&sb[i]));

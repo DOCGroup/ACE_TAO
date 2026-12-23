@@ -12,9 +12,9 @@ ACE_TMAIN(int, ACE_TCHAR *[])
 
   try
     {
-      for (int i = 0; i != niterations; ++i)
+      for (int i {}; i != niterations; ++i)
         {
-          for (int j = 0; j != norbs; ++j)
+          for (int j {}; j != norbs; ++j)
             {
               char buf[16] {};
               ACE_OS::sprintf (buf, "ORB_%4.4d", j);
@@ -51,7 +51,7 @@ ACE_TMAIN(int, ACE_TCHAR *[])
             }
         }
 
-      for (int j = 0; j != norbs; ++j)
+      for (int j {}; j != norbs; ++j)
         {
           char buf[16] {};
           ACE_OS::sprintf (buf, "ORB_%4.4d", j);
