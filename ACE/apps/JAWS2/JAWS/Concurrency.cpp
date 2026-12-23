@@ -270,7 +270,7 @@ JAWS_Thread_Pool_Task::make (long flags, int nthreads, int maxthreads)
                         -1);
     }
 
-  for (int i = 0; i < nthreads; ++i)
+  for (int i {}; i < nthreads; ++i)
     {
       JAWS_Thread_ID const thr_id(thr_names[i]);
       JAWS_IO_Handler *dummy {};
