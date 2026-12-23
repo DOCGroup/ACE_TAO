@@ -330,7 +330,7 @@ ACE::hash_pjw (char const *str, size_t len)
 {
   u_long hash {};
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       char const temp = str[i];
       hash = (hash << 4) + (temp * 13);
@@ -359,7 +359,7 @@ ACE::hash_pjw (const wchar_t *str, size_t len)
 {
   u_long hash {};
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       // @@ UNICODE: Does this function do the correct thing with wchar's?
 
@@ -992,7 +992,7 @@ ACE::recv (ACE_HANDLE handle, size_t n, ...)
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; ++i)
+  for (int i {}; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len = va_arg (argp, int);
@@ -1047,7 +1047,7 @@ ACE::recvv_n_i (ACE_HANDLE handle,
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   bytes_transferred = 0;
 
-  for (int s = 0; s < iovcnt; )
+  for (int s {}; s < iovcnt; )
     {
       // Try to transfer as much of the remaining data as possible.
       ssize_t n = ACE_OS::recvv (handle, iov + s, iovcnt - s);
@@ -1114,7 +1114,7 @@ ACE::recvv_n_i (ACE_HANDLE handle,
   int val {};
   ACE::record_and_set_non_blocking_mode (handle, val);
 
-  for (int s = 0; s < iovcnt; )
+  for (int s {}; s < iovcnt; )
     {
       // Try to transfer as much of the remaining data as possible.
       // Since the socket is in non-blocking mode, this call will not
@@ -1816,7 +1816,7 @@ ACE::send (ACE_HANDLE handle, size_t n, ...)
 
   va_start (argp, n);
 
-  for (int i = 0; i < total_tuples; ++i)
+  for (int i {}; i < total_tuples; ++i)
     {
       iovp[i].iov_base = va_arg (argp, char *);
       iovp[i].iov_len = va_arg (argp, int);
@@ -1873,7 +1873,7 @@ ACE::sendv_n_i (ACE_HANDLE handle,
 
   iovec *iov = const_cast<iovec *> (i);
 
-  for (int s = 0;
+  for (int s {};
        s < iovcnt;
        )
     {
@@ -1945,7 +1945,7 @@ ACE::sendv_n_i (ACE_HANDLE handle,
 
   iovec *iov = const_cast<iovec *> (i);
 
-  for (int s = 0;
+  for (int s {};
        s < iovcnt;
        )
     {
@@ -2221,7 +2221,7 @@ ACE::readv_n (ACE_HANDLE handle,
   size_t &bytes_transferred = bt == nullptr ? temp : *bt;
   bytes_transferred = 0;
 
-  for (int s = 0;
+  for (int s {};
        s < iovcnt;
        )
     {
@@ -2266,7 +2266,7 @@ ACE::writev_n (ACE_HANDLE handle,
 
   iovec *iov = const_cast<iovec *> (i);
 
-  for (int s = 0;
+  for (int s {};
        s < iovcnt;
        )
     {
