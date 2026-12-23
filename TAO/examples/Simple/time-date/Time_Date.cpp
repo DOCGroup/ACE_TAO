@@ -14,6 +14,7 @@
 #include "ace/Reactor.h"
 #include "ace/Get_Opt.h"
 #include "ace/Dynamic_Service.h"
+#include <memory>
 
 ACE_Reactor *
 My_Resource_Factory::get_reactor ()
@@ -207,7 +208,8 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
 
       if (this->ior_output_file_ != nullptr)
         {
-          FILE *output_file = ACE_OS::fopen (this->ior_output_file_, "w");
+          std::unique_ptr<FILE, int (*) (FILE *)> output_file {
+            ACE_OS::fopen (this->ior_output_file_, "w"), ACE_OS::fclose};
           if (output_file == nullptr)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -216,10 +218,9 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
                                  ACE_TEXT ("fopen")),
                                 -1);
             }
-          ACE_OS::fprintf (output_file,
+          ACE_OS::fprintf (output_file.get (),
                            "%s",
                            str.in ());
-          ACE_OS::fclose (output_file);
         }
     }
   catch (CORBA::Exception const &ex)

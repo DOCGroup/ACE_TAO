@@ -7,6 +7,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_fcntl.h"
+#include <memory>
 
 template <class Servant>
 Server<Servant>::Server ()
@@ -161,15 +162,15 @@ Server<Servant>::init (char const *servant_name,
 
       if (this->ior_output_file_)
         {
-          FILE *fh = ACE_OS::fopen (this->ior_output_file_, "w");
-          if (fh == 0)
+          std::unique_ptr<FILE, int (*) (FILE *)> fh {
+            ACE_OS::fopen (this->ior_output_file_, "w"), ACE_OS::fclose};
+          if (fh == nullptr)
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("Unable to open %s for writing (%p)\n"),
                                this->ior_output_file_,
                                ACE_TEXT ("fopen")),
                               -1);
-          ACE_OS::fprintf (fh, "%s", str.in ());
-          ACE_OS::fclose (fh);
+          ACE_OS::fprintf (fh.get (), "%s", str.in ());
         }
     }
   catch (CORBA::Exception const &ex)

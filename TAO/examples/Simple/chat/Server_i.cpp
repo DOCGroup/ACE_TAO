@@ -7,6 +7,7 @@
 #include "Server_i.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
+#include <memory>
 
 Server_i::Server_i ()
 {
@@ -93,15 +94,14 @@ Server_i::run ()
 int
 Server_i::write_IOR (char const *ior)
 {
-  FILE* ior_output_file_ =
-    ACE_OS::fopen (this->ior_file_name_, "w");
+  std::unique_ptr<FILE, int (*) (FILE *)> ior_output_file_ {
+    ACE_OS::fopen (this->ior_file_name_, "w"), ACE_OS::fclose};
 
   if (ior_output_file_ != nullptr)
     {
-      ACE_OS::fprintf (ior_output_file_,
+      ACE_OS::fprintf (ior_output_file_.get (),
                        ACE_TEXT ("%s"),
                        ior);
-      ACE_OS::fclose (ior_output_file_);
     }
 
   return 0;
