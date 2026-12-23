@@ -79,7 +79,7 @@ HTTP_Handler::svc ()
 
           if (count < 2)
             continue;
-          done = std::strcmp (buf + count - 4, "\n\n") == 0;
+          done = std::strcmp (buf + count - 2, "\n\n") == 0;
 
           if (done)
             {
