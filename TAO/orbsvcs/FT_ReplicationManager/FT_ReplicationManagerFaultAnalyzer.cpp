@@ -915,7 +915,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::location_failure (
       fault_event_desc.location.in());
 
     // Handle each one of them as a single replica failure.
-    for (CORBA::ULong i=0;
+    for (CORBA::ULong i {};
          result==0 && i<object_groups_at_location->length();
          ++i)
     {
@@ -981,7 +981,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::type_failure (
 
     // For each one, if it was of the same type as the failed type,
     // handle it as a single replica failure.
-    for (CORBA::ULong i=0;
+    for (CORBA::ULong i {};
          result==0 && i<object_groups_at_location->length();
          ++i)
     {
