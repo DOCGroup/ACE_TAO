@@ -147,7 +147,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Print ior to the file.
       if (filename != nullptr)
         {
-          FILE * const output_file = ACE_OS::fopen (filename, "w");
+          std::unique_ptr<FILE, int (*) (FILE *)> const output_file {
+            ACE_OS::fopen (filename, "w"), ACE_OS::fclose};
           if (output_file == nullptr)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
@@ -155,8 +156,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                  filename),
                                 -1);
             }
-          ACE_OS::fprintf (output_file, "%s", ior.in ());
-          ACE_OS::fclose (output_file);
+          ACE_OS::fprintf (output_file.get (), "%s", ior.in ());
         }
 
       orb->run ();
