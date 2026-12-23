@@ -132,7 +132,7 @@ Thread_Task::svc ()
                     "Segment Names for DT %B :\n",
                     count));
 
-        for (CORBA::ULong i = 0; i < segment_name_list->length (); ++i)
+        for (CORBA::ULong i {}; i < segment_name_list->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "%C\n",

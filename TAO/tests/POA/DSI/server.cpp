@@ -96,7 +96,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       char const * const name = "firstPOA";
       PortableServer::POA_var first_poa = root_poa->create_POA (name, poa_manager.in (), policies);
 
-      for (CORBA::ULong i = 0; i < policies.length (); ++i)
+      for (CORBA::ULong i {}; i < policies.length (); ++i)
         {
           CORBA::Policy_ptr const policy = policies[i];
           policy->destroy ();

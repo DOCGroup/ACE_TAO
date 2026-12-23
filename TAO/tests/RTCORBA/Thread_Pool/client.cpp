@@ -96,7 +96,7 @@ Task::svc ()
 
       pid_t const pid = ACE_OS::getpid ();
 
-      for (int i = 0; i != this->options_.iterations; ++i)
+      for (int i {}; i != this->options_.iterations; ++i)
         {
           CORBA::Long const r = test->method (pid, i);
 

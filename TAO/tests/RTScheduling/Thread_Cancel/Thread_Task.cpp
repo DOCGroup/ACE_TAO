@@ -84,7 +84,7 @@ Thread_Task::svc ()
                     "Scheduling Segments for DT %B :\n",
                     count));
 
-        for (CORBA::ULong i = 0; i < name_list->length (); ++i)
+        for (CORBA::ULong i {}; i < name_list->length (); ++i)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "Scheduling Segment Name - %C\n",

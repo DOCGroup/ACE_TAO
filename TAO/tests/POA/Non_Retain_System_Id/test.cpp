@@ -63,14 +63,14 @@ ID_Check_i::check_servant_id (CORBA::Short index)
               ACE_TEXT ("len %u octets: "),
               object_index,
               static_cast<unsigned int> (oid->length ())));
-  for (size_t i = 0; i < oid->length () && i < 16; ++i)
+  for (size_t i {}; i < oid->length () && i < 16; ++i)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%02x "), static_cast<unsigned int> (oid[i])));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("\n")));
   if (oid->length () != this->oids_[object_index]->length ())
   {
     return false;
   }
-  for (size_t i = 0; i < oid->length (); ++i)
+  for (size_t i {}; i < oid->length (); ++i)
     {
       if (oid[i] != this->oids_[object_index][i])
         {
@@ -141,7 +141,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               policies);
 
       // Destroy policies.
-      for (CORBA::ULong i = 0; i < policies.length (); ++i)
+      for (CORBA::ULong i {}; i < policies.length (); ++i)
         {
           CORBA::Policy_ptr const policy = policies[i];
           policy->destroy ();
@@ -160,7 +160,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::vector<ID_Check_var> refs (objcount);
       PortableServer::ObjectId_var obj_id;
 
-      for (size_t i = 0; i < objcount; ++i)
+      for (size_t i {}; i < objcount; ++i)
         {
           if (i < objcount / 2)
             {
@@ -181,7 +181,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       size_t successes {};
-      for (size_t i = 0; i < objcount; ++i)
+      for (size_t i {}; i < objcount; ++i)
         {
           successes += refs[i]->check_servant_id (static_cast<CORBA::Short> (i)) ? 1 : 0;
         }

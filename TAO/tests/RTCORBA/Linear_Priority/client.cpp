@@ -155,7 +155,7 @@ Worker_Thread::svc ()
 
       this->validate_connection ();
 
-      for (int i = 0; i < this->iterations_; ++i)
+      for (int i {}; i < this->iterations_; ++i)
         {
           this->test_->method ();
         }
@@ -254,7 +254,7 @@ Task::svc ()
       std::vector<std::unique_ptr<Worker_Thread>> workers;
       workers.reserve (priorities.size ());
 
-      for (size_t i = 0; i < priorities.size (); ++i)
+      for (size_t i {}; i < priorities.size (); ++i)
         {
           workers.push_back (std::make_unique<Worker_Thread> (
                                thread_manager,

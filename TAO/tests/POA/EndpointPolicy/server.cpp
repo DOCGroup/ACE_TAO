@@ -235,7 +235,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   std::vector<ACE_TCHAR *> largv;
   largv.reserve (argc + num_extra);
-  for (int i = 0; i < argc; ++i)
+  for (int i {}; i < argc; ++i)
     largv.push_back (argv[i]);
 
   ACE_DEBUG ((LM_DEBUG, "server adding args: "));
