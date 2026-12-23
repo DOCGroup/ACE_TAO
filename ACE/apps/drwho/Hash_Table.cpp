@@ -55,7 +55,7 @@ Hash_Table::~Hash_Table ()
                   "disposing Hash_Table\n"));
     }
 
-  for (int i = 0; i < HASH_TABLE_SIZE; ++i)
+  for (int i {}; i < HASH_TABLE_SIZE; ++i)
     {
       for (Protocol_Record *prp = this->hash_table[i];
            prp != nullptr; )

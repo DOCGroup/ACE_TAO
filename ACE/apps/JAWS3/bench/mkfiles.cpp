@@ -45,7 +45,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   bool seen_max {};
 
-  for (long i = 0; i < number; ++i)
+  for (long i {}; i < number; ++i)
     {
       float p {static_cast<float> (
         std::floor (std::pow (2, poidev (std::log (2 * median) / std::log (2)) - 1)))};
