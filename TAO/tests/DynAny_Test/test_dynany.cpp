@@ -351,7 +351,7 @@ Test_DynAny::run_test ()
                 }
             }
         }
-      for (int malformed = 0; malformed != 2; ++malformed)
+      for (int malformed {}; malformed != 2; ++malformed)
         {
           TAO_OutputCDR malformed_output;
           if (malformed == 0)
@@ -632,7 +632,7 @@ Test_DynAny::run_test ()
 
       if (good)
         {
-          for (CORBA::ULong i = 0; i < data.m_shortseq1.length (); ++i)
+          for (CORBA::ULong i {}; i < data.m_shortseq1.length (); ++i)
             {
               if (data.m_shortseq2[i] != data.m_shortseq1[i])
                 {
@@ -671,7 +671,7 @@ Test_DynAny::run_test ()
 
       if (good)
         {
-          for (CORBA::ULong i = 0; i < data.m_shortseq1.length (); ++i)
+          for (CORBA::ULong i {}; i < data.m_shortseq1.length (); ++i)
             {
               if ((*outseq)[i] != data.m_shortseq1[i])
                 {

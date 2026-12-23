@@ -150,7 +150,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Short price {};
       CORBA::Long cost {};
       ACE_hrtime_t const throughput_base = ACE_OS::gethrtime ();
-      for (int i = 0; i < options.iterations; ++i)
+      for (int i {}; i < options.iterations; ++i)
         {
           ACE_hrtime_t const latency_base = ACE_OS::gethrtime ();
           price = server->box_prices ();

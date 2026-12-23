@@ -75,9 +75,9 @@ ServerRequestInterceptor::receive_request (
   // child POA, not the RootPOA.
   ACE_ASSERT (len > 1);
 
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
-      for (CORBA::ULong j = 0; j < i; ++j)
+      for (CORBA::ULong j {}; j < i; ++j)
         ACE_DEBUG ((LM_INFO, "\t"));
 
       ACE_DEBUG ((LM_INFO,
