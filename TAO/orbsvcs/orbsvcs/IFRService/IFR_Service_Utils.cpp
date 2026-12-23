@@ -342,11 +342,11 @@ TAO_IFR_Server::create_repository ()
 
   // Write our IOR to a file.
 
-  FILE *output_file_ =
+  std::unique_ptr<FILE, int (*) (FILE *)> output_file {
     ACE_OS::fopen (OPTIONS::instance ()->ior_output_file (),
-                   ACE_TEXT ("w"));
+                   ACE_TEXT ("w")), ACE_OS::fclose};
 
-  if (output_file_ == nullptr)
+  if (output_file == nullptr)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("TAO_IFR_Server::create_repository - ")
@@ -355,11 +355,9 @@ TAO_IFR_Server::create_repository ()
                         -1);
     }
 
-  ACE_OS::fprintf (output_file_,
+  ACE_OS::fprintf (output_file.get (),
                    "%s\n",
                    this->ifr_ior_.in ());
-
-  ACE_OS::fclose (output_file_);
 
   return 0;
 }
