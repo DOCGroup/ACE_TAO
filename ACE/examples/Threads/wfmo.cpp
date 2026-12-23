@@ -109,7 +109,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   wfmo_test.open (&thread_count);
 
-  for (int i = 0; i < MAX_ITERATIONS; ++i)
+  for (int i {}; i < MAX_ITERATIONS; ++i)
     {
       wfmo_test.semaphore_count_.store (0);
 

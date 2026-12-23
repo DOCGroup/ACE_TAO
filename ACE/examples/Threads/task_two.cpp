@@ -116,14 +116,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   n_threads, n_threads == 1 ? "" : "s"));
 
       // Launch the new tasks.
-      for (int j = 0; j < n_threads; ++j)
+      for (int j {}; j < n_threads; ++j)
         {
           Task_Test *task {};
           ACE_NEW_RETURN (task, Task_Test, -1);
           task_array[j].reset (task);
         }
 
-      for (int j = 0; j < n_threads; ++j)
+      for (int j {}; j < n_threads; ++j)
         {
           // Activate the task, i.e., make it an active object.
           if (task_array[j]->open () == -1)
@@ -158,7 +158,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_Thread_Manager::instance ()->wait ();
 
       // Release the completed tasks before creating the next iteration's tasks.
-      for (int k = 0; k < n_threads; ++k)
+      for (int k {}; k < n_threads; ++k)
       {
         task_array[k].reset ();
       }

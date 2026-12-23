@@ -272,7 +272,7 @@ Worker_Task<BARRIER>::input (ACE_Message_Block_Unique_Ptr &message_block)
       // cout << "\nvor loop, dump of task msg queue:\n" << endl;
       // this->msg_queue ()->dump ();
 
-      for (int i = 0; i < nt_; ++i)
+      for (int i {}; i < nt_; ++i)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "(%t) eof, sending block for thread=%d\n",
