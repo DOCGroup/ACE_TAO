@@ -1133,15 +1133,12 @@ ACE_Service_Gestalt::open_i (ACE_TCHAR const program_name[],
 
           if (add_default)
             {
-              FILE * const fp = ACE_OS::fopen (ACE_DEFAULT_SVC_CONF, ACE_TEXT ("r"));
-              if (fp != nullptr)
+              std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const fp (
+                ACE_OS::fopen (ACE_DEFAULT_SVC_CONF, ACE_TEXT ("r")), &ACE_OS::fclose);
+              if (fp == nullptr)
                 {
-                  ACE_OS::fclose(fp);
+                  add_default = false;
                 }
-              else
-              {
-                add_default = false;
-              }
             }
         }
 
