@@ -91,15 +91,14 @@ namespace TAO
   {
     TAO::ORB_Countdown_Time countdown (max_wait_time);
 
-    TAO_Synch_Reply_Dispatcher *rd_p =
+    ACE_Intrusive_Auto_Ptr<TAO_Synch_Reply_Dispatcher> rd (
       new (std::nothrow) TAO_Synch_Reply_Dispatcher (this->resolver_.stub ()->orb_core (),
-                                                     this->details_.reply_service_info ());
-    if (!rd_p)
+                                                     this->details_.reply_service_info ()),
+      false);
+    if (!rd)
       {
         throw ::CORBA::NO_MEMORY ();
       }
-
-    ACE_Intrusive_Auto_Ptr<TAO_Synch_Reply_Dispatcher> rd(rd_p, false);
 
     Invocation_Status s = TAO_INVOKE_FAILURE;
 
