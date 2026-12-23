@@ -120,8 +120,8 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != nullptr)
         {
-          std::unique_ptr<FILE, int (*) (FILE *)> output_file {
-            ACE_OS::fopen (ior_output_file, "w"), ACE_OS::fclose};
+          FILE *output_file =
+            ACE_OS::fopen (ior_output_file, "w");
 
           if (output_file == nullptr)
             {
@@ -131,9 +131,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                 1);
             }
 
-          ACE_OS::fprintf (output_file.get (),
+          ACE_OS::fprintf (output_file,
                            "%s",
                            ior.in ());
+          ACE_OS::fclose (output_file);
         }
 
       poa_manager->activate ();
