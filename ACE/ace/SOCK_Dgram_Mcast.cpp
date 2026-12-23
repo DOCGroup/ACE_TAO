@@ -573,18 +573,15 @@ ACE_SOCK_Dgram_Mcast::join (ACE_INET_Addr const &mcast_addr,
       // Add this addr/iface info to the list of subscriptions.
       // (Assumes this is unique addr/iface combo - most systems don't allow
       // re-sub to same addr/iface.)
-      ip_mreq  *pmreq = new ip_mreq;
+      std::unique_ptr<ip_mreq> const pmreq (new ip_mreq);
       // (should not fail)
-      if (this->make_multicast_ifaddr (pmreq, subscribe_addr, net_if) != -1)
+      if (this->make_multicast_ifaddr (pmreq.get (), subscribe_addr, net_if) != -1)
         {
           ACE_MT (ACE_GUARD_RETURN (ACE_SDM_LOCK, guard,
                                     this->subscription_list_lock_, -1));
-          this->subscription_list_.insert_tail (pmreq);
+          this->subscription_list_.insert_tail (pmreq.release ());
           return 0;
         }
-      // this still isn't really right. If ACE_GUARD_RETURN fails, we leak.
-      // Need to add one of Chris' fancy ace auto pointers (bound?).
-      delete pmreq;
     }
 #endif /* ACE_SOCK_DGRAM_MCAST_DUMPABLE */
 
