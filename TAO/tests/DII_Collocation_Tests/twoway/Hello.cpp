@@ -91,7 +91,7 @@ Hello::test_bounded_string_arg (char const *message)
 void
 Hello::test_fixed_array_arg (::Test::Fixed_Array const message)
 {
-  for (CORBA::ULong i = 0; i < ::Test::FIX_ARRAY_SIZE; ++i)
+  for (CORBA::ULong i {}; i < ::Test::FIX_ARRAY_SIZE; ++i)
   {
     if (this->debug_)
       {
@@ -149,7 +149,7 @@ Hello::test_fixed_size_arg (::Test::TimeOfDay const &t)
 void
 Hello::test_var_array_arg (Test::Var_Array const messages)
 {
-  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; ++i)
+  for (CORBA::ULong i {}; i != ::Test::VAR_ARRAY_SIZE; ++i)
   {
     if (this->debug_)
       {
@@ -245,7 +245,7 @@ void Hello::test_args_2 (char const *arg1, ::Test::Fixed_Array const arg2, ::Tes
   if (std::strcmp (arg1, TEST_STR) != 0)
     ERROR_COUNT ("Hello::test_args_2")
 
-  for (CORBA::ULong i = 0; i < ::Test::FIX_ARRAY_SIZE; ++i)
+  for (CORBA::ULong i {}; i < ::Test::FIX_ARRAY_SIZE; ++i)
   {
     if (arg2[i] != static_cast<CORBA::Long> (i + 999))
       ERROR_COUNT ("Hello::test_args_2")
@@ -276,7 +276,7 @@ void Hello::test_args_3 (
   if (arg3.length () != std::strlen (TEST_STR)
       || std::memcmp (arg3.get_buffer (), TEST_STR, arg3.length ()) != 0)
     ERROR_COUNT ("Hello::test_args_3")
-  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; ++i)
+  for (CORBA::ULong i {}; i != ::Test::VAR_ARRAY_SIZE; ++i)
   {
     if (std::strcmp (arg4[i].in (), TEST_STR) != 0)
       ERROR_COUNT ("Hello::test_args_3")

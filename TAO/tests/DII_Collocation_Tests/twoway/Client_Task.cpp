@@ -60,7 +60,7 @@ Client_Task::svc ()
       req->invoke ();
       if (req->response_received ())
       {
-        for (CORBA::ULong count=0; count<req->arguments ()->count (); ++count)
+        for (CORBA::ULong count {}; count<req->arguments ()->count (); ++count)
         {
             CORBA::NamedValue_ptr arg = req->arguments ()->item (count);
             if (std::strcmp (arg->name (), "x") == 0)
@@ -108,7 +108,7 @@ Client_Task::svc ()
       req->invoke ();
       if (req->response_received ())
       {
-        for (CORBA::ULong count=0; count<req->arguments ()->count (); ++count)
+        for (CORBA::ULong count {}; count<req->arguments ()->count (); ++count)
         {
             CORBA::NamedValue_ptr arg = req->arguments ()->item (count);
             if (std::strcmp (arg->name (), "x") == 0)
@@ -148,7 +148,7 @@ Client_Task::svc ()
 
       ::Test::Fixed_Array fixed_array {};
 
-      for (CORBA::ULong m = 0 ; m < ::Test::FIX_ARRAY_SIZE; ++m)
+      for (CORBA::ULong m {} ; m < ::Test::FIX_ARRAY_SIZE; ++m)
       {
         fixed_array[m] = m + 999;
       }
@@ -160,7 +160,7 @@ Client_Task::svc ()
 
       ::Test::Var_Array var_array {};
 
-      for (CORBA::ULong i = 0; i < ::Test::VAR_ARRAY_SIZE; ++i)
+      for (CORBA::ULong i {}; i < ::Test::VAR_ARRAY_SIZE; ++i)
       {
         var_array[i] = CORBA::string_dup(TEST_STR);
       }
@@ -241,7 +241,7 @@ Client_Task::svc ()
         static_cast<CORBA::ULong> (std::strlen (TEST_STR)),
         TEST_STR);
 
-      for (CORBA::ULong j = 0; j < ::Test::VAR_ARRAY_SIZE; ++j)
+      for (CORBA::ULong j {}; j < ::Test::VAR_ARRAY_SIZE; ++j)
       {
         var_array[j] = CORBA::string_dup(TEST_STR);
       }
