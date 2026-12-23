@@ -846,7 +846,6 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   // Retrieve IPv6 local interfaces by scanning /proc/net/if_inet6 if
   // it exists.  If we cannot open it then ignore possible IPv6
   // interfaces, we did our best;-)
-  FILE* fp {};
   char addr_p[8][5];
   char s_ipaddr[64];
   int scopeid;
@@ -857,10 +856,11 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   hints.ai_flags = AI_NUMERICHOST;
   hints.ai_family = AF_INET6;
 
-  fp = ACE_OS::fopen (ACE_TEXT ("/proc/net/if_inet6"), ACE_TEXT ("r"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const fp (
+    ACE_OS::fopen (ACE_TEXT ("/proc/net/if_inet6"), ACE_TEXT ("r")), &ACE_OS::fclose);
   if (fp != nullptr)
     {
-      while (fscanf (fp,
+      while (fscanf (fp.get (),
                      "%4s%4s%4s%4s%4s%4s%4s%4s %02x %*02x %*02x %*02x %*8s\n",
                      addr_p[0], addr_p[1], addr_p[2], addr_p[3],
                      addr_p[4], addr_p[5], addr_p[6], addr_p[7], &scopeid) != EOF)
@@ -888,7 +888,6 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
             }
           ACE_OS::freeaddrinfo (res0);
         }
-      ACE_OS::fclose (fp);
     }
 # endif /* ACE_HAS_IPV6 && !ACE_LACKS_FSCANF */
 
@@ -1021,17 +1020,15 @@ return 0;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
 # if defined (ACE_HAS_IPV6)
-  FILE* fp {};
-
-  fp = ACE_OS::fopen (ACE_TEXT ("/proc/net/if_inet6"), ACE_TEXT ("r"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const fp (
+    ACE_OS::fopen (ACE_TEXT ("/proc/net/if_inet6"), ACE_TEXT ("r")), &ACE_OS::fclose);
   if (fp != nullptr)
     {
       // Scan the lines according to the expected format but don't really read any input
-      while (fscanf (fp, "%*32s %*02x %*02x %*02x %*02x %*8s\n") != EOF)
+      while (fscanf (fp.get (), "%*32s %*02x %*02x %*02x %*02x %*8s\n") != EOF)
         {
           ++if_count;
         }
-      ACE_OS::fclose (fp);
     }
 # endif /* ACE_HAS_IPV6  && !ACE_LACKS_FSCANF */
 
