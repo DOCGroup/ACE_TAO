@@ -22,6 +22,7 @@
 
 #include <cstdlib>
 #include <cstring>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -87,8 +88,8 @@ ACE_High_Res_Timer::get_cpuinfo ()
   // BogoMips rating had better come after CPU type and model info.
   bool supported = false;
 
-  FILE *cpuinfo = ACE_OS::fopen (ACE_TEXT ("/proc/cpuinfo"),
-                                 ACE_TEXT ("r"));
+  std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const cpuinfo (
+    ACE_OS::fopen (ACE_TEXT ("/proc/cpuinfo"), ACE_TEXT ("r")), &ACE_OS::fclose);
 
   if (cpuinfo != nullptr)
     {
@@ -96,7 +97,7 @@ ACE_High_Res_Timer::get_cpuinfo ()
 
       // ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nReading /proc/cpuinfo...")));
 
-      while (ACE_OS::fgets (buf, sizeof buf, cpuinfo))
+      while (ACE_OS::fgets (buf, sizeof buf, cpuinfo.get ()))
         {
           double mhertz = 1;
           double bmips = 1;
@@ -162,7 +163,6 @@ ACE_High_Res_Timer::get_cpuinfo ()
 
       // ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT (" (done)\n")));
 
-      ACE_OS::fclose (cpuinfo);
     }
 
   return scale_factor;

@@ -22,6 +22,8 @@
 #include "ace/Log_Category.h"
 #include "ace/ACE.h"
 
+#include <memory>
+
 #ifdef ACE_HAS_TSS_EMULATION
 #include "ace/Object_Manager.h"
 #endif
@@ -259,15 +261,14 @@ ACE_Service_Config::open_i (ACE_TCHAR const program_name[],
   // Write process id to file.
   if (this->pid_file_name_ != nullptr)
     {
-      FILE* pidf = ACE_OS::fopen (this->pid_file_name_,
-                                  ACE_TEXT("w"));
+      std::unique_ptr<FILE, decltype (&ACE_OS::fclose)> const pidf (
+        ACE_OS::fopen (this->pid_file_name_, ACE_TEXT ("w")), &ACE_OS::fclose);
 
       if (pidf != nullptr)
         {
-          ACE_OS::fprintf (pidf,
+          ACE_OS::fprintf (pidf.get (),
                            "%ld\n",
                            static_cast<long> (ACE_OS::getpid()));
-          ACE_OS::fclose (pidf);
         }
     }
 
