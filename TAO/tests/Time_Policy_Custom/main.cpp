@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       else
         {
-          for (int i = 0; i < argc; ++i)
+          for (int i {}; i < argc; ++i)
             my_argv.add (argv[i]);
         }
 

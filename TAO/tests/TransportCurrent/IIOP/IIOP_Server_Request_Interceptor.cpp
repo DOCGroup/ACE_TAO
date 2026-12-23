@@ -185,7 +185,7 @@ namespace Test {
       }
 
     bool has_remaining_endpoints = false;
-    for (size_t count = 0;
+    for (size_t count {};
          count < this->endPoints_.size ();
          ++count)
       {
