@@ -55,7 +55,7 @@ TAO::In_BD_String_Clonable_Argument_T<S_var,BOUND,Insert_Policy>::clone ()
   if (this->x_ != nullptr)
     {
       size_t const length = ACE_OS::strlen (this->x_);
-      clone_x.reset (new char_type[length + 1]);
+      clone_x = std::make_unique<char_type[]> (length + 1);
       ACE_OS::strcpy (clone_x.get (), this->x_);
     }
   std::unique_ptr<In_BD_String_Clonable_Argument_T<S_var,BOUND,Insert_Policy>> clone_arg =
