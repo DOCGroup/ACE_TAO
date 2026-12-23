@@ -357,7 +357,7 @@ namespace
           }
       }
 
-    for (size_t i = 0; i < count; ++i)
+    for (size_t i {}; i < count; ++i)
       {
         buffers[i].iov_base = va_arg (args, char *);
         buffers[i].iov_len = va_arg (args, int);

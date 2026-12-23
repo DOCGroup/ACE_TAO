@@ -112,7 +112,7 @@ ACE_SV_Semaphore_Simple::open (key_t k,
 
   if (ACE_BIT_ENABLED (flags, IPC_CREAT))
     {
-      for (int i = 0; i < n; ++i)
+      for (int i {}; i < n; ++i)
         {
           if (ACE_OS::semctl (this->internal_id_, i, SETVAL, ivalue) == -1)
             {
