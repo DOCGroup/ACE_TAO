@@ -366,7 +366,7 @@ ACE_Timer_List_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &type
                                        skip_close,
                                        cookie);
 
-  for (int i = 0;
+  for (int i {};
        i < num_canceled;
        ++i)
     {

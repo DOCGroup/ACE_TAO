@@ -72,7 +72,7 @@ ACE_ATM_Stream::get_peer_name () const
     }
 
   char buffer[256];
-  for (unsigned int index = 0; index < ATM_ADDR_SIZE - 1; ++index)
+  for (unsigned int index {}; index < ATM_ADDR_SIZE - 1; ++index)
     {
       buffer[ index * 3 ] = '\0';
       ACE_OS::sprintf (buffer, "%s%02x.", buffer, name.satm_number.Addr[ index ]);
@@ -80,7 +80,7 @@ ACE_ATM_Stream::get_peer_name () const
   buffer[ (ATM_ADDR_SIZE - 1) * 3 ] = '\0';
   ACE_OS::sprintf (buffer, "%s%02x.", buffer, 0);
   buffer[ ATM_ADDR_SIZE * 3 - 1 ] = '\0';
-  for (size_t index = 0; index < ACE_OS::strlen (buffer); ++index)
+  for (size_t index {}; index < ACE_OS::strlen (buffer); ++index)
     {
       buffer[index] = ACE_OS::ace_tolower (buffer[index]);
     }
@@ -97,7 +97,7 @@ ACE_ATM_Stream::get_peer_name () const
   while (!atm_hosts.eof ()) {
     atm_hosts.getline (line, 256);
     // Convert the line to lower case to ease comparison
-    for (size_t index = 0; index < ACE_OS::strlen (line); ++index)
+    for (size_t index {}; index < ACE_OS::strlen (line); ++index)
       {
         line[index] = ACE_OS::ace_tolower (line[index]);
       }

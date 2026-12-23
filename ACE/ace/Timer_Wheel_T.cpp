@@ -147,7 +147,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::open_i
   this->spokes_.reset (spoke_array);
 
   // Create the root nodes. These will be treated specially
-  for (u_int i = 0; i < this->spoke_count_; ++i)
+  for (u_int i {}; i < this->spoke_count_; ++i)
   {
     ACE_Timer_Node_T<TYPE> *root = this->alloc_node ();
     root->set (0, nullptr, ACE_Time_Value::zero, ACE_Time_Value::zero, root, root, 0);
@@ -166,7 +166,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::~ACE_Timer_Wheel_T ()
   delete iterator_;
 
   this->close ();
-  for (u_int i = 0; i < this->spoke_count_; ++i)
+  for (u_int i {}; i < this->spoke_count_; ++i)
   {
     // Free all the nodes starting at the root
     ACE_Timer_Node_T<TYPE> *root = this->spokes_[i];
@@ -180,7 +180,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::close ()
   ACE_TRACE ("ACE_Timer_Wheel_T::close");
 
   // Remove any remaining nodes
-  for (u_int i = 0; i < this->spoke_count_; ++i)
+  for (u_int i {}; i < this->spoke_count_; ++i)
   {
     // Free all the nodes starting at the root
     ACE_Timer_Node_T<TYPE>* root = this->spokes_[i];
@@ -241,7 +241,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::find_node (long timer_i
   //ACELIB_ERROR((LM_ERROR, "Node not found in original spoke.\n"));
 
   // Search the rest of the spokes
-  for (u_int i = 0; i < this->spoke_count_; ++i)
+  for (u_int i {}; i < this->spoke_count_; ++i)
     {
       if (i != start)
         { // already searched this one
@@ -514,7 +514,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
       ACE_Time_Value const last = first->get_timer_value ();
       int recalc {};
 
-      for (u_int i = 0; i < this->spoke_count_; ++i)
+      for (u_int i {}; i < this->spoke_count_; ++i)
         {
           ACE_Timer_Node_T<TYPE>* root = this->spokes_[i];
           for (ACE_Timer_Node_T<TYPE>* n = root->get_next (); n != root; )
@@ -553,7 +553,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (TYPE const &typ
                                        skip_close,
                                        cookie);
 
-  for (int i = 0;
+  for (int i {};
        i < num_canceled;
        ++i)
     {
@@ -658,7 +658,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::recalc_earliest
   u_int spoke = this->earliest_spoke_;
 
   // We will have to go around the wheel at most one time.
-  for (u_int i = 0; i < this->spoke_count_; ++i)
+  for (u_int i {}; i < this->spoke_count_; ++i)
     {
       ACE_Timer_Node_T<TYPE>* root = this->spokes_[spoke];
       ACE_Timer_Node_T<TYPE>* n = root->get_next ();
@@ -704,7 +704,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
   ACELIB_DEBUG ((LM_DEBUG,
     ACE_TEXT ("\nwheel_ =\n")));
 
-  for (u_int i = 0; i < this->spoke_count_; ++i)
+  for (u_int i {}; i < this->spoke_count_; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("%d\n"), i));
       ACE_Timer_Node_T<TYPE>* root = this->spokes_[i];
