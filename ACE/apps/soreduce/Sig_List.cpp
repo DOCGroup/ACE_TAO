@@ -22,7 +22,7 @@ Sig_List::add (ACE_CString const &s)
   modified_ = true;
   if (has_nulls_)
     {
-      for (size_t i = 0; i < array_.size (); ++i)
+      for (size_t i {}; i < array_.size (); ++i)
         {
           if (!array_[i])
             {
@@ -39,7 +39,7 @@ void
 Sig_List::add (Sig_List const &other)
 {
   modified_ = true;
-  for (size_t i = 0; i < other.array_.size (); ++i)
+  for (size_t i {}; i < other.array_.size (); ++i)
       {
         if (other.array_[i] &&
             !this->contains (other.array_[i]->name ()))
@@ -50,7 +50,7 @@ Sig_List::add (Sig_List const &other)
               }
             else
               {
-                for (size_t j = 0; j < array_.size (); ++j)
+                for (size_t j {}; j < array_.size (); ++j)
                   {
                     if (!array_[j])
                       {
@@ -82,7 +82,7 @@ Sig_List::remove_current ()
 bool
 Sig_List::find_and_mark_used (Signature const *s)
 {
-  for (size_t i = 0; i < array_.size (); ++i)
+  for (size_t i {}; i < array_.size (); ++i)
     {
       if (array_[i] && array_[i]->name () == s->name ())
         {
@@ -96,7 +96,7 @@ Sig_List::find_and_mark_used (Signature const *s)
 bool
 Sig_List::contains (ACE_CString const &s) const
 {
-  for (size_t i = 0; i < array_.size (); ++i)
+  for (size_t i {}; i < array_.size (); ++i)
     {
       if (array_[i] && array_[i]->name () == s)
         {
