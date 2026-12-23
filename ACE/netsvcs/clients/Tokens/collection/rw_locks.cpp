@@ -27,39 +27,62 @@ run_thread (void *vp)
       int y = 0;
       for (; y < reads; y++)
         {
-          if (global_rlock->acquire () == -1)
-          {
-            if (ACE_Log_Msg::instance ()->errnum () == EDEADLK)
-              {
-                ACE_DEBUG ((LM_DEBUG, "rlock deadlock detected\n"));
-                goto READ_DEADLOCK;
-              }
-            else
-              return ACE_THR_FUNC_RETURN_NULL;
-          }
+          if (options->read_lock->acquire () == -1)
+            {
+              int const error = ACE_Log_Msg::instance ()->errnum ();
+              if (error == EDEADLK)
+                {
+                  ACE_DEBUG ((LM_DEBUG, "rlock deadlock detected\n"));
+                }
+              else
+                {
+                  ACE_ERROR ((LM_ERROR, "(%t) rlock acquire failed\n"));
+                  read_error = true;
+                }
+              break;
+            }
 
           ACE_DEBUG ((LM_DEBUG, "(%t) rlock acquired.\n"));
         }
 
-      READ_DEADLOCK:
-        for (; y > 0; y--)
-          {
-            if (global_rlock->release () == 0)
-              ACE_DEBUG ((LM_DEBUG, "(%t) r-released.\n"));
-          }
+      while (acquired_reads > 0)
+        {
+          if (options->read_lock->release () == -1)
+            {
+              ACE_ERROR ((LM_ERROR, "(%t) rlock release failed\n"));
+              return ACE_THR_FUNC_RETURN_NULL;
+            }
+          --acquired_reads;
+          ACE_DEBUG ((LM_DEBUG, "(%t) r-released.\n"));
+        }
+      if (read_error)
+        {
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
 
-        if (global_wlock->acquire () == -1)
-          {
-            ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected\n"));
-          }
-        else
-          {
-            if (write_sleep)
-              ACE_OS::sleep (1);
-            ACE_DEBUG ((LM_DEBUG, "\t\t(%t) wlock acquired.\n"));
-            if (global_wlock->release () == 0)
-              ACE_DEBUG ((LM_DEBUG, "\t\t(%t) w-released.\n"));
-          }
+      if (options->write_lock->acquire () == -1)
+        {
+          if (ACE_Log_Msg::instance ()->errnum () == EDEADLK)
+            {
+              ACE_DEBUG ((LM_DEBUG, "wlock deadlock detected\n"));
+            }
+          else
+            {
+              ACE_ERROR ((LM_ERROR, "(%t) wlock acquire failed\n"));
+            }
+          continue;
+        }
+      if (options->write_sleep)
+        {
+          ACE_OS::sleep (1);
+        }
+      ACE_DEBUG ((LM_DEBUG, "\t\t(%t) wlock acquired.\n"));
+      if (options->write_lock->release () == -1)
+        {
+          ACE_ERROR ((LM_ERROR, "(%t) wlock release failed\n"));
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
+      ACE_DEBUG ((LM_DEBUG, "\t\t(%t) w-released.\n"));
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));

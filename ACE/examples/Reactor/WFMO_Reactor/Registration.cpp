@@ -100,7 +100,7 @@ Simple_Handler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask)
 // Globals for this test
 Simple_Handler simple_handler;
 
-ACE_THR_FUNC_RETURN
+static ACE_THR_FUNC_RETURN
 worker (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));

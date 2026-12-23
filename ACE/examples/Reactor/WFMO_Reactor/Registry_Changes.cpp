@@ -94,8 +94,8 @@ Event_Handler::context ()
   return this->context_;
 }
 
-void
-worker (Event_Handler *event_handler)
+static ACE_THR_FUNC_RETURN
+worker (void *data)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creating temporary registry entry\n"));
@@ -119,6 +119,7 @@ worker (Event_Handler *event_handler)
     }
 }
 
+  return ACE_THR_FUNC_RETURN_NULL;
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {

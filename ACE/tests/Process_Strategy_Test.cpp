@@ -492,7 +492,7 @@ Counting_Service::open (void *)
 
 // Execute the client tests.
 
-void *
+ACE_THR_FUNC_RETURN
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr =
@@ -629,7 +629,7 @@ client (void *arg)
   // Remove the filename.
   ACE_OS::unlink (OPTIONS::instance ()->filename ());
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Performs the server activities.

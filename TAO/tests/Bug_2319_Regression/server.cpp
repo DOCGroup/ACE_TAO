@@ -231,16 +231,21 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
 }
 
 //
-static ACE_THR_FUNC_RETURN start_server(void* _arg)
+static ACE_THR_FUNC_RETURN start_server (void *arg)
 {
   ST_AMH_Server * const amh_server = static_cast<ST_AMH_Server*>(_arg);
   amh_server->run_event_loop ();
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
-// ------------------------------------------------------------------------
-//
-static ACE_THR_FUNC_RETURN start_client(void* _arg)
+struct Client_Thread_Args
+{
+  // Borrowed from main; the client thread is joined before this reference expires.
+  Test::Roundtrip_ptr roundtrip;
+  int num_calls;
+};
+
+static ACE_THR_FUNC_RETURN start_client (void *arg)
 {
   Test::Roundtrip_var roundtrip(static_cast<Test::Roundtrip_ptr>(_arg));
 

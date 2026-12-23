@@ -23,8 +23,8 @@ static constexpr long max_queue = LONG_MAX;
 // producer sends a 0-sized message to inform the consumer to stop
 // reading and exit.
 
-static void *
-consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
+static ACE_THR_FUNC_RETURN
+consumer (void *arg)
 {
   // Keep looping, reading a message out of the queue, until we
   // timeout or get a message with a length == 0, which signals us to
@@ -56,7 +56,7 @@ consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
       }
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // The producer reads data from the stdin stream, creates a message,
@@ -65,8 +65,8 @@ consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
 // there is no more data to read.  The consumer uses this as a flag to
 // know when to exit.
 
-static void *
-producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
+static ACE_THR_FUNC_RETURN
+producer (void *arg)
 {
   ACE_Read_Buffer rb (ACE_STDIN);
 
@@ -84,7 +84,8 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
           // Send a 0-sized shutdown message to the other thread and
           // exit.
 
-          ACE_NEW_RETURN (mb, ACE_Message_Block ((size_t) 0), nullptr);
+          ACE_NEW_RETURN (mb, ACE_Message_Block (size_t {}), ACE_THR_FUNC_RETURN_NULL);
+          Message_Block_Owner message {mb};
 
           if (msg_queue->enqueue_tail (mb) == -1)
           {
@@ -100,10 +101,11 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
           // from the buffer.
           ACE_NEW_RETURN (mb,
                           ACE_Message_Block (rb.size (),
-                          ACE_Message_Block::MB_DATA,
-                          nullptr,
-                          buffer),
-                          nullptr);
+                                             ACE_Message_Block::MB_DATA,
+                                             nullptr,
+                                             buffer.get ()),
+                          ACE_THR_FUNC_RETURN_NULL);
+          Message_Block_Owner message {mb};
           mb->msg_priority (ACE_Utils::truncate_cast<unsigned long> (rb.size ()));
           mb->wr_ptr (rb.size ());
 
@@ -123,7 +125,7 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
   // the size of the lines!).
   consumer (msg_queue);
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Spawn off one thread that copies stdin to stdout in order of the

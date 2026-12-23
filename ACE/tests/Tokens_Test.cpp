@@ -47,7 +47,7 @@ public:
   ACE_TCHAR const *collection_name_;
 };
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_thread (void *vp)
 {
   Test_Params *tp = static_cast<Test_Params *> (vp);
@@ -73,7 +73,7 @@ run_thread (void *vp)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t) %p acquire failed\n"),
                       ACE_TEXT ("run_thread")));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN (-1);
         }
 
       ACE_TEST_ASSERT ((TOKEN_INVARIANTS::instance ()->acquired (tp->token1_) == 1) ||
@@ -96,7 +96,7 @@ run_thread (void *vp)
             }
           ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p renew failed\n"),
                       ACE_TEXT ("run_thread")));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN (-1);
         }
 
       ACE_TEST_ASSERT (TOKEN_INVARIANTS::instance ()->acquired (tp->token1_) == 1 ||
@@ -116,7 +116,7 @@ run_thread (void *vp)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%t) %p release failed\n"),
                       ACE_TEXT ("run_thread")));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN (-1);
         }
 
       ACE_DEBUG ((LM_DEBUG,
@@ -127,7 +127,7 @@ run_thread (void *vp)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) thread finished.\n")));
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

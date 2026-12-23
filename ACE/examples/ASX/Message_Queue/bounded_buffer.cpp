@@ -18,8 +18,8 @@
 // there is no more data to read.  The consumer uses this as a flag to
 // know when to exit.
 
-static void *
-producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
+static ACE_THR_FUNC_RETURN
+producer (void *arg)
 {
   // Keep reading stdin, until we reach EOF.
 
@@ -28,7 +28,8 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
       // Allocate a new message.
       ACE_Message_Block *mb {};
 
-      ACE_NEW_RETURN (mb, ACE_Message_Block (BUFSIZ), 0);
+      ACE_NEW_RETURN (mb, ACE_Message_Block (BUFSIZ), ACE_THR_FUNC_RETURN_NULL);
+      ACE_Message_Block_Unique_Ptr message {mb};
 
       n = ACE_OS::read (ACE_STDIN, mb->wr_ptr (), mb->size ());
 
@@ -58,7 +59,7 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
         }
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // The consumer dequeues a message from the ACE_Message_Queue, writes
@@ -66,7 +67,8 @@ producer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
 // producer sends a 0-sized message to inform the consumer to stop
 // reading and exit.
 
-static void *consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
+static ACE_THR_FUNC_RETURN
+consumer (void *arg)
 {
   int result {};
 
@@ -108,7 +110,7 @@ static void *consumer (ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue)
                   "timed out waiting for message",
                   1));
     }
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Spawn off two threads that copy stdin to stdout.
