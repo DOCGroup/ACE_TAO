@@ -32,7 +32,7 @@ Thread_Pool::shutdown ()
   thr_mgr_->cancel_grp (grp_id_);
 
   int const n_threads = this->nt_.load ();
-  for (int i = 0; i < n_threads; ++i)
+  for (int i {}; i < n_threads; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) eof, sending block for thread=%d\n",

@@ -167,12 +167,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       A::Payload payload (options.payload_size);
       payload.length (options.payload_size);
 
-      for (CORBA::ULong j = 0; j != options.payload_size; ++j)
+      for (CORBA::ULong j {}; j != options.payload_size; ++j)
         {
           payload[j] = j % 256;
         }
 
-      for (ssize_t ni = 0; ni < options.iterations; ++ni)
+      for (ssize_t ni {}; ni < options.iterations; ++ni)
         {
           if (options.debug)
             {

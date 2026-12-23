@@ -59,11 +59,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       // give the ORB control for only 30 seconds
       ACE_DEBUG ((LM_DEBUG, "run orb\n"));
-      for (int i = 0; i < 1000; ++i)
+      for (int i {}; i < 1000; ++i)
         {
           ACE_Time_Value run_time (3);
           orb->run (run_time);
-          for (int j = 0; j < 10000000; ++j)
+          for (int j {}; j < 10000000; ++j)
             {
             }
         }

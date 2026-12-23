@@ -377,7 +377,7 @@ run_big_request_test (Test::Hello_ptr hello)
   Test::Octet_Seq send_msg(big_msg_size);
   send_msg.length (big_msg_size);
 
-  for (CORBA::ULong i = 0; i < big_msg_size; ++i)
+  for (CORBA::ULong i {}; i < big_msg_size; ++i)
     {
       send_msg[i]= static_cast<CORBA::Octet> (i & 0xff);
     }

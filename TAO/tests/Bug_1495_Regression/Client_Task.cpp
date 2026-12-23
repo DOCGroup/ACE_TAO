@@ -54,7 +54,7 @@ Client_Task::svc ()
         }
 
       // Try multiple calls to see if we keep being forwarded
-      for (int i = 0; i < 5; ++i)
+      for (int i {}; i < 5; ++i)
         {
           using Bug1495_Regression::ThreadId;
 
