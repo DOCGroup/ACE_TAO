@@ -499,7 +499,7 @@ ACE_WIN32_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
   // Re-calculate number bytes to read
   bytes_to_read = 0;
 
-  for (int i = 0; i < iovcnt ; ++i)
+  for (int i {}; i < iovcnt ; ++i)
     bytes_to_read += iov[i].iov_len;
 
   if (bytes_to_read == 0)

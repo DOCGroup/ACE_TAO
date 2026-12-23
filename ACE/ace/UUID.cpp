@@ -229,7 +229,7 @@ namespace ACE_Utils
     this->uuid_.clock_seq_hi_and_reserved_ = static_cast<u_char> (clock_seq_hi_and_reserved);
     this->uuid_.clock_seq_low_ = static_cast<u_char> (clock_seq_low);
 
-    for (size_t i = 0; i < UUID_Node::NODE_ID_SIZE; ++ i)
+    for (size_t i {}; i < UUID_Node::NODE_ID_SIZE; ++ i)
       {
         this->uuid_.node_.node_ID ()[i] = static_cast <u_char> (node[i]);
       }

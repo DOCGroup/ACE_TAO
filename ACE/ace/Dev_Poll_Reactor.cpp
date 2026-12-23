@@ -498,7 +498,7 @@ ACE_Dev_Poll_Reactor::Handler_Repository::unbind_all ()
   ACE_TRACE ("ACE_Dev_Poll_Reactor::Handler_Repository::unbind_all");
 
   // Unbind all of the event handlers; similar to remove_handler() on all.
-  for (int handle = 0;
+  for (int handle {};
        handle < this->max_size_;
        ++handle)
     {
@@ -1853,7 +1853,7 @@ ACE_Dev_Poll_Reactor::suspend_handlers ()
 
   size_t const len = this->handler_rep_.max_size ();
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       Event_Tuple *info = this->handler_rep_.find (i);
       if (info != nullptr && !info->suspended && this->suspend_handler_i (i) != 0)
@@ -1978,7 +1978,7 @@ ACE_Dev_Poll_Reactor::resume_handlers ()
 
   size_t const len = this->handler_rep_.max_size ();
 
-  for (size_t i = 0; i < len; ++i)
+  for (size_t i {}; i < len; ++i)
     {
       Event_Tuple *info = this->handler_rep_.find (i);
       if (info != nullptr && info->suspended && this->resume_handler_i (i) != 0)

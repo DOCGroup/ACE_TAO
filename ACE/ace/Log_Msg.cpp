@@ -2071,7 +2071,7 @@ ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                             break;
                           }
 
-                        for (size_t i = 0; i < len; ++i)
+                        for (size_t i {}; i < len; ++i)
                           {
                             wchar_t_str[i] = wchar_str[i];
                           }
@@ -2567,7 +2567,7 @@ bool ACE_Log_Formatter::process_conversion ()
     }
 
   // when copying to fmt_out_, convert L (used by ACE) to l (used by std)
-  for (size_t i = 0; i < n; ++i)
+  for (size_t i {}; i < n; ++i)
     if (this->format_[i] == 'L')
       {
         this->fp_[i] = 'l';

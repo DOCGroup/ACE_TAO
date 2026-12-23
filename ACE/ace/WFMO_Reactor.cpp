@@ -57,7 +57,7 @@ ACE_WFMO_Reactor_Handler_Repository::open (size_t size)
   this->handles_to_be_suspended_ = 0;
   this->handles_to_be_resumed_ = 0;
 
-  for (size_t i = 0; i < size; ++i)
+  for (size_t i {}; i < size; ++i)
     this->current_handles_[i] = ACE_INVALID_HANDLE;
 
   return 0;
@@ -970,7 +970,7 @@ int
 ACE_WFMO_Reactor_Handler_Repository::make_changes_in_to_be_added_infos ()
 {
   // Go through the <to_be_added_*> arrays
-  for (size_t i = 0; i < this->handles_to_be_added_; ++i)
+  for (size_t i {}; i < this->handles_to_be_added_; ++i)
     {
       // This stuff is necessary here, since we should not make
       // the upcall until all the internal data structures have

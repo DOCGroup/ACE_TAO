@@ -523,7 +523,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
           {
             // Add the new environment variables to the environment
             // context of the context before doing an <execvp>.
-            for (size_t i = 0; procenv[i] != nullptr; ++i)
+            for (size_t i {}; procenv[i] != nullptr; ++i)
               {
                 if (ACE_OS::putenv (procenv[i]) != 0)
                   {
@@ -1277,7 +1277,7 @@ int
 ACE_Process_Options::command_line (ACE_TCHAR const *const argv[])
 {
   size_t length = ACE_OS::strlen (command_line_buf_);
-  for (size_t i = 0; argv[i] != nullptr; ++i)
+  for (size_t i {}; argv[i] != nullptr; ++i)
     {
       if (length >= command_line_buf_len_)
         {

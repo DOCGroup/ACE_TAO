@@ -731,7 +731,7 @@ ACE_WFMO_Reactor::suspend_handlers ()
     }
 
   // Then suspend all to_be_added_handles
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->handler_rep_.handles_to_be_added_ && !error;
        ++i)
     {
@@ -815,7 +815,7 @@ ACE_WFMO_Reactor::resume_handlers ()
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   bool changes_required = false;
-  for (size_t i = 0;
+  for (size_t i {};
        i < this->handler_rep_.suspended_handles_ && !error;
        ++i)
     {
@@ -829,7 +829,7 @@ ACE_WFMO_Reactor::resume_handlers ()
     }
 
   // Then resume all to_be_added_handles
-  for (size_t i = 0;
+  for (size_t i {};
         i < this->handler_rep_.handles_to_be_added_ && !error;
         ++i)
     {

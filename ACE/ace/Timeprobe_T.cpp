@@ -381,7 +381,7 @@ ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR>::sort_event_descriptions_i ()
 {
   size_t const total_elements = this->event_descriptions_.size ();
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < total_elements;
        ++i)
     {

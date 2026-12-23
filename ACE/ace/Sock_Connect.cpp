@@ -792,7 +792,7 @@ ACE::get_ip_interfaces (size_t &count, ACE_INET_Addr *&addrs)
   // (already in net byte order from the interface structure) as is.
   count = 0;
 
-  for (size_t i = 0;
+  for (size_t i {};
        i < num_ifs_found;
        ++i)
     {

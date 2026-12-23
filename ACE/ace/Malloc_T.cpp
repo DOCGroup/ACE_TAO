@@ -43,7 +43,7 @@ ACE_Cached_Allocator<T, ACE_LOCK>::ACE_Cached_Allocator (size_t n_chunks)
            char[n_chunks * chunk_size]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-  for (size_t c = 0;
+  for (size_t c {};
        c < n_chunks;
        ++c)
     {
@@ -125,7 +125,7 @@ ACE_Dynamic_Cached_Allocator<ACE_LOCK>::ACE_Dynamic_Cached_Allocator
   chunk_size = ACE_MALLOC_ROUNDUP (chunk_size, ACE_MALLOC_ALIGN);
   ACE_NEW (this->pool_, char[n_chunks * chunk_size]);
 
-  for (size_t c = 0;
+  for (size_t c {};
        c < n_chunks;
        ++c)
     {
