@@ -65,8 +65,7 @@ ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
       ACE_Service_Object_Exterminator gobbler {};
 
       using init_func_type = void *(*)(ACE_Service_Object_Exterminator *);
-      init_func_type const func =
-        reinterpret_cast<init_func_type> (svc_dll.symbol (active_info->init_func ()));
+      init_func_type const func = reinterpret_cast<init_func_type> (svc_dll.symbol (active_info->init_func ()));
 
       if (func == nullptr)
         {
