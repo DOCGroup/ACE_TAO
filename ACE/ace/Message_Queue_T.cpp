@@ -2274,8 +2274,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::remove_messages (ACE_Mess
       return result;
     }
 
-  if (ACE_BIT_ENABLED (status_flags,
-                       (u_int) ACE_Dynamic_Message_Strategy::PENDING)
+  if (ACE_BIT_ENABLED (status_flags, ACE_Dynamic_Message_Strategy::PENDING)
       && this->pending_head_
       && this->pending_tail_)
     {
@@ -2302,8 +2301,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::remove_messages (ACE_Mess
       this->pending_tail_ = nullptr;
     }
 
-  if (ACE_BIT_ENABLED (status_flags,
-                       (u_int) ACE_Dynamic_Message_Strategy::LATE)
+  if (ACE_BIT_ENABLED (status_flags, ACE_Dynamic_Message_Strategy::LATE)
       && this->late_head_
       && this->late_tail_)
     {
@@ -2345,8 +2343,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::remove_messages (ACE_Mess
       this->late_tail_ = nullptr;
     }
 
-  if (ACE_BIT_ENABLED (status_flags,
-      (u_int) ACE_Dynamic_Message_Strategy::BEYOND_LATE)
+  if (ACE_BIT_ENABLED (status_flags, ACE_Dynamic_Message_Strategy::BEYOND_LATE)
       && this->beyond_late_head_
       && this->beyond_late_tail_)
     {
@@ -2938,7 +2935,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_pending_queue (AC
                   // if we got here, something is *seriously* wrong with the queue
                   ACELIB_ERROR_RETURN ((LM_ERROR,
                                      ACE_TEXT ("Unexpected message priority status [%d] (expected LATE)"),
-                                     (int) current_status),
+                                     current_status),
                                     -1);
                 }
             }
@@ -2984,9 +2981,9 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_pending_queue (AC
               if (current_status != ACE_Dynamic_Message_Strategy::PENDING)
                 {
                   // if we got here, something is *seriously* wrong with the queue
-                  ACELIB_ERROR_RETURN((LM_ERROR,
+                  ACELIB_ERROR_RETURN ((LM_ERROR,
                                     ACE_TEXT ("Unexpected message priority status [%d] (expected PENDING)"),
-                                    (int) current_status),
+                                    current_status),
                                    -1);
                 }
 
@@ -3007,9 +3004,9 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_pending_queue (AC
           break; // switch
         default:
           // if we got here, something is *seriously* wrong with the queue
-          ACELIB_ERROR_RETURN((LM_ERROR,
+          ACELIB_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT ("Unknown message priority status [%d]"),
-                            (int) current_status),
+                            current_status),
                            -1);
         }
     }
@@ -3069,7 +3066,7 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_late_queue (ACE_T
                   // if we got here, something is *seriously* wrong with the queue
                   ACELIB_ERROR_RETURN ((LM_ERROR,
                                      ACE_TEXT ("Unexpected message priority status [%d] (expected LATE)"),
-                                     (int) current_status),
+                                     current_status),
                                     -1);
                 }
             }
@@ -3092,13 +3089,13 @@ ACE_Dynamic_Message_Queue<ACE_SYNCH_USE, TIME_POLICY>::refresh_late_queue (ACE_T
           ACELIB_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Unexpected message priority status ")
                              ACE_TEXT ("[%d] (expected LATE or BEYOND_LATE)"),
-                             (int) current_status),
+                             current_status),
                             -1);
         default:
           // if we got here, something is *seriously* wrong with the queue
           ACELIB_ERROR_RETURN ((LM_ERROR,
                              ACE_TEXT ("Unknown message priority status [%d]"),
-                             (int) current_status),
+                             current_status),
                             -1);
         }
     }
