@@ -194,7 +194,7 @@ supplier (void *dummy)
       if (s_stream.send (mb_p) == -1)
         {
           cout << "supplier send failed" << endl;
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
       message_block.release ();
       ++n;
@@ -211,7 +211,7 @@ supplier (void *dummy)
   if (s_stream.send (mb_p) == -1)
     {
       cout << "supplier send last mb failed" << endl;
-      return ACE_THR_FUNC_RETURN_NULL;
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
   last_message_block.release ();
 
@@ -227,7 +227,7 @@ supplier (void *dummy)
   if (s_stream.send (mb_p) == -1)
     {
       cout << "supplier send very last mb failed" << endl;
-      return ACE_THR_FUNC_RETURN_NULL;
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
   very_last_message_block.release ();
 

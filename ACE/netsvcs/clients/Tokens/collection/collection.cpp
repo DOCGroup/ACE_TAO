@@ -50,7 +50,7 @@ run_thread (void *vp)
               continue;
             }
           ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "run_thread"));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s acquired.\n", collection->name ()));
@@ -76,13 +76,13 @@ run_thread (void *vp)
       if (collection->release () == -1)
         {
           ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "run_thread"));
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s released.\n", collection->name ()));
       if (renew_error)
         {
-          return ACE_THR_FUNC_RETURN_NULL;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
     }
 
