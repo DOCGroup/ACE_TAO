@@ -1,4 +1,3 @@
-
 #include "Hello_Impl.h"
 #include <cstring>
 
