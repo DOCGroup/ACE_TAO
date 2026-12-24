@@ -87,7 +87,7 @@ ACE_Message_Block::copy (char const *buf, size_t n)
     }
   else
     {
-      (void) std::memcpy (this->wr_ptr (), buf, n);
+      std::memcpy (this->wr_ptr (), buf, n);
       this->wr_ptr (n);
       return 0;
     }
@@ -111,7 +111,7 @@ ACE_Message_Block::copy (char const *buf)
     }
   else
     {
-      (void) std::memcpy (this->wr_ptr (), buf, buflen);
+      std::memcpy (this->wr_ptr (), buf, buflen);
       this->wr_ptr (buflen);
       return 0;
     }
@@ -128,9 +128,7 @@ ACE_Message_Block::crunch ()
       }
 
       size_t const len = this->length ();
-      (void) std::memmove (this->base (),
-                           this->rd_ptr (),
-                           len);
+      std::memmove (this->base (), this->rd_ptr (), len);
       this->rd_ptr (this->base ());
       this->wr_ptr (this->base () + len);
     }
@@ -372,9 +370,7 @@ ACE_Data_Block::ACE_Data_Block (size_t size,
       ACE_ALLOCATOR (this->base_,
                      static_cast<char *> (this->allocator_strategy_->malloc (size)));
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
-      (void) std::memset (this->base_,
-                          '\0',
-                          size);
+      std::memset (this->base_, '\0', size);
 #endif /* ACE_INITIALIZE_MEMORY_BEFORE_USE */
     }
 
@@ -657,7 +653,7 @@ ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
       size_t const wr_offset = mb.wr_ptr_ - (start - mb.base ());
 
       // Copy wr_offset amount of data in to <this->data_block>
-      (void) std::memcpy (this->wr_ptr (), start, wr_offset);
+      std::memcpy (this->wr_ptr (), start, wr_offset);
 
       // Don't move the write pointer, just leave it to the application
       // to do what it wants
