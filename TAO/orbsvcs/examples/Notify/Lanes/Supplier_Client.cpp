@@ -96,8 +96,8 @@ TAO_Notify_Lanes_Supplier_Client::create_ec () const
   /*
    * Note that we actually create 1 extra Lane.
    * The extra Lane at priority 0 is created to match the priority 0 of the supplier thread.
-   * As the ProxyConsumer is activated in an RT POA with lanes, each invocation must mach some lane.
-   * Now, we typically reserve higer priorities to make requests and the lowest priority 0 for administrative calls
+   * As the ProxyConsumer is activated in an RT POA with lanes, each invocation must match some lane.
+   * Now, we typically reserve higher priorities to make requests and the lowest priority 0 for administrative calls
    * e.g. <subscription_change>. If we do not have a lane at the lowest 0 priority, then the invocation made from
    * the supplier at priority 0 will fail.
    */
