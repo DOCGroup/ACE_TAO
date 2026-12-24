@@ -195,7 +195,7 @@ ACE_Data_Block::reference_count () const
   if (this->locking_strategy_)
     {
       // We need to acquire the lock before retrieving the count
-      ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->locking_strategy_, 0);
+      ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->locking_strategy_, 0);
 
       return this->reference_count_i ();
     }
@@ -824,7 +824,7 @@ ACE_Data_Block::release_no_delete (ACE_Lock *lock)
   // before decrementing the count.
   if (lock_to_be_used != nullptr)
     {
-      ACE_GUARD_RETURN (ACE_Lock, ace_mon, *lock_to_be_used, nullptr);
+      ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *lock_to_be_used, nullptr);
 
       result = this->release_i ();
     }
@@ -879,7 +879,7 @@ ACE_Message_Block::release ()
       if (lock != nullptr)
         {
           // One guard for all
-          ACE_GUARD_RETURN (ACE_Lock, ace_mon, *lock, nullptr);
+          ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *lock, nullptr);
 
           // Call non-guarded release with @a lock
           destroy_dblock = this->release_i (lock);
@@ -1008,7 +1008,7 @@ ACE_Data_Block::duplicate ()
   if (this->locking_strategy_)
     {
       // We need to acquire the lock before incrementing the count.
-      ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->locking_strategy_, nullptr);
+      ACE_GUARD_RETURN_CONST (ACE_Lock, ace_mon, *this->locking_strategy_, nullptr);
       ++this->reference_count_;
     }
   else

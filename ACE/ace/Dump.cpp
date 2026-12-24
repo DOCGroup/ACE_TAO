@@ -64,7 +64,7 @@ ACE_ODB::instance ()
       ACE_MT (ACE_Thread_Mutex *lock =
         ACE_Managed_Object<ACE_Thread_Mutex>::get_preallocated_object
           (ACE_Object_Manager::ACE_DUMP_LOCK);
-        ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
+        ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, *lock, nullptr));
 
       if (ACE_ODB::instance_ == nullptr)
         {

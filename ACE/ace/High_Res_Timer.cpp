@@ -181,8 +181,7 @@ ACE_High_Res_Timer::global_scale_factor ()
     {
       // Grab ACE's static object lock.  This doesn't have anything to
       // do with static objects; it's just a convenient lock to use.
-      ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
-                                *ACE_Static_Object_Lock::instance (), 0));
+      ACE_MT (ACE_GUARD_RETURN_CONST (ACE_Recursive_Thread_Mutex, ace_mon, *ACE_Static_Object_Lock::instance (), 0));
 
       // Double check
       if (ACE_High_Res_Timer::global_scale_factor_status_ == 0)
