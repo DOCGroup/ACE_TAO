@@ -33,7 +33,7 @@ public:
   ACE_Time_Value_T<ACE_Monotonic_Time_Policy> operator() () const;
 
   /// Noop. Just here to satisfy backwards compatibility demands.
-  void set_gettimeofday (ACE_Time_Value (*gettimeofday)(void));
+  void set_gettimeofday (ACE_Time_Value (*gettimeofday)());
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
