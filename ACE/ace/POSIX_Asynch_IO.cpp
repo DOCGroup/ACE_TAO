@@ -909,7 +909,7 @@ ACE_POSIX_Asynch_Accept::accept (ACE_Message_Block &message_block,
 
   // Enqueue result
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     if (this->result_queue_.enqueue_tail (result) == -1)
       {
         ACELIB_ERROR ((LM_ERROR,
@@ -1003,7 +1003,7 @@ ACE_POSIX_Asynch_Accept::cancel ()
   int rc = -1 ;  // ERRORS
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
     int const num_cancelled = cancel_uncompleted (flg_open_);
 
@@ -1048,7 +1048,7 @@ ACE_POSIX_Asynch_Accept::close ()
   //                -1 - Errors
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     this->cancel_uncompleted (flg_open_);
   }
 
@@ -1087,7 +1087,7 @@ ACE_POSIX_Asynch_Accept::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Accept::handle_close");
 
-  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+  ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
 
   // handle_close is called in two cases:
   //  1. Pseudo task is closing (i.e. proactor destructor)
@@ -1112,7 +1112,7 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
   ACE_POSIX_Asynch_Accept_Result* result {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
 
     // Deregister this info pertaining to this accept call.
     if (this->result_queue_.dequeue_head (result) != 0)
@@ -1328,7 +1328,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 
   //  Enqueue result we will wait for completion
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
     if (this->result_map_.bind (connect_handle, result) == -1)
       {
@@ -1352,7 +1352,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
   if (rc < 0)
     {
       {
-        ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+        ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
         this->result_map_.unbind (connect_handle, result);
       }
@@ -1570,7 +1570,7 @@ ACE_POSIX_Asynch_Connect::cancel ()
   ACE_Handle_Set set;
   int num_cancelled {};
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     num_cancelled = cancel_uncompleted (flg_open_, set);
   }
   if (num_cancelled == 0)
@@ -1602,7 +1602,7 @@ ACE_POSIX_Asynch_Connect::close ()
   ACE_Handle_Set set ;
   int num_cancelled {};
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
     num_cancelled = cancel_uncompleted (flg_open_, set);
   }
 
@@ -1629,7 +1629,7 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   ACE_POSIX_Asynch_Connect_Result* result {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
       {
         return -1;
@@ -1667,7 +1667,7 @@ ACE_POSIX_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
   ACE_POSIX_Asynch_Connect_Result* result {};
 
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
+    ACE_MT (ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
     if (this->result_map_.unbind (fd, result) != 0) // not found
       {
         return -1;
