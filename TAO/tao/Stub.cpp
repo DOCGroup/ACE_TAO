@@ -38,7 +38,7 @@ TAO_Stub::TAO_Stub (char const *repository_id,
   , servant_orb_ ()
   , collocated_servant_ (nullptr)
   , object_proxy_broker_ (the_tao_remote_object_proxy_broker ())
-  , base_profiles_ ((CORBA::ULong) 0)
+  , base_profiles_ (CORBA::ULong {})
   , forward_profiles_ (nullptr)
   , forward_profiles_perm_ (nullptr)
   , profile_in_use_ (nullptr)

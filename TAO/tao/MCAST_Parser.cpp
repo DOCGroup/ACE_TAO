@@ -203,14 +203,12 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
           }
 
           // Convert the acceptor port into network byte order.
-          ACE_UINT16 response_port =
-            (ACE_UINT16) ACE_HTONS (my_addr.get_port_number ());
+          ACE_UINT16 response_port = static_cast<ACE_UINT16> (ACE_HTONS (my_addr.get_port_number ()));
 
           // Length of service name we will send.
           CORBA::Short data_len =
-            (CORBA::Short) ACE_HTONS (
-                ACE_Utils::truncate_cast<ACE_UINT16> (
-                    std::strlen (service_name) + 1));
+            static_cast<CORBA::Short> (ACE_HTONS (
+              ACE_Utils::truncate_cast<ACE_UINT16> (std::strlen (service_name) + 1)));
 
           // Vector we will send.  It contains: 1) length of service
           // name string, 2)port on which we are listening for
@@ -302,7 +300,7 @@ TAO_MCAST_Parser::multicast_query (char* & buf,
                     {
                       // Allocate more space for the ior if we don't
                       // have enough.
-                      ior_len = (CORBA::Short) ACE_NTOHS (ior_len);
+                      ior_len = static_cast<CORBA::Short> (ACE_NTOHS (ior_len));
                       if (ior_len >= TAO_DEFAULT_IOR_SIZE)
                         {
                           buf = CORBA::string_alloc (ior_len);

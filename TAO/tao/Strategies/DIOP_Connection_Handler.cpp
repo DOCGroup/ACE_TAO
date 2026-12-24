@@ -412,8 +412,7 @@ TAO_DIOP_Connection_Handler::set_tos (int tos)
 int
 TAO_DIOP_Connection_Handler::set_dscp_codepoint (CORBA::Long dscp)
 {
-  int tos = IPDSFIELD_DSCP_DEFAULT << 2;
-  tos = (int)(dscp) << 2;
+  int const tos = static_cast<int> (dscp) << 2;
   this->set_tos (tos);
   return 0;
 }
@@ -431,7 +430,7 @@ TAO_DIOP_Connection_Handler::set_dscp_codepoint (CORBA::Boolean set_network_prio
         {
           CORBA::Long const codepoint = tph->get_dscp_codepoint ();
 
-          tos = (int)(codepoint) << 2;
+          tos = static_cast<int> (codepoint) << 2;
           this->set_tos (tos);
         }
     }
