@@ -47,10 +47,7 @@ TAO::ObjectKey_Table::destroy ()
 {
   if (this->table_.current_size ())
     {
-      ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
-                        ace_mon,
-                        this->lock_,
-                        0);
+      ACE_GUARD_RETURN_CONST (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
 
       TABLE::ITERATOR const end_iter = this->table_.end ();
       TABLE::ITERATOR start = this->table_.begin ();
