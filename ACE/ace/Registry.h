@@ -17,6 +17,7 @@
 
 #include "ace/Containers.h"
 #include "ace/SString.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -409,6 +410,10 @@ public:
     friend class Naming_Context;
 
     Binding_Iterator ();
+    Binding_Iterator (Binding_Iterator const &) = delete;
+    Binding_Iterator &operator= (Binding_Iterator const &) = delete;
+    Binding_Iterator (Binding_Iterator &&) = delete;
+    Binding_Iterator &operator= (Binding_Iterator &&) = delete;
 
     /// Next entry
     int next_one (Binding &binding);
@@ -431,7 +436,7 @@ public:
     void naming_context (Naming_Context& naming_context);
 
     /// Reference to context
-    Naming_Context *naming_context_;
+    Naming_Context *naming_context_ {};
 
   public:
     // This should really be private
@@ -446,7 +451,6 @@ public:
       {
       public:
         Iteration_State ();
-
         virtual ~Iteration_State ();
 
         /// Set the iterator reference.
@@ -470,24 +474,21 @@ public:
     class ACE_Export Object_Iteration : public Iteration_State
       {
         /// Next @c how_many entries
-        int next_n (u_long how_many,
-                    Binding_List &list);
+        int next_n (u_long how_many, Binding_List &list) override;
       };
 
     class ACE_Export Context_Iteration : public Iteration_State
     {
     public:
       /// Next @a how_many entries
-      int next_n (u_long how_many,
-                  Binding_List &list);
+      int next_n (u_long how_many, Binding_List &list) override;
     };
 
     class ACE_Export Iteration_Complete : public Iteration_State
     {
     public:
       /// Next @a how_many entries
-      int next_n (u_long how_many,
-                  Binding_List &list);
+      int next_n (u_long how_many, Binding_List &list) override;
     };
 
     /// Friend states
@@ -501,8 +502,8 @@ public:
     Context_Iteration context_iteration_;
     Iteration_Complete iteration_complete_;
 
-    /// Pointer to current state
-    Iteration_State *current_enumeration_;
+    /// Current state within this iterator.
+    Iteration_State *current_enumeration_ {std::addressof (this->iteration_complete_)};
 
     /// Set current_enumeration
     void current_enumeration (Iteration_State& current_enumeration);

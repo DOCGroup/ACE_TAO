@@ -731,7 +731,6 @@ ACE_Registry::Binding_Iterator::Binding_Iterator ()
   this->object_iteration_.iterator (this);
   this->context_iteration_.iterator (this);
   this->iteration_complete_.iterator (this);
-  this->reset ();
 }
 
 void
@@ -828,7 +827,7 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
                                                           Binding_List &list)
 {
   // Make a copy
-  u_long requested = how_many;
+  u_long const requested = how_many;
 
   // While there are more entries to be added to the list
   while (how_many > 0)
@@ -839,10 +838,10 @@ ACE_Registry::Binding_Iterator::Object_Iteration::next_n (u_long how_many,
                                            this->index_,
                                            string,
                                            &size,
-                                           0,
-                                           0,
-                                           0,
-                                           0);
+                                           nullptr,
+                                           nullptr,
+                                           nullptr,
+                                           nullptr);
       switch (result)
         {
         case ERROR_SUCCESS:
@@ -901,21 +900,21 @@ ACE_Registry::Binding_Iterator::Context_Iteration::next_n (u_long how_many,
                                                            Binding_List &list)
 {
   // Make a copy
-  u_long requested = how_many;
+  u_long const requested = how_many;
 
   // While there are more entries to be added to the list
   while (how_many > 0)
     {
       ACE_TCHAR string [ACE_Registry::Naming_Context::MAX_CONTEXT_NAME_SIZE];
       u_long size = std::size (string);
-      long result = ACE_TEXT_RegEnumKeyEx (this->parent_->naming_context (). key (),
+      long result = ACE_TEXT_RegEnumKeyEx (this->parent_->naming_context ().key (),
                                            this->index_,
                                            string,
                                            &size,
-                                           0,
-                                           0,
-                                           0,
-                                           0);
+                                           nullptr,
+                                           nullptr,
+                                           nullptr,
+                                           nullptr);
       switch (result)
         {
         case ERROR_SUCCESS:
