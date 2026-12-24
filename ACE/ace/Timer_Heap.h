@@ -19,11 +19,15 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 // The following typedefs are here for ease of use and backward
 // compatibility.
 
-using ACE_Timer_Heap = ACE_Timer_Heap_T<ACE_Event_Handler *, ACE_Event_Handler_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX>;
+using ACE_Timer_Heap =
+  ACE_Timer_Heap_T<ACE_Event_Handler *, ACE_Event_Handler_Handle_Timeout_Upcall, ACE_SYNCH::RECURSIVE_MUTEX>;
 
-using ACE_Timer_Heap_Iterator = ACE_Timer_Heap_Iterator_T<ACE_Event_Handler *, ACE_Event_Handler_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX>;
+using ACE_Timer_Heap_Iterator =
+  ACE_Timer_Heap_Iterator_T<ACE_Event_Handler *, ACE_Event_Handler_Handle_Timeout_Upcall, ACE_SYNCH::RECURSIVE_MUTEX>;
 
-using ACE_Timer_Heap_Variable_Time_Source = ACE_Timer_Heap_T<ACE_Event_Handler *, ACE_Event_Handler_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX, ACE_FPointer_Time_Policy>;
+using ACE_Timer_Heap_Variable_Time_Source =
+  ACE_Timer_Heap_T<ACE_Event_Handler *, ACE_Event_Handler_Handle_Timeout_Upcall,
+                   ACE_SYNCH::RECURSIVE_MUTEX, ACE_FPointer_Time_Policy>;
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

@@ -1615,7 +1615,7 @@ public:
   private:
     ACE_Handler *handler_;
   };
-  using Proxy_Ptr = ACE_Refcounted_Auto_Ptr<Proxy, ACE_MT_SYNCH::MUTEX>;
+  using Proxy_Ptr = ACE_Refcounted_Auto_Ptr<Proxy, ACE_SYNCH::MUTEX>;
 
   Proxy_Ptr &proxy ();
 

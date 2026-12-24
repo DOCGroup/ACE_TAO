@@ -266,7 +266,7 @@ ACE_SINGLETON_DECLARE (ACE_Singleton, ACE_Utils::UUID_Generator, ACE_SYNCH_MUTEX
 
 namespace ACE_Utils
 {
-  using UUID_GENERATOR = ACE_Singleton<ACE_Utils::UUID_Generator, ACE_MT_SYNCH::MUTEX>;
+  using UUID_GENERATOR = ACE_Singleton<ACE_Utils::UUID_Generator, ACE_SYNCH::MUTEX>;
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

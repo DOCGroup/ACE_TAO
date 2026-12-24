@@ -514,8 +514,8 @@ protected:
 
 // ACE_Allocator version
 
-using PERSISTENT_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_MMAP_Memory_Pool, ACE_MT_SYNCH::MUTEX>>;
-using HEAP_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_Local_Memory_Pool, ACE_MT_SYNCH::MUTEX>>;
+using PERSISTENT_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_MMAP_Memory_Pool, ACE_SYNCH::MUTEX>>;
+using HEAP_ALLOCATOR = ACE_Allocator_Adapter<ACE_Malloc<ACE_Local_Memory_Pool, ACE_SYNCH::MUTEX>>;
 
 /**
  * @class ACE_Configuration_ExtId
