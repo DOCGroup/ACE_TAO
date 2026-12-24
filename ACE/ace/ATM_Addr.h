@@ -19,22 +19,21 @@
 #include "ace/Addr.h"
 #include "ace/Basic_Types.h"
 
-#if defined (ACE_HAS_FORE_ATM_XTI)
-ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-using ATM_Addr = ATMSAPAddress;
-ACE_END_VERSIONED_NAMESPACE_DECL
-#elif defined (ACE_HAS_FORE_ATM_WS2)
-#define FORE_NAME_SPACE NS_ALL
-ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-using ATM_Addr = struct sockaddr_atm;
-ACE_END_VERSIONED_NAMESPACE_DECL
+#if defined (ACE_HAS_FORE_ATM_WS2)
+#include <ws2atm.h>
 #elif defined (ACE_HAS_LINUX_ATM)
-
 #include /**/ "atm.h"
+#endif
 
 // Open versioned namespace, if enabled by the user.
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
+#if defined (ACE_HAS_FORE_ATM_XTI)
+using ATM_Addr = ATMSAPAddress;
+#elif defined (ACE_HAS_FORE_ATM_WS2)
+#define FORE_NAME_SPACE NS_ALL
+using ATM_Addr = struct ::sockaddr_atm;
+#elif defined (ACE_HAS_LINUX_ATM)
 //pbrandao:as Linux has this 2 structs separeted we "link it" here
 struct ATM_Addr
 {
