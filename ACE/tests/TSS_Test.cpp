@@ -175,8 +175,7 @@ worker (void *c)
       if ((*u)->operator u_int () != 37)
         {
           // Use the guard to serialize access to errors.
-          ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, output_lock,
-                                    ACE_THR_FUNC_RETURN_NULL));
+          ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, output_lock, ACE_THR_FUNC_RETURN_NULL));
           ACE_DEBUG ((LM_ERROR,
                       ACE_TEXT ("use of ACE_TSS_Type_Adapter failed, value ")
                       ACE_TEXT ("is %u, it should be 37!\n"),
