@@ -29,6 +29,14 @@
 #include <cstring>
 #include <limits>
 #include <iterator>
+#include <type_traits>
+
+static_assert (std::is_same_v<ACE_TOPTMGMT, struct ::t_optmgmt>);
+static_assert (std::is_same_v<ACE_TBIND, struct ::t_bind>);
+#if !defined (ACE_LACKS_UTSNAME_T)
+static_assert (std::is_same_v<ACE_utsname, struct ::utsname>);
+#endif
+
 #undef THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL
 #define THIS_IS_NOT_AN_ASSERT_IT_IS_A_NON_DEBUG_TEST_AS_WELL(X) \
   ((X)                                                          \
