@@ -27,29 +27,34 @@ namespace
   // Number of columns per line of encoded output (Can have a maximum
   // value of 76).
   constexpr int max_columns = 72;
+
+  constexpr std::array<ACE_Byte, 256>
+  make_base64_decoder ()
+  {
+    std::array<ACE_Byte, 256> result {};
+    for (size_t i {}; i < sizeof (alphabet); ++i)
+      {
+        result[alphabet[i]] = static_cast<ACE_Byte> (i);
+      }
+    return result;
+  }
+
+  constexpr std::array<ACE_Byte, 256>
+  make_base64_membership ()
+  {
+    std::array<ACE_Byte, 256> result {};
+    for (size_t i {}; i < sizeof (alphabet); ++i)
+      {
+        result[alphabet[i]] = 1;
+      }
+    return result;
+  }
 }
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-std::array<ACE_Byte, 256> const ACE_Base64::decoder_ = [] () constexpr
-{
-  std::array<ACE_Byte, 256> result {};
-  for (size_t i {}; i < sizeof (alphabet); ++i)
-    {
-      result[alphabet[i]] = static_cast<ACE_Byte> (i);
-    }
-  return result;
-} ();
-
-std::array<ACE_Byte, 256> const ACE_Base64::member_ = [] () constexpr
-{
-  std::array<ACE_Byte, 256> result {};
-  for (size_t i {}; i < sizeof (alphabet); ++i)
-    {
-      result[alphabet[i]] = 1;
-    }
-  return result;
-} ();
+std::array<ACE_Byte, 256> const ACE_Base64::decoder_ = make_base64_decoder ();
+std::array<ACE_Byte, 256> const ACE_Base64::member_ = make_base64_membership ();
 
 ACE_Byte *
 ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *output_len, bool is_chunked)

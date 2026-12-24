@@ -15,6 +15,30 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
+namespace
+{
+  struct Result_Deleter
+  {
+    void operator() (ACE_POSIX_Asynch_Result *result) const
+    {
+      delete result;
+    }
+  };
+
+  struct Connect_Result_Deleter
+  {
+    void operator() (ACE_POSIX_Asynch_Connect_Result *result) const
+    {
+      ACE_HANDLE const handle = result->connect_handle ();
+      if (handle != ACE_INVALID_HANDLE)
+        {
+          ACE_OS::closesocket (handle);
+        }
+      Result_Deleter {} (result);
+    }
+  };
+}
+
 size_t
 ACE_POSIX_Asynch_Result::bytes_transferred () const
 {
@@ -940,12 +964,7 @@ ACE_POSIX_Asynch_Accept::cancel_uncompleted (int flg_notify)
           break;
         }
 
-      void (*result_deleter) (ACE_POSIX_Asynch_Accept_Result *) = [] (ACE_POSIX_Asynch_Accept_Result *result)
-        {
-          delete result;
-        };
-      std::unique_ptr<ACE_POSIX_Asynch_Accept_Result, decltype (result_deleter)>
-        result_owner (result, result_deleter);
+      std::unique_ptr<ACE_POSIX_Asynch_Accept_Result, Result_Deleter> result_owner (result);
 
       if (this->flg_open_ == 0 || flg_notify == 0)
         {
@@ -1091,10 +1110,6 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
   // should be the same as the <listen_handle>.
 
   ACE_POSIX_Asynch_Accept_Result* result {};
-  void (*result_deleter) (ACE_POSIX_Asynch_Accept_Result *) = [] (ACE_POSIX_Asynch_Accept_Result *result)
-    {
-      delete result;
-    };
 
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
@@ -1118,8 +1133,7 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
       }
   }
 
-  std::unique_ptr<ACE_POSIX_Asynch_Accept_Result, decltype (result_deleter)>
-    result_owner (result, result_deleter);
+  std::unique_ptr<ACE_POSIX_Asynch_Accept_Result, Result_Deleter> result_owner (result);
 
   // Issue <accept> now.
   // @@ We shouldnt block here since we have already done poll/select
@@ -1300,17 +1314,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                                                    priority,
                                                    signal_number),
                   -1);
-  void (*result_deleter) (ACE_POSIX_Asynch_Connect_Result *) = [] (ACE_POSIX_Asynch_Connect_Result *result)
-    {
-      ACE_HANDLE const handle = result->connect_handle ();
-      if (handle != ACE_INVALID_HANDLE)
-        {
-          ACE_OS::closesocket (handle);
-        }
-      delete result;
-    };
-  std::unique_ptr<ACE_POSIX_Asynch_Connect_Result, decltype (result_deleter)>
-    result_owner (result, result_deleter);
+  std::unique_ptr<ACE_POSIX_Asynch_Connect_Result, Connect_Result_Deleter> result_owner (result);
 
   int rc = connect_i (result, remote_sap, local_sap, reuse_addr);
 
@@ -1370,12 +1374,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 int ACE_POSIX_Asynch_Connect::post_result (ACE_POSIX_Asynch_Connect_Result * result,
                                            bool post_enable)
 {
-  void (*result_deleter) (ACE_POSIX_Asynch_Connect_Result *) = [] (ACE_POSIX_Asynch_Connect_Result *result)
-    {
-      delete result;
-    };
-  std::unique_ptr<ACE_POSIX_Asynch_Connect_Result, decltype (result_deleter)>
-    result_owner (result, result_deleter);
+  std::unique_ptr<ACE_POSIX_Asynch_Connect_Result, Result_Deleter> result_owner (result);
   if (this->flg_open_ && post_enable)
     {
       if (this->posix_proactor ()->post_completion (result_owner.get ()) == 0)
@@ -2175,12 +2174,7 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
                                                          priority,
                                                          signal_number),
                   -1);
-  void (*result_deleter) (ACE_POSIX_Asynch_Transmit_File_Result *) = [] (ACE_POSIX_Asynch_Transmit_File_Result *result)
-    {
-      delete result;
-    };
-  std::unique_ptr<ACE_POSIX_Asynch_Transmit_File_Result, decltype (result_deleter)>
-    result_owner (result, result_deleter);
+  std::unique_ptr<ACE_POSIX_Asynch_Transmit_File_Result, Result_Deleter> result_owner (result);
 
   // Make the auxillary handler and initiate transmit.
   ACE_POSIX_Asynch_Transmit_Handler *transmit_handler {};
