@@ -25,6 +25,7 @@
 #include <iterator>
 #include <functional>
 #include <memory>
+#include <limits>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -110,8 +111,8 @@ public:
   template<typename InputIterator>
   ACE_Array_Map (InputIterator f, InputIterator l);
 
-  ACE_Array_Map (ACE_Array_Map const & map);
-  ACE_Array_Map & operator= (ACE_Array_Map const & map);
+  ACE_Array_Map (ACE_Array_Map const &map);
+  ACE_Array_Map &operator= (ACE_Array_Map const &map);
 
   ~ACE_Array_Map ();
 
@@ -233,9 +234,9 @@ public:
    * @par
    * map["Foo"] = 12;
    */
-  mapped_type & operator[] (key_type const & k);
+  mapped_type &operator[] (key_type const &k);
 
-  allocator_type get_allocator() const { return alloc_; }
+  allocator_type get_allocator () const { return alloc_; }
 
 private:
   /// Increase size of underlying buffer by @a s.

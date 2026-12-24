@@ -2,8 +2,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 ACE_INLINE
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::ACE_Array_Map (
-  size_type s)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::ACE_Array_Map (size_type s)
   : capacity_ (s)
   , nodes_ (s == 0 ? nullptr : this->alloc_.allocate (s))
 {
@@ -12,8 +11,7 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::ACE_Array_Map (
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 ACE_INLINE ACE_Array_Map<Key, Value, EqualTo, Alloc> &
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::operator= (
-  ACE_Array_Map<Key, Value, EqualTo, Alloc> const & map)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::operator= (ACE_Array_Map<Key, Value, EqualTo, Alloc> const &map)
 {
   // Strongly exception-safe assignment.
 
@@ -89,7 +87,7 @@ template<typename Key, typename Value, class EqualTo, class Alloc>
 ACE_INLINE typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::size_type
 ACE_Array_Map<Key, Value, EqualTo, Alloc>::max_size () const
 {
-  return size_type (-1) / sizeof (value_type);
+  return (std::numeric_limits<size_type>::max) () / sizeof (value_type);
 }
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
@@ -110,19 +108,16 @@ ACE_Array_Map<Key, Value, EqualTo, Alloc>::empty () const
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 ACE_INLINE typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::size_type
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::count (
-  typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::key_type const & k)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::count (key_type const &k)
 {
-  return
-    (this->find (k) == this->end () ? 0 : 1); // Only one datum per key.
+  return this->find (k) == this->end () ? 0 : 1; // Only one datum per key.
 }
 
 template<typename Key, typename Value, class EqualTo, class Alloc>
 ACE_INLINE typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::mapped_type &
-ACE_Array_Map<Key, Value, EqualTo, Alloc>::operator[] (
-  typename ACE_Array_Map<Key, Value, EqualTo, Alloc>::key_type const & k)
+ACE_Array_Map<Key, Value, EqualTo, Alloc>::operator[] (key_type const &k)
 {
-  iterator i = (this->insert (value_type (k, mapped_type ()))).first;
+  iterator const i = this->insert (value_type (k, mapped_type ())).first;
   return (*i).second;
 }
 
