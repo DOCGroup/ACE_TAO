@@ -8,10 +8,20 @@
 
 #include <algorithm>
 #include <cstring>
+#include <memory>
 #include <new>
 #include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+
+namespace
+{
+  bool
+  adapter_has_lower_priority (std::unique_ptr<TAO_Adapter> const &adapter, int priority)
+  {
+    return adapter->priority () < priority;
+  }
+}
 
 TAO_Adapter_Registry::TAO_Adapter_Registry (TAO_ORB_Core *)
 {
@@ -54,13 +64,7 @@ TAO_Adapter_Registry::insert (TAO_Adapter *adapter)
 {
   int const priority = adapter->priority ();
   adapter_container_type::const_iterator const position =
-    std::lower_bound (this->adapters_.begin (),
-                      this->adapters_.end (),
-                      priority,
-                      [] (adapter_type const& candidate, int target_priority)
-                      {
-                        return candidate->priority () < target_priority;
-                      });
+    std::lower_bound (this->adapters_.begin (), this->adapters_.end (), priority, adapter_has_lower_priority);
   adapter_container_type::difference_type const insertion_offset = position - this->adapters_.begin ();
 
   try

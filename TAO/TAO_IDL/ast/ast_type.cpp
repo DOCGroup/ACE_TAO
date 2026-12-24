@@ -75,7 +75,6 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
 
-#include <algorithm>
 
 AST_Type::AST_Type (AST_Decl::NodeType nt,
                     UTL_ScopedName *n)
@@ -368,10 +367,14 @@ bool
 AST_Type::match_names (AST_Type *t,
                        std::vector<AST_Type *> const &list) const
 {
-  return std::any_of (list.begin (), list.end (), [t] (AST_Type *type)
-                      {
-                        return t->full_name () == type->full_name ();
-                      });
+  for (AST_Type const * const type : list)
+    {
+      if (t->full_name () == type->full_name ())
+        {
+          return true;
+        }
+    }
+  return false;
 }
 
 int
