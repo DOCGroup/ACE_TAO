@@ -29,9 +29,7 @@ static ACE_THR_FUNC_RETURN
 tester (void *arg)
 {
   Tester_Args * const args = static_cast<Tester_Args *> (arg);
-  for (int iterations = 1;
-       iterations <= args->n_iterations_;
-       ++iterations)
+  for (int iterations = 1; iterations <= args->n_iterations_; ++iterations)
     {
       ACE_DEBUG ((LM_DEBUG, "(%t) in iteration %d\n", iterations));
 

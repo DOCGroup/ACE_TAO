@@ -30,9 +30,9 @@ struct Worker_Config
   ACE_Future<int> result;
 };
 
-ACE_THR_FUNC_RETURN worker (void* args)
+ACE_THR_FUNC_RETURN worker (void *args)
 {
-  Worker_Config* config = static_cast<Worker_Config*>(args);
+  Worker_Config * const config = static_cast<Worker_Config *> (args);
   int const r = config->a + config->b * config->c;
   config->result.set(r);
 
