@@ -309,7 +309,7 @@ spawn ()
                       ACE_TEXT ("(%P|%t) %p\n%a"),
                       ACE_TEXT ("fork failed"),
                       1));
-          /* NOTREACHED */
+          break;
         case 0:
           peer_acceptor.close ();
           client (std::addressof (server_addr));
