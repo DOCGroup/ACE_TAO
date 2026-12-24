@@ -641,7 +641,7 @@ void
 ACE_WFMO_Reactor_Handler_Repository::unbind_all ()
 {
   {
-    ACE_GUARD (ACE_Process_Mutex, ace_mon, this->wfmo_reactor_.lock_);
+    ACE_GUARD_CONST (ACE_Process_Mutex, ace_mon, this->wfmo_reactor_.lock_);
 
     bool dummy;
     size_t i;
@@ -1212,7 +1212,7 @@ ACE_WFMO_Reactor::open (size_t size,
                         ACE_Reactor_Notify *notify)
 {
   // This GUARD is necessary since we are updating shared state.
-  ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   // If we are already open, return -1
   if (this->open_for_business_)
@@ -1393,7 +1393,7 @@ int
 ACE_WFMO_Reactor::close ()
 {
   // This GUARD is necessary since we are updating shared state.
-  ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Process_Mutex, ace_mon, this->lock_, -1);
 
   // If we are already closed, return error
   if (!this->open_for_business_)
@@ -2744,7 +2744,7 @@ ACE_WFMO_Reactor_Notify::purge_pending_notifications (ACE_Event_Handler *eh,
   // protecting the queue is really a CriticalSection, which is
   // recursive. This is how we can get away with locking it down here
   // and still calling member functions on the queue object.
-  ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, monitor, this->message_queue_.lock(), -1);
+  ACE_GUARD_RETURN_CONST (ACE_SYNCH_MUTEX, monitor, this->message_queue_.lock(), -1);
 
   // first, copy all to our own local queue. Since we've locked everyone out
   // of here, there's no need to use any synchronization on this queue.
@@ -2848,7 +2848,7 @@ void
 ACE_WFMO_Reactor::max_notify_iterations (int iterations)
 {
   ACE_TRACE ("ACE_WFMO_Reactor::max_notify_iterations");
-  ACE_GUARD (ACE_Process_Mutex, monitor, this->lock_);
+  ACE_GUARD_CONST (ACE_Process_Mutex, monitor, this->lock_);
 
   // Must always be > 0 or < 0 to optimize the loop exit condition.
   this->notify_handler_->max_notify_iterations (iterations);
@@ -2858,7 +2858,7 @@ int
 ACE_WFMO_Reactor::max_notify_iterations ()
 {
   ACE_TRACE ("ACE_WFMO_Reactor::max_notify_iterations");
-  ACE_GUARD_RETURN (ACE_Process_Mutex, monitor, this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (ACE_Process_Mutex, monitor, this->lock_, -1);
 
   return this->notify_handler_->max_notify_iterations ();
 }
