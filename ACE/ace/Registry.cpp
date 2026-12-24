@@ -41,12 +41,7 @@ ACE_Registry::Name_Component::operator!= (const Name_Component &rhs) const
   return !this->operator== (rhs);
 }
 
-// Simple binding constructor
-ACE_Registry::Binding::Binding ()
-  : name_ (),
-    type_ (INVALID)
-{
-}
+ACE_Registry::Binding::Binding () = default;
 
 // Binding constructor
 // (Name version)
@@ -158,39 +153,11 @@ ACE_Registry::Object::type () const
   return this->type_;
 }
 
-// Simple context constructor
-ACE_Registry::Naming_Context::Naming_Context ()
-  : key_ ((HKEY) 0),
-    parent_key_ ((HKEY) 0),
-    name_ ()
-{
-}
+ACE_Registry::Naming_Context::Naming_Context () = default;
 
-// Context constructor
 ACE_Registry::Naming_Context::Naming_Context (HKEY const &key)
-  : key_ (key),
-    parent_key_ ((HKEY) 0),
-    name_ ()
+  : key_ (key)
 {
-}
-
-ACE_Registry::Naming_Context::Naming_Context (const Naming_Context &rhs)
-  : key_ (rhs.key_),
-    parent_key_ (rhs.parent_key_),
-    name_ (rhs.name_)
-{
-  // This is incorrect.
-  // Rather than copying key, we should call ::DuplicateHandle()
-  // But since this is private (and not used), I don't care much
-}
-
-const ACE_Registry::Naming_Context &
-ACE_Registry::Naming_Context::operator= (const Naming_Context &rhs)
-{
-        ACE_UNUSED_ARG(rhs);
-
-        // Not implemented
-        return *this;
 }
 
 ACE_Registry::Naming_Context::~Naming_Context ()
@@ -400,7 +367,7 @@ ACE_Registry::Naming_Context::bind_new_context (ACE_TString const &name,
           // Close the key first
           ::RegCloseKey (naming_context.key_);
           // Reset key
-          naming_context.key_ = (HKEY) 0;
+          naming_context.key_ = nullptr;
         }
     }
 
@@ -572,22 +539,19 @@ ACE_Registry::Naming_Context::close ()
 
 // Convert a <name> to a <string>
 ACE_TString
-ACE_Registry::make_string (const Name &const_name)
+ACE_Registry::make_string (Name const &name)
 {
   ACE_TString string;
-  Name &name = const_cast<Name &> (const_name);
 
   // Iterator through the components of name
-  for (Name::iterator iterator = name.begin ();
-       iterator != name.end ();
-       ++iterator)
+  for (Name::const_iterator iterator = name.begin (); iterator != name.end (); ++iterator)
     {
       if (iterator != name.begin ())
         {
           // If this is not the first component, we will add separators
           string += STRING_SEPARATOR;
         }
-      const Name_Component &component = *iterator;
+      Name_Component const &component = *iterator;
       // Add to string
       string += component.id_;
     }
@@ -1023,22 +987,19 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
 {
   long result = -1;
 
-  if (machine_name != 0 && ACE_OS::strcmp (ACE_TEXT ("localhost"), machine_name) == 0)
+  if (machine_name != nullptr && ACE_OS::strcmp (ACE_TEXT ("localhost"), machine_name) == 0)
     {
-      machine_name = 0;
+      machine_name = nullptr;
     }
 
   if (predefined == HKEY_LOCAL_MACHINE || predefined == HKEY_USERS)
     {
-      result =
-        ACE_TEXT_RegConnectRegistry (const_cast<ACE_TCHAR *> (machine_name),
-                                     predefined,
-                                     &naming_context.key_);
+      result = ACE_TEXT_RegConnectRegistry (machine_name, predefined, &naming_context.key_);
     }
   if (predefined == HKEY_CURRENT_USER || predefined == HKEY_CLASSES_ROOT)
     {
       // Make sure that for these types, the machine is local
-      if (machine_name == 0 ||
+      if (machine_name == nullptr ||
           ACE_Predefined_Naming_Contexts::is_local_host (machine_name))
         {
           naming_context.key_ = predefined;

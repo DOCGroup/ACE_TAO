@@ -64,7 +64,7 @@ public:
 
   struct ACE_Export Binding
   {
-    /// Empty (default) constructor
+    /// Create an invalid binding.
     Binding ();
 
     /// (Name version)
@@ -97,7 +97,7 @@ public:
     ACE_TString name_;
 
     /// .... and a type
-    Binding_Type type_;
+    Binding_Type type_ {INVALID};
   };
 
   /// A list of bindings
@@ -174,8 +174,12 @@ public:
     /// Max size of context name
     static constexpr int MAX_CONTEXT_NAME_SIZE = MAXPATHLEN + 1;
 
-    /// Empty constructor: keys will be NULL
+    /// Start with null registry keys.
     Naming_Context ();
+    Naming_Context (Naming_Context const &) = delete;
+    Naming_Context &operator= (Naming_Context const &) = delete;
+    Naming_Context (Naming_Context &&) = delete;
+    Naming_Context &operator= (Naming_Context &&) = delete;
 
     /// Constructor: key_ will be set to @a key
     explicit Naming_Context (HKEY const &key);
@@ -381,17 +385,11 @@ public:
     void name (ACE_TString const &name);
 
   private:
-    /// Disallow copy constructors
-    Naming_Context (const Naming_Context &rhs);
-
-    /// Disallow assignment
-    const Naming_Context &operator= (const Naming_Context &rhs);
-
     /// Key for self
-    HKEY key_;
+    HKEY key_ {};
 
     /// Key for parent
-    HKEY parent_key_;
+    HKEY parent_key_ {};
 
     /// Name of self
     ACE_TString name_;

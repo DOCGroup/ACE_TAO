@@ -519,12 +519,12 @@ ACE_Configuration_Win32Registry::open_section (ACE_Configuration_Section_Key con
       if ((errnum = ACE_TEXT_RegCreateKeyEx (base_key,
                                              sub_section,
                                              0,
-                                             0,
+                                             nullptr,
                                              REG_OPTION_NON_VOLATILE,
                                              security_access_,
-                                             0,
+                                             nullptr,
                                              &result_key,
-                                             (PDWORD) 0
+                                             nullptr
                                              )) != ERROR_SUCCESS)
         {
           errno = errnum;
@@ -1063,9 +1063,7 @@ ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path,
   parser.delimiter_replace ('\\', '\0');
   parser.delimiter_replace ('/', '\0');
 
-  for (ACE_TCHAR *temp = parser.next ();
-       temp != 0;
-       temp = parser.next ())
+  for (ACE_TCHAR *temp = parser.next (); temp != nullptr; temp = parser.next ())
     {
       // Open the key
       HKEY subkey;
@@ -1078,18 +1076,18 @@ ACE_Configuration_Win32Registry::resolve_key (HKEY hKey, ACE_TCHAR const * path,
           if (!create || (errnum = ACE_TEXT_RegCreateKeyEx (result,
                                                             temp,
                                                             0,
-                                                            0,
+                                                            nullptr,
                                                             0,
                                                             security_access,
-                                                            0,
+                                                            nullptr,
                                                             &subkey,
-                                                            (PDWORD) 0
+                                                            nullptr
                                                             )) !=ERROR_SUCCESS)
             {
               errno = errnum;
               // error
               ::RegCloseKey (result);
-              return 0;
+              return nullptr;
             }
         }
       // release our open key handle
