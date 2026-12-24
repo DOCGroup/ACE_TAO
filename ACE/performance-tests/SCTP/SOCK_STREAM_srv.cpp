@@ -78,10 +78,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     // read the size of the buffer to follow
     if ((dataModeStream->recv_n(&msgBufSize, ACE_CDR::LONG_SIZE, nullptr, &bt)) == -1)
       {
-        ACE_ERROR_RETURN((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("recv_n")),
-                         0);
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), ACE_THR_FUNC_RETURN_NULL);
       }
     msgBufSize = ACE_NTOHL(msgBufSize);
 
@@ -97,10 +94,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
       // read the buffer
       if ((dataModeStream->recv_n(msgBuf.get (), msgBufSize, nullptr, &bt)) == -1)
         {
-          ACE_ERROR_RETURN((LM_ERROR,
-                            ACE_TEXT ("%p\n"),
-                            ACE_TEXT ("recv_n")),
-                           0);
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), ACE_THR_FUNC_RETURN_NULL);
         }
     }
 
@@ -110,10 +104,7 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
     ACE_CDR::Short reply {};
     if ((dataModeStream->send_n(&reply, ACE_CDR::SHORT_SIZE, nullptr, &bt)) == -1)
       {
-        ACE_ERROR_RETURN((LM_ERROR,
-                          ACE_TEXT ("%p\n"),
-                          ACE_TEXT ("send_n")),
-                         0);
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("send_n")), ACE_THR_FUNC_RETURN_NULL);
       }
   } while (--numIterations);
 
