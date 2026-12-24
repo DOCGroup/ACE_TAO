@@ -313,7 +313,7 @@ ACE_WFMO_Reactor_Handler_Repository::remove_handler_i (size_t slot,
       // events that the <event_handler> is interested in. I don't
       // think we can do anything about errors here, so I will not
       // check this.
-      ::WSAEventSelect ((SOCKET) this->current_info_[slot].io_handle_,
+      ::WSAEventSelect (reinterpret_cast<SOCKET> (this->current_info_[slot].io_handle_),
                         this->current_handles_[slot],
                         this->current_info_[slot].network_events_);
     }
@@ -385,7 +385,7 @@ ACE_WFMO_Reactor_Handler_Repository::remove_suspended_handler_i (size_t slot,
       // events that the <event_handler> is interested in. I don't
       // think we can do anything about errors here, so I will not
       // check this.
-      ::WSAEventSelect ((SOCKET) this->current_suspended_info_[slot].io_handle_,
+      ::WSAEventSelect (reinterpret_cast<SOCKET> (this->current_suspended_info_[slot].io_handle_),
                         this->current_suspended_info_[slot].event_handle_,
                         this->current_suspended_info_[slot].network_events_);
     }
@@ -456,7 +456,7 @@ ACE_WFMO_Reactor_Handler_Repository::remove_to_be_added_handler_i (size_t slot,
       // events that the <event_handler> is interested in. I don't
       // think we can do anything about errors here, so I will not
       // check this.
-      ::WSAEventSelect ((SOCKET) this->to_be_added_info_[slot].io_handle_,
+      ::WSAEventSelect (reinterpret_cast<SOCKET> (this->to_be_added_info_[slot].io_handle_),
                         this->to_be_added_info_[slot].event_handle_,
                         this->to_be_added_info_[slot].network_events_);
     }
@@ -1503,9 +1503,7 @@ ACE_WFMO_Reactor::register_handler_i (ACE_HANDLE event_handle,
       delete_event = true;
     }
 
-  int result = ::WSAEventSelect ((SOCKET) io_handle,
-                                 event_handle,
-                                 new_network_events);
+  int result = ::WSAEventSelect (reinterpret_cast<SOCKET> (io_handle), event_handle, new_network_events);
   // If we had found the <Event_Handler> there is nothing more to do
   if (found)
     {
@@ -1572,9 +1570,7 @@ ACE_WFMO_Reactor::mask_ops_i (ACE_HANDLE io_handle,
                                                           operation);
   if (found)
     {
-      int result = ::WSAEventSelect ((SOCKET) io_handle,
-                                     event_handle,
-                                     new_network_events);
+      int result = ::WSAEventSelect (reinterpret_cast<SOCKET> (io_handle), event_handle, new_network_events);
       if (result == 0)
         {
           return old_masks;
@@ -2187,9 +2183,8 @@ ACE_WFMO_Reactor::complex_dispatch_handler (DWORD slot,
 
   WSANETWORKEVENTS events;
   ACE_Reactor_Mask problems = ACE_Event_Handler::NULL_MASK;
-  if (::WSAEnumNetworkEvents ((SOCKET) current_info.io_handle_,
-                              event_handle,
-                              &events) == SOCKET_ERROR)
+  if (::WSAEnumNetworkEvents (reinterpret_cast<SOCKET> (current_info.io_handle_), event_handle, &events)
+      == SOCKET_ERROR)
     problems = ACE_Event_Handler::ALL_EVENTS_MASK;
   else
     {

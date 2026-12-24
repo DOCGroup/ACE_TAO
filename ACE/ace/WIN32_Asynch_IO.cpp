@@ -178,9 +178,9 @@ ACE_WIN32_Asynch_Operation::cancel ()
   // operations will occur normally.
 
 #if (_WIN32_WINNT < 0x0600)
-  int const result = (int) ::CancelIo (this->handle_);
+  BOOL const result = ::CancelIo (this->handle_);
 #else
-  int const result = (int) ::CancelIoEx (this->handle_, nullptr);
+  BOOL const result = ::CancelIoEx (this->handle_, nullptr);
 #endif // < _WIN32_WINNT_VISTA
   if (result == 0)
     {
@@ -2222,8 +2222,8 @@ ACE_WIN32_Asynch_Accept::accept (ACE_Message_Block &message_block,
   u_long bytes_read;
 
   // Initiate the accept.
-  int initiate_result = ::AcceptEx ((SOCKET) result->listen_handle (),
-                                    (SOCKET) result->accept_handle (),
+  int initiate_result = ::AcceptEx (reinterpret_cast<SOCKET> (result->listen_handle ()),
+                                    reinterpret_cast<SOCKET> (result->accept_handle ()),
                                     result->message_block ().wr_ptr (),
                                     dword_bytes_to_read,
                                     static_cast<DWORD> (address_size),
@@ -3131,7 +3131,7 @@ ACE_WIN32_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
     }
 
   // Initiate the transmit file
-  int initiate_result = ::TransmitFile ((SOCKET) result->socket (),
+  int initiate_result = ::TransmitFile (reinterpret_cast<SOCKET> (result->socket ()),
                                         result->file (),
                                         dword_bytes_to_write,
                                         dword_bytes_per_send,
@@ -3244,7 +3244,7 @@ ACE_WIN32_Asynch_Read_Dgram_Result::remote_address (ACE_Addr& addr) const
 sockaddr *
 ACE_WIN32_Asynch_Read_Dgram_Result::saddr () const
 {
-  return (sockaddr *) this->remote_address_->get_addr ();
+  return static_cast<sockaddr *> (this->remote_address_->get_addr ());
 }
 
 int
@@ -3824,7 +3824,7 @@ ACE_WIN32_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
                                             iovcnt,
                                             number_of_bytes_sent,
                                             result->flags_,
-                                            (sockaddr *) addr.get_addr (),
+                                            static_cast<sockaddr const *> (addr.get_addr ()),
                                             addr.get_size(),
                                             result,
                                             0);
