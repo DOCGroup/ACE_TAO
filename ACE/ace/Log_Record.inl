@@ -54,7 +54,7 @@ ACE_INLINE long
 ACE_Log_Record::length () const
 {
   ACE_TRACE ("ACE_Log_Record::length");
-  return (long) this->length_;
+  return static_cast<long> (this->length_);
 }
 
 ACE_INLINE void

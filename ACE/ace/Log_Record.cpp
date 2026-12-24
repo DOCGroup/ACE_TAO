@@ -107,15 +107,13 @@ ACE_Log_Record::dump () const
   // ACE_TRACE ("ACE_Log_Record::dump");
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("length_ = %d\n"), this->length_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("length_ = %u\n"), this->length_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntype_ = %u\n"), this->type_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntime_stamp_ = (%:, %u)\n"),
-              this->secs_, this->usecs_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\ntime_stamp_ = (%:, %u)\n"), this->secs_, this->usecs_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\npid_ = %u\n"), this->pid_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_ (0x%@) = %s\n"),
-              this->msg_data_, this->msg_data_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_size_ = %B\n"),
-              this->msg_data_size_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_ (%@) = %s\n"),
+                static_cast<void *> (this->msg_data_), this->msg_data_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmsg_data_size_ = %B\n"), this->msg_data_size_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
 #endif /* ACE_HAS_DUMP */
 }
@@ -147,7 +145,7 @@ ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
                                 long p)
   : type_ (static_cast<ACE_UINT32> (lp)),
     secs_ (ts_sec),
-    pid_ (ACE_UINT32 (p))
+    pid_ (static_cast<ACE_UINT32> (p))
 {
   // ACE_TRACE ("ACE_Log_Record::ACE_Log_Record");
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -165,7 +163,7 @@ ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
 ACE_Log_Record::ACE_Log_Record (ACE_Log_Priority lp,
                                 ACE_Time_Value const &ts,
                                 long p)
-  : type_ (ACE_UINT32 (lp)),
+  : type_ (static_cast<ACE_UINT32> (lp)),
     secs_ (ts.sec ()),
     usecs_ (static_cast<ACE_UINT32> (ts.usec ())),
     pid_ (static_cast<ACE_UINT32> (p))
