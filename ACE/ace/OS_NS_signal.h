@@ -133,7 +133,7 @@ extern "C"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-using ACE_SIGACTION = struct sigaction;
+using ACE_SIGACTION = struct ::sigaction;
 
 namespace ACE_OS {
   /// @name A set of wrappers for Signals.
