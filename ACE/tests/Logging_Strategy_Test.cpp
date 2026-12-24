@@ -499,7 +499,7 @@ int run_main (int argc, ACE_TCHAR *argv [])
 
   // launch a new Thread
   if (ACE_Thread_Manager::instance ()->spawn
-      (ACE_THR_FUNC (run_reactor)) == -1)
+      (run_reactor) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Spawning Reactor.\n"),

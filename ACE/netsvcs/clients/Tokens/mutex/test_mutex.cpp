@@ -45,7 +45,7 @@ run_test (void *)
         }
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

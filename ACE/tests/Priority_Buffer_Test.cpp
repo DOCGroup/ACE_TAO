@@ -31,8 +31,7 @@ static const long max_queue = LONG_MAX;
 static void *
 consumer (void *args)
 {
-  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue =
-    reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
+  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue = reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
 
   u_long cur_priority = 27;
   ACE_UNUSED_ARG (cur_priority);
@@ -90,8 +89,7 @@ consumer (void *args)
 static ACE_THR_FUNC_RETURN
 producer (void *args)
 {
-  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue =
-    reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
+  ACE_Message_Queue<ACE_MT_SYNCH> *msg_queue = reinterpret_cast<ACE_Message_Queue<ACE_MT_SYNCH> *> (args);
 
   ACE_Message_Block *mb {};
 
@@ -112,10 +110,10 @@ producer (void *args)
 
       // Enqueue in priority order.
       if (msg_queue->enqueue_prio (mb) == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%t) %p\n"),
-                           ACE_TEXT ("put_next")),
-                          0);
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("put_next")));
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
     }
 
   // Now send a 0-sized shutdown message to the other thread

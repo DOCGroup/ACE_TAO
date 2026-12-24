@@ -44,7 +44,7 @@ worker (void *data)
       handler->mutex_->release ();
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

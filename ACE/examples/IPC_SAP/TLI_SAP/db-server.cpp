@@ -11,9 +11,11 @@
 // Global thread manager.
 ACE_Thread_Manager thr_mgr;
 
-void *
-lookup_name (ACE_HANDLE handle)
+ACE_THR_FUNC_RETURN
+lookup_name (void *arg)
 {
+  ACE_HANDLE const handle = static_cast<ACE_HANDLE> (reinterpret_cast<std::intptr_t> (arg));
+
   enum
   {
     MAXLINE = 255,
@@ -90,7 +92,7 @@ lookup_name (ACE_HANDLE handle)
       ACE_OS::t_error ("stream.close error");
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

@@ -94,9 +94,11 @@ Event_Handler::context ()
   return this->context_;
 }
 
-void
-worker (Event_Handler *event_handler)
+static ACE_THR_FUNC_RETURN
+worker (void *data)
 {
+  Event_Handler * const event_handler = static_cast<Event_Handler *> (data);
+
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creating temporary registry entry\n"));
 
@@ -117,8 +119,8 @@ worker (Event_Handler *event_handler)
       stop_test = 1;
       event_handler->context ().unbind_context (temp_context_name);
     }
+  return ACE_THR_FUNC_RETURN_NULL;
 }
-
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {

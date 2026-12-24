@@ -177,8 +177,7 @@ client (void *arg)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) running client\n")));
 
-  ACE_INET_Addr *connection_addr =
-    reinterpret_cast<ACE_INET_Addr *> (arg);
+  ACE_INET_Addr *connection_addr = reinterpret_cast<ACE_INET_Addr *> (arg);
   CONNECTOR connector;
 
   int i;
@@ -234,12 +233,16 @@ client (void *arg)
   // ACE_Svc_handler pointers in each writers[] position.  Iterate to
   // send data
   for (int j = 0; j < opt_nloops; ++j)
-    for (i = 0; i < opt_nconnections; ++i)
-      if (writers[i]->send_data () == -1)
-        ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%t) %p\n"),
-                           ACE_TEXT ("writer::send_data")),
-                          0);
+    {
+      for (i = 0; i < opt_nconnections; ++i)
+        {
+          if (writers[i]->send_data () == -1)
+            {
+              ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%t) %p\n"), ACE_TEXT ("writer::send_data")));
+              return ACE_THR_FUNC_RETURN_NULL;
+            }
+        }
+    }
   // Cleanup
   for (i = 0; i < opt_nconnections; ++i)
     {

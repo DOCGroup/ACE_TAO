@@ -36,9 +36,9 @@ parse_args (int argc, ACE_TCHAR *argv[], Options &options)
   return 0;
 }
 
-static ACE_THR_FUNC_RETURN run_test(void* pData)
+static ACE_THR_FUNC_RETURN run_test (void *data)
 {
-    Test_Interceptors::Visual_ptr const server = static_cast<Test_Interceptors::Visual_ptr>(pData);
+    Test_Interceptors::Visual_ptr const server = static_cast<Test_Interceptors::Visual_ptr> (data);
 
   try
     {
@@ -49,7 +49,7 @@ static ACE_THR_FUNC_RETURN run_test(void* pData)
       ex._tao_print_exception ("Exception thrown in run_test()\n");
     }
 
-    return (ACE_THR_FUNC_RETURN)0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

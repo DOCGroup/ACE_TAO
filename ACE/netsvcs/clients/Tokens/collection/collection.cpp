@@ -26,7 +26,7 @@ static int debug {};
 static int remote {};
 // unused:  static int tokens = 5;
 
-static void *
+static ACE_THR_FUNC_RETURN
 run_thread (void *vp)
 {
   ACE_Token_Proxy * const collection = (ACE_Token_Proxy *) vp;
@@ -42,7 +42,7 @@ run_thread (void *vp)
               continue;
             }
           ACE_ERROR ((LM_ERROR, "(%t) %p acquire failed\n", "run_thread"));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s acquired.\n", collection->name ()));
@@ -55,23 +55,21 @@ run_thread (void *vp)
               goto deadlock;
             }
           ACE_ERROR ((LM_ERROR, "(%t) %p renew failed\n", "run_thread"));
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
 
-      ACE_DEBUG ((LM_DEBUG, "(%t) %s renewed.\n", collection->name ()));
-
-      deadlock:
-        if (collection->release () == -1)
-          {
-            ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "run_thread"));
-            return (void *) -1;
-          }
+    deadlock:
+      if (collection->release () == -1)
+        {
+          ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n", "run_thread"));
+          return ACE_THR_FUNC_RETURN_ERROR;
+        }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) %s released.\n", collection->name ()));
     }
 
   ACE_DEBUG ((LM_DEBUG, "(%t) thread exiting.\n"));
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 static int

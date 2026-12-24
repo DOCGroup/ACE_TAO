@@ -83,8 +83,8 @@ Event_Handler::handle_close (ACE_HANDLE,
   return 0;
 }
 
-void
-worker ()
+static ACE_THR_FUNC_RETURN
+worker (void *)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creation\n"));
   ACE_DEBUG ((LM_DEBUG, "(%t) Thread creating temporary file\n"));
@@ -102,6 +102,8 @@ worker ()
       stop_test = 1;
       ACE_OS::unlink (temp_file);
     }
+
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

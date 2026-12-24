@@ -147,7 +147,7 @@ consumer (void *)
     return ACE_THR_FUNC_RETURN_NULL;
 }
 
-static void *
+static ACE_THR_FUNC_RETURN
 supplier (void *dummy)
 {
   ACE_UPIPE_Stream s_stream;
@@ -181,7 +181,7 @@ supplier (void *dummy)
       if (s_stream.send (mb_p) == -1)
         {
           cout << "supplier send failed" << endl;
-          return (void *) -1;
+          return ACE_THR_FUNC_RETURN_ERROR;
         }
       ++n;
     }
@@ -195,7 +195,7 @@ supplier (void *dummy)
   if (s_stream.send (mb_p) == -1)
     {
       cout << "supplier send last mb failed" << endl;
-      return (void *) -1;
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
   mb_p = new ACE_Message_Block (10);
   mb_p->length (0);
@@ -208,12 +208,12 @@ supplier (void *dummy)
   if (s_stream.send (mb_p) == -1)
     {
       cout << "supplier send very last mb failed" << endl;
-      return (void *) -1;
+      return ACE_THR_FUNC_RETURN_ERROR;
     }
 
   ACE_OS::sleep (2);
   cout << "supplier terminating" << endl;
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 int

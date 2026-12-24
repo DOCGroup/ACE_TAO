@@ -59,24 +59,22 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
       ACE_ERROR_RETURN((LM_ERROR,
                         ACE_TEXT ("%p\n"),
                         ACE_TEXT ("recv_n")),
-                       0);
+                       ACE_THR_FUNC_RETURN_NULL);
     msgBufSize = ACE_NTOHL(msgBufSize);
 
-    // allocate the buffer for the message payload
-    ACE_CDR::Octet * msgBuf = 0;
-    ACE_NEW_RETURN(msgBuf,
-                   ACE_CDR::Octet[msgBufSize],
-                   0);
+    {
+      // allocate the buffer for the message payload
+      std::unique_ptr<ACE_CDR::Octet[]> msgBuf (new (std::nothrow) ACE_CDR::Octet[msgBufSize]);
+      if (!msgBuf)
+        {
+          errno = ENOMEM;
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
 
-    // read the buffer
-    if ((dataModeStream->recv_n(msgBuf, msgBufSize, 0, &bt)) == -1)
-      ACE_ERROR_RETURN((LM_ERROR,
-                        ACE_TEXT ("%p\n"),
-                        ACE_TEXT ("recv_n")),
-                       0);
-
-    // clean up the allocated buffer
-    delete[] msgBuf;
+      // read the buffer
+      if ((dataModeStream->recv_n(msgBuf.get (), msgBufSize, 0, &bt)) == -1)
+        ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("recv_n")), ACE_THR_FUNC_RETURN_NULL);
+    }
 
     // SEND A REPLY TO THE CLIENT
 
@@ -86,14 +84,13 @@ static ACE_THR_FUNC_RETURN unmarshalledOctetServer (void *arg){
       ACE_ERROR_RETURN((LM_ERROR,
                         ACE_TEXT ("%p\n"),
                         ACE_TEXT ("send_n")),
-                       0);
+                       ACE_THR_FUNC_RETURN_NULL);
   } while (--numIterations);
 
-  // close and destroy the stream
-  dataModeStream->close();
+  dataModeStream->close ();
   delete dataModeStream;
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // sets up the dataModeSocket Stream, reads the test header infomation

@@ -26,9 +26,10 @@ struct Tester_Args
 // Iterate <n_iterations> time printing off a message and "waiting"
 // for all other threads to complete this iteration.
 
-static void *
-tester (Tester_Args *args)
+static ACE_THR_FUNC_RETURN
+tester (void *arg)
 {
+  Tester_Args * const args = static_cast<Tester_Args *> (arg);
   for (int iterations = 1;
        iterations <= args->n_iterations_;
        ++iterations)
@@ -39,7 +40,7 @@ tester (Tester_Args *args)
       args->tester_barrier_.wait ();
     }
 
-  return nullptr;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Default number of threads to spawn.

@@ -277,7 +277,7 @@ ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_orb (void *)
 {
   TAO_ORB_Core_instance ()->orb ()->run ();
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Run navigation event generation thread.
@@ -285,8 +285,7 @@ DualEC_Supplier::run_orb (void *)
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_nav_thread (void *arg)
 {
-  DualEC_Supplier * sup =
-    static_cast<DualEC_Supplier *> (arg);
+  DualEC_Supplier * sup = static_cast<DualEC_Supplier *> (arg);
 
   try
     {
@@ -295,9 +294,8 @@ DualEC_Supplier::run_nav_thread (void *arg)
 
       if (nav_iter.done ())
         {
-          ACE_ERROR_RETURN ((LM_ERROR,
-                             "DualEC_Supplier::run_event_thread: "
-                             "there is no navigation data\n"), 0);
+          ACE_ERROR_RETURN ((LM_ERROR, "DualEC_Supplier::run_event_thread: there is no navigation data\n"),
+                            ACE_THR_FUNC_RETURN_NULL);
         }
 
       CORBA::Any any;
@@ -358,7 +356,7 @@ DualEC_Supplier::run_nav_thread (void *arg)
     {
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Run weapons event generation thread.
@@ -366,8 +364,7 @@ DualEC_Supplier::run_nav_thread (void *arg)
 ACE_THR_FUNC_RETURN
 DualEC_Supplier::run_weap_thread (void *arg)
 {
-  DualEC_Supplier * sup =
-    static_cast<DualEC_Supplier *> (arg);
+  DualEC_Supplier * sup = static_cast<DualEC_Supplier *> (arg);
 
   try
     {
@@ -428,7 +425,7 @@ DualEC_Supplier::run_weap_thread (void *arg)
     {
     }
 
-  return 0;
+  return ACE_THR_FUNC_RETURN_NULL;
 }
 
 // Create two scheduling service instances, register
