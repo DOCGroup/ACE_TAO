@@ -557,7 +557,7 @@ template <class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class CACHING_STRATEGY, class
 ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATEGY, ATTRIBUTES, MUTEX>::cleanup ()
 {
   // Excluded other threads from changing the cache while we cleanup
-  ACE_GUARD (MUTEX, ace_mon, *this->lock_);
+  ACE_GUARD_CONST (MUTEX, ace_mon, *this->lock_);
 
   // Close down all cached service handlers.
   typename CONNECTION_CACHE::ITERATOR iter = this->connection_cache_.begin ();

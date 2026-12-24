@@ -632,8 +632,8 @@ protected:
 #endif
 };
 
-/// Default thread-safe message queue type.
-using ACE_DEFAULT_MESSAGE_QUEUE_TYPE = ACE_Message_Queue<ACE_MT_SYNCH>;
+/// Default message queue using the platform's synchronization traits.
+using ACE_DEFAULT_MESSAGE_QUEUE_TYPE = ACE_Message_Queue<ACE_SYNCH>;
 
 /**
  * @class ACE_Message_Queue_Iterator

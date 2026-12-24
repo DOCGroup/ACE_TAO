@@ -45,7 +45,7 @@ ACE_Log_Category::ACE_Log_Category(char const * name)
 ACE_Log_Category::~ACE_Log_Category()
 {
 #if defined (ACE_HAS_THREADS)
-  ACE_GUARD (ACE_Thread_Mutex, ace_mon, this->keylock_);
+  ACE_GUARD_CONST (ACE_Thread_Mutex, ace_mon, this->keylock_);
 
   if (this->id_ > 0)
     {
@@ -78,7 +78,7 @@ ACE_Log_Category::per_thr_obj()
 #if defined (ACE_HAS_THREADS)
   {
     // Ensure that we are serialized!
-    ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->keylock_, nullptr);
+    ACE_GUARD_RETURN_CONST (ACE_Thread_Mutex, ace_mon, this->keylock_, nullptr);
 
     // make sure we only create the key once!
     if (this->id_ == 0)

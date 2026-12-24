@@ -840,7 +840,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::new_conne
   // Yow, Reverse Guard!  Let go of the lock for the duration of the
   // actual connect.  This will allow other threads to hack on the
   // connection cache while this thread creates the new connection.
-  ACE_GUARD_RETURN (REVERSE_MUTEX, ace_mon, *this->reverse_lock_, -1);
+  ACE_GUARD_RETURN_CONST (REVERSE_MUTEX, ace_mon, *this->reverse_lock_, -1);
 
   return this->CONNECT_STRATEGY::connect_svc_handler (sh,
                                                       remote_addr,
@@ -870,7 +870,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
     // Synchronization is required here as the setting of the
     // recyclable state must be done atomically with the finding and
     // binding of the service handler in the cache.
-    ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
     int result = this->connect_svc_handler_i (sh,
                                               remote_addr,
@@ -904,7 +904,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
           // Synchronization is required here as the setting of the
           // handler to zero must be done atomically with the users of
           // the cache.
-          ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+          ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
           // Reset handler.
           sh = nullptr;
@@ -936,7 +936,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
     // Synchronization is required here as the setting of the
     // recyclable state must be done atomically with the finding and
     // binding of the service handler in the cache.
-    ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+    ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
     int result = this->connect_svc_handler_i (sh,
                                               remote_addr,
@@ -972,7 +972,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::connect_s
           // Synchronization is required here as the setting of the
           // handler to zero must be done atomically with the users of
           // the cache.
-          ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+          ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
           // Reset handler.
           sh = nullptr;
@@ -1053,7 +1053,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cache (vo
   // Synchronization is required here as the setting of the recyclable
   // state must be done atomically with respect to other threads that
   // are querying the cache.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->cache_i (recycling_act);
 }
@@ -1078,7 +1078,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_s
   // Synchronization is required here as the setting of the recyclable
   // state must be done atomically with respect to other threads that
   // are querying the cache.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->recycle_state_i (recycling_act,
                                 new_state);
@@ -1102,7 +1102,7 @@ template<class SVC_HANDLER, ACE_PEER_CONNECTOR_1, class MUTEX> ACE_Recyclable_St
 ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::recycle_state (void const *recycling_act) const
 {
   // Synchronization is required here.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, ACE_RECYCLABLE_UNKNOWN);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, ACE_RECYCLABLE_UNKNOWN);
 
   return this->recycle_state_i (recycling_act);
 }
@@ -1121,7 +1121,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::purge (vo
 {
   // Excluded other threads from changing cache while we take this
   // entry out.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->purge_i (recycling_act);
 }
@@ -1140,7 +1140,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::mark_as_c
 {
   // Excluded other threads from changing cache while we take this
   // entry out.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->mark_as_closed_i (recycling_act);
 }
@@ -1163,7 +1163,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::cleanup_h
 {
   // Excluded other threads from changing cache while we take this
   // entry out.
-  ACE_GUARD_RETURN (MUTEX, ace_mon, *this->lock_, -1);
+  ACE_GUARD_RETURN_CONST (MUTEX, ace_mon, *this->lock_, -1);
 
   return this->cleanup_hint_i (recycling_act,
                                act_holder);
