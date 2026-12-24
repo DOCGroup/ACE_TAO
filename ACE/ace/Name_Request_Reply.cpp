@@ -242,7 +242,7 @@ ACE_Name_Request::encode (void *&buf)
   this->transfer_.block_forever_ = ACE_HTONL (this->transfer_.block_forever_);
   this->transfer_.usec_timeout_  = ACE_HTONL (this->transfer_.usec_timeout_);
 #if defined (ACE_LITTLE_ENDIAN)
-  ACE_UINT64 secs = this->transfer_.sec_timeout_;
+  ACE_UINT64 const secs = this->transfer_.sec_timeout_;
   ACE_CDR::swap_8 (reinterpret_cast<char const *> (&secs), reinterpret_cast<char *> (&this->transfer_.sec_timeout_));
 #endif
   this->transfer_.length_ = ACE_HTONL (this->transfer_.length_);
@@ -265,7 +265,7 @@ ACE_Name_Request::decode ()
   this->transfer_.block_forever_ = ACE_NTOHL (this->transfer_.block_forever_);
   this->transfer_.usec_timeout_  = ACE_NTOHL (this->transfer_.usec_timeout_);
 #if defined (ACE_LITTLE_ENDIAN)
-  ACE_UINT64 secs = this->transfer_.sec_timeout_;
+  ACE_UINT64 const secs = this->transfer_.sec_timeout_;
   ACE_CDR::swap_8 (reinterpret_cast<char const *> (&secs), reinterpret_cast<char *> (&this->transfer_.sec_timeout_));
 #endif
   this->transfer_.length_ = ACE_NTOHL (this->transfer_.length_);
