@@ -609,7 +609,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-  /// @}
 
 protected:
   /// Create the singular iterator.  No valid iterator can be equal to
@@ -713,7 +712,6 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
-  /// @}
 
   /// @name STL-style iteration methods
   /// @{
@@ -835,7 +833,6 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
-  /// @}
 
   /// @name STL-style iteration methods
   /// @{

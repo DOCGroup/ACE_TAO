@@ -241,8 +241,6 @@ public:
   int advance ();
   /// @}
 
-  /// @}
-
   /// Dump the state of an object.
   void dump () const;
 

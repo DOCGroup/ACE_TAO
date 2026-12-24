@@ -250,7 +250,6 @@ public:
   /// @}
 
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
-  /// @}
 
   /// @name Initialization and termination methods
   /// @{

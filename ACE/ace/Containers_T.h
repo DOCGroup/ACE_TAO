@@ -156,7 +156,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   /// Size of the dynamically allocated data.
   size_t size_;
@@ -285,7 +284,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   /// Size of the allocated data.
   size_t size_;
@@ -482,7 +480,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   /// Delete all the nodes in the stack.
   void delete_all_nodes ();
@@ -537,7 +534,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   /// Pointer to the current node in the iteration.
   ACE_Node<T> *current_;
@@ -593,7 +589,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 protected:
   ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &);
 
@@ -639,7 +634,6 @@ protected:
   T *current_ {};
 
   ACE_Double_Linked_List<T> const *dllist_;
-  /// @}
 };
 
 /**
@@ -709,7 +703,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-  /// @}
 };
 
 /**
@@ -780,7 +773,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-  /// @}
 };
 
 /**
@@ -1269,7 +1261,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 protected:
   ACE_Fixed_Set_Iterator_Base (ACE_Fixed_Set<T, ACE_SIZE> &s);
 
@@ -1326,7 +1317,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-  /// @}
 };
 
 /**
@@ -1359,7 +1349,6 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-  /// @}
 };
 
 /**
@@ -1479,7 +1468,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   /// Holds the contents of the set.
   struct
@@ -1541,7 +1529,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   /// Set we are iterating over.
   ACE_Bounded_Set<T> &s_;
@@ -1688,7 +1675,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   struct Search_Structure
   {
@@ -1761,7 +1747,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   /// Pointer to the current node in the iteration.
   ACE_DNode<T> *current_;
@@ -1898,7 +1883,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  /// @}
 private:
   /**
    * Insert @a item, starting its search at the position given,
