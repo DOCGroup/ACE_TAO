@@ -118,8 +118,8 @@ ACE_DLL_Strategy<SVC_HANDLER>::make_svc_handler (SVC_HANDLER *&sh)
   ACE_SHLIB_HANDLE handle = ACE_OS::dlopen (this->dll_name_);
 
   // Extract the factory function.
-  SVC_HANDLER *(*factory)(void) =
-    (SVC_HANDLER *(*)(void)) ACE_OS::dlsym (handle, this->factory_function_);
+  using Factory_Function = SVC_HANDLER *(*)();
+  Factory_Function const factory = reinterpret_cast<Factory_Function> (ACE_OS::dlsym (handle, this->factory_function_));
 
   // Call the factory function to obtain the new SVC_Handler (should
   // use RTTI here when it becomes available...)
