@@ -2138,7 +2138,7 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
       bytes_to_write = file_size;
     }
 
-  if (offset > (size_t) file_size)
+  if (offset > static_cast<size_t> (file_size))
     {
       ACELIB_ERROR_RETURN ((LM_ERROR,
                             ACE_TEXT("Error:%p\n"),

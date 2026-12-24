@@ -21,7 +21,7 @@ ACE_OutputCDR::ACE_OutputCDR (size_t size,
                               size_t memcpy_tradeoff,
                               ACE_CDR::Octet major_version,
                               ACE_CDR::Octet minor_version)
-  :  start_ ((size ? size : (size_t) ACE_CDR::DEFAULT_BUFSIZE) + ACE_CDR::MAX_ALIGNMENT,
+  :  start_ ((size ? size : ACE_CDR::DEFAULT_BUFSIZE) + ACE_CDR::MAX_ALIGNMENT,
              ACE_Message_Block::MB_DATA,
              nullptr,
              nullptr,
@@ -352,8 +352,7 @@ ACE_OutputCDR::write_wstring (ACE_CDR::ULong len,
       return (this->good_bit_ = false);
     }
 
-  if (static_cast<ACE_CDR::Short> (this->major_version_) == 1
-      && static_cast<ACE_CDR::Short> (this->minor_version_) == 2)
+  if (this->major_version_ == 1 && this->minor_version_ == 2)
     {
       if (x != nullptr)
         {
@@ -1657,8 +1656,7 @@ ACE_InputCDR::read_wstring (ACE_CDR::WChar*& x)
     {
       std::unique_ptr<ACE_CDR::WChar[], ACE_Array_Deleter<ACE_CDR::WChar>> safe_data;
 
-      if (static_cast<ACE_CDR::Short> (this->major_version_) == 1
-          && static_cast<ACE_CDR::Short> (this->minor_version_) == 2)
+      if (this->major_version_ == 1 && this->minor_version_ == 2)
         {
           len /=
             ACE_Utils::truncate_cast<ACE_CDR::ULong> (
@@ -1814,8 +1812,7 @@ ACE_InputCDR::read_wstring (std::wstring& x)
   // the memory is allocated.
   if (len > 0 && len <= this->length ())
     {
-      if (static_cast<ACE_CDR::Short> (this->major_version_) == 1
-          && static_cast<ACE_CDR::Short> (this->minor_version_) == 2)
+      if (this->major_version_ == 1 && this->minor_version_ == 2)
         {
           len /=
             ACE_Utils::truncate_cast<ACE_CDR::ULong> (
@@ -2147,10 +2144,9 @@ ACE_InputCDR::skip_wstring ()
 
   if (continue_skipping && len != 0)
     {
-      if (static_cast<ACE_CDR::Short> (this->major_version_) == 1
-            && static_cast<ACE_CDR::Short> (this->minor_version_) == 2)
+      if (this->major_version_ == 1 && this->minor_version_ == 2)
         {
-          continue_skipping = this->skip_bytes ((size_t)len);
+          continue_skipping = this->skip_bytes (len);
         }
       else
         {
