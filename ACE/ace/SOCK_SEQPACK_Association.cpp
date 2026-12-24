@@ -3,7 +3,7 @@
 #include "ace/Log_Category.h"
 #include "ace/Malloc_Base.h"
 #include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
+#include <cstring>
 #include <memory>
 
 #if !defined (__ACE_INLINE__)
@@ -163,9 +163,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
   size_t const physical_size = size * sizeof(sockaddr_in);
 
   /* Clear the array */
-  ACE_OS::memset(addr_structs.get(),
-                 0,
-                 physical_size);
+  std::memset (addr_structs.get (), 0, physical_size);
 
   /*
   ** Populate the array with real values from the getsockname system
@@ -302,9 +300,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
   size_t const physical_size = size * sizeof(sockaddr_in);
 
   /* Clear the array */
-  ACE_OS::memset(addr_structs.get(),
-                 0,
-                 physical_size);
+  std::memset (addr_structs.get (), 0, physical_size);
 
   /*
   ** Populate the array with real values from the getpeername system

@@ -2,9 +2,9 @@
 
 #include "ace/Log_Category.h"
 #include "ace/OS_Memory.h"
-#include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/os_include/os_fcntl.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/SOCK_SEQPACK_Acceptor.inl"
@@ -173,9 +173,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Addr const &local_sap,
   if (protocol_family == PF_INET6)
     {
       sockaddr_in6 local_inet6_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet6_addr),
-                      0,
-                      sizeof local_inet6_addr);
+      std::memset (&local_inet6_addr, 0, sizeof local_inet6_addr);
 
       if (local_sap == ACE_Addr::sap_any)
         {
@@ -203,9 +201,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Addr const &local_sap,
   if (protocol_family == PF_INET)
     {
       sockaddr_in local_inet_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet_addr),
-                      0,
-                      sizeof local_inet_addr);
+      std::memset (&local_inet_addr, 0, sizeof local_inet_addr);
 
       if (local_sap == ACE_Addr::sap_any)
         {
@@ -264,9 +260,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
   if (protocol_family == PF_INET6)
     {
       sockaddr_in6 local_inet6_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet6_addr),
-                      0,
-                      sizeof local_inet6_addr);
+      std::memset (&local_inet6_addr, 0, sizeof local_inet6_addr);
 
       if (local_sap.ACE_Addr::operator== (ACE_Addr::sap_any))
         {
@@ -294,9 +288,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
   if (protocol_family == PF_INET)
     {
       sockaddr_in local_inet_addr;
-      ACE_OS::memset (reinterpret_cast<void *> (&local_inet_addr),
-                      0,
-                      sizeof local_inet_addr);
+      std::memset (&local_inet_addr, 0, sizeof local_inet_addr);
 
       if (local_sap.ACE_Addr::operator== (ACE_Addr::sap_any))
         {
@@ -396,7 +388,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sa
                 // copy only the sockaddrs that we need to bindx
                 for (size_t i {}; i < num_addresses - 1; ++i)
                 {
-                  ACE_OS::memcpy(&(local_sockaddr[i]), &(local_inet_addrs[i + 1]), sizeof(sockaddr_in));
+                  std::memcpy (&local_sockaddr[i], &local_inet_addrs[i + 1], sizeof (sockaddr_in));
                 }
 
                 // now call bindx
